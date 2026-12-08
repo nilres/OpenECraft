@@ -115,10 +115,10 @@ fn merging_title_blocks_replaces_by_name() {
     let mut own = builtin().remove(0);
     own.name = "Company".into();
     let mut lib = FormLibrary { title_blocks: vec![own.clone()], ..Default::default() };
-    assert_eq!(merge(&mut prj, FormLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap()), (1, 0));
+    assert_eq!(merge(&mut prj, FormLibrary::from_json(&serde_json::to_string(&lib).unwrap()).unwrap()), Ok((1, 0)));
     own.items.clear();
     lib.title_blocks = vec![own];
-    merge(&mut prj, lib);
+    merge(&mut prj, lib).unwrap();
     assert_eq!(prj.forms.title_blocks.len(), before + 1);
     assert!(prj.forms.title_blocks.iter().find(|f| f.name == "Company").unwrap().items.is_empty());
     assert!(FormLibrary::from_json("42").is_err());
@@ -130,8 +130,8 @@ fn merging_report_schemes_replaces_by_report_and_name() {
     let scheme = |kind: ReportKind, title: &str| ReportScheme { name: "Workshop".into(), kind: kind.into(), form: ReportForm { title: title.into(), ..Default::default() } };
     let lib = FormLibrary { schemes: vec![scheme(ReportKind::DeviceList, "a"), scheme(ReportKind::TerminalDiagram, "b")], ..Default::default() };
     let json = serde_json::to_string(&lib).unwrap();
-    assert_eq!(merge(&mut prj, FormLibrary::from_json(&json).unwrap()), (0, 2));
-    merge(&mut prj, FormLibrary { schemes: vec![scheme(ReportKind::DeviceList, "c")], ..Default::default() });
+    assert_eq!(merge(&mut prj, FormLibrary::from_json(&json).unwrap()), Ok((0, 2)));
+    merge(&mut prj, FormLibrary { schemes: vec![scheme(ReportKind::DeviceList, "c")], ..Default::default() }).unwrap();
     assert_eq!(prj.forms.schemes.len(), 2);
     assert_eq!(report_form(&prj, ReportKind::DeviceList, "Workshop").unwrap().title, "c");
     // Old title block files without schemes still load.
@@ -424,7 +424,7 @@ fn title_blocks_by_page_type_and_plot_frame() {
     let mut frame = crate::frame::of_page(&prj, page);
     frame.name = "Mine".into();
     frame.title_block = NONE.into();
-    crate::frame::set(&mut prj, frame);
+    crate::frame::set(&mut prj, frame).unwrap();
     prj.pages[page].frame = "Mine".into();
     assert_eq!(title_block_name(&prj, page), NONE, "the frame's before the project default");
     prj.forms.page_type_title_blocks.insert("schematic".into(), STANDARD.into());
@@ -442,7 +442,7 @@ fn renaming_and_deleting_a_title_block_follow_every_place_that_chooses_it() {
     let mut frame = crate::frame::of_page(&prj, 1);
     frame.name = "Frame".into();
     frame.title_block = " Mine ".into();
-    crate::frame::set(&mut prj, frame);
+    crate::frame::set(&mut prj, frame).unwrap();
     prj.page_templates.push(crate::page_templates::PageTemplate { name: "T".into(), title_block: " Mine ".into(), ..Default::default() });
     prj.forms.page_type_title_blocks.insert("schematic".into(), " Mine ".into());
     prj.forms.default_title_block = " Mine ".into();
@@ -524,12 +524,12 @@ fn form_libraries_carry_plot_frames() {
     let mut prj = demo_project();
     let mut frame = crate::frame::find(&prj, crate::frame::DEFAULT);
     frame.name = "Company A3".into();
-    crate::frame::set(&mut prj, frame);
+    crate::frame::set(&mut prj, frame).unwrap();
     let lib = FormLibrary::of(&prj);
     assert!(!lib.is_empty() && FormLibrary::default().is_empty());
     let text = serde_json::to_string(&lib).unwrap();
     let mut other = demo_project();
-    merge(&mut other, FormLibrary::from_json(&text).unwrap());
+    merge(&mut other, FormLibrary::from_json(&text).unwrap()).unwrap();
     assert!(other.forms.frames.iter().any(|f| f.name == "Company A3"));
     // Files without frames still load.
     assert!(FormLibrary::from_json(r#"{"title_blocks": []}"#).unwrap().frames.is_empty());

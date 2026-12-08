@@ -1249,6 +1249,7 @@ From the left end	Vom linken Ende	Depuis l'extrémité gauche	Desde el extremo i
 From the lowest level up to the next one; move it to its place in the building's floor plan	Von der untersten Ebene hinauf zur nächsten; an ihren Platz im Grundriss des Gebäudes verschieben	Du niveau le plus bas au suivant ; déplacez-le à sa place dans le plan du bâtiment	Desde el nivel más bajo hasta el siguiente; muévala a su lugar en la planta del edificio
 From the part data	Aus den Artikeldaten	Des données de l'article	De los datos del artículo
 From the schematic: the devices behind each protective device, their connections and cables; the lengths of the 3D routes.	Aus dem Schaltplan: die Betriebsmittel hinter jedem Schutzorgan, ihre Verbindungen und Kabel; die Längen der 3D-Wege.	Du schéma : les appareils derrière chaque appareil de protection, leurs connexions et câbles ; les longueurs des tracés 3D.	Del esquema: los dispositivos detrás de cada dispositivo de protección, sus conexiones y cables; las longitudes de los recorridos 3D.
+From the standard {}: copy it to change it	Aus der Norm {}: Kopieren Sie ihn, um ihn zu ändern	De la norme {} : copiez-le pour le modifier	De la norma {}: cópielo para cambiarlo
 From the supply	Ab Einspeisung	Depuis l'alimentation	Desde la alimentación
 From the top left corner of the drawing area	Von der linken oberen Ecke des Zeichenbereichs	Depuis le coin supérieur gauche de la zone de dessin	Desde la esquina superior izquierda del área de dibujo
 From – to	Von – bis	De – à	De – a
@@ -3714,6 +3715,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} (revision {})	{} (Revision {})	{} (révision {})	{} (revisión {})
 {} (several pages)	{} (mehrere Seiten)	{} (plusieurs pages)	{} (varias páginas)
 {} (spare)	{} (Reserve)	{} (réserve)	{} (reserva)
+{} (standard {})	{} (Norm {})	{} (norme {})	{} (norma {})
 {} (subproject of {})	{} (Teilprojekt von {})	{} (sous-projet de {})	{} (subproyecto de {})
 {} (template of the user)	{} (Vorlage des Benutzers)	{} (modèle de l'utilisateur)	{} (plantilla del usuario)
 {} (unused)	{} (unbenutzt)	{} (inutilisée)	{} (sin usar)

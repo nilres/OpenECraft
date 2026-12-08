@@ -64,7 +64,7 @@ fn tech(p: &Part, key: &str) -> Option<f32> {
 }
 
 fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.library_part(number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == number))
+    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
 }
 
 /// The electrical data of a module part, `None` without its voltages and currents.

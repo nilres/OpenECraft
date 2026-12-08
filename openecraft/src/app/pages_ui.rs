@@ -20,7 +20,9 @@ impl App {
             pu.rename = pu.frame.clone();
         }
         let default = if prj.forms.default_frame.is_empty() { frame::DEFAULT.to_string() } else { prj.forms.default_frame.clone() };
-        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame);
+        // The project's own frame, editable while no standard shadows it.
+        let shadowed = prj.shadowed("plot_frame", &pu.frame).map(str::to_string);
+        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame).filter(|_| shadowed.is_none());
         let title_blocks = openecraft_core::forms::names(prj);
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Plot frame"));
@@ -56,6 +58,9 @@ impl App {
             return;
         }
         ui.weak(tr_fmt!("Project default: {}", frame::display_name(&default)));
+        if let Some(standard) = &shadowed {
+            ui.weak(tr_fmt!("From the standard {}: copy it to change it", standard));
+        }
         ui.separator();
         let mut f = frame::find(prj, &pu.frame);
         let used = prj.pages.iter().enumerate().filter(|(i, _)| frame::page_frame_name(prj, *i) == pu.frame).count();
@@ -224,9 +229,14 @@ impl App {
                 ui.label("");
                 ui.end_row();
                 for t in page_templates::all(&self.session.prj) {
-                    let own = self.session.prj.page_templates.iter().any(|x| x.name == t.name);
+                    let standard = self.session.prj.shadowed("page_template", &t.name).map(str::to_string);
+                    let own = standard.is_none() && self.session.prj.page_templates.iter().any(|x| x.name == t.name);
                     let name = page_templates::display_name(&t.name);
-                    ui.label(if own { RichText::new(&name).strong() } else { RichText::new(tr_fmt!("{} (built-in)", name)) });
+                    ui.label(match &standard {
+                        Some(standard) => RichText::new(tr_fmt!("{} (standard {})", name, standard)),
+                        None if own => RichText::new(&name).strong(),
+                        None => RichText::new(tr_fmt!("{} (built-in)", name)),
+                    });
                     ui.label(t.kind.label());
                     ui.label(if t.frame.is_empty() { tr("(project default)").to_string() } else { frame::display_name(&t.frame) });
                     ui.label(&t.description);

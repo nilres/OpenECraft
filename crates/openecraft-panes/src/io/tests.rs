@@ -126,8 +126,8 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
 
 #[test]
 fn a_project_of_a_newer_format_is_not_opened() {
-    use openecraft_core::model::FORMAT;
-    let newer = FORMAT + 1;
+    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+    let newer = NEWEST_FORMAT + 1;
     let refused = |err: Option<String>| {
         let err = err.expect("refused");
         assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
@@ -233,10 +233,10 @@ fn a_browser_save_beside_an_index_another_program_rewrote_is_refused() {
 
 #[test]
 fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
-    use openecraft_core::model::FORMAT;
+    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
     let dir = temp_dir("io-save-newer");
     let file = dir.join("plant.oec");
-    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     std::fs::write(&file, &newer).unwrap();
     let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");

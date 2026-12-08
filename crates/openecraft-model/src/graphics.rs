@@ -18,7 +18,7 @@ impl Layer {
 }
 
 pub fn layer<'a>(prj: &'a Project, name: &str) -> Option<&'a Layer> {
-    prj.library_layer(name)
+    prj.layers.iter().find(|l| l.name == name)
 }
 
 /// Items of the layer are drawn (on screen, or in exports with `export`).

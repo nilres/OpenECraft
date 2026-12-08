@@ -3156,9 +3156,10 @@ impl PanelUi {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                prj.layout.macros.retain(|x| x.name != name);
-                prj.layout.macros.push(m);
-                self.status = tr_fmt!("3D macro {} saved", name);
+                self.status = match panel::save_macro(prj, m) {
+                    Ok(()) => tr_fmt!("3D macro {} saved", name),
+                    Err(e) => e,
+                };
             }
             self.save_macro = None;
         } else if !open {
@@ -4372,13 +4373,15 @@ impl PanelUi {
                     self.set_tool(Tool::Macro(m.name.clone()));
                     ui.close();
                 }
-                if !m.is_builtin() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
+                if !m.is_builtin() && prj.shadowed("macro", &m.name).is_none() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
                     remove = Some(m.name.clone());
                 }
             });
         }
         if let Some(name) = remove {
-            prj.layout.macros.retain(|m| m.name != name);
+            if let Err(e) = panel::remove_macro(prj, &name) {
+                self.status = e;
+            }
         }
     }
 

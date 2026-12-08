@@ -620,7 +620,7 @@ fn junction(top: &[V3; 4], h: f32) -> V3 {
 
 /// A part of the project or of the built-in catalog.
 fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.library_part(number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == number))
+    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
 }
 
 /// The range of module frame heights a clamp takes (technical data "Module frame

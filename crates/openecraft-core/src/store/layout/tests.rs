@@ -62,12 +62,14 @@ fn a_project_round_trips_through_a_folder() {
     assert!(reopened.save(&edited).unwrap().changed >= 1);
     assert!(reopened.load().unwrap().project == edited);
     // The standards of the project and the items of IEC come back.
+    assert!(!std::fs::read_to_string(dir.join("project.json")).unwrap().contains("\"standards\""));
     let mut standards = edited.clone();
-    let part = standards.parts[0].clone();
-    standards.standards.libraries.entry("iec".into()).or_default().part.push(part);
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
     standards.standards.order = vec!["iec".into()];
+    standards.format = standards.file_format();
     reopened.save(&standards).unwrap();
-    assert!(std::fs::read_to_string(dir.join("project.json")).unwrap().contains("\"standards\""));
+    let index = std::fs::read_to_string(dir.join("project.json")).unwrap();
+    assert!(index.contains("\"standards\"") && index.contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
     assert!(reopened.load().unwrap().project == standards);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -1344,7 +1346,7 @@ fn a_folder_whose_index_became_a_newer_format_is_not_written() {
     // A pull brings the project upgraded by a newer version.
     let index = dir.join(INDEX_FILE);
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
     std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
     let page = dir.join("pages").join(format!("{}.json", prj.pages[0].id));
     let before = std::fs::read(&page).unwrap();

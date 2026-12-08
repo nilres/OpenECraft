@@ -43,7 +43,7 @@ fn sources<'a>(prj: &'a Project, db: &'a PartsDb) -> impl Iterator<Item = &'a Pa
 }
 
 pub(super) fn find_part<'a>(prj: &'a Project, db: &'a PartsDb, number: &str) -> Option<&'a Part> {
-    db.parts.iter().find(|p| p.number == number).or_else(|| prj.library_part(number)).or_else(|| sources(prj, db).find(|p| p.number == number))
+    sources(prj, db).find(|p| p.number == number)
 }
 
 /// Puts a part into the project with its accessories; a part of a shipped catalog

@@ -70,17 +70,7 @@ fn entry(table: &ReplacementTable, key: &str) -> Option<String> {
 /// the global one when the project has none or its table falls back. `Err(NoTable)`: no table of
 /// that name at any level; `Ok(None)`: the table does not list the key.
 pub fn lookup(db: &Library, name: &str, key: &str) -> Result<Option<String>, NoTable> {
-    looked_up(db, find(db, Level::Global, name), name, key)
-}
-
-/// [`lookup`] in a project: its global table is the one of its standards
-/// ([`crate::model::Project::library_table`]).
-pub fn lookup_in(prj: &crate::model::Project, name: &str, key: &str) -> Result<Option<String>, NoTable> {
-    looked_up(&prj.property_db, prj.library_table(name), name, key)
-}
-
-fn looked_up(db: &Library, global: Option<&ReplacementTable>, name: &str, key: &str) -> Result<Option<String>, NoTable> {
-    let global = || global;
+    let global = || find(db, Level::Global, name);
     match find(db, Level::Project, name) {
         Some(t) => match entry(t, key) {
             Some(to) => Ok(Some(to)),

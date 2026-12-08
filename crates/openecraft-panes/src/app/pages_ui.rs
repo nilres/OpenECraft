@@ -68,12 +68,15 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             Ok(())
         })?,
         Step::DeleteFrame(i, name) => edit_copy(session, "delete_frame", |prj| {
+            prj.refuse_shadowed("plot_frame", &name)?;
             if let Some(i) = frame_row(prj, i, &name) {
                 prj.forms.frames.remove(i);
             }
             Ok(())
         })?,
         Step::RenameFrame { index, old, new } => edit_copy(session, "rename_frame", |prj| {
+            prj.refuse_shadowed("plot_frame", &old)?;
+            prj.refuse_shadowed("plot_frame", &new)?;
             let Some(i) = frame_row(prj, index, &old) else { return Ok(()) };
             for pg in prj.pages.iter_mut().filter(|p| p.frame == old) {
                 pg.frame.clone_from(&new);
@@ -91,14 +94,8 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             added = Some(page_templates::insert(prj, &t, at.min(prj.pages.len())));
             Ok(())
         })?,
-        Step::SaveTemplate(t) => edit_copy(session, "save_page_template", |prj| {
-            page_templates::save(prj, *t);
-            Ok(())
-        })?,
-        Step::DeleteTemplate(name) => edit_copy(session, "delete_page_template", |prj| {
-            page_templates::remove(prj, &name);
-            Ok(())
-        })?,
+        Step::SaveTemplate(t) => edit_copy(session, "save_page_template", |prj| page_templates::save(prj, *t))?,
+        Step::DeleteTemplate(name) => edit_copy(session, "delete_page_template", |prj| page_templates::remove(prj, &name).map(|_| ()))?,
         Step::Document { replace, after, name, bytes } => match replace.filter(|&i| session.prj.pages.get(i).is_some_and(|p| p.kind == PageKind::Document)) {
             Some(i) => edit_copy(session, "replace_document", |prj| {
                 prj.pages[i].document = Some(Document::new(&name, &bytes));
@@ -125,6 +122,7 @@ pub fn open_frame(session: &mut Session, i: usize, after: PlotFrame) -> Result<(
     if forms.frames.get(i).is_none_or(|f| f.same(&after)) {
         return Ok(());
     }
+    session.prj.refuse_shadowed("plot_frame", &forms.frames[i].name)?;
     let mut next = forms.clone();
     next.frames[i] = after;
     // Made from the project's own field: the op fits.

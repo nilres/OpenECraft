@@ -484,7 +484,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
     let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
     let frames = lib.frames.len();
-    let (title_blocks, schemes) = forms::merge(s.legacy_mut()?, lib);
+    let (title_blocks, schemes) = forms::merge(s.legacy_mut()?, lib)?;
     Ok(json!({ "title_blocks": title_blocks, "schemes": schemes, "frames": frames }))
 }
 

@@ -23,12 +23,18 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   schemes, property arrangements and parts all resolve the same way. A kind can have a list of its own, for example
   the client's plot frames with IEC symbols; otherwise it uses the project's list.
 - **Built (3.6):** `Project::standards` holds the list (`order`), the lists of single kinds (`kinds`), the pins
-  and the items of the standards other than General; General's items are the project's own fields. Every lookup
-  of a library item goes through `Project::resolve_with` (`openecraft_model::model::standards`): the pinned
-  standard while it has the key, else the first of the kind's list that has it, General last; a project
-  without a list resolves everything from General as before. The commands of the built-in plugin `standards`
-  (`list_standards`, `set_standards`, `pin_library_item`, `copy_library_item`, `remove_library_item`,
-  `resolve_library_item`) read and change them, and the check `standards` lists what comes from further down.
+  and the items of the standards other than General; General's items are the project's own fields. A standard
+  other than General holds plot frames, 3D macros, page templates and the plot style table so far
+  (`standards::HELD`): every path reads them through `Project::resolve_with` and `Project::resolved_items`
+  (`openecraft_model::model::standards`), the pinned standard while it is in the kind's list and has the key,
+  else the first of the kind's list that has it, General last, and an edit of General's item a standard
+  shadows is refused (`Project::refuse_shadowed`). The other kinds stay General's alone until each is read
+  that way on every path; the commands refuse them. A project without a list resolves everything from General
+  as before. The commands of the built-in plugin `standards` (`list_standards`, `set_standards`,
+  `pin_library_item`, `copy_library_item`, `remove_library_item`, `resolve_library_item`) read and change
+  them. The check `standards` lists only items the project uses (the plot frames of its pages, the plot style
+  table) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
+  pinned ones, give no warning; macros and page templates are copied where they are used and are not listed.
   A pin holds for every use of its key, not yet per placed object.
 - **Macros work like symbols.** A macro belongs to a standard and is found by its name, a path such as
   `motors/direct_on_line/3_kw`. Where a standard needs a different circuit, its library has a macro of the same name;

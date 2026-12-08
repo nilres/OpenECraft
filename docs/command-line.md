@@ -69,15 +69,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   start, the project never stores them. The first setting is `project.warn_moved`
   (a warning per line instead of reconnecting moved devices); the others of the
   settings dialog follow. In the browser only the program default and the project count.
-- **Standards**: a project lists its standards in order, and every library item is looked
-  up by its key in the first standard that has it, down to General. `set_standards --order
-  "acme, nfpa"` sets the list (`--kind plot_frame` a list of one kind of its own),
-  `list_standards` shows it with the pinned items and how many items each standard holds,
-  `copy_library_item --kind symbol --key user:k --standard acme` copies an item into a
-  standard and `remove_library_item` takes it out again, `pin_library_item` keeps an item
-  with one standard whatever stands in front of it and `resolve_library_item` tells where
-  a key comes from. The check `standards` lists items taken from a standard further down
-  the list than the first that has their kind. A project without a list has General alone.
+- **Standards**: a project lists its standards in order, and the plot frames, 3D macros,
+  page templates and the plot style table are looked up by their key in the first standard
+  that has it, down to General (the other library items are General's alone for now).
+  `set_standards --order "acme, nfpa"` sets the list (`--kind plot_frame` a list of one kind
+  of its own, `--order general` General alone for it), `list_standards` shows it with the
+  pinned items and how many items each standard holds, `copy_library_item --kind plot_frame
+  --key "Client A3" --standard acme` copies an item into a standard (the key is its name,
+  `project` for the plot style table) and `remove_library_item` takes it out again,
+  `pin_library_item` keeps an item with a standard of its list whatever stands in front of
+  it and `resolve_library_item` tells where a key comes from. An item a standard shadows is
+  not edited in the project: the edit is refused. The check `standards` lists the plot frames
+  of the pages and the plot style table taken from a standard further down the list than the
+  first that has their kind. A project without a list has General alone; one whose standards
+  hold items is written in file format 9, which older versions refuse.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
   folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as

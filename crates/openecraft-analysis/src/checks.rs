@@ -96,7 +96,7 @@ pub fn builtin() -> Vec<Check> {
         entry("open_wire_ends", tr_const!("Open wire ends"), |prj, _| check_open_wire_ends(prj)),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
-        Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| prj.standards.clone(), |standards| check_standards(&Project { standards: standards.clone(), ..Project::default() })),
+        Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| (prj.standards.clone(), used_library_keys(prj)), |(standards, used)| check_standards(&Project { standards: standards.clone(), ..Project::default() }, used)),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
     ]
 }
@@ -115,12 +115,29 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
     issues
 }
 
-/// Library items taken from a standard further down the list than the first that has
-/// their kind (roadmap 3.6): an IEC symbol in an NFPA project.
-fn check_standards(prj: &Project) -> Vec<Issue> {
-    prj.lower_standard_items()
+/// The library items a standard can hold that the project uses, by kind and key, as far as it
+/// records them: the plot frames of its pages, and the plot style table when it has pages.
+/// Macros and page templates are copied where they are used and are not recorded.
+fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
+    let mut out: std::collections::BTreeSet<(&'static str, String)> = (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect();
+    if !prj.pages.is_empty() {
+        out.insert(("plot_style_table", openecraft_core::model::standards::ONE.to_string()));
+    }
+    out
+}
+
+/// Library items the project uses (`used`) taken from a standard further down the list than
+/// the first that has their kind (roadmap 3.6): an IEC plot frame in an NFPA project.
+fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static str, String)>) -> Vec<Issue> {
+    use openecraft_core::issue;
+    prj.lower_standard_items(used)
         .into_iter()
-        .map(|l| openecraft_core::issue!(Severity::Warning, None, "Library item {} ({}) comes from standard {}, further down the list than {}", l.key, l.kind, l.standard, l.first))
+        .map(|l| match l.kind {
+            "plot_style_table" => issue!(Severity::Warning, None, "The plot style table comes from standard {}, further down the list than {}", l.standard, l.first),
+            "macro" => issue!(Severity::Warning, None, "3D macro {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            "page_template" => issue!(Severity::Warning, None, "Page template {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+            _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
+        })
         .collect()
 }
 

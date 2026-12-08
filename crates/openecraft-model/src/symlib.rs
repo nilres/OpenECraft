@@ -317,11 +317,7 @@ pub fn front_views() -> FrontViews {
 /// The user symbols of one project by key, rebuilt when the list changes. A
 /// [`Project`] carries one; clones of a project share it until their symbols differ.
 #[derive(Clone, Default)]
-pub struct SymbolCache(Arc<Mutex<Option<Table>>>, front_view::FrontCache);
-
-/// The table a [`SymbolCache`] holds: the lists it was made from, the number of the rules that
-/// took the symbols from them, the definitions and the scaled ones.
-type Table = (Vec<crate::model::symlib::SymbolList>, u64, Defs, Scaled);
+pub struct SymbolCache(Arc<Mutex<Option<(crate::model::symlib::SymbolList, Defs, Scaled)>>>, front_view::FrontCache);
 
 /// Most scaled symbols kept: dragging a factor looks up a new one in every frame.
 pub const MAX_SCALED: usize = 64;
@@ -340,20 +336,12 @@ impl SymbolCache {
         if list.is_empty() {
             return Symbols::default();
         }
-        self.table_of(&[list], 0, || list.iter().collect())
-    }
-
-    /// The symbols of a project whose user symbols are `symbols`, taken from `lists` (the
-    /// symbols of its standards, [`crate::model::Project::symbol_lists`]) by the rules
-    /// `rules` stands for: rebuilt when a list or the rules change.
-    pub fn table_of<'a>(&self, lists: &[&crate::model::symlib::SymbolList], rules: u64, symbols: impl FnOnce() -> Vec<&'a UserSymbol>) -> Symbols {
         let mut cache = self.0.lock().unwrap_or_else(|e| e.into_inner());
-        let same = |(have, had, _, _): &Table| *had == rules && have.len() == lists.len() && have.iter().zip(lists).all(|(a, b)| a.same_snapshot(b));
-        if cache.as_ref().is_none_or(|c| !same(c)) {
-            let defs = symbols().into_iter().map(|u| (u.key.clone(), Arc::new(to_def(u)))).collect();
-            *cache = Some((lists.iter().map(|l| (*l).clone()).collect(), rules, Arc::new(defs), Scaled::default()));
+        if cache.as_ref().is_none_or(|(have, _, _)| !have.same_snapshot(list)) {
+            let defs = list.iter().map(|u| (u.key.clone(), Arc::new(to_def(u)))).collect();
+            *cache = Some((list.clone(), Arc::new(defs), Scaled::default()));
         }
-        Symbols { user: cache.as_ref().map(|(_, _, defs, _)| defs.clone()), scaled: cache.as_ref().map(|(_, _, _, s)| s.clone()).unwrap_or_default() }
+        Symbols { user: cache.as_ref().map(|(_, defs, _)| defs.clone()), scaled: cache.as_ref().map(|(_, _, s)| s.clone()).unwrap_or_default() }
     }
 }
 

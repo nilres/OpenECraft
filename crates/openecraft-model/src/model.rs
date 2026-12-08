@@ -88,8 +88,14 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut};
 /// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
 /// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
-/// ([`crate::archive::convert`]).
+/// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
+/// is written in [`NEWEST_FORMAT`] instead ([`Project::file_format`]).
 pub const FORMAT: u32 = 8;
+/// The newest file format this version reads and writes: 9 has standards other than
+/// General ([`standards`]), which the builds of format 8 would open as General alone
+/// (roadmap 3.6). Only a project that has them is written in it, so that those builds
+/// refuse it and still open every other one.
+pub const NEWEST_FORMAT: u32 = 9;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -3412,15 +3418,7 @@ impl Project {
     /// The symbols this project can place, as a snapshot that does not borrow the
     /// project (for loops that change it).
     pub fn symbol_table(&self) -> crate::symlib::Symbols {
-        match self.symbol_lists() {
-            None => self.symbol_cache.table(&self.symbols),
-            Some(lists) => {
-                use std::hash::{Hash, Hasher};
-                let mut rules = std::collections::hash_map::DefaultHasher::new();
-                (self.standards.list("symbol"), self.standards.pins.get("symbol")).hash(&mut rules);
-                self.symbol_cache.table_of(&lists, rules.finish() | 1, || self.resolved_items("symbol", |s| s.symbol, |u| &u.key))
-            }
-        }
+        self.symbol_cache.table(&self.symbols)
     }
 
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0
@@ -3484,9 +3482,10 @@ impl Project {
         if stored == written { text } else { text.replacen(&stored, &written, 1) }
     }
 
-    /// File format the project is written in: always [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] when a standard other than
+    /// General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        FORMAT
+        if self.standards.libraries.values().any(|l| !l.is_empty()) { NEWEST_FORMAT } else { FORMAT }
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

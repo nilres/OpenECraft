@@ -246,7 +246,7 @@ pub fn builtin_def(key: &str) -> Option<&'static FunctionDef> {
 /// A definition by key: the project's own first (they may refine built-in ones
 /// under a new key), then the built-in ones.
 pub fn get<'a>(prj: &'a Project, key: &str) -> Option<&'a FunctionDef> {
-    prj.library_function(key).or_else(|| builtin_def(key))
+    prj.property_db.functions.iter().find(|d| d.key == key).or_else(|| builtin_def(key))
 }
 
 /// All definitions: built-in, then the project's own.

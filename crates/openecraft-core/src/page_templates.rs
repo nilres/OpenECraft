@@ -95,18 +95,23 @@ pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
     }
 }
 
-/// Adds a template to the project or replaces the one of the same name.
-pub fn save(prj: &mut Project, t: PageTemplate) {
+/// Adds a template to the project or replaces the one of the same name; refused for one a
+/// standard shadows ([`Project::refuse_shadowed`]).
+pub fn save(prj: &mut Project, t: PageTemplate) -> Result<(), String> {
+    prj.refuse_shadowed("page_template", &t.name)?;
     match prj.page_templates.iter_mut().find(|x| x.name == t.name) {
         Some(x) => *x = t,
         None => prj.page_templates.push(t),
     }
+    Ok(())
 }
 
-pub fn remove(prj: &mut Project, name: &str) -> bool {
+/// Removes the project's template `name`: whether it had one; refused for one a standard shadows.
+pub fn remove(prj: &mut Project, name: &str) -> Result<bool, String> {
+    prj.refuse_shadowed("page_template", name)?;
     let n = prj.page_templates.len();
     prj.page_templates.retain(|t| t.name != name);
-    prj.page_templates.len() != n
+    Ok(prj.page_templates.len() != n)
 }
 
 /// File format for exchanging page templates.
@@ -126,13 +131,17 @@ impl Library {
     }
 }
 
-/// Adds the templates of a library (same names are replaced). Returns their number.
-pub fn merge(prj: &mut Project, lib: Library) -> usize {
+/// Adds the templates of a library (same names are replaced). Returns their number; refused,
+/// before anything changes, for a template a standard shadows.
+pub fn merge(prj: &mut Project, lib: Library) -> Result<usize, String> {
+    for t in &lib.page_templates {
+        prj.refuse_shadowed("page_template", &t.name)?;
+    }
     let n = lib.page_templates.len();
     for t in lib.page_templates {
-        save(prj, t);
+        save(prj, t)?;
     }
-    n
+    Ok(n)
 }
 
 #[cfg(test)]

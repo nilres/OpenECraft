@@ -26,7 +26,7 @@ fn pages_are_saved_as_templates_with_their_content() {
     let id = prj.new_id();
     prj.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), pos: p(60.0, 60.0), tag: "=A1-K1".into(), ..Default::default() });
     let t = from_page(&prj, 0, " Motor page ");
-    save(&mut prj, t);
+    save(&mut prj, t).unwrap();
     assert_eq!(all(&prj)[0].name, "Motor page");
 
     let t = find(&prj, "Motor page").unwrap();
@@ -40,8 +40,8 @@ fn pages_are_saved_as_templates_with_their_content() {
 
     let lib = Library { page_templates: prj.page_templates.clone() };
     let mut other = Project::default();
-    assert_eq!(merge(&mut other, Library::from_json(&lib.to_json()).unwrap()), 1);
+    assert_eq!(merge(&mut other, Library::from_json(&lib.to_json()).unwrap()), Ok(1));
     assert_eq!(find(&other,"Motor page").unwrap().values["page.drawing_number"],"DOC-7");
-    assert!(remove(&mut other, "Motor page") && !remove(&mut other, "Motor page"));
+    assert!(remove(&mut other, "Motor page").unwrap() && !remove(&mut other, "Motor page").unwrap());
     assert!(Library::from_json("42").is_err());
 }

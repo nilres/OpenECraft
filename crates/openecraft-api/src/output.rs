@@ -202,7 +202,7 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
     let title = plugins.report(id.as_str()).map(|r| text(&r.title).to_string()).unwrap_or_else(|| id.title());
     let mut table = an.report(prj, id).map(|t| (*t).clone()).unwrap_or_default();
     if let Some(name) = a.str("scheme") {
-        let scheme = prj.library_report_scheme(id, name).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))?;
+        let scheme = prj.forms.schemes.iter().find(|s| s.kind == id && s.name == name).ok_or_else(|| tr_fmt!("Unknown report scheme: {}", name))?;
         let t = openecraft_core::report_blocks::scheme_table(&table, Some(&scheme.form));
         let cols = openecraft_core::forms::report_columns(Some(&scheme.form), &t.headers);
         table = openecraft_core::table::Table {

@@ -943,7 +943,7 @@ impl Resolve for Reader<'_> {
     }
 
     fn replacement(&mut self, table: &str, key: &str) -> Result<Option<String>, ResolveError> {
-        tables::lookup_in(self.prj, table, key).map_err(|tables::NoTable| ResolveError::Unknown)
+        tables::lookup(&self.prj.property_db, table, key).map_err(|tables::NoTable| ResolveError::Unknown)
     }
 
     fn members(&mut self, from: Option<Elem>, steps: &[Step]) -> Result<Option<Vec<Elem>>, ResolveError> {

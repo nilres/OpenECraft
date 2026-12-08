@@ -1,11 +1,12 @@
 //! The standards of the project (roadmap 3.6): the ordered list that every lookup of a
 //! library item walks down to General, the lists of single kinds, pinned items and the
-//! items of the standards other than General (`openecraft_core::model::standards`).
+//! items of the standards other than General (`openecraft_core::model::standards`). A
+//! standard holds the kinds of `standards::HELD` only; the commands refuse the others.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::model::standards::{Library, Standards, GENERAL, KINDS};
+use openecraft_core::model::standards::{Library, Standards, GENERAL, HELD, KINDS};
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -22,6 +23,9 @@ impl Plugin for StandardsPlugin {
     }
 }
 
+const KIND: &str = tr_const!("Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table");
+const KEY: &str = tr_const!("Key of the item: its name; project for the plot style table");
+
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_standards",
@@ -31,19 +35,19 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_standards",
-        help: tr_const!("Sets the standards of the project in their order; General always comes last"),
+        help: tr_const!("Sets the standards of the project in their order; General always comes last and may only be named there"),
         params: &[
             param("order", Kind::Str, tr_const!("Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone")),
-            optional("kind", Kind::Str, tr_const!("Only for this kind of library item (e.g. plot_frame); an empty order takes the kind back to the project's list")),
+            optional("kind", Kind::Str, tr_const!("Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list")),
         ],
         run: |c, a| c.edit(|p| set_order(p, a)),
     },
     CtxSpec {
         name: "pin_library_item",
-        help: tr_const!("Pins a library item to a standard, so that its key resolves from there whatever stands in front of it"),
+        help: tr_const!("Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it"),
         params: &[
-            param("kind", Kind::Str, tr_const!("Kind of library item, e.g. symbol, plot_frame, macro")),
-            param("key", Kind::Str, tr_const!("Key of the item: its number or name")),
+            param("kind", Kind::Str, KIND),
+            param("key", Kind::Str, KEY),
             param("standard", Kind::Str, tr_const!("The standard; empty takes the pin back")),
         ],
         run: |c, a| c.edit(|p| pin(p, a)),
@@ -52,8 +56,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "copy_library_item",
         help: tr_const!("Copies a library item into a standard other than General, as the project resolves it now or from another standard"),
         params: &[
-            param("kind", Kind::Str, tr_const!("Kind of library item, e.g. symbol, plot_frame, macro")),
-            param("key", Kind::Str, tr_const!("Key of the item: its number or name")),
+            param("kind", Kind::Str, KIND),
+            param("key", Kind::Str, KEY),
             param("standard", Kind::Str, tr_const!("The standard to copy it into")),
             optional("from", Kind::Str, tr_const!("The standard to copy it from (default: the one it resolves from)")),
         ],
@@ -63,8 +67,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "remove_library_item",
         help: tr_const!("Removes a library item from a standard other than General"),
         params: &[
-            param("kind", Kind::Str, tr_const!("Kind of library item, e.g. symbol, plot_frame, macro")),
-            param("key", Kind::Str, tr_const!("Key of the item: its number or name")),
+            param("kind", Kind::Str, KIND),
+            param("key", Kind::Str, KEY),
             param("standard", Kind::Str, tr_const!("The standard to remove it from")),
         ],
         run: |c, a| c.edit(|p| remove(p, a)),
@@ -72,7 +76,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "resolve_library_item",
         help: tr_const!("Shows which standard a key of a library item resolves from and which standards have it"),
-        params: &[param("kind", Kind::Str, tr_const!("Kind of library item, e.g. symbol, plot_frame, macro")), param("key", Kind::Str, tr_const!("Key of the item: its number or name"))],
+        params: &[param("kind", Kind::Str, KIND), param("key", Kind::Str, KEY)],
         run: |c, a| resolve(c.project(), a),
     },
 ];
@@ -90,34 +94,59 @@ fn show(prj: &Project) -> Value {
 
 fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
     let kind = a.req(name).trim();
-    KINDS.iter().copied().find(|k| *k == kind).ok_or_else(|| tr_fmt!("Unknown kind of library item: {} (one of {})", kind, KINDS.join(", ")))
+    if KINDS.contains(&kind) && !Standards::holds_kind(kind) {
+        return Err(tr_fmt!("A standard cannot hold {} yet: only {}", kind, HELD.join(", ")));
+    }
+    HELD.iter().copied().find(|k| *k == kind).ok_or_else(|| tr_fmt!("Unknown kind of library item: {} (one of {})", kind, HELD.join(", ")))
 }
 
 fn standard_of(text: &str) -> Result<String, String> {
     Standards::name(text).ok_or_else(|| tr_fmt!("Not a name of a standard: {}", text.trim()))
 }
 
-fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
+/// The standards of `text` in their order, General left out; `None` for an empty text.
+/// General may only be named last.
+fn order_of(text: &str) -> Result<Option<Vec<String>>, String> {
+    if text.trim().is_empty() {
+        return Ok(None);
+    }
+    let names: Vec<String> = text.split(',').filter(|n| !n.trim().is_empty()).map(standard_of).collect::<Result<_, _>>()?;
+    if names.iter().rev().skip(1).any(|n| n == GENERAL) {
+        return Err(tr_fmt!("General always comes last: {}", names.join(", ")));
+    }
     let mut order: Vec<String> = Vec::new();
-    for name in a.req("order").split(',').filter(|n| !n.trim().is_empty()) {
-        let name = standard_of(name)?;
+    for name in names {
         if name != GENERAL && !order.contains(&name) {
             order.push(name);
         }
     }
-    let s = &mut prj.standards;
+    Ok(Some(order))
+}
+
+fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    let order = order_of(a.req("order"))?;
     match a.str("kind").filter(|k| !k.trim().is_empty()) {
         Some(_) => {
             let kind = kind_of(a, "kind")?;
-            if order.is_empty() {
-                s.kinds.remove(kind);
-            } else {
-                s.kinds.insert(kind.to_string(), order);
-            }
+            let kinds = &mut prj.standards.kinds;
+            match order {
+                Some(order) => kinds.insert(kind.to_string(), order),
+                None => kinds.remove(kind),
+            };
         }
-        None => s.order = order,
+        None => prj.standards.order = order.unwrap_or_default(),
     }
     Ok(show(prj))
+}
+
+/// Takes the pin of the item `key` of `kind` back.
+fn unpin(prj: &mut Project, kind: &str, key: &str) {
+    if let Some(pins) = prj.standards.pins.get_mut(kind) {
+        pins.remove(key);
+        if pins.is_empty() {
+            prj.standards.pins.remove(kind);
+        }
+    }
 }
 
 fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
@@ -125,15 +154,14 @@ fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let key = a.req("key").to_string();
     let standard = a.req("standard");
     if standard.trim().is_empty() {
-        if let Some(pins) = prj.standards.pins.get_mut(kind) {
-            pins.remove(&key);
-            if pins.is_empty() {
-                prj.standards.pins.remove(kind);
-            }
-        }
+        unpin(prj, kind, &key);
         return Ok(show(prj));
     }
     let standard = standard_of(standard)?;
+    let list = prj.standards.list(kind);
+    if !list.contains(&standard.as_str()) {
+        return Err(tr_fmt!("The standard {} is not in the list of {}: {}", standard, kind, list.join(", ")));
+    }
     if !prj.shelf(&standard).is_some_and(|s| s.has(kind, &key)) {
         return Err(tr_fmt!("The standard {} has no {} {}", standard, kind, key));
     }
@@ -141,43 +169,14 @@ fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(show(prj))
 }
 
-/// The name of the field of an item of a list kind that holds its key.
-fn key_field(kind: &str) -> &'static str {
-    match kind {
-        "part" => "number",
-        "symbol" | "function_definition" | "property" => "key",
-        _ => "name",
-    }
-}
-
 /// The item `key` of `kind` of the standard `standard` as JSON.
 fn item_json(prj: &Project, kind: &str, key: &str, standard: &str) -> Result<Option<Value>, String> {
-    let shelf = prj.shelf(standard);
-    let Some(shelf) = shelf.filter(|s| s.has(kind, key)) else { return Ok(None) };
+    let Some(shelf) = prj.shelf(standard).filter(|s| s.has(kind, key)) else { return Ok(None) };
     let value = match kind {
-        "report_form" => serde_json::to_value(shelf.report_form.iter().find(|(r, _)| r.as_str() == key).map(|(_, f)| f)),
         "plot_style_table" => serde_json::to_value(shelf.plot_style_table),
-        "dictionary" => serde_json::to_value(shelf.dictionary),
-        _ => {
-            let list = match kind {
-                "part" => serde_json::to_value(shelf.part),
-                "symbol" => serde_json::to_value(shelf.symbol),
-                "title_block" => serde_json::to_value(shelf.title_block),
-                "plot_frame" => serde_json::to_value(shelf.plot_frame),
-                "macro" => serde_json::to_value(shelf.macros),
-                "report_scheme" => serde_json::to_value(shelf.report_scheme),
-                "property_scheme" => serde_json::to_value(shelf.property_scheme),
-                "function_definition" => serde_json::to_value(shelf.function_definition),
-                "property" => serde_json::to_value(shelf.property),
-                "table" => serde_json::to_value(shelf.table),
-                "page_template" => serde_json::to_value(shelf.page_template),
-                "layer" => serde_json::to_value(shelf.layer),
-                _ => serde_json::to_value(shelf.rule_set),
-            }
-            .map_err(|e| e.to_string())?;
-            let field = key_field(kind);
-            Ok(list.as_array().and_then(|items| items.iter().find(|x| x[field] == key)).cloned().unwrap_or(Value::Null))
-        }
+        "plot_frame" => serde_json::to_value(shelf.plot_frame.iter().find(|x| x.name == key)),
+        "macro" => serde_json::to_value(shelf.macros.iter().find(|x| x.name == key)),
+        _ => serde_json::to_value(shelf.page_template.iter().find(|x| x.name == key)),
     };
     value.map(Some).map_err(|e| e.to_string())
 }
@@ -186,35 +185,21 @@ fn item_json(prj: &Project, kind: &str, key: &str, standard: &str) -> Result<Opt
 fn put(lib: &mut Library, kind: &str, key: &str, item: Option<Value>) -> Result<(), String> {
     let mut all = serde_json::to_value(&*lib).map_err(|e| e.to_string())?;
     let map = all.as_object_mut().ok_or("library")?;
-    match kind {
-        "report_form" => {
-            let forms = map.entry(kind).or_insert_with(|| json!({}));
-            let forms = forms.as_object_mut().ok_or("report_form")?;
-            match item {
-                Some(item) => forms.insert(key.to_string(), item),
-                None => forms.remove(key),
-            };
-        }
-        "plot_style_table" | "dictionary" => match item {
-            Some(item) => {
-                map.insert(kind.to_string(), item);
+    if kind == "plot_style_table" {
+        match item {
+            Some(item) => map.insert(kind.to_string(), item),
+            None => map.remove(kind),
+        };
+    } else {
+        let list = map.entry(kind).or_insert_with(|| json!([]));
+        let list = list.as_array_mut().ok_or("list")?;
+        match (list.iter().position(|x| x["name"] == key), item) {
+            (Some(i), Some(item)) => list[i] = item,
+            (None, Some(item)) => list.push(item),
+            (Some(i), None) => {
+                list.remove(i);
             }
-            None => {
-                map.remove(kind);
-            }
-        },
-        _ => {
-            let field = key_field(kind);
-            let list = map.entry(kind).or_insert_with(|| json!([]));
-            let list = list.as_array_mut().ok_or("list")?;
-            match (list.iter().position(|x| x[field] == key), item) {
-                (Some(i), Some(item)) => list[i] = item,
-                (None, Some(item)) => list.push(item),
-                (Some(i), None) => {
-                    list.remove(i);
-                }
-                (None, None) => {}
-            }
+            (None, None) => {}
         }
     }
     *lib = serde_json::from_value(all).map_err(|e| e.to_string())?;
@@ -250,6 +235,9 @@ fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     put(lib, kind, key, None)?;
     if lib.is_empty() {
         prj.standards.libraries.remove(&standard);
+    }
+    if prj.standards.pins.get(kind).and_then(|p| p.get(key)) == Some(&standard) {
+        unpin(prj, kind, key);
     }
     resolve_of(prj, kind, key)
 }

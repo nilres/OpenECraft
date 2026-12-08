@@ -2,80 +2,131 @@ use super::*;
 use crate::builtin::testing::*;
 use openecraft_core::analysis::Analysis;
 
-fn part_numbers(s: &Session) -> Vec<String> {
-    s.project().unwrap().parts.iter().map(|p| p.number.clone()).take(2).collect()
-}
-
 fn standards_issues(s: &Session) -> Vec<openecraft_core::issue::Issue> {
     let prj = s.project().unwrap();
     s.plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == "standards").collect()
 }
 
-#[test]
-fn the_list_pins_and_items_of_standards_are_commands() {
-    let mut s = demo_session();
-    let numbers = part_numbers(&s);
-    let (a, b) = (numbers[0].as_str(), numbers[1].as_str());
-    assert_eq!(run(&mut s, "list_standards", json!({})).unwrap()["order"], json!(["general"]));
-    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "part", "key": a })).unwrap()["standard"], "general");
-
-    // An item copied into a standard that is not in the list changes nothing.
-    run(&mut s, "copy_library_item", json!({ "kind": "part", "key": a, "standard": "IEC" })).unwrap();
-    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "part", "key": a })).unwrap()["in"], json!(["general"]));
-    let shown = run(&mut s, "set_standards", json!({ "order": "IEC, general, iec" })).unwrap();
-    assert_eq!(shown["order"], json!(["iec", "general"]));
-    assert_eq!(shown["items"], json!({ "iec": { "part": 1 } }));
-    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "part", "key": a })).unwrap();
-    assert_eq!((resolved["standard"].clone(), resolved["in"].clone()), (json!("iec"), json!(["iec", "general"])));
-    assert!(std::ptr::eq(s.project().unwrap().library_part(a).unwrap(), &s.project().unwrap().standards.libraries["iec"].part[0]));
-
-    // Pinned to General, it stays there; unpinned, it follows the list again.
-    run(&mut s, "pin_library_item", json!({ "kind": "part", "key": a, "standard": "general" })).unwrap();
-    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "part", "key": a })).unwrap();
-    assert_eq!((resolved["standard"].clone(), resolved["pinned"].clone()), (json!("general"), json!(true)));
-    let shown = run(&mut s, "pin_library_item", json!({ "kind": "part", "key": a, "standard": "" })).unwrap();
-    assert_eq!(shown["pins"], json!({}));
-    assert!(run(&mut s, "pin_library_item", json!({ "kind": "part", "key": b, "standard": "iec" })).is_err());
-
-    // A kind with a list of its own, and back.
-    let shown = run(&mut s, "set_standards", json!({ "order": "acme", "kind": "plot_frame" })).unwrap();
-    assert_eq!(shown["kinds"], json!({ "plot_frame": ["acme", "general"] }));
-    let shown = run(&mut s, "set_standards", json!({ "order": "", "kind": "plot_frame" })).unwrap();
-    assert_eq!(shown["kinds"], json!({}));
-
-    // Removed from IEC, the part resolves from General again; IEC holds nothing and goes.
-    run(&mut s, "remove_library_item", json!({ "kind": "part", "key": a, "standard": "iec" })).unwrap();
-    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "part", "key": a })).unwrap()["standard"], "general");
-    assert!(s.project().unwrap().standards.libraries.is_empty());
-
-    // Refused: unknown kinds, names that are no folder names, the items of General.
-    assert!(run(&mut s, "resolve_library_item", json!({ "kind": "gadget", "key": a })).is_err());
-    assert!(run(&mut s, "set_standards", json!({ "order": "a/b" })).is_err());
-    assert!(run(&mut s, "copy_library_item", json!({ "kind": "part", "key": a, "standard": "general" })).is_err());
-    assert!(run(&mut s, "copy_library_item", json!({ "kind": "part", "key": "no such part", "standard": "iec" })).is_err());
-    assert!(run(&mut s, "remove_library_item", json!({ "kind": "part", "key": a, "standard": "iec" })).is_err());
+fn frame_names(s: &mut Session) -> Vec<String> {
+    let listed = run(s, "list_frames", json!({})).unwrap();
+    listed["frames"].as_array().unwrap().iter().map(|f| f["name"].as_str().unwrap().to_string()).collect()
 }
 
 #[test]
-fn the_check_lists_items_from_standards_further_down() {
+fn the_list_pins_and_items_of_standards_are_commands() {
     let mut s = demo_session();
-    let numbers = part_numbers(&s);
-    let (a, b) = (numbers[0].as_str(), numbers[1].as_str());
+    assert_eq!(run(&mut s, "list_standards", json!({})).unwrap()["order"], json!(["general"]));
+    run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "general");
+
+    // An item copied into a standard that is not in the list changes nothing.
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "IEC" })).unwrap();
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["in"], json!(["general"]));
+    let shown = run(&mut s, "set_standards", json!({ "order": "IEC, iec, general" })).unwrap();
+    assert_eq!(shown["order"], json!(["iec", "general"]));
+    assert_eq!(shown["items"], json!({ "iec": { "plot_frame": 1 } }));
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["in"].clone()), (json!("iec"), json!(["iec", "general"])));
+    assert_eq!(frame_names(&mut s).iter().filter(|n| *n == "Client").count(), 1);
+    // General's copy is shadowed: editing or deleting it is refused, naming the standard.
+    let refused = run(&mut s, "set_frame", json!({ "name": "Client", "paper": "A2" })).unwrap_err();
+    assert!(refused.contains("iec"), "{refused}");
+    assert!(run(&mut s, "delete_frame", json!({ "name": "Client" })).is_err());
+
+    // Pinned to General, it stays there; unpinned, it follows the list again.
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "general" })).unwrap();
+    let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap();
+    assert_eq!((resolved["standard"].clone(), resolved["pinned"].clone()), (json!("general"), json!(true)));
+    run(&mut s, "set_frame", json!({ "name": "Client", "paper": "A2" })).unwrap();
+    let shown = run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "" })).unwrap();
+    assert_eq!(shown["pins"], json!({}));
+    // Only to a standard of the kind's list that has the item.
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "nfpa" })).unwrap_err().contains("nfpa"));
+    assert!(run(&mut s, "pin_library_item", json!({ "kind": "macro", "key": "Client", "standard": "iec" })).is_err());
+
+    // A kind with a list of its own; General alone; back to the project's list.
+    let shown = run(&mut s, "set_standards", json!({ "order": "acme", "kind": "plot_frame" })).unwrap();
+    assert_eq!(shown["kinds"], json!({ "plot_frame": ["acme", "general"] }));
+    let shown = run(&mut s, "set_standards", json!({ "order": "general", "kind": "plot_frame" })).unwrap();
+    assert_eq!(shown["kinds"], json!({ "plot_frame": ["general"] }));
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "general");
+    let shown = run(&mut s, "set_standards", json!({ "order": " ", "kind": "plot_frame" })).unwrap();
+    assert_eq!(shown["kinds"], json!({}));
+
+    // Removed from IEC, the frame resolves from General again, its pin goes, and IEC, empty, too.
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "iec" })).unwrap();
+    run(&mut s, "remove_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "iec" })).unwrap();
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "general");
+    let prj = s.project().unwrap();
+    assert!(prj.standards.libraries.is_empty() && prj.standards.pins.is_empty());
+
+    // Refused: General anywhere but last, kinds a standard cannot hold yet, unknown kinds,
+    // names that are no folder names, the items of General, items that are nowhere.
+    assert!(run(&mut s, "set_standards", json!({ "order": "acme, general, nfpa" })).unwrap_err().contains("General"));
+    for kind in ["part", "symbol", "dictionary", "report_scheme", "property"] {
+        let refused = run(&mut s, "copy_library_item", json!({ "kind": kind, "key": "x", "standard": "iec" })).unwrap_err();
+        assert!(refused.contains("plot_frame"), "{kind}: {refused}");
+        assert!(run(&mut s, "set_standards", json!({ "order": "iec", "kind": kind })).is_err(), "{kind}");
+    }
+    assert!(run(&mut s, "resolve_library_item", json!({ "kind": "gadget", "key": "Client" })).is_err());
+    assert!(run(&mut s, "set_standards", json!({ "order": "a/b" })).is_err());
+    assert!(run(&mut s, "set_standards", json!({ "order": "con" })).is_err());
+    assert!(run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "general" })).is_err());
+    assert!(run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "no such frame", "standard": "iec" })).is_err());
+    assert!(run(&mut s, "remove_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "iec" })).is_err());
+}
+
+#[test]
+fn macros_templates_and_the_plot_style_table_of_a_standard_are_used_and_not_edited_in_general() {
+    let mut s = demo_session();
+    let page = s.project().unwrap().pages[0].name.clone();
+    run(&mut s, "save_page_template", json!({ "page": page, "name": "Motor page" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "page_template", "key": "Motor page", "standard": "acme" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    let listed = run(&mut s, "list_page_templates", json!({})).unwrap();
+    let motor = listed.as_array().unwrap().iter().find(|t| t["name"] == "Motor page").unwrap().clone();
+    assert_eq!((motor["standard"].clone(), motor["builtin"].clone()), (json!("acme"), json!(false)));
+    assert!(run(&mut s, "save_page_template", json!({ "page": page, "name": "Motor page" })).is_err());
+    assert!(run(&mut s, "delete_page_template", json!({ "name": "Motor page" })).is_err());
+
+    // A macro only ACME has is offered with the project's.
+    let mut acme = s.project().unwrap().standards.libraries["acme"].clone();
+    acme.macros.push(serde_json::from_value(json!({ "name": "ACME rail", "description": "acme" })).unwrap());
+    s.project_mut().unwrap().standards.libraries.insert("acme".into(), acme);
+    let macros = run(&mut s, "list_panel_macros", json!({})).unwrap();
+    assert!(macros.as_array().unwrap().iter().any(|m| m["name"] == "ACME rail"));
+    let prj = s.project_mut().unwrap();
+    assert!(openecraft_core::panel::save_macro(prj, serde_json::from_value(json!({ "name": "ACME rail" })).unwrap()).is_err());
+    assert!(openecraft_core::panel::remove_macro(prj, "ACME rail").is_err());
+    assert!(openecraft_core::panel::save_macro(prj, serde_json::from_value(json!({ "name": "Own rail" })).unwrap()).is_ok());
+}
+
+#[test]
+fn the_check_lists_used_items_from_standards_further_down() {
+    let mut s = demo_session();
+    for name in ["F1", "F2"] {
+        run(&mut s, "set_frame", json!({ "name": name })).unwrap();
+    }
     assert!(standards_issues(&s).is_empty());
-    run(&mut s, "copy_library_item", json!({ "kind": "part", "key": a, "standard": "nfpa" })).unwrap();
-    run(&mut s, "copy_library_item", json!({ "kind": "part", "key": b, "standard": "iec" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F1", "standard": "nfpa" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "iec" })).unwrap();
     run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
-    // NFPA has parts: the part of IEC is taken from further down the list.
+    // F2 of IEC comes from further down the list than NFPA, but no page uses it.
+    assert!(standards_issues(&s).is_empty());
+    run(&mut s, "set_default_frame", json!({ "name": "F2" })).unwrap();
     let found = standards_issues(&s);
     assert_eq!(found.len(), 1, "{found:?}");
-    assert!(found[0].message().contains(b) && found[0].message().contains("iec") && found[0].message().contains("nfpa"), "{}", found[0].message());
+    let message = found[0].message();
+    assert!(message.contains("F2") && message.contains("iec") && message.contains("nfpa") && message.contains("Plot frame"), "{message}");
     assert_eq!(found[0].severity, openecraft_core::issue::Severity::Warning);
     // Pinned on purpose, or with IEC first: quiet about it.
-    run(&mut s, "pin_library_item", json!({ "kind": "part", "key": b, "standard": "iec" })).unwrap();
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "iec" })).unwrap();
     assert!(standards_issues(&s).is_empty());
-    run(&mut s, "pin_library_item", json!({ "kind": "part", "key": b, "standard": "" })).unwrap();
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "" })).unwrap();
     run(&mut s, "set_standards", json!({ "order": "iec, nfpa" })).unwrap();
+    assert!(standards_issues(&s).is_empty());
+    run(&mut s, "set_default_frame", json!({ "name": "F1" })).unwrap();
     let found = standards_issues(&s);
     assert_eq!(found.len(), 1);
-    assert!(found[0].message().contains(a));
+    assert!(found[0].message().contains("F1"));
 }

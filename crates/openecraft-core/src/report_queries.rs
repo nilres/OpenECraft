@@ -28,7 +28,7 @@ use std::sync::{Arc, Mutex};
 pub enum Area {
     /// The panel layout (`Project::layout`), with the standards its macros resolve through (`Project::standards`).
     Layout,
-    /// The parts of the project (`Project::parts`), with the standards they resolve through.
+    /// The parts of the project (`Project::parts`).
     Parts,
     /// The pages and the sections of the project.
     Pages,
@@ -47,7 +47,7 @@ pub enum Area {
     Index,
     /// `Analysis::ends`: the wires ending at each connection point.
     Ends,
-    /// The title blocks and report forms (`Project::forms`) with the standards they resolve through, not part of [`Area::Rest`].
+    /// The title blocks, plot frames and report forms (`Project::forms`) with the standards the plot frames resolve through, not part of [`Area::Rest`].
     Forms,
     /// The project template: its parameters and formulas (`Project::template`), not part of [`Area::Rest`].
     Template,
@@ -145,7 +145,7 @@ impl<'a> Reader<'a> {
         for a in areas {
             match a {
                 Area::Layout => (view.layout, view.standards) = (self.prj.layout.clone(), self.prj.standards.clone()),
-                Area::Parts => (view.parts, view.standards) = (self.prj.parts.clone(), self.prj.standards.clone()),
+                Area::Parts => view.parts = self.prj.parts.clone(),
                 Area::Pages => (view.pages, view.sections) = (self.prj.pages.clone(), self.prj.sections.clone()),
                 Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
@@ -236,10 +236,10 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
 /// The copies of what the declared reports or checks read, as they were last compared.
 #[derive(Clone, Default)]
 struct Copies {
-    // The library items of the standards other than General resolve with the parts, the macros of
-    // the layout and the forms (`Project::resolve_with`): they are compared with them.
+    // The macros of the layout and the plot frames of the forms resolve through the standards
+    // (`Project::resolve_with`): they are compared with them.
     layout: Option<Arc<(Layout, Standards)>>,
-    parts: Option<Arc<(Vec<Part>, Standards)>>,
+    parts: Option<Arc<Vec<Part>>>,
     pages: Option<Arc<Pages>>,
     rest: Option<Arc<Project>>,
     netlist: Option<Arc<Netlist>>,
@@ -283,7 +283,7 @@ impl Areas {
             }
             let new = match area {
                 Area::Layout => keep(&mut c.layout, |(l, s)| *l == prj.layout && *s == prj.standards, || (prj.layout.clone(), prj.standards.clone())),
-                Area::Parts => keep(&mut c.parts, |(p, s)| *p == prj.parts && *s == prj.standards, || (prj.parts.clone(), prj.standards.clone())),
+                Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
                 Area::Pages => keep(&mut c.pages, |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
                 Area::Rest => {
                     let now = rest(prj);

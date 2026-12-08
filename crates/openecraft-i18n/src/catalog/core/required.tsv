@@ -21,6 +21,7 @@
 3/2 directional valve	3/2-Wegeventil	Distributeur 3/2	Válvula distribuidora 3/2
 3/N/PE AC 400 V 50 Hz, TN-S	3/N/PE AC 400 V 50 Hz, TN-S	3/N/PE CA 400 V 50 Hz, TN-S	3/N/PE CA 400 V 50 Hz, TN-S
 3/N/PE AC 400 V 50 Hz, {}; service fuse {} A	3/N/PE AC 400 V 50 Hz, {}; Hausanschlusssicherung {} A	3/N/PE CA 400 V 50 Hz, {} ; fusible de branchement {} A	3/N/PE CA 400 V 50 Hz, {}; fusible de acometida {} A
+3D macro {} comes from standard {}, further down the list than {}	3D-Makro {} kommt aus der Norm {}, weiter unten in der Liste als {}	La macro 3D {} vient de la norme {}, plus bas dans la liste que {}	La macro 3D {} viene de la norma {}, más abajo en la lista que {}
 4 · Conveyor with PLC and control cabinet	4 · Förderband mit SPS und Schaltschrank	4 · Convoyeur avec automate et armoire électrique	4 · Transportador con PLC y armario eléctrico
 4/2 directional valve	4/2-Wegeventil	Distributeur 4/2	Válvula direccional 4/2
 5 · Electro-pneumatic press	5 · Elektropneumatische Presse	5 · Presse électropneumatique	5 · Prensa electroneumática
@@ -1092,7 +1093,6 @@ Letters before IEC 81346: -K1 relay and contactor, -H1 signal lamp, -V1 diode, -
 Level not found - choose another one in the page properties	Ebene nicht gefunden – in den Seiteneigenschaften eine andere wählen	Niveau introuvable - choisissez-en un autre dans les propriétés de la page	Nivel no encontrado: elija otro en las propiedades de la página
 Level sensor	Füllstandssensor	Capteur de niveau	Sensor de nivel
 Level switch	Füllstandsschalter	Détecteur de niveau	Interruptor de nivel
-Library item {} ({}) comes from standard {}, further down the list than {}	Bibliothekselement {} ({}) kommt aus der Norm {}, weiter unten in der Liste als {}	L'élément de bibliothèque {} ({}) vient de la norme {}, plus bas dans la liste que {}	El elemento de biblioteca {} ({}) viene de la norma {}, más abajo en la lista que {}
 Lifecycle state	Lebenszyklusstatus	État du cycle de vie	Estado del ciclo de vida
 Light source	Leuchtmittel	Source lumineuse	Fuente de luz
 Lighting	Beleuchtung	Éclairage	Iluminación
@@ -1555,6 +1555,7 @@ Page number	Seitennummer	Numéro de page	Número de página
 Page order	Seitenreihenfolge	Ordre des pages	Orden de páginas
 Page property of the property database (by key)	Seiteneigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de page de la base de propriétés (par clé)	Propiedad de página de la base de propiedades (por clave)
 Page structure (=A1+CAB1)	Seitenstruktur (=A1+CAB1)	Structure de la page (=A1+CAB1)	Estructura de la página (=A1+CAB1)
+Page template {} comes from standard {}, further down the list than {}	Seitenvorlage {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le modèle de page {} vient de la norme {}, plus bas dans la liste que {}	La plantilla de página {} viene de la norma {}, más abajo en la lista que {}
 Page {} has no single-line symbols	Seite {} hat keine einpoligen Symbole	La page {} n'a pas de symboles unifilaires	La página {} no tiene símbolos unifilares
 Page {} has two PDM document links, the older one by its name is kept apart	Seite {} hat zwei PDM-Dokumentverknüpfungen, die ältere über ihren Namen wird getrennt aufbewahrt	La page {} a deux liens de document PDM, l'ancien par son nom est conservé à part	La página {} tiene dos vínculos de documento PDM, el antiguo por su nombre se guarda aparte
 Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {} está bloqueada
@@ -1632,6 +1633,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Kunststoff	Plastique	Plástico
 Plastic enclosure	Kunststoffgehäuse	Coffret plastique	Caja de plástico
 Plate {}	Platte {}	Plaque {}	Placa {}
+Plot frame {} comes from standard {}, further down the list than {}	Plotrahmen {} kommt aus der Norm {}, weiter unten in der Liste als {}	Le cadre {} vient de la norme {}, plus bas dans la liste que {}	El marco {} viene de la norma {}, más abajo en la lista que {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Steckverbinder mit ihren Artikeln: ein Sensor an M12 und ein Ventil an M8, ein Lüfter und sein Thermostat an GX16- und GX12-Rundsteckern, ein Summer an einem D-Sub 9 und ein Bedienpanel an einem Flachbandkabel zwischen zwei Schneidklemmbuchsen; das Stecker-Fenster zeigt die Pinbelegung jedes Steckers auf seinen Steckseiten mit den Ader- und Kabeladerfarben.	Connecteurs avec leurs articles : un capteur sur M12 et une électrovanne sur M8, un ventilateur et son thermostat sur des connecteurs aviation GX16 et GX12, un buzzer sur un D-sub 9 et un pupitre opérateur sur un câble en nappe entre deux connecteurs IDC ; la fenêtre des connecteurs montre le brochage de chaque connecteur sur ses faces d'accouplement avec les couleurs des fils et des conducteurs.	Conectores con sus artículos: un sensor en M12 y una válvula en M8, un ventilador y su termostato en conectores aeronáuticos GX16 y GX12, un zumbador en un D-sub 9 y un panel de operador en un cable plano entre dos conectores IDC; la ventana de conectores muestra la asignación de pines de cada conector en sus caras de acoplamiento con los colores de cables y conductores.
 Plug data of {} without pins	Steckerdaten von {} ohne Pins	Données du connecteur {} sans broches	Datos del conector {} sin pines
 Plug female socket	Steckerbuchse	Douille femelle de connecteur	Hembra de conector
@@ -2312,6 +2314,7 @@ The plant of level 15 with an office building: the office on the ground level an
 The plot boundary crosses itself	Die Grundstücksgrenze kreuzt sich selbst	La limite du terrain se croise elle-même	El límite de la parcela se cruza consigo mismo
 The plot boundary encloses no area	Die Grundstücksgrenze umschließt keine Fläche	La limite du terrain n'entoure aucune surface	El límite de la parcela no encierra ninguna superficie
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Die Grundstücksgrenze ist kein Polygon: Sie kreuzt sich selbst oder hat weniger als drei Ecken	La limite du terrain n'est pas un polygone : elle se croise ou a moins de trois sommets	El límite de la parcela no es un polígono: se cruza consigo mismo o tiene menos de tres esquinas
+The plot style table comes from standard {}, further down the list than {}	Die Plotstiltabelle kommt aus der Norm {}, weiter unten in der Liste als {}	La table de styles de tracé vient de la norme {}, plus bas dans la liste que {}	La tabla de estilos de trazado viene de la norma {}, más abajo en la lista que {}
 The profile {} has no id or no country	Das Profil {} hat keine ID oder kein Land	Le profil {} n'a pas d'identifiant ou pas de pays	El perfil {} no tiene id o no tiene país
 The project cannot be written as files: {}	Das Projekt kann nicht als Dateien geschrieben werden: {}	Le projet ne peut pas être écrit sous forme de fichiers : {}	El proyecto no se puede escribir como archivos: {}
 The project file {} is missing	Die Projektdatei {} fehlt	Le fichier de projet {} est manquant	Falta el archivo de proyecto {}
@@ -2753,6 +2756,7 @@ yellow	gelb	jaune	amarillo
 {} cannot be changed for the project	{} kann nicht für das Projekt geändert werden	{} ne peut pas être modifié pour le projet	{} no se puede cambiar para el proyecto
 {} cannot be removed	{} kann nicht entfernt werden	{} ne peut pas être supprimé	{} no se puede quitar
 {} cannot be renamed	{} kann nicht umbenannt werden	{} ne peut pas être renommé	{} no se puede renombrar
+{} comes from the standard {}: change it there, or change the list of standards	{} kommt aus der Norm {}: Ändern Sie es dort oder ändern Sie die Liste der Normen	{} vient de la norme {} : modifiez-le là-bas ou modifiez la liste des normes	{} viene de la norma {}: cámbielo allí o cambie la lista de normas
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} Verbindungsmarken, {} Platzhalter und {} Übergaben auf den Stromlaufplanseiten wurden ausgelassen	{} repères de connexion, {} espaces réservés et {} reports sur les pages de schéma ont été ignorés	{} marcas de conexión, {} marcadores de posición y {} transferencias en las páginas de esquema se omitieron
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas

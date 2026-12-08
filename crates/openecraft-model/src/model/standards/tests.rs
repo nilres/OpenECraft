@@ -1,75 +1,38 @@
 use super::*;
+use crate::model::{FORMAT, NEWEST_FORMAT};
 use serde_json::{json, Value};
 
 /// The key of the test item of `kind`.
 fn key_of(kind: &str) -> &'static str {
-    match kind {
-        "report_form" => "parts_list",
-        "plot_style_table" | "dictionary" => ONE,
-        _ => "user:k",
-    }
+    if kind == "plot_style_table" { ONE } else { "user:k" }
 }
 
-/// A library with one item of every kind, `text` telling them apart where an item has a text.
+/// A library with one item of every kind a standard holds, `text` telling them apart.
 fn library(text: &str) -> Library {
-    let named = |field: &str| json!([{ field: "user:k" }]);
     let value = json!({
-        "part": [{ "number": "user:k", "description": text }],
-        "symbol": [{ "key": "user:k", "name": text }],
-        "title_block": named("name"),
-        "plot_frame": named("name"),
+        "plot_frame": [{ "name": "user:k", "title_block": text }],
         "macro": [{ "name": "user:k", "description": text }],
-        "report_scheme": [{ "name": "user:k", "kind": "parts_list" }],
-        "property_scheme": named("name"),
-        "function_definition": named("key"),
-        "property": named("key"),
-        "table": named("name"),
-        "page_template": named("name"),
-        "layer": named("name"),
-        "report_form": { "parts_list": {} },
-        "rule_set": named("name"),
+        "page_template": [{ "name": "user:k", "description": text }],
         "plot_style_table": { "color_dependent": true, "styles": [] },
-        "dictionary": { "Motor": { "de": text } },
     });
     serde_json::from_value(value).unwrap()
 }
 
 /// A project whose General has the items of `lib`.
 fn with_general(lib: Library) -> Project {
-    let mut prj = Project { parts: lib.part, symbols: lib.symbol, page_templates: lib.page_template, layers: lib.layer, plot_table: lib.plot_style_table, ..Default::default() };
-    prj.forms.title_blocks = lib.title_block;
+    let mut prj = Project { page_templates: lib.page_template, plot_table: lib.plot_style_table, ..Default::default() };
     prj.forms.frames = lib.plot_frame;
     prj.layout.macros = lib.macros;
-    prj.forms.schemes = lib.report_scheme;
-    prj.property_db.schemes = lib.property_scheme;
-    prj.property_db.functions = lib.function_definition;
-    prj.property_db.properties = lib.property;
-    prj.property_db.replacements = lib.table;
-    prj.forms.reports = lib.report_form;
-    prj.electrical.rule_sets = lib.rule_set;
-    prj.languages.dictionary = lib.dictionary;
     prj
 }
 
-/// Every typed lookup gives the item of `standard`.
-fn typed_lookups_from(prj: &Project, standard: &str) {
+/// Every lookup gives the item of `standard`.
+fn lookups_from(prj: &Project, standard: &str) {
     let s = prj.shelf(standard).unwrap();
-    let id = ReportId::new("parts_list");
-    assert!(std::ptr::eq(prj.library_part("user:k").unwrap(), &s.part[0]));
-    assert!(std::ptr::eq(prj.library_title_block("user:k").unwrap(), &s.title_block[0]));
     assert!(std::ptr::eq(prj.library_plot_frame("user:k").unwrap(), &s.plot_frame[0]));
-    assert!(std::ptr::eq(prj.library_macro("user:k").unwrap(), &s.macros[0]));
-    assert!(std::ptr::eq(prj.library_report_scheme(id, "user:k").unwrap(), &s.report_scheme[0]));
-    assert!(std::ptr::eq(prj.library_property_scheme("user:k").unwrap(), &s.property_scheme[0]));
-    assert!(std::ptr::eq(prj.library_function("user:k").unwrap(), &s.function_definition[0]));
-    assert!(std::ptr::eq(prj.library_property("user:k").unwrap(), &s.property[0]));
-    assert!(std::ptr::eq(prj.library_table("user:k").unwrap(), &s.table[0]));
-    assert!(std::ptr::eq(prj.library_page_template("user:k").unwrap(), &s.page_template[0]));
-    assert!(std::ptr::eq(prj.library_layer("user:k").unwrap(), &s.layer[0]));
-    assert!(std::ptr::eq(prj.library_report_form(id).unwrap(), &s.report_form[&id]));
-    assert!(std::ptr::eq(prj.library_rule_set("user:k").unwrap(), &s.rule_set[0]));
     assert!(std::ptr::eq(prj.library_plot_table().unwrap(), s.plot_style_table.unwrap()));
-    assert!(std::ptr::eq(prj.library_dictionary(), s.dictionary));
+    assert!(std::ptr::eq(prj.resolved_items("macro", |s| s.macros, |m| &m.name)[0], &s.macros[0]));
+    assert!(std::ptr::eq(prj.resolved_items("page_template", |s| s.page_template, |t| &t.name)[0], &s.page_template[0]));
 }
 
 #[test]
@@ -77,49 +40,80 @@ fn lookups_follow_the_list_for_every_kind() {
     let mut prj = with_general(library("general"));
     prj.standards.libraries.insert("iec".into(), library("iec"));
     // IEC holds the items but is not in the list: General answers.
-    for kind in KINDS {
+    for kind in HELD {
         assert_eq!(prj.resolve(kind, key_of(kind)).unwrap().standard, GENERAL, "{kind}");
     }
-    typed_lookups_from(&prj, GENERAL);
+    lookups_from(&prj, GENERAL);
 
     prj.standards.order = vec!["iec".into()];
-    for kind in KINDS {
+    for kind in HELD {
         assert_eq!(prj.resolve(kind, key_of(kind)), Some(Resolved { standard: "iec", pinned: false }), "{kind}");
+        assert_eq!(prj.shadowed(kind, key_of(kind)), Some("iec"));
+        assert!(prj.refuse_shadowed(kind, key_of(kind)).unwrap_err().contains("iec"));
     }
-    typed_lookups_from(&prj, "iec");
-    assert_eq!(prj.symbol("user:k").unwrap().name, "iec");
-    assert_eq!(prj.resolved_languages().translate("Motor", "de"), "iec");
+    lookups_from(&prj, "iec");
+    assert_eq!(prj.resolved_items("plot_frame", |s| s.plot_frame, |f| &f.name).len(), 1);
 
-    // A key only General has still resolves; one no standard has does not.
-    prj.parts.push(serde_json::from_value(json!({ "number": "only-general" })).unwrap());
-    assert_eq!(prj.resolve("part", "only-general").unwrap().standard, GENERAL);
-    assert!(prj.resolve("part", "nowhere").is_none());
-    assert!(prj.library_part("nowhere").is_none());
+    // A key only General has still resolves, and can be edited; one no standard has does not resolve.
+    prj.forms.frames.push(serde_json::from_value(json!({ "name": "only-general" })).unwrap());
+    assert_eq!(prj.resolve("plot_frame", "only-general").unwrap().standard, GENERAL);
+    assert!(prj.refuse_shadowed("plot_frame", "only-general").is_ok());
+    assert!(prj.resolve("plot_frame", "nowhere").is_none());
+    assert!(prj.library_plot_frame("nowhere").is_none());
 
     // A kind with a list of its own: the frames come from General, the rest from IEC.
     prj.standards.kinds.insert("plot_frame".into(), vec![]);
     assert_eq!(prj.resolve("plot_frame", "user:k").unwrap().standard, GENERAL);
-    assert_eq!(prj.resolve("symbol", "user:k").unwrap().standard, "iec");
+    assert_eq!(prj.resolve("macro", "user:k").unwrap().standard, "iec");
+}
+
+#[test]
+fn kinds_a_standard_cannot_hold_stay_generals() {
+    // A library naming parts or symbols keeps none of them: those kinds are General's alone.
+    let lib: Library = serde_json::from_value(json!({ "part": [{ "number": "K1" }], "symbol": [{ "key": "user:k" }] })).unwrap();
+    assert!(lib.is_empty());
+    let mut prj = Project::default();
+    prj.standards.libraries.insert("iec".into(), library("iec"));
+    prj.standards.order = vec!["iec".into()];
+    assert!(prj.resolve("part", "K1").is_none());
+    assert!(prj.shadowed("part", "K1").is_none());
+    assert!(HELD.iter().all(|k| KINDS.contains(k)));
 }
 
 #[test]
 fn the_first_standard_of_the_list_that_has_the_key_wins() {
     let mut prj = with_general(library("general"));
     prj.standards.libraries.insert("nfpa".into(), library("nfpa"));
-    prj.standards.libraries.insert("acme".into(), Library { symbol: library("acme").symbol, ..Default::default() });
+    prj.standards.libraries.insert("acme".into(), Library { plot_frame: library("acme").plot_frame, ..Default::default() });
     prj.standards.order = vec!["acme".into(), "nfpa".into()];
-    assert_eq!(prj.resolve("symbol", "user:k").unwrap().standard, "acme");
-    assert_eq!(prj.resolve("plot_frame", "user:k").unwrap().standard, "nfpa");
-    assert_eq!(prj.symbol("user:k").unwrap().name, "acme");
+    assert_eq!(prj.resolve("plot_frame", "user:k").unwrap().standard, "acme");
+    assert_eq!(prj.resolve("macro", "user:k").unwrap().standard, "nfpa");
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "acme");
     // The list of a kind: each key once, as it resolves.
-    let parts = prj.resolved_items("part", |s| s.part, |p| &p.number);
-    assert_eq!(parts.len(), 1);
-    assert_eq!(parts[0].description, "nfpa");
-    // Switching standards is editing the list: the symbols resolve again at once.
+    let macros = prj.resolved_items("macro", |s| s.macros, |m| &m.name);
+    assert_eq!(macros.len(), 1);
+    assert_eq!(macros[0].description, "nfpa");
+    // Switching standards is editing the list: the frames resolve again at once.
     prj.standards.order = vec!["nfpa".into(), "acme".into()];
-    assert_eq!(prj.symbol("user:k").unwrap().name, "nfpa");
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "nfpa");
     prj.standards.order.clear();
-    assert_eq!(prj.symbol("user:k").unwrap().name, "general");
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "general");
+}
+
+#[test]
+fn generals_items_stay_as_they_are_while_no_standard_has_their_key() {
+    let mut prj = with_general(library("general"));
+    let twice: PanelMacro = serde_json::from_value(json!({ "name": "twice", "description": "first" })).unwrap();
+    prj.layout.macros.push(twice.clone());
+    prj.layout.macros.push(PanelMacro { description: "second".into(), ..twice });
+    let iec_only: PanelMacro = serde_json::from_value(json!({ "name": "iec-only" })).unwrap();
+    let mut iec = library("iec");
+    iec.macros.push(iec_only);
+    prj.standards.libraries.insert("iec".into(), iec);
+    prj.standards.order = vec!["iec".into()];
+    let names: Vec<(&str, &str)> = prj.resolved_items("macro", |s| s.macros, |m| &m.name).into_iter().map(|m| (m.name.as_str(), m.description.as_str())).collect();
+    // user:k of IEC in General's place, both of General's "twice", then what IEC alone has.
+    assert_eq!(names, [("user:k", "iec"), ("twice", "first"), ("twice", "second"), ("iec-only", "")]);
 }
 
 #[test]
@@ -127,59 +121,81 @@ fn a_pinned_item_stays_when_a_standard_in_front_gains_its_key() {
     let mut prj = with_general(library("general"));
     prj.standards.libraries.insert("nfpa".into(), library("nfpa"));
     prj.standards.order = vec!["acme".into(), "nfpa".into()];
-    prj.standards.pins.entry("symbol".into()).or_default().insert("user:k".into(), "nfpa".into());
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("user:k".into(), "nfpa".into());
     prj.standards.pins.entry("macro".into()).or_default().insert("user:k".into(), GENERAL.into());
-    assert_eq!(prj.resolve("symbol", "user:k"), Some(Resolved { standard: "nfpa", pinned: true }));
-    // ACME, in front of NFPA, gains the same symbol and macro: the pinned ones stay.
+    assert_eq!(prj.resolve("plot_frame", "user:k"), Some(Resolved { standard: "nfpa", pinned: true }));
+    // ACME, in front of NFPA, gains the same frame and macro: the pinned ones stay.
     prj.standards.libraries.insert("acme".into(), library("acme"));
-    assert_eq!(prj.resolve("symbol", "user:k"), Some(Resolved { standard: "nfpa", pinned: true }));
-    assert_eq!(prj.symbol("user:k").unwrap().name, "nfpa");
-    assert_eq!(prj.library_macro("user:k").unwrap().description, "general");
+    assert_eq!(prj.resolve("plot_frame", "user:k"), Some(Resolved { standard: "nfpa", pinned: true }));
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "nfpa");
     assert_eq!(prj.resolved_items("macro", |s| s.macros, |m| &m.name)[0].description, "general");
+    assert!(prj.refuse_shadowed("macro", "user:k").is_ok());
     // What is not pinned follows the list.
-    assert_eq!(prj.library_part("user:k").unwrap().description, "acme");
+    assert_eq!(prj.resolved_items("page_template", |s| s.page_template, |t| &t.name)[0].description, "acme");
     // A pin to a standard that lost the item falls back to the list.
-    prj.standards.libraries.get_mut("nfpa").unwrap().symbol = Default::default();
-    assert_eq!(prj.resolve("symbol", "user:k"), Some(Resolved { standard: "acme", pinned: false }));
-    assert_eq!(prj.symbol("user:k").unwrap().name, "acme");
+    prj.standards.libraries.get_mut("nfpa").unwrap().plot_frame.clear();
+    assert_eq!(prj.resolve("plot_frame", "user:k"), Some(Resolved { standard: "acme", pinned: false }));
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "acme");
 }
 
 #[test]
-fn items_of_standards_further_down_are_listed() {
+fn a_pin_to_a_standard_outside_the_list_counts_for_nothing() {
     let mut prj = with_general(library("general"));
-    assert!(prj.lower_standard_items().is_empty());
+    prj.standards.libraries.insert("nfpa".into(), library("nfpa"));
+    prj.standards.libraries.insert("iec".into(), library("iec"));
+    prj.standards.order = vec!["iec".into()];
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("user:k".into(), "nfpa".into());
+    // Every path gives the frame of IEC: the lookup and the list of frames.
+    assert_eq!(prj.resolve("plot_frame", "user:k"), Some(Resolved { standard: "iec", pinned: false }));
+    assert_eq!(prj.library_plot_frame("user:k").unwrap().title_block, "iec");
+    assert_eq!(prj.resolved_items("plot_frame", |s| s.plot_frame, |f| &f.name)[0].title_block, "iec");
+    assert_eq!(prj.standards.pin("plot_frame", "user:k"), None);
+    // With NFPA in the list the pin counts again.
+    prj.standards.order.push("nfpa".into());
+    assert_eq!(prj.resolve("plot_frame", "user:k"), Some(Resolved { standard: "nfpa", pinned: true }));
+    assert_eq!(prj.resolved_items("plot_frame", |s| s.plot_frame, |f| &f.name)[0].title_block, "nfpa");
+}
+
+#[test]
+fn used_items_of_standards_further_down_are_listed() {
+    let mut prj = with_general(library("general"));
     let frames = |names: &[&str]| -> Library { serde_json::from_value(json!({ "plot_frame": names.iter().map(|n| json!({ "name": n })).collect::<Vec<Value>>() })).unwrap() };
     prj.standards.libraries.insert("nfpa".into(), frames(&["A3"]));
-    prj.standards.libraries.insert("iec".into(), frames(&["A3", "A4"]));
+    prj.standards.libraries.insert("iec".into(), frames(&["A3", "A4", "A5"]));
     prj.standards.order = vec!["nfpa".into(), "iec".into()];
-    // NFPA is the first with plot frames: the A4 of IEC is listed, those of General and NFPA not.
-    let lower = prj.lower_standard_items();
-    assert_eq!(lower, vec![Lower { kind: "plot_frame", key: "A4".into(), standard: "iec", first: "nfpa" }]);
+    // Nothing used: nothing listed, though IEC's A4 and A5 come from further down.
+    assert!(prj.lower_standard_items(&BTreeSet::new()).is_empty());
+    let used: BTreeSet<(&str, String)> = [("plot_frame", "A4".to_string()), ("plot_frame", "A3".to_string()), ("plot_style_table", ONE.to_string())].into();
+    // NFPA is the first with plot frames: the A4 of IEC is listed; the A3 of NFPA and the unused A5 not.
+    assert_eq!(prj.lower_standard_items(&used), vec![Lower { kind: "plot_frame", key: "A4".into(), standard: "iec", first: "nfpa" }]);
     // Pinned on purpose: not listed.
     prj.standards.pins.entry("plot_frame".into()).or_default().insert("A4".into(), "iec".into());
-    assert!(prj.lower_standard_items().is_empty());
+    assert!(prj.lower_standard_items(&used).is_empty());
     // A list without IEC: nothing comes from further down.
     prj.standards.pins.clear();
     prj.standards.order = vec!["nfpa".into()];
-    assert!(prj.lower_standard_items().is_empty());
+    assert!(prj.lower_standard_items(&used).is_empty());
 }
 
 #[test]
-fn a_project_without_standards_loads_and_resolves_as_before() {
+fn a_project_without_standards_loads_resolves_and_writes_as_before() {
     let mut prj = with_general(library("general"));
     let json = serde_json::to_value(&prj).unwrap();
     assert!(json.get("standards").is_none(), "General alone writes nothing");
+    assert_eq!(prj.file_format(), FORMAT);
     let back: Project = serde_json::from_value(json).unwrap();
     assert!(back.standards.is_default());
-    assert_eq!(back.standards.list("symbol"), [GENERAL]);
-    typed_lookups_from(&back, GENERAL);
-    assert!(back.symbol_lists().is_none());
-    // A list naming standards that hold nothing changes no lookup.
+    assert_eq!(back.standards.list("plot_frame"), [GENERAL]);
+    lookups_from(&back, GENERAL);
+    // A list naming standards that hold nothing changes no lookup, and older builds read it.
     prj.standards.order = vec!["iec".into()];
-    typed_lookups_from(&prj, GENERAL);
-    // With standards, they round-trip.
+    lookups_from(&prj, GENERAL);
+    assert_eq!(prj.file_format(), FORMAT);
+    // With items in a standard, they round-trip, in the format older builds refuse.
     prj.standards.libraries.insert("iec".into(), library("iec"));
-    prj.standards.pins.entry("part".into()).or_default().insert("user:k".into(), GENERAL.into());
+    prj.standards.pins.entry("macro".into()).or_default().insert("user:k".into(), GENERAL.into());
+    assert_eq!(prj.file_format(), NEWEST_FORMAT);
+    assert!(prj.to_json().contains(&format!("\"format\": {NEWEST_FORMAT},")));
     let back: Project = serde_json::from_value(serde_json::to_value(&prj).unwrap()).unwrap();
     assert_eq!(back.standards, prj.standards);
 }
@@ -188,9 +204,11 @@ fn a_project_without_standards_loads_and_resolves_as_before() {
 fn names_of_standards_are_folder_names() {
     assert_eq!(Standards::name(" NFPA ").as_deref(), Some("nfpa"));
     assert_eq!(Standards::name("acme-2").as_deref(), Some("acme-2"));
-    for bad in ["", " ", "a/b", "..", "a b"] {
+    assert_eq!(Standards::name("iec.61346").as_deref(), Some("iec.61346"));
+    assert_eq!(Standards::name("console").as_deref(), Some("console"));
+    for bad in ["", " ", "a/b", "..", "a b", "iec.", ".iec", "con", "NUL", "aux.json", "com1", "lpt9.txt"] {
         assert!(Standards::name(bad).is_none(), "{bad}");
     }
     let s = Standards { order: vec!["acme".into(), GENERAL.into(), "acme".into(), "iec".into()], ..Default::default() };
-    assert_eq!(s.list("symbol"), ["acme", "iec", GENERAL]);
+    assert_eq!(s.list("plot_frame"), ["acme", "iec", GENERAL]);
 }

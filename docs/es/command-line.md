@@ -72,16 +72,21 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
   ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
-- **Normas**: un proyecto lista sus normas en un orden, y cada elemento de biblioteca se
-  busca por su clave en la primera norma que lo tiene, hasta General. `set_standards
-  --order "acme, nfpa"` establece la lista (`--kind plot_frame` una lista propia de un
-  tipo), `list_standards` la muestra con los elementos fijados y cuántos elementos tiene
-  cada norma, `copy_library_item --kind symbol --key user:k --standard acme` copia un
-  elemento en una norma y `remove_library_item` lo quita, `pin_library_item` mantiene un
-  elemento con una norma sea lo que sea lo que esté delante y `resolve_library_item` dice
-  de dónde viene una clave. La comprobación `standards` lista los elementos tomados de una
-  norma más abajo en la lista que la primera que tiene su tipo. Un proyecto sin lista solo
-  tiene General.
+- **Normas**: un proyecto lista sus normas en un orden, y los marcos, las macros 3D, las
+  plantillas de página y la tabla de estilos de trazado se buscan por su clave en la primera
+  norma que los tiene, hasta General (los demás elementos de biblioteca son por ahora solo
+  de General). `set_standards --order "acme, nfpa"` establece la lista (`--kind plot_frame`
+  una lista propia de un tipo, `--order general` solo General para él), `list_standards` la
+  muestra con los elementos fijados y cuántos elementos tiene cada norma, `copy_library_item
+  --kind plot_frame --key "Client A3" --standard acme` copia un elemento en una norma (la
+  clave es su nombre, `project` para la tabla de estilos de trazado) y `remove_library_item`
+  lo quita, `pin_library_item` mantiene un elemento con una norma de su lista sea lo que sea
+  lo que esté delante y `resolve_library_item` dice de dónde viene una clave. Un elemento
+  que una norma oculta no se edita en el proyecto: el cambio se rechaza. La comprobación
+  `standards` lista los marcos de las páginas y la tabla de estilos de trazado tomados de
+  una norma más abajo en la lista que la primera que tiene su tipo. Un proyecto sin lista
+  solo tiene General; uno cuyas normas contienen elementos se escribe en el formato de
+  archivo 9, que las versiones anteriores rechazan.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
   `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un

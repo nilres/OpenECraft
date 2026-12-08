@@ -306,8 +306,10 @@ impl App {
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => {
-                let (blocks, schemes) = openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib);
-                self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", blocks, schemes));
+                match openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib) {
+                    Ok((blocks, schemes)) => self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", blocks, schemes)),
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
         }
@@ -568,7 +570,8 @@ impl App {
     }
 
     fn import_plot_styles(&mut self, ctx: &egui::Context, bytes: &[u8]) {
-        match openecraft_core::plotstyle::parse(bytes) {
+        let shadowed = self.session.prj.refuse_shadowed("plot_style_table", openecraft_core::model::standards::ONE);
+        match openecraft_core::plotstyle::parse(bytes).and_then(|table| shadowed.map(|()| table)) {
             Ok(table) => {
                 self.session.prj.legacy_mut().plot_table = Some(table);
                 self.notify(ctx, tr("Plot style table taken over; the PDF and SVG exports use it"));
@@ -677,10 +680,10 @@ impl App {
             Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
             Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
-                Ok(lib) => {
-                    let n = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
-                    self.notify(ctx, tr_fmt!("Imported {} page templates", n));
-                }
+                Ok(lib) => match openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib) {
+                    Ok(n) => self.notify(ctx, tr_fmt!("Imported {} page templates", n)),
+                    Err(e) => self.notify_error(ctx, e),
+                },
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
             },
             Purpose::Compare => match io::read_project(&loaded.name, &loaded.bytes) {
