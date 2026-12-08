@@ -154,7 +154,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    (QR codes), `units` (physical units: conversion, parsing, formatting), `uuid` (UUIDv7, the hidden IDs of library items), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
    windows and rooms found in a floor plan on paper; uses `raster`),
    `fsys` (the file system layer, roadmap 3.30: `FileSystem` with read, write, create
-   exclusively, rename, list, flush, an operating system lock (`hold`) and `Lock`; `Native` for the desktop, `MemoryFs` in memory;
+   exclusively, rename, list, flush, an operating system lock (`hold`) and `Lock`; `Native` for the desktop, `MemoryFs` in memory,
+   `mirror::MirrorFs` for the browser (files in memory, their changes logged in order for the worker that writes them to OPFS);
    the project store modules call no `std::fs`, a convention test),
    `ttf` (TrueType reader and
    subsetter for PDF fonts), `params` (typed parameters and

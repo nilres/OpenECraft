@@ -14,6 +14,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
+pub mod mirror;
+
 /// A file system shared by the stores of one application.
 pub type Fs = Arc<dyn FileSystem>;
 

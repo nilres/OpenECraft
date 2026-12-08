@@ -84,6 +84,60 @@ fn the_folder_stores_conform_on_a_memory_file_system() {
     );
 }
 
+/// The folder stores on the mirror of the browser's private file system (`fsys::mirror`):
+/// a store is reopened from what reached the disk only, the log of the mirror replayed
+/// through its encoding as the worker of the page replays it.
+#[test]
+fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
+    use fsys::mirror::{self, Batch, MirrorFs};
+    let demo = demo_project();
+    let disk = fsys::MemoryFs::shared();
+    let mirror = std::cell::RefCell::new(std::sync::Arc::new(MirrorFs::new(1)));
+    // The disk takes the changes of the mirror; a new mirror reads the disk back.
+    let reload = || {
+        let batch = Batch::decode(&mirror.borrow().take().encode().unwrap()).unwrap();
+        for change in &batch.changes {
+            mirror::apply(&*disk, change).unwrap();
+        }
+        mirror.borrow().confirm(batch.last());
+        let fresh = MirrorFs::new(1);
+        fresh.load(mirror::snapshot(&*disk, Path::new("/opfs")).unwrap()).unwrap();
+        *mirror.borrow_mut() = std::sync::Arc::new(fresh);
+    };
+    let fs = || -> Fs { mirror.borrow().clone() };
+
+    let (root, count) = (PathBuf::from("/opfs/split"), std::cell::Cell::new(0));
+    let index = |n: usize| root.join(n.to_string()).join("plant.oecp");
+    conformance::suite(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            FolderStore::create_in(&fs(), &index(count.get()), prj).unwrap()
+        },
+        |store| {
+            drop(store);
+            reload();
+            FolderStore::open_in(&fs(), &index(count.get())).unwrap()
+        },
+    );
+
+    let (root, count) = (PathBuf::from("/opfs/folder"), std::cell::Cell::new(0));
+    let manifest = |n: usize| root.join(n.to_string()).join("Plant.oecproj");
+    conformance::suite(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            ProjectFolderStore::create_in(&fs(), &manifest(count.get()), prj).unwrap()
+        },
+        |store| {
+            drop(store);
+            reload();
+            ProjectFolderStore::open_in(&fs(), &manifest(count.get())).unwrap()
+        },
+    );
+    assert!(disk.files().len() > 100, "the stores reached the disk through the log");
+}
+
 #[test]
 fn changes_between_match_the_split_files() {
     let old = demo_project();

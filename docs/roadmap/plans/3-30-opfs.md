@@ -1,0 +1,85 @@
+# Plan 3.30: The browser's private file system
+
+Roadmap item [3.30](../phase-3-project-file.md#3-30) (file system layer), the part left after #507: the browser's
+implementation of `FileSystem` on the origin private file system (OPFS), so that the store conformance suite and
+the journal tests run on every implementation. Used by [3.14](../phase-3-project-file.md#3-14) (the web editor saves
+to OPFS), [3.26](../phase-3-project-file.md#3-26) (journal) and [3.27](../phase-3-project-file.md#3-27) (open
+cache). Cited code is `master` at `8f38e46cb`. Browser behaviour is from the specifications (File System Standard,
+WHATWG) and was not run here: **Assumption** marks it.
+
+## The problem
+
+`FileSystem` (`crates/openecraft-base/src/fsys.rs`) is synchronous: the stores call `read`, `write`, `rename`,
+`list` and `flush` and use the answer at once, and the journal and the folder store are written that way. The
+browser offers files to a page only asynchronously: `FileSystemDirectoryHandle.getFileHandle`, `removeEntry` and
+`File.arrayBuffer` return promises. Synchronous file access exists only as `FileSystemSyncAccessHandle`, which a
+**dedicated worker** gets (`createSyncAccessHandle`), and even there opening a file, a folder, a removal and a move
+stay asynchronous; only `read`, `write`, `truncate`, `getSize` and `flush` of an open handle are synchronous. The
+editor (egui on the page's canvas) runs on the page's thread, which must never block.
+
+## Options
+
+1. **A worker that owns the files, the page waiting for its answers** (`SharedArrayBuffer` and `Atomics.wait`).
+   Rejected: `Atomics.wait` is not allowed on the page's thread, so the page cannot wait at all; `SharedArrayBuffer`
+   also needs cross-origin isolation (`Cross-Origin-Opener-Policy: same-origin`,
+   `Cross-Origin-Embedder-Policy: require-corp`), which `trunk serve` does not send without configuration, the Docker
+   site (`installer/docker/editor-web.conf`) does not send, a static host (GitHub Pages) cannot send, and which
+   breaks the cross-origin requests of the editor (parts servers, the EPLAN Data Portal) that answer without CORP.
+2. **The whole editor in a worker** (egui on an `OffscreenCanvas`, files synchronous there). Rejected for now:
+   eframe draws on the page's canvas and takes its events there; moving it is far larger than this item, and opening
+   files and folders stays asynchronous in a worker too.
+3. **Asynchronous stores** (`async fn` in `FileSystem`, or JSPI). Rejected: every store, the journal, the command
+   line and the tests would turn asynchronous for one platform, and JSPI is not in every browser.
+4. **A mirror in memory, written behind to OPFS by a worker** (chosen). The page keeps the files of the open project
+   folders in memory and answers every call at once; every change is logged in order; a dedicated worker takes the
+   log in batches and makes the changes on OPFS with synchronous access handles; the folder is read back into the
+   mirror when it is opened (asynchronously, before the store opens).
+
+## The design
+
+**`MirrorFs`** (`crates/openecraft-base/src/fsys/mirror.rs`, no browser code, tested natively): a `MemoryFs` with an
+ordered log of `Change`s (`Write`, `Rename`, `RemoveFile`, `RemoveDir`, `CreateDir`, `Flush`) numbered from 1. A
+failed call logs nothing. `take()` hands the changes since the last call to the page's glue as a `Batch`, which
+`Batch::encode` makes one buffer (a versioned binary format, transferred to the worker without a copy); `confirm(n)`
+takes the worker's answer, `confirmed()` says which changes are on the disk; `fail(message)` takes a failure of the
+worker (quota used up, OPFS cleared) and refuses every later change, so the journal turns the editor read-only
+(3.26) instead of losing an operation. `load` takes a `snapshot` of a folder that the worker read, without logging
+it. `apply` is the reference of how the worker makes one change; the native tests replay batches through it.
+
+**Order is the contract.** Changes are never merged or reordered, not even two writes of one file in one batch:
+a page killed at any time leaves the changes up to some point of the log, as a disk does after a crash. The atomic
+save (`write_atomic`: a temporary file, then a rename) and the journal's appends then keep their guarantees. `flush`
+logs a barrier and returns at once; the worker flushes the files written before it before it confirms the barrier.
+
+**The worker** (`openecraft/opfs.js`, beside `worker.js`; slice 2): takes `{batch: ArrayBuffer}` messages, decodes
+them as `Batch::decode` does and makes each change in order: a write by `createSyncAccessHandle`, `truncate(0)`,
+`write`, `flush` at a barrier and `close`; a rename by `FileSystemHandle.move` where the browser has it and by a copy
+and a removal otherwise (**Assumption**: `move` of OPFS entries is in Chromium, Safari and Firefox at the versions the
+editor supports); a folder rename recursively. It answers `{done: last}` or `{failed: number, message}`; `{load:
+path}` answers a snapshot of a folder. The glue in `openecraft_ui::io` (slice 2, small: the page's worker already
+exists for routings) starts the worker, posts `take()` after every frame that logged changes, and passes the answers
+to `confirm` and `fail`.
+
+**Several tabs.** OPFS is shared by the tabs of an origin, the mirror is not. The worker holds a Web Lock
+(`navigator.locks`) named after the project folder while it is open; a second tab that does not get it opens the
+folder read-only, as a second program on a folder does until 5.11 (3.26). `MirrorFs::nonce` takes a number the page
+drew (`crypto.getRandomValues`), so that lock files of two tabs differ.
+
+**Limits, for later slices.** The mirror holds every file of the open folders in memory: right for the projects the
+web editor holds in memory anyway, not for pages on demand (3.3), which will keep the size and time of a file not yet
+read and fetch its content through the worker. The change times of the mirror count from the load, so the open cache
+(3.27) needs the real times of the files from the worker's snapshot (`File.lastModified`), which needs a `MemoryFs`
+method to set a time (after #642, which changes `fsys.rs`). The journal's `append` (#642) is a whole write in the
+log until the mirror overrides it with an `Append` change (a new tag, wire version 2).
+
+## Slices
+
+1. **Mirror and protocol** (this pull request): `MirrorFs`, `Batch` with its encoding, `apply`, `snapshot`; its
+   tests (order, every prefix a state the mirror went through, numbering, failures, damaged batches, locks), and the
+   store conformance suite on the mirror with every reopen read from what the replayed log left on a disk.
+2. **Worker and glue**: `opfs.js`, the glue in `openecraft_ui::io`, the Web Lock, a page test in a browser
+   (`wasm-bindgen-test` in a headless browser in CI); the journal tests (3.26 PR 1, #642) on the mirror.
+3. **The web editor on OPFS** (3.14): a project folder kept on OPFS instead of the IndexedDB autosave, with a
+   migration of the autosaved project; the times of the snapshot for the open cache; `Append`.
+
+Project files: unchanged.
