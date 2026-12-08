@@ -1,0 +1,1 @@
+- **Undo when dropping a part:** a part dropped onto a page is one undo step, also when its symbol is added to the project's library with it, and dropping an enclosure into the navigator is one undo step. Nothing is changed when the part has no symbol or nothing could be placed.

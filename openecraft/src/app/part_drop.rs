@@ -53,7 +53,7 @@ impl App {
         let Some(pending) = self.pending_enclosure.clone() else { return };
         if self.parts_db.get(&pending.number).is_some() {
             self.pending_enclosure = None;
-            match self.panel_ui.drop_part(self.session.prj.legacy_mut(), &self.parts_db, &pending.number, pending.room) {
+            match drop_enclosure_step(&mut self.session, &mut self.panel_ui, &self.parts_db, &pending.number, pending.room) {
                 Ok(ei) => {
                     let name = self.session.prj.layout.enclosures[ei].name.clone();
                     self.notify_ok(ctx, tr_fmt!("{} imported into the parts database and added as enclosure {}", pending.number, name));
@@ -68,16 +68,74 @@ impl App {
 
     /// Places the main function of a local part as a new device with the part.
     fn place_dropped(&mut self, ctx: &egui::Context, page_i: usize, number: &str, at: P, imported: bool) {
-        let Some(part) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
-        let Some((symbol, pins)) = openecraft_core::symlib::ema::part_symbol(self.session.prj.legacy_mut(), &part, None).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
-            self.notify_warning(ctx, tr_fmt!("{} has no function with a symbol; assign it to a device in its properties", number));
-            return;
+        let Some(page) = self.session.prj.pages.get(page_i).map(|p| p.id) else { return };
+        let id = match place_part_step(&mut self.session, &mut self.editor, &self.parts_db, (page_i, page), number, at) {
+            Ok(id) => id,
+            Err(PlaceError::NoSymbol) => return self.notify_warning(ctx, tr_fmt!("{} has no function with a symbol; assign it to a device in its properties", number)),
+            Err(PlaceError::Nothing | PlaceError::Unknown) => return,
+            Err(PlaceError::Refused(e)) => return self.notify_warning(ctx, e),
         };
-        let out = self.editor.place_part_at(self.session.prj.legacy_mut(), page_i, symbol, pins, number, at);
-        let Some(id) = out.placed else { return };
         self.placed(page_i, id, number);
         let tag = self.session.prj.pages[page_i].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
         let msg = if imported { tr_fmt!("{} imported into the parts database and placed as {}", number, tag) } else { tr_fmt!("{} placed as {}", number, tag) };
         self.notify_ok(ctx, msg);
     }
 }
+
+/// Why a part was not placed.
+#[derive(Debug, PartialEq)]
+enum PlaceError {
+    /// The part is in no list.
+    Unknown,
+    /// None of its functions has a symbol.
+    NoSymbol,
+    /// The editor placed nothing.
+    Nothing,
+    /// The step was refused (a stale page, the edit does not fit).
+    Refused(String),
+}
+
+/// Makes the enclosure `number` an enclosure of the layout (in `room`) as one undo step named `drop_enclosure`: the
+/// index of the new enclosure. A part that is no enclosure changes nothing.
+fn drop_enclosure_step(session: &mut Session, panel_ui: &mut PanelUi, db: &parts::PartsDb, number: &str, room: Option<usize>) -> Result<usize, String> {
+    let mut made = None;
+    super::edit_copy(session, "drop_enclosure", |prj| {
+        made = Some(panel_ui.drop_part(prj, db, number, room)?);
+        Ok(())
+    })?;
+    made.ok_or_else(|| tr_fmt!("{} is neither in the parts database nor on the parts server", number))
+}
+
+/// Places the main function of the part `number` as a new device at `at` of the page at row `page.0` with the id
+/// `page.1` as one undo step named `place_dropped_part`, the symbol the part brings into the library with it: the id of the new
+/// symbol. Without a symbol, a symbol placed or a page of that id at that row nothing changes.
+fn place_part_step(session: &mut Session, editor: &mut Editor, db: &parts::PartsDb, page: (usize, u64), number: &str, at: P) -> Result<u64, PlaceError> {
+    let (page_i, page_id) = page;
+    if session.prj.pages.get(page_i).map(|p| p.id) != Some(page_id) {
+        return Err(PlaceError::Refused(tr_fmt!("{} was imported into the parts database; its page no longer exists", number)));
+    }
+    let Some(part) = parts::lookup(&session.prj, Some(db), number).cloned() else { return Err(PlaceError::Unknown) };
+    let mut missed = None;
+    let mut placed = None;
+    let done = super::edit_copy(session, "place_dropped_part", |prj| {
+        let Some((symbol, pins)) = openecraft_core::symlib::ema::part_symbol(prj, &part, None).or_else(|| openecraft_core::unplaced::part_symbol(&part)) else {
+            missed = Some(PlaceError::NoSymbol);
+            return Err(String::new());
+        };
+        placed = editor.place_part_at(prj, page_i, symbol, pins, number, at).placed;
+        if placed.is_none() {
+            missed = Some(PlaceError::Nothing);
+            return Err(String::new());
+        }
+        Ok(())
+    });
+    match (done, missed, placed) {
+        (Ok(()), _, Some(id)) => Ok(id),
+        (_, Some(missed), _) => Err(missed),
+        (Err(e), ..) => Err(PlaceError::Refused(e)),
+        (Ok(()), None, None) => Err(PlaceError::Nothing),
+    }
+}
+
+#[cfg(test)]
+mod tests;
