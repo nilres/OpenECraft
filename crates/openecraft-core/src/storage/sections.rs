@@ -10,9 +10,11 @@
 //!   holds graphics.
 //! - Embedded documents are named as in the files (`file:files/<hash>.<ext>`) and read from
 //!   `documents/` when the sections are decoded.
-//! - The codec is named MessagePack (structs as maps by field name) or JSON: the model needs
-//!   a self-describing form (`#[serde(flatten)]`, untagged enums, fields left out at their
-//!   default); a positional form would shift a value into the next field.
+//! - The codec is JSON: the model needs a self-describing form (`#[serde(flatten)]`,
+//!   untagged enums, fields left out at their default); a positional form would shift a
+//!   value into the next field. Named MessagePack (structs as maps) decoded the benchmark
+//!   plant only about 7 % faster (`codecs_measured`, `docs/architecture/storage.md`), not
+//!   the twice as fast the plan asked for, so it stays a codec of the tests.
 //! - Decoding gives the project as reading its files does: resolved and normalised.
 
 use super::{embedded_path, graphics, EMBEDDED, FILE_REF, PAGES};
@@ -37,24 +39,28 @@ pub const REST: &str = "project";
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum Codec {
-    /// MessagePack with structs as maps by field name (`rmp_serde::to_vec_named`).
-    MessagePack,
     /// JSON without spaces.
     Json,
+    /// MessagePack with structs as maps by field name (`rmp_serde::to_vec_named`), measured
+    /// against JSON.
+    #[cfg(test)]
+    MessagePack,
 }
 
 impl Codec {
     pub fn encode<T: Serialize + ?Sized>(self, value: &T) -> Result<Vec<u8>, String> {
         match self {
-            Codec::MessagePack => rmp_serde::to_vec_named(value).map_err(|e| e.to_string()),
             Codec::Json => serde_json::to_vec(value).map_err(|e| e.to_string()),
+            #[cfg(test)]
+            Codec::MessagePack => rmp_serde::to_vec_named(value).map_err(|e| e.to_string()),
         }
     }
 
     pub fn decode<T: DeserializeOwned>(self, bytes: &[u8]) -> Result<T, String> {
         match self {
-            Codec::MessagePack => rmp_serde::from_slice(bytes).map_err(|e| e.to_string()),
             Codec::Json => serde_json::from_slice(bytes).map_err(|e| e.to_string()),
+            #[cfg(test)]
+            Codec::MessagePack => rmp_serde::from_slice(bytes).map_err(|e| e.to_string()),
         }
     }
 }

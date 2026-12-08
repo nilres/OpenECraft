@@ -45,7 +45,7 @@ const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
 pub const FORMAT: u32 = 1;
 /// The codec this build writes.
-pub const CODEC: Codec = Codec::MessagePack;
+pub const CODEC: Codec = Codec::Json;
 /// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
 const KEY_CONTEXT: &str = "OpenECraft 2026-12-07 open cache key";
 const HASH_LEN: usize = 32;

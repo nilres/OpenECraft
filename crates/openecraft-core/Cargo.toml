@@ -19,7 +19,6 @@ rstar = "0.12"
 miniz_oxide = "0.8"
 sha2 = "0.10"
 blake3 = "1"
-rmp-serde = "1"
 
 [features]
 # The test kit (`testkit`) for the tests of crates above core that build projects the way core tests do.
@@ -27,6 +26,7 @@ testkit = []
 
 [dev-dependencies]
 png = "0.18"
+rmp-serde = "1"
 
 [[bench]]
 name = "storage"

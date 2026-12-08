@@ -201,10 +201,10 @@ fn the_codec_is_read_from_the_header() {
     let folder = folder_at(&fs, MANIFEST, &with_document());
     let mut prj = folder.load().unwrap().project;
     let files = read(&*fs, dir(), &ctx(), FOLDER_LAYOUT).unwrap().files;
-    let encoded = sections::encode(&mut prj, Codec::Json).unwrap().unwrap();
-    let mut parts = vec![(FILES_PART.to_string(), Codec::Json.encode(&Files { documents: encoded.documents, ..files }).unwrap())];
+    let encoded = sections::encode(&mut prj, Codec::MessagePack).unwrap().unwrap();
+    let mut parts = vec![(FILES_PART.to_string(), Codec::MessagePack.encode(&Files { documents: encoded.documents, ..files }).unwrap())];
     parts.extend(encoded.sections);
-    let header = Header { codec: Codec::Json, parts: parts.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect(), ..header_of(&*fs, dir(), &ctx(), FOLDER_LAYOUT) };
+    let header = Header { codec: Codec::MessagePack, parts: parts.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect(), ..header_of(&*fs, dir(), &ctx(), FOLDER_LAYOUT) };
     rewrite(&fs, &body(&header, &parts));
     let (loaded, opened) = folder.open_project(true).unwrap();
     assert_eq!(opened, Opened::Cache);

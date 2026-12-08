@@ -71,12 +71,12 @@ impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
 /// Gives `pg` the graphics of its graphics file `content` (the open cache: a page section
 /// holds the engineering only).
 pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
-    let drawn: Graphics<'static> = serde_json::from_slice(content).map_err(|e| e.to_string())?;
-    *pg.graphics_mut().document_mut() = drawn.document.map(Cow::into_owned);
-    *pg.graphics_mut().shapes_mut() = drawn.shapes.into_owned();
-    *pg.graphics_mut().dimensions_mut() = drawn.dimensions.into_owned();
-    *pg.graphics_mut().images_mut() = drawn.images.into_owned();
-    *pg.graphics_mut().ref_drawings_mut() = drawn.ref_drawings.into_owned();
+    let Graphics { document, shapes, dimensions, images, ref_drawings } = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    *pg.graphics_mut().document_mut() = document.map(Cow::into_owned);
+    *pg.graphics_mut().shapes_mut() = shapes.into_owned();
+    *pg.graphics_mut().dimensions_mut() = dimensions.into_owned();
+    *pg.graphics_mut().images_mut() = images.into_owned();
+    *pg.graphics_mut().ref_drawings_mut() = ref_drawings.into_owned();
     Ok(())
 }
 
