@@ -75,7 +75,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Programmvorgabe und Projekt.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
-  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular und Regelwerk sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
+  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk und Beschriftungsschema sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
   `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen

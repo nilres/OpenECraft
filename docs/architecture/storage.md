@@ -113,7 +113,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`) and the dictionary (`dictionary`)
+  (`plot_style_table`), the dictionary (`dictionary`) and the labeling schemes (`labeling_scheme`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -145,10 +145,20 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
   both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
   (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
-- Not built yet: report definitions (3.20), views (navigator, tree, list filter, property overview) and stored
-  scripts, which the model has no kind for; the labeling schemes (`marking::Settings::schemes`, named lists held
-  inside the marking settings, a later slice); the project template (`Project::template`) is not a library item
-  either.
+- Third slice (folder layout 11): the labeling schemes of the marking export (`marking::Settings::schemes`) are a
+  list keyed by name, held inside the marking settings of `project.json` (`marking.schemes`); a kind's list may be
+  such a field of an object field (`marking/schemes`). The schemes leave the marking settings, which keep the rest,
+  and come back after the other settings when read. A
+  repeated name keeps them in the marking settings and their IDs in `project.json`, as for rule sets; their files
+  merge as those of the first slice. Folders of layout 10 and before keep the schemes in `project.json`; they are
+  read as before and the first save or commit moves them, with the IDs derived from their names; a scheme a merge
+  with such a branch left in `project.json` without a file is kept, after those of the files, and moved by the next
+  save. Older builds refuse a folder of layout 11 by its layout and an archive of it by the archive version 6
+  (3 to 5 are still read).
+- Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
+  overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
+  them); the project template (`Project::template`), which is what makes this project a template (its name,
+  parameters and formulas), one per project and part of no library a project could share.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash
   is computed from the content (and kept in the open cache); the revisions, with their previous hash, date and
