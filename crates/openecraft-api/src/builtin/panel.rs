@@ -9,7 +9,7 @@ use openecraft_core::panel::macros::PanelMacroExt;
 use crate::builtin::common::{enclosure_index, int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::geom::p;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{self, Align, AlignTo, Anchor, Enclosure, Face, Fastening, ItemGroup, PanelItem};
@@ -24,55 +24,52 @@ impl Plugin for Panel {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name:"get_panel_points",
         help:tr_const!("Lists physical device connection points, including separately placed terminals"),
         params:&[optional("enclosure",Kind::Str,ENCLOSURE),optional("id",Kind::Int,tr_const!("Item id"))],
-        run:get_panel_points,
+        run: |c, a| get_panel_points(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_enclosures",
         help: tr_const!("Lists the enclosures with their system, components (assembly), items per face and assemblies"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
-        run: list_enclosures,
+        run: |c, a| list_enclosures(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_compartments",
         help: tr_const!("Lists the compartments the partitions and barriers divide a cabinet into, with the busbar systems, the devices of the functional units and the terminals in each, and what its form of internal separation (IEC 61439-2) finds"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
-        run: list_compartments,
+        run: |c, a| list_compartments(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "fitting_places",
         help: tr_const!("Lists where an accessory part fits in an enclosure: the free fields of a meter or distribution cabinet (part data Fields and Rows), the free openings of its side walls for a frame that joins enclosures (part data Opening and Side openings), the faces of the enclosure it is an accessory of, the devices whose part it fits"),
         params: &[
             param("enclosure", Kind::Str, ENCLOSURE),
             param("part", Kind::Str, tr_const!("Accessory part number, e.g. GEN.GLAND-M25")),
         ],
-        run: fitting_places,
+        run: |c, a| fitting_places(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_panel_macros",
         help: tr_const!("Lists the 3D macros: the project's own and the built-in ones"),
         params: &[],
-        run: list_panel_macros,
+        run: |c, a| list_panel_macros(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_mounting_planes",
         help: tr_const!("Lists the mounting planes of the cabinets with their faces, sheets and stand-offs"),
         params: &[optional("enclosure", Kind::Str, ENCLOSURE)],
-        run: list_mounting_planes,
+        run: |c, a| list_mounting_planes(c.project(), a),
     },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name:"place_panel_device",
         help:tr_const!("Places a device or an individual terminal with explicit physical dimensions"),
@@ -510,7 +507,7 @@ fn remove_mounting_plane(prj: &mut Project, a: &Args) -> Result<Value, String> {
     Ok(json!({ "removed": name, "items_removed": before - e.items.len() }))
 }
 
-fn list_mounting_planes(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_mounting_planes(prj: &Project, a: &Args) -> Result<Value, String> {
     let only = a.str("enclosure").map(|name| enclosure_index(prj, name)).transpose()?;
     let list: Vec<Value> = prj
         .layout
@@ -613,7 +610,7 @@ fn enclosure_json(prj: &Project, e: &Enclosure) -> Value {
     })
 }
 
-fn list_enclosures(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_enclosures(prj: &Project, a: &Args) -> Result<Value, String> {
     let list = match a.str("enclosure") {
         Some(name) => vec![&prj.layout.enclosures[enclosure_index(prj, name)?]],
         None => prj.layout.enclosures.iter().collect(),
@@ -739,7 +736,7 @@ fn separation_arg(a: &Args) -> Result<Option<Option<panel::separation::Separatio
 
 /// The compartments of the cabinets (of one), what is in each and the problems of
 /// their forms of separation.
-fn list_compartments(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn list_compartments(prj: &Project, a: &Args) -> Result<Value, String> {
     use panel::separation::{self, Role};
     let list: Vec<usize> = match a.str("enclosure") {
         Some(name) => vec![enclosure_index(prj, name)?],
@@ -903,7 +900,7 @@ fn accessory_part(prj: &Project, number: &str) -> Result<openecraft_core::parts:
     shipped.ok_or_else(|| tr_fmt!("Unknown part: {}", number))
 }
 
-fn fitting_places(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn fitting_places(prj: &Project, a: &Args) -> Result<Value, String> {
     let ei = enclosure_index(prj, a.req("enclosure"))?;
     let part = accessory_part(prj, a.req("part"))?;
     let e = &prj.layout.enclosures[ei];
@@ -1015,7 +1012,7 @@ fn place_cabinet_device(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn get_panel_points(prj:&mut Project,a:&Args)->Result<Value,String> {
+fn get_panel_points(prj:&Project,a:&Args)->Result<Value,String> {
     let selected=a.str("enclosure").map(|name|enclosure_index(prj,name)).transpose()?;
     let id=a.int("id").map(|id|id as u64);
     let mut out=Vec::new();
@@ -1174,7 +1171,7 @@ fn group_panel_items(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_panel_macros(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_panel_macros(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(
         panel::all_macros(prj)
             .into_iter()

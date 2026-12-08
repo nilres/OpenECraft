@@ -104,6 +104,14 @@ pub fn attempt(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::V
     (r, work, steps)
 }
 
+/// Runs `name` as a transaction on `prj`, which must fail: the project is as it was and no step is recorded. Gives the error.
+pub fn refused(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> String {
+    let (r, work, steps) = attempt(plugins, prj, name, args.clone());
+    let err = r.expect_err(&format!("{name} {args} did not fail"));
+    assert!(steps == 0 && &work == prj, "{name} {args}: a failing call changed the project or made a step");
+    err
+}
+
 /// The typed ops of the step of one command, and the project after it.
 pub fn typed_ops(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Vec<openecraft_core::engine::TypedOp>, Project) {
     let mut work = prj.clone();
