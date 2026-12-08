@@ -684,8 +684,9 @@ fn the_parts_of_a_project_folder_are_searched_through_its_index() {
     let all = search(&mut s, "");
     std::fs::remove_file(&index).unwrap();
     run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
-    assert_eq!(search(&mut s, "acme breakers"), hits);
     assert_eq!(search(&mut s, ""), all);
+    assert!(!index.is_file(), "a search without words needs no index");
+    assert_eq!(search(&mut s, "acme breakers"), hits);
     assert!(index.is_file(), "rebuilt");
     // An edit not written yet is searched without the index.
     s.legacy_mut().unwrap().parts.iter_mut().find(|p| p.number == "ACME.Relay-24").unwrap().group = "Wombat relays".into();

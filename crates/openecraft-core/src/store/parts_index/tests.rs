@@ -138,7 +138,7 @@ fn a_new_or_changed_part_file_is_read_once() {
 }
 
 #[test]
-fn a_damaged_or_old_index_or_one_of_other_fields_is_rebuilt() {
+fn a_damaged_or_old_index_or_one_of_other_fields_or_another_build_is_rebuilt() {
     let (manifest, prj) = folder("damaged");
     let file = index_file(&manifest);
     let (good, _) = index_of(&manifest);
@@ -147,7 +147,10 @@ fn a_damaged_or_old_index_or_one_of_other_fields_is_rebuilt() {
     let other = text.replace(FORMAT, "something.else");
     let fields = text.replace("\"catalog\"]", "\"catalog\",\"supplier\"]");
     assert_ne!(fields, text);
-    for bad in [b"{\"format\":".to_vec(), b"\x00\x01binary".to_vec(), Vec::new(), old.into_bytes(), other.into_bytes(), fields.into_bytes()] {
+    // Another build: other case tables of Unicode, or parts written otherwise.
+    let build = text.replace(&super::build(), "unicode 1.0.0, part 0000");
+    assert_ne!(build, text);
+    for bad in [b"{\"format\":".to_vec(), b"\x00\x01binary".to_vec(), Vec::new(), old.into_bytes(), other.into_bytes(), fields.into_bytes(), build.into_bytes()] {
         std::fs::write(&file, &bad).unwrap();
         let (index, refresh) = index_of(&manifest);
         assert!(refresh.rebuilt && refresh.written);
@@ -318,4 +321,53 @@ fn a_folder_read_only_gets_no_index_and_no_part_file_is_read_for_it() {
         assert!(open(&ReadOnly(memory.clone()), &dir).is_none());
         assert_eq!((memory.reads(), memory.writes()), (reads, writes));
     }
+}
+
+#[test]
+fn parts_that_share_a_number_are_each_judged_by_their_own_text() {
+    let (manifest, prj) = folder("same-number");
+    let (index, _) = index_of(&manifest);
+    // A second part of the number of an indexed one, with another text (a merge, a paste).
+    let mut own = prj.parts.clone();
+    let mut twin = own.iter().find(|p| p.number == "ACME.CB-16").unwrap().clone();
+    twin.description = "Dingo breaker".into();
+    own.push(twin);
+    let narrowing = index.narrowing(&own);
+    assert_eq!(narrowing.len(), prj.parts.len(), "the twin is no indexed part");
+    for text in ["dingo", "quokka", "breaker"] {
+        let through: Vec<&Part> = narrowing.filter_text(text, &own).into_iter().filter(|p| p.matches_text(text)).collect();
+        let plain: Vec<&Part> = own.iter().filter(|p| p.matches_text(text)).collect();
+        assert_eq!(through, plain, "{text}");
+    }
+    assert_eq!(narrowing.filter_text("dingo", &own).iter().filter(|p| p.number == "ACME.CB-16").count(), 1);
+    // Built for another list, it narrows nothing.
+    assert_eq!(narrowing.filter_text("dingo", &prj.parts).len(), prj.parts.len());
+}
+
+#[test]
+fn a_link_at_the_temporary_file_is_not_written_through() {
+    let (memory, fs, dir) = memory_folder();
+    let outside = PathBuf::from("/outside.json");
+    fs.write(&outside, b"mine").unwrap();
+    fs.create_dir_all(&dir.join(CACHE)).unwrap();
+    memory.link(&dir.join(CACHE).join(format!("{FILE}.tmp")), &outside).unwrap();
+    let (_, refresh) = open(&*fs, &dir).unwrap();
+    assert!(refresh.written);
+    assert_eq!(fs.read(&outside).unwrap(), b"mine");
+    assert!(PartsIndex::decode(&fs.read(&dir.join(CACHE).join(FILE)).unwrap()).is_some());
+    assert!(fs.list(&dir.join(CACHE)).unwrap().iter().all(|e| !e.name.ends_with(".tmp") || e.stat.is_link), "no temporary file is left");
+}
+
+#[test]
+fn the_cache_folder_ignores_itself_in_git() {
+    let (_, fs, dir) = memory_folder();
+    // A folder of an older version: its `.gitignore` does not list `/.cache/` yet.
+    fs.write(&dir.join(".gitignore"), b"/journal/\n").unwrap();
+    open(&*fs, &dir).unwrap();
+    assert_eq!(fs.read(&dir.join(CACHE).join(".gitignore")).unwrap(), IGNORE);
+    assert_eq!(fs.read(&dir.join(".gitignore")).unwrap(), b"/journal/\n", "the project's own is left to a save");
+    // One there is stays as it is.
+    fs.write(&dir.join(CACHE).join(".gitignore"), b"mine\n").unwrap();
+    open(&*fs, &dir).unwrap();
+    assert_eq!(fs.read(&dir.join(CACHE).join(".gitignore")).unwrap(), b"mine\n");
 }

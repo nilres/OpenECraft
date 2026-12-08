@@ -946,7 +946,7 @@ fn a_failed_record_does_not_fail_the_commit_nor_the_next_one() {
 }
 
 #[test]
-fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
+fn an_older_gitignore_gets_the_lines_of_the_record_the_cache_and_the_backup() {
     let dir = temp_dir("old-ignore").join("plant");
     let prj = demo_project();
     let folder = ProjectFolder::create(&dir, &prj).unwrap();
@@ -1041,7 +1041,7 @@ fn a_failed_backup_is_tried_again_the_same_day() {
 }
 
 #[test]
-fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record() {
+fn the_lines_added_to_an_older_gitignore_are_those_of_the_record_the_cache_and_the_backup() {
     let lines: Vec<&str> = IGNORE.lines().collect();
     assert!(OWN_FILES.iter().all(|own| lines.contains(own)), "{OWN_FILES:?}");
     assert!(OWN_FILES.contains(&format!("/{NON_PROJECT_FILE}").as_str()));

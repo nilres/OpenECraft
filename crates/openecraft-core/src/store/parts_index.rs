@@ -31,6 +31,10 @@ pub const FILE: &str = "parts-index.json";
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
 pub const VERSION: u32 = 1;
+/// The `.gitignore` the cache folder gets: nothing of it goes into git.
+const IGNORE: &[u8] = b"# OpenECraft: caches, rebuilt when missing
+*
+";
 
 /// A library file of a part as the index knows it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -75,7 +79,16 @@ struct Disk {
     version: u32,
     /// The searched fields ([`TEXT_FIELDS`]): an index of other fields is built anew.
     fields: Vec<String>,
+    /// What the entries depend on besides the fields ([`build`]): an index of another build is built anew.
+    build: String,
     files: BTreeMap<String, Entry>,
+}
+
+/// What the hashes and texts of the entries depend on besides [`TEXT_FIELDS`]: the case tables
+/// of Unicode (`to_lowercase`) and the serialization of a part ([`record`] of an empty one).
+pub fn build() -> String {
+    let (major, minor, update) = char::UNICODE_VERSION;
+    format!("unicode {major}.{minor}.{update}, part {}", &record(&Part::default())[..16])
 }
 
 /// What [`open`] did to bring the index up to date.
@@ -94,18 +107,20 @@ impl PartsIndex {
     /// these searched fields.
     pub fn decode(bytes: &[u8]) -> Option<PartsIndex> {
         let disk: Disk = serde_json::from_slice(bytes).ok()?;
-        (disk.format == FORMAT && disk.version == VERSION && disk.fields == TEXT_FIELDS).then_some(PartsIndex { files: disk.files })
+        (disk.format == FORMAT && disk.version == VERSION && disk.fields == TEXT_FIELDS && disk.build == build()).then_some(PartsIndex { files: disk.files })
     }
 
     /// The bytes of the file of the index.
     pub fn encode(&self) -> Vec<u8> {
-        let disk = Disk { format: FORMAT.into(), version: VERSION, fields: TEXT_FIELDS.map(String::from).to_vec(), files: self.files.clone() };
+        let disk = Disk { format: FORMAT.into(), version: VERSION, fields: TEXT_FIELDS.map(String::from).to_vec(), build: build(), files: self.files.clone() };
         serde_json::to_vec(&disk).unwrap_or_default()
     }
 
-    /// The texts of those parts of the project (`own`) that are as their files were indexed:
-    /// what a search narrows by. Built for the parts as they are now; a change of the parts
-    /// needs a new one.
+    /// The texts of those parts of the project (`own`) that are as their files were indexed,
+    /// by their place in `own`: what a search of `own` narrows by. Each part is compared with
+    /// the entries of its number by its own hash, so a part that shares its number with
+    /// another is judged by its own text. Built for the parts as they are now: build it again
+    /// for parts that changed (it hashes them, reading no file).
     pub fn narrowing(&self, own: &[Part]) -> Narrowing {
         let mut by_number: HashMap<&str, Vec<&Entry>> = HashMap::new();
         for entry in self.files.values() {
@@ -113,10 +128,10 @@ impl PartsIndex {
         }
         let texts = own
             .iter()
-            .filter_map(|p| {
+            .map(|p| {
                 let entries = by_number.get(p.number.as_str())?;
                 let record = record(p);
-                entries.iter().find(|e| e.record == record).map(|e| (p.number.clone(), e.text.clone()))
+                entries.iter().find(|e| e.record == record).map(|e| e.text.clone())
             })
             .collect();
         Narrowing { texts }
@@ -124,33 +139,35 @@ impl PartsIndex {
 }
 
 /// The searched texts of the parts of the project the index holds as they are in memory, by
-/// number ([`PartsIndex::narrowing`]).
+/// their place in the list it was built for ([`PartsIndex::narrowing`]).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Narrowing {
-    texts: HashMap<String, String>,
+    texts: Vec<Option<String>>,
 }
 
 impl Narrowing {
     /// The number of parts known.
     pub fn len(&self) -> usize {
-        self.texts.len()
+        self.texts.iter().flatten().count()
     }
 
     pub fn is_empty(&self) -> bool {
-        self.texts.is_empty()
+        self.len() == 0
     }
 
-    /// Which of `parts` may match all `words` (in lower case): those not known and those whose
-    /// text holds every word. None when the index cannot tell (a word holding a line end).
-    fn narrow<'a>(&self, words: &[String], parts: impl IntoIterator<Item = &'a Part>) -> Option<Vec<&'a Part>> {
-        if words.iter().any(|w| w.contains('\n')) {
+    /// Which of `own` (the list it was built for) may match all `words` (in lower case):
+    /// those not known and those whose text holds every word. None when it cannot tell (a word
+    /// holding a line end, or another list).
+    fn narrow<'a>(&self, words: &[String], own: &'a [Part]) -> Option<Vec<&'a Part>> {
+        if words.iter().any(|w| w.contains('\n')) || own.len() != self.texts.len() {
             return None;
         }
-        Some(parts.into_iter().filter(|p| self.texts.get(&p.number).is_none_or(|text| words.iter().all(|w| text.contains(w.as_str())))).collect())
+        Some(own.iter().zip(&self.texts).filter(|(_, text)| text.as_ref().is_none_or(|text| words.iter().all(|w| text.contains(w.as_str())))).map(|(p, _)| p).collect())
     }
 
-    /// The parts of the project (`own`) that may hold the filter text `text` as
-    /// [`Part::matches_text`] looks for it: a list to filter as before, with fewer parts.
+    /// The parts of the project (`own`, the list it was built for) that may hold the filter
+    /// text `text` as [`Part::matches_text`] looks for it: a list to filter as before, with
+    /// fewer parts.
     pub fn filter_text<'a>(&self, text: &str, own: &'a [Part]) -> Vec<&'a Part> {
         if text.is_empty() {
             return own.iter().collect();
@@ -158,7 +175,7 @@ impl Narrowing {
         self.narrow(&[text.to_lowercase()], own).unwrap_or_else(|| own.iter().collect())
     }
 
-    /// [`PartQuery::search`] of the parts of the project (`own`, which the narrowing is of)
+    /// [`PartQuery::search`] of the parts of the project (`own`, the list it was built for)
     /// and `others` (the built-in catalog), with the same result.
     pub fn search(&self, query: &PartQuery, own: &[Part], others: &[&Part], revision: u64) -> SearchResult {
         let words: Vec<String> = query.q.as_deref().unwrap_or("").split_whitespace().map(str::to_lowercase).collect();
@@ -179,6 +196,11 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
         return None;
     }
     fs.create_dir_all(&cache).ok()?;
+    // The cache ignores itself, also in a folder whose `.gitignore` does not list it yet.
+    let ignore = cache.join(".gitignore");
+    if !fs.exists(&ignore) && fs.link_target(&ignore).is_none() {
+        fs.create_new(&ignore, IGNORE).ok()?;
+    }
     // Taken before the folder is listed (`stamps::check`); none: nothing can be written.
     let taken = stamps::now(fs, &cache)?;
     let known = fs.read(&path).ok().and_then(|bytes| PartsIndex::decode(&bytes));
@@ -213,9 +235,23 @@ pub fn open(fs: &dyn FileSystem, dir: &Path) -> Option<(PartsIndex, Refresh)> {
         }
     }
     if refresh.rebuilt || index != known {
-        refresh.written = fs.write_atomic(&path, &index.encode()).is_ok();
+        refresh.written = write(fs, &path, &index.encode());
     }
     Some((index, refresh))
+}
+
+/// Writes the index through a temporary file of a name of its own, made new: never through
+/// a link or file another program put at its place. Whether it was written.
+fn write(fs: &dyn FileSystem, path: &Path, bytes: &[u8]) -> bool {
+    let tmp = path.with_file_name(format!("{FILE}.{:016x}.tmp", fs.nonce()));
+    if fs.create_new(&tmp, bytes).is_err() {
+        return false;
+    }
+    let done = fs.rename(&tmp, path).is_ok();
+    if !done {
+        let _ = fs.remove_file(&tmp);
+    }
+    done
 }
 
 #[cfg(test)]

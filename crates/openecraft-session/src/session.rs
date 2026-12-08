@@ -3,7 +3,7 @@
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
 use openecraft_core::store::split_folder::Tracked;
-use openecraft_core::store::parts_index::Narrowing;
+use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
@@ -181,9 +181,9 @@ pub struct Session {
     /// The history revision and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
-    /// The narrowing of the search index of the parts of the folder ([`Session::parts_index`])
-    /// at a history state of the project of a file; none without a folder or index.
-    parts_index: Option<(u64, Option<String>, Option<Arc<Narrowing>>)>,
+    /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
+    /// state of the project of a file; none inside without a folder or index.
+    parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
@@ -610,20 +610,20 @@ impl Session {
         }
     }
 
-    /// What the search index of the parts of the project folder (`.cache/parts-index.json`,
-    /// roadmap 3.10) narrows a search of the project's parts by: brought up to date with the
-    /// part files once per history state, and only for the parts in memory that are as their
-    /// files (a part edited here or changed by another program is always searched). None
-    /// without a folder, or when the folder cannot hold the index. Reads the folder: call it
-    /// only for a search.
-    pub fn parts_index(&mut self) -> Option<Arc<Narrowing>> {
+    /// The search index of the parts of the project folder (`.cache/parts-index.json`, roadmap
+    /// 3.10), brought up to date with the part files once per history state. A search narrows by
+    /// [`PartsIndex::narrowing`] of the parts as they are when it runs, so a part edited since
+    /// (also before a commit) or changed by another program is always searched. None without a
+    /// folder, or when the folder cannot hold the index. Reads the folder: call it only for a
+    /// search.
+    pub fn parts_index(&mut self) -> Option<Arc<PartsIndex>> {
         let state = self.history.state();
         if !self.parts_index.as_ref().is_some_and(|(at, file, _)| *at == state && *file == self.file_name) {
             let folder = self.file_name.as_deref().filter(|_| self.stored.is_some()).and_then(|f| ProjectFolderStore::open(std::path::Path::new(f)).ok());
-            let narrowing = folder.and_then(|store| store.parts_index()).map(|(index, _)| Arc::new(index.narrowing(&self.prj.parts)));
-            self.parts_index = Some((state, self.file_name.clone(), narrowing));
+            let index = folder.and_then(|store| store.parts_index()).map(|(index, _)| Arc::new(index));
+            self.parts_index = Some((state, self.file_name.clone(), index));
         }
-        self.parts_index.as_ref().and_then(|(_, _, narrowing)| narrowing.clone())
+        self.parts_index.as_ref().and_then(|(_, _, index)| index.clone())
     }
 
     /// Changes since the last save (undo back to the saved state leaves none).

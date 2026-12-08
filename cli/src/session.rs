@@ -447,7 +447,9 @@ impl Session {
     pub fn search_local(&self, query: &PartQuery) -> SearchResult {
         let prj = self.project.as_ref();
         let local = openecraft_core::parts::local_parts(prj);
-        let folder = self.path.as_deref().filter(|path| layout::is_manifest(path));
+        // A query without words keeps every part: nothing to narrow.
+        let words = query.q.as_deref().is_some_and(|q| !q.trim().is_empty());
+        let folder = self.path.as_deref().filter(|path| words && layout::is_manifest(path));
         let mut cached = self.parts_index.borrow_mut();
         if let (Some(_), Some(path)) = (prj, folder) {
             if cached.as_ref().is_none_or(|(at, _)| at != path) {

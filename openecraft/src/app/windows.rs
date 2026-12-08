@@ -469,7 +469,9 @@ impl App {
         self.parts_ui.no_project = self.closed;
         // Built only for a search, so that an edit does not read the part files.
         let index = if self.parts_ui.filters_project_text() { self.session.parts_index() } else { None };
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), index.as_deref());
+        // Against the parts as they are now: the pane edits them between commits.
+        let narrowing = index.map(|index| index.narrowing(&self.session.prj.parts));
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), narrowing.as_ref());
         self.parts_actions(&ctx, actions);
     }
 

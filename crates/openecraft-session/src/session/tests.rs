@@ -2272,11 +2272,27 @@ fn a_part_file_another_program_changed_keeps_the_part_in_memory_in_the_parts_fil
     ProjectFolder::open(&manifest).unwrap().save(&theirs).unwrap();
     s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
     s.commit(true);
-    let narrowing = s.parts_index().expect("a folder has an index");
+    let index = s.parts_index().expect("a folder has an index");
+    let narrowing = index.narrowing(&s.prj.parts);
     let kept: Vec<&str> = narrowing.filter_text(&old, &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
     assert!(kept.contains(&number.as_str()), "{kept:?}");
     assert!(kept.len() < s.prj.parts.len(), "the index narrows the other parts");
     let plain: Vec<&str> = s.prj.parts.iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect();
     assert_eq!(narrowing.filter_text(&old, &s.prj.parts).into_iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect::<Vec<_>>(), plain);
     assert!(Session::new(demo_project(), None).parts_index().is_none(), "no folder, no index");
+}
+
+#[test]
+fn a_part_edited_before_a_commit_is_filtered_by_its_text_in_memory() {
+    let (_dir, manifest) = project_folder("parts-index-uncommitted");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let index = s.parts_index().expect("a folder has an index");
+    let number = s.prj.parts[0].number.clone();
+    // The parts pane edits a part between commits: the index of this state still has the old text.
+    s.prj.legacy_mut().parts[0].description = "Dingo".into();
+    let again = s.parts_index().unwrap();
+    assert!(Arc::ptr_eq(&index, &again), "the disk index is kept for the state");
+    let kept: Vec<&str> = again.narrowing(&s.prj.parts).filter_text("dingo", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
 }
