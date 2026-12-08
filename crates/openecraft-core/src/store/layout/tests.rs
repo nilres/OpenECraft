@@ -2223,3 +2223,39 @@ fn an_archive_of_a_folder_with_the_further_kinds_needs_archive_version_5() {
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let _ = std::fs::remove_dir_all(&base);
 }
+
+/// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
+fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
+    let mut out = BTreeMap::new();
+    for path in files {
+        let rel = rel_path(dir, path);
+        if !library::is_file(&rel) || rel.ends_with(".order.json") {
+            continue;
+        }
+        let file: serde_json::Value = serde_json::from_slice(&fs.read(path).unwrap()).unwrap();
+        let key = (file["kind"].as_str().unwrap().to_string(), file["key"].as_str().unwrap().to_string());
+        out.insert(key, (file["id"].as_str().unwrap().to_string(), library::item_hash(&file["item"])));
+    }
+    out
+}
+
+#[test]
+fn the_hash_of_every_item_of_every_example_is_that_of_the_item_of_its_file_and_a_repeated_save_keeps_it() {
+    for example in crate::sample::EXAMPLES {
+        let memory = fsys::MemoryFs::shared();
+        let mem: Fs = memory.clone();
+        let dir = PathBuf::from(format!("/mem/hashes/{}", example.key));
+        let prj = (example.build)();
+        let folder = ProjectFolder::create_in(&mem, &dir, &prj).unwrap();
+        let loaded = folder.load().unwrap().project;
+        let written = item_hashes(&mem, &memory.files(), &dir);
+        let listed: BTreeMap<(String, String), (String, String)> = library::items(&loaded).unwrap().into_iter().map(|i| ((i.kind, i.key), (i.id, i.hash))).collect();
+        assert!(!listed.is_empty(), "{}", example.key);
+        assert_eq!(listed, written, "{}", example.key);
+        // Saved again, no file and no hash changes.
+        assert_eq!(folder.save(&loaded).unwrap().changed, 0, "{}", example.key);
+        assert_eq!(item_hashes(&mem, &memory.files(), &dir), written, "{}", example.key);
+        let again = folder.load().unwrap().project;
+        assert_eq!(library::items(&again).unwrap(), library::items(&loaded).unwrap(), "{}", example.key);
+    }
+}

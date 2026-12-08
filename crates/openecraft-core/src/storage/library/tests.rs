@@ -654,3 +654,71 @@ fn the_files_of_layout_8_hold_no_library_files_of_the_further_kinds() {
     assert!(!old.keys().any(|p| KINDS[FIRST_KINDS..].iter().any(|k| p.starts_with(&item_dir(k)) || *p == order_path(k))));
     assert!(std::str::from_utf8(&old[storage::INDEX]).unwrap().contains("plot_table"));
 }
+
+#[test]
+fn the_hash_of_an_item_does_not_change_with_key_order_or_blanks() {
+    let a: Value = serde_json::from_str(r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#).unwrap();
+    let b: Value = serde_json::from_str("{\"body\":{\"z\":[{\"a\":false,\"b\":true}],\n\t\"h\":null,\"w\":10},\"pins\":[1,2.5,\"x\"],\"key\":\"K1\"}").unwrap();
+    let hash = item_hash(&a);
+    assert_eq!(hash, item_hash(&b));
+    assert!(hash.len() == 64 && hash.chars().all(|c| c.is_ascii_hexdigit()), "{hash}");
+    // Any field, also inside, and the order of a list change it.
+    for other in [
+        r#"{"key": "K2", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [2.5, 1, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 11, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": true}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}, "new": 0}"#,
+    ] {
+        assert_ne!(item_hash(&serde_json::from_str(other).unwrap()), hash, "{other}");
+    }
+}
+
+/// The hash of the item `key` of `kind` among the items of `prj`.
+fn hash_of(prj: &Project, kind: &str, key: &str) -> String {
+    items(prj).unwrap().into_iter().find(|i| i.kind == kind && i.key == key).unwrap_or_else(|| panic!("no {kind} {key}")).hash
+}
+
+#[test]
+fn every_kind_is_listed_with_the_id_and_hash_of_its_file() {
+    let prj = with_every_kind();
+    let listed = items(&prj).unwrap();
+    let kinds: BTreeSet<&str> = listed.iter().map(|i| i.kind.as_str()).collect();
+    assert_eq!(kinds, KINDS.iter().map(|k| k.name).collect());
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for item in &listed {
+        assert_eq!(item.id, prj.library_id(&item.kind, &item.key), "{item:?}");
+        let (path, content) = files.iter().filter(|(p, _)| p.starts_with(&format!("{DIR}/{STANDARD}/{}/", item.kind))).find(|(_, c)| serde_json::from_slice::<Value>(c).unwrap()["key"] == item.key.as_str()).unwrap();
+        let file: Value = serde_json::from_slice(content).unwrap();
+        assert_eq!(item_hash(&file["item"]), item.hash, "{path}");
+    }
+}
+
+#[test]
+fn the_hash_does_not_change_with_the_id_and_changes_with_the_content_and_a_rename() {
+    let prj = with_every_kind();
+    let (symbol, title_block) = (hash_of(&prj, "symbol", "user:x"), hash_of(&prj, "title_block", "TB"));
+    // Another ID: the same hash.
+    let mut other = prj.clone();
+    other.library_ids.entry("symbol".into()).or_default().insert("user:x".into(), "0193a4c2-0000-7000-8000-000000000001".into());
+    let item = items(&other).unwrap().into_iter().find(|i| i.key == "user:x").unwrap();
+    assert_eq!((item.id.as_str(), item.hash), ("0193a4c2-0000-7000-8000-000000000001", symbol.clone()));
+    // A field of the content.
+    let mut edited = prj.clone();
+    edited.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "Y".into();
+    assert_ne!(hash_of(&edited, "symbol", "user:x"), symbol);
+    edited.electrical.rule_sets.iter_mut().find(|r| r.name == "Plant rules").unwrap().active = false;
+    assert_ne!(hash_of(&edited, "rule_set", "Plant rules"), hash_of(&prj, "rule_set", "Plant rules"));
+    // A rename of a list kind and of a whole-file kind; the ID follows.
+    let mut renamed = prj.clone();
+    renamed.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().key = "user:y".into();
+    renamed.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().name = "TB2".into();
+    renamed.follow_library_ids(&prj);
+    assert_ne!(hash_of(&renamed, "symbol", "user:y"), symbol);
+    assert_ne!(hash_of(&renamed, "title_block", "TB2"), title_block);
+    assert_eq!(renamed.library_id("symbol", "user:y"), prj.library_id("symbol", "user:x"));
+    // Other items keep their hash.
+    assert_eq!(hash_of(&renamed, "rule_set", "Plant rules"), hash_of(&prj, "rule_set", "Plant rules"));
+}

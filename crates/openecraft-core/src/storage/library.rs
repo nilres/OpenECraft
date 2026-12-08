@@ -627,6 +627,77 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
     records.write(files)
 }
 
+/// A library item of the project as its file holds it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Item {
+    pub kind: String,
+    pub key: String,
+    pub id: String,
+    /// [`item_hash`] of its content.
+    pub hash: String,
+}
+
+/// The content hash of an item: the `item` of its file with the keys of every object sorted
+/// and no blanks, hashed with BLAKE3 (64 hex digits). The envelope (ID, kind, key, name) is
+/// not hashed, the naming field of the item is: a rename changes the hash.
+pub fn item_hash(item: &Value) -> String {
+    let mut normal = String::new();
+    normal_form(item, &mut normal);
+    crate::storage::stamps::hash(normal.as_bytes())
+}
+
+fn normal_form(value: &Value, out: &mut String) {
+    match value {
+        Value::Object(map) => {
+            let mut fields: Vec<(&String, &Value)> = map.iter().collect();
+            fields.sort_by_key(|(key, _)| *key);
+            out.push('{');
+            for (i, (key, value)) in fields.into_iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::from(key.as_str()).to_string());
+                out.push(':');
+                normal_form(value, out);
+            }
+            out.push('}');
+        }
+        Value::Array(list) => {
+            out.push('[');
+            for (i, value) in list.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                normal_form(value, out);
+            }
+            out.push(']');
+        }
+        other => out.push_str(&other.to_string()),
+    }
+}
+
+/// The library items of the project with their hashes, from the files a project folder
+/// writes for it ([`extract`]), so that a hash equals that of the item in its file. An item
+/// without a file of its own (an empty or a repeated key) is not listed.
+pub fn items(prj: &Project) -> Result<Vec<Item>, String> {
+    let mut files = crate::storage::split(prj)?;
+    extract(&mut files)?;
+    items_of(&files)
+}
+
+/// The items of the library files among `files`, by kind (in the order of the kinds) and path.
+pub fn items_of(files: &Files) -> Result<Vec<Item>, String> {
+    let mut out = Vec::new();
+    for kind in &KINDS {
+        let dir = item_dir(kind);
+        for (path, content) in files.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
+            let envelope: Envelope<Value> = serde_json::from_slice(content).map_err(|e| tr_fmt!("Not a valid project file: {}", format!("{path}: {e}")))?;
+            out.push(Item { kind: kind.name.into(), hash: item_hash(&envelope.item), key: envelope.key, id: envelope.id });
+        }
+    }
+    Ok(out)
+}
+
 /// The files of the project as a folder of layout 8 (split layout 5) held them: the library
 /// file of a part named as its record file of split layout 5, without its folder.
 #[cfg(test)]
