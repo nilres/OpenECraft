@@ -113,7 +113,7 @@ everything and runs for every analysis; `reg.check(…).check_reads(&[Area::Page
 (or `Check::reading` of a built-in one) finds the issues through the same `Reader`, and
 `Check::declared` compares a slice of the project instead; their issues are kept in the
 `CheckQueries` of the session's `QueryDb` while what they read and the language do not
-change. `Area::Ends` (the wire ends of the analysis), `Area::Forms` and `Area::Template` serve
+change. `Area::Ends` (the wire ends of the analysis), `Area::Forms`, `Area::Template` and `Area::Info` (the project information) serve
 reports and checks alike. A read of an area a check did not declare is named by
 `CheckQueries::undeclared`. A registry
 entry is the unit of the query; no front end keeps its own cache beside it. A report of an external plugin declares its reads with `reads` in its entry of `describe`: a list of

@@ -118,7 +118,7 @@ pub fn builtin() -> Vec<Report> {
 /// `openecraft/src/conventions/reads_everything.txt`). A function gets a [`Reader::view`] of its areas, so a
 /// field it did not declare is empty and a test on the examples shows it.
 fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
-    use Area::{Connections, Index, Layout, Netlist, Open, Pages, Parts, Rest};
+    use Area::{Connections, Index, Info, Layout, Netlist, Open, Pages, Parts, Rest};
     let layout_and_parts = |f: fn(&Project) -> Table| -> Option<(Vec<Area>, Arc<ReadsFn>)> { Some((vec![Layout, Parts], Arc::new(move |rd: &Reader| Ok(f(&rd.view(&[Layout, Parts])))))) };
     let project: [Area; 2] = [Pages, Rest];
     match k {
@@ -128,6 +128,8 @@ fn reads(k: ReportKind) -> Option<(Vec<Area>, Arc<ReadsFn>)> {
         ReportKind::TerminalStripOverview => Some((vec![Pages, Rest, Netlist, Open], Arc::new(move |rd: &Reader| Ok(diagrams::strip_overview(&rd.view(&project), rd.netlist(), rd.open()))))),
         ReportKind::DeviceConnections => Some((vec![Pages, Rest, Index, Connections], Arc::new(move |rd: &Reader| Ok(diagrams::device_connections(&rd.view(&project), rd.index(), rd.connections()))))),
         ReportKind::CopperBars => layout_and_parts(copper_bars),
+        // The property columns read the project information when a format shows it (`project.name`).
+        ReportKind::DeviceList => Some((vec![Pages, Rest, Info, Index], Arc::new(move |rd: &Reader| Ok(device_list(&rd.view(&[Pages, Rest, Info]), rd.index(), &openecraft_core::tables::ViewUnits::new()))))),
         _ => None,
     }
 }

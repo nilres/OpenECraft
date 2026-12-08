@@ -360,3 +360,85 @@ fn two_blocks_of_one_report_compute_its_table_once() {
     assert_eq!(openecraft_core::report_blocks::follow(&mut prj, &an), 2);
     assert_eq!(an.reports_computed(), 1);
 }
+
+fn same_as_the_function(prj: &Project, an: &Analysis, reports: &[Report], kinds: &[ReportKind], on: &str) {
+    for k in kinds {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        assert_eq!(*an.report(prj, *k).unwrap(), (r.run)(prj, an).unwrap(), "{k:?} on {on}");
+    }
+    assert!(an.reports_undeclared().is_empty(), "{on}: {:?}", an.reports_undeclared());
+}
+
+#[test]
+fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
+    let reports = builtin();
+    let r = reports.iter().find(|r| r.name == ReportKind::DeviceList.name()).unwrap();
+    assert!(r.reads.is_some() && !r.areas.is_empty(), "the device list declares its reads");
+    let mut projects = vec![("demo".to_string(), openecraft_core::sample::demo_project()), ("bench".to_string(), openecraft_core::sample::bench_project(60, 2026))];
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    projects.push(("frames".to_string(), with_frames()));
+    for (on, prj) in &projects {
+        let an = analysis(prj, &mut QueryDb::default(), &reports);
+        same_as_the_function(prj, &an, &reports, &[ReportKind::DeviceList], on);
+    }
+}
+
+#[test]
+fn the_device_list_is_kept_by_an_unrelated_edit_and_computed_again_by_its_own() {
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    let before = first.report(&prj, ReportKind::DeviceList).unwrap();
+    assert_eq!(first.reports_computed(), 1);
+
+    // The revisions, the report blocks, the layers and the counter of ids are not read; neither is another
+    // analysis of the same project.
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.layers.push(Default::default());
+    prj.next_id += 10;
+    for _ in 0..2 {
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, ReportKind::DeviceList).unwrap()));
+        assert_eq!(an.reports_computed(), 1);
+        assert!(an.reports_undeclared().is_empty());
+    }
+
+    // The project info is read (a property can show it), so are a page and the devices.
+    prj.info.name.push('x');
+    let an = analysis(&prj, &mut cache, &reports);
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "the info edited");
+    assert_eq!(an.reports_computed(), 2);
+    prj.pages[0].description.push('x');
+    let an = analysis(&prj, &mut cache, &reports);
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "a page edited");
+    assert_eq!(an.reports_computed(), 3);
+    let tag = an.index.sorted_tags()[0].clone();
+    prj.devices.entry(tag).or_default().description = "Described E3".into();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(after.rows.iter().any(|r| r.iter().any(|c| c == "Described E3")));
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "a device edited");
+    assert_eq!(an.reports_computed(), 4);
+}
+
+#[test]
+fn the_device_list_follows_the_project_info_a_property_of_the_devices_shows() {
+    use openecraft_core::model::properties::{FormatDef, Group, ObjectClass, PropDef};
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    let plant = PropDef { key: "user.plant".into(), name: "Plant".into(), class: ObjectClass::Device, group: Group::User, format: FormatDef { text: "project.name".into(), ..Default::default() }, ..Default::default() };
+    openecraft_core::properties::define(&mut prj, plant).unwrap();
+    prj.info.name = "Plant A".into();
+    let mut cache = QueryDb::default();
+    let an = analysis(&prj, &mut cache, &reports);
+    let before = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(before.rows.iter().any(|r| r.iter().any(|c| c == "Plant A")), "the property column shows the project name");
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant A");
+    prj.info.name = "Plant B".into();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(after.rows.iter().any(|r| r.iter().any(|c| c == "Plant B")));
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant B");
+}

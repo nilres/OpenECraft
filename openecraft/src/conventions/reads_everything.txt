@@ -8,7 +8,6 @@
 # nothing asserts it). Declare the first entries next.
 check cable_sizing 1199.6
 report bill_of_materials 692.8
-report device_list 566.5
 report marking 260.1
 report terminal_connections 205.9
 report structure_overview 163.7
