@@ -38,13 +38,38 @@ fn with_cache(folder: &ProjectFolder, cache: Option<Context>) -> ProjectFolder {
     folder
 }
 
-/// A file system in memory that records the files read and refuses to remove the files
-/// whose path ends with `refused`.
+/// A file system in memory that records the files read, refuses to remove the files
+/// whose path ends with `refused`, and before the next time is taken in a folder
+/// (`stamps::CLOCK`) does what `before_clock` says.
 #[derive(Debug, Default)]
 struct Watched {
     inner: Arc<MemoryFs>,
     reads: Mutex<Vec<PathBuf>>,
     refused: Mutex<Option<String>>,
+    before_clock: Mutex<Option<Foreign>>,
+}
+
+/// Another program replaces `from` by `to` in the file `path`, then `wait` passes.
+#[derive(Debug)]
+struct Foreign {
+    path: PathBuf,
+    from: &'static str,
+    to: &'static str,
+    wait: std::time::Duration,
+}
+
+impl Watched {
+    fn clock(&self, path: &Path) {
+        if !path.ends_with(stamps::CLOCK) {
+            return;
+        }
+        if let Some(foreign) = self.before_clock.lock().unwrap().take() {
+            let text = String::from_utf8(self.inner.read(&foreign.path).unwrap()).unwrap();
+            assert!(text.contains(foreign.from));
+            self.inner.write(&foreign.path, text.replacen(foreign.from, foreign.to, 1).as_bytes()).unwrap();
+            self.inner.advance(foreign.wait);
+        }
+    }
 }
 
 impl FileSystem for Watched {
@@ -53,9 +78,11 @@ impl FileSystem for Watched {
         self.inner.read(path)
     }
     fn write(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.clock(path);
         self.inner.write(path, bytes)
     }
     fn create_new(&self, path: &Path, bytes: &[u8]) -> std::io::Result<()> {
+        self.clock(path);
         self.inner.create_new(path, bytes)
     }
     fn rename(&self, from: &Path, to: &Path) -> std::io::Result<()> {
@@ -425,6 +452,26 @@ fn a_save_leaves_stamps_the_next_opens_find_clean() {
     let first = fs.read(&cache_path()).unwrap();
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
     assert!(fs.read(&cache_path()).unwrap() == first, "no stamp to take anew: the files are clean");
+}
+
+#[test]
+fn a_file_another_program_wrote_in_the_time_step_of_a_save_is_hashed_again() {
+    // Time steps of 2 seconds: another program writes a page file the save wrote, with the
+    // same size, in the time step of the save, and time passes before the save takes the
+    // time for the stamps of its cache.
+    let watched = Arc::new(Watched { inner: Arc::new(MemoryFs::coarse()), ..Default::default() });
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    prj.pages[0].name = "Saved".into();
+    let page = dir().join(sections::page_section(prj.pages[0].id));
+    *watched.before_clock.lock().unwrap() = Some(Foreign { path: page, from: "\"Saved\"", to: "\"Other\"", wait: std::time::Duration::from_secs(5) });
+    folder.save(&prj).unwrap();
+    assert!(watched.before_clock.lock().unwrap().is_none(), "the save took the time");
+    watched.inner.advance(std::time::Duration::from_secs(5));
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Written, "the stamp of the save is never taken for the file another program wrote");
+    assert_eq!(loaded.project.pages[0].name, "Other");
 }
 
 #[test]

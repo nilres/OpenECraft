@@ -1039,16 +1039,38 @@ fn attribute_own_files(fs: &dyn FileSystem, dir: &Path, from: u32) -> Result<(),
 
 /// Stamps the files of `seen` again at `taken`, a time of the file system after a save wrote
 /// them, so that the next check finds them clean instead of hashing them: the stamps a save
-/// takes have the time of the write (racily clean) or none (a file left as it was). A file
-/// whose size or time changed since its stamp keeps it.
+/// takes have the time of the write (racily clean) or none (a file left as it was). A stamp
+/// clean on its size and times alone keeps its hash; a racily clean one or one without a
+/// time is read and hashed again first, since another program may have written the file
+/// in the time step of the save with the same size, and keeps its stamp when the hash
+/// differs. A file whose size or times changed since its stamp keeps it too, as does a link.
 fn restamp(fs: &dyn FileSystem, dir: &Path, seen: &mut Seen, taken: std::time::SystemTime) {
-    for (rel, stamp) in seen.stamps.iter_mut().filter(|(_, s)| !s.hash.is_empty() && s.taken.is_none_or(|t| t < taken)) {
-        let path = dir.join(rel);
-        let Ok(stat) = fs.stat(&path) else { continue };
-        if stamp.modified.is_some() && (stamp.len != stat.len || stamp.modified != stat.modified) {
-            continue;
+    let due: Vec<(String, PathBuf, Stat)> = seen
+        .stamps
+        .iter()
+        .filter(|(_, s)| !s.hash.is_empty() && s.modified.is_some() && s.taken.is_none_or(|t| t < taken))
+        .filter_map(|(rel, _)| {
+            // A link is hashed at every check (`storage::stamps::stamp`): it gets no time.
+            let path = dir.join(rel);
+            let stat = fs.stat(&path).ok().filter(|_| fs.link_target(&path).is_none())?;
+            Some((rel.clone(), path, stat))
+        })
+        .collect();
+    let resolution = stamps::resolution(due.iter().map(|(_, _, stat)| stat));
+    let stamped = crate::parallel::par_map(&due, |(rel, path, stat)| -> Option<Stamp> {
+        let stamp = seen.stamps.get(rel)?;
+        if (stamp.len, stamp.modified, stamp.changed, stamp.inode) != (stat.len, stat.modified, stat.changed, stat.inode) {
+            return None;
         }
-        *stamp = stamps::stamp(fs, &path, &stat, std::mem::take(&mut stamp.hash), Some(taken));
+        if stamp.racy(resolution) && fs.read(path).ok().is_none_or(|content| stamps::hash(&content) != stamp.hash) {
+            return None;
+        }
+        Some(Stamp::new(stat, stamp.hash.clone(), Some(taken)))
+    });
+    for ((rel, _, _), stamp) in due.iter().zip(stamped) {
+        if let Some(stamp) = stamp {
+            seen.stamps.insert(rel.clone(), stamp);
+        }
     }
 }
 
