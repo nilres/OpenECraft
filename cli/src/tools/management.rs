@@ -4,6 +4,7 @@
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
+use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
@@ -53,6 +54,18 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: batch_project_properties,
+    },
+    Tool {
+        name: "copy_project",
+        help: tr_const!("Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied"),
+        params: &[
+            param("folder", Kind::Str, tr_const!("Folder the copies go into")),
+            optional("files", Kind::Str, tr_const!("Project files, folders (.oecproj), split projects (.oecp) or archives to copy, separated by ';'")),
+            optional("scope", Kind::Str, tr_const!("What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)")),
+            optional("name", Kind::Str, tr_const!("Name of the copy and its file (one project only), without the characters file systems refuse")),
+        ],
+        needs_project: false,
+        run: copy_project,
     },
     Tool {
         name: "archive_project",
@@ -230,6 +243,49 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
                 out.push(item);
             }
         }
+    }
+    Ok(json!(out))
+}
+
+fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let to = Path::new(a.req("folder"));
+    let scope = project_copy::Scope::parse(a.str("scope").unwrap_or("full"))?;
+    let name = a.str("name");
+    if let Some(name) = name {
+        projects::check_name(name)?;
+    }
+    let files: Vec<PathBuf> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|f| !f.is_empty()).map(PathBuf::from).collect();
+    if files.len() > 1 && name.is_some() {
+        return Err(tr("A name is given to the copy of one project only").into());
+    }
+    std::fs::create_dir_all(to).map_err(|e| tr_fmt!("Cannot write {}: {}", to.display(), openecraft_i18n::io_error(&e)))?;
+    if files.is_empty() {
+        // The open project as it is now, unsaved changes included.
+        let prj = s.project()?;
+        let base = name.map(str::trim).map(String::from).or_else(|| s.path.as_deref().and_then(Path::file_stem).map(|f| f.to_string_lossy().to_string())).unwrap_or_else(|| prj.info.name.clone());
+        projects::check_name(&base)?;
+        let src = s.path.clone().unwrap_or_else(|| PathBuf::from(format!("{base}.{}", layout::EXT)));
+        let path = project_copy::target(&src, to, &base);
+        if path.exists() {
+            return Err(tr_fmt!("{} exists already: nothing was written over", path.display()));
+        }
+        let mut copy = project_copy::copy(prj, scope);
+        if let Some(name) = name {
+            copy.info.name = name.trim().to_string();
+        }
+        if let Some(dir) = path.parent() {
+            std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
+        }
+        projects::write_new(&path, &copy, &today(), s.plugins.reports().cloned().collect())?;
+        return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": copy.pages.len() }]));
+    }
+    let mut out = Vec::new();
+    for file in files {
+        let item = match project_copy::copy_into(&file, to, scope, name, &today(), s.plugins.reports().cloned().collect()) {
+            Ok(path) => json!({ "from": file.display().to_string(), "file": path.display().to_string(), "scope": scope.key() }),
+            Err(e) => json!({ "from": file.display().to_string(), "error": e }),
+        };
+        out.push(item);
     }
     Ok(json!(out))
 }

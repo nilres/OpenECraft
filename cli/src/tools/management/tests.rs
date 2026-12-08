@@ -351,3 +351,42 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert!(dir.join("other.oec").is_file());
     assert!(!dir.join("other.oecz.format0.bak").exists());
 }
+
+#[test]
+fn projects_are_copied_by_scope_into_a_folder() {
+    let dir = temp_dir("mgmt-copy");
+    let a = save_project(&dir, "a.oec", "Line A", "ACME");
+    let b = save_project(&dir, "b.oec", "Line B", "ACME");
+    let to = dir.join("copies");
+    let mut s = demo_session();
+
+    // Several projects at once, each stored as its original.
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "files": format!("{a};{b}"), "scope": "header" })).unwrap();
+    assert_eq!(out.as_array().unwrap().len(), 2);
+    assert!(to.join("a.oec").is_file() && to.join("b.oec").is_file());
+    assert_eq!(out[1]["scope"], "header");
+    // Nothing is written over.
+    let again = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "files": a })).unwrap();
+    assert!(again[0]["error"].as_str().unwrap().contains("a.oec"));
+    assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "files": format!("{a};{b}"), "name": "X" })).is_err());
+
+    // The open project, unsaved changes included, under a new name.
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "scope": "interactive", "name": "Line C" })).unwrap();
+    let file = out[0]["file"].as_str().unwrap();
+    assert!(file.ends_with("Line C.oecproj"), "{file}");
+    let (copy, _, _) = openecraft_core::projects::read_path(Path::new(file)).unwrap();
+    assert_eq!(copy.info.name, "Line C");
+    assert!(copy.pages.iter().all(|p| openecraft_core::project_copy::is_interactive(p.kind)));
+
+    // Names and scopes are checked.
+    let bad = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "A|B?" })).unwrap_err();
+    assert!(bad.contains("| ?"), "{bad}");
+    assert!(run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "scope": "most" })).unwrap_err().contains("most"));
+    assert!(run(&mut s, "set_project_info", json!({ "name": "A:B" })).unwrap_err().contains(':'));
+    assert!(run(&mut s, "new_project", json!({ "name": "A*B", "discard": true })).is_err());
+
+    // Creator and date chosen at creation.
+    run(&mut s, "new_project", json!({ "name": "Line D", "creator": "NS", "date": "2026-12-08", "discard": true })).unwrap();
+    let info = &s.project().unwrap().info;
+    assert_eq!((info.creator.as_str(), info.date.as_str()), ("NS", "2026-12-08"));
+}

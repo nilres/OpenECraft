@@ -10,7 +10,7 @@ use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_session::copies::{self, CopyNotice};
 use std::path::{Path, PathBuf};
@@ -526,17 +526,7 @@ impl Session {
 
 /// Reads a project file, the index of a split project or an archive (`true`).
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    if folder::is_index(path) {
-        let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
-        return Ok((prj, conv, false));
-    }
-    if layout::is_manifest(path) {
-        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.load()?;
-        return Ok((prj, conv, false));
-    }
-    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-    let (prj, conv) = archive::read_project(&bytes)?;
-    Ok((prj, conv, archive::is_archive(&bytes)))
+    openecraft_core::projects::read_path(path)
 }
 
 fn no_project() -> String {

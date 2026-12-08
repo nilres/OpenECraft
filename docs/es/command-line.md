@@ -47,6 +47,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `vault_open --path` pide `upgrade` cuando el proyecto local en `path` es de un formato
   anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
+- **Copiar proyectos**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copia
+  varios proyectos en una carpeta, cada uno guardado como su original; sin `--files` copia
+  el proyecto abierto. `--scope` elige lo que contiene la copia: `full` (por defecto),
+  `without_reports`, `header` (solo datos de cabecera) o `interactive` (datos de cabecera
+  y páginas interactivas); `--name` cambia el nombre de la copia de un proyecto. Un nombre
+  con un carácter que los sistemas de archivos rechazan se rechaza con la lista de esos
+  caracteres, aquí y en `new_project` y `set_project_info`, que también admite `--creator`
+  y `--date`. No se sobrescribe nada.
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el

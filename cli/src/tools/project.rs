@@ -19,6 +19,8 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             optional("path", Kind::Str, tr_const!("File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)")),
             optional("name", Kind::Str, tr_const!("Project name")),
+            optional("creator", Kind::Str, tr_const!("Who creates the project (Created by)")),
+            optional("date", Kind::Str, tr_const!("Date of the project")),
             optional("demo", Kind::Bool, tr_const!("Start from the demo project")),
             optional("example", Kind::Str, tr_const!("Start from an example project (names: list_examples)")),
             optional("template", Kind::Str, tr_const!("Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file")),
@@ -134,6 +136,9 @@ fn summary(s: &mut Session) -> Result<Value, String> {
 
 fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     ensure_unsaved_ok(s, a)?;
+    if let Some(name) = a.str("name") {
+        openecraft_core::projects::check_name(name)?;
+    }
     if let Some(path) = a.str("path").filter(|p| std::path::Path::new(p).exists() && !a.flag("overwrite")) {
         return Err(tr_fmt!("{} exists already: pass overwrite to replace it", path));
     }
@@ -157,6 +162,12 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     };
     if let Some(name) = a.str("name") {
         prj.info.name = name.into();
+    }
+    if let Some(creator) = a.str("creator") {
+        prj.info.creator = creator.into();
+    }
+    if let Some(date) = a.str("date") {
+        prj.info.date = date.into();
     }
     s.replace(prj, None);
     if let Some(path) = a.str("path") {
@@ -298,6 +309,9 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
+    if let Some(name) = a.str("name") {
+        openecraft_core::projects::check_name(name)?;
+    }
     let prj = s.legacy_mut()?;
     let info = &mut prj.info;
     for (name, field) in [

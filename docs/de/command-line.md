@@ -49,6 +49,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
+- **Projekte kopieren**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` kopiert
+  mehrere Projekte in einen Ordner, jedes so gespeichert wie das Original; ohne `--files`
+  kopiert es das offene Projekt. `--scope` wählt, was die Kopie enthält: `full`
+  (Vorgabe), `without_reports`, `header` (nur Kopfdaten) oder `interactive` (Kopfdaten und
+  interaktive Seiten); `--name` benennt die Kopie eines Projekts um. Ein Name mit einem
+  Zeichen, das Dateisysteme ablehnen, wird mit einer Liste dieser Zeichen abgelehnt, hier
+  und in `new_project` und `set_project_info`, das auch `--creator` und `--date` nimmt.
+  Nichts wird überschrieben.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).
