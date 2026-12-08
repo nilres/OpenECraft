@@ -74,6 +74,7 @@ pub mod manufacturing;
 pub mod climate;
 pub mod props;
 pub mod arrangement;
+pub mod standards;
 pub mod ref_drawing;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
@@ -266,6 +267,10 @@ pub struct Project {
     /// them into the library files (`storage::library`), not into `project.json`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub library_ids: BTreeMap<String, BTreeMap<String, String>>,
+    /// The project's ordered standards, the pins and the items of the standards other than
+    /// General (roadmap 3.6, [`standards`]); none: General alone.
+    #[serde(skip_serializing_if = "standards::Standards::is_default")]
+    pub standards: standards::Standards,
     /// Values of custom and unit properties by object and property id
     /// ([`crate::properties::rows`]), also rows this version cannot read.
     #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
@@ -295,7 +300,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -353,6 +358,7 @@ impl Project {
             names: names.clone(),
             stored_names: Default::default(),
             library_ids: library_ids.clone(),
+            standards: standards.clone(),
             property_rows: property_rows.clone(),
             next_id: *next_id,
             client: *client,
@@ -421,6 +427,7 @@ impl Default for Project {
             names: name_table::NameTable::new(),
             stored_names: Default::default(),
             library_ids: BTreeMap::new(),
+            standards: Default::default(),
             property_rows: Default::default(),
             simulation: Default::default(),
             next_id: 1,
@@ -3405,7 +3412,15 @@ impl Project {
     /// The symbols this project can place, as a snapshot that does not borrow the
     /// project (for loops that change it).
     pub fn symbol_table(&self) -> crate::symlib::Symbols {
-        self.symbol_cache.table(&self.symbols)
+        match self.symbol_lists() {
+            None => self.symbol_cache.table(&self.symbols),
+            Some(lists) => {
+                use std::hash::{Hash, Hasher};
+                let mut rules = std::collections::hash_map::DefaultHasher::new();
+                (self.standards.list("symbol"), self.standards.pins.get("symbol")).hash(&mut rules);
+                self.symbol_cache.table_of(&lists, rules.finish() | 1, || self.resolved_items("symbol", |s| s.symbol, |u| &u.key))
+            }
+        }
     }
 
     /// A new id of this working copy's client. The counter of client 0 starts at 1 (id 0

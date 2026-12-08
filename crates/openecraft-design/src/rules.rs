@@ -104,7 +104,7 @@ pub fn library() -> Vec<RuleSet> {
 /// active customer rule sets.
 pub fn active(prj: &Project) -> Vec<RuleSet> {
     let mut out: Vec<RuleSet> = library().into_iter().filter(|r| prj.electrical.standards.contains(&r.id)).collect();
-    out.extend(prj.electrical.rule_sets.iter().filter(|r| r.active).cloned());
+    out.extend(prj.resolved_items("rule_set", |s| s.rule_set, |r| &r.name).into_iter().filter(|r| r.active).cloned());
     out
 }
 

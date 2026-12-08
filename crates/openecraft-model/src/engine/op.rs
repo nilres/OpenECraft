@@ -206,6 +206,7 @@ project_fields!(
     clients: crate::objectid::Clients,
     names: crate::model::name_table::NameTable,
     library_ids: BTreeMap<String, BTreeMap<String, String>>,
+    standards: crate::model::standards::Standards,
     property_rows: crate::model::prop_rows::PropRows,
     simulation: crate::model::simulation::Simulation,
     extra: crate::model::extra::Extra,

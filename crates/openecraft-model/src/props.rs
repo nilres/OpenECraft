@@ -31,7 +31,7 @@ pub fn text(prj: &Project, page_i: usize, s: &SymbolInst, pp: &PlacedProp) -> St
         Some(n) => format!("{n}: {t}"),
         None => t,
     };
-    let langs = &prj.languages;
+    let langs = prj.resolved_languages();
     match &pp.format.languages {
         PropLanguages::Source => with_name(v),
         PropLanguages::Neutral => v,
@@ -169,7 +169,7 @@ pub fn builtin_scheme(name: &str) -> Option<&'static Scheme> {
 
 /// A scheme by name: built-in or the project's.
 pub fn scheme<'a>(prj: &'a Project, name: &str) -> Option<&'a Scheme> {
-    builtin_scheme(name).or_else(|| prj.property_db.schemes.iter().find(|s| s.name == name))
+    builtin_scheme(name).or_else(|| prj.library_property_scheme(name))
 }
 
 pub fn all_schemes(prj: &Project) -> impl Iterator<Item = &Scheme> {

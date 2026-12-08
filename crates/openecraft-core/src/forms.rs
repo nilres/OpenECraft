@@ -108,8 +108,8 @@ pub fn merge(prj: &mut Project, lib: FormLibrary) -> (usize, usize) {
 /// Report form of a report: the scheme of that name, otherwise the report's form.
 pub fn report_form<'a>(prj: &'a Project, kind: impl Into<ReportId>, scheme: &str) -> Option<&'a ReportForm> {
     let kind = kind.into();
-    let named = prj.forms.schemes.iter().find(|s| !scheme.is_empty() && s.kind == kind && s.name == scheme);
-    named.map(|s| &s.form).or_else(|| prj.forms.reports.get(&kind))
+    let named = (!scheme.is_empty()).then(|| prj.library_report_scheme(kind, scheme)).flatten();
+    named.map(|s| &s.form).or_else(|| prj.library_report_form(kind))
 }
 
 /// The places that choose a scheme of the report `kind` by name: its report blocks and report pages (also those
@@ -285,7 +285,7 @@ pub fn names(prj: &Project) -> Vec<String> {
 /// A title block by name: the project's own ones take precedence over the built-in
 /// ones; unknown names give the standard title block.
 pub fn find<'a>(prj: &'a Project, name: &str) -> Cow<'a, Form> {
-    if let Some(f) = prj.forms.title_blocks.iter().find(|f| f.name == name) {
+    if let Some(f) = prj.library_title_block(name) {
         return Cow::Borrowed(f);
     }
     let mut all = builtin();

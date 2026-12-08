@@ -61,6 +61,14 @@ fn a_project_round_trips_through_a_folder() {
     edited.pages.remove(1);
     assert!(reopened.save(&edited).unwrap().changed >= 1);
     assert!(reopened.load().unwrap().project == edited);
+    // The standards of the project and the items of IEC come back.
+    let mut standards = edited.clone();
+    let part = standards.parts[0].clone();
+    standards.standards.libraries.entry("iec".into()).or_default().part.push(part);
+    standards.standards.order = vec!["iec".into()];
+    reopened.save(&standards).unwrap();
+    assert!(dir.join("data").join("standards.json").is_file());
+    assert!(reopened.load().unwrap().project == standards);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 

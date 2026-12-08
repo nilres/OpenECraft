@@ -109,7 +109,7 @@ pub fn source_lines(prj: &Project) -> BTreeSet<String> {
 pub fn translated(prj: &Project, lang: &str) -> Project {
     let mut out = prj.clone();
     if lang != prj.languages.source {
-        let langs = prj.languages.clone();
+        let langs = prj.resolved_languages().into_owned();
         visit(&mut out, &mut |t| *t = langs.translate(t, lang));
     }
     out
@@ -130,7 +130,8 @@ pub fn missing(prj: &Project, lang: &str) -> Vec<String> {
     if lang == prj.languages.source {
         return Vec::new();
     }
-    source_lines(prj).into_iter().filter(|l| prj.languages.lookup(l, lang).is_none()).collect()
+    let langs = prj.resolved_languages();
+    source_lines(prj).into_iter().filter(|l| langs.lookup(l, lang).is_none()).collect()
 }
 
 /// Adds the lines of the project texts to the dictionary. Returns how many are new.

@@ -140,7 +140,7 @@ fn tolerance(length: f32) -> f32 {
 }
 
 fn find_part<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    (!number.is_empty()).then(|| prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)).flatten()
+    (!number.is_empty()).then(|| prj.library_part(number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == number))).flatten()
 }
 
 /// The fields of the abstract part: number, company, version, abbreviation,
@@ -702,7 +702,7 @@ pub fn container(prj: &Project, an: &Analysis, h: &Harness) -> String {
         .k(t("Description", h.description.as_str()));
     for lang in &prj.languages.targets {
         let code: String = lang.chars().take(2).enumerate().map(|(i, ch)| if i == 0 { ch.to_ascii_uppercase() } else { ch.to_ascii_lowercase() }).collect();
-        let text = prj.languages.translate(&h.description, lang);
+        let text = prj.resolved_languages().translate(&h.description, lang);
         if LANGUAGES.split(' ').any(|l| l == code) && !h.description.is_empty() && text != h.description {
             hx = hx.k(c("Localized_description").k(t("Language_code", code)).k(t("Value", text)));
         }

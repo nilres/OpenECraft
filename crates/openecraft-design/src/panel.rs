@@ -623,7 +623,7 @@ pub struct Cell {
 }
 
 pub fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a crate::parts::Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+    prj.library_part(number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == number))
 }
 
 /// Terminal strips: one cell per element of the strip layout (terminals, end plates,

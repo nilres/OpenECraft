@@ -260,7 +260,7 @@ pub fn names(prj: &Project) -> Vec<String> {
 /// A frame by name: the project's own ones take precedence; unknown names give
 /// the default frame.
 pub fn find(prj: &Project, name: &str) -> PlotFrame {
-    if let Some(f) = prj.forms.frames.iter().find(|f| f.name == name) {
+    if let Some(f) = prj.library_plot_frame(name) {
         return f.clone();
     }
     match BUILTIN.iter().find(|b| b.0 == name) {

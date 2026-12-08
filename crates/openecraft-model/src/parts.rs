@@ -254,15 +254,16 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
     }
 }
 
-/// Resolves a part: project parts first, then the database.
+/// Resolves a part: the project's parts first (through its standards), then the database.
 pub fn lookup<'a>(prj: &'a Project, db: Option<&'a PartsDb>, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().find(|p| p.number == number).or_else(|| db.and_then(|d| d.get(number)))
+    prj.library_part(number).or_else(|| db.and_then(|d| d.get(number)))
 }
 
 /// The parts of the project followed by those of the built-in catalog it does not have.
 pub fn local_parts(prj: Option<&Project>) -> Vec<&Part> {
-    let own = prj.map_or(&[][..], |p| p.parts.as_slice());
-    own.iter().chain(catalog().iter().filter(|c| !own.iter().any(|p| p.number == c.number))).collect()
+    let own: Vec<&Part> = prj.map(|p| p.resolved_items("part", |s| s.part, |x| &x.number)).unwrap_or_default();
+    let more: Vec<&Part> = catalog().iter().filter(|c| !own.iter().any(|p| p.number == c.number)).collect();
+    own.into_iter().chain(more).collect()
 }
 
 /// Up to `n` parts of the project and the built-in catalog whose number, type or

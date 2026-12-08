@@ -623,7 +623,7 @@ pub fn terminal_part<'a>(prj: &'a Project, strip: &str, pe: bool) -> Option<&'a 
 }
 
 fn part_by_number<'a>(prj: &'a Project, number: &str) -> Option<&'a Part> {
-    prj.parts.iter().chain(crate::parts::catalog()).find(|p| p.number == number)
+    prj.library_part(number).or_else(|| crate::parts::catalog().iter().find(|p| p.number == number))
 }
 
 /// What sits on the rail at one place of a strip.

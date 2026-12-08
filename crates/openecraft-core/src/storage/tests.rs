@@ -236,6 +236,29 @@ fn empty_data_has_no_files() {
     assert!(join(&files).unwrap().0 == prj);
 }
 
+/// The demo with its first part copied into IEC, IEC in front of General and a pin.
+fn with_standards() -> Project {
+    let mut prj = demo_project();
+    let part = prj.parts[0].clone();
+    prj.standards.libraries.entry("iec".into()).or_default().part.push(part.clone());
+    prj.standards.order = vec!["iec".into()];
+    prj.standards.pins.entry("part".into()).or_default().insert(part.number, "general".into());
+    prj
+}
+
+#[test]
+fn the_standards_of_a_project_are_a_file_of_their_own() {
+    // None while General is alone (an older project: the same files as before).
+    assert!(!split(&demo_project()).unwrap().keys().any(|p| p.contains("standards")));
+    let prj = with_standards();
+    let files = split(&prj).unwrap();
+    assert!(text(&files, "data/standards.json").contains("\"iec\""));
+    assert!(!text(&files, INDEX).contains("standards"));
+    let (back, _) = join(&files).unwrap();
+    assert!(back == prj);
+    assert_eq!(back.resolve("part", &prj.parts[0].number).unwrap().standard, "general");
+}
+
 #[test]
 fn records_missing_in_the_order_are_appended() {
     let prj = demo_project();
