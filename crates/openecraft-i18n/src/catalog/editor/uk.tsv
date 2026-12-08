@@ -195,6 +195,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Відкритий електротехнічний САПР-редактор у дусі EPLAN Electric P8.
 Another gesture for the same function	Ще один жест для тієї ж функції
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Інший варіант наявного макросу з цією назвою (напр. B), вибирається під час вставлення
+Answer the open question first, then drop the project again	Спочатку дайте відповідь на відкрите запитання, потім знову перетягніть проєкт
 Any project file: its settings, forms, structure, potentials and pages start the new project	Будь-який файл проєкту: його параметри, форми, структура, потенціали та сторінки стають основою нового проєкту
 Appearance	Вигляд інтерфейсу
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Стосується всіх проводів цього з’єднання; автоматична нумерація зберігає ручні номери

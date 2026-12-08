@@ -1,5 +1,6 @@
 # English<TAB>Türkçe – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(yalnızca MCP sunucusu)
+A name is given to the copy of one project only	Ad yalnızca tek bir projenin kopyasına verilir
 A template needs a name	Bir şablonun adı olmalıdır
 Access token for changes	Değişiklikler için erişim belirteci
 Access token of a Vault session or an Autodesk account instead of user and password	Kullanıcı ve parola yerine bir Vault oturumunun veya Autodesk hesabının erişim belirteci
@@ -41,6 +42,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault'a bağlanır (Vault Data API, Vault Professional 2025.2 veya daha yeni): bir Vault hesabıyla oturum açar veya bir erişim belirteci kullanır ve bağlantıyı gösterir
 Convert the archive with convert_project first	Önce arşivi convert_project ile dönüştürün
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Bir projeyi geçerli dosya biçimine veya başka bir saklama biçimine dönüştürür: proje dosyası, bölünmüş proje (sürüm denetimi için bir klasör) veya arşiv
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Projeleri bir klasöre kopyalar, projenin tamamını veya bir bölümünü (scope); dosya verilmezse açık proje kopyalanır
 Creates a new project (optionally the demo project) and saves it if a path is given	Yeni bir proje oluşturur (isteğe bağlı olarak demo projeyi) ve bir yol verilmişse kaydeder
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Parça sunucusunda bir katalog oluşturur veya değiştirir (kimlik, ad, üretici, sürüm, açıklama)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Bir rapor bloğu (birlikte oluşturulan rapor sayfaları, ör. şerit başına bir klemens şeması) oluşturur veya değiştirir
@@ -52,6 +54,7 @@ DWG file	DWG dosyası
 DXF file	DXF dosyası
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro veya Other (varsayılan: dosya adına göre)
 Date for the exchange log	Değişim günlüğü için tarih
+Date of the project	Projenin tarihi
 Defines, changes or deletes a role of the parts server (administrators only)	Parça sunucusunun bir rolünü tanımlar, değiştirir veya siler (yalnızca yöneticiler)
 Delete the role	Rolü sil
 Deletes a catalog without parts from the parts server	Parça içermeyen bir kataloğu parça sunucusundan siler
@@ -87,6 +90,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Proje parçalarının Vault öğelerini bulur (öğe numarasına veya Part Number özelliğine göre) ve öğe kimliği, revizyon ve yaşam döngüsü durumundaki değişiklikleri listeler; apply ile devralınır
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Bir cihazın dosyalarını ve satırlarını bulur: =PLANT+CAB1-K1 gibi tam bir etiket veya o adı taşıyan her cihaz için -K1 gibi yapısız bir etiket
 Folder id (default root)	Klasör kimliği (varsayılan root)
+Folder the copies go into	Kopyaların gideceği klasör
 Folder with project files	Proje dosyalarını içeren klasör
 Folder with project files (instead of a database; default: the current folder)	Proje dosyalarını içeren klasör (veritabanı yerine; varsayılan: geçerli klasör)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (çizim olarak klemens ve kablo şemaları), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -97,6 +101,7 @@ Generates a schematic page per planned device that has a page macro and is not i
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rapor bloklarının sayfalarını yeniden oluşturur (daha önce oluşturdukları sayfaları değiştirerek)
 Give a device tag	Bir cihaz etiketi belirtin
 Give either template or path	template veya path parametrelerinden birini verin
+Give the folder the copies go into	Kopyaların gideceği klasörü verin
 Give the project (path) or its files (files)	Projeyi (path) veya dosyalarını (files) belirtin
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Bir kullanıcıya veya gruba parça sunucusunun bir üreticisi (kapsam) için bir rol verir, deny ile haklarını geri alır, revoke ile yetki atamalarını kaldırır (yalnızca yöneticiler)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Oluşturulacak gruplar, joker karakterlere izin verilir (-X*, -W1); boş: tümü
@@ -147,6 +152,7 @@ Maximum number of hits (default 50)	En fazla isabet sayısı (varsayılan 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Bölünmüş bir projenin bir dosyasının iki sürümünü kayıt kayıt birleştirir (git birleştirme sürücüsü): sonuç bu tarafın dosyasının yerini alır; iki tarafın farklı olduğu yerde bu tarafın değerleri kalır ve komut başarısız olur
 Name of a built-in template (list_structure_templates)	Yerleşik bir şablonun adı (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Bir şablonun adı (list_project_templates) veya bir şablon dosyası
+Name of the copy and its file (one project only), without the characters file systems refuse	Kopyanın ve dosyasının adı (yalnızca tek proje), dosya sistemlerinin reddettiği karakterler olmadan
 Name of the importer (default: chosen by the extension)	İçe aktarıcının adı (varsayılan: uzantıya göre seçilir)
 Name of the knowledge vault (default Vault)	Bilgi kasasının adı (varsayılan Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Seçilecek düzenin adı; none = sembollerin harfleri, denetlenmez
@@ -209,6 +215,7 @@ Project database file (JSON) to update	Güncellenecek proje veritabanı dosyası
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Proje dosyası (.oec), proje klasörü (.oecproj), bölünmüş bir projenin dizini (.oecp) veya arşiv (.oecz)
 Project file that gets the pages	Sayfaları alacak proje dosyası
 Project file to write (default: the file itself; archives: next to it as .oec)	Yazılacak proje dosyası (varsayılan: dosyanın kendisi; arşivler: yanına .oec olarak)
+Project files, project folders, split projects or archives to copy, separated by ';'	Kopyalanacak proje dosyaları, proje klasörleri, bölünmüş projeler veya arşivler, ';' ile ayrılmış
 Project files, separated by ';'	';' ile ayrılmış proje dosyaları
 Project folder, its .oecproj file or the index of a split project (.oecp)	Proje klasörü, onun .oecproj dosyası veya bölünmüş bir projenin dizini (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Proje klasörü, onun .oecproj dosyası veya bölünmüş bir projenin dizini (.oecp): tüm dosyaları
@@ -318,8 +325,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Ayarlanacak değerler (ad: değer; boş değer bir özelliği kaldırır)
 Variant (default A): another variant of a macro of this name	Varyant (varsayılan A): bu ada sahip bir makronun başka bir varyantı
 Vault user name (signs in)	Vault kullanıcı adı (oturum açar)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Kopyanın içeriği: full (varsayılan), without_reports, header (yalnızca başlık verileri) veya interactive (başlık verileri ve etkileşimli sayfalar)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ne yazılacağı: oec (proje dosyası), oecproj (kendi klasöründe proje klasörü), oecp (kendi klasöründe bölünmüş proje) veya oecz (arşiv); varsayılan: çıktının uzantısına göre
+Who creates the project (Created by)	Projeyi kimin oluşturduğu (Oluşturan)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Bir proje başlatmadan, verilen parametreler için bir proje şablonunun değerlerini (anma akımı, ayar aralıkları, parçalar) hesaplar
 Write the table as CSV to this file	Tabloyu CSV olarak bu dosyaya yaz
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Hiçbir şey yazmaz: kanonik biçimde olmayan dosyaları listeler ve varsa başarısız olur

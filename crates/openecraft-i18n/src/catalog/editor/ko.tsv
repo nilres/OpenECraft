@@ -193,6 +193,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8의 방식을 따르는 개방형 전기 CAE 편집기입니다.
 Another gesture for the same function	같은 기능의 다른 제스처
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	이 이름을 가진 기존 매크로의 다른 변형(예: B), 삽입 시 선택
+Answer the open question first, then drop the project again	먼저 열린 질문에 답한 다음 프로젝트를 다시 놓으세요
 Any project file: its settings, forms, structure, potentials and pages start the new project	모든 프로젝트 파일: 해당 설정, 양식, 구조, 전위 및 페이지로 새 프로젝트를 시작합니다
 Appearance	모양
 Applies to all wires of this connection; automatic numbering keeps manual numbers	이 연결의 모든 전선에 적용됩니다. 자동 번호 지정은 수동 번호를 유지합니다

@@ -1,5 +1,6 @@
 # English<TAB>Italiano – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(solo server MCP)
+A name is given to the copy of one project only	Un nome viene dato solo alla copia di un unico progetto
 A template needs a name	Un modello richiede un nome
 Access token for changes	Token di accesso per le modifiche
 Access token of a Vault session or an Autodesk account instead of user and password	Token di accesso di una sessione Vault o di un account Autodesk invece di utente e password
@@ -41,6 +42,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Si connette ad Autodesk Vault (Vault Data API, Vault Professional 2025.2 o successivo): accede con un account Vault o usa un token di accesso e mostra la connessione
 Convert the archive with convert_project first	Converti prima l'archivio con convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converte un progetto nel formato di file attuale o in un'altra forma di archiviazione: file di progetto, progetto suddiviso (una cartella per il controllo di versione) o archivio
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copia progetti in una cartella, il progetto intero o una sua parte (scope); senza file viene copiato il progetto aperto
 Creates a new project (optionally the demo project) and saves it if a path is given	Crea un nuovo progetto (facoltativamente il progetto demo) e lo salva se viene indicato un percorso
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Crea o modifica un catalogo sul server articoli (ID, nome, produttore, versione, descrizione)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Crea o modifica un blocco di report (pagine di report generate insieme, ad es. uno schema morsetti per morsettiera)
@@ -52,6 +54,7 @@ DWG file	File DWG
 DXF file	File DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro o Other (predefinito: per nome file)
 Date for the exchange log	Data per il registro di scambio
+Date of the project	Data del progetto
 Defines, changes or deletes a role of the parts server (administrators only)	Definisce, modifica o elimina un ruolo del server articoli (solo amministratori)
 Delete the role	Elimina il ruolo
 Deletes a catalog without parts from the parts server	Elimina un catalogo senza articoli dal server articoli
@@ -87,6 +90,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Cerca gli elementi di Vault degli articoli del progetto (tramite il numero dell'elemento o la proprietà Part Number) ed elenca le modifiche di ID elemento, revisione e stato del ciclo di vita; con apply vengono applicate
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Trova i file e le righe di un dispositivo: una sigla completa come =PLANT+CAB1-K1, o una sigla senza struttura come -K1 per ogni dispositivo con quel nome
 Folder id (default root)	ID cartella (predefinito root)
+Folder the copies go into	Cartella in cui vanno le copie
 Folder with project files	Cartella con i file di progetto
 Folder with project files (instead of a database; default: the current folder)	Cartella con i file di progetto (invece di un database; predefinita: la cartella corrente)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Modulo: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schemi di morsettiere e cavi come disegni), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -97,6 +101,7 @@ Generates a schematic page per planned device that has a page macro and is not i
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rigenera le pagine dei blocchi di report (sostituendo le pagine generate in precedenza)
 Give a device tag	Indicare una sigla di dispositivo
 Give either template or path	Indica template oppure path
+Give the folder the copies go into	Indicare la cartella in cui vanno le copie
 Give the project (path) or its files (files)	Indicare il progetto (path) o i suoi file (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Assegna a un utente o gruppo un ruolo su un produttore (ambito) del server articoli, con deny ne revoca i diritti, con revoke rimuove le assegnazioni (solo amministratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
@@ -147,6 +152,7 @@ Maximum number of hits (default 50)	Numero massimo di risultati (predefinito 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Unisce due versioni di un file di un progetto suddiviso record per record (il driver di merge di git): il risultato sostituisce il file di questo lato; dove i due lati differiscono, i suoi valori restano e il comando fallisce
 Name of a built-in template (list_structure_templates)	Nome di un modello integrato (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nome di un modello (list_project_templates) o un file di modello
+Name of the copy and its file (one project only), without the characters file systems refuse	Nome della copia e del suo file (un solo progetto), senza i caratteri che i file system rifiutano
 Name of the importer (default: chosen by the extension)	Nome dell'importatore (predefinito: scelto in base all'estensione)
 Name of the knowledge vault (default Vault)	Nome del vault (predefinito Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Nome dello schema da scegliere; none = le lettere dei simboli, non verificate
@@ -209,6 +215,7 @@ Project database file (JSON) to update	File del database dei progetti (JSON) da 
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	File di progetto (.oec), cartella di progetto (.oecproj), indice di un progetto suddiviso (.oecp) o archivio (.oecz)
 Project file that gets the pages	File di progetto che riceve le pagine
 Project file to write (default: the file itself; archives: next to it as .oec)	File di progetto da scrivere (predefinito: il file stesso; archivi: accanto come .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	File di progetto, cartelle di progetto, progetti suddivisi o archivi da copiare, separati da ';'
 Project files, separated by ';'	File di progetto, separati da ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp): tutti i suoi file
@@ -318,8 +325,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Valori da impostare (nome: valore; un valore vuoto rimuove una proprietà)
 Variant (default A): another variant of a macro of this name	Variante (predefinito A): un'altra variante di una macro con questo nome
 Vault user name (signs in)	Nome utente Vault (esegue l'accesso)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Cosa contiene la copia: full (predefinito), without_reports, header (solo dati di intestazione) o interactive (dati di intestazione e pagine interattive)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecproj (cartella di progetto in una cartella propria), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
+Who creates the project (Created by)	Chi crea il progetto (Creato da)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcola i valori di un modello di progetto per i parametri indicati (corrente nominale, campi di regolazione, articoli) senza avviare un progetto
 Write the table as CSV to this file	Scrivi la tabella come CSV in questo file
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Non scrive nulla: elenca i file che non sono nella forma canonica e fallisce se ce ne sono

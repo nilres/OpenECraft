@@ -1,5 +1,6 @@
 # English<TAB>Čeština – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(jen server MCP)
+A name is given to the copy of one project only	Název se dává pouze kopii jediného projektu
 A template needs a name	Šablona potřebuje název
 Access token for changes	Přístupový token pro změny
 Access token of a Vault session or an Autodesk account instead of user and password	Přístupový token relace Vault nebo účtu Autodesk místo uživatele a hesla
@@ -41,6 +42,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Připojí se k Autodesk Vault (Vault Data API, Vault Professional 2025.2 nebo novější): přihlásí se účtem Vault nebo použije přístupový token a zobrazí připojení
 Convert the archive with convert_project first	Nejprve převeďte archiv pomocí convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Převede projekt do aktuálního formátu souboru nebo do jiné formy uložení: soubor projektu, rozdělený projekt (složka pro správu verzí) nebo archiv
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Zkopíruje projekty do složky, celý projekt nebo jeho část (scope); bez souborů se zkopíruje otevřený projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Vytvoří nový projekt (volitelně ukázkový projekt) a uloží jej, je-li zadána cesta
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Vytvoří nebo změní katalog na serveru artiklů (ID, název, výrobce, verze, popis)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
@@ -52,6 +54,7 @@ DWG file	Soubor DWG
 DXF file	Soubor DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro nebo Other (výchozí: podle názvu souboru)
 Date for the exchange log	Datum pro protokol výměny
+Date of the project	Datum projektu
 Defines, changes or deletes a role of the parts server (administrators only)	Definuje, změní nebo odstraní roli serveru artiklů (pouze správci)
 Delete the role	Odstranit roli
 Deletes a catalog without parts from the parts server	Odstraní katalog bez artiklů ze serveru artiklů
@@ -87,6 +90,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Najde položky Vault artiklů projektu (podle čísla položky nebo vlastnosti Part Number) a vypíše změny ID položky, revize a stavu životního cyklu; s apply se převezmou
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Najde soubory a řádky přístroje: úplné označení, např. =PLANT+CAB1-K1, nebo označení bez struktury, např. -K1, pro každý přístroj s tímto názvem
 Folder id (default root)	ID složky (výchozí root)
+Folder the copies go into	Složka, do které jdou kopie
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -97,6 +101,7 @@ Generates a schematic page per planned device that has a page macro and is not i
 Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
 Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
+Give the folder the copies go into	Zadejte složku, do které jdou kopie
 Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho soubory (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
@@ -147,6 +152,7 @@ Maximum number of hits (default 50)	Maximální počet výsledků (výchozí 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Sloučí dvě verze souboru rozděleného projektu záznam po záznamu (slučovací ovladač gitu): výsledek nahradí soubor této strany; kde se obě strany liší, zůstanou její hodnoty a příkaz selže
 Name of a built-in template (list_structure_templates)	Název vestavěné šablony (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Název šablony (list_project_templates) nebo soubor šablony
+Name of the copy and its file (one project only), without the characters file systems refuse	Název kopie a jejího souboru (pouze jeden projekt), bez znaků, které systémy souborů odmítají
 Name of the importer (default: chosen by the extension)	Název importéru (výchozí: vybrán podle přípony)
 Name of the knowledge vault (default Vault)	Název trezoru (výchozí Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Název systému, který se má zvolit; none = písmena symbolů, bez kontroly
@@ -209,6 +215,7 @@ Project database file (JSON) to update	Soubor databáze projektů (JSON), který
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Soubor projektu (.oec), složka projektu (.oecproj), index rozděleného projektu (.oecp) nebo archiv (.oecz)
 Project file that gets the pages	Soubor projektu, který stránky obdrží
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektový soubor k zápisu (výchozí: samotný soubor; archivy: vedle něj jako .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Projektové soubory, složky projektů, rozdělené projekty nebo archivy ke zkopírování oddělené ';'
 Project files, separated by ';'	Projektové soubory oddělené ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp): všechny jeho soubory
@@ -318,8 +325,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Hodnoty k nastavení (název: hodnota; prázdná hodnota odebere vlastnost)
 Variant (default A): another variant of a macro of this name	Varianta (výchozí A): další varianta makra s tímto názvem
 Vault user name (signs in)	Uživatelské jméno Vault (přihlásí se)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Co kopie obsahuje: full (výchozí), without_reports, header (pouze data záhlaví) nebo interactive (data záhlaví a interaktivní stránky)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecproj (složka projektu ve vlastní složce), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
+Who creates the project (Created by)	Kdo projekt vytváří (Vytvořil)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Vypočítá hodnoty šablony projektu pro zadané parametry (jmenovitý proud, rozsahy nastavení, artikly), aniž by založil projekt
 Write the table as CSV to this file	Zapsat tabulku jako CSV do tohoto souboru
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nic nezapisuje: vypíše soubory, které nejsou v kanonickém tvaru, a selže, pokud nějaké jsou
