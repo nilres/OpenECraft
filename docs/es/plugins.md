@@ -931,18 +931,27 @@ Cada resultado tiene `object` (como lo lee `get_properties`), `title` y `value`.
 ### Hashes de los elementos de biblioteca
 
 `list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
-proyecto, los que una carpeta de proyecto escribe como archivos de `library/` (artículos,
-símbolos, cajetines, marcos, macros, esquemas de informes y los demás tipos), cada uno con
-`kind`, `key`, `id` y `hash`; `kind` (`symbol`, `title_block`, …) lista solo los elementos de un
-tipo. El hash es el hash BLAKE3 del contenido del elemento en 64 dígitos hexadecimales: el `item`
-de su archivo con las claves de cada objeto ordenadas y sin espacios. El ID, la clave y el nombre
-del sobre no se incluyen en el hash, pero un cambio de nombre cambia el campo que nombra el
-elemento (`key` de un símbolo, `number` de un artículo, `name` de un cajetín) y con ello el hash;
-el ID indica que dos elementos son el mismo. El hash es el del elemento en su archivo, y un
-guardado que no cambia nada lo conserva. Un elemento sin archivo propio (una clave vacía o
-repetida) no se lista. La ampliación es compatible con versiones anteriores; `API_VERSION` no
-cambia.
+proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
+tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
+`key`, `id` y `hash`; `kind` (`symbol`, `title_block`, …) lista solo los elementos de un
+tipo. El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en
+una forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
+ordenadas por sus bytes UTF-8, las cadenas escapadas como las escribe `serde_json` (solo se
+escapan `"`, `\` y los caracteres de control; los demás quedan en UTF-8), los números en su
+forma exacta más corta y un número de coma flotante entero dentro de 2^53 escrito como entero
+(`60.0` como `60`). El ID, la clave y el nombre del sobre no se incluyen en el hash, pero un
+cambio de nombre cambia el campo que nombra el elemento (`key` de un símbolo, `number` de un
+artículo, `name` de un cajetín) y con ello el hash; el ID indica que dos elementos son el
+mismo. El hash es el del elemento en su archivo, y un guardado que no cambia nada lo conserva.
+
+Cuando una entrada de un tipo tiene una clave vacía o comparte su clave con otra entrada, la
+carpeta de proyecto guarda todo el tipo en su registro en lugar de un archivo por elemento.
+Las demás entradas de ese tipo se listan igualmente, con el hash que tendría su propio
+archivo; solo se omiten las entradas cuya clave está vacía, repetida o da el nombre de
+archivo de otra entrada, bajo `skipped` con `kind`, `key` y `reason` (`empty_key`,
+`repeated_key`, `same_file`). La ampliación es compatible con versiones anteriores;
+`API_VERSION` no cambia.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```

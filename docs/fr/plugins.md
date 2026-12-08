@@ -922,18 +922,28 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 
 ### Empreintes des éléments de bibliothèque
 
-`list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque du
-projet, ceux qu'un dossier de projet écrit comme fichiers de `library/` (articles, symboles,
-cartouches, cadres, macros, schémas de rapports et les autres types), chacun avec `kind`, `key`,
+`list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
+du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
+types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
 `id` et `hash` ; `kind` (`symbol`, `title_block`, …) ne liste que les éléments d'un type.
-L'empreinte est le hachage BLAKE3 du contenu de l'élément en 64 chiffres hexadécimaux : l'`item`
-de son fichier avec les clés de chaque objet triées et sans blancs. L'identifiant, la clé et le
-nom de l'enveloppe ne sont pas hachés, mais un renommage change le champ qui nomme l'élément
-(`key` d'un symbole, `number` d'un article, `name` d'un cartouche) et donc l'empreinte ;
+L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
+une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
+triées selon leurs octets UTF-8, les chaînes échappées comme `serde_json` les écrit (seuls
+`"`, `\` et les caractères de contrôle sont échappés, les autres caractères restent en
+UTF-8), les nombres sous leur forme exacte la plus courte et un flottant entier inférieur à
+2^53 écrit comme un entier (`60.0` comme `60`). L'identifiant, la clé et le nom de
+l'enveloppe ne sont pas hachés, mais un renommage change le champ qui nomme l'élément (`key`
+d'un symbole, `number` d'un article, `name` d'un cartouche) et donc l'empreinte ;
 l'identifiant dit que deux éléments sont le même. L'empreinte est celle de l'élément dans son
-fichier, et un enregistrement qui ne change rien la garde. Un élément sans fichier propre (une
-clé vide ou répétée) n'est pas listé. L'ajout est rétrocompatible ; `API_VERSION` ne change pas.
+fichier, et un enregistrement qui ne change rien la garde.
+
+Quand une entrée d'un type a une clé vide ou partage sa clé avec une autre entrée, le dossier
+de projet garde tout le type dans son enregistrement au lieu d'un fichier par élément. Les
+autres entrées de ce type sont quand même listées, avec l'empreinte qu'aurait leur propre
+fichier ; seules les entrées dont la clé est vide, répétée ou donne le nom de fichier d'une
+autre entrée sont omises, sous `skipped` avec `kind`, `key` et `reason` (`empty_key`,
+`repeated_key`, `same_file`). L'ajout est rétrocompatible ; `API_VERSION` ne change pas.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```

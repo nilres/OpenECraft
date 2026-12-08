@@ -848,17 +848,26 @@ Each result has `object` (as `get_properties` reads it), `title` and `value`. `d
 
 ### Library item hashes
 
-`list_library_items` (plugin `library`, read only) lists the library items of the project, those a
-project folder writes as files of `library/` (parts, symbols, title blocks, plot frames, macros,
-report schemes and the other kinds), each with `kind`, `key`, `id` and `hash`; `kind` (`symbol`,
-`title_block`, …) lists the items of one kind only. The hash is the BLAKE3 hash of the item's
-content in 64 hex digits: the `item` of its file with the keys of every object sorted and no
-blanks. The ID, the key and the name of the envelope are not hashed, but a rename changes the
-naming field inside the item (`key` of a symbol, `number` of a part, `name` of a title block) and
-so the hash; the ID says that two items are the same. The hash equals that of the item in its
-file, and a save that changes nothing keeps it. An item without a file of its own (an empty or a
-repeated key) is not listed. The addition is backwards compatible; `API_VERSION` is unchanged.
+`list_library_items` (plugin `library`, read only) lists the library items of the project
+(parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
+project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`;
+`kind` (`symbol`, `title_block`, …) lists the items of one kind only. The hash is the BLAKE3
+hash, in 64 hex digits, of the item's content in a normal form: the `item` of its file as
+JSON without blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
+`serde_json` writes them (only `"`, `\` and control characters are escaped, other characters
+stay UTF-8), numbers in their shortest round-trip form and a whole float within 2^53 written
+as an integer (`60.0` as `60`). The ID, the key and the name of the envelope are not hashed,
+but a rename changes the naming field inside the item (`key` of a symbol, `number` of a part,
+`name` of a title block) and so the hash; the ID says that two items are the same. The hash
+equals that of the item in its file, and a save that changes nothing keeps it.
+
+When an entry of a kind has an empty key or shares its key with another entry, the project
+folder keeps the whole kind in its record instead of one file per item. The other entries of
+that kind are still listed, with the hash their own file would have; only the entries whose
+key is empty, repeated or gives the file name of another entry are left out, under `skipped`
+with `kind`, `key` and `reason` (`empty_key`, `repeated_key`, `same_file`). The addition is
+backwards compatible; `API_VERSION` is unchanged.
 
 ```json
-{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}]}
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
 ```
