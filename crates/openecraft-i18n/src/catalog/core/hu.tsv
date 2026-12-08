@@ -826,6 +826,7 @@ Inspection and test report: data	Ellenőrzési és vizsgálati jegyzőkönyv: ad
 Inspection and test report: summary	Ellenőrzési és vizsgálati jegyzőkönyv: összefoglaló
 Installation altitude	Telepítési magasság
 Installation date	Beépítés dátuma
+Installation device	Installációs készülék
 Installation devices	Installációs készülékek
 Installation method	Fektetési mód
 Installation of {}	{} szerelése
@@ -1554,7 +1555,7 @@ Remote I/O	Decentralizált periféria
 Remote I/O {} has no controller	A(z) {} decentralizált perifériának nincs vezérlője
 Replace needs the text to find	A cseréhez meg kell adni a keresendő szöveget
 Replacement part number	Helyettesítő cikkszám
-Report kind	Jelentés fajtája
+Report kind	Kimutatás fajtája
 Report pages	Kimutatásoldalak
 Report {} is not available: the plugin that provides it is not loaded	A(z) {} kimutatás nem érhető el: az azt biztosító bővítmény nincs betöltve
 Residual current device	Áram-védőkapcsoló

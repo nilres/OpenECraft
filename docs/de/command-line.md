@@ -74,7 +74,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
-  Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Punkte, Definition,
+  Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Anschlusspunkte, Definition,
   Symbol und Variante bei einem Symbol, `1.10.20.10.2.0.1.A` für den Schließer).
   `list_numbering_schemes` listet die Schemata mit ihren Segmenten, `library_items --kind
   symbol --prefix 1.10` die mitgelieferten Elemente einer Art mit ihren Nummern, nach

@@ -31,6 +31,7 @@ Angle	Szög
 Apply	Alkalmaz
 Approve	Jóváhagyás
 Approvers	Jóváhagyók
+Area	Terület
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
@@ -227,6 +228,7 @@ Floor plan	Alaprajz
 Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
+Form	Űrlap
 Format	Formátum
 Frame	Keret
 Frequency	Frekvencia
@@ -520,7 +522,6 @@ Plug	Csatlakozódugó
 Plug diagram	Csatlakozódugó-terv
 Plugins	Bővítmények
 Plugs	Csatlakozódugók
-Points	Pontok
 Polarity	Polaritás
 Poles	Pólusok
 Ports	Portok

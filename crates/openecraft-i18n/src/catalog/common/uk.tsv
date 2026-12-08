@@ -31,6 +31,7 @@ Angle	Кут
 Apply	Застосувати
 Approve	Погодити
 Approvers	Погоджувачі
+Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
 At rest	У спокої
@@ -227,6 +228,7 @@ Floor plan	План приміщення
 Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
+Form	Форма
 Format	Формат
 Frame	Рамка
 Frequency	Частота
@@ -520,7 +522,6 @@ Plug	Штекер
 Plug diagram	Схема штекерів
 Plugins	Плагіни
 Plugs	Штекери
-Points	Точки
 Polarity	Полярність
 Poles	Полюси
 Ports	Порти

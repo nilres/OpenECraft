@@ -422,14 +422,14 @@ Integration profiles and status	Integrációs profilok és állapot
 Interruption point {} is not vertical: its texts already run along the conductor	A(z) {} megszakítási pont nem függőleges: a szövegei már a vezető mentén futnak
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
-Invalid item number: {}	Érvénytelen elemszám: {}
+Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
 Item ids	Elemazonosítók
-Item numbers	Elemszámok
+Item numbers	Tételszámok
 Jumper number	Áthidalásszám
 Jumper number (terminals with the same number are bridged); 0 removes it	Áthidalásszám (az azonos számú sorkapcsok át vannak hidalva); 0 eltávolítja
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket

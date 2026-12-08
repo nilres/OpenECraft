@@ -1096,7 +1096,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	Cât
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Cum se deschide canatul: balamale pe marginea stângă sau dreaptă (văzut din interiorul încăperii), spre interior sau spre exterior, sau glisant de-a lungul peretelui
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Cum este terminat conductorul la acest capăt; implicit cum s-a ales pentru punctul de conectare sau echipamentul său, altfel după setarea manșoanelor din amplasare
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Cum sar firele peste firele pe care le încrucișează, cum sunt marcate joncțiunile în T și dacă elementele mutate își retrasează conexiunile
-IEC (IEC 60617)	CEI (IEC 60617)
 IP / bus address	Adresă IP / de magistrală
 ISO 639-1 language code	Cod de limbă ISO 639-1
 Identifiers	Identificatori
@@ -1875,6 +1874,7 @@ Plug in card	Inserare card
 Plugin commands	Comenzi plugin
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Pluginurile adaugă comenzi, verificări, rapoarte și exporturi. Pluginurile externe sunt încărcate din folderele din variabila de mediu {} (câte un subfolder cu un plugin.json pentru fiecare plugin).
 Plus and minus leads from the modules to the inverter	Cablurile plus și minus de la module la invertor
+Points	Puncte
 Polygon	Poligon
 Polyline	Polilinie
 Polyline / rectangle	Polilinie / dreptunghi
@@ -2428,6 +2428,7 @@ Stairs	Scări
 Stamp	Ștampilă
 Standard form of the report	Formularul standard al raportului
 Standard size	Dimensiune standard
+Standard symbols	Simboluri standard
 Standard workspaces	Spații de lucru standard
 Standoff height	Înălțime distanțier
 Star a command in Plugin commands to pin it here	Marcați o comandă cu steaua în Comenzi plugin pentru a o fixa aici
@@ -2933,7 +2934,7 @@ e.g. CAB1, FIELD	de ex. CAB1, FIELD
 e.g. EFS	de ex. EFS
 e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	de ex. IEC 61355-1 (DCC)
-e.g. Motors	de ex. Motoare
+e.g. Motors / Star-delta	de ex. Motoare / Stea-triunghi
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
 e.g. PRD, UTIL	de ex. PRD, UTIL
 e.g. S1, OPT2	de ex. S1, OPT2

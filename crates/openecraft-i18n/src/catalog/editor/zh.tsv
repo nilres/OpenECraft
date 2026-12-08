@@ -1082,7 +1082,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	仿�
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	门扇的开启方式：铰链在左侧或右侧边缘（从房间内看），向房间内或向外开，或沿墙推拉
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	导线在此端的端接方式；默认按连接点或其设备的选择，否则按布局的管型端子设置
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	导线如何跳过所交叉的导线、T 形连接如何标记，以及移动的项目是否重新布线其连接
-IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP / 总线地址
 ISO 639-1 language code	ISO 639-1 语言代码
 Identifiers	标识符
@@ -1845,6 +1844,7 @@ Plug in card	插入卡件
 Plugin commands	插件命令
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	插件可添加命令、检查、报表和导出。外部插件从环境变量 {} 中的文件夹加载（每个插件一个包含 plugin.json 的子文件夹）。
 Plus and minus leads from the modules to the inverter	从组件到逆变器的正极和负极电缆
+Points	点
 Polygon	多边形
 Polyline	多段线
 Polyline / rectangle	多段线 / 矩形
@@ -2386,6 +2386,7 @@ Stairs	楼梯
 Stamp	水印
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
+Standard symbols	标准符号
 Standard workspaces	标准工作区
 Standoff height	支撑高度
 Star a command in Plugin commands to pin it here	在插件命令中点击星标即可将命令固定到此处
@@ -2887,7 +2888,7 @@ e.g. CAB1, FIELD	例如 CAB1、FIELD
 e.g. EFS	例如 EFS
 e.g. HALL1, PLANT2	例如 HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
-e.g. Motors	例如 电机
+e.g. Motors / Star-delta	例如 电机 / 星三角
 e.g. NAME=Pump; POWER={POWER}	例如 NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例如 PRD、UTIL
 e.g. S1, OPT2	例如 S1、OPT2

@@ -1096,7 +1096,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	Hoe 
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Hoe het blad opent: scharnieren aan de linker- of rechterrand (gezien vanuit de ruimte), de ruimte in of uit, of schuivend langs de wand
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Hoe de draad aan dit uiteinde wordt afgewerkt; standaard zoals gekozen voor het aansluitpunt of zijn apparaat, anders zoals de layout adereindhulzen instelt
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Hoe draden over de gekruiste draden springen, hoe T-verbindingen gemarkeerd worden en of verplaatste elementen hun verbindingen opnieuw leggen
-IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP- / busadres
 ISO 639-1 language code	Taalcode volgens ISO 639-1
 Identifiers	Aanduidingen
@@ -1875,6 +1874,7 @@ Plug in card	Kaart plaatsen
 Plugin commands	Pluginopdrachten
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Plugins voegen opdrachten, controles, rapporten en exports toe. Externe plugins worden geladen uit de mappen in de omgevingsvariabele {} (één submap met een plugin.json per plugin).
 Plus and minus leads from the modules to the inverter	Plus- en minkabel van de modules naar de omvormer
+Points	Punten
 Polygon	Veelhoek
 Polyline	Polylijn
 Polyline / rectangle	Polylijn / rechthoek
@@ -2428,6 +2428,7 @@ Stairs	Trappen
 Stamp	Stempel
 Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
+Standard symbols	Standaardsymbolen
 Standard workspaces	Standaardwerkruimten
 Standoff height	Afstandshoogte
 Star a command in Plugin commands to pin it here	Markeer een opdracht met de ster in Pluginopdrachten om hem hier vast te zetten
@@ -2934,7 +2935,7 @@ e.g. CAB1, FIELD	bijv. CAB1, FIELD
 e.g. EFS	bijv. EFS
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
-e.g. Motors	bijv. Motoren
+e.g. Motors / Star-delta	bijv. Motoren / Ster-driehoek
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
 e.g. PRD, UTIL	bijv. PRD, UTIL
 e.g. S1, OPT2	bijv. S1, OPT2

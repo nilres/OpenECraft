@@ -31,6 +31,7 @@ Angle	Açı
 Apply	Uygula
 Approve	Onayla
 Approvers	Onaylayıcılar
+Area	Alan
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Her web sitesinde olduğu gibi, bu sayfayı sunan sunucu yanıt verebilmek için cihazınızın IP adresini alır.
 Aspect	Yön
 At rest	Durağan durumda
@@ -227,6 +228,7 @@ Floor plan	Kat planı
 Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
+Form	Form
 Format	Format
 Frame	Çerçeve
 Frequency	Frekans
@@ -520,7 +522,6 @@ Plug	Fiş
 Plug diagram	Fiş şeması
 Plugins	Eklentiler
 Plugs	Fişler
-Points	Noktalar
 Polarity	Polarite
 Poles	Kutuplar
 Ports	Portlar

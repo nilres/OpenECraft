@@ -1096,7 +1096,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	Velo
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Come si apre l'anta: cerniere sul bordo sinistro o destro (visto dall'interno del locale), verso l'interno o l'esterno del locale, o scorrevole lungo la parete
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Come il filo è terminato a questa estremità; per impostazione predefinita come scelto per il punto di connessione o il suo dispositivo, altrimenti secondo l'impostazione dei puntalini del layout
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Come i fili saltano sopra i fili che incrociano, come sono contrassegnate le giunzioni a T e se gli elementi spostati ritracciano i loro collegamenti
-IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	Indirizzo IP / bus
 ISO 639-1 language code	Codice lingua ISO 639-1
 Identifiers	Identificatori
@@ -1875,6 +1874,7 @@ Plug in card	Inserisci scheda
 Plugin commands	Comandi dei plugin
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	I plugin aggiungono comandi, verifiche, report ed esportazioni. I plugin esterni vengono caricati dalle cartelle della variabile di ambiente {} (una sottocartella con un plugin.json per ogni plugin).
 Plus and minus leads from the modules to the inverter	Cavi positivo e negativo dai moduli all'inverter
+Points	Punti
 Polygon	Poligono
 Polyline	Polilinea
 Polyline / rectangle	Polilinea / rettangolo
@@ -2428,6 +2428,7 @@ Stairs	Scale
 Stamp	Timbro
 Standard form of the report	Modulo standard del report
 Standard size	Dimensione standard
+Standard symbols	Simboli standard
 Standard workspaces	Aree di lavoro standard
 Standoff height	Altezza distanziali
 Star a command in Plugin commands to pin it here	Contrassegna un comando con la stella in Comandi dei plugin per fissarlo qui
@@ -2934,7 +2935,7 @@ e.g. CAB1, FIELD	ad es. CAB1, FIELD
 e.g. EFS	ad es. EFS
 e.g. HALL1, PLANT2	ad es. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ad es. IEC 61355-1 (DCC)
-e.g. Motors	ad es. Motori
+e.g. Motors / Star-delta	ad es. Motori / Stella-triangolo
 e.g. NAME=Pump; POWER={POWER}	ad es. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ad es. PRD, UTIL
 e.g. S1, OPT2	ad es. S1, OPT2

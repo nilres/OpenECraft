@@ -31,6 +31,7 @@ Angle	Úhel
 Apply	Použít
 Approve	Schválit
 Approvers	Schvalovatelé
+Area	Oblast
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
 At rest	V klidu
@@ -227,6 +228,7 @@ Floor plan	Půdorys
 Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
+Form	Formulář
 Format	Formát
 Frame	Rámeček
 Frequency	Kmitočet
@@ -520,7 +522,6 @@ Plug	Konektor
 Plug diagram	Schéma konektoru
 Plugins	Pluginy
 Plugs	Konektory
-Points	Body
 Polarity	Polarita
 Poles	Póly
 Ports	Porty

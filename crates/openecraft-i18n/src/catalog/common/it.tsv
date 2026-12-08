@@ -31,6 +31,7 @@ Angle	Angolo
 Apply	Applica
 Approve	Approva
 Approvers	Approvatori
+Area	Area
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Come per ogni sito web, il server che fornisce questa pagina riceve l'indirizzo IP del vostro dispositivo per poter rispondere.
 Aspect	Aspetto
 At rest	A riposo
@@ -227,6 +228,7 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
+Form	Modulo
 Format	Formato
 Frame	Cornice
 Frequency	Frequenza
@@ -520,7 +522,6 @@ Plug	Connettore
 Plug diagram	Schema connettori
 Plugins	Plugin
 Plugs	Connettori
-Points	Punti
 Polarity	Polarità
 Poles	Poli
 Ports	Porte

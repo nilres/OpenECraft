@@ -826,6 +826,7 @@ Inspection and test report: data	Revizní zpráva: údaje
 Inspection and test report: summary	Revizní zpráva: souhrn
 Installation altitude	Nadmořská výška instalace
 Installation date	Datum instalace
+Installation device	Instalační přístroj
 Installation devices	Instalační přístroje
 Installation method	Způsob uložení
 Installation of {}	Instalace {}
@@ -1554,7 +1555,7 @@ Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
-Report kind	Druh sestavy
+Report kind	Druh výkazu
 Report pages	Stránky výkazů
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
 Residual current device	Proudový chránič

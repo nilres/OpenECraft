@@ -1096,7 +1096,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	Velo
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Como a folha abre: dobradiças na borda esquerda ou direita (vista de dentro do ambiente), para dentro ou para fora do ambiente, ou de correr ao longo da parede
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Como o fio é terminado nesta ponta; por padrão como escolhido para o ponto de conexão ou seu dispositivo, senão conforme a configuração de terminais tubulares do layout
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Como os fios saltam sobre os fios que cruzam, como as junções em T são marcadas e se os itens movidos retraçam suas conexões
-IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	Endereço IP / de barramento
 ISO 639-1 language code	Código de idioma ISO 639-1
 Identifiers	Identificadores
@@ -1875,6 +1874,7 @@ Plug in card	Inserir cartão
 Plugin commands	Comandos de plug-in
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Os plug-ins adicionam comandos, verificações, relatórios e exportações. Plug-ins externos são carregados das pastas da variável de ambiente {} (uma subpasta com um plugin.json por plug-in).
 Plus and minus leads from the modules to the inverter	Cabos positivo e negativo dos módulos ao inversor
+Points	Pontos
 Polygon	Polígono
 Polyline	Polilinha
 Polyline / rectangle	Polilinha / retângulo
@@ -2428,6 +2428,7 @@ Stairs	Escadas
 Stamp	Carimbo
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão
+Standard symbols	Símbolos padrão
 Standard workspaces	Espaços de trabalho padrão
 Standoff height	Altura do espaçador
 Star a command in Plugin commands to pin it here	Marque um comando com a estrela em Comandos de plug-in para fixá-lo aqui
@@ -2934,7 +2935,7 @@ e.g. CAB1, FIELD	ex.: CAB1, FIELD
 e.g. EFS	ex.: EFS
 e.g. HALL1, PLANT2	ex.: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ex.: IEC 61355-1 (DCC)
-e.g. Motors	ex.: Motores
+e.g. Motors / Star-delta	ex.: Motores / Estrela-triângulo
 e.g. NAME=Pump; POWER={POWER}	ex.: NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	por exemplo, PRD, UTIL
 e.g. S1, OPT2	por exemplo, S1, OPT2

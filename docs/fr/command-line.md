@@ -73,8 +73,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   déplacés) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - **Numéros d'élément** : chaque élément de bibliothèque livré a un numéro selon le
-  schéma de numérotation de son type (corps de métier, zone, catégorie, groupe, points,
-  définition, symbole et variante pour un symbole, `1.10.20.10.2.0.1.A` pour le contact
+  schéma de numérotation de son type (corps de métier, zone, catégorie, groupe, points de
+  connexion, définition, symbole et variante pour un symbole, `1.10.20.10.2.0.1.A` pour le contact
   à fermeture). `list_numbering_schemes` liste les schémas avec leurs segments,
   `library_items --kind symbol --prefix 1.10` les éléments livrés d'un type avec leurs
   numéros, dans l'ordre des numéros. Les numéros sont dérivés, les fichiers du projet ne

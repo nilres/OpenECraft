@@ -1081,7 +1081,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	シ�
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	扉の開き方：左または右の端に吊り元（室内から見て）、室内側または室外側へ開く、または壁に沿って引く
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	この端での電線の端末処理。既定では接続点またはその機器に選んだもの、なければレイアウトのフェルール設定に従います
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	配線が交差する配線をどのように越えるか、T 接続をどのように示すか、移動した項目の接続を再配線するか
-IEC (IEC 60617)	IEC (IEC 60617)
 IP / bus address	IP / バスアドレス
 ISO 639-1 language code	ISO 639-1 言語コード
 Identifiers	識別子
@@ -1844,6 +1843,7 @@ Plug in card	カードを装着
 Plugin commands	プラグインコマンド
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	プラグインはコマンド、チェック、レポート、エクスポートを追加します。外部プラグインは環境変数 {} のフォルダーから読み込まれます (プラグインごとに plugin.json を含むサブフォルダー 1 つ)。
 Plus and minus leads from the modules to the inverter	モジュールからインバーターへのプラスとマイナスのケーブル
+Points	点
 Polygon	多角形
 Polyline	ポリライン
 Polyline / rectangle	ポリライン / 四角形
@@ -2386,6 +2386,7 @@ Stairs	階段
 Stamp	印
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ
+Standard symbols	標準シンボル
 Standard workspaces	標準のワークスペース
 Standoff height	スタンドオフの高さ
 Star a command in Plugin commands to pin it here	プラグインコマンドで星を付けるとここに固定されます
@@ -2888,7 +2889,7 @@ e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
-e.g. Motors	例: モーター
+e.g. Motors / Star-delta	例: モーター / スターデルタ
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
 e.g. S1, OPT2	例: S1、OPT2

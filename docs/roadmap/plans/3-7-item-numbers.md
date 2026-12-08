@@ -13,7 +13,8 @@ tested.
 
 1. **`openecraft-base::item_number`:** `ItemNumber` (segments joined by dots; `parse` refuses empty segments,
    `parse_with_rest` keeps the rest as one segment for part numbers with dots); compared segment by segment,
-   numerically where both segments are digits, digits before text; `prefix`, `parent`, `starts_with`, `next_child`.
+   numerically where both segments are digits, digits before text, text in natural order like the macro library;
+   `prefix`, `parent`, `starts_with`, `next_child`.
 2. **`openecraft-model::item_schemes`:** `NumberingScheme` (segments with names and steps, whether the last segment
    holds the rest, whether numbers may be longer, the levels of the tree, titles of the nodes by prefix), the shipped
    schemes of every kind, and `tree`: nodes down to the scheme's depth, levels with titles leave out the nodes without
@@ -21,20 +22,29 @@ tested.
 3. **Function definitions** get an explicit number column (trade, area, category, group, points, definition,
    `fn.no` = `1.10.20.10.2.0`); areas group the categories of `FnCategory` (`1.10` coils and contacts, `1.40`
    motors and drives).
-4. **Symbols** get frozen numbers in `item_schemes/symbols.tsv` (the number of their default definition, the symbol,
-   the variant `A`); the example `number_items` appends numbers for new keys and never rewrites a line. National
-   copies and NFPA twins take the IEC symbol's number; numbers are unique per symbol set.
-5. **`openecraft-core::item_numbers`:** `shipped(kind)` and `item_number(kind, key)` for symbols, function
+4. **Symbols** get frozen numbers in `item_schemes/symbols.tsv` (the number of the definition they are filed under:
+   their default one, or the one of the example's table `FILED` where the default does not fit; then the
+   symbol and the variant `A`); the example `number_items` appends numbers for new keys and never rewrites a line.
+   The frozen number owns the symbol's place: the tests check that it extends a definition's number and lies in the
+   symbol's trade, not that it follows today's default definition. National copies and NFPA twins take the IEC
+   symbol's number; numbers are unique per symbol set; the single-line symbols are a set of their own.
+5. **`openecraft-core::item_numbers`:** `shipped(kind)` for symbols, function
    definitions, parts (EPLAN product groups, then the part number), plot frames (`A3.landscape.1`), report forms
-   (`<report kind>.1`), macros (category path, then name; panel macros `panel.<name>`), properties (dotted name),
-   and `<kind>.<n>` for title blocks, page templates, property arrangements, letter schemes and numbering schemes.
-   `item_numbers/golden.tsv` shows every change of a number in review (`UPDATE_GOLDEN=1` rewrites it).
-6. **Insert center** (`openecraft-panes::insert_center`, drawn by the editor): user libraries first, then one node
-   per symbol set when the search finds symbols of more than one, then trade › area › category; the item number dim
-   at the right of each row, the path of nodes as its tooltip; macros by their category path. A search keeps only
-   the nodes with matches and opens them. Favorites and recent entries keep their keys (`symbol:<key>`).
-7. **Plugin `numbering`:** `list_numbering_schemes` and `library_items {kind, prefix?}`, both read only; the
-   project feature `item_numbers`.
+   (`<report kind>.1`), macros (category path with ` / ` between the levels, then the name as one segment; panel
+   macros `panel.<name>`), properties (dotted name), and `<kind>.<n>` for title blocks, page templates, property
+   arrangements, letter schemes and numbering schemes. The counts of plot frames and `<kind>.<n>` are frozen in
+   `item_numbers/frozen.tsv` (`UPDATE_GOLDEN=1` only appends new items); `item_numbers/golden.tsv` shows every change
+   of the other derived numbers in review (`UPDATE_GOLDEN=1` rewrites it).
+6. **Insert center** (`openecraft-panes::insert_center`, drawn by the editor): user libraries first (their symbols
+   without a number), then one node per symbol set whenever more than one set has symbols to show (the standard
+   symbols open, the single-line symbols, NFPA and the national sets closed; a search that finds one set shows its
+   trades at the top), each by trade › area › category; the item number dim at the right of each row, the path of
+   nodes as its tooltip; macros by their category path, a macro without a name at the top. A search by text or by the
+   start of a number keeps only the nodes with matches, and the editor opens them. The trees are cached until the
+   library, the search or the language changes. Favorites and recent entries keep their keys (`symbol:<key>`).
+7. **Plugin `numbering`:** `list_numbering_schemes` and `library_items {kind, prefix?}`, both read only (the
+   prefix compared as text at a dot, so part numbers with dots are found). No project feature: the project holds no
+   numbers yet; slice 2 adds one with the stored field.
 
 ### Decisions
 
@@ -52,7 +62,8 @@ tested.
 
 - **Slice 2:** a `numbering_scheme` library kind; optional `number` on user symbols, function definitions and
   macros; `set_item_number`, `set_numbering_scheme` and a check `item_numbers` (duplicates, fit, points); a
-  `Registry` field for schemes of plugins; a format change with conversion tests.
+  `Registry` field for schemes of plugins; a format change with conversion tests; the project feature
+  `item_numbers` with the stored field.
 - **Slice 3:** the device list by product group; the Forms pane by frame and form numbers.
 - **Slice 4:** sort keys for drag-to-reorder in the tree; the item number as the key 3.6 resolves by.
 - **Slice 5:** the website's symbol pages by segment, with redirects from the old addresses.

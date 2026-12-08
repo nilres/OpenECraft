@@ -31,6 +31,7 @@ Angle	Kulma
 Apply	Käytä
 Approve	Hyväksy
 Approvers	Hyväksyjät
+Area	Alue
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
 Aspect	Aspekti
 At rest	Lepotilassa
@@ -227,6 +228,7 @@ Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
+Form	Lomake
 Format	Muoto
 Frame	Kehys
 Frequency	Taajuus
@@ -520,7 +522,6 @@ Plug	Pistoliitin
 Plug diagram	Pistoliitinkaavio
 Plugins	Laajennukset
 Plugs	Pistoliittimet
-Points	Pisteet
 Polarity	Napaisuus
 Poles	Navat
 Ports	Portit

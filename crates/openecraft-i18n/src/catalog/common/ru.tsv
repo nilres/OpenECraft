@@ -31,6 +31,7 @@ Angle	Угол
 Apply	Применить
 Approve	Утвердить
 Approvers	Утверждающие
+Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
@@ -227,6 +228,7 @@ Floor plan	План помещения
 Fluid device	Устройство гидропневматики
 Fluid device groups	Группы устройств гидропневматики
 Fluid netlist	Список цепей гидропневматики
+Form	Форма
 Format	Формат
 Frame	Рамка
 Frequency	Частота
@@ -520,7 +522,6 @@ Plug	Штекер
 Plug diagram	Схема штекеров
 Plugins	Плагины
 Plugs	Штекеры
-Points	Точки
 Polarity	Полярность
 Poles	Полюсы
 Ports	Порты

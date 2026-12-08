@@ -31,6 +31,7 @@ Angle	Unghi
 Apply	Aplicare
 Approve	Avizare
 Approvers	Avizatori
+Area	Zonă
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
@@ -227,6 +228,7 @@ Floor plan	Plan
 Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
+Form	Formular
 Format	Format
 Frame	Cadru
 Frequency	Frecvență
@@ -520,7 +522,6 @@ Plug	Conector
 Plug diagram	Schemă de conector
 Plugins	Pluginuri
 Plugs	Conectori
-Points	Puncte
 Polarity	Polaritate
 Poles	Poli
 Ports	Porturi

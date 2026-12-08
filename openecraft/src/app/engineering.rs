@@ -87,7 +87,7 @@ impl App {
                 ui.text_edit_singleline(&mut m.name);
                 ui.end_row();
                 ui.label(tr("Category"));
-                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors")));
+                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                 ui.end_row();
                 ui.label(tr("Variant"));
                 ui.add(egui::TextEdit::singleline(&mut self.eng.saving_variant).hint_text(macros::FIRST_VARIANT).desired_width(60.0))
@@ -236,7 +236,7 @@ impl App {
                         });
                         egui::Grid::new("macroprops").num_columns(2).show(ui, |ui| {
                             ui.label(tr("Category"));
-                            ui.text_edit_singleline(&mut m.category);
+                            ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                             ui.end_row();
                             ui.label(tr("Description"));
                             ui.text_edit_multiline(&mut m.description);

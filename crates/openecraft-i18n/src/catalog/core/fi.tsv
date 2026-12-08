@@ -826,6 +826,7 @@ Inspection and test report: data	Tarkastus- ja testauspöytäkirja: tiedot
 Inspection and test report: summary	Tarkastus- ja testauspöytäkirja: yhteenveto
 Installation altitude	Asennuskorkeus
 Installation date	Asennuspäivä
+Installation device	Asennuslaite
 Installation devices	Asennuslaitteet
 Installation method	Asennustapa
 Installation of {}	Asennus: {}

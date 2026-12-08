@@ -31,6 +31,7 @@ Angle	Vinkel
 Apply	Verkställ
 Approve	Godkänn
 Approvers	Godkännare
+Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
 At rest	I vila
@@ -227,6 +228,7 @@ Floor plan	Planritning
 Fluid device	Fluidapparat
 Fluid device groups	Fluidapparatgrupper
 Fluid netlist	Fluidnätlista
+Form	Formulär
 Format	Format
 Frame	Ram
 Frequency	Frekvens
@@ -520,7 +522,6 @@ Plug	Kontaktdon
 Plug diagram	Kontaktdonsschema
 Plugins	Plugins
 Plugs	Kontaktdon
-Points	Punkter
 Polarity	Polaritet
 Poles	Poler
 Ports	Portar

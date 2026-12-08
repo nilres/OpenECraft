@@ -31,6 +31,7 @@ Angle	각도
 Apply	적용
 Approve	승인
 Approvers	승인자
+Area	영역
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	모든 웹사이트와 마찬가지로, 이 페이지를 제공하는 서버는 응답하기 위해 사용자 기기의 IP 주소를 받습니다.
 Aspect	측면
 At rest	초기 상태
@@ -222,6 +223,7 @@ Floor plan	평면도
 Fluid device	유체 장치
 Fluid device groups	유체 장치 그룹
 Fluid netlist	유체 네트 목록
+Form	양식
 Format	형식
 Frame	프레임
 Frequency	주파수
@@ -514,7 +516,6 @@ Plug	플러그
 Plug diagram	플러그 다이어그램
 Plugins	플러그인
 Plugs	플러그
-Points	점
 Polarity	극성
 Poles	극수
 Ports	포트

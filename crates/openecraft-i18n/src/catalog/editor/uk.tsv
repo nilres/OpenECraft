@@ -1095,7 +1095,6 @@ How fast the time of the simulation runs: slower to watch relays and timers	Шв
 How the leaf opens: hinged at its left or right edge (seen from inside the room), into or out of the room, or sliding along the wall	Як відчиняється стулка: петлі біля лівого чи правого краю (вигляд зсередини приміщення), всередину чи назовні приміщення, або зсувається вздовж стіни
 How the wire is terminated at this end; by default as chosen for the connection point or its device, otherwise as the layout sets ferrules	Як провід оконцьовано на цьому кінці; за замовчуванням як вибрано для точки підключення або її пристрою, інакше за налаштуванням наконечників компонування
 How wires jump over the wires they cross, how T-connections are marked and whether moved items route their connections anew	Як проводи перескакують через проводи, які вони перетинають, як позначаються T-з'єднання та чи прокладаються з'єднання переміщених елементів заново
-IEC (IEC 60617)	МЕК (IEC 60617)
 IP / bus address	IP-адреса / адреса на шині
 ISO 639-1 language code	Код мови ISO 639-1
 Identifiers	Позначення
@@ -1874,6 +1873,7 @@ Plug in card	Встановити плату
 Plugin commands	Команди плагінів
 Plugins add commands, checks, reports and exports. External plugins are loaded from the folders in the environment variable {} (one subfolder with a plugin.json per plugin).	Плагіни додають команди, перевірки, звіти та експорти. Зовнішні плагіни завантажуються з папок у змінній середовища {} (одна вкладена папка з plugin.json для кожного плагіна).
 Plus and minus leads from the modules to the inverter	Плюсовий і мінусовий кабелі від модулів до інвертора
+Points	Точки
 Polygon	Багатокутник
 Polyline	Ламана
 Polyline / rectangle	Ламана / прямокутник
@@ -2427,6 +2427,7 @@ Stairs	Сходи
 Stamp	Штамп
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
+Standard symbols	Стандартні символи
 Standard workspaces	Стандартні робочі простори
 Standoff height	Висота дистанційних стійок
 Star a command in Plugin commands to pin it here	Позначте команду зірочкою у вікні «Команди плагінів», щоб закріпити її тут
@@ -2933,7 +2934,7 @@ e.g. CAB1, FIELD	напр. CAB1, FIELD
 e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
-e.g. Motors	напр. Двигуни
+e.g. Motors / Star-delta	напр. Двигуни / Зірка-трикутник
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	напр. PRD, UTIL
 e.g. S1, OPT2	напр. S1, OPT2

@@ -31,6 +31,7 @@ Angle	角度
 Apply	適用
 Approve	承認
 Approvers	承認者
+Area	領域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -222,6 +223,7 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
+Form	フォーム
 Format	書式
 Frame	枠
 Frequency	周波数
@@ -514,7 +516,6 @@ Plug	プラグ
 Plug diagram	プラグ図
 Plugins	プラグイン
 Plugs	プラグ
-Points	点
 Polarity	極性
 Poles	極数
 Ports	ポート

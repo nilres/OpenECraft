@@ -31,6 +31,7 @@ Angle	Hoek
 Apply	Toepassen
 Approve	Goedkeuren
 Approvers	Goedkeurders
+Area	Gebied
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -227,6 +228,7 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
+Form	Formulier
 Format	Indeling
 Frame	Kader
 Frequency	Frequentie
@@ -520,7 +522,6 @@ Plug	Stekker
 Plug diagram	Stekkerschema
 Plugins	Plugins
 Plugs	Stekkers
-Points	Punten
 Polarity	Polariteit
 Poles	Polen
 Ports	Poorten
