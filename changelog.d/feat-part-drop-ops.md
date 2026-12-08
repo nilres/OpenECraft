@@ -1,1 +1,2 @@
-- **Undo when dropping a part:** a part dropped onto a page is one undo step, also when its symbol is added to the project's library with it, and dropping an enclosure into the navigator is one undo step. Nothing is changed when the part has no symbol or nothing could be placed.
+- **Dropping a part onto a page:** a part that could not be placed no longer leaves its symbol in the project's library.
+- **Parts CSV:** a price, size or weight of `NaN` or `inf` reads as 0 instead of making later edits fail.

@@ -31,6 +31,14 @@ impl App {
         self.pending_enclosure = Some(drop);
     }
 
+    /// An enclosure of a parts list of the editor dropped into the navigator: made as one undo step.
+    pub(super) fn drop_enclosure(&mut self, ctx: &egui::Context, drop: crate::panel_ui::PartDrop) {
+        if let Err(e) = drop_enclosure_step(&mut self.session, &mut self.panel_ui, &self.parts_db, &drop.number, drop.room) {
+            self.panel_ui.status.clone_from(&e);
+            self.notify_warning(ctx, e);
+        }
+    }
+
     /// Places a part downloaded for a drop once it is in the parts database (call
     /// every frame after the replies of the parts server).
     pub(super) fn finish_part_drop(&mut self, ctx: &egui::Context) {
@@ -75,7 +83,6 @@ impl App {
             Err(PlaceError::Nothing | PlaceError::Unknown) => return,
             Err(PlaceError::Refused(e)) => return self.notify_warning(ctx, e),
         };
-        self.placed(page_i, id, number);
         let tag = self.session.prj.pages[page_i].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
         let msg = if imported { tr_fmt!("{} imported into the parts database and placed as {}", number, tag) } else { tr_fmt!("{} placed as {}", number, tag) };
         self.notify_ok(ctx, msg);
@@ -96,25 +103,31 @@ enum PlaceError {
 }
 
 /// Makes the enclosure `number` an enclosure of the layout (in `room`) as one undo step named `drop_enclosure`: the
-/// index of the new enclosure. A part that is no enclosure changes nothing.
+/// index of the new enclosure. A part that is no enclosure changes nothing; the panel shows the new enclosure once
+/// the step is done.
 fn drop_enclosure_step(session: &mut Session, panel_ui: &mut PanelUi, db: &parts::PartsDb, number: &str, room: Option<usize>) -> Result<usize, String> {
     let mut made = None;
     super::edit_copy(session, "drop_enclosure", |prj| {
-        made = Some(panel_ui.drop_part(prj, db, number, room)?);
+        made = Some(PanelUi::drop_part_in(prj, db, number, room)?);
         Ok(())
     })?;
-    made.ok_or_else(|| tr_fmt!("{} is neither in the parts database nor on the parts server", number))
+    let (ei, status) = made.ok_or_else(|| tr_fmt!("{} is neither in the parts database nor on the parts server", number))?;
+    panel_ui.enclosure_made(ei, status);
+    Ok(ei)
 }
 
-/// Places the main function of the part `number` as a new device at `at` of the page at row `page.0` with the id
-/// `page.1` as one undo step named `place_dropped_part`, the symbol the part brings into the library with it: the id of the new
-/// symbol. Without a symbol, a symbol placed or a page of that id at that row nothing changes.
+/// Places the main function of the part `number` as a new device with the part at `at` of the page at row `page.0`
+/// with the id `page.1` as one undo step named `place_dropped_part`, with the symbol the part brings into the
+/// library and the part of the device: the id of the new symbol. Nothing changes when the part is in no list, has no
+/// symbol, the editor places nothing, or the page at row `page.0` no longer has the id `page.1`; the selection and
+/// the placing settings of the editor are then as before.
 fn place_part_step(session: &mut Session, editor: &mut Editor, db: &parts::PartsDb, page: (usize, u64), number: &str, at: P) -> Result<u64, PlaceError> {
     let (page_i, page_id) = page;
     if session.prj.pages.get(page_i).map(|p| p.id) != Some(page_id) {
         return Err(PlaceError::Refused(tr_fmt!("{} was imported into the parts database; its page no longer exists", number)));
     }
     let Some(part) = parts::lookup(&session.prj, Some(db), number).cloned() else { return Err(PlaceError::Unknown) };
+    let kept = (editor.selection.clone(), editor.place_ctx.clone());
     let mut missed = None;
     let mut placed = None;
     let done = super::edit_copy(session, "place_dropped_part", |prj| {
@@ -123,18 +136,23 @@ fn place_part_step(session: &mut Session, editor: &mut Editor, db: &parts::Parts
             return Err(String::new());
         };
         placed = editor.place_part_at(prj, page_i, symbol, pins, number, at).placed;
-        if placed.is_none() {
+        let Some(id) = placed else {
             missed = Some(PlaceError::Nothing);
             return Err(String::new());
-        }
+        };
+        parts::assign_placed_function_part(prj, db, page_i, id, number);
         Ok(())
     });
-    match (done, missed, placed) {
+    let result = match (done, missed, placed) {
         (Ok(()), _, Some(id)) => Ok(id),
         (_, Some(missed), _) => Err(missed),
         (Err(e), ..) => Err(PlaceError::Refused(e)),
         (Ok(()), None, None) => Err(PlaceError::Nothing),
+    };
+    if result.is_err() {
+        (editor.selection, editor.place_ctx) = kept;
     }
+    result
 }
 
 #[cfg(test)]
