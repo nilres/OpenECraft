@@ -307,7 +307,7 @@ pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion
 /// Writes `prj` as a new project at `path`, stored as its extension says: a project
 /// folder (manifest), a split project (index), an archive (written with `opts`, its PDF
 /// drawn with `reports`) or a project file.
-pub fn write_new(path: &std::path::Path, prj: &Project, opts: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<(), String> {
+pub fn write_new(path: &std::path::Path, prj: &Project, opts: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<(), String> {
     if is_split_index(path) {
         return FolderStore::create(path, prj).map(|_| ());
     }

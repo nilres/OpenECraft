@@ -259,7 +259,10 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
 }
 
 /// The reports the PDF of an archive is drawn with (built-in and of plugins).
-pub type Reports = Vec<crate::ext::Report>;
+pub type Reports = Vec<Report>;
+
+/// A report the PDF of an archive is drawn with.
+pub type Report = crate::ext::Report;
 
 /// The PDF of an archive, drawn by the host's writer with the reports of its registry.
 pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> String {

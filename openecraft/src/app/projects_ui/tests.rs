@@ -23,6 +23,6 @@ fn the_selected_projects_are_copied_into_a_folder_with_the_scope_chosen() {
     }
     // Copied again: refused, nothing is written over.
     app.copy_projects(&paths[..1], &to);
-    assert!(app.projects_ui.log[0].starts_with("a.oec: ") && app.projects_ui.log[0].contains("exists already"), "{:?}", app.projects_ui.log);
+    assert!(app.projects_ui.log[0].starts_with(&format!("{}: ", paths[0])) && app.projects_ui.log[0].contains("exists already"), "{:?}", app.projects_ui.log);
     let _ = std::fs::remove_dir_all(&dir);
 }

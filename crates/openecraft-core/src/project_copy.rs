@@ -170,7 +170,7 @@ pub fn target(src: &Path, to: &Path, base: &str) -> PathBuf {
 /// `to`, stored as the original is ([`write_copy`]). The copy of an archive keeps its
 /// comment and archive date, and its PDF when `archive` has a PDF writer (drawn again with
 /// `reports`); `archive` dates the copy otherwise.
-pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<PathBuf, String> {
+pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
     if let Some(name) = name {
         projects::check_name(name)?;
     }
@@ -195,7 +195,7 @@ pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archiv
 /// [`projects::check_name`]); without one it keeps the name of the project and the file
 /// name of the original. An archive is written with `archive`. Nothing is written over
 /// ([`projects::check_free`]). Returns where the copy went.
-pub fn write_copy(mut copy: Project, src: &Path, to: &Path, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[crate::ext::Report]) -> Result<PathBuf, String> {
+pub fn write_copy(mut copy: Project, src: &Path, to: &Path, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
     let base = match name {
         Some(name) => {
             projects::check_name(name)?;
