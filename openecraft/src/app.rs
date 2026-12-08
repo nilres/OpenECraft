@@ -74,6 +74,7 @@ mod integration_ui;
 mod languages_ui;
 mod config_ui;
 mod templates_ui;
+mod transfer_ui;
 mod wizard_ui;
 mod drawing_ui;
 mod electrical_ui;

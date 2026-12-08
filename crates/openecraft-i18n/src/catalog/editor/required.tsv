@@ -44,6 +44,7 @@
 0: the length of the centre curve	0: die Länge der Mittellinie	0 : la longueur de la ligne médiane	0: la longitud de la línea central
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
+1 definition it lacked came along	1 dort fehlende Definition wurde mitkopiert	1 définition qui lui manquait a été copiée aussi	1 definición que le faltaba se copió también
 1 device	1 Gerät	1 appareil	1 equipo
 1 device gets a new tag	1 Betriebsmittel erhält ein neues BMK	1 appareil reçoit un nouveau repère	1 dispositivo recibe una nueva identificación
 1 device renamed	1 Betriebsmittel umbenannt	1 appareil renommé	1 dispositivo renombrado
@@ -54,7 +55,9 @@
 1 found	1 gefunden	1 trouvé	1 encontrado
 1 item copied	1 Element kopiert	1 élément copié	1 elemento copiado
 1 note	1 Hinweis	1 remarque	1 nota
+1 object copied to {}	1 Objekt nach {} kopiert	1 objet copié dans {}	1 objeto copiado a {}
 1 object pasted	1 Objekt eingefügt	1 objet collé	1 objeto pegado
+1 page copied to {}	1 Seite nach {} kopiert	1 page copiée dans {}	1 página copiada a {}
 1 page gets a new name	1 Seite erhält einen neuen Namen	1 page reçoit un nouveau nom	1 página recibe un nuevo nombre
 1 page renamed	1 Seite umbenannt	1 page renommée	1 página renombrada
 1 project on the server	1 Projekt auf dem Server	1 projet sur le serveur	1 proyecto en el servidor
@@ -700,6 +703,7 @@ Copies function texts between both representations where one is empty	Kopiert Fu
 Copies in rows and columns	Kopien in Zeilen und Spalten	Copies en lignes et colonnes	Copias en filas y columnas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiert die Auswertungsseiten als feste Seiten in eine andere Projektdatei; früher aus diesem Projekt ausgegebene Seiten werden ersetzt	Copie les pages de rapport comme pages fixes dans un autre fichier de projet ; les pages sorties auparavant de ce projet sont remplacées	Copia las páginas de informe como páginas fijas en otro archivo de proyecto; las páginas emitidas antes desde este proyecto se reemplazan
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiert die Auswahl mehrfach; Betriebsmittel erhalten neue Kennzeichen, Klemmen neue Nummern.	Copie la sélection plusieurs fois ; les appareils reçoivent de nouveaux repères, les bornes de nouveaux numéros.	Copia la selección varias veces; los dispositivos reciben nuevas identificaciones, los bornes nuevos números.
+Copies the selection, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project	Kopiert die Auswahl, ohne Auswahl die aktuelle Seite, mit neuen IDs in ein anderes geöffnetes Projekt, gezeichnet im Standard jenes Projekts; eine Seite kann auch aus der Seitenliste auf das Fenster des anderen Projekts gezogen werden	Copie la sélection, ou sans sélection la page courante, dans un autre projet ouvert avec de nouveaux identifiants, dessinée selon le standard de ce projet ; une page peut aussi être glissée de la liste des pages sur la fenêtre de l'autre projet	Copia la selección, o sin ella la página actual, en otro proyecto abierto con nuevos ID, dibujada en el estándar de ese proyecto; una página también puede arrastrarse desde la lista de páginas a la ventana del otro proyecto
 Copper busbar system: click start and end point	Kupfer-Sammelschienensystem: Start- und Endpunkt anklicken	Système de barres en cuivre : cliquez sur le point de départ et d'arrivée	Sistema de pletinas de cobre: haz clic en el punto inicial y el final
 Copy	Kopieren	Copier	Copiar
 Copy / cut / paste (devices get new tags)	Kopieren / Ausschneiden / Einfügen (Betriebsmittel erhalten neue Kennzeichen)	Copier / couper / coller (les appareils reçoivent de nouveaux repères)	Copiar / cortar / pegar (los dispositivos reciben nuevas designaciones)
@@ -709,6 +713,7 @@ Copy of	Kopie von	Copie de	Copia de
 Copy project	Projekt kopieren	Copier le projet	Copiar proyecto
 Copy project…	Projekt kopieren…	Copier le projet…	Copiar proyecto…
 Copy share link	Freigabelink kopieren	Copier le lien de partage	Copiar enlace para compartir
+Copy to project	In Projekt kopieren	Copier dans le projet	Copiar al proyecto
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
@@ -2030,6 +2035,7 @@ Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir d'abord une page de vue du modèle	Abra primero una página de vista del modelo
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
+Open another project in a window of its own first.	Öffnen Sie zuerst ein anderes Projekt in einem eigenen Fenster.	Ouvrez d'abord un autre projet dans une fenêtre à part.	Abra primero otro proyecto en una ventana propia.
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
@@ -3773,6 +3779,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} could not be imported as parts.	{} konnte nicht als Artikel importiert werden.	{} n'a pas pu être importé comme articles.	{} no se pudo importar como artículos.
 {} could not be imported.	{} konnte nicht importiert werden.	{} n'a pas pu être importé.	{} no se pudo importar.
 {} could not be opened as an OpenECraft project.	{} konnte nicht als OpenECraft-Projekt geöffnet werden.	{} n'a pas pu être ouvert comme projet OpenECraft.	{} no se ha podido abrir como proyecto de OpenECraft.
+{} definitions it lacked came along	{} dort fehlende Definitionen wurden mitkopiert	{} définitions qui lui manquaient ont été copiées aussi	{} definiciones que le faltaban se copiaron también
 {} details	{} Details	{} détails	{} detalles
 {} device descriptions imported	{} Gerätebeschreibungen importiert	{} descriptions d'appareils importées	{} descripciones de dispositivos importadas
 {} devices	{} Geräte	{} appareils	{} equipos
@@ -3845,6 +3852,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} new texts in the dictionary	{} neue Texte im Wörterbuch	{} nouveaux textes dans le dictionnaire	{} textos nuevos en el diccionario
 {} nodes, {} segments, {} m bundle	{} Knoten, {} Segmente, {} m Bündel	{} nœuds, {} segments, {} m de faisceau	{} nodos, {} segmentos, {} m de mazo
 {} notes	{} Hinweise	{} remarques	{} notas
+{} objects copied to {}	{} Objekte nach {} kopiert	{} objets copiés dans {}	{} objetos copiados a {}
 {} objects pasted	{} Objekte eingefügt	{} objets collés	{} objetos pegados
 {} objects selected	{} Objekte ausgewählt	{} objets sélectionnés	{} objetos seleccionados
 {} objects, {} pages	{} Objekte, {} Seiten	{} objets, {} pages	{} objetos, {} páginas
@@ -3865,6 +3873,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} on released pages were left as they are	{} auf freigegebenen Seiten blieben unverändert	{} sur des pages libérées sont restées inchangées	{} en páginas liberadas se dejaron como estaban
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
+{} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}
 {} pages generated	{} Seiten erzeugt	{} pages générées	{} páginas generadas
 {} pages generated; page macros not found: {}	{} Seiten erzeugt; Seitenmakros nicht gefunden: {}	{} pages générées ; macros de page introuvables : {}	{} páginas generadas; macros de página no encontradas: {}
 {} pages get a new name	{} Seiten erhalten einen neuen Namen	{} pages reçoivent un nouveau nom	{} páginas reciben un nuevo nombre

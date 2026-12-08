@@ -103,3 +103,22 @@ fn the_project_server_and_the_vault_show_the_main_project() {
     assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::ProjectServer)), MAIN, "they save and check in the main project");
     assert_eq!(projects.shown(&windows, Pane::Tool(ToolPane::Vault)), MAIN);
 }
+
+#[test]
+fn a_page_dragged_out_of_a_window_drops_into_the_project_of_the_window_under_it() {
+    let (projects, mut windows, mut main, a) = two_projects();
+    let win = windows.of_project(a).unwrap();
+    let tools = windows.open(&mut main, Pane::LayoutView).unwrap();
+    let r = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(w, h));
+    let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(win), r(900.0, 100.0, 600.0, 500.0)), (Some(tools), r(100.0, 600.0, 300.0, 300.0))];
+    let at = |x: f32, y: f32| egui::pos2(x, y);
+    // Out of the main window onto the project's window, also where it lies over the main one.
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(1200.0, 300.0)), Some(a));
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(950.0, 300.0)), Some(a));
+    // Out of the project's window onto the main window.
+    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(500.0, 300.0)), Some(MAIN));
+    // Its own window, a window of panes without a project, or no window: nothing.
+    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(1200.0, 300.0)), None);
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(200.0, 850.0)), None);
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(2000.0, 2000.0)), None);
+}

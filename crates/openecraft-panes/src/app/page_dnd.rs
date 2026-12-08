@@ -214,6 +214,9 @@ pub type Outcome = Result<Option<String>, String>;
 pub struct DragState {
     pub described: Option<(Dragged, Option<DropAt>, Outcome)>,
     pub hold: Option<(u64, f64)>,
+    /// Where the pointer was last seen on the screen: a page released outside the window
+    /// is copied into the project of the window under it.
+    pub screen: Option<egui::Pos2>,
 }
 
 /// After this time over a collapsed section it opens.

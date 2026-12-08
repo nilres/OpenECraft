@@ -103,11 +103,22 @@ impl App {
             ctx.set_cursor_icon(egui::CursorIcon::NoDrop);
         }
         self.drag_label(&ctx, dragged, &text, probe.refused);
+        if let Some(at) = ctx.input(|i| Some(i.viewport().inner_rect?.min + i.pointer.latest_pos()?.to_vec2())) {
+            self.page_drag.screen = Some(at);
+        }
         if !ctx.input(|i| i.pointer.primary_released()) {
             return None;
         }
         egui::DragAndDrop::clear_payload(&ctx);
-        self.page_drag = DragState::default();
+        let screen = std::mem::take(&mut self.page_drag).screen;
+        // Released over the window of another project: the page is copied there.
+        let outside = screen.filter(|s| ctx.input(|i| i.viewport().inner_rect).is_some_and(|r| !r.contains(*s)));
+        if let (Dragged::Page(p), Some(at)) = (dragged, outside) {
+            if let (Some(to), Some(id)) = (self.page_drop_project(&ctx, at), self.session.prj.pages.get(p).map(|pg| pg.id)) {
+                self.copy_pages_to(&ctx, &[id], to);
+            }
+            return None;
+        }
         match (valid && !probe.refused, dragged, drop?) {
             (true, Dragged::Page(p), DropAt::Page { section, before }) => Some(sections_ui::SectionAction::MovePageTo(p, section, before)),
             (true, Dragged::Section(id), DropAt::Section { parent, before }) => Some(sections_ui::SectionAction::MoveSectionTo(id, parent, before)),

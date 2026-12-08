@@ -74,6 +74,20 @@ impl Projects {
         }
     }
 
+    /// The project a page dragged out of the window `from` (`None`: the main window) is
+    /// dropped into at `at` (screen points): that of the window under it, other than
+    /// `from`, a window of panes first (it lies over the main window); `rects` are the
+    /// windows' content rectangles on the screen.
+    pub fn drop_target(&self, windows: &PaneWindows, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> Option<u32> {
+        let under = |w: &Option<u32>, r: &egui::Rect| *w != from && r.contains(at);
+        let window = rects.iter().filter(|(w, _)| w.is_some()).find(|(w, r)| under(w, r)).or_else(|| rects.iter().find(|(w, r)| w.is_none() && under(w, r)))?.0;
+        let project = match window {
+            None => Some(MAIN),
+            Some(id) => windows.get(id).and_then(|w| w.project()),
+        };
+        project.filter(|p| self.open.contains(p))
+    }
+
     /// Projects whose window is gone (closed): to close.
     pub fn orphans(&self, windows: &PaneWindows) -> Vec<u32> {
         self.open.iter().copied().filter(|p| *p != MAIN && windows.of_project(*p).is_none()).collect()
