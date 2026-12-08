@@ -851,6 +851,7 @@ yes	kyllä
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
+{} is missing at this revision	{} puuttuu tästä revisiosta
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
 {} is not defined	{} ei ole määritetty
 {} mm	{} mm

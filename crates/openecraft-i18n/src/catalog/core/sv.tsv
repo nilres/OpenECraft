@@ -264,6 +264,7 @@ Circuit diagrams	Kretsscheman
 Circuits, protective devices, switches and terminals labelled	Kretsar, skyddsanordningar, brytare och plintar märkta
 Circular milling	Cirkelfräsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i utgåvan från 2019 efter den inneboende funktionen: -KF1 relä, -QA1 kontaktor, -SJ1 tryckknapp
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Klientnummer {} är registrerat på datorn {} på den här sidan och på datorn {} på den andra: en kopia av en av de två grenarna måste köra resolve_client_clash före sammanslagningen
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Klientnummer {} för denna arbetskopia gavs upp när en konflikt löstes: öppna projektet igen
 Clip / snap-on	Clips / snäppfäste
 Clockwise	Medurs
@@ -1887,6 +1888,7 @@ The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
 The change would change what {} stands for in another element	Ändringen skulle ändra vad {} står för i ett annat element
 The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
 The comment does not end	Kommentaren avslutas inte
+The computer ID does not belong to project {}	Dator-ID:t hör inte till projektet {}
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
 The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
@@ -2303,7 +2305,7 @@ yellow	gul
 {} has no input {}	{} har ingen ingång {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
-{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash, ställ in sammanslagningsdrivrutinen och slå samman igen; att ta en version skulle behålla ID:n som används två gånger
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash i en kopia av en av de två grenarna, checka in och slå samman igen (en sammanslagning, inte en rebase: git pull --no-rebase); ställ in sammanslagningsdrivrutinen; att ta en version skulle behålla ID:n som används två gånger
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} innehåller en olöst sammanslagningskonflikt från git: filen slogs ihop som text. Ta en version av filen (git checkout --ours eller --theirs) och ställ sedan in sammanslagningsdrivrutinen för delade projekt (merge_project_file) innan du slår ihop igen
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} innehåller båda sidorna av en sammanslagningskonflikt: lös konflikten i git och öppna sedan projektet igen
 {} is a built-in function definition	{} är en inbyggd funktionsdefinition
@@ -2315,7 +2317,6 @@ yellow	gul
 {} is damaged: {}	{} är skadad: {}
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
-{} is missing at this revision	{} saknas i denna revision
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra

@@ -151,11 +151,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   configure el controlador.
   Dos copias de trabajo de una carpeta de proyecto o de un proyecto dividido que tomaron
   el mismo número de cliente antes de que una de ellas hiciera push colisionan: el
-  controlador falla en su archivo de cliente (`data/clients/<n>.json`) y nombra
-  `resolve_client_clash`; un archivo de cliente que git fusionó como texto (sin el
+  controlador falla en su archivo de cliente (`data/clients/<n>.json`), nombra los dos
+  equipos y `resolve_client_clash`, que ejecuta una copia de una de las dos ramas; un archivo de cliente que git fusionó como texto (sin el
   controlador) se indica con el mismo consejo al abrir el proyecto. Ejecútelo antes de la
   fusión, después de `git fetch` (antes `git merge --abort` si ya empezó; se niega
-  mientras haya una fusión, un rebase o un cherry-pick en curso):
+  mientras haya una fusión, un rebase, un cherry-pick, una fusión squash o un revert en
+  curso o archivos sin fusionar):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (predeterminado: la rama upstream) da a esta copia un número de cliente nuevo y renumera
   sus objetos y propiedades personalizadas no enviados, con todas las referencias a ellos,
@@ -169,11 +170,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   contra la rama que comparte la copia antes de que otros trabajen sobre ella. Un
   subproyecto extraído con identificadores por renumerar debe insertarse primero. El
   número abandonado se anota en el ordenador: un editor o una sesión MCP que aún tenga
-  abierta la carpeta de proyecto deja de guardar objetos nuevos con él; vuelva a abrir allí
-  el proyecto. Los proyectos divididos comparten una misma clave en ese registro, así que
-  sus sesiones abiertas no se detienen: ciérrelas antes. Todos los programas del ordenador
-  deben ser de esta versión: uno más antiguo escribe el registro sin los números
-  abandonados.
+  abierta la carpeta de proyecto deja de guardar en su próximo guardado, y los cambios
+  hechos allí después de resolver se pierden: ciérrelo antes de resolver o vuelva a abrir allí el proyecto. Los proyectos
+  divididos comparten una misma clave en ese registro, así que sus sesiones abiertas no se
+  detienen: ciérrelas antes. Límites: todos los programas del ordenador deben ser de esta
+  versión (uno más antiguo escribe el registro sin los números abandonados); el comando
+  debe ejecutarse con el registro con el que se editó la copia (no desde WSL ni desde otra
+  cuenta para un editor en Windows), si no nombra los dos equipos en lugar de resolver;
+  los demás clones del proyecto en este ordenador toman un número propio la próxima vez
+  que se abren (un número por sesión abierta llegará en una solicitud de cambios
+  posterior de 3.28).
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos

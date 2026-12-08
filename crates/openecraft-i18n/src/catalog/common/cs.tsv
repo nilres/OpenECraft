@@ -850,6 +850,7 @@ yes	ano
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
+{} is missing at this revision	{} v této revizi chybí
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
 {} is not defined	{} není definováno
 {} mm	{} mm

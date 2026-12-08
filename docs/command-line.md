@@ -139,10 +139,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   up the driver.
   Two working copies of a project folder or split project that took the same client
   number before either pushed clash: the driver fails on its client file
-  (`data/clients/<n>.json`) and names `resolve_client_clash`; a client file git merged
-  as text (without the driver) is named with the same advice when the project is opened.
+  (`data/clients/<n>.json`), names both computers and `resolve_client_clash`, which a copy
+  of one of the two branches runs; a client file git merged as text (without the driver)
+  is named with the same advice when the project is opened.
   Run it before the merge, after `git fetch` (`git merge --abort` first if one started;
-  it refuses while a merge, rebase or cherry-pick is under way):
+  it refuses while a merge, rebase, cherry-pick, squash merge or revert is under way
+  or files are not merged yet):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (default: the upstream branch) gives this copy a new client number and renumbers its
   objects and custom properties that were not pushed, with every reference to them, also
@@ -154,10 +156,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   too, so resolve against the branch the copy shares before others build on it. A
   subproject taken out with ids to renumber has to be inserted first. The number given up
   is recorded on the computer: an editor or MCP session still open on the project folder
-  stops saving new objects under it; open the project there again. Split projects share
-  one key in that record, so their open sessions are not stopped: close them first. All
-  programs on the computer have to be of this version: an older one writes the record
-  without the numbers given up.
+  stops saving at its next save, and edits made there after the resolve are lost: close
+  it before resolving, or open the project there again. Split projects share one key in
+  that record, so their open sessions are not stopped: close them first. Limits: all
+  programs on the computer have to be of this version (an older one writes the record
+  without the numbers given up); the command has to run with the record the copy was
+  edited with (not from WSL or another account for an editor on Windows), otherwise it
+  names the two computers instead of resolving; other clones of the project on this
+  computer take a number of their own when they are opened next (one number per open
+  session is left to a later pull request of 3.28).
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the

@@ -264,6 +264,7 @@ Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
 Circular milling	Kruhové frézování
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Třídy vydání z roku 2019 podle vlastní funkce: -KF1 relé, -QA1 stykač, -SJ1 tlačítko
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Číslo klienta {} je na této straně přiřazeno počítači {} a na druhé počítači {}: kopie jedné z těchto dvou větví musí před sloučením spustit resolve_client_clash
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Číslo klienta {} této pracovní kopie bylo při řešení kolize opuštěno: otevřete projekt znovu
 Clip / snap-on	Svorka / nacvaknutí
 Clockwise	Chod vpravo
@@ -1887,6 +1888,7 @@ The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
 The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
 The comment does not end	Komentář není ukončen
+The computer ID does not belong to project {}	ID počítače nepatří k projektu {}
 The configuration is not a JSON object	Konfigurace není objekt JSON
 The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
@@ -2303,7 +2305,7 @@ yellow	žlutá
 {} has no input {}	{} nemá vstup {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
-{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash, nastavte ovladač sloučení a slučte znovu; ponechání jedné verze by zachovalo dvakrát použitá ID
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash v kopii jedné ze dvou větví, proveďte commit a slučte znovu (sloučení, ne rebase: git pull --no-rebase); nastavte ovladač sloučení; ponechání jedné verze by zachovalo dvakrát použitá ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} obsahuje obě strany konfliktu sloučení: vyřešte konflikt v gitu a pak projekt otevřete znovu
 {} is a built-in function definition	{} je vestavěná definice funkce
@@ -2315,7 +2317,6 @@ yellow	žlutá
 {} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
-{} is missing at this revision	{} v této revizi chybí
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí

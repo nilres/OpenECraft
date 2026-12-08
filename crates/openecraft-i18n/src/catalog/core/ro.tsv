@@ -264,6 +264,7 @@ Circuit diagrams	Scheme electrice
 Circuits, protective devices, switches and terminals labelled	Circuite, dispozitive de protecție, întrerupătoare și borne marcate
 Circular milling	Frezare circulară
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Clasele ediției din 2019 după funcția inerentă: -KF1 releu, -QA1 contactor, -SJ1 buton
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Numărul de client {} este înregistrat la calculatorul {} pe această parte și la calculatorul {} pe cealaltă: o copie a uneia dintre cele două ramuri trebuie să ruleze resolve_client_clash înainte de îmbinare
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Numărul de client {} al acestei copii de lucru a fost abandonat la rezolvarea unui conflict: deschideți din nou proiectul
 Clip / snap-on	Clemă / fixare prin clic
 Clockwise	Sens orar
@@ -1887,6 +1888,7 @@ The cable of {} needs at least {} cores	Cablul lui {} are nevoie de cel puțin {
 The change would change what {} stands for in another element	Modificarea ar schimba ce reprezintă {} în alt element
 The codes set class by class for this project; a project template passes them on	Codurile stabilite clasă cu clasă pentru acest proiect; un șablon de proiect le transmite mai departe
 The comment does not end	Comentariul nu se încheie
+The computer ID does not belong to project {}	ID-ul calculatorului nu aparține proiectului {}
 The configuration is not a JSON object	Configurația nu este un obiect JSON
 The connection point at {} has no name.	Punctul de conexiune de la {} nu are nume.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportorul după prima lansare: o revizie lansată și blocată, modificările marcate de atunci, comentarii de verificare cu marcaje roșii, o cerere de modificare, revizia B în fluxul de aprobare și o linie de bază pentru comparare.
@@ -2303,7 +2305,7 @@ yellow	galben
 {} has no input {}	{} nu are nicio intrare {}
 {} has nothing to manufacture	{} nu are nimic de fabricat
 {} has three phases: it needs a three-phase protective device	{} are trei faze: are nevoie de un dispozitiv de protecție trifazat
-{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash, configurați driverul de îmbinare și îmbinați din nou; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} conține un conflict de îmbinare git: două copii de lucru au luat același număr de client. Anulați îmbinarea (git merge --abort), rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri, faceți commit și îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase); configurați driverul de îmbinare; păstrarea unei singure versiuni ar lăsa ID-uri folosite de două ori
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} conține un conflict de îmbinare git nerezolvat: fișierul a fost îmbinat ca text. Luați o versiune a fișierului (git checkout --ours sau --theirs), apoi configurați driverul de îmbinare pentru proiecte divizate (merge_project_file) înainte de a îmbina din nou
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} conține ambele părți ale unui conflict de îmbinare: rezolvați conflictul în git, apoi redeschideți proiectul
 {} is a built-in function definition	{} este o definiție de funcție integrată
@@ -2315,7 +2317,6 @@ yellow	galben
 {} is damaged: {}	{} este deteriorat: {}
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
-{} is missing at this revision	{} lipsește din această revizie
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră

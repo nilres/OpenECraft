@@ -964,7 +964,7 @@ fn a_dictionary_both_branches_add_merges_without_a_conflict() {
 #[test]
 fn the_client_file_of_two_copies_with_one_number_is_a_clash() {
     let file = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n").into_bytes();
-    assert_eq!(client_clash("data/clients/12.json", &file("aa"), &file("bb")), Some(12));
+    assert_eq!(client_clash("data/clients/12.json", &file("aa"), &file("bb")), Some((12, "aa".into(), "bb".into())));
     assert_eq!(client_clash("P/data/clients/12.json", &file("aa"), &file("aa")), None, "the same copy");
     assert_eq!(client_clash("data/12.json", &file("aa"), &file("bb")), None, "no client file");
     assert_eq!(client_clash("data/clients/12.json", &file(""), &file("bb")), None, "no computer of ours");

@@ -157,11 +157,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   den Treiber ein.
   Zwei Arbeitskopien eines Projektordners oder geteilten Projekts, die dieselbe
   Clientnummer nahmen, bevor eine davon pushte, kollidieren: Der Treiber scheitert an
-  ihrer Clientdatei (`data/clients/<n>.json`) und nennt `resolve_client_clash`; eine
+  ihrer Clientdatei (`data/clients/<n>.json`), nennt beide Computer und
+  `resolve_client_clash`, das eine Kopie eines der beiden Zweige ausführt; eine
   Clientdatei, die git als Text gemergt hat (ohne den Treiber), wird beim Öffnen des
   Projekts mit demselben Rat genannt. Führen Sie es vor dem Merge nach `git fetch` aus
-  (zuvor `git merge --abort`, falls einer begonnen hat; während eines Merge, Rebase oder
-  Cherry-Pick verweigert es die Arbeit):
+  (zuvor `git merge --abort`, falls einer begonnen hat; während eines Merge, Rebase, Cherry-Pick,
+  Squash-Merge oder Revert oder bei noch nicht gemergten Dateien verweigert es die Arbeit):
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (Standard: der Upstream-Branch) gibt dieser Kopie eine neue Clientnummer und nummeriert
   ihre nicht gepushten Objekte und benutzerdefinierten Eigenschaften mit allen Verweisen
@@ -174,12 +175,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ebenfalls umnummeriert; lösen Sie die Kollision daher gegen den Zweig, den die Kopie
   teilt, bevor andere darauf aufbauen. Ein ausgelagertes Teilprojekt mit umzunummerierenden
   IDs muss zuerst wieder eingefügt werden. Die aufgegebene Nummer wird auf dem Computer
-  vermerkt: Ein Editor oder eine MCP-Sitzung, die den Projektordner noch offen hat,
-  speichert keine neuen Objekte mehr darunter; öffnen Sie das Projekt dort erneut.
+  vermerkt: Ein Editor oder eine MCP-Sitzung, die den Projektordner noch offen hat, hört
+  beim nächsten Speichern auf zu speichern, und Änderungen nach dem Auflösen gehen
+  verloren: Schließen Sie sie vor dem Auflösen oder öffnen Sie das Projekt dort erneut.
   Geteilte Projekte teilen sich in diesem Eintrag einen Schlüssel, daher werden ihre
-  offenen Sitzungen nicht gestoppt: Schließen Sie sie vorher. Alle Programme auf dem
-  Computer müssen diese Version haben: Ein älteres schreibt den Eintrag ohne die
-  aufgegebenen Nummern.
+  offenen Sitzungen nicht gestoppt: Schließen Sie sie vorher. Grenzen: Alle Programme auf
+  dem Computer müssen diese Version haben (ein älteres schreibt den Eintrag ohne die
+  aufgegebenen Nummern); der Befehl muss mit dem Eintrag laufen, mit dem die Kopie
+  bearbeitet wurde (nicht aus WSL oder einem anderen Konto für einen Editor unter
+  Windows), sonst nennt er die beiden Computer, statt aufzulösen; andere Klone des
+  Projekts auf diesem Computer nehmen beim nächsten Öffnen eine eigene Nummer (eine
+  Nummer je offener Sitzung folgt in einem späteren Pull Request von 3.28).
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die

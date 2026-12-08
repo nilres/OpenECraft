@@ -217,14 +217,15 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
 }
 
 /// The client number whose client file (`data/clients/<n>.json`) names another computer on
-/// each side: two working copies took it before either pushed (resolved by `resolve_client_clash`, [`crate::working_copy::resolve_here`]).
-pub fn client_clash(path: &str, ours: &[u8], theirs: &[u8]) -> Option<u16> {
+/// each side, with the computer IDs of ours and theirs: two working copies took it before
+/// either pushed (resolved by `resolve_client_clash`, [`crate::working_copy::resolve_here`]).
+pub fn client_clash(path: &str, ours: &[u8], theirs: &[u8]) -> Option<(u16, String, String)> {
     if !client_file(path) {
         return None;
     }
     let read = |bytes: &[u8]| serde_json::from_slice::<crate::objectid::Client>(bytes).ok();
     let (ours, theirs) = (read(ours)?, read(theirs)?);
-    (ours.number == theirs.number && !ours.computer.is_empty() && ours.computer != theirs.computer).then_some(ours.number)
+    (ours.number == theirs.number && !ours.computer.is_empty() && ours.computer != theirs.computer).then_some((ours.number, ours.computer, theirs.computer))
 }
 
 /// Whether `path` (in a project folder or split project) is a client file, `data/clients/<n>.json`.
@@ -236,7 +237,7 @@ pub fn client_file(path: &str) -> bool {
 /// The error for a client file that git merged as text with both versions left in it: two
 /// working copies took the same number, which taking one version would not resolve.
 pub fn client_conflict(path: &str) -> String {
-    openecraft_i18n::tr_fmt!("{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice", path)
+    openecraft_i18n::tr_fmt!("{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice", path)
 }
 
 /// A file of a split project (path as in [`merge_file`]) in the form the writer gives it, with

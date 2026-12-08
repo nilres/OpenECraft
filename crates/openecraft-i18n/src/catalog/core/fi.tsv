@@ -264,6 +264,7 @@ Circuit diagrams	Piirikaaviot
 Circuits, protective devices, switches and terminals labelled	Virtapiirit, suojalaitteet, kytkimet ja liittimet merkitty
 Circular milling	Ympyräjyrsintä
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Vuoden 2019 painoksen luokat luontaisen toiminnon mukaan: -KF1 rele, -QA1 kontaktori, -SJ1 painike
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Asiakasnumero {} on tällä puolella kirjattu tietokoneelle {} ja toisella tietokoneelle {}: jommankumman haaran kopion on suoritettava resolve_client_clash ennen yhdistämistä
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Tämän työkopion asiakasnumerosta {} luovuttiin ristiriitaa ratkaistaessa: avaa projekti uudelleen
 Clip / snap-on	Pidike / napsautuskiinnitys
 Clockwise	Myötäpäivään
@@ -1887,6 +1888,7 @@ The cable of {} needs at least {} cores	Kohteen {} kaapeli tarvitsee vähintää
 The change would change what {} stands for in another element	Muutos muuttaisi sitä, mitä {} tarkoittaa toisessa elementissä
 The codes set class by class for this project; a project template passes them on	Tälle projektille luokka kerrallaan asetetut tunnukset; projektimalli välittää ne eteenpäin
 The comment does not end	Kommentti ei pääty
+The computer ID does not belong to project {}	Tietokoneen tunnus ei kuulu projektiin {}
 The configuration is not a JSON object	Konfiguraatio ei ole JSON-objekti
 The connection point at {} has no name.	Kohdan {} liitäntäpisteellä ei ole nimeä.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Kuljetin ensimmäisen julkaisun jälkeen: julkaistu ja lukittu revisio, sen jälkeen merkityt muutokset, tarkastuskommentit punamerkintöineen, muutospyyntö, revisio B hyväksyntäprosessissa ja vertailupohja.
@@ -2305,7 +2307,7 @@ yellow	keltainen
 {} has no input {}	Kohteessa {} ei ole tuloa {}
 {} has nothing to manufacture	Kohteella {} ei ole mitään valmistettavaa
 {} has three phases: it needs a three-phase protective device	{} on kolmivaiheinen: se tarvitsee kolmivaiheisen suojalaitteen
-{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} sisältää gitin yhdistämisristiriidan: kaksi työkopiota otti saman asiakasnumeron. Keskeytä yhdistäminen (git merge --abort), suorita resolve_client_clash, ota yhdistämisajuri käyttöön ja yhdistä uudelleen; yhden version valinta jättäisi kahdesti käytettyjä tunnuksia
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} sisältää gitin yhdistämisristiriidan: kaksi työkopiota otti saman asiakasnumeron. Keskeytä yhdistäminen (git merge --abort), suorita resolve_client_clash toisen haaran kopiossa, tee commit ja yhdistä uudelleen (yhdistäminen, ei rebase: git pull --no-rebase); ota yhdistämisajuri käyttöön; yhden version valinta jättäisi kahdesti käytettyjä tunnuksia
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} sisältää ratkaisemattoman gitin yhdistämisristiriidan: tiedosto yhdistettiin tekstinä. Ota tiedostosta yksi versio (git checkout --ours tai --theirs) ja määritä sitten jaettujen projektien yhdistämisajuri (merge_project_file) ennen uutta yhdistämistä
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} sisältää yhdistämisristiriidan molemmat puolet: ratkaise ristiriita gitissä ja avaa projekti sitten uudelleen
 {} is a built-in function definition	{} on sisäinen toimintomäärittely
@@ -2317,7 +2319,6 @@ yellow	keltainen
 {} is damaged: {}	{} on vioittunut: {}
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
-{} is missing at this revision	{} puuttuu tästä revisiosta
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
 {} is no valid name: letters, digits and _, not starting with a digit	{} ei ole kelvollinen nimi: kirjaimet, numerot ja _, ei saa alkaa numerolla

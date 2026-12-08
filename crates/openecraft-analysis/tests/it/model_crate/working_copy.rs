@@ -53,12 +53,12 @@ fn json(prj: &Project) -> serde_json::Value {
 /// [`Project::resolve_clash`] of `prj` on `computer` with its counters of the project.
 fn resolve(prj: &mut Project, theirs: &Project, base: Option<&Project>, computer: &Computer) -> Result<Option<Renumbered>, String> {
     let counters = computer.counters.get(KEY).cloned().unwrap_or_default();
-    prj.resolve_clash(&json(theirs), base.map(json).as_ref(), &computer.id_in(KEY), &counters)
+    prj.resolve_clash(&json(theirs), base.map(json).as_ref(), &computer.id_in(KEY), &counters, &BTreeSet::new())
 }
 
-/// The numbers of `ours` that `theirs` clashes with (none when it cannot be resolved).
+/// The numbers of `ours` that `theirs` clashes with.
 fn clash(ours: &Project, theirs: &Project, own: &str) -> Vec<u16> {
-    ours.clone().resolve_clash(&json(theirs), None, own, &BTreeMap::new()).ok().flatten().map(|r| r.from).unwrap_or_default()
+    ours.clone().resolve_clash(&json(theirs), None, own, &BTreeMap::new(), &BTreeSet::new()).unwrap().map(|r| r.from).unwrap_or_default()
 }
 
 fn unique(prj: &Project) -> bool {
@@ -588,8 +588,8 @@ fn a_clash_that_cannot_be_resolved_is_an_error() {
     let err = resolve(&mut a.clone(), &full, Some(&base), &computer(1)).unwrap_err();
     assert!(err.contains("No client number is left"), "{err}");
     // An ID of no computer of the project, or none.
-    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "", &BTreeMap::new()).is_err());
-    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "not registered", &BTreeMap::new()).is_err());
+    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "", &BTreeMap::new(), &BTreeSet::new()).is_err());
+    assert!(a.resolve_clash(&json(&b), Some(&json(&base)), "not registered", &BTreeMap::new(), &BTreeSet::new()).is_err());
 }
 
 #[test]
@@ -604,6 +604,8 @@ fn a_program_that_goes_on_as_a_number_given_up_stops_writing() {
     let number = open.client;
     // The command line resolves a clash and gives the number up.
     cli.retire(KEY, &[number]).unwrap();
+    // The next save stops, also one without a new id (a symbol moved).
+    assert!(editor.keep(&open, KEY).is_err(), "without a new id");
     add(&mut open, "E", 0);
     let err = editor.keep(&open, KEY).unwrap_err();
     assert!(err.contains(&number.to_string()), "{err}");
@@ -634,7 +636,7 @@ fn a_number_given_up_in_one_split_project_stops_no_other() {
 }
 
 #[test]
-fn the_counters_of_the_record_are_read_again_and_the_new_ids_start_above_them() {
+fn installed_counters_are_read_again_and_the_new_ids_start_above_them() {
     let (file, fail) = (Arc::default(), Arc::default());
     let me = computer(1);
     let mut stale = Installed::new(me.clone(), Some(shared(&file, &fail)));
@@ -658,7 +660,7 @@ fn the_counters_of_the_record_are_read_again_and_the_new_ids_start_above_them() 
     b.clients.add(Client { number: 40, name: NAME.into(), computer: me.id_in(KEY) });
     let ids = add(&mut a, "A", 1);
     add(&mut b, "B", 0);
-    let done = a.resolve_clash(&json(&b), Some(&json(&base)), &me.id_in(KEY), &counters).unwrap().unwrap();
+    let done = a.resolve_clash(&json(&b), Some(&json(&base)), &me.id_in(KEY), &counters, &BTreeSet::new()).unwrap().unwrap();
     assert_eq!(done.to, 40);
     assert_eq!(ids.iter().map(|id| counter_of(done.ids[id])).collect::<Vec<_>>(), [20, 21]);
     assert_eq!(counter_of(a.new_id()), 22);
@@ -729,4 +731,28 @@ fn a_subproject_taken_out_with_ids_to_renumber_is_inserted_first() {
     // Inserted again (no longer out): resolved.
     a.subprojects.children[0].out = false;
     assert!(resolve(&mut a, &b, Some(&base), &computer(1)).unwrap().is_some());
+}
+
+#[test]
+fn the_clash_of_two_other_computers_is_an_error_naming_both() {
+    let mut ours = demo_project();
+    let mut theirs = demo_project();
+    ours.clients.add(Client { number: 12, name: NAME.into(), computer: "aaaa".into() });
+    theirs.clients.add(Client { number: 12, name: NAME.into(), computer: "bbbb".into() });
+    let err = ours.resolve_clash(&json(&theirs), None, &computer(3).id_in(KEY), &BTreeMap::new(), &BTreeSet::new()).unwrap_err();
+    assert!(err.contains("12") && err.contains("aaaa") && err.contains("bbbb") && err.contains("resolve_client_clash"), "{err}");
+}
+
+#[test]
+fn a_number_this_computer_gave_up_is_never_taken_again() {
+    let (base, mut a, mut b) = same_number(100);
+    let own = computer(1).id_in(KEY);
+    // 12 was given up by another clone of this computer and is still registered here and there.
+    a.clients.add(Client { number: 12, name: NAME.into(), computer: own.clone() });
+    b.clients.add(Client { number: 12, name: NAME.into(), computer: own.clone() });
+    add(&mut a, "A", 0);
+    let retired: BTreeSet<u16> = [12].into();
+    let done = a.resolve_clash(&json(&b), Some(&json(&base)), &own, &BTreeMap::new(), &retired).unwrap().unwrap();
+    assert_ne!(done.to, 12);
+    assert!(a.clients.get(12).is_none(), "the registration of the number given up is dropped");
 }

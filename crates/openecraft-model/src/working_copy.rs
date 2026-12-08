@@ -27,7 +27,7 @@
 //! copy does not have. Before the merge the local copy takes a new number and renumbers
 //! the objects the merge base does not have, with every reference to them
 //! ([`Project::resolve_clash`], [`resolve_here`]); what was pushed keeps its id.
-//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 3
+//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is left to a later pull request of 3.28
 
 use crate::fsys::{FileSystem, Native};
 use crate::model::Project;
@@ -613,10 +613,11 @@ impl Project {
     /// custom properties of the clashing numbers that `base` (the common ancestor; none:
     /// nothing is shared) does not have get ids of that number, with every reference to
     /// them; the clashing numbers are no longer registered to it. `counters` are the
-    /// counters the computer kept for the project by client number. Both sides are given
+    /// counters the computer kept for the project by client number, `retired` the numbers
+    /// it gave up in it ([`Installed::retire`]): never taken again. Both sides are given
     /// as their JSON, read once. `Ok(None)`: there is no clash; an error names why a clash
     /// cannot be resolved.
-    pub fn resolve_clash(&mut self, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, counters: &BTreeMap<u16, u64>) -> Result<Option<Renumbered>, String> {
+    pub fn resolve_clash(&mut self, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, counters: &BTreeMap<u16, u64>, retired: &BTreeSet<u16>) -> Result<Option<Renumbered>, String> {
         use crate::objectid::{client_of, counter_of, make};
         use openecraft_i18n::{tr, tr_fmt};
         if own.is_empty() {
@@ -631,16 +632,29 @@ impl Project {
         let ours_ids = object_ids_in(self, &json);
         let from = clash(self, &ours_ids, &theirs, &theirs_ids, own);
         if from.is_empty() {
+            // The clash of two other computers (the merge driver names it): resolved in a copy of one of them.
+            for c in self.clients.0.iter().filter(|c| !c.computer.is_empty()) {
+                if let Some(other) = theirs.clients.get(c.number).filter(|t| !t.computer.is_empty() && t.computer != c.computer) {
+                    return Err(tr_fmt!("Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge", c.number, c.computer, other.computer));
+                }
+            }
             return Ok(None);
         }
         let (ours_props, theirs_props) = (prop_ids(self), prop_ids(&theirs));
-        let mine = self.clients.0.iter().filter(|c| c.computer == own && !from.contains(&c.number)).map(|c| c.number).min();
-        let to = match theirs.clients.of_computer(own).map(|c| c.number).or(mine) {
+        let free = |n: &u16| !from.contains(n) && !retired.contains(n);
+        let mine = self.clients.0.iter().filter(|c| c.computer == own && free(&c.number)).map(|c| c.number).min();
+        let registered = theirs.clients.0.iter().find(|c| c.computer == own && free(&c.number)).map(|c| c.number);
+        let to = match registered.or(mine) {
             Some(to) => to,
             None => {
                 let mut taken = self.clients.clone();
                 for c in &theirs.clients.0 {
                     taken.add(c.clone());
+                }
+                for number in retired {
+                    if taken.get(*number).is_none() {
+                        taken.add(Client { number: *number, ..Default::default() });
+                    }
                 }
                 let props = ours_props.iter().chain(&theirs_props).filter(|p| **p >= 1 << 16).map(|p| ((p >> 16) - 1) as u16);
                 for number in ours_ids.iter().chain(&theirs_ids).map(|id| client_of(*id)).chain(props) {
@@ -677,7 +691,7 @@ impl Project {
         let mut prj = Project::from_json(&json.to_string())?;
         renumber_texts(&mut prj, &ids);
         let mut clients = self.clients.clone();
-        clients.0.retain(|c| !(from.contains(&c.number) && (c.computer == own || c.computer.is_empty())));
+        clients.0.retain(|c| !((from.contains(&c.number) && (c.computer == own || c.computer.is_empty())) || (retired.contains(&c.number) && c.computer == own)));
         if clients.get(to).is_none() {
             clients.add(Client { number: to, name: NAME.into(), computer: own.into() });
         }
@@ -690,12 +704,17 @@ impl Project {
 }
 
 /// [`Project::resolve_clash`] with the record put in place by [`install`]: the counters of
-/// the project (`project`, [`Computer::counters`]; none: the project whose ID of this
+/// the project (`project`, refused when `own` is not the computer's ID in it; none: the project whose ID of this
 /// computer is `own`) are read again from the record first, and the numbers given up are
 /// recorded there ([`Installed::retire`]) before the project changes, so that the other
 /// programs of the computer stop creating objects as them. The editor, the command line
 /// and MCP clients all resolve through this.
 pub fn resolve_here(prj: &mut Project, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, project: Option<&str>, counters: &BTreeMap<u16, u64>) -> Result<Option<Renumbered>, String> {
+    if let Some(key) = project {
+        if with_installed(|r| r.computer().id_in(key) != own).unwrap_or(false) {
+            return Err(openecraft_i18n::tr_fmt!("The computer ID does not belong to project {}", key));
+        }
+    }
     let key = project.map(str::to_string).or_else(|| with_installed(|r| r.project_of(own)).flatten());
     let mut counters = counters.clone();
     if let Some(kept) = key.as_deref().and_then(|key| with_installed(|r| r.counters(key))) {
@@ -704,8 +723,9 @@ pub fn resolve_here(prj: &mut Project, theirs: &serde_json::Value, base: Option<
             *c = (*c).max(next);
         }
     }
+    let retired = key.as_deref().and_then(|key| with_installed(|r| r.computer().retired.get(key).cloned().unwrap_or_default())).unwrap_or_default();
     let mut next = prj.clone();
-    let Some(done) = next.resolve_clash(theirs, base, own, &counters)? else { return Ok(None) };
+    let Some(done) = next.resolve_clash(theirs, base, own, &counters, &retired)? else { return Ok(None) };
     if let Some(key) = &key {
         with_installed(|r| r.retire(key, &done.from)).transpose()?;
     }
@@ -783,24 +803,18 @@ impl Installed {
     }
 
     /// [`Project::keep_counter`]; the record is written when the counter changed or the
-    /// last write failed. An error means the files with the new ids must not be written:
-    /// also every time the project works as a number given up ([`Installed::retire`]),
-    /// checked on the record read again before a counter is kept.
+    /// last write failed. An error means the files must not be written: also every time a
+    /// working copy works as a number given up ([`Installed::retire`]), checked on the
+    /// record read again before each save, so that a program stops at its next save.
     pub fn keep(&mut self, prj: &Project, project: &str) -> Result<(), String> {
-        let given_up = |client: u16| openecraft_i18n::tr_fmt!("Client number {} of this working copy was given up when a clash was resolved: open the project again", client);
-        if prj.client != 0 && self.computer.is_retired(project, prj.client) {
-            return Err(given_up(prj.client));
-        }
-        if prj.keep_counter(&mut self.computer.clone(), project) {
+        if prj.client != 0 {
             // Another program may have given the number up since (a clash resolved).
             self.reread();
-            if prj.client != 0 && self.computer.is_retired(project, prj.client) {
-                return Err(given_up(prj.client));
+            if self.computer.is_retired(project, prj.client) {
+                return Err(openecraft_i18n::tr_fmt!("Client number {} of this working copy was given up when a clash was resolved: open the project again", prj.client));
             }
-            prj.keep_counter(&mut self.computer, project);
-            return self.write();
         }
-        if self.unsaved {
+        if prj.keep_counter(&mut self.computer, project) || self.unsaved {
             self.write()?;
         }
         Ok(())

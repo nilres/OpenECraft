@@ -264,6 +264,7 @@ Circuit diagrams	Stroomschema's
 Circuits, protective devices, switches and terminals labelled	Stroomkringen, beveiligingen, schakelaars en klemmen gemarkeerd
 Circular milling	Circulair frezen
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen van de uitgave van 2019 naar de inherente functie: -KF1 relais, -QA1 magneetschakelaar, -SJ1 drukknop
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Clientnummer {} staat aan deze kant op naam van computer {} en aan de andere kant op naam van computer {}: een kopie van een van die twee branches moet resolve_client_clash uitvoeren vóór de merge
 Client number {} of this working copy was given up when a clash was resolved: open the project again	Clientnummer {} van deze werkkopie is opgegeven bij het oplossen van een conflict: open het project opnieuw
 Clip / snap-on	Klem / klik
 Clockwise	Rechtsom
@@ -1888,6 +1889,7 @@ The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders 
 The change would change what {} stands for in another element	De wijziging zou veranderen waar {} in een ander element voor staat
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The comment does not end	Het commentaar wordt niet afgesloten
+The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
@@ -2304,7 +2306,7 @@ yellow	geel
 {} has no input {}	{} heeft geen ingang {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
-{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash, set up the merge driver and merge again; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit, stel de mergedriver in en merge opnieuw; één versie kiezen houdt dubbel gebruikte ID's
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} bevat een onopgelost merge-conflict van git: het bestand is als tekst samengevoegd. Neem één versie van het bestand (git checkout --ours of --theirs) en stel daarna het merge-stuurprogramma voor gesplitste projecten in (merge_project_file) voordat u opnieuw samenvoegt
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bevat beide kanten van een mergeconflict: los het conflict op in git en open het project daarna opnieuw
 {} is a built-in function definition	{} is een ingebouwde functiedefinitie
@@ -2316,7 +2318,6 @@ yellow	geel
 {} is damaged: {}	{} is beschadigd: {}
 {} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
-{} is missing at this revision	{} ontbreekt in deze revisie
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer

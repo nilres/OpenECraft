@@ -154,11 +154,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
   Deux copies de travail d'un dossier de projet ou d'un projet fractionné qui ont pris le
   même numéro de client avant que l'une d'elles ne pousse entrent en collision : le pilote
-  échoue sur leur fichier de client (`data/clients/<n>.json`) et nomme
-  `resolve_client_clash` ; un fichier de client que git a fusionné comme texte (sans le
+  échoue sur leur fichier de client (`data/clients/<n>.json`), nomme les deux ordinateurs
+  et `resolve_client_clash`, qu'une copie de l'une des deux branches exécute ; un fichier de client que git a fusionné comme texte (sans le
   pilote) est signalé avec le même conseil à l'ouverture du projet. Exécutez-le avant la
   fusion, après `git fetch` (`git merge --abort` d'abord si elle a commencé ; il refuse
-  pendant une fusion, un rebase ou un cherry-pick en cours) :
+  pendant une fusion, un rebase, un cherry-pick, une fusion squash ou un revert en cours
+  ou tant que des fichiers ne sont pas fusionnés) :
   `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
   (par défaut : la branche amont) donne à cette copie un nouveau numéro de client et
   renumérote ses objets et propriétés personnalisées non poussés, avec toutes les
@@ -171,11 +172,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   branche sont renumérotés aussi ; résolvez donc contre la branche que la copie partage,
   avant que d'autres ne s'appuient dessus. Un sous-projet sorti avec des identifiants à
   renuméroter doit d'abord être réinséré. Le numéro abandonné est noté sur l'ordinateur :
-  un éditeur ou une session MCP encore ouverts sur le dossier de projet n'enregistrent plus
-  de nouveaux objets sous ce numéro ; rouvrez-y le projet. Les projets fractionnés
-  partagent une même clé dans ce registre, leurs sessions ouvertes ne sont donc pas
-  arrêtées : fermez-les avant. Tous les programmes de l'ordinateur doivent être de cette
-  version : un programme plus ancien écrit le registre sans les numéros abandonnés.
+  un éditeur ou une session MCP encore ouverts sur le dossier de projet cessent
+  d'enregistrer à leur prochain enregistrement, et les modifications faites après la
+  résolution sont perdues : fermez-les avant de résoudre ou rouvrez-y le projet. Les
+  projets fractionnés partagent une même clé dans ce registre, leurs sessions ouvertes ne
+  sont donc pas arrêtées : fermez-les avant. Limites : tous les programmes de l'ordinateur
+  doivent être de cette version (un programme plus ancien écrit le registre sans les
+  numéros abandonnés) ; la commande doit s'exécuter avec le registre avec lequel la copie
+  a été modifiée (pas depuis WSL ou un autre compte pour un éditeur sous Windows), sinon
+  elle nomme les deux ordinateurs au lieu de résoudre ; les autres clones du projet sur
+  cet ordinateur prennent leur propre numéro à leur prochaine ouverture (un numéro par
+  session ouverte viendra dans une demande de fusion ultérieure de 3.28).
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de

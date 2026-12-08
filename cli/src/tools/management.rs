@@ -322,8 +322,8 @@ fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {
     let (ours, name) = (Path::new(a.req("ours")), a.req("name"));
     let theirs = read(Path::new(a.req("theirs")))?;
     let ours_bytes = read(ours)?;
-    if let Some(number) = merge::client_clash(name, &ours_bytes, &theirs) {
-        return Err(tr_fmt!("Client number {} was taken by another working copy too: abort the merge, run resolve_client_clash, commit and merge again (a merge, not a rebase: git pull --no-rebase)", number));
+    if let Some((number, mine, other)) = merge::client_clash(name, &ours_bytes, &theirs) {
+        return Err(tr_fmt!("Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)", number, mine, other));
     }
     let merged = merge::merge_file(name, &read(Path::new(a.req("base")))?, &ours_bytes, &theirs)?;
     write(ours, &merged.content)?;
@@ -359,6 +359,12 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
             return Err(tr("A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash").into());
         }
     }
+    // A squash merge or a revert that stopped, or a stash popped with conflicts, leaves no MERGE_HEAD.
+    let squash = String::from_utf8_lossy(&git(dir, &["rev-parse", "--git-path", "SQUASH_MSG"], None)?).trim().to_string();
+    let reverting = git_status(dir, &["rev-parse", "-q", "--verify", "REVERT_HEAD"])?.0 == 0;
+    if reverting || dir.join(&squash).exists() || !git(dir, &["ls-files", "-u", "--", "."], None)?.is_empty() {
+        return Err(tr("A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash").into());
+    }
     if String::from_utf8_lossy(&git(dir, &["rev-parse", "--is-shallow-repository"], None)?).trim() == "true" {
         return Err(tr("The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)").into());
     }
@@ -370,14 +376,19 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
         (0, out, _) => String::from_utf8_lossy(&out).trim().to_string(),
         _ => return Err(tr_fmt!("Not a git revision: {}", rev)),
     };
-    let theirs_files = git_files(dir, &rev)?;
-    let theirs = layout::read_files(&entry_in(&theirs_files, &name), &theirs_files)?;
-    let base = match git_status(dir, &["merge-base", "HEAD", &rev])? {
-        (0, out, _) => {
-            let files = git_files(dir, String::from_utf8_lossy(&out).trim())?;
-            let entry = entry_in(&files, &name);
-            files.contains_key(&entry).then(|| layout::read_files(&entry, &files)).transpose()?
+    // The project as the revision holds it: its entry named as git keeps it, its own files only.
+    let project_at = |rev: &str| -> Result<Option<openecraft_core::model::Project>, String> {
+        let names = String::from_utf8_lossy(&git(dir, &["ls-tree", "-z", "--name-only", rev, "--", "."], None)?).split('\0').map(str::to_string).collect::<Vec<_>>();
+        let entry = entry_in(&names, &name);
+        if !names.contains(&entry) {
+            return Ok(None);
         }
+        let files = git_files(dir, rev, &project_paths(&entry), &|path| reads_content(&entry, path))?;
+        layout::read_files(&entry, &files).map(Some)
+    };
+    let theirs = project_at(&rev)?.ok_or_else(|| tr_fmt!("{} is missing at this revision", name))?;
+    let base = match git_status(dir, &["merge-base", "HEAD", &rev])? {
+        (0, out, _) => project_at(String::from_utf8_lossy(&out).trim())?,
         // No common ancestor: nothing was shared.
         (1, out, err) if out.is_empty() && err.is_empty() => None,
         (_, _, err) => return Err(tr_fmt!("git {} failed: {}", "merge-base", String::from_utf8_lossy(&err).trim())),
@@ -394,13 +405,13 @@ pub(crate) fn resolve_clash_with(s: &mut Session, rev: &str, computer: &working_
     s.run_command(&command, args.as_object().unwrap_or(&serde_json::Map::new()))
 }
 
-/// The name of the manifest or index `name` among the files of a revision: as git keeps
-/// it, also when the project was opened under another case of it.
-fn entry_in(files: &std::collections::BTreeMap<String, Vec<u8>>, name: &str) -> String {
-    if files.contains_key(name) {
+/// The name of the manifest or index `name` among the names of a revision's folder: as git
+/// keeps it, also when the project was opened under another case of it.
+fn entry_in(names: &[String], name: &str) -> String {
+    if names.iter().any(|n| n == name) {
         return name.to_string();
     }
-    files.keys().find(|f| f.eq_ignore_ascii_case(name)).cloned().unwrap_or_else(|| name.to_string())
+    names.iter().find(|n| n.eq_ignore_ascii_case(name)).cloned().unwrap_or_else(|| name.to_string())
 }
 
 /// Runs git in `dir`: its exit code, output and error output.
@@ -429,20 +440,41 @@ pub(crate) fn git(dir: &Path, args: &[&str], input: Option<Vec<u8>>) -> Result<V
     }
 }
 
-/// The files below `dir` at the revision `rev` of its git repository, by their paths in `dir`.
-pub(crate) fn git_files(dir: &Path, rev: &str) -> Result<std::collections::BTreeMap<String, Vec<u8>>, String> {
-    let listing = git(dir, &["ls-tree", "-r", "-z", rev, "--", "."], None)?;
-    let mut blobs = Vec::new();
+/// The paths (git pathspecs, below the folder of the manifest or index `entry`, named as git
+/// keeps it) that the project reader needs of a revision: the entry and the folders of the
+/// project. Other files of the folder (other projects, exports) are not listed.
+fn project_paths(entry: &str) -> Vec<String> {
+    let folders: &[&str] = if layout::is_manifest(Path::new(entry)) { &["project.json", "pages", "data", "library", "documents", "models"] } else { &["pages", "data", "files"] };
+    std::iter::once(entry.to_string()).chain(folders.iter().map(|f| f.to_string())).collect()
+}
+
+/// Whether the content of `path` is read: the entry and the JSON files; documents, models and
+/// embedded files are listed empty, so that their bytes are never loaded.
+fn reads_content(entry: &str, path: &str) -> bool {
+    path.eq_ignore_ascii_case(entry) || path.ends_with(".json")
+}
+
+/// The files below `dir` at the revision `rev` of its git repository, by their paths in `dir`:
+/// those of the pathspecs `paths`, empty unless `read` says their content is read.
+pub(crate) fn git_files(dir: &Path, rev: &str, paths: &[String], read: &dyn Fn(&str) -> bool) -> Result<std::collections::BTreeMap<String, Vec<u8>>, String> {
+    let mut args = vec!["ls-tree", "-r", "-z", rev, "--"];
+    args.extend(paths.iter().map(String::as_str));
+    let listing = git(dir, &args, None)?;
+    let (mut blobs, mut files) = (Vec::new(), std::collections::BTreeMap::new());
     for entry in listing.split(|b| *b == 0).filter(|e| !e.is_empty()) {
         let entry = String::from_utf8_lossy(entry);
         let Some((meta, path)) = entry.split_once('\t') else { continue };
         if let [_, "blob", oid] = meta.split(' ').collect::<Vec<_>>()[..] {
-            blobs.push((path.to_string(), oid.to_string()));
+            if read(path) {
+                blobs.push((path.to_string(), oid.to_string()));
+            } else {
+                files.insert(path.to_string(), Vec::new());
+            }
         }
     }
     let input: String = blobs.iter().map(|(_, oid)| format!("{oid}\n")).collect();
     let out = git(dir, &["cat-file", "--batch"], Some(input.into_bytes()))?;
-    let (mut files, mut at) = (std::collections::BTreeMap::new(), 0);
+    let mut at = 0;
     for (path, _) in blobs {
         let end = out[at..].iter().position(|b| *b == b'\n').map(|n| at + n).ok_or_else(|| tr_fmt!("git {} failed: {}", "cat-file", path))?;
         let header = String::from_utf8_lossy(&out[at..end]).to_string();

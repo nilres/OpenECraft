@@ -175,16 +175,24 @@ fn the_merge_driver_refuses_a_client_file_of_two_computers() {
     let client = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n");
     let (base, ours, theirs) = (file("base", ""), file("ours", &client("aaaa")), file("theirs", &client("bbbb")));
     let err = run(&mut s, "merge_project_file", json!({ "base": base, "ours": ours, "theirs": theirs, "name": "data/clients/12.json" })).unwrap_err();
-    assert!(err.contains("resolve_client_clash") && err.contains("12"), "{err}");
+    assert!(err.contains("resolve_client_clash") && err.contains("12") && err.contains("aaaa") && err.contains("bbbb"), "{err}");
     assert_eq!(std::fs::read_to_string(&ours).unwrap(), client("aaaa"), "ours stays as it was");
 }
 
 #[test]
+fn only_the_files_the_project_reader_needs_are_read_from_git() {
+    assert_eq!(project_paths("P.oecproj"), ["P.oecproj", "project.json", "pages", "data", "library", "documents", "models"]);
+    assert_eq!(project_paths("plant.oecp"), ["plant.oecp", "pages", "data", "files"]);
+    assert!(reads_content("P.oecproj", "p.OECPROJ") && reads_content("P.oecproj", "pages/1.json"));
+    assert!(!reads_content("P.oecproj", "documents/sheet.pdf") && !reads_content("plant.oecp", "files/ab12.step"));
+}
+
+#[test]
 fn the_manifest_is_found_in_a_revision_whatever_its_case() {
-    let files: BTreeMap<String, Vec<u8>> = [("Plant.oecproj".to_string(), Vec::new()), ("pages/1.json".to_string(), Vec::new())].into_iter().collect();
-    assert_eq!(entry_in(&files, "plant.oecproj"), "Plant.oecproj");
-    assert_eq!(entry_in(&files, "Plant.oecproj"), "Plant.oecproj");
-    assert_eq!(entry_in(&files, "other.oecproj"), "other.oecproj", "missing: named as asked");
+    let names = ["Plant.oecproj".to_string(), "pages".to_string()];
+    assert_eq!(entry_in(&names, "plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&names, "Plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&names, "other.oecproj"), "other.oecproj", "missing: named as asked");
 }
 
 #[test]
@@ -441,6 +449,12 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
         let err = resolve_clash_with(&mut s, bad, &one).unwrap_err();
         assert!(err.contains(bad), "{err}");
     }
+    // A squash merge that stopped on the client file leaves no MERGE_HEAD, only files not merged.
+    let _ = sh(&["merge", "--squash", "theirs"]);
+    assert!(!sh(&["ls-files", "-u"]).unwrap().is_empty(), "the client file is not merged");
+    let err = resolve_clash_with(&mut s, "theirs", &one).unwrap_err();
+    assert!(err.contains("git reset --merge"), "{err}");
+    sh(&["reset", "-q", "--merge"]).unwrap();
     // A merge under way (stopped or not) is aborted first.
     let _ = sh(&["merge", "--no-commit", "--no-ff", "theirs"]);
     assert!(sh(&["rev-parse", "-q", "--verify", "MERGE_HEAD"]).is_ok(), "a merge under way");
@@ -465,7 +479,7 @@ fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
     }
 
     // The merge succeeds: no conflict, both pages, no id twice.
-    let at = |rev: &str| git_files(&dir.join("P"), rev).unwrap();
+    let at = |rev: &str| git_files(&dir.join("P"), rev, &[".".to_string()], &|_| true).unwrap();
     let base = sh(&["merge-base", "HEAD", "theirs"]).unwrap();
     let (files, conflicts) = merged_folder(&at(&base), &at("HEAD"), &at("theirs"));
     assert!(conflicts.is_empty(), "{conflicts:?}");

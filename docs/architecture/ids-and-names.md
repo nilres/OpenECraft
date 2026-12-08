@@ -66,7 +66,7 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   takes every id from one counter until then, so there is no open block to keep).
   Copies on one computer share its number and counter: two copies edited at the same time (two worktrees open in
   two editors) each go on from the counter the record held when they were opened, so their new objects can get the
-  same IDs; this waits for a number per open session (roadmap 3.28 PR 3).
+  same IDs; this waits for a number per open session, left to a later pull request of 3.28.
 - **A clash** (two working copies picked the same number before either pushed) is found when a pull or merge brings
   in a `data/clients/<n>.json` that registers a number of this computer to another computer ID, or objects of such
   a number this copy does not have (every number registered to the computer is checked, so a resolve that was undone
@@ -82,10 +82,13 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   no number is left and when a subproject taken out holds ids to renumber (its file keeps the old ids). The client
   file moves to the new number; the computer's record is read again for the counters and marks the old number as
   given up, so an editor or MCP session still open as it stops writing on every save (`Installed::keep`) and a
-  reopened copy does not take it again. Limits: split projects share the key `*` in the record, so their numbers
-  are not marked and their open sessions are not stopped; a program built before 3.28 writes the record without
-  the numbers given up; pushed means what the merge base with the revision given has, so objects pushed only to
-  another branch are renumbered. The merge then succeeds; it must be a merge, since a rebase replays the commits
+  reopened copy and a later resolve do not take it again. The clash of two other computers is an error naming
+  both. Limits: split projects share the key `*` in the record, so their numbers are not marked and their open
+  sessions are not stopped; a program built before 3.28 writes the record without the numbers given up; pushed
+  means what the merge base with the revision given has, so objects pushed only to another branch are renumbered;
+  a resolve under another computer record (WSL, another account) does not see the number the copy used and names
+  the two computers instead; other clones on the computer take a number of their own when opened, not the one the
+  resolve took. The merge then succeeds; it must be a merge, since a rebase replays the commits
   from before the renumbering. The merge driver cannot renumber a whole project from one file: it fails on the
   client file and names the command (`merge::client_clash`), and a client file git merged as text names it on
   opening (`merge::client_conflict`). The editor has no git pane yet (3.29) and leaves the step to the command line.
