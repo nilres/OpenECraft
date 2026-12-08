@@ -68,6 +68,18 @@ impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
     }
 }
 
+/// Gives `pg` the graphics of its graphics file `content` (the open cache: a page section
+/// holds the engineering only).
+pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
+    let drawn: Graphics<'static> = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    *pg.graphics_mut().document_mut() = drawn.document.map(Cow::into_owned);
+    *pg.graphics_mut().shapes_mut() = drawn.shapes.into_owned();
+    *pg.graphics_mut().dimensions_mut() = drawn.dimensions.into_owned();
+    *pg.graphics_mut().images_mut() = drawn.images.into_owned();
+    *pg.graphics_mut().ref_drawings_mut() = drawn.ref_drawings.into_owned();
+    Ok(())
+}
+
 /// The graphics file of a page without drawn content.
 pub(crate) fn empty_file() -> Vec<u8> {
     crate::model::split_form(|| super::canonical(&Graphics::default())).unwrap_or_default()
