@@ -356,3 +356,42 @@ fn model_flags_of_earlier_databases_are_noted_once() {
     drop(store);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
+
+/// The search for unused files runs on all cores in batches: across many batches of
+/// parts and history, exactly the files nothing names are found, in the given order.
+#[test]
+fn unused_files_are_found_exactly_across_many_batches() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let ids: Vec<String> = (0..2000).map(|i| crate::auth::sha256_hex(format!("file {i}").as_bytes())).collect();
+    let parts = (0..1000).map(|i| Part { number: format!("P{i}"), note: format!("see {}", ids[i]), ..Default::default() }).collect();
+    let history = (1000..1500)
+        .map(|i| Snapshot { number: format!("P{}", i - 1000), entry: HistoryEntry::default(), part: Some(Part { number: format!("P{}", i - 1000), note: ids[i].clone(), ..Default::default() }) })
+        .collect();
+    db.commit(Change { revision: 1, parts, history, ..Default::default() }).unwrap();
+    assert_eq!(db.unused_files(&ids).unwrap(), ids[1500..].to_vec());
+}
+
+/// The quick reading of the models gives the flags reading them in full gives.
+#[test]
+fn model_flags_read_quickly_equal_the_full_reading() {
+    let mut jsons: Vec<String> = crate::storage::tests::dashboard_parts()
+        .iter()
+        .filter_map(|p| crate::storage::split_models(p).1.map(|m| serde_json::to_string(&m).unwrap()))
+        .collect();
+    jsons.extend(
+        [
+            "{}",
+            r#"{"model_2d":null,"model_3d":null}"#,
+            r#"{"model_2d":{"width":1.0}}"#,
+            r#"{"model_3d":{"vertices":[[0,0,0]],"triangles":[]}}"#,
+            r#"{"model_3d":{"triangles":[[0,1,2],[1,2,3]]},"model_2d":{"prims":[]}}"#,
+            r#"{"model_2d":{"prims":null}}"#,
+            r#"{"connection_points":[],"eplan_variants":[],"model_2d":{"prims":[{"type":"line","a":[0,0],"b":[1,1]}]}}"#,
+        ]
+        .map(String::from),
+    );
+    for json in &jsons {
+        let full = crate::storage::model_flags(&crate::storage::join_models(Part::default(), Some(json)));
+        assert_eq!(crate::storage::model_flags_of_json(json), full, "{json}");
+    }
+}

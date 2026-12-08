@@ -285,6 +285,58 @@ pub(crate) fn model_flags(p: &Part) -> u8 {
     (u8::from(d2) * HAS_2D) | (u8::from(d3) * HAS_3D)
 }
 
+/// [`model_flags`] of the stored models of a part (their JSON), found without building
+/// the models: the drawing elements and the triangles are only counted, which is many
+/// times faster for large meshes. What this quick reading does not take (a value of
+/// another shape) is read in full as before.
+pub(crate) fn model_flags_of_json(json: &str) -> u8 {
+    use serde::de::{Deserializer, IgnoredAny, SeqAccess, Visitor};
+    use serde::Deserialize;
+
+    /// The number of elements of a list, which are skipped.
+    #[derive(Default)]
+    struct Count(usize);
+    impl<'de> Deserialize<'de> for Count {
+        fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Count, D::Error> {
+            struct Counter;
+            impl<'de> Visitor<'de> for Counter {
+                type Value = Count;
+                fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                    f.write_str("a list")
+                }
+                fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Count, A::Error> {
+                    let mut n = 0;
+                    while seq.next_element::<IgnoredAny>()?.is_some() {
+                        n += 1;
+                    }
+                    Ok(Count(n))
+                }
+            }
+            d.deserialize_seq(Counter)
+        }
+    }
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Front {
+        prims: Count,
+    }
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Mesh {
+        triangles: Count,
+    }
+    #[derive(Deserialize, Default)]
+    #[serde(default)]
+    struct Models {
+        model_2d: Option<Front>,
+        model_3d: Option<Mesh>,
+    }
+    match serde_json::from_str::<Models>(json) {
+        Ok(m) => (u8::from(m.model_2d.is_some_and(|f| f.prims.0 > 0)) * HAS_2D) | (u8::from(m.model_3d.is_some_and(|m| m.triangles.0 > 0)) * HAS_3D),
+        Err(_) => model_flags(&join_models(Part::default(), Some(json))),
+    }
+}
+
 /// The dashboard figures of a part that its slim copy leaves out: models (from
 /// [`model_flags`]) and attached files.
 #[derive(Clone, Copy, Debug, Default)]
