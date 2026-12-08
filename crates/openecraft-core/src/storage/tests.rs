@@ -247,13 +247,13 @@ fn with_standards() -> Project {
 }
 
 #[test]
-fn the_standards_of_a_project_are_a_file_of_their_own() {
-    // None while General is alone (an older project: the same files as before).
-    assert!(!split(&demo_project()).unwrap().keys().any(|p| p.contains("standards")));
+fn the_standards_of_a_project_are_kept_in_the_index() {
+    // Nothing while General is alone (an older project: the same files as before).
+    assert!(!split(&demo_project()).unwrap().values().any(|f| String::from_utf8_lossy(f).contains("\"standards\"")));
     let prj = with_standards();
     let files = split(&prj).unwrap();
-    assert!(text(&files, "data/standards.json").contains("\"iec\""));
-    assert!(!text(&files, INDEX).contains("standards"));
+    // In the index, which a build that does not know them keeps as it is (no new layout).
+    assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
     let (back, _) = join(&files).unwrap();
     assert!(back == prj);
     assert_eq!(back.resolve("part", &prj.parts[0].number).unwrap().standard, "general");

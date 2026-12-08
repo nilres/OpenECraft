@@ -67,7 +67,7 @@ fn a_project_round_trips_through_a_folder() {
     standards.standards.libraries.entry("iec".into()).or_default().part.push(part);
     standards.standards.order = vec!["iec".into()];
     reopened.save(&standards).unwrap();
-    assert!(dir.join("data").join("standards.json").is_file());
+    assert!(std::fs::read_to_string(dir.join("project.json")).unwrap().contains("\"standards\""));
     assert!(reopened.load().unwrap().project == standards);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }

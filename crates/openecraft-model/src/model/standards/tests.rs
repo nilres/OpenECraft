@@ -28,7 +28,7 @@ fn library(text: &str) -> Library {
         "layer": named("name"),
         "report_form": { "parts_list": {} },
         "rule_set": named("name"),
-        "plot_style_table": {},
+        "plot_style_table": { "color_dependent": true, "styles": [] },
         "dictionary": { "Motor": { "de": text } },
     });
     serde_json::from_value(value).unwrap()

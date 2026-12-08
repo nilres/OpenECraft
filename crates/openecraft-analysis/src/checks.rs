@@ -96,7 +96,7 @@ pub fn builtin() -> Vec<Check> {
         entry("open_wire_ends", tr_const!("Open wire ends"), |prj, _| check_open_wire_ends(prj)),
         entry("moved_lines", tr_const!("Lines left by a move"), |prj, _| check_moved_lines(prj)),
         Check::declared("expensive_formats", tr_const!("Expensive formats"), |prj| prj.property_db.clone(), check_expensive_formats),
-        entry("standards", tr_const!("Items from standards further down the list"), |prj, _| check_standards(prj)),
+        Check::declared("standards", tr_const!("Items from standards further down the list"), |prj| prj.standards.clone(), |standards| check_standards(&Project { standards: standards.clone(), ..Project::default() })),
         Check::declared("property_arrangements", tr_const!("Property arrangements"), |prj| (prj.property_db.clone(), prj.scheme_usage()), |(db, used)| db.unused_schemes(used).into_iter().map(|s| openecraft_core::issue!(Severity::Info, None, "Property arrangement {} is not used", s.name)).collect()),
     ]
 }

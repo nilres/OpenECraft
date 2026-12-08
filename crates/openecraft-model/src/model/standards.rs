@@ -405,7 +405,8 @@ impl Project {
 
     /// The items taken from a standard further down the list of their kind than the first
     /// standard that has the kind (General aside): kind, key, the standard it comes from and
-    /// that first one. A pinned item is where it was pinned on purpose and is not listed.
+    /// that first one. A pinned item is where it was pinned on purpose and is not listed, so
+    /// what General holds decides nothing: the standards alone give the list.
     pub fn lower_standard_items(&self) -> Vec<Lower<'_>> {
         if self.general_only() {
             return Vec::new();
@@ -416,7 +417,7 @@ impl Project {
             let Some(first) = list.iter().position(|s| *s != GENERAL && self.shelf(s).is_some_and(|shelf| shelf.holds(kind))) else { continue };
             for (key, at) in keys {
                 let below = list.iter().position(|s| *s == at.standard).is_some_and(|i| i > first);
-                if below && !at.pinned && at.standard != GENERAL {
+                if below && self.standards.pin(kind, &key).is_none() && at.standard != GENERAL {
                     out.push(Lower { kind, key, standard: at.standard, first: list[first] });
                 }
             }

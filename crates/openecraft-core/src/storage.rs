@@ -156,8 +156,6 @@ const RULES: &[(&str, Rule)] = &[
     ("report_blocks", Rule::Whole),
     ("review", Rule::Whole),
     ("revisions", Rule::Whole),
-    // The standards of the project with the items of those other than General (3.6).
-    ("standards", Rule::Whole),
     ("strips", Rule::Map),
     ("structures", Rule::Whole),
     ("symbols", Rule::List("key")),
@@ -178,7 +176,7 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
     }
     same!(
         baselines, cables, clients, configuration, devices, electrical, field, forms, harnesses, import_sources, languages, layout, mounting_marks, next_id, page_templates, parts, pct_loops, plc, plc_cards, plugs,
-        preplanning, property_db, report_blocks, review, revisions, standards, strips, structures, symbols, wiring_marks
+        preplanning, property_db, report_blocks, review, revisions, strips, structures, symbols, wiring_marks
     )
 }
 
