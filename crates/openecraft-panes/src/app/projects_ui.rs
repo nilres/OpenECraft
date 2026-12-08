@@ -66,6 +66,8 @@ pub struct ProjectsUi {
     pub compact: bool,
     pub result: Option<verify::Verification>,
     pub repaired: Vec<String>,
+    /// What the copies of the selected projects hold.
+    pub copy_scope: openecraft_core::project_copy::Scope,
 }
 
 pub enum Action {
@@ -77,6 +79,8 @@ pub enum Action {
     OpenArchive,
     Archive,
     Batch(Vec<String>),
+    /// Copies the selected projects into a folder.
+    Copy(Vec<String>),
 }
 
 pub fn scan(folder: &str, verify: bool) -> Vec<Entry> {

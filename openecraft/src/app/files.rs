@@ -273,6 +273,82 @@ impl App {
         }
     }
 
+    /// File › Copy project: the name of the copy (refused with the characters it must not
+    /// hold) and what it holds; the copy is saved where the user chooses (downloaded in
+    /// the browser), the open project stays open.
+    pub(super) fn copy_project_window(&mut self, ctx: &egui::Context) {
+        let Some(mut c) = self.copy_project.take() else { return };
+        let (window, esc) = self.dialogs.window(ctx, tr("Copy project"), "copy_project", None);
+        let mut open = !esc;
+        let (mut copy, mut cancel) = (false, false);
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(tr("Name of the copy"));
+                ui.add(egui::TextEdit::singleline(&mut c.name).desired_width(260.0));
+            });
+            let problem = c.problem();
+            if let Some(p) = &problem {
+                ui.colored_label(crate::style::lock(), p);
+            }
+            ui.add_space(4.0);
+            ui.label(RichText::new(tr("What the copy holds")).strong());
+            for scope in openecraft_core::project_copy::Scope::ALL {
+                ui.radio_value(&mut c.scope, scope, tr(scope.title())).on_hover_text(tr(scope.tip()));
+            }
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                copy = ui.add_enabled(problem.is_none(), egui::Button::new(tr("Copy…"))).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if copy {
+            let path = if FileIo::can_save_in_place() {
+                let ext = self.project_ext();
+                match self.io.pick_save(&c.file_name(ext), (tr("OpenECraft project"), ext)) {
+                    Some(path) => Some(path),
+                    None => {
+                        self.copy_project = Some(c);
+                        return;
+                    }
+                }
+            } else {
+                None
+            };
+            self.write_copy(ctx, &c, path);
+        } else if open && !cancel {
+            self.copy_project = Some(c);
+        }
+    }
+
+    /// Writes the copy `c` of the open project to `path` (a project folder or split project
+    /// in a folder of its own), without one downloads it.
+    pub(super) fn write_copy(&mut self, ctx: &egui::Context, c: &CopyProject, path: Option<String>) {
+        let copy = match c.copy(&self.session.prj) {
+            Ok(copy) => copy,
+            Err(e) => return self.notify_error(ctx, e),
+        };
+        let result = match path {
+            Some(path) => {
+                let chosen = std::path::Path::new(&path);
+                let path = if io::is_split(&path) {
+                    openecraft_core::store::split_folder::place(chosen)
+                } else if openecraft_core::store::layout::is_manifest(chosen) {
+                    openecraft_core::store::layout::place(chosen)
+                } else {
+                    chosen.to_path_buf()
+                };
+                let reports = self.plugins.reports().cloned().collect();
+                openecraft_core::projects::write_new(&path, &copy, &openecraft_ui::io::today(), reports).map(|_| Some(path.display().to_string()))
+            }
+            None => self.io.save_as(&c.file_name(io::PROJECT_EXT), (tr("OpenECraft project"), io::PROJECT_EXT), &copy.to_json()),
+        };
+        match result {
+            Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Copied the project to {}", io::short_name(&path))),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, tr_fmt!("Copying failed: {}", e)),
+        }
+    }
+
     /// Asks, without stopping the work, whether a project folder copied by hand gets a
     /// project ID of its own.
     pub(super) fn copied_folder_window(&mut self, ctx: &egui::Context) {
@@ -574,6 +650,25 @@ impl App {
                 self.notify(ctx, tr("Plot style table taken over; the PDF and SVG exports use it"));
             }
             Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Files dropped onto the window: the first project among them (a project file or
+    /// folder, or the file of another program an importer reads) opens like one of the
+    /// recent list, after the questions about unsaved changes and an older format. Other
+    /// files are named.
+    pub(super) fn open_dropped(&mut self, ctx: &egui::Context, dropped: Vec<egui::DroppedFileHandle>) {
+        if dropped.is_empty() {
+            return;
+        }
+        let plugins = &self.plugins;
+        let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        match found {
+            Some((path, file)) => self.request_replace(ctx, Replace::Dropped(path.display().to_string(), file)),
+            None => {
+                let names: Vec<String> = dropped.iter().map(|f| io::short_name(&f.path().display().to_string()).to_string()).collect();
+                self.notify_error(ctx, tr_fmt!("{} is not a project: drop a project file or folder to open it", names.join(", ")));
+            }
         }
     }
 

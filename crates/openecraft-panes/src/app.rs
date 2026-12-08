@@ -307,6 +307,9 @@ pub enum Replace {
     Project(Box<Project>, Option<String>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
+    /// A project file or folder dropped onto the window: the file to open (on the desktop
+    /// the one found in a dropped folder) and the dropped file (read in the browser).
+    Dropped(String, egui::DroppedFileHandle),
     /// A project of the project server.
     Shared(String),
     /// The copy of a project of the project server (`Remote::draft`), created and opened.

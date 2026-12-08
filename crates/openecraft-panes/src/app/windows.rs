@@ -42,6 +42,12 @@ pub fn info_rows(ui: &mut egui::Ui, info: &mut openecraft_core::model::ProjectIn
     ui.label(tr("Project name"));
     line(ui, &mut info.name);
     ui.end_row();
+    // A name the file systems refuse: the copy and the file named after it would be refused.
+    if let Err(problem) = openecraft_core::projects::check_name(&info.name) {
+        ui.label("");
+        ui.colored_label(crate::style::lock(), problem);
+        ui.end_row();
+    }
     ui.label(tr("Description"));
     ui.add(egui::TextEdit::multiline(&mut info.description).desired_width(f32::INFINITY));
     ui.end_row();

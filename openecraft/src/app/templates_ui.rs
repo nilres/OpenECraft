@@ -3,7 +3,6 @@ use openecraft_core::model::Project;
 use openecraft_core::project_templates::{self as templates};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::Icon;
-use std::collections::BTreeMap;
 pub(crate) use openecraft_panes::app::templates_ui::*;
 
 impl App {
@@ -22,12 +21,12 @@ impl App {
         self.templates_ui.library.clone().unwrap_or_default()
     }
 
-    /// The templates of the backstage page New: a click starts a project (asking for
-    /// the values of a parametric template); the menu of a tile opens the template
-    /// itself to change it or deletes one of the user.
+    /// The templates of the backstage page New, those used lately first: a click asks for
+    /// the name, creator and date of the project (and the values of a parametric template);
+    /// the menu of a tile opens the template itself to change it or deletes one of the user.
     pub(super) fn backstage_templates(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
-        let lib = self.template_library();
+        let lib = crate::recent::recent_first(self.template_library(), |(t, _)| templates::name(t), &self.templates_ui.recent);
         let (mut start, mut edit, mut delete) = (None, None, None);
         ui.horizontal_wrapped(|ui| {
             for (i, (t, own)) in lib.iter().enumerate() {
@@ -51,13 +50,7 @@ impl App {
             ui.colored_label(crate::style::lock(), e);
         }
         if let Some(i) = start {
-            let t = lib[i].0.clone();
-            if t.template.parameters.is_empty() {
-                self.start_from_template(&ctx, &t, &BTreeMap::new(), tr("New project"));
-            } else {
-                let values = t.template.parameters.iter().map(|p| (p.name.clone(), p.default.clone())).collect();
-                self.templates_ui.start = Some(Start { template: t, values, name: String::new() });
-            }
+            self.ask_start(lib[i].0.clone());
         }
         if let Some(i) = edit {
             let prj = templates::from_template(&lib[i].0, "", &openecraft_ui::io::today());
@@ -69,9 +62,21 @@ impl App {
         }
     }
 
-    fn start_from_template(&mut self, ctx: &egui::Context, t: &Project, values: &BTreeMap<String, String>, name: &str) {
-        match templates::instantiate(t, name, &openecraft_ui::io::today(), values) {
-            Ok(prj) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+    /// Asks for the name, creator and date of a project started from `t` (today, by the user).
+    pub(super) fn ask_start(&mut self, t: Project) {
+        let values = t.template.parameters.iter().map(|p| (p.name.clone(), p.default.clone())).collect();
+        self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator: self.user_name(), date: openecraft_ui::io::today() });
+    }
+
+    /// Starts the project of `s`; the template goes to the top of those used lately.
+    pub(super) fn start_from_template(&mut self, ctx: &egui::Context, s: &Start) {
+        let name = if s.name.trim().is_empty() { tr("New project") } else { s.name.trim() };
+        match templates::instantiate(&s.template, name, s.date.trim(), &s.values) {
+            Ok(mut prj) => {
+                prj.info.creator = s.creator.trim().to_string();
+                crate::recent::remember_template(&mut self.templates_ui.recent, &templates::name(&s.template));
+                self.request_replace(ctx, Replace::Project(Box::new(prj), None));
+            }
             Err(e) => self.notify_error(ctx, e),
         }
     }
@@ -109,10 +114,18 @@ impl App {
         let mut open = !esc;
         let (mut create, mut cancel) = (false, false);
         let computed = templates::values(&s.template.template, &s.values);
+        // An empty name starts a project named New project.
+        let name_problem = (!s.name.trim().is_empty()).then(|| openecraft_core::projects::check_name(&s.name).err()).flatten();
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             egui::Grid::new("template_values").num_columns(3).spacing([10.0, 4.0]).show(ui, |ui| {
                 ui.label(tr("Project name"));
                 ui.add(egui::TextEdit::singleline(&mut s.name).hint_text(tr("New project")).desired_width(200.0));
+                ui.end_row();
+                ui.label(tr("Created by"));
+                ui.add(egui::TextEdit::singleline(&mut s.creator).desired_width(200.0));
+                ui.end_row();
+                ui.label(tr("Date"));
+                ui.add(egui::TextEdit::singleline(&mut s.date).desired_width(200.0));
                 ui.end_row();
                 for p in &s.template.template.parameters {
                     ui.label(label(&p.label, &p.name));
@@ -147,15 +160,17 @@ impl App {
                     ui.colored_label(crate::style::lock(), e);
                 }
             }
+            if let Some(problem) = &name_problem {
+                ui.colored_label(crate::style::lock(), problem);
+            }
             ui.separator();
             ui.horizontal(|ui| {
-                create = ui.add_enabled(computed.is_ok(), egui::Button::new(tr("Create"))).clicked();
+                create = ui.add_enabled(computed.is_ok() && name_problem.is_none(), egui::Button::new(tr("Create"))).clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
         if create {
-            let name = if s.name.trim().is_empty() { String::new() } else { s.name.clone() };
-            self.start_from_template(ctx, &s.template, &s.values, &name);
+            self.start_from_template(ctx, &s);
         } else if open && !cancel {
             self.templates_ui.start = Some(s);
         }

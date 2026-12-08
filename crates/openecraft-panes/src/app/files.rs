@@ -75,3 +75,35 @@ pub fn save_ext(file_name: Option<&str>, in_place: bool) -> &'static str {
     let folder = file_name.is_none_or(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)));
     if folder && in_place { openecraft_core::store::layout::EXT } else { PROJECT_EXT }
 }
+
+/// File › Copy project: the name and the scope of the copy of the open project.
+#[derive(Clone, Debug, PartialEq)]
+pub struct CopyProject {
+    pub name: String,
+    pub scope: openecraft_core::project_copy::Scope,
+}
+
+impl CopyProject {
+    /// A copy of `prj`, named after it, of the whole project.
+    pub fn new(prj: &Project) -> CopyProject {
+        CopyProject { name: tr_fmt!("{} copy", prj.info.name), scope: Default::default() }
+    }
+
+    /// Why the copy cannot be made: a name with forbidden characters (listed) or none.
+    pub fn problem(&self) -> Option<String> {
+        openecraft_core::projects::check_name(&self.name).err()
+    }
+
+    /// The copy of `prj` as the dialog asks for it.
+    pub fn copy(&self, prj: &Project) -> Result<Project, String> {
+        openecraft_core::projects::check_name(&self.name)?;
+        let mut copy = openecraft_core::project_copy::copy(prj, self.scope);
+        copy.info.name = self.name.trim().to_string();
+        Ok(copy)
+    }
+
+    /// The file the copy is saved as, by the extension `ext`.
+    pub fn file_name(&self, ext: &str) -> String {
+        format!("{}.{ext}", self.name.trim())
+    }
+}
