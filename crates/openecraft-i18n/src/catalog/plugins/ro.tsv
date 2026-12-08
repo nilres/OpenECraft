@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listează elementele amplasării în tablou în ordinea de montaj, cu locul, dimensiunea, articolul și stadiul montajului
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listează schemele de marcare pentru programele de marcare (integrate și ale proiectului) și pe cea selectată
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listează clasele codurilor de litere cu literele simbolurilor lor și codul lor în schema proiectului
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Listează elementele de bibliotecă ale proiectului cu tip, cheie, ID și hash de conținut; hash-ul se schimbă la fiecare modificare a elementului, inclusiv la redenumire
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Listează elementele de bibliotecă ale proiectului cu tip, cheie, ID și hash de conținut; hash-ul se schimbă la fiecare modificare a elementului, inclusiv la redenumire, acolo unde elementul își conține numele
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listează planurile de montaj ale dulapurilor cu fețele, tablele și distanțierele lor
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the pages of the project	Listează paginile proiectului

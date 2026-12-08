@@ -928,21 +928,25 @@ types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec 
 `id` et `hash` ; `kind` (`symbol`, `title_block`, …) ne liste que les éléments d'un type.
 L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
 une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
-triées selon leurs octets UTF-8, les chaînes échappées comme `serde_json` les écrit (seuls
-`"`, `\` et les caractères de contrôle sont échappés, les autres caractères restent en
-UTF-8), les nombres sous leur forme exacte la plus courte et un flottant entier inférieur à
-2^53 écrit comme un entier (`60.0` comme `60`). L'identifiant, la clé et le nom de
-l'enveloppe ne sont pas hachés, mais un renommage change le champ qui nomme l'élément (`key`
-d'un symbole, `number` d'un article, `name` d'un cartouche) et donc l'empreinte ;
-l'identifiant dit que deux éléments sont le même. L'empreinte est celle de l'élément dans son
-fichier, et un enregistrement qui ne change rien la garde.
+triées selon leurs octets UTF-8 ; dans les chaînes, seuls `"` et `\` sont échappés (`\"`,
+`\\`) ainsi que les caractères de contrôle U+0000 à U+001F, en `\b`, `\f`, `\n`, `\r`,
+`\t` ou sinon `\u00xx` avec des chiffres hexadécimaux minuscules, tout autre caractère reste
+en UTF-8 ; un flottant entier de valeur absolue inférieure à 2^53 est écrit comme un entier
+(`60.0` comme `60`), tout autre nombre sous la forme la plus courte qui se relit comme la même
+valeur, comme l'écrit `ryu` de Rust (`0.1`, `1e-7`, `1.5e300` : un exposant sans `+` et sans
+zéros en tête). L'identifiant, la clé et le nom de l'enveloppe ne sont pas hachés. Là où
+l'élément contient son nom (`key` d'un symbole, `number` d'un article, `name` d'un cartouche),
+un renommage change ce champ et donc l'empreinte ; le formulaire d'un type de rapport
+(`report_form`) ne contient pas le rapport auquel il sert, son renommage garde donc
+l'empreinte. L'identifiant dit que deux éléments sont le même. L'empreinte est celle de
+l'élément dans son fichier, et une sauvegarde qui ne change rien la garde.
 
-Quand une entrée d'un type a une clé vide ou partage sa clé avec une autre entrée, le dossier
-de projet garde tout le type dans son enregistrement au lieu d'un fichier par élément. Les
-autres entrées de ce type sont quand même listées, avec l'empreinte qu'aurait leur propre
-fichier ; seules les entrées dont la clé est vide, répétée ou donne le nom de fichier d'une
-autre entrée sont omises, sous `skipped` avec `kind`, `key` et `reason` (`empty_key`,
-`repeated_key`, `same_file`). L'ajout est rétrocompatible ; `API_VERSION` ne change pas.
+Quand une entrée d'un type a une clé vide, partage sa clé avec une autre entrée ou a une clé
+qui donne le nom de fichier d'une autre entrée, le dossier de projet garde tout le type dans
+son fichier de données au lieu d'un fichier par élément. Les autres entrées de ce type sont
+quand même listées, avec l'empreinte qu'aurait leur propre fichier ; seules ces entrées sont
+omises, sous `skipped` avec `kind`, `key` et `reason` (`empty_key`, `repeated_key`,
+`same_file`). L'ajout est rétrocompatible ; `API_VERSION` ne change pas.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}

@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Luettelee kaappiasennuksen kohteet asennusjärjestyksessä paikan, koon, osan ja asennustilan kanssa
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Luettelee merkintäohjelmien merkintäskeemat (sisäiset ja projektin) ja valitun skeeman
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Luettelee kirjaintunnusten luokat, niiden symbolien kirjaimet ja niiden tunnuksen projektin skeemassa
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Luettelee projektin kirjaston kohteet lajin, avaimen, tunnisteen ja sisällön tiivisteen kanssa; tiiviste muuttuu jokaisessa kohteen muutoksessa, myös uudelleennimeämisessä
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Luettelee projektin kirjaston kohteet lajin, avaimen, tunnisteen ja sisällön tiivisteen kanssa; tiiviste muuttuu jokaisessa kohteen muutoksessa, myös uudelleennimeämisessä, kun kohde sisältää nimensä
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Luettelee kaappien asennustasot pintoineen, levyineen ja välitappeineen
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
 Lists the pages of the project	Luettelee projektin sivut

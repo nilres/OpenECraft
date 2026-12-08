@@ -853,20 +853,24 @@ Each result has `object` (as `get_properties` reads it), `title` and `value`. `d
 project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`;
 `kind` (`symbol`, `title_block`, …) lists the items of one kind only. The hash is the BLAKE3
 hash, in 64 hex digits, of the item's content in a normal form: the `item` of its file as
-JSON without blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
-`serde_json` writes them (only `"`, `\` and control characters are escaped, other characters
-stay UTF-8), numbers in their shortest round-trip form and a whole float within 2^53 written
-as an integer (`60.0` as `60`). The ID, the key and the name of the envelope are not hashed,
-but a rename changes the naming field inside the item (`key` of a symbol, `number` of a part,
-`name` of a title block) and so the hash; the ID says that two items are the same. The hash
-equals that of the item in its file, and a save that changes nothing keeps it.
+JSON without blanks, the keys of every object sorted by their UTF-8 bytes; in strings only
+`"` and `\` are escaped (`\"`, `\\`) and the control characters, U+0000 to U+001F, as `\b`,
+`\f`, `\n`, `\r`, `\t` or else `\u00xx` with lower-case hex digits, every other character
+stays UTF-8; a whole float within 2^53 is written as an integer (`60.0` as `60`), every other
+number in the shortest form that reads back as the same value, as Rust's `ryu` writes it
+(`0.1`, `1e-7`, `1.5e300`: an exponent without `+` and without leading zeros). The ID, the key
+and the name of the envelope are not hashed. Where the item holds its name (`key` of a symbol,
+`number` of a part, `name` of a title block), a rename changes that field and so the hash; the
+form of a report kind (`report_form`) does not hold the report it is for, so renaming it keeps
+the hash. The ID says that two items are the same. The hash equals that of the item in its
+file, and a save that changes nothing keeps it.
 
-When an entry of a kind has an empty key or shares its key with another entry, the project
-folder keeps the whole kind in its record instead of one file per item. The other entries of
-that kind are still listed, with the hash their own file would have; only the entries whose
-key is empty, repeated or gives the file name of another entry are left out, under `skipped`
-with `kind`, `key` and `reason` (`empty_key`, `repeated_key`, `same_file`). The addition is
-backwards compatible; `API_VERSION` is unchanged.
+When an entry of a kind has an empty key, shares its key with another entry, or has a key that
+gives the file name of another entry, the project folder keeps the whole kind in its data file
+instead of one file per item. The other entries of that kind are still listed, with the hash
+their own file would have; only those entries are left out, under `skipped` with `kind`, `key`
+and `reason` (`empty_key`, `repeated_key`, `same_file`). The addition is backwards compatible;
+`API_VERSION` is unchanged.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}

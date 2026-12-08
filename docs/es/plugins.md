@@ -936,21 +936,25 @@ tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno
 `key`, `id` y `hash`; `kind` (`symbol`, `title_block`, …) lista solo los elementos de un
 tipo. El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en
 una forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
-ordenadas por sus bytes UTF-8, las cadenas escapadas como las escribe `serde_json` (solo se
-escapan `"`, `\` y los caracteres de control; los demás quedan en UTF-8), los números en su
-forma exacta más corta y un número de coma flotante entero dentro de 2^53 escrito como entero
-(`60.0` como `60`). El ID, la clave y el nombre del sobre no se incluyen en el hash, pero un
-cambio de nombre cambia el campo que nombra el elemento (`key` de un símbolo, `number` de un
-artículo, `name` de un cajetín) y con ello el hash; el ID indica que dos elementos son el
-mismo. El hash es el del elemento en su archivo, y un guardado que no cambia nada lo conserva.
+ordenadas por sus bytes UTF-8; en las cadenas solo se escapan `"` y `\` (`\"`, `\\`) y los
+caracteres de control U+0000 a U+001F, como `\b`, `\f`, `\n`, `\r`, `\t` o si no `\u00xx`
+con dígitos hexadecimales en minúscula, cualquier otro carácter queda en UTF-8; un número de
+coma flotante entero dentro de 2^53 se escribe como entero (`60.0` como `60`), cualquier otro
+número en la forma más corta que se vuelve a leer como el mismo valor, como la escribe `ryu`
+de Rust (`0.1`, `1e-7`, `1.5e300`: un exponente sin `+` y sin ceros a la izquierda). El ID,
+la clave y el nombre del sobre no se incluyen en el hash. Donde el elemento contiene su nombre
+(`key` de un símbolo, `number` de un artículo, `name` de un cajetín), un cambio de nombre
+cambia ese campo y con ello el hash; el formulario de un tipo de informe (`report_form`) no
+contiene el informe al que sirve, así que al renombrarlo conserva el hash. El ID indica que
+dos elementos son el mismo. El hash es el del elemento en su archivo, y un guardado que no
+cambia nada lo conserva.
 
-Cuando una entrada de un tipo tiene una clave vacía o comparte su clave con otra entrada, la
-carpeta de proyecto guarda todo el tipo en su registro en lugar de un archivo por elemento.
-Las demás entradas de ese tipo se listan igualmente, con el hash que tendría su propio
-archivo; solo se omiten las entradas cuya clave está vacía, repetida o da el nombre de
-archivo de otra entrada, bajo `skipped` con `kind`, `key` y `reason` (`empty_key`,
-`repeated_key`, `same_file`). La ampliación es compatible con versiones anteriores;
-`API_VERSION` no cambia.
+Cuando una entrada de un tipo tiene una clave vacía, comparte su clave con otra entrada o
+tiene una clave que da el nombre de archivo de otra entrada, la carpeta de proyecto guarda
+todo el tipo en su archivo de datos en lugar de un archivo por elemento. Las demás entradas
+de ese tipo se listan igualmente, con el hash que tendría su propio archivo; solo se omiten
+esas entradas, bajo `skipped` con `kind`, `key` y `reason` (`empty_key`, `repeated_key`,
+`same_file`). La ampliación es compatible con versiones anteriores; `API_VERSION` no cambia.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}

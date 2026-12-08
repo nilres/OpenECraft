@@ -501,7 +501,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	盤レイアウトのアイテムを取付順に位置、サイズ、部品、取付状況とともに一覧表示します
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは名前の変更を含め、項目が変更されるたびに変わります
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します

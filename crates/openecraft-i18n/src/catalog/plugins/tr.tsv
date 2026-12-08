@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Pano yerleşimindeki öğeleri montaj sırasına göre yer, boyut, parça ve montaj durumuyla birlikte listeler
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Projenin kütüphane öğelerini tür, anahtar, kimlik ve içerik özetiyle listeler; özet, yeniden adlandırma dahil öğenin her değişikliğinde değişir
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Projenin kütüphane öğelerini tür, anahtar, kimlik ve içerik özetiyle listeler; özet, öğe kendi adını içeriyorsa yeniden adlandırma dahil öğenin her değişikliğinde değişir
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler

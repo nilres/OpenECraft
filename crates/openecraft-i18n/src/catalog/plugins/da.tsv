@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Viser elementerne i tavlelayoutet i monteringsrækkefølge med plads, størrelse, artikel og monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Viser bogstavkodeklasserne med deres symbolers bogstaver og deres kode i projektets skema
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Viser projektets bibliotekselementer med type, nøgle, ID og indholdshash; hashen ændres ved hver ændring af elementet, også ved omdøbning
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Viser projektets bibliotekselementer med type, nøgle, ID og indholdshash; hashen ændres ved hver ændring af elementet, også ved omdøbning, hvor elementet indeholder sit navn
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the pages of the project	Viser projektets sider

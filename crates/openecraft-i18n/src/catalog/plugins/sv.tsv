@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listar skåplayoutens objekt i monteringsordning med plats, storlek, artikel och monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listar bokstavskodsklasserna med symbolernas bokstäver och deras kod i projektets schema
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Listar projektets biblioteksobjekt med typ, nyckel, ID och innehållshash; hashen ändras vid varje ändring av objektet, även vid namnbyte
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Listar projektets biblioteksobjekt med typ, nyckel, ID och innehållshash; hashen ändras vid varje ändring av objektet, även vid namnbyte där objektet innehåller sitt namn
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the pages of the project	Listar projektets sidor

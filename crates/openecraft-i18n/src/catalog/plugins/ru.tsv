@@ -508,7 +508,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the pages of the project	Выводит список листов проекта

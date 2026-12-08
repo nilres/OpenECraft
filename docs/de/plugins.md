@@ -915,27 +915,31 @@ Jedes Ergebnis hat `object` (wie `get_properties` es liest), `title` und `value`
 ### Hashes der Bibliothekselemente
 
 `list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
-Projekts (Artikel, Symbole, Schriftfelder, Zeichnungsrahmen, Makros, Auswertungsschemata und
-die übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit
-`kind`, `key`, `id` und `hash`; `kind` (`symbol`, `title_block`, …) listet nur die Elemente
-einer Art. Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements
-in einer Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes
-Objekts nach ihren UTF-8-Bytes sortiert, Zeichenketten maskiert, wie `serde_json` sie
-schreibt (nur `"`, `\` und Steuerzeichen werden maskiert, andere Zeichen bleiben UTF-8),
-Zahlen in ihrer kürzesten verlustfreien Form und eine ganze Gleitkommazahl innerhalb von 2^53
-als ganze Zahl geschrieben (`60.0` als `60`). ID, Schlüssel und Name der Hülle werden nicht
-gehasht, aber ein Umbenennen ändert das benennende Feld im Element (`key` eines Symbols,
-`number` eines Artikels, `name` eines Schriftfelds) und damit den Hash; die ID sagt, dass
-zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei, und ein
+Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
+übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
+`key`, `id` und `hash`; `kind` (`symbol`, `title_block`, …) listet nur die Elemente einer Art.
+Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
+Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach
+ihren UTF-8-Bytes sortiert; in Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
+und die Steuerzeichen U+0000 bis U+001F als `\b`, `\f`, `\n`, `\r`, `\t` oder sonst
+`\u00xx` mit kleinen Hexadezimalziffern, jedes andere Zeichen bleibt UTF-8; eine ganze
+Gleitkommazahl innerhalb von 2^53 wird als ganze Zahl geschrieben (`60.0` als `60`), jede
+andere Zahl in der kürzesten Form, die als derselbe Wert zurückgelesen wird, wie Rusts `ryu`
+sie schreibt (`0.1`, `1e-7`, `1.5e300`: ein Exponent ohne `+` und ohne führende Nullen). ID,
+Schlüssel und Name der Hülle werden nicht gehasht. Wo das Element seinen Namen enthält (`key`
+eines Symbols, `number` eines Artikels, `name` eines Schriftfelds), ändert ein Umbenennen
+dieses Feld und damit den Hash; das Formular einer Auswertungsart (`report_form`) enthält die
+Auswertung nicht, für die es gilt, daher behält es beim Umbenennen seinen Hash. Die ID sagt,
+dass zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei, und ein
 Speichern, das nichts ändert, behält ihn.
 
-Hat ein Eintrag einer Art einen leeren Schlüssel oder teilt er seinen Schlüssel mit einem
-anderen Eintrag, behält der Projektordner die ganze Art in ihrem Datensatz statt einer Datei
-je Element. Die übrigen Einträge dieser Art werden trotzdem gelistet, mit dem Hash, den ihre
-eigene Datei hätte; nur die Einträge, deren Schlüssel leer oder wiederholt ist oder den
-Dateinamen eines anderen Eintrags ergibt, fehlen und stehen unter `skipped` mit `kind`, `key`
-und `reason` (`empty_key`, `repeated_key`, `same_file`). Die Erweiterung ist
-abwärtskompatibel; `API_VERSION` bleibt unverändert.
+Hat ein Eintrag einer Art einen leeren Schlüssel, teilt er seinen Schlüssel mit einem anderen
+Eintrag oder ergibt sein Schlüssel den Dateinamen eines anderen Eintrags, behält der
+Projektordner die ganze Art in ihrer Datendatei statt einer Datei je Element. Die übrigen
+Einträge dieser Art werden trotzdem gelistet, mit dem Hash, den ihre eigene Datei hätte; nur
+diese Einträge fehlen und stehen unter `skipped` mit `kind`, `key` und `reason` (`empty_key`,
+`repeated_key`, `same_file`). Die Erweiterung ist abwärtskompatibel; `API_VERSION` bleibt
+unverändert.
 
 ```json
 {"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}

@@ -501,7 +501,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	패널 레이아웃의 항목을 장착 순서대로 위치, 크기, 부품 및 장착 상태와 함께 나열합니다
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	마킹 프로그램용 라벨링 스키마(기본 제공 및 프로젝트)와 선택한 스키마를 나열합니다
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	문자 코드 클래스를 기호의 문자 및 프로젝트 스키마의 코드와 함께 나열합니다
-Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included	프로젝트의 라이브러리 항목을 종류, 키, ID, 내용 해시와 함께 나열합니다. 해시는 이름 변경을 포함해 항목이 변경될 때마다 달라집니다
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	프로젝트의 라이브러리 항목을 종류, 키, ID, 내용 해시와 함께 나열합니다. 해시는 항목이 이름을 가진 경우 이름 변경을 포함해 항목이 변경될 때마다 달라집니다
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
