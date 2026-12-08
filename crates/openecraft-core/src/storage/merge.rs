@@ -288,15 +288,6 @@ fn part_order(path: &str) -> bool {
     matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
 }
 
-/// The version of the library files the index of a project folder names (`library::INDEX_LIBRARY`).
-fn library_of(index: &Node) -> u64 {
-    let Node::Map(fields) = index else { return 0 };
-    match fields.iter().find(|(key, _)| key == "library") {
-        Some((_, Node::Value(Value::Number(n)))) => n.as_u64().unwrap_or(0),
-        _ => 0,
-    }
-}
-
 /// The field `name` of an object.
 fn field_named<'a>(node: &'a Node, name: &str) -> Option<&'a Node> {
     match node {
@@ -305,29 +296,37 @@ fn field_named<'a>(node: &'a Node, name: &str) -> Option<&'a Node> {
     }
 }
 
-/// The labeling schemes the index of a project folder holds in the marking settings.
-fn schemes_of(index: &Node) -> Option<&[Node]> {
-    match field_named(field_named(field_named(index, "project")?, "marking")?, "schemes")? {
-        Node::List(list) => Some(list),
-        _ => None,
+/// The names of the labeling schemes the index of a project folder holds in the marking settings.
+fn held_schemes(index: &Node) -> BTreeSet<&str> {
+    let list = field_named(index, "project").and_then(|project| field_named(project, "marking")).and_then(|marking| field_named(marking, "schemes"));
+    let Some(Node::List(list)) = list else { return BTreeSet::new() };
+    list.iter()
+        .filter_map(|scheme| match field_named(scheme, "name") {
+            Some(Node::Value(Value::String(name))) => Some(name.as_str()),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The names of the labeling schemes the index of a project folder names as library files (`filed`).
+fn filed_schemes(index: &Node) -> BTreeSet<&str> {
+    match field_named(index, "filed").and_then(|filed| field_named(filed, "labeling_scheme")) {
+        Some(Node::Map(keys)) => keys.iter().map(|(key, _)| key.as_str()).collect(),
+        _ => BTreeSet::new(),
     }
 }
 
-/// The labeling schemes of a base before folder layout 11 that a side of such a layout removed all of,
-/// while the other side moved them into library files (and out of `project.json`): a conflict each,
-/// so that the removal is not lost without a word (git takes the library files the other side added).
+/// The labeling schemes the base held in `project.json` (a folder before layout 11) that one side
+/// removed while the other moved them into library files: a conflict each, so that the removal is not
+/// lost without a word (git takes the library files the other side added, which bring them back).
 fn lost_schemes(base: Option<&Node>, ours: &Node, theirs: &Node, conflicts: &mut Vec<String>) {
-    let Some(base) = base.filter(|base| library_of(base) == 0) else { return };
-    let Some(schemes) = schemes_of(base).filter(|list| !list.is_empty()) else { return };
-    for (older, newer) in [(ours, theirs), (theirs, ours)] {
-        if library_of(older) == 0 && library_of(newer) > 0 && schemes_of(older).is_none() {
-            for scheme in schemes {
-                let name = match field_named(scheme, "name") {
-                    Some(Node::Value(Value::String(name))) => name.as_str(),
-                    _ => "",
-                };
-                conflicts.push(format!("project.marking.schemes[{name}]"));
-            }
+    let Some(base) = base else { return };
+    let (base_filed, sides) = (filed_schemes(base), [(held_schemes(ours), filed_schemes(ours)), (held_schemes(theirs), filed_schemes(theirs))]);
+    for name in held_schemes(base).into_iter().filter(|name| !base_filed.contains(name)) {
+        let gone = |(held, filed): &(BTreeSet<&str>, BTreeSet<&str>)| !held.contains(name) && !filed.contains(name);
+        let moved = |(_, filed): &(BTreeSet<&str>, BTreeSet<&str>)| filed.contains(name);
+        if (gone(&sides[0]) && moved(&sides[1])) || (gone(&sides[1]) && moved(&sides[0])) {
+            conflicts.push(format!("project.marking.schemes[{name}]"));
         }
     }
 }

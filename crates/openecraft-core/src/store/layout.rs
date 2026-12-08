@@ -36,14 +36,13 @@ const INDEX_FILE: &str = "project.json";
 const LIBRARY: &str = library::DIR;
 const MANIFEST_FILE: &str = "manifest.json";
 const PDF_FILE: &str = "project.pdf";
-const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/part.order.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nlibrary/*/*.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
+const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line ends, merged record by record\n# (git config merge.openecraft.driver, see docs/command-line.md).\n*.oecproj -text\nproject.json -text merge=openecraft\npages/*.json -text merge=openecraft\ndata/**/*.json -text merge=openecraft\ndocuments/** binary\nmodels/** binary\nlibrary/**/*.json -text\nlibrary/*/part/**/*.json merge=openecraft\nlibrary/*/dictionary/*.json merge=openecraft\nlibrary/*/*.order.json merge=openecraft\nhistory/** -text\n*.jsonl -text\n";
 /// The lines of [`ATTRIBUTES`] a folder of an older layout lacks, with the folder layout that
-/// added them (9 the part files, 10 the dictionary, 11 the order of every kind): the first save or
-/// commit of this version adds those of the layouts after the folder's to the `.gitattributes` it
-/// has (`attribute_own_files`).
-const LATER_ATTRIBUTES: [(u32, &str); 4] = [
+/// added them (9 the part files, 10 the dictionary, 11 the order of every kind, the parts' too, which
+/// layout 9 and 10 named in a line of their own that stays): the first save or commit of this version
+/// adds those of the layouts after the folder's to the `.gitattributes` it has (`attribute_own_files`).
+const LATER_ATTRIBUTES: [(u32, &str); 3] = [
     (9, "library/*/part/**/*.json merge=openecraft"),
-    (9, "library/*/part.order.json merge=openecraft"),
     (10, "library/*/dictionary/*.json merge=openecraft"),
     (11, "library/*/*.order.json merge=openecraft"),
 ];

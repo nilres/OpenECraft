@@ -188,10 +188,18 @@ struct Index {
     /// split project and in a folder before layout 11.
     #[serde(skip_serializing_if = "is_zero")]
     library: u32,
+    /// The keys of the items of a traced kind that a project folder holds as library files, by kind,
+    /// with their file stems (`library::Kind::traced`): the merge driver tells by them a branch that
+    /// moved items out of their record from one that removed them.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    filed: Filed,
     /// Page files in the order of the pages.
     pages: Vec<String>,
     project: Fields,
 }
+
+/// The keys of the items of a kind held as library files, with their file stems, by kind.
+pub(crate) type Filed = BTreeMap<String, BTreeMap<String, String>>;
 
 /// Calls `f` with the fields of the project that the index `content` holds and returns
 /// the index with them as `f` left them (`storage::library`: the ids and the layers of
@@ -206,18 +214,29 @@ fn is_zero(n: &u32) -> bool {
     *n == 0
 }
 
-/// The index `content` naming the version `library` of the library files, if it names another.
-pub(crate) fn index_with_library(content: &[u8], library: u32) -> Result<Option<Vec<u8>>, String> {
-    #[derive(Deserialize)]
-    struct Named {
-        #[serde(default)]
-        library: u32,
-    }
-    if serde_json::from_slice::<Named>(content).map_err(|e| e.to_string())?.library == library {
+/// What the index of a project folder names of its library files.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Named {
+    library: u32,
+    filed: Filed,
+}
+
+/// The version of the library files the index `content` names (none: 0).
+pub(crate) fn index_library(content: &[u8]) -> Result<u32, String> {
+    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
+}
+
+/// The index `content` naming the version `library` of the library files and the items `filed`,
+/// if it names others.
+pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> Result<Option<Vec<u8>>, String> {
+    let named: Named = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    if named.library == library && named.filed == filed {
         return Ok(None);
     }
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
     index.library = library;
+    index.filed = filed;
     canonical(&index).map(Some)
 }
 

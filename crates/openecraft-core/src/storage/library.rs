@@ -34,7 +34,7 @@
 
 use crate::model::Project;
 use crate::storage::canonical::Node;
-use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
+use crate::storage::{canonical, edit_index, Filed, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -50,8 +50,9 @@ pub const STANDARD: &str = "general";
 pub const VERSION: u32 = 1;
 
 /// The version of the library files the index of a project folder names (its field `library`): 1
-/// from folder layout 11, whose labeling schemes are files; none before. The merge driver tells by
-/// it a side that moved the schemes out of the index from one that removed them.
+/// from folder layout 11, whose labeling schemes are files; none before. Reading takes a record item
+/// that differs from the file of its key for a conflict only beside such an index: beside an older one
+/// the record is that of an upgrade save that stopped after the library files, and the files win.
 pub const INDEX_LIBRARY: u32 = 1;
 
 /// The field of the index that holds the IDs of the items (`Project::library_ids`).
@@ -79,6 +80,20 @@ enum Source {
 struct Kind {
     name: &'static str,
     source: Source,
+    /// An item as the model reads it, its defaults written out (a list or map kind): a record item
+    /// and the file of its key are the same item when they read the same.
+    read: Option<Read>,
+    /// The keys of its items in files are named in the index of a project folder (`filed`), so that
+    /// the merge driver tells a branch that moved them out of their record from one that removed
+    /// them (the labeling schemes, folder layout 11).
+    traced: bool,
+}
+
+type Read = fn(&RawValue) -> Option<Value>;
+
+/// The item `raw` read as `T` and written with every field.
+fn read<T: serde::de::DeserializeOwned + Serialize>(raw: &RawValue) -> Option<Value> {
+    serde_json::from_str::<T>(raw.get()).ok().and_then(|item| serde_json::to_value(&item).ok())
 }
 
 const FORMS: &str = "data/forms.json";
@@ -88,23 +103,23 @@ const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
 const KINDS: [Kind; 17] = [
-    Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true } },
-    Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false } },
-    Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" } },
-    Kind { name: "plot_frame", source: Source::Whole { file: FORMS, field: "frames", key: "name" } },
-    Kind { name: "macro", source: Source::Whole { file: "data/layout.json", field: "macros", key: "name" } },
-    Kind { name: "report_scheme", source: Source::Whole { file: FORMS, field: "schemes", key: "name" } },
-    Kind { name: "property_scheme", source: Source::Whole { file: PROPERTY_DB, field: "schemes", key: "name" } },
-    Kind { name: "function_definition", source: Source::Whole { file: PROPERTY_DB, field: "functions", key: "key" } },
-    Kind { name: "property", source: Source::Whole { file: PROPERTY_DB, field: "properties", key: "key" } },
-    Kind { name: "table", source: Source::Whole { file: PROPERTY_DB, field: "replacements", key: "name" } },
-    Kind { name: "page_template", source: Source::Whole { file: "data/page_templates.json", field: "", key: "name" } },
-    Kind { name: "layer", source: Source::Whole { file: INDEX, field: "layers", key: "name" } },
-    Kind { name: "report_form", source: Source::Map { file: FORMS, field: "reports" } },
-    Kind { name: "rule_set", source: Source::Whole { file: "data/electrical.json", field: "rule_sets", key: "name" } },
-    Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE } },
-    Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE } },
-    Kind { name: "labeling_scheme", source: Source::Whole { file: INDEX, field: "marking/schemes", key: "name" } },
+    Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true }, read: None, traced: false },
+    Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false }, read: None, traced: false },
+    Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" }, read: Some(read::<crate::model::forms::Form> as Read), traced: false },
+    Kind { name: "plot_frame", source: Source::Whole { file: FORMS, field: "frames", key: "name" }, read: Some(read::<crate::model::frame::PlotFrame> as Read), traced: false },
+    Kind { name: "macro", source: Source::Whole { file: "data/layout.json", field: "macros", key: "name" }, read: Some(read::<crate::model::panel::PanelMacro> as Read), traced: false },
+    Kind { name: "report_scheme", source: Source::Whole { file: FORMS, field: "schemes", key: "name" }, read: Some(read::<crate::model::forms::ReportScheme> as Read), traced: false },
+    Kind { name: "property_scheme", source: Source::Whole { file: PROPERTY_DB, field: "schemes", key: "name" }, read: Some(read::<crate::model::props::Scheme> as Read), traced: false },
+    Kind { name: "function_definition", source: Source::Whole { file: PROPERTY_DB, field: "functions", key: "key" }, read: Some(read::<crate::model::functions::FunctionDef> as Read), traced: false },
+    Kind { name: "property", source: Source::Whole { file: PROPERTY_DB, field: "properties", key: "key" }, read: Some(read::<crate::model::properties::PropDef> as Read), traced: false },
+    Kind { name: "table", source: Source::Whole { file: PROPERTY_DB, field: "replacements", key: "name" }, read: Some(read::<crate::model::properties::ReplacementTable> as Read), traced: false },
+    Kind { name: "page_template", source: Source::Whole { file: "data/page_templates.json", field: "", key: "name" }, read: Some(read::<crate::model::page_templates::PageTemplate> as Read), traced: false },
+    Kind { name: "layer", source: Source::Whole { file: INDEX, field: "layers", key: "name" }, read: Some(read::<crate::model::graphics::Layer> as Read), traced: false },
+    Kind { name: "report_form", source: Source::Map { file: FORMS, field: "reports" }, read: Some(read::<crate::model::forms::ReportForm> as Read), traced: false },
+    Kind { name: "rule_set", source: Source::Whole { file: "data/electrical.json", field: "rule_sets", key: "name" }, read: Some(read::<crate::model::rules::RuleSet> as Read), traced: false },
+    Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE }, read: None, traced: false },
+    Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE }, read: None, traced: false },
+    Kind { name: "labeling_scheme", source: Source::Whole { file: INDEX, field: "marking/schemes", key: "name" }, read: Some(read::<crate::model::marking::Scheme> as Read), traced: true },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
@@ -333,9 +348,13 @@ fn empty(raw: &RawValue) -> bool {
     matches!(start.as_str(), "null" | "{}" | "[]")
 }
 
-/// Whether two items hold the same values, whatever the order of their keys and the form of their
-/// whole numbers.
-fn same_item(a: &RawValue, b: &RawValue) -> Result<bool, String> {
+/// Whether two items of `kind` are the same item: they read the same as the model type of the kind
+/// (a field one leaves out at its default is the same), else they hold the same JSON, whatever the
+/// order of their keys and the form of their whole numbers.
+fn same_item(kind: &Kind, a: &RawValue, b: &RawValue) -> Result<bool, String> {
+    if let Some((a, b)) = kind.read.and_then(|read| read(a).zip(read(b))) {
+        return Ok(a == b);
+    }
     let value = |raw: &RawValue| -> Result<Value, String> { serde_json::from_slice(&canonical(raw)?).map_err(|e| e.to_string()) };
     Ok(value(a)? == value(b)?)
 }
@@ -401,15 +420,17 @@ pub fn extract(files: &mut Files) -> Result<Vec<String>, String> {
 /// holds library files of a kind (by its folder) whose record `files` lack, so that the
 /// IDs of a kind whose items stay in their record stay in the index.
 pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
-    let moved = extract_kinds(files, &KINDS, on_disk)?;
-    if let Some(marked) = files.get(INDEX).map(|index| crate::storage::index_with_library(index, INDEX_LIBRARY)).transpose()?.flatten() {
+    let mut filed = Filed::new();
+    let moved = extract_kinds(files, &KINDS, on_disk, &mut filed)?;
+    if let Some(marked) = files.get(INDEX).map(|index| crate::storage::index_with_library(index, INDEX_LIBRARY, filed)).transpose()?.flatten() {
         files.insert(INDEX.into(), marked);
     }
     Ok(moved)
 }
 
-/// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped.
-fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool) -> Result<Vec<String>, String> {
+/// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped. The keys and stems of
+/// the items of a traced kind moved into files are put into `filed`.
+fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool, filed: &mut Filed) -> Result<Vec<String>, String> {
     let mut moved = Vec::new();
     let mut records = Records::default();
     let mut ids = {
@@ -470,6 +491,9 @@ fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bo
                 }
                 for (((item, head), key), stem) in list.into_iter().zip(&heads).zip(&keys).zip(&stems) {
                     files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, key.as_deref().unwrap_or_default(), head.text("name"), item, &ids)?);
+                    if kind.traced {
+                        filed.entry(kind.name.into()).or_default().insert(key.clone().unwrap_or_default(), stem.clone());
+                    }
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
                 if field.is_empty() {
@@ -577,6 +601,8 @@ pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, kno
 pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
     let mut records = Records::default();
     let mut ids = ids_of(records.get(files, INDEX)?.0.get(IDS).map(|raw| &**raw))?;
+    // The index was written by a version that keeps these library files (layout 11 and later).
+    let marked = files.get(INDEX).map(|index| crate::storage::index_library(index)).transpose()?.is_some_and(|library| library >= INDEX_LIBRARY);
     // The IDs the envelopes name: kind, key, ID and whether the file is that of the key.
     let mut claims: Vec<(&'static str, String, String, bool)> = Vec::new();
     for kind in &KINDS {
@@ -641,11 +667,16 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 };
                 let own: BTreeMap<Option<String>, (&str, &RawValue)> = items.iter().map(|(stem, envelope)| (Head::of(&envelope.item).text(key), (stem.as_str(), &*envelope.item))).collect();
                 let held = held.unwrap_or_default();
+                // Only a record of keys this version would have moved, beside an index this version
+                // wrote, can be a merge leftover; otherwise the record is that of a save that stopped
+                // after the library files (an upgrade, a repeated key resolved), and the files win.
+                let stems: BTreeSet<Option<String>> = held.iter().map(|item| Head::of(item).text(key).filter(|k| !k.is_empty()).map(|k| stem_of(&k))).collect();
+                let leftover = marked && !stems.contains(&None) && stems.len() == held.len();
                 for item in &held {
                     let at = Head::of(item).text(key);
                     match own.get(&at) {
                         None => list.push(item),
-                        Some((_, filed)) if same_item(filed, item)? => {}
+                        Some((_, filed)) if !leftover || same_item(kind, filed, item)? => {}
                         Some((stem, _)) => {
                             let at = at.unwrap_or_default();
                             return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}[{at}] differs from {dir}{stem}.json")));
@@ -672,9 +703,11 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 // than the file of its key is a conflict the user resolves.
                 let mut map: BTreeMap<String, Box<RawValue>> = fields.get(field).and_then(|raw| serde_json::from_str(raw.get()).ok()).unwrap_or_default();
                 let own: BTreeMap<&str, (&str, &RawValue)> = items.iter().map(|(stem, envelope)| (envelope.key.as_str(), (stem.as_str(), &*envelope.item))).collect();
-                for (at, item) in &map {
+                // As for a list: only beside an index this version wrote, keys it would have moved.
+                let leftover = marked && !map.contains_key("") && map.keys().map(|key| stem_of(key)).collect::<BTreeSet<_>>().len() == map.len();
+                for (at, item) in map.iter().filter(|_| leftover) {
                     if let Some((stem, filed)) = own.get(at.as_str()) {
-                        if !same_item(filed, item)? {
+                        if !same_item(kind, filed, item)? {
                             return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}/{at} differs from {dir}{stem}.json")));
                         }
                     }
@@ -725,7 +758,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
 #[cfg(test)]
 pub(crate) fn layout_8_files(prj: &Project) -> Files {
     let mut files = crate::storage::layout_5_files(prj);
-    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new()).unwrap();
     let dir = item_dir(&KINDS[0]);
     let nested: Vec<String> = files.keys().filter(|p| p.strip_prefix(dir.as_str()).is_some_and(|rest| rest.contains('/'))).cloned().collect();
     for path in nested {
@@ -741,7 +774,7 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
 #[cfg(test)]
 pub(crate) fn layout_9_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
-    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true).unwrap();
+    extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true, &mut Filed::new()).unwrap();
     files
 }
 
@@ -750,7 +783,7 @@ pub(crate) fn layout_9_files(prj: &Project) -> Files {
 #[cfg(test)]
 pub(crate) fn layout_10_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
-    extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true).unwrap();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true, &mut Filed::new()).unwrap();
     files
 }
 

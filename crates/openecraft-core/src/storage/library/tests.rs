@@ -863,3 +863,65 @@ fn every_example_with_the_later_kinds_reads_back_and_gives_the_same_files_under_
         }
     }
 }
+
+#[test]
+fn a_save_names_its_library_and_the_labeling_schemes_it_moved_in_the_index() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    assert_eq!(index["library"], serde_json::json!(INDEX_LIBRARY));
+    let filed = index["filed"]["labeling_scheme"].as_object().unwrap();
+    let names: Vec<&str> = filed.keys().map(String::as_str).collect();
+    assert_eq!(names, ["Printer A", "Printer B"]);
+    assert_eq!(filed["Printer A"].as_str(), Some(storage::file_stem("Printer A").as_str()));
+    // The files of layout 10 name neither.
+    let old = layout_10_files(&prj);
+    let index: serde_json::Value = serde_json::from_slice(&old[storage::INDEX]).unwrap();
+    assert!(index.get("library").is_none() && index.get("filed").is_none(), "{index}");
+}
+
+#[test]
+fn a_folder_of_layout_10_whose_upgrade_stopped_after_the_library_files_of_an_edited_item_reopens() {
+    // The first save of this version after an edit: the library files are written, then it stops before the index.
+    let prj = with_every_kind();
+    let mut edited = prj.clone();
+    edited.marking.schemes[0].separator = "|".into();
+    edited.languages.dictionary.get_mut("Motor").unwrap().insert("de".into(), "Elektromotor".into());
+    let mut files = layout_10_files(&prj);
+    let mut saved = storage::split(&edited).unwrap();
+    extract(&mut saved).unwrap();
+    files.extend(library_of(&saved));
+    // Reopened: the records of layout 10 hold the item otherwise than its new file, and the file wins.
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert_eq!(read.marking.schemes, edited.marking.schemes);
+    assert_eq!(read.languages.dictionary, edited.languages.dictionary);
+    // The next save writes what the interrupted one would have.
+    let mut again = storage::split(&read).unwrap();
+    extract(&mut again).unwrap();
+    assert_eq!(again[storage::INDEX], saved[storage::INDEX]);
+    assert_eq!(library_of(&again), library_of(&saved));
+}
+
+#[test]
+fn a_record_item_that_leaves_out_fields_at_their_defaults_is_the_item_of_its_file() {
+    let mut prj = demo_project();
+    prj.marking.schemes = vec![crate::model::marking::Scheme { name: "Plain".into(), ..Default::default() }];
+    let read = |schemes: serde_json::Value| {
+        read_with_records(&prj, |files| {
+            let mut index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+            index["project"]["marking"]["schemes"] = schemes;
+            files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+        })
+    };
+    // The file writes every field out; the record leaves them out, or writes out one the file leaves out.
+    for schemes in [serde_json::json!([{"name": "Plain"}]), serde_json::json!([{"name": "Plain", "categories": [], "bom": true}])] {
+        let same = read(schemes).unwrap();
+        assert_eq!(same.marking.schemes, prj.marking.schemes);
+    }
+    // A field that differs from its default still differs.
+    let err = read(serde_json::json!([{"name": "Plain", "bom": false}])).unwrap_err();
+    assert!(err.contains("marking/schemes[Plain] differs from library/general/labeling_scheme/"), "{err}");
+}
