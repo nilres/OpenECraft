@@ -87,6 +87,7 @@ fn with_every_kind() -> Project {
     prj.page_templates.push(serde_json::from_str(r#"{"name": "PT"}"#).unwrap());
     prj.layers.push(serde_json::from_str(r#"{"name": "LY1"}"#).unwrap());
     with_further_kinds(&mut prj);
+    with_labeling_schemes(&mut prj);
     prj.normalize();
     prj.sync_library_ids(&Project::default());
     prj
@@ -100,6 +101,13 @@ fn with_further_kinds(prj: &mut Project) {
     let thin = graphics::PlotStyle { name: "Thin".into(), color: None, weight: Some(0.18), screen: 100 };
     prj.plot_table = Some(graphics::PlotTable { color_dependent: false, styles: vec![thin] });
     prj.languages.dictionary.insert("Motor".into(), BTreeMap::from([("de".to_string(), "Motor".to_string())]));
+}
+
+/// Gives `prj` two labeling schemes, the kind the third slice of 3.4 added.
+fn with_labeling_schemes(prj: &mut Project) {
+    use crate::model::marking::{Column, Scheme};
+    prj.marking.schemes.push(Scheme { name: "Printer A".into(), columns: vec![Column::Text, Column::Count], ..Default::default() });
+    prj.marking.schemes.push(Scheme { name: "Printer B".into(), separator: ",".into(), ..Default::default() });
 }
 
 /// The path of the library file of the item `key` of `kind`.
@@ -653,4 +661,169 @@ fn the_files_of_layout_8_hold_no_library_files_of_the_further_kinds() {
     let old = layout_8_files(&prj);
     assert!(!old.keys().any(|p| KINDS[FIRST_KINDS..].iter().any(|k| p.starts_with(&item_dir(k)) || *p == order_path(k))));
     assert!(std::str::from_utf8(&old[storage::INDEX]).unwrap().contains("plot_table"));
+}
+
+/// The marking settings `files` hold in their index, if any.
+fn marking_of(files: &Files) -> Option<serde_json::Value> {
+    let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+    index["project"].get("marking").cloned()
+}
+
+/// Whether the marking settings of `files` hold no labeling schemes.
+fn no_schemes_in_the_index(files: &Files) -> bool {
+    marking_of(files).is_none_or(|marking| marking.get("schemes").is_none())
+}
+
+#[test]
+fn a_labeling_scheme_is_a_file_of_its_own_that_leaves_the_marking_settings() {
+    let mut prj = with_every_kind();
+    prj.marking.device_material = "OWN.MARK".into();
+    prj.marking.scheme = "Printer B".into();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for (key, holds) in [("Printer A", "\"count\""), ("Printer B", "\",\"")] {
+        let envelope: Envelope = serde_json::from_slice(&files[&item_path("labeling_scheme", key)]).unwrap();
+        assert_eq!((envelope.kind.as_str(), envelope.key.as_str(), envelope.name.as_str()), ("labeling_scheme", key, key));
+        assert_eq!(envelope.id, prj.library_id("labeling_scheme", key));
+        assert!(crate::uuid::is_v7(&envelope.id));
+        assert!(envelope.item.get().contains(holds), "{}", envelope.item.get());
+    }
+    let order: Vec<String> = serde_json::from_slice(&files["library/general/labeling_scheme.order.json"]).unwrap();
+    assert_eq!(order, ["Printer A", "Printer B"].map(storage::file_stem));
+    // The other marking settings stay in the index, the schemes leave it.
+    let marking = marking_of(&files).unwrap();
+    assert_eq!((marking["device_material"].as_str(), marking["scheme"].as_str()), (Some("OWN.MARK"), Some("Printer B")));
+    assert!(no_schemes_in_the_index(&files), "{marking}");
+    // Read back: the same project, and a second save gives the same bytes.
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert!(read == prj);
+    let mut again = storage::split(&read).unwrap();
+    extract(&mut again).unwrap();
+    assert_eq!(again, files);
+}
+
+#[test]
+fn labeling_schemes_of_marking_settings_at_their_defaults_read_back_as_they_were() {
+    let mut prj = demo_project();
+    prj.marking = Default::default();
+    with_labeling_schemes(&mut prj);
+    let mut files = storage::split(&prj).unwrap();
+    assert!(marking_of(&files).is_some());
+    extract(&mut files).unwrap();
+    assert!(no_schemes_in_the_index(&files));
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert!(read.marking == prj.marking && read == prj);
+    let mut again = storage::split(&read).unwrap();
+    extract(&mut again).unwrap();
+    assert_eq!(again, files);
+}
+
+#[test]
+fn a_renamed_labeling_scheme_keeps_its_id_in_its_new_file() {
+    let mut prj = with_every_kind();
+    let (was, before) = (prj.clone(), prj.library_ids.clone());
+    prj.marking.schemes[0].name = "Printer C".into();
+    prj.follow_library_ids(&was);
+    assert_eq!(prj.library_ids["labeling_scheme"]["Printer C"], before["labeling_scheme"]["Printer A"]);
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&files[&item_path("labeling_scheme", "Printer C")]).unwrap();
+    assert_eq!(envelope.id, before["labeling_scheme"]["Printer A"]);
+    assert!(!files.contains_key(&item_path("labeling_scheme", "Printer A")));
+    // The file of the other scheme stays as it was.
+    let mut old = storage::split(&was).unwrap();
+    extract(&mut old).unwrap();
+    let other = item_path("labeling_scheme", "Printer B");
+    assert_eq!(files[&other], old[&other]);
+}
+
+#[test]
+fn labeling_schemes_of_a_repeated_name_stay_in_the_marking_settings_with_their_ids_in_the_index() {
+    let mut prj = with_every_kind();
+    let was = prj.clone();
+    prj.marking.schemes[1].name = "Printer A".into();
+    prj.follow_library_ids(&was);
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    assert!(!files.keys().any(|p| p.starts_with("library/general/labeling_scheme")));
+    assert_eq!(marking_of(&files).unwrap()["schemes"].as_array().map(Vec::len), Some(2));
+    let index = std::str::from_utf8(&files[storage::INDEX]).unwrap();
+    assert!(index.contains(&was.library_ids["labeling_scheme"]["Printer A"]), "{index}");
+    let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&files)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    assert!(read == prj);
+    assert_eq!(read.library_ids, prj.library_ids);
+}
+
+#[test]
+fn the_files_of_layout_10_hold_the_labeling_schemes_in_the_marking_settings() {
+    let prj = with_every_kind();
+    let old = layout_10_files(&prj);
+    assert!(old.keys().any(|p| p.starts_with("library/general/dictionary/")));
+    assert!(!old.keys().any(|p| p.starts_with("library/general/labeling_scheme")));
+    assert_eq!(marking_of(&old).unwrap()["schemes"].as_array().map(Vec::len), Some(2));
+    // Read back: the project without IDs of the schemes, written with their derived IDs.
+    let mut back: Files = old.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    restore(&mut back, &library_of(&old)).unwrap();
+    let read = storage::join(&back).unwrap().0;
+    let mut without = prj.clone();
+    without.library_ids.remove("labeling_scheme");
+    assert!(read == without);
+    let mut new = storage::split(&read).unwrap();
+    extract(&mut new).unwrap();
+    let envelope: Envelope = serde_json::from_slice(&new[&item_path("labeling_scheme", "Printer A")]).unwrap();
+    assert_eq!(envelope.id, derived_id(&KINDS[16], "Printer A"));
+    assert!(no_schemes_in_the_index(&new));
+}
+
+#[test]
+fn labeling_schemes_the_marking_settings_still_hold_without_a_file_are_kept() {
+    // A merge with a branch of layout 10 that added a scheme to the marking settings and changed one.
+    let prj = with_every_kind();
+    let read = read_with_records(&prj, |files| {
+        let mut index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+        index["project"]["marking"]["schemes"] = serde_json::json!([{"name": "Old printer"}, {"name": "Printer A", "separator": "|"}]);
+        files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+    })
+    .unwrap();
+    // The schemes of the files win over those of the same name; the others stay, after them.
+    let names: Vec<&str> = read.marking.schemes.iter().map(|s| s.name.as_str()).collect();
+    assert_eq!(names, ["Printer A", "Printer B", "Old printer"]);
+    assert_eq!(read.marking.schemes[0], prj.marking.schemes[0]);
+    // The next save moves them into files of their own.
+    let mut files = storage::split(&read).unwrap();
+    extract(&mut files).unwrap();
+    assert!(files.contains_key(&item_path("labeling_scheme", "Old printer")));
+    assert!(no_schemes_in_the_index(&files));
+}
+
+#[test]
+fn every_example_with_the_later_kinds_reads_back_and_gives_the_same_files_under_a_repeated_save() {
+    let projects = std::iter::once(demo_project()).chain(crate::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    for (n, mut prj) in projects.enumerate() {
+        let was = prj.clone();
+        with_further_kinds(&mut prj);
+        with_labeling_schemes(&mut prj);
+        prj.follow_library_ids(&was);
+        let mut files = storage::split(&prj).unwrap();
+        extract(&mut files).unwrap();
+        for (kind, key) in [("labeling_scheme", "Printer A"), ("labeling_scheme", "Printer B"), ("report_form", "parts_list"), ("rule_set", "Plant rules"), ("dictionary", "project")] {
+            assert!(files.contains_key(&item_path(kind, key)), "{n} {kind} {key}");
+        }
+        assert!(no_schemes_in_the_index(&files), "{n}");
+        let mut back: Files = files.iter().filter(|(p, _)| !is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+        restore(&mut back, &library_of(&files)).unwrap();
+        let read = storage::join(&back).unwrap().0;
+        assert!(read == prj, "{n}");
+        for _ in 0..2 {
+            let mut again = storage::split(&read).unwrap();
+            extract(&mut again).unwrap();
+            assert!(again == files, "{n}: {:?}", again.iter().filter(|(p, c)| files.get(*p) != Some(c)).map(|(p, _)| p).collect::<Vec<_>>());
+        }
+    }
 }

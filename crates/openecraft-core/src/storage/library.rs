@@ -2,9 +2,10 @@
 //! one item (a part, a symbol, a title block, a plot frame, a macro, a report scheme, a
 //! property arrangement, a function definition, a property definition, a replacement
 //! table, a page template, a layer, the form of a report kind, a rule set, the plot style
-//! table, the dictionary) in a minimal envelope (format version, ID, kind, standard, key,
+//! table, the dictionary, a labeling scheme) in a minimal envelope (format version, ID, kind, standard, key,
 //! name, the item). The form of a report kind is keyed by its report (`parts_list`); the
-//! plot style table and the dictionary are one item each, keyed `project`. The
+//! plot style table and the dictionary are one item each, keyed `project`; a labeling scheme,
+//! keyed by its name, is taken out of the marking settings of the index (`marking/schemes`). The
 //! file is written by `storage::canonical`, as the split files are: one property per
 //! line, the keys of the item in its own order, so that it is the same bytes under
 //! every save and merges as text. The order of the items
@@ -32,11 +33,13 @@
 //! that writes the parts removes those files.
 
 use crate::model::Project;
+use crate::storage::canonical::Node;
 use crate::storage::{canonical, edit_index, file_stem as stem_of, index_fields, list_path, part_file, Files, Ungrouped, INDEX};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use serde_json::Value;
+use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 
 /// The folder of the library files in a project folder.
@@ -57,7 +60,8 @@ enum Source {
     List { folder: &'static str, key: &'static str, nested: bool },
     /// A list field of a whole-file record (`data/forms.json`, `data/layout.json`) or of
     /// the index ([`INDEX`]), or the whole record when `field` is empty
-    /// (`data/page_templates.json`); its items named by their field `key`.
+    /// (`data/page_templates.json`); its items named by their field `key`. A `field` with a `/`
+    /// is the list field after it of the object field before it (`marking/schemes`).
     Whole { file: &'static str, field: &'static str, key: &'static str },
     /// A map field of a whole-file record: one item per entry, named by its key, which the
     /// item does not hold; no order (the map is sorted by its keys).
@@ -78,7 +82,7 @@ const PROPERTY_DB: &str = "data/property_db.json";
 const ONE: &str = "project";
 
 /// The kinds, with the names of `Project::library_keys`.
-const KINDS: [Kind; 16] = [
+const KINDS: [Kind; 17] = [
     Kind { name: "part", source: Source::List { folder: "parts", key: "number", nested: true } },
     Kind { name: "symbol", source: Source::List { folder: "symbols", key: "key", nested: false } },
     Kind { name: "title_block", source: Source::Whole { file: FORMS, field: "title_blocks", key: "name" } },
@@ -95,11 +99,15 @@ const KINDS: [Kind; 16] = [
     Kind { name: "rule_set", source: Source::Whole { file: "data/electrical.json", field: "rule_sets", key: "name" } },
     Kind { name: "plot_style_table", source: Source::One { file: INDEX, field: "plot_table", key: ONE } },
     Kind { name: "dictionary", source: Source::One { file: "data/languages.json", field: "dictionary", key: ONE } },
+    Kind { name: "labeling_scheme", source: Source::Whole { file: INDEX, field: "marking/schemes", key: "name" } },
 ];
 
 /// The kinds of a folder of layout 9 and before (the first slice of 3.4).
 #[cfg(test)]
 const FIRST_KINDS: usize = 12;
+/// The kinds of a folder of layout 10 (the second slice of 3.4).
+#[cfg(test)]
+const LAYOUT_10_KINDS: usize = 16;
 
 /// The IDs of the items by kind and key.
 type Ids = BTreeMap<String, BTreeMap<String, String>>;
@@ -320,6 +328,55 @@ fn empty(raw: &RawValue) -> bool {
     matches!(start.as_str(), "null" | "{}" | "[]")
 }
 
+fn node_of(raw: &RawValue) -> Result<Node, String> {
+    serde_json::from_str(raw.get()).map_err(|e| e.to_string())
+}
+
+/// The field `field` of `fields`; a `field` with a `/`: the field after it of the object field
+/// before it (`marking/schemes`), none when either is absent.
+fn field_of<'a>(fields: &'a Fields, field: &str) -> Result<Option<Cow<'a, RawValue>>, String> {
+    let Some((outer, inner)) = field.split_once('/') else { return Ok(fields.get(field).map(|raw| Cow::Borrowed(&**raw))) };
+    let Some(Node::Map(entries)) = fields.get(outer).map(|raw| node_of(raw)).transpose()? else { return Ok(None) };
+    entries.into_iter().find(|(key, _)| key == inner).map(|(_, node)| to_raw(&node).map(Cow::Owned)).transpose()
+}
+
+/// Removes the field `field` of `fields` (see [`field_of`]); an object field left empty goes too.
+fn take_field(fields: &mut Fields, field: &str) -> Result<(), String> {
+    let Some((outer, inner)) = field.split_once('/') else {
+        fields.remove(field);
+        return Ok(());
+    };
+    let Some(Node::Map(mut entries)) = fields.get(outer).map(|raw| node_of(raw)).transpose()? else { return Ok(()) };
+    entries.retain(|(key, _)| key != inner);
+    if entries.is_empty() {
+        fields.remove(outer);
+    } else {
+        fields.insert(outer.into(), to_raw(&Node::Map(entries))?);
+    }
+    Ok(())
+}
+
+/// Sets the field `field` of `fields` (see [`field_of`]) to `value`; an object field it lacks is
+/// made, a field new to it goes after the others.
+fn set_field(fields: &mut Fields, field: &str, value: Box<RawValue>) -> Result<(), String> {
+    let Some((outer, inner)) = field.split_once('/') else {
+        fields.insert(field.into(), value);
+        return Ok(());
+    };
+    let mut entries = match fields.get(outer).map(|raw| node_of(raw)).transpose()? {
+        Some(Node::Map(entries)) => entries,
+        Some(_) => return Err(format!("{outer}: not an object")),
+        None => Vec::new(),
+    };
+    let node = node_of(&value)?;
+    match entries.iter_mut().find(|(key, _)| key == inner) {
+        Some((_, held)) => *held = node,
+        None => entries.push((inner.into(), node)),
+    }
+    fields.insert(outer.into(), to_raw(&Node::Map(entries))?);
+    Ok(())
+}
+
 /// Takes the items out of the files of the split format and puts them into library
 /// files (in place, the content of every file as the project writes it). Returns the
 /// paths in `data/` the items came from. An item without a usable key stays where it
@@ -378,7 +435,7 @@ fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bo
                     files.get(file).and_then(|content| serde_json::from_slice::<Vec<Box<RawValue>>>(content).ok())
                 } else {
                     let (fields, _) = records.get(files, file)?;
-                    fields.get(field).and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok())
+                    field_of(fields, field)?.and_then(|raw| serde_json::from_str::<Vec<Box<RawValue>>>(raw.get()).ok())
                 };
                 let Some(list) = list else {
                     // A record not written now: the IDs of its items are where the folder has them.
@@ -404,7 +461,7 @@ fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bo
                     moved.push(file.to_string());
                 } else {
                     let (fields, changed) = records.get(files, file)?;
-                    fields.remove(field);
+                    take_field(fields, field)?;
                     *changed = true;
                 }
             }
@@ -563,7 +620,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 let held: Option<Vec<Box<RawValue>>> = if field.is_empty() {
                     files.get(file).and_then(|content| serde_json::from_slice(content).ok())
                 } else {
-                    records.get(files, file)?.0.get(field).and_then(|raw| serde_json::from_str(raw.get()).ok())
+                    field_of(&records.get(files, file)?.0, field)?.and_then(|raw| serde_json::from_str(raw.get()).ok())
                 };
                 let keys: BTreeSet<Option<String>> = list.iter().map(|item| Head::of(item).text(key)).collect();
                 let held = held.unwrap_or_default();
@@ -573,7 +630,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                     continue;
                 }
                 let (fields, changed) = records.get(files, file)?;
-                fields.insert(field.into(), to_raw(&list)?);
+                set_field(fields, field, to_raw(&list)?)?;
                 *changed = true;
             }
             Source::Map { file, field } => {
@@ -643,11 +700,21 @@ pub(crate) fn layout_8_files(prj: &Project) -> Files {
 }
 
 /// The files of the project as a folder of layout 9 held them: the forms of the report kinds, the
-/// rule sets, the plot style table and the dictionary in their records, without IDs.
+/// rule sets, the plot style table, the dictionary and the labeling schemes in their records,
+/// without IDs.
 #[cfg(test)]
 pub(crate) fn layout_9_files(prj: &Project) -> Files {
     let mut files = crate::storage::split(prj).unwrap();
     extract_kinds(&mut files, &KINDS[..FIRST_KINDS], |_| true).unwrap();
+    files
+}
+
+/// The files of the project as a folder of layout 10 held them: the labeling schemes in the
+/// marking settings of the index, without IDs.
+#[cfg(test)]
+pub(crate) fn layout_10_files(prj: &Project) -> Files {
+    let mut files = crate::storage::split(prj).unwrap();
+    extract_kinds(&mut files, &KINDS[..LAYOUT_10_KINDS], |_| true).unwrap();
     files
 }
 
