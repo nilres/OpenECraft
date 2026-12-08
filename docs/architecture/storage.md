@@ -141,9 +141,9 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the first save or commit moves them, with the IDs derived from their keys. A merge with a branch of such a layout
   can leave items in both places: reading takes the items of the record whose key has no file (a list's after
   those of the files, an entry of a map, what a single value holds beyond its file, such as further entries of the
-  dictionary), and the next save moves them; the item of a file wins over a record item of the same key, and a
-  single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
-  both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  dictionary), and the next save moves them; a record item the file of its key holds as well is taken once, and an
+  item or a single value that the record holds otherwise than its file (a translation both changed, an item both
+  branches added under one key) refuses to open, naming both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
   (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
 - Third slice (folder layout 11): the labeling schemes of the marking export (`marking::Settings::schemes`) are a
   list keyed by name, held inside the marking settings of `project.json` (`marking.schemes`); a kind's list may be
@@ -153,8 +153,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   merge as those of the first slice. Folders of layout 10 and before keep the schemes in `project.json`; they are
   read as before and the first save or commit moves them, with the IDs derived from their names; a scheme a merge
   with such a branch left in `project.json` without a file is kept, after those of the files, and moved by the next
-  save. Older builds refuse a folder of layout 11 by its layout and an archive of it by the archive version 6
-  (3 to 5 are still read).
+  save. A folder of layout 11 names it in `project.json` (`"library": 1`, `library::INDEX_LIBRARY`): the merge
+  driver reports the schemes of a base of an older layout that a branch of such a layout removed, all of them, while
+  the other branch moved them into files (`project.marking.schemes[<name>]`), since git would take the files of the
+  other branch and bring them back. The order files of every kind are merged by the driver as orders
+  (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
+  commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
+  layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).
 - Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
   overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
   them); the project template (`Project::template`), which is what makes this project a template (its name,

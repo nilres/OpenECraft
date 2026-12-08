@@ -2310,6 +2310,35 @@ fn a_folder_of_layout_10_loads_and_its_first_save_or_commit_writes_the_library_f
 }
 
 #[test]
+fn the_gitattributes_of_a_folder_of_layout_10_gets_the_line_of_the_library_orders() {
+    let prj = with_labeling_schemes();
+    let orders = LATER_ATTRIBUTES.iter().find(|(layout, _)| *layout == 11).unwrap().1;
+    assert_eq!(orders, "library/*/*.order.json merge=openecraft");
+    let older = ATTRIBUTES.replace(&format!("{orders}\n"), "");
+    assert_ne!(older, ATTRIBUTES);
+    let dir = temp_dir("layout-10-attributes").join("plant");
+    let (manifest, _) = layout_10_folder(&dir, &prj);
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let folder = ProjectFolder::open(&manifest).unwrap();
+    folder.save(&folder.load().unwrap().project).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), format!("{older}{orders}\n"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+    // So does the first commit, as the editor and the command line make it.
+    use crate::store::ProjectStore;
+    let dir = temp_dir("layout-10-attributes-commit").join("plant");
+    let (manifest, _) = layout_10_folder(&dir, &prj);
+    std::fs::write(dir.join(".gitattributes"), &older).unwrap();
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.pages[1].description = "Changed".into();
+    let changes = store.changes(Some(&base), &edited, store.pages_stale(&base).unwrap()).unwrap();
+    store.commit(&changes).unwrap();
+    assert_eq!(std::fs::read_to_string(dir.join(".gitattributes")).unwrap(), format!("{older}{orders}\n"));
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
 fn a_saved_folder_with_labeling_schemes_gives_the_same_files_under_a_second_save() {
     let prj = with_labeling_schemes();
     let dir = temp_dir("labeling-resave").join("plant");
