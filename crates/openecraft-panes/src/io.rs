@@ -207,9 +207,11 @@ pub fn is_split(path: &str) -> bool {
 }
 
 /// The project of a file the user opened: a project file or an archive (`true`)
-/// from its content, a split project from the folder of its index file.
+/// from its content, a split project from the folder of its index file. Only read (a
+/// comparison, a template, a subproject): a project folder is peeked at, its files are not
+/// remembered for a save and its open cache is not written.
 pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool), String> {
-    open_project(name, bytes).map(|o| (o.project, o.conversion, o.archive))
+    open_as(name, bytes, false).map(|o| (o.project, o.conversion, o.archive))
 }
 
 /// A project opened to edit ([`open_project`]).
@@ -227,11 +229,17 @@ pub struct Opened {
 /// Like [`read_project`], for the project to edit: with the files of a split
 /// project as they were read, for saving it.
 pub fn open_project(name: &str, bytes: &[u8]) -> Result<Opened, String> {
+    open_as(name, bytes, true)
+}
+
+/// [`open_project`] (`edit`: a project folder is loaded for its saves) or [`read_project`].
+fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
     if layout::is_manifest(Path::new(name)) {
         if !openecraft_ui::io::has_file_system() {
             return Err(tr("A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.").into());
         }
-        let loaded = ProjectFolderStore::open(Path::new(name))?.load()?;
+        let store = ProjectFolderStore::open(Path::new(name))?;
+        let loaded = if edit { store.load()? } else { store.peek()? };
         return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, changed: loaded.changed });
     }
     if !is_split(name) {

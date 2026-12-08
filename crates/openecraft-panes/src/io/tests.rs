@@ -333,3 +333,22 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     // No graphics file beside an index of layout 3.
     assert!(after[INDEX] == new[INDEX]);
 }
+
+#[test]
+fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
+    let dir = temp_dir("io-cache");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &demo_project()).unwrap();
+    let cache = dir.join("plant").join(openecraft_core::store::cache::DIR);
+    let name = manifest.display().to_string();
+    let ctx = openecraft_core::store::cache::Context::new(b"the user's secret", "test build");
+    openecraft_core::store::layout::with_open_cache(ctx, || {
+        // A comparison, a project template, a subproject: only read.
+        let (back, _, archive) = read_project(&name, b"").unwrap();
+        assert!(back.pages.len() == demo_project().pages.len() && !archive);
+        assert!(!cache.exists(), "a folder only read keeps no open cache");
+        // Opened to edit: the open writes it.
+        open_project(&name, b"").unwrap();
+        assert!(cache.is_dir(), "an open to edit writes the open cache");
+    });
+}

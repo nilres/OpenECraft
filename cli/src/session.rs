@@ -531,8 +531,9 @@ pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> 
     read_project_as(path, false)
 }
 
-/// [`read_project`] of a project the session may write over next (`vault_open`, `convert_project`): a project
-/// folder is loaded for the save that follows (`ProjectStore::load`).
+/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
+/// the files of a project folder are remembered for the save that follows, its open cache is
+/// not written ([`ProjectFolderStore::load_to_save`]).
 pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
     read_project_as(path, true)
 }
@@ -544,7 +545,7 @@ fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, boo
     }
     if layout::is_manifest(path) {
         let store = ProjectFolderStore::open(path)?;
-        let Loaded { project: prj, conversion: conv, .. } = if write { store.load()? } else { store.peek()? };
+        let Loaded { project: prj, conversion: conv, .. } = if write { store.load_to_save()? } else { store.peek()? };
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
