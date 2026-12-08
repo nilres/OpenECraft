@@ -3,7 +3,7 @@ use crate::document::Document;
 use crate::fsys::{Entry, Fs, MemoryFs, Stat};
 use crate::model::{Page, PageKind, Shape};
 use crate::sample::{demo_project, EXAMPLES};
-use crate::store::layout::{CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT, OPENED_CACHE};
+use crate::store::layout::{with_open_cache, CacheFor, Opened, ProjectFolder, FOLDER_LAYOUT, OPENED_BUILD};
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
@@ -38,14 +38,18 @@ fn with_cache(folder: &ProjectFolder, cache: Option<Context>) -> ProjectFolder {
     folder
 }
 
-/// A file system in memory that records the files read, refuses to remove the files
-/// whose path ends with `refused`, and before the next time is taken in a folder
-/// (`stamps::CLOCK`) does what `before_clock` says.
+/// A file system in memory that records the files read, the folders listed and the times
+/// taken, refuses to remove the files whose path ends with `refused`, gives the file whose
+/// path ends with `future` a change time in the future, and before the next time is taken
+/// in a folder (`stamps::CLOCK`) does what `before_clock` says.
 #[derive(Debug, Default)]
 struct Watched {
     inner: Arc<MemoryFs>,
     reads: Mutex<Vec<PathBuf>>,
+    lists: Mutex<Vec<PathBuf>>,
+    clocks: Mutex<usize>,
     refused: Mutex<Option<String>>,
+    future: Mutex<Option<String>>,
     before_clock: Mutex<Option<Foreign>>,
 }
 
@@ -63,12 +67,23 @@ impl Watched {
         if !path.ends_with(stamps::CLOCK) {
             return;
         }
+        *self.clocks.lock().unwrap() += 1;
         if let Some(foreign) = self.before_clock.lock().unwrap().take() {
             let text = String::from_utf8(self.inner.read(&foreign.path).unwrap()).unwrap();
             assert!(text.contains(foreign.from));
             self.inner.write(&foreign.path, text.replacen(foreign.from, foreign.to, 1).as_bytes()).unwrap();
             self.inner.advance(foreign.wait);
         }
+    }
+}
+
+impl Watched {
+    /// `stat` of the file `path`, dated a day ahead when it is the `future` one.
+    fn dated(&self, path: &Path, mut stat: Stat) -> Stat {
+        if self.future.lock().unwrap().as_ref().is_some_and(|end| path.to_string_lossy().ends_with(end.as_str())) {
+            stat.modified = stat.modified.map(|time| time + std::time::Duration::from_secs(86_400));
+        }
+        stat
     }
 }
 
@@ -101,10 +116,15 @@ impl FileSystem for Watched {
         self.inner.create_dir_all(path)
     }
     fn list(&self, dir: &Path) -> std::io::Result<Vec<Entry>> {
-        self.inner.list(dir)
+        self.lists.lock().unwrap().push(dir.to_path_buf());
+        let mut entries = self.inner.list(dir)?;
+        for entry in &mut entries {
+            entry.stat = self.dated(&entry.path, entry.stat);
+        }
+        Ok(entries)
     }
     fn stat(&self, path: &Path) -> std::io::Result<Stat> {
-        self.inner.stat(path)
+        self.inner.stat(path).map(|stat| self.dated(path, stat))
     }
     fn flush(&self, path: &Path) -> std::io::Result<()> {
         self.inner.flush(path)
@@ -396,9 +416,12 @@ fn an_open_changes_no_file_git_tracks_and_the_cache_ignores_itself() {
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
     assert_eq!(fs.read(&ignore).unwrap(), b"/journal/\n/backup.oecz\n");
     assert_eq!(fs.read(&dir().join(DIR).join(".gitignore")).unwrap(), b"*\n");
-    // A save still adds the lines of the files of the program.
+    // A save adds no line for it either: `.cache/` ignores itself.
     folder.save(&demo_project()).unwrap();
-    assert!(String::from_utf8(fs.read(&ignore).unwrap()).unwrap().contains("/.cache/"));
+    assert_eq!(fs.read(&ignore).unwrap(), b"/journal/
+/backup.oecz
+");
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
 }
 
 #[test]
@@ -459,6 +482,87 @@ fn a_save_leaves_stamps_the_next_opens_find_clean() {
     let first = fs.read(&cache_path()).unwrap();
     assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
     assert!(fs.read(&cache_path()).unwrap() == first, "no stamp to take anew: the files are clean");
+}
+
+/// Moves the clock of the memory file system past the resolution of its times: it counts
+/// writes (a microsecond each).
+fn tick(fs: &Fs) {
+    for _ in 0..3_000 {
+        fs.write(Path::new("/mem/tick"), b"").unwrap();
+    }
+}
+
+#[test]
+fn a_file_dated_in_the_future_does_not_write_the_cache_at_every_open() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    *watched.future.lock().unwrap() = Some(sections::page_section(demo_project().pages[0].id));
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    tick(&fs);
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    let first = fs.read(&cache_path()).unwrap();
+    // The file is hashed at every open (its time is not before the time taken), but its
+    // stamp taken anew would not spare the next open that: the cache stays as it is.
+    for _ in 0..2 {
+        assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+        assert!(fs.read(&cache_path()).unwrap() == first, "the cache is not written again");
+    }
+}
+
+#[test]
+fn an_open_after_a_change_lists_the_folder_and_takes_the_time_once() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    folder.load().unwrap();
+    let page = dir().join(sections::page_section(demo_project().pages[0].id));
+    let text = String::from_utf8(fs.read(&page).unwrap()).unwrap().replacen("\"name\": \"", "\"name\": \"Renamed ", 1);
+    fs.write(&page, text.as_bytes()).unwrap();
+    watched.lists.lock().unwrap().clear();
+    *watched.clocks.lock().unwrap() = 0;
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Written);
+    assert!(loaded.project.pages[0].name.starts_with("Renamed "));
+    assert_eq!(*watched.clocks.lock().unwrap(), 1, "one time taken");
+    let pages = watched.lists.lock().unwrap().iter().filter(|dir| dir.ends_with("pages")).count();
+    assert_eq!(pages, 1, "the pages listed once");
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+}
+
+#[test]
+fn a_write_removes_the_old_caches_of_other_keys() {
+    let memory = Arc::new(MemoryFs::new());
+    let fs: Fs = memory.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let key = |secret: &[u8]| Context::new(secret, "test build");
+    let file = |ctx: &Context| dir().join(ctx.file());
+    with_cache(&folder, Some(key(b"left"))).load().unwrap();
+    let left_tmp = dir().join(DIR).join("open-00000000.bin.0123456789abcdef.tmp");
+    fs.write(&left_tmp, b"a write that failed").unwrap();
+    memory.advance(PRUNE_AFTER + std::time::Duration::from_secs(60));
+    with_cache(&folder, Some(key(b"co-worker"))).load().unwrap();
+    // Another program's temporary file of now: never removed by a write.
+    let writing = dir().join(DIR).join("open-11111111.bin.fedcba9876543210.tmp");
+    fs.write(&writing, b"being written").unwrap();
+    with_cache(&folder, Some(ctx())).load().unwrap();
+    assert!(!fs.exists(&file(&key(b"left"))), "a cache not written for 30 days goes");
+    assert!(!fs.exists(&left_tmp), "a temporary file left as long ago goes");
+    assert!(fs.exists(&file(&key(b"co-worker"))) && fs.exists(&writing), "recent files stay");
+    assert!(fs.exists(&cache_path()) && fs.exists(&dir().join(DIR).join(".gitignore")));
+    let names: Vec<String> = fs.list(&dir().join(DIR)).unwrap().into_iter().map(|e| e.name).filter(|n| n.ends_with(".tmp")).collect();
+    assert_eq!(names, vec!["open-11111111.bin.fedcba9876543210.tmp".to_string()], "the writes left no temporary file");
+}
+
+#[test]
+fn a_load_for_a_save_remembers_the_files_but_writes_no_cache() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let prj = folder.load_to_save().unwrap().project;
+    assert!(!fs.exists(&dir().join(DIR)), "no cache for a read the save follows");
+    let saved = folder.save(&prj).unwrap();
+    assert_eq!((saved.changed, saved.foreign), (0, 0), "the files are known");
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache, "the save writes the cache");
 }
 
 #[test]
@@ -622,24 +726,26 @@ fn tools_that_only_read_a_folder_write_no_cache() {
     ProjectFolder::create(&dir.join("plant"), &demo_project()).unwrap();
     let manifest = manifest_in(&dir.join("plant"));
     let before = files_below(&dir.join("plant"));
-    OPENED_CACHE.with(|cache| *cache.borrow_mut() = CacheFor::Given(ctx()));
-    let entry = crate::projects::Entry::load(&manifest.to_string_lossy(), None);
-    let folder = ProjectFolder::open(&manifest).unwrap();
-    folder.export(&dir.join("plant.oec")).unwrap();
-    let after = files_below(&dir.join("plant"));
-    folder.load().unwrap();
-    let loaded = files_below(&dir.join("plant"));
-    OPENED_CACHE.with(|cache| *cache.borrow_mut() = CacheFor::None);
+    let (entry, after, loaded) = with_open_cache(ctx(), || {
+        let entry = crate::projects::Entry::load(&manifest.to_string_lossy(), None);
+        let folder = ProjectFolder::open(&manifest).unwrap();
+        folder.export(&dir.join("plant.oec")).unwrap();
+        folder.peek().unwrap();
+        let after = files_below(&dir.join("plant"));
+        folder.load().unwrap();
+        (entry, after, files_below(&dir.join("plant")))
+    });
     let _ = std::fs::remove_dir_all(&dir);
     assert_eq!(entry.error, "");
-    assert_eq!(after, before, "an index entry and an export read the folder only");
+    assert_eq!(after, before, "an index entry, an export and a peek read the folder only");
     assert!(loaded.len() > before.len(), "an open writes the cache");
 }
 
 #[test]
 fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
-    // `recognise` opens the folder while it holds the computer's record: the cache context is
-    // looked up when the project is read, never when the folder is opened.
+    // `recognise` opens the folder while it holds the computer's record (`whereabouts`): a
+    // folder opened from its manifest in a build with an ID looks up the cache context when
+    // the project is read, never when it is opened, or the open would wait for itself.
     working_copy::install(working_copy::Computer::new(|| 7), Some(working_copy::Store { read: Box::new(|| None), write: Box::new(|_| Ok(())) }));
     let dir = std::env::temp_dir().join(format!("openecraft-cache-{}-record", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
@@ -648,16 +754,15 @@ fn a_folder_opened_while_the_record_is_held_reads_its_cache_later() {
     let (done, wait) = std::sync::mpsc::channel();
     let opening = manifest.clone();
     std::thread::spawn(move || {
+        // Only the folders of this thread have a build: those of the other tests keep none.
+        OPENED_BUILD.with(|build| build.set(Some("test build")));
         let place = crate::store::layout::recognise(&opening);
-        let mut folder = ProjectFolder::open(&opening).unwrap();
-        folder.cache = CacheFor::Installed(Some("test build"));
+        let folder = ProjectFolder::open(&opening).unwrap();
         let _ = done.send((place, folder.open_project(true).map(|(_, opened)| opened)));
     });
-    let outcome = wait.recv_timeout(std::time::Duration::from_secs(120));
-    // A record without a store again. The folders the other tests open have no cache
-    // meanwhile either (`layout::OPENED_CACHE`).
-    working_copy::install(working_copy::Computer::new(|| 7), None);
-    let (place, opened) = outcome.expect("recognise and the open finish");
+    let (place, opened) = wait.recv_timeout(std::time::Duration::from_secs(120)).expect("recognise and the open finish");
+    // No record again, as before the test.
+    working_copy::uninstall();
     assert_eq!(place, working_copy::Place::Known);
     assert_eq!(opened, Ok(Opened::Written));
     assert!(std::fs::read_dir(dir.join("plant").join(DIR)).unwrap().any(|e| e.unwrap().file_name().to_string_lossy().starts_with("open-")));

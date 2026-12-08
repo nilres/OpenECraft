@@ -19,10 +19,11 @@
 //!   so an open changes no file git tracks), and archives and backups leave it out.
 //! - One file per user ([`Context::file`]): users of a folder on a share keep a cache each
 //!   instead of writing over each other's. Another build of the same user writes over it
-//!   (a miss for the other build): a file per build would need its old files pruned.
-//! - Written through the file system layer, a temporary file made anew and a rename, never
-//!   through a link; never by a read-only open. `.cache/` is made only for a cache that is
-//!   written. A build without a build ID writes and reads none ([`build_id`]).
+//!   (a miss for the other build). A write removes the cache files of other keys (other
+//!   users, computers, records made anew) not written for [`PRUNE_AFTER`].
+//! - Written through the file system layer, a temporary file of its own made anew and a
+//!   rename, never through a link; never by a read-only open. `.cache/` is made only for a
+//!   cache that is written. A build without a build ID writes and reads none ([`build_id`]).
 //! - Not in the cache: the graphics of the pages (their files are read with the sections)
 //!   and the embedded files (read from `documents/`).
 //!
@@ -39,7 +40,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fmt;
 use std::path::Path;
-use std::time::SystemTime;
+use std::time::{Duration, SystemTime};
 
 /// The folder of the caches in a project folder.
 pub const DIR: &str = ".cache";
@@ -55,6 +56,9 @@ const KEY_CONTEXT: &str = "OpenECraft 2026-12-07 open cache key";
 const HASH_LEN: usize = 32;
 /// The part of the files the sections came from.
 const FILES_PART: &str = "files";
+/// The age after which a write removes the cache files of other keys and the temporary
+/// files a write left in `.cache/` (the caches of co-workers who open the folder stay).
+pub const PRUNE_AFTER: Duration = Duration::from_secs(30 * 86_400);
 
 /// What tells this build from others that may read the model another way: the variable
 /// `OPENECRAFT_BUILD_ID` of the build (CI, the Docker images and the installer scripts set
@@ -278,7 +282,24 @@ fn write_parts(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u3
     if !fs.is_file(&dir.join(&ignore)) {
         put(fs, dir, &ignore, IGNORE_ALL)?;
     }
-    put(fs, dir, Path::new(&ctx.file()), &out)
+    put(fs, dir, Path::new(&ctx.file()), &out)?;
+    prune(fs, dir, &ctx.file());
+    Ok(())
+}
+
+/// Removes the files of `.cache/` in the folder `dir` beside `own`, the cache just written,
+/// that were not written for [`PRUNE_AFTER`]: the caches of other keys and the temporary
+/// files of writes that failed. The age is measured by the time of `own`, a time of the
+/// file system, never the clock.
+fn prune(fs: &dyn FileSystem, dir: &Path, own: &str) {
+    let Some(edge) = fs.stat(&dir.join(own)).ok().and_then(|s| s.modified).and_then(|now| now.checked_sub(PRUNE_AFTER)) else { return };
+    let own = Path::new(own).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    for entry in fs.list(&dir.join(DIR)).unwrap_or_default() {
+        let kept = (entry.name.starts_with("open-") && entry.name.ends_with(".bin")) || entry.name.ends_with(".tmp");
+        if kept && entry.name != own && !entry.stat.is_dir && entry.stat.modified.is_some_and(|time| time < edge) {
+            let _ = fs.remove_file(&entry.path);
+        }
+    }
 }
 
 /// Makes `.cache/` in the folder `dir` unless it is there; whether it was made. A `.cache`
@@ -295,16 +316,19 @@ fn make_dir(fs: &dyn FileSystem, dir: &Path) -> Result<bool, String> {
     Ok(true)
 }
 
-/// Writes the file `rel` of the folder `dir` through a temporary file made anew, never
-/// through a link at its name (`create_new` after the removal of what is there), and a
-/// rename, which replaces a link at `rel` instead of writing through it.
+/// Writes the file `rel` of the folder `dir` through a temporary file of this write, made
+/// anew (`create_new`: never through a link at its name; another program writing the same
+/// file has its own), and a rename, which replaces a link at `rel` instead of writing
+/// through it.
 fn put(fs: &dyn FileSystem, dir: &Path, rel: &Path, bytes: &[u8]) -> Result<(), String> {
     let path = dir.join(rel);
     let mut tmp = path.clone().into_os_string();
-    tmp.push(".tmp");
+    tmp.push(format!(".{:016x}.tmp", fs.nonce()));
     let tmp = std::path::PathBuf::from(tmp);
-    let _ = fs.remove_file(&tmp);
-    fs.create_new(&tmp, bytes).and_then(|()| fs.rename(&tmp, &path)).map_err(|e| e.to_string())
+    fs.create_new(&tmp, bytes).and_then(|()| fs.rename(&tmp, &path)).map_err(|e| {
+        let _ = fs.remove_file(&tmp);
+        e.to_string()
+    })
 }
 
 /// The time of the file system now in the folder `dir` (`stamps::now` in `.cache/`, which

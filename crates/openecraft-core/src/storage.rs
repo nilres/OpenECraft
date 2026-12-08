@@ -815,13 +815,12 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
     let missing = Rc::new(RefCell::new(None::<String>));
     // The reader must own what it reads from: the files the project names are
     // encoded before, found by their names in the JSON files.
-    let named = format!("\"{FILE_REF}{EMBEDDED}");
     for (_, content) in files.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
         let Ok(text) = std::str::from_utf8(content) else { continue };
-        for (at, _) in text.match_indices(&named) {
-            let path = text[at + 1 + FILE_REF.len()..].split('"').next().unwrap_or_default();
-            if let Some(bytes) = files.get(path).filter(|_| !embedded.borrow().contains_key(path)) {
-                embedded.borrow_mut().insert(path.to_string(), base64_encode(bytes).into());
+        for name in embedded_refs(text) {
+            let path = format!("{EMBEDDED}{name}");
+            if let Some(bytes) = files.get(&path).filter(|_| !embedded.borrow().contains_key(&path)) {
+                embedded.borrow_mut().insert(path, base64_encode(bytes).into());
             }
         }
     }
@@ -1448,13 +1447,15 @@ pub fn is_document_name(name: &str) -> bool {
 
 /// The embedded files (`files/<name>`, [`is_document_name`]) the JSON `content` names.
 pub fn named_embedded(content: &[u8]) -> BTreeSet<String> {
-    let named = format!("\"{FILE_REF}{EMBEDDED}");
     let Ok(text) = std::str::from_utf8(content) else { return BTreeSet::new() };
-    text.match_indices(&named)
-        .map(|(at, _)| text[at + named.len()..].split('"').next().unwrap_or_default())
-        .filter(|name| is_document_name(name))
-        .map(|name| format!("{EMBEDDED}{name}"))
-        .collect()
+    embedded_refs(text).into_iter().filter(|name| is_document_name(name)).map(|name| format!("{EMBEDDED}{name}")).collect()
+}
+
+/// The names (without `files/`) of the embedded files the JSON `text` names, as written:
+/// [`join`] takes any its files hold, a folder reads only [`is_document_name`] ones.
+fn embedded_refs(text: &str) -> Vec<&str> {
+    let named = format!("\"{FILE_REF}{EMBEDDED}");
+    text.match_indices(&named).map(|(at, _)| text[at + named.len()..].split('"').next().unwrap_or_default()).collect()
 }
 
 /// The hash and the path (`files/<hash>.<ext>`) of an embedded file.

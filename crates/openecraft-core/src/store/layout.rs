@@ -117,8 +117,9 @@ static RECORDED: Mutex<BTreeMap<Key, String>> = Mutex::new(BTreeMap::new());
 
 /// The lines of `IGNORE` for the files of this app in the folder that are no part of the
 /// project, added to a `.gitignore` an older version wrote (also found without the `/`):
-/// the record, the open cache and the daily backup.
-const OWN_FILES: [&str; 3] = ["/journal/", "/.cache/", "/backup.oecz"];
+/// the record and the daily backup. Not the open cache: `.cache/` ignores itself, so a
+/// `.gitignore` git tracks is not changed for it.
+const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -346,10 +347,31 @@ pub struct ProjectFolder {
     pub(crate) cache: CacheFor,
 }
 
+thread_local! {
+    /// The open cache [`with_open_cache`] gives the folders read on this thread.
+    static GIVEN: std::cell::RefCell<Option<Context>> = const { std::cell::RefCell::new(None) };
+}
+
 #[cfg(test)]
 thread_local! {
-    /// The cache of the folders a unit test opens on its thread ([`CacheFor::opened`]).
-    pub(crate) static OPENED_CACHE: std::cell::RefCell<CacheFor> = const { std::cell::RefCell::new(CacheFor::None) };
+    /// The build ID of the folders a unit test opens on its thread ([`CacheFor::opened`]): none
+    /// unless the test gives one, as the unit tests are built without one.
+    pub(crate) static OPENED_BUILD: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
+}
+
+/// Runs `f` with the open cache of `ctx` for the project folders opened from their manifest
+/// that `f` reads and saves on this thread, instead of the installed user's: for the tests
+/// and benchmarks of other crates, which are built without a build ID.
+pub fn with_open_cache<R>(ctx: Context, f: impl FnOnce() -> R) -> R {
+    struct Restore(Option<Context>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            let before = self.0.take();
+            GIVEN.with(|given| *given.borrow_mut() = before);
+        }
+    }
+    let _restore = Restore(GIVEN.with(|given| given.borrow_mut().replace(ctx)));
+    f()
 }
 
 /// Whose open cache a folder reads and writes (`store::cache`).
@@ -367,19 +389,19 @@ pub(crate) enum CacheFor {
 
 impl CacheFor {
     /// The cache of a folder opened from its manifest: the installed user's with this build.
-    /// In the unit tests of this crate, which run beside the test that installs a record with
-    /// a secret (`store::cache`), the one of [`OPENED_CACHE`]: none unless the test gives one.
+    /// In the unit tests of this crate the build of [`OPENED_BUILD`].
     fn opened() -> CacheFor {
         #[cfg(test)]
-        return OPENED_CACHE.with(|cache| cache.borrow().clone());
+        let build = OPENED_BUILD.with(std::cell::Cell::get);
         #[cfg(not(test))]
-        CacheFor::Installed(cache::build_id())
+        let build = cache::build_id();
+        CacheFor::Installed(build)
     }
 
     fn context(&self) -> Option<Context> {
         match self {
             CacheFor::None => None,
-            CacheFor::Installed(build) => Context::installed_as(*build),
+            CacheFor::Installed(build) => GIVEN.with(|given| given.borrow().clone()).or_else(|| Context::installed_as(*build)),
             #[cfg(test)]
             CacheFor::Given(ctx) => Some(ctx.clone()),
         }
@@ -502,6 +524,15 @@ impl ProjectFolder {
         self.open_project(false).map(|(loaded, _)| loaded)
     }
 
+    /// The project of the folder for a save over it that follows at once (a conversion in
+    /// place, a download over it): its files are remembered as [`ProjectFolder::load`]
+    /// remembers them, the open cache is not written (the save writes it).
+    pub fn load_to_save(&self) -> Result<Loaded, String> {
+        let ((loaded, seen), _) = self.read_cached(false)?;
+        remember(self.key(), seen);
+        Ok(loaded)
+    }
+
     /// [`ProjectFolder::load`] (`write`) or [`ProjectFolder::peek`], and where the project
     /// came from.
     pub(crate) fn open_project(&self, write: bool) -> Result<(Loaded, Opened), String> {
@@ -528,7 +559,7 @@ impl ProjectFolder {
             return Ok((self.read(None)?.0, Opened::Files));
         }
         let ctx = &ctx;
-        let miss = match self.cached(ctx, write) {
+        let (miss, looked) = match self.cached(ctx, write) {
             Ok(hit) => {
                 cache::log(dir, "read");
                 return Ok((hit, Opened::Cache));
@@ -539,14 +570,19 @@ impl ProjectFolder {
         if !write {
             return Ok((self.read(None)?.0, Opened::Files));
         }
-        let clock = cache::clock(fs, dir);
+        // The time and the listing the check of the cache took, when it got that far: the
+        // files listed after that time are read.
+        let (clock, listed) = match looked {
+            Some((taken, listed)) => (Some((taken, false)), Some(listed)),
+            None => (cache::clock(fs, dir), None),
+        };
         // `.cache/` made for this open goes again when the open writes no cache.
         let unmake = || {
             if clock.is_some_and(|(_, made)| made) {
                 cache::unmake(fs, dir);
             }
         };
-        let ((mut loaded, seen), apart) = self.read(clock.map(|(taken, _)| taken)).inspect_err(|_| unmake())?;
+        let ((mut loaded, seen), apart) = self.read_listed(clock.map(|(taken, _)| taken), listed).inspect_err(|_| unmake())?;
         let written = match clock {
             Some(_) if apart && !loaded.conversion.converted() && loaded.conversion.steps.is_empty() => self.write_cache(ctx, &mut loaded.project, &seen),
             _ => Ok(false),
@@ -560,21 +596,28 @@ impl ProjectFolder {
 
     /// The project from the open cache when every file holds the stamp the cache has of it
     /// (`storage::stamps::check`, which hashes the files whose size or time changed); the
-    /// error says why not. `write`: files hashed again with an unchanged hash get their new
-    /// stamps in the cache, so the next open need not hash them.
-    fn cached(&self, ctx: &Context, write: bool) -> Result<(Loaded, Seen), String> {
+    /// error says why not, with the time taken and the files listed when the files changed
+    /// (`write`), for the read of the files that follows. `write`: files hashed again with an
+    /// unchanged hash get their new stamps in the cache when that spares the next open the
+    /// hash.
+    fn cached(&self, ctx: &Context, write: bool) -> Result<(Loaded, Seen), (String, Option<Looked>)> {
         let (dir, fs) = (self.dir(), &*self.fs);
-        let cached = cache::read(fs, dir, ctx, FOLDER_LAYOUT)?;
+        let cached = cache::read(fs, dir, ctx, FOLDER_LAYOUT).map_err(|e| (e, None))?;
         let taken = if write { cache::clock(fs, dir).map(|(taken, _)| taken) } else { None };
-        let listed = listed_files(fs, dir)?;
-        let now = stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true)?;
+        let listed = listed_files(fs, dir).map_err(|e| (e, None))?;
+        let now = stamps::check(fs, &listed, &cached.files.stamps, taken, &|_| true).map_err(|e| (e, None))?;
         let documents = format!("{DOCUMENTS}/");
         let before: Vec<(&String, &Stamp)> = cached.files.stamps.iter().filter(|(rel, _)| !rel.starts_with(&documents)).collect();
         if now.len() != before.len() || before.iter().any(|(rel, stamp)| now.get(*rel).is_none_or(|s| s.hash != stamp.hash)) {
-            return Err("files changed".into());
+            return Err(("files changed".into(), taken.map(|taken| (taken, listed))));
         }
-        let (project, named) = cached.project(fs, dir)?;
-        if taken.is_some() && before.iter().any(|(rel, stamp)| now.get(*rel) != Some(*stamp)) {
+        let (project, named) = cached.project(fs, dir).map_err(|e| (e, None))?;
+        // A stamp taken anew helps when the file's size or times changed, or when it holds
+        // now and did not before; one that differs only in its time (a file dated after the
+        // time taken, or without a time, hashed at every open) is not written again.
+        let resolution = stamps::resolution(listed.iter().map(|file| &file.stat));
+        let helps = |old: &Stamp, new: &Stamp| Stamp { taken: None, ..old.clone() } != Stamp { taken: None, ..new.clone() } || (old.racy(resolution) && !new.racy(resolution));
+        if taken.is_some() && before.iter().any(|(rel, stamp)| now.get(*rel).is_some_and(|new| helps(stamp, new))) {
             let mut stamps = now.clone();
             stamps.extend(cached.files.stamps.iter().filter(|(rel, _)| rel.starts_with(&documents)).map(|(rel, s)| (rel.clone(), s.clone())));
             let restamped = cached.restamp(fs, dir, ctx, FOLDER_LAYOUT, cache::Files { stamps, sha256: cached.files.sha256.clone(), documents: BTreeSet::new() });
@@ -601,12 +644,21 @@ impl ProjectFolder {
     /// the files do (`storage::sections::fit`, checked only for a read whose stamps have the
     /// time `taken`: that of an open that writes the cache).
     fn read(&self, taken: Option<std::time::SystemTime>) -> Result<((Loaded, Seen), bool), String> {
+        self.read_listed(taken, None)
+    }
+
+    /// [`ProjectFolder::read`] of the files `listed` when they were listed already.
+    fn read_listed(&self, taken: Option<std::time::SystemTime>, listed: Option<Vec<stamps::Listed>>) -> Result<((Loaded, Seen), bool), String> {
         let (dir, fs) = (self.dir(), &*self.fs);
         let (mut files, mut seen) = (Files::new(), Seen::default());
         let recorded = integrity::read_hashes(fs, dir);
         // The files the open cache checks (`listed_files`): the rows, then the library items.
         let mut items = Files::new();
-        for file in listed_files(fs, dir)? {
+        let listed = match listed {
+            Some(listed) => listed,
+            None => listed_files(fs, dir)?,
+        };
+        for file in listed {
             let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
             seen.insert(file.name.clone(), file.stamp(fs, stamps::hash(&content), taken), &content, recorded.as_ref());
             match file.name {
@@ -1157,6 +1209,9 @@ fn listed_files(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<stamps::Listed>, 
     Ok(files.into_iter().map(|(path, stat)| stamps::Listed { name: rel_path(dir, &path), path, stat }).collect())
 }
 
+/// The time an open took and the files it listed then.
+type Looked = (std::time::SystemTime, Vec<stamps::Listed>);
+
 /// Where an open of a folder took its project from.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) enum Opened {
@@ -1462,6 +1517,12 @@ impl ProjectFolderStore {
     /// saves of the folder: for tools that only read ([`ProjectFolder::peek`]).
     pub fn peek(&self) -> Result<Loaded, String> {
         self.folder.peek()
+    }
+
+    /// The project for a save over the folder that follows at once
+    /// ([`ProjectFolder::load_to_save`]).
+    pub fn load_to_save(&self) -> Result<Loaded, String> {
+        self.folder.load_to_save()
     }
 
     /// Whether the folder is of the layout this version writes.

@@ -254,7 +254,10 @@ impl Computer {
         let _lock = lock(path)?;
         match Native.read(path) {
             Ok(bytes) => match Computer::parse(Some(&bytes)) {
-                Some(computer) => return Ok(computer),
+                Some(computer) => {
+                    make_private(path);
+                    return Ok(computer);
+                }
                 None => {
                     let _ = Native.rename(path, &path.with_extension("json.damaged"));
                 }
@@ -302,6 +305,21 @@ fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
 fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
     Native.write(path, content)
 }
+
+/// Makes the record at `path` readable by the user alone on Unix when an older version wrote
+/// it readable by others; best effort.
+#[cfg(unix)]
+fn make_private(path: &Path) {
+    use std::os::unix::fs::PermissionsExt;
+    if let Ok(meta) = std::fs::metadata(path) {
+        if meta.permissions().mode() & 0o077 != 0 {
+            let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(meta.permissions().mode() & !0o077));
+        }
+    }
+}
+
+#[cfg(not(unix))]
+fn make_private(_path: &Path) {}
 
 fn cannot_write(path: &Path, e: &std::io::Error) -> String {
     openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(e))
@@ -513,6 +531,13 @@ static THIS: Mutex<Option<Installed>> = Mutex::new(None);
 pub fn install(computer: Computer, store: Option<Store>) {
     if let Ok(mut this) = THIS.lock() {
         *this = Some(Installed::new(computer, store));
+    }
+}
+
+/// Takes the record [`install`] put in place away again: projects stay client 0 (tests).
+pub fn uninstall() {
+    if let Ok(mut this) = THIS.lock() {
+        *this = None;
     }
 }
 
