@@ -365,14 +365,11 @@ const CABLES: [ReportKind; 3] = [ReportKind::CableOverview, ReportKind::CableDia
 
 /// An example with a cable whose cores are connected.
 fn with_cables() -> Project {
-    let e = openecraft_core::sample::EXAMPLES
+    openecraft_core::sample::EXAMPLES
         .iter()
-        .find(|e| {
-            let prj = (e.build)();
-            QueryDb::default().analyse(&prj).connections.iter().any(|c| !c.cable.is_empty())
-        })
-        .expect("an example with a connected cable");
-    (e.build)()
+        .map(|e| (e.build)())
+        .find(|prj| QueryDb::default().analyse(prj).connections.iter().any(|c| !c.cable.is_empty()))
+        .expect("an example with a connected cable")
 }
 
 /// `prj` with a bus cable between two stations that no wire of the schematic uses.
