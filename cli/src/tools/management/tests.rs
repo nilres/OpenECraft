@@ -369,3 +369,32 @@ fn pages_are_copied_from_another_project_file() {
     assert!(!prj.pages[1].symbols.is_empty());
     assert!(run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": "99" })).is_err());
 }
+
+#[test]
+fn pages_chosen_by_structure_skip_those_of_the_panel_layout() {
+    let dir = temp_dir("mgmt-copy-structure");
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join("demo.oec");
+    let mut demo = openecraft_core::sample::demo_project();
+    for pg in demo.pages.iter_mut() {
+        pg.location = String::new();
+        pg.function = String::new();
+        pg.installation = String::new();
+        pg.assignment = String::new();
+        pg.other = String::new();
+        pg.product = String::new();
+    }
+    let schematic = demo.pages.iter().position(|p| p.kind.is_drawing()).unwrap();
+    let mounting = demo.pages.iter().position(|p| matches!(p.kind, openecraft_core::model::PageKind::Mounting(_))).unwrap();
+    demo.pages[schematic].location = "XCOPY".into();
+    demo.pages[mounting].location = "XCOPY".into();
+    std::fs::write(&path, demo.to_json()).unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let out = run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "structure": "+XCOPY" })).unwrap();
+    assert_eq!(out["pages"].as_array().unwrap().len(), 1, "{out}");
+    assert_eq!(out["skipped"], json!([demo.pages[mounting].name]));
+    // Named explicitly, the page of the panel layout is refused.
+    let name = demo.pages[mounting].name.clone();
+    assert!(run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": name })).is_err());
+}

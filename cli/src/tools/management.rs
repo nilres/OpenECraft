@@ -118,7 +118,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "copy_pages_from_project",
-        help: tr_const!("Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks and layers of the same name stay this project's; only those it lacks are copied"),
+        help: tr_const!("Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped"),
         params: &[
             param("path", Kind::Str, tr_const!("Project file to copy from")),
             optional("pages", Kind::Str, tr_const!("Page names, separated by ','")),
@@ -354,7 +354,23 @@ fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let (from, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
-    let pages = subproject::select_pages(&from, &page_list(a), a.str("structure").unwrap_or_default())?;
+    // Pages chosen by structure leave those of the panel layout and of buildings out; a
+    // page named so is refused by copy_pages.
+    let named = subproject::select_pages(&from, &page_list(a), "")?;
+    let mut skipped = Vec::new();
+    let mut pages = named.clone();
+    for id in subproject::select_pages(&from, &[], a.str("structure").unwrap_or_default())? {
+        let Some(pg) = from.pages.iter().find(|p| p.id == id) else { continue };
+        if named.contains(&id) {
+            continue;
+        }
+        if transfer::copies(pg.kind) {
+            pages.push(id);
+        } else {
+            skipped.push(pg.name.clone());
+        }
+    }
+    pages.sort_by_key(|id| from.pages.iter().position(|p| p.id == *id));
     let prj = s.project()?;
     let at = match a.str("after").map(str::trim).filter(|n| !n.is_empty()) {
         Some(n) => openecraft_core::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))? + 1,
@@ -364,7 +380,7 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     s.commit();
     let prj = s.project()?;
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
-    Ok(json!({ "pages": names, "objects": r.objects.len(), "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers } }))
+    Ok(json!({ "pages": names, "skipped": skipped, "objects": r.objects.len(), "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers } }))
 }
 
 #[cfg(test)]
