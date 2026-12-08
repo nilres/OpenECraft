@@ -130,3 +130,58 @@ fn batch_refuses_to_rewrite_a_file_of_an_older_format() {
     let e = b.apply_to_file(old, "", None).unwrap_err();
     assert!(e.contains("older file format 0") && !e.contains("convert_project"), "{e}");
 }
+
+#[test]
+fn names_with_forbidden_characters_are_refused_with_a_list() {
+    assert_eq!(forbidden_chars("Line 4: A/B*A"), vec![':', '/', '*']);
+    assert!(forbidden_chars("Linie 4 – Förderband (neu)").is_empty());
+    assert!(check_name("Linie 4 – Förderband (neu)").is_ok());
+    let e = check_name("a<b>c|d?\"e\\f").unwrap_err();
+    assert!(e.ends_with("< > | ? \" \\"), "{e}");
+    assert!(check_name("tab\there").unwrap_err().contains("\\u{9}"));
+    assert!(check_name("  ").is_err());
+    assert!(check_name("Plant.").is_err() && check_name("Plant ").is_err());
+    assert!(check_name("nul").is_err() && check_name("COM1.old").is_err() && check_name("Console").is_ok());
+}
+
+#[test]
+fn a_dropped_file_or_folder_names_the_project_to_open() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-drop-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("folder")).unwrap();
+    std::fs::create_dir_all(dir.join("split")).unwrap();
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "{}").unwrap();
+    std::fs::write(dir.join("folder/Plant.oecproj"), "{}").unwrap();
+    std::fs::write(dir.join("folder/project.json"), "{}").unwrap();
+    std::fs::write(dir.join("split/plant.oecp"), "{}").unwrap();
+    let none = |_: &str| false;
+    assert_eq!(dropped_project(&file, none), Some(file.clone()));
+    assert_eq!(dropped_project(&dir.join("folder"), none), Some(dir.join("folder/Plant.oecproj")));
+    assert_eq!(dropped_project(&dir.join("split"), none), Some(dir.join("split/plant.oecp")));
+    assert_eq!(dropped_project(&dir.join("empty"), none), None);
+    assert_eq!(dropped_project(&dir.join("picture.png"), none), None);
+    // The file of another program that an importer reads.
+    let epr = dir.join("job.epr");
+    assert_eq!(dropped_project(&epr, |name: &str| name.ends_with(".epr")), Some(epr.clone()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn projects_are_read_from_and_written_to_every_kind_of_file() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-rw-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let prj = project("Rw", "ACME");
+    for (path, archived) in [(dir.join("a.oec"), false), (dir.join("b.oecz"), true), (dir.join("c").join("c.oecproj"), false), (dir.join("d").join("d.oecp"), false)] {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).unwrap();
+        }
+        write_new(&path, &prj, "2026-12-08", Vec::new()).unwrap();
+        let (read, _, is_archive) = read_path(&path).unwrap();
+        assert_eq!((read.info.name.as_str(), is_archive), ("Rw", archived), "{}", path.display());
+    }
+    assert!(read_path(&dir.join("missing.oec")).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

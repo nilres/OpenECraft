@@ -676,10 +676,14 @@ Energy meter 3-phase	Energiezähler 3-phasig	Compteur d'énergie triphasé	Conta
 Energy meter 3-phase, transformer-operated	Energiezähler 3-phasig, Wandlermessung	Compteur d'énergie triphasé, sur transformateurs	Contador de energía trifásico, con transformadores
 Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
+Entire project	Gesamtes Projekt	Projet entier	Proyecto completo
+Entire project without reports	Gesamtes Projekt ohne Auswertungen	Projet entier sans rapports	Proyecto completo sin informes
 Environment	Umgebung	Environnement	Entorno
 Equipment accessible for operation, inspection and maintenance	Betriebsmittel für Bedienung, Prüfung und Wartung zugänglich	Matériel accessible pour l'exploitation, la vérification et la maintenance	Equipos accesibles para el manejo, la inspección y el mantenimiento
 Equipment and protective measures suit the external influences	Betriebsmittel und Schutzmaßnahmen passend zu den äußeren Einflüssen	Matériel et mesures de protection adaptés aux influences externes	Equipos y medidas de protección adecuados a las influencias externas
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Schutzleiter müssen grün sein (NFPA 79, 13.2.2)	Les conducteurs de mise à la terre doivent être verts (NFPA 79, 13.2.2)	Los conductores de puesta a tierra deben ser verdes (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle Seiten und alle Daten des Projekts	Toutes les pages et toutes les données du projet	Todas las páginas y todos los datos del proyecto
+Every page but the report pages; the report blocks stay to generate them again	Alle Seiten außer den Auswertungsseiten; die Auswertungsblöcke bleiben, um sie neu zu erzeugen	Toutes les pages sauf les pages de rapport ; les blocs de rapports restent pour les générer à nouveau	Todas las páginas salvo las de informe; los bloques de informes se mantienen para generarlas de nuevo
 Excel workbook	Excel-Arbeitsmappe	Classeur Excel	Libro de Excel
 Exhaust {} open to the atmosphere (no silencer)	Entlüftung {} offen zur Atmosphäre (kein Schalldämpfer)	Échappement {} ouvert à l'atmosphère (sans silencieux)	Escape {} abierto a la atmósfera (sin silenciador)
 Expensive formats	Aufwendige Formate	Formats coûteux	Formatos costosos
@@ -880,6 +884,8 @@ Harnesses in 3D (JT)	Kabelbäume in 3D (JT)	Faisceaux en 3D (JT)	Mazos en 3D (JT
 Harnesses in 3D (SolidCraft)	Kabelbäume in 3D (SolidCraft)	Faisceaux en 3D (SolidCraft)	Mazos en 3D (SolidCraft)
 Harnesses in 3D (glTF)	Kabelbäume in 3D (glTF)	Faisceaux en 3D (glTF)	Mazos en 3D (glTF)
 Hazardous area zone	Ex-Zone	Zone à risque d'explosion	Zona de atmósfera explosiva
+Header data and interactive pages	Kopfdaten und interaktive Seiten	Données d'en-tête et pages interactives	Datos de cabecera y páginas interactivas
+Header data only	Nur Kopfdaten	Données d'en-tête uniquement	Solo datos de cabecera
 Heat exchanger	Wärmeübertrager	Échangeur de chaleur	Intercambiador de calor
 Heat shrink tube	Schrumpfschlauch	Gaine thermorétractable	Tubo termorretráctil
 Heater	Heizung	Chauffage	Calefactor
@@ -1727,6 +1733,7 @@ Program default	Programmvorgabe	Valeur par défaut du programme	Valor predetermi
 Project description	Projektbeschreibung	Description du projet	Descripción del proyecto
 Project description on one line	Projektbeschreibung in einer Zeile	Description du projet sur une ligne	Descripción del proyecto en una línea
 Project number	Projektnummer	Numéro de projet	Número de proyecto
+Project properties, settings, forms, symbols and parts; no pages, devices or cables	Projekteigenschaften, Einstellungen, Formulare, Symbole und Artikel; keine Seiten, Betriebsmittel oder Kabel	Propriétés du projet, paramètres, formulaires, symboles et articles ; ni pages, ni appareils, ni câbles	Propiedades del proyecto, ajustes, formularios, símbolos y artículos; sin páginas, dispositivos ni cables
 Project property of the property database (by key)	Projekteigenschaft der Eigenschaftsdatenbank (über den Schlüssel)	Propriété de projet de la base de propriétés (par clé)	Propiedad de proyecto de la base de propiedades (por clave)
 Project revision	Projektrevision	Révision du projet	Revisión del proyecto
 Project symbols	Projektsymbole	Symboles du projet	Símbolos del proyecto
@@ -2304,6 +2311,7 @@ The office building of level 16 on installation plan pages: one page per level w
 The option needs a name	Die Option braucht einen Namen	L'option doit avoir un nom	La opción necesita un nombre
 The page needs a number	Die Seite braucht eine Nummer	La page a besoin d'un numéro	La página necesita un número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Die Seite von {} ist voll: der nächste Schalter seiner Wechselschaltung muss auf derselben Seite gezeichnet werden	La page de {} est pleine : l'interrupteur suivant de son circuit va-et-vient doit être dessiné sur la même page	La página de {} está llena: el siguiente interruptor de su circuito conmutado debe dibujarse en la misma página
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
 The pattern {} is not valid	Das Muster {} ist ungültig	Le motif {} n'est pas valide	El patrón {} no es válido
 The plant of level 15 with an office building: the office on the ground level and the attic under a gable roof whose slopes cut its ceiling down to the knee wall, a stair turned at a quarter landing, roof windows in the front slope; Gira socket outlets, a network outlet and a switch, an MDT KNX push button and room temperature controller, a TV outlet at their mounting heights, a COSMO heating circuit manifold and a single-room control box.	Die Anlage von Stufe 15 mit einem Bürogebäude: das Büro auf der Erdgeschossebene und das Dachgeschoss unter einem Satteldach, dessen Dachflächen die Decke bis auf den Kniestock herunter schräg machen, eine an einem Viertelpodest gewinkelte Treppe, Dachfenster in der vorderen Dachfläche; Gira-Steckdosen, eine Netzwerkdose und ein Schalter, ein MDT-KNX-Taster und -Raumtemperaturregler, eine TV-Dose auf ihren Montagehöhen, ein COSMO-Heizkreisverteiler und eine Einzelraum-Regelbox.	L'installation du niveau 15 avec un immeuble de bureaux : le bureau au rez-de-chaussée et les combles sous un toit à deux pans dont les versants rendent le plafond rampant jusqu'à la jambette, un escalier tournant sur un palier d'angle, des fenêtres de toit dans le versant avant ; des prises Gira, une prise réseau et un interrupteur, un bouton-poussoir et un régulateur de température ambiante KNX MDT, une prise TV à leurs hauteurs de pose, un collecteur de chauffage COSMO et un boîtier de régulation pièce par pièce.	La instalación del nivel 15 con un edificio de oficinas: la oficina en la planta baja y el ático bajo una cubierta a dos aguas cuyos faldones inclinan su techo hasta el murete, una escalera girada en un descansillo de esquina, ventanas de tejado en el faldón delantero; tomas de corriente Gira, una toma de red y un interruptor, un pulsador y un regulador de temperatura ambiente KNX de MDT, una toma de TV a sus alturas de montaje, un colector de calefacción COSMO y una caja de regulación individual.
@@ -2320,6 +2328,9 @@ The project has no panel layout	Das Projekt hat keinen Schaltschrankaufbau	Le pr
 The project has several harnesses: {}	Das Projekt hat mehrere Kabelbäume: {}	Le projet a plusieurs faisceaux : {}	El proyecto tiene varios mazos: {}
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Das Projekt liegt im Dateiformat {} vor, geschrieben von einer neueren Version von OpenECraft; diese Version ({}) öffnet Dateiformate bis {}. Aktualisieren Sie OpenECraft, um es zu öffnen.	Le projet est au format de fichier {}, écrit par une version plus récente d'OpenECraft ; cette version ({}) ouvre les formats de fichier jusqu'à {}. Mettez OpenECraft à jour pour l'ouvrir.	El proyecto está en el formato de archivo {}, escrito por una versión más reciente de OpenECraft; esta versión ({}) abre formatos de archivo hasta el {}. Actualice OpenECraft para abrirlo.
 The project is in the older file format {}: upgrade it first	Das Projekt liegt im älteren Dateiformat {} vor: konvertieren Sie es zuerst	Le projet est dans l'ancien format de fichier {} : convertissez-le d'abord	El proyecto está en el formato de archivo anterior {}: conviértalo primero
+The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
+The project name must not contain these characters: {}	Der Projektname darf diese Zeichen nicht enthalten: {}	Le nom du projet ne doit pas contenir ces caractères : {}	El nombre del proyecto no debe contener estos caracteres: {}
+The project name must not end in a dot or a space	Der Projektname darf nicht auf einen Punkt oder ein Leerzeichen enden	Le nom du projet ne doit pas se terminer par un point ou une espace	El nombre del proyecto no debe terminar en un punto o un espacio
 The project was written by a newer version (file layout {})	Das Projekt wurde von einer neueren Version geschrieben (Dateilayout {})	Le projet a été écrit par une version plus récente (structure de fichiers {})	El proyecto fue escrito por una versión más reciente (estructura de archivos {})
 The property needs a name	Die Eigenschaft braucht einen Namen	La propriété a besoin d'un nom	La propiedad necesita un nombre
 The property {} that the format reads was removed	Die Eigenschaft {}, die das Format liest, wurde entfernt	La propriété {} que lit le format a été supprimée	La propiedad {} que lee el formato fue eliminada
@@ -2478,6 +2489,7 @@ Units {} to {} are outside the rack ({} U)	Die Einheiten {} bis {} liegen außer
 Units {} to {} are taken by {}	Die Einheiten {} bis {} sind durch {} belegt	Les unités {} à {} sont occupées par {}	Las unidades {} a {} están ocupadas por {}
 Unknown attribute target: {} (tag, function_text, label, part or device.<property>)	Unbekanntes Attributziel: {} (tag, function_text, label, part oder device.<Eigenschaft>)	Cible d'attribut inconnue : {} (tag, function_text, label, part ou device.<propriété>)	Destino de atributo desconocido: {} (tag, function_text, label, part o device.<propiedad>)
 Unknown cable {}	Unbekanntes Kabel {}	Câble inconnu {}	Cable desconocido {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Unbekannter Kopierumfang {}: full, without_reports, header oder interactive angeben	Étendue de copie {} inconnue : indiquez full, without_reports, header ou interactive	Alcance de copia {} desconocido: indique full, without_reports, header o interactive
 Unknown flag {} of a regular expression (use i, m, s or x)	Unbekannte Option {} eines regulären Ausdrucks (i, m, s oder x verwenden)	Option {} inconnue d'une expression régulière (utilisez i, m, s ou x)	Opción {} desconocida de una expresión regular (use i, m, s o x)
 Unknown function {}	Unbekannte Funktion {}	Fonction inconnue {}	Función desconocida {}
 Unknown function {} in the formula	Unbekannte Funktion {} in der Formel	Fonction inconnue {} dans la formule	Función desconocida {} en la fórmula
@@ -2795,6 +2807,7 @@ yellow	gelb	jaune	amarillo
 {} is a built-in property	{} ist eine eingebaute Eigenschaft	{} est une propriété intégrée	{} es una propiedad integrada
 {} is a built-in scheme	{} ist ein eingebautes Schema	{} est un schéma intégré	{} es un esquema integrado
 {} is a busbar machine and makes no sheets	{} ist eine Schienenbearbeitungsmaschine und fertigt keine Bleche	{} est une machine à barres et ne fabrique pas de tôles	{} es una máquina de pletinas y no fabrica chapas
+{} is a name the file system keeps for a device	{} ist ein Name, den das Dateisystem für ein Gerät reserviert	{} est un nom que le système de fichiers réserve à un périphérique	{} es un nombre que el sistema de archivos reserva para un dispositivo
 {} is a room and cannot stand in another room	{} ist ein Raum und kann nicht in einem anderen Raum stehen	{} est une salle et ne peut pas se trouver dans une autre salle	{} es una sala y no puede estar en otra sala
 {} is above the last step	{} liegt über der letzten Stufe	{} dépasse le dernier palier	{} está por encima del último escalón
 {} is already defined	{} ist bereits definiert	{} est déjà défini	{} ya está definido

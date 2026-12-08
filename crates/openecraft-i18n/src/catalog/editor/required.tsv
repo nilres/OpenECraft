@@ -282,6 +282,7 @@ Approvals needed	Benötigte Genehmigungen	Approbations nécessaires	Aprobaciones
 Approved	Freigegeben	Approuvé	Aprobado
 Approving needs an approver; you are \"{}\".	Genehmigen kann nur ein Genehmiger; Sie sind \"{}\".	Seul un approbateur peut approuver ; vous êtes \"{}\".	Solo un aprobador puede aprobar; usted es \"{}\".
 Arc	Bogen	Arc	Arco
+Archive	Archiv	Archive	Archivo comprimido
 Archive and version	Archiv und Version	Archive et version	Archivo y versión
 Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyecto…
 Area	Bereich	Zone	Zona
@@ -694,11 +695,13 @@ Control points: {}	Stützpunkte: {}	Points de passage : {}	Puntos de paso: {}
 Cooling estimate (IEC 60890)	Kühlungsabschätzung (IEC 60890)	Estimation du refroidissement (CEI 60890)	Estimación de la refrigeración (IEC 60890)
 Coordinate reference system	Koordinatenreferenzsystem	Système de coordonnées de référence	Sistema de referencia de coordenadas
 Copied project folder	Kopierter Projektordner	Dossier de projet copié	Carpeta de proyecto copiada
+Copied the project to {}	Projekt nach {} kopiert	Projet copié vers {}	Proyecto copiado en {}
 Copies	Kopien	Copies	Copias
 Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account	Kopiert eine Adresse des Web-Editors, die das ganze Projekt enthält: Wer sie öffnet, sieht das Projekt im Browser, ohne Server und ohne Konto	Copie une adresse de l'éditeur web qui contient tout le projet : qui l'ouvre voit le projet dans le navigateur, sans serveur ni compte	Copia una dirección del editor web que contiene todo el proyecto: quien la abra verá el proyecto en el navegador, sin servidor ni cuenta
 Copies function texts between both representations where one is empty	Kopiert Funktionstexte zwischen beiden Darstellungen, wo eine leer ist	Copie les textes de fonction entre les deux représentations lorsque l'une est vide	Copia los textos de función entre ambas representaciones cuando una está vacía
 Copies in rows and columns	Kopien in Zeilen und Spalten	Copies en lignes et colonnes	Copias en filas y columnas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiert die Auswertungsseiten als feste Seiten in eine andere Projektdatei; früher aus diesem Projekt ausgegebene Seiten werden ersetzt	Copie les pages de rapport comme pages fixes dans un autre fichier de projet ; les pages sorties auparavant de ce projet sont remplacées	Copia las páginas de informe como páginas fijas en otro archivo de proyecto; las páginas emitidas antes desde este proyecto se reemplazan
+Copies the selected projects into a folder, each stored as its original	Kopiert die ausgewählten Projekte in einen Ordner, jedes so gespeichert wie das Original	Copie les projets sélectionnés dans un dossier, chacun enregistré comme son original	Copia los proyectos seleccionados en una carpeta, cada uno guardado como su original
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiert die Auswahl mehrfach; Betriebsmittel erhalten neue Kennzeichen, Klemmen neue Nummern.	Copie la sélection plusieurs fois ; les appareils reçoivent de nouveaux repères, les bornes de nouveaux numéros.	Copia la selección varias veces; los dispositivos reciben nuevas identificaciones, los bornes nuevos números.
 Copper busbar system: click start and end point	Kupfer-Sammelschienensystem: Start- und Endpunkt anklicken	Système de barres en cuivre : cliquez sur le point de départ et d'arrivée	Sistema de pletinas de cobre: haz clic en el punto inicial y el final
 Copy	Kopieren	Copier	Copiar
@@ -708,7 +711,10 @@ Copy built-in…	Eingebautes kopieren…	Copier un élément intégré…	Copiar
 Copy of	Kopie von	Copie de	Copia de
 Copy project	Projekt kopieren	Copier le projet	Copiar proyecto
 Copy project…	Projekt kopieren…	Copier le projet…	Copiar proyecto…
+Copy selected…	Auswahl kopieren…	Copier la sélection…	Copiar selección…
 Copy share link	Freigabelink kopieren	Copier le lien de partage	Copiar enlace para compartir
+Copying failed: {}	Kopieren fehlgeschlagen: {}	La copie a échoué : {}	La copia falló: {}
+Copy…	Kopieren…	Copier…	Copiar…
 Core designations separated by blanks	Aderbezeichnungen, durch Leerzeichen getrennt	Désignations des âmes, séparées par des espaces	Designaciones de núcleos separadas por espacios
 Core labels placed by hand	Aderbeschriftung von Hand platziert	Repères d'âmes placés manuellement	Rótulos de conductores colocados a mano
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Adern 1, 2, 3 … für die gekreuzten Verbindungen, dazu GNYE	Conducteurs 1, 2, 3 … pour les fils croisés, plus GNYE	Conductores 1, 2, 3 … para los cables cruzados, más GNYE
@@ -1790,6 +1796,7 @@ NC data of this face (DWG)	NC-Daten dieser Fläche (DWG)	Données CN de cette fa
 NC data of this face (DXF)	NC-Daten dieser Fläche (DXF)	Données CN de cette face (DXF)	Datos CN de esta cara (DXF)
 Nailboard (SVG)…	Nagelbrett (SVG)…	Plan de clouage (SVG)…	Plano de clavos (SVG)…
 Name and cross reference	Name und Querverweis	Nom et renvoi	Nombre y referencia cruzada
+Name of the copy	Name der Kopie	Nom de la copie	Nombre de la copia
 Name of the plot style of the layer	Name des Plotstils der Ebene	Nom du style de tracé du calque	Nombre del estilo de trazado de la capa
 Name on the server	Name auf dem Server	Nom sur le serveur	Nombre en el servidor
 Name the inspector in the report data first.	Zuerst den Prüfer in den Berichtsdaten angeben.	Indiquez d'abord le contrôleur dans les données du rapport.	Indique primero el inspector en los datos del informe.
@@ -2237,6 +2244,7 @@ Persistent sign-in is available on Windows. Browser and other desktop sessions s
 Pick	Wählen	Choisir	Elegir
 Pick a part in the list.	Einen Artikel in der Liste wählen.	Choisir un article dans la liste.	Elija un artículo de la lista.
 Picture of	Bild von	Image de	Imagen de
+Pin to the top of the list	Oben in der Liste anheften	Épingler en haut de la liste	Fijar al principio de la lista
 Pin view	Anschlussansicht	Vue de connexions	Vista de conexiones
 Pin-out	Pinbelegung	Brochage	Asignación de pines
 Pipe run	Rohrtrasse	Chemin de tuyauterie	Recorrido de tuberías
@@ -2362,6 +2370,7 @@ Project default: {}	Projektstandard: {}	Par défaut du projet : {}	Predeterminad
 Project default; pages can choose their own in the page properties	Projektstandard; Seiten können in den Seiteneigenschaften einen eigenen wählen	Valeur par défaut du projet ; les pages peuvent choisir la leur dans leurs propriétés	Valor predeterminado del proyecto; las páginas pueden elegir el suyo en sus propiedades
 Project file	Projektdatei	Fichier de projet	Archivo de proyecto
 Project file…	Projektdatei…	Fichier de projet…	Archivo de proyecto…
+Project folder	Projektordner	Dossier de projet	Carpeta de proyecto
 Project information	Projektinformationen	Informations sur le projet	Información del proyecto
 Project language	Projektsprache	Langue du projet	Idioma del proyecto
 Project margin	Rand des Projekts	Marge du projet	Margen del proyecto
@@ -2716,6 +2725,7 @@ Saved workspaces	Gespeicherte Arbeitsbereiche	Espaces de travail enregistrés	Es
 Saved {}, but the changes of another program could not be read: {}	{} gespeichert, aber die Änderungen eines anderen Programms konnten nicht gelesen werden: {}	{} enregistré, mais les modifications d'un autre programme n'ont pas pu être lues : {}	{} guardado, pero no se pudieron leer los cambios de otro programa: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} gespeichert. Ein anderes Programm hat inzwischen Dateien des Projekts geändert ({}): das Projekt wurde mit deren Änderungen neu gelesen	{} enregistré. Un autre programme a modifié entre-temps des fichiers du projet ({}) : le projet a été relu avec leurs modifications	{} guardado. Otro programa modificó entretanto archivos del proyecto ({}): el proyecto se leyó de nuevo con sus cambios
 Saved {}. Another program changed files of the project meanwhile ({}): they were kept; open the project again to see them	{} gespeichert. Ein anderes Programm hat inzwischen Dateien des Projekts geändert ({}): sie blieben erhalten; öffnen Sie das Projekt erneut, um sie zu sehen	{} enregistré. Un autre programme a entre-temps modifié des fichiers du projet ({}) : ils ont été conservés ; rouvrez le projet pour les voir	{} guardado. Otro programa cambió entretanto archivos del proyecto ({}): se conservaron; abra el proyecto de nuevo para verlos
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Speichert eine Kopie des Projekts unter einem anderen Namen: das ganze Projekt, ohne Auswertungen, nur die Kopfdaten oder die Kopfdaten mit den interaktiven Seiten	Enregistre une copie du projet sous un autre nom : le projet entier, sans rapports, les données d'en-tête uniquement ou les données d'en-tête avec les pages interactives	Guarda una copia del proyecto con otro nombre: el proyecto completo, sin informes, solo los datos de cabecera o los datos de cabecera con las páginas interactivas
 Saves the layers with their settings as a settings scheme for other projects	Speichert die Ebenen mit ihren Einstellungen als Einstellungsschema für andere Projekte	Enregistre les calques avec leurs paramètres comme schéma de paramètres pour d'autres projets	Guarda las capas con sus ajustes como esquema de ajustes para otros proyectos
 Saves the pages in the simulated state, the timing diagram or the recorded values	Speichert die Seiten im simulierten Zustand, das Zeitdiagramm oder die aufgezeichneten Werte	Enregistre les pages dans l'état simulé, le chronogramme ou les valeurs enregistrées	Guarda las páginas en el estado simulado, el cronograma o los valores registrados
 Saves the placed properties as a placement scheme of the project	Speichert die platzierten Eigenschaften als Platzierungsschema des Projekts	Enregistre les propriétés placées comme schéma de placement du projet	Guarda las propiedades colocadas como esquema de colocación del proyecto
@@ -2963,6 +2973,7 @@ Special text	Sondertext	Texte spécial	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Sondertext: Projekt- und Seiteneigenschaften wie {page} oder {prop:Name} werden beim Zeichnen der Seite eingesetzt	Texte spécial : les propriétés du projet et de la page telles que {page} ou {prop:Name} sont remplies au dessin de la page	Texto especial: las propiedades del proyecto y de la página como {page} o {prop:Name} se rellenan al dibujar la página
 Speed: {} %	Drehzahl: {} %	Vitesse : {} %	Velocidad: {} %
 Split down	Unten teilen	Scinder en bas	Dividir hacia abajo
+Split project	Geteiltes Projekt	Projet fractionné	Proyecto dividido
 Split right	Rechts teilen	Scinder à droite	Dividir a la derecha
 Stacked	Untereinander	Superposées	Apiladas
 Stairs	Treppen	Escaliers	Escaleras
@@ -3360,6 +3371,7 @@ Undo {} steps	{} Schritte rückgängig	Annuler {} étapes	Deshacer {} pasos
 Unexpected answer of the service: {}	Unerwartete Antwort des Dienstes: {}	Réponse inattendue du service : {}	Respuesta inesperada del servicio: {}
 Ungroup	Gruppierung aufheben	Dissocier	Desagrupar
 Unlock all	Alle entsperren	Tout déverrouiller	Desbloquear todo
+Unpin from the top of the list	Nicht mehr oben in der Liste anheften	Ne plus épingler en haut de la liste	Dejar de fijar al principio de la lista
 Unplaced	Nicht platziert	Non placés	No colocados
 Unplaced ({})	Nicht platziert ({})	Non placés ({})	No colocados ({})
 Unreadable property values	Nicht lesbare Eigenschaftswerte	Valeurs de propriétés illisibles	Valores de propiedades ilegibles
@@ -3464,6 +3476,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Was im Schaltplan markiert ist, wird auch im Schaltschrankaufbau und in der 3D-Ansicht markiert und umgekehrt: Betriebsmittel, Klemmen, Leitungen und Kabel	Ce qui est sélectionné dans le schéma l'est aussi dans l'implantation d'armoire et la vue 3D, et inversement : appareils, bornes, fils et câbles	Lo que se selecciona en el esquema también se selecciona en el diseño del armario y en la vista 3D, y viceversa: dispositivos, bornes, hilos y cables
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Wozu seine Betriebsmittel dienen (IEC 81346-2): gibt ihnen die Kennbuchstaben des Schemas des Projekts und lässt die Prüfung ihre Kennzeichen vergleichen	À quoi servent ses appareils (IEC 81346-2) : leur donne les lettres du schéma du projet et permet à la vérification de comparer leurs repères	Para qué sirven sus dispositivos (IEC 81346-2): les da las letras del esquema del proyecto y permite que la comprobación compare sus identificadores
 What should be checked or changed?	Was soll geprüft oder geändert werden?	Que faut-il vérifier ou modifier ?	¿Qué hay que comprobar o cambiar?
+What the copy holds	Was die Kopie enthält	Ce que contient la copie	Lo que contiene la copia
 What's new in OpenECraft {}	Neu in OpenECraft {}	Nouveautés d'OpenECraft {}	Novedades de OpenECraft {}
 Wheel and touch	Mausrad und Touch	Molette et tactile	Rueda y táctil
 Wheel source	Quelle de la molette	Source de défilement	Origen del desplazamiento
@@ -3766,6 +3779,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} connections numbered	{} Verbindungen nummeriert	{} liaisons numérotées	{} conexiones numeradas
 {} connections removed from their harness	{} Verbindungen aus ihrem Kabelbaum entfernt	{} liaisons retirées de leur faisceau	{} conexiones quitadas de su mazo
 {} copies placed	{} Kopien platziert	{} copies placées	{} copias colocadas
+{} copy	{} Kopie	{} copie	{} copia
 {} core labels; {} placement conflicts	{} Adertexte; {} Platzierungskonflikte	{} textes de conducteurs ; {} conflits de placement	{} textos de conductores; {} conflictos de posición
 {} corner points	{} Eckpunkte	{} sommets	{} vértices
 {} corners	{} Ecken	{} sommets	{} vértices
@@ -3812,6 +3826,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} is in the schematic	{} ist im Schaltplan	{} est dans le schéma	{} está en el esquema
 {} is in the schematic: cable {} from {}	{} ist im Schaltplan: Kabel {} von {}	{} est dans le schéma : câble {} depuis {}	{} está en el esquema: cable {} desde {}
 {} is neither in the parts database nor on the parts server	{} ist weder in der Artikeldatenbank noch auf dem Artikelserver	{} n'est ni dans la base d'articles ni sur le serveur d'articles	{} no está ni en la base de datos de artículos ni en el servidor de artículos
+{} is not a project: drop a project file or folder to open it	{} ist kein Projekt: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um ihn zu öffnen	{} n'est pas un projet : déposez un fichier ou un dossier de projet pour l'ouvrir	{} no es un proyecto: suelte un archivo o una carpeta de proyecto para abrirlo
 {} is not an OpenECraft project template.	{} ist keine OpenECraft-Projektvorlage.	{} n'est pas un modèle de projet OpenECraft.	{} no es una plantilla de proyecto de OpenECraft.
 {} is not an enclosure: only enclosures can be dropped here	{} ist kein Gehäuse: hier können nur Gehäuse abgelegt werden	{} n'est pas une enveloppe : seules des enveloppes peuvent être déposées ici	{} no es una envolvente: aquí solo se pueden soltar envolventes
 {} is not available now	{} ist jetzt nicht verfügbar	{} n'est pas disponible maintenant	{} no está disponible ahora
@@ -3941,6 +3956,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: 1 jumper renumbered	{}: 1 Brücke neu nummeriert	{} : 1 pont renuméroté	{}: 1 puente renumerado
 {}: a double-click opens its floor plan	{}: ein Doppelklick öffnet seinen Grundriss	{} : un double-clic ouvre son plan	{}: un doble clic abre su planta
 {}: click to show its floor plan	{}: Klicken zeigt seinen Grundriss	{} : cliquer pour afficher son plan	{}: haga clic para mostrar su planta
+{}: copied to {}	{}: nach {} kopiert	{} : copié vers {}	{}: copiado en {}
 {}: crimp together with the wire to {}	{}: zusammen mit der Leitung nach {} crimpen	{} : sertir avec le fil vers {}	{}: engastar junto con el cable hacia {}
 {}: drag to move it, R turns it, a double-click opens it	{}: ziehen zum Verschieben, R dreht, Doppelklick öffnet	{} : faire glisser pour déplacer, R pour tourner, double-clic pour ouvrir	{}: arrastre para mover, R para girar, doble clic para abrir
 {}: drag to move it, a double-click shows the floor	{}: ziehen zum Verschieben, Doppelklick zeigt den Boden	{} : faire glisser pour déplacer, double-clic pour afficher le sol	{}: arrastre para mover, doble clic para mostrar el suelo

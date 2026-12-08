@@ -211,6 +211,101 @@ fn is_folder_backup(path: &std::path::Path) -> bool {
         && path.parent().and_then(|dir| std::fs::read_dir(dir).ok()).is_some_and(|entries| entries.flatten().any(|e| crate::store::layout::is_manifest(&e.path())))
 }
 
+// ------------------------------------------------------------------ names
+
+/// Characters a project name must not hold: the file systems refuse them in the name of
+/// the project file or folder made from it.
+pub const FORBIDDEN: &str = "\\/:*?\"<>|";
+
+/// Names the file systems keep for devices (Windows): no project file can be named so.
+const RESERVED: [&str; 22] = ["CON", "PRN", "AUX", "NUL", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9"];
+
+/// The forbidden characters of a project name ([`FORBIDDEN`] and control characters),
+/// each once, in the order they first appear.
+pub fn forbidden_chars(name: &str) -> Vec<char> {
+    let mut found = Vec::new();
+    for c in name.chars().filter(|c| c.is_control() || FORBIDDEN.contains(*c)) {
+        if !found.contains(&c) {
+            found.push(c);
+        }
+    }
+    found
+}
+
+/// Whether `name` may name a project (and the file or folder made from it): not empty,
+/// none of the [`forbidden_chars`] (the error lists them), not ending in a dot or a space
+/// and no name the file systems keep for devices.
+pub fn check_name(name: &str) -> Result<(), String> {
+    if name.trim().is_empty() {
+        return Err(tr("The project name is empty").into());
+    }
+    let found = forbidden_chars(name);
+    if !found.is_empty() {
+        let list: Vec<String> = found.iter().map(|c| if c.is_control() { c.escape_unicode().to_string() } else { c.to_string() }).collect();
+        return Err(tr_fmt!("The project name must not contain these characters: {}", list.join(" ")));
+    }
+    if name.ends_with(['.', ' ']) {
+        return Err(tr("The project name must not end in a dot or a space").into());
+    }
+    let stem = name.split('.').next().unwrap_or_default().trim();
+    if RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem)) {
+        return Err(tr_fmt!("{} is a name the file system keeps for a device", stem));
+    }
+    Ok(())
+}
+
+// ------------------------------------------------------------------ files
+
+/// Reads the project of a file on disk: a project file or archive, a project folder (its
+/// manifest) or the index of a split project. Returns the project, how it was converted
+/// and whether it was an archive.
+pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
+    if is_split_index(path) {
+        let Loaded { project, conversion, .. } = FolderStore::open(path)?.load()?;
+        return Ok((project, conversion, false));
+    }
+    if crate::store::layout::is_manifest(path) {
+        let Loaded { project, conversion, .. } = ProjectFolderStore::open(path)?.load()?;
+        return Ok((project, conversion, false));
+    }
+    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+    let (project, conversion) = archive::read_project(&bytes)?;
+    Ok((project, conversion, archive::is_archive(&bytes)))
+}
+
+/// Writes `prj` as a new project at `path`, stored as its extension says: a project
+/// folder (manifest), a split project (index), an archive (dated `date`) or a project file.
+pub fn write_new(path: &std::path::Path, prj: &Project, date: &str, reports: archive::Reports) -> Result<(), String> {
+    if is_split_index(path) {
+        return FolderStore::create(path, prj).map(|_| ());
+    }
+    if crate::store::layout::is_manifest(path) {
+        return ProjectFolderStore::create(path, prj).map(|_| ());
+    }
+    let ext = path.extension().and_then(|e| e.to_str()).unwrap_or_default();
+    let bytes = if ext.eq_ignore_ascii_case(archive::ARCHIVE_EXT) {
+        archive::archive_with(prj, &archive::ArchiveOptions { date: date.into(), ..Default::default() }, reports)
+    } else {
+        prj.to_json().into_bytes()
+    };
+    std::fs::write(path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))
+}
+
+/// The project a file or folder dropped onto the window opens: a project file
+/// ([`is_project_file`]) or one `accept` takes (the file of another program an importer
+/// reads) as it is; a folder by the project folder or split project in it. None for
+/// anything else.
+pub fn dropped_project(path: &std::path::Path, accept: impl Fn(&str) -> bool) -> Option<std::path::PathBuf> {
+    if path.is_dir() {
+        let mut inside: Vec<std::path::PathBuf> = std::fs::read_dir(path).ok()?.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
+        inside.sort();
+        let manifest = inside.iter().find(|p| crate::store::layout::is_manifest(p));
+        return manifest.or_else(|| inside.iter().find(|p| is_split_index(p))).cloned();
+    }
+    let name = path.to_string_lossy();
+    (is_project_file(&name) || accept(&name)).then(|| path.to_path_buf())
+}
+
 // ------------------------------------------------------------------ batch
 
 /// Changes of project properties for many projects.

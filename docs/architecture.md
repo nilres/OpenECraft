@@ -270,7 +270,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    one save are not journaled across files, unlike the split project's `.oecp-save`;
    there is no database store: the files are the project, ADR 0015),
    `share` (share links: the project in
-   the address of the web editor), `collab`, `projects`, `verify`, `sample`,
+   the address of the web editor), `collab`, `projects` (also the project name rules, the
+   project of a file dropped onto the window), `project_copy` (copies of a project by scope:
+   whole, without reports, header data only, header data and interactive pages), `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
    conditions, the templates folder, read through `archive::convert`; the bundled motor starters are drawn with the
    page builder of `sample`).
