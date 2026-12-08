@@ -38,6 +38,12 @@
 1 connection drawn automatically	Automaticky nakresleno 1 spojení
 1 device	1 přístroj
 1 door	1 dveře
+1 object copied to {}	1 objekt zkopírován do {}
+1 object copied to {}, with 1 definition it lacked	1 objekt zkopírován do {} s 1 chybějící definicí
+1 object copied to {}, with {} definitions it lacked	1 objekt zkopírován do {} s chybějícími definicemi ({})
+1 page copied to {}	1 stránka zkopírována do {}
+1 page copied to {}, with 1 definition it lacked	1 stránka zkopírována do {} s 1 chybějící definicí
+1 page copied to {}, with {} definitions it lacked	1 stránka zkopírována do {} s chybějícími definicemi ({})
 1 project on the server	1 projekt na serveru
 1 rail	1 lišta
 1 window	1 okno
@@ -533,6 +539,7 @@ Copies	Kopie
 Copies function texts between both representations where one is empty	Zkopíruje texty funkcí mezi oběma zobrazeními tam, kde je jedno prázdné
 Copies in rows and columns	Kopie v řádcích a sloupcích
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Zkopíruje stránky výkazů jako pevné stránky do jiného souboru projektu; stránky dříve vydané z tohoto projektu se nahradí
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Zkopíruje výběr stránky, bez výběru aktuální stránku, do jiného otevřeného projektu s novými ID, vykreslený podle normy daného projektu; stránku lze také přetáhnout ze seznamu stránek na okno druhého projektu. Vyžaduje druhý projekt ve vlastním okně (Zobrazení › Okna › Otevřít projekt v novém okně…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Zkopíruje výběr několikrát; přístroje dostanou nová označení, svorky nová čísla.
 Copper busbar system: click start and end point	Měděný přípojnicový systém: klikněte na počáteční a koncový bod
 Copy	Kopírovat
@@ -542,6 +549,7 @@ Copy built-in…	Kopírovat vestavěné…
 Copy of	Kopie projektu
 Copy project	Kopírovat projekt
 Copy project…	Kopírovat projekt…
+Copy to project	Kopírovat do projektu
 Core designations separated by blanks	Označení žil oddělená mezerami
 Core labels placed by hand	Popisy žil umístěny ručně
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Žíly 1, 2, 3 … pro překřížené vodiče, plus GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Šablony stránek (JSON) z jiného pr
 Page tree	Strom stránek
 Page {} (deleted)	Stránka {} (odstraněna)
 Page {} ({})	Stránka {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Stránka {} je uzamčena uživatelem {}: nelze na ni nic kopírovat.
 Page {} is now page {}	Stránka {} je nyní stránka {}
 Page {} locked	Stránka {} uzamčena
 Page {} – {}	Stránka {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Schéma nastavení
 Settings scheme (JSON)	Schéma nastavení (JSON)
 Settings taken over: {}	Nastavení převzata: {}
 Settings…	Nastavení…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod ukazatelem leží několik oken: klikněte na to, do kterého chcete stránku pustit, a přetáhněte stránku znovu.
 Shade every second row	Stínovat každý druhý řádek
 Shafts	Šachty
 Share of the capacity kept free for later additions	Podíl kapacity ponechaný volný pro pozdější rozšíření
@@ -2901,6 +2911,7 @@ Writing…	Píše…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Tento projekt si můžete pouze prohlížet.
+You may only view {}: nothing can be copied into it.	{} si můžete pouze prohlížet: nelze do něj nic kopírovat.
 You may review this project: comments, markup and approvals, no other changes.	Tento projekt můžete kontrolovat: komentáře, značky a schválení, žádné jiné změny.
 You use OpenECraft {}. Each version has a page with its changes.	Používáte OpenECraft {}. Každá verze má stránku se svými změnami.
 Your unsaved changes of it are taken back	Vaše neuložené změny v něm budou vráceny
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	Vytvořené stránky v projektu: {} (změny na nich budou nahrazeny)
 {} grants on the project	Přidělení k projektu: {}
 {} has no function with a symbol; assign it to a device in its properties	{} nemá funkci se symbolem; přiřaďte jej přístroji v jeho vlastnostech
+{} has no page to copy the objects onto.	{} nemá žádnou stránku, na kterou by šlo objekty zkopírovat.
 {} has tripped at {} A	{}: vybavení při {} A
 {} has unsaved changes. Discard them?	{} obsahuje neuložené změny. Zahodit je?
 {} imported into the parts database and added as enclosure {}	{} importováno do databáze dílů a přidáno jako skříň {}
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} přesunuto
 {} new texts in the dictionary	Nové texty ve slovníku: {}
 {} notes	Poznámky: {}
+{} objects copied to {}	Objekty ({}) zkopírovány do {}
+{} objects copied to {}, with 1 definition it lacked	Objekty ({}) zkopírovány do {} s 1 chybějící definicí
+{} objects copied to {}, with {} definitions it lacked	Objekty ({}) zkopírovány do {} s chybějícími definicemi ({})
 {} objects pasted	Vloženo objektů: {}
 {} objects selected	Vybráno objektů: {}
 {} objects, {} pages	{} objektů, {} stránek
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	{} na uvolněných stránkách zůstalo beze změny
 {} on {}	{} na {}
 {} options switched	Přepnuto {} voleb
+{} pages copied to {}	Stránky ({}) zkopírovány do {}
+{} pages copied to {}, with 1 definition it lacked	Stránky ({}) zkopírovány do {} s 1 chybějící definicí
+{} pages copied to {}, with {} definitions it lacked	Stránky ({}) zkopírovány do {} s chybějícími definicemi ({})
 {} pages generated	Vygenerováno {} stránek
 {} pages generated; page macros not found: {}	Vygenerováno {} stránek; makra stránek nenalezena: {}
 {} pages get a new name	Nový název dostane {} stránek

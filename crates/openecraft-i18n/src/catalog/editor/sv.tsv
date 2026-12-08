@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 förbindelse ritad automatiskt
 1 device	1 enhet
 1 door	1 dörr
+1 object copied to {}	1 objekt kopierat till {}
+1 object copied to {}, with 1 definition it lacked	1 objekt kopierat till {}, med 1 definition som saknades
+1 object copied to {}, with {} definitions it lacked	1 objekt kopierat till {}, med {} definitioner som saknades
+1 page copied to {}	1 sida kopierad till {}
+1 page copied to {}, with 1 definition it lacked	1 sida kopierad till {}, med 1 definition som saknades
+1 page copied to {}, with {} definitions it lacked	1 sida kopierad till {}, med {} definitioner som saknades
 1 project on the server	1 projekt på servern
 1 rail	1 skena
 1 window	1 fönster
@@ -533,6 +539,7 @@ Copies	Kopior
 Copies function texts between both representations where one is empty	Kopierar funktionstexter mellan de båda representationerna där den ena är tom
 Copies in rows and columns	Kopior i rader och kolumner
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopierar rapportsidorna som fasta sidor till en annan projektfil; sidor som tidigare matats ut från det här projektet ersätts
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopierar sidans markering, eller utan markering den aktuella sidan, till ett annat öppet projekt med nya id:n, ritat enligt det projektets standard; en sida kan också dras från sidlistan till det andra projektets fönster. Kräver ett andra projekt i ett eget fönster (Visa › Fönster › Öppna projekt i nytt fönster…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopierar markeringen flera gånger; apparater får nya beteckningar, plintar nya nummer.
 Copper busbar system: click start and end point	Samlingsskenesystem av koppar: klicka på start- och slutpunkt
 Copy	Kopiera
@@ -542,6 +549,7 @@ Copy built-in…	Kopiera inbyggd…
 Copy of	Kopia av
 Copy project	Kopiera projekt
 Copy project…	Kopiera projekt…
+Copy to project	Kopiera till projekt
 Core designations separated by blanks	Ledarbeteckningar åtskilda med blanksteg
 Core labels placed by hand	Ledarbeteckningar placerade manuellt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledare 1, 2, 3 … för de korsade ledningarna, plus GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Sidmallar (JSON) från ett annat proj
 Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Sida {} är låst av {}: inget kan kopieras till den.
 Page {} is now page {}	Sida {} är nu sida {}
 Page {} locked	Sida {} låst
 Page {} – {}	Sida {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Inställningsschema
 Settings scheme (JSON)	Inställningsschema (JSON)
 Settings taken over: {}	Inställningar överförda: {}
 Settings…	Inställningar…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Flera fönster ligger under pekaren: klicka på det som sidan ska släppas i och dra sidan igen.
 Shade every second row	Skugga varannan rad
 Shafts	Schakt
 Share of the capacity kept free for later additions	Andel av kapaciteten som hålls ledig för senare tillägg
@@ -2901,6 +2911,7 @@ Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du får endast visa det här projektet.
+You may only view {}: nothing can be copied into it.	Du får endast visa {}: inget kan kopieras dit.
 You may review this project: comments, markup and approvals, no other changes.	Du får granska det här projektet: kommentarer, markeringar och godkännanden, inga andra ändringar.
 You use OpenECraft {}. Each version has a page with its changes.	Du använder OpenECraft {}. Varje version har en sida med sina ändringar.
 Your unsaved changes of it are taken back	Dina osparade ändringar i den tas tillbaka
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} genererade sidor i projektet (ändringar på dem ersätts)
 {} grants on the project	{} tilldelningar för projektet
 {} has no function with a symbol; assign it to a device in its properties	{} har ingen funktion med symbol; tilldela den till en apparat i apparatens egenskaper
+{} has no page to copy the objects onto.	{} har ingen sida att kopiera objekten till.
 {} has tripped at {} A	{} har löst ut vid {} A
 {} has unsaved changes. Discard them?	{} har osparade ändringar. Släng dem?
 {} imported into the parts database and added as enclosure {}	{} importerad till artikeldatabasen och tillagd som kapsling {}
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} flyttad
 {} new texts in the dictionary	{} nya texter i ordlistan
 {} notes	{} anmärkningar
+{} objects copied to {}	{} objekt kopierade till {}
+{} objects copied to {}, with 1 definition it lacked	{} objekt kopierade till {}, med 1 definition som saknades
+{} objects copied to {}, with {} definitions it lacked	{} objekt kopierade till {}, med {} definitioner som saknades
 {} objects pasted	{} objekt inklistrade
 {} objects selected	{} objekt markerade
 {} objects, {} pages	{} objekt, {} sidor
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	{} på frisläppta sidor lämnades oförändrade
 {} on {}	{} på {}
 {} options switched	{} alternativ växlade
+{} pages copied to {}	{} sidor kopierade till {}
+{} pages copied to {}, with 1 definition it lacked	{} sidor kopierade till {}, med 1 definition som saknades
+{} pages copied to {}, with {} definitions it lacked	{} sidor kopierade till {}, med {} definitioner som saknades
 {} pages generated	{} sidor genererade
 {} pages generated; page macros not found: {}	{} sidor genererade; sidmakron som inte hittades: {}
 {} pages get a new name	{} sidor får ett nytt namn

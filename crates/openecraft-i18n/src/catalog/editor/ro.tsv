@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 conexiune desenată automat
 1 device	1 aparat
 1 door	1 ușă
+1 object copied to {}	1 obiect copiat în {}
+1 object copied to {}, with 1 definition it lacked	1 obiect copiat în {}, cu 1 definiție care lipsea
+1 object copied to {}, with {} definitions it lacked	1 obiect copiat în {}, cu {} definiții care lipseau
+1 page copied to {}	1 pagină copiată în {}
+1 page copied to {}, with 1 definition it lacked	1 pagină copiată în {}, cu 1 definiție care lipsea
+1 page copied to {}, with {} definitions it lacked	1 pagină copiată în {}, cu {} definiții care lipseau
 1 project on the server	1 proiect pe server
 1 rail	1 șină
 1 window	1 fereastră
@@ -533,6 +539,7 @@ Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
 Copies in rows and columns	Copii în rânduri și coloane
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copiază paginile de raport ca pagini fixe într-un alt fișier de proiect; paginile transmise anterior din acest proiect sunt înlocuite
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copiază selecția paginii sau, fără selecție, pagina curentă într-un alt proiect deschis, cu ID-uri noi, desenată după standardul acelui proiect; o pagină poate fi trasă și din lista de pagini pe fereastra celuilalt proiect. Necesită un al doilea proiect într-o fereastră proprie (Vizualizare › Ferestre › Deschide proiectul într-o fereastră nouă…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copiază selecția de mai multe ori; dispozitivele primesc identificatori noi, bornele numere noi.
 Copper busbar system: click start and end point	Sistem de bare colectoare din cupru: faceți clic pe punctul de start și pe cel final
 Copy	Copiere
@@ -542,6 +549,7 @@ Copy built-in…	Copiere element integrat…
 Copy of	Copie a
 Copy project	Copiere proiect
 Copy project…	Copiere proiect…
+Copy to project	Copiere în proiect
 Core designations separated by blanks	Denumirile firelor, separate prin spații
 Core labels placed by hand	Etichetele firelor plasate manual
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Fire 1, 2, 3 … pentru conductoarele intersectate, plus GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt p
 Page tree	Arborele paginilor
 Page {} (deleted)	Pagina {} (ștearsă)
 Page {} ({})	Pagina {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Pagina {} este blocată de {}: nu se poate copia nimic pe ea.
 Page {} is now page {}	Pagina {} este acum pagina {}
 Page {} locked	Pagina {} este blocată
 Page {} – {}	Pagina {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Schemă de setări
 Settings scheme (JSON)	Schemă de setări (JSON)
 Settings taken over: {}	Setări preluate: {}
 Settings…	Setări…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Sub indicator se află mai multe ferestre: faceți clic pe cea în care să plasați pagina și trageți din nou pagina.
 Shade every second row	Umbrește fiecare al doilea rând
 Shafts	Puțuri
 Share of the capacity kept free for later additions	Cota din capacitate păstrată liberă pentru extinderi ulterioare
@@ -2900,6 +2910,7 @@ Writing…	Se scrie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-LL-ZZ
 You may only view this project.	Puteți doar vizualiza acest proiect.
+You may only view {}: nothing can be copied into it.	Puteți doar vizualiza {}: nu se poate copia nimic în el.
 You may review this project: comments, markup and approvals, no other changes.	Puteți examina acest proiect: comentarii, adnotări și avize, fără alte modificări.
 You use OpenECraft {}. Each version has a page with its changes.	Folosiți OpenECraft {}. Fiecare versiune are o pagină cu modificările sale.
 Your unsaved changes of it are taken back	Modificările dvs. nesalvate ale acesteia sunt anulate
@@ -3107,6 +3118,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} pagini generate în proiect (modificările de pe ele se înlocuiesc)
 {} grants on the project	{} atribuiri pentru proiect
 {} has no function with a symbol; assign it to a device in its properties	{} nu are nicio funcție cu simbol; atribuiți-l unui dispozitiv în proprietățile acestuia
+{} has no page to copy the objects onto.	{} nu are nicio pagină pe care să se copieze obiectele.
 {} has tripped at {} A	{} a declanșat la {} A
 {} has unsaved changes. Discard them?	{} are modificări nesalvate. Renunțați la ele?
 {} imported into the parts database and added as enclosure {}	{} a fost importat în baza de date a pieselor și adăugat ca și carcasa {}
@@ -3142,6 +3154,9 @@ x y	x y
 {} moved	{} mutat
 {} new texts in the dictionary	{} texte noi în dicționar
 {} notes	Note: {}
+{} objects copied to {}	{} obiecte copiate în {}
+{} objects copied to {}, with 1 definition it lacked	{} obiecte copiate în {}, cu 1 definiție care lipsea
+{} objects copied to {}, with {} definitions it lacked	{} obiecte copiate în {}, cu {} definiții care lipseau
 {} objects pasted	{} obiecte lipite
 {} objects selected	{} obiecte selectate
 {} objects, {} pages	{} obiecte, {} pagini
@@ -3160,6 +3175,9 @@ x y	x y
 {} on released pages were left as they are	{} de pe pagini aprobate au fost lăsate neschimbate
 {} on {}	{} pe {}
 {} options switched	{} opțiuni comutate
+{} pages copied to {}	{} pagini copiate în {}
+{} pages copied to {}, with 1 definition it lacked	{} pagini copiate în {}, cu 1 definiție care lipsea
+{} pages copied to {}, with {} definitions it lacked	{} pagini copiate în {}, cu {} definiții care lipseau
 {} pages generated	{} pagini generate
 {} pages generated; page macros not found: {}	{} pagini generate; macro-uri de pagină negăsite: {}
 {} pages get a new name	{} pagini primesc un nume nou

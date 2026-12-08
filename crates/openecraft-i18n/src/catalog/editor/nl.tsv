@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 verbinding automatisch getekend
 1 device	1 apparaat
 1 door	1 deur
+1 object copied to {}	1 object gekopieerd naar {}
+1 object copied to {}, with 1 definition it lacked	1 object gekopieerd naar {}, met 1 ontbrekende definitie
+1 object copied to {}, with {} definitions it lacked	1 object gekopieerd naar {}, met {} ontbrekende definities
+1 page copied to {}	1 pagina gekopieerd naar {}
+1 page copied to {}, with 1 definition it lacked	1 pagina gekopieerd naar {}, met 1 ontbrekende definitie
+1 page copied to {}, with {} definitions it lacked	1 pagina gekopieerd naar {}, met {} ontbrekende definities
 1 project on the server	1 project op de server
 1 rail	1 rail
 1 window	1 raam
@@ -533,6 +539,7 @@ Copies	Kopieën
 Copies function texts between both representations where one is empty	Kopieert functieteksten tussen beide weergaven waar één leeg is
 Copies in rows and columns	Kopieën in rijen en kolommen
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopieert de rapportpagina's als vaste pagina's naar een ander projectbestand; pagina's die eerder vanuit dit project zijn uitgevoerd, worden vervangen
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopieert de selectie van de pagina, of zonder selectie de huidige pagina, met nieuwe ID's naar een ander geopend project, getekend volgens de norm van dat project; een pagina kan ook vanuit de paginalijst naar het venster van het andere project worden gesleept. Vereist een tweede project in een eigen venster (Beeld › Vensters › Project openen in nieuw venster…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopieert de selectie meerdere keren; apparaten krijgen nieuwe aanduidingen, klemmen nieuwe nummers.
 Copper busbar system: click start and end point	Koperen stroomrailsysteem: klik op begin- en eindpunt
 Copy	Kopiëren
@@ -542,6 +549,7 @@ Copy built-in…	Ingebouwd kopiëren…
 Copy of	Kopie van
 Copy project	Project kopiëren
 Copy project…	Project kopiëren…
+Copy to project	Naar project kopiëren
 Core designations separated by blanks	Aderbenamingen, gescheiden door spaties
 Core labels placed by hand	Aderopschriften handmatig geplaatst
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Aders 1, 2, 3 … voor de gekruiste draden, plus GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Paginasjablonen (JSON) uit een ander 
 Page tree	Paginaboom
 Page {} (deleted)	Pagina {} (verwijderd)
 Page {} ({})	Pagina {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Pagina {} is vergrendeld door {}: er kan niets op worden gekopieerd.
 Page {} is now page {}	Pagina {} is nu pagina {}
 Page {} locked	Pagina {} vergrendeld
 Page {} – {}	Pagina {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Instellingenschema
 Settings scheme (JSON)	Instellingenschema (JSON)
 Settings taken over: {}	Instellingen overgenomen: {}
 Settings…	Instellingen…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Er liggen meerdere vensters onder de aanwijzer: klik op het venster waarin de pagina moet worden neergezet en sleep de pagina opnieuw.
 Shade every second row	Elke tweede rij arceren
 Shafts	Schachten
 Share of the capacity kept free for later additions	Deel van de capaciteit dat vrij blijft voor latere uitbreidingen
@@ -2901,6 +2911,7 @@ Writing…	Schrijven…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	JJJJ-MM-DD
 You may only view this project.	Je mag dit project alleen bekijken.
+You may only view {}: nothing can be copied into it.	Je mag {} alleen bekijken: er kan niets naartoe worden gekopieerd.
 You may review this project: comments, markup and approvals, no other changes.	Je mag dit project reviewen: opmerkingen, markeringen en goedkeuringen, geen andere wijzigingen.
 You use OpenECraft {}. Each version has a page with its changes.	U gebruikt OpenECraft {}. Elke versie heeft een pagina met de wijzigingen.
 Your unsaved changes of it are taken back	Je niet-opgeslagen wijzigingen daaraan worden teruggedraaid
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} gegenereerde pagina's in het project (wijzigingen daarop worden vervangen)
 {} grants on the project	{} toekenningen voor het project
 {} has no function with a symbol; assign it to a device in its properties	{} heeft geen functie met symbool; wijs het toe aan een apparaat in de eigenschappen daarvan
+{} has no page to copy the objects onto.	{} heeft geen pagina om de objecten op te kopiëren.
 {} has tripped at {} A	{} is aangesproken bij {} A
 {} has unsaved changes. Discard them?	{} heeft niet-opgeslagen wijzigingen. Verwerpen?
 {} imported into the parts database and added as enclosure {}	{} geïmporteerd in de artikeldatabase en toegevoegd als behuizing {}
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} verplaatst
 {} new texts in the dictionary	{} nieuwe teksten in het woordenboek
 {} notes	{} opmerkingen
+{} objects copied to {}	{} objecten gekopieerd naar {}
+{} objects copied to {}, with 1 definition it lacked	{} objecten gekopieerd naar {}, met 1 ontbrekende definitie
+{} objects copied to {}, with {} definitions it lacked	{} objecten gekopieerd naar {}, met {} ontbrekende definities
 {} objects pasted	{} objecten geplakt
 {} objects selected	{} objecten geselecteerd
 {} objects, {} pages	{} objecten, {} pagina's
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	{} op vrijgegeven pagina's zijn ongewijzigd gelaten
 {} on {}	{} op {}
 {} options switched	{} opties geschakeld
+{} pages copied to {}	{} pagina's gekopieerd naar {}
+{} pages copied to {}, with 1 definition it lacked	{} pagina's gekopieerd naar {}, met 1 ontbrekende definitie
+{} pages copied to {}, with {} definitions it lacked	{} pagina's gekopieerd naar {}, met {} ontbrekende definities
 {} pages generated	{} pagina's gegenereerd
 {} pages generated; page macros not found: {}	{} pagina's gegenereerd; paginamacro's niet gevonden: {}
 {} pages get a new name	{} pagina's krijgen een nieuwe naam

@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 conexão desenhada automaticamente
 1 device	1 dispositivo
 1 door	1 porta
+1 object copied to {}	1 objeto copiado para {}
+1 object copied to {}, with 1 definition it lacked	1 objeto copiado para {}, com 1 definição que faltava
+1 object copied to {}, with {} definitions it lacked	1 objeto copiado para {}, com {} definições que faltavam
+1 page copied to {}	1 página copiada para {}
+1 page copied to {}, with 1 definition it lacked	1 página copiada para {}, com 1 definição que faltava
+1 page copied to {}, with {} definitions it lacked	1 página copiada para {}, com {} definições que faltavam
 1 project on the server	1 projeto no servidor
 1 rail	1 trilho
 1 window	1 janela
@@ -533,6 +539,7 @@ Copies	Cópias
 Copies function texts between both representations where one is empty	Copia textos de função entre as duas representações onde uma está vazia
 Copies in rows and columns	Cópias em linhas e colunas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copia as páginas de relatório como páginas fixas para outro arquivo de projeto; as páginas emitidas anteriormente a partir deste projeto são substituídas
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia a seleção da página, ou sem seleção a página atual, para outro projeto aberto com novos IDs, desenhada no padrão desse projeto; uma página também pode ser arrastada da lista de páginas para a janela do outro projeto. Requer um segundo projeto em uma janela própria (Exibir › Janelas › Abrir projeto em nova janela…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copia a seleção várias vezes; os dispositivos recebem novos identificadores, os bornes, novos números.
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
 Copy	Copiar
@@ -542,6 +549,7 @@ Copy built-in…	Copiar integrado…
 Copy of	Cópia de
 Copy project	Copiar projeto
 Copy project…	Copiar projeto…
+Copy to project	Copiar para projeto
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Modelos de página (JSON) de outro pr
 Page tree	Árvore de páginas
 Page {} (deleted)	Página {} (excluída)
 Page {} ({})	Página {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	A página {} está bloqueada por {}: nada pode ser copiado para ela.
 Page {} is now page {}	A página {} agora é a página {}
 Page {} locked	Página {} bloqueada
 Page {} – {}	Página {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Esquema de configurações
 Settings scheme (JSON)	Esquema de configurações (JSON)
 Settings taken over: {}	Configurações adotadas: {}
 Settings…	Configurações…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Há várias janelas sob o ponteiro: clique naquela em que a página deve ser solta e arraste a página novamente.
 Shade every second row	Sombrear uma linha a cada duas
 Shafts	Shafts
 Share of the capacity kept free for later additions	Parcela da capacidade mantida livre para futuras ampliações
@@ -2901,6 +2911,7 @@ Writing…	Escrevendo…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD
 You may only view this project.	Você só pode visualizar este projeto.
+You may only view {}: nothing can be copied into it.	Você só pode visualizar {}: nada pode ser copiado para ele.
 You may review this project: comments, markup and approvals, no other changes.	Você pode revisar este projeto: comentários, marcações e aprovações, nenhuma outra alteração.
 You use OpenECraft {}. Each version has a page with its changes.	Você usa o OpenECraft {}. Cada versão tem uma página com as suas alterações.
 Your unsaved changes of it are taken back	Suas alterações não salvas nele são desfeitas
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} páginas geradas no projeto (as alterações nelas são substituídas)
 {} grants on the project	{} concessões no projeto
 {} has no function with a symbol; assign it to a device in its properties	{} não tem função com símbolo; atribua-a a um dispositivo nas propriedades dele
+{} has no page to copy the objects onto.	{} não tem nenhuma página para onde copiar os objetos.
 {} has tripped at {} A	{} disparou com {} A
 {} has unsaved changes. Discard them?	{} tem alterações não salvas. Descartá-las?
 {} imported into the parts database and added as enclosure {}	{} importado para o banco de dados de peças e adicionado como gabinete {}
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} movido
 {} new texts in the dictionary	{} novos textos no dicionário
 {} notes	{} notas
+{} objects copied to {}	{} objetos copiados para {}
+{} objects copied to {}, with 1 definition it lacked	{} objetos copiados para {}, com 1 definição que faltava
+{} objects copied to {}, with {} definitions it lacked	{} objetos copiados para {}, com {} definições que faltavam
 {} objects pasted	{} objetos colados
 {} objects selected	{} objetos selecionados
 {} objects, {} pages	{} objetos, {} páginas
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} options switched	{} opções comutadas
+{} pages copied to {}	{} páginas copiadas para {}
+{} pages copied to {}, with 1 definition it lacked	{} páginas copiadas para {}, com 1 definição que faltava
+{} pages copied to {}, with {} definitions it lacked	{} páginas copiadas para {}, com {} definições que faltavam
 {} pages generated	{} páginas geradas
 {} pages generated; page macros not found: {}	{} páginas geradas; macros de página não encontradas: {}
 {} pages get a new name	{} páginas recebem um novo nome

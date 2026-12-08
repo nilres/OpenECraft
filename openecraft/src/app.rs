@@ -1134,8 +1134,7 @@ impl App {
             return;
         }
         self.session.page = page;
-        self.editor.cancel();
-        self.editor.selection.clear();
+        self.editor.leave_page();
         let pane = self.page_pane_id();
         if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);

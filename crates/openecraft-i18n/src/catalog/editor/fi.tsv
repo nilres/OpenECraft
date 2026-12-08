@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 yhteys piirretty automaattisesti
 1 device	1 laite
 1 door	1 ovi
+1 object copied to {}	1 objekti kopioitu kohteeseen {}
+1 object copied to {}, with 1 definition it lacked	1 objekti kopioitu kohteeseen {} sekä 1 puuttunut määritys
+1 object copied to {}, with {} definitions it lacked	1 objekti kopioitu kohteeseen {} sekä {} puuttunutta määritystä
+1 page copied to {}	1 sivu kopioitu kohteeseen {}
+1 page copied to {}, with 1 definition it lacked	1 sivu kopioitu kohteeseen {} sekä 1 puuttunut määritys
+1 page copied to {}, with {} definitions it lacked	1 sivu kopioitu kohteeseen {} sekä {} puuttunutta määritystä
 1 project on the server	1 projekti palvelimella
 1 rail	1 kisko
 1 window	1 ikkuna
@@ -541,6 +547,7 @@ Copies	Kopiot
 Copies function texts between both representations where one is empty	Kopioi toimintotekstit esitystapojen välillä, kun toinen on tyhjä
 Copies in rows and columns	Kopiot riveihin ja sarakkeisiin
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopioi raporttisivut kiinteinä sivuina toiseen projektitiedostoon; tästä projektista aiemmin tulostetut sivut korvataan
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopioi sivun valinnan, tai ilman valintaa nykyisen sivun, toiseen avoimeen projektiin uusin tunnistein ja piirtää sen kyseisen projektin standardin mukaan; sivun voi myös vetää sivuluettelosta toisen projektin ikkunaan. Edellyttää toista projektia omassa ikkunassaan (Näytä › Ikkunat › Avaa projekti uudessa ikkunassa…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopioi valinnan useita kertoja; laitteet saavat uudet tunnukset, riviliittimet uudet numerot.
 Copper busbar system: click start and end point	Kuparinen kokoojakiskojärjestelmä: napsauta alku- ja loppupistettä
 Copy	Kopioi
@@ -550,6 +557,7 @@ Copy built-in…	Kopioi sisäinen…
 Copy of	Kopio projektista
 Copy project	Kopioi projekti
 Copy project…	Kopioi projekti…
+Copy to project	Kopioi projektiin
 Core designations separated by blanks	Johdinmerkinnät välilyönneillä erotettuina
 Core labels placed by hand	Johdinmerkinnät sijoitettu käsin
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Johtimet 1, 2, 3 … ristityille johdoille sekä GNYE
@@ -1786,6 +1794,7 @@ Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektist
 Page tree	Sivupuu
 Page {} (deleted)	Sivu {} (poistettu)
 Page {} ({})	Sivu {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Sivu {} on käyttäjän {} lukitsema: sille ei voi kopioida mitään.
 Page {} is now page {}	Sivu {} on nyt sivu {}
 Page {} locked	Sivu {} lukittu
 Page {} – {}	Sivu {} – {}
@@ -2340,6 +2349,7 @@ Settings scheme	Asetusskeema
 Settings scheme (JSON)	Asetusskeema (JSON)
 Settings taken over: {}	Asetukset otettiin käyttöön: {}
 Settings…	Asetukset…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Osoittimen alla on useita ikkunoita: napsauta sitä, johon sivu pudotetaan, ja vedä sivu uudelleen.
 Shade every second row	Varjosta joka toinen rivi
 Shafts	Kuilut
 Share of the capacity kept free for later additions	Kapasiteetin osuus, joka jätetään vapaaksi myöhempiä lisäyksiä varten
@@ -2943,6 +2953,7 @@ Writing…	Kirjoittaa…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	VVVV-KK-PP
 You may only view this project.	Voit vain katsella tätä projektia.
+You may only view {}: nothing can be copied into it.	Voit vain katsella kohdetta {}: siihen ei voi kopioida mitään.
 You may review this project: comments, markup and approvals, no other changes.	Voit tarkastaa tämän projektin: kommentit, merkinnät ja hyväksynnät, ei muita muutoksia.
 You use OpenECraft {}. Each version has a page with its changes.	Käytät OpenECraftia {}. Kullakin versiolla on sivu, jolla on sen muutokset.
 Your sign-in to the project server is no longer valid. Sign in again in the Project server pane; your changes are kept.	Kirjautumisesi projektipalvelimelle ei ole enää voimassa. Kirjaudu uudelleen Projektipalvelin-paneelissa; muutoksesi säilyvät.
@@ -3152,6 +3163,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} luotua sivua projektissa (niihin tehdyt muutokset korvataan)
 {} grants on the project	{} myöntöä projektiin
 {} has no function with a symbol; assign it to a device in its properties	Osalla {} ei ole symbolillista toimintoa; liitä se laitteeseen laitteen ominaisuuksissa
+{} has no page to copy the objects onto.	Kohteessa {} ei ole sivua, jolle objektit voisi kopioida.
 {} has tripped at {} A	{} laukesi virralla {} A
 {} has unsaved changes. Discard them?	Kohteessa {} on tallentamattomia muutoksia. Hylätäänkö ne?
 {} imported into the parts database and added as enclosure {}	{} tuotu osatietokantaan ja lisätty koteloksi {}
@@ -3187,6 +3199,9 @@ x y	x y
 {} moved	{} siirretty
 {} new texts in the dictionary	{} uutta tekstiä sanakirjassa
 {} notes	Huomautuksia: {}
+{} objects copied to {}	{} objektia kopioitu kohteeseen {}
+{} objects copied to {}, with 1 definition it lacked	{} objektia kopioitu kohteeseen {} sekä 1 puuttunut määritys
+{} objects copied to {}, with {} definitions it lacked	{} objektia kopioitu kohteeseen {} sekä {} puuttunutta määritystä
 {} objects pasted	{} objektia liitetty
 {} objects selected	{} objektia valittu
 {} objects, {} pages	{} objektia, {} sivua
@@ -3205,6 +3220,9 @@ x y	x y
 {} on released pages were left as they are	{} vapautetuilla sivuilla jätettiin ennalleen
 {} on {}	{} palvelimella {}
 {} options switched	{} vaihtoehtoa kytketty
+{} pages copied to {}	{} sivua kopioitu kohteeseen {}
+{} pages copied to {}, with 1 definition it lacked	{} sivua kopioitu kohteeseen {} sekä 1 puuttunut määritys
+{} pages copied to {}, with {} definitions it lacked	{} sivua kopioitu kohteeseen {} sekä {} puuttunutta määritystä
 {} pages generated	{} sivua luotiin
 {} pages generated; page macros not found: {}	{} sivua luotiin; sivumakroja ei löytynyt: {}
 {} pages get a new name	{} sivua saa uuden nimen

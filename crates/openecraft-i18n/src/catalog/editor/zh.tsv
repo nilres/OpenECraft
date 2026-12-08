@@ -38,6 +38,12 @@
 1 connection drawn automatically	已自动绘制 1 个连接
 1 device	1 个设备
 1 door	1 扇门
+1 object copied to {}	已将 1 个对象复制到 {}
+1 object copied to {}, with 1 definition it lacked	已将 1 个对象复制到 {}，并添加了 1 个缺少的定义
+1 object copied to {}, with {} definitions it lacked	已将 1 个对象复制到 {}，并添加了 {} 个缺少的定义
+1 page copied to {}	已将 1 页复制到 {}
+1 page copied to {}, with 1 definition it lacked	已将 1 页复制到 {}，并添加了 1 个缺少的定义
+1 page copied to {}, with {} definitions it lacked	已将 1 页复制到 {}，并添加了 {} 个缺少的定义
 1 project on the server	服务器上有 1 个项目
 1 rail	1 根导轨
 1 window	1 扇窗
@@ -526,6 +532,7 @@ Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	将报表页作为固定页复制到另一个项目文件中；之前从此项目输出的页将被替换
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
 Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
@@ -535,6 +542,7 @@ Copy built-in…	复制内置项…
 Copy of	复制自
 Copy project	复制项目
 Copy project…	复制项目…
+Copy to project	复制到项目
 Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
@@ -1738,6 +1746,7 @@ Page templates (JSON) from another project	来自其他项目的页模板 (JSON)
 Page tree	页树
 Page {} (deleted)	页 {}（已删除）
 Page {} ({})	页 {}（{}）
+Page {} is locked by {}: nothing can be copied onto it.	页 {} 已被 {} 锁定：无法向其复制任何内容。
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
 Page {} – {}	页 {} – {}
@@ -2278,6 +2287,7 @@ Settings scheme	设置方案
 Settings scheme (JSON)	设置方案 (JSON)
 Settings taken over: {}	已采用设置：{}
 Settings…	设置…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	指针下有多个窗口：请单击要放入该页的窗口，然后再次拖动该页。
 Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
@@ -2854,6 +2864,7 @@ Writing…	正在编写…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	您只能查看此项目。
+You may only view {}: nothing can be copied into it.	您只能查看 {}：无法向其中复制任何内容。
 You may review this project: comments, markup and approvals, no other changes.	您可以审阅此项目：批注、标记和审批，不可进行其他更改。
 You use OpenECraft {}. Each version has a page with its changes.	您正在使用 OpenECraft {}。每个版本都有一页列出其更改。
 Your unsaved changes of it are taken back	你对其所做的未保存更改将被撤回
@@ -3056,6 +3067,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	项目中有 {} 个生成的页（对其所做的更改将被替换）
 {} grants on the project	项目上的 {} 项授权
 {} has no function with a symbol; assign it to a device in its properties	{} 没有带符号的功能；请在设备属性中将其分配给设备
+{} has no page to copy the objects onto.	{} 中没有可供复制对象的页。
 {} has tripped at {} A	{} 已在 {} A 时脱扣
 {} has unsaved changes. Discard them?	{} 有未保存的更改。是否放弃？
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
@@ -3090,6 +3102,9 @@ x y	x y
 {} moved	已移动 {}
 {} new texts in the dictionary	词典中有 {} 个新文本
 {} notes	{} 个提示
+{} objects copied to {}	已将 {} 个对象复制到 {}
+{} objects copied to {}, with 1 definition it lacked	已将 {} 个对象复制到 {}，并添加了 1 个缺少的定义
+{} objects copied to {}, with {} definitions it lacked	已将 {} 个对象复制到 {}，并添加了 {} 个缺少的定义
 {} objects pasted	已粘贴 {} 个对象
 {} objects selected	已选择 {} 个对象
 {} objects, {} pages	{} 个对象，{} 页
@@ -3108,6 +3123,9 @@ x y	x y
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项
+{} pages copied to {}	已将 {} 页复制到 {}
+{} pages copied to {}, with 1 definition it lacked	已将 {} 页复制到 {}，并添加了 1 个缺少的定义
+{} pages copied to {}, with {} definitions it lacked	已将 {} 页复制到 {}，并添加了 {} 个缺少的定义
 {} pages generated	已生成 {} 页
 {} pages generated; page macros not found: {}	已生成 {} 页；未找到页宏：{}
 {} pages get a new name	{} 页将获得新名称

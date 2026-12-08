@@ -38,6 +38,12 @@
 1 connection drawn automatically	Automatycznie narysowano 1 połączenie
 1 device	1 urządzenie
 1 door	1 drzwi
+1 object copied to {}	Skopiowano 1 obiekt do {}
+1 object copied to {}, with 1 definition it lacked	Skopiowano 1 obiekt do {} wraz z 1 brakującą definicją
+1 object copied to {}, with {} definitions it lacked	Skopiowano 1 obiekt do {} wraz z brakującymi definicjami ({})
+1 page copied to {}	Skopiowano 1 stronę do {}
+1 page copied to {}, with 1 definition it lacked	Skopiowano 1 stronę do {} wraz z 1 brakującą definicją
+1 page copied to {}, with {} definitions it lacked	Skopiowano 1 stronę do {} wraz z brakującymi definicjami ({})
 1 project on the server	1 projekt na serwerze
 1 rail	1 szyna
 1 window	1 okno
@@ -533,6 +539,7 @@ Copies	Kopie
 Copies function texts between both representations where one is empty	Kopiuje teksty funkcji między obiema reprezentacjami tam, gdzie jedna jest pusta
 Copies in rows and columns	Kopie w wierszach i kolumnach
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiuje strony raportów jako stałe strony do innego pliku projektu; strony wcześniej wyprowadzone z tego projektu są zastępowane
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopiuje zaznaczenie strony, a bez zaznaczenia bieżącą stronę, do innego otwartego projektu z nowymi identyfikatorami, rysowane według normy tego projektu; stronę można też przeciągnąć z listy stron na okno drugiego projektu. Wymaga drugiego projektu we własnym oknie (Widok › Okna › Otwórz projekt w nowym oknie…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiuje zaznaczenie kilka razy; urządzenia otrzymują nowe oznaczenia, zaciski nowe numery.
 Copper busbar system: click start and end point	Miedziany system szyn zbiorczych: kliknij punkt początkowy i końcowy
 Copy	Kopiuj
@@ -542,6 +549,7 @@ Copy built-in…	Kopiuj wbudowany…
 Copy of	Kopia projektu
 Copy project	Kopiuj projekt
 Copy project…	Kopiuj projekt…
+Copy to project	Kopiuj do projektu
 Core designations separated by blanks	Oznaczenia żył oddzielone spacjami
 Core labels placed by hand	Opisy żył umieszczone ręcznie
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Żyły 1, 2, 3 … dla przeciętych przewodów oraz GNYE
@@ -1768,6 +1776,7 @@ Page templates (JSON) from another project	Szablony stron (JSON) z innego projek
 Page tree	Drzewo stron
 Page {} (deleted)	Strona {} (usunięta)
 Page {} ({})	Strona {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Strona {} jest zablokowana przez {}: nie można na nią nic skopiować.
 Page {} is now page {}	Strona {} jest teraz stroną {}
 Page {} locked	Strona {} zablokowana
 Page {} – {}	Strona {} – {}
@@ -2317,6 +2326,7 @@ Settings scheme	Schemat ustawień
 Settings scheme (JSON)	Schemat ustawień (JSON)
 Settings taken over: {}	Przejęto ustawienia: {}
 Settings…	Ustawienia…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Pod wskaźnikiem znajduje się kilka okien: kliknij to, do którego ma trafić strona, i przeciągnij stronę ponownie.
 Shade every second row	Cieniuj co drugi wiersz
 Shafts	Szyby
 Share of the capacity kept free for later additions	Część pojemności pozostawiona wolna na późniejsze rozbudowy
@@ -2903,6 +2913,7 @@ Writing…	Pisanie…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	RRRR-MM-DD
 You may only view this project.	Możesz tylko wyświetlać ten projekt.
+You may only view {}: nothing can be copied into it.	Możesz tylko wyświetlać {}: nie można do niego nic skopiować.
 You may review this project: comments, markup and approvals, no other changes.	Możesz recenzować ten projekt: komentarze, adnotacje i zatwierdzenia, bez innych zmian.
 You use OpenECraft {}. Each version has a page with its changes.	Używasz OpenECraft {}. Każda wersja ma stronę ze swoimi zmianami.
 Your unsaved changes of it are taken back	Twoje niezapisane zmiany zostaną cofnięte
@@ -3113,6 +3124,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	Wygenerowane strony w projekcie: {} (zmiany na nich zostaną zastąpione)
 {} grants on the project	Przydziały dla projektu: {}
 {} has no function with a symbol; assign it to a device in its properties	{} nie ma funkcji z symbolem; przypisz go do urządzenia w jego właściwościach
+{} has no page to copy the objects onto.	{} nie ma strony, na którą można skopiować obiekty.
 {} has tripped at {} A	{}: zadziałanie przy {} A
 {} has unsaved changes. Discard them?	{} ma niezapisane zmiany. Odrzucić je?
 {} imported into the parts database and added as enclosure {}	{} zaimportowano do bazy części i dodano jako obudowę {}
@@ -3148,6 +3160,9 @@ x y	x y
 {} moved	Przeniesiono {}
 {} new texts in the dictionary	Nowe teksty w słowniku: {}
 {} notes	Uwagi: {}
+{} objects copied to {}	Skopiowano obiekty ({}) do {}
+{} objects copied to {}, with 1 definition it lacked	Skopiowano obiekty ({}) do {} wraz z 1 brakującą definicją
+{} objects copied to {}, with {} definitions it lacked	Skopiowano obiekty ({}) do {} wraz z brakującymi definicjami ({})
 {} objects pasted	Wklejone obiekty: {}
 {} objects selected	Zaznaczone obiekty: {}
 {} objects, {} pages	Obiekty: {}, strony: {}
@@ -3166,6 +3181,9 @@ x y	x y
 {} on released pages were left as they are	Pozostawione bez zmian na wydanych stronach: {}
 {} on {}	{} na {}
 {} options switched	Przełączone opcje: {}
+{} pages copied to {}	Skopiowano strony ({}) do {}
+{} pages copied to {}, with 1 definition it lacked	Skopiowano strony ({}) do {} wraz z 1 brakującą definicją
+{} pages copied to {}, with {} definitions it lacked	Skopiowano strony ({}) do {} wraz z brakującymi definicjami ({})
 {} pages generated	Wygenerowane strony: {}
 {} pages generated; page macros not found: {}	Wygenerowane strony: {}; nie znaleziono makr stron: {}
 {} pages get a new name	Strony, które otrzymają nową nazwę: {}

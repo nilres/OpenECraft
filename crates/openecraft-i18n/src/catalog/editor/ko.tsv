@@ -38,6 +38,12 @@
 1 connection drawn automatically	연결 1개가 자동으로 그려짐
 1 device	장치 1개
 1 door	문 1개
+1 object copied to {}	개체 1개를 {}에 복사했습니다
+1 object copied to {}, with 1 definition it lacked	개체 1개를 {}에 복사하고 누락된 정의 1개를 추가했습니다
+1 object copied to {}, with {} definitions it lacked	개체 1개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다
+1 page copied to {}	페이지 1개를 {}에 복사했습니다
+1 page copied to {}, with 1 definition it lacked	페이지 1개를 {}에 복사하고 누락된 정의 1개를 추가했습니다
+1 page copied to {}, with {} definitions it lacked	페이지 1개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다
 1 project on the server	서버에 프로젝트 1개
 1 rail	레일 1개
 1 window	창 1개
@@ -524,6 +530,7 @@ Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
 Copies in rows and columns	행과 열로 복사
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	보고서 페이지를 고정 페이지로 다른 프로젝트 파일에 복사합니다. 이전에 이 프로젝트에서 출력된 페이지는 교체됩니다
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
 Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
 Copper busbar system: click start and end point	구리 부스바 시스템: 시작점과 끝점을 클릭하세요
 Copy	복사
@@ -533,6 +540,7 @@ Copy built-in…	기본 제공 항목 복사…
 Copy of	복사 원본
 Copy project	프로젝트 복사
 Copy project…	프로젝트 복사…
+Copy to project	프로젝트로 복사
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
@@ -1735,6 +1743,7 @@ Page templates (JSON) from another project	다른 프로젝트의 페이지 템�
 Page tree	페이지 트리
 Page {} (deleted)	페이지 {}(삭제됨)
 Page {} ({})	페이지 {}({})
+Page {} is locked by {}: nothing can be copied onto it.	페이지 {}이(가) {}에 의해 잠겨 있습니다. 아무것도 복사할 수 없습니다.
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
 Page {} locked	페이지 {} 잠김
 Page {} – {}	페이지 {} – {}
@@ -2275,6 +2284,7 @@ Settings scheme	설정 스키마
 Settings scheme (JSON)	설정 스키마(JSON)
 Settings taken over: {}	설정을 적용했습니다: {}
 Settings…	설정…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	포인터 아래에 여러 창이 있습니다. 페이지를 놓을 창을 클릭한 다음 페이지를 다시 끌어 놓으십시오.
 Shade every second row	한 줄 걸러 음영
 Share of the capacity kept free for later additions	나중에 추가할 수 있도록 비워 두는 용량 비율
 Shared project {} – revision {}, user {}	공유 프로젝트 {} – 개정 {}, 사용자 {}
@@ -2851,6 +2861,7 @@ Writing…	작성 중…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	이 프로젝트를 보기만 할 수 있습니다.
+You may only view {}: nothing can be copied into it.	{}은(는) 보기만 할 수 있습니다. 아무것도 복사할 수 없습니다.
 You may review this project: comments, markup and approvals, no other changes.	이 프로젝트를 검토할 수 있습니다. 주석, 마크업 및 승인만 가능하며 다른 변경은 할 수 없습니다.
 You use OpenECraft {}. Each version has a page with its changes.	OpenECraft {}을(를) 사용하고 있습니다. 각 버전마다 변경 내용을 담은 페이지가 있습니다.
 Your unsaved changes of it are taken back	저장되지 않은 변경 내용이 취소됩니다
@@ -3053,6 +3064,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	프로젝트에 생성된 페이지 {}개(해당 페이지의 변경 내용은 교체됨)
 {} grants on the project	프로젝트에 대한 권한 부여 {}개
 {} has no function with a symbol; assign it to a device in its properties	{}에는 기호가 있는 기능이 없습니다. 장치 속성에서 장치에 할당하십시오
+{} has no page to copy the objects onto.	{}에는 개체를 복사할 페이지가 없습니다.
 {} has tripped at {} A	{}이(가) {} A에서 트립되었습니다
 {} has unsaved changes. Discard them?	{}에 저장되지 않은 변경 내용이 있습니다. 취소할까요?
 {} imported into the parts database and added as enclosure {}	{0}을(를) 부품 데이터베이스로 가져와 외함 {1}(으)로 추가함
@@ -3086,6 +3098,9 @@ x y	x y
 {} moved	{}을(를) 이동했습니다
 {} new texts in the dictionary	사전의 새 텍스트 {}개
 {} notes	참고 {}개
+{} objects copied to {}	개체 {}개를 {}에 복사했습니다
+{} objects copied to {}, with 1 definition it lacked	개체 {}개를 {}에 복사하고 누락된 정의 1개를 추가했습니다
+{} objects copied to {}, with {} definitions it lacked	개체 {}개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다
 {} objects pasted	개체 {}개 붙여넣음
 {} objects selected	개체 {}개 선택됨
 {} objects, {} pages	개체 {}개, 페이지 {}개
@@ -3104,6 +3119,9 @@ x y	x y
 {} on released pages were left as they are	릴리스된 페이지의 {}개는 그대로 두었습니다
 {} on {}	{}({})
 {} options switched	옵션 {}개를 전환했습니다
+{} pages copied to {}	페이지 {}개를 {}에 복사했습니다
+{} pages copied to {}, with 1 definition it lacked	페이지 {}개를 {}에 복사하고 누락된 정의 1개를 추가했습니다
+{} pages copied to {}, with {} definitions it lacked	페이지 {}개를 {}에 복사하고 누락된 정의 {}개를 추가했습니다
 {} pages generated	페이지 {}개를 생성했습니다
 {} pages generated; page macros not found: {}	페이지 {}개를 생성했습니다. 찾을 수 없는 페이지 매크로: {}
 {} pages get a new name	페이지 {}개에 새 이름이 지정됩니다

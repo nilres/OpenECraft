@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 bağlantı otomatik olarak çizildi
 1 device	1 cihaz
 1 door	1 kapı
+1 object copied to {}	1 nesne {} projesine kopyalandı
+1 object copied to {}, with 1 definition it lacked	1 nesne {} projesine kopyalandı; eksik olan 1 tanım da eklendi
+1 object copied to {}, with {} definitions it lacked	1 nesne {} projesine kopyalandı; eksik olan {} tanım da eklendi
+1 page copied to {}	1 sayfa {} projesine kopyalandı
+1 page copied to {}, with 1 definition it lacked	1 sayfa {} projesine kopyalandı; eksik olan 1 tanım da eklendi
+1 page copied to {}, with {} definitions it lacked	1 sayfa {} projesine kopyalandı; eksik olan {} tanım da eklendi
 1 project on the server	Sunucuda 1 proje
 1 rail	1 ray
 1 window	1 pencere
@@ -533,6 +539,7 @@ Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
 Copies in rows and columns	Satır ve sütunlar halinde kopyalar
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rapor sayfalarını sabit sayfalar olarak başka bir proje dosyasına kopyalar; bu projeden daha önce çıktısı alınan sayfalar değiştirilir
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
 Copper busbar system: click start and end point	Bakır bara sistemi: başlangıç ve bitiş noktasına tıklayın
 Copy	Kopyala
@@ -542,6 +549,7 @@ Copy built-in…	Yerleşik olanı kopyala…
 Copy of	Şunun kopyası
 Copy project	Projeyi kopyala
 Copy project…	Projeyi kopyala…
+Copy to project	Projeye kopyala
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Başka bir projeden sayfa şablonlar�
 Page tree	Sayfa ağacı
 Page {} (deleted)	Sayfa {} (silindi)
 Page {} ({})	Sayfa {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	{} sayfası {} tarafından kilitlendi: üzerine hiçbir şey kopyalanamaz.
 Page {} is now page {}	{} sayfası artık {} sayfası
 Page {} locked	Sayfa {} kilitli
 Page {} – {}	Sayfa {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Ayar şeması
 Settings scheme (JSON)	Ayar şeması (JSON)
 Settings taken over: {}	Devralınan ayarlar: {}
 Settings…	Ayarlar…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	İşaretçinin altında birden çok pencere var: sayfanın bırakılacağı pencereye tıklayın ve sayfayı yeniden sürükleyin.
 Shade every second row	Her ikinci satırı gölgelendir
 Shafts	Şaftlar
 Share of the capacity kept free for later additions	Sonraki eklemeler için boş bırakılan kapasite oranı
@@ -2901,6 +2911,7 @@ Writing…	Yazıyor…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-AA-GG
 You may only view this project.	Bu projeyi yalnızca görüntüleyebilirsiniz.
+You may only view {}: nothing can be copied into it.	{} projesini yalnızca görüntüleyebilirsiniz: içine hiçbir şey kopyalanamaz.
 You may review this project: comments, markup and approvals, no other changes.	Bu projeyi inceleyebilirsiniz: yorumlar, işaretlemeler ve onaylar, başka değişiklik yok.
 You use OpenECraft {}. Each version has a page with its changes.	OpenECraft {} kullanıyorsunuz. Her sürümün değişikliklerini gösteren bir sayfası vardır.
 Your unsaved changes of it are taken back	Bu öğedeki kaydedilmemiş değişiklikleriniz geri alınır
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	Projede {} oluşturulmuş sayfa (bunlardaki değişikliklerin üzerine yazılır)
 {} grants on the project	Projede {} yetki ataması
 {} has no function with a symbol; assign it to a device in its properties	{} parçasının sembollü işlevi yok; bir cihaza, cihazın özelliklerinde atayın
+{} has no page to copy the objects onto.	{} projesinde nesnelerin kopyalanacağı bir sayfa yok.
 {} has tripped at {} A	{}, {} A'de açtı
 {} has unsaved changes. Discard them?	{} kaydedilmemiş değişiklikler içeriyor. Atılsın mı?
 {} imported into the parts database and added as enclosure {}	{} parça veritabanına aktarıldı ve {} panosu olarak eklendi
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} taşındı
 {} new texts in the dictionary	Sözlükte {} yeni metin
 {} notes	{} not
+{} objects copied to {}	{} nesne {} projesine kopyalandı
+{} objects copied to {}, with 1 definition it lacked	{} nesne {} projesine kopyalandı; eksik olan 1 tanım da eklendi
+{} objects copied to {}, with {} definitions it lacked	{} nesne {} projesine kopyalandı; eksik olan {} tanım da eklendi
 {} objects pasted	{} nesne yapıştırıldı
 {} objects selected	{} nesne seçildi
 {} objects, {} pages	{} nesne, {} sayfa
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	Yayımlanmış sayfalardaki {} tanesi olduğu gibi bırakıldı
 {} on {}	{} ({})
 {} options switched	{} seçenek değiştirildi
+{} pages copied to {}	{} sayfa {} projesine kopyalandı
+{} pages copied to {}, with 1 definition it lacked	{} sayfa {} projesine kopyalandı; eksik olan 1 tanım da eklendi
+{} pages copied to {}, with {} definitions it lacked	{} sayfa {} projesine kopyalandı; eksik olan {} tanım da eklendi
 {} pages generated	{} sayfa oluşturuldu
 {} pages generated; page macros not found: {}	{} sayfa oluşturuldu; bulunamayan sayfa makroları: {}
 {} pages get a new name	{} sayfa yeni ad alıyor

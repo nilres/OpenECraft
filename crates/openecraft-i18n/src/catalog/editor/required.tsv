@@ -44,7 +44,6 @@
 0: the length of the centre curve	0: die Länge der Mittellinie	0 : la longueur de la ligne médiane	0: la longitud de la línea central
 1 cable duct	1 Kabelkanal	1 goulotte	1 canaleta
 1 connection drawn automatically	1 Verbindung automatisch gezeichnet	1 liaison tracée automatiquement	1 conexión dibujada automáticamente
-1 definition it lacked came along	1 dort fehlende Definition wurde mitkopiert	1 définition qui lui manquait a été copiée aussi	1 definición que le faltaba se copió también
 1 device	1 Gerät	1 appareil	1 equipo
 1 device gets a new tag	1 Betriebsmittel erhält ein neues BMK	1 appareil reçoit un nouveau repère	1 dispositivo recibe una nueva identificación
 1 device renamed	1 Betriebsmittel umbenannt	1 appareil renommé	1 dispositivo renombrado
@@ -56,8 +55,12 @@
 1 item copied	1 Element kopiert	1 élément copié	1 elemento copiado
 1 note	1 Hinweis	1 remarque	1 nota
 1 object copied to {}	1 Objekt nach {} kopiert	1 objet copié dans {}	1 objeto copiado a {}
+1 object copied to {}, with 1 definition it lacked	1 Objekt nach {} kopiert, mit 1 dort fehlenden Definition	1 objet copié dans {}, avec 1 définition qui lui manquait	1 objeto copiado a {}, con 1 definición que le faltaba
+1 object copied to {}, with {} definitions it lacked	1 Objekt nach {} kopiert, mit {} dort fehlenden Definitionen	1 objet copié dans {}, avec {} définitions qui lui manquaient	1 objeto copiado a {}, con {} definiciones que le faltaban
 1 object pasted	1 Objekt eingefügt	1 objet collé	1 objeto pegado
 1 page copied to {}	1 Seite nach {} kopiert	1 page copiée dans {}	1 página copiada a {}
+1 page copied to {}, with 1 definition it lacked	1 Seite nach {} kopiert, mit 1 dort fehlenden Definition	1 page copiée dans {}, avec 1 définition qui lui manquait	1 página copiada a {}, con 1 definición que le faltaba
+1 page copied to {}, with {} definitions it lacked	1 Seite nach {} kopiert, mit {} dort fehlenden Definitionen	1 page copiée dans {}, avec {} définitions qui lui manquaient	1 página copiada a {}, con {} definiciones que le faltaban
 1 page gets a new name	1 Seite erhält einen neuen Namen	1 page reçoit un nouveau nom	1 página recibe un nuevo nombre
 1 page renamed	1 Seite umbenannt	1 page renommée	1 página renombrada
 1 project on the server	1 Projekt auf dem Server	1 projet sur le serveur	1 proyecto en el servidor
@@ -702,8 +705,8 @@ Copies an address of the web editor that holds the whole project: whoever opens 
 Copies function texts between both representations where one is empty	Kopiert Funktionstexte zwischen beiden Darstellungen, wo eine leer ist	Copie les textes de fonction entre les deux représentations lorsque l'une est vide	Copia los textos de función entre ambas representaciones cuando una está vacía
 Copies in rows and columns	Kopien in Zeilen und Spalten	Copies en lignes et colonnes	Copias en filas y columnas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopiert die Auswertungsseiten als feste Seiten in eine andere Projektdatei; früher aus diesem Projekt ausgegebene Seiten werden ersetzt	Copie les pages de rapport comme pages fixes dans un autre fichier de projet ; les pages sorties auparavant de ce projet sont remplacées	Copia las páginas de informe como páginas fijas en otro archivo de proyecto; las páginas emitidas antes desde este proyecto se reemplazan
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopiert die Auswahl der Seite, ohne Auswahl die aktuelle Seite, mit neuen IDs in ein anderes geöffnetes Projekt, gezeichnet im Standard jenes Projekts; eine Seite kann auch aus der Seitenliste auf das Fenster des anderen Projekts gezogen werden. Dazu muss ein zweites Projekt in einem eigenen Fenster geöffnet sein (Ansicht › Programmfenster › Projekt in neuem Fenster öffnen…)	Copie la sélection de la page, ou sans sélection la page courante, dans un autre projet ouvert avec de nouveaux identifiants, dessinée selon le standard de ce projet ; une page peut aussi être glissée de la liste des pages sur la fenêtre de l'autre projet. Il faut un second projet dans une fenêtre à part (Affichage › Fenêtres › Ouvrir un projet dans une nouvelle fenêtre…)	Copia la selección de la página, o sin ella la página actual, en otro proyecto abierto con nuevos ID, dibujada en el estándar de ese proyecto; una página también puede arrastrarse desde la lista de páginas a la ventana del otro proyecto. Requiere un segundo proyecto en una ventana propia (Ver › Ventanas › Abrir proyecto en una ventana nueva…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopiert die Auswahl mehrfach; Betriebsmittel erhalten neue Kennzeichen, Klemmen neue Nummern.	Copie la sélection plusieurs fois ; les appareils reçoivent de nouveaux repères, les bornes de nouveaux numéros.	Copia la selección varias veces; los dispositivos reciben nuevas identificaciones, los bornes nuevos números.
-Copies the selection, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project	Kopiert die Auswahl, ohne Auswahl die aktuelle Seite, mit neuen IDs in ein anderes geöffnetes Projekt, gezeichnet im Standard jenes Projekts; eine Seite kann auch aus der Seitenliste auf das Fenster des anderen Projekts gezogen werden	Copie la sélection, ou sans sélection la page courante, dans un autre projet ouvert avec de nouveaux identifiants, dessinée selon le standard de ce projet ; une page peut aussi être glissée de la liste des pages sur la fenêtre de l'autre projet	Copia la selección, o sin ella la página actual, en otro proyecto abierto con nuevos ID, dibujada en el estándar de ese proyecto; una página también puede arrastrarse desde la lista de páginas a la ventana del otro proyecto
 Copper busbar system: click start and end point	Kupfer-Sammelschienensystem: Start- und Endpunkt anklicken	Système de barres en cuivre : cliquez sur le point de départ et d'arrivée	Sistema de pletinas de cobre: haz clic en el punto inicial y el final
 Copy	Kopieren	Copier	Copiar
 Copy / cut / paste (devices get new tags)	Kopieren / Ausschneiden / Einfügen (Betriebsmittel erhalten neue Kennzeichen)	Copier / couper / coller (les appareils reçoivent de nouveaux repères)	Copiar / cortar / pegar (los dispositivos reciben nuevas designaciones)
@@ -2035,7 +2038,6 @@ Only when filled	Nur wenn gefüllt	Uniquement si rempli	Solo si está lleno
 Open a model view page first	Zuerst eine Seite mit Modellansicht öffnen	Ouvrir d'abord une page de vue du modèle	Abra primero una página de vista del modelo
 Open a specific project	Ein bestimmtes Projekt öffnen	Ouvrir un projet précis	Abrir un proyecto concreto
 Open and save shared projects, lock pages	Gemeinsame Projekte öffnen und speichern, Seiten sperren	Ouvrir et enregistrer des projets partagés, verrouiller des pages	Abrir y guardar proyectos compartidos, bloquear páginas
-Open another project in a window of its own first.	Öffnen Sie zuerst ein anderes Projekt in einem eigenen Fenster.	Ouvrez d'abord un autre projet dans une fenêtre à part.	Abra primero otro proyecto en una ventana propia.
 Open archive…	Archiv öffnen…	Ouvrir une archive…	Abrir archivo comprimido…
 Open as project	Als Projekt öffnen	Ouvrir comme projet	Abrir como proyecto
 Open cable ducts	Kabelkanäle öffnen	Ouvrir les goulottes	Abrir las canaletas
@@ -2183,6 +2185,7 @@ Page tree	Seitenbaum	Arborescence des pages	Árbol de páginas
 Page {} (deleted)	Seite {} (gelöscht)	Page {} (supprimée)	Página {} (eliminada)
 Page {} ({})	Seite {} ({})	Page {} ({})	Página {} ({})
 Page {} added	Seite {} angelegt	Page {} ajoutée	Página {} añadida
+Page {} is locked by {}: nothing can be copied onto it.	Seite {} ist von {} gesperrt: Es kann nichts darauf kopiert werden.	La page {} est verrouillée par {} : rien ne peut y être copié.	La página {} está bloqueada por {}: no se puede copiar nada en ella.
 Page {} is now page {}	Seite {} ist jetzt Seite {}	La page {} est maintenant la page {}	La página {} ahora es la página {}
 Page {} locked	Seite {} gesperrt	Page {} verrouillée	Página {} bloqueada
 Page {} – {}	Seite {} – {}	Page {} – {}	Página {} – {}
@@ -2827,6 +2830,7 @@ Settings scheme	Einstellungsschema	Schéma de paramètres	Esquema de ajustes
 Settings scheme (JSON)	Einstellungsschema (JSON)	Schéma de paramètres (JSON)	Esquema de ajustes (JSON)
 Settings taken over: {}	Einstellungen übernommen: {}	Paramètres repris : {}	Ajustes aplicados: {}
 Settings…	Einstellungen…	Paramètres…	Ajustes…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Unter dem Mauszeiger liegen mehrere Fenster: Klicken Sie das Fenster an, in das die Seite soll, und ziehen Sie die Seite erneut.	Plusieurs fenêtres se trouvent sous le pointeur : cliquez sur celle où déposer la page et faites glisser la page à nouveau.	Hay varias ventanas bajo el puntero: haga clic en aquella donde soltar la página y arrastre la página de nuevo.
 Shade every second row	Jede zweite Zeile hinterlegen	Ombrer une ligne sur deux	Sombrear una fila de cada dos
 Shafts	Schächte	Gaines	Patinillos
 Shapes	Formen	Formes	Formas
@@ -3568,6 +3572,7 @@ YYYY-MM-DD	JJJJ-MM-TT	AAAA-MM-JJ	AAAA-MM-DD
 Year-month-day	Jahr-Monat-Tag	Année-mois-jour	Año-mes-día
 You are responsible for the data	Sie sind für die Daten verantwortlich	Vous êtes responsable des données	Usted es responsable de los datos
 You may only view this project.	Sie dürfen dieses Projekt nur ansehen.	Vous pouvez seulement consulter ce projet.	Solo puede ver este proyecto.
+You may only view {}: nothing can be copied into it.	Sie dürfen {} nur ansehen: Es kann nichts hineinkopiert werden.	Vous pouvez seulement consulter {} : rien ne peut y être copié.	Solo puede ver {}: no se puede copiar nada en él.
 You may review this project: comments, markup and approvals, no other changes.	Sie dürfen dieses Projekt prüfen: Kommentare, Markierungen und Freigaben, keine anderen Änderungen.	Vous pouvez réviser ce projet : commentaires, annotations et approbations, aucune autre modification.	Puede revisar este proyecto: comentarios, marcas y aprobaciones, ningún otro cambio.
 You use OpenECraft {}. Each version has a page with its changes.	Sie verwenden OpenECraft {}. Jede Version hat eine Seite mit ihren Änderungen.	Vous utilisez OpenECraft {}. Chaque version a une page avec ses modifications.	Usa OpenECraft {}. Cada versión tiene una página con sus cambios.
 Your sign-in to the project server is no longer valid. Sign in again in the Project server pane; your changes are kept.	Ihre Anmeldung am Projektserver ist nicht mehr gültig. Melden Sie sich im Bereich Projektserver erneut an; Ihre Änderungen bleiben erhalten.	Votre connexion au serveur de projets n'est plus valide. Reconnectez-vous dans le volet Serveur de projets ; vos modifications sont conservées.	Su inicio de sesión en el servidor de proyectos ya no es válido. Inicie sesión de nuevo en el panel Servidor de proyectos; sus cambios se conservan.
@@ -3779,7 +3784,6 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} could not be imported as parts.	{} konnte nicht als Artikel importiert werden.	{} n'a pas pu être importé comme articles.	{} no se pudo importar como artículos.
 {} could not be imported.	{} konnte nicht importiert werden.	{} n'a pas pu être importé.	{} no se pudo importar.
 {} could not be opened as an OpenECraft project.	{} konnte nicht als OpenECraft-Projekt geöffnet werden.	{} n'a pas pu être ouvert comme projet OpenECraft.	{} no se ha podido abrir como proyecto de OpenECraft.
-{} definitions it lacked came along	{} dort fehlende Definitionen wurden mitkopiert	{} définitions qui lui manquaient ont été copiées aussi	{} definiciones que le faltaban se copiaron también
 {} details	{} Details	{} détails	{} detalles
 {} device descriptions imported	{} Gerätebeschreibungen importiert	{} descriptions d'appareils importées	{} descripciones de dispositivos importadas
 {} devices	{} Geräte	{} appareils	{} equipos
@@ -3809,6 +3813,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} generated pages in the project (changes on them are replaced)	{} erzeugte Seiten im Projekt (Änderungen darauf werden ersetzt)	{} pages générées dans le projet (leurs modifications sont remplacées)	{} páginas generadas en el proyecto (sus cambios se reemplazan)
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
 {} has no function with a symbol; assign it to a device in its properties	{} hat keine Funktion mit Symbol; einem Gerät in dessen Eigenschaften zuweisen	{} n'a pas de fonction avec symbole ; affectez-le à un appareil dans ses propriétés	{} no tiene ninguna función con símbolo; asígnelo a un dispositivo en sus propiedades
+{} has no page to copy the objects onto.	{} hat keine Seite, auf die die Objekte kopiert werden können.	{} n'a aucune page sur laquelle copier les objets.	{} no tiene ninguna página en la que copiar los objetos.
 {} has tripped at {} A	{} hat bei {} A ausgelöst	{} a déclenché à {} A	{} ha disparado a {} A
 {} has unsaved changes. Discard them?	{} hat ungespeicherte Änderungen. Verwerfen?	{} contient des modifications non enregistrées. Les abandonner ?	{} tiene cambios sin guardar. ¿Descartarlos?
 {} has {} pages: choose one in the Buildings pane	{} hat {} Seiten: eine im Bereich Gebäude wählen	{} a {} pages : choisissez-en une dans le panneau Bâtiments	{} tiene {} páginas: elija una en el panel Edificios
@@ -3853,6 +3858,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} nodes, {} segments, {} m bundle	{} Knoten, {} Segmente, {} m Bündel	{} nœuds, {} segments, {} m de faisceau	{} nodos, {} segmentos, {} m de mazo
 {} notes	{} Hinweise	{} remarques	{} notas
 {} objects copied to {}	{} Objekte nach {} kopiert	{} objets copiés dans {}	{} objetos copiados a {}
+{} objects copied to {}, with 1 definition it lacked	{} Objekte nach {} kopiert, mit 1 dort fehlenden Definition	{} objets copiés dans {}, avec 1 définition qui lui manquait	{} objetos copiados a {}, con 1 definición que le faltaba
+{} objects copied to {}, with {} definitions it lacked	{} Objekte nach {} kopiert, mit {} dort fehlenden Definitionen	{} objets copiés dans {}, avec {} définitions qui lui manquaient	{} objetos copiados a {}, con {} definiciones que le faltaban
 {} objects pasted	{} Objekte eingefügt	{} objets collés	{} objetos pegados
 {} objects selected	{} Objekte ausgewählt	{} objets sélectionnés	{} objetos seleccionados
 {} objects, {} pages	{} Objekte, {} Seiten	{} objets, {} pages	{} objetos, {} páginas
@@ -3874,6 +3881,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} on {}	{} auf {}	{} sur {}	{} en {}
 {} options switched	{} Optionen geschaltet	{} options commutées	{} opciones conmutadas
 {} pages copied to {}	{} Seiten nach {} kopiert	{} pages copiées dans {}	{} páginas copiadas a {}
+{} pages copied to {}, with 1 definition it lacked	{} Seiten nach {} kopiert, mit 1 dort fehlenden Definition	{} pages copiées dans {}, avec 1 définition qui lui manquait	{} páginas copiadas a {}, con 1 definición que le faltaba
+{} pages copied to {}, with {} definitions it lacked	{} Seiten nach {} kopiert, mit {} dort fehlenden Definitionen	{} pages copiées dans {}, avec {} définitions qui lui manquaient	{} páginas copiadas a {}, con {} definiciones que le faltaban
 {} pages generated	{} Seiten erzeugt	{} pages générées	{} páginas generadas
 {} pages generated; page macros not found: {}	{} Seiten erzeugt; Seitenmakros nicht gefunden: {}	{} pages générées ; macros de page introuvables : {}	{} páginas generadas; macros de página no encontradas: {}
 {} pages get a new name	{} Seiten erhalten einen neuen Namen	{} pages reçoivent un nouveau nom	{} páginas reciben un nuevo nombre

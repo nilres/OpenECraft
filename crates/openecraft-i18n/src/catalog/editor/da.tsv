@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 forbindelse tegnet automatisk
 1 device	1 enhed
 1 door	1 dør
+1 object copied to {}	1 objekt kopieret til {}
+1 object copied to {}, with 1 definition it lacked	1 objekt kopieret til {}, med 1 manglende definition
+1 object copied to {}, with {} definitions it lacked	1 objekt kopieret til {}, med {} manglende definitioner
+1 page copied to {}	1 side kopieret til {}
+1 page copied to {}, with 1 definition it lacked	1 side kopieret til {}, med 1 manglende definition
+1 page copied to {}, with {} definitions it lacked	1 side kopieret til {}, med {} manglende definitioner
 1 project on the server	1 projekt på serveren
 1 rail	1 skinne
 1 window	1 vindue
@@ -533,6 +539,7 @@ Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
 Copies in rows and columns	Kopier i rækker og kolonner
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopierer rapportsiderne som faste sider til en anden projektfil; sider, der tidligere er udskrevet fra dette projekt, erstattes
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopierer sidens markering, eller uden markering den aktuelle side, til et andet åbent projekt med nye id'er, tegnet efter det projekts standard; en side kan også trækkes fra sidelisten over på det andet projekts vindue. Kræver et andet projekt i sit eget vindue (Vis › Vinduer › Åbn projekt i nyt vindue…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopierer markeringen flere gange; enheder får nye betegnelser, klemmer nye numre.
 Copper busbar system: click start and end point	Kobbersamleskinnesystem: Klik på start- og slutpunkt
 Copy	Kopiér
@@ -542,6 +549,7 @@ Copy built-in…	Kopiér indbygget…
 Copy of	Kopi af
 Copy project	Kopiér projekt
 Copy project…	Kopiér projekt…
+Copy to project	Kopiér til projekt
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
@@ -1767,6 +1775,7 @@ Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet pr
 Page tree	Sidetræ
 Page {} (deleted)	Side {} (slettet)
 Page {} ({})	Side {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	Side {} er låst af {}: intet kan kopieres over på den.
 Page {} is now page {}	Side {} er nu side {}
 Page {} locked	Side {} er låst
 Page {} – {}	Side {} – {}
@@ -2316,6 +2325,7 @@ Settings scheme	Indstillingsskema
 Settings scheme (JSON)	Indstillingsskema (JSON)
 Settings taken over: {}	Indstillinger overtaget: {}
 Settings…	Indstillinger…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Der ligger flere vinduer under markøren: klik på det, siden skal slippes i, og træk siden igen.
 Shade every second row	Skygge hver anden række
 Shafts	Skakte
 Share of the capacity kept free for later additions	Andel af kapaciteten, der holdes fri til senere tilføjelser
@@ -2901,6 +2911,7 @@ Writing…	Skriver…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÅÅÅÅ-MM-DD
 You may only view this project.	Du må kun se dette projekt.
+You may only view {}: nothing can be copied into it.	Du må kun se {}: intet kan kopieres ind i det.
 You may review this project: comments, markup and approvals, no other changes.	Du må gennemse dette projekt: kommentarer, markeringer og godkendelser, ingen andre ændringer.
 You use OpenECraft {}. Each version has a page with its changes.	Du bruger OpenECraft {}. Hver version har en side med sine ændringer.
 Your unsaved changes of it are taken back	Dine ikke-gemte ændringer af den tilbageføres
@@ -3108,6 +3119,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} genererede sider i projektet (ændringer på dem erstattes)
 {} grants on the project	{} tildelinger for projektet
 {} has no function with a symbol; assign it to a device in its properties	{} har ingen funktion med symbol; tildel den til en enhed i enhedens egenskaber
+{} has no page to copy the objects onto.	{} har ingen side at kopiere objekterne over på.
 {} has tripped at {} A	{} har udløst ved {} A
 {} has unsaved changes. Discard them?	{} har ikke-gemte ændringer. Kassér dem?
 {} imported into the parts database and added as enclosure {}	{} importeret til artikeldatabasen og tilføjet som kapsling {}
@@ -3143,6 +3155,9 @@ x y	x y
 {} moved	{} flyttet
 {} new texts in the dictionary	{} nye tekster i ordbogen
 {} notes	{} bemærkninger
+{} objects copied to {}	{} objekter kopieret til {}
+{} objects copied to {}, with 1 definition it lacked	{} objekter kopieret til {}, med 1 manglende definition
+{} objects copied to {}, with {} definitions it lacked	{} objekter kopieret til {}, med {} manglende definitioner
 {} objects pasted	{} objekter indsat
 {} objects selected	{} objekter markeret
 {} objects, {} pages	{} objekter, {} sider
@@ -3161,6 +3176,9 @@ x y	x y
 {} on released pages were left as they are	{} på frigivne sider blev ikke ændret
 {} on {}	{} på {}
 {} options switched	{} optioner skiftet
+{} pages copied to {}	{} sider kopieret til {}
+{} pages copied to {}, with 1 definition it lacked	{} sider kopieret til {}, med 1 manglende definition
+{} pages copied to {}, with {} definitions it lacked	{} sider kopieret til {}, med {} manglende definitioner
 {} pages generated	{} sider genereret
 {} pages generated; page macros not found: {}	{} sider genereret; sidemakroer ikke fundet: {}
 {} pages get a new name	{} sider får et nyt navn

@@ -32,13 +32,14 @@ fn a_page_copied_to_another_window_arrives_there_and_the_source_stays() {
     let (mut app, ctx, n) = two_projects();
     let before = app.session.prj.clone();
     let page = app.session.prj.pages.iter().find(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap().clone();
+    let first_free = app.session_of(n).unwrap().prj.next_id;
     app.copy_pages_to(&ctx, &[page.id], n);
     assert_eq!(app.session.prj, before, "the source is unchanged");
     let target = app.session_of(n).unwrap();
     assert_eq!(target.prj.pages.len(), 2);
     let copy = &target.prj.pages[1];
     assert_eq!(copy.symbols.len(), page.symbols.len());
-    assert_ne!(copy.id, page.id);
+    assert!(copy.id >= first_free && copy.symbols.iter().all(|s| s.id >= first_free), "ids of the target");
     assert_eq!(target.page, 1, "the copy is shown there");
     assert!(target.dirty() && target.history.can_undo(), "one step to undo in the target");
 
@@ -51,3 +52,90 @@ fn a_page_copied_to_another_window_arrives_there_and_the_source_stays() {
     assert!(target.session.prj.pages[1].symbols.iter().any(|s| target.editor.selection.contains(&s.id)));
     assert_eq!(app.session.prj.pages[i], before.pages[i]);
 }
+
+/// The last note shown and whether it is an error.
+fn last_note(app: &App) -> (String, bool) {
+    let m = app.messages.last().unwrap();
+    (m.text.clone(), m.level == crate::style::Level::Error)
+}
+
+#[test]
+fn a_copy_shows_the_copy_in_the_other_window_as_a_change_of_its_page_does() {
+    let (mut app, ctx, n) = two_projects();
+    let target = app.parked.iter_mut().find(|p| p.project == n).unwrap();
+    target.editor.selection.insert(424242);
+    let page = app.session.prj.pages.iter().find(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap().id;
+    app.copy_pages_to(&ctx, &[page], n);
+    let target = app.parked.iter().find(|p| p.project == n).unwrap();
+    assert!(target.editor.selection.is_empty(), "the selection of the page before is gone");
+    assert!(!target.editor.busy());
+    // The note names the project without the mark of unsaved changes.
+    let (note, error) = last_note(&app);
+    assert!(!error && note.contains("Target") && !note.contains('*'), "{note}");
+}
+
+#[test]
+fn objects_go_onto_an_editable_drawing_page_of_the_other_project_only() {
+    let (mut app, ctx, n) = two_projects();
+    let page = app.session.prj.pages.iter().find(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap().clone();
+    let one: BTreeSet<u64> = [page.symbols[0].id].into();
+    // The page shown there is a report: nothing is pasted onto it.
+    let target = app.parked.iter_mut().find(|p| p.project == n).unwrap();
+    let report = Page::new(9001, "R1", "", PageKind::Report(openecraft_core::model::ReportKind::BillOfMaterials.into()));
+    target.session.edit(openecraft_core::engine::Origin::Editor, "test", |prj| prj.pages.push(report));
+    target.session.page = target.session.prj.pages.len() - 1;
+    let before = target.session.prj.clone();
+    app.copy_objects_to(&ctx, page.id, &one, n);
+    assert_eq!(app.session_of(n).unwrap().prj, before);
+    assert!(last_note(&app).1);
+    // A project without pages says so.
+    let target = app.parked.iter_mut().find(|p| p.project == n).unwrap();
+    target.session.edit(openecraft_core::engine::Origin::Editor, "test", |prj| prj.pages.clear());
+    let count = app.messages.len();
+    app.copy_objects_to(&ctx, page.id, &one, n);
+    assert_eq!(app.messages.len(), count + 1);
+    assert!(last_note(&app).1);
+}
+
+#[test]
+fn nothing_is_copied_into_a_shared_main_project_the_user_may_only_view_or_onto_a_page_another_user_holds() {
+    use openecraft_core::collab::{Lock, Opened, ProjectRight, Session as User, Shared, Target};
+    let (mut app, ctx, n) = two_projects();
+    let demo = openecraft_core::sample::demo_project();
+    let page = demo.pages.iter().find(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap().clone();
+    // The target is the main project, shared on a project server; the source the other one.
+    let opened = Opened { session: User { user: "anna".into(), session: "s1".into() }, rights: vec![ProjectRight::View], ..Default::default() };
+    app.remote.shared = Some(Shared::open("plant", opened).0);
+    app.remote.rights = vec![ProjectRight::View];
+    app.activate(n);
+    app.session.edit(openecraft_core::engine::Origin::Editor, "test", |prj| *prj = demo.clone());
+    assert!(app.remote.viewer());
+    let main = app.session_of(MAIN).unwrap().prj.clone();
+    app.copy_pages_to(&ctx, &[page.id], MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, main, "a viewer adds no pages");
+    assert!(last_note(&app).1);
+    let one: BTreeSet<u64> = [page.symbols[0].id].into();
+    app.copy_objects_to(&ctx, page.id, &one, MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, main);
+
+    // An editor may, but not onto the page another user holds.
+    app.remote.rights = vec![ProjectRight::View, ProjectRight::EditPages, ProjectRight::EditProject];
+    let shown = app.session_of(MAIN).unwrap();
+    let held = shown.prj.pages[shown.page].id;
+    app.remote.shared.as_mut().unwrap().locks.push(Lock { target: Target::Page(held), user: "ben".into(), session: "s2".into() });
+    app.copy_objects_to(&ctx, page.id, &one, MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, main);
+    let (note, error) = last_note(&app);
+    assert!(error && note.contains("ben"), "{note}");
+    app.copy_pages_to(&ctx, &[page.id], MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj.pages.len(), main.pages.len() + 1, "new pages are no page held");
+}
+
+#[test]
+fn copy_to_project_is_off_in_the_panel_layout_like_copy() {
+    let (mut app, _ctx, _n) = two_projects();
+    assert!(app.cmd_enabled(Cmd::CopyToProject));
+    app.active_doc = Pane::LayoutView;
+    assert!(!app.cmd_enabled(Cmd::CopyToProject));
+}
+

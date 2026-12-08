@@ -38,6 +38,12 @@
 1 connection drawn automatically	1 件の接続を自動的に描画しました
 1 device	デバイス 1
 1 door	ドア 1
+1 object copied to {}	1 個のオブジェクトを {} にコピーしました
+1 object copied to {}, with 1 definition it lacked	1 個のオブジェクトを {} にコピーし、不足していた定義を 1 個追加しました
+1 object copied to {}, with {} definitions it lacked	1 個のオブジェクトを {} にコピーし、不足していた定義を {} 個追加しました
+1 page copied to {}	1 ページを {} にコピーしました
+1 page copied to {}, with 1 definition it lacked	1 ページを {} にコピーし、不足していた定義を 1 個追加しました
+1 page copied to {}, with {} definitions it lacked	1 ページを {} にコピーし、不足していた定義を {} 個追加しました
 1 project on the server	サーバー上のプロジェクト: 1 件
 1 rail	レール 1
 1 window	ウインドウ 1
@@ -526,6 +532,7 @@ Copies	コピー数
 Copies function texts between both representations where one is empty	一方が空の場合、両方の表現の間で機能テキストをコピーします
 Copies in rows and columns	行と列にコピー
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	レポートページを固定ページとして別のプロジェクトファイルにコピーします。以前にこのプロジェクトから出力したページは置き換えられます
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	ページの選択範囲（選択がない場合は現在のページ）を新しい ID で別の開いているプロジェクトへコピーし、そのプロジェクトの規格で描画します。ページ一覧からページを別のプロジェクトのウィンドウへドラッグすることもできます。2 つ目のプロジェクトを専用のウィンドウで開いておく必要があります（表示 › ウィンドウ › 新しいウィンドウでプロジェクトを開く…）
 Copies the selection several times; devices get new tags, terminals new numbers.	選択内容を複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます。
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
 Copy	コピー
@@ -535,6 +542,7 @@ Copy built-in…	組み込みをコピー…
 Copy of	コピー元
 Copy project	プロジェクトをコピー
 Copy project…	プロジェクトをコピー…
+Copy to project	プロジェクトへコピー
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
@@ -1737,6 +1745,7 @@ Page templates (JSON) from another project	別のプロジェクトのページ�
 Page tree	ページツリー
 Page {} (deleted)	ページ {} (削除済み)
 Page {} ({})	ページ {} ({})
+Page {} is locked by {}: nothing can be copied onto it.	ページ {} は {} によってロックされています。ここには何もコピーできません。
 Page {} is now page {}	ページ {} はページ {} になりました
 Page {} locked	ページ {} はロックされています
 Page {} – {}	ページ {} – {}
@@ -2278,6 +2287,7 @@ Settings scheme	設定スキーム
 Settings scheme (JSON)	設定スキーム (JSON)
 Settings taken over: {}	設定を取り込みました: {}
 Settings…	設定…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	ポインターの下に複数のウィンドウがあります。ページをドロップするウィンドウをクリックしてから、もう一度ページをドラッグしてください。
 Shade every second row	1 行おきに色を付ける
 Share of the capacity kept free for later additions	将来の追加用に空けておく容量の割合
 Shared project {} – revision {}, user {}	共有プロジェクト {} – リビジョン {}、ユーザー {}
@@ -2855,6 +2865,7 @@ Writing…	書き込み中…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	このプロジェクトは閲覧のみ可能です。
+You may only view {}: nothing can be copied into it.	{} は閲覧のみ可能です。ここには何もコピーできません。
 You may review this project: comments, markup and approvals, no other changes.	このプロジェクトはレビューのみ可能です: コメント、マークアップ、承認のみで、その他の変更はできません。
 You use OpenECraft {}. Each version has a page with its changes.	OpenECraft {} を使用しています。各バージョンにその変更内容のページがあります。
 Your unsaved changes of it are taken back	未保存の変更は取り消されます
@@ -3057,6 +3068,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	プロジェクト内の生成されたページ {} 件 (ページ上の変更は置き換えられます)
 {} grants on the project	プロジェクトに対する付与 {} 件
 {} has no function with a symbol; assign it to a device in its properties	{} にはシンボル付きの機能がありません。デバイスのプロパティでデバイスに割り当ててください
+{} has no page to copy the objects onto.	{} にはオブジェクトのコピー先となるページがありません。
 {} has tripped at {} A	{} が {} A でトリップしました
 {} has unsaved changes. Discard them?	{} には未保存の変更があります。破棄しますか?
 {} imported into the parts database and added as enclosure {}	{0} を部品データベースにインポートし、エンクロージャー {1} として追加しました
@@ -3091,6 +3103,9 @@ x y	x y
 {} moved	{} を移動しました
 {} new texts in the dictionary	辞書に {} 件の新しいテキスト
 {} notes	{} 件の注記
+{} objects copied to {}	{} 個のオブジェクトを {} にコピーしました
+{} objects copied to {}, with 1 definition it lacked	{} 個のオブジェクトを {} にコピーし、不足していた定義を 1 個追加しました
+{} objects copied to {}, with {} definitions it lacked	{} 個のオブジェクトを {} にコピーし、不足していた定義を {} 個追加しました
 {} objects pasted	{} 個のオブジェクトを貼り付けました
 {} objects selected	{} 個のオブジェクトを選択
 {} objects, {} pages	オブジェクト {} 個、ページ {} 個
@@ -3109,6 +3124,9 @@ x y	x y
 {} on released pages were left as they are	リリース済みページ上の {} 個は変更されませんでした
 {} on {}	{} ({})
 {} options switched	{} 個のオプションを切り替えました
+{} pages copied to {}	{} ページを {} にコピーしました
+{} pages copied to {}, with 1 definition it lacked	{} ページを {} にコピーし、不足していた定義を 1 個追加しました
+{} pages copied to {}, with {} definitions it lacked	{} ページを {} にコピーし、不足していた定義を {} 個追加しました
 {} pages generated	{} ページを生成しました
 {} pages generated; page macros not found: {}	{} ページを生成しました。見つからなかったページマクロ: {}
 {} pages get a new name	{} ページに新しい名前が付きます

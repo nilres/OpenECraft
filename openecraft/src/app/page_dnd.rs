@@ -1,5 +1,6 @@
 use super::*;
 use openecraft_core::sections;
+use crate::projects::PageDrop;
 pub(crate) use openecraft_panes::app::page_dnd::*;
 
 impl App {
@@ -111,13 +112,22 @@ impl App {
         }
         egui::DragAndDrop::clear_payload(&ctx);
         let screen = std::mem::take(&mut self.page_drag).screen;
-        // Released over the window of another project: the page is copied there.
-        let outside = screen.filter(|s| ctx.input(|i| i.viewport().inner_rect).is_some_and(|r| !r.contains(*s)));
-        if let (Dragged::Page(p), Some(at)) = (dragged, outside) {
-            if let (Some(to), Some(id)) = (self.page_drop_project(&ctx, at), self.session.prj.pages.get(p).map(|pg| pg.id)) {
-                self.copy_pages_to(&ctx, &[id], to);
+        // Released over the window of another project, on top where it lies: the page is
+        // copied there.
+        if let (Dragged::Page(p), Some(at)) = (dragged, screen) {
+            match self.page_drop_project(&ctx, at) {
+                PageDrop::Here => {}
+                PageDrop::Into(to) => {
+                    if let Some(id) = self.session.prj.pages.get(p).map(|pg| pg.id) {
+                        self.copy_pages_to(&ctx, &[id], to);
+                    }
+                    return None;
+                }
+                PageDrop::Unclear => {
+                    self.notify_error(&ctx, tr("Several windows lie under the pointer: click the one to drop the page into and drag the page again."));
+                    return None;
+                }
             }
-            return None;
         }
         match (valid && !probe.refused, dragged, drop?) {
             (true, Dragged::Page(p), DropAt::Page { section, before }) => Some(sections_ui::SectionAction::MovePageTo(p, section, before)),

@@ -112,13 +112,55 @@ fn a_page_dragged_out_of_a_window_drops_into_the_project_of_the_window_under_it(
     let r = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(w, h));
     let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(win), r(900.0, 100.0, 600.0, 500.0)), (Some(tools), r(100.0, 600.0, 300.0, 300.0))];
     let at = |x: f32, y: f32| egui::pos2(x, y);
-    // Out of the main window onto the project's window, also where it lies over the main one.
-    assert_eq!(projects.drop_target(&windows, &rects, None, at(1200.0, 300.0)), Some(a));
-    assert_eq!(projects.drop_target(&windows, &rects, None, at(950.0, 300.0)), Some(a));
+    // Out of the main window onto the project's window.
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(1200.0, 300.0)), PageDrop::Into(a));
     // Out of the project's window onto the main window.
-    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(500.0, 300.0)), Some(MAIN));
-    // Its own window, a window of panes without a project, or no window: nothing.
-    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(1200.0, 300.0)), None);
-    assert_eq!(projects.drop_target(&windows, &rects, None, at(200.0, 850.0)), None);
-    assert_eq!(projects.drop_target(&windows, &rects, None, at(2000.0, 2000.0)), None);
+    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(500.0, 300.0)), PageDrop::Into(MAIN));
+    // Its own window, a window of panes without a project, or no window: it stays.
+    assert_eq!(projects.drop_target(&windows, &rects, Some(win), at(1200.0, 300.0)), PageDrop::Here);
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(200.0, 850.0)), PageDrop::Here);
+    assert_eq!(projects.drop_target(&windows, &rects, None, at(2000.0, 2000.0)), PageDrop::Here);
+}
+
+#[test]
+fn where_windows_overlap_the_one_focused_last_takes_the_page_and_without_it_nothing_does() {
+    let (mut projects, mut windows, mut main, a) = two_projects();
+    let b = projects.add();
+    windows.open(&mut main, Pane::Project(b)).unwrap();
+    let (wa, wb) = (windows.of_project(a).unwrap(), windows.of_project(b).unwrap());
+    let r = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(w, h));
+    let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(wa), r(100.0, 100.0, 400.0, 400.0)), (Some(wb), r(300.0, 300.0, 400.0, 400.0))];
+    let both = egui::pos2(400.0, 400.0);
+    // Which of A and B lies on top is not known: the page goes nowhere.
+    assert_eq!(projects.drop_target(&windows, &rects, None, both), PageDrop::Unclear);
+    projects.raise(Some(wb));
+    projects.raise(Some(wa));
+    projects.raise(None);
+    // The main window was raised last (the drag started there): over A and B it stays.
+    assert_eq!(projects.drop_target(&windows, &rects, None, both), PageDrop::Here);
+    // From B's window, where A lies over B: into A, not into the main window under both.
+    projects.raise(Some(wb));
+    assert_eq!(projects.drop_target(&windows, &rects, Some(wb), both), PageDrop::Here, "B was raised last");
+    projects.raise(Some(wa));
+    assert_eq!(projects.drop_target(&windows, &rects, Some(wb), both), PageDrop::Into(a));
+    // Over the main window alone, from B.
+    assert_eq!(projects.drop_target(&windows, &rects, Some(wb), egui::pos2(900.0, 100.0)), PageDrop::Into(MAIN));
+}
+
+#[test]
+fn windows_on_screens_of_different_scales_are_compared_in_pixels() {
+    let (mut projects, windows, _main, a) = two_projects();
+    let win = windows.of_project(a).unwrap();
+    projects.raise(None);
+    // The main window on a screen at 150 %, pixels 0..2560; A's window on one at 100 %,
+    // pixels 2560..4480. Egui gives each rectangle in the points of its own window.
+    let main = Projects::in_pixels(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(2560.0 / 1.5, 1440.0 / 1.5)), 1.5, 1.0);
+    let other = Projects::in_pixels(egui::Rect::from_min_max(egui::pos2(2560.0, 0.0), egui::pos2(4480.0, 1080.0)), 1.0, 1.0);
+    let rects = [(None, main), (Some(win), other)];
+    // Released at pixel x 3000: 2000 in the points of the main window.
+    let at = Projects::in_pixels(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), 1.5, 1.0).min;
+    assert_eq!(at.x, 3000.0);
+    assert_eq!(projects.drop_target(&windows, &rects, None, at), PageDrop::Into(a));
+    // In points of the main window the point would miss A's window.
+    assert_eq!(projects.drop_target(&windows, &rects, None, egui::pos2(2000.0, 200.0)), PageDrop::Here);
 }
