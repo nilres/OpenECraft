@@ -2180,6 +2180,52 @@ fn a_folder_of_layout_9_loads_and_its_first_save_or_commit_writes_the_library_fi
 }
 
 #[test]
+fn a_folder_of_layout_9_whose_upgrade_stopped_reopens_after_a_commit_of_the_index_alone() {
+    use crate::store::ProjectStore;
+    let prj = with_further_kinds();
+    let dir = temp_dir("layout-9-stopped").join("plant");
+    let (manifest, _) = layout_9_folder(&dir, &prj);
+    let old = library::layout_9_files(&prj);
+    // The first commit after an edit of a rule set stops after the library files: the records and the index stay those of layout 9.
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    let mut edited = base.clone();
+    edited.electrical.rule_sets[0].description = "Edited".into();
+    let set = store.changes(Some(&base), &edited, true).unwrap();
+    store.commit(&set).unwrap();
+    for name in ["data/electrical.json", storage::INDEX] {
+        std::fs::write(dir.join(disk_name(name)), &old[name]).unwrap();
+    }
+    // Reopened, the files win; the next commit writes every file.
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let base = store.load().unwrap().project;
+    assert_eq!(base.electrical.rule_sets, edited.electrical.rule_sets);
+    assert!(store.pages_stale(&base).unwrap(), "an index without the version of the library files");
+    // A commit of the index alone leaves the record of layout 9: the index does not claim it was written.
+    let mut later = base.clone();
+    later.marking.device_material = "OWN.MARK".into();
+    let set = store.changes(Some(&base), &later, false).unwrap();
+    assert!(!set.records.contains_key("data/electrical.json"));
+    store.commit(&set).unwrap();
+    assert_eq!(std::fs::read(dir.join("data/electrical.json")).unwrap(), old["data/electrical.json"]);
+    let index = std::fs::read(dir.join(INDEX_FILE)).unwrap();
+    assert_eq!(storage::index_library(&index).unwrap(), 0);
+    let mut store = ProjectFolderStore::open(&manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read == later);
+    // A commit of every file clears the record and marks the index.
+    let set = store.changes(Some(&read), &read, store.pages_stale(&read).unwrap()).unwrap();
+    store.commit(&set).unwrap();
+    assert!(!std::str::from_utf8(&std::fs::read(dir.join("data/electrical.json")).unwrap()).unwrap().contains("rule_sets"));
+    assert_eq!(storage::index_library(&std::fs::read(dir.join(INDEX_FILE)).unwrap()).unwrap(), library::INDEX_LIBRARY);
+    let store = ProjectFolderStore::open(&manifest).unwrap();
+    let read = store.load().unwrap().project;
+    assert!(read == later);
+    assert!(!store.pages_stale(&read).unwrap());
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
 fn the_gitattributes_of_a_folder_of_layout_9_gets_the_line_of_the_dictionary() {
     let prj = with_further_kinds();
     let dictionary = LATER_ATTRIBUTES.iter().find(|(layout, _)| *layout == 10).unwrap().1;

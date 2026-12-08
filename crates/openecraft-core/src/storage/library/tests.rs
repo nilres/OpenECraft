@@ -618,7 +618,7 @@ fn a_single_item_the_record_holds_otherwise_than_its_file_is_a_conflict() {
         files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
     })
     .unwrap_err();
-    assert!(err.contains("plot_table/styles differs from library/general/plot_style_table/"), "{err}");
+    assert!(err.contains("project.json: project.plot_table.styles differs from library/general/plot_style_table/"), "{err}");
 }
 
 #[test]
@@ -631,7 +631,8 @@ fn an_item_of_a_list_or_a_map_the_record_holds_otherwise_than_its_file_is_a_conf
     };
     // A labeling scheme, a rule set and a report form of the same key that differ from their files.
     let err = read_with_records(&prj, |files| index_schemes(files, serde_json::json!([{"name": "Printer A", "separator": "|"}]))).unwrap_err();
-    assert!(err.contains(&format!("{}: marking/schemes[Printer A] differs from library/general/labeling_scheme/", storage::INDEX)), "{err}");
+    // Named as the folder names the record, the item as the merge driver names it.
+    assert!(err.contains("project.json: project.marking.schemes[Printer A] differs from library/general/labeling_scheme/"), "{err}");
     let err = read_with_records(&prj, |files| set_field(files, "data/electrical.json", "rule_sets", r#"[{"name": "Plant rules", "description": "Old"}]"#)).unwrap_err();
     assert!(err.contains("data/electrical.json: rule_sets[Plant rules] differs from library/general/rule_set/"), "{err}");
     let err = read_with_records(&prj, |files| set_field(files, "data/forms.json", "reports", r#"{"parts_list": {"title": "Old"}}"#)).unwrap_err();
@@ -871,10 +872,8 @@ fn a_save_names_its_library_and_the_labeling_schemes_it_moved_in_the_index() {
     extract(&mut files).unwrap();
     let index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
     assert_eq!(index["library"], serde_json::json!(INDEX_LIBRARY));
-    let filed = index["filed"]["labeling_scheme"].as_object().unwrap();
-    let names: Vec<&str> = filed.keys().map(String::as_str).collect();
-    assert_eq!(names, ["Printer A", "Printer B"]);
-    assert_eq!(filed["Printer A"].as_str(), Some(storage::file_stem("Printer A").as_str()));
+    // The names only: the file stems follow from them.
+    assert_eq!(index["filed"]["labeling_scheme"], serde_json::json!(["Printer A", "Printer B"]));
     // The files of layout 10 name neither.
     let old = layout_10_files(&prj);
     let index: serde_json::Value = serde_json::from_slice(&old[storage::INDEX]).unwrap();
@@ -923,5 +922,47 @@ fn a_record_item_that_leaves_out_fields_at_their_defaults_is_the_item_of_its_fil
     }
     // A field that differs from its default still differs.
     let err = read(serde_json::json!([{"name": "Plain", "bom": false}])).unwrap_err();
-    assert!(err.contains("marking/schemes[Plain] differs from library/general/labeling_scheme/"), "{err}");
+    assert!(err.contains("project.marking.schemes[Plain] differs from library/general/labeling_scheme/"), "{err}");
+}
+
+/// The files of `prj` as this version saves them, read back with the index without the version of
+/// the library files (a folder of layout 9 or 10) and with `edit` applied to the records.
+fn read_unmarked(prj: &Project, edit: impl FnOnce(&mut Files)) -> Result<Project, String> {
+    read_with_records(prj, |files| {
+        let index = storage::index_unmarked(&files[storage::INDEX]).unwrap();
+        files.insert(storage::INDEX.into(), index);
+        edit(files);
+    })
+}
+
+#[test]
+fn a_single_item_the_record_holds_otherwise_beside_an_unmarked_index_takes_its_file() {
+    // A folder of layout 9 whose upgrade stopped after the library file of an edited plot style table.
+    let prj = with_every_kind();
+    let read = read_unmarked(&prj, |files| {
+        let mut index: serde_json::Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
+        index["project"]["plot_table"] = serde_json::json!({"styles": []});
+        files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
+        set_field(files, "data/languages.json", "dictionary", r#"{"Motor": {"de": "Elektromotor"}, "Pump": {"de": "Pumpe"}}"#);
+    })
+    .unwrap();
+    assert_eq!(read.plot_table, prj.plot_table);
+    // A translation both hold is that of the file; one the record holds beyond it is taken, as for a list.
+    assert_eq!(read.languages.dictionary["Motor"], prj.languages.dictionary["Motor"]);
+    assert_eq!(read.languages.dictionary["Pump"]["de"], "Pumpe");
+}
+
+#[test]
+fn page_templates_left_beside_an_index_this_version_wrote_take_their_files() {
+    // A folder of layout 7 whose upgrade save of an edited page template wrote the index, then
+    // stopped before it removed `data/page_templates.json` (a file held open, a crash).
+    let prj = with_every_kind();
+    let old = storage::split(&prj).unwrap()["data/page_templates.json"].clone();
+    let mut edited = prj.clone();
+    edited.page_templates[0].description = "Edited".into();
+    let read = read_with_records(&edited, |files| {
+        files.insert("data/page_templates.json".into(), old);
+    })
+    .unwrap();
+    assert_eq!(read.page_templates, edited.page_templates);
 }

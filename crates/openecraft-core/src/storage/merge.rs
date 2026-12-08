@@ -138,7 +138,7 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index: name.ends_with(&format!(".{}", super::INDEX_EXT)), filed: name == "project.json" || name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its page
     // order is merged as a record: `m.index` stays off for it).
     if m.index || name == "project.json" {
@@ -311,7 +311,13 @@ fn held_schemes(index: &Node) -> BTreeSet<&str> {
 /// The names of the labeling schemes the index of a project folder names as library files (`filed`).
 fn filed_schemes(index: &Node) -> BTreeSet<&str> {
     match field_named(index, "filed").and_then(|filed| field_named(filed, "labeling_scheme")) {
-        Some(Node::Map(keys)) => keys.iter().map(|(key, _)| key.as_str()).collect(),
+        Some(Node::List(keys)) => keys
+            .iter()
+            .filter_map(|key| match key {
+                Node::Value(Value::String(key)) => Some(key.as_str()),
+                _ => None,
+            })
+            .collect(),
         _ => BTreeSet::new(),
     }
 }
@@ -421,6 +427,9 @@ struct Merge {
     order: bool,
     /// The file is the index: its `pages` are the order of the pages.
     index: bool,
+    /// The file is the index or `project.json` of a project folder: the lists of its `filed` are
+    /// names (`storage::Filed`).
+    filed: bool,
     /// The file is a group file: its entries are records ([`group_file`]).
     group: bool,
     /// Path to what is merged.
@@ -463,7 +472,7 @@ impl Merge {
                     Some(Node::List(b)) => b.as_slice(),
                     _ => &[],
                 };
-                let names = self.order || (self.index && self.at == ["pages"]);
+                let names = self.order || (self.index && self.at == ["pages"]) || (self.filed && self.at.len() == 2 && self.at[0] == "filed");
                 match (keyed(base_list, names), keyed(o, names), keyed(t, names)) {
                     (Some(b), Some(o), Some(t)) => Node::List(self.entries(b, o, t, |key| format!("[{key}]"), true).into_iter().map(|(_, node)| node).collect()),
                     _ => {

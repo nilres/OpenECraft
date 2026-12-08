@@ -86,7 +86,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
   Dateien in `journal/folded.json` fest (nicht in git). `open_project` prüft die Dateien, die
   davon abweichen: Eine Datei, die git als Text mit beiden Fassungen zusammengeführt hat, oder
-  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Haben sich Dateien
+  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Ebenso ein Element,
+  das ein Merge mit einem Zweig einer früheren Version an zwei Stellen mit verschiedenem
+  Inhalt hinterlassen hat: ein Beschriftungsschema in `project.json`, ein Regelwerk in
+  `data/electrical.json` oder ein Berichtsformular in `data/forms.json` neben seiner
+  Datei in `library/general/<kind>/`. Die Meldung nennt beide Dateien; entfernen Sie die
+  Kopie im Datensatz oder gleichen Sie sie an die Datei an und committen Sie. Haben sich Dateien
   geändert, seit diese App den Ordner zuletzt geschrieben hat (ein Merge, ein Pull), nennt
   die Antwort von `open_project`, von `save_project`, das sie eingelesen hat, und eines mit
   `--project` ausgeführten Befehls sie (`changed_files`) und enthält die Datenprüfung von

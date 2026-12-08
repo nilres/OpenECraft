@@ -81,7 +81,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Integrity and backups of a project folder:** every write records the hashes of the
   files in `journal/folded.json` (kept out of git). `open_project` checks the files that
   differ from them: a file git merged as text with both versions in it, or one that is
-  no valid JSON, is named and the project is not opened. When files changed since this
+  no valid JSON, is named and the project is not opened. So is an item a merge with a
+  branch of an earlier version left in two places with different content: a labeling
+  scheme in `project.json`, a rule set in `data/electrical.json` or a report form in
+  `data/forms.json`, beside its file in `library/general/<kind>/`. The message names both
+  files; remove the copy in the record or make it match the file, then commit. When files changed since this
   app last wrote the folder (a merge, a pull), the answer of `open_project`, of
   `save_project` that read them in and of a command run with `--project` lists them
   (`changed_files`) and holds the data check of `check_project_data` (`data_check`: ids,

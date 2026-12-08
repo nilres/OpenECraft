@@ -323,13 +323,14 @@ fn to_raw<T: Serialize + ?Sized>(value: &T) -> Result<Box<RawValue>, String> {
 }
 
 /// `value` with what `held` holds beyond it: the keys of an object one side has are taken, those of
-/// both merged; two other values that differ are a conflict, named by their path (`/Motor/de`).
-fn overlay(value: &mut Value, held: Value, at: &str) -> Result<(), String> {
+/// both merged; two other values that differ are a conflict, named by their path (`/Motor/de`), if
+/// `strict` (otherwise `value` wins).
+fn overlay(value: &mut Value, held: Value, at: &str, strict: bool) -> Result<(), String> {
     match (value, held) {
         (Value::Object(ours), Value::Object(theirs)) => {
             for (key, held) in theirs {
                 match ours.get_mut(&key) {
-                    Some(value) => overlay(value, held, &format!("{at}/{key}"))?,
+                    Some(value) => overlay(value, held, &format!("{at}/{key}"), strict)?,
                     None => {
                         ours.insert(key, held);
                     }
@@ -337,7 +338,7 @@ fn overlay(value: &mut Value, held: Value, at: &str) -> Result<(), String> {
             }
             Ok(())
         }
-        (value, held) if *value == held => Ok(()),
+        (value, held) if !strict || *value == held => Ok(()),
         _ => Err(at.to_string()),
     }
 }
@@ -428,8 +429,8 @@ pub(crate) fn extract_with(files: &mut Files, on_disk: impl Fn(&str) -> bool) ->
     Ok(moved)
 }
 
-/// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped. The keys and stems of
-/// the items of a traced kind moved into files are put into `filed`.
+/// [`extract_with`] of the kinds `kinds`: the IDs of the others are dropped. The keys of the items
+/// of a traced kind moved into files are put into `filed`.
 fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bool, filed: &mut Filed) -> Result<Vec<String>, String> {
     let mut moved = Vec::new();
     let mut records = Records::default();
@@ -492,7 +493,7 @@ fn extract_kinds(files: &mut Files, kinds: &[Kind], on_disk: impl Fn(&str) -> bo
                 for (((item, head), key), stem) in list.into_iter().zip(&heads).zip(&keys).zip(&stems) {
                     files.insert(format!("{}{stem}.json", item_dir(kind)), wrap(kind, key.as_deref().unwrap_or_default(), head.text("name"), item, &ids)?);
                     if kind.traced {
-                        filed.entry(kind.name.into()).or_default().insert(key.clone().unwrap_or_default(), stem.clone());
+                        filed.entry(kind.name.into()).or_default().insert(key.clone().unwrap_or_default());
                     }
                 }
                 files.insert(order_path(kind), order_file(&stems)?);
@@ -563,6 +564,21 @@ pub(crate) fn fields_with_other_ids(a: &Ids, b: &Ids) -> Vec<&'static str> {
         .collect()
 }
 
+/// The record files of `data/` that a folder before layout 11 may hold items of the library in
+/// beside their files, where [`restore`] compares them with their files beside a marked index: a
+/// write marks the index only if every one the folder has is written with it (or was before).
+pub fn record_files() -> BTreeSet<&'static str> {
+    KINDS
+        .iter()
+        .filter_map(|k| match k.source {
+            Source::Whole { file, field, .. } if !field.is_empty() => Some(file),
+            Source::Map { file, .. } | Source::One { file, .. } => Some(file),
+            _ => None,
+        })
+        .filter(|file| *file != INDEX)
+        .collect()
+}
+
 /// The library files that replace removed record files of `data/`.
 pub fn removals(removed: &BTreeSet<String>) -> BTreeSet<String> {
     let mut out = BTreeSet::new();
@@ -593,6 +609,16 @@ pub fn stale<'a>(files: &Files, changed: &Files, removed: &BTreeSet<String>, kno
         })
         .collect();
     known.filter(|rel| !files.contains_key(*rel) && forms.iter().any(|k| rel.starts_with(&item_dir(k)) || **rel == order_path(k))).cloned().collect()
+}
+
+/// The record file `file` and the field `field` of an item as the folder names them: the index is
+/// `project.json`, its fields named as the merge driver names them (`project.marking.schemes`).
+fn record_names(file: &str, field: &str) -> (String, String) {
+    if file == INDEX {
+        ("project.json".into(), format!("project.{}", field.replace('/', ".")))
+    } else {
+        (file.into(), field.into())
+    }
 }
 
 /// Puts the items of library files (by their path in the folder) into the files of
@@ -671,7 +697,9 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 // wrote, can be a merge leftover; otherwise the record is that of a save that stopped
                 // after the library files (an upgrade, a repeated key resolved), and the files win.
                 let stems: BTreeSet<Option<String>> = held.iter().map(|item| Head::of(item).text(key).filter(|k| !k.is_empty()).map(|k| stem_of(&k))).collect();
-                let leftover = marked && !stems.contains(&None) && stems.len() == held.len();
+                // A record kept as a whole file (the page templates) is removed after the index is
+                // written: one beside a marked index is that of an interrupted save as well.
+                let leftover = marked && !field.is_empty() && !stems.contains(&None) && stems.len() == held.len();
                 for item in &held {
                     let at = Head::of(item).text(key);
                     match own.get(&at) {
@@ -679,6 +707,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                         Some((_, filed)) if !leftover || same_item(kind, filed, item)? => {}
                         Some((stem, _)) => {
                             let at = at.unwrap_or_default();
+                            let (file, field) = record_names(file, field);
                             return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}[{at}] differs from {dir}{stem}.json")));
                         }
                     }
@@ -708,6 +737,7 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 for (at, item) in map.iter().filter(|_| leftover) {
                     if let Some((stem, filed)) = own.get(at.as_str()) {
                         if !same_item(kind, filed, item)? {
+                            let (file, field) = record_names(file, field);
                             return Err(tr_fmt!("Not a valid project file: {}", format!("{file}: {field}/{at} differs from {dir}{stem}.json")));
                         }
                     }
@@ -722,12 +752,16 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
                 let (fields, changed) = records.get(files, file)?;
                 // A value the record still holds (a merge with a branch of an older layout): what it
                 // holds beyond the file is taken (the entries of a dictionary); a value both hold
-                // differently is a conflict the user resolves.
+                // differently is a conflict the user resolves, beside a marked index only (as for a
+                // list: otherwise the record may be that of an interrupted save, and the file wins).
                 let item = match fields.get(field).filter(|raw| !empty(raw)) {
                     Some(held) => {
                         let mut value: Value = serde_json::from_str(envelope.item.get()).map_err(|e| e.to_string())?;
                         let held: Value = serde_json::from_str(held.get()).map_err(|e| e.to_string())?;
-                        overlay(&mut value, held, "").map_err(|at| tr_fmt!("Not a valid project file: {}", format!("{file}: {field}{at} differs from {dir}{stem}.json")))?;
+                        overlay(&mut value, held, "", marked).map_err(|at| {
+                            let (file, field) = record_names(file, &format!("{field}{at}"));
+                            tr_fmt!("Not a valid project file: {}", format!("{file}: {field} differs from {dir}{stem}.json"))
+                        })?;
                         to_raw(&value)?
                     }
                     None => envelope.item.clone(),

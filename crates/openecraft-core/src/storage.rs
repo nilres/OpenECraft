@@ -188,9 +188,9 @@ struct Index {
     /// split project and in a folder before layout 11.
     #[serde(skip_serializing_if = "is_zero")]
     library: u32,
-    /// The keys of the items of a traced kind that a project folder holds as library files, by kind,
-    /// with their file stems (`library::Kind::traced`): the merge driver tells by them a branch that
-    /// moved items out of their record from one that removed them.
+    /// The keys of the items of a traced kind that a project folder holds as library files, by kind
+    /// (`library::Kind::traced`): the merge driver tells by them a branch that moved items out of
+    /// their record from one that removed them (`merge::lost_schemes`).
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     filed: Filed,
     /// Page files in the order of the pages.
@@ -198,8 +198,8 @@ struct Index {
     project: Fields,
 }
 
-/// The keys of the items of a kind held as library files, with their file stems, by kind.
-pub(crate) type Filed = BTreeMap<String, BTreeMap<String, String>>;
+/// The keys of the items of a kind held as library files, by kind.
+pub(crate) type Filed = BTreeMap<String, BTreeSet<String>>;
 
 /// Calls `f` with the fields of the project that the index `content` holds and returns
 /// the index with them as `f` left them (`storage::library`: the ids and the layers of
@@ -238,6 +238,14 @@ pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> 
     index.library = library;
     index.filed = filed;
     canonical(&index).map(Some)
+}
+
+/// The index `content` without the version of the library files: it no longer claims that every
+/// record was written without the items of the library files (`library::restore`).
+pub(crate) fn index_unmarked(content: &[u8]) -> Result<Vec<u8>, String> {
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = 0;
+    canonical(&index)
 }
 
 /// The fields of the project that the index `content` holds, read without writing it again.

@@ -147,7 +147,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   a field written out at its default is no difference; and a differing item refuses only beside an index this
   version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
   would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
-  files win. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
+  write marks the index only if the folder's index was marked before or the write covers every record of
+  `library::record_files` the folder has, none of them kept as another program's (a commit of the index alone after
+  an interrupted upgrade leaves it unmarked); `ProjectFolderStore::pages_stale` holds an unmarked index stale, so the
+  first commit after reading it writes every file. The page templates, a record kept as a whole file
+  (`data/page_templates.json`), are removed after the index is written: such a file is never taken for a merge
+  leftover, its files win. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
   (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
 - Third slice (folder layout 11): the labeling schemes of the marking export (`marking::Settings::schemes`) are a
   list keyed by name, held inside the marking settings of `project.json` (`marking.schemes`); a kind's list may be
@@ -158,10 +164,13 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   read as before and the first save or commit moves them, with the IDs derived from their names; a scheme a merge
   with such a branch left in `project.json` without a file is kept, after those of the files, and moved by the next
   save. A save of layout 11 lists the names of the schemes it moved into files in `project.json`
-  (`"filed": {"labeling_scheme": {<name>: <file stem>}}`): the merge driver reports a scheme the base held in its
+  (`"filed": {"labeling_scheme": [<name>, …]}`, merged by name): the merge driver reports a scheme the base held in its
   record that one branch neither holds nor files, since it removed it, while the other branch filed it
   (`project.marking.schemes[<name>]`), since git would take the file of the other branch and bring it back. A
-  branch that still holds a scheme in its record (a repeated name) or removed it as well is no conflict. The order files of every kind are merged by the driver as orders
+  branch that still holds a scheme in its record (a repeated name) or removed it as well is no conflict. Only the
+  labeling schemes are traced so: their record is the index itself, which the driver merges with `filed` in one
+  file; the record of another kind (`data/electrical.json`, `data/forms.json`) is merged apart from the index, so a
+  removal on a branch of layout 9 or 10 while the other branch moved the item into a file still brings it back. The order files of every kind are merged by the driver as orders
   (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
   commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
   layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).

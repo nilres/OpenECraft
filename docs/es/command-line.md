@@ -85,7 +85,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
   hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
   los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
-  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Si hay
+  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Lo mismo
+  ocurre con un elemento que una fusión con una rama de una versión anterior dejó en dos
+  lugares con contenido distinto: un esquema de marcado en `project.json`, un conjunto de
+  reglas en `data/electrical.json` o un formulario de informe en `data/forms.json`, junto
+  a su archivo en `library/general/<kind>/`. El mensaje nombra ambos archivos; elimine la
+  copia del registro o hágala igual al archivo y haga un commit. Si hay
   archivos cambiados desde que esta aplicación escribió la carpeta por última vez (una
   fusión, un pull), la respuesta de `open_project`, de `save_project` que los ha leído y de
   un comando ejecutado con `--project` los enumera (`changed_files`) y contiene la

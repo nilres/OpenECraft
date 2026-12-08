@@ -1057,7 +1057,7 @@ fn a_labeling_scheme_added_under_one_name_on_branches_of_layout_10_and_11_does_n
     let library: crate::storage::Files = out.iter().filter(|(p, _)| crate::storage::library::is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     let mut rest: crate::storage::Files = out.iter().filter(|(p, _)| !library.contains_key(*p)).map(|(p, c)| (p.clone(), c.clone())).collect();
     let err = crate::storage::library::restore(&mut rest, &library).unwrap_err();
-    assert!(err.contains("marking/schemes[Printer] differs from library/general/labeling_scheme/"), "{err}");
+    assert!(err.contains("project.json: project.marking.schemes[Printer] differs from library/general/labeling_scheme/"), "{err}");
 }
 
 #[test]
