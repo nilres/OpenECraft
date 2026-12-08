@@ -142,9 +142,7 @@ pièce.
   le contrôle du projet (plus de fonctions placées que les articles n'en fournissent,
   articles manquants dans le projet).
 - **Numéros d'article qui ne diffèrent que par la casse** (`SIE.3RT2015` et
-  `Sie.3rt2015`) : le contrôle `part_number_case` les signale. Dans un dossier de projet,
-  les articles sont recherchés au moyen d'un index dans `.cache/parts-index.json`,
-  reconstruit à partir des fichiers d'articles lorsqu'il manque.
+  `Sie.3rt2015`) : le contrôle `part_number_case` les signale.
 
 ## Import et export
 

@@ -121,8 +121,7 @@ the device. Floor-standing parts stand upright on the floor of a room.
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
 - **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
-  `part_number_case` warns about them. In a project folder the parts are searched through
-  an index in `.cache/parts-index.json`, rebuilt from the part files when it is missing.
+  `part_number_case` warns about them.
 
 ## Import and export
 

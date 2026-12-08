@@ -67,7 +67,8 @@ Not in the done-when: split projects (`.oecp`) and the project server, which kee
 - **File system layer** `crates/openecraft-base/src/fsys.rs` (3.30): `list` gives size and change time per entry
   (`Stat`), not following links; `Native` and `MemoryFs` (one microsecond per write). No OPFS yet.
 - **`.gitignore`:** the full `IGNORE` (with `/.cache/`) is written only into a folder without one; an existing one
-  gets only `OWN_FILES` (`/journal/`, `/backup.oecz`), so folders of earlier builds do not ignore `.cache/`.
+  gets the missing lines of `OWN_FILES` (`/journal/`, `/.cache/`, `/backup.oecz`; `/.cache/` since 3.10), and
+  `.cache/` holds a `.gitignore` of its own that ignores everything in it.
 - **Dependencies:** `blake3` (core), `serde_json`, `miniz_oxide`, `memmap2`; no binary serde format.
 - **Measured:** the speed benchmark's open (`Project::from_json` of one JSON text plus `Analysis::build`) takes about
   6 s at 1,000 pages on Windows; the storage benchmark opens 5,000 pages in blocks of 16 (9,062 files, no analysis)
