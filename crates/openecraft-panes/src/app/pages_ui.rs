@@ -71,6 +71,7 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             prj.refuse_shadowed("plot_frame", &name)?;
             if let Some(i) = frame_row(prj, i, &name) {
                 prj.forms.frames.remove(i);
+                prj.drop_general_pin("plot_frame", &name);
             }
             Ok(())
         })?,
@@ -81,12 +82,15 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             for pg in prj.pages.iter_mut().filter(|p| p.frame == old) {
                 pg.frame.clone_from(&new);
             }
-            let standards = prj.standards.libraries.values_mut().flat_map(|l| l.page_template.iter_mut());
+            // A standard that has a frame `old` of its own keeps its templates as they are.
+            let standards = prj.standards.libraries.values_mut().filter(|l| !l.plot_frame.iter().any(|f| f.name == old)).flat_map(|l| l.page_template.iter_mut());
             for t in prj.page_templates.iter_mut().chain(standards).filter(|t| t.frame == old) {
                 t.frame.clone_from(&new);
             }
-            if let Some(standard) = prj.standards.pins.get_mut("plot_frame").and_then(|p| p.remove(&old)) {
-                prj.standards.pins.entry("plot_frame".into()).or_default().insert(new.clone(), standard);
+            if prj.standards.pins.get("plot_frame").and_then(|p| p.get(&old)).is_some_and(|s| s == openecraft_core::model::standards::GENERAL) {
+                let pins = prj.standards.pins.entry("plot_frame".into()).or_default();
+                pins.remove(&old);
+                pins.insert(new.clone(), openecraft_core::model::standards::GENERAL.into());
             }
             if prj.forms.default_frame == old {
                 prj.forms.default_frame.clone_from(&new);

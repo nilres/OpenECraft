@@ -45,7 +45,9 @@ pub fn display_name(name: &str) -> String {
     }
 }
 
-/// All templates of a project: its own first, then the built-in ones it does not replace.
+/// All templates of a project as its standards resolve them (General's, each replaced by the one
+/// its key resolves to, then those only other standards have), then the built-in ones none of
+/// them replaces.
 pub fn all(prj: &Project) -> Vec<PageTemplate> {
     let mut v: Vec<PageTemplate> = prj.resolved_items("page_template", |s| s.page_template, |t| &t.name).into_iter().cloned().collect();
     for t in builtin() {
@@ -111,6 +113,7 @@ pub fn remove(prj: &mut Project, name: &str) -> Result<bool, String> {
     prj.refuse_shadowed("page_template", name)?;
     let n = prj.page_templates.len();
     prj.page_templates.retain(|t| t.name != name);
+    prj.drop_general_pin("page_template", name);
     Ok(prj.page_templates.len() != n)
 }
 

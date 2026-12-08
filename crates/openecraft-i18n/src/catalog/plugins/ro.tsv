@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Diametru nominal, de ex. 8 mm sau DN25
 None of the items is an interruption point	Niciunul dintre elemente nu este un punct de întrerupere
 Not a colour (#RRGGBB): {}	Nu este o culoare (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Nu este o secțiune: {} (de ex. 1.5 mm²)
-Not a name of a standard: {}	Nu este un nume de standard: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Nu este un nume de standard: {} (doar litere, cifre, _ - .)
 Not a valid safety function: {}	Nu este o funcție de securitate validă: {}
 Note, e.g. what the problem is	Notă, de ex. care este problema
 Nothing to copy: devices are placed once	Nimic de copiat: dispozitivele se plasează o singură dată
@@ -1050,7 +1050,7 @@ Smallest web between holes	Cea mai mică punte de material între găuri
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortează paginile după denumirea lor în cadrul secțiunilor: după nivelurile arborelui paginilor (fără ele, după toate aspectele), după codurile unui aspect de pagină în ordinea definirii lor, apoi după numărul paginii
 Spare terminals at the end of the strip	Borne de rezervă la capătul șirului
 Springback in percent of the angle	Revenirea elastică în procente din unghi
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Standarde separate prin virgule, prima potrivire câștigă, de ex. acme, nfpa; gol: doar General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarde separate prin virgule, prima potrivire câștigă, de ex. acme, nfpa; gol: doar General; numele se scriu cu litere mici și conțin doar litere, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Reîncepe la fiecare pagină a cărei denumire (structură și tip de document) diferă de pagina anterioară
 Start and end are the same connection point	Începutul și sfârșitul sunt același punct de conexiune
 Start and end point of the line	Punctul de start și cel final al liniei

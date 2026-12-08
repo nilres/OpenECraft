@@ -3485,7 +3485,8 @@ impl Project {
     /// File format the project is written in: [`NEWEST_FORMAT`] when a standard other than
     /// General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        if self.standards.libraries.values().any(|l| !l.is_empty()) { NEWEST_FORMAT } else { FORMAT }
+        let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
+        if held { NEWEST_FORMAT } else { FORMAT }
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
@@ -3495,6 +3496,7 @@ impl Project {
     }
 
     pub fn normalize(&mut self) {
+        self.standards.normalize_names();
         self.format = self.file_format();
         self.fix_next_id();
         if self.clients.get(0).is_none() {

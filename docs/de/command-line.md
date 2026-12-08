@@ -85,8 +85,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `pin_library_item` hält ein Element bei einer Norm seiner Liste, egal was davor steht, und
   `resolve_library_item` sagt, woher ein Schlüssel kommt. Ein Element, das eine Norm
   verdeckt, wird im Projekt nicht bearbeitet: Die Änderung wird abgelehnt. Die Prüfung
-  `standards` listet die Plotrahmen der Seiten und die Plotstiltabelle aus einer Norm weiter
-  unten in der Liste als der ersten, die ihre Art hat. Ein Projekt ohne Liste hat nur
+  `standards` listet die Plotrahmen der Seiten aus einer Norm weiter unten in der Liste als
+  der ersten, die ihre Art hat. Namen von Normen sind Ordnernamen: Buchstaben, Ziffern, `_`,
+  `-` und `.`, kleingeschrieben (`ACME` wird `acme`, auch in einer Datei); ein Element wird
+  nur in eine Norm der Liste seiner Art kopiert. Ein Projekt ohne Liste hat nur
   General; eines, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, das
   ältere Versionen ablehnen.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei

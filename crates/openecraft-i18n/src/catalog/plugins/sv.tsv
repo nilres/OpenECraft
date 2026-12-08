@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Nominell storlek, t.ex. 8 mm eller DN25
 None of the items is an interruption point	Inget av objekten är en avbrottspunkt
 Not a colour (#RRGGBB): {}	Ingen färg (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Inget tvärsnitt: {} (t.ex. 1.5 mm²)
-Not a name of a standard: {}	Inget namn på en standard: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Inget namn på en standard: {} (bara bokstäver, siffror, _ - .)
 Not a valid safety function: {}	Inte en giltig säkerhetsfunktion: {}
 Note, e.g. what the problem is	Anteckning, t.ex. vad problemet är
 Nothing to copy: devices are placed once	Inget att kopiera: apparater placeras bara en gång
@@ -1050,7 +1050,7 @@ Smallest web between holes	Minsta material mellan hål
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterar sidorna efter deras beteckning inom avsnitten: efter sidträdets nivåer (utan dem efter alla aspekter), efter koderna för en sidaspekt i den ordning de definierades, sedan efter sidnummer
 Spare terminals at the end of the strip	Reservplintar i slutet av plintraden
 Springback in percent of the angle	Återfjädring i procent av vinkeln
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Standarder åtskilda med kommatecken, första träffen vinner, t.ex. acme, nfpa; tomt: bara General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder åtskilda med kommatecken, första träffen vinner, t.ex. acme, nfpa; tomt: bara General; namn skrivs med gemener och innehåller bara bokstäver, siffror, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Börja om på varje sida vars beteckning (struktur och dokumentslag) skiljer sig från föregående sida
 Start and end are the same connection point	Början och slut är samma anslutningspunkt
 Start and end point of the line	Linjens start- och slutpunkt

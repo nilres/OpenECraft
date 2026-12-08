@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Условный проход, например 
 None of the items is an interruption point	Ни один из элементов не является точкой разрыва
 Not a colour (#RRGGBB): {}	Не цвет (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Не является сечением: {} (например 1.5 mm²)
-Not a name of a standard: {}	Не имя стандарта: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Не имя стандарта: {} (только буквы, цифры, _ - .)
 Not a valid safety function: {}	Недопустимая функция безопасности: {}
 Note, e.g. what the problem is	Примечание, например в чём проблема
 Nothing to copy: devices are placed once	Нечего копировать: устройства размещаются только один раз
@@ -1050,7 +1050,7 @@ Smallest web between holes	Минимальная перемычка между 
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
 Springback in percent of the angle	Пружинение в процентах от угла
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Стандарты через запятую, побеждает первое совпадение, напр. acme, nfpa; пусто: только General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарты через запятую, побеждает первое совпадение, напр. acme, nfpa; пусто: только General; имена пишутся строчными буквами и содержат только буквы, цифры, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Начинать заново на каждом листе, обозначение которого (структура и вид документа) отличается от предыдущего
 Start and end are the same connection point	Начало и конец – одна и та же точка подключения
 Start and end point of the line	Начальная и конечная точки линии

@@ -80,8 +80,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `pin_library_item` keeps an item with a standard of its list whatever stands in front of
   it and `resolve_library_item` tells where a key comes from. An item a standard shadows is
   not edited in the project: the edit is refused. The check `standards` lists the plot frames
-  of the pages and the plot style table taken from a standard further down the list than the
-  first that has their kind. A project without a list has General alone; one whose standards
+  of the pages taken from a standard further down the list than the first that has their
+  kind. Names of standards are folder names: letters, digits, `_`, `-` and `.`, in lower case
+  (`ACME` becomes `acme`, also in a file); an item is copied only into a standard of its
+  kind's list. A project without a list has General alone; one whose standards
   hold items is written in file format 9, which older versions refuse.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the

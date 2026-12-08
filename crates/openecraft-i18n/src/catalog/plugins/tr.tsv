@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Nominal çap, ör. 8 mm veya DN25
 None of the items is an interruption point	Öğelerin hiçbiri kesinti noktası değil
 Not a colour (#RRGGBB): {}	Renk değil (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Kesit değil: {} (ör. 1.5 mm²)
-Not a name of a standard: {}	Bir standart adı değil: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Bir standart adı değil: {} (yalnızca harfler, rakamlar, _ - .)
 Not a valid safety function: {}	Geçerli bir güvenlik fonksiyonu değil: {}
 Note, e.g. what the problem is	Not, ör. sorunun ne olduğu
 Nothing to copy: devices are placed once	Kopyalanacak bir şey yok: cihazlar yalnızca bir kez yerleştirilir
@@ -1050,7 +1050,7 @@ Smallest web between holes	Delikler arası en küçük ara
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sayfaları bölümler içinde tanımlarına göre sıralar: sayfa ağacının seviyelerine göre (seviye yoksa tüm yönlere göre), bir sayfa yönünün kodlarına tanımlanma sırasıyla, ardından sayfa numarasına göre
 Spare terminals at the end of the strip	Şeridin sonundaki yedek klemensler
 Springback in percent of the angle	Açının yüzdesi olarak geri esneme
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Virgülle ayrılmış standartlar, ilk eşleşme kazanır, ör. acme, nfpa; boş: yalnızca General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Virgülle ayrılmış standartlar, ilk eşleşme kazanır, ör. acme, nfpa; boş: yalnızca General; adlar küçük harfle yazılır ve yalnızca harf, rakam, _ - . içerir
 Start again on every page whose designation (structure and document kind) differs from the page before	Tanımı (yapı ve belge türü) önceki sayfadan farklı olan her sayfada yeniden başla
 Start and end are the same connection point	Başlangıç ve bitiş aynı bağlantı noktası
 Start and end point of the line	Çizginin başlangıç ve bitiş noktası

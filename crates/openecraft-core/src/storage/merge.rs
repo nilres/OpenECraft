@@ -205,6 +205,19 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // The file format of the merged index: the newer of the two sides, and the newest when the
+    // merged standards hold items (one side added them, the other wrote the older format).
+    if m.index || name == "project.json" {
+        let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
+        let content = holds_standards(&merged).then_some(crate::model::NEWEST_FORMAT);
+        if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
+            if let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") {
+                if let Some((_, value)) = project.iter_mut().find(|(key, _)| key == "format") {
+                    *value = Node::Value(format.into());
+                }
+            }
+        }
+    }
     // The pages are files of their own and name their identifiers by the id of a row: a row one
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
@@ -315,6 +328,24 @@ fn to_keys(node: &mut Node) {
 }
 
 /// The layout an index names.
+/// The file format an index names (`project.format`).
+fn format_of(index: &Node) -> Option<u32> {
+    let Node::Map(fields) = index else { return None };
+    let Some(Node::Map(project)) = get(fields, "project") else { return None };
+    match get(project, "format") {
+        Some(Node::Value(Value::Number(format))) => Some(format.as_u64().unwrap_or(0) as u32),
+        _ => None,
+    }
+}
+
+/// Whether a standard of the index holds an item (`project.standards.libraries`).
+fn holds_standards(index: &Node) -> bool {
+    let Node::Map(fields) = index else { return false };
+    let Some(Node::Map(project)) = get(fields, "project") else { return false };
+    let Some(Node::Map(standards)) = get(project, "standards") else { return false };
+    matches!(get(standards, "libraries"), Some(Node::Map(libraries)) if libraries.iter().any(|(_, library)| !empty(library)))
+}
+
 fn layout_of(index: &Node) -> Option<u32> {
     let Node::Map(fields) = index else { return None };
     match fields.iter().find(|(key, _)| key == "layout") {

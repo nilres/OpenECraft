@@ -1927,7 +1927,6 @@ The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
-The plot style table comes from standard {}, further down the list than {}	Plotstilstabellen kommer från standarden {}, längre ner i listan än {}
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
 The project file {} is missing	Projektfilen {} saknas

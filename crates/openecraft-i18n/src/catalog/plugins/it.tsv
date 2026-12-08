@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Diametro nominale, ad es. 8 mm o DN25
 None of the items is an interruption point	Nessuno degli elementi è un punto di interruzione
 Not a colour (#RRGGBB): {}	Non è un colore (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Non è una sezione: {} (ad es. 1.5 mm²)
-Not a name of a standard: {}	Non è un nome di norma: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Non è un nome di norma: {} (solo lettere, cifre, _ - .)
 Not a valid safety function: {}	Funzione di sicurezza non valida: {}
 Note, e.g. what the problem is	Nota, ad es. in cosa consiste il problema
 Nothing to copy: devices are placed once	Niente da copiare: i dispositivi si posizionano una sola volta
@@ -1050,7 +1050,7 @@ Smallest web between holes	Nervatura minima tra i fori
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Ordina le pagine per designazione all'interno delle sezioni: per i livelli dell'albero delle pagine (senza di essi per tutti gli aspetti), per i codici di un aspetto di pagina nell'ordine della loro definizione, poi per numero di pagina
 Spare terminals at the end of the strip	Morsetti di riserva alla fine della morsettiera
 Springback in percent of the angle	Ritorno elastico in percentuale dell'angolo
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Norme separate da virgole, vince la prima corrispondenza, ad es. acme, nfpa; vuoto: solo General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Norme separate da virgole, vince la prima corrispondenza, ad es. acme, nfpa; vuoto: solo General; i nomi sono scritti in minuscolo e contengono solo lettere, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Ricomincia a ogni pagina la cui designazione (struttura e tipo di documento) differisce dalla pagina precedente
 Start and end are the same connection point	Inizio e fine sono lo stesso punto di connessione
 Start and end point of the line	Punto iniziale e finale della linea

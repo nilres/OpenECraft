@@ -960,3 +960,27 @@ fn a_dictionary_both_branches_add_merges_without_a_conflict() {
     assert!(conflicts.is_empty(), "{conflicts:?}");
     assert_eq!(join_folder(&out).languages.dictionary.keys().collect::<Vec<_>>(), ["Motor", "Pump"]);
 }
+
+#[test]
+fn a_merged_index_takes_the_format_its_standards_need() {
+    use crate::model::{FORMAT, NEWEST_FORMAT};
+    let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
+    let mut base = demo_project();
+    base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
+    // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
+    // are a conflict that keeps ours, the format must not take their change alone.
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.standards.libraries.entry("nfpa".into()).or_default().plot_frame.push(frame("B"));
+    theirs.standards.libraries.clear();
+    let (files, conflicts) = merge_files(&split(&base).unwrap(), &split(&ours).unwrap(), &split(&theirs).unwrap());
+    assert_eq!(conflicts, ["project.oecp: project.standards"]);
+    let merged = join(&files).unwrap().0;
+    assert!(merged.standards.libraries.contains_key("nfpa"));
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(NEWEST_FORMAT));
+    // Both sides without standards: the older format stays.
+    let plain = demo_project();
+    let mut renamed = plain.clone();
+    renamed.info.name = "Renamed".into();
+    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
+}

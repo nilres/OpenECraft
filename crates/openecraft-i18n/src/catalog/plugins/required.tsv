@@ -1076,7 +1076,7 @@ Not a colour (#RRGGBB): {}	Keine Farbe (#RRGGBB): {}	Pas une couleur (#RRGGBB) :
 Not a corner: {}	Keine Ecke: {}	Pas un coin : {}	No es una esquina: {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Kein Querschnitt: {} (z. B. 1.5 mm²)	Pas une section : {} (p. ex. 1.5 mm²)	No es una sección: {} (p. ej. 1.5 mm²)
 Not a direction: {}	Keine Richtung: {}	Pas une direction : {}	No es una dirección: {}
-Not a name of a standard: {}	Kein Name einer Norm: {}	Pas un nom de norme : {}	No es un nombre de norma: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Kein Name einer Norm: {} (nur Buchstaben, Ziffern, _ - .)	Pas un nom de norme : {} (lettres, chiffres, _ - . uniquement)	No es un nombre de norma: {} (solo letras, dígitos, _ - .)
 Not a point: {}	Kein Punkt: {}	Pas un point : {}	No es un punto: {}
 Not a symbol: {}	Kein Symbol: {}	Ce n'est pas un symbole : {}	No es un símbolo: {}
 Not a valid safety function: {}	Keine gültige Sicherheitsfunktion: {}	Fonction de sécurité non valide : {}	Función de seguridad no válida: {}
@@ -1600,7 +1600,7 @@ Sorts the pages by their designation within the sections: by the levels of the p
 Spare terminals at the end of the strip	Reserveklemmen am Ende der Leiste	Bornes de réserve en fin de bornier	Bornes de reserva al final de la regleta
 Springback in percent of the angle	Rückfederung in Prozent des Winkels	Retour élastique en pourcentage de l'angle	Recuperación elástica en porcentaje del ángulo
 Stair: its name	Treppe: ihr Name	Escalier : son nom	Escalera: su nombre
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Normen durch Kommas getrennt, der erste Treffer gewinnt, z. B. acme, nfpa; leer: nur General	Normes séparées par des virgules, la première correspondance l'emporte, p. ex. acme, nfpa ; vide : General seule	Normas separadas por comas, gana la primera coincidencia, p. ej. acme, nfpa; vacío: solo General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normen durch Kommas getrennt, der erste Treffer gewinnt, z. B. acme, nfpa; leer: nur General; Namen werden kleingeschrieben und enthalten nur Buchstaben, Ziffern, _ - .	Normes séparées par des virgules, la première correspondance l'emporte, p. ex. acme, nfpa ; vide : General seule ; les noms sont écrits en minuscules et ne contiennent que lettres, chiffres, _ - .	Normas separadas por comas, gana la primera coincidencia, p. ej. acme, nfpa; vacío: solo General; los nombres se escriben en minúsculas y solo contienen letras, dígitos, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Neu beginnen auf jeder Seite, deren Kennzeichnung (Struktur und Dokumentart) von der vorigen Seite abweicht	Recommencer à chaque page dont la désignation (structure et type de document) diffère de la page précédente	Empezar de nuevo en cada página cuya designación (estructura y tipo de documento) difiere de la página anterior
 Start along the segment, 0 … 1	Anfang entlang des Segments, 0 … 1	Début le long du segment, 0 … 1	Inicio a lo largo del segmento, 0 … 1
 Start and end are the same connection point	Anfang und Ende sind derselbe Anschluss	Le début et la fin sont le même point de raccordement	El inicio y el final son el mismo punto de conexión

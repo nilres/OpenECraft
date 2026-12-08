@@ -100,6 +100,40 @@ impl Standards {
         (!name.is_empty() && !dots && !device && name.chars().all(fits)).then_some(name)
     }
 
+    /// Brings the names of a file or a plugin (`ACME`, ` iec `) to the form the commands use
+    /// ([`Standards::name`]): the lists keep each name once and drop names no folder can have,
+    /// pins to such a name go, and libraries whose names meet are merged (the items of the first
+    /// win). A library under a name no folder can have keeps it: no list names it, so it is not
+    /// used, nor is one under `general` (General's items are the project's own fields).
+    pub fn normalize_names(&mut self) {
+        fn fix(list: &mut Vec<String>) {
+            let mut out: Vec<String> = Vec::with_capacity(list.len());
+            for name in list.iter().filter_map(|n| Standards::name(n)) {
+                if !out.contains(&name) {
+                    out.push(name);
+                }
+            }
+            *list = out;
+        }
+        fix(&mut self.order);
+        self.kinds.values_mut().for_each(fix);
+        for pins in self.pins.values_mut() {
+            pins.retain(|_, standard| Standards::name(standard).map(|name| *standard = name).is_some());
+        }
+        self.pins.retain(|_, pins| !pins.is_empty());
+        if self.libraries.keys().any(|name| Standards::name(name).is_some_and(|n| n != *name)) {
+            for (name, library) in std::mem::take(&mut self.libraries) {
+                let name = Standards::name(&name).unwrap_or(name);
+                match self.libraries.get_mut(&name) {
+                    Some(first) => first.absorb(library),
+                    None => {
+                        self.libraries.insert(name, library);
+                    }
+                }
+            }
+        }
+    }
+
     /// The list a lookup of `kind` walks: the kind's own, else the project's, each standard
     /// once and General last.
     pub fn list(&self, kind: &str) -> Vec<&str> {
@@ -146,6 +180,26 @@ impl Library {
     pub fn is_empty(&self) -> bool {
         let Library { plot_frame, macros, page_template, plot_style_table, extra } = self;
         plot_frame.is_empty() && macros.is_empty() && page_template.is_empty() && plot_style_table.is_none() && extra.is_empty()
+    }
+
+    /// Takes the items of `other` whose keys this library does not have.
+    fn absorb(&mut self, other: Library) {
+        fn add<T>(list: &mut Vec<T>, more: Vec<T>, key: impl Fn(&T) -> &str) {
+            for item in more {
+                if !list.iter().any(|x| key(x) == key(&item)) {
+                    list.push(item);
+                }
+            }
+        }
+        add(&mut self.plot_frame, other.plot_frame, |f| &f.name);
+        add(&mut self.macros, other.macros, |m| &m.name);
+        add(&mut self.page_template, other.page_template, |t| &t.name);
+        if self.plot_style_table.is_none() {
+            self.plot_style_table = other.plot_style_table;
+        }
+        if self.extra.is_empty() {
+            self.extra = other.extra;
+        }
     }
 
     pub fn shelf(&self) -> Shelf<'_> {
@@ -225,6 +279,21 @@ impl Project {
     /// The items of General: the project's own fields.
     pub fn general_shelf(&self) -> Shelf<'_> {
         Shelf { plot_frame: &self.forms.frames, macros: &self.layout.macros, page_template: &self.page_templates, plot_style_table: self.plot_table.as_ref() }
+    }
+
+    /// Drops the pin of `key` of `kind` to General once General no longer has the item: deleting
+    /// General's item ends the choice made for it, and the check sees the standards again.
+    pub fn drop_general_pin(&mut self, kind: &str, key: &str) {
+        if self.general_shelf().has(kind, key) {
+            return;
+        }
+        let Some(pins) = self.standards.pins.get_mut(kind) else { return };
+        if pins.get(key).is_some_and(|s| s == GENERAL) {
+            pins.remove(key);
+        }
+        if pins.is_empty() {
+            self.standards.pins.remove(kind);
+        }
     }
 
     /// The items of the standard `standard` (`general`: the project's own fields).

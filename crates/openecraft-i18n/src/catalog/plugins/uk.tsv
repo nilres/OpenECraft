@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Номінальний розмір, напр. 8
 None of the items is an interruption point	Жоден з елементів не є точкою розриву
 Not a colour (#RRGGBB): {}	Не колір (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Не є перерізом: {} (напр. 1.5 mm²)
-Not a name of a standard: {}	Не назва стандарту: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Не назва стандарту: {} (лише літери, цифри, _ - .)
 Not a valid safety function: {}	Недійсна функція безпеки: {}
 Note, e.g. what the problem is	Примітка, напр. у чому полягає проблема
 Nothing to copy: devices are placed once	Нічого копіювати: пристрої розміщуються лише один раз
@@ -1050,7 +1050,7 @@ Smallest web between holes	Найменша перемичка між отвор
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортує сторінки в межах розділів за їхнім позначенням: за рівнями дерева сторінок (без них за всіма аспектами), за кодами аспекту сторінки в порядку їх визначення, потім за номером сторінки
 Spare terminals at the end of the strip	Резервні клеми в кінці колодки
 Springback in percent of the angle	Пружинення у відсотках від кута
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Стандарти через кому, перемагає перший збіг, напр. acme, nfpa; порожньо: лише General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарти через кому, перемагає перший збіг, напр. acme, nfpa; порожньо: лише General; назви пишуться малими літерами й містять лише літери, цифри, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Починати знову на кожній сторінці, позначення якої (структура і вид документа) відрізняється від попередньої
 Start and end are the same connection point	Початок і кінець – одна й та сама точка підключення
 Start and end point of the line	Початкова й кінцева точки лінії

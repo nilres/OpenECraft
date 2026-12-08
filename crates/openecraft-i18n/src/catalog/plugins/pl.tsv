@@ -691,7 +691,7 @@ Nominal size, e.g. 8 mm or DN25	Średnica nominalna, np. 8 mm lub DN25
 None of the items is an interruption point	Żaden z elementów nie jest punktem przerwania
 Not a colour (#RRGGBB): {}	To nie jest kolor (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	To nie jest przekrój: {} (np. 1.5 mm²)
-Not a name of a standard: {}	To nie jest nazwa normy: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	To nie jest nazwa normy: {} (tylko litery, cyfry, _ - .)
 Not a valid safety function: {}	To nie jest prawidłowa funkcja bezpieczeństwa: {}
 Note, e.g. what the problem is	Notatka, np. na czym polega problem
 Nothing to copy: devices are placed once	Nic do skopiowania: urządzenia umieszcza się tylko raz
@@ -1051,7 +1051,7 @@ Smallest web between holes	Najmniejszy mostek między otworami
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sortuje strony według ich oznaczenia w obrębie sekcji: według poziomów drzewa stron (bez nich według wszystkich aspektów), według kodów aspektu strony w kolejności ich definicji, następnie według numeru strony
 Spare terminals at the end of the strip	Zaciski rezerwowe na końcu listwy
 Springback in percent of the angle	Sprężynowanie w procentach kąta
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Normy oddzielone przecinkami, wygrywa pierwsze trafienie, np. acme, nfpa; puste: tylko General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddzielone przecinkami, wygrywa pierwsze trafienie, np. acme, nfpa; puste: tylko General; nazwy są zapisywane małymi literami i zawierają tylko litery, cyfry, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Zacznij od nowa na każdej stronie, której oznaczenie (struktura i rodzaj dokumentu) różni się od poprzedniej strony
 Start and end are the same connection point	Początek i koniec to ten sam punkt przyłączenia
 Start and end point of the line	Punkt początkowy i końcowy linii

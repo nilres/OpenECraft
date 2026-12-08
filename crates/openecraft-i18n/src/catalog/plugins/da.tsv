@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Nominel størrelse, f.eks. 8 mm eller DN25
 None of the items is an interruption point	Ingen af elementerne er et afbrydelsespunkt
 Not a colour (#RRGGBB): {}	Ikke en farve (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Ikke et tværsnit: {} (f.eks. 1.5 mm²)
-Not a name of a standard: {}	Ikke et navn på en standard: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Ikke et navn på en standard: {} (kun bogstaver, cifre, _ - .)
 Not a valid safety function: {}	Ikke en gyldig sikkerhedsfunktion: {}
 Note, e.g. what the problem is	Bemærkning, f.eks. hvad problemet er
 Nothing to copy: devices are placed once	Intet at kopiere: enheder placeres kun én gang
@@ -1050,7 +1050,7 @@ Smallest web between holes	Mindste materiale mellem huller
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
 Springback in percent of the angle	Tilbagefjedring i procent af vinklen
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Standarder adskilt med kommaer, første match vinder, f.eks. acme, nfpa; tom: kun General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder adskilt med kommaer, første match vinder, f.eks. acme, nfpa; tom: kun General; navne skrives med små bogstaver og indeholder kun bogstaver, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Start forfra på hver side, hvis betegnelse (struktur og dokumenttype) afviger fra den forrige side
 Start and end are the same connection point	Start og slut er det samme tilslutningspunkt
 Start and end point of the line	Linjens start- og slutpunkt

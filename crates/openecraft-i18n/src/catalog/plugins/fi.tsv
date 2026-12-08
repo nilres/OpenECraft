@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Nimelliskoko, esim. 8 mm tai DN25
 None of the items is an interruption point	Mikään kohteista ei ole katkospiste
 Not a colour (#RRGGBB): {}	Ei väri (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Ei poikkipinta-ala: {} (esim. 1.5 mm²)
-Not a name of a standard: {}	Ei standardin nimi: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Ei standardin nimi: {} (vain kirjaimet, numerot, _ - .)
 Not a valid safety function: {}	Ei kelvollinen turvatoiminto: {}
 Note, e.g. what the problem is	Huomautus, esim. mikä ongelma on
 Nothing to copy: devices are placed once	Ei kopioitavaa: laitteet sijoitetaan vain kerran
@@ -1050,7 +1050,7 @@ Smallest web between holes	Pienin kannas reikien välissä
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Lajittelee sivut tunnuksensa mukaan osioiden sisällä: sivupuun tasojen mukaan (ilman niitä kaikkien aspektien mukaan), sivuaspektin koodien määrittelyjärjestyksen mukaan, sitten sivunumeron mukaan
 Spare terminals at the end of the strip	Varariviliittimet riman lopussa
 Springback in percent of the angle	Takaisinjousto prosentteina kulmasta
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Pilkuin erotetut standardit, ensimmäinen osuma voittaa, esim. acme, nfpa; tyhjä: vain General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Pilkuin erotetut standardit, ensimmäinen osuma voittaa, esim. acme, nfpa; tyhjä: vain General; nimet kirjoitetaan pienillä kirjaimilla ja sisältävät vain kirjaimia, numeroita, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Aloita alusta jokaisella sivulla, jonka tunnus (rakenne ja dokumenttilaji) poikkeaa edellisestä sivusta
 Start and end are the same connection point	Alku ja loppu ovat sama liitäntäpiste
 Start and end point of the line	Viivan alku- ja loppupiste

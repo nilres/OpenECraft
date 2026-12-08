@@ -683,7 +683,7 @@ Nominal size, e.g. 8 mm or DN25	公称尺寸，例如 8 mm 或 DN25
 None of the items is an interruption point	没有一个元素是中断点
 Not a colour (#RRGGBB): {}	不是颜色（#RRGGBB）：{}
 Not a cross-section: {} (e.g. 1.5 mm²)	不是截面积：{}（例如 1.5 mm²）
-Not a name of a standard: {}	不是标准名称：{}
+Not a name of a standard: {} (letters, digits, _ - . only)	不是标准名称：{}（仅限字母、数字、_ - .）
 Not a valid safety function: {}	不是有效的安全功能：{}
 Note, e.g. what the problem is	注释，例如问题是什么
 Nothing to copy: devices are placed once	没有可复制的内容：设备只放置一次
@@ -1042,7 +1042,7 @@ Smallest web between holes	孔间最小筋宽
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
 Spare terminals at the end of the strip	端子排末端的备用端子
 Springback in percent of the angle	回弹量，以角度的百分比表示
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	以逗号分隔的标准，先匹配者优先，如 acme, nfpa；留空：仅 General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	以逗号分隔的标准，先匹配者优先，如 acme, nfpa；留空：仅 General；名称以小写书写，仅含字母、数字、_ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	在标识（结构和文档类型）与前一页不同的每一页重新开始
 Start and end are the same connection point	起点和终点是同一个连接点
 Start and end point of the line	线的起点和终点

@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Névleges méret, pl. 8 mm vagy DN25
 None of the items is an interruption point	Egyik elem sem megszakítási pont
 Not a colour (#RRGGBB): {}	Nem szín (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Nem keresztmetszet: {} (pl. 1.5 mm²)
-Not a name of a standard: {}	Nem szabványnév: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Nem szabványnév: {} (csak betűk, számjegyek, _ - .)
 Not a valid safety function: {}	Nem érvényes biztonsági funkció: {}
 Note, e.g. what the problem is	Megjegyzés, pl. mi a probléma
 Nothing to copy: devices are placed once	Nincs mit másolni: a készülékeket csak egyszer lehet elhelyezni
@@ -1050,7 +1050,7 @@ Smallest web between holes	Legkisebb anyaghíd a furatok között
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Rendezi az oldalakat a szakaszokon belül a jelölésük szerint: az oldalfa szintjei szerint (ezek nélkül minden aspektus szerint), egy oldalaspektus kódjainak definiálási sorrendje szerint, majd oldalszám szerint
 Spare terminals at the end of the strip	Tartalék sorkapcsok a léc végén
 Springback in percent of the angle	Visszarugózás a szög százalékában
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Vesszővel elválasztott szabványok, az első találat nyer, pl. acme, nfpa; üres: csak General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Vesszővel elválasztott szabványok, az első találat nyer, pl. acme, nfpa; üres: csak General; a nevek kisbetűsek, és csak betűket, számjegyeket, _ - . jeleket tartalmaznak
 Start again on every page whose designation (structure and document kind) differs from the page before	Újrakezdés minden olyan oldalnál, amelynek jelölése (struktúra és dokumentumfajta) eltér az előző oldalétól
 Start and end are the same connection point	A kezdet és a vég ugyanaz a csatlakozási pont
 Start and end point of the line	A vonal kezdő- és végpontja

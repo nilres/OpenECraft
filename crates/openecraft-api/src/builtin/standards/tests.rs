@@ -19,11 +19,14 @@ fn the_list_pins_and_items_of_standards_are_commands() {
     run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
     assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "general");
 
-    // An item copied into a standard that is not in the list changes nothing.
-    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "IEC" })).unwrap();
-    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["in"], json!(["general"]));
+    // Only into a standard of the list: a name no list has would hold the item unused.
+    let refused = run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "IEC" })).unwrap_err();
+    assert!(refused.contains("iec") && refused.contains("general"), "{refused}");
+    assert!(s.project().unwrap().standards.libraries.is_empty());
     let shown = run(&mut s, "set_standards", json!({ "order": "IEC, iec, general" })).unwrap();
     assert_eq!(shown["order"], json!(["iec", "general"]));
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "IEC" })).unwrap();
+    let shown = run(&mut s, "list_standards", json!({})).unwrap();
     assert_eq!(shown["items"], json!({ "iec": { "plot_frame": 1 } }));
     let resolved = run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap();
     assert_eq!((resolved["standard"].clone(), resolved["in"].clone()), (json!("iec"), json!(["iec", "general"])));
@@ -77,12 +80,12 @@ fn the_list_pins_and_items_of_standards_are_commands() {
 }
 
 #[test]
-fn macros_templates_and_the_plot_style_table_of_a_standard_are_used_and_not_edited_in_general() {
+fn macros_and_templates_of_a_standard_are_used_and_not_edited_in_general() {
     let mut s = demo_session();
     let page = s.project().unwrap().pages[0].name.clone();
     run(&mut s, "save_page_template", json!({ "page": page, "name": "Motor page" })).unwrap();
-    run(&mut s, "copy_library_item", json!({ "kind": "page_template", "key": "Motor page", "standard": "acme" })).unwrap();
     run(&mut s, "set_standards", json!({ "order": "acme" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "page_template", "key": "Motor page", "standard": "acme" })).unwrap();
     let listed = run(&mut s, "list_page_templates", json!({})).unwrap();
     let motor = listed.as_array().unwrap().iter().find(|t| t["name"] == "Motor page").unwrap().clone();
     assert_eq!((motor["standard"].clone(), motor["builtin"].clone()), (json!("acme"), json!(false)));
@@ -108,9 +111,9 @@ fn the_check_lists_used_items_from_standards_further_down() {
         run(&mut s, "set_frame", json!({ "name": name })).unwrap();
     }
     assert!(standards_issues(&s).is_empty());
+    run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F1", "standard": "nfpa" })).unwrap();
     run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "F2", "standard": "iec" })).unwrap();
-    run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
     // F2 of IEC comes from further down the list than NFPA, but no page uses it.
     assert!(standards_issues(&s).is_empty());
     run(&mut s, "set_default_frame", json!({ "name": "F2" })).unwrap();
@@ -161,8 +164,8 @@ fn changes_that_leave_pages_without_their_frame_are_refused_naming_the_pages() {
 fn keys_are_trimmed_unpins_need_a_pin_and_an_order_of_commas_is_none() {
     let mut s = demo_session();
     run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
-    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "iec" })).unwrap();
     run(&mut s, "set_standards", json!({ "order": "iec" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "iec" })).unwrap();
     assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": " Client " })).unwrap()["standard"], "iec");
     run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "general" })).unwrap();
     assert_eq!(s.project().unwrap().standards.pins["plot_frame"]["Client"], "general");
@@ -176,4 +179,34 @@ fn keys_are_trimmed_unpins_need_a_pin_and_an_order_of_commas_is_none() {
     assert_eq!(shown["kinds"], json!({}));
     let shown = run(&mut s, "set_standards", json!({ "order": "," })).unwrap();
     assert_eq!(shown["order"], json!(["general"]));
+}
+
+#[test]
+fn names_read_from_a_file_are_those_the_commands_use() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let frame = openecraft_core::frame::PlotFrame { name: "Client".into(), ..Default::default() };
+    prj.standards.libraries.entry("ACME".into()).or_default().plot_frame.push(frame.clone());
+    prj.standards.libraries.entry(" acme ".into()).or_default().plot_frame.push(openecraft_core::frame::PlotFrame { name: "Other".into(), ..frame.clone() });
+    prj.standards.libraries.entry("general".into()).or_default().plot_frame.push(frame);
+    prj.standards.order = vec!["ACME".into(), "a/b".into(), "acme".into()];
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("Client".into(), "ACME".into());
+    let mut s = with_project(prj);
+    let shown = run(&mut s, "list_standards", json!({})).unwrap();
+    assert_eq!(shown["order"], json!(["acme", "general"]));
+    assert_eq!(shown["pins"], json!({ "plot_frame": { "Client": "acme" } }));
+    assert_eq!(shown["items"]["acme"], json!({ "plot_frame": 2 }));
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "acme");
+    run(&mut s, "remove_library_item", json!({ "kind": "plot_frame", "key": "Other", "standard": "ACME" })).unwrap();
+}
+
+#[test]
+fn deleting_generals_item_drops_its_pin_to_general() {
+    let mut s = demo_session();
+    run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "iec" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "iec" })).unwrap();
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "general" })).unwrap();
+    run(&mut s, "delete_frame", json!({ "name": "Client" })).unwrap();
+    assert!(s.project().unwrap().standards.pins.is_empty());
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": "Client" })).unwrap()["standard"], "iec");
 }

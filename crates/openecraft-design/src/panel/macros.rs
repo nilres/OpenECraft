@@ -107,6 +107,7 @@ pub fn save_macro(prj: &mut Project, m: PanelMacro) -> Result<(), String> {
 pub fn remove_macro(prj: &mut Project, name: &str) -> Result<(), String> {
     prj.refuse_shadowed("macro", name)?;
     prj.layout.macros.retain(|m| m.name != name);
+    prj.drop_general_pin("macro", name);
     Ok(())
 }
 

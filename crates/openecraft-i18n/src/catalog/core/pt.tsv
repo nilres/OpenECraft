@@ -1927,7 +1927,6 @@ The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
-The plot style table comes from standard {}, further down the list than {}	A tabela de estilos de plotagem vem da norma {}, mais abaixo na lista que {}
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project file {} is missing	O arquivo de projeto {} está faltando

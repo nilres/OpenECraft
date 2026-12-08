@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Jmenovitá světlost, např. 8 mm nebo DN25
 None of the items is an interruption point	Žádný z prvků není bod přerušení
 Not a colour (#RRGGBB): {}	Není barva (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Nejde o průřez: {} (např. 1.5 mm²)
-Not a name of a standard: {}	Není název normy: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Není název normy: {} (jen písmena, číslice, _ - .)
 Not a valid safety function: {}	Neplatná bezpečnostní funkce: {}
 Note, e.g. what the problem is	Poznámka, např. v čem je problém
 Nothing to copy: devices are placed once	Nic ke kopírování: přístroje se umisťují jen jednou
@@ -1050,7 +1050,7 @@ Smallest web between holes	Nejmenší můstek mezi otvory
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
 Springback in percent of the angle	Odpružení v procentech úhlu
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Normy oddělené čárkami, vyhrává první shoda, např. acme, nfpa; prázdné: jen General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddělené čárkami, vyhrává první shoda, např. acme, nfpa; prázdné: jen General; názvy se píší malými písmeny a obsahují jen písmena, číslice, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Začít znovu na každé stránce, jejíž označení (struktura a druh dokumentu) se liší od předchozí stránky
 Start and end are the same connection point	Začátek a konec jsou stejný přípojný bod
 Start and end point of the line	Počáteční a koncový bod čáry

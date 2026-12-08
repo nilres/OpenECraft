@@ -115,15 +115,12 @@ pub fn run_builtin(prj: &Project, an: &Analysis) -> Vec<Issue> {
     issues
 }
 
-/// The library items a standard can hold that the project uses, by kind and key, as far as it
-/// records them: the plot frames of its pages, and the plot style table when it has pages.
-/// Macros and page templates are copied where they are used and are not recorded.
+/// The library items a standard can hold that the project uses, by kind and key, as far as the
+/// check can tell one taken from further down: the plot frames of its pages. Macros and page
+/// templates are copied where they are used; the plot style table has one key, so the first
+/// standard holding it is the one it comes from.
 fn used_library_keys(prj: &Project) -> std::collections::BTreeSet<(&'static str, String)> {
-    let mut out: std::collections::BTreeSet<(&'static str, String)> = (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect();
-    if !prj.pages.is_empty() {
-        out.insert(("plot_style_table", openecraft_core::model::standards::ONE.to_string()));
-    }
-    out
+    (0..prj.pages.len()).map(|i| ("plot_frame", openecraft_core::frame::page_frame_name(prj, i).to_string())).collect()
 }
 
 /// Library items the project uses (`used`) taken from a standard further down the list than
@@ -132,10 +129,7 @@ fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static st
     use openecraft_core::issue;
     prj.lower_standard_items(used)
         .into_iter()
-        .map(|l| match l.kind {
-            "plot_style_table" => issue!(Severity::Warning, None, "The plot style table comes from standard {}, further down the list than {}", l.standard, l.first),
-            _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
-        })
+        .map(|l| issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first))
         .collect()
 }
 

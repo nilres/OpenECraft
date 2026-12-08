@@ -32,8 +32,8 @@ the client's standard only has to hold what differs, NFPA supplies the rest, and
   that way on every path; the commands refuse them. A project without a list resolves everything from General
   as before. The commands of the built-in plugin `standards` (`list_standards`, `set_standards`,
   `pin_library_item`, `copy_library_item`, `remove_library_item`, `resolve_library_item`) read and change
-  them. The check `standards` lists only items the project uses (the plot frames of its pages, the plot style
-  table) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
+  them. The check `standards` lists only items the project uses (the plot frames of its pages; the plot
+  style table has one key and always comes from the first standard holding it) that come from further down: in the ACME-over-NFPA setup above the NFPA items nobody places, and the
   pinned ones, give no warning; macros and page templates are copied where they are used and are not listed.
   A pin holds for every use of its key, not yet per placed object. A change of the list or a removal from a
   standard that would leave a page without the plot frame it uses is refused, naming the pages; an import of

@@ -83,8 +83,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lo quita, `pin_library_item` mantiene un elemento con una norma de su lista sea lo que sea
   lo que esté delante y `resolve_library_item` dice de dónde viene una clave. Un elemento
   que una norma oculta no se edita en el proyecto: el cambio se rechaza. La comprobación
-  `standards` lista los marcos de las páginas y la tabla de estilos de trazado tomados de
-  una norma más abajo en la lista que la primera que tiene su tipo. Un proyecto sin lista
+  `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que
+  la primera que tiene su tipo. Los nombres de normas son nombres de carpeta: letras,
+  dígitos, `_`, `-` y `.`, en minúsculas (`ACME` pasa a ser `acme`, también en un archivo);
+  un elemento solo se copia en una norma de la lista de su tipo. Un proyecto sin lista
   solo tiene General; uno cuyas normas contienen elementos se escribe en el formato de
   archivo 9, que las versiones anteriores rechazan.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el

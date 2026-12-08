@@ -690,7 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Nominale diameter, bijv. 8 mm of DN25
 None of the items is an interruption point	Geen van de elementen is een onderbrekingspunt
 Not a colour (#RRGGBB): {}	Geen kleur (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Geen doorsnede: {} (bijv. 1.5 mm²)
-Not a name of a standard: {}	Geen naam van een norm: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	Geen naam van een norm: {} (alleen letters, cijfers, _ - .)
 Not a valid safety function: {}	Geen geldige veiligheidsfunctie: {}
 Note, e.g. what the problem is	Notitie, bijv. wat het probleem is
 Nothing to copy: devices are placed once	Niets te kopiëren: apparaten worden maar één keer geplaatst
@@ -1050,7 +1050,7 @@ Smallest web between holes	Kleinste brug tussen boringen
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorteert de pagina's binnen de secties op hun aanduiding: op de niveaus van de paginaboom (zonder niveaus op alle aspecten), op de codes van een pagina-aspect in de volgorde van hun definitie, daarna op paginanummer
 Spare terminals at the end of the strip	Reserveklemmen aan het einde van de strook
 Springback in percent of the angle	Terugvering in procent van de hoek
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	Normen gescheiden door komma's, de eerste treffer wint, bijv. acme, nfpa; leeg: alleen General
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normen gescheiden door komma's, de eerste treffer wint, bijv. acme, nfpa; leeg: alleen General; namen worden in kleine letters geschreven en bevatten alleen letters, cijfers, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Opnieuw beginnen bij elke pagina waarvan de aanduiding (structuur en documentsoort) verschilt van de vorige pagina
 Start and end are the same connection point	Begin en eind zijn hetzelfde aansluitpunt
 Start and end point of the line	Begin- en eindpunt van de lijn

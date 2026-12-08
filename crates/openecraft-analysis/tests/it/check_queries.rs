@@ -102,6 +102,9 @@ fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pa
     let direct = (check.run)(&prj, &Analysis::default()).unwrap();
     assert_eq!(direct.len(), 1, "{direct:?}");
     assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct);
+    // The Turkish text names the standards in its own order: the frame comes from IEC, below NFPA.
+    let turkish = openecraft_i18n::with_lang(openecraft_i18n::Lang::Tr, || direct[0].message());
+    assert!(turkish.contains("listede nfpa standardından daha aşağıdaki iec standardından"), "{turkish}");
     // The list and the frames of the pages are what it reads.
     prj.standards.order = vec!["iec".into(), "nfpa".into()];
     assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());

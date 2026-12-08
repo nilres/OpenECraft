@@ -683,7 +683,7 @@ Nominal size, e.g. 8 mm or DN25	呼び径 (例: 8 mm または DN25)
 None of the items is an interruption point	中断ポイントである要素がありません
 Not a colour (#RRGGBB): {}	色ではありません（#RRGGBB）: {}
 Not a cross-section: {} (e.g. 1.5 mm²)	断面積ではありません: {} (例: 1.5 mm²)
-Not a name of a standard: {}	規格の名前ではありません: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	規格の名前ではありません: {} (英字、数字、_ - . のみ)
 Not a valid safety function: {}	有効な安全機能ではありません: {}
 Note, e.g. what the problem is	注記 (例: 問題の内容)
 Nothing to copy: devices are placed once	コピーするものがありません: デバイスは一度だけ配置されます
@@ -1042,7 +1042,7 @@ Smallest web between holes	穴間の最小残し幅
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Spare terminals at the end of the strip	端子台の末尾の予備端子
 Springback in percent of the angle	角度に対するスプリングバック (%)
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	カンマ区切りの規格。最初に一致したものが優先 (例: acme, nfpa)。空: General のみ
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	カンマ区切りの規格。最初に一致したものが優先 (例: acme, nfpa)。空: General のみ。名前は小文字で書かれ、英字、数字、_ - . のみを含みます
 Start again on every page whose designation (structure and document kind) differs from the page before	識別子 (構造と文書種別) が前のページと異なるページごとに番号をリセットする
 Start and end are the same connection point	始点と終点が同じ接続ポイントです
 Start and end point of the line	線の始点と終点

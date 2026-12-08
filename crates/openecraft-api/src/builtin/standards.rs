@@ -38,7 +38,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "set_standards",
         help: tr_const!("Sets the standards of the project in their order; General always comes last and may only be named there"),
         params: &[
-            param("order", Kind::Str, tr_const!("Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone")),
+            param("order", Kind::Str, tr_const!("Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only")),
             optional("kind", Kind::Str, tr_const!("Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list")),
         ],
         run: |c, a| c.edit(|p| set_order(p, a)),
@@ -102,7 +102,7 @@ fn kind_of(a: &Args, name: &str) -> Result<&'static str, String> {
 }
 
 fn standard_of(text: &str) -> Result<String, String> {
-    Standards::name(text).ok_or_else(|| tr_fmt!("Not a name of a standard: {}", text.trim()))
+    Standards::name(text).ok_or_else(|| tr_fmt!("Not a name of a standard: {} (letters, digits, _ - . only)", text.trim()))
 }
 
 /// The standards of `text` in their order, General left out; `None` for an empty text.
@@ -145,7 +145,7 @@ fn keep_frames(prj: &Project, before: &[String]) -> Result<(), String> {
 
 fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let order = order_of(a.req("order"))?;
-    let (before, kept) = (found_frames(prj), prj.standards.clone());
+    let before = found_frames(prj);
     match a.str("kind").filter(|k| !k.trim().is_empty()) {
         Some(_) => {
             let kind = kind_of(a, "kind")?;
@@ -157,10 +157,7 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         None => prj.standards.order = order.unwrap_or_default(),
     }
-    if let Err(e) = keep_frames(prj, &before) {
-        prj.standards = kept;
-        return Err(e);
-    }
+    keep_frames(prj, &before)?;
     Ok(show(prj))
 }
 
@@ -246,6 +243,11 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let kind = kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
+    // Only into a standard of the kind's list: one no list names would hold it unused.
+    let list = prj.standards.list(kind);
+    if !list.contains(&standard.as_str()) {
+        return Err(tr_fmt!("The standard {} is not in the list of {}: {}", standard, kind, list.join(", ")));
+    }
     let from = match a.str("from").filter(|f| !f.trim().is_empty()) {
         Some(from) => standard_of(from)?,
         None => prj.resolve(kind, key).map(|r| r.standard.to_string()).ok_or_else(|| tr_fmt!("No standard of the project has {} {}", kind, key))?,
@@ -259,7 +261,7 @@ fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let kind = kind_of(a, "kind")?;
     let key = a.req("key").trim();
     let standard = other_standard(a)?;
-    let (before, kept) = (found_frames(prj), prj.standards.clone());
+    let before = found_frames(prj);
     let lib = prj.standards.libraries.get_mut(&standard).filter(|l| l.shelf().has(kind, key)).ok_or_else(|| tr_fmt!("The standard {} has no {} {}", standard, kind, key))?;
     put(lib, kind, key, None)?;
     if lib.is_empty() {
@@ -268,10 +270,7 @@ fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if prj.standards.pins.get(kind).and_then(|p| p.get(key)) == Some(&standard) {
         unpin(prj, kind, key);
     }
-    if let Err(e) = keep_frames(prj, &before) {
-        prj.standards = kept;
-        return Err(e);
-    }
+    keep_frames(prj, &before)?;
     resolve_of(prj, kind, key)
 }
 

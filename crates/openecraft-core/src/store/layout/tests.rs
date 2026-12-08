@@ -917,6 +917,12 @@ fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too
     assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::NEWEST_FORMAT);
     folder.commit(&crate::store::Changeset::between(Some(&standards), &prj).unwrap()).unwrap();
     assert_eq!(format(), crate::model::FORMAT);
+    // A manifest left damaged (a merge with conflict markers) is kept and counted, the commit goes through.
+    let damaged = "<<<<<<< ours\n{}\n=======\n{}\n>>>>>>> theirs\n";
+    std::fs::write(&folder.manifest_path, damaged).unwrap();
+    let saved = folder.commit(&crate::store::Changeset::between(Some(&prj), &standards).unwrap()).unwrap();
+    assert_eq!(saved.foreign, 1);
+    assert_eq!(std::fs::read_to_string(&folder.manifest_path).unwrap(), damaged);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 

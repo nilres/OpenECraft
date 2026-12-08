@@ -683,7 +683,7 @@ Nominal size, e.g. 8 mm or DN25	호칭경(예: 8 mm 또는 DN25)
 None of the items is an interruption point	중단점인 요소가 없습니다
 Not a colour (#RRGGBB): {}	색이 아님(#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	단면적이 아닙니다: {}(예: 1.5 mm²)
-Not a name of a standard: {}	표준 이름이 아닙니다: {}
+Not a name of a standard: {} (letters, digits, _ - . only)	표준 이름이 아닙니다: {} (문자, 숫자, _ - .만)
 Not a valid safety function: {}	유효한 안전 기능이 아님: {}
 Note, e.g. what the problem is	메모(예: 문제 내용)
 Nothing to copy: devices are placed once	복사할 항목이 없습니다: 장치는 한 번만 배치됩니다
@@ -1042,7 +1042,7 @@ Smallest web between holes	구멍 사이 최소 웹
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	구역 내에서 페이지를 식별자순으로 정렬합니다: 페이지 트리의 레벨순(레벨이 없으면 모든 측면순), 페이지 측면 코드의 정의 순서, 그다음 페이지 번호순
 Spare terminals at the end of the strip	단자대 끝의 예비 단자
 Springback in percent of the angle	각도 대비 스프링백(%)
-Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone	쉼표로 구분한 표준, 먼저 일치하는 것이 우선 (예: acme, nfpa). 비우면 General만
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	쉼표로 구분한 표준, 먼저 일치하는 것이 우선 (예: acme, nfpa). 비우면 General만. 이름은 소문자로 쓰며 문자, 숫자, _ - .만 포함합니다
 Start again on every page whose designation (structure and document kind) differs from the page before	식별자(구조 및 문서 종류)가 이전 페이지와 다른 페이지마다 다시 시작
 Start and end are the same connection point	시작과 끝이 같은 연결 지점입니다
 Start and end point of the line	선의 시작점과 끝점

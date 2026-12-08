@@ -376,6 +376,7 @@ fn delete_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("The plot frame {} is in use", name));
         }
         prj.forms.frames.remove(i);
+        prj.drop_general_pin("plot_frame", name);
         Ok(json!({ "deleted": name }))
     })
 }
