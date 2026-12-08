@@ -1768,6 +1768,7 @@ Page templates (JSON) from another project	Szablony stron (JSON) z innego projek
 Page tree	Drzewo stron
 Page {} (deleted)	Strona {} (usunięta)
 Page {} ({})	Strona {} ({})
+Page {} cannot be told apart by its name, rename it first	Strony {} nie można odróżnić po nazwie, najpierw zmień jej nazwę
 Page {} is now page {}	Strona {} jest teraz stroną {}
 Page {} locked	Strona {} zablokowana
 Page {} – {}	Strona {} – {}

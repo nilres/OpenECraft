@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik proje
 Page tree	Oldalfa
 Page {} (deleted)	{}. oldal (törölve)
 Page {} ({})	{}. oldal ({})
+Page {} cannot be told apart by its name, rename it first	A(z) {} oldal nem különböztethető meg a nevéről, nevezze át előbb
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
 Page {} – {}	{}. oldal – {}

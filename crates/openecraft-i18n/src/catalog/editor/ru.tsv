@@ -1766,6 +1766,7 @@ Page templates (JSON) from another project	Шаблоны листов (JSON) и
 Page tree	Дерево листов
 Page {} (deleted)	Лист {} (удалён)
 Page {} ({})	Лист {} ({})
+Page {} cannot be told apart by its name, rename it first	Страницу {} нельзя отличить по имени, сначала переименуйте её
 Page {} is now page {}	Лист {} теперь лист {}
 Page {} locked	Лист {} заблокирован
 Page {} – {}	Лист {} – {}

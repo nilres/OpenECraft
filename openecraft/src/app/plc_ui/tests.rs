@@ -226,3 +226,19 @@ fn a_card_taken_out_of_its_station_is_one_step_and_keeps_its_other_settings() {
     app.session.undo();
     assert_eq!(app.session.prj.plc_cards[&card], before);
 }
+
+#[test]
+fn a_card_setting_that_readdresses_nothing_changes_only_the_cards() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    let before = project(&app.session);
+    let mut data = app.session.prj.plc_cards[&card].clone();
+    data.description.push('x');
+    data.rack = "3".into();
+    app.plc_action(&ctx, Action::Card(card.clone(), data.clone()));
+    app.session.commit(true);
+    assert_eq!(app.session.prj.plc_cards[&card], data);
+    assert_eq!(app.session.prj.pages, before.pages);
+    app.session.undo();
+    assert_eq!(project(&app.session), before);
+}

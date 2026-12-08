@@ -1786,6 +1786,7 @@ Page templates (JSON) from another project	Sivumallit (JSON) toisesta projektist
 Page tree	Sivupuu
 Page {} (deleted)	Sivu {} (poistettu)
 Page {} ({})	Sivu {} ({})
+Page {} cannot be told apart by its name, rename it first	Sivua {} ei voi erottaa nimestä, nimeä se ensin uudelleen
 Page {} is now page {}	Sivu {} on nyt sivu {}
 Page {} locked	Sivu {} lukittu
 Page {} – {}	Sivu {} – {}

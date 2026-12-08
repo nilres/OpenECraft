@@ -132,6 +132,9 @@ impl App {
                             })
                             .inner
                         });
+                        if !self.entry_runs(&h.item) {
+                            r.inner.clone().on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing")));
+                        }
                         if selected {
                             r.inner.scroll_to_me(None);
                         }

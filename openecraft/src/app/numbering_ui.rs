@@ -23,7 +23,7 @@ impl App {
         let st = &mut self.numbering_ui;
         st.devices.pages = if st.current_page { vec![page] } else { Vec::new() };
         st.devices.letters = st.letters.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect();
-        let plan = numbering::plan_devices(&self.session.prj, &st.devices);
+        let plan = numbering::plan_devices(&self.session.prj, &effective(&st.devices));
         window.open(&mut open).resizable(true).default_width(420.0).show(ctx, |ui| {
             ui.label(tr("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"));
             ui.add_space(4.0);

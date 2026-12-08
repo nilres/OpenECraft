@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Šablony stránek (JSON) z jiného pr
 Page tree	Strom stránek
 Page {} (deleted)	Stránka {} (odstraněna)
 Page {} ({})	Stránka {} ({})
+Page {} cannot be told apart by its name, rename it first	Stránku {} nelze rozlišit podle názvu, nejprve ji přejmenujte
 Page {} is now page {}	Stránka {} je nyní stránka {}
 Page {} locked	Stránka {} uzamčena
 Page {} – {}	Stránka {} – {}

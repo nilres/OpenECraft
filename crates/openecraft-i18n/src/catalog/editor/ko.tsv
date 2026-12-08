@@ -1735,6 +1735,7 @@ Page templates (JSON) from another project	다른 프로젝트의 페이지 템�
 Page tree	페이지 트리
 Page {} (deleted)	페이지 {}(삭제됨)
 Page {} ({})	페이지 {}({})
+Page {} cannot be told apart by its name, rename it first	{} 페이지는 이름으로 구별할 수 없습니다. 먼저 이름을 바꾸세요
 Page {} is now page {}	페이지 {}은(는) 이제 페이지 {}입니다
 Page {} locked	페이지 {} 잠김
 Page {} – {}	페이지 {} – {}

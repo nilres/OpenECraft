@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Modelos de página (JSON) de outro pr
 Page tree	Árvore de páginas
 Page {} (deleted)	Página {} (excluída)
 Page {} ({})	Página {} ({})
+Page {} cannot be told apart by its name, rename it first	A página {} não pode ser distinguida pelo nome, renomeie-a primeiro
 Page {} is now page {}	A página {} agora é a página {}
 Page {} locked	Página {} bloqueada
 Page {} – {}	Página {} – {}

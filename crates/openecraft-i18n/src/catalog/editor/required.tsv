@@ -2177,6 +2177,7 @@ Page tree	Seitenbaum	Arborescence des pages	Árbol de páginas
 Page {} (deleted)	Seite {} (gelöscht)	Page {} (supprimée)	Página {} (eliminada)
 Page {} ({})	Seite {} ({})	Page {} ({})	Página {} ({})
 Page {} added	Seite {} angelegt	Page {} ajoutée	Página {} añadida
+Page {} cannot be told apart by its name, rename it first	Seite {} lässt sich nicht an ihrem Namen erkennen, benennen Sie sie zuerst um	La page {} ne peut pas être distinguée par son nom, renommez-la d'abord	La página {} no se distingue por su nombre, cámbiele el nombre primero
 Page {} is now page {}	Seite {} ist jetzt Seite {}	La page {} est maintenant la page {}	La página {} ahora es la página {}
 Page {} locked	Seite {} gesperrt	Page {} verrouillée	Página {} bloqueada
 Page {} – {}	Seite {} – {}	Page {} – {}	Página {} – {}

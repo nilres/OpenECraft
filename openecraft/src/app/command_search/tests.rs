@@ -1,18 +1,10 @@
 use super::*;
 // uses of the module
 use super::super::App;
+use super::super::test_steps::{one_step, refused};
 use crate::session::Session;
 use openecraft_core::arrange::Align;
-use openecraft_core::model::Project;
 use std::collections::BTreeSet;
-
-fn project(session: &Session) -> Project {
-    Project::clone(&session.prj)
-}
-
-fn last_step(session: &Session) -> String {
-    session.history.log().entries().last().unwrap().txn.command.clone()
-}
 
 /// A project and the page with three symbols that stand at different places, with their ids.
 fn session() -> (Session, usize, BTreeSet<u64>) {
@@ -24,31 +16,6 @@ fn session() -> (Session, usize, BTreeSet<u64>) {
         ids.insert(s.id);
     }
     (Session::new(prj, None), page, ids)
-}
-
-/// Runs `f`, checks that it wrote one undo step named `name` that takes the project back exactly, and redoes it.
-fn one_step<R>(session: &mut Session, name: &str, f: impl FnOnce(&mut Session) -> R) -> R {
-    let before = project(session);
-    let rev = session.history.rev;
-    let r = f(session);
-    let after = project(session);
-    assert_ne!(after, before, "the step changed the project");
-    assert_eq!(session.history.rev, rev + 1, "one undo step");
-    assert_eq!(last_step(session), name);
-    session.undo();
-    assert_eq!(project(session), before);
-    session.redo();
-    assert_eq!(project(session), after);
-    r
-}
-
-fn refused<R: std::fmt::Debug>(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<R, String>) -> String {
-    let (before, rev, writes) = (project(session), session.history.rev, session.prj.writes());
-    let error = f(session).unwrap_err();
-    assert_eq!(project(session), before);
-    assert_eq!(session.history.rev, rev);
-    assert_eq!(session.prj.writes(), writes);
-    error
 }
 
 #[test]

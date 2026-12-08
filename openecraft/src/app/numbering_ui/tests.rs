@@ -1,6 +1,7 @@
 use super::*;
 // uses of the module
 use super::super::App;
+use super::super::test_steps::{one_step, refused};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::model::Project;
@@ -11,40 +12,6 @@ fn app() -> (egui::Context, App) {
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
     app.replace_project(openecraft_core::sample::demo_project(), None);
     (ctx, app)
-}
-
-fn project(session: &Session) -> Project {
-    Project::clone(&session.prj)
-}
-
-fn last_step(session: &Session) -> String {
-    session.history.log().entries().last().unwrap().txn.command.clone()
-}
-
-/// Runs `f`, checks that it wrote one undo step named `name` that takes the project back exactly, and redoes it.
-fn one_step<R>(session: &mut Session, name: &str, f: impl FnOnce(&mut Session) -> R) -> R {
-    let before = project(session);
-    let rev = session.history.rev;
-    let r = f(session);
-    let after = project(session);
-    assert_ne!(after, before, "the step changed the project");
-    assert_eq!(session.history.rev, rev + 1, "one undo step");
-    assert_eq!(last_step(session), name);
-    session.undo();
-    assert_eq!(project(session), before);
-    session.redo();
-    assert_eq!(project(session), after);
-    r
-}
-
-/// Runs `f`, which is refused: nothing changes and no step is recorded.
-fn refused<R: std::fmt::Debug>(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<R, String>) -> String {
-    let (before, rev, writes) = (project(session), session.history.rev, session.prj.writes());
-    let error = f(session).unwrap_err();
-    assert_eq!(project(session), before);
-    assert_eq!(session.history.rev, rev);
-    assert_eq!(session.prj.writes(), writes);
-    error
 }
 
 fn devices() -> DeviceNumbering {
@@ -140,4 +107,71 @@ fn the_window_draws_with_the_plugin_switched_off_and_writes_nothing() {
     assert!(app.numbering_ui.show_devices);
     assert_eq!(app.numbering_ui.devices.start, 5);
     assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes));
+}
+
+/// The page at row `i` without a designation, so that its full name is the name.
+fn bare(prj: &mut Project, i: usize, name: &str) {
+    let p = &mut prj.pages[i];
+    p.name = name.into();
+    p.function = Default::default();
+    p.location = Default::default();
+    p.assignment = Default::default();
+    p.other = Default::default();
+    p.designation = Default::default();
+}
+
+#[test]
+fn pages_that_cannot_be_told_apart_by_their_name_are_refused() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for case in ["blank", "comma", "untrimmed", "duplicate"] {
+        let mut prj = openecraft_core::sample::demo_project();
+        assert!(prj.pages.len() >= 4);
+        match case {
+            "blank" => bare(&mut prj, 1, " "),
+            "comma" => {
+                bare(&mut prj, 1, "1,2");
+                bare(&mut prj, 2, "1");
+                bare(&mut prj, 3, "2");
+            }
+            "untrimmed" => bare(&mut prj, 1, "3 "),
+            _ => {
+                bare(&mut prj, 1, "7");
+                bare(&mut prj, 2, "7");
+            }
+        }
+        let mut session = Session::new(prj, None);
+        let e = refused(&mut session, |s| number_devices(s, &plugins, &DeviceNumbering { pages: vec![1], ..devices() }));
+        assert!(e.contains("rename it first"), "{case}: {e}");
+        refused(&mut session, |s| number_pages(s, &plugins, &PageNumbering { pages: vec![1], ..Default::default() }));
+        refused(&mut session, |s| openecraft_panes::app::command_search::align_selection(s, &plugins, 1, &Default::default(), openecraft_core::arrange::Align::Left));
+        refused(&mut session, |s| openecraft_panes::app::command_search::distribute_selection(s, &plugins, 1, &Default::default(), true));
+    }
+}
+
+#[test]
+fn a_page_with_a_plain_name_is_numbered_alone() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let mut prj = openecraft_core::sample::demo_project();
+    bare(&mut prj, 1, "12");
+    assert_eq!(page_name(&prj, 1).unwrap(), "12");
+    assert!(page_name(&prj, 99).is_err());
+    let mut session = Session::new(prj, None);
+    number_devices(&mut session, &plugins, &DeviceNumbering { pages: vec![1], ..devices() }).unwrap();
+}
+
+#[test]
+fn a_blank_format_is_the_default_in_the_preview_and_in_the_command() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    let blank = DeviceNumbering { format: "  ".into(), start: 5, ..Default::default() };
+    assert_eq!(effective(&blank).format, DeviceNumbering::default().format);
+    assert_eq!(effective(&DeviceNumbering { format: "{n}".into(), ..blank.clone() }).format, "{n}");
+    let prj = openecraft_core::sample::demo_project();
+    let planned = openecraft_core::numbering::plan_devices(&prj, &effective(&blank));
+    assert!(!planned.is_empty());
+    let mut session = Session::new(prj, None);
+    let renamed = number_devices(&mut session, &plugins, &blank).unwrap();
+    assert_eq!(renamed, planned.len());
+    for (old, new) in planned {
+        assert!(session.prj.devices.contains_key(new.as_str()) || session.prj.pages.iter().flat_map(|p| &p.symbols).any(|s| s.tag == new), "{old} -> {new}");
+    }
 }

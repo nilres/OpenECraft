@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Sideskabeloner (JSON) fra et andet pr
 Page tree	Sidetræ
 Page {} (deleted)	Side {} (slettet)
 Page {} ({})	Side {} ({})
+Page {} cannot be told apart by its name, rename it first	Side {} kan ikke kendes på navnet, omdøb den først
 Page {} is now page {}	Side {} er nu side {}
 Page {} locked	Side {} er låst
 Page {} – {}	Side {} – {}

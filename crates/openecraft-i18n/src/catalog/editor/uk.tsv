@@ -1766,6 +1766,7 @@ Page templates (JSON) from another project	Шаблони сторінок (JSON
 Page tree	Дерево сторінок
 Page {} (deleted)	Сторінка {} (видалено)
 Page {} ({})	Сторінка {} ({})
+Page {} cannot be told apart by its name, rename it first	Сторінку {} не можна відрізнити за назвою, спершу перейменуйте її
 Page {} is now page {}	Сторінка {} тепер сторінка {}
 Page {} locked	Сторінку {} заблоковано
 Page {} – {}	Сторінка {} – {}

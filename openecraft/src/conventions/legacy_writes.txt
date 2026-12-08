@@ -54,11 +54,11 @@ openecraft/src/app/arrange_ui.rs 3
 openecraft/src/app/assistant_ui.rs 5
 openecraft/src/app/buildings_ui.rs 6
 openecraft/src/app/cable_rename.rs 1
-openecraft/src/app/commands_ui.rs 22
+openecraft/src/app/commands_ui.rs 20
 openecraft/src/app/cross_select_ui.rs 3
 openecraft/src/app/dock_ui.rs 3
 openecraft/src/app/drawing_ui.rs 24
-openecraft/src/app/engineering.rs 16
+openecraft/src/app/engineering.rs 15
 openecraft/src/app/field_ui.rs 24
 openecraft/src/app/files.rs 19
 openecraft/src/app/harness_ui.rs 1

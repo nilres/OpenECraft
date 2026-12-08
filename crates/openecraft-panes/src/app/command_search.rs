@@ -83,7 +83,7 @@ pub fn distribute_selection(session: &mut Session, plugins: &Plugins, page: usiz
 }
 
 fn arrange_selection(session: &mut Session, plugins: &Plugins, page: usize, command: &str, mut args: serde_json::Value) -> Result<usize, String> {
-    let name = session.prj.pages.get(page).map(openecraft_core::structure::page_full_name).ok_or_else(|| tr_fmt!("No page {}", page + 1))?;
+    let name = super::numbering_ui::page_name(&session.prj, page)?;
     args["page"] = name.into();
     let answer = super::plugins_ui::run_named(session, plugins, command, args)?;
     Ok(answer["moved"].as_u64().unwrap_or(0) as usize)

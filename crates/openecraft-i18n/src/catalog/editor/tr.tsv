@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Başka bir projeden sayfa şablonlar�
 Page tree	Sayfa ağacı
 Page {} (deleted)	Sayfa {} (silindi)
 Page {} ({})	Sayfa {} ({})
+Page {} cannot be told apart by its name, rename it first	{} numaralı sayfa adıyla ayırt edilemiyor, önce yeniden adlandırın
 Page {} is now page {}	{} sayfası artık {} sayfası
 Page {} locked	Sayfa {} kilitli
 Page {} – {}	Sayfa {} – {}

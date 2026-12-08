@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Șabloane de pagină (JSON) din alt p
 Page tree	Arborele paginilor
 Page {} (deleted)	Pagina {} (ștearsă)
 Page {} ({})	Pagina {} ({})
+Page {} cannot be told apart by its name, rename it first	Pagina {} nu poate fi deosebită după nume, redenumiți-o mai întâi
 Page {} is now page {}	Pagina {} este acum pagina {}
 Page {} locked	Pagina {} este blocată
 Page {} – {}	Pagina {} – {}

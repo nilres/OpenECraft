@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Sidmallar (JSON) från ett annat proj
 Page tree	Sidträd
 Page {} (deleted)	Sida {} (borttagen)
 Page {} ({})	Sida {} ({})
+Page {} cannot be told apart by its name, rename it first	Sida {} går inte att skilja åt på namnet, byt namn först
 Page {} is now page {}	Sida {} är nu sida {}
 Page {} locked	Sida {} låst
 Page {} – {}	Sida {} – {}

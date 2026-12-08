@@ -1,19 +1,11 @@
 use super::*;
 // uses of the module
 use super::super::App;
+use super::super::test_steps::{one_step, project, refused};
 use crate::session::Session;
 use openecraft_api::Plugins;
 use openecraft_core::config::{ConfigOption, Configuration, Rule};
 use openecraft_core::macros::{from_page, MacroLibrary};
-use openecraft_core::model::Project;
-
-fn project(session: &Session) -> Project {
-    Project::clone(&session.prj)
-}
-
-fn last_step(session: &Session) -> String {
-    session.history.log().entries().last().unwrap().txn.command.clone()
-}
 
 /// The demo's motor page as page macro "Motor" and its control page as "Control".
 fn library() -> MacroLibrary {
@@ -39,32 +31,6 @@ fn configured() -> Session {
         rules: vec![rule("Motor", "NAME=Conveyor {LINE}", "STARTER=DOL"), rule("Control", "", "")],
     };
     Session::new(prj, None)
-}
-
-/// Runs `f`, checks that it wrote one undo step named `name` that takes the project back exactly, and redoes it.
-fn one_step<R>(session: &mut Session, name: &str, f: impl FnOnce(&mut Session) -> R) -> R {
-    let before = project(session);
-    let rev = session.history.rev;
-    let r = f(session);
-    let after = project(session);
-    assert_ne!(after, before, "the step changed the project");
-    assert_eq!(session.history.rev, rev + 1, "one undo step");
-    assert_eq!(last_step(session), name);
-    session.undo();
-    assert_eq!(project(session), before);
-    session.redo();
-    assert_eq!(project(session), after);
-    r
-}
-
-/// Runs `f`, which is refused: nothing changes and no step is recorded.
-fn refused<R: std::fmt::Debug>(session: &mut Session, f: impl FnOnce(&mut Session) -> Result<R, String>) -> String {
-    let (before, rev, writes) = (project(session), session.history.rev, session.prj.writes());
-    let error = f(session).unwrap_err();
-    assert_eq!(project(session), before);
-    assert_eq!(session.history.rev, rev);
-    assert_eq!(session.prj.writes(), writes);
-    error
 }
 
 fn app() -> (egui::Context, App) {
@@ -210,4 +176,16 @@ fn a_rule_added_after_drawing_is_one_step_and_drawing_again_writes_nothing() {
     assert_eq!(app.session.history.rev, rev + 1);
     draw(&ctx, &mut app);
     assert_eq!(app.session.history.rev, rev + 1);
+}
+
+#[test]
+fn the_pane_with_the_plugin_switched_off_draws_and_writes_nothing() {
+    let (ctx, mut app) = app();
+    app.plugins.set_enabled("configurator", false);
+    let (rev, writes) = (app.session.history.rev, app.session.prj.writes());
+    for _ in 0..2 {
+        draw(&ctx, &mut app);
+    }
+    assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes));
+    assert!(!app.session.has_open_ops());
 }

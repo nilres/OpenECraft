@@ -19,6 +19,11 @@ impl App {
         let mut cfg = self.session.prj.configuration.clone();
         let shown = cfg.clone();
         ui.scope(|ui| {
+            // With the plugin switched off the whole pane is read only: its commands and its steps are one function.
+            if !rules_on {
+                ui.disable();
+                ui.label(tr_fmt!("The plugin {} is switched off", tr("Configurator")));
+            }
             ui.weak(tr("Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders."));
             ui.separator();
             ui.label(RichText::new(tr("Options")).strong());
@@ -74,18 +79,15 @@ impl App {
                     });
                     ui.add(egui::TextEdit::singleline(&mut r.values).hint_text(tr("e.g. NAME=Pump; POWER={POWER}")).desired_width(220.0));
                     ui.add(egui::TextEdit::singleline(&mut r.condition).hint_text(tr("e.g. STARTER=DOL")).desired_width(170.0));
-                    if ui.add_enabled_ui(rules_on, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).inner.clicked() {
+                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
                         steps.push(Step::RemoveRule(i, shown.rules[i].clone()));
                     }
                     ui.end_row();
                 }
             });
             ui.horizontal(|ui| {
-                if ui.add_enabled_ui(rules_on && !page_macros.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Rule"))).inner.clicked() {
+                if ui.add_enabled_ui(!page_macros.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Rule"))).inner.clicked() {
                     steps.push(Step::AddRule(page_macros[0].0.clone()));
-                }
-                if !rules_on {
-                    ui.weak(tr_fmt!("The plugin {} is switched off", tr("Configurator")));
                 }
                 if page_macros.is_empty() {
                     ui.weak(tr("The macro library has no page macros (Macros › Save page as macro…)."));

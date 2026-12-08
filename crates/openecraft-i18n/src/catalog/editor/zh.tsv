@@ -1738,6 +1738,7 @@ Page templates (JSON) from another project	来自其他项目的页模板 (JSON)
 Page tree	页树
 Page {} (deleted)	页 {}（已删除）
 Page {} ({})	页 {}（{}）
+Page {} cannot be told apart by its name, rename it first	无法按名称区分第{}页，请先重命名
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
 Page {} – {}	页 {} – {}

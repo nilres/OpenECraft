@@ -1767,6 +1767,7 @@ Page templates (JSON) from another project	Paginasjablonen (JSON) uit een ander 
 Page tree	Paginaboom
 Page {} (deleted)	Pagina {} (verwijderd)
 Page {} ({})	Pagina {} ({})
+Page {} cannot be told apart by its name, rename it first	Pagina {} is niet aan haar naam te herkennen, hernoem haar eerst
 Page {} is now page {}	Pagina {} is nu pagina {}
 Page {} locked	Pagina {} vergrendeld
 Page {} – {}	Pagina {} – {}

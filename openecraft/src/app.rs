@@ -1716,4 +1716,6 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
 }
 
 #[cfg(test)]
+mod test_steps;
+#[cfg(test)]
 mod tests;

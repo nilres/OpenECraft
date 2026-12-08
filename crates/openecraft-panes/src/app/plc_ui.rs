@@ -67,6 +67,18 @@ pub fn plc_op(before: &Hardware, after: Hardware) -> TypedOp {
 /// would make one step per frame of a drag.
 pub fn open_card(session: &mut Session, card: &str, data: PlcCard) -> Result<(), String> {
     let prj: &Project = &session.prj;
+    let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
+    let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (openecraft_core::plc_hw::scheme_of(prj, card) == Scheme::Rockwell && old.slot != data.slot);
+    if !moved {
+        // Nothing is readdressed: only the card settings change, made from the project's own field.
+        let mut cards = prj.plc_cards.clone();
+        cards.insert(card.into(), data);
+        if cards == prj.plc_cards {
+            return Ok(());
+        }
+        let op = TypedOp::set_field(FieldValue::plc_cards(prj.plc_cards.clone()), FieldValue::plc_cards(cards));
+        return session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string());
+    }
     let mut next = prj.clone();
     openecraft_core::plc::set_card(&mut next, card, data);
     let ops = engine::diff(prj, &next);
