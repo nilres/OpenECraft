@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS parts (
     models TEXT
 );
 CREATE INDEX IF NOT EXISTS parts_catalog ON parts(catalog);
+CREATE INDEX IF NOT EXISTS parts_number_lower ON parts(lower(number));
 CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     number TEXT NOT NULL,
@@ -301,6 +302,17 @@ impl Backend for SqliteBackend {
             f(&read_part(r)?);
         }
         Ok(())
+    }
+
+    fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
+        // SQLite's lower() folds ASCII letters only: other numbers keep the full search.
+        if !number.is_ascii() {
+            let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
+            return Ok(self.candidates(&words, &[], true)?.into_iter().map(|p| p.number).collect());
+        }
+        let mut stmt = self.conn.prepare_cached("SELECT number FROM parts WHERE lower(number) = lower(?1)").map_err(err)?;
+        let rows = stmt.query_map([number], |r| r.get::<_, String>(0)).map_err(err)?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(err)
     }
 
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {

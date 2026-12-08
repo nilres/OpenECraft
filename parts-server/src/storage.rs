@@ -123,6 +123,12 @@ pub trait Backend: Send {
     /// Calls `f` with every part (with its models), one at a time, without holding
     /// all of them in memory.
     fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()>;
+    /// Numbers of the parts whose number is `number` in other letter case (and maybe
+    /// `number` itself). The default searches; a backend with an index overrides it.
+    fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
+        let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
+        Ok(self.candidates(&words, &[], true)?.into_iter().map(|p| p.number).collect())
+    }
     /// Number of parts per catalog id.
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>>;
     fn catalogs(&self) -> io::Result<Vec<Catalog>>;
@@ -282,9 +288,8 @@ impl Store {
 
     /// Number of a part that differs from `number` only in case.
     pub fn other_case(&self, number: &str) -> io::Result<Option<String>> {
-        let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
         let key = number.to_lowercase();
-        Ok(self.backend.candidates(&words, &[], true)?.into_iter().map(|p| p.number).find(|n| n != number && n.to_lowercase() == key))
+        Ok(self.backend.same_number_any_case(number)?.into_iter().find(|n| n != number && n.to_lowercase() == key))
     }
 
     fn candidates(&self, q: &PartQuery) -> io::Result<Vec<Part>> {
