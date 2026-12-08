@@ -395,6 +395,14 @@ impl Backend for SqliteBackend {
         row.map(|(name, data, packed)| Ok(StoredFile { id: id.into(), name, data: unpack_file(data, packed)? })).transpose()
     }
 
+    fn note(&self, key: &str) -> io::Result<Option<String>> {
+        self.conn.query_row("SELECT value FROM meta WHERE key = ?", [key], |r| r.get(0)).optional().map_err(err)
+    }
+
+    fn set_note(&mut self, key: &str, value: &str) -> io::Result<()> {
+        self.set_meta(key, value)
+    }
+
     fn file_ids(&self) -> io::Result<Vec<String>> {
         let mut stmt = self.conn.prepare("SELECT id FROM files").map_err(err)?;
         let ids = stmt.query_map([], |r| r.get(0)).map_err(err)?.collect::<Result<Vec<String>, _>>();

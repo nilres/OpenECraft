@@ -16,6 +16,9 @@ use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::Path;
 
+/// Key of the note of the last clean-up of unused files (see [`Store::collect_garbage_if_changed`]).
+const GARBAGE_NOTE: &str = "garbage_collected";
+
 pub use json::JsonBackend;
 pub use sqlite::{Compaction, SqliteBackend};
 
@@ -157,6 +160,14 @@ pub trait Backend: Send {
     fn file_ids(&self) -> io::Result<Vec<String>>;
     /// Those of `ids` that no part and no history entry refers to.
     fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>>;
+    /// A value the store keeps about itself (e.g. what the last clean-up saw). The
+    /// default keeps nothing, so anything that depends on it is simply done again.
+    fn note(&self, _key: &str) -> io::Result<Option<String>> {
+        Ok(None)
+    }
+    fn set_note(&mut self, _key: &str, _value: &str) -> io::Result<()> {
+        Ok(())
+    }
     /// Ids of the files a part and its history refer to.
     fn file_refs(&self, number: &str) -> io::Result<Vec<String>> {
         let current = self.part(number)?.map(|p| p.attachments).unwrap_or_default();
@@ -637,7 +648,30 @@ impl Store {
     /// Deletes all files nothing refers to any more (e.g. left by earlier versions).
     pub fn collect_garbage(&mut self) -> io::Result<usize> {
         let ids = self.backend.file_ids()?;
-        self.remove_unused(ids)
+        let n = self.remove_unused(ids)?;
+        let state = self.garbage_state()?;
+        if let Err(e) = self.backend.set_note(GARBAGE_NOTE, &state) {
+            log::warn!("clean-up not noted, it runs again at the next start: {e}");
+        }
+        Ok(n)
+    }
+
+    /// Like [`Store::collect_garbage`], but skipped (`None`) when neither the revision
+    /// nor the number of stored files changed since the last clean-up: the search for
+    /// unused files reads every part and its whole history, which takes many minutes
+    /// on a large database. Skipping never deletes anything; a file left over is then
+    /// removed by the next clean-up after a change.
+    pub fn collect_garbage_if_changed(&mut self) -> io::Result<Option<usize>> {
+        let state = self.garbage_state()?;
+        if self.backend.note(GARBAGE_NOTE)?.as_deref() == Some(state.as_str()) {
+            return Ok(None);
+        }
+        self.collect_garbage().map(Some)
+    }
+
+    /// What a clean-up depends on: the revision and the number of stored files.
+    fn garbage_state(&self) -> io::Result<String> {
+        Ok(format!("{} {}", self.revision, self.backend.file_ids()?.len()))
     }
 
     /// Inserts or replaces parts as one revision. Parts equal to the stored version

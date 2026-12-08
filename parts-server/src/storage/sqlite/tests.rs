@@ -295,6 +295,29 @@ fn plain_rows_of_earlier_versions_are_read_and_compacted() {
 }
 
 #[test]
+fn the_start_up_clean_up_is_skipped_until_something_changes() {
+    let path = temp_file("noted-clean-up.sqlite");
+    let orphan = |id: &str| {
+        let db = SqliteBackend::open(&path).unwrap();
+        db.conn.execute("INSERT INTO files (id, name, data) VALUES (?1, 'x.png', x'00')", [id]).unwrap();
+    };
+    let open = || Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    drop(open());
+    orphan("o1");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), Some(1), "first start: cleaned up");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), None, "nothing changed: skipped");
+    orphan("o2");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), Some(1), "a new file: cleaned up again");
+    let mut store = open();
+    store.put_parts("test", vec![macro_part("K9")]).unwrap();
+    assert!(store.collect_garbage_if_changed().unwrap().is_some(), "a new revision: cleaned up again");
+    assert_eq!(store.collect_garbage_if_changed().unwrap(), None);
+    drop(store);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
 fn numbers_in_other_case_are_found_through_the_index() {
     let store = |numbers: &[&str]| {
         let mut s = Store::with_backend(Box::new(SqliteBackend::in_memory().unwrap()), Vec::new()).unwrap();
