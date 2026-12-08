@@ -2604,6 +2604,7 @@ The modules no string takes yet in series, on the first inverter	Moduly, které 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
 The names of its pages follow	Názvy jeho stránek se změní s ním
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
+The object has changed in the meantime	Objekt se mezitím změnil
 The open project already has your version	Otevřený projekt již obsahuje vaši verzi
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Otevřený projekt má změny, které ještě nejsou uloženy na projektovém serveru. Budete dotázáni, zda je nejprve uložit; do kopie patří jen uložené změny.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otevřený projekt je místní obnovovací kopie tohoto projektu. Jeho změny nejsou na projektovém serveru a nepatří do kopie.
@@ -2619,6 +2620,8 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
 The plugin Check settings is switched off	Zásuvný modul Nastavení kontroly je vypnutý
+The plugin Devices is switched off	Zásuvný modul Přístroje je vypnutý
+The plugin Properties is switched off	Zásuvný modul Vlastnosti je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý
 The plugin of wiring is switched off	Plugin zapojování je vypnutý

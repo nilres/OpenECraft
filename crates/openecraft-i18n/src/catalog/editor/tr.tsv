@@ -2604,6 +2604,7 @@ The modules no string takes yet in series, on the first inverter	Henüz hiçbir 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Sunucudaki ad harf, rakam, boşluk, - _ . içerebilir (en çok 64 karakter).
 The names of its pages follow	Sayfalarının adları da değişir
 The new features of every version of OpenECraft, one page per version	OpenECraft'ın her sürümünün yeni özellikleri, sürüm başına bir sayfa
+The object has changed in the meantime	Nesne bu arada değişti
 The open project already has your version	Açık projede zaten sizin sürümünüz var
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Açık projede henüz proje sunucusuna kaydedilmemiş değişiklikler var. Önce kaydedilip kaydedilmeyeceği sorulur; kopyaya yalnızca kaydedilmiş değişiklikler dahildir.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
@@ -2619,6 +2620,8 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
 The plugin Check settings is switched off	Kontrol ayarları eklentisi kapalı
+The plugin Devices is switched off	Cihazlar eklentisi kapalı
+The plugin Properties is switched off	Özellikler eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı

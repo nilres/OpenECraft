@@ -444,6 +444,7 @@ No level {} in {}	Keine Ebene {} in {}	Pas de niveau {} dans {}	No hay nivel {} 
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
+No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
@@ -466,6 +467,7 @@ No symbol with id {}	Kein Symbol mit der ID {}	Aucun symbole avec l'ID {}	Ningú
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
+No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 Nominal size	Nennweite	Diamètre nominal	Diámetro nominal
 None	Keine	Aucun	Ninguno
 Not OK	Nicht OK	Non conforme	No conforme

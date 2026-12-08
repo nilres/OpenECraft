@@ -667,7 +667,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm
 No title block named {}	没有名为 {} 的标题栏
 No transformer: set {} first	无变压器：请先设置 {}
 No wire at {} / {} mm	{} / {} mm 处没有导线
-No wire with id {}	没有 ID 为 {} 的导线
 No work area named {}	没有名为 {} 的工作区
 Node name or id	节点名称或 ID
 Node {} exists already	节点 {} 已存在

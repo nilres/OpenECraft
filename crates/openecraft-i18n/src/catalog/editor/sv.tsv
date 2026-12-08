@@ -2604,6 +2604,7 @@ The modules no string takes yet in series, on the first inverter	Modulerna som i
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Namnet på servern består av bokstäver, siffror, blanksteg, - _ . (högst 64 tecken).
 The names of its pages follow	Namnen på dess sidor följer med
 The new features of every version of OpenECraft, one page per version	De nya funktionerna i varje version av OpenECraft, en sida per version
+The object has changed in the meantime	Objektet har ändrats under tiden
 The open project already has your version	Det öppna projektet har redan din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det öppna projektet har ändringar som ännu inte är sparade på projektservern. Du får frågan om de ska sparas först; endast sparade ändringar ingår i kopian.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
@@ -2619,6 +2620,8 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
 The plugin Check settings is switched off	Tillägget Kontrollinställningar är avstängt
+The plugin Devices is switched off	Tillägget Apparater är avstängt
+The plugin Properties is switched off	Tillägget Egenskaper är avstängt
 The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt
 The plugin of wiring is switched off	Inkopplingens plugin är avstängt

@@ -2604,6 +2604,7 @@ The modules no string takes yet in series, on the first inverter	I moduli che ne
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Il nome sul server richiede lettere, cifre, spazi, - _ . (fino a 64 caratteri).
 The names of its pages follow	I nomi delle sue pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
+The object has changed in the meantime	L'oggetto è stato modificato nel frattempo
 The open project already has your version	Il progetto aperto ha già la tua versione
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Il progetto aperto contiene modifiche non ancora salvate sul server di progetto. Ti verrà chiesto se salvarle prima; solo le modifiche salvate fanno parte della copia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Il progetto aperto è una copia di ripristino locale di questo progetto. Le sue modifiche non sono sul server di progetto e non fanno parte della copia.
@@ -2619,6 +2620,8 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
 The plugin Check settings is switched off	Il plugin Impostazioni di controllo è disattivato
+The plugin Devices is switched off	Il plugin Dispositivi è disattivato
+The plugin Properties is switched off	Il plugin Proprietà è disattivato
 The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
 The plugin of wiring is switched off	Il plugin della cablatura è disattivato

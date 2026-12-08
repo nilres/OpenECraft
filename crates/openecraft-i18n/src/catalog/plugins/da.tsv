@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Ingen tre lede
 No title block named {}	Intet tegningshoved med navnet {}
 No transformer: set {} first	Ingen transformer: angiv først {}
 No wire at {} / {} mm	Ingen ledning ved {} / {} mm
-No wire with id {}	Ingen ledning med id {}
 No work area named {}	Intet arbejdsområde med navnet {}
 Node name or id	Knudenavn eller id
 Node {} exists already	Knude {} findes allerede

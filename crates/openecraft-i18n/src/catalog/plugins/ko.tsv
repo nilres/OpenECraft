@@ -667,7 +667,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm 지
 No title block named {}	이름이 {}인 표제란이 없습니다
 No transformer: set {} first	변압기가 없습니다. 먼저 {}을(를) 설정하세요
 No wire at {} / {} mm	{} / {} mm 위치에 전선이 없습니다
-No wire with id {}	ID가 {}인 전선 없음
 No work area named {}	이름이 {}인 작업 영역 없음
 Node name or id	노드 이름 또는 ID
 Node {} exists already	노드 {}이(가) 이미 있습니다

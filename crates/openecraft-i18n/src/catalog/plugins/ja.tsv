@@ -667,7 +667,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に
 No title block named {}	{} という名前の表題欄はありません
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください
 No wire at {} / {} mm	{} / {} mm に電線はありません
-No wire with id {}	ID {} の電線はありません
 No work area named {}	{} という名前の作業領域はありません
 Node name or id	ノード名または ID
 Node {} exists already	ノード {} はすでに存在します

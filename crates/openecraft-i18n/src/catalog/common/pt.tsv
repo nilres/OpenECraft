@@ -401,6 +401,7 @@ No labeling scheme named {}	Nenhum esquema de etiquetagem com o nome {}
 No machine {}	Nenhuma máquina {}
 No macro named {}	Nenhuma macro chamada {}
 No page named {}	Nenhuma página chamada {}
+No page with id {}	Nenhuma página com o ID {}
 No page {}	Nenhuma página {}
 No part {}	Nenhuma peça {}
 No part {} in the project	Nenhuma peça {} no projeto
@@ -421,6 +422,7 @@ No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
+No wire with id {}	Nenhum fio com o ID {}
 Nominal size	Diâmetro nominal
 None	Nenhum
 Not OK	Não OK

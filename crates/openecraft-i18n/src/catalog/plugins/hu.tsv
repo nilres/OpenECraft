@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	A(z) {} / {} m
 No title block named {}	Nincs {} nevű szövegmező
 No transformer: set {} first	Nincs transzformátor: előbb állítsa be ezt: {}
 No wire at {} / {} mm	Nincs vezeték a(z) {} / {} mm helyen
-No wire with id {}	Nincs {} azonosítójú vezeték
 No work area named {}	Nincs {} nevű munkaterület
 Node name or id	Csomópont neve vagy azonosítója
 Node {} exists already	A(z) {} csomópont már létezik

@@ -401,6 +401,7 @@ No labeling scheme named {}	Inget märkningsschema med namnet {}
 No machine {}	Ingen maskin {}
 No macro named {}	Inget makro med namnet {}
 No page named {}	Ingen sida med namnet {}
+No page with id {}	Ingen sida med ID {}
 No page {}	Ingen sida {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen artikel {} i projektet
@@ -421,6 +422,7 @@ No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
 No user defined property {}	Ingen användardefinierad egenskap {}
+No wire with id {}	Ingen ledning med ID {}
 Nominal size	Nominell storlek
 None	Inga
 Not OK	Inte OK

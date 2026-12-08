@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	La {} / {} mm 
 No title block named {}	Niciun cartuș numit {}
 No transformer: set {} first	Niciun transformator: setați mai întâi {}
 No wire at {} / {} mm	Niciun conductor la {} / {} mm
-No wire with id {}	Niciun conductor cu ID-ul {}
 No work area named {}	Nicio zonă de lucru cu numele {}
 Node name or id	Nume sau ID nod
 Node {} exists already	Nodul {} există deja

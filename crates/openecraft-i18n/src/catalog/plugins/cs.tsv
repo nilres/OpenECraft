@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	V {} / {} mm s
 No title block named {}	Žádné rohové razítko s názvem {}
 No transformer: set {} first	Žádný transformátor: nejprve nastavte {}
 No wire at {} / {} mm	V místě {} / {} mm není žádný vodič
-No wire with id {}	Žádný vodič s ID {}
 No work area named {}	Žádná pracovní oblast s názvem {}
 Node name or id	Název nebo ID uzlu
 Node {} exists already	Uzel {} již existuje

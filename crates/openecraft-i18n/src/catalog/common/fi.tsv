@@ -401,6 +401,7 @@ No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
 No page named {}	Ei sivua nimeltä {}
+No page with id {}	Sivua tunnuksella {} ei ole
 No page {}	Sivua {} ei ole
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
@@ -421,6 +422,7 @@ No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
+No wire with id {}	Ei johtoa tunnisteella {}
 Nominal size	Nimelliskoko
 None	Ei mitään
 Not OK	Ei OK

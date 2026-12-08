@@ -401,6 +401,7 @@ No labeling scheme named {}	Nicio schemă de marcare cu numele {}
 No machine {}	Nu există mașina {}
 No macro named {}	Niciun macro cu numele {}
 No page named {}	Nicio pagină cu numele {}
+No page with id {}	Nu există nicio pagină cu ID-ul {}
 No page {}	Nu există pagina {}
 No part {}	Niciun articol {}
 No part {} in the project	Nicio piesă {} în proiect
@@ -421,6 +422,7 @@ No symbol with id {}	Niciun simbol cu ID-ul {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
 No title block of the project named {}	Niciun cartuș al proiectului numit {}
 No user defined property {}	Nu există proprietatea definită de utilizator {}
+No wire with id {}	Niciun conductor cu ID-ul {}
 Nominal size	Diametru nominal
 None	Niciuna
 Not OK	Nu este OK

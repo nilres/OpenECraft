@@ -71,7 +71,6 @@ openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/part_drop.rs 3
 openecraft/src/app/plc_ui.rs 1
 openecraft/src/app/projects_ui.rs 13
-openecraft/src/app/properties_panel.rs 32
 openecraft/src/app/properties_ui.rs 3
 openecraft/src/app/released_ui.rs 1
 openecraft/src/app/remote_ui.rs 5

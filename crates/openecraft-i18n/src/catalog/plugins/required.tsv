@@ -1053,7 +1053,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Bei {} / {} mm
 No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No transformer: set {} first	Kein Transformator: zuerst {} setzen	Pas de transformateur : définir d'abord {}	Sin transformador: defina primero {}
 No wire at {} / {} mm	Keine Leitung bei {} / {} mm	Aucun fil à {} / {} mm	No hay ningún hilo en {} / {} mm
-No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 No work area named {}	Kein Arbeitsbereich namens {}	Aucune zone de travail nommée {}	Ningún área de trabajo llamada {}
 Node id at the end	Knoten-ID am Ende	Identifiant du nœud à la fin	ID del nodo al final
 Node id at the start	Knoten-ID am Anfang	Identifiant du nœud au début	ID del nodo al inicio

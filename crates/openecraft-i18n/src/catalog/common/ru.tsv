@@ -401,6 +401,7 @@ No labeling scheme named {}	Нет схемы маркировки с имене
 No machine {}	Нет станка {}
 No macro named {}	Нет макроса с именем {}
 No page named {}	Нет листа с именем {}
+No page with id {}	Нет листа с идентификатором {}
 No page {}	Нет листа {}
 No part {}	Нет изделия {}
 No part {} in the project	Нет изделия {} в проекте
@@ -421,6 +422,7 @@ No symbol with id {}	Нет символа с ID {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
 No user defined property {}	Нет пользовательского свойства {}
+No wire with id {}	Нет провода с ID {}
 Nominal size	Условный проход
 None	Нет
 Not OK	Не OK

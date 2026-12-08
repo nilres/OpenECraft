@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm'de 
 No title block named {}	{} adında antet yok
 No transformer: set {} first	Transformatör yok: önce {} ayarlayın
 No wire at {} / {} mm	{} / {} mm konumunda tel yok
-No wire with id {}	{} kimlikli tel yok
 No work area named {}	{} adlı çalışma alanı yok
 Node name or id	Düğüm adı veya kimliği
 Node {} exists already	{} düğümü zaten var

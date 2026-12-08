@@ -42,6 +42,8 @@ pub struct GridState {
     /// Value key and text being edited (taken over when the field loses focus).
     pub editing: Option<(String, String)>,
     pub error: Option<String>,
+    /// A value was set or frozen since the owner last took this flag: the grid took a project to write to.
+    pub wrote: bool,
     /// Unit symbol the value of a quantity property is shown and typed in, by value key.
     pub units: std::collections::HashMap<String, String>,
 }
@@ -927,9 +929,11 @@ pub fn property_row(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut
     });
     if freeze {
         st.error = properties::freeze(prj, obj, k).err();
+        st.wrote = true;
     }
     if let Some(v) = commit {
         st.error = openecraft_core::tables::set_property(prj, obj, k, &v).err();
+        st.wrote = true;
     }
 }
 
@@ -999,9 +1003,9 @@ pub fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], 
     picked
 }
 
-/// Function definition of a symbol, with the definitions it can take.
-pub fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id: u64) {
-    let Some((_, s)) = properties::find_symbol(prj, symbol_id) else { return };
+/// Function definition of a symbol, with the definitions it can take; gives the key of the one picked.
+pub fn function_def_combo(ui: &mut egui::Ui, prj: &Project, symbol_id: u64) -> Option<String> {
+    let (_, s) = properties::find_symbol(prj, symbol_id)?;
     let current = functions::of_symbol(prj, s).map(|d| (d.key.clone(), d.title())).unwrap_or_default();
     let options: Vec<(String, String, bool)> = functions::fitting(prj, s).into_iter().map(|d| (d.key.clone(), d.title(), d.builtin)).collect();
     let mut chosen = None;
@@ -1013,7 +1017,5 @@ pub fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id: u64) 
             }
         }
     });
-    if let Some(k) = chosen {
-        let _ = functions::assign(prj, symbol_id, &k);
-    }
+    chosen
 }

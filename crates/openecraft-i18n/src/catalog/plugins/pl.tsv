@@ -675,7 +675,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	W {} / {} mm n
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No transformer: set {} first	Brak transformatora: najpierw ustaw {}
 No wire at {} / {} mm	Brak przewodu w punkcie {} / {} mm
-No wire with id {}	Brak przewodu o identyfikatorze {}
 No work area named {}	Brak obszaru roboczego o nazwie {}
 Node name or id	Nazwa lub identyfikator węzła
 Node {} exists already	Węzeł {} już istnieje

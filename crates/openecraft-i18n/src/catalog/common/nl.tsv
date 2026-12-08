@@ -401,6 +401,7 @@ No labeling scheme named {}	Geen markeringsschema met de naam {}
 No machine {}	Geen machine {}
 No macro named {}	Geen macro met de naam {}
 No page named {}	Geen pagina met de naam {}
+No page with id {}	Geen pagina met de ID {}
 No page {}	Geen pagina {}
 No part {}	Geen artikel {}
 No part {} in the project	Geen artikel {} in het project
@@ -421,6 +422,7 @@ No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
 No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
+No wire with id {}	Geen draad met id {}
 Nominal size	Nominale diameter
 None	Geen
 Not OK	Niet OK

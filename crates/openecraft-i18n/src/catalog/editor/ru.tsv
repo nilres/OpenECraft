@@ -2603,6 +2603,7 @@ The modules no string takes yet in series, on the first inverter	Модули, �
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Имя на сервере состоит из букв, цифр, пробелов, - _ . (до 64 символов).
 The names of its pages follow	Имена его листов меняются вместе с ним
 The new features of every version of OpenECraft, one page per version	Новые функции каждой версии OpenECraft, по странице на версию
+The object has changed in the meantime	Объект тем временем изменился
 The open project already has your version	Открытый проект уже содержит вашу версию
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	В открытом проекте есть изменения, ещё не сохранённые на сервере проектов. Вас спросят, сохранить ли их сначала; в копию входят только сохранённые изменения.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Открытый проект — локальная копия восстановления этого проекта. Его изменений нет на сервере проектов, и в копию они не входят.
@@ -2618,6 +2619,8 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
 The plastic covers of all panels of the field grids of every enclosure	Пластиковые крышки всех полей сеток полей каждого шкафа
 The plugin Check settings is switched off	Плагин «Настройки проверки» отключён
+The plugin Devices is switched off	Плагин «Устройства» отключён
+The plugin Properties is switched off	Плагин «Свойства» отключён
 The plugin of process engineering is switched off	Плагин технологии процессов отключён
 The plugin of the simulation is switched off	Плагин симуляции отключён
 The plugin of wiring is switched off	Плагин монтажа проводов отключён

@@ -401,6 +401,7 @@ No labeling scheme named {}	{} adlı etiketleme şeması yok
 No machine {}	{} makinesi yok
 No macro named {}	{} adlı makro yok
 No page named {}	{} adlı sayfa yok
+No page with id {}	{} kimlikli sayfa yok
 No page {}	{} sayfası yok
 No part {}	{} parçası yok
 No part {} in the project	Projede {} parçası yok
@@ -421,6 +422,7 @@ No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block of the project named {}	Projede {} adında antet yok
 No user defined property {}	{} kullanıcı tanımlı özelliği yok
+No wire with id {}	{} kimlikli tel yok
 Nominal size	Nominal çap
 None	Yok
 Not OK	Tamam değil

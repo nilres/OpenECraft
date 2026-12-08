@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	In {} / {} mm 
 No title block named {}	Nessun cartiglio di nome {}
 No transformer: set {} first	Nessun trasformatore: imposta prima {}
 No wire at {} / {} mm	Nessun conduttore a {} / {} mm
-No wire with id {}	Nessun conduttore con ID {}
 No work area named {}	Nessuna area di lavoro denominata {}
 Node name or id	Nome o ID del nodo
 Node {} exists already	Il nodo {} esiste già

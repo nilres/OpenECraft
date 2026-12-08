@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	В точке 
 No title block named {}	Нет основной надписи с именем {}
 No transformer: set {} first	Нет трансформатора: сначала задайте {}
 No wire at {} / {} mm	В точке {} / {} мм нет провода
-No wire with id {}	Нет провода с ID {}
 No work area named {}	Нет рабочей области с именем {}
 Node name or id	Имя или идентификатор узла
 Node {} exists already	Узел {} уже существует

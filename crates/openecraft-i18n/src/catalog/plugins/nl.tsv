@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Op {} / {} mm 
 No title block named {}	Geen titelblok met de naam {}
 No transformer: set {} first	Geen transformator: stel eerst {} in
 No wire at {} / {} mm	Geen draad op {} / {} mm
-No wire with id {}	Geen draad met id {}
 No work area named {}	Geen werkgebied met de naam {}
 Node name or id	Naam of ID van knooppunt
 Node {} exists already	Knooppunt {} bestaat al

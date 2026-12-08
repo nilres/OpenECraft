@@ -674,7 +674,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Kohdassa {} / 
 No title block named {}	Nimiötä {} ei ole
 No transformer: set {} first	Ei muuntajaa: aseta ensin {}
 No wire at {} / {} mm	Kohdassa {} / {} mm ei ole johdinta
-No wire with id {}	Ei johtoa tunnisteella {}
 No work area named {}	Ei työaluetta nimeltä {}
 Node name or id	Solmun nimi tai ID
 Node {} exists already	Solmu {} on jo olemassa
