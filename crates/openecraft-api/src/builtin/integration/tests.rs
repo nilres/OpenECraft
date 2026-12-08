@@ -109,3 +109,11 @@ fn the_kicad_imports_are_one_named_step_with_exact_undo_and_a_failure_changes_no
     refused(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "after": "no such page" }));
     refused(&p, &prj, "import_kicad_symbols", json!({ "symbols": NETLIST }));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["import_kicad_board", "import_kicad_symbols"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

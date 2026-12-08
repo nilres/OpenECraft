@@ -148,3 +148,10 @@ fn the_coordination_table_is_one_named_step_with_exact_undo_and_a_failure_change
     refused(&p, &one, "coordination_table", json!({ "upstream": "A.Q1" }));
     refused(&p, &prj, "coordination_table", json!({ "upstream": "A.Q1", "downstream": "B.F1", "remove": true }));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let name = "coordination_table";
+    assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+}

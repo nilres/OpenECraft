@@ -449,3 +449,11 @@ fn simulate_and_the_device_list_read_through_a_context_and_make_no_step() {
     assert!(refused(&c.plugins, &c.prj, "simulate", json!({ "scenario": "Nope" })).contains("Nope"));
     refused(&c.plugins, &c.prj, "simulate", json!({ "steps": "jump" }));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["simulate", "list_simulation_devices"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

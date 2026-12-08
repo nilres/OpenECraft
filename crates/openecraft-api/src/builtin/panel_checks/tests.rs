@@ -130,3 +130,11 @@ fn the_panel_checks_read_through_a_context_and_make_no_step() {
     assert!(refused(&p, &prj, "check_panel", json!({ "enclosure": "+CAB9" })).contains("+CAB9"));
     assert!(refused(&p, &prj, "panel_thermal", json!({ "enclosure": "+CAB9" })).contains("+CAB9"));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["check_panel", "panel_thermal"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

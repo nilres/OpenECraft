@@ -103,3 +103,11 @@ fn a_failing_report_page_command_changes_nothing_and_makes_no_step() {
     assert!(refused(&p, &prj, "set_report_page", json!({ "page": "No such page" })).contains("No such page"));
     assert!(refused(&p, &prj, "continue_report_page", json!({ "page": "1" })).contains("no report page"));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["set_report_page", "continue_report_page"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

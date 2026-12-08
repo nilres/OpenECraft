@@ -124,3 +124,11 @@ fn the_harness_reads_run_through_a_context_and_make_no_step() {
     assert!(refused(&p, &prj, "harness_data", json!({ "harness": "-WH9" })).contains("No harness"));
     assert!(refused(&p, &prj, "harness_topology", json!({ "harness": "-WH9" })).contains("No harness"));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["list_harnesses", "harness_data", "harness_topology"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

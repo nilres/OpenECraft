@@ -62,3 +62,10 @@ fn the_preplanning_tree_reads_through_a_context_and_makes_no_step() {
     let prj = step(&p, &prj, "add_segment", json!({ "name": "Plant" }), true, &[]);
     assert_eq!(read(&p, &prj, "preplanning", json!({})).unwrap(), tree_json(&prj));
 }
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let name = "preplanning";
+    assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+}
