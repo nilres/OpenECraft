@@ -72,6 +72,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
   ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
+- **Números de elemento**: cada elemento de biblioteca suministrado tiene un número según
+  el esquema de numeración de su tipo (disciplina, zona, categoría, grupo, puntos,
+  definición, símbolo y variante en un símbolo, `1.10.20.10.2.0.1.A` para el contacto
+  NA). `list_numbering_schemes` lista los esquemas con sus segmentos, `library_items
+  --kind symbol --prefix 1.10` los elementos suministrados de un tipo con sus números, en
+  orden de número. Los números se derivan, los archivos del proyecto no cambian.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
   `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un

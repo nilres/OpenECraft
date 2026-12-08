@@ -69,6 +69,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   start, the project never stores them. The first setting is `project.warn_moved`
   (a warning per line instead of reconnecting moved devices); the others of the
   settings dialog follow. In the browser only the program default and the project count.
+- **Item numbers**: every shipped library item has a number by the numbering scheme of
+  its kind (trade, area, category, group, points, definition, symbol and variant for a
+  symbol, `1.10.20.10.2.0.1.A` for the NO contact). `list_numbering_schemes` lists the
+  schemes with their segments, `library_items --kind symbol --prefix 1.10` the shipped
+  items of a kind with their numbers in number order. The numbers are derived, the
+  project files do not change.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
   folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as

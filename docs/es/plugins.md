@@ -216,7 +216,8 @@ característica se describe con los datos a los que afecta, por ejemplo
 `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` y
 `scoped_connections`; con `simulation_scenarios`, el proyecto guarda los escenarios de la
-simulación (`simulation.scenarios`). Los importadores pueden exigir características antes de devolver un
+simulación (`simulation.scenarios`); con `item_numbers`, el anfitrión numera los elementos de
+biblioteca suministrados según los esquemas de numeración de su tipo (`list_numbering_schemes`, `library_items`). Los importadores pueden exigir características antes de devolver un
 proyecto modificado; usar una CLI actualizada aparte no da estas características a un
 editor más antiguo.
 

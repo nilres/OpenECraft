@@ -1,0 +1,26 @@
+use super::*;
+use crate::builtin::testing::*;
+use crate::Effect;
+
+#[test]
+fn numbering_commands_run_through_plugins() {
+    let mut s = new_session();
+    for name in ["list_numbering_schemes", "library_items"] {
+        assert!(crate::builtin::TYPED.contains(&name) && s.plugins.command(name).unwrap().ctx.is_some(), "{name}");
+        assert_eq!(crate::builtin::effect(name), Effect::Read, "{name}");
+    }
+    let schemes = run(&mut s, "list_numbering_schemes", json!({})).unwrap();
+    let symbol = schemes["schemes"].as_array().unwrap().iter().find(|v| v["kind"] == "symbol").unwrap().clone();
+    assert_eq!(symbol["segments"].as_array().unwrap().len(), 8);
+    assert_eq!(symbol["tree_depth"], 3);
+    let contacts = run(&mut s, "library_items", json!({ "kind": "function_definition", "prefix": "1.10.20" })).unwrap();
+    let items = contacts["items"].as_array().unwrap();
+    assert!(items.iter().any(|v| v["key"] == "fn.no" && v["number"] == "1.10.20.10.2.0"));
+    assert!(items.iter().all(|v| v["number"].as_str().unwrap().starts_with("1.10.20.")));
+    let numbers: Vec<ItemNumber> = items.iter().map(|v| ItemNumber::parse(v["number"].as_str().unwrap()).unwrap()).collect();
+    assert!(numbers.windows(2).all(|w| w[0] <= w[1]), "in number order");
+    let frames = run(&mut s, "library_items", json!({ "kind": "plot_frame" })).unwrap();
+    assert_eq!(frames["count"].as_u64().unwrap() as usize, frames["items"].as_array().unwrap().len());
+    assert!(run(&mut s, "library_items", json!({ "kind": "rocket" })).is_err());
+    assert!(run(&mut s, "library_items", json!({ "kind": "symbol", "prefix": "1..2" })).is_err());
+}

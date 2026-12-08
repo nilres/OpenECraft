@@ -226,7 +226,8 @@ running host (`PROJECT_FEATURES` in `openecraft-api`); each is described with th
 it concerns, for example `directional_pin_contacts`, `explicit_wire_junctions`,
 `directed_junction_paths`, `fluid_port_roles`, `wire_hide_labels` and
 `scoped_connections`; with `simulation_scenarios` the project keeps the scenarios of the
-simulation (`simulation.scenarios`). Importers can require features before returning a changed
+simulation (`simulation.scenarios`); with `item_numbers` the host numbers the shipped library
+items by the numbering schemes of their kind (`list_numbering_schemes`, `library_items`). Importers can require features before returning a changed
 project; using a separate updated CLI does not give an older editor these features.
 
 | Request | Answer |

@@ -73,6 +73,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
   neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
+- **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
+  Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Punkte, Definition,
+  Symbol und Variante bei einem Symbol, `1.10.20.10.2.0.1.A` für den Schließer).
+  `list_numbering_schemes` listet die Schemata mit ihren Segmenten, `library_items --kind
+  symbol --prefix 1.10` die mitgelieferten Elemente einer Art mit ihren Nummern, nach
+  Nummer geordnet. Die Nummern werden abgeleitet, die Projektdateien ändern sich nicht.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
   `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular und Regelwerk sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
