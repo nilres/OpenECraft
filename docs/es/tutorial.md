@@ -45,7 +45,7 @@ pasos siguientes se pueden probar en él.
   en mitad del guardado puede dejar una mezcla de archivos antiguos y nuevos; conserve
   una copia o use git. Antes del primer cambio de un día la carpeta guarda una copia de
   seguridad de sus archivos de proyecto, `backup.oecz` (se abre como cualquier archivo
-  comprimido; la hecha por otra versión se guarda siete días). Una carpeta en la que una
+  comprimido; la hecha por otra versión se guarda siete días). Al abrir o guardar, el proyecto leído se guarda también en `.cache/` (un archivo por usuario), para que la siguiente apertura sea más rápida; esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad. Una carpeta en la que una
   fusión de git dejó un archivo con las dos versiones, o un archivo que no es JSON
   válido, no se abre: el mensaje nombra el archivo y la fecha de la copia. Si hay
   archivos cambiados desde la última escritura de la aplicación (una fusión, un pull) y

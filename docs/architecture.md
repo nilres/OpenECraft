@@ -259,7 +259,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
    as the converted model in the store form, encoded in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
-   suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open.bin`: a header
+   suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user and build, `.cache/` ignoring itself): a header
    with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
    by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp and
    written anew otherwise, never an error; `store/layout` is the project folder `Name.oecproj`:

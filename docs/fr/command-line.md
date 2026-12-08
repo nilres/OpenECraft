@@ -97,7 +97,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un jour suivant ; la sauvegarde prise quand une autre version (une mise à niveau ou un
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
-  archive (`open_project`).
+  archive (`open_project`). Une ouverture ou un enregistrement garde aussi le projet lu dans `.cache/` (un fichier par utilisateur), pour que l'ouverture suivante soit plus rapide ; ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes

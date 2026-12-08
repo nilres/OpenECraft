@@ -36,7 +36,7 @@ panel layout. Most steps below can be tried on it.
   the other and is not journaled across them yet, so a crash in the middle of a save can
   leave a mix of old and new files; keep a copy or use git. Before the first change of a
   day the folder keeps one backup of its project files, `backup.oecz` (opened like any
-  archive; one taken by another version is kept for seven days). A folder in which a git
+  archive; one taken by another version is kept for seven days). An open or save also keeps the project as read in `.cache/` (a file per user), so the next open is faster; that folder may be deleted at any time and never goes into an archive or backup. A folder in which a git
   merge left a file with both versions, or a file that is no valid JSON, is not opened:
   the message names the file and the date of the backup. When files changed since the app
   last wrote them (a merge, a pull) and the project data has errors, opening warns;

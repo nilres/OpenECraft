@@ -96,7 +96,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   archivos de proyecto, `backup.oecz`, sustituida en el primer cambio de un día posterior;
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
-  recibe copia. Se abre como cualquier archivo comprimido (`open_project`).
+  recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Al abrir o guardar, el proyecto leído se guarda también en `.cache/` (un archivo por usuario), para que la siguiente apertura sea más rápida; esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e

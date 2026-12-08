@@ -45,7 +45,7 @@ sich daran ausprobieren.
   Mischung aus alten und neuen Dateien hinterlassen kann; halten Sie eine Kopie bereit
   oder nutzen Sie git. Vor der ersten Änderung eines Tages behält der Ordner eine
   Sicherung seiner Projektdateien, `backup.oecz` (öffnet sich wie jedes Archiv; eine von
-  einer anderen Version angelegte bleibt sieben Tage). Ein Ordner, in dem ein git-Merge
+  einer anderen Version angelegte bleibt sieben Tage). Ein Öffnen oder Speichern legt das gelesene Projekt außerdem in `.cache/` ab (eine Datei je Benutzer), damit das nächste Öffnen schneller ist; dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung. Ein Ordner, in dem ein git-Merge
   eine Datei mit beiden Fassungen hinterlassen hat, oder eine Datei ohne gültiges JSON wird
   nicht geöffnet: Die Meldung nennt die Datei und das Datum der Sicherung. Haben sich seit
   dem letzten Schreiben der App Dateien geändert (ein Merge, ein Pull) und haben die
