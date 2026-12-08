@@ -521,6 +521,21 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` y `set_page --condition`.
 
+**Crear, abrir y copiar proyectos:** un proyecto creado a partir de una plantilla pide su
+nombre, su creador y su fecha; las plantillas usadas últimamente van primero. Un archivo o
+una carpeta de proyecto que se suelta sobre la ventana se abre. Los proyectos recientes de
+*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
+dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
+Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto
+completo, el proyecto completo sin informes, solo los datos de cabecera (propiedades,
+ajustes, formularios, símbolos y artículos, una página vacía) o los datos de cabecera y
+páginas interactivas (sin páginas de informe, patrones de taladrado ni vistas del modelo).
+La base de datos de proyectos copia del mismo modo los proyectos seleccionados en una
+carpeta; línea de comandos: `copy_project`. Un nombre de proyecto con un carácter que
+rechazan los sistemas de archivos (`\ / : * ? " < > |`) se rechaza con la lista de esos
+caracteres.
+
 ## Almacenamiento
 
 Archivos de proyecto JSON (`.oec`); el proyecto actual y la base de datos de

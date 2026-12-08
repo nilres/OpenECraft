@@ -524,6 +524,20 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` und `set_page --condition`.
 
+**Projekte anlegen, öffnen und kopieren:** Ein Projekt aus einer Vorlage fragt nach
+Name, Ersteller und Datum; die zuletzt benutzten Vorlagen stehen vorn. Eine Projektdatei
+oder ein Projektordner, die auf das Fenster gezogen werden, öffnen sich. Die zuletzt
+verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
+jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
+geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
+kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie enthalten soll:
+das gesamte Projekt, das gesamte Projekt ohne Auswertungen, nur die Kopfdaten
+(Eigenschaften, Einstellungen, Formulare, Symbole und Artikel, eine leere Seite) oder die
+Kopfdaten und interaktiven Seiten (keine Auswertungsseiten, Bohrbilder oder
+Modellansichten). Die Projektdatenbank kopiert die ausgewählten Projekte ebenso in einen
+Ordner; Kommandozeile: `copy_project`. Ein Projektname mit einem Zeichen, das
+Dateisysteme ablehnen (`\ / : * ? " < > |`), wird mit einer Liste dieser Zeichen abgelehnt.
+
 ## Speicherung
 
 JSON-Projektdateien (`.oec`); das aktuelle Projekt und die

@@ -522,6 +522,20 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` et `set_page --condition`.
 
+**Créer, ouvrir et copier des projets :** un projet créé à partir d'un modèle demande
+son nom, son créateur et sa date ; les modèles utilisés récemment viennent en premier. Un
+fichier ou un dossier de projet déposé sur la fenêtre s'ouvre. Les projets récents de
+*Fichier › Ouvrir* et de la page d'accueil montrent le jour où chacun a été ouvert pour la
+dernière fois et comment il est enregistré (dossier de projet, fichier de projet, projet
+fractionné, archive) ; l'étoile en épingle un en haut de la liste. *Fichier › Copier le
+projet…* enregistre une copie sous un autre nom avec ce qu'elle doit contenir : le projet
+entier, le projet entier sans rapports, les données d'en-tête uniquement (propriétés,
+paramètres, formulaires, symboles et articles, une page vide) ou les données d'en-tête et
+pages interactives (ni pages de rapport, ni plans de perçage, ni vues du modèle). La base
+de données de projets copie de même les projets sélectionnés dans un dossier ; ligne de
+commande : `copy_project`. Un nom de projet avec un caractère que les systèmes de fichiers
+refusent (`\ / : * ? " < > |`) est refusé avec la liste de ces caractères.
+
 ## Enregistrement
 
 Fichiers de projet JSON (`.oec`) ; le projet courant et la base de données d'articles

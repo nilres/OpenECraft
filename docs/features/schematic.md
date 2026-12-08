@@ -466,6 +466,18 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` and `set_page --condition`.
 
+**Creating, opening and copying projects:** a project started from a template asks for
+its name, creator and date; the templates used lately come first. A project file or
+folder dropped onto the window opens. The recent projects of *File › Open* and the start
+page show the day each was last opened and how it is stored (project folder, project
+file, split project, archive); the star pins one to the top of the list. *File › Copy
+project…* saves a copy under another name with what it is to hold: the entire project,
+the entire project without reports, the header data only (properties, settings, forms,
+symbols and parts, one empty page) or the header data and interactive pages (no report
+pages, drilling patterns or model views). The project database copies the selected
+projects into a folder the same way; command line: `copy_project`. A project name with a
+character file systems refuse (`\ / : * ? " < > |`) is refused with a list of them.
+
 ## Storage
 
 JSON project files (`.oec`); the current project and the parts
