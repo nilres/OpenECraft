@@ -41,6 +41,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Opretter forbindelse til Autodesk Vault (Vault Data API, Vault Professional 2025.2 eller nyere): logger på med en Vault-konto eller bruger et adgangstoken og viser forbindelsen
 Convert the archive with convert_project first	Konvertér først arkivet med convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konverterer et projekt til det aktuelle filformat eller til en anden lagringsform: projektfil, opdelt projekt (en mappe til versionsstyring) eller arkiv
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopierer sider fra en anden projektfil til dette projekt med nye id'er, tegnet efter dette projekts standard: symboler, dele, plotrammer, titelblokke, rapportskemaer og lag med samme navn forbliver dette projekts; kun dem, det mangler, kopieres. Sider med tavlelayout og bygninger valgt efter struktur springes over
 Creates a new project (optionally the demo project) and saves it if a path is given	Opretter et nyt projekt (eventuelt demoprojektet) og gemmer det, hvis der er angivet en sti
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Opretter eller ændrer et katalog på artikelserveren (id, navn, producent, version, beskrivelse)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Opretter eller ændrer en rapportblok (rapportsider, der genereres samlet, f.eks. ét klemdiagram pr. klemrække)
@@ -189,6 +190,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	PDF-fil med kommentarer
 PNG or JPEG file kept in the title block (default: the project logo)	PNG- eller JPEG-fil, der gemmes i tegningshovedet (standard: projektets logo)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	PNG- eller JPEG-fil med projektets logo (forside, tegningshoveder); tom fjerner det
+Page after which the copies are inserted (default: at the end)	Side, som kopierne indsættes efter (standard: til sidst)
 Page of the export	Eksportens side
 Page {} has no embedded document	Side {} har intet integreret dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Sider, hvis struktur begynder med dette, f.eks. =A1+CAB1
@@ -208,6 +210,7 @@ Project database file (JSON)	Projektdatabasefil (JSON)
 Project database file (JSON) to update	Projektdatabasefil (JSON), der skal opdateres
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projektfil (.oec), projektmappe (.oecproj), indeks for et opdelt projekt (.oecp) eller arkiv (.oecz)
 Project file that gets the pages	Projektfil, der får siderne
+Project file to copy from	Projektfil, der kopieres fra
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektfil, der skal skrives (standard: selve filen; arkiver: ved siden af som .oec)
 Project files, separated by ';'	Projektfiler adskilt af ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projektmappe, dens .oecproj-fil eller indekset for et opdelt projekt (.oecp)

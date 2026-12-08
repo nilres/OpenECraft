@@ -41,6 +41,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Maakt verbinding met Autodesk Vault (Vault Data API, Vault Professional 2025.2 of nieuwer): meldt zich aan met een Vault-account of gebruikt een toegangstoken, en toont de verbinding
 Convert the archive with convert_project first	Converteer het archief eerst met convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converteert een project naar de huidige bestandsindeling of naar een andere opslagvorm: projectbestand, gesplitst project (een map voor versiebeheer) of archief
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopieert pagina's van een ander projectbestand met nieuwe ID's naar dit project, getekend volgens de norm van dit project: symbolen, artikelen, plotkaders, titelblokken, rapportschema's en lagen met dezelfde naam blijven die van dit project; alleen ontbrekende worden gekopieerd. Op structuur gekozen pagina's van de kastlay-out en van gebouwen worden overgeslagen
 Creates a new project (optionally the demo project) and saves it if a path is given	Maakt een nieuw project (optioneel het demoproject) en slaat het op als een pad is opgegeven
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Maakt een catalogus op de artikelserver of wijzigt deze (ID, naam, fabrikant, versie, beschrijving)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Maakt of wijzigt een rapportblok (rapportpagina's die samen worden gegenereerd, bijv. één klemmenplan per klemmenstrook)
@@ -189,6 +190,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	PDF-bestand met opmerkingen
 PNG or JPEG file kept in the title block (default: the project logo)	PNG- of JPEG-bestand dat in het titelblok wordt bewaard (standaard: het projectlogo)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	PNG- of JPEG-bestand van het projectlogo (voorblad, titelblokken); leeg verwijdert het
+Page after which the copies are inserted (default: at the end)	Pagina waarna de kopieën worden ingevoegd (standaard: aan het einde)
 Page of the export	Pagina van de export
 Page {} has no embedded document	Pagina {} heeft geen ingesloten document
 Pages whose structure starts with this, e.g. =A1+CAB1	Pagina's waarvan de structuur hiermee begint, bijv. =A1+CAB1
@@ -208,6 +210,7 @@ Project database file (JSON)	Projectdatabasebestand (JSON)
 Project database file (JSON) to update	Bij te werken projectdatabasebestand (JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projectbestand (.oec), projectmap (.oecproj), index van een gesplitst project (.oecp) of archief (.oecz)
 Project file that gets the pages	Projectbestand dat de pagina's ontvangt
+Project file to copy from	Projectbestand waaruit gekopieerd wordt
 Project file to write (default: the file itself; archives: next to it as .oec)	Te schrijven projectbestand (standaard: het bestand zelf; archieven: ernaast als .oec)
 Project files, separated by ';'	Projectbestanden, gescheiden door ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projectmap, het .oecproj-bestand ervan of de index van een gesplitst project (.oecp)

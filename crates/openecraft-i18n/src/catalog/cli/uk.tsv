@@ -41,6 +41,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Підключається до Autodesk Vault (Vault Data API, Vault Professional 2025.2 або новіший): входить з обліковим записом Vault або використовує маркер доступу й показує підключення
 Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Копіює сторінки іншого файлу проєкту до цього проєкту з новими ідентифікаторами, відображаючи їх за стандартом цього проєкту: символи, вироби, рамки, основні написи, схеми звітів і шари з тією самою назвою залишаються цього проєкту; копіюються лише відсутні. Сторінки компонування шафи та будівель, вибрані за структурою, пропускаються
 Creates a new project (optionally the demo project) and saves it if a path is given	Створює новий проєкт (за бажанням демонстраційний проєкт) і зберігає його, якщо вказано шлях
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Створює або змінює каталог на сервері виробів (ідентифікатор, назва, виробник, версія, опис)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Створює або змінює блок звітів (сторінки звітів, що генеруються разом, напр. одна схема клем на колодку)
@@ -189,6 +190,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Файл PDF з коментарями
 PNG or JPEG file kept in the title block (default: the project logo)	Файл PNG або JPEG, збережений в основному написі (типово: логотип проєкту)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Файл PNG або JPEG логотипа проєкту (титульна сторінка, основні написи); порожнє значення видаляє його
+Page after which the copies are inserted (default: at the end)	Сторінка, після якої вставляються копії (типово: у кінці)
 Page of the export	Сторінка експорту
 Page {} has no embedded document	Сторінка {} не має вбудованого документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Сторінки, структура яких починається з цього, напр. =A1+CAB1
@@ -208,6 +210,7 @@ Project database file (JSON)	Файл бази даних проєктів (JSON
 Project database file (JSON) to update	Файл бази даних проєктів (JSON) для оновлення
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Файл проєкту (.oec), папка проєкту (.oecproj), індекс розділеного проєкту (.oecp) або архів (.oecz)
 Project file that gets the pages	Файл проєкту, який отримує сторінки
+Project file to copy from	Файл проєкту, з якого копіювати
 Project file to write (default: the file itself; archives: next to it as .oec)	Файл проєкту для запису (за замовчуванням: сам файл; для архівів: поруч як .oec)
 Project files, separated by ';'	Файли проєктів через ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Папка проєкту, її файл .oecproj або індекс розділеного проєкту (.oecp)

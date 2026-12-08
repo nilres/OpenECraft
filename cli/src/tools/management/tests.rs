@@ -367,6 +367,12 @@ fn pages_are_copied_from_another_project_file() {
     let prj = s.project().unwrap();
     assert_eq!(prj.pages.len(), 2);
     assert!(!prj.pages[1].symbols.is_empty());
+    assert_eq!(out["renamed"], json!([]));
+    // Copied again, its devices are in the project already: the answer names the new tags.
+    let again = run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": "2" })).unwrap();
+    let renamed = again["renamed"].as_array().unwrap();
+    assert!(!renamed.is_empty(), "{again}");
+    assert!(renamed.iter().all(|r| r["from"] != r["to"]));
     assert!(run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": "99" })).is_err());
 }
 

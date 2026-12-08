@@ -159,12 +159,14 @@ fn copied_objects_get_new_ids_and_free_tags_in_the_target() {
     let coil = src.pages[i].symbols.iter().find(|s| !s.tag.is_empty() && src.symbol(&s.sym).is_some_and(|d| matches!(d.func, crate::symbols::Func::Main { .. }))).unwrap();
     let sel: BTreeSet<u64> = [coil.id].into();
     let target_page = to.pages[i].id;
+    let taken: BTreeSet<String> = to.all_tags().into_iter().chain(to.unplaced_tags().map(String::from)).collect();
     let r = copy_objects(&src, page, &sel, &mut to, target_page, Some(p(200.0, 200.0))).unwrap();
     assert_eq!(src, before);
     assert_eq!(r.objects.len(), 1);
     let new = to.pages[i].symbols.iter().find(|s| r.objects.contains(&s.id)).unwrap();
     assert!(!src.object_ids().contains(&new.id));
     assert_ne!(new.tag, coil.tag);
+    assert!(!taken.contains(&new.tag), "{} was used in the target", new.tag);
     assert!(r.symbols.is_empty(), "the target has every definition");
 
     // Nothing chosen, or a released target page.
@@ -339,4 +341,135 @@ fn layers_of_placed_property_texts_come_along_and_relative_reference_paths_are_d
     let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
     let paths: Vec<&str> = pg.graphics().ref_drawings().iter().map(|r| r.path.as_str()).collect();
     assert_eq!(paths, ["", "/shared/plans/floor.dxf"]);
+    assert_eq!(r.unlinked, ["plans/floor.dxf"]);
+}
+
+#[test]
+fn relative_reference_paths_are_rebased_when_both_folders_are_known() {
+    let (mut src, pages) = across_pages();
+    for path in ["../architect/a.dwg", "refs/b.dwg"] {
+        let id = src.new_id();
+        src.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: path.into(), ..Default::default() });
+    }
+    let mut to = Project::new_default();
+    let folders = Folders { from: Some(Path::new("/work/src")), to: Some(Path::new("/work/dst")) };
+    let r = copy_pages_between(&src, &pages[..1], &mut to, 1, folders).unwrap();
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    let paths: Vec<&str> = pg.graphics().ref_drawings().iter().map(|r| r.path.as_str()).collect();
+    assert_eq!(paths, ["../architect/a.dwg", "../src/refs/b.dwg"]);
+    assert!(r.unlinked.is_empty());
+}
+
+#[test]
+fn a_new_tag_names_no_device_or_cable_of_a_source_page_not_copied() {
+    // -K1 and -W1 on page 1, -K3 and -W3 on page 2; only page 1 is copied.
+    let (mut src, pages) = across_pages();
+    src.pages[1].symbols[0].tag = "-K3".into();
+    src.pages[1].wires[0].cable = "-W3".into();
+    src.cables[0].cores = "BN".into();
+    let w3 = src.new_id();
+    src.cables.push(Cable { id: w3, tag: "-W3".into(), cores: "BK BU".into(), ..Default::default() });
+    src.devices.insert("-K1".into(), DeviceData { description: "Coil of page 1".into(), ..Default::default() });
+    src.devices.insert("-K3".into(), DeviceData { description: "Coil of page 2".into(), ..Default::default() });
+    // The target has -K1, -K2, -W1 and -W2: the next free ones would be -K3 and -W3.
+    let mut to = Project::new_default();
+    for tag in ["-K1", "-K2"] {
+        let id = to.new_id();
+        to.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: tag.into(), ..Default::default() });
+    }
+    for tag in ["-W1", "-W2"] {
+        let id = to.new_id();
+        to.cables.push(Cable { id, tag: tag.into(), ..Default::default() });
+    }
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let tag = tags_on(&to, &r.pages)[0].clone();
+    assert!(!["-K1", "-K2", "-K3"].contains(&tag.as_str()), "{tag}");
+    assert_eq!(to.devices[&tag].description, "Coil of page 1");
+    let cable = cables_on(&to, &r.pages)[0].clone();
+    assert!(!["-W1", "-W2", "-W3"].contains(&cable.as_str()), "{cable}");
+    assert_eq!(to.cables.iter().filter(|c| c.tag == cable).map(|c| c.cores.as_str()).collect::<Vec<_>>(), ["BN"]);
+    assert!(!to.cables.iter().any(|c| c.tag == "-W3"), "the cable of page 2 stays out");
+    assert_eq!(r.renamed, [("-K1".to_string(), tag), ("-W1".to_string(), cable)]);
+}
+
+#[test]
+fn with_page_numbers_per_designation_a_copy_takes_a_free_name_of_its_designation() {
+    use crate::model::structure::PageNumbers;
+    let mut to = Project::new_default();
+    to.structures.page_numbers = PageNumbers::PerDesignation;
+    to.pages[0].function = "A1".into();
+    for name in ["2", "3"] {
+        let id = to.new_id();
+        let mut pg = Page::new(id, name, "", PageKind::Schematic);
+        pg.function = "A1".into();
+        to.pages.push(pg);
+    }
+    let mut src = Project::new_default();
+    src.pages[0].name = "2".into();
+    src.pages[0].function = "A1".into();
+    let id = src.new_id();
+    let mut b = Page::new(id, "2", "", PageKind::Schematic);
+    b.function = "B1".into();
+    src.pages.push(b);
+    let r = copy_pages(&src, &[src.pages[0].id, id], &mut to, 3).unwrap();
+    let full: Vec<(String, String)> = to.pages.iter().map(|p| (p.function.clone(), p.name.clone())).collect();
+    let copies: Vec<&(String, String)> = r.pages.iter().map(|id| &full[to.pages.iter().position(|p| p.id == *id).unwrap()]).collect();
+    // =A1/2 is taken: the next of =A1; =B1/2 is free.
+    assert_eq!(copies, [&("A1".to_string(), "4".to_string()), &("B1".to_string(), "2".to_string())]);
+    let distinct: BTreeSet<&(String, String)> = full.iter().collect();
+    assert_eq!(distinct.len(), full.len(), "no full page name twice");
+}
+
+#[test]
+fn a_plc_card_joins_no_other_station_of_the_same_name() {
+    use crate::model::plc_hw::Station;
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    src.plc.stations.push(Station { name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: "S1".into(), slot: "3".into(), ..Default::default() });
+    // Another S1 in the target: the source's comes along under a free name.
+    let mut to = Project::new_default();
+    to.plc.stations.push(Station { name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let card = to.plc_cards.values().next().unwrap();
+    assert_eq!(card.station, "S1 2");
+    assert_eq!(to.plc.stations.iter().map(|s| (s.name.as_str(), s.address.as_str())).collect::<Vec<_>>(), [("S1", "10.0.0.1"), ("S1 2", "192.168.0.10")]);
+    assert!(r.renamed.contains(&("S1".to_string(), "S1 2".to_string())));
+    // The same station in the target: the card joins it.
+    let mut to = Project::new_default();
+    to.plc.stations.push(src.plc.stations[0].clone());
+    copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert_eq!(to.plc_cards.values().next().unwrap().station, "S1");
+    assert_eq!(to.plc.stations.len(), 1);
+}
+
+#[test]
+fn content_of_options_is_refused_while_hidden_and_keeps_its_option_otherwise() {
+    use crate::options;
+    let (mut src, pages) = across_pages();
+    let coil = src.pages[0].symbols[0].id;
+    options::define(&mut src, "Heater", "", "").unwrap();
+    options::assign(&mut src, "Heater", &[coil]).unwrap();
+
+    // Active: the copy belongs to the option in the target too.
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let new = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap().symbols[0].id;
+    assert_eq!(to.model_options.option_of(new).map(|o| o.name.as_str()), Some("Heater"));
+    assert_eq!(r.options, ["Heater"]);
+    // Into a target whose option of that name is switched off: refused.
+    let mut to = Project::new_default();
+    options::define(&mut to, "Heater", "", "").unwrap();
+    options::set_active(&mut to, "Heater", false).unwrap();
+    let before = to.clone();
+    assert!(copy_pages(&src, &pages[..1], &mut to, 1).is_err());
+    assert_eq!(to, before);
+
+    // Switched off in the source: the coil is parked, so the page is refused.
+    options::set_active(&mut src, "Heater", false).unwrap();
+    let mut to = Project::new_default();
+    let before = to.clone();
+    let e = copy_pages(&src, &pages[..1], &mut to, 1).unwrap_err();
+    assert!(e.contains("Heater"), "{e}");
+    assert_eq!(to, before);
 }

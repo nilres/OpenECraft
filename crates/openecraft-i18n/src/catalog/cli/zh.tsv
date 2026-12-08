@@ -40,6 +40,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	连接到 Autodesk Vault（Vault Data API，Vault Professional 2025.2 或更高版本）：使用 Vault 帐户登录或使用访问令牌，并显示连接
 Convert the archive with convert_project first	请先使用 convert_project 转换归档
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	将项目转换为当前文件格式，或转换为另一种存储方式：项目文件、拆分项目（用于版本控制的文件夹）或归档
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	将另一个项目文件的页以新 ID 复制到本项目，并按本项目的标准绘制：同名的符号、部件、图框、标题栏、报表方案和图层保持本项目的；只复制本项目缺少的。按结构选择的安装板布局页和建筑页会被跳过
 Creates a new project (optionally the demo project) and saves it if a path is given	新建项目（也可以是演示项目），如果指定了路径则保存
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	在部件服务器上创建或更改目录（ID、名称、制造商、版本、描述）
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	创建或更改报表块（一起生成的报表页，例如每个端子排一个端子图）
@@ -184,6 +185,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	带批注的 PDF 文件
 PNG or JPEG file kept in the title block (default: the project logo)	保存在标题栏中的 PNG 或 JPEG 文件（默认：项目标志）
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	项目标志的 PNG 或 JPEG 文件（封面、标题栏）；留空则删除
+Page after which the copies are inserted (default: at the end)	副本插入在其后的页（默认：末尾）
 Page of the export	导出的页
 Page {} has no embedded document	页 {} 没有嵌入的文档
 Pages whose structure starts with this, e.g. =A1+CAB1	结构以此开头的页，例如 =A1+CAB1
@@ -202,6 +204,7 @@ Project database file (JSON)	项目数据库文件 (JSON)
 Project database file (JSON) to update	要更新的项目数据库文件 (JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	项目文件（.oec）、项目文件夹（.oecproj）、拆分项目的索引（.oecp）或归档（.oecz）
 Project file that gets the pages	接收这些页的项目文件
+Project file to copy from	要从中复制的项目文件
 Project file to write (default: the file itself; archives: next to it as .oec)	要写入的项目文件（默认：文件本身；归档：在其旁边另存为 .oec）
 Project files, separated by ';'	项目文件，以 ';' 分隔
 Project folder, its .oecproj file or the index of a split project (.oecp)	项目文件夹、其 .oecproj 文件或拆分项目的索引（.oecp）

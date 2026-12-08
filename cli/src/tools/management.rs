@@ -353,7 +353,8 @@ fn insert_subproject(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let (from, _, _) = crate::session::read_project(Path::new(a.req("path")))?;
+    let path = Path::new(a.req("path"));
+    let (from, _, _) = crate::session::read_project(path)?;
     // Pages chosen by structure leave those of the panel layout and of buildings out; a
     // page named so is refused by copy_pages.
     let named = subproject::select_pages(&from, &page_list(a), "")?;
@@ -376,11 +377,14 @@ fn copy_pages_from_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         Some(n) => openecraft_core::structure::find_page(prj, n)?.ok_or_else(|| tr_fmt!("No page {}", n))? + 1,
         None => prj.pages.len(),
     };
-    let r = transfer::copy_pages(&from, &pages, s.legacy_mut()?, at)?;
+    let (source, target) = (openecraft_core::ref_drawing::base_folder(path), s.path.as_deref().and_then(openecraft_core::ref_drawing::base_folder));
+    let folders = transfer::Folders { from: source.as_deref(), to: target.as_deref() };
+    let r = transfer::copy_pages_between(&from, &pages, s.legacy_mut()?, at, folders)?;
     s.commit();
     let prj = s.project()?;
     let names: Vec<String> = r.pages.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect();
-    Ok(json!({ "pages": names, "skipped": skipped, "objects": r.objects.len(), "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers } }))
+    let renamed: Vec<Value> = r.renamed.iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
+    Ok(json!({ "pages": names, "skipped": skipped, "objects": r.objects.len(), "renamed": renamed, "unlinked_reference_drawings": r.unlinked, "copied_definitions": { "symbols": r.symbols, "parts": r.parts, "frames": r.frames, "title_blocks": r.title_blocks, "schemes": r.schemes, "layers": r.layers, "options": r.options } }))
 }
 
 #[cfg(test)]

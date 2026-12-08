@@ -53,6 +53,7 @@ Accuracy	精度
 Accuracy class	精度等級
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
 Activate option {} in the subproject first	先にサブプロジェクトでオプション {} を有効にしてください
+Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
 Actuated by	操作元
 Actuation	操作
 Actuator type	操作部の種類

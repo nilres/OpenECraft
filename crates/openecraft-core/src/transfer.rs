@@ -14,7 +14,9 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::geom::P;
 use crate::model::*;
 use crate::ops::{self, Clip};
-use std::collections::BTreeSet;
+use crate::subproject::tags_of;
+use std::collections::{BTreeMap, BTreeSet};
+use std::path::{Component, Path, PathBuf};
 
 /// What a copy added to the target. The definitions are those the target lacked and
 /// that came from the source with the objects that use them.
@@ -36,15 +38,20 @@ pub struct Copied {
     pub schemes: Vec<String>,
     /// Names of the layers that came along.
     pub layers: Vec<String>,
+    /// Names of the project options that came along with content of the pages.
+    pub options: Vec<String>,
     /// Device and cable tags of copied pages that the target used, with the tags the
-    /// copies got.
+    /// copies got; also the PLC stations whose name the target used for another one.
     pub renamed: Vec<(String, String)>,
+    /// Files of reference drawings that lost their link: relative to a project folder
+    /// that is not known.
+    pub unlinked: Vec<String>,
 }
 
 impl Copied {
     /// How many definitions were copied because the target lacked them.
     pub fn definitions(&self) -> usize {
-        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.layers.len()
+        self.symbols.len() + self.parts.len() + self.frames.len() + self.title_blocks.len() + self.schemes.len() + self.layers.len() + self.options.len()
     }
 }
 
@@ -156,16 +163,40 @@ fn copy_library(from: &Project, to: &mut Project, pages: &[Page], parts: &BTreeS
 
 /// A path of a reference drawing relative to the folder of its project.
 fn relative(path: &str) -> bool {
-    !path.is_empty() && !std::path::Path::new(path).is_absolute() && !path.starts_with(['/', '\\']) && path.get(1..2) != Some(":")
+    !path.is_empty() && !Path::new(path).is_absolute() && !path.starts_with(['/', '\\']) && path.get(1..2) != Some(":")
 }
 
-/// The device and cable tags of pages.
-fn tags_of(pages: &[Page]) -> BTreeSet<String> {
-    let mut tags: BTreeSet<String> = pages.iter().flat_map(|p| p.symbols.iter()).filter(|s| !s.tag.is_empty()).map(|s| s.tag.clone()).collect();
-    tags.extend(pages.iter().flat_map(|p| p.wires.iter()).filter(|w| !w.cable.is_empty()).map(|w| w.cable.clone()));
-    tags.extend(pages.iter().flat_map(|p| p.cable_defs.iter()).filter(|c| !c.cable.is_empty()).map(|c| c.cable.clone()));
-    tags.extend(pages.iter().flat_map(|p| p.conn_defs.iter()).filter(|c| !c.cable.is_empty()).map(|c| c.cable.clone()));
-    tags
+/// `path` with its `.` and `..` resolved by name.
+fn plain_path(path: &Path) -> PathBuf {
+    let mut out = PathBuf::new();
+    for c in path.components() {
+        match c {
+            Component::CurDir => {}
+            Component::ParentDir if matches!(out.components().next_back(), Some(Component::Normal(_))) => {
+                out.pop();
+            }
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+/// The folders the reference drawings of the source and of the target are relative to
+/// (`ref_drawing::base_folder` of their files): `None` for a project without a folder.
+#[derive(Clone, Copy, Debug, Default)]
+pub struct Folders<'a> {
+    pub from: Option<&'a Path>,
+    pub to: Option<&'a Path>,
+}
+
+/// The path a reference drawing of the source keeps in the target: a relative one
+/// rebased onto the target's folder, `None` when one of the folders is not known.
+fn rebased(path: &str, folders: Folders) -> Option<String> {
+    if !relative(path) {
+        return Some(path.to_string());
+    }
+    let file = plain_path(&folders.from?.join(path));
+    Some(crate::ref_drawing::stored_path(&file, Some(folders.to?)))
 }
 
 /// The source with the chosen pages only, the device and cable tags `to` uses renamed
@@ -181,9 +212,14 @@ fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) ->
             stage.devices.insert(t.clone(), Default::default());
         }
     }
-    let taken: BTreeSet<String> = to.all_tags().into_iter().chain(to.unplaced_tags().map(String::from))
-        .chain(to.cables.iter().map(|c| c.tag.clone())).chain(to.harnesses.iter().map(|h| h.tag.clone())).collect();
-    let mut reserved: BTreeSet<String> = tags.iter().chain(&taken).cloned().collect();
+    let used = |prj: &Project| -> BTreeSet<String> {
+        prj.all_tags().into_iter().chain(prj.unplaced_tags().map(String::from))
+            .chain(prj.cables.iter().map(|c| c.tag.clone())).chain(prj.harnesses.iter().map(|h| h.tag.clone())).collect()
+    };
+    let taken = used(to);
+    // The stage still holds the devices and cables of the source's other pages: a new
+    // tag must name none of them, or the copy would take their data.
+    let mut reserved: BTreeSet<String> = tags.iter().chain(&taken).cloned().chain(used(from)).collect();
     for tag in tags.iter().filter(|t| taken.contains(*t)) {
         let dt = crate::structure::Dt::parse(tag);
         let letter = crate::structure::letters_of(&dt.name).unwrap_or_else(|| "X".into());
@@ -198,22 +234,32 @@ fn staged(from: &Project, pages: &[usize], to: &Project, copied: &mut Copied) ->
     stage
 }
 
-/// The name a page copied to position `at` of `to` gets: its number within its section
-/// (`local`) in the section it comes into, or the next free one there.
-fn page_name(to: &Project, at: usize, local: &str) -> String {
-    let name = format!("{}{local}", crate::sections::prefix(to, crate::sections::section_at(to, at)));
-    if local.is_empty() || to.pages.iter().any(|p| p.name == name) {
-        ops::next_page_name(to, at)
+/// The name the page `page` copied to position `at` of `to` gets: its number within its
+/// section (`local`) in the section it comes into, or the next free one there (with page
+/// numbers per designation: among the pages of its designation).
+fn page_name(to: &Project, at: usize, local: &str, page: &Page) -> String {
+    let section = crate::sections::section_at(to, at);
+    let name = format!("{}{local}", crate::sections::prefix(to, section));
+    if local.is_empty() || crate::sections::name_taken(to, &name, page) {
+        crate::sections::next_page_name_like(to, section, page)
     } else {
         name
     }
 }
 
+/// A name of a PLC station that `to` has none of: `name` with a number.
+fn free_station_name(to: &Project, name: &str) -> String {
+    (2..).map(|n| format!("{name} {n}")).find(|n| !to.plc.stations.iter().any(|s| &s.name == n)).unwrap_or_default()
+}
+
 /// Copies the device, strip, plug, PLC card and cable data of the staged pages into `to`;
-/// returns the numbers of the parts they name.
-fn copy_device_data(stage: &Project, to: &mut Project) -> BTreeSet<String> {
+/// returns the numbers of the parts they name. A PLC card's station comes along when
+/// the target has none of its name; when the target's station of that name is another
+/// one, under a free name, so that the card does not join a station of the target.
+fn copy_device_data(stage: &Project, to: &mut Project, copied: &mut Copied) -> BTreeSet<String> {
     let tags = tags_of(&stage.pages);
     let mut parts = BTreeSet::new();
+    let mut stations: BTreeMap<String, String> = BTreeMap::new();
     for t in &tags {
         if let Some(d) = stage.devices.get(t) {
             parts.extend(d.parts.iter().map(|p| p.number.clone()));
@@ -226,12 +272,29 @@ fn copy_device_data(stage: &Project, to: &mut Project) -> BTreeSet<String> {
             to.plugs.insert(t.clone(), p.clone());
         }
         if let Some(card) = stage.plc_cards.get(t) {
+            let mut card = card.clone();
             if let Some(station) = stage.plc.stations.iter().find(|s| !card.station.is_empty() && s.name == card.station) {
-                if !to.plc.stations.iter().any(|s| s.name == station.name) {
-                    to.plc.stations.push(station.clone());
+                if let Some(name) = stations.get(&station.name) {
+                    card.station = name.clone();
+                } else {
+                    let name = match to.plc.stations.iter().find(|s| s.name == station.name) {
+                        None => {
+                            to.plc.stations.push(station.clone());
+                            station.name.clone()
+                        }
+                        Some(same) if same == station => station.name.clone(),
+                        Some(_) => {
+                            let name = free_station_name(to, &station.name);
+                            to.plc.stations.push(crate::model::plc_hw::Station { name: name.clone(), ..station.clone() });
+                            copied.renamed.push((station.name.clone(), name.clone()));
+                            name
+                        }
+                    };
+                    stations.insert(station.name.clone(), name.clone());
+                    card.station = name;
                 }
             }
-            to.plc_cards.insert(t.clone(), card.clone());
+            to.plc_cards.insert(t.clone(), card);
         }
     }
     for c in stage.cables.iter().filter(|c| tags.contains(&c.tag)) {
@@ -246,8 +309,50 @@ fn copy_device_data(stage: &Project, to: &mut Project) -> BTreeSet<String> {
 
 /// Copies the pages `pages` (ids) of `from` into `to`, inserted at position `at`
 /// (clamped) in their order. Pages of the panel layout and of buildings are refused:
-/// they show objects of their project.
+/// they show objects of their project. The folders of both projects are not known: a
+/// reference drawing linked relative to the source's folder loses its link.
 pub fn copy_pages(from: &Project, pages: &[u64], to: &mut Project, at: usize) -> Result<Copied, String> {
+    copy_pages_between(from, pages, to, at, Folders::default())
+}
+
+/// Content of project options on the pages and items `ids`: refused while an option of
+/// the source hides some of it, or when the target has the option of that name switched
+/// off (the copies would be shown while the option's other content is not).
+fn check_options(from: &Project, ids: &BTreeSet<u64>, to: &Project) -> Result<(), String> {
+    if let Some(o) = from.model_options.parked_on(ids).first() {
+        return Err(tr_fmt!("Activate option {} first: it hides content of these pages", o));
+    }
+    for o in from.model_options.options.iter().filter(|o| o.members.iter().any(|id| ids.contains(id))) {
+        if to.model_options.get(&o.name).is_some_and(|t| !t.active) {
+            return Err(tr_fmt!("Activate option {} in the target project first", o.name));
+        }
+    }
+    Ok(())
+}
+
+/// The options of `from` take the copies (`new`: old id to new id) of their members
+/// along: into the target's option of that name, or into a copy of the option.
+fn copy_options(from: &Project, to: &mut Project, new: &BTreeMap<u64, u64>, copied: &mut Copied) {
+    for o in &from.model_options.options {
+        let members: BTreeSet<u64> = o.members.iter().filter_map(|id| new.get(id)).copied().collect();
+        if members.is_empty() {
+            continue;
+        }
+        match to.model_options.options.iter_mut().find(|t| t.name == o.name) {
+            Some(t) => t.members.extend(members),
+            None => {
+                // A condition on configurator options the target lacks would fail there.
+                let condition = if o.condition.trim().is_empty() || to.configuration.holds(&o.condition).is_ok() { o.condition.clone() } else { String::new() };
+                to.model_options.options.push(crate::options::ModelOption { members, parked: Vec::new(), condition, ..o.clone() });
+                copied.options.push(o.name.clone());
+            }
+        }
+    }
+}
+
+/// [`copy_pages`] between projects whose folders are known: a reference drawing linked
+/// relative to the source's folder is linked relative to the target's.
+pub fn copy_pages_between(from: &Project, pages: &[u64], to: &mut Project, at: usize, folders: Folders) -> Result<Copied, String> {
     if pages.is_empty() {
         return Err(tr("Choose the pages to copy").into());
     }
@@ -259,18 +364,28 @@ pub fn copy_pages(from: &Project, pages: &[u64], to: &mut Project, at: usize) ->
         }
         chosen.push(i);
     }
+    let ids: BTreeSet<u64> = chosen.iter().flat_map(|&i| std::iter::once(from.pages[i].id).chain(crate::options::item_ids(&from.pages[i]))).collect();
+    check_options(from, &ids, to)?;
     let mut copied = Copied::default();
     let stage = staged(from, &chosen, to, &mut copied);
-    let parts = copy_device_data(&stage, to);
+    let parts = copy_device_data(&stage, to, &mut copied);
     copy_library(&stage, to, &stage.pages, &parts, &mut copied);
     let mut at = at.min(to.pages.len());
+    // The new ids of each copied page by the old ones (a page chosen twice is copied twice).
+    let mut new = BTreeMap::new();
     for (pg, &i) in stage.pages.iter().zip(&chosen) {
         copy_page_forms(&stage, to, pg, &mut copied);
         copy_layers(&stage, to, page_layers(pg), &mut copied);
         let mut page = pg.clone();
-        page.id = to.new_id();
-        crate::options::item_ids_mut(&mut page, |id| *id = to.new_id());
-        page.name = page_name(to, at, crate::sections::local_name(from, i));
+        new.clear();
+        let mut renew = |id: &mut u64| {
+            let n = to.new_id();
+            new.insert(*id, n);
+            *id = n;
+        };
+        renew(&mut page.id);
+        crate::options::item_ids_mut(&mut page, renew);
+        page.name = page_name(to, at, crate::sections::local_name(from, i), &page);
         // The boxes of window macros and the open line ends name the items by their old ids.
         page.macro_boxes.clear();
         page.moved_lines.clear();
@@ -281,8 +396,9 @@ pub fn copy_pages(from: &Project, pages: &[u64], to: &mut Project, at: usize) ->
         }
         // A path relative to the source's folder would name another file in the target's.
         for r in page.graphics_mut().ref_drawings_mut() {
-            if relative(&r.path) {
-                r.path.clear();
+            match rebased(&r.path, folders) {
+                Some(path) => r.path = path,
+                None => copied.unlinked.push(std::mem::take(&mut r.path)),
             }
         }
         // A report block of the source is no block of the target.
@@ -292,6 +408,7 @@ pub fn copy_pages(from: &Project, pages: &[u64], to: &mut Project, at: usize) ->
         copied.pages.push(page.id);
         copied.objects.extend(crate::options::item_ids(&page));
         at = ops::insert_page(to, at, page) + 1;
+        copy_options(from, to, &new, &mut copied);
     }
     to.move_values_to_rows();
     to.sync_device_ids();

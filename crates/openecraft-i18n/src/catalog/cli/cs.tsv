@@ -41,6 +41,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Připojí se k Autodesk Vault (Vault Data API, Vault Professional 2025.2 nebo novější): přihlásí se účtem Vault nebo použije přístupový token a zobrazí připojení
 Convert the archive with convert_project first	Nejprve převeďte archiv pomocí convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Převede projekt do aktuálního formátu souboru nebo do jiné formy uložení: soubor projektu, rozdělený projekt (složka pro správu verzí) nebo archiv
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Zkopíruje stránky jiného souboru projektu do tohoto projektu s novými ID, vykreslené podle normy tohoto projektu: symboly, díly, rámečky výkresu, popisová pole, schémata výkazů a hladiny stejného názvu zůstávají tohoto projektu; kopírují se jen ty, které mu chybějí. Stránky rozvržení rozváděče a budov vybrané podle struktury se přeskočí
 Creates a new project (optionally the demo project) and saves it if a path is given	Vytvoří nový projekt (volitelně ukázkový projekt) a uloží jej, je-li zadána cesta
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Vytvoří nebo změní katalog na serveru artiklů (ID, název, výrobce, verze, popis)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
@@ -189,6 +190,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Soubor PDF s komentáři
 PNG or JPEG file kept in the title block (default: the project logo)	Soubor PNG nebo JPEG uložený v razítku (výchozí: logo projektu)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Soubor PNG nebo JPEG s logem projektu (titulní list, razítka); prázdný ho odstraní
+Page after which the copies are inserted (default: at the end)	Stránka, za kterou se kopie vloží (výchozí: na konec)
 Page of the export	Stránka exportu
 Page {} has no embedded document	Stránka {} nemá vložený dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Stránky, jejichž struktura tímto začíná, např. =A1+CAB1
@@ -208,6 +210,7 @@ Project database file (JSON)	Soubor databáze projektů (JSON)
 Project database file (JSON) to update	Soubor databáze projektů (JSON), který se má aktualizovat
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Soubor projektu (.oec), složka projektu (.oecproj), index rozděleného projektu (.oecp) nebo archiv (.oecz)
 Project file that gets the pages	Soubor projektu, který stránky obdrží
+Project file to copy from	Soubor projektu, ze kterého se kopíruje
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektový soubor k zápisu (výchozí: samotný soubor; archivy: vedle něj jako .oec)
 Project files, separated by ';'	Projektové soubory oddělené ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp)

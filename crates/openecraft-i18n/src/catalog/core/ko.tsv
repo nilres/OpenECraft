@@ -53,6 +53,7 @@ Accuracy	정확도
 Accuracy class	정확도 등급
 Activate option {} first: it hides content of these pages	먼저 옵션 {}을(를) 활성화하세요. 이 옵션이 해당 페이지의 내용을 숨깁니다
 Activate option {} in the subproject first	먼저 하위 프로젝트에서 옵션 {}을(를) 활성화하세요
+Activate option {} in the target project first	먼저 대상 프로젝트에서 옵션 {}을(를) 활성화하세요
 Actuated by	작동 장치
 Actuation	조작
 Actuator type	조작부 유형

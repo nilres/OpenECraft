@@ -42,6 +42,20 @@ fn broken_data_is_found_and_repaired() {
 }
 
 #[test]
+fn reference_drawings_that_share_an_id_are_renumbered() {
+    let mut prj = demo_project();
+    let id = prj.new_id();
+    for path in ["a.dxf", "b.dxf"] {
+        prj.pages[1].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: path.into(), ..Default::default() });
+    }
+    assert!(verify(&prj).findings.iter().any(|f| f.message.contains("more than once")));
+    assert_eq!(repair(&mut prj), ["1 duplicate ids renumbered"]);
+    let ids: Vec<u64> = prj.pages[1].graphics().ref_drawings().iter().map(|r| r.id).collect();
+    assert_ne!(ids[0], ids[1]);
+    assert_eq!(verify(&prj).repairable(), 0);
+}
+
+#[test]
 fn missing_parts_and_unknown_symbols_are_errors() {
     let mut prj = demo_project();
     prj.parts.clear();
