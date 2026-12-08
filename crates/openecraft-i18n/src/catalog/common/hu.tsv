@@ -764,7 +764,6 @@ Underline	Aláhúzott
 Undo	Visszavonás
 Unexpected argument: {}	Váratlan argumentum: {}
 Unit	Egység
-Unknown cable: {}	Ismeretlen kábel: {}
 Unknown column: {}	Ismeretlen oszlop: {}
 Unknown command: {}	Ismeretlen parancs: {}
 Unknown connector: {}	Ismeretlen összekötő: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens
+Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}

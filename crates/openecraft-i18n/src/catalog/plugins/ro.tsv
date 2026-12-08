@@ -1167,6 +1167,7 @@ Unknown base: {}	Bază necunoscută: {}
 Unknown bonding kind: {}	Tip de legătură echipotențială necunoscut: {}
 Unknown bonding point: {}	Punct de legătură echipotențială necunoscut: {}
 Unknown bus system: {}	Sistem de magistrală necunoscut: {}
+Unknown cable: {}	Cablu necunoscut: {}
 Unknown check: {}	Verificare necunoscută: {}
 Unknown class: {}	Clasă necunoscută: {}
 Unknown data type: {}	Tip de date necunoscut: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Presetare necunoscută: {}
 Unknown program format {}	Format de program necunoscut {}
 Unknown prompt: {}	Prompt necunoscut: {}
 Unknown segment kind: {}	Tip de segment necunoscut: {}
-Unknown segment: {}	Segment necunoscut: {}
 Unknown separator: {}	Separator necunoscut: {}
 Unknown shield ends: {}	Capete de ecran necunoscute: {}
 Unknown side of a rack: {} (front or rear)	Parte necunoscută a unui rack: {} (front sau rear)

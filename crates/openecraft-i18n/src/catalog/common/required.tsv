@@ -827,7 +827,6 @@ Undo	Rückgängig	Annuler	Deshacer
 Unexpected argument: {}	Unerwartetes Argument: {}	Argument inattendu : {}	Argumento inesperado: {}
 Unit	Einheit	Unité	Unidad
 Unknown	Unbekannt	Inconnu	Desconocido
-Unknown cable: {}	Unbekanntes Kabel: {}	Câble inconnu : {}	Cable desconocido: {}
 Unknown column: {}	Unbekannte Spalte: {}	Colonne inconnue : {}	Columna desconocida: {}
 Unknown command: {}	Unbekannter Befehl: {}	Commande inconnue : {}	Comando desconocido: {}
 Unknown connector: {}	Unbekannter Konnektor: {}	Connecteur inconnu : {}	Conector desconocido: {}
@@ -849,6 +848,7 @@ Unknown report scheme: {}	Unbekanntes Auswertungsschema: {}	Schéma de rapport i
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido
+Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo desconocido: {}
 Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}

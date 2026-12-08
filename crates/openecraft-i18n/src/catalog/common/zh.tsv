@@ -757,7 +757,6 @@ Underline	下划线
 Undo	撤销
 Unexpected argument: {}	意外的参数：{}
 Unit	单位
-Unknown cable: {}	未知电缆：{}
 Unknown column: {}	未知列：{}
 Unknown command: {}	未知命令：{}
 Unknown connector: {}	未知接口：{}
@@ -777,6 +776,7 @@ Unknown report scheme: {}	未知报表方案：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
 Unknown segment	未知规划段
+Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}

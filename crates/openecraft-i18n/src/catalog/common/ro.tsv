@@ -764,7 +764,6 @@ Underline	Subliniat
 Undo	Anulare acțiune
 Unexpected argument: {}	Argument neașteptat: {}
 Unit	Unitate
-Unknown cable: {}	Cablu necunoscut: {}
 Unknown column: {}	Coloană necunoscută: {}
 Unknown command: {}	Comandă necunoscută: {}
 Unknown connector: {}	Conector necunoscut: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
 Unknown segment	Segment necunoscut
+Unknown segment: {}	Segment necunoscut: {}
 Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}

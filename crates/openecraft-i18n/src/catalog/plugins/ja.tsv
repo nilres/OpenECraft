@@ -1159,6 +1159,7 @@ Unknown base: {}	不明な台座: {}
 Unknown bonding kind: {}	不明なボンディングの種類: {}
 Unknown bonding point: {}	不明なボンディング点: {}
 Unknown bus system: {}	不明なバスシステム: {}
+Unknown cable: {}	不明なケーブル: {}
 Unknown check: {}	不明なチェック: {}
 Unknown class: {}	不明なクラス: {}
 Unknown data type: {}	不明なデータ型: {}
@@ -1199,7 +1200,6 @@ Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
 Unknown prompt: {}	不明なプロンプト: {}
 Unknown segment kind: {}	不明な区間の種類: {}
-Unknown segment: {}	不明な区間: {}
 Unknown separator: {}	不明な区切り文字: {}
 Unknown shield ends: {}	不明なシールド端: {}
 Unknown side of a rack: {} (front or rear)	不明なラックの側: {} (front または rear)

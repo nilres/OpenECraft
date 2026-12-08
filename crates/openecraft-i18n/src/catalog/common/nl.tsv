@@ -763,7 +763,6 @@ Underline	Onderstrepen
 Undo	Ongedaan maken
 Unexpected argument: {}	Onverwacht argument: {}
 Unit	Eenheid
-Unknown cable: {}	Onbekende kabel: {}
 Unknown column: {}	Onbekende kolom: {}
 Unknown command: {}	Onbekende opdracht: {}
 Unknown connector: {}	Onbekende connector: {}
@@ -783,6 +782,7 @@ Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment
+Unknown segment: {}	Onbekend segment: {}
 Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}

@@ -1167,6 +1167,7 @@ Unknown base: {}	Neznámý podstavec: {}
 Unknown bonding kind: {}	Neznámý druh pospojování: {}
 Unknown bonding point: {}	Neznámý bod pospojování: {}
 Unknown bus system: {}	Neznámý sběrnicový systém: {}
+Unknown cable: {}	Neznámý kabel: {}
 Unknown check: {}	Neznámá kontrola: {}
 Unknown class: {}	Neznámá třída: {}
 Unknown data type: {}	Neznámý datový typ: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
-Unknown segment: {}	Neznámý úsek: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}
 Unknown side of a rack: {} (front or rear)	Neznámá strana racku: {} (front nebo rear)

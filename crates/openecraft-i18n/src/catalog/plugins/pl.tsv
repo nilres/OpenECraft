@@ -1170,6 +1170,7 @@ Unknown base: {}	Nieznana podstawa: {}
 Unknown bonding kind: {}	Nieznany rodzaj połączenia wyrównawczego: {}
 Unknown bonding point: {}	Nieznany punkt połączenia wyrównawczego: {}
 Unknown bus system: {}	Nieznany system magistrali: {}
+Unknown cable: {}	Nieznany kabel: {}
 Unknown check: {}	Nieznane sprawdzenie: {}
 Unknown class: {}	Nieznana klasa: {}
 Unknown data type: {}	Nieznany typ danych: {}
@@ -1210,7 +1211,6 @@ Unknown preset: {}	Nieznane ustawienie wstępne: {}
 Unknown program format {}	Nieznany format programu {}
 Unknown prompt: {}	Nieznany prompt: {}
 Unknown segment kind: {}	Nieznany rodzaj odcinka: {}
-Unknown segment: {}	Nieznany odcinek: {}
 Unknown separator: {}	Nieznany separator: {}
 Unknown shield ends: {}	Nieznane końce ekranu: {}
 Unknown side of a rack: {} (front or rear)	Nieznana strona szafy rack: {} (front lub rear)

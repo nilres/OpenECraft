@@ -9,8 +9,6 @@ use crate::handles::{Handle, Handles, Turn};
 use openecraft_core::model::ReportKind;
 use egui::{pos2, vec2, Color32, Pos2, RichText};
 pub(crate) use openecraft_panes::app::field_ui::*;
-mod steps;
-use steps::{commands_on, field_step, open_field, plugin_off, Done, Step};
 
 /// `add` in a place where it needs the plugin of field wiring (`on`) and `also`: disabled otherwise, telling why when
 /// the plugin is off.
@@ -61,7 +59,7 @@ impl App {
                 Tab::Plant => self.field_plant(ui, ctx, &mut field, &mut steps, on),
                 Tab::Network => self.field_network(ui, &mut field, &mut steps, on),
                 Tab::Cables => self.field_cables(ui, &mut steps, on),
-                Tab::Bonding => self.field_bonding(ui, &mut field, &mut steps),
+                Tab::Bonding => self.field_bonding(ui, &mut field, &mut steps, on),
                 Tab::Accessories => self.field_accessories(ui, &mut field, &mut steps, on),
                 Tab::Rules => Self::field_rules(ui, &mut field),
             }
@@ -91,6 +89,12 @@ impl App {
 
     #[allow(clippy::too_many_lines)]
     fn field_plant(&mut self, ui: &mut egui::Ui, ctx: &egui::Context, field: &mut Field, steps: &mut Vec<Step>, on: bool) {
+        // Without the plugin nothing can be drawn: the tool goes back to Select.
+        if !on && self.field_ui.tool != CanvasTool::Select {
+            self.field_ui.tool = CanvasTool::Select;
+            self.field_ui.start = None;
+            self.field_ui.outline.clear();
+        }
         let mut fit = !self.field_ui.fitted;
         let mut svg = false;
         {
@@ -412,7 +416,7 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut pl.tag).desired_width(110.0).font(egui::TextStyle::Monospace));
                     node_combo(ui, ("fp", i), &mut pl.node);
                     ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                         remove = Some((i, pl.tag.clone()));
                     }
                     ui.end_row();
@@ -431,7 +435,7 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut o.name).desired_width(110.0));
                     ui.checkbox(&mut o.conductive, tr("Conductive frame")).on_hover_text(tr("Must be connected to the equipotential bonding"));
                     ui.weak(tr_fmt!("{} corners", o.points.len()));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                         remove = Some((i, o.id));
                     }
                 });
@@ -491,6 +495,7 @@ impl App {
             let segs: Vec<(u64, String)> = f.segments.iter().map(|s| (s.id, f.segment_name(s.id))).collect();
             let def = f.routes.iter().find(|r| r.cable == tag).cloned().unwrap_or_default();
             let (mut via, mut avoid) = (def.via.clone(), def.avoid.clone());
+            ui.add_enabled_ui(on, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Via:"));
                 let mut remove = None;
@@ -525,6 +530,9 @@ impl App {
                     }
                 }
             });
+            })
+            .response
+            .on_disabled_hover_text(plugin_off());
             if (via.as_slice(), avoid.as_slice()) != (def.via.as_slice(), def.avoid.as_slice()) {
                 steps.push(Step::Route(tag, via, avoid));
             }
@@ -538,7 +546,7 @@ impl App {
         }
     }
 
-    fn field_bonding(&mut self, ui: &mut egui::Ui, field: &mut Field, steps: &mut Vec<Step>) {
+    fn field_bonding(&mut self, ui: &mut egui::Ui, field: &mut Field, steps: &mut Vec<Step>, on: bool) {
         let points = field::bonding::points(&self.session.prj);
         let names: Vec<String> = points.iter().map(|p| p.name.clone()).collect();
         let point_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut String| {
@@ -550,7 +558,7 @@ impl App {
         };
         let mut report = false;
         ui.horizontal(|ui| {
-            if icons::text_button(ui, Icon::Plus, tr("Bonding conductor")).clicked() {
+            if gated(ui, on, true, |ui| icons::text_button(ui, Icon::Plus, tr("Bonding conductor"))).clicked() {
                 steps.push(Step::AddBond);
             }
             report = icons::text_button(ui, Icon::Report, tr("Report")).clicked();
@@ -572,7 +580,7 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut b.cross_section).desired_width(40.0).hint_text("mm²"));
                 ui.add(egui::DragValue::new(&mut b.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
                 ui.add(egui::TextEdit::singleline(&mut b.part).desired_width(90.0).hint_text(tr("part number")));
-                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                     remove = Some((i, b.id));
                 }
                 ui.end_row();
@@ -637,7 +645,7 @@ impl App {
                     });
                     ui.add(egui::TextEdit::singleline(&mut a.part).desired_width(110.0).hint_text(tr("part number")));
                     ui.add(egui::DragValue::new(&mut a.count).range(1..=999).clamp_existing_to_range(false));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
                         remove = Some((i, a.id));
                     }
                     ui.end_row();

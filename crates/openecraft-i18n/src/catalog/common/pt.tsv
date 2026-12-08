@@ -764,7 +764,6 @@ Underline	Sublinhado
 Undo	Desfazer
 Unexpected argument: {}	Argumento inesperado: {}
 Unit	Unidade
-Unknown cable: {}	Cabo desconhecido: {}
 Unknown column: {}	Coluna desconhecida: {}
 Unknown command: {}	Comando desconhecido: {}
 Unknown connector: {}	Conector desconhecido: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Esquema de relatório desconhecido: {}
 Unknown report: {}	Relatório desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido
+Unknown segment: {}	Trecho desconhecido: {}
 Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}

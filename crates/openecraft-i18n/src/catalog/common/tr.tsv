@@ -764,7 +764,6 @@ Underline	Altı çizili
 Undo	Geri al
 Unexpected argument: {}	Beklenmeyen bağımsız değişken: {}
 Unit	Birim
-Unknown cable: {}	Bilinmeyen kablo: {}
 Unknown column: {}	Bilinmeyen sütun: {}
 Unknown command: {}	Bilinmeyen komut: {}
 Unknown connector: {}	Bilinmeyen bağlayıcı: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Bilinmeyen rapor düzeni: {}
 Unknown report: {}	Bilinmeyen rapor: {}
 Unknown scheme: {}	Bilinmeyen şema: {}
 Unknown segment	Bilinmeyen segment
+Unknown segment: {}	Bilinmeyen segment: {}
 Unknown setting: {}	Bilinmeyen ayar: {}
 Unknown symbol {}	Bilinmeyen sembol {}
 Unknown symbol: {}	Bilinmeyen sembol: {}

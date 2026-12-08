@@ -1167,6 +1167,7 @@ Unknown base: {}	Ukendt fod: {}
 Unknown bonding kind: {}	Ukendt type udligning: {}
 Unknown bonding point: {}	Ukendt udligningspunkt: {}
 Unknown bus system: {}	Ukendt bussystem: {}
+Unknown cable: {}	Ukendt kabel: {}
 Unknown check: {}	Ukendt kontrol: {}
 Unknown class: {}	Ukendt klasse: {}
 Unknown data type: {}	Ukendt datatype: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Ukendt forudindstilling: {}
 Unknown program format {}	Ukendt programformat {}
 Unknown prompt: {}	Ukendt prompt: {}
 Unknown segment kind: {}	Ukendt type afsnit: {}
-Unknown segment: {}	Ukendt afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
 Unknown shield ends: {}	Ukendte skærmender: {}
 Unknown side of a rack: {} (front or rear)	Ukendt side af et rack: {} (front eller rear)

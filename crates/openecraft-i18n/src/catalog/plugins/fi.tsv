@@ -1167,6 +1167,7 @@ Unknown base: {}	Tuntematon jalka: {}
 Unknown bonding kind: {}	Tuntematon potentiaalintasauksen laji: {}
 Unknown bonding point: {}	Tuntematon potentiaalintasauksen liitäntäpiste: {}
 Unknown bus system: {}	Tuntematon väyläjärjestelmä: {}
+Unknown cable: {}	Tuntematon kaapeli: {}
 Unknown check: {}	Tuntematon tarkistus: {}
 Unknown class: {}	Tuntematon luokka: {}
 Unknown data type: {}	Tuntematon tietotyyppi: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Tuntematon esiasetus: {}
 Unknown program format {}	Tuntematon ohjelmamuoto {}
 Unknown prompt: {}	Tuntematon kehote: {}
 Unknown segment kind: {}	Tuntematon osuuden laji: {}
-Unknown segment: {}	Tuntematon osuus: {}
 Unknown separator: {}	Tuntematon erotin: {}
 Unknown shield ends: {}	Tuntemattomat suojavaipan päät: {}
 Unknown side of a rack: {} (front or rear)	Tuntematon räkin puoli: {} (front tai rear)

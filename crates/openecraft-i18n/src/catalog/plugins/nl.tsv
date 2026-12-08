@@ -1167,6 +1167,7 @@ Unknown base: {}	Onbekende voet: {}
 Unknown bonding kind: {}	Onbekende soort potentiaalvereffening: {}
 Unknown bonding point: {}	Onbekend aansluitpunt van de potentiaalvereffening: {}
 Unknown bus system: {}	Onbekend bussysteem: {}
+Unknown cable: {}	Onbekende kabel: {}
 Unknown check: {}	Onbekende controle: {}
 Unknown class: {}	Onbekende klasse: {}
 Unknown data type: {}	Onbekend gegevenstype: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Onbekende voorinstelling: {}
 Unknown program format {}	Onbekende programma-indeling {}
 Unknown prompt: {}	Onbekende prompt: {}
 Unknown segment kind: {}	Onbekende segmentsoort: {}
-Unknown segment: {}	Onbekend segment: {}
 Unknown separator: {}	Onbekend scheidingsteken: {}
 Unknown shield ends: {}	Onbekende afschermingsuiteinden: {}
 Unknown side of a rack: {} (front or rear)	Onbekende zijde van een rack: {} (front of rear)

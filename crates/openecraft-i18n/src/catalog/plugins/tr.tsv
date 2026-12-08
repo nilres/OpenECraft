@@ -1167,6 +1167,7 @@ Unknown base: {}	Bilinmeyen taban: {}
 Unknown bonding kind: {}	Bilinmeyen kuşaklama türü: {}
 Unknown bonding point: {}	Bilinmeyen kuşaklama noktası: {}
 Unknown bus system: {}	Bilinmeyen bus sistemi: {}
+Unknown cable: {}	Bilinmeyen kablo: {}
 Unknown check: {}	Bilinmeyen kontrol: {}
 Unknown class: {}	Bilinmeyen sınıf: {}
 Unknown data type: {}	Bilinmeyen veri türü: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Bilinmeyen ön ayar: {}
 Unknown program format {}	Bilinmeyen program formatı {}
 Unknown prompt: {}	Bilinmeyen istem: {}
 Unknown segment kind: {}	Bilinmeyen segment türü: {}
-Unknown segment: {}	Bilinmeyen segment: {}
 Unknown separator: {}	Bilinmeyen ayırıcı: {}
 Unknown shield ends: {}	Bilinmeyen ekran uçları: {}
 Unknown side of a rack: {} (front or rear)	Bilinmeyen rack tarafı: {} (front veya rear)

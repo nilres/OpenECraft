@@ -1167,6 +1167,7 @@ Unknown base: {}	Base sconosciuta: {}
 Unknown bonding kind: {}	Tipo di collegamento equipotenziale sconosciuto: {}
 Unknown bonding point: {}	Punto di collegamento equipotenziale sconosciuto: {}
 Unknown bus system: {}	Sistema bus sconosciuto: {}
+Unknown cable: {}	Cavo sconosciuto: {}
 Unknown check: {}	Verifica sconosciuta: {}
 Unknown class: {}	Classe sconosciuta: {}
 Unknown data type: {}	Tipo di dati sconosciuto: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Preimpostazione sconosciuta: {}
 Unknown program format {}	Formato di programma sconosciuto {}
 Unknown prompt: {}	Prompt sconosciuto: {}
 Unknown segment kind: {}	Tipo di tratto sconosciuto: {}
-Unknown segment: {}	Tratto sconosciuto: {}
 Unknown separator: {}	Separatore sconosciuto: {}
 Unknown shield ends: {}	Estremità dello schermo sconosciute: {}
 Unknown side of a rack: {} (front or rear)	Lato del rack sconosciuto: {} (front o rear)

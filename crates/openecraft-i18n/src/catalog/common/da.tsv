@@ -763,7 +763,6 @@ Underline	Understreget
 Undo	Fortryd
 Unexpected argument: {}	Uventet argument: {}
 Unit	Enhed
-Unknown cable: {}	Ukendt kabel: {}
 Unknown column: {}	Ukendt kolonne: {}
 Unknown command: {}	Ukendt kommando: {}
 Unknown connector: {}	Ukendt connector: {}
@@ -783,6 +782,7 @@ Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
 Unknown segment	Ukendt segment
+Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}

@@ -765,7 +765,6 @@ Undo	Kumoa
 Unexpected argument: {}	Odottamaton argumentti: {}
 Unit	Yksikkö
 Unknown	Tuntematon
-Unknown cable: {}	Tuntematon kaapeli: {}
 Unknown column: {}	Tuntematon sarake: {}
 Unknown command: {}	Tuntematon komento: {}
 Unknown connector: {}	Tuntematon konnektori: {}
@@ -785,6 +784,7 @@ Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown scheme: {}	Tuntematon skeema: {}
 Unknown segment	Tuntematon segmentti
+Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}

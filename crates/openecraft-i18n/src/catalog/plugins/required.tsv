@@ -1784,6 +1784,7 @@ Unknown base: {}	Unbekannter Sockel: {}	Socle inconnu : {}	Base desconocida: {}
 Unknown bonding kind: {}	Unbekannte Art des Potentialausgleichs: {}	Type d'équipotentialité inconnu : {}	Tipo de conexión equipotencial desconocido: {}
 Unknown bonding point: {}	Unbekannter Anschlusspunkt des Potentialausgleichs: {}	Point d'équipotentialité inconnu : {}	Punto equipotencial desconocido: {}
 Unknown bus system: {}	Unbekanntes Bussystem: {}	Système de bus inconnu : {}	Sistema de bus desconocido: {}
+Unknown cable: {}	Unbekanntes Kabel: {}	Câble inconnu : {}	Cable desconocido: {}
 Unknown check: {}	Unbekannte Prüfung: {}	Contrôle inconnu : {}	Comprobación desconocida: {}
 Unknown class: {}	Unbekannte Klasse: {}	Classe inconnue : {}	Clase desconocida: {}
 Unknown colour code: {} (din, french, special)	Unbekannter Farbcode: {} (din, french, special)	Code couleur inconnu : {} (din, french, special)	Código de colores desconocido: {} (din, french, special)
@@ -1843,7 +1844,6 @@ Unknown prompt: {}	Unbekannter Prompt: {}	Invite inconnue : {}	Instrucción desc
 Unknown protection: {}	Unbekannter Schutz: {}	Protection inconnue : {}	Protección desconocida: {}
 Unknown roof shape: {}	Unbekannte Dachform: {}	Forme de toit inconnue : {}	Forma de cubierta desconocida: {}
 Unknown segment kind: {}	Unbekannte Abschnittsart: {}	Type de tronçon inconnu : {}	Tipo de tramo desconocido: {}
-Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo desconocido: {}
 Unknown separator: {}	Unbekanntes Trennzeichen: {}	Séparateur inconnu : {}	Separador desconocido: {}
 Unknown setting {}: use ask, always or never	Unbekannte Einstellung {}: ask, always oder never verwenden	Réglage inconnu {} : utiliser ask, always ou never	Ajuste desconocido {}: usar ask, always o never
 Unknown shield ends: {}	Unbekannte Schirmenden: {}	Extrémités de blindage inconnues : {}	Extremos de pantalla desconocidos: {}

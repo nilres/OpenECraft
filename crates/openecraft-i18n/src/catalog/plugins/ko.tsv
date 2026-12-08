@@ -1159,6 +1159,7 @@ Unknown base: {}	알 수 없는 받침: {}
 Unknown bonding kind: {}	알 수 없는 본딩 종류: {}
 Unknown bonding point: {}	알 수 없는 본딩 지점: {}
 Unknown bus system: {}	알 수 없는 버스 시스템: {}
+Unknown cable: {}	알 수 없는 케이블: {}
 Unknown check: {}	알 수 없는 검사: {}
 Unknown class: {}	알 수 없는 클래스: {}
 Unknown data type: {}	알 수 없는 데이터 유형: {}
@@ -1199,7 +1200,6 @@ Unknown preset: {}	알 수 없는 사전 설정: {}
 Unknown program format {}	알 수 없는 프로그램 형식 {}
 Unknown prompt: {}	알 수 없는 지시문: {}
 Unknown segment kind: {}	알 수 없는 구간 종류: {}
-Unknown segment: {}	알 수 없는 구간: {}
 Unknown separator: {}	알 수 없는 구분 기호: {}
 Unknown shield ends: {}	알 수 없는 차폐 끝: {}
 Unknown side of a rack: {} (front or rear)	알 수 없는 랙의 쪽: {}(front 또는 rear)

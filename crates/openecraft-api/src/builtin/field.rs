@@ -340,7 +340,12 @@ fn remove(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
             "outline" => {
                 let n = f.outlines.len();
-                f.outlines.retain(|o| o.id != id && o.name != key);
+                // A key that is the id of an outline names that outline alone, otherwise the name is meant.
+                if id != 0 && f.outlines.iter().any(|o| o.id == id) {
+                    f.outlines.retain(|o| o.id != id);
+                } else {
+                    f.outlines.retain(|o| o.name != key);
+                }
                 f.outlines.len() != n
             }
             "bond" => {

@@ -764,7 +764,6 @@ Underline	Understruken
 Undo	Ångra
 Unexpected argument: {}	Oväntat argument: {}
 Unit	Enhet
-Unknown cable: {}	Okänd kabel: {}
 Unknown column: {}	Okänd kolumn: {}
 Unknown command: {}	Okänt kommando: {}
 Unknown connector: {}	Okänd anslutning: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
 Unknown segment	Okänt segment
+Unknown segment: {}	Okänt avsnitt: {}
 Unknown setting: {}	Okänd inställning: {}
 Unknown symbol {}	Okänd symbol {}
 Unknown symbol: {}	Okänd symbol: {}

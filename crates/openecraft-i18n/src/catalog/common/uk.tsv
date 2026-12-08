@@ -764,7 +764,6 @@ Underline	Підкреслений
 Undo	Скасувати
 Unexpected argument: {}	Неочікуваний аргумент: {}
 Unit	Одиниця
-Unknown cable: {}	Невідомий кабель: {}
 Unknown column: {}	Невідомий стовпець: {}
 Unknown command: {}	Невідома команда: {}
 Unknown connector: {}	Невідомий конектор: {}
@@ -784,6 +783,7 @@ Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown scheme: {}	Невідома схема: {}
 Unknown segment	Невідомий сегмент
+Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}

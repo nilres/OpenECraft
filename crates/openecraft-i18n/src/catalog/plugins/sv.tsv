@@ -1167,6 +1167,7 @@ Unknown base: {}	Okänd fot: {}
 Unknown bonding kind: {}	Okänd typ av potentialutjämning: {}
 Unknown bonding point: {}	Okänd anslutningspunkt för potentialutjämning: {}
 Unknown bus system: {}	Okänt bussystem: {}
+Unknown cable: {}	Okänd kabel: {}
 Unknown check: {}	Okänd kontroll: {}
 Unknown class: {}	Okänd klass: {}
 Unknown data type: {}	Okänd datatyp: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Okänd förinställning: {}
 Unknown program format {}	Okänt programformat {}
 Unknown prompt: {}	Okänd prompt: {}
 Unknown segment kind: {}	Okänd avsnittstyp: {}
-Unknown segment: {}	Okänt avsnitt: {}
 Unknown separator: {}	Okänd avgränsare: {}
 Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)

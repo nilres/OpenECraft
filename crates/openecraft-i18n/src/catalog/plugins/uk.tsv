@@ -1167,6 +1167,7 @@ Unknown base: {}	Невідома основа: {}
 Unknown bonding kind: {}	Невідомий тип вирівнювання потенціалів: {}
 Unknown bonding point: {}	Невідома точка підключення вирівнювання потенціалів: {}
 Unknown bus system: {}	Невідома шинна система: {}
+Unknown cable: {}	Невідомий кабель: {}
 Unknown check: {}	Невідома перевірка: {}
 Unknown class: {}	Невідомий клас: {}
 Unknown data type: {}	Невідомий тип даних: {}
@@ -1207,7 +1208,6 @@ Unknown preset: {}	Невідомий шаблон: {}
 Unknown program format {}	Невідомий формат програми {}
 Unknown prompt: {}	Невідомий промпт: {}
 Unknown segment kind: {}	Невідомий тип ділянки: {}
-Unknown segment: {}	Невідома ділянка: {}
 Unknown separator: {}	Невідомий роздільник: {}
 Unknown shield ends: {}	Невідомі кінці екрана: {}
 Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)

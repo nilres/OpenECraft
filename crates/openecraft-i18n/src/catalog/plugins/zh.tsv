@@ -1159,6 +1159,7 @@ Unknown base: {}	未知底座：{}
 Unknown bonding kind: {}	未知等电位联结类型：{}
 Unknown bonding point: {}	未知联结点：{}
 Unknown bus system: {}	未知总线系统：{}
+Unknown cable: {}	未知电缆：{}
 Unknown check: {}	未知检查：{}
 Unknown class: {}	未知类别：{}
 Unknown data type: {}	未知数据类型：{}
@@ -1199,7 +1200,6 @@ Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
 Unknown segment kind: {}	未知布线段类型：{}
-Unknown segment: {}	未知布线段：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shield ends: {}	未知屏蔽端：{}
 Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）
