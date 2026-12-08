@@ -1,0 +1,2 @@
+- **Parts search index:** a project folder keeps a search index of its parts in `.cache/parts-index.json`; the parts search of the editor, the command line and MCP goes through it with the same hits, and it is rebuilt from the part files when it is missing, damaged or out of date.
+- **Check for part numbers that differ only in case:** the new check `part_number_case` warns about part numbers of the project such as `SIE.3RT2015` and `Sie.3rt2015`.

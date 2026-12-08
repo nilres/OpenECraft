@@ -1314,6 +1314,7 @@ Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
 Partition {}	Válaszfal {}
@@ -1919,6 +1920,7 @@ The option needs a name	Az opcióhoz név szükséges
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
+The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van

@@ -1314,6 +1314,7 @@ Part description	Descrição da peça
 Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
+Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}
@@ -1919,6 +1920,7 @@ The option needs a name	A opção precisa de um nome
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
+The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
