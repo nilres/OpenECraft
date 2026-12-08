@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Scheidings- en schakelappara
 Item	Element
 Item ID	Item-ID
 Items	Elementen
+Items from standards further down the list	Items uit normen verder omlaag in de lijst
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
@@ -1355,6 +1356,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
 Plate {}	Plaat {}
+Plot frame {} comes from standard {}, further down the list than {}	Plotkader {} komt uit norm {}, verder omlaag in de lijst dan {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
@@ -1864,6 +1866,7 @@ Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Text file	Tekstbestand
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
@@ -1919,10 +1922,14 @@ The next free id is already in use	De volgende vrije ID is al in gebruik
 The option needs a name	De optie heeft een naam nodig
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het paginasjabloon {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The plot style table comes from standard {}, further down the list than {}	De plotstijltabel komt uit norm {}, verder omlaag in de lijst dan {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}

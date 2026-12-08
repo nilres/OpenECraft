@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Adskillelses- og koblingsuds
 Item	Element
 Item ID	Vare-id
 Items	Elementer
+Items from standards further down the list	Elementer fra standarder længere nede i listen
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plade {}
+Plot frame {} comes from standard {}, further down the list than {}	Plotrammen {} kommer fra standarden {}, længere nede i listen end {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -1863,6 +1865,7 @@ Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Text file	Tekstfil
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -1918,10 +1921,14 @@ The next free id is already in use	Det næste ledige id er allerede i brug
 The option needs a name	Optionen skal have et navn
 The page needs a number	Siden skal have et nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Siden for {} er fuld: den næste afbryder i dens korrespondanceafbrydning skal tegnes på samme side
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sideskabelonen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The plot style table comes from standard {}, further down the list than {}	Plotstiltabellen kommer fra standarden {}, længere nede i listen end {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}

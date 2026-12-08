@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Leválasztó és kapcsolók�
 Item	Elem
 Item ID	Tételazonosító
 Items	Elemek
+Items from standards further down the list	A listában lejjebb álló szabványok elemei
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Műanyag
 Plastic enclosure	Műanyag szekrény
 Plate {}	Lap {}
+Plot frame {} comes from standard {}, further down the list than {}	A(z) {} rajzkeret a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Csatlakozók az alkatrészeikkel: egy érzékelő M12-n és egy szelep M8-on, egy ventilátor és termosztátja GX16 és GX12 csatlakozókon, egy berregő D-sub 9-en és egy kezelőpanel szalagkábelen két IDC aljzat között; a csatlakozók ablaka minden csatlakozó lábkiosztását mutatja a csatlakozó felületein a vezetékek és erek színeivel.
 Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
@@ -1863,6 +1865,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Text file	Szövegfájl
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz importálható elemet
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
@@ -1918,10 +1921,14 @@ The next free id is already in use	A következő szabad azonosító már foglalt
 The option needs a name	Az opcióhoz név szükséges
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} oldalsablon a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The plot style table comes from standard {}, further down the list than {}	A nyomtatási stílustábla a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}

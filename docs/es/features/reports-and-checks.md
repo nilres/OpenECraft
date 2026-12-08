@@ -219,3 +219,11 @@ proyectos. Comandos:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
+
+**Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, macros 3D,
+plantillas de página y su tabla de estilos de trazado en una lista ordenada de normas
+delante de General (`set_standards`). La comprobación avisa cuando un marco que usan las
+páginas o la tabla de estilos de trazado viene de una norma más abajo en la lista que la
+primera que tiene elementos de su tipo, para que no se tome por error un marco de una norma
+inferior; un elemento fijado a una norma (`pin_library_item`), también a General, es
+intencionado y no se notifica.

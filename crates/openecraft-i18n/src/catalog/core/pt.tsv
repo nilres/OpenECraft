@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Dispositivos de seccionament
 Item	Item
 Item ID	ID do item
 Items	Itens
+Items from standards further down the list	Itens de normas mais abaixo na lista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plástico
 Plastic enclosure	Caixa plástica
 Plate {}	Placa {}
+Plot frame {} comes from standard {}, further down the list than {}	A moldura de plotagem {} vem da norma {}, mais abaixo na lista que {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectores com suas peças: um sensor em M12 e uma válvula em M8, um ventilador e seu termostato em conectores aviação GX16 e GX12, uma campainha em um D-sub 9 e um painel de operação em um cabo flat entre dois soquetes IDC; a janela de conectores mostra a pinagem de cada conector em suas faces de acoplamento com as cores dos fios e condutores.
 Plug data of {} without pins	Dados de plugue de {} sem pinos
 Plug female socket	Soquete fêmea de plugue
@@ -1863,6 +1865,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Text file	Arquivo de texto
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
@@ -1918,10 +1921,14 @@ The next free id is already in use	O próximo ID livre já está em uso
 The option needs a name	A opção precisa de um nome
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O modelo de página {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The plot style table comes from standard {}, further down the list than {}	A tabela de estilos de plotagem vem da norma {}, mais abaixo na lista que {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}

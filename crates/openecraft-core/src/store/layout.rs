@@ -590,7 +590,7 @@ impl ProjectFolder {
         let info = archive::Manifest {
             generator: integrity::generator(),
             version: archive::ARCHIVE_VERSION,
-            format: self.manifest.format,
+            format: fs.read(&dir.join(INDEX_FILE)).ok().and_then(|index| storage::index_format(&index)).unwrap_or(self.manifest.format),
             name: self.manifest.name.clone(),
             archived: today.into(),
             pages,
@@ -768,6 +768,17 @@ impl ProjectFolder {
                 saved.changed += 1;
             } else if fs.is_file(&path) {
                 saved.foreign += 1;
+            }
+        }
+        // A change of the file format (standards that gained or lost their items) goes to the
+        // manifest too, which older versions read before the project.
+        if let Some(format) = changes.records.get(storage::INDEX).and_then(|index| storage::index_format(index)) {
+            let base = self.disk_manifest()?.unwrap_or_else(|| self.manifest.clone());
+            if base.format != format {
+                let json = serde_json::to_string_pretty(&Manifest { format, ..base }).map_err(|e| e.to_string())? + "
+";
+                write_atomic(fs, &self.manifest_path, json.as_bytes())?;
+                saved.changed += 1;
             }
         }
         let _ = self.record(&seen);

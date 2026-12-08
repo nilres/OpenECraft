@@ -236,3 +236,11 @@ Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. 
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
+
+**Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
+Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General
+suchen (`set_standards`). Die Prüfung warnt, wenn ein Plotrahmen, den die Seiten verwenden,
+oder die Plotstiltabelle aus einer Norm weiter unten in der Liste kommt als die erste, die
+Elemente ihrer Art hat, damit kein Rahmen einer tieferen Norm aus Versehen genommen wird; ein
+an eine Norm angeheftetes Element (`pin_library_item`), auch an General, ist gewollt und wird
+nicht gemeldet.

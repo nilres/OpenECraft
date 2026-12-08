@@ -984,6 +984,7 @@ From the 3D routing	Z 3D trasování
 From the function definition	Z definice funkce
 From the left end	Od levého konce
 From the part data	Z dat artiklu
+From the standard {}: copy it to change it	Z normy {}: pro změnu jej zkopírujte
 From the top left corner of the drawing area	Od levého horního rohu kreslicí plochy
 From – to	Od – do
 From: {}	Z: {}
@@ -1587,6 +1588,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Nezměněno: {
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Zatím nepřipojeno: žádný přístroj, žádný kabel. Zvolte ochranný přístroj jeho obvodu.
 Not declared	Neuvedeno
 Not found: {}	Nenalezeno: {}
+Not imported, as a standard of the project has them: {}	Neimportováno, protože je má norma projektu: {}
 Not in the project parts – synchronize in parts management	Není mezi artikly projektu – synchronizujte ve správě artiklů
 Not led through its control points: see the messages	Nevede přes své průchozí body: viz zprávy
 Not on a wire	Neleží na vodiči
@@ -2657,6 +2659,7 @@ The service cannot be reached: {}	Služba není dostupná: {}
 The service is busy or the limit of the account is reached ({}): {}	Služba je vytížená nebo byl dosažen limit účtu ({}): {}
 The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
 The side of {} is open	Strana {} je otevřená
+The standard {} has a template of this name: choose another name	Norma {} má šablonu tohoto názvu: zvolte jiný název
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
 The symbol is placed in the project	Symbol je v projektu použit
@@ -3032,6 +3035,7 @@ x y	x y
 {} (project server, revision {})	{} (projektový server, revize {})
 {} (revision {})	{} (revize {})
 {} (spare)	{} (rezerva)
+{} (standard {})	{} (norma {})
 {} (subproject of {})	{} (podprojekt projektu {})
 {} (template of the user)	{} (šablona uživatele)
 {} (unused)	{} (nepoužito)

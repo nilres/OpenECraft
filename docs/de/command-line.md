@@ -87,7 +87,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   verdeckt, wird im Projekt nicht bearbeitet: Die Änderung wird abgelehnt. Die Prüfung
   `standards` listet die Plotrahmen der Seiten und die Plotstiltabelle aus einer Norm weiter
   unten in der Liste als der ersten, die ihre Art hat. Ein Projekt ohne Liste hat nur
-  General; eines, dessen Normen Elemente halten, wird im Dateiformat 9 geschrieben, das
+  General; eines, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, das
   ältere Versionen ablehnen.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner

@@ -42,8 +42,8 @@ pub enum Step {
     DefaultFrame(String),
     /// Deletes the project's frame of the row `index` named so (by its name when the frames changed since).
     DeleteFrame(usize, String),
-    /// Renames the project's frame of the row `index` named `old`; the pages, page templates and the project default
-    /// that chose it follow.
+    /// Renames the project's frame of the row `index` named `old`; the pages, page templates (also those of the
+    /// standards), a pin and the project default that chose it follow.
     RenameFrame { index: usize, old: String, new: String },
     /// A new page from the template at the page index `at`.
     InsertTemplate(Box<PageTemplate>, usize),
@@ -81,8 +81,12 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             for pg in prj.pages.iter_mut().filter(|p| p.frame == old) {
                 pg.frame.clone_from(&new);
             }
-            for t in prj.page_templates.iter_mut().filter(|t| t.frame == old) {
+            let standards = prj.standards.libraries.values_mut().flat_map(|l| l.page_template.iter_mut());
+            for t in prj.page_templates.iter_mut().chain(standards).filter(|t| t.frame == old) {
                 t.frame.clone_from(&new);
+            }
+            if let Some(standard) = prj.standards.pins.get_mut("plot_frame").and_then(|p| p.remove(&old)) {
+                prj.standards.pins.entry("plot_frame".into()).or_default().insert(new.clone(), standard);
             }
             if prj.forms.default_frame == old {
                 prj.forms.default_frame.clone_from(&new);

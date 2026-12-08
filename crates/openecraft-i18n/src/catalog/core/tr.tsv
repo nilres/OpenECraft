@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Ayırma ve anahtarlama cihaz
 Item	Öğe
 Item ID	Öğe kimliği
 Items	Öğeler
+Items from standards further down the list	Listede daha aşağıdaki standartlardan öğeler
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Köprüler
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastik
 Plastic enclosure	Plastik pano
 Plate {}	Plaka {}
+Plot frame {} comes from standard {}, further down the list than {}	Çizim çerçevesi {}, listede {} standardından daha aşağıdaki {} standardından geliyor
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Parçalarıyla konnektörler: M12 üzerinde bir sensör ve M8 üzerinde bir valf, GX16 ve GX12 havacılık konnektörlerinde bir fan ve termostatı, D-sub 9 üzerinde bir buzzer ve iki IDC soket arasındaki şerit kablo üzerinde bir operatör paneli; konnektör penceresi her konnektörün pin dizilimini eşleşme yüzlerinde tel ve damar renkleriyle gösterir.
 Plug data of {} without pins	Pini olmayan {} fiş verileri
 Plug female socket	Fiş dişi soketi
@@ -1862,6 +1864,7 @@ Termination (from)	Sonlandırma (başlangıç)
 Termination (to)	Sonlandırma (bitiş)
 Text file	Metin dosyası
 Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembolün bir parametresini gösteren sembol metinleri
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabilecek bir şey içermiyor
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
@@ -1917,10 +1920,14 @@ The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The option needs a name	Seçenek için bir ad gerekli
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sayfa şablonu {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The plot style table comes from standard {}, further down the list than {}	Çizim stili tablosu {} standardından geliyor, listede {} standardından daha aşağıda
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}

@@ -900,6 +900,27 @@ fn what_the_gitignore_lists_is_volatile_and_history_is_not() {
 }
 
 #[test]
+fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too() {
+    let dir = temp_dir("format-commit").join("plant");
+    let prj = demo_project();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let format = || ProjectFolder::open(&folder.manifest_path).unwrap().manifest.format;
+    assert_eq!(format(), crate::model::FORMAT);
+    let mut standards = prj.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(crate::frame::PlotFrame { name: "Client".into(), ..Default::default() });
+    standards.standards.order = vec!["iec".into()];
+    let saved = folder.commit(&crate::store::Changeset::between(Some(&prj), &standards).unwrap()).unwrap();
+    assert_eq!(saved.foreign, 0);
+    assert_eq!(format(), crate::model::NEWEST_FORMAT);
+    // The backup of the folder names the format of its files, not the one it was opened with.
+    let backup = folder.backup_archive("2026-12-01", String::new(), crate::zip::MAX_UNPACKED).unwrap();
+    assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::NEWEST_FORMAT);
+    folder.commit(&crate::store::Changeset::between(Some(&standards), &prj).unwrap()).unwrap();
+    assert_eq!(format(), crate::model::FORMAT);
+    let _ = std::fs::remove_dir_all(dir.parent().unwrap());
+}
+
+#[test]
 fn a_folder_too_large_to_read_back_gets_no_backup() {
     let dir = temp_dir("backup-large").join("plant");
     let folder = ProjectFolder::create(&dir, &demo_project()).unwrap();

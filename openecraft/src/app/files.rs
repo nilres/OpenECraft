@@ -306,12 +306,18 @@ impl App {
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => {
-                match openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib) {
-                    Ok((blocks, schemes)) => self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", blocks, schemes)),
-                    Err(e) => self.notify_error(ctx, e),
-                }
+                let n = openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib);
+                self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
+                self.notify_shadowed(ctx, &n.shadowed);
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
+        }
+    }
+
+    /// Names the items an import left out because a standard of the project shadows them.
+    fn notify_shadowed(&mut self, ctx: &egui::Context, shadowed: &[String]) {
+        if !shadowed.is_empty() {
+            self.notify_error(ctx, tr_fmt!("Not imported, as a standard of the project has them: {}", shadowed.join(", ")));
         }
     }
 
@@ -680,10 +686,11 @@ impl App {
             Purpose::FormImage | Purpose::Logo | Purpose::SymbolPicture => self.picture_loaded(ctx, &loaded),
             Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
-                Ok(lib) => match openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib) {
-                    Ok(n) => self.notify(ctx, tr_fmt!("Imported {} page templates", n)),
-                    Err(e) => self.notify_error(ctx, e),
-                },
+                Ok(lib) => {
+                    let (n, shadowed) = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
+                    self.notify(ctx, tr_fmt!("Imported {} page templates", n));
+                    self.notify_shadowed(ctx, &shadowed);
+                }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
             },
             Purpose::Compare => match io::read_project(&loaded.name, &loaded.bytes) {

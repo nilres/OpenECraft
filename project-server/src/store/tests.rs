@@ -197,6 +197,24 @@ fn old_state_files_have_unknown_metadata() {
 }
 
 #[test]
+fn a_saved_project_has_the_format_its_content_needs() {
+    let dir = temp_dir("content-format");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    // Stamped with the older format by the client, the standards make it the newest.
+    let mut prj = Project::default();
+    prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(prj.format, FORMAT);
+    assert_eq!(store.save("Plant", prj.clone(), "anna", 200).unwrap(), 2);
+    assert_eq!(store.get("Plant").unwrap().project.format, NEWEST_FORMAT);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, NEWEST_FORMAT);
+    // Back to General alone: the older format again, which older versions open.
+    assert_eq!(store.save("Plant", Project::default(), "anna", 300).unwrap(), 3);
+    assert_eq!(store.get("Plant").unwrap().project.format, FORMAT);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let dir = temp_dir("newer");
     let mut store = Store::open(&dir).unwrap();

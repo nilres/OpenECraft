@@ -219,6 +219,7 @@ impl Store {
         };
         let mut project = project;
         project.next_id = old.next_id;
+        project.format = project.file_format();
         if project == old.project {
             return Ok(old.revision);
         }

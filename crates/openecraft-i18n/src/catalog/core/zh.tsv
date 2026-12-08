@@ -831,6 +831,7 @@ Isolating and switching devices in the right places	隔离和开关装置位置�
 Item	元素
 Item ID	物料 ID
 Items	元素
+Items from standards further down the list	来自列表中靠后标准的项
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
@@ -1295,6 +1296,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	塑料
 Plastic enclosure	塑料机柜
 Plate {}	板 {}
+Plot frame {} comes from standard {}, further down the list than {}	图框 {} 来自标准 {}，在列表中位于 {} 之后
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	带部件的插接连接器：M12 上的传感器和 M8 上的阀，GX16 和 GX12 航空插头上的风扇及其温控器，D-sub 9 上的蜂鸣器，以及两个 IDC 插座之间排线上的操作面板；插头窗口在插合面上显示每个插头的引脚分配及导线和芯线颜色。
 Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
@@ -1799,6 +1801,7 @@ Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
@@ -1844,10 +1847,14 @@ The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	页模板 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The plot style table comes from standard {}, further down the list than {}	打印样式表来自标准 {}，在列表中位于 {} 之后
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局

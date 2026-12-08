@@ -286,6 +286,11 @@ pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
     head(index).map_or(Ok(()), |(_, format)| archive::refuse_newer(format))
 }
 
+/// The file format an index names (none: it cannot be read).
+pub fn index_format(index: &[u8]) -> Option<u32> {
+    head(Some(index)).map(|(_, format)| format)
+}
+
 /// The layout and the format an index names (none: it cannot be read).
 fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]

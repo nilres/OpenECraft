@@ -130,3 +130,50 @@ fn the_check_lists_used_items_from_standards_further_down() {
     assert_eq!(found.len(), 1);
     assert!(found[0].message().contains("F1"));
 }
+
+#[test]
+fn changes_that_leave_pages_without_their_frame_are_refused_naming_the_pages() {
+    let mut s = demo_session();
+    // A frame only IEC has, used by a page.
+    let mut prj = s.project().unwrap().clone();
+    let mut frame = openecraft_core::frame::find(&prj, openecraft_core::frame::DEFAULT);
+    frame.name = "Iec frame".into();
+    prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
+    prj.standards.order = vec!["iec".into()];
+    prj.pages[1].frame = "Iec frame".into();
+    let page = prj.pages[1].name.clone();
+    *s.project_mut().unwrap() = prj;
+    let before = s.project().unwrap().standards.clone();
+    for (command, args) in [
+        ("remove_library_item", json!({ "kind": "plot_frame", "key": "Iec frame", "standard": "iec" })),
+        ("set_standards", json!({ "order": "general" })),
+        ("set_standards", json!({ "order": "nfpa", "kind": "plot_frame" })),
+    ] {
+        let refused = run(&mut s, command, args).unwrap_err();
+        assert!(refused.contains("Iec frame") && refused.contains(&page), "{command}: {refused}");
+        assert_eq!(s.project().unwrap().standards, before, "{command} changed nothing");
+    }
+    // A change that keeps the frame found is taken.
+    run(&mut s, "set_standards", json!({ "order": "nfpa, iec" })).unwrap();
+}
+
+#[test]
+fn keys_are_trimmed_unpins_need_a_pin_and_an_order_of_commas_is_none() {
+    let mut s = demo_session();
+    run(&mut s, "set_frame", json!({ "name": "Client" })).unwrap();
+    run(&mut s, "copy_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "iec" })).unwrap();
+    run(&mut s, "set_standards", json!({ "order": "iec" })).unwrap();
+    assert_eq!(run(&mut s, "resolve_library_item", json!({ "kind": "plot_frame", "key": " Client " })).unwrap()["standard"], "iec");
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "general" })).unwrap();
+    assert_eq!(s.project().unwrap().standards.pins["plot_frame"]["Client"], "general");
+    run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client ", "standard": "" })).unwrap();
+    let refused = run(&mut s, "pin_library_item", json!({ "kind": "plot_frame", "key": "Client", "standard": "" })).unwrap_err();
+    assert!(refused.contains("Client"), "{refused}");
+    run(&mut s, "remove_library_item", json!({ "kind": "plot_frame", "key": " Client ", "standard": "iec" })).unwrap();
+    assert!(s.project().unwrap().standards.libraries.is_empty());
+    // An order of commas alone is General alone, as an empty one.
+    let shown = run(&mut s, "set_standards", json!({ "order": " , ,", "kind": "plot_frame" })).unwrap();
+    assert_eq!(shown["kinds"], json!({}));
+    let shown = run(&mut s, "set_standards", json!({ "order": "," })).unwrap();
+    assert_eq!(shown["order"], json!(["general"]));
+}

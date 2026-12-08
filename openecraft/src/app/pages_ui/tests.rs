@@ -162,11 +162,18 @@ fn renaming_a_frame_takes_its_pages_templates_and_the_default_along_in_old_files
     }
     prj.pages[0].frame = "Twin".into();
     prj.page_templates.push(openecraft_core::page_templates::PageTemplate { name: "T".into(), frame: "Twin".into(), ..Default::default() });
+    // A page template of a standard and a pin to General follow too.
+    prj.standards.order = vec!["iec".into()];
+    prj.standards.libraries.entry("iec".into()).or_default().page_template.push(openecraft_core::page_templates::PageTemplate { name: "I".into(), frame: "Twin".into(), ..Default::default() });
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("Twin".into(), "general".into());
     let mut session = Session::new(prj, None);
     one_step(&mut session, |s| pages_step(s, Step::RenameFrame { index: 1, old: "Twin".into(), new: "Single".into() })).unwrap();
     let prj = &session.prj;
     assert_eq!(prj.forms.frames.iter().map(|f| f.name.as_str()).collect::<Vec<_>>(), ["Twin", "Single"]);
     assert_eq!((prj.pages[0].frame.as_str(), prj.page_templates[0].frame.as_str(), prj.forms.default_frame.as_str()), ("Single", "Single", "Single"));
+    assert_eq!(prj.standards.libraries["iec"].page_template[0].frame, "Single");
+    assert_eq!(prj.standards.pins["plot_frame"].get("Single").map(String::as_str), Some("general"));
+    assert!(!prj.standards.pins["plot_frame"].contains_key("Twin"));
 }
 
 #[test]

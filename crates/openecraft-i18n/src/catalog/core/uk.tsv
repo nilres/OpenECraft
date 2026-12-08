@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Пристрої відкл�
 Item	Елемент
 Item ID	Ідентифікатор позиції
 Items	Елементи
+Items from standards further down the list	Елементи зі стандартів нижче у списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковий корпус
 Plate {}	Панель {}
+Plot frame {} comes from standard {}, further down the list than {}	Рамка аркуша {} походить зі стандарту {}, нижче у списку, ніж {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
@@ -1863,6 +1865,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Text file	Текстовий файл
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
@@ -1918,10 +1921,14 @@ The next free id is already in use	Наступний вільний ідент�
 The option needs a name	Опції потрібна назва
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон сторінки {} походить зі стандарту {}: щоб змінити шаблон проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The plot style table comes from standard {}, further down the list than {}	Таблиця стилів друку походить зі стандарту {}, нижче у списку, ніж {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}

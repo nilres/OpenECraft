@@ -967,6 +967,7 @@ From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 �
 From the function definition	기능 정의에서
 From the left end	왼쪽 끝에서
 From the part data	부품 데이터에서
+From the standard {}: copy it to change it	표준 {}에서: 변경하려면 복사하십시오
 From the top left corner of the drawing area	도면 영역의 왼쪽 위 모서리부터
 From – to	시작 – 끝
 From: {}	출처: {}
@@ -1557,6 +1558,7 @@ Not changed: {}	변경되지 않음: {}
 Not changed: {}. Your version is kept in the Project server pane.	변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	아직 연결되지 않음: 장치도 케이블도 없습니다. 회로의 보호 장치를 선택하십시오.
 Not found: {}	찾을 수 없음: {}
+Not imported, as a standard of the project has them: {}	프로젝트의 표준에 있으므로 가져오지 않았습니다: {}
 Not in the project parts – synchronize in parts management	프로젝트 부품에 없음 – 부품 관리에서 동기화하세요
 Not led through its control points: see the messages	경유점을 지나지 않음: 메시지를 확인하십시오
 Not on a wire	전선 위에 없음
@@ -2610,6 +2612,7 @@ The service cannot be reached: {}	서비스에 연결할 수 없습니다: {}
 The service is busy or the limit of the account is reached ({}): {}	서비스가 사용 중이거나 계정 한도에 도달했습니다({}): {}
 The service refused the key ({}): {}	서비스가 키를 거부했습니다({}): {}
 The side of {} is open	{}의 측면이 개방되어 있습니다
+The standard {} has a template of this name: choose another name	표준 {}에 이 이름의 템플릿이 있습니다. 다른 이름을 선택하십시오
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
@@ -2977,6 +2980,7 @@ x y	x y
 {} (project server, revision {})	{}(프로젝트 서버, 개정 {})
 {} (revision {})	{}(개정 {})
 {} (spare)	{}(예비)
+{} (standard {})	{} (표준 {})
 {} (subproject of {})	{}({}의 하위 프로젝트)
 {} (template of the user)	{}(사용자 템플릿)
 {} (unused)	{}(사용 안 함)

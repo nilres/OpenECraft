@@ -76,7 +76,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modèles de page et la table de styles de tracé sont cherchés par leur clé dans la première
   norme qui les a, jusqu'à General (les autres éléments de bibliothèque n'appartiennent pour
   l'instant qu'à General). `set_standards --order "acme, nfpa"` définit la liste (`--kind
-  plot_frame` une liste propre à un type, `--order general` General seul pour lui),
+  plot_frame` une liste propre à un type, `--order general` General seule pour lui),
   `list_standards` l'affiche avec les éléments épinglés et le nombre d'éléments de chaque
   norme, `copy_library_item --kind plot_frame --key "Client A3" --standard acme` copie un
   élément dans une norme (la clé est son nom, `project` pour la table de styles de tracé) et

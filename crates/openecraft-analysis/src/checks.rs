@@ -134,8 +134,6 @@ fn check_standards(prj: &Project, used: &std::collections::BTreeSet<(&'static st
         .into_iter()
         .map(|l| match l.kind {
             "plot_style_table" => issue!(Severity::Warning, None, "The plot style table comes from standard {}, further down the list than {}", l.standard, l.first),
-            "macro" => issue!(Severity::Warning, None, "3D macro {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
-            "page_template" => issue!(Severity::Warning, None, "Page template {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
             _ => issue!(Severity::Warning, None, "Plot frame {} comes from standard {}, further down the list than {}", l.key, l.standard, l.first),
         })
         .collect()

@@ -193,3 +193,10 @@ levels are exchanged as a **check scheme** file (JSON) between projects. Command
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
+
+**Standards** (check `standards`): a project can look its plot frames, 3D macros, page
+templates and plot style table up in an ordered list of standards in front of General
+(`set_standards`). The check warns when a plot frame the pages use or the plot style table
+comes from a standard further down the list than the first that has items of its kind, so
+that a frame of a lower standard is not taken by mistake; an item pinned to a standard
+(`pin_library_item`), also to General, is taken on purpose and not reported.

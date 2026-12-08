@@ -257,8 +257,8 @@ pub fn names(prj: &Project) -> Vec<String> {
     v
 }
 
-/// A frame by name: the project's own ones take precedence; unknown names give
-/// the default frame.
+/// A frame by name as the list of standards finds it (the first standard that has it, or
+/// its pin), then the built-in ones; unknown names give the default frame.
 pub fn find(prj: &Project, name: &str) -> PlotFrame {
     if let Some(f) = prj.library_plot_frame(name) {
         return f.clone();

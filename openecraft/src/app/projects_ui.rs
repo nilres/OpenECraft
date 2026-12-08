@@ -475,7 +475,7 @@ impl App {
     fn archive_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
         let mut action = None;
         let st = &mut self.projects_ui;
-        ui.label(tr_fmt!("File format version {}. Files of older versions are converted when they are opened.", FORMAT));
+        ui.label(tr_fmt!("File format version {}. Files of older versions are converted when they are opened.", NEWEST_FORMAT));
         ui.separator();
         ui.label(tr("An archive (.oecz) is a ZIP file with the project, a manifest and the embedded documents and images as files of their own."));
         ui.label(tr("A split project (.oecp) is a folder with one small file per page, device, part and embedded file, for version control such as git: File › Save as split project."));

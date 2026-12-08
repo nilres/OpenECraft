@@ -857,6 +857,7 @@ Isolating and switching devices in the right places	Erotus- ja kytkinlaitteet oi
 Item	Kohde
 Item ID	Nimikkeen ID
 Items	Kohteet
+Items from standards further down the list	Kohteet listassa alempana olevista standardeista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Sillat
@@ -1354,6 +1355,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Muovi
 Plastic enclosure	Muovikotelo
 Plate {}	Levy {}
+Plot frame {} comes from standard {}, further down the list than {}	Piirustuskehys {} tulee standardista {}, listassa alempana kuin {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Liittimet osineen: anturi M12-liittimessä ja venttiili M8-liittimessä, tuuletin ja sen termostaatti GX16- ja GX12-liittimissä, summeri D-sub 9 -liittimessä ja ohjauspaneeli lattakaapelissa kahden IDC-liittimen välissä; liitinikkuna näyttää kunkin liittimen nastajärjestyksen liitinpinnoilla johtimien väreineen.
 Plug data of {} without pins	Pistoliittimen {} tiedot ilman nastoja
 Plug female socket	Pistoliittimen naarasholkki
@@ -1863,6 +1865,7 @@ Termination (from)	Pääte (mistä)
 Termination (to)	Pääte (mihin)
 Text file	Tekstitiedosto
 Texts of symbols that show a parameter of the placed symbol	Symbolien tekstit, jotka näyttävät sijoitetun symbolin parametrin
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makro {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The DXF file contains nothing that can be imported	DXF-tiedosto ei sisällä mitään tuotavaa
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentissa ei ole OpenECraftin laitteita (objekteja, joilla on ominaisuus OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolikirjastossa ei ole symboleja
@@ -1920,10 +1923,14 @@ The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The option needs a name	Vaihtoehto tarvitsee nimen
 The page needs a number	Sivu tarvitsee numeron
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Kohteen {} sivu on täynnä: sen vaihtokytkentäpiirin seuraava kytkin on piirrettävä samalle sivulle
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sivumalli {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The pages were changed after the submission; submit the revision again	Sivuja muutettiin lähettämisen jälkeen; lähetä revisio uudelleen
 The plot boundary crosses itself	Tontin raja leikkaa itsensä
 The plot boundary encloses no area	Tontin raja ei rajaa pinta-alaa
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tontin raja ei ole monikulmio: se leikkaa itsensä tai sillä on alle kolme kulmaa
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Piirustuskehys {} tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
+The plot style table comes from standard {}, further down the list than {}	Piirtotyylitaulukko tulee standardista {}, listassa alempana kuin {}
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Piirtotyylitaulukko tulee standardista {}: muuttaaksesi projektin omaa poista se standardista tai poista standardi listasta
 The project cannot be written as files: {}	Projektia ei voi kirjoittaa tiedostoina: {}
 The project file {} is missing	Projektitiedosto {} puuttuu
 The project folder holds a backup of {}: {}	Projektikansiossa on varmuuskopio päivältä {}: {}

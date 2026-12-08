@@ -16,6 +16,7 @@ use super::frame::PlotFrame;
 use super::graphics::PlotTable;
 use super::page_templates::PageTemplate;
 use super::panel::PanelMacro;
+use super::extra::Extra;
 use super::Project;
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
@@ -67,6 +68,9 @@ pub struct Standards {
     /// The items of the standards other than General, by standard.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub libraries: BTreeMap<String, Library>,
+    /// Fields this version does not know, kept as they are.
+    #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
+    pub extra: Extra,
 }
 
 /// Names Windows gives to devices, which no folder can have (also with an extension).
@@ -83,11 +87,12 @@ impl Standards {
     }
 
     /// The name of a standard as lists and folders hold it: trimmed and in lower case;
-    /// `None` for an empty one or one no folder can have on every system (other
-    /// characters, a dot at either end, the device names of Windows).
+    /// `None` for an empty one or one no folder can have on every system: characters other
+    /// than ASCII letters, digits, `_`, `-` and `.` (so that no two spellings of one name
+    /// make two standards), a dot at either end, the device names of Windows.
     pub fn name(text: &str) -> Option<String> {
-        let name = text.trim().to_lowercase();
-        let fits = |c: char| c.is_alphanumeric() || matches!(c, '_' | '-' | '.');
+        let name = text.trim().to_ascii_lowercase();
+        let fits = |c: char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '.');
         let stem = name.split('.').next().unwrap_or_default();
         let numbered = |d: &str| stem.strip_prefix(d).is_some_and(|n| n.len() == 1 && n.chars().all(|c| c.is_ascii_digit()));
         let device = DEVICES.contains(&stem) || numbered("com") || numbered("lpt");
@@ -130,13 +135,17 @@ pub struct Library {
     pub page_template: Vec<PageTemplate>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub plot_style_table: Option<PlotTable>,
+    /// Kinds and fields this version does not know (items of a kind a newer version lets a
+    /// standard hold), kept as they are.
+    #[serde(flatten, skip_serializing_if = "Extra::is_empty")]
+    pub extra: Extra,
 }
 
 impl Library {
-    /// Whether the standard holds no item.
+    /// Whether the standard holds no item (nor anything this version does not know).
     pub fn is_empty(&self) -> bool {
-        let Library { plot_frame, macros, page_template, plot_style_table } = self;
-        plot_frame.is_empty() && macros.is_empty() && page_template.is_empty() && plot_style_table.is_none()
+        let Library { plot_frame, macros, page_template, plot_style_table, extra } = self;
+        plot_frame.is_empty() && macros.is_empty() && page_template.is_empty() && plot_style_table.is_none() && extra.is_empty()
     }
 
     pub fn shelf(&self) -> Shelf<'_> {
@@ -184,7 +193,13 @@ impl<'a> Shelf<'a> {
 
     /// Whether the standard has any item of `kind`.
     pub fn holds(&self, kind: &str) -> bool {
-        self.keys().iter().any(|(k, keys)| *k == kind && !keys.is_empty())
+        match kind {
+            "plot_frame" => !self.plot_frame.is_empty(),
+            "macro" => !self.macros.is_empty(),
+            "page_template" => !self.page_template.is_empty(),
+            "plot_style_table" => self.plot_style_table.is_some(),
+            _ => false,
+        }
     }
 }
 
@@ -225,8 +240,10 @@ impl Project {
         !Standards::holds_kind(kind) || self.standards.libraries.values().all(|l| !l.shelf().holds(kind))
     }
 
-    /// The standard the item `key` of `kind` resolves from: the one of its list it is pinned
-    /// to while that has it, else the first of the kind's list that has it ([`Standards::list`]).
+    /// The standard the item `key` of `kind` ([`HELD`]) resolves from: the one of its list it
+    /// is pinned to while that has it, else the first of the kind's list that has it
+    /// ([`Standards::list`]). `None` for a key no standard has, and for every kind outside
+    /// [`HELD`]: those are General's own fields, which the shelves do not show.
     pub fn resolve(&self, kind: &str, key: &str) -> Option<Resolved<'_>> {
         if self.general_only(kind) {
             return self.general_shelf().has(kind, key).then_some(Resolved { standard: GENERAL, pinned: false });
@@ -250,10 +267,13 @@ impl Project {
     /// An edit of General's item `key` of `kind` while a standard shadows it
     /// ([`Project::shadowed`]) is refused: it would change nothing the project shows.
     pub fn refuse_shadowed(&self, kind: &str, key: &str) -> Result<(), String> {
-        match self.shadowed(kind, key) {
-            Some(standard) => Err(tr_fmt!("{} comes from the standard {}: change it there, or change the list of standards", key, standard)),
-            None => Ok(()),
-        }
+        let Some(standard) = self.shadowed(kind, key) else { return Ok(()) };
+        Err(match kind {
+            "plot_style_table" => tr_fmt!("The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", standard),
+            "macro" => tr_fmt!("The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            "page_template" => tr_fmt!("The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+            _ => tr_fmt!("The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list", key, standard),
+        })
     }
 
     /// The item `pick` finds for `key` in the standard the key of `kind` resolves from
@@ -341,8 +361,9 @@ impl Project {
     /// table), those taken from a standard
     /// further down the list of their kind than the first standard that has the kind
     /// (General aside): kind, key, the standard it comes from and that first one. A pinned
-    /// item is where it was pinned on purpose and is not listed, so what General holds
-    /// decides nothing: the standards alone give the list.
+    /// item is where it was pinned on purpose and is not listed (a pin to General too, even
+    /// with General's shelf empty, as the check sees it), so what General holds decides
+    /// nothing: the standards alone give the list.
     pub fn lower_standard_items(&self, used: &BTreeSet<(&'static str, String)>) -> Vec<Lower<'_>> {
         let mut out = Vec::new();
         for (kind, keys) in self.resolved_keys() {
@@ -350,7 +371,8 @@ impl Project {
             let Some(first) = list.iter().position(|s| *s != GENERAL && self.shelf(s).is_some_and(|shelf| shelf.holds(kind))) else { continue };
             for (key, at) in keys {
                 let below = list.iter().position(|s| *s == at.standard).is_some_and(|i| i > first);
-                if below && !at.pinned && at.standard != GENERAL && used.contains(&(kind, key.clone())) {
+                let pinned = at.pinned || self.standards.pin(kind, &key).is_some();
+                if below && !pinned && at.standard != GENERAL && used.contains(&(kind, key.clone())) {
                     out.push(Lower { kind, key, standard: at.standard, first: list[first] });
                 }
             }

@@ -28,8 +28,12 @@ impl App {
             ui.label(tr("Plot frame"));
             egui::ComboBox::from_id_salt("frame_sel").selected_text(frame::display_name(&pu.frame)).width(200.0).show_ui(ui, |ui| {
                 for n in &names {
-                    let tag = if frame::is_builtin(n) { tr("  (built-in)") } else { "" };
-                    if ui.selectable_label(&pu.frame == n, format!("{}{tag}", frame::display_name(n))).clicked() {
+                    let label = match prj.shadowed("plot_frame", n) {
+                        Some(standard) => tr_fmt!("{} (standard {})", frame::display_name(n), standard),
+                        None if frame::is_builtin(n) && prj.library_plot_frame(n).is_none() => tr_fmt!("{} (built-in)", frame::display_name(n)),
+                        None => frame::display_name(n),
+                    };
+                    if ui.selectable_label(&pu.frame == n, label).clicked() {
                         pu.frame = n.clone();
                         pu.rename = n.clone();
                     }
@@ -297,17 +301,20 @@ impl App {
         let mut save = false;
         let mut cancel = false;
         let exists = self.session.prj.page_templates.iter().any(|t| t.name == name.trim());
+        let shadowed = self.session.prj.shadowed("page_template", name.trim()).map(str::to_string);
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr("The page type, plot frame, title block, structure, description and the whole content are saved."));
             ui.horizontal(|ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut name);
             });
-            if exists {
+            if let Some(standard) = &shadowed {
+                ui.colored_label(crate::style::lock(), tr_fmt!("The standard {} has a template of this name: choose another name", standard));
+            } else if exists {
                 ui.colored_label(crate::style::lock(), tr("A template of this name is replaced."));
             }
             ui.horizontal(|ui| {
-                save = ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Save"))).clicked();
+                save = ui.add_enabled(!name.trim().is_empty() && shadowed.is_none(), egui::Button::new(tr("Save"))).clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });

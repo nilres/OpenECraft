@@ -131,17 +131,18 @@ impl Library {
     }
 }
 
-/// Adds the templates of a library (same names are replaced). Returns their number; refused,
-/// before anything changes, for a template a standard shadows.
-pub fn merge(prj: &mut Project, lib: Library) -> Result<usize, String> {
-    for t in &lib.page_templates {
-        prj.refuse_shadowed("page_template", &t.name)?;
-    }
-    let n = lib.page_templates.len();
+/// Adds the templates of a library (same names are replaced). Returns the number taken and the
+/// names of those left out because a standard of the project shadows them.
+pub fn merge(prj: &mut Project, lib: Library) -> (usize, Vec<String>) {
+    let (mut n, mut shadowed) = (0, Vec::new());
     for t in lib.page_templates {
-        save(prj, t)?;
+        if prj.shadowed("page_template", &t.name).is_some() {
+            shadowed.push(t.name);
+        } else if save(prj, t).is_ok() {
+            n += 1;
+        }
     }
-    Ok(n)
+    (n, shadowed)
 }
 
 #[cfg(test)]

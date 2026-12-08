@@ -984,6 +984,7 @@ From the 3D routing	Din traseul 3D
 From the function definition	Din definiția de funcție
 From the left end	De la capătul stâng
 From the part data	Din datele articolului
+From the standard {}: copy it to change it	Din standardul {}: copiați-l pentru a-l modifica
 From the top left corner of the drawing area	De la colțul stânga sus al zonei de desen
 From – to	De la – până la
 From: {}	Din: {}
@@ -1587,6 +1588,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
 Not declared	Nedeclarată
 Not found: {}	Negăsit: {}
+Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
 Not led through its control points: see the messages	Nu trece prin punctele sale de trecere: vedeți mesajele
 Not on a wire	Nu se află pe un conductor
@@ -2656,6 +2658,7 @@ The service cannot be reached: {}	Serviciul nu poate fi accesat: {}
 The service is busy or the limit of the account is reached ({}): {}	Serviciul este ocupat sau limita contului a fost atinsă ({}): {}
 The service refused the key ({}): {}	Serviciul a refuzat cheia ({}): {}
 The side of {} is open	Partea lui {} este deschisă
+The standard {} has a template of this name: choose another name	Standardul {} are un șablon cu acest nume: alegeți alt nume
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
 The symbol is placed in the project	Simbolul este plasat în proiect
@@ -3031,6 +3034,7 @@ x y	x y
 {} (project server, revision {})	{} (server de proiecte, revizia {})
 {} (revision {})	{} (revizia {})
 {} (spare)	{} (rezervă)
+{} (standard {})	{} (standard {})
 {} (subproject of {})	{} (subproiect al {})
 {} (template of the user)	{} (șablon al utilizatorului)
 {} (unused)	{} (neutilizat)

@@ -7,6 +7,7 @@ use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::standards::{Library, Standards, GENERAL, HELD, KINDS};
+use openecraft_core::frame;
 use openecraft_core::model::Project;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -107,10 +108,10 @@ fn standard_of(text: &str) -> Result<String, String> {
 /// The standards of `text` in their order, General left out; `None` for an empty text.
 /// General may only be named last.
 fn order_of(text: &str) -> Result<Option<Vec<String>>, String> {
-    if text.trim().is_empty() {
+    let names: Vec<String> = text.split(',').filter(|n| !n.trim().is_empty()).map(standard_of).collect::<Result<_, _>>()?;
+    if names.is_empty() {
         return Ok(None);
     }
-    let names: Vec<String> = text.split(',').filter(|n| !n.trim().is_empty()).map(standard_of).collect::<Result<_, _>>()?;
     if names.iter().rev().skip(1).any(|n| n == GENERAL) {
         return Err(tr_fmt!("General always comes last: {}", names.join(", ")));
     }
@@ -123,8 +124,28 @@ fn order_of(text: &str) -> Result<Option<Vec<String>>, String> {
     Ok(Some(order))
 }
 
+/// The frames the pages use (by their name) that the project finds now: a change of the
+/// standards that loses one is refused ([`keep_frames`]).
+fn found_frames(prj: &Project) -> Vec<String> {
+    let mut names: Vec<String> = (0..prj.pages.len()).map(|i| frame::page_frame_name(prj, i).to_string()).filter(|n| prj.library_plot_frame(n).is_some()).collect();
+    names.sort();
+    names.dedup();
+    names
+}
+
+/// Refuses, naming the pages, a change of the standards after which a frame the pages use
+/// (`before`: [`found_frames`]) is no longer found: the pages would fall back to another
+/// frame without a word, which `delete_frame` refuses too.
+fn keep_frames(prj: &Project, before: &[String]) -> Result<(), String> {
+    let Some(lost) = before.iter().find(|n| prj.library_plot_frame(n).is_none()) else { return Ok(()) };
+    let pages: Vec<&str> = (0..prj.pages.len()).filter(|&i| frame::page_frame_name(prj, i) == lost.as_str()).map(|i| prj.pages[i].name.as_str()).collect();
+    let shown = if pages.len() > 5 { format!("{}, …", pages[..5].join(", ")) } else { pages.join(", ") };
+    Err(tr_fmt!("The plot frame {} is used by the pages {}: after this change no standard of the project would have it", lost, shown))
+}
+
 fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let order = order_of(a.req("order"))?;
+    let (before, kept) = (found_frames(prj), prj.standards.clone());
     match a.str("kind").filter(|k| !k.trim().is_empty()) {
         Some(_) => {
             let kind = kind_of(a, "kind")?;
@@ -135,6 +156,10 @@ fn set_order(prj: &mut Project, a: &Args) -> Result<Value, String> {
             };
         }
         None => prj.standards.order = order.unwrap_or_default(),
+    }
+    if let Err(e) = keep_frames(prj, &before) {
+        prj.standards = kept;
+        return Err(e);
     }
     Ok(show(prj))
 }
@@ -151,9 +176,12 @@ fn unpin(prj: &mut Project, kind: &str, key: &str) {
 
 fn pin(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let kind = kind_of(a, "kind")?;
-    let key = a.req("key").to_string();
+    let key = a.req("key").trim().to_string();
     let standard = a.req("standard");
     if standard.trim().is_empty() {
+        if prj.standards.pins.get(kind).is_none_or(|p| !p.contains_key(&key)) {
+            return Err(tr_fmt!("No {} {} is pinned", kind, key));
+        }
         unpin(prj, kind, &key);
         return Ok(show(prj));
     }
@@ -216,7 +244,7 @@ fn other_standard(a: &Args) -> Result<String, String> {
 
 fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let kind = kind_of(a, "kind")?;
-    let key = a.req("key");
+    let key = a.req("key").trim();
     let standard = other_standard(a)?;
     let from = match a.str("from").filter(|f| !f.trim().is_empty()) {
         Some(from) => standard_of(from)?,
@@ -229,8 +257,9 @@ fn copy(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let kind = kind_of(a, "kind")?;
-    let key = a.req("key");
+    let key = a.req("key").trim();
     let standard = other_standard(a)?;
+    let (before, kept) = (found_frames(prj), prj.standards.clone());
     let lib = prj.standards.libraries.get_mut(&standard).filter(|l| l.shelf().has(kind, key)).ok_or_else(|| tr_fmt!("The standard {} has no {} {}", standard, kind, key))?;
     put(lib, kind, key, None)?;
     if lib.is_empty() {
@@ -239,11 +268,15 @@ fn remove(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if prj.standards.pins.get(kind).and_then(|p| p.get(key)) == Some(&standard) {
         unpin(prj, kind, key);
     }
+    if let Err(e) = keep_frames(prj, &before) {
+        prj.standards = kept;
+        return Err(e);
+    }
     resolve_of(prj, kind, key)
 }
 
 fn resolve(prj: &Project, a: &Args) -> Result<Value, String> {
-    resolve_of(prj, kind_of(a, "kind")?, a.req("key"))
+    resolve_of(prj, kind_of(a, "kind")?, a.req("key").trim())
 }
 
 fn resolve_of(prj: &Project, kind: &str, key: &str) -> Result<Value, String> {

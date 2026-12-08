@@ -68,16 +68,43 @@ fn lookups_follow_the_list_for_every_kind() {
 }
 
 #[test]
-fn kinds_a_standard_cannot_hold_stay_generals() {
-    // A library naming parts or symbols keeps none of them: those kinds are General's alone.
-    let lib: Library = serde_json::from_value(json!({ "part": [{ "number": "K1" }], "symbol": [{ "key": "user:k" }] })).unwrap();
-    assert!(lib.is_empty());
+fn kinds_a_standard_cannot_hold_are_kept_unused_and_written_back() {
+    // A library of a newer version naming parts or symbols: this version uses none of them,
+    // nor finds a key of those kinds in a standard, but writes them back as they were.
+    let value = json!({ "part": [{ "number": "K1" }], "symbol": [{ "key": "user:k" }], "plot_frame": [{ "name": "F" }] });
+    let lib: Library = serde_json::from_value(value.clone()).unwrap();
+    assert_eq!(lib.plot_frame.len(), 1);
+    assert!(!Library { plot_frame: Vec::new(), ..lib.clone() }.is_empty(), "a library holding only unknown kinds is not dropped");
+    let back = serde_json::to_value(&lib).unwrap();
+    assert_eq!((&back["part"], &back["symbol"]), (&value["part"], &value["symbol"]));
     let mut prj = Project::default();
-    prj.standards.libraries.insert("iec".into(), library("iec"));
+    prj.standards.libraries.insert("iec".into(), lib);
     prj.standards.order = vec!["iec".into()];
-    assert!(prj.resolve("part", "K1").is_none());
-    assert!(prj.shadowed("part", "K1").is_none());
+    for kind in KINDS.iter().filter(|k| !HELD.contains(k)) {
+        assert!(prj.resolve(kind, "K1").is_none(), "{kind}");
+        assert!(prj.resolve(kind, "user:k").is_none(), "{kind}");
+        assert!(prj.shadowed(kind, "user:k").is_none(), "{kind}");
+        assert!(prj.refuse_shadowed(kind, "user:k").is_ok(), "{kind}");
+    }
+    assert_eq!(prj.resolve("plot_frame", "F").unwrap().standard, "iec");
     assert!(HELD.iter().all(|k| KINDS.contains(k)));
+}
+
+#[test]
+fn fields_and_kinds_of_a_newer_version_are_kept() {
+    let value = json!({
+        "order": ["iec"],
+        "kinds": { "part": ["iec"] },
+        "colours": { "iec": "blue" },
+        "libraries": { "iec": { "plot_frame": [{ "name": "F" }], "symbol": [{ "key": "user:k" }] } },
+    });
+    let standards: Standards = serde_json::from_value(value.clone()).unwrap();
+    assert_eq!(standards.libraries["iec"].plot_frame.len(), 1);
+    let back = serde_json::to_value(&standards).unwrap();
+    assert_eq!(back["colours"], value["colours"]);
+    assert_eq!(back["kinds"], value["kinds"]);
+    assert_eq!(back["libraries"]["iec"]["symbol"], value["libraries"]["iec"]["symbol"]);
+    assert_eq!(serde_json::from_value::<Standards>(back).unwrap(), standards);
 }
 
 #[test]
@@ -171,6 +198,10 @@ fn used_items_of_standards_further_down_are_listed() {
     // Pinned on purpose: not listed.
     prj.standards.pins.entry("plot_frame".into()).or_default().insert("A4".into(), "iec".into());
     assert!(prj.lower_standard_items(&used).is_empty());
+    // Pinned to General, which has no A4: the frame comes from IEC as the user chose, not listed either.
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("A4".into(), GENERAL.into());
+    assert_eq!(prj.resolve("plot_frame", "A4").unwrap().standard, "iec");
+    assert!(prj.lower_standard_items(&used).is_empty());
     // A list without IEC: nothing comes from further down.
     prj.standards.pins.clear();
     prj.standards.order = vec!["nfpa".into()];
@@ -206,7 +237,7 @@ fn names_of_standards_are_folder_names() {
     assert_eq!(Standards::name("acme-2").as_deref(), Some("acme-2"));
     assert_eq!(Standards::name("iec.61346").as_deref(), Some("iec.61346"));
     assert_eq!(Standards::name("console").as_deref(), Some("console"));
-    for bad in ["", " ", "a/b", "..", "a b", "iec.", ".iec", "con", "NUL", "aux.json", "com1", "lpt9.txt"] {
+    for bad in ["", " ", "a/b", "..", "a b", "iec.", ".iec", "con", "NUL", "aux.json", "com1", "lpt9.txt", "com\u{b9}", "lpt\u{b3}.txt", "\u{e9}t\u{e9}", "\u{212a}elvin"] {
         assert!(Standards::name(bad).is_none(), "{bad}");
     }
     let s = Standards { order: vec!["acme".into(), GENERAL.into(), "acme".into(), "iec".into()], ..Default::default() };

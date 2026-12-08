@@ -40,8 +40,15 @@ fn pages_are_saved_as_templates_with_their_content() {
 
     let lib = Library { page_templates: prj.page_templates.clone() };
     let mut other = Project::default();
-    assert_eq!(merge(&mut other, Library::from_json(&lib.to_json()).unwrap()), Ok(1));
+    assert_eq!(merge(&mut other, Library::from_json(&lib.to_json()).unwrap()), (1, Vec::new()));
     assert_eq!(find(&other,"Motor page").unwrap().values["page.drawing_number"],"DOC-7");
+    // A template a standard in front has is left out and named; the others are taken.
+    let mut shadowed = Project::default();
+    shadowed.standards.libraries.entry("iec".into()).or_default().page_template.push(PageTemplate { name: "Motor page".into(), ..Default::default() });
+    shadowed.standards.order = vec!["iec".into()];
+    let two = Library { page_templates: vec![t.clone(), PageTemplate { name: "Other".into(), ..t.clone() }] };
+    assert_eq!(merge(&mut shadowed, two), (1, vec!["Motor page".to_string()]));
+    assert_eq!(shadowed.page_templates.iter().map(|t| t.name.as_str()).collect::<Vec<_>>(), ["Other"]);
     assert!(remove(&mut other, "Motor page").unwrap() && !remove(&mut other, "Motor page").unwrap());
     assert!(Library::from_json("42").is_err());
 }

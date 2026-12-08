@@ -970,6 +970,7 @@ From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮�
 From the function definition	来自功能定义
 From the left end	距左端
 From the part data	来自部件数据
+From the standard {}: copy it to change it	来自标准 {}：复制后再更改
 From the top left corner of the drawing area	从绘图区域左上角起
 From – to	从 – 到
 From: {}	来自：{}
@@ -1560,6 +1561,7 @@ Not changed: {}	未更改：{}
 Not changed: {}. Your version is kept in the Project server pane.	未更改：{}。你的版本保留在项目服务器窗格中。
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	尚未连接：没有设备，没有电缆。请选择其回路的保护设备。
 Not found: {}	未找到：{}
+Not imported, as a standard of the project has them: {}	未导入，因为项目的某个标准已有：{}
 Not in the project parts – synchronize in parts management	不在项目部件中 – 请在部件管理中同步
 Not led through its control points: see the messages	未经过其控制点：请查看消息
 Not on a wire	不在导线上
@@ -2613,6 +2615,7 @@ The service cannot be reached: {}	无法访问服务：{}
 The service is busy or the limit of the account is reached ({}): {}	服务负载过高或已达到帐户限制（{}）：{}
 The service refused the key ({}): {}	服务拒绝了密钥（{}）：{}
 The side of {} is open	{} 的侧面是开放的
+The standard {} has a template of this name: choose another name	标准 {} 已有同名模板：请换一个名称
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
@@ -2980,6 +2983,7 @@ x y	x y
 {} (project server, revision {})	{}（项目服务器，修订 {}）
 {} (revision {})	{}（修订 {}）
 {} (spare)	{}（备用）
+{} (standard {})	{}（标准 {}）
 {} (subproject of {})	{}（{} 的子项目）
 {} (template of the user)	{}（用户模板）
 {} (unused)	{}（未使用）

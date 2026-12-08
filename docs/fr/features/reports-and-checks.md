@@ -218,3 +218,11 @@ entre projets. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
+
+**Normes** (vérification `standards`) : un projet peut chercher ses cadres, macros 3D,
+modèles de page et sa table de styles de tracé dans une liste ordonnée de normes placées
+avant General (`set_standards`). La vérification avertit quand un cadre utilisé par les pages
+ou la table de styles de tracé vient d'une norme plus bas dans la liste que la première qui a
+des éléments de son type, afin qu'un cadre d'une norme inférieure ne soit pas pris par
+erreur ; un élément épinglé à une norme (`pin_library_item`), General compris, est voulu et
+n'est pas signalé.
