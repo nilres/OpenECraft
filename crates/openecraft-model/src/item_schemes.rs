@@ -59,7 +59,7 @@ const TRADE: SegmentDef = seg("trade", tr_const!("Trade"), 1);
 const AREA: SegmentDef = seg("area", tr_const!("Area"), 10);
 const CATEGORY: SegmentDef = seg("category", tr_const!("Category"), 10);
 const GROUP: SegmentDef = seg("group", tr_const!("Group"), 10);
-const POINTS: SegmentDef = seg("points", tr_const!("Points"), 1);
+const POINTS: SegmentDef = seg("points", tr_const!("Connection points"), 1);
 const DEFINITION: SegmentDef = seg("definition", tr_const!("Definition"), 10);
 const KIND: SegmentDef = seg("kind", tr_const!("Kind"), 1);
 const NUMBER: SegmentDef = seg("number", tr_const!("Number"), 1);
@@ -186,9 +186,11 @@ impl NumberingScheme {
         self.labels.iter().any(|(p, _)| p.split('.').count() == depth)
     }
 
-    /// Whether a number has the segments of the scheme.
+    /// Whether a number has the segments of the scheme. An open scheme takes any number of
+    /// segments (a macro without a category has its name alone, a property name one segment
+    /// per dot), so every number fits it.
     pub fn fits(&self, n: &ItemNumber) -> bool {
-        if self.open { !n.is_empty() } else { n.len() == self.segments.len() }
+        self.open || n.len() == self.segments.len()
     }
 }
 
@@ -275,9 +277,12 @@ fn level<T>(scheme: &NumberingScheme, depth: usize, mut items: Vec<(ItemNumber, 
 }
 
 /// The symbol set a built-in symbol belongs to: its numbers are unique within the set, and
-/// the national and NFPA sets reuse the numbers of the IEC symbols they stand for.
+/// the national and NFPA sets reuse the numbers of the IEC symbols they stand for. The
+/// single-line symbols of overview pages are a set of their own, so that they are not mixed
+/// with the multi-line symbols of the same function.
 pub fn symbol_set(c: Category) -> &'static str {
     match c {
+        Category::SingleLine => "single_line",
         Category::Nfpa => "nfpa",
         Category::Gb => "gb",
         Category::Gost => "gost",

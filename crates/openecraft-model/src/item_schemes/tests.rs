@@ -152,22 +152,48 @@ fn symbols_tsv_has_no_stale_keys() {
     }
 }
 
+/// The frozen number is the symbol's: its first six segments are the number of a definition,
+/// the one it was filed under when it was numbered, even when the table of definitions has
+/// changed the symbol's default definition since.
 #[test]
-fn symbol_number_extends_its_definition() {
-    let prj = crate::model::Project::default();
+fn symbol_number_extends_a_definition() {
+    let definitions: BTreeSet<&str> = functions::builtin().iter().filter_map(|d| functions::number(&d.key)).collect();
     for d in symbols::library() {
-        let key = symbols::iec_equivalent(d.key).unwrap_or(d.key);
-        let def = functions::default_for_symbol(&prj, key);
         let number = symbol_number(d.key).unwrap();
-        assert_eq!(number.prefix(6).to_string(), functions::number(&def.key).unwrap(), "{} under {}", d.key, def.key);
+        assert!(definitions.contains(number.prefix(6).to_string().as_str()), "{} {number}", d.key);
     }
+}
+
+/// Installation, fluid and process symbols lie in their trade and category, and no symbol of
+/// a set or a category with a place of its own falls back to the general definition (a new one
+/// needs a line in `FILED` of the example `number_items`).
+#[test]
+fn symbols_lie_in_their_trade() {
+    use symbols::Category as C;
+    let mut wrong = Vec::new();
+    for d in symbols::library() {
+        let number = symbol_number(d.key).unwrap().to_string();
+        // The instruments of a P&ID are sensors of the measuring loop (`fn.instrument`).
+        let places: &[&str] = match d.category {
+            C::Installation => &["1.180.10."],
+            C::Fluid => &["2."],
+            C::Process => &["3.", "1.100.10."],
+            _ => &[],
+        };
+        let general = matches!(d.category, C::Installation | C::Fluid | C::Process | C::SingleLine | C::Nfpa | C::Gb | C::Gost | C::Jis) && number.starts_with("9.");
+        if (!places.is_empty() && !places.iter().any(|p| number.starts_with(p))) || general {
+            wrong.push(format!("{} {number}", d.key));
+        }
+    }
+    assert!(wrong.is_empty(), "outside their trade or filed as general: {wrong:?}");
 }
 
 #[test]
 fn points_segment_matches_pin_count() {
     for d in symbols::library() {
         let points = &symbol_number(d.key).unwrap().segments()[4];
-        if points != "n" {
+        // A single-line symbol stands for all poles of its function with one line.
+        if points != "n" && d.category != symbols::Category::SingleLine {
             assert_eq!(points.parse::<usize>().ok(), Some(d.pins.len()), "{} {points}", d.key);
         }
     }
@@ -188,6 +214,15 @@ fn national_symbols_share_iec_number() {
         }
     }
     assert_eq!(symbol_number("nfpa_no"), symbol_number("no"));
+    assert_eq!(symbol_number("nfpa_cb1"), symbol_number("cb1"));
+}
+
+#[test]
+fn single_line_symbols_are_a_set_of_their_own() {
+    let sl: Vec<&str> = symbols::library().iter().filter(|d| d.category == symbols::Category::SingleLine).map(|d| d.key).collect();
+    assert!(sl.len() > 10 && sl.contains(&"sl_contactor"));
+    assert!(sl.iter().all(|k| symbol_set(symbols::builtin(k).unwrap().category) == "single_line"));
+    assert_eq!(symbol_set(symbols::Category::Coils), "iec");
 }
 
 #[test]
