@@ -12,8 +12,10 @@ use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
 use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_session::copies::{self, CopyNotice};
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 
 /// Whether a project of an older file format may be written over in the current format.
@@ -81,6 +83,9 @@ pub struct Session {
     pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
     pub simulation: Option<openecraft_core::simulation::Run>,
+    /// The search index of the parts of the project folder as last read, by the manifest
+    /// ([`Session::search_local`]); none inside: the folder cannot hold one.
+    parts_index: RefCell<Option<(PathBuf, Option<PartsIndex>)>>,
 }
 
 impl Session {
@@ -109,6 +114,7 @@ impl Session {
             templates: None,
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
+            parts_index: RefCell::new(None),
         }
     }
 
@@ -166,6 +172,7 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
+        self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
@@ -275,6 +282,7 @@ impl Session {
 
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
+        self.forget_parts_index();
         self.legacy_mut()?.sync_device_ids();
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
@@ -432,20 +440,29 @@ impl Session {
         }
     }
 
-    /// [`PartQuery::search`] of the parts of the open project and the built-in catalog:
-    /// through the search index of a project folder (roadmap 3.10) while its parts are as
-    /// saved, with the same result.
+    /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with
+    /// the same result: through the search index of a project folder (roadmap 3.10), read once
+    /// after an open or save; only the parts in memory that are as their files were indexed are
+    /// narrowed by it (a part edited since, or whose file another program changed, is searched).
     pub fn search_local(&self, query: &PartQuery) -> SearchResult {
         let prj = self.project.as_ref();
         let local = openecraft_core::parts::local_parts(prj);
-        let index = match (prj, &self.path) {
-            (Some(prj), Some(path)) if layout::is_manifest(path) && self.saved.as_ref().is_some_and(|s| s.parts == prj.parts) => ProjectFolderStore::open(path).ok().map(|store| store.parts_index().0),
-            _ => None,
-        };
-        match (prj, index) {
-            (Some(prj), Some(index)) => index.search(query, &prj.parts, &local[prj.parts.len()..], 0),
+        let folder = self.path.as_deref().filter(|path| layout::is_manifest(path));
+        let mut cached = self.parts_index.borrow_mut();
+        if let (Some(_), Some(path)) = (prj, folder) {
+            if cached.as_ref().is_none_or(|(at, _)| at != path) {
+                *cached = Some((path.to_path_buf(), ProjectFolderStore::open(path).ok().and_then(|store| store.parts_index()).map(|(index, _)| index)));
+            }
+        }
+        match (prj, cached.as_ref().and_then(|(_, index)| index.as_ref()).filter(|_| folder.is_some())) {
+            (Some(prj), Some(index)) => index.narrowing(&prj.parts).search(query, &prj.parts, &local[prj.parts.len()..], 0),
             _ => query.search(&local.into_iter().cloned().collect::<Vec<_>>(), 0),
         }
+    }
+
+    /// The files of the project changed: the search index is read again.
+    fn forget_parts_index(&self) {
+        self.parts_index.borrow_mut().take();
     }
 
     /// The project has changes that are not in its file.

@@ -662,12 +662,12 @@ impl Part {
         self.text_fields().iter().any(|s| s.to_lowercase().contains(&f))
     }
 
-    /// The fields [`Part::matches_text`] looks in (and the search index of the parts).
-    pub fn text_fields(&self) -> [&str; 8] {
+    /// The fields [`Part::matches_text`] looks in (and the search index of the parts), named
+    /// by [`TEXT_FIELDS`].
+    pub fn text_fields(&self) -> [&str; TEXT_FIELDS.len()] {
         [&self.number, &self.type_number, &self.order_number, &self.manufacturer, &self.description, &self.group, &self.subgroup, &self.catalog]
     }
 
-    /// Short summary of the function template, e.g. "Coil, Main3, NO".
     /// Value of a `Name: value` line of the technical data (e.g. the cores of a cable).
     pub fn tech_value(&self, name: &str) -> Option<&str> {
         self.tech_data.lines().find_map(|l| {
@@ -729,6 +729,10 @@ impl PartRef {
         if self.total {self.count} else {self.count.max(1)}
     }
 }
+
+/// The names of the fields of [`Part::text_fields`], in their order: the search index of the
+/// parts names them in its header, so that an index of other fields is built anew.
+pub const TEXT_FIELDS: [&str; 8] = ["number", "type_number", "order_number", "manufacturer", "description", "group", "subgroup", "catalog"];
 
 /// The global parts database.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

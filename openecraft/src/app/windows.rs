@@ -467,7 +467,8 @@ impl App {
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.parts_ui.no_project = self.closed;
-        let index = self.session.parts_index();
+        // Built only for a search, so that an edit does not read the part files.
+        let index = if self.parts_ui.filters_project_text() { self.session.parts_index() } else { None };
         let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), index.as_deref());
         self.parts_actions(&ctx, actions);
     }

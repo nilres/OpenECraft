@@ -2259,3 +2259,24 @@ fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_
     assert_eq!(s.history.rev, rev);
     assert!(!s.dirty());
 }
+
+#[test]
+fn a_part_file_another_program_changed_keeps_the_part_in_memory_in_the_parts_filter() {
+    let (_dir, manifest) = project_folder("parts-index");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let (number, old) = s.prj.parts.iter().find(|p| !p.description.is_empty()).map(|p| (p.number.clone(), p.description.clone())).unwrap();
+    // Another program (a pull) changes the part file behind the session.
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    theirs.parts.iter_mut().find(|p| p.number == number).unwrap().description = "Kiwi".into();
+    ProjectFolder::open(&manifest).unwrap().save(&theirs).unwrap();
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    s.commit(true);
+    let narrowing = s.parts_index().expect("a folder has an index");
+    let kept: Vec<&str> = narrowing.filter_text(&old, &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+    assert!(kept.len() < s.prj.parts.len(), "the index narrows the other parts");
+    let plain: Vec<&str> = s.prj.parts.iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect();
+    assert_eq!(narrowing.filter_text(&old, &s.prj.parts).into_iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect::<Vec<_>>(), plain);
+    assert!(Session::new(demo_project(), None).parts_index().is_none(), "no folder, no index");
+}

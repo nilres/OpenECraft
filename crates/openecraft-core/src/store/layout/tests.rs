@@ -957,11 +957,11 @@ fn an_older_gitignore_gets_the_lines_of_the_backup_and_the_record() {
     edited.pages[0].name.push_str(" (edited)");
     folder.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
     let ignore = std::fs::read_to_string(dir.join(".gitignore")).unwrap();
-    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/backup.oecz\n");
+    assert_eq!(ignore, ".lock\n*.tmp\n*.oecdb-wal\n*.oecdb-shm\n/journal/\n/.cache/\n/backup.oecz\n");
     // Lines without the leading slash count as well; nothing is added twice.
-    std::fs::write(dir.join(".gitignore"), "journal/\nbackup.oecz\n").unwrap();
+    std::fs::write(dir.join(".gitignore"), "journal/\n.cache/\nbackup.oecz\n").unwrap();
     folder.save(&edited).unwrap();
-    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\nbackup.oecz\n");
+    assert_eq!(std::fs::read_to_string(dir.join(".gitignore")).unwrap(), "journal/\n.cache/\nbackup.oecz\n");
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
 
@@ -1047,6 +1047,8 @@ fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record(
     assert!(OWN_FILES.contains(&format!("/{NON_PROJECT_FILE}").as_str()));
     let journal = integrity::HASHES.split('/').next().unwrap();
     assert!(NON_PROJECT_DIRS.contains(&journal) && OWN_FILES.contains(&format!("/{journal}/").as_str()));
+    // The caches (`.cache/parts-index.json`) stay out of git, also in a folder of an older version.
+    assert!(NON_PROJECT_DIRS.contains(&CACHE) && OWN_FILES.contains(&format!("/{CACHE}/").as_str()));
 }
 
 /// The folder of the library files of the parts.

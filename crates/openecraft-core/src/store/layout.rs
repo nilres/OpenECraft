@@ -45,7 +45,9 @@ const ATTRIBUTES: &str = "# OpenECraft project folder: no conversion of line end
 const LATER_ATTRIBUTES: [(u32, &str); 3] =
     [(9, "library/*/part/**/*.json merge=openecraft"), (9, "library/*/part.order.json merge=openecraft"), (10, "library/*/dictionary/*.json merge=openecraft")];
 /// Folders and file at the root of a project folder that are not the project (the entries of `IGNORE`).
-const NON_PROJECT_DIRS: [&str; 5] = ["journal", ".cache", ".session", ".save", "output"];
+const NON_PROJECT_DIRS: [&str; 5] = ["journal", CACHE, ".session", ".save", "output"];
+/// The folder of the caches (search indexes), which can always be deleted and rebuilt.
+pub const CACHE: &str = ".cache";
 const NON_PROJECT_FILE: &str = integrity::BACKUP;
 /// Layout of folders that develop builds converted into `project.oecdb` (with that file); no longer read.
 const DB_LAYOUT: u32 = 3;
@@ -116,8 +118,9 @@ const BACKUP_RETRY: u64 = 600;
 static RECORDED: Mutex<BTreeMap<Key, String>> = Mutex::new(BTreeMap::new());
 
 /// The lines of `IGNORE` for the files of this app in the folder that are no part of the
-/// project, added to a `.gitignore` an older version wrote (also found without the `/`).
-const OWN_FILES: [&str; 2] = ["/journal/", "/backup.oecz"];
+/// project, added to a `.gitignore` an older version wrote (also found without the `/`):
+/// the record, the open cache and the daily backup.
+const OWN_FILES: [&str; 3] = ["/journal/", "/.cache/", "/backup.oecz"];
 
 /// The content of `Name.oecproj`.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
@@ -1187,7 +1190,7 @@ pub(super) fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat
 
 /// Writes `path` through a temporary file and a rename; a link keeps its place, its target
 /// is written.
-pub(super) fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
+fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
     let path = &fsys::written_path(fs, path);
     if let Some(parent) = path.parent() {
         make_dir(fs, parent)?;
@@ -1281,8 +1284,8 @@ impl ProjectFolderStore {
     }
 
     /// The search index of the parts of the folder (`.cache/parts-index.json`), brought up
-    /// to date with the part files ([`parts_index::open`]).
-    pub fn parts_index(&self) -> (PartsIndex, parts_index::Refresh) {
+    /// to date with the part files ([`parts_index::open`]); none when the folder cannot hold it.
+    pub fn parts_index(&self) -> Option<(PartsIndex, parts_index::Refresh)> {
         parts_index::open(&*self.folder.fs, self.folder.dir())
     }
 

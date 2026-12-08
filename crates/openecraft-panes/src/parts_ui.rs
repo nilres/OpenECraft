@@ -5,7 +5,7 @@ use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
 use openecraft_core::model::Project;
 use openecraft_core::parts::{self, Part, PartFilter, PartsDb};
-use openecraft_core::store::parts_index::PartsIndex;
+use openecraft_core::store::parts_index::Narrowing;
 use egui::{vec2, RichText};
 use openecraft_ui::client::{FileUse, Reply, ServerClient};
 use openecraft_ui::part_editor::{self as pe, EditorState, ModelKind, PartTab};
@@ -51,7 +51,7 @@ pub enum DropSource {
 }
 
 /// The parts of `list` the tree filters: those of the project through its search index.
-fn tree_parts<'a>(source: Source, index: Option<&PartsIndex>, text: &str, list: &'a [Part]) -> Vec<&'a Part> {
+fn tree_parts<'a>(source: Source, index: Option<&Narrowing>, text: &str, list: &'a [Part]) -> Vec<&'a Part> {
     match (source, index) {
         (Source::Project, Some(index)) => index.filter_text(text, list),
         _ => list.iter().collect(),
@@ -281,6 +281,11 @@ impl PartsUi {
         }
     }
 
+    /// The parts of the project are filtered by a text: the search index of the parts helps.
+    pub fn filters_project_text(&self) -> bool {
+        self.source == Source::Project && !self.filter.text.is_empty()
+    }
+
     /// Opens the management window with a part selected.
     pub fn show_part(&mut self, number: &str, in_project: bool) {
         self.open = true;
@@ -296,7 +301,7 @@ impl PartsUi {
 
     /// `index`: the search index of the project's parts, which the filter text of the
     /// project's parts goes through.
-    pub fn manager(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, index: Option<&PartsIndex>) -> Vec<PartsAction> {
+    pub fn manager(&mut self, ui: &mut egui::Ui, db: &mut PartsDb, prj: &mut Project, index: Option<&Narrowing>) -> Vec<PartsAction> {
         let mut actions = Vec::new();
         ui.scope(|ui| {
             // ---------------------------------------------------------- toolbar
@@ -416,8 +421,8 @@ impl PartsUi {
             let h = ui.available_height();
             ui.horizontal_top(|ui| {
                 ui.allocate_ui_with_layout(vec2(300.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
-                    pe::part_filter(ui, "mgr", &list.iter().collect::<Vec<_>>(), &mut self.filter);
-                    let shown = tree_parts(self.source, index, &self.filter.text, list);
+                    let source = self.source;
+                    let shown = pe::part_filter_narrowed(ui, "mgr", &list.iter().collect::<Vec<_>>(), &mut self.filter, |text| tree_parts(source, index, text, list));
                     egui::ScrollArea::vertical().id_salt("ptree").auto_shrink([false, false]).show(ui, |ui| {
                         // Parts are dragged from here onto a schematic page.
                         pe::part_tree_with(ui, "mgr", &shown, &self.filter, &mut self.selected, true);
