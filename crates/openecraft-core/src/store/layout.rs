@@ -14,6 +14,7 @@
 
 use super::integrity::{self, Folded, BACKUP};
 use super::split_folder::{self, Saved};
+use super::parts_index::{self, PartsIndex};
 use super::{Changeset, Loaded, Meta, ProjectStore, Revision};
 use crate::archive::{self, ArchiveOptions, Conversion};
 use crate::fsys::{self, FileSystem, Fs, Stat};
@@ -1123,7 +1124,7 @@ fn disk_name(name: &str) -> String {
     }
 }
 
-fn rel_path(dir: &Path, path: &Path) -> String {
+pub(super) fn rel_path(dir: &Path, path: &Path) -> String {
     path.strip_prefix(dir).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_default()
 }
 
@@ -1171,7 +1172,7 @@ fn walk(fs: &dyn FileSystem, dir: &Path) -> Vec<PathBuf> {
 }
 
 /// [`walk`] with the files as the listings give them.
-fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
+pub(super) fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
     let mut found = Vec::new();
     for entry in fs.list(dir).unwrap_or_default() {
         if entry.stat.is_dir {
@@ -1186,7 +1187,7 @@ fn walk_listed(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat)> {
 
 /// Writes `path` through a temporary file and a rename; a link keeps its place, its target
 /// is written.
-fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
+pub(super) fn write_atomic(fs: &dyn FileSystem, path: &Path, content: &[u8]) -> Result<(), String> {
     let path = &fsys::written_path(fs, path);
     if let Some(parent) = path.parent() {
         make_dir(fs, parent)?;
@@ -1277,6 +1278,12 @@ impl ProjectFolderStore {
     /// Whether the folder is of the layout this version writes.
     pub fn is_current(&self) -> bool {
         self.folder.is_current()
+    }
+
+    /// The search index of the parts of the folder (`.cache/parts-index.json`), brought up
+    /// to date with the part files ([`parts_index::open`]).
+    pub fn parts_index(&self) -> (PartsIndex, parts_index::Refresh) {
+        parts_index::open(&*self.folder.fs, self.folder.dir())
     }
 
     /// A save or commit that kept files of another program is refused as the trait says:

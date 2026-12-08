@@ -152,6 +152,16 @@ pub(crate) fn part_file(rel: &str) -> bool {
     rel.starts_with(&item_dir(&KINDS[0])) || rel == order_path(&KINDS[0])
 }
 
+/// The folder of the library files of the parts: `library/general/part/`.
+pub fn part_dir() -> String {
+    item_dir(&KINDS[0])
+}
+
+/// The part the library file of a part holds (`content`); none when it holds none.
+pub fn read_part(content: &[u8]) -> Option<openecraft_parts::Part> {
+    serde_json::from_slice::<Envelope<openecraft_parts::Part>>(content).ok().filter(|e| e.kind == KINDS[0].name).map(|e| e.item)
+}
+
 /// Whether `rel` may be the library file of a part as a folder before layout 9 named it
 /// (`library/general/part/<name>~<hash>.json`); [`old_part`] tells by the number it holds.
 pub(crate) fn old_part_file(rel: &str) -> bool {

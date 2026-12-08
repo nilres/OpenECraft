@@ -659,9 +659,12 @@ impl Part {
             return true;
         }
         let f = f.to_lowercase();
+        self.text_fields().iter().any(|s| s.to_lowercase().contains(&f))
+    }
+
+    /// The fields [`Part::matches_text`] looks in (and the search index of the parts).
+    pub fn text_fields(&self) -> [&str; 8] {
         [&self.number, &self.type_number, &self.order_number, &self.manufacturer, &self.description, &self.group, &self.subgroup, &self.catalog]
-            .iter()
-            .any(|s| s.to_lowercase().contains(&f))
     }
 
     /// Short summary of the function template, e.g. "Coil, Main3, NO".
