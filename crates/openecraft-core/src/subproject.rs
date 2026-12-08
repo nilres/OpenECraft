@@ -179,23 +179,7 @@ pub fn insert(prj: &mut Project, sub: &Project, date: &str) -> Result<Inserted, 
             }
         };
         fresh(&mut pg.id, prj);
-        macro_rules! renumber {
-            ($($list:ident),*) => { $(for x in &mut pg.$list { fresh(&mut x.id, prj); })* };
-        }
-        renumber!(symbols, wires, texts);
-        for x in pg.graphics_mut().shapes_mut() {
-            fresh(&mut x.id, prj);
-        }
-        for x in pg.graphics_mut().dimensions_mut() {
-            fresh(&mut x.id, prj);
-        }
-        for x in pg.graphics_mut().images_mut() {
-            fresh(&mut x.id, prj);
-        }
-        for x in pg.graphics_mut().ref_drawings_mut() {
-            fresh(&mut x.id, prj);
-        }
-        renumber!(conn_defs, cable_defs, junctions, structure_boxes);
+        crate::options::item_ids_mut(pg, |id| fresh(id, prj));
     }
     let pages_inserted = pages.len();
     // The property values of the replaced pages go with them; those of the inserted ones

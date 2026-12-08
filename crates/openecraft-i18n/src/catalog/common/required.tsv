@@ -635,6 +635,7 @@ Rectangle	Rechteck	Rectangle	Rectángulo
 Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Rechteck des Schriftfelds in Zeichnungseinheiten: x1,y1,x2,y2 (Vorgabe: die Ausdehnung des Gelesenen)	Rectangle du cartouche en unités du dessin : x1,y1,x2,y2 (par défaut : l'étendue de ce qui est lu)	Rectángulo del cajetín en unidades del dibujo: x1,y1,x2,y2 (por defecto: la extensión de lo leído)
 Rectangular	Rechteckig	Rectangulaire	Rectangular
 Redo	Wiederholen	Rétablir	Rehacer
+Reference drawings	Referenzzeichnungen	Dessins de référence	Dibujos de referencia
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenzen (J1) oder Referenzpräfixe (J) der Bauteile, deren Pins Anschlusspunkte werden, durch Kommas getrennt (Standard: die Steckverbinder)	Références (J1) ou préfixes de référence (J) des composants dont les broches deviennent des points de connexion, séparés par des virgules (par défaut : les connecteurs)	Referencias (J1) o prefijos de referencia (J) de los componentes cuyos pines se convierten en puntos de conexión, separados por comas (por defecto: los conectores)
 Refresh	Aktualisieren	Actualiser	Actualizar
 Register entry	Registereintrag	Inscription au registre	Inscripción en el registro

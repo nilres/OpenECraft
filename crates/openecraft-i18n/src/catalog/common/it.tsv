@@ -583,6 +583,7 @@ Reason for the test	Motivo della verifica
 Rectangle	Rettangolo
 Rectangular	Rettangolare
 Redo	Ripeti
+Reference drawings	Disegni di riferimento
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Riferimenti (J1) o prefissi di riferimento (J) dei componenti i cui pin diventano punti di connessione, separati da virgole (predefinito: i connettori)
 Refresh	Aggiorna
 Register entry	Iscrizione al registro

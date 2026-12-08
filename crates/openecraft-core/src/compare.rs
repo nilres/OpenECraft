@@ -367,25 +367,18 @@ fn page_pos(current: &Project, other: &Project, item: &Item) -> usize {
     current.pages.iter().position(|p| p.id == *id).or_else(|| other.pages.iter().position(|p| p.id == *id)).unwrap_or(usize::MAX)
 }
 
-/// Every object id in use.
+/// A page's id and those of its items, the drawn ones through `with_graphics`.
+fn page_ids(pg: &Page) -> Vec<u64> {
+    std::iter::once(pg.id).chain(pg.with_graphics(|g| crate::options::item_ids_with(pg, g))).collect()
+}
+
+/// Every object id in use (those of `Project::object_ids`).
 fn used_ids(prj: &Project) -> BTreeSet<u64> {
-    let mut ids = BTreeSet::new();
-    for pg in &prj.pages {
-        ids.insert(pg.id);
-        // The drawn IDs too, through `with_graphics`: a reader of the whole project.
-        ids.extend(pg.with_graphics(|_| crate::options::item_ids(pg)));
-    }
-    for e in &prj.layout.enclosures {
-        ids.insert(e.id);
-        ids.extend(e.items.iter().map(|i| i.id));
-    }
-    ids.extend(prj.cables.iter().map(|c| c.id));
-    ids.extend(prj.harnesses.iter().map(|h| h.id));
-    ids
+    prj.pages.iter().flat_map(page_ids).chain(prj.ids_off_pages()).collect()
 }
 
 /// Gives the objects of a page taken from another project new ids where they
-/// are not the ones of the page it replaces (`keep`).
+/// are not to be kept (`keep`).
 fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
     let mut fresh = |id: &mut u64| {
         if !keep.contains(id) {
@@ -393,13 +386,7 @@ fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
         }
     };
     fresh(&mut page.id);
-    page.symbols.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.graphics_mut().shapes_mut().iter_mut().for_each(|s| fresh(&mut s.id));
-    page.graphics_mut().dimensions_mut().iter_mut().for_each(|s| fresh(&mut s.id));
-    page.graphics_mut().images_mut().iter_mut().for_each(|s| fresh(&mut s.id));
-    page.graphics_mut().ref_drawings_mut().iter_mut().for_each(|s| fresh(&mut s.id));
+    crate::options::item_ids_mut(page, fresh);
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {
@@ -438,23 +425,18 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     let mut page = crate::properties::pages_with_rows(from)[fi].clone();
                     if let Some(i) = at {
                         let old = &to.pages[i];
-                        let gone: BTreeSet<u64> = std::iter::once(old.id).chain(crate::options::item_ids(old)).collect();
+                        let gone: BTreeSet<u64> = page_ids(old).into_iter().collect();
                         to.property_rows.remove_where(|o| gone.contains(&o));
                     }
-                    let keep: BTreeSet<u64> = match at {
-                        Some(i) => {
-                            let old = &to.pages[i];
-                            std::iter::once(old.id).chain(crate::options::item_ids(old)).collect()
-                        }
-                        // A new page keeps the ids that are free and that `to` will not give
-                        // later: of another client, or below the counter of its own.
-                        None => {
-                            let used = used_ids(to);
-                            let k = std::iter::once(page.id).chain(crate::options::item_ids(&page));
-                            let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
-                            k.filter(|id| !used.contains(id) && given(*id)).collect()
-                        }
-                    };
+                    // The page keeps the ids of the page it replaces and those that are free
+                    // and that `to` will not give later: of another client, or below the
+                    // counter of its own (an item restored from a baseline keeps its id).
+                    let used = used_ids(to);
+                    let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
+                    let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(*id)).collect();
+                    if let Some(i) = at {
+                        keep.extend(page_ids(&to.pages[i]));
+                    }
                     renumber_page(to, &mut page, &keep);
                     match at {
                         Some(i) => to.pages[i] = page,

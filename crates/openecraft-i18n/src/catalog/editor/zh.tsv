@@ -1960,7 +1960,6 @@ Reference drawing {} placed: {} drawing elements	已放置参考图纸 {}：{} �
 Reference drawing {} placed: {} drawing elements (not shown: {})	已放置参考图纸 {}：{} 个图纸元素（未显示：{}）
 Reference drawing {} read again: {} drawing elements	参考图纸 {} 已重新读取：{} 个图纸元素
 Reference drawing {} read again: {} drawing elements (not shown: {})	参考图纸 {} 已重新读取：{} 个图纸元素（未显示：{}）
-Reference drawings	参考图纸
 Reference drawing…	参考图纸…
 Reference point	参考点
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	参考点已放置在 x {} m、z {} m；请在建筑窗格中输入其坐标

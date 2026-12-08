@@ -1994,7 +1994,6 @@ Reference drawing {} placed: {} drawing elements	{} referenciarajz elhelyezve: {
 Reference drawing {} placed: {} drawing elements (not shown: {})	{} referenciarajz elhelyezve: {} rajzelem (nem jelenik meg: {})
 Reference drawing {} read again: {} drawing elements	{} referenciarajz újra beolvasva: {} rajzelem
 Reference drawing {} read again: {} drawing elements (not shown: {})	{} referenciarajz újra beolvasva: {} rajzelem (nem jelenik meg: {})
-Reference drawings	Referenciarajzok
 Reference drawing…	Referenciarajz…
 Reference point	Referenciapont
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenciapont elhelyezve: x {} m, z {} m; adja meg koordinátáit az Épületek panelen

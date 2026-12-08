@@ -2455,7 +2455,6 @@ Reference drawing {} placed: {} drawing elements	Referenzzeichnung {} platziert:
 Reference drawing {} placed: {} drawing elements (not shown: {})	Referenzzeichnung {} platziert: {} Zeichnungselemente (nicht angezeigt: {})	Dessin de référence {} placé : {} éléments de dessin (non affichés : {})	Dibujo de referencia {} colocado: {} elementos de dibujo (no mostrados: {})
 Reference drawing {} read again: {} drawing elements	Referenzzeichnung {} neu eingelesen: {} Zeichnungselemente	Dessin de référence {} relu : {} éléments de dessin	Dibujo de referencia {} leído de nuevo: {} elementos de dibujo
 Reference drawing {} read again: {} drawing elements (not shown: {})	Referenzzeichnung {} neu eingelesen: {} Zeichnungselemente (nicht angezeigt: {})	Dessin de référence {} relu : {} éléments de dessin (non affichés : {})	Dibujo de referencia {} leído de nuevo: {} elementos de dibujo (no mostrados: {})
-Reference drawings	Referenzzeichnungen	Dessins de référence	Dibujos de referencia
 Reference drawing…	Referenzzeichnung…	Dessin de référence…	Dibujo de referencia…
 Reference point	Bezugspunkt	Point de référence	Punto de referencia
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Bezugspunkt bei x {} m, z {} m gesetzt; seine Koordinaten im Bereich Gebäude eingeben	Point de référence placé en x {} m, z {} m ; saisir ses coordonnées dans le volet Bâtiments	Punto de referencia colocado en x {} m, z {} m; introduzca sus coordenadas en el panel Edificios

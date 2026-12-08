@@ -61,23 +61,48 @@ fn pages_from_another_project_get_free_ids() {
 }
 
 #[test]
-fn dimensions_and_images_of_a_page_from_another_project_repeat_no_id() {
+fn the_items_of_a_page_from_another_project_repeat_no_id() {
+    use crate::model::{ConnDef, Dimension, ImageItem, Junction, RefDrawing, Shape};
     let mut cur = Project::default();
-    let (dim, img) = (cur.new_id(), cur.new_id());
-    cur.pages[0].graphics_mut().dimensions_mut().push(crate::model::Dimension { id: dim, ..Default::default() });
-    cur.pages[0].graphics_mut().images_mut().push(crate::model::ImageItem { id: img, ..Default::default() });
+    let [dim, img, conn, tee, device] = std::array::from_fn(|_| cur.new_id());
+    let pg = &mut cur.pages[0];
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: dim, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: img, ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: conn, ..Default::default() });
+    pg.junctions.push(Junction { id: tee, ..Default::default() });
+    cur.names.insert("-K1".into(), device);
     let mut other = Project::default();
-    // A page of a fork whose drawn objects take the ids of those of the current project.
+    // A page of a fork whose items take the ids of objects of the current project.
     let page_id = cur.pages[0].id + 500;
     let mut page = Page::new(page_id, "2", "", crate::model::PageKind::Schematic);
-    page.graphics_mut().shapes_mut().push(crate::model::Shape { id: dim, ..Default::default() });
-    page.graphics_mut().dimensions_mut().push(crate::model::Dimension { id: img, ..Default::default() });
-    page.graphics_mut().images_mut().push(crate::model::ImageItem { id: dim, ..Default::default() });
+    page.graphics_mut().shapes_mut().push(Shape { id: dim, ..Default::default() });
+    page.graphics_mut().dimensions_mut().push(Dimension { id: img, ..Default::default() });
+    page.graphics_mut().images_mut().push(ImageItem { id: conn, ..Default::default() });
+    page.graphics_mut().ref_drawings_mut().push(RefDrawing { id: device, ..Default::default() });
+    page.conn_defs.push(ConnDef { id: tee, ..Default::default() });
+    page.junctions.push(Junction { id: dim, ..Default::default() });
     other.pages.push(page);
     take(&mut cur, &other, &Item::Page(page_id));
-    let ids: Vec<u64> = cur.pages.iter().flat_map(|p| std::iter::once(p.id).chain(crate::options::item_ids(p))).collect();
+    let ids = cur.object_ids();
     let unique: BTreeSet<u64> = ids.iter().copied().collect();
     assert_eq!(ids.len(), unique.len(), "{ids:?}");
+}
+
+#[test]
+fn a_dimension_or_image_taken_back_from_a_baseline_keeps_its_id() {
+    let mut cur = demo_project();
+    let [dim, img] = std::array::from_fn(|_| cur.new_id());
+    cur.pages[1].graphics_mut().dimensions_mut().push(crate::model::Dimension { id: dim, ..Default::default() });
+    cur.pages[1].graphics_mut().images_mut().push(crate::model::ImageItem { id: img, ..Default::default() });
+    let base = cur.clone();
+    cur.pages[1].graphics_mut().dimensions_mut().retain(|d| d.id != dim);
+    cur.pages[1].graphics_mut().images_mut().retain(|i| i.id != img);
+    assert!(!diff(&cur, &base).is_empty());
+    let page = cur.pages[1].id;
+    take(&mut cur, &base, &Item::Page(page));
+    assert!(diff(&cur, &base).is_empty(), "{:?}", diff(&cur, &base));
+    let g = cur.pages[1].graphics();
+    assert_eq!((g.dimensions().last().map(|d| d.id), g.images().last().map(|i| i.id)), (Some(dim), Some(img)));
 }
 
 #[test]

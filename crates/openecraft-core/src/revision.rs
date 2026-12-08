@@ -217,6 +217,7 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 for (field, differs) in [
                     (tr_const!("Section"), o.section != n.section),
                     (tr_const!("Document"), og.document() != ng.document()),
+                    (tr_const!("Reference drawings"), og.ref_drawings() != ng.ref_drawings()),
                     (tr_const!("Page properties"), o.values != n.values),
                     (tr_const!("Macro"), o.macro_boxes != n.macro_boxes),
                     (tr_const!("Report"), o.report != n.report),

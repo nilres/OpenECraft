@@ -583,6 +583,7 @@ Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
 Rectangular	Suorakulmainen
 Redo	Tee uudelleen
+Reference drawings	Viitepiirustukset
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Niiden komponenttien viitteet (J1) tai viitteiden etuliitteet (J), joiden nastoista tulee liitäntäpisteitä, pilkuin erotettuina (oletus: liittimet)
 Refresh	Päivitä
 Register entry	Rekisterimerkintä

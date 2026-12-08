@@ -1994,7 +1994,6 @@ Reference drawing {} placed: {} drawing elements	{} referans çizimi yerleştiri
 Reference drawing {} placed: {} drawing elements (not shown: {})	{} referans çizimi yerleştirildi: {} çizim öğesi (gösterilmeyen: {})
 Reference drawing {} read again: {} drawing elements	{} referans çizimi yeniden okundu: {} çizim öğesi
 Reference drawing {} read again: {} drawing elements (not shown: {})	{} referans çizimi yeniden okundu: {} çizim öğesi (gösterilmeyen: {})
-Reference drawings	Referans çizimleri
 Reference drawing…	Referans çizimi…
 Reference point	Referans noktası
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referans noktası x {} m, z {} m konumuna yerleştirildi; koordinatlarını Binalar panelinde girin

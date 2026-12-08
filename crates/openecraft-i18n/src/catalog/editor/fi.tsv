@@ -2015,7 +2015,6 @@ Reference drawing {} placed: {} drawing elements	Viitepiirustus {} sijoitettu: {
 Reference drawing {} placed: {} drawing elements (not shown: {})	Viitepiirustus {} sijoitettu: {} piirustuselementtiä (ei näytetä: {})
 Reference drawing {} read again: {} drawing elements	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä
 Reference drawing {} read again: {} drawing elements (not shown: {})	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä (ei näytetä: {})
-Reference drawings	Viitepiirustukset
 Reference drawing…	Viitepiirustus…
 Reference point	Vertailupiste
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Vertailupiste sijoitettu kohtaan x {} m, z {} m; anna sen koordinaatit Rakennukset-paneelissa

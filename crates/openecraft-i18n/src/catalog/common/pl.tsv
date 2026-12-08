@@ -587,6 +587,7 @@ Reason for the test	Powód badania
 Rectangle	Prostokąt
 Rectangular	Prostokątny
 Redo	Ponów
+Reference drawings	Rysunki referencyjne
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Oznaczenia (J1) lub prefiksy oznaczeń (J) komponentów, których piny stają się punktami przyłączeniowymi, oddzielone przecinkami (domyślnie: złącza)
 Refresh	Odśwież
 Register entry	Wpis do rejestru

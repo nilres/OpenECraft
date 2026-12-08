@@ -583,6 +583,7 @@ Reason for the test	Test nedeni
 Rectangle	Dikdörtgen
 Rectangular	Dikdörtgen
 Redo	Yinele
+Reference drawings	Referans çizimleri
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Pinleri bağlantı noktasına dönüşen bileşenlerin referansları (J1) veya referans önekleri (J), virgülle ayrılmış (varsayılan: konnektörler)
 Refresh	Yenile
 Register entry	Sicil kaydı

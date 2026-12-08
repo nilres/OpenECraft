@@ -49,14 +49,12 @@ impl Verification {
 /// they are on (only these can be repaired).
 fn ids(prj: &Project) -> Vec<(u64, Option<usize>)> {
     let mut v = Vec::new();
-    let mut on_pages = 0;
     for (pi, pg) in prj.pages.iter().enumerate() {
         v.push((pg.id, Some(pi)));
-        v.extend(crate::options::item_ids(pg).into_iter().map(|id| (id, Some(pi))));
-        on_pages += 1 + crate::options::item_ids(pg).len();
+        // The drawn ids through `with_graphics`: a reader of the whole project.
+        v.extend(pg.with_graphics(|g| crate::options::item_ids_with(pg, g)).into_iter().map(|id| (id, Some(pi))));
     }
-    // `object_ids` lists the pages and their items first, in the same order.
-    v.extend(prj.object_ids().into_iter().skip(on_pages).map(|id| (id, None)));
+    v.extend(prj.ids_off_pages().into_iter().map(|id| (id, None)));
     v
 }
 
@@ -252,23 +250,7 @@ pub fn repair(prj: &mut Project) -> Vec<String> {
         let mut next = prj.next_id.max(prj.id_floor.0);
         let pg = &mut prj.pages[pi];
         fresh(&mut pg.id, &mut next);
-        macro_rules! renumber {
-            ($($list:ident),*) => { $(for x in &mut pg.$list { fresh(&mut x.id, &mut next); })* };
-        }
-        renumber!(symbols, wires, texts);
-        for x in pg.graphics_mut().shapes_mut() {
-            fresh(&mut x.id, &mut next);
-        }
-        for x in pg.graphics_mut().dimensions_mut() {
-            fresh(&mut x.id, &mut next);
-        }
-        for x in pg.graphics_mut().images_mut() {
-            fresh(&mut x.id, &mut next);
-        }
-        for x in pg.graphics_mut().ref_drawings_mut() {
-            fresh(&mut x.id, &mut next);
-        }
-        renumber!(conn_defs, cable_defs, junctions, structure_boxes);
+        crate::options::item_ids_mut(pg, |id| fresh(id, &mut next));
         prj.next_id = next;
     }
     if renumbered > 0 {

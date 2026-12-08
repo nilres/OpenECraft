@@ -1993,7 +1993,6 @@ Reference drawing {} placed: {} drawing elements	Опорный чертёж {} 
 Reference drawing {} placed: {} drawing elements (not shown: {})	Опорный чертёж {} размещён: элементов чертежа: {} (не показано: {})
 Reference drawing {} read again: {} drawing elements	Опорный чертёж {} прочитан заново: элементов чертежа: {}
 Reference drawing {} read again: {} drawing elements (not shown: {})	Опорный чертёж {} прочитан заново: элементов чертежа: {} (не показано: {})
-Reference drawings	Опорные чертежи
 Reference drawing…	Опорный чертёж…
 Reference point	Опорная точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорная точка размещена в x {} м, z {} м; введите её координаты на панели Здания

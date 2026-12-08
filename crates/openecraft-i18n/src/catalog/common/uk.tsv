@@ -583,6 +583,7 @@ Reason for the test	Причина випробування
 Rectangle	Прямокутник
 Rectangular	Прямокутний
 Redo	Повторити
+Reference drawings	Опорні креслення
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Позначення (J1) або префікси позначень (J) компонентів, контакти яких стають точками підключення, через кому (за замовчуванням: роз’єми)
 Refresh	Оновити
 Register entry	Запис у реєстрі

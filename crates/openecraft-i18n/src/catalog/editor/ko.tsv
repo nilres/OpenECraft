@@ -1956,7 +1956,6 @@ Reference drawing {} placed: {} drawing elements	참조 도면 {}을(를) 배치
 Reference drawing {} placed: {} drawing elements (not shown: {})	참조 도면 {}을(를) 배치했습니다: 도면 요소 {}개(표시 안 됨: {})
 Reference drawing {} read again: {} drawing elements	참조 도면 {}을(를) 다시 읽었습니다: 도면 요소 {}개
 Reference drawing {} read again: {} drawing elements (not shown: {})	참조 도면 {}을(를) 다시 읽었습니다: 도면 요소 {}개(표시 안 됨: {})
-Reference drawings	참조 도면
 Reference drawing…	참조 도면…
 Reference point	기준점
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	기준점을 x {} m, z {} m에 배치했습니다. 건물 창에서 좌표를 입력하십시오
