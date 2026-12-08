@@ -22,7 +22,30 @@ pub const RECENT: usize = 20;
 
 /// A node of the symbol and macro trees: built-in symbols by the segments of their item
 /// numbers (`openecraft_core::item_schemes`), user symbols by their library.
-pub type CatalogNode = Node<Entry>;
+#[derive(Clone, Debug, PartialEq)]
+pub struct CatalogNode {
+    pub prefix: String,
+    pub title: String,
+    pub children: Vec<CatalogNode>,
+    /// The entries with their item numbers; user symbols and macros without a name have none.
+    pub items: Vec<(Option<ItemNumber>, Entry)>,
+    pub initially_open: bool,
+    /// The entries in the node and below it.
+    pub count: usize,
+}
+
+impl CatalogNode {
+    fn new(prefix: String, title: String, children: Vec<CatalogNode>, items: Vec<(Option<ItemNumber>, Entry)>, initially_open: bool) -> CatalogNode {
+        let count = items.len() + children.iter().map(|c| c.count).sum::<usize>();
+        CatalogNode { prefix, title, children, items, initially_open, count }
+    }
+
+    /// A node of the tree of a scheme.
+    fn numbered(node: Node<Entry>) -> CatalogNode {
+        let children = node.children.into_iter().map(CatalogNode::numbered).collect();
+        CatalogNode::new(node.prefix, node.title, children, node.items.into_iter().map(|(n, e)| (Some(n), e)).collect(), node.initially_open)
+    }
+}
 
 struct CatalogKey {
     symbols: openecraft_core::symlib::Symbols,
@@ -32,11 +55,34 @@ struct CatalogKey {
     lang: openecraft_i18n::Lang,
 }
 
+/// The texts of the macros the macro tree is made of, the search and the language.
+struct MacroKey {
+    macros: Vec<(String, String, String)>,
+    query: String,
+    lang: openecraft_i18n::Lang,
+}
+
+impl MacroKey {
+    fn of(lib: &openecraft_core::macros::MacroLibrary, center: &InsertCenter) -> MacroKey {
+        MacroKey { macros: lib.macros.iter().map(|m| (m.name.clone(), m.category.clone(), m.description.clone())).collect(), query: center.query.clone(), lang: openecraft_i18n::lang() }
+    }
+
+    /// Compared without copies, so a frame that changes nothing allocates nothing.
+    fn is_of(&self, lib: &openecraft_core::macros::MacroLibrary, center: &InsertCenter) -> bool {
+        self.query == center.query
+            && self.lang == openecraft_i18n::lang()
+            && self.macros.len() == lib.macros.len()
+            && self.macros.iter().zip(&lib.macros).all(|((name, category, description), m)| *name == m.name && *category == m.category && *description == m.description)
+    }
+}
+
 /// Keep sorting, translations and wildcard matching out of scrolling frames.
 #[derive(Default)]
 pub struct CatalogCache {
     key: Option<CatalogKey>,
     groups: Arc<Vec<CatalogNode>>,
+    macro_key: Option<MacroKey>,
+    macros: Option<Arc<CatalogNode>>,
 }
 
 impl CatalogCache {
@@ -49,6 +95,20 @@ impl CatalogCache {
         }
         self.groups.clone()
     }
+
+    /// The macro tree of `lib`, built again when a macro's name, category or description,
+    /// the search or the language changes.
+    pub fn macros(&mut self, lib: &openecraft_core::macros::MacroLibrary, center: &InsertCenter) -> Arc<CatalogNode> {
+        if let (Some(key), Some(tree)) = (&self.macro_key, &self.macros) {
+            if key.is_of(lib, center) {
+                return tree.clone();
+            }
+        }
+        let tree = Arc::new(macro_tree(lib, center));
+        self.macro_key = Some(MacroKey::of(lib, center));
+        self.macros = Some(tree.clone());
+        tree
+    }
 }
 
 /// The title of a symbol set.
@@ -59,13 +119,15 @@ fn set_title(set: &str) -> String {
         "gb" => Category::Gb.title().to_string(),
         "gost" => Category::Gost.title().to_string(),
         "jis" => Category::Jis.title().to_string(),
-        _ => openecraft_i18n::tr("IEC (IEC 60617)").to_string(),
+        "single_line" => Category::SingleLine.title().to_string(),
+        _ => openecraft_i18n::tr("Standard symbols").to_string(),
     }
 }
 
-/// The symbols the search finds: first a node per user library, then the built-in symbols
-/// as the tree of their numbers (trade, area, category), below a node per symbol set when
-/// more than one set has symbols to show.
+/// The symbols the search finds: first a node per user library (its symbols have no item
+/// number yet), then the built-in symbols as the tree of their numbers (trade, area, category),
+/// below a node per symbol set when more than one set has symbols to show. A search finds a
+/// symbol by its texts and by the start of its number (`1.10.20`).
 pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<CatalogNode> {
     use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols::{self, Category};
@@ -77,21 +139,21 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     libraries.dedup();
     for lib in libraries {
         let title = format!("{}: {lib}", Category::User.title());
-        let items: Vec<(ItemNumber, Entry)> = user
+        let items: Vec<(Option<ItemNumber>, Entry)> = user
             .iter()
             .filter(|d| d.library == lib && (!searching || center.matches(&[d.name, tr(d.name), d.letter, &title])))
-            .filter_map(|d| Some((ItemNumber::from_segments([d.name])?, Entry::Symbol(d.key.to_string()))))
+            .map(|d| (None, Entry::Symbol(d.key.to_string())))
             .collect();
         if !items.is_empty() {
             let initially_open = items.len() <= item_schemes::LARGE_NODE;
-            out.push(Node { prefix: format!("user:{lib}"), title, children: Vec::new(), items, initially_open });
+            out.push(CatalogNode::new(format!("user:{lib}"), title, Vec::new(), items, initially_open));
         }
     }
     let Some(scheme) = item_schemes::scheme("symbol") else { return out };
     let mut sets: Vec<(&str, Vec<(ItemNumber, Entry)>)> = Vec::new();
     for d in symbols::library() {
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
-        if searching && !center.matches(&[d.name, tr(d.name), d.letter, d.category.title()]) {
+        if searching && !center.matches(&[d.name, tr(d.name), d.letter, d.category.title()]) && !center.matches_number(number) {
             continue;
         }
         let set = symbol_set(d.category);
@@ -103,51 +165,49 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     }
     sets.sort_by_key(|(set, _)| SETS.iter().position(|s| s == set));
     if let [(_, items)] = sets.as_mut_slice() {
-        let root = tree(scheme, std::mem::take(items));
+        let root = CatalogNode::numbered(tree(scheme, std::mem::take(items)));
         out.extend(root.children);
         if !root.items.is_empty() {
-            out.push(Node { prefix: "symbols".into(), title: tr("Symbols").to_string(), children: Vec::new(), items: root.items, initially_open: true });
+            out.push(CatalogNode::new("symbols".into(), tr("Symbols").to_string(), Vec::new(), root.items, true));
         }
     } else {
         for (set, items) in sets {
-            let root = tree(scheme, items);
-            out.push(Node { prefix: format!("set:{set}"), title: set_title(set), children: root.children, items: root.items, initially_open: set == "iec" });
+            let root = CatalogNode::numbered(tree(scheme, items));
+            out.push(CatalogNode::new(format!("set:{set}"), set_title(set), root.children, root.items, set == "iec"));
         }
-    }
-    if searching {
-        open_all(&mut out);
     }
     out
 }
 
-/// The symbol sets in the order of their nodes.
-const SETS: [&str; 6] = ["iec", "nfpa", "gb", "gost", "jis", "user"];
+/// The symbol sets in the order of their nodes; all but the first start closed.
+const SETS: [&str; 7] = ["iec", "single_line", "nfpa", "gb", "gost", "jis", "user"];
 
-/// A search opens every node it found something in.
-fn open_all(nodes: &mut [CatalogNode]) {
-    for n in nodes {
-        n.initially_open = true;
-        open_all(&mut n.children);
-    }
-}
-
-/// The macros of a library the search finds, as the tree of their category paths.
+/// The macros of a library the search finds, as the tree of their category paths
+/// (`openecraft_core::item_numbers::macro_number`); a macro without a name has no number and
+/// stays at the top.
 pub fn macro_tree(lib: &openecraft_core::macros::MacroLibrary, center: &InsertCenter) -> CatalogNode {
+    use openecraft_core::item_numbers::macro_number;
     let searching = !center.query.trim().is_empty();
-    let items = lib
-        .macros
-        .iter()
-        .filter(|m| !searching || center.matches(&[&m.name, &m.category, &m.description]))
-        .filter_map(|m| Some((openecraft_core::item_numbers::macro_number(&m.category, &m.name)?, Entry::Macro(m.name.clone()))))
-        .collect();
-    let mut root = match openecraft_core::item_schemes::scheme("macro") {
-        Some(scheme) => openecraft_core::item_schemes::tree(scheme, items),
-        None => Node { prefix: String::new(), title: String::new(), children: Vec::new(), items, initially_open: true },
-    };
-    if searching {
-        open_all(&mut root.children);
+    let mut numbered = Vec::new();
+    let mut loose = Vec::new();
+    for m in &lib.macros {
+        let number = macro_number(&m.category, &m.name);
+        if searching && !center.matches(&[&m.name, &m.category, &m.description]) && !number.as_ref().is_some_and(|n| center.matches_number(n)) {
+            continue;
+        }
+        let entry = Entry::Macro(m.name.clone());
+        match number {
+            Some(n) => numbered.push((n, entry)),
+            None => loose.push((None, entry)),
+        }
     }
-    root
+    let root = match openecraft_core::item_schemes::scheme("macro") {
+        Some(scheme) => CatalogNode::numbered(openecraft_core::item_schemes::tree(scheme, numbered)),
+        None => CatalogNode::new(String::new(), String::new(), Vec::new(), numbered.into_iter().map(|(n, e)| (Some(n), e)).collect(), true),
+    };
+    let mut items = root.items;
+    items.extend(loose);
+    CatalogNode::new(root.prefix, root.title, root.children, items, true)
 }
 
 /// Unplaced functions change with project edits, catalog edits or language, not scrolling.
@@ -253,6 +313,13 @@ impl InsertCenter {
         all.push(' ');
         all.push_str(&keywords);
         self.query.split_whitespace().all(|w| crate::commands::wildcard_match(w, &all))
+    }
+
+    /// Whether the search is the start of an item number, whole segments (`1.10.20`, not `1.1`).
+    pub fn matches_number(&self, number: &ItemNumber) -> bool {
+        let query = self.query.trim();
+        let number = number.to_string();
+        !query.is_empty() && (number == query || number.strip_prefix(query).is_some_and(|rest| rest.starts_with('.')))
     }
 
     /// The favorites, then the recent entries, as entries (unknown keys skipped).

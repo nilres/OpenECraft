@@ -64,8 +64,8 @@ impl App {
                 }
             });
             // Macros of the macro library by their category paths.
-            let macros = crate::insert_center::macro_tree(&self.macro_lib, &self.insert_center);
-            let count = macros.count();
+            let macros = self.insert_catalog.macros(&self.macro_lib, &self.insert_center);
+            let count = macros.count;
             egui::CollapsingHeader::new(RichText::new(tr_fmt!("Macros ({})", count)).strong()).id_salt("ic_macros").open(searching.then_some(count > 0)).show(ui, |ui| {
                 for node in &macros.children {
                     self.catalog_node(ui, node, &[], searching, &mut pick);
@@ -184,7 +184,7 @@ impl App {
     fn catalog_node<'a>(&self, ui: &mut egui::Ui, node: &'a CatalogNode, path: &[&'a str], searching: bool, pick: &mut Option<Pick>) {
         let mut path = path.to_vec();
         path.push(&node.title);
-        egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count()))
+        egui::CollapsingHeader::new(format!("{} ({})", node.title, node.count))
             .id_salt(("ic_node", &node.prefix))
             .default_open(node.initially_open)
             .open(searching.then_some(true))
@@ -197,22 +197,14 @@ impl App {
     }
 
     /// Entries of the tree with their item numbers, dim at the right; the tooltip of a number
-    /// is the path of nodes it lies in.
-    fn numbered_rows(&self, ui: &mut egui::Ui, items: &[(ItemNumber, Entry)], path: &[&str], pick: &mut Option<Pick>) {
-        let list: Vec<Entry> = items.iter().map(|(_, e)| e.clone()).collect();
+    /// is the path of nodes it lies in. Only the rows shown format their numbers.
+    fn numbered_rows(&self, ui: &mut egui::Ui, items: &[(Option<ItemNumber>, Entry)], path: &[&str], pick: &mut Option<Pick>) {
         if self.insert_center.tiles {
+            let list: Vec<Entry> = items.iter().map(|(_, e)| e.clone()).collect();
             self.entry_tiles(ui, &list, false, pick);
             return;
         }
-        let numbers: Vec<(String, String)> = items
-            .iter()
-            .map(|(n, _)| {
-                let number = n.to_string();
-                let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
-                (number, tip)
-            })
-            .collect();
-        self.rows(ui, &list, &numbers, pick);
+        self.rows(ui, items.len(), |i| (&items[i].1, items[i].0.as_ref()), path, pick);
     }
 
     /// Entries as rows with a small preview; right click or the star adds a favorite.
@@ -221,18 +213,18 @@ impl App {
             self.entry_tiles(ui, list, false, pick);
             return;
         }
-        self.rows(ui, list, &[], pick);
+        self.rows(ui, list.len(), |i| (&list[i], None), &[], pick);
     }
 
-    /// The rows of [`Self::entry_rows`], with the item number and its tooltip of each entry
-    /// when `numbers` has them.
-    fn rows(&self, ui: &mut egui::Ui, list: &[Entry], numbers: &[(String, String)], pick: &mut Option<Pick>) {
+    /// The rows of [`Self::entry_rows`]: `entry` gives the entry of a row and its item number,
+    /// shown with the path of nodes it lies in as its tooltip.
+    fn rows<'a>(&self, ui: &mut egui::Ui, len: usize, entry: impl Fn(usize) -> (&'a Entry, Option<&'a ItemNumber>), path: &[&str], pick: &mut Option<Pick>) {
         let active = match &self.editor.tool {
             Tool::Place(k) => Some(Entry::Symbol(k.to_string())),
             _ => None,
         };
-        visible_rows(ui, 26.0_f32.max(ui.spacing().interact_size.y), list.len(), |ui, index| {
-            let e = &list[index];
+        visible_rows(ui, 26.0_f32.max(ui.spacing().interact_size.y), len, |ui, index| {
+            let (e, number) = entry(index);
             let Some((title, _, icon)) = self.entry_texts(e) else { return };
             ui.horizontal(|ui| {
                 let preview = match e {
@@ -264,8 +256,10 @@ impl App {
                         if !letter.is_empty() {
                             ui.label(RichText::new(&letter).small().monospace().weak()).on_hover_text(tr_fmt!("Identifying letter: {}", letter));
                         }
-                        if let Some((number, tip)) = numbers.get(index) {
-                            ui.label(RichText::new(number).small().weak()).on_hover_text(tip);
+                        if let Some(number) = number {
+                            let number = number.to_string();
+                            let tip = path.iter().copied().chain([number.as_str()]).collect::<Vec<_>>().join(" › ");
+                            ui.label(RichText::new(number.as_str()).small().weak()).on_hover_text(tip);
                         }
                         let lbl = ui
                             .with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {

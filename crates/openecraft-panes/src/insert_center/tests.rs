@@ -57,10 +57,11 @@ fn no_contact_under_electrical_contacts() {
 fn search_prunes_and_opens() {
     let center = InsertCenter { query: "RCD".into(), ..Default::default() };
     let nodes = symbol_tree(&Project::default(), &no_parts(), &center);
+    // The editor opens every node while a search runs; the tree only keeps the nodes with matches.
     fn check(nodes: &[CatalogNode]) {
         for n in nodes {
-            assert!(n.count() > 0, "{} is empty", n.prefix);
-            assert!(n.initially_open, "{} is closed", n.prefix);
+            assert!(n.count > 0, "{} is empty", n.prefix);
+            assert_eq!(n.count, entries(n).len(), "{}", n.prefix);
             check(&n.children);
         }
     }
@@ -88,13 +89,53 @@ fn user_libraries_first() {
     assert_eq!(entries(&nodes[0]), [Entry::Symbol("user:valve".into())]);
 }
 
+/// User symbols have no item number yet (their name is not one), and one without a name is
+/// still listed.
+#[test]
+fn user_symbols_have_no_number_and_stay_listed_without_a_name() {
+    use openecraft_core::symlib::UserSymbol;
+    let mut prj = user_project();
+    prj.symbols.push(UserSymbol { key: "user:unnamed".into(), name: String::new(), library: "Plant".into(), ..Default::default() });
+    let nodes = symbol_tree(&prj, &no_parts(), &InsertCenter::default());
+    let plant = &nodes[0];
+    assert_eq!(plant.count, 2);
+    assert!(plant.items.iter().all(|(n, _)| n.is_none()));
+    assert!(entries(plant).contains(&Entry::Symbol("user:unnamed".into())));
+}
+
+#[test]
+fn search_finds_the_start_of_a_number() {
+    let center = InsertCenter { query: "1.10.20".into(), ..Default::default() };
+    let nodes = symbol_tree(&Project::default(), &no_parts(), &center);
+    let found: Vec<Entry> = nodes.iter().flat_map(entries).collect();
+    assert!(found.contains(&Entry::Symbol("no".into())), "the NO contact is 1.10.20.10.2.0.1.A");
+    assert!(!found.contains(&Entry::Symbol("coil".into())));
+    // Whole segments only: `1.1` is no start of `1.10`.
+    assert!(!InsertCenter { query: "1.1".into(), ..Default::default() }.matches_number(&ItemNumber::parse("1.10.20").unwrap()));
+}
+
+/// The single-line symbols of overview pages have a node of their own, closed at first.
+#[test]
+fn single_line_symbols_in_one_node() {
+    let nodes = symbol_tree(&Project::default(), &no_parts(), &InsertCenter::default());
+    let sl = nodes.iter().find(|n| n.prefix == "set:single_line").expect("a node for the single-line symbols");
+    assert!(!sl.initially_open);
+    assert_eq!(sl.title, openecraft_core::symbols::Category::SingleLine.title());
+    let inside = entries(sl);
+    for d in openecraft_core::symbols::library() {
+        let e = Entry::Symbol(d.key.to_string());
+        assert_eq!(inside.contains(&e), d.category == openecraft_core::symbols::Category::SingleLine, "{}", d.key);
+    }
+    assert_eq!(path_of(&nodes, &Entry::Symbol("inst_socket".into())).unwrap()[..3], ["set:iec", "1", "1.180.10"], "installation symbols under installation devices");
+}
+
 #[test]
 fn macros_grouped_by_category() {
     use openecraft_core::macros::{Macro, MacroLibrary};
     let m = |name: &str, category: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
-    let lib = MacroLibrary { macros: vec![m("Fan", "Motors/Star-delta"), m("Pump", "Motors/Star-delta"), m("Feed", "Motors/Direct"), m("Loose", "")] };
+    let lib = MacroLibrary { macros: vec![m("Fan", "Motors / Star-delta"), m("Pump", "Motors / Star-delta"), m("Feed", "Motors / Direct"), m("Loose", "")] };
     let root = macro_tree(&lib, &InsertCenter::default());
-    assert_eq!(root.count(), 4);
+    assert_eq!(root.count, 4);
     assert_eq!(root.items.iter().map(|(_, e)| e.clone()).collect::<Vec<_>>(), [Entry::Macro("Loose".into())]);
     let motors = &root.children[0];
     assert_eq!(motors.title, "Motors");
@@ -105,6 +146,55 @@ fn macros_grouped_by_category() {
     assert_eq!(entries(&found), [Entry::Macro("Pump".into())]);
     // One category of one subcategory: one node with both names.
     assert_eq!(found.children[0].title, "Motors / Star-delta");
+}
+
+/// A slash without blanks belongs to a flat category name, as before the category paths.
+#[test]
+fn flat_macro_categories_with_a_slash_stay_one_node() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let m = |name: &str, category: &str| Macro { name: name.into(), category: category.into(), ..Default::default() };
+    let lib = MacroLibrary { macros: vec![m("DI 16", "I/O modules"), m("DO 16", "I/O modules"), m("PSU", "AC/DC converters")] };
+    let root = macro_tree(&lib, &InsertCenter::default());
+    let titles: Vec<&str> = root.children.iter().map(|n| n.title.as_str()).collect();
+    assert_eq!(titles, ["AC/DC converters", "I/O modules"]);
+    assert_eq!(root.children[1].count, 2);
+}
+
+/// Macros sort like the macro library: the numbers in their names by value.
+#[test]
+fn macros_in_natural_order() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let m = |name: &str| Macro { name: name.into(), category: "Motors".into(), ..Default::default() };
+    let lib = MacroLibrary { macros: vec![m("Motor 10 kW"), m("Motor 2 kW"), m("Motor 2.2 kW")] };
+    let root = macro_tree(&lib, &InsertCenter::default());
+    assert_eq!(entries(&root), [Entry::Macro("Motor 2 kW".into()), Entry::Macro("Motor 2.2 kW".into()), Entry::Macro("Motor 10 kW".into())]);
+}
+
+/// A macro without a name has no number but stays in the tree and in its count.
+#[test]
+fn unnamed_macros_stay_listed() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }, Macro { name: " ".into(), category: "EPLAN".into(), ..Default::default() }] };
+    let root = macro_tree(&lib, &InsertCenter::default());
+    assert_eq!(root.count, 2);
+    assert!(root.items.iter().any(|(n, e)| n.is_none() && *e == Entry::Macro(" ".into())));
+    let found = macro_tree(&lib, &InsertCenter { query: "Motors.Fan".into(), ..Default::default() });
+    assert_eq!(entries(&found), [Entry::Macro("Fan".into())], "found by its number");
+}
+
+#[test]
+fn macro_tree_is_cached_until_the_library_or_the_search_changes() {
+    use openecraft_core::macros::{Macro, MacroLibrary};
+    let mut lib = MacroLibrary { macros: vec![Macro { name: "Fan".into(), category: "Motors".into(), ..Default::default() }] };
+    let mut center = InsertCenter::default();
+    let mut cache = CatalogCache::default();
+    let first = cache.macros(&lib, &center);
+    assert!(Arc::ptr_eq(&first, &cache.macros(&lib, &center)), "a frame without changes reuses the tree");
+    lib.macros[0].category = "Pumps".into();
+    let renamed = cache.macros(&lib, &center);
+    assert_eq!(renamed.children[0].title, "Pumps");
+    center.query = "nothing".into();
+    assert_eq!(cache.macros(&lib, &center).count, 0);
 }
 
 #[test]
