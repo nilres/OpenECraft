@@ -1,6 +1,6 @@
 # Changelog fragments
 
-On `develop`, a pull request with a user-visible change adds a
+A pull request with a user-visible change adds a
 file `changelog.d/<branch-key>.md` instead of editing `CHANGELOG.md`, so pull requests
 built in parallel do not conflict there. A fragment holds one or more bullets written
 as in `CHANGELOG.md`:

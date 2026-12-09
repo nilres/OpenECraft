@@ -344,26 +344,36 @@ violations. Do not weaken or delete that test to make a change pass.
   `parts-manager/src/session.rs` (no UI code, unit tested); `app.rs` only draws.
 - **Style:** match the surrounding code; keep comments as sparse as the existing ones.
 
-## Working on develop
+## Working together
 
-- Start from `develop`. Claim an item on the board (https://github.com/users/nilres/projects/1)
-  by a comment or by assigning it, before the work begins.
-- Open a draft pull request into `develop` with the label `agent` on the first day: one roadmap
-  item per pull request, its description saying what was tested.
-- Request the review of another contributor, a different one in turn.
-- Approved pull requests labelled `ready` are merged in batches, after the full checks above
-  pass on Windows and Linux.
-- `master` is merged into `develop` once a week.
+Several contributors run AI agents on several computers at once. These rules keep them apart.
+
+- Claim an issue by assigning it to yourself (`gh issue edit <n> --add-assignee @me`) and moving
+  its card on the board (https://github.com/users/nilres/projects/1) to In progress, before any
+  code. An issue with an assignee is taken: pick another. Unassign it when you stop.
+- One issue, one branch, one pull request. Branch from `master` as `<kind>/<topic>`
+  (`feat/json-store`, `fix/465-wire-number`) in a worktree of its own, and open a draft pull
+  request into `master` early, labelled `agent`, with `Closes #<n>` or `Part of #<n>`.
+- Base a branch on another open pull request only when it needs that code. Say "Stacked on #<n>"
+  in the description and retarget to `master` when that one merges.
+- A pull request is ready when the three checks above pass with `-- -D warnings` on Windows and
+  on Linux with the Rust of CI (1.97.0, `--locked`): CI does not run on every pull request. A bug
+  fix has a regression test that fails without the fix.
+- The description says what changed, what is left, the choices a reviewer should look at, and
+  where the checks passed. Keep it short, and post no progress comments on issues: the assignee
+  and the draft say it.
+- Request the review of another contributor, a different one in turn. Approved pull requests
+  labelled `ready` are merged in batches. Never force-push `master`.
+- Each worktree's `target/` grows to 5 to 40 GB: delete it once the branch is pushed.
 
 ## Commits
 
 - Commit only when asked. Use an imperative summary line and a short body listing
   the changes.
 - Never commit IDE folders (`.idea/` is ignored) or build output (`target/`, `dist/`).
-- On `develop`, a user-visible change adds a fragment
-  `changelog.d/<branch-key>.md` instead of editing `CHANGELOG.md`;
-  `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md` before a
-  release (`changelog.d/README.md`).
+- A user-visible change adds a fragment `changelog.d/<branch-key>.md` instead of editing
+  `CHANGELOG.md`; `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md`
+  before a release (`changelog.d/README.md`).
 - Faster test loop: `cargo nextest run --workspace --profile quick` skips the slow tests
   listed in `.config/nextest.toml`; it never replaces `cargo test --workspace` as the
   gate above.
