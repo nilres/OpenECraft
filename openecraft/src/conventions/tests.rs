@@ -376,7 +376,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("potentials", &["model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
     ("properties", &["block_format", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
-    ("settings", &["model", "properties"]),
+    ("settings", &["history", "model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
     ("schema", &["block_format", "model", "properties", "units"]),
     ("props", &["frame", "geom", "model", "properties", "references", "symbols", "symlib", "text"]),
