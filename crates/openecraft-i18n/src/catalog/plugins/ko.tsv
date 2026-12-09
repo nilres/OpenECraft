@@ -881,7 +881,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
 Rear left corner of the line-up in mm, towards the front	열 배치의 왼쪽 뒤 모서리(mm), 앞쪽 방향
 Reference drawing: its id, or its name if no other has it	참조 도면: 해당 ID, 같은 이름이 다른 곳에 없으면 이름
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	영역 유형: structure_box (기본값), device_box, macro_box, mounting_panel 또는 사용자 키
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	영역 유형: structure_box (기본값), device_box, macro_box, mounting_panel 또는 사용자 키; 지금은 겹침 검사를 위해 영역을 묶기만 하며, 모든 유형이 구조 상자처럼 구조 식별자를 줍니다
 Regions	영역
 Relative humidity of the ambient air in % (0: no condensation check)	주위 공기의 상대 습도(%, 0: 결로 검사 안 함)
 Release instead of freeze	고정 대신 고정 해제
@@ -1148,6 +1148,7 @@ The text height must be at least 0.5 mm	텍스트 높이는 0.5 mm 이상이어�
 The time of a motion has to be between 0.01 and 3600 s	모션 시간은 0.01에서 3600 s 사이여야 합니다
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	모서리의 두 가지, 세로와 가로, 예: down left (기본: 해당 지점의 연결선에 따라, 없으면 down right)
 The value must be a number	값은 숫자여야 합니다
+The value of {} must be a text, a number or true/false	{}의 값은 텍스트, 숫자 또는 true/false여야 합니다
 The value; empty removes the project's value	값. 비워 두면 프로젝트의 값을 제거합니다
 The width factor must be from 0.1 to 10	폭 계수는 0.1에서 10 사이여야 합니다
 The wire has no length	연결의 길이가 없습니다
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} and {} are needed together	{}과(와) {}은(는) 함께 필요합니다
 {} cannot be bayed to itself	{}은(는) 자신에게 결합할 수 없습니다
 {} cannot be mounted on the {}	{0}은(는) {1}에 장착할 수 없습니다
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없고 개체별 값을 허용하는 장치와 기능의 속성만 받을 수 있습니다
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없고 개체별 값을 허용하는 장치, 기능, 단자, PLC 연결점의 속성만 받을 수 있습니다
 {} exists already: pass merge to make both one identifier	{}이(가) 이미 있습니다: 둘을 하나의 식별자로 합치려면 merge를 지정하십시오
 {} has no enclosure bayed to its right side	{}의 오른쪽 측면에 결합된 외함이 없습니다
 {} has no enclosure system; give one	{}에 외함 시스템이 없습니다. 하나를 지정하세요

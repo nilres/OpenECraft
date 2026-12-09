@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
 Rear left corner of the line-up in mm, towards the front	Linkerachterhoek van de kastrij in mm, naar voren
 Reference drawing: its id, or its name if no other has it	Referentietekening: zijn id, of zijn naam als geen andere die heeft
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Gebiedstype: structure_box (standaard), device_box, macro_box, mounting_panel of een eigen sleutel
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Gebiedstype: structure_box (standaard), device_box, macro_box, mounting_panel of een eigen sleutel; voorlopig groepeert het gebieden alleen voor de overlapcontrole, elk type geeft structuuraanduidingen zoals een structuurkader
 Regions	Gebieden
 Relative humidity of the ambient air in % (0: no condensation check)	Relatieve vochtigheid van de omgevingslucht in % (0: geen condensatiecontrole)
 Release instead of freeze	Vrijgeven in plaats van bevriezen
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	De teksthoogte moet minstens 0,5 mm zijn
 The time of a motion has to be between 0.01 and 3600 s	De tijd van een beweging moet tussen 0,01 en 3600 s liggen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	De twee armen van een hoek, verticaal en horizontaal, bv. down left (standaard: volgens de draden daar, anders down right)
 The value must be a number	De waarde moet een getal zijn
+The value of {} must be a text, a number or true/false	De waarde van {} moet een tekst, een getal of true/false zijn
 The value; empty removes the project's value	De waarde; leeg verwijdert de waarde van het project
 The width factor must be from 0.1 to 10	De breedtefactor moet tussen 0,1 en 10 liggen
 The wire has no length	De verbinding heeft geen lengte
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} and {} are needed together	{} en {} zijn samen vereist
 {} cannot be bayed to itself	{} kan niet aan zichzelf worden gekoppeld
 {} cannot be mounted on the {}	{} kan niet op {} worden gemonteerd
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} kan de waarde van een gebied niet krijgen: dat kunnen alleen eigenschappen van apparaten en functies zonder indeling die een waarde per object toestaan
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} kan de waarde van een gebied niet krijgen: dat kunnen alleen eigenschappen van apparaten, functies, klemmen en PLC-aansluitpunten zonder indeling die een waarde per object toestaan
 {} exists already: pass merge to make both one identifier	{} bestaat al: geef merge op om beide tot één aanduiding samen te voegen
 {} has no enclosure bayed to its right side	Aan de rechterzijde van {} is geen behuizing gekoppeld
 {} has no enclosure system; give one	{} heeft geen behuizingssysteem; geef er een op

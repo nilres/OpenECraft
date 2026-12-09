@@ -1336,7 +1336,7 @@ fn a_folder_whose_index_became_a_newer_format_is_not_written() {
     // A pull brings the project upgraded by a newer version.
     let index = dir.join(INDEX_FILE);
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
     std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
     let page = dir.join("pages").join(format!("{}.json", prj.pages[0].id));
     let before = std::fs::read(&page).unwrap();

@@ -19,6 +19,7 @@
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
 A corner of the region is no finite number	区域的一个角点不是有限数
+A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A device tag must not be empty	设备标识不能为空
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
@@ -28,6 +29,7 @@ A name expected instead of {}	此处应为名称，而不是 {}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
+A region cannot belong to a model option	区域不能属于模型选项
 A region has at most {} corners	区域最多有 {} 个角点
 A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
@@ -1468,10 +1470,13 @@ Redundancy	冗余
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参考图纸（名称或 ID）：包含它的页，使用该页的坐标，供其他专业作为外部参照引入
 Reference to another page	到其他页的引用
 Region	区域
-Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页面 {}）重叠，但二者互不包含
-Region {} cannot belong to a model option	区域 {} 不能属于模型选项
-Region {} on page {}: {}	区域 {}（页面 {}）：{}
-Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页面 {}）重叠，但二者互不包含
+Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页 {}）重叠，但二者互不包含
+Region {} on page {} encloses no area	区域 {}（页 {}）不包围任何面积
+Region {} on page {} has a corner more than {} mm from the origin	区域 {}（页 {}）有一个角点距原点超过 {} mm
+Region {} on page {} has a corner that is no finite number	区域 {}（页 {}）有一个角点不是有限数
+Region {} on page {} has fewer than 3 corners	区域 {}（页 {}）少于 3 个角点
+Region {} on page {} has more than {} corners	区域 {}（页 {}）多于 {} 个角点
+Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
 Relay coil (NFPA)	继电器线圈 (NFPA)
 Relay coil K (GOST)	继电器线圈 K (GOST)
@@ -1849,6 +1854,7 @@ The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
+The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交
 The outline of the region crosses itself	区域的轮廓自相交
 The outline of the region encloses no area	区域的轮廓没有围成面积
 The page needs a number	页需要编号
@@ -2166,7 +2172,6 @@ not routed: {}	未布线：{}
 on the door	在柜门上
 on the left	左侧
 on the right	右侧
-only the format number changed	仅更改了格式编号
 orange	橙色
 over the door hinge, direct	经过门铰链，直接
 over the door hinge, via cable ducts	经过门铰链，经由线槽
@@ -2273,6 +2278,7 @@ yellow	黄色
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
+{} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s

@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
 A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
+A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
@@ -31,6 +32,7 @@ A name expected instead of {}	{} yerine bir ad bekleniyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
+A region cannot belong to a model option	Bir bölge bir model seçeneğine ait olamaz
 A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
 A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Başka bir sayfaya referans
 Region	Bölge
 Region {} and structure box {} on page {} overlap without one lying inside the other	{} bölgesi ve {} yapı kutusu (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
-Region {} cannot belong to a model option	{} bölgesi bir model seçeneğine ait olamaz
-Region {} on page {}: {}	{} bölgesi, sayfa {}: {}
+Region {} on page {} encloses no area	{} bölgesi (sayfa {}) hiçbir alan çevrelemiyor
+Region {} on page {} has a corner more than {} mm from the origin	{} bölgesinin (sayfa {}) orijinden {} mm'den uzak bir köşesi var
+Region {} on page {} has a corner that is no finite number	{} bölgesinin (sayfa {}) sonlu sayı olmayan bir köşesi var
+Region {} on page {} has fewer than 3 corners	{} bölgesinin (sayfa {}) 3'ten az köşesi var
+Region {} on page {} has more than {} corners	{} bölgesinin (sayfa {}) {} köşeden fazlası var
 Regions {} and {} on page {} overlap without one lying inside the other	{} ve {} bölgeleri (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Relay / contactor coil	Röle / kontaktör bobini
 Relay coil (NFPA)	Röle bobini (NFPA)
@@ -1922,6 +1927,7 @@ The netlist has no component {} with connected pins	Net listesinde pinleri bağl
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The option needs a name	Seçenek için bir ad gerekli
+The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor
 The outline of the region crosses itself	Bölgenin dış hattı kendini kesiyor
 The outline of the region encloses no area	Bölgenin dış hattı hiçbir alanı çevrelemiyor
 The page needs a number	Sayfa için bir numara gerekli
@@ -2246,7 +2252,6 @@ not routed: {}	yönlendirilmedi: {}
 on the door	kapıda
 on the left	solda
 on the right	sağda
-only the format number changed	yalnızca format numarası değişti
 orange	turuncu
 over the door hinge, direct	kapı menteşesi üzerinden, doğrudan
 over the door hinge, via cable ducts	kapı menteşesi üzerinden, kablo kanalları aracılığıyla
@@ -2355,6 +2360,7 @@ yellow	sarı
 {} planned devices are not in the schematic yet	{} planlanmış cihaz henüz şemada değil
 {} poles	{} kutup
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
+{} regions were left out: a region cannot belong to a model option	{} bölge dışarıda bırakıldı: bir bölge bir model seçeneğine ait olamaz
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn

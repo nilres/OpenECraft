@@ -10,7 +10,7 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, FORMAT};
+use crate::model::{Project, FORMAT, NEWEST_FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -138,10 +138,10 @@ fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from
 
 /// D-R5: a project of a newer format is never opened.
 pub fn refuse_newer(format: u32) -> Result<(), String> {
-    if format <= FORMAT {
+    if format <= NEWEST_FORMAT {
         return Ok(());
     }
-    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), FORMAT))
+    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT))
 }
 
 /// D-R5 for a project file that is written over: one another program rewrote in a
@@ -240,10 +240,6 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} device, cable and harness names saved as rows", names));
         }
     }
-    if from < 9 && steps.is_empty() {
-        // Format 9 adds regions, which older files do not have: nothing to convert.
-        steps.push(tr("only the format number changed").into());
-    }
     Ok((prj, Conversion { from, steps }))
 }
 
@@ -307,7 +303,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
     let manifest = Manifest {
         generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
         version,
-        format: prj.format,
+        format: prj.file_format(),
         name: prj.info.name.clone(),
         description: prj.info.description.clone(),
         revision: prj.info.revision.clone(),

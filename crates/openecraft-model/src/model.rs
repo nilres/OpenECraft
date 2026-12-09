@@ -87,10 +87,15 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut};
 /// structure identifier ([`crate::structure::segments`]), 6 the identifiers of pages and
 /// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
-/// ([`crate::names`]), 9 regions ([`region`]), whose identifiers are written by row as well:
-/// a version of format 8 would keep them as unknown data and drop their rows. Files of the
-/// formats 0 to 8 are converted when opened ([`crate::archive::convert`]).
-pub const FORMAT: u32 = 9;
+/// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
+/// ([`crate::archive::convert`]). A project that holds data of a newer format is written in
+/// that one ([`Project::file_format`], up to [`NEWEST_FORMAT`]); every other stays in this one.
+pub const FORMAT: u32 = 8;
+/// The newest file format this version reads and writes: 9 holds regions ([`region`]), whose
+/// identifiers are written by row, so that a version of format 8 refuses the file instead of
+/// keeping the regions as unknown data and dropping their rows. Nothing else changed: a project
+/// without regions is still written in [`FORMAT`] and stays open to versions of format 8.
+pub const NEWEST_FORMAT: u32 = 9;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -3477,9 +3482,12 @@ impl Project {
         if stored == written { text } else { text.replacen(&stored, &written, 1) }
     }
 
-    /// File format the project is written in: always [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
+    /// model options included) holds regions, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        FORMAT
+        let mut parked = self.model_options.options.iter().flat_map(|o| o.parked.iter());
+        let parked_regions = parked.any(|p| matches!(&p.item, options::Item::Page(pg) if !pg.regions.is_empty()));
+        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) { NEWEST_FORMAT } else { FORMAT }
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Kaappirivin vasen takakulma mm, oikealle
 Rear left corner of the line-up in mm, towards the front	Kaappirivin vasen takakulma mm, eteenpäin
 Reference drawing: its id, or its name if no other has it	Viitepiirustus: sen id tai sen nimi, jos millään toisella ei ole sitä
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Aluetyyppi: structure_box (oletus), device_box, macro_box, mounting_panel tai oma avain
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Aluetyyppi: structure_box (oletus), device_box, macro_box, mounting_panel tai oma avain; toistaiseksi se vain ryhmittelee alueet päällekkäisyystarkistusta varten, jokainen tyyppi antaa rakennetunnukset kuten rakennekehys
 Regions	Alueet
 Relative humidity of the ambient air in % (0: no condensation check)	Ympäröivän ilman suhteellinen kosteus % (0: ei kondensaatiotarkistusta)
 Release instead of freeze	Vapauta lukitsemisen sijaan
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Tekstin korkeuden on oltava vähintään
 The time of a motion has to be between 0.01 and 3600 s	Liikkeen ajan on oltava välillä 0,01–3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Kulman kaksi haaraa, pysty ja vaaka, esim. down left (oletus: paikan johtimien mukaan, muuten down right)
 The value must be a number	Arvon on oltava luku
+The value of {} must be a text, a number or true/false	Arvon {} on oltava teksti, luku tai true/false
 The value; empty removes the project's value	Arvo; tyhjä poistaa projektin arvon
 The width factor must be from 0.1 to 10	Leveyskertoimen on oltava 0,1–10
 The wire has no length	Yhteydellä ei ole pituutta
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} and {} are needed together	{} ja {} tarvitaan yhdessä
 {} cannot be bayed to itself	Kohdetta {} ei voi rivittää itseensä
 {} cannot be mounted on the {}	Kohdetta {} ei voi asentaa pintaan {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} ei voi saada alueen arvoa: vain laitteiden ja toimintojen ominaisuudet ilman muotoa, jotka sallivat arvon objektikohtaisesti, voivat
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} ei voi saada alueen arvoa: vain laitteiden, toimintojen, liittimien ja PLC-liitäntäpisteiden ominaisuudet ilman muotoa, jotka sallivat arvon objektikohtaisesti, voivat
 {} exists already: pass merge to make both one identifier	{} on jo olemassa: yhdistä molemmat yhdeksi tunnukseksi antamalla merge
 {} has no enclosure bayed to its right side	Kohteen {} oikealle puolelle ei ole rivitetty koteloa
 {} has no enclosure system; give one	Kohteella {} ei ole kotelojärjestelmää; anna sellainen

@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
 A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
+A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
@@ -31,6 +32,7 @@ A name expected instead of {}	Se așteaptă un nume în loc de {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
+A region cannot belong to a model option	O regiune nu poate aparține unei opțiuni de model
 A region has at most {} corners	O regiune are cel mult {} colțuri
 A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Trimitere la altă pagină
 Region	Regiune
 Region {} and structure box {} on page {} overlap without one lying inside the other	Regiunea {} și caseta de structură {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
-Region {} cannot belong to a model option	Regiunea {} nu poate aparține unei opțiuni de model
-Region {} on page {}: {}	Regiunea {} de pe pagina {}: {}
+Region {} on page {} encloses no area	Regiunea {} de pe pagina {} nu delimitează nicio suprafață
+Region {} on page {} has a corner more than {} mm from the origin	Regiunea {} de pe pagina {} are un colț la mai mult de {} mm de origine
+Region {} on page {} has a corner that is no finite number	Regiunea {} de pe pagina {} are un colț care nu este un număr finit
+Region {} on page {} has fewer than 3 corners	Regiunea {} de pe pagina {} are mai puțin de 3 colțuri
+Region {} on page {} has more than {} corners	Regiunea {} de pe pagina {} are mai mult de {} colțuri
 Regions {} and {} on page {} overlap without one lying inside the other	Regiunile {} și {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Relay / contactor coil	Bobină de releu / contactor
 Relay coil (NFPA)	Bobină de releu (NFPA)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	Lista de conexiuni nu are ni
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
 The option needs a name	Opțiunea necesită un nume
+The outline of region {} on page {} crosses itself	Conturul regiunii {} de pe pagina {} se intersectează cu el însuși
 The outline of the region crosses itself	Conturul regiunii se intersectează cu el însuși
 The outline of the region encloses no area	Conturul regiunii nu închide nicio suprafață
 The page needs a number	Pagina necesită un număr
@@ -2247,7 +2253,6 @@ not routed: {}	nepozat: {}
 on the door	pe ușă
 on the left	la stânga
 on the right	la dreapta
-only the format number changed	s-a schimbat doar numărul formatului
 orange	portocaliu
 over the door hinge, direct	peste balamaua ușii, direct
 over the door hinge, via cable ducts	peste balamaua ușii, prin canale de cablu
@@ -2356,6 +2361,7 @@ yellow	galben
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă
 {} poles	{} poli
 {} protective devices of the mains have no breaking capacity data	{} dispozitive de protecție ale rețelei nu au date despre capacitatea de rupere
+{} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} rooms, doors and devices of floor plans that found no place in the layout	{} încăperi, uși și aparate din planuri care nu și-au găsit loc în spațiul de montaj
 {} s	{} s

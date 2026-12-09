@@ -1230,7 +1230,7 @@ async fn a_save_of_a_newer_format_is_refused() {
     let app = app(None);
     let anna = create(&app, "anna").await;
     let mut newer = anna.snapshot.project.clone();
-    newer.format = openecraft_core::model::FORMAT + 1;
+    newer.format = openecraft_core::model::NEWEST_FORMAT + 1;
     newer.pages[0].description = "Newer".into();
     let req = SaveRequest { session: anna.session.clone(), project: newer, ..Default::default() };
     let (status, text) = call(&app, "PUT", "/api/v1/projects/Plant%201", None, serde_json::to_string(&req).unwrap()).await;

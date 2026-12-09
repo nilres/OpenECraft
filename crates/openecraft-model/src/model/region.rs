@@ -16,6 +16,40 @@ pub const STRUCTURE_BOX: &str = "structure_box";
 /// The most corners an outline may have: its checks compare every edge with every other.
 pub const MAX_CORNERS: usize = 1000;
 
+/// The largest coordinate of a corner in mm (a kilometre): far beyond any page, small enough
+/// that an edge is drawn in a bounded number of strokes and computed without losing precision.
+pub const MAX_COORD: f32 = 1.0e6;
+
+/// How close to an edge a point counts as on it (mm), for every test of the outline and for
+/// the bounds that come before them.
+pub const EDGE_TOL: f32 = 0.01;
+
+/// Why an outline is no region ([`check_polygon`]); the check of the structure gives each its
+/// own message.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fault {
+    TooFewCorners,
+    TooManyCorners,
+    NotFinite,
+    TooFar,
+    NoArea,
+    Crosses,
+}
+
+impl Fault {
+    /// The reason as a sentence, for the commands that refuse the outline.
+    pub fn message(self) -> String {
+        match self {
+            Fault::TooFewCorners => tr("A region needs at least 3 corners").into(),
+            Fault::TooManyCorners => tr_fmt!("A region has at most {} corners", MAX_CORNERS),
+            Fault::NotFinite => tr("A corner of the region is no finite number").into(),
+            Fault::TooFar => tr_fmt!("A corner of the region lies more than {} mm from the origin", MAX_COORD),
+            Fault::NoArea => tr("The outline of the region encloses no area").into(),
+            Fault::Crosses => tr("The outline of the region crosses itself").into(),
+        }
+    }
+}
+
 /// A region on a page: the objects whose insertion point lies inside `polygon` (edges included)
 /// take the aspects of `assigns` instead of the page's and, for properties that opt in
 /// (`PropDef::inherit_from_region`), the values of `values`. Regions nest by their geometry: of
@@ -29,7 +63,8 @@ pub struct Region {
     pub name: String,
     /// Region type (`structure_box`, `device_box`, `macro_box`, `mounting_panel` or a company
     /// key, as the help of the `kind` parameter of the region commands lists them); empty =
-    /// [`STRUCTURE_BOX`].
+    /// [`STRUCTURE_BOX`]. For now it only groups regions for the overlap check: every type gives
+    /// structure identifiers and values like a structure box.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub kind: String,
     /// Corners of the closed outline in page coordinates (at least 3, not crossing itself).
@@ -80,7 +115,7 @@ impl Region {
     /// Whether a crossing selection window `w` touches the outline or its inside (not only its
     /// bounds): a corner of one lies in the other or an edge of the outline meets the window.
     pub fn touches(&self, w: R) -> bool {
-        let corners = [w.min, P { x: w.max.x, y: w.min.y }, w.max, P { x: w.min.x, y: w.max.y }];
+        let corners = w.corners();
         self.polygon.iter().any(|q| w.contains(*q)) || corners.iter().any(|q| self.contains(*q)) || edges(&self.polygon).any(|(a, b)| edges(&corners).any(|(c, d)| segments_meet(a, b, c, d)))
     }
 
@@ -105,9 +140,10 @@ impl Region {
         !self.assigns.structure().is_empty()
     }
 
-    /// How messages and lists name the region: its name, else its identifiers, else its id.
+    /// How lists name the region: its name, else its identifiers, else nothing (like other
+    /// items without a name; the object id is hidden).
     pub fn title(&self) -> String {
-        [self.name.clone(), self.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| self.id.to_string())
+        [self.name.clone(), self.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_default()
     }
 
     /// The identifiers the region gives, e.g. `=A1+CAB1` (empty if none).
@@ -128,7 +164,7 @@ pub fn area(poly: &[P]) -> f32 {
 
 /// Whether `q` lies on the closed outline.
 pub fn on_outline(poly: &[P], q: P) -> bool {
-    edges(poly).any(|(a, b)| dist_to_segment(q, a, b) < 0.01)
+    edges(poly).any(|(a, b)| dist_to_segment(q, a, b) < EDGE_TOL)
 }
 
 /// Whether `q` lies inside the closed outline or on it (crossing number).
@@ -161,7 +197,7 @@ fn segments_cross(a: P, b: P, c: P, d: P) -> bool {
 
 /// Whether the segments cross, touch or overlap on a line.
 fn segments_meet(a: P, b: P, c: P, d: P) -> bool {
-    segments_cross(a, b, c, d) || [dist_to_segment(a, c, d), dist_to_segment(b, c, d), dist_to_segment(c, a, b), dist_to_segment(d, a, b)].iter().any(|x| *x < 0.01)
+    segments_cross(a, b, c, d) || [dist_to_segment(a, c, d), dist_to_segment(b, c, d), dist_to_segment(c, a, b), dist_to_segment(d, a, b)].iter().any(|x| *x < EDGE_TOL)
 }
 
 /// Whether an edge of one outline crosses an edge of the other.
@@ -183,7 +219,7 @@ pub fn encloses(a: &[P], b: &[P]) -> bool {
         if l2 <= f32::EPSILON {
             return true;
         }
-        let mut ts: Vec<f32> = a.iter().filter(|v| dist_to_segment(**v, p, q) < 0.01).map(|v| ((v.x - p.x) * d.x + (v.y - p.y) * d.y) / l2).collect();
+        let mut ts: Vec<f32> = a.iter().filter(|v| dist_to_segment(**v, p, q) < EDGE_TOL).map(|v| ((v.x - p.x) * d.x + (v.y - p.y) * d.y) / l2).collect();
         ts.extend([0.0, 1.0]);
         ts.sort_by(f32::total_cmp);
         ts.windows(2).all(|w| {
@@ -215,36 +251,48 @@ pub fn overlaps(a: &[P], b: &[P]) -> bool {
     crosses(a, b) || samples(b).any(|q| strictly_inside(a, q)) || samples(a).any(|q| strictly_inside(b, q))
 }
 
+/// The outline without a last corner that repeats the first: closed rings of other formats
+/// (GeoJSON, WKT, DXF) list it, a region is closed anyway.
+pub fn without_closing_corner(mut poly: Vec<P>) -> Vec<P> {
+    if poly.len() > 3 && poly.first().zip(poly.last()).is_some_and(|(a, z)| a.dist(*z) < EDGE_TOL) {
+        poly.pop();
+    }
+    poly
+}
+
 /// Refuses an outline that is no region: fewer than 3 or more than [`MAX_CORNERS`] corners, a
-/// coordinate that is no finite number, no area, or edges that cross, touch or run over each
-/// other (a retraced edge would count its area twice and its inside as outside).
-pub fn check_polygon(poly: &[P]) -> Result<(), String> {
+/// coordinate that is no finite number or lies beyond [`MAX_COORD`], no area, or edges that
+/// cross, touch or run over each other (a retraced edge would count its area twice and its
+/// inside as outside).
+pub fn check_polygon(poly: &[P]) -> Result<(), Fault> {
     if poly.len() < 3 {
-        return Err(tr("A region needs at least 3 corners").into());
+        return Err(Fault::TooFewCorners);
     }
     if poly.len() > MAX_CORNERS {
-        return Err(tr_fmt!("A region has at most {} corners", MAX_CORNERS));
+        return Err(Fault::TooManyCorners);
     }
     if poly.iter().any(|q| !q.x.is_finite() || !q.y.is_finite()) {
-        return Err(tr("A corner of the region is no finite number").into());
+        return Err(Fault::NotFinite);
     }
-    if area(poly) <= 0.01 {
-        return Err(tr("The outline of the region encloses no area").into());
+    if poly.iter().any(|q| q.x.abs() > MAX_COORD || q.y.abs() > MAX_COORD) {
+        return Err(Fault::TooFar);
+    }
+    if area(poly) <= EDGE_TOL {
+        return Err(Fault::NoArea);
     }
     let n = poly.len();
-    let crossed = || Err(tr("The outline of the region crosses itself").into());
     for i in 0..n {
         let (a, b, c) = (poly[i], poly[(i + 1) % n], poly[(i + 2) % n]);
         // A corner on no edge of its own, and an edge that turns back on the one before.
-        if dist_to_segment(a, b, b) < 0.01 || dist_to_segment(c, a, b) < 0.01 || dist_to_segment(a, b, c) < 0.01 {
-            return crossed();
+        if dist_to_segment(a, b, b) < EDGE_TOL || dist_to_segment(c, a, b) < EDGE_TOL || dist_to_segment(a, b, c) < EDGE_TOL {
+            return Err(Fault::Crosses);
         }
         for j in i + 2..n {
             if i == 0 && j == n - 1 {
                 continue;
             }
             if segments_meet(poly[i], poly[(i + 1) % n], poly[j], poly[(j + 1) % n]) {
-                return crossed();
+                return Err(Fault::Crosses);
             }
         }
     }
@@ -256,7 +304,7 @@ impl Page {
     /// first: the containment query of `docs/architecture/queries.md#regions`. The order is the
     /// one of `structure::givers_at`, so structure and property values come from the same region.
     pub fn regions_at(&self, q: P) -> Vec<&Region> {
-        let mut v: Vec<(f32, &Region)> = self.regions.iter().filter(|r| r.bounds().contains(q) && r.contains(q)).map(|r| (r.area(), r)).collect();
+        let mut v: Vec<(f32, &Region)> = self.regions.iter().filter(|r| r.bounds().expand(EDGE_TOL).contains(q) && r.contains(q)).map(|r| (r.area(), r)).collect();
         v.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)));
         v.into_iter().map(|(_, r)| r).collect()
     }

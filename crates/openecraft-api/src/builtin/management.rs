@@ -216,8 +216,14 @@ fn targets(prj: &Project, a: &Args) -> Result<Vec<u64>, String> {
 fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ids = targets(prj, a)?;
+        let skipped = options::regions_among(prj, &ids).len();
         let n = options::assign(prj, a.req("name"), &ids)?;
-        Ok(json!({ "assigned": n, "options": options_json(prj) }))
+        let mut v = json!({ "assigned": n, "options": options_json(prj) });
+        if let Some(note) = options::regions_left_out(skipped) {
+            v["skipped_regions"] = json!(skipped);
+            v["note"] = json!(note);
+        }
+        Ok(v)
     })
 }
 

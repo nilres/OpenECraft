@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Angolo posteriore sinistro della fila di armadi in mm, verso destra
 Rear left corner of the line-up in mm, towards the front	Angolo posteriore sinistro della fila di armadi in mm, verso il fronte
 Reference drawing: its id, or its name if no other has it	Disegno di riferimento: il suo id, o il suo nome se nessun altro lo ha
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tipo di regione: structure_box (predefinito), device_box, macro_box, mounting_panel o una chiave propria
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Tipo di regione: structure_box (predefinito), device_box, macro_box, mounting_panel o una chiave propria; per ora raggruppa le regioni solo per il controllo delle sovrapposizioni, ogni tipo dà identificativi di struttura come un riquadro di struttura
 Regions	Regioni
 Relative humidity of the ambient air in % (0: no condensation check)	Umidità relativa dell'aria ambiente in % (0: nessuna verifica della condensa)
 Release instead of freeze	Sblocca invece di congelare
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	L'altezza del testo deve essere di almen
 The time of a motion has to be between 0.01 and 3600 s	Il tempo di un movimento deve essere compreso tra 0,01 e 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	I due bracci di un angolo, verticale e orizzontale, ad es. down left (predefinito: dai conduttori presenti, altrimenti down right)
 The value must be a number	Il valore deve essere un numero
+The value of {} must be a text, a number or true/false	Il valore di {} deve essere un testo, un numero o true/false
 The value; empty removes the project's value	Il valore; vuoto rimuove il valore del progetto
 The width factor must be from 0.1 to 10	Il fattore di larghezza deve essere da 0,1 a 10
 The wire has no length	Il collegamento non ha lunghezza
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} and {} are needed together	{} e {} sono richiesti insieme
 {} cannot be bayed to itself	{} non può essere affiancato a se stesso
 {} cannot be mounted on the {}	{} non può essere montato su {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} non può prendere il valore di una regione: possono farlo solo le proprietà di dispositivi e funzioni senza formato che consentono un valore per oggetto
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} non può prendere il valore di una regione: possono farlo solo le proprietà di dispositivi, funzioni, morsetti e punti di collegamento PLC senza formato che consentono un valore per oggetto
 {} exists already: pass merge to make both one identifier	{} esiste già: indica merge per unire i due in un solo identificatore
 {} has no enclosure bayed to its right side	{} non ha alcun armadio affiancato sul lato destro
 {} has no enclosure system; give one	{} non ha un sistema di armadi; indicane uno

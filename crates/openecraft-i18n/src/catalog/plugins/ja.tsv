@@ -881,7 +881,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
 Rear left corner of the line-up in mm, towards the front	列盤の左後隅 (mm、前方向)
 Reference drawing: its id, or its name if no other has it	参照図面：その ID、または他に同じ名前がなければ名前
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	領域タイプ: structure_box (既定), device_box, macro_box, mounting_panel または独自のキー
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	領域タイプ: structure_box (既定)、device_box、macro_box、mounting_panel または独自のキー。現在は重なりチェックのために領域をグループ化するだけで、どのタイプも構造ボックスと同様に構造識別子を与えます
 Regions	領域
 Relative humidity of the ambient air in % (0: no condensation check)	周囲空気の相対湿度 (%) (0: 結露チェックなし)
 Release instead of freeze	固定ではなく解除する
@@ -1148,6 +1148,7 @@ The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上であ�
 The time of a motion has to be between 0.01 and 3600 s	モーションの時間は 0.01 から 3600 s の範囲である必要があります
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	コーナーの2つの側、縦と横（例：down left。既定：その位置の接続線から、なければ down right）
 The value must be a number	値は数値である必要があります
+The value of {} must be a text, a number or true/false	{} の値はテキスト、数値、または true/false である必要があります
 The value; empty removes the project's value	値。空にするとプロジェクトの値を削除します
 The width factor must be from 0.1 to 10	幅係数は 0.1 から 10 の間でなければなりません
 The wire has no length	接続に長さがありません
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} and {} are needed together	{} と {} は同時に指定する必要があります
 {} cannot be bayed to itself	{} は自分自身に連結できません
 {} cannot be mounted on the {}	{} は {} に取り付けできません
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} は領域の値を受け取れません: 受け取れるのは、書式がなくオブジェクトごとの値を許すデバイスと機能のプロパティだけです
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} は領域の値を受け取れません: 受け取れるのは、書式がなくオブジェクトごとの値を許すデバイス、機能、端子、PLC 接続点のプロパティだけです
 {} exists already: pass merge to make both one identifier	{} は既に存在します: 両方を 1 つの識別子にまとめるには merge を指定してください
 {} has no enclosure bayed to its right side	{} の右側に連結されたエンクロージャーはありません
 {} has no enclosure system; give one	{} にはエンクロージャーシステムがありません。指定してください

@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
 Rear left corner of the line-up in mm, towards the front	A szekrénysor hátsó bal sarka mm-ben, előre
 Reference drawing: its id, or its name if no other has it	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tartománytípus: structure_box (alapértelmezés), device_box, macro_box, mounting_panel vagy saját kulcs
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Tartománytípus: structure_box (alapértelmezés), device_box, macro_box, mounting_panel vagy saját kulcs; egyelőre csak az átfedés-ellenőrzéshez csoportosítja a tartományokat, minden típus struktúrajelölést ad, mint egy struktúrakeret
 Regions	Tartományok
 Relative humidity of the ambient air in % (0: no condensation check)	A környezeti levegő relatív páratartalma %-ban (0: nincs páralecsapódás-ellenőrzés)
 Release instead of freeze	Feloldás rögzítés helyett
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	A szövegmagasságnak legalább 0,5 mm-n
 The time of a motion has to be between 0.01 and 3600 s	A mozgás ideje 0,01 és 3600 s között legyen
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	A sarok két karja, függőleges és vízszintes, pl. down left (alapértelmezés: az ottani vezetékek szerint, különben down right)
 The value must be a number	Az értéknek számnak kell lennie
+The value of {} must be a text, a number or true/false	A(z) {} értékének szövegnek, számnak vagy true/false értéknek kell lennie
 The value; empty removes the project's value	Az érték; üresen a projekt értékét eltávolítja
 The width factor must be from 0.1 to 10	A szélességi tényező 0,1 és 10 között legyen
 The wire has no length	A kapcsolatnak nincs hossza
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} and {} are needed together	{} és {} csak együtt adható meg
 {} cannot be bayed to itself	{} nem sorolható önmagához
 {} cannot be mounted on the {}	{0} nem szerelhető erre: {1}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli, objektumonkénti értéket engedő készülék- és funkciótulajdonságok képesek
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli, objektumonkénti értéket engedő készülék-, funkció-, sorkapocs- és PLC-csatlakozópont-tulajdonságok képesek
 {} exists already: pass merge to make both one identifier	A(z) {} már létezik: adja meg a merge paramétert a kettő egyesítéséhez
 {} has no enclosure bayed to its right side	{} jobb oldalához nincs szekrény sorolva
 {} has no enclosure system; give one	{} nem rendelkezik szekrényrendszerrel; adjon meg egyet

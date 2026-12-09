@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
 A corner of the region is no finite number	Кут області не є скінченним числом
+A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
@@ -31,6 +32,7 @@ A name expected instead of {}	Замість {} очікується ім’я
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A region cannot belong to a model option	Область не може належати до опції моделі
 A region has at most {} corners	Область має щонайбільше {} кутів
 A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Посилання на іншу сторінку
 Region	Область
 Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} і рамка структури {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
-Region {} cannot belong to a model option	Область {} не може належати до опції моделі
-Region {} on page {}: {}	Область {} на сторінці {}: {}
+Region {} on page {} encloses no area	Область {} на сторінці {} не охоплює жодної площі
+Region {} on page {} has a corner more than {} mm from the origin	Область {} на сторінці {} має кут далі ніж {} мм від початку координат
+Region {} on page {} has a corner that is no finite number	Область {} на сторінці {} має кут, що не є скінченним числом
+Region {} on page {} has fewer than 3 corners	Область {} на сторінці {} має менше 3 кутів
+Region {} on page {} has more than {} corners	Область {} на сторінці {} має більше {} кутів
 Regions {} and {} on page {} overlap without one lying inside the other	Області {} і {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Relay / contactor coil	Котушка реле / контактора
 Relay coil (NFPA)	Котушка реле (NFPA)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	Список з’єднан
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
 The option needs a name	Опції потрібна назва
+The outline of region {} on page {} crosses itself	Контур області {} на сторінці {} перетинає сам себе
 The outline of the region crosses itself	Контур області перетинає сам себе
 The outline of the region encloses no area	Контур області не охоплює площі
 The page needs a number	Сторінці потрібен номер
@@ -2247,7 +2253,6 @@ not routed: {}	не прокладено: {}
 on the door	на дверях
 on the left	ліворуч
 on the right	праворуч
-only the format number changed	змінився лише номер формату
 orange	помаранчевий
 over the door hinge, direct	через петлю дверей, напряму
 over the door hinge, via cable ducts	через петлю дверей, кабельними каналами
@@ -2356,6 +2361,7 @@ yellow	жовтий
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
+{} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с

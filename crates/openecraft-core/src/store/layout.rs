@@ -697,7 +697,7 @@ impl ProjectFolder {
         match self.disk_manifest() {
             Err(_) => saved.foreign += 1,
             Ok(base) => {
-                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
+                let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
                 let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
                 if fs.read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
                     write_atomic(fs, &self.manifest_path, json.as_bytes())?;
@@ -819,7 +819,7 @@ impl ProjectFolder {
         // The files as the folder has them: a large record in the file of its own it has there.
         let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
-        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
+        let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
@@ -844,7 +844,7 @@ impl ProjectFolder {
         let info = archive::Manifest {
             generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
             version: archive::ARCHIVE_VERSION,
-            format: prj.format,
+            format: prj.file_format(),
             name: prj.info.name.clone(),
             description: prj.info.description.clone(),
             revision: prj.info.revision.clone(),

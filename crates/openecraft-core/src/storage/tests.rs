@@ -606,7 +606,8 @@ fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
     assert_eq!(is_current(&with(LAYOUT - 1, format)), Ok(false));
     assert_eq!(is_current(&with(LAYOUT, format - 1)), Ok(false));
     assert!(is_current(&with(LAYOUT + 1, format)).unwrap_err().contains("newer version"));
-    assert!(is_current(&with(LAYOUT, format + 1)).unwrap_err().contains("newer version"));
+    assert_eq!(is_current(&with(LAYOUT, crate::model::NEWEST_FORMAT)), Ok(true));
+    assert!(is_current(&with(LAYOUT, crate::model::NEWEST_FORMAT + 1)).unwrap_err().contains("newer version"));
     assert!(is_current(b"[]").is_err());
 }
 

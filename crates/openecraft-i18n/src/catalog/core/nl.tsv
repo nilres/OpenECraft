@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
 A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
+A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
@@ -31,6 +32,7 @@ A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A region cannot belong to a model option	Een gebied kan niet bij een modeloptie horen
 A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
 A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
@@ -1532,8 +1534,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Verwijzing naar een andere pagina
 Region	Gebied
 Region {} and structure box {} on page {} overlap without one lying inside the other	Gebied {} en structuurkader {} op pagina {} overlappen zonder dat het ene in het andere ligt
-Region {} cannot belong to a model option	Gebied {} kan niet bij een modeloptie horen
-Region {} on page {}: {}	Gebied {} op pagina {}: {}
+Region {} on page {} encloses no area	Gebied {} op pagina {} omsluit geen oppervlak
+Region {} on page {} has a corner more than {} mm from the origin	Gebied {} op pagina {} heeft een hoek meer dan {} mm van de oorsprong
+Region {} on page {} has a corner that is no finite number	Gebied {} op pagina {} heeft een hoek die geen eindig getal is
+Region {} on page {} has fewer than 3 corners	Gebied {} op pagina {} heeft minder dan 3 hoeken
+Region {} on page {} has more than {} corners	Gebied {} op pagina {} heeft meer dan {} hoeken
 Regions {} and {} on page {} overlap without one lying inside the other	De gebieden {} en {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Relay / contactor coil	Relais- / magneetschakelaarspoel
 Relay coil (NFPA)	Relaisspoel (NFPA)
@@ -1924,6 +1929,7 @@ The netlist has no component {} with connected pins	De netlijst heeft geen compo
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
 The option needs a name	De optie heeft een naam nodig
+The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf
 The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
 The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
 The page needs a number	De pagina heeft een nummer nodig
@@ -2248,7 +2254,6 @@ not routed: {}	niet gerouteerd: {}
 on the door	op de deur
 on the left	links
 on the right	rechts
-only the format number changed	alleen het formaatnummer is gewijzigd
 orange	oranje
 over the door hinge, direct	over het deurscharnier, direct
 over the door hinge, via cable ducts	over het deurscharnier, via kabelgoten
@@ -2357,6 +2362,7 @@ yellow	geel
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
 {} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
+{} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} rooms, doors and devices of floor plans that found no place in the layout	{} ruimtes, deuren en apparaten van plattegronden die geen plaats in de montageruimte vonden
 {} s	{} s

@@ -150,7 +150,7 @@ fn a_value_can_always_be_removed_and_the_flag_is_refused_where_it_cannot_apply()
     assert_eq!(r["values"], json!({}));
     // Asking for the flag where it cannot apply is refused; a redefinition keeping it drops it.
     let err = run("define_property", json!({ "key": "user.plan", "name": "Plan", "class": "function", "overrides": "project", "inherit_from_region": true })).unwrap_err();
-    assert!(err.contains("per object"), "{err}");
+    assert!(err.contains("per object") && err.contains("terminals"), "{err}");
     run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
     let d = run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "overrides": "project" })).unwrap();
     assert_eq!(d["inherit_from_region"], false);
@@ -170,4 +170,32 @@ fn a_region_with_values_lists_the_devices_that_take_one_of_them() {
     let list = run(&p, &mut prj, "list_regions", json!({})).unwrap();
     let outer = list.as_array().unwrap().iter().find(|r| r["id"] == outer["id"]).unwrap();
     assert_eq!(outer["devices"], json!(["-K1"]));
+}
+
+#[test]
+fn a_closing_corner_is_left_out_and_list_values_are_refused() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let mut run = |name: &str, args: Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    let r = run("add_region", json!({ "page": "1", "points": [[0, 0], [100, 0], [100, 80], [0, 80], [0, 0]] })).unwrap();
+    assert_eq!(r["points"].as_array().map(Vec::len), Some(4));
+    for bad in [json!(["Z1", "Z2"]), json!({ "v": "Z1" })] {
+        let err = run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": bad } })).unwrap_err();
+        assert!(err.contains("user.zone"), "{err}");
+    }
+    let r = run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": 7 } })).unwrap();
+    assert_eq!(r["values"]["user.zone"], "7");
+    let err = run("add_region", json!({ "page": "1", "points": [[0, 0], [200000000, 0], [200000000, 1000]] })).unwrap_err();
+    assert!(err.contains("1000000"), "{err}");
+}
+
+#[test]
+fn a_structure_box_without_identifiers_lists_the_devices_in_it() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    run(&p, &mut prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 30, "y": 30 })).unwrap();
+    run(&p, &mut prj, "add_structure_box", json!({ "page": "1", "x1": 0, "y1": 0, "x2": 200, "y2": 150 })).unwrap();
+    let boxes = run(&p, &mut prj, "list_structure_boxes", json!({})).unwrap();
+    assert_eq!(boxes[0]["devices"], json!(["-K1"]));
 }

@@ -382,3 +382,50 @@ fn a_macro_with_a_region_brings_the_definitions_of_its_values() {
     crate::macros::import_properties(&mut target, &m, false);
     assert!(properties::def(&target, "user.zone").is_some_and(|d| d.inherit_from_region));
 }
+
+#[test]
+fn regions_side_by_side_that_give_different_aspects_or_keys_do_not_clash() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "device_box", "=A1");
+    region(&mut prj, &[(100.0, 300.0), (200.0, 300.0), (200.0, 380.0), (100.0, 380.0)], "mounting_panel", "+L1");
+    sym(&mut prj, "no", 100.0, 340.0, "=A1+L1-K1");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    // Different keys do not clash either; one key with two values does.
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "Z".into());
+    prj.pages[0].regions[1].values.insert("user.hall".into(), "H".into());
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    prj.pages[0].regions[1].values.insert("user.zone".into(), "Y".into());
+    assert_eq!(messages(&prj).len(), 1, "{:?}", messages(&prj));
+}
+
+#[test]
+fn each_fault_of_an_outline_has_its_own_message() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (10.0, 300.0)], "", "+A");
+    region(&mut prj, &[(0.0, 300.0), (20.0, 310.0), (20.0, 300.0), (0.0, 320.0)], "", "+B");
+    region(&mut prj, &[(0.0, 300.0), (2.0e8, 300.0), (2.0e8, 310.0)], "", "+C");
+    let found = messages(&prj);
+    assert!(found.contains(&"Region +A on page 1 has fewer than 3 corners".to_string()), "{found:?}");
+    assert!(found.contains(&"The outline of region +B on page 1 crosses itself".to_string()), "{found:?}");
+    assert!(found.contains(&"Region +C on page 1 has a corner more than 1000000 mm from the origin".to_string()), "{found:?}");
+    // The template is kept, the arguments hold no translated text.
+    let issue = problems(&prj).into_iter().find(|i| i.message().contains("+A")).unwrap();
+    assert!(issue.args().iter().all(|a| a == "+A" || a == "1"), "{:?}", issue.args());
+}
+
+#[test]
+fn regions_of_one_name_and_boxes_without_identifiers_are_told_apart() {
+    let mut prj = project();
+    let a = region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "", "");
+    let b = region(&mut prj, &[(50.0, 300.0), (150.0, 300.0), (150.0, 380.0), (50.0, 380.0)], "", "");
+    for r in &mut prj.pages[0].regions {
+        r.name = "Field".into();
+    }
+    let found = messages(&prj);
+    assert_eq!(found, ["Regions Field [1, 301] and Field [51, 301] on page 1 overlap without one lying inside the other"], "{a} {b}");
+    // Without a name or identifiers: where the label is, never the hidden id.
+    for r in &mut prj.pages[0].regions {
+        r.name.clear();
+    }
+    assert_eq!(messages(&prj), ["Regions [1, 301] and [51, 301] on page 1 overlap without one lying inside the other"]);
+}

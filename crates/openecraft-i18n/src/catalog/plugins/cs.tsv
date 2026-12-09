@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Zadní levý roh řady skříní v mm, doprava
 Rear left corner of the line-up in mm, towards the front	Zadní levý roh řady skříní v mm, dopředu
 Reference drawing: its id, or its name if no other has it	Referenční výkres: jeho id, nebo jeho název, pokud jej nemá žádný jiný
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Typ oblasti: structure_box (výchozí), device_box, macro_box, mounting_panel nebo vlastní klíč
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Typ oblasti: structure_box (výchozí), device_box, macro_box, mounting_panel nebo vlastní klíč; zatím jen seskupuje oblasti pro kontrolu překrytí, každý typ dává označení struktury jako rámeček struktury
 Regions	Oblasti
 Relative humidity of the ambient air in % (0: no condensation check)	Relativní vlhkost okolního vzduchu v % (0: bez kontroly kondenzace)
 Release instead of freeze	Uvolnit místo zmrazení
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Doba pohybu musí být mezi 0,01 a 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Dvě ramena rohu, svislé a vodorovné, např. down left (výchozí: podle vodičů v místě, jinak down right)
 The value must be a number	Hodnota musí být číslo
+The value of {} must be a text, a number or true/false	Hodnota {} musí být text, číslo nebo true/false
 The value; empty removes the project's value	Hodnota; prázdná odstraní hodnotu projektu
 The width factor must be from 0.1 to 10	Šířkový faktor musí být od 0,1 do 10
 The wire has no length	Spoj nemá délku
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} and {} are needed together	{} a {} jsou potřeba společně
 {} cannot be bayed to itself	{} nelze připojit do řady samo k sobě
 {} cannot be mounted on the {}	{} nelze namontovat na {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nemůže převzít hodnotu oblasti: mohou to jen vlastnosti přístrojů a funkcí bez formátu, které dovolují hodnotu pro objekt
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} nemůže převzít hodnotu oblasti: mohou to jen vlastnosti přístrojů, funkcí, svorek a přípojných bodů PLC bez formátu, které dovolují hodnotu pro objekt
 {} exists already: pass merge to make both one identifier	{} již existuje: zadejte merge pro sloučení obou do jednoho identifikátoru
 {} has no enclosure bayed to its right side	K pravé straně {} není připojena žádná skříň
 {} has no enclosure system; give one	{} nemá systém skříní; zadejte jej

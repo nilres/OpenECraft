@@ -156,8 +156,16 @@ fn a_region_cannot_belong_to_an_option_but_follows_its_page() {
     prj.pages[1].regions.push(region::Region { id, polygon: poly, ..Default::default() });
     define(&mut prj, "Off", "", "").unwrap();
     set_active(&mut prj, "Off", false).unwrap();
-    assert!(assign(&mut prj, "Off", &[id]).unwrap_err().contains(&id.to_string()));
+    assert!(assign(&mut prj, "Off", &[id]).is_err());
     assert!(prj.model_options.get("Off").unwrap().members.is_empty());
+    // A selection that holds a region and a symbol: the symbol is assigned, the region left out.
+    let sym = prj.new_id();
+    prj.pages[1].symbols.push(SymbolInst { id: sym, sym: "coil".into(), ..Default::default() });
+    assert_eq!(regions_among(&prj, &[id, sym]).len(), 1);
+    assert_eq!(assign(&mut prj, "Off", &[id, sym]).unwrap(), 1);
+    assert!(!in_pages(&prj, sym) && in_pages(&prj, id));
+    assert!(regions_left_out(1).unwrap().contains('1'));
+    unassign(&mut prj, &[sym]);
     // Parked with its page and put back with it.
     let page = prj.pages[1].id;
     assign(&mut prj, "Off", &[page]).unwrap();

@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
 Rear left corner of the line-up in mm, towards the front	Pano dizisinin mm cinsinden arka sol köşesi, öne doğru
 Reference drawing: its id, or its name if no other has it	Referans çizimi: kimliği veya başka hiçbirinde yoksa adı
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Bölge türü: structure_box (varsayılan), device_box, macro_box, mounting_panel veya kendi anahtarınız
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Bölge türü: structure_box (varsayılan), device_box, macro_box, mounting_panel veya kendi anahtarınız; şimdilik yalnızca örtüşme kontrolü için bölgeleri gruplar, her tür bir yapı kutusu gibi yapı tanımlayıcıları verir
 Regions	Bölgeler
 Relative humidity of the ambient air in % (0: no condensation check)	% cinsinden ortam havasının bağıl nemi (0: yoğuşma kontrolü yok)
 Release instead of freeze	Dondurmak yerine serbest bırak
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Metin yüksekliği en az 0,5 mm olmalıd
 The time of a motion has to be between 0.01 and 3600 s	Bir hareketin süresi 0,01 ile 3600 s arasında olmalıdır
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Bir köşenin dikey ve yatay iki kolu, örn. down left (varsayılan: oradaki tellere göre, yoksa down right)
 The value must be a number	Değer bir sayı olmalıdır
+The value of {} must be a text, a number or true/false	{} değeri bir metin, bir sayı veya true/false olmalıdır
 The value; empty removes the project's value	Değer; boş bırakılırsa projenin değeri kaldırılır
 The width factor must be from 0.1 to 10	Genişlik faktörü 0,1 ile 10 arasında olmalıdır
 The wire has no length	Bağlantının uzunluğu yok
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} and {} are needed together	{} ve {} birlikte gerekli
 {} cannot be bayed to itself	{} kendisine yan yana bağlanamaz
 {} cannot be mounted on the {}	{}, {} üzerine monte edilemez
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} bir bölgenin değerini alamaz: bunu yalnızca formatı olmayan ve nesne başına değere izin veren cihaz ve fonksiyon özellikleri yapabilir
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} bir bölgenin değerini alamaz: bunu yalnızca formatı olmayan ve nesne başına değere izin veren cihaz, fonksiyon, klemens ve PLC bağlantı noktası özellikleri yapabilir
 {} exists already: pass merge to make both one identifier	{} zaten var: ikisini tek tanımlayıcıda birleştirmek için merge belirtin
 {} has no enclosure bayed to its right side	{} panosunun sağ tarafına yan yana bağlı pano yok
 {} has no enclosure system; give one	{} için pano sistemi yok; bir tane belirtin

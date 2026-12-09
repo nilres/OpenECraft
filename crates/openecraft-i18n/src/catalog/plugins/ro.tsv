@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
 Reference drawing: its id, or its name if no other has it	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tipul regiunii: structure_box (implicit), device_box, macro_box, mounting_panel sau o cheie proprie
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Tipul regiunii: structure_box (implicit), device_box, macro_box, mounting_panel sau o cheie proprie; deocamdată doar grupează regiunile pentru verificarea suprapunerilor, fiecare tip dă identificatori de structură ca o casetă de structură
 Regions	Regiuni
 Relative humidity of the ambient air in % (0: no condensation check)	Umiditatea relativă a aerului ambiant în % (0: fără verificarea condensului)
 Release instead of freeze	Eliberare în loc de fixare
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de
 The time of a motion has to be between 0.01 and 3600 s	Timpul unei mișcări trebuie să fie între 0,01 și 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Cele două brațe ale unui colț, vertical și orizontal, de ex. down left (implicit: după firele de acolo, altfel down right)
 The value must be a number	Valoarea trebuie să fie un număr
+The value of {} must be a text, a number or true/false	Valoarea lui {} trebuie să fie un text, un număr sau true/false
 The value; empty removes the project's value	Valoarea; goală elimină valoarea proiectului
 The width factor must be from 0.1 to 10	Factorul de lățime trebuie să fie între 0,1 și 10
 The wire has no length	Conexiunea nu are lungime
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} and {} are needed together	{} și {} sunt necesare împreună
 {} cannot be bayed to itself	{} nu poate fi alăturat lui însuși
 {} cannot be mounted on the {}	{} nu poate fi montat pe {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nu poate prelua valoarea unei regiuni: pot doar proprietățile dispozitivelor și funcțiilor fără format care permit o valoare pe obiect
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} nu poate prelua valoarea unei regiuni: pot doar proprietățile dispozitivelor, funcțiilor, bornelor și punctelor de conectare PLC fără format care permit o valoare pe obiect
 {} exists already: pass merge to make both one identifier	{} există deja: indicați merge pentru a le uni într-un singur identificator
 {} has no enclosure bayed to its right side	{} nu are nicio carcasă alăturată în partea dreaptă
 {} has no enclosure system; give one	{} nu are sistem de carcase; indicați unul

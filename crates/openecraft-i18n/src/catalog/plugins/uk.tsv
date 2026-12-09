@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Задній лівий кут ряду в мм, праворуч
 Rear left corner of the line-up in mm, towards the front	Задній лівий кут ряду в мм, вперед
 Reference drawing: its id, or its name if no other has it	Опорне креслення: його id або його назва, якщо її немає в іншого
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Тип області: structure_box (за замовчуванням), device_box, macro_box, mounting_panel або власний ключ
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Тип області: structure_box (за замовчуванням), device_box, macro_box, mounting_panel або власний ключ; поки він лише групує області для перевірки перекриттів, кожен тип задає позначення структури як рамка структури
 Regions	Області
 Relative humidity of the ambient air in % (0: no condensation check)	Відносна вологість навколишнього повітря в % (0: без перевірки конденсації)
 Release instead of freeze	Розблокувати замість фіксації
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Висота тексту має бут�
 The time of a motion has to be between 0.01 and 3600 s	Час руху має бути від 0,01 до 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Два плечі кута, вертикальне й горизонтальне, наприклад down left (типово: за проводами в цій точці, інакше down right)
 The value must be a number	Значення має бути числом
+The value of {} must be a text, a number or true/false	Значення {} має бути текстом, числом або true/false
 The value; empty removes the project's value	Значення; порожнє видаляє значення проєкту
 The width factor must be from 0.1 to 10	Коефіцієнт ширини має бути від 0,1 до 10
 The wire has no length	З'єднання не має довжини
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} and {} are needed together	{} і {} потрібні разом
 {} cannot be bayed to itself	{} не можна приєднати до самого себе
 {} cannot be mounted on the {}	{} не можна змонтувати на {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} не може отримувати значення області: це можуть лише властивості пристроїв і функцій без формату, що допускають значення для об'єкта
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} не може отримувати значення області: це можуть лише властивості пристроїв, функцій, клем і точок підключення ПЛК без формату, що допускають значення для об'єкта
 {} exists already: pass merge to make both one identifier	{} вже існує: вкажіть merge, щоб об’єднати обидва в одне позначення
 {} has no enclosure bayed to its right side	До {} праворуч не приєднано жодного корпусу
 {} has no enclosure system; give one	{} не має системи корпусів; укажіть її

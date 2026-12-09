@@ -17,14 +17,14 @@
 use openecraft_i18n::tr_fmt;
 use crate::geom::{p, P, R};
 use crate::issue::{Issue, Severity};
-use crate::model::region::{self, Region};
+use crate::model::region::{self, Fault, Region};
 use crate::model::{Page, Project};
 use crate::structure::{self, Aspect, Dt, Giver, Here, StructureBox};
 use crate::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// The tag a device placed at `old_pos` on `old` gets at `new_pos` on `new`: aspects
-/// whose structure box changed and that were inherited take the new value. Changes
+/// whose structure box or region changed and that were inherited take the new value. Changes
 /// of the page structure itself are left to `ops::set_page_structure`.
 pub fn moved_tag(old: &Page, old_pos: P, new: &Page, new_pos: P, tag: &str) -> String {
     let (before, after) = (Here::at(old, old_pos), Here::at(new, new_pos));
@@ -38,7 +38,7 @@ pub fn moved_tag(old: &Page, old_pos: P, new: &Page, new_pos: P, tag: &str) -> S
     if dt == Dt::parse(tag) { tag.to_string() } else { dt.tag() }
 }
 
-/// Lets the devices follow the structure boxes after a change from `before` to `prj`
+/// Lets the devices follow the structure boxes and regions after a change from `before` to `prj`
 /// (one undo step): main functions that kept their tag but now lie in another
 /// structure scope get their device renamed. Returns the devices that could not
 /// follow, with the reason.
@@ -132,7 +132,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
                     v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, ids));
                 }
                 Some(Giver::Region(id)) => {
-                    let name = pg.regions.iter().find(|r| r.id == id).map(region_name).unwrap_or_default();
+                    let name = pg.regions.iter().find(|r| r.id == id).map(|r| region_name(pg, r)).unwrap_or_default();
                     v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the region {} but has another structure", s.tag, name));
                 }
                 None => {}
@@ -142,9 +142,34 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     v
 }
 
-/// The name of a region in messages: its name, else what it gives, else its id.
-pub fn region_name(r: &Region) -> String {
-    r.title()
+/// The name of a region in messages: its name, else what it gives; where that is empty or
+/// another region of the page has it too, followed by where its label is (`Field [120, 40]`), so
+/// that the message leads to one region without its hidden object id.
+pub fn region_name(page: &Page, r: &Region) -> String {
+    let title = r.title();
+    if !title.is_empty() && !page.regions.iter().any(|o| o.id != r.id && o.title() == title) {
+        return title;
+    }
+    let at = r.label_pos();
+    format!("{title} [{:.0}, {:.0}]", at.x, at.y).trim_start().to_string()
+}
+
+/// The name of a structure box in messages: its identifiers, else where its label is.
+fn box_name(b: &StructureBox) -> String {
+    let ids = b.identifiers();
+    if !ids.is_empty() {
+        return ids;
+    }
+    let at = label_pos(b);
+    format!("[{:.0}, {:.0}]", at.x, at.y)
+}
+
+/// Whether two regions give an object on their common edge different values: an aspect both
+/// set differently, or a property both have a different value of. Different aspects or keys
+/// do not clash: the object takes each from the region that has it.
+fn clash(a: &Region, b: &Region) -> bool {
+    Aspect::ALL.into_iter().any(|x| !a.assigns.get(x).is_empty() && !b.assigns.get(x).is_empty() && a.assigns.get(x) != b.assigns.get(x))
+        || a.values.iter().any(|(k, v)| b.values.get(k).is_some_and(|w| w != v))
 }
 
 /// Whether both give a value for one aspect.
@@ -161,36 +186,42 @@ fn compete(a: &Region, b: &Region) -> bool {
 /// Regions with an outline that is no region; regions that overlap without one lying inside
 /// the other while they compete (see [`compete`]), and regions that overlap a structure box so
 /// while both give one aspect: their common area has no clear structure; and objects on the
-/// common edge of two regions that give them different values.
+/// common edge of two regions that give them different values (see [`clash`]).
 fn region_problems(pi: usize, pg: &Page) -> Vec<Issue> {
     let mut v = Vec::new();
     // Each outline is checked once per run.
     let mut valid: Vec<&Region> = Vec::new();
     for r in &pg.regions {
+        let (at, name, page) = (Some((pi, r.id)), region_name(pg, r), &pg.name);
         match region::check_polygon(&r.polygon) {
             Ok(()) => valid.push(r),
-            Err(e) => v.push(crate::issue!(Severity::Error, Some((pi, r.id)), "Region {} on page {}: {}", region_name(r), pg.name, e)),
+            Err(Fault::TooFewCorners) => v.push(crate::issue!(Severity::Error, at, "Region {} on page {} has fewer than 3 corners", name, page)),
+            Err(Fault::TooManyCorners) => v.push(crate::issue!(Severity::Error, at, "Region {} on page {} has more than {} corners", name, page, region::MAX_CORNERS)),
+            Err(Fault::NotFinite) => v.push(crate::issue!(Severity::Error, at, "Region {} on page {} has a corner that is no finite number", name, page)),
+            Err(Fault::TooFar) => v.push(crate::issue!(Severity::Error, at, "Region {} on page {} has a corner more than {} mm from the origin", name, page, region::MAX_COORD)),
+            Err(Fault::NoArea) => v.push(crate::issue!(Severity::Error, at, "Region {} on page {} encloses no area", name, page)),
+            Err(Fault::Crosses) => v.push(crate::issue!(Severity::Error, at, "The outline of region {} on page {} crosses itself", name, page)),
         }
     }
     for (i, r) in valid.iter().enumerate() {
-        for o in valid[i + 1..].iter().filter(|o| compete(r, o) && r.bounds().overlaps(&o.bounds())) {
+        for o in valid[i + 1..].iter().filter(|o| compete(r, o) && r.bounds().expand(region::EDGE_TOL).overlaps(&o.bounds())) {
             if r.overlaps_without_nesting(&o.polygon) {
-                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Regions {} and {} on page {} overlap without one lying inside the other", region_name(r), region_name(o), pg.name));
+                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Regions {} and {} on page {} overlap without one lying inside the other", region_name(pg, r), region_name(pg, o), pg.name));
             }
         }
-        for b in pg.structure_boxes.iter().filter(|b| share_aspect(&r.assigns, &b.structure) && r.bounds().overlaps(&b.rect())) {
+        for b in pg.structure_boxes.iter().filter(|b| share_aspect(&r.assigns, &b.structure) && r.bounds().expand(region::EDGE_TOL).overlaps(&b.rect())) {
             if r.overlaps_without_nesting(&b.outline()) {
-                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Region {} and structure box {} on page {} overlap without one lying inside the other", region_name(r), b.identifiers(), pg.name));
+                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Region {} and structure box {} on page {} overlap without one lying inside the other", region_name(pg, r), box_name(b), pg.name));
             }
         }
     }
     for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
-        let on: Vec<&Region> = valid.iter().copied().filter(|r| r.bounds().contains(s.pos) && r.on_outline(s.pos)).collect();
+        let on: Vec<&Region> = valid.iter().copied().filter(|r| r.bounds().expand(region::EDGE_TOL).contains(s.pos) && r.on_outline(s.pos)).collect();
         let split = on.iter().enumerate().find_map(|(i, a)| {
-            on[i + 1..].iter().find(|b| (a.assigns != b.assigns || a.values != b.values) && !a.encloses(&b.polygon) && !b.encloses(&a.polygon)).map(|b| (*a, *b))
+            on[i + 1..].iter().find(|b| clash(a, b) && !a.encloses(&b.polygon) && !b.encloses(&a.polygon)).map(|b| (*a, *b))
         });
         if let Some((a, b)) = split {
-            v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} lies on the common edge of the regions {} and {}, which give it different values", s.tag, region_name(a), region_name(b)));
+            v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} lies on the common edge of the regions {} and {}, which give it different values", s.tag, region_name(pg, a), region_name(pg, b)));
         }
     }
     v
@@ -206,8 +237,7 @@ pub fn window_passes_over(page: &Page, id: u64, sel: R, crossing: bool) -> bool 
     if page.structure_boxes.iter().any(|b| b.id == id && b.rect().contains_rect(&sel)) {
         return true;
     }
-    let corners = [sel.min, p(sel.max.x, sel.min.y), sel.max, p(sel.min.x, sel.max.y)];
-    page.regions.iter().find(|r| r.id == id).is_some_and(|r| r.encloses(&corners) || !r.touches(sel))
+    page.regions.iter().find(|r| r.id == id).is_some_and(|r| r.encloses(&sel.corners()) || !r.touches(sel))
 }
 
 /// A new structure box with the corners `a` and `b` (in any order).
@@ -245,8 +275,7 @@ pub fn label_pos(b: &StructureBox) -> P {
 
 /// Distance of `q` from the outline of the box.
 pub fn outline_distance(b: &StructureBox, q: P) -> f32 {
-    let r = b.rect();
-    let corners = [r.min, p(r.max.x, r.min.y), r.max, p(r.min.x, r.max.y)];
+    let corners = b.outline();
     (0..4).map(|i| crate::geom::dist_to_segment(q, corners[i], corners[(i + 1) % 4])).fold(f32::INFINITY, f32::min)
 }
 

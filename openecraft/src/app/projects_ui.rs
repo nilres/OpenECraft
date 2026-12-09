@@ -455,7 +455,12 @@ impl App {
         let result = if let Some((name, active)) = set_active {
             options::set_active(self.session.prj.legacy_mut(), &name, active).map(|_| ())
         } else if let Some((name, ids)) = assign {
-            options::assign(self.session.prj.legacy_mut(), &name, &ids).map(|_| ())
+            let skipped = options::regions_among(&self.session.prj, &ids).len();
+            options::assign(self.session.prj.legacy_mut(), &name, &ids).map(|_| {
+                if let Some(note) = options::regions_left_out(skipped) {
+                    action = Some(Action::Notify(note));
+                }
+            })
         } else if let Some(name) = remove {
             options::remove(self.session.prj.legacy_mut(), &name)
         } else {

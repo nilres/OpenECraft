@@ -558,8 +558,7 @@ impl StructureBox {
 
     /// The corners of the rectangle as an outline.
     pub fn outline(&self) -> [Pt; 4] {
-        let r = self.rect();
-        [r.min, Pt { x: r.max.x, y: r.min.y }, r.max, Pt { x: r.min.x, y: r.max.y }]
+        self.rect().corners()
     }
 }
 
@@ -571,11 +570,12 @@ pub enum Giver {
 }
 
 /// The structure boxes and regions containing `q` with the identifiers they give, innermost
-/// first. One order for every reader: by area, of equal ones a region before a box, then the
-/// lower id ([`Page::regions_at`] orders regions alike).
+/// first. One order for every reader: by area; of equal ones a region before a box, regions by
+/// the lower id ([`Page::regions_at`] orders them alike) and boxes, as before regions existed, the
+/// later in the page's list first.
 pub fn givers_at(page: &Page, q: Pt) -> Vec<(Giver, &Dt)> {
-    let boxes = page.structure_boxes.iter().filter(|b| b.contains(q)).map(|b| (b.area(), 1, b.id, Giver::Box(b.id), &b.structure));
-    let regions = page.regions_at(q).into_iter().map(|r| (r.area(), 0, r.id, Giver::Region(r.id), &r.assigns));
+    let boxes = page.structure_boxes.iter().enumerate().filter(|(_, b)| b.contains(q)).map(|(i, b)| (b.area(), 1, -(i as i128), Giver::Box(b.id), &b.structure));
+    let regions = page.regions_at(q).into_iter().map(|r| (r.area(), 0, r.id as i128, Giver::Region(r.id), &r.assigns));
     let mut v: Vec<_> = boxes.chain(regions).collect();
     v.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
     v.into_iter().map(|(_, _, _, g, dt)| (g, dt)).collect()
@@ -606,11 +606,6 @@ impl<'a> Here<'a> {
     pub fn giver_of(&self, aspect: Aspect) -> Option<(Giver, &'a str)> {
         self.givers.iter().map(|(g, dt)| (*g, dt.get(aspect))).find(|(_, v)| !v.is_empty())
     }
-
-    /// The innermost giver that sets a structure identifier.
-    pub fn innermost(&self) -> Option<Giver> {
-        self.givers.iter().find(|(_, dt)| !dt.structure().is_empty()).map(|(g, _)| *g)
-    }
 }
 
 /// Structure in effect at `q`: the page's, with the aspects set by the structure
@@ -622,7 +617,14 @@ pub fn scope(page: &Page, q: Pt) -> Dt {
 /// The innermost structure box or region at `q` that gives a structure identifier: the one a
 /// device whose main function lies at `q` belongs to.
 pub fn innermost_giver(page: &Page, q: Pt) -> Option<Giver> {
-    Here::at(page, q).innermost()
+    givers_at(page, q).into_iter().find(|(_, dt)| !dt.structure().is_empty()).map(|(g, _)| g)
+}
+
+/// The innermost structure box or region at `q` a device whose main function lies there is listed
+/// under: [`innermost_giver`], except that a box counts before it gives identifiers (a new box
+/// lists what it will take in while its identifiers are still to be set).
+pub fn listed_under(page: &Page, q: Pt) -> Option<Giver> {
+    givers_at(page, q).into_iter().find(|(g, dt)| matches!(g, Giver::Box(_)) || !dt.structure().is_empty()).map(|(g, _)| g)
 }
 
 /// Whether structure boxes or regions on the page give structure identifiers. A region with
@@ -631,11 +633,13 @@ pub fn has_givers(page: &Page) -> bool {
     !page.structure_boxes.is_empty() || page.regions.iter().any(|r| r.gives_structure())
 }
 
-/// The page with only the regions that enclose the box and are larger.
+/// The page with only the regions that enclose the box. Of those, [`givers_at`] decides which
+/// lies inside which, also for a region traced over the box, so that the box and a device at its
+/// centre get the same structure.
 fn with_regions_around(page: &Page, b: &StructureBox) -> Page {
     let corners = b.outline();
     let mut around = page.clone();
-    around.regions.retain(|o| o.encloses(&corners) && o.area() > b.area());
+    around.regions.retain(|o| o.encloses(&corners));
     around
 }
 

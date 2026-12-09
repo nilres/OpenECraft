@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
 Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdetype: structure_box (standard), device_box, macro_box, mounting_panel eller en egen nøgle
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Områdetype: structure_box (standard), device_box, macro_box, mounting_panel eller en egen nøgle; indtil videre grupperer den kun områder til overlapskontrollen, hver type giver strukturbetegnelser som en strukturramme
 Regions	Områder
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivelsesluftens relative luftfugtighed i % (0: ingen kontrol af kondensation)
 Release instead of freeze	Frigiv i stedet for at fastlåse
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Tiden for en bevægelse skal være mellem 0,01 og 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Et hjørnes to arme, lodret og vandret, f.eks. down left (standard: efter lederne der, ellers down right)
 The value must be a number	Værdien skal være et tal
+The value of {} must be a text, a number or true/false	Værdien af {} skal være en tekst, et tal eller true/false
 The value; empty removes the project's value	Værdien; tom fjerner projektets værdi
 The width factor must be from 0.1 to 10	Breddefaktoren skal være fra 0,1 til 10
 The wire has no length	Forbindelsen har ingen længde
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} and {} are needed together	{} og {} skal angives sammen
 {} cannot be bayed to itself	{} kan ikke sammenbygges med sig selv
 {} cannot be mounted on the {}	{} kan ikke monteres på {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} kan ikke få et områdes værdi: det kan kun egenskaber for enheder og funktioner uden format, der tillader en værdi pr. objekt
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} kan ikke få et områdes værdi: det kan kun egenskaber for enheder, funktioner, klemmer og PLC-tilslutningspunkter uden format, der tillader en værdi pr. objekt
 {} exists already: pass merge to make both one identifier	{} findes allerede: angiv merge for at samle begge til én betegnelse
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammenbygget på sin højre side
 {} has no enclosure system; give one	{} har intet kapslingssystem; angiv et

@@ -583,7 +583,7 @@ fn a_project_of_a_newer_format_from_the_server_is_not_opened() {
     app.replace_project(project(), None);
     let before = app.session.prj.clone();
     let mut newer = project();
-    newer.format = openecraft_core::model::FORMAT + 1;
+    newer.format = openecraft_core::model::NEWEST_FORMAT + 1;
     let opened = Opened { snapshot: Snapshot { project: newer, ..Default::default() }, ..Default::default() };
     app.remote.deliver_for_test(Reply::Opened("Plant".into(), Ok(Box::new(opened.clone()))));
     app.poll_remote(&ctx);

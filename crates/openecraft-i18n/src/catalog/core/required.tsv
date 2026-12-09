@@ -33,6 +33,7 @@ A building keeps at least one level	Ein Gebäude behält mindestens eine Ebene	U
 A building needs a name	Ein Gebäude braucht einen Namen	Un bâtiment a besoin d'un nom	Un edificio necesita un nombre
 A compressed stream of the PDF file is damaged	Ein komprimierter Datenstrom der PDF-Datei ist beschädigt	Un flux compressé du fichier PDF est endommagé	Un flujo comprimido del archivo PDF está dañado
 A corner of the region is no finite number	Eine Ecke der Region ist keine endliche Zahl	Un sommet de la région n'est pas un nombre fini	Una esquina de la región no es un número finito
+A corner of the region lies more than {} mm from the origin	Eine Ecke der Region liegt mehr als {} mm vom Ursprung entfernt	Un sommet de la région se trouve à plus de {} mm de l'origine	Una esquina de la región está a más de {} mm del origen
 A device box is not exchanged for another symbol, nor a symbol for a device box	Eine Gerätebox wird nicht gegen ein anderes Symbol getauscht und kein Symbol gegen eine Gerätebox	Une boîte d'appareil n'est pas remplacée par un autre symbole, ni un symbole par une boîte d'appareil	Una caja de dispositivo no se sustituye por otro símbolo, ni un símbolo por una caja de dispositivo
 A device box needs a width and a height of at least one grid step (4 mm)	Eine Gerätebox braucht eine Breite und eine Höhe von mindestens einem Rasterschritt (4 mm)	Une boîte d'appareil doit avoir une largeur et une hauteur d'au moins un pas de grille (4 mm)	Una caja de dispositivo necesita un ancho y un alto de al menos un paso de cuadrícula (4 mm)
 A device name names row {}, which the file lacks	Ein Betriebsmittelname nennt die Zeile {}, die in der Datei fehlt	Un nom d'appareil désigne la ligne {}, que le fichier n'a pas	Un nombre de aparato nombra la fila {}, que falta en el archivo
@@ -52,6 +53,7 @@ A paper space layout per page (AutoCAD 2004) instead of the pages side by side i
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
 A port cannot be connected to itself	Ein Port kann nicht mit sich selbst verbunden werden	Un port ne peut pas être relié à lui-même	Un puerto no se puede conectar consigo mismo
+A region cannot belong to a model option	Eine Region kann nicht zu einer Modelloption gehören	Une région ne peut pas appartenir à une option de modèle	Una región no puede pertenecer a una opción de modelo
 A region has at most {} corners	Eine Region hat höchstens {} Ecken	Une région a au plus {} sommets	Una región tiene como máximo {} esquinas
 A region needs at least 3 corners	Eine Region braucht mindestens 3 Ecken	Une région a besoin d'au moins 3 sommets	Una región necesita al menos 3 esquinas
 A room goes before or after another room	Ein Raum kommt vor oder hinter einen anderen Raum	Une salle se place avant ou après une autre salle	Una sala va antes o después de otra sala
@@ -1822,8 +1824,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Verweis auf eine andere Seite	Renvoi vers une autre page	Referencia a otra página
 Region	Region	Région	Región
 Region {} and structure box {} on page {} overlap without one lying inside the other	Die Region {} und der Strukturkasten {} auf Seite {} überlappen sich, ohne dass eines im anderen liegt	La région {} et le cadre de structure {} de la page {} se chevauchent sans que l'un soit à l'intérieur de l'autre	La región {} y el recuadro de estructura {} de la página {} se solapan sin que uno esté dentro del otro
-Region {} cannot belong to a model option	Die Region {} kann nicht zu einer Modelloption gehören	La région {} ne peut pas appartenir à une option de modèle	La región {} no puede pertenecer a una opción de modelo
-Region {} on page {}: {}	Region {} auf Seite {}: {}	Région {} de la page {} : {}	Región {} de la página {}: {}
+Region {} on page {} encloses no area	Region {} auf Seite {} umschließt keine Fläche	La région {} de la page {} n'entoure aucune surface	La región {} de la página {} no encierra ninguna superficie
+Region {} on page {} has a corner more than {} mm from the origin	Region {} auf Seite {} hat eine Ecke mehr als {} mm vom Ursprung entfernt	La région {} de la page {} a un sommet à plus de {} mm de l'origine	La región {} de la página {} tiene una esquina a más de {} mm del origen
+Region {} on page {} has a corner that is no finite number	Region {} auf Seite {} hat eine Ecke, die keine endliche Zahl ist	La région {} de la page {} a un sommet qui n'est pas un nombre fini	La región {} de la página {} tiene una esquina que no es un número finito
+Region {} on page {} has fewer than 3 corners	Region {} auf Seite {} hat weniger als 3 Ecken	La région {} de la page {} a moins de 3 sommets	La región {} de la página {} tiene menos de 3 esquinas
+Region {} on page {} has more than {} corners	Region {} auf Seite {} hat mehr als {} Ecken	La région {} de la page {} a plus de {} sommets	La región {} de la página {} tiene más de {} esquinas
 Regions {} and {} on page {} overlap without one lying inside the other	Die Regionen {} und {} auf Seite {} überlappen sich, ohne dass eine in der anderen liegt	Les régions {} et {} de la page {} se chevauchent sans que l'une soit à l'intérieur de l'autre	Las regiones {} y {} de la página {} se solapan sin que una esté dentro de la otra
 Relay / contactor coil	Relais- / Schützspule	Bobine de relais / contacteur	Bobina de relé / contactor
 Relay coil (NFPA)	Relaisspule (NFPA)	Bobine de relais (NFPA)	Bobina de relé (NFPA)
@@ -2309,6 +2314,7 @@ The netlist has no connectors (references J, P, X, CN, TB): name the components 
 The next free id is already in use	Die nächste freie ID ist bereits vergeben	Le prochain ID libre est déjà utilisé	El siguiente ID libre ya está en uso
 The office building of level 16 on installation plan pages: one page per level with the walls, doors and windows, the rooms with their identifier and description, the devices with their plan symbols from the symbol library turned towards their walls; the ground level fitted onto the page, the attic at 1:50 with larger room names, smaller symbols and the legend at the bottom.	Das Bürogebäude der Stufe 16 auf Installationsplan-Seiten: je Ebene eine Seite mit Wänden, Türen und Fenstern, den Räumen mit Kennzeichen und Bezeichnung, den Betriebsmitteln mit ihren zur Wand gedrehten Plansymbolen aus der Symbolbibliothek; das Erdgeschoss auf die Seite eingepasst, das Dachgeschoss in 1:50 mit größeren Raumnamen, kleineren Symbolen und der Legende unten.	L'immeuble de bureaux du niveau 16 sur des pages de plan d'installation : une page par niveau avec les murs, portes et fenêtres, les pièces avec leur repère et leur désignation, les appareils avec leurs symboles de plan de la bibliothèque tournés vers leur mur ; le rez-de-chaussée ajusté à la page, les combles au 1:50 avec des noms de pièces plus grands, des symboles plus petits et la légende en bas.	El edificio de oficinas del nivel 16 en páginas de plano de instalación: una página por nivel con muros, puertas y ventanas, las salas con su identificador y descripción, los equipos con sus símbolos de plano de la biblioteca girados hacia su muro; la planta baja ajustada a la página, el ático a 1:50 con nombres de sala más grandes, símbolos más pequeños y la leyenda abajo.
 The option needs a name	Die Option braucht einen Namen	L'option doit avoir un nom	La opción necesita un nombre
+The outline of region {} on page {} crosses itself	Der Umriss der Region {} auf Seite {} kreuzt sich selbst	Le contour de la région {} de la page {} se croise lui-même	El contorno de la región {} de la página {} se cruza a sí mismo
 The outline of the region crosses itself	Der Umriss der Region kreuzt sich selbst	Le contour de la région se croise lui-même	El contorno de la región se cruza a sí mismo
 The outline of the region encloses no area	Der Umriss der Region umschließt keine Fläche	Le contour de la région n'entoure aucune surface	El contorno de la región no encierra ninguna superficie
 The page needs a number	Die Seite braucht eine Nummer	La page a besoin d'un numéro	La página necesita un número
@@ -2708,7 +2714,6 @@ olive	oliv	olive	oliva
 on the door	auf der Tür	sur la porte	en la puerta
 on the left	links	à gauche	a la izquierda
 on the right	rechts	à droite	a la derecha
-only the format number changed	nur die Formatnummer hat sich geändert	seul le numéro de format a changé	solo cambió el número de formato
 orange	orange	orange	naranja
 over the door hinge, direct	über das Türscharnier, direkt	par la charnière de porte, direct	por la bisagra de la puerta, directo
 over the door hinge, via cable ducts	über das Türscharnier, durch Kabelkanäle	par la charnière de porte, via les goulottes	por la bisagra de la puerta, por canaletas
@@ -2890,6 +2895,7 @@ yellow	gelb	jaune	amarillo
 {} planned devices are not in the schematic yet	{} geplante Geräte sind noch nicht im Schaltplan	{} appareils planifiés ne sont pas encore dans le schéma	{} equipos planificados aún no están en el esquema
 {} poles	{} Pole	{} pôles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} Schutzorgane des Netzes haben keine Angabe zum Schaltvermögen	{} appareils de protection du réseau n'ont pas de pouvoir de coupure	{} dispositivos de protección de la red no tienen datos de poder de corte
+{} regions were left out: a region cannot belong to a model option	{} Regionen wurden ausgelassen: Eine Region kann nicht zu einer Modelloption gehören	{} régions ont été omises : une région ne peut pas appartenir à une option de modèle	Se omitieron {} regiones: una región no puede pertenecer a una opción de modelo
 {} report references converted to report names	{} Auswertungsverweise in Auswertungsnamen umgewandelt	{} références de rapport converties en noms de rapport	{} referencias de informe convertidas en nombres de informe
 {} rooms, doors and devices of floor plans that found no place in the layout	{} Räume, Türen und Geräte von Grundrissen, die im Layout keinen Platz gefunden haben	{} salles, portes et appareils de plans qui n'ont pas trouvé de place dans l'espace de montage	{} salas, puertas y aparatos de planos que no encontraron sitio en el espacio de montaje
 {} s	{} s	{} s	{} s

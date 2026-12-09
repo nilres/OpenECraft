@@ -666,6 +666,13 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
             return Err(tr_fmt!("{} has values: remove them before changing its unit group or type", d.key));
         }
     }
+    if old.is_none() {
+        // Values regions kept from an earlier definition of the key ([`undefine`]) stay where the
+        // new definition accepts them.
+        for r in prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()) {
+            r.values.retain(|k, v| split_key(k).0 != d.key || d.check(v).map(|c| *v = c).is_ok());
+        }
+    }
     match prj.property_db.properties.iter_mut().find(|x| x.key == d.key) {
         // A redefinition keeps the identity.
         Some(x) => *x = PropDef { id: x.id, ..d },
@@ -769,7 +776,7 @@ fn quantity_group(p: &PropDef) -> Option<String> {
 }
 
 /// Whether the definition can take values of regions ([`PropDef::inherit_from_region`]): a
-/// property of devices or functions without a format (a format is computed, not inherited) that
+/// property of devices, functions, terminals or PLC points without a format (a format is computed, not inherited) that
 /// allows a value per object: a region gives its objects a value as if it was their own, so it
 /// never wins over a value the definition keeps to the project or the function definitions.
 pub fn inherits_from_regions(d: &PropDef) -> bool {
@@ -924,13 +931,15 @@ pub fn unknown_rows(prj: &Project) -> usize {
 
 /// Removes a user defined property and its values in the `values` maps. Its rows stay,
 /// hidden (their id is not given again, see [`define`]), so the values come back when
-/// the definition is restored from a library. Returns the number of values removed or
-/// hidden.
+/// the definition is restored from a library; so do the values of regions, which nothing
+/// reads without the definition (a definition of the key keeps those it accepts). Returns the
+/// number of values removed or hidden.
 pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     let Some(i) = prj.property_db.properties.iter().position(|d| d.key == key) else {
         return Err(tr_fmt!("No user defined property {}", key));
     };
-    let hidden = prj.property_rows.count_prop(prj.property_db.properties[i].id);
+    let in_regions = |k: &String| split_key(k).0 == key;
+    let hidden = prj.property_rows.count_prop(prj.property_db.properties[i].id) + prj.pages.iter().flat_map(|pg| pg.regions.iter()).map(|r| r.values.keys().filter(|k| in_regions(k)).count()).sum::<usize>();
     prj.property_db.properties.remove(i);
     let mut n = 0;
     let mut purge = |v: &mut Values| {
@@ -942,7 +951,6 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     purge(&mut prj.property_db.project_defaults);
     prj.pages.iter_mut().for_each(|pg| purge(&mut pg.values));
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| purge(&mut s.values));
-    prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
     prj.devices.values_mut().for_each(|d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()) {

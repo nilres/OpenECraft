@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
 A corner of the region is no finite number	Um canto da região não é um número finito
+A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
@@ -31,6 +32,7 @@ A name expected instead of {}	Um nome é esperado em vez de {}
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A plot boundary has at least three corners	Um limite de terreno tem pelo menos três vértices
 A port cannot be connected to itself	Uma porta não pode ser conectada a si mesma
+A region cannot belong to a model option	Uma região não pode pertencer a uma opção de modelo
 A region has at most {} corners	Uma região tem no máximo {} cantos
 A region needs at least 3 corners	Uma região precisa de pelo menos 3 cantos
 A room goes before or after another room	Uma sala vai antes ou depois de outra sala
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Referência a outra página
 Region	Região
 Region {} and structure box {} on page {} overlap without one lying inside the other	A região {} e a caixa de estrutura {} na página {} se sobrepõem sem que uma esteja dentro da outra
-Region {} cannot belong to a model option	A região {} não pode pertencer a uma opção de modelo
-Region {} on page {}: {}	Região {} na página {}: {}
+Region {} on page {} encloses no area	A região {} na página {} não delimita nenhuma área
+Region {} on page {} has a corner more than {} mm from the origin	A região {} na página {} tem um canto a mais de {} mm da origem
+Region {} on page {} has a corner that is no finite number	A região {} na página {} tem um canto que não é um número finito
+Region {} on page {} has fewer than 3 corners	A região {} na página {} tem menos de 3 cantos
+Region {} on page {} has more than {} corners	A região {} na página {} tem mais de {} cantos
 Regions {} and {} on page {} overlap without one lying inside the other	As regiões {} e {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Relay / contactor coil	Bobina de relé / contator
 Relay coil (NFPA)	Bobina de relé (NFPA)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	A netlist não tem nenhum co
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
 The option needs a name	A opção precisa de um nome
+The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo
 The outline of the region crosses itself	O contorno da região cruza a si mesmo
 The outline of the region encloses no area	O contorno da região não envolve nenhuma área
 The page needs a number	A página precisa de um número
@@ -2247,7 +2253,6 @@ not routed: {}	não roteado: {}
 on the door	na porta
 on the left	à esquerda
 on the right	à direita
-only the format number changed	apenas o número do formato mudou
 orange	laranja
 over the door hinge, direct	pela dobradiça da porta, direto
 over the door hinge, via cable ducts	pela dobradiça da porta, pelas canaletas
@@ -2356,6 +2361,7 @@ yellow	amarelo
 {} planned devices are not in the schematic yet	{} dispositivos planejados ainda não estão no esquema elétrico
 {} poles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
+{} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
 {} rooms, doors and devices of floor plans that found no place in the layout	{} salas, portas e aparelhos de plantas baixas que não encontraram lugar no espaço de montagem
 {} s	{} s

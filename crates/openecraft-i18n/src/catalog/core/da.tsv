@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Tavler på række
 9 · Electrical room	9 · Elrum
 A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
+A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
@@ -31,6 +32,7 @@ A name expected instead of {}	Der forventes et navn i stedet for {}
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
+A region cannot belong to a model option	Et område kan ikke høre til en modelindstilling
 A region has at most {} corners	Et område har højst {} hjørner
 A region needs at least 3 corners	Et område skal have mindst 3 hjørner
 A room goes before or after another room	Et rum flyttes før eller efter et andet rum
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Henvisning til en anden side
 Region	Område
 Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} og strukturboksen {} på side {} overlapper, uden at den ene ligger i den anden
-Region {} cannot belong to a model option	Området {} kan ikke høre til en modelindstilling
-Region {} on page {}: {}	Område {} på side {}: {}
+Region {} on page {} encloses no area	Området {} på side {} omslutter intet areal
+Region {} on page {} has a corner more than {} mm from the origin	Området {} på side {} har et hjørne mere end {} mm fra origo
+Region {} on page {} has a corner that is no finite number	Området {} på side {} har et hjørne, der ikke er et endeligt tal
+Region {} on page {} has fewer than 3 corners	Området {} på side {} har færre end 3 hjørner
+Region {} on page {} has more than {} corners	Området {} på side {} har mere end {} hjørner
 Regions {} and {} on page {} overlap without one lying inside the other	Områderne {} og {} på side {} overlapper, uden at det ene ligger i det andet
 Relay / contactor coil	Relæ- / kontaktorspole
 Relay coil (NFPA)	Relæspole (NFPA)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	Netlisten har ingen komponen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
 The option needs a name	Optionen skal have et navn
+The outline of region {} on page {} crosses itself	Omridset af området {} på side {} krydser sig selv
 The outline of the region crosses itself	Områdets omrids krydser sig selv
 The outline of the region encloses no area	Områdets omrids omslutter intet areal
 The page needs a number	Siden skal have et nummer
@@ -2246,7 +2252,6 @@ not routed: {}	ikke ført: {}
 on the door	på døren
 on the left	til venstre
 on the right	til højre
-only the format number changed	kun formatnummeret blev ændret
 orange	orange
 over the door hinge, direct	over dørhængslet, direkte
 over the door hinge, via cable ducts	over dørhængslet, via kabelkanaler
@@ -2355,6 +2360,7 @@ yellow	gul
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet
 {} poles	{} poler
 {} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
+{} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s

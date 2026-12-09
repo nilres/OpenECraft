@@ -196,9 +196,111 @@ fn renaming_and_removing_a_property_reaches_its_region_values() {
     assert_eq!(crate::schema::rename(&mut prj, id, "user.area").unwrap(), 1);
     assert_eq!(prj.pages[0].regions[0].values.get("user.area").map(String::as_str), Some("Z1"));
     assert!(!prj.pages[0].regions[0].values.contains_key("user.zone"));
+    // Undefined, the region keeps the value hidden; restored, the value is back.
     assert_eq!(properties::undefine(&mut prj, "user.area").unwrap(), 1);
-    assert!(prj.pages[0].regions[0].values.is_empty());
+    assert_eq!(prj.pages[0].regions[0].values.get("user.area").map(String::as_str), Some("Z1"));
 }
+
+#[test]
+fn a_region_value_comes_back_with_its_restored_definition_and_only_if_it_fits() {
+    use crate::model::properties::{DataType, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let zone = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, indices: 2, ..Default::default() };
+    properties::define(&mut prj, zone.clone()).unwrap();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(crate::model::SymbolInst { id, sym: "coil".into(), pos: p(30.0, 30.0), ..Default::default() });
+    let mut r = region(1, square(0.0, 0.0, 100.0), "");
+    r.values.insert("user.zone[1]".into(), "Z1".into());
+    r.values.insert("user.zone[2]".into(), "12".into());
+    prj.pages[0].regions.push(r);
+    let obj = Object::Function(id);
+    assert_eq!(properties::get(&prj, &obj, "user.zone[1]"), "Z1");
+    // Undefine hides the indexed values; the restored definition takes them again.
+    assert_eq!(properties::undefine(&mut prj, "user.zone").unwrap(), 2);
+    assert_eq!(properties::get(&prj, &obj, "user.zone[1]"), "");
+    properties::define(&mut prj, zone.clone()).unwrap();
+    assert_eq!(properties::get(&prj, &obj, "user.zone[1]"), "Z1");
+    // A rename reaches them whatever their index.
+    let pid = properties::def(&prj, "user.zone").unwrap().id;
+    assert_eq!(crate::schema::rename(&mut prj, pid, "user.area").unwrap(), 2);
+    assert_eq!(prj.pages[0].regions[0].values.keys().cloned().collect::<Vec<_>>(), ["user.area[1]", "user.area[2]"]);
+    // A new definition of the key as a number keeps only the value that is one.
+    properties::undefine(&mut prj, "user.area").unwrap();
+    properties::define(&mut prj, PropDef { key: "user.area".into(), ty: DataType::Integer, ..zone }).unwrap();
+    assert_eq!(prj.pages[0].regions[0].values.keys().cloned().collect::<Vec<_>>(), ["user.area[2]"]);
+}
+
+#[test]
+fn of_two_equal_structure_boxes_the_later_one_wins_as_before_regions() {
+    use crate::structure::StructureBox;
+    let mut pg = Project::default().pages.remove(0);
+    let b = |id: u64, location: &str| StructureBox { id, a: p(0.0, 0.0), b: p(50.0, 50.0), structure: Dt { location: location.into(), ..Default::default() }, ..Default::default() };
+    pg.structure_boxes = vec![b(10, "A"), b(20, "B")];
+    assert_eq!(structure::scope(&pg, p(25.0, 25.0)).location, "B");
+    assert_eq!(structure::innermost_giver(&pg, p(25.0, 25.0)), Some(structure::Giver::Box(20)));
+    // The order of the list decides, not the id.
+    pg.structure_boxes.reverse();
+    assert_eq!(structure::scope(&pg, p(25.0, 25.0)).location, "A");
+    // A region of the same size comes before both.
+    pg.regions.push(region(5, square(0.0, 0.0, 50.0), "R"));
+    assert_eq!(structure::scope(&pg, p(25.0, 25.0)).location, "R");
+}
+
+#[test]
+fn a_region_traced_over_a_box_gives_the_box_what_it_gives_its_devices() {
+    use crate::structure::StructureBox;
+    let mut pg = Project::default().pages.remove(0);
+    let bx = StructureBox { id: 10, a: p(0.0, 0.0), b: p(100.0, 80.0), structure: Dt { function: "F1".into(), ..Default::default() }, ..Default::default() };
+    pg.structure_boxes = vec![bx.clone()];
+    pg.regions.push(region(5, vec![p(0.0, 0.0), p(100.0, 0.0), p(100.0, 80.0), p(0.0, 80.0)], "L1"));
+    let at_centre = structure::scope(&pg, p(50.0, 40.0));
+    assert_eq!((at_centre.function.as_str(), at_centre.location.as_str()), ("F1", "L1"));
+    assert_eq!(structure::box_scope(&pg, &bx), at_centre);
+}
+
+#[test]
+fn a_box_without_identifiers_lists_what_lies_in_it() {
+    use crate::structure::StructureBox;
+    let mut pg = Project::default().pages.remove(0);
+    pg.structure_boxes = vec![StructureBox { id: 10, a: p(0.0, 0.0), b: p(100.0, 80.0), ..Default::default() }];
+    assert_eq!(structure::innermost_giver(&pg, p(50.0, 40.0)), None);
+    assert_eq!(structure::listed_under(&pg, p(50.0, 40.0)), Some(structure::Giver::Box(10)));
+    // A region with values only lists nothing: the box stays.
+    let mut r = region(5, square(40.0, 30.0, 20.0), "");
+    r.values.insert("user.zone".into(), "Z".into());
+    pg.regions.push(r);
+    assert_eq!(structure::listed_under(&pg, p(50.0, 40.0)), Some(structure::Giver::Box(10)));
+}
+
+#[test]
+fn a_point_just_outside_the_bounds_but_on_the_edge_is_in_the_region() {
+    let mut pg = Project::default().pages.remove(0);
+    pg.regions.push(region(1, rect(0.0, 0.0, 100.0, 80.0), "CAB1"));
+    let q = p(100.005, 40.0);
+    assert!(pg.regions[0].contains(q));
+    assert_eq!(pg.regions_at(q).len(), 1);
+}
+
+#[test]
+fn a_closing_corner_is_left_out_and_far_corners_are_refused() {
+    let closed = vec![p(0.0, 0.0), p(100.0, 0.0), p(100.0, 80.0), p(0.0, 80.0), p(0.0, 0.0)];
+    assert_eq!(check_polygon(&closed), Err(Fault::Crosses));
+    let open = without_closing_corner(closed);
+    assert_eq!(open.len(), 4);
+    assert!(check_polygon(&open).is_ok());
+    // A triangle keeps its corners: three are the least.
+    assert_eq!(without_closing_corner(vec![p(0.0, 0.0), p(1.0, 0.0), p(0.0, 0.0)]).len(), 3);
+    assert_eq!(check_polygon(&[p(0.0, 0.0), p(2.0e8, 0.0), p(2.0e8, 1000.0)]), Err(Fault::TooFar));
+    assert!(Fault::TooFar.message().contains("1000000"));
+}
+
+#[test]
+fn a_region_without_name_or_identifiers_has_an_empty_title() {
+    let r = Region { id: 140_737_488_355_377, polygon: square(0.0, 0.0, 10.0), ..Default::default() };
+    assert_eq!(r.title(), "");
+    assert_eq!(region(1, square(0.0, 0.0, 10.0), "CAB1").title(), "+CAB1");
+}
+
 
 #[test]
 fn only_properties_of_devices_and_functions_without_a_format_take_region_values() {
@@ -285,7 +387,8 @@ fn an_outline_has_at_most_a_thousand_corners() {
             .collect::<Vec<_>>()
     };
     assert!(check_polygon(&circle(MAX_CORNERS)).is_ok());
-    assert!(check_polygon(&circle(MAX_CORNERS + 1)).unwrap_err().contains("1000"));
+    assert_eq!(check_polygon(&circle(MAX_CORNERS + 1)), Err(Fault::TooManyCorners));
+    assert!(Fault::TooManyCorners.message().contains("1000"));
 }
 
 #[test]

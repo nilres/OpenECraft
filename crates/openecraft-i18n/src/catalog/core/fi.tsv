@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
 A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
+A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
@@ -31,6 +32,7 @@ A name expected instead of {}	Odotetaan nimeä eikä {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
+A region cannot belong to a model option	Alue ei voi kuulua malliasetukseen
 A region has at most {} corners	Alueella on enintään {} kulmaa
 A region needs at least 3 corners	Alue tarvitsee vähintään 3 kulmaa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Viittaus toiselle sivulle
 Region	Alue
 Region {} and structure box {} on page {} overlap without one lying inside the other	Alue {} ja rakennelaatikko {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
-Region {} cannot belong to a model option	Alue {} ei voi kuulua malliasetukseen
-Region {} on page {}: {}	Alue {} sivulla {}: {}
+Region {} on page {} encloses no area	Alue {} sivulla {} ei rajaa pinta-alaa
+Region {} on page {} has a corner more than {} mm from the origin	Alueella {} sivulla {} on kulma yli {} mm:n päässä origosta
+Region {} on page {} has a corner that is no finite number	Alueella {} sivulla {} on kulma, joka ei ole äärellinen luku
+Region {} on page {} has fewer than 3 corners	Alueella {} sivulla {} on alle 3 kulmaa
+Region {} on page {} has more than {} corners	Alueella {} sivulla {} on yli {} kulmaa
 Regions {} and {} on page {} overlap without one lying inside the other	Alueet {} ja {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Relay / contactor coil	Releen / kontaktorin kela
 Relay coil (NFPA)	Releen kela (NFPA)
@@ -1925,6 +1930,7 @@ The netlist has no component {} with connected pins	Netlistassa ei ole komponent
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlistassa ei ole liittimiä (viitteet J, P, X, CN, TB): nimeä komponentit, joiden nastat ovat piirilevyn liitännät
 The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The option needs a name	Vaihtoehto tarvitsee nimen
+The outline of region {} on page {} crosses itself	Alueen {} ääriviiva sivulla {} leikkaa itsensä
 The outline of the region crosses itself	Alueen ääriviiva leikkaa itseään
 The outline of the region encloses no area	Alueen ääriviiva ei rajaa pinta-alaa
 The page needs a number	Sivu tarvitsee numeron
@@ -2249,7 +2255,6 @@ not routed: {}	ei reititetty: {}
 on the door	ovessa
 on the left	vasemmalla
 on the right	oikealla
-only the format number changed	vain muodon numero muuttui
 orange	oranssi
 over the door hinge, direct	oven saranan yli, suoraan
 over the door hinge, via cable ducts	oven saranan yli, johtokourujen kautta
@@ -2358,6 +2363,7 @@ yellow	keltainen
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa
 {} poles	{} napaa
 {} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
+{} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
 {} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s

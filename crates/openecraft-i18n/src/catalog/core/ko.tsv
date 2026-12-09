@@ -19,6 +19,7 @@
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
 A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
+A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
@@ -28,6 +29,7 @@ A name expected instead of {}	{} 대신 이름이 필요합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
+A region cannot belong to a model option	영역은 모델 옵션에 속할 수 없습니다
 A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
 A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
@@ -1477,8 +1479,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	다른 페이지에 대한 참조
 Region	영역
 Region {} and structure box {} on page {} overlap without one lying inside the other	영역 {}과(와) 구조 박스 {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
-Region {} cannot belong to a model option	영역 {}은(는) 모델 옵션에 속할 수 없습니다
-Region {} on page {}: {}	영역 {}(페이지 {}): {}
+Region {} on page {} encloses no area	페이지 {1}의 영역 {0}이(가) 면적을 둘러싸지 않습니다
+Region {} on page {} has a corner more than {} mm from the origin	페이지 {1}의 영역 {0}에 원점에서 {2} mm를 넘게 떨어진 꼭짓점이 있습니다
+Region {} on page {} has a corner that is no finite number	페이지 {1}의 영역 {0}에 유한한 수가 아닌 꼭짓점이 있습니다
+Region {} on page {} has fewer than 3 corners	페이지 {1}의 영역 {0}의 꼭짓점이 3개 미만입니다
+Region {} on page {} has more than {} corners	페이지 {1}의 영역 {0}의 꼭짓점이 {2}개를 넘습니다
 Regions {} and {} on page {} overlap without one lying inside the other	영역 {}과(와) {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Relay / contactor coil	릴레이 / 접촉기 코일
 Relay coil (NFPA)	릴레이 코일(NFPA)
@@ -1855,6 +1860,7 @@ The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 �
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The option needs a name	옵션에는 이름이 필요합니다
+The outline of region {} on page {} crosses itself	페이지 {1}의 영역 {0}의 윤곽이 자기 자신과 교차합니다
 The outline of the region crosses itself	영역의 윤곽이 자기 자신과 교차합니다
 The outline of the region encloses no area	영역의 윤곽이 면적을 둘러싸지 않습니다
 The page needs a number	페이지에는 번호가 필요합니다
@@ -2175,7 +2181,6 @@ not routed: {}	배선 경로 지정 안 됨: {}
 on the door	도어 위
 on the left	왼쪽
 on the right	오른쪽
-only the format number changed	형식 번호만 바뀌었습니다
 orange	주황
 over the door hinge, direct	도어 힌지 경유, 직접
 over the door hinge, via cable ducts	도어 힌지 경유, 케이블 덕트 경유
@@ -2282,6 +2287,7 @@ yellow	노랑
 {} planned devices are not in the schematic yet	계획된 장치 {}개가 아직 회로도에 없습니다
 {} poles	{}극
 {} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
+{} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
 {} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초

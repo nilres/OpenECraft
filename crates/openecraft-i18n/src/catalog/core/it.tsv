@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Quadri elettrici affiancati
 9 · Electrical room	9 · Locale elettrico
 A corner of the region is no finite number	Un vertice della regione non è un numero finito
+A corner of the region lies more than {} mm from the origin	Un vertice della regione si trova a più di {} mm dall'origine
 A device tag must not be empty	La sigla del dispositivo non deve essere vuota
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaggio o un accessorio di cavo mostra una sigla diversa dal nome del suo dispositivo
 A let line is a variable, not an element	Una riga let è una variabile, non un elemento
@@ -31,6 +32,7 @@ A name expected instead of {}	È atteso un nome al posto di {}
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
+A region cannot belong to a model option	Una regione non può appartenere a un'opzione di modello
 A region has at most {} corners	Una regione ha al massimo {} vertici
 A region needs at least 3 corners	Una regione richiede almeno 3 vertici
 A room goes before or after another room	Un locale va prima o dopo un altro locale
@@ -1531,8 +1533,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Rimando a un'altra pagina
 Region	Regione
 Region {} and structure box {} on page {} overlap without one lying inside the other	La regione {} e il riquadro di struttura {} nella pagina {} si sovrappongono senza che uno sia dentro l'altro
-Region {} cannot belong to a model option	La regione {} non può appartenere a un'opzione di modello
-Region {} on page {}: {}	Regione {} nella pagina {}: {}
+Region {} on page {} encloses no area	La regione {} nella pagina {} non racchiude alcuna area
+Region {} on page {} has a corner more than {} mm from the origin	La regione {} nella pagina {} ha un vertice a più di {} mm dall'origine
+Region {} on page {} has a corner that is no finite number	La regione {} nella pagina {} ha un vertice che non è un numero finito
+Region {} on page {} has fewer than 3 corners	La regione {} nella pagina {} ha meno di 3 vertici
+Region {} on page {} has more than {} corners	La regione {} nella pagina {} ha più di {} vertici
 Regions {} and {} on page {} overlap without one lying inside the other	Le regioni {} e {} nella pagina {} si sovrappongono senza che una sia dentro l'altra
 Relay / contactor coil	Bobina relè / contattore
 Relay coil (NFPA)	Bobina relè (NFPA)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	La netlist non ha alcun comp
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	La netlist non ha connettori (riferimenti J, P, X, CN, TB): indicare i componenti i cui pin sono le connessioni della scheda
 The next free id is already in use	Il prossimo ID libero è già in uso
 The option needs a name	L'opzione richiede un nome
+The outline of region {} on page {} crosses itself	Il contorno della regione {} nella pagina {} si interseca
 The outline of the region crosses itself	Il contorno della regione interseca se stesso
 The outline of the region encloses no area	Il contorno della regione non racchiude alcuna area
 The page needs a number	La pagina richiede un numero
@@ -2247,7 +2253,6 @@ not routed: {}	non instradato: {}
 on the door	sulla porta
 on the left	a sinistra
 on the right	a destra
-only the format number changed	è cambiato solo il numero di formato
 orange	arancione
 over the door hinge, direct	attraverso la cerniera della porta, diretto
 over the door hinge, via cable ducts	attraverso la cerniera della porta, tramite canaline
@@ -2356,6 +2361,7 @@ yellow	giallo
 {} planned devices are not in the schematic yet	{} dispositivi pianificati non sono ancora nello schema
 {} poles	{} poli
 {} protective devices of the mains have no breaking capacity data	{} dispositivi di protezione della rete non hanno dati sul potere di interruzione
+{} regions were left out: a region cannot belong to a model option	{} regioni sono state tralasciate: una regione non può appartenere a un'opzione di modello
 {} report references converted to report names	{} riferimenti ai report convertiti in nomi di report
 {} rooms, doors and devices of floor plans that found no place in the layout	{} locali, porte e apparecchi di piante che non hanno trovato posto nello spazio di montaggio
 {} s	{} s

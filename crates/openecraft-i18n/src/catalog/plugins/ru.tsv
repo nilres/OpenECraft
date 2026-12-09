@@ -280,7 +280,7 @@ Draw wires to the connection points facing its free arms	Провести про
 Drawing	Чертёж
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб чертежа: реальная длина на миллиметр листа, например 50 для 1 : 50 (размеры фигур, новые размерные линии)
 Draws a circuit from a description on a new page	Рисует цепь по описанию на новом листе
-Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Рисует область с контуром любой формы: устройства, главная функция которых лежит в ней, получают её обозначения структуры вместо обозначений страницы
+Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Рисует область с контуром любой формы: устройства, главная функция которых лежит в ней, получают её обозначения структуры вместо обозначений листа
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Рисует провод между двумя точками подключения, например от -K1:A1 к -S1:14 (#id:pin для неоднозначных, имя для потенциалов, 1, 2… для точек без обозначения)
 Draws a wire through two or more points	Рисует провод через две или более точек
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Рисует провода на листах схем и при экспорте в PDF / SVG их цветом или чёрным
@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Гиперссылка (URL)
 IP address or bus address	IP-адрес или адрес на шине
 IT system with distributed neutral	Система IT с распределённой нейтралью
-Id of a symbol on the page: the regions at its insertion point are listed	Id символа на странице: перечисляются области в его точке вставки
+Id of a symbol on the page: the regions at its insertion point are listed	Id символа на листе: перечисляются области в его точке вставки
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id одного символа клеммы (см. get_strip): ярус задаётся только на этом символе, так что клеммы с одним обозначением на нескольких ярусах могут различаться; перемычка принадлежит ключу клеммы (обозначение@ярус)
 Id of the door or window (as listed by list_rooms)	Id двери или окна (как в list_rooms)
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Выводит список свойств объекта с их значениями и источником
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Выводит список определений свойств (встроенных и пользовательских) с классом объекта, группой, типом и единицей измерения
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Перечисляет опорные чертежи (DXF / DWG других специальностей) страниц и уровней с их размещением и слоями
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Перечисляет области страницы (или всех страниц) с их контуром, тем, что они задают, и устройствами, которые это получают
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Перечисляет области листа (или всех листов) с их контуром, тем, что они задают, и устройствами, которые это получают
 Lists the report blocks with their report, scheme, groups and generated pages	Выводит список блоков отчётов с их отчётом, схемой, группами и созданными листами
 Lists the report schemes (named report forms) with their settings	Выводит список схем отчётов (именованных форм отчётов) с их настройками
 Lists the reports (built-in and of plugins): name for report and title	Выводит список отчётов (встроенных и из плагинов): имя для report и заголовок
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
 Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Тип области: structure_box (по умолчанию), device_box, macro_box, mounting_panel или собственный ключ
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Тип области: structure_box (по умолчанию), device_box, macro_box, mounting_panel или собственный ключ; пока он только группирует области для проверки перекрытий, каждый тип задаёт обозначения структуры как рамка структуры
 Regions	Области
 Relative humidity of the ambient air in % (0: no condensation check)	Относительная влажность окружающего воздуха в % (0: без проверки конденсации)
 Release instead of freeze	Освободить вместо фиксации
@@ -1156,6 +1156,7 @@ The text height must be at least 0.5 mm	Высота текста должна �
 The time of a motion has to be between 0.01 and 3600 s	Время движения должно быть от 0,01 до 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Два плеча угла, вертикальное и горизонтальное, например down left (по умолчанию: по проводам в этой точке, иначе down right)
 The value must be a number	Значение должно быть числом
+The value of {} must be a text, a number or true/false	Значение {} должно быть текстом, числом или true/false
 The value; empty removes the project's value	Значение; пустое удаляет значение проекта
 The width factor must be from 0.1 to 10	Коэффициент ширины должен быть от 0,1 до 10
 The wire has no length	У соединения нет длины
@@ -1351,7 +1352,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} and {} are needed together	{} и {} требуются вместе
 {} cannot be bayed to itself	{} нельзя пристыковать к самому себе
 {} cannot be mounted on the {}	{} нельзя установить на: {}
-{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} не может получать значение области: это могут только свойства устройств и функций без формата, допускающие значение для объекта
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} не может получать значение области: это могут только свойства устройств, функций, клемм и точек подключения ПЛК без формата, допускающие значение для объекта
 {} exists already: pass merge to make both one identifier	{} уже существует: укажите merge, чтобы объединить оба в один идентификатор
 {} has no enclosure bayed to its right side	К {} справа не пристыкован ни один шкаф
 {} has no enclosure system; give one	У {} нет системы корпусов; укажите её

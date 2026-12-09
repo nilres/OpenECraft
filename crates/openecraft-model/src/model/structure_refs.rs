@@ -1,4 +1,4 @@
-//! The two written forms of the structure identifiers of pages and structure boxes
+//! The two written forms of the structure identifiers of pages, structure boxes and regions
 //! (roadmap 2.2a PR 3, `docs/architecture.md`).
 //!
 //! In memory a page keeps its identifiers as text (`Page::function` …), the only copy.

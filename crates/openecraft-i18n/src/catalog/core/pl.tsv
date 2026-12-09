@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Szafy sterownicze w szeregu
 9 · Electrical room	9 · Pomieszczenie elektryczne
 A corner of the region is no finite number	Narożnik obszaru nie jest liczbą skończoną
+A corner of the region lies more than {} mm from the origin	Narożnik obszaru leży dalej niż {} mm od początku układu
 A device tag must not be empty	Oznaczenie urządzenia nie może być puste
 A harness or a cable accessory shows a tag other than the name of its device	Wiązka przewodów lub akcesorium kabla pokazuje oznaczenie inne niż nazwa jego urządzenia
 A let line is a variable, not an element	Wiersz let to zmienna, a nie element
@@ -31,6 +32,7 @@ A name expected instead of {}	Oczekiwano nazwy zamiast {}
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
+A region cannot belong to a model option	Obszar nie może należeć do opcji modelu
 A region has at most {} corners	Obszar ma co najwyżej {} narożników
 A region needs at least 3 corners	Obszar wymaga co najmniej 3 narożników
 A room goes before or after another room	Pomieszczenie można przenieść tylko przed inne pomieszczenie lub za nie
@@ -1543,8 +1545,11 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Odsyłacz do innej strony
 Region	Obszar
 Region {} and structure box {} on page {} overlap without one lying inside the other	Obszar {} i ramka struktury {} na stronie {} nakładają się, choć żadne nie leży w drugim
-Region {} cannot belong to a model option	Obszar {} nie może należeć do opcji modelu
-Region {} on page {}: {}	Obszar {} na stronie {}: {}
+Region {} on page {} encloses no area	Obszar {} na stronie {} nie obejmuje żadnej powierzchni
+Region {} on page {} has a corner more than {} mm from the origin	Obszar {} na stronie {} ma narożnik dalej niż {} mm od początku układu
+Region {} on page {} has a corner that is no finite number	Obszar {} na stronie {} ma narożnik, który nie jest liczbą skończoną
+Region {} on page {} has fewer than 3 corners	Obszar {} na stronie {} ma mniej niż 3 narożniki
+Region {} on page {} has more than {} corners	Obszar {} na stronie {} ma więcej niż {} narożników
 Regions {} and {} on page {} overlap without one lying inside the other	Obszary {} i {} na stronie {} nakładają się, choć żaden nie leży w drugim
 Relay / contactor coil	Cewka przekaźnika / stycznika
 Relay coil (NFPA)	Cewka przekaźnika (NFPA)
@@ -1940,6 +1945,7 @@ The netlist has no component {} with connected pins	Lista połączeń nie zawier
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
 The option needs a name	Opcja wymaga nazwy
+The outline of region {} on page {} crosses itself	Obrys obszaru {} na stronie {} przecina sam siebie
 The outline of the region crosses itself	Obrys obszaru przecina sam siebie
 The outline of the region encloses no area	Obrys obszaru nie obejmuje żadnej powierzchni
 The page needs a number	Strona wymaga numeru
@@ -2265,7 +2271,6 @@ not routed: {}	nie poprowadzono: {}
 on the door	na drzwiach
 on the left	po lewej
 on the right	po prawej
-only the format number changed	zmienił się tylko numer formatu
 orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
@@ -2374,6 +2379,7 @@ yellow	żółty
 {} planned devices are not in the schematic yet	Zaplanowane urządzenia, których jeszcze nie ma na schemacie: {}
 {} poles	Bieguny: {}
 {} protective devices of the mains have no breaking capacity data	Urządzenia zabezpieczające sieci bez danych o zdolności wyłączania: {}
+{} regions were left out: a region cannot belong to a model option	Pominięto obszary ({}): obszar nie może należeć do opcji modelu
 {} report references converted to report names	Przekonwertowano odwołania do raportów na nazwy raportów: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Pomieszczenia, drzwi i urządzenia z rzutów, które nie znalazły miejsca w przestrzeni montażowej: {}
 {} s	{} s

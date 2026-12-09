@@ -200,7 +200,7 @@ fn old_state_files_have_unknown_metadata() {
 fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let dir = temp_dir("newer");
     let mut store = Store::open(&dir).unwrap();
-    let newer = Project { format: FORMAT + 1, ..Default::default() };
+    let newer = Project { format: openecraft_core::model::NEWEST_FORMAT + 1, ..Default::default() };
     let err = store.create("Plant", newer.clone(), "anna", 100, None).unwrap_err();
     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
     assert!(err.to_string().contains("Update the server"), "{err}");
@@ -210,8 +210,8 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
     // Its sections are of a kind this version cannot read: the format is checked first.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", FORMAT + 1), 1);
-    assert!(text.contains(&format!("\"format\": {},", FORMAT + 1)));
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", openecraft_core::model::NEWEST_FORMAT + 1), 1);
+    assert!(text.contains(&format!("\"format\": {},", openecraft_core::model::NEWEST_FORMAT + 1)));
     assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();
@@ -222,7 +222,7 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     store.create("Newer", Project::default(), "anna", 300, None).unwrap();
     let index = index(&dir, "Newer");
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (FORMAT + 1).into();
+    file["project"]["format"] = (openecraft_core::model::NEWEST_FORMAT + 1).into();
     let text = serde_json::to_string(&file).unwrap();
     std::fs::write(&index, &text).unwrap();
     let mut reopened = Store::open(&dir).unwrap();

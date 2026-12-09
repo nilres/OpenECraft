@@ -22,6 +22,7 @@
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
 A corner of the region is no finite number	Угол области не является конечным числом
+A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
@@ -31,6 +32,7 @@ A name expected instead of {}	Вместо {} ожидается имя
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A region cannot belong to a model option	Область не может принадлежать опции модели
 A region has at most {} corners	У области не более {} углов
 A region needs at least 3 corners	Области нужно не менее 3 углов
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
@@ -1530,10 +1532,13 @@ Redundancy	Резервирование
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорный чертёж (имя или id): страница, которая содержит его в своих координатах, чтобы другая специальность приняла его как внешнюю ссылку
 Reference to another page	Ссылка на другой лист
 Region	Область
-Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на странице {} перекрываются, но ни одна не лежит внутри другой
-Region {} cannot belong to a model option	Область {} не может принадлежать опции модели
-Region {} on page {}: {}	Область {} на странице {}: {}
-Regions {} and {} on page {} overlap without one lying inside the other	Области {} и {} на странице {} перекрываются, но ни одна не лежит внутри другой
+Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на листе {} перекрываются, но ни одна не лежит внутри другой
+Region {} on page {} encloses no area	Область {} на листе {} не охватывает никакой площади
+Region {} on page {} has a corner more than {} mm from the origin	У области {} на листе {} есть угол дальше {} мм от начала координат
+Region {} on page {} has a corner that is no finite number	У области {} на листе {} есть угол, не являющийся конечным числом
+Region {} on page {} has fewer than 3 corners	У области {} на листе {} меньше 3 углов
+Region {} on page {} has more than {} corners	У области {} на листе {} больше {} углов
+Regions {} and {} on page {} overlap without one lying inside the other	Области {} и {} на листе {} перекрываются, но ни одна не лежит внутри другой
 Relay / contactor coil	Катушка реле / контактора
 Relay coil (NFPA)	Катушка реле (NFPA)
 Relay coil K (GOST)	Катушка реле K (ГОСТ)
@@ -1923,6 +1928,7 @@ The netlist has no component {} with connected pins	В списке цепей �
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
 The option needs a name	Для опции требуется имя
+The outline of region {} on page {} crosses itself	Контур области {} на листе {} пересекает сам себя
 The outline of the region crosses itself	Контур области пересекает сам себя
 The outline of the region encloses no area	Контур области не охватывает площади
 The page needs a number	Для листа требуется номер
@@ -2247,7 +2253,6 @@ not routed: {}	не проложено: {}
 on the door	на двери
 on the left	слева
 on the right	справа
-only the format number changed	изменился только номер формата
 orange	оранжевый
 over the door hinge, direct	через петлю двери, напрямую
 over the door hinge, via cable ducts	через петлю двери, по кабельным каналам
@@ -2356,6 +2361,7 @@ yellow	жёлтый
 {} planned devices are not in the schematic yet	Запланированных устройств, которых ещё нет на схеме: {}
 {} poles	Полюсов: {}
 {} protective devices of the mains have no breaking capacity data	Защитных устройств сети без данных об отключающей способности: {}
+{} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не может принадлежать опции модели
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Помещения, двери и устройства с планов, не нашедшие места в монтажном пространстве: {}
 {} s	{} s

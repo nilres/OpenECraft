@@ -602,7 +602,7 @@ impl App {
                         tr_fmt!("inherited from structure box {}", ids)
                     }
                     openecraft_core::structure::Source::Region(id) => {
-                        let name = page.regions.iter().find(|r| r.id == id).map(openecraft_core::structure_boxes::region_name).unwrap_or_default();
+                        let name = page.regions.iter().find(|r| r.id == id).map(|r| openecraft_core::structure_boxes::region_name(page, r)).unwrap_or_default();
                         tr_fmt!("inherited from region {}", name)
                     }
                     openecraft_core::structure::Source::Device => tr("set on the device").to_string(),

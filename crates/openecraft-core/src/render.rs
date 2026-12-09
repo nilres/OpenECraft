@@ -389,22 +389,29 @@ pub fn draw_region(d: &mut dyn Draw, r: &crate::model::region::Region, ink: Ink)
 /// Dash-dot line (long dash, gap, dot, gap) as single strokes, so that every back end
 /// draws it alike.
 fn dash_dot(d: &mut dyn Draw, a: P, b: P, width: f32, ink: Ink) {
-    let len = a.dist(b);
-    if len <= 0.0 {
+    // One pattern is a dash and a dot with their gaps; positions are counted from the start in
+    // f64, so a long edge neither loses its steps nor loops, and an edge longer than the most
+    // patterns (a file written without the limits of the outline) is drawn solid.
+    const PATTERN: f64 = 8.8;
+    const MAX_PATTERNS: f64 = 20_000.0;
+    let len = (a.dist(b)) as f64;
+    if !len.is_finite() || len <= 0.0 {
         return;
     }
-    let dir = (b - a) * (1.0 / len);
-    let pattern = [(6.0, true), (1.2, false), (0.4, true), (1.2, false)];
-    let mut t = 0.0;
-    let mut i = 0;
-    while t < len {
-        let (l, ink_on) = pattern[i % pattern.len()];
-        let e = (t + l).min(len);
-        if ink_on {
-            d.line(a + dir * t, a + dir * e, width, ink, false);
+    if len / PATTERN > MAX_PATTERNS {
+        d.line(a, b, width, ink, false);
+        return;
+    }
+    let at = |t: f64| a + (b - a) * ((t / len) as f32);
+    for k in 0..(len / PATTERN).ceil() as u32 {
+        let base = k as f64 * PATTERN;
+        for (start, l) in [(0.0, 6.0), (7.2, 0.4)] {
+            let s = base + start;
+            if s >= len {
+                break;
+            }
+            d.line(at(s), at((s + l).min(len)), width, ink, false);
         }
-        t = e;
-        i += 1;
     }
 }
 

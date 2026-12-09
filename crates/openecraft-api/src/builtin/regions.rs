@@ -11,6 +11,7 @@ use openecraft_core::model::{Page, Project};
 use openecraft_core::properties;
 use openecraft_core::structure::{self, Aspect, Giver};
 use openecraft_core::symbols::Func;
+use openecraft_core::symlib::Symbols;
 use openecraft_core::structure_boxes;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -29,7 +30,7 @@ impl Plugin for Regions {
 
 const ID: Param = param("id", Kind::Int, tr_const!("Id of the region"));
 const NAME: Param = optional("name", Kind::Str, tr_const!("Name of the region"));
-const KIND: Param = optional("kind", Kind::Str, tr_const!("Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own"));
+const KIND: Param = optional("kind", Kind::Str, tr_const!("Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box"));
 const VALUES: Param = optional("values", Kind::Object, tr_const!("Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one"));
 const ASSIGNMENT: Param = optional("assignment", Kind::Str, tr_const!("Functional assignment (==) the region gives; empty = inherited"));
 const FUNCTION: Param = optional("function", Kind::Str, tr_const!("Function (=) the region gives; empty = inherited"));
@@ -96,14 +97,14 @@ fn points_json(r: &Region) -> Value {
 /// The devices whose main function lies in `r` and take something from it: its structure
 /// identifiers where it is the innermost giver (as `list_structure_boxes` lists those of a box), or
 /// a value where it is the innermost region that has one for the key.
-fn devices_inside(prj: &Project, pg: &Page, r: &Region) -> Vec<String> {
-    let symbols = prj.symbol_table();
+fn devices_inside(symbols: &Symbols, pg: &Page, r: &Region) -> Vec<String> {
     let holds = |q| {
-        let gives_value = || {
-            let around = pg.regions_at(q);
-            r.values.keys().any(|k| around.iter().find(|o| o.values.get(k).is_some_and(|v| !v.is_empty())).is_some_and(|o| o.id == r.id))
-        };
-        (r.gives_structure() && structure::innermost_giver(pg, q) == Some(Giver::Region(r.id))) || gives_value()
+        if !r.contains(q) {
+            return false;
+        }
+        let around = pg.regions_at(q);
+        let gives_value = r.values.keys().any(|k| around.iter().find(|o| o.values.get(k).is_some_and(|v| !v.is_empty())).is_some_and(|o| o.id == r.id));
+        gives_value || (r.gives_structure() && structure::listed_under(pg, q) == Some(Giver::Region(r.id)))
     };
     let mut tags: Vec<String> = pg
         .symbols
@@ -116,7 +117,7 @@ fn devices_inside(prj: &Project, pg: &Page, r: &Region) -> Vec<String> {
     tags
 }
 
-fn region_json(prj: &Project, page: usize, r: &Region) -> Value {
+fn region_json(prj: &Project, symbols: &Symbols, page: usize, r: &Region) -> Value {
     let pg = &prj.pages[page];
     let aspects: serde_json::Map<String, Value> = Aspect::ALL.into_iter().filter(|a| !r.assigns.get(*a).is_empty()).map(|a| (a.key().to_string(), json!(r.assigns.get(a)))).collect();
     json!({
@@ -128,7 +129,7 @@ fn region_json(prj: &Project, page: usize, r: &Region) -> Value {
         "identifiers": r.identifiers(),
         "aspects": aspects,
         "values": r.values,
-        "devices": devices_inside(prj, pg, r),
+        "devices": devices_inside(symbols, pg, r),
     })
 }
 
@@ -137,7 +138,8 @@ fn list_regions(prj: &Project, a: &Args) -> Result<Value, String> {
         Some(name) => vec![page_index(prj, name)?],
         None => (0..prj.pages.len()).collect(),
     };
-    Ok(Value::Array(pages.into_iter().flat_map(|i| prj.pages[i].regions.iter().map(move |r| region_json(prj, i, r))).collect()))
+    let symbols = prj.symbol_table();
+    Ok(Value::Array(pages.into_iter().flat_map(|i| prj.pages[i].regions.iter().map(|r| region_json(prj, &symbols, i, r)).collect::<Vec<_>>()).collect()))
 }
 
 fn regions_at(prj: &Project, a: &Args) -> Result<Value, String> {
@@ -155,8 +157,8 @@ fn regions_at(prj: &Project, a: &Args) -> Result<Value, String> {
 }
 
 fn polygon(a: &Args) -> Result<Vec<P>, String> {
-    let poly: Vec<P> = a.points("points").into_iter().map(|[x, y]| p(x, y)).collect();
-    region::check_polygon(&poly)?;
+    let poly = region::without_closing_corner(a.points("points").into_iter().map(|[x, y]| p(x, y)).collect());
+    region::check_polygon(&poly).map_err(region::Fault::message)?;
     Ok(poly)
 }
 
@@ -185,7 +187,8 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
             let text = match v {
                 Value::String(s) => s.clone(),
                 Value::Null => String::new(),
-                other => other.to_string(),
+                Value::Number(_) | Value::Bool(_) => v.to_string(),
+                Value::Array(_) | Value::Object(_) => return Err(tr_fmt!("The value of {} must be a text, a number or true/false", key)),
             };
             // A value is always removed, also one of a property that no longer takes region values.
             if text.trim().is_empty() {
@@ -210,7 +213,7 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
 /// Lets the devices follow the changed regions; the answer lists those that could not.
 fn after_change(prj: &mut Project, before: &Project, page: usize, id: u64) -> Value {
     let kept = structure_boxes::follow(prj, before);
-    let mut v = prj.pages[page].regions.iter().find(|r| r.id == id).map_or(json!({ "deleted": id }), |r| region_json(prj, page, r));
+    let mut v = prj.pages[page].regions.iter().find(|r| r.id == id).map_or(json!({ "deleted": id }), |r| region_json(prj, &prj.symbol_table(), page, r));
     if !kept.is_empty() {
         v["kept"] = json!(kept);
     }
