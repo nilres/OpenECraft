@@ -4,6 +4,7 @@
 (no structure)	(keine Struktur)	(sans structure)	(sin estructura)
 (optional)	(optional)	(facultatif)	(opcional)
 --json needs a JSON object	--json erwartet ein JSON-Objekt	--json attend un objet JSON	--json necesita un objeto JSON
+2D view	2D-Ansicht	Vue 2D	Vista 2D
 3D model	3D-Modell	Modèle 3D	Modelo 3D
 3D routing	3D-Verlegung	Routage 3D	Enrutado 3D
 3D view	3D-Ansicht	Vue 3D	Vista 3D
@@ -156,6 +157,7 @@ DXF drawing	DXF-Zeichnung	Dessin DXF	Dibujo DXF
 Dark	Dunkel	Sombre	Oscuro
 Data portal	Data Portal	Portail de données	Portal de datos
 Data type	Datentyp	Type de données	Tipo de datos
+Datasheet	Datenblatt	Fiche technique	Hoja de datos
 Date	Datum	Date	Fecha
 Default value	Vorgabewert	Valeur par défaut	Valor por defecto
 Degree of protection	Schutzart	Indice de protection	Grado de protección
@@ -200,6 +202,7 @@ Drawings	Zeichnungen	Dessins	Dibujos
 Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drilling pattern {}	Bohrbild {}	Plan de perçage {}	Patrón de taladrado {}
 EMC clearance	EMV-Abstand	Distance CEM	Distancia CEM
+EPLAN macro	EPLAN-Makro	Macro EPLAN	Macro de EPLAN
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal und andere Namen sind Marken ihrer Inhaber. OpenECraft ist ein unabhängiges Projekt.	EPLAN, TIA Portal et les autres noms sont des marques de leurs propriétaires. OpenECraft est un projet indépendant.	EPLAN, TIA Portal y otros nombres son marcas de sus propietarios. OpenECraft es un proyecto independiente.
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
@@ -708,6 +711,7 @@ Select a part in the tree or create a new one.	Wählen Sie einen Artikel im Baum
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensor	Sensor	Capteur	Sensor
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores
+Series	Baureihe	Série	Serie
 Server	Server	Serveur	Servidor
 Service space	Serviceraum	Espace de service	Espacio de servicio
 Settings	Einstellungen	Paramètres	Ajustes

@@ -4,6 +4,7 @@
 (no structure)	(nincs struktúra)
 (optional)	(nem kötelező)
 --json needs a JSON object	A --json JSON-objektumot vár
+2D view	2D nézet
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
@@ -145,6 +146,7 @@ DXF drawing	DXF-rajz
 Dark	Sötét
 Data portal	Adatportál
 Data type	Adattípus
+Datasheet	Adatlap
 Date	Dátum
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
@@ -185,6 +187,7 @@ Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
 Drawings	Rajzok
 EMC clearance	EMC-távolság
+EPLAN macro	EPLAN makró
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
@@ -652,6 +655,7 @@ Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fáb
 Selection list	Választéklista
 Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
+Series	Sorozat
 Server	Szerver
 Service space	Szervizterület
 Settings	Beállítások
