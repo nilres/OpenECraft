@@ -23,6 +23,12 @@ pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
 /// A project reopened at the start shows the page that was shown when the editor ended.
 pub const REOPEN_PAGE: &str = "project.reopen_last_page";
 
+/// A setting of this computer alone: it is asked before a project is open, so the project
+/// level neither takes nor gives a value ([`REOPEN_PROJECT`], [`REOPEN_PAGE`]).
+pub fn machine_only(key: &str) -> bool {
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE)
+}
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
@@ -259,6 +265,9 @@ pub fn project_values(prj: &Project) -> Values {
 /// The project's own value of a setting (the project level), else that of the field of
 /// older versions.
 pub fn project_value(prj: &Project, key: &str) -> Option<String> {
+    if machine_only(key) {
+        return None;
+    }
     properties::stored(prj, &Object::Project, key).map(|v| v.into_owned()).or_else(|| legacy(prj, key))
 }
 

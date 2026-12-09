@@ -447,7 +447,6 @@ Off	Dezactivat
 On	Activat
 Only rows containing this text	Doar rândurile care conțin acest text
 Only web and e-mail addresses (http, https, mailto) are links	Doar adresele web și de e-mail (http, https, mailto) sunt linkuri
-Open the last page of the reopened project	Deschide ultima pagină a proiectului redeschis
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft este oferit fără garanție. Calculele și verificările sale sprijină proiectarea; o persoană calificată trebuie să verifice rezultatele în raport cu standardele și reglementările aplicabile.
 Operating pressure	Presiune de lucru
@@ -662,6 +661,7 @@ Short-circuit current	Curent de scurtcircuit
 Short-circuit voltage	Tensiune de scurtcircuit
 Show history	Afișare istoric
 Show the logos of the catalogs	Afișare logouri ale cataloagelor
+Show the page that was open last in the reopened project	Afișează în proiectul redeschis pagina deschisă ultima dată
 Show the row after the column	Afișare rând după coloană
 Side	Parte
 Sign in	Conectare

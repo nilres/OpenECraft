@@ -1321,7 +1321,6 @@ Locking…	Blocco in corso…
 Logic	Logica
 Logo on the cover page	Logo nel frontespizio
 Longer values are drawn smaller (0 = no limit)	I valori più lunghi vengono disegnati più piccoli (0 = nessun limite)
-Looked for at every start of this installation ({})	Cercato a ogni avvio di questa installazione ({})
 Looking for updates…	Ricerca di aggiornamenti…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Cerca una nuova versione di OpenECraft su GitHub; Impostazioni › Aggiornamenti decide se viene installata in background
 Loop	Loop
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	Il 
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
 The horizontal wire	Il filo orizzontale
 The input reads its connection again, the output follows the program	L'ingresso legge di nuovo il suo collegamento, l'uscita segue il programma
+The installation file {} could not be read and switches nothing	Il file di installazione {} non è stato letto e non cambia nulla
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
 The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
 The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Aggiorna i collegamenti degli articoli dagli 
 Update report blocks	Aggiorna blocchi di report
 Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
+Updates are looked for at every start of this installation ({})	Gli aggiornamenti vengono cercati a ogni avvio di questa installazione ({})
 Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
 Upgrade	Converti
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	i dati del progetto (elenco pagi
 then	allora
 unknown	sconosciuta
 unsaved	non salvato
-update_check must be true or false, not {}	update_check deve essere true o false, non {}
 value set…	set di valori…
 vertical	verticale
 with bus cables	con cavi bus

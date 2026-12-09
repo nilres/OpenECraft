@@ -2304,6 +2304,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a setting of this computer: set it with set_setting_level	{} er en indstilling for denne computer: angiv den med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}

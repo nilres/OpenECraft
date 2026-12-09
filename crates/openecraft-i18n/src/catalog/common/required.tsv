@@ -494,7 +494,6 @@ On	Ein	Activé	Activado
 Only rows containing this text	Nur Zeilen mit diesem Text	Seulement les lignes contenant ce texte	Solo filas que contienen este texto
 Only rows containing this text, or rows whose property satisfies a comparison such as power > 2 kW	Nur Zeilen mit diesem Text oder Zeilen, deren Eigenschaft einen Vergleich wie power > 2 kW erfüllt	Seulement les lignes contenant ce texte ou dont la propriété satisfait une comparaison comme power > 2 kW	Solo filas que contienen este texto o cuya propiedad cumple una comparación como power > 2 kW
 Only web and e-mail addresses (http, https, mailto) are links	Nur Web- und E-Mail-Adressen (http, https, mailto) sind Links	Seules les adresses web et e-mail (http, https, mailto) sont des liens	Solo las direcciones web y de correo (http, https, mailto) son enlaces
-Open the last page of the reopened project	Die letzte Seite des wieder geöffneten Projekts öffnen	Ouvrir la dernière page du projet rouvert	Abrir la última página del proyecto reabierto
 OpenECraft	OpenECraft	OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wird ohne Gewährleistung bereitgestellt. Seine Berechnungen und Prüfungen unterstützen die Planung; eine Fachkraft muss die Ergebnisse anhand der geltenden Normen und Vorschriften prüfen.	OpenECraft est fourni sans garantie. Ses calculs et ses contrôles assistent l'étude ; une personne qualifiée doit vérifier les résultats au regard des normes et des règlements applicables.	OpenECraft se ofrece sin garantía. Sus cálculos y comprobaciones ayudan en el diseño; una persona cualificada debe verificar los resultados conforme a las normas y los reglamentos aplicables.
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
@@ -718,6 +717,7 @@ Short-circuit current	Kurzschlussstrom	Courant de court-circuit	Corriente de cor
 Short-circuit voltage	Kurzschlussspannung	Tension de court-circuit	Tensión de cortocircuito
 Show history	Verlauf anzeigen	Afficher l'historique	Mostrar historial
 Show the logos of the catalogs	Logos der Kataloge anzeigen	Afficher les logos des catalogues	Mostrar los logotipos de los catálogos
+Show the page that was open last in the reopened project	Im wieder geöffneten Projekt die zuletzt gezeigte Seite zeigen	Afficher la page affichée en dernier dans le projet rouvert	Mostrar la página mostrada por última vez en el proyecto reabierto
 Show the row after the column	Zeile nach der Spalte anzeigen	Afficher la ligne après la colonne	Mostrar la fila después de la columna
 Side	Seite	Côté	Lado
 Sign in	Anmelden	Se connecter	Iniciar sesión

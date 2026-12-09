@@ -179,6 +179,8 @@ impl App {
                     self.notify_ok(ctx, note);
                 }
                 (up.open)(self, ctx);
+                // A project reopened at the start shows its last page after the upgrade too.
+                self.apply_pending_page();
             }
             Err(e) => self.not_kept(ctx, up, e),
         }

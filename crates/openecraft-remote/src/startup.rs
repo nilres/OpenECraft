@@ -106,11 +106,51 @@ pub fn plan(startup: &Startup, file: Option<&str>, server: Option<&ServerProject
     }
 }
 
-/// The setting of the levels of this computer whether to reopen the last project
-/// ([`settings::REOPEN_PROJECT`]) and the level it comes from; `None` while no level has a
-/// value. The project level does not count: it is asked before a project is open.
-pub fn reopen_setting() -> Option<(bool, SettingLevel)> {
-    settings::outer(settings::REOPEN_PROJECT).map(|(v, level)| (v == "true", level))
+/// The values of the levels of this computer for [`settings::REOPEN_PROJECT`]. The project
+/// level does not count: it is asked before a project is open.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Reopen {
+    /// The user's own value.
+    pub user: Option<bool>,
+    /// The value of the workstation, else of the company, and its level.
+    pub machine: Option<(bool, SettingLevel)>,
+}
+
+impl Reopen {
+    /// The values of the levels in place.
+    pub fn installed() -> Reopen {
+        let levels = settings::installed();
+        let value = |level: SettingLevel| Some(levels.of(level)?.get(settings::REOPEN_PROJECT)? == "true");
+        Reopen {
+            user: value(SettingLevel::User),
+            machine: [SettingLevel::Workstation, SettingLevel::Company].into_iter().find_map(|l| Some((value(l)?, l))),
+        }
+    }
+
+    /// The value that decides and its level; `None`: the stored choice of Settings › On
+    /// startup decides. The user's value wins; a choice the user made in Settings (anything
+    /// but the default) wins over the workstation and the company, whose value counts only
+    /// while the user never chose.
+    pub fn deciding(&self, stored: &Startup) -> Option<(bool, SettingLevel)> {
+        self.user.map(|on| (on, SettingLevel::User)).or(self.machine.filter(|_| *stored == Startup::default()))
+    }
+
+    /// The value of the user level to write when Settings › On startup changes the stored
+    /// choice from `before` to `after`: `None` when whether the last project is reopened does
+    /// not change, `""` (remove the user's value) when the other levels and the stored choice
+    /// already give the result, else `"true"` / `"false"`.
+    pub fn user_value(&self, before: &Startup, after: &Startup) -> Option<&'static str> {
+        let reopens = |stored: &Startup, r: &Reopen| effective(stored, r) == Startup::ReopenLast;
+        let wanted = after.mode() == Mode::ReopenLast;
+        if reopens(before, self) == wanted && reopens(after, self) == wanted {
+            return None;
+        }
+        let without = Reopen { user: None, ..*self };
+        if reopens(after, &without) == wanted {
+            return self.user.is_some().then_some("");
+        }
+        Some(if wanted { "true" } else { "false" })
+    }
 }
 
 /// The page of a project reopened at the start is shown again ([`settings::REOPEN_PAGE`]
@@ -119,11 +159,10 @@ pub fn reopen_page_setting() -> bool {
     settings::outer(settings::REOPEN_PAGE).is_some_and(|(v, _)| v == "true")
 }
 
-/// What the start does: a value of the settings levels ([`reopen_setting`]) wins over the
-/// choice stored by Settings › On startup. On, the last project is reopened; off, a stored
-/// *Reopen last project* shows the start page instead and the other choices stay.
-pub fn effective(stored: &Startup, reopen: Option<bool>) -> Startup {
-    match reopen {
+/// What the start does ([`Reopen::deciding`]): on, the last project is reopened; off, a
+/// stored *Reopen last project* shows the start page instead and the other choices stay.
+pub fn effective(stored: &Startup, reopen: &Reopen) -> Startup {
+    match reopen.deciding(stored).map(|(on, _)| on) {
         Some(true) => Startup::ReopenLast,
         Some(false) if *stored == Startup::ReopenLast => Startup::ProjectManager,
         _ => stored.clone(),
@@ -139,10 +178,13 @@ pub fn last_page(prj: &Project, last: u64, reopen_page: bool) -> Option<usize> {
     prj.pages.iter().position(|p| p.id == last)
 }
 
-/// The file of the restored project when it is gone (`exists` says it is not there any
-/// more): the start does not show the copy of a file that was moved or deleted.
-pub fn gone(file: Option<&str>, exists: impl Fn(&str) -> bool) -> Option<&str> {
-    file.filter(|f| !exists(f))
+/// The file of the restored project when it is gone: the start does not show the copy of
+/// a file that was moved or deleted. `there` tells whether a path is there, `None` when it
+/// cannot tell (an offline network drive, no right to the folder): only a definite "not
+/// there" counts. A relative path (of a program before paths were kept absolute) depends
+/// on the folder the editor started in and is not judged.
+pub fn gone(file: Option<&str>, there: impl Fn(&str) -> Option<bool>) -> Option<&str> {
+    file.filter(|f| std::path::Path::new(f).is_absolute() && there(f) == Some(false))
 }
 
 /// Where the open project comes from and where Save puts it.

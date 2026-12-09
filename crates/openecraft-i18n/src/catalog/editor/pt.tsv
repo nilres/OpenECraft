@@ -1321,7 +1321,6 @@ Locking…	Bloqueando…
 Logic	Lógica
 Logo on the cover page	Logotipo na capa
 Longer values are drawn smaller (0 = no limit)	Valores mais longos são desenhados menores (0 = sem limite)
-Looked for at every start of this installation ({})	Procurado a cada início desta instalação ({})
 Looking for updates…	Procurando atualizações…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Procura uma nova versão do OpenECraft no GitHub; Configurações › Atualizações decide se ela é instalada em segundo plano
 Loop	Malha
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	O f
 The format is empty: add its first part.	O formato está vazio: adicione a primeira parte.
 The horizontal wire	O fio horizontal
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
+The installation file {} could not be read and switches nothing	O arquivo de instalação {} não pôde ser lido e não altera nada
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The items selected on the page go along with the request	Os itens selecionados na página acompanham a solicitação
 The key {} cannot be written in a format.	A chave {} não pode ser escrita em um formato.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Atualizar vínculos de peças a partir de ite
 Update report blocks	Atualizar blocos de relatório
 Update {} changed macros	Atualizar {} macros alteradas
 Updates	Atualizações
+Updates are looked for at every start of this installation ({})	As atualizações são procuradas a cada início desta instalação ({})
 Updates the project parts with the current database data	Atualiza as peças do projeto com os dados atuais do banco de dados
 Updating the 3D routing	Atualizando o roteamento 3D
 Upgrade	Converter
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	os dados do projeto (lista de p�
 then	então
 unknown	desconhecido
 unsaved	não salvo
-update_check must be true or false, not {}	update_check deve ser true ou false, não {}
 value set…	conjunto de valores…
 vertical	vertical
 with bus cables	com cabos de barramento

@@ -441,7 +441,6 @@ Off	オフ
 On	オン
 Only rows containing this text	このテキストを含む行のみ
 Only web and e-mail addresses (http, https, mailto) are links	リンクにできるのは Web アドレスとメールアドレス（http、https、mailto）だけです
-Open the last page of the reopened project	再び開いたプロジェクトの前回のページを開く
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft は無保証で提供されます。計算とチェックは設計を支援するものであり、結果は有資格者が適用される規格と規制に照らして確認する必要があります。
 Operating pressure	使用圧力
@@ -655,6 +654,7 @@ Short-circuit current	短絡電流
 Short-circuit voltage	短絡インピーダンス電圧
 Show history	履歴を表示
 Show the logos of the catalogs	カタログのロゴを表示
+Show the page that was open last in the reopened project	再び開いたプロジェクトで前回開いていたページを表示する
 Show the row after the column	列の後に行を表示
 Side	側
 Sign in	サインイン

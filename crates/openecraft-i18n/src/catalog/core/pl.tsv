@@ -2323,6 +2323,7 @@ yellow	żółty
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
+{} is a setting of this computer: set it with set_setting_level	{} to ustawienie tego komputera: ustaw je za pomocą set_setting_level
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}

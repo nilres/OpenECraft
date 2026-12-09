@@ -24,6 +24,8 @@ impl App {
         self.remote.shared = Some(shared);
         self.remote.window = false;
         self.reconnect = None;
+        // The server project reopened at the start shows the page of the last session.
+        self.apply_pending_page();
         self.notify(ctx, self.remote.status.clone());
     }
 

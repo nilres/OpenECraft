@@ -323,9 +323,16 @@ fn the_setup_runs_silently_and_keeps_its_log() {
 fn the_installation_file_switches_the_check_at_start() {
     assert_eq!(parse_installation(r#"{"update_check": false}"#), Ok(Some(false)));
     assert_eq!(parse_installation("\u{feff}{\"update_check\": \"on\", \"later\": 1}"), Ok(Some(true)));
-    assert_eq!(parse_installation(r#"{"update_check": "off"}"#), Ok(Some(false)));
+    // The spellings of the settings levels, in any case, and numbers.
+    for off in [r#""Off""#, r#""FALSE""#, "0", r#""no""#, r#""0""#] {
+        assert_eq!(parse_installation(&format!(r#"{{"update_check": {off}}}"#)), Ok(Some(false)), "{off}");
+    }
+    for on in [r#""Yes""#, "1", r#""TRUE""#, "true"] {
+        assert_eq!(parse_installation(&format!(r#"{{"update_check": {on}}}"#)), Ok(Some(true)), "{on}");
+    }
     assert_eq!(parse_installation(r#"{"other": true}"#), Ok(None));
     assert!(parse_installation(r#"{"update_check": 3}"#).is_err());
+    assert!(parse_installation(r#"{"update_check": "maybe"}"#).is_err());
     assert!(parse_installation("update_check = false").is_err());
     // Off wins over every policy, so does the variable of the computer.
     for policy in Policy::ALL {
@@ -333,7 +340,7 @@ fn the_installation_file_switches_the_check_at_start() {
         assert_eq!(at_start(policy, None, true), None);
         assert_eq!(at_start(policy, Some(true), true), None);
     }
-    // On looks even with updates off, and then only tells.
+    // On looks even with updates off, and then offers what it finds.
     assert_eq!(at_start(Policy::Off, Some(true), false), Some(Policy::Ask));
     assert_eq!(at_start(Policy::Automatic, Some(true), false), Some(Policy::Automatic));
     // Without a file the user's policy decides, as before.
@@ -348,12 +355,18 @@ fn the_installation_file_is_read_beside_the_program() {
     let files = install_files("windows", &exe);
     assert_eq!(files, vec![dir.join(INSTALL_FILE)]);
     assert_eq!(install_files("linux", &exe).last(), Some(&Path::new("/etc/openecraft").join(INSTALL_FILE)));
+    // On macOS a folder outside the signed bundle comes first.
+    assert_eq!(install_files("macos", &exe)[0], Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
     // None there: the policy decides.
     assert_eq!(Installation::read(&files), Installation::default());
-    // A file that cannot be read switches nothing; the next one counts.
+    std::fs::write(dir.join(INSTALL_FILE), r#"{"update_check": false}"#).unwrap();
+    let missing = dir.join("missing.json");
+    let read = Installation::read(&[missing.clone(), dir.join(INSTALL_FILE)]);
+    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)), error: None });
+    // A file that is there but cannot be read switches nothing, stops the search and is told.
     let broken = dir.join("broken.json");
     std::fs::write(&broken, "not json").unwrap();
-    std::fs::write(dir.join(INSTALL_FILE), r#"{"update_check": false}"#).unwrap();
-    let read = Installation::read(&[broken, dir.join(INSTALL_FILE)]);
-    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)) });
+    let read = Installation::read(&[broken.clone(), dir.join(INSTALL_FILE)]);
+    assert_eq!((read.update_check, read.file), (None, Some(broken)));
+    assert!(read.error.is_some_and(|e| e.contains("not a settings file")));
 }

@@ -133,9 +133,10 @@ impl App {
         let local = FileIo::can_save_in_place();
         ui.weak(tr("A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking."));
         ui.add_space(4.0);
-        // The settings levels of this computer win over the stored choice (roadmap F01.1).
-        let reopen = crate::startup::reopen_setting();
-        let mode = crate::startup::effective(&self.shell.startup, reopen.map(|(on, _)| on)).mode();
+        // The user's value, the user's choice here, then the workstation and the company
+        // (roadmap F01.1, `startup::Reopen`).
+        let reopen = crate::startup::Reopen::installed();
+        let mode = crate::startup::effective(&self.shell.startup, &reopen).mode();
         let files = openecraft_ui::io::has_file_system();
         for (m, title, tip) in MODES {
             if ui.radio(mode == m, tr(title)).clicked() {
@@ -145,10 +146,11 @@ impl App {
                     (None, Some(f)) if local => Target::File(f.clone()),
                     _ => Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() }),
                 };
+                let before = self.shell.startup.clone();
                 self.shell.startup.set_mode(m, target);
-                if files {
-                    let on = if m == Mode::ReopenLast { "true" } else { "false" };
-                    if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, on) {
+                // The user level is written only when whether the last project reopens changes.
+                if let Some(value) = reopen.user_value(&before, &self.shell.startup).filter(|_| files) {
+                    if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, value) {
                         self.notify_error(ui.ctx(), e);
                     }
                 }
@@ -156,9 +158,13 @@ impl App {
             ui.indent(("startup_tip", title), |ui| {
                 ui.weak(tr(tip));
                 if m == Mode::ReopenLast && mode == m {
-                    self.reopen_page_row(ui, reopen.map(|(_, level)| level), files);
+                    self.reopen_page_row(ui, reopen.deciding(&self.shell.startup).map(|(_, level)| level), files);
                 }
             });
+        }
+        // The controls of a specific project only while that is what the start does.
+        if crate::startup::effective(&self.shell.startup, &crate::startup::Reopen::installed()).mode() != Mode::Project {
+            return;
         }
         let Startup::Project(target) = &mut self.shell.startup else { return };
         ui.separator();
@@ -234,7 +240,7 @@ impl App {
             None => (false, settings::SettingLevel::Default),
         };
         ui.horizontal(|ui| {
-            if ui.checkbox(&mut on, tr("Open the last page of the reopened project")).changed() {
+            if ui.checkbox(&mut on, tr("Show the page that was open last in the reopened project")).changed() {
                 if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
                     self.notify_error(ui.ctx(), e);
                 }

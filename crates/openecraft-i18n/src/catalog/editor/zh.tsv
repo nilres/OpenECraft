@@ -1298,7 +1298,6 @@ Locking…	正在锁定…
 Logic	逻辑
 Logo on the cover page	封面上的标志
 Longer values are drawn smaller (0 = no limit)	较长的值将以较小字号绘制（0 = 无限制）
-Looked for at every start of this installation ({})	此安装每次启动时都会检查（{}）
 Looking for updates…	正在检查更新…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	在 GitHub 上查找 OpenECraft 的新版本；设置 › 更新 决定是否在后台安装
 Loop	回路
@@ -2541,6 +2540,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	此
 The format is empty: add its first part.	格式为空：请添加第一部分。
 The horizontal wire	水平导线
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
+The installation file {} could not be read and switches nothing	无法读取安装文件 {}，它不会更改任何设置
 The items are selected and moved together	这些元素将一起被选择和移动
 The items selected on the page go along with the request	页上所选对象随请求一起发送
 The key {} cannot be written in a format.	键 {} 无法写入格式。
@@ -2699,6 +2699,7 @@ Update part links from Vault items	从 Vault 项更新部件链接
 Update report blocks	更新报表块
 Update {} changed macros	更新 {} 个已更改的宏
 Updates	更新
+Updates are looked for at every start of this installation ({})	此安装每次启动时都会检查更新（{}）
 Updates the project parts with the current database data	用当前数据库数据更新项目部件
 Upgrade	转换
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	将 {} 从文件格式 {} 转换为 {}？保存会覆盖原文件：不保留备份。
@@ -2955,7 +2956,6 @@ the device before it	前一个设备
 the project data (page list, devices, settings)	项目数据（页列表、设备、设置）
 then	则
 unsaved	未保存
-update_check must be true or false, not {}	update_check 必须为 true 或 false，而不是 {}
 value set…	值集…
 vertical	垂直
 with bus cables	带总线电缆

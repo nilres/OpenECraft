@@ -1321,7 +1321,6 @@ Locking…	Zárolás…
 Logic	Logika
 Logo on the cover page	Logó a fedlapon
 Longer values are drawn smaller (0 = no limit)	A hosszabb értékek kisebben jelennek meg (0 = nincs korlát)
-Looked for at every start of this installation ({})	E telepítés minden indításakor keresi ({})
 Looking for updates…	Frissítések keresése…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Az OpenECraft új verzióját keresi a GitHubon; a Beállítások › Frissítések határozza meg, hogy a háttérben települ-e
 Loop	Kör
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	A f
 The format is empty: add its first part.	A formátum üres: adja hozzá az első részét.
 The horizontal wire	A vízszintes vezeték
 The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
+The installation file {} could not be read and switches nothing	A(z) {} telepítési fájl nem olvasható, és semmit sem kapcsol
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The items selected on the page go along with the request	Az oldalon kijelölt elemek a kéréssel együtt mennek
 The key {} cannot be written in a format.	A(z) {} kulcs nem írható formátumba.
@@ -2742,6 +2742,7 @@ Update part links from Vault items	Alkatrészhivatkozások frissítése Vault-el
 Update report blocks	Kimutatásblokkok frissítése
 Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
+Updates are looked for at every start of this installation ({})	A frissítéseket e telepítés minden indításakor keresi ({})
 Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
 Upgrade	Átalakítás
@@ -3004,7 +3005,6 @@ the project data (page list, devices, settings)	a projektadatok (oldallista, ké
 then	akkor
 unknown	ismeretlen
 unsaved	nincs mentve
-update_check must be true or false, not {}	Az update_check értéke true vagy false lehet, nem {}
 value set…	értékkészlet…
 vertical	függőleges
 with bus cables	buszkábelekkel

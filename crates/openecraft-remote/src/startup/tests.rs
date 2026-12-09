@@ -78,29 +78,61 @@ fn user(values: &[(&str, &str)]) -> settings::Levels {
     settings::Levels { user: values.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() }
 }
 
+fn reopen(user: Option<bool>, machine: Option<bool>) -> Reopen {
+    Reopen { user, machine: machine.map(|on| (on, SettingLevel::Company)) }
+}
+
 #[test]
-fn the_setting_of_the_levels_wins_over_the_stored_choice() {
+fn the_user_value_wins_then_the_users_choice_then_the_company() {
     let file = Startup::Project(Target::File("a.oec".into()));
-    assert_eq!(effective(&Startup::ProjectManager, Some(true)), Startup::ReopenLast);
-    assert_eq!(effective(&file, Some(true)), Startup::ReopenLast);
-    // Off, a stored reopen shows the start page; other choices stay.
-    assert_eq!(effective(&Startup::ReopenLast, Some(false)), Startup::ProjectManager);
-    assert_eq!(effective(&file, Some(false)), file);
+    // The user's value wins over everything.
+    assert_eq!(effective(&file, &reopen(Some(true), Some(false))), Startup::ReopenLast);
+    assert_eq!(effective(&Startup::ReopenLast, &reopen(Some(false), Some(true))), Startup::ProjectManager);
+    // A choice the user made in Settings wins over the company.
+    assert_eq!(effective(&file, &reopen(None, Some(true))), file);
+    assert_eq!(effective(&Startup::ReopenLast, &reopen(None, Some(false))), Startup::ReopenLast);
+    assert_eq!(effective(&Startup::ProjectServer, &reopen(None, Some(true))), Startup::ProjectServer);
+    // The company decides only while the user never chose.
+    assert_eq!(effective(&Startup::ProjectManager, &reopen(None, Some(true))), Startup::ReopenLast);
+    assert_eq!(reopen(None, Some(true)).deciding(&Startup::ProjectManager), Some((true, SettingLevel::Company)));
+    assert_eq!(reopen(None, Some(true)).deciding(&file), None);
     // Without a value at any level the stored choice of earlier versions counts.
-    assert_eq!(effective(&Startup::ReopenLast, None), Startup::ReopenLast);
-    assert_eq!(effective(&Startup::ProjectServer, None), Startup::ProjectServer);
+    for stored in [Startup::ReopenLast, Startup::ProjectServer, file.clone(), Startup::ProjectManager] {
+        assert_eq!(effective(&stored, &Reopen::default()), stored);
+    }
+}
+
+#[test]
+fn settings_write_the_user_level_only_when_the_reopen_choice_changes() {
+    let file = Startup::Project(Target::File("a.oec".into()));
+    let none = Reopen::default();
+    // A click on the choice already made, or between choices that do not reopen: nothing.
+    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ProjectManager), None);
+    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ProjectServer), None);
+    assert_eq!(none.user_value(&Startup::ReopenLast, &Startup::ReopenLast), None);
+    // The stored choice already gives it: nothing to write either.
+    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ReopenLast), None);
+    // A user value that would contradict the new choice is removed.
+    assert_eq!(reopen(Some(false), None).user_value(&file, &Startup::ReopenLast), Some(""));
+    // The start page while the company reopens: only a value of the user holds it.
+    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ReopenLast, &Startup::ProjectManager), Some("false"));
+    // The company reopens and the user never chose: choosing reopen writes nothing.
+    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ProjectManager, &Startup::ReopenLast), None);
 }
 
 #[test]
 fn the_setting_is_read_from_the_levels_of_this_computer() {
-    settings::with_levels(settings::Levels::default(), || assert_eq!(reopen_setting(), None));
-    settings::with_levels(user(&[(settings::REOPEN_PROJECT, "true")]), || assert_eq!(reopen_setting(), Some((true, SettingLevel::User))));
-    // The user's value wins over the company's.
+    settings::with_levels(settings::Levels::default(), || assert_eq!(Reopen::installed(), Reopen::default()));
+    settings::with_levels(user(&[(settings::REOPEN_PROJECT, "true")]), || assert_eq!(Reopen::installed(), reopen(Some(true), None)));
     let mut levels = user(&[(settings::REOPEN_PROJECT, "false")]);
     levels.company.insert(settings::REOPEN_PROJECT.into(), "true".into());
-    settings::with_levels(levels.clone(), || assert_eq!(reopen_setting(), Some((false, SettingLevel::User))));
+    levels.workstation.insert(settings::REOPEN_PROJECT.into(), "false".into());
+    settings::with_levels(levels.clone(), || {
+        assert_eq!(Reopen::installed(), Reopen { user: Some(false), machine: Some((false, SettingLevel::Workstation)) });
+    });
     levels.user.clear();
-    settings::with_levels(levels, || assert_eq!(reopen_setting(), Some((true, SettingLevel::Company))));
+    levels.workstation.clear();
+    settings::with_levels(levels, || assert_eq!(Reopen::installed(), reopen(None, Some(true))));
 }
 
 #[test]
@@ -118,10 +150,14 @@ fn the_last_page_is_found_by_its_id() {
 }
 
 #[test]
-fn a_restored_file_that_is_gone_is_told() {
-    let there = |f: &str| f == "a.oec";
-    assert_eq!(gone(Some("b.oec"), there), Some("b.oec"));
-    assert_eq!(gone(Some("a.oec"), there), None);
+fn only_a_file_that_is_definitely_not_there_is_gone() {
+    let file = if cfg!(windows) { r"C:\work\b.oec" } else { "/work/b.oec" };
+    assert_eq!(gone(Some(file), |_| Some(false)), Some(file));
+    assert_eq!(gone(Some(file), |_| Some(true)), None);
+    // An I/O error (an offline network drive, a folder without rights) keeps the project.
+    assert_eq!(gone(Some(file), |_| None), None);
+    // A relative path depends on the folder the editor started in: not judged.
+    assert_eq!(gone(Some("b.oec"), |_| Some(false)), None);
     // A new project has no file to miss.
-    assert_eq!(gone(None, there), None);
+    assert_eq!(gone(None, |_| Some(false)), None);
 }

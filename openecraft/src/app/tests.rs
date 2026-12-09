@@ -35,6 +35,67 @@ fn the_last_page_is_stored_with_the_shell() {
     assert_eq!(old.startup, crate::startup::Startup::ReopenLast);
 }
 
+/// The editor at its start with the demo project restored from `file`, the last session
+/// ended on its last page; `apply_startup` runs with the user level `user`.
+fn started(file: Option<String>, unsaved: bool, user: &[(&str, &str)]) -> App {
+    use openecraft_core::settings;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), file);
+    app.closed = false;
+    if unsaved {
+        app.session.mark_unsaved();
+    }
+    app.shell.startup = crate::startup::Startup::ReopenLast;
+    app.shell.last_page = app.session.prj.pages.last().unwrap().id;
+    let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    settings::with_levels(levels, || app.apply_startup(false));
+    app
+}
+
+fn start_dir(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("openecraft-start-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    dir
+}
+
+#[test]
+fn the_reopened_project_shows_the_page_of_the_last_session_with_the_setting_on() {
+    let dir = start_dir("page");
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "kept").unwrap();
+    let file = file.display().to_string();
+    let on = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    assert_eq!(on.session.page, on.session.prj.pages.len() - 1);
+    assert!(!on.closed && on.session.file_name.as_deref() == Some(file.as_str()));
+    let off = started(Some(file), false, &[]);
+    assert_ne!(off.session.page, off.session.prj.pages.len() - 1, "without the setting the project opens as before");
+    assert!(!off.closed);
+}
+
+#[test]
+fn a_restored_project_whose_file_is_gone_is_told() {
+    let dir = start_dir("gone");
+    for name in ["plant.oec", "Plant.oecproj", &format!("plant.{}", crate::io::INDEX_EXT)] {
+        let path = dir.join(name).display().to_string();
+        assert!(is_gone(&path), "{name}");
+        // Without unsaved changes the editor starts without a project.
+        let app = started(Some(path.clone()), false, &[]);
+        assert!(app.closed, "{name}");
+        let told = app.messages.last().expect("a warning");
+        assert!(matches!(told.level, crate::style::Level::Warning) && told.text.contains("starts without a project"), "{}", told.text);
+        // Unsaved changes stay open, detached from the file.
+        let app = started(Some(path.clone()), true, &[]);
+        assert!(!app.closed && app.session.file_name.is_none() && app.session.dirty(), "{name}");
+        assert!(app.messages.last().is_some_and(|m| m.text.contains("unsaved changes stay open")));
+    }
+    // A file that is there, and a relative path, are not taken for gone.
+    std::fs::write(dir.join("there.oec"), "x").unwrap();
+    assert!(!is_gone(&dir.join("there.oec").display().to_string()));
+    assert!(!is_gone("plant.oec"));
+}
+
 #[test]
 fn the_unsaved_state_is_stored_with_the_shell() {
     let shell = ShellState { dirty: true, ..Default::default() };

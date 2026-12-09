@@ -147,12 +147,19 @@ o *No buscar actualizaciones* (solo *Buscar actualizaciones* mira, y solo ofrece
 vez no* impide que un instalador de Windows descargado se ejecute al cerrar el editor, se
 ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPDATE_CHECK`
 (cualquier valor) desactiva la comprobación al inicio para todos los usuarios de un
-equipo. Un archivo `installation.json` junto al programa (en Linux también
-`/etc/openecraft/installation.json`) la decide para todos los usuarios de la
-instalación: `{"update_check": false}` desactiva la comprobación al inicio,
-`{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*
-(y entonces solo avisa de una versión nueva); *Ajustes › Actualizaciones* nombra el
-archivo. La versión web no tiene actualización propia.
+equipo. Un archivo `installation.json` la decide para todos los usuarios de la instalación: en
+macOS en `/Library/Application Support/OpenECraft` (un archivo dentro del paquete de la
+aplicación firmado lo rompería y desaparecería con la siguiente actualización), en los
+demás junto al programa, en Linux también en `/etc/openecraft`; cuenta el primer archivo
+encontrado. `{"update_check": false}` desactiva la comprobación al inicio,
+`{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*,
+que entonces actúa como *Avisarme de las nuevas versiones e instalarlas cuando yo lo
+diga*. El valor se lee como el de los ajustes de sí/no (`true`, `yes`, `1`, `on` o
+`false`, `no`, `0`, `off`, en mayúsculas o minúsculas). `OPENECRAFT_NO_UPDATE_CHECK`
+prevalece sobre el archivo. *Ajustes › Actualizaciones* nombra el archivo que decide; un
+archivo que no se puede leer no cambia nada y se muestra allí. El Flatpak y el Snap no
+ven ninguno de esos lugares: allí solo cuentan la variable y el ajuste. La versión web no
+tiene actualización propia.
 
 Al primer inicio de una versión nueva, la ventana *Novedades de OpenECraft* muestra los
 cambios de las versiones desde la que se usó por última vez, tal como los lista

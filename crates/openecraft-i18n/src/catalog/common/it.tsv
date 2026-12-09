@@ -447,7 +447,6 @@ Off	Disattivato
 On	Attivato
 Only rows containing this text	Solo righe che contengono questo testo
 Only web and e-mail addresses (http, https, mailto) are links	Solo gli indirizzi web ed e-mail (http, https, mailto) sono link
-Open the last page of the reopened project	Apri l'ultima pagina del progetto riaperto
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft è fornito senza garanzia. I suoi calcoli e le sue verifiche supportano la progettazione; una persona qualificata deve verificare i risultati rispetto alle norme e ai regolamenti applicabili.
 Operating pressure	Pressione di esercizio
@@ -662,6 +661,7 @@ Short-circuit current	Corrente di cortocircuito
 Short-circuit voltage	Tensione di cortocircuito
 Show history	Mostra cronologia
 Show the logos of the catalogs	Mostra i loghi dei cataloghi
+Show the page that was open last in the reopened project	Mostra la pagina aperta per ultima nel progetto riaperto
 Show the row after the column	Mostra la riga dopo la colonna
 Side	Lato
 Sign in	Accedi

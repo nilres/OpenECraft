@@ -1,8 +1,12 @@
-- **Start and exit:** *Reopen last project* in *Settings › On startup* is now the setting
-  `project.reopen_last_project` of the settings levels, so a company or workstation file
-  can set it, and *Open the last page of the reopened project* (`project.reopen_last_page`)
-  shows the page that was open when the editor ended. A project file of the last session
-  that is gone is told, and the editor starts without a project (unsaved changes stay
-  open). A file `installation.json` beside the program switches the update check at start
-  off or on for every user of the installation
+- **Start and exit:** *Reopen last project* in *Settings › On startup* is now also the
+  setting `project.reopen_last_project` of the settings levels: the user's value counts
+  first, then the choice made in Settings, then a workstation or company file, which
+  counts while the user never chose. *Show the page that was open last in the reopened
+  project* (`project.reopen_last_page`) opens the page shown when the editor ended, also
+  for a server project and after a format upgrade (desktop only). A project file, folder
+  or split project of the last session that is gone is told, and the editor starts
+  without a project (unsaved changes stay open); a file on an unreachable drive is not
+  taken for gone. A file `installation.json` (macOS: `/Library/Application
+  Support/OpenECraft`, elsewhere beside the program, Linux also `/etc/openecraft`)
+  switches the update check at start off or on for every user of the installation
   ([#765](https://github.com/nilres/OpenECraft/issues/765)).

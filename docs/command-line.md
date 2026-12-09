@@ -69,7 +69,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   start, the project never stores them. `project.reopen_last_project` and
   `project.reopen_last_page` make the editor reopen the project of the last session at
   start, on the page shown last (only the levels of this computer count for them: no
-  project is open yet). The first setting is `project.warn_moved`
+  project is open yet, and `set_setting` refuses them). The first setting is `project.warn_moved`
   (a warning per line instead of reconnecting moved devices); the others of the
   settings dialog follow. In the browser only the program default and the project count.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file

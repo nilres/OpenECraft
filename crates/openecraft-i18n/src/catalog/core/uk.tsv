@@ -1547,7 +1547,7 @@ Relays, contactors	Реле, контактори
 Released pages cannot be deleted	Затверджені сторінки не можна видалити
 Remote I/O	Розподілений ввід/вивід
 Remote I/O {} has no controller	Розподілений ввід/вивід {} не має контролера
-Reopen the last project at start	Відкривати останній проєкт під час запуску
+Reopen the last project at start	Знову відкривати останній проєкт під час запуску
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
 Report pages	Сторінки звітів
@@ -2305,6 +2305,7 @@ yellow	жовтий
 {} is a built-in property	{} – вбудована властивість
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
+{} is a setting of this computer: set it with set_setting_level	{} — налаштування цього комп'ютера: задайте його за допомогою set_setting_level
 {} is above the last step	{} вище останнього ступеня
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}

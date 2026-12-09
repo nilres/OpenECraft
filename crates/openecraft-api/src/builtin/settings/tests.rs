@@ -35,3 +35,10 @@ fn list_settings_shows_levels() {
         assert_eq!(run(&mut s, "get_setting", json!({ "key": "warn_moved" })).unwrap()["levels"]["company"], "");
     });
 }
+
+#[test]
+fn a_setting_of_this_computer_is_not_set_for_the_project() {
+    let mut s = demo_session();
+    let e = run(&mut s, "set_setting", json!({ "key": "reopen_last_project", "value": "true" })).unwrap_err();
+    assert!(e.contains("set_setting_level"), "{e}");
+}

@@ -1297,7 +1297,6 @@ Locking…	ロックしています…
 Logic	ロジック
 Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
-Looked for at every start of this installation ({})	このインストールでは起動のたびに確認します（{}）
 Looking for updates…	更新を確認しています…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
 Loop	ループ
@@ -2541,6 +2540,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	こ
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
 The horizontal wire	水平の配線
 The input reads its connection again, the output follows the program	入力は再び接続から値を読み取り、出力はプログラムに従います
+The installation file {} could not be read and switches nothing	インストールファイル {} を読み込めないため、何も切り替わりません
 The items are selected and moved together	アイテムはまとめて選択、移動されます
 The items selected on the page go along with the request	ページで選択した項目がリクエストに添付されます
 The key {} cannot be written in a format.	キー {} は書式に書けません。
@@ -2699,6 +2699,7 @@ Update part links from Vault items	Vault アイテムから部品リンクを更
 Update report blocks	レポートブロックを更新
 Update {} changed macros	変更された {} 個のマクロを更新
 Updates	更新
+Updates are looked for at every start of this installation ({})	このインストールでは起動のたびに更新を確認します（{}）
 Updates the project parts with the current database data	プロジェクト部品をデータベースの最新データで更新します
 Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
@@ -2956,7 +2957,6 @@ the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
 unsaved	未保存
-update_check must be true or false, not {}	update_check は true または false である必要があります。{} ではありません
 value set…	値セット…
 vertical	垂直
 with bus cables	バスケーブル付き

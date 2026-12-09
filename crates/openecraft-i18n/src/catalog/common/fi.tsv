@@ -447,7 +447,6 @@ Off	Pois
 On	Päällä
 Only rows containing this text	Vain rivit, jotka sisältävät tämän tekstin
 Only web and e-mail addresses (http, https, mailto) are links	Vain verkko- ja sähköpostiosoitteet (http, https, mailto) ovat linkkejä
-Open the last page of the reopened project	Avaa uudelleen avatun projektin viimeisin sivu
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft toimitetaan ilman takuuta. Sen laskelmat ja tarkistukset tukevat suunnittelua; pätevän henkilön on varmistettava tulokset sovellettavien standardien ja määräysten mukaan.
 Operating pressure	Käyttöpaine
@@ -662,6 +661,7 @@ Short-circuit current	Oikosulkuvirta
 Short-circuit voltage	Oikosulkujännite
 Show history	Näytä historia
 Show the logos of the catalogs	Näytä luetteloiden logot
+Show the page that was open last in the reopened project	Näytä uudelleen avatussa projektissa viimeksi auki ollut sivu
 Show the row after the column	Näytä rivi sarakkeen jälkeen
 Side	Puoli
 Sign in	Kirjaudu sisään

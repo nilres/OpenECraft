@@ -1321,7 +1321,6 @@ Locking…	Låser…
 Logic	Logik
 Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
-Looked for at every start of this installation ({})	Söks vid varje start av den här installationen ({})
 Looking for updates…	Söker efter uppdateringar…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
 Loop	Slinga
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	For
 The format is empty: add its first part.	Formatet är tomt: lägg till dess första del.
 The horizontal wire	Den vågräta ledningen
 The input reads its connection again, the output follows the program	Ingången läser sin anslutning igen, utgången följer programmet
+The installation file {} could not be read and switches nothing	Installationsfilen {} kunde inte läsas och ändrar ingenting
 The items are selected and moved together	Objekten markeras och flyttas tillsammans
 The items selected on the page go along with the request	Objekten som är markerade på sidan följer med förfrågan
 The key {} cannot be written in a format.	Nyckeln {} kan inte skrivas i ett format.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Uppdatera artikellänkar från Vault-objekt
 Update report blocks	Uppdatera rapportblock
 Update {} changed macros	Uppdatera {} ändrade makron
 Updates	Uppdateringar
+Updates are looked for at every start of this installation ({})	Uppdateringar söks vid varje start av den här installationen ({})
 Updates the project parts with the current database data	Uppdaterar projektartiklarna med aktuella databasdata
 Updating the 3D routing	Uppdaterar 3D-dragningen
 Upgrade	Konvertera
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	projektdata (sidlista, apparater
 then	så
 unknown	okänd
 unsaved	inte sparat
-update_check must be true or false, not {}	update_check måste vara true eller false, inte {}
 value set…	värdeuppsättning…
 vertical	vertikal
 with bus cables	med busskablar

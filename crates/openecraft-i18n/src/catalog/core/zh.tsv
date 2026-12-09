@@ -2222,6 +2222,7 @@ yellow	黄色
 {} is a built-in property	{} 是内置属性
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
+{} is a setting of this computer: set it with set_setting_level	{} 是此计算机的设置：请用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}

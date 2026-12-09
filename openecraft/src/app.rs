@@ -372,6 +372,10 @@ pub struct App {
     updater: crate::updater::Updater,
     /// The versions What's new shows (indices of `whats_new::history`); empty: closed.
     whats_new: Vec<usize>,
+    /// The id of the page of the last session to show in the project reopened at the start
+    /// (0: none), kept while that project is still being opened (a server project, a format
+    /// upgrade); dropped when nothing of the start is pending any more.
+    pending_page: u64,
 }
 
 impl App {
@@ -681,6 +685,7 @@ impl App {
             pending_enclosure: None,
             updater: crate::updater::Updater::default(),
             whats_new,
+            pending_page: 0,
             dark: cc.egui_ctx.theme() == egui::Theme::Dark,
         };
         app.panel_ui.prefs_3d = app.shell.view_3d;
@@ -693,10 +698,10 @@ impl App {
         if unsaved {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
-            if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+            if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && !is_gone(f)) {
                 app.reopen_folder(&cc.egui_ctx, path, true);
             }
-        } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
+        } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f) && !is_gone(f)) {
             match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                 Ok((prj, conv, read)) => {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
@@ -709,14 +714,14 @@ impl App {
                     app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
             }
-        } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+        } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && !is_gone(f)) {
             // A project folder is read again, so that it is saved per operation from the start.
             app.reopen_folder(&cc.egui_ctx, path, false);
         }
         // The recovery copy is attached to a project file of an older format, or with unsaved
         // changes to a split project of one (a clean one was read again above): saving
         // writes over it.
-        if let Some(path) = app.session.file_name.clone().filter(|f| unsaved || !io::is_split(f)) {
+        if let Some(path) = app.session.file_name.clone().filter(|f| (unsaved || !io::is_split(f)) && !is_gone(f)) {
             match older_file(&path) {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
@@ -799,12 +804,22 @@ impl App {
     }
 
     fn apply_startup(&mut self, discarded: bool) {
-        use crate::startup::{Action, Startup};
+        use crate::startup::{Action, Reopen, Startup};
         let unsaved = self.session.dirty() && !discarded;
-        // The setting of the levels of this computer wins over Settings › On startup.
-        let startup = crate::startup::effective(&self.shell.startup, crate::startup::reopen_setting().map(|(on, _)| on));
-        match crate::startup::plan(&startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
-            Action::Keep => self.keep_last(unsaved, startup == Startup::ReopenLast),
+        // The user's value, the user's choice in Settings, then the workstation and the company.
+        let startup = crate::startup::effective(&self.shell.startup, &Reopen::installed());
+        if startup == Startup::ReopenLast && crate::startup::reopen_page_setting() {
+            self.pending_page = self.shell.last_page;
+        }
+        let action = crate::startup::plan(&startup, self.session.file_name.as_deref(), self.recovery.as_ref());
+        // The restored copy stays open (kept, or unsaved behind File › Start): its file is checked.
+        let stays = matches!(action, Action::Keep) || (unsaved && matches!(action, Action::ShowStart | Action::ShowServer));
+        if stays && self.tell_gone(unsaved) && !unsaved {
+            self.pending_page = 0;
+            return;
+        }
+        match action {
+            Action::Keep => self.apply_pending_page(),
             Action::ShowStart => {
                 // Unsaved work of the last session stays open behind File › Start;
                 // otherwise no project is open until one is chosen there.
@@ -827,26 +842,26 @@ impl App {
         }
     }
 
-    /// The project of the last session stays open: on the page shown when the editor ended
-    /// when it is reopened with that setting on. A file that is gone is told: without
-    /// unsaved changes the editor starts without a project, unsaved changes stay detached
-    /// from the file (Save asks where to).
-    fn keep_last(&mut self, unsaved: bool, reopened: bool) {
-        let exists = |f: &str| !openecraft_ui::io::has_file_system() || std::path::Path::new(f).exists();
-        if let Some(path) = crate::startup::gone(self.session.file_name.as_deref(), exists).map(str::to_string) {
-            let text = if unsaved {
-                self.detach();
-                tr_fmt!("{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.", io::short_name(&path))
-            } else {
-                self.close_project();
-                tr_fmt!("{} of the last session is gone; OpenECraft starts without a project.", io::short_name(&path))
-            };
-            self.post_at(0.0, Message { text, detail: path, level: crate::style::Level::Warning });
-            return;
-        }
-        let reopen_page = reopened && crate::startup::reopen_page_setting();
-        if let Some(page) = crate::startup::last_page(&self.session.prj, self.shell.last_page, reopen_page) {
-            // Not `goto_page`: the start keeps the workspace it chose (`--wiring`).
+    /// Tells that the file, folder or split project of the restored project is gone (only a
+    /// definite "not there", `startup::gone`): without unsaved changes the editor starts
+    /// without a project, unsaved changes stay open detached from it (Save asks where to).
+    fn tell_gone(&mut self, unsaved: bool) -> bool {
+        let Some(path) = crate::startup::gone(self.session.file_name.as_deref(), file_there).map(str::to_string) else { return false };
+        let text = if unsaved {
+            self.detach();
+            tr_fmt!("{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.", io::short_name(&path))
+        } else {
+            self.close_project();
+            tr_fmt!("{} of the last session is gone; OpenECraft starts without a project.", io::short_name(&path))
+        };
+        self.post_at(0.0, Message { text, detail: path, level: crate::style::Level::Warning });
+        true
+    }
+
+    /// Shows the page of the last session (`pending_page`) in the project reopened at the
+    /// start, once it is open. Not `goto_page`: the start keeps the workspace it chose (`--wiring`).
+    fn apply_pending_page(&mut self) {
+        if let Some(page) = crate::startup::last_page(&self.session.prj, self.pending_page, self.pending_page != 0) {
             self.session.page = page;
         }
     }
@@ -1493,6 +1508,9 @@ impl eframe::App for App {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        if self.pending_page != 0 && self.reconnect.is_none() && self.upgrade.pending().is_none() {
+            self.pending_page = 0;
+        }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
@@ -1719,7 +1737,11 @@ impl eframe::App for App {
         shell.view_3d = self.panel_ui.prefs_3d;
         shell.workspace = self.workspace.key().to_string();
         shell.page_views = self.views_to_store();
-        shell.last_page = if self.closed { 0 } else { self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id) };
+        // The browser has no settings levels to turn the page on: it keeps none.
+        shell.last_page = match (self.closed, openecraft_ui::io::has_file_system()) {
+            (false, true) => self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id),
+            _ => 0,
+        };
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);
         stored::set(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::chosen_lang().code());
@@ -1730,6 +1752,17 @@ impl eframe::App for App {
 /// format, read on the desktop, with the bytes of a project file; none for an archive,
 /// which is never written over, for a project folder (read again at the start) and for
 /// a file that is not there. An error when it cannot be read.
+/// Whether the file or folder `path` is there; `None` when that cannot be told (the
+/// browser, an offline network drive, a folder without rights).
+fn file_there(path: &str) -> Option<bool> {
+    openecraft_ui::io::has_file_system().then(|| std::path::Path::new(path).try_exists().ok()).flatten()
+}
+
+/// The restored project's file is definitely gone (`startup::gone`): the start tells it.
+fn is_gone(path: &str) -> bool {
+    crate::startup::gone(Some(path), file_there).is_some()
+}
+
 fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion, Vec<u8>)>, String> {
     use openecraft_core::archive;
     let p = std::path::Path::new(path);

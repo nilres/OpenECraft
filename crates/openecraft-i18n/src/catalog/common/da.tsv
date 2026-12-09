@@ -447,7 +447,6 @@ Off	Fra
 On	Til
 Only rows containing this text	Kun rækker, der indeholder denne tekst
 Only web and e-mail addresses (http, https, mailto) are links	Kun web- og e-mailadresser (http, https, mailto) er links
-Open the last page of the reopened project	Åbn den seneste side i det genåbnede projekt
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft leveres uden garanti. Dets beregninger og kontroller understøtter projekteringen; en kvalificeret person skal kontrollere resultaterne mod de gældende standarder og forskrifter.
 Operating pressure	Driftstryk
@@ -662,6 +661,7 @@ Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
 Show history	Vis historik
 Show the logos of the catalogs	Vis katalogernes logoer
+Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
 Show the row after the column	Vis rækken efter kolonnen
 Side	Side
 Sign in	Log på

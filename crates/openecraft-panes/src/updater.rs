@@ -231,19 +231,25 @@ pub fn allowed_at_start() -> bool {
     std::env::var_os(DISABLE_VAR).is_none()
 }
 
-/// The settings file of the installation (roadmap F01.1): beside the program, on Linux also
-/// in `/etc/openecraft` (packages of a distribution keep the program in `/usr/bin`). Its
+/// The settings file of the installation (roadmap F01.1): on macOS in
+/// `/Library/Application Support/OpenECraft` (a file inside the signed app bundle would break
+/// its seal and go with the next update), else beside the program, on Linux also in
+/// `/etc/openecraft` (packages of a distribution keep the program in `/usr/bin`). Its
 /// `"update_check"` switches the check at start off (`false`) or on (`true`) for every user
-/// of the installation, whatever Settings › Updates says.
+/// of the installation, whatever Settings › Updates says; [`DISABLE_VAR`] still wins. The
+/// Flatpak and the Snap see neither place.
 pub const INSTALL_FILE: &str = "installation.json";
 
 /// What the settings file of the installation says about the check at start.
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Installation {
-    /// `None`: the file says nothing (or there is none), Settings › Updates decides.
+    /// `None`: the file says nothing (or there is none, or it cannot be read), Settings ›
+    /// Updates decides.
     pub update_check: Option<bool>,
     /// The file that was read.
     pub file: Option<PathBuf>,
+    /// Why the file could not be read (English, technical): it switches nothing.
+    pub error: Option<String>,
 }
 
 impl Installation {
@@ -256,14 +262,22 @@ impl Installation {
         })
     }
 
-    /// The first of `files` that is there; one that cannot be read switches nothing and is logged.
+    /// The first of `files` that is there decides; one that cannot be read switches nothing,
+    /// stops the search and is kept with its error.
     fn read(files: &[PathBuf]) -> Installation {
         for file in files {
-            let Ok(text) = std::fs::read_to_string(file) else { continue };
-            match parse_installation(&text) {
-                Ok(update_check) => return Installation { update_check, file: Some(file.clone()) },
-                Err(e) => log::warn!("{}: {e}", file.display()),
-            }
+            let read = match std::fs::read_to_string(file) {
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(e) => Err(e.to_string()),
+                Ok(text) => parse_installation(&text),
+            };
+            return match read {
+                Ok(update_check) => Installation { update_check, file: Some(file.clone()), error: None },
+                Err(e) => {
+                    log::warn!("{}: {e}", file.display());
+                    Installation { update_check: None, file: Some(file.clone()), error: Some(e) }
+                }
+            };
         }
         Installation::default()
     }
@@ -271,29 +285,43 @@ impl Installation {
 
 /// The places of [`INSTALL_FILE`] for the program `exe` on `os`, the first one found counts.
 fn install_files(os: &str, exe: &Path) -> Vec<PathBuf> {
-    let mut files: Vec<PathBuf> = exe.parent().map(|d| d.join(INSTALL_FILE)).into_iter().collect();
+    let mut files = Vec::new();
+    if os == "macos" {
+        files.push(Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
+    }
+    files.extend(exe.parent().map(|d| d.join(INSTALL_FILE)));
     if os == "linux" {
         files.push(Path::new("/etc/openecraft").join(INSTALL_FILE));
     }
     files
 }
 
-/// The `"update_check"` of a settings file of the installation: `true` / `false` (also as
-/// text, `"on"` / `"off"`); `None` without it. Other keys are left for later settings.
+/// The `"update_check"` of a settings file of the installation, `None` without it. Its
+/// value is read as the yes / no settings of the levels are, and also as on / off: `true`,
+/// `yes`, `1`, `on` or `false`, `no`, `0`, `off` in any case, as JSON text, boolean or
+/// number. Other keys are left for later settings. Errors are English (logged, shown as
+/// detail).
 pub fn parse_installation(text: &str) -> Result<Option<bool>, String> {
-    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| tr_fmt!("Not a settings file: {}", e))?;
-    match map.get("update_check") {
-        None | Some(serde_json::Value::Null) => Ok(None),
-        Some(serde_json::Value::Bool(b)) => Ok(Some(*b)),
-        Some(serde_json::Value::String(s)) if matches!(s.trim(), "true" | "on") => Ok(Some(true)),
-        Some(serde_json::Value::String(s)) if matches!(s.trim(), "false" | "off") => Ok(Some(false)),
-        Some(other) => Err(tr_fmt!("update_check must be true or false, not {}", other)),
-    }
+    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| format!("not a settings file: {e}"))?;
+    let word = |w: &str| match w.trim().to_lowercase().as_str() {
+        "true" | "yes" | "1" | "on" | "x" => Some(true),
+        "false" | "no" | "0" | "off" => Some(false),
+        _ => None,
+    };
+    let value = match map.get("update_check") {
+        None | Some(serde_json::Value::Null) => return Ok(None),
+        Some(serde_json::Value::Bool(b)) => Some(*b),
+        Some(serde_json::Value::String(s)) => word(s),
+        Some(serde_json::Value::Number(n)) => word(&n.to_string()),
+        Some(_) => None,
+    };
+    value.map(Some).ok_or_else(|| format!("update_check must be true or false, not {}", map["update_check"]))
 }
 
 /// The policy of the check when the editor starts, `None` for no check: [`DISABLE_VAR`]
 /// (`env_off`) and an installation file that switches it off win; one that switches it on
-/// looks even with updates off in Settings › Updates, and then only tells of a new release.
+/// looks even with updates off in Settings › Updates, which then acts like *Tell me of new
+/// releases* (a release is offered, not installed on its own).
 pub fn at_start(policy: Policy, installation: Option<bool>, env_off: bool) -> Option<Policy> {
     match (env_off, installation) {
         (true, _) | (false, Some(false)) => None,

@@ -1321,7 +1321,6 @@ Locking…	Vergrendelen…
 Logic	Logica
 Logo on the cover page	Logo op het voorblad
 Longer values are drawn smaller (0 = no limit)	Langere waarden worden kleiner getekend (0 = geen limiet)
-Looked for at every start of this installation ({})	Bij elke start van deze installatie gezocht ({})
 Looking for updates…	Zoeken naar updates…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft; Instellingen › Updates bepaalt of die op de achtergrond wordt geïnstalleerd
 Loop	Lus
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	De 
 The format is empty: add its first part.	De indeling is leeg: voeg het eerste deel toe.
 The horizontal wire	De horizontale draad
 The input reads its connection again, the output follows the program	De ingang leest weer zijn aansluiting, de uitgang volgt het programma
+The installation file {} could not be read and switches nothing	Het installatiebestand {} kon niet worden gelezen en schakelt niets
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
 The items selected on the page go along with the request	De op de pagina geselecteerde elementen gaan mee met de aanvraag
 The key {} cannot be written in a format.	De sleutel {} kan niet in een indeling worden geschreven.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Artikelkoppelingen bijwerken vanuit Vault-ite
 Update report blocks	Rapportblokken bijwerken
 Update {} changed macros	{} gewijzigde macro's bijwerken
 Updates	Updates
+Updates are looked for at every start of this installation ({})	Updates worden bij elke start van deze installatie gezocht ({})
 Updates the project parts with the current database data	Werkt de projectartikelen bij met de actuele gegevens uit de database
 Updating the 3D routing	3D-routering wordt bijgewerkt
 Upgrade	Converteren
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	de projectgegevens (paginalijst,
 then	dan
 unknown	onbekend
 unsaved	niet opgeslagen
-update_check must be true or false, not {}	update_check moet true of false zijn, niet {}
 value set…	waardenset…
 vertical	verticaal
 with bus cables	met buskabels

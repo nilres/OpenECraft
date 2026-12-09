@@ -1321,7 +1321,6 @@ Locking…	Zamykání…
 Logic	Logika
 Logo on the cover page	Logo na titulním listu
 Longer values are drawn smaller (0 = no limit)	Delší hodnoty se kreslí menší (0 = bez omezení)
-Looked for at every start of this installation ({})	Hledá se při každém spuštění této instalace ({})
 Looking for updates…	Hledání aktualizací…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Hledá novou verzi OpenECraft na GitHubu; Nastavení › Aktualizace určuje, zda se nainstaluje na pozadí
 Loop	Smyčka
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	For
 The format is empty: add its first part.	Formát je prázdný: přidejte jeho první část.
 The horizontal wire	Vodorovný vodič
 The input reads its connection again, the output follows the program	Vstup opět čte své připojení, výstup se řídí programem
+The installation file {} could not be read and switches nothing	Instalační soubor {} nelze přečíst a nic nepřepíná
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
 The items selected on the page go along with the request	Prvky vybrané na stránce se odešlou s požadavkem
 The key {} cannot be written in a format.	Klíč {} nelze zapsat do formátu.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Aktualizovat odkazy na artikly z položek Vau
 Update report blocks	Aktualizovat bloky výkazů
 Update {} changed macros	Aktualizovat změněná makra ({})
 Updates	Aktualizace
+Updates are looked for at every start of this installation ({})	Aktualizace se hledají při každém spuštění této instalace ({})
 Updates the project parts with the current database data	Aktualizuje artikly projektu aktuálními daty z databáze
 Updating the 3D routing	Aktualizace 3D vedení
 Upgrade	Převést
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	data projektu (seznam stránek, 
 then	pak
 unknown	neznámá
 unsaved	neuloženo
-update_check must be true or false, not {}	update_check musí být true nebo false, ne {}
 value set…	sada hodnot…
 vertical	svisle
 with bus cables	se sběrnicovými kabely

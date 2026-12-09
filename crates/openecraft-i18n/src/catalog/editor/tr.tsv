@@ -1321,7 +1321,6 @@ Locking…	Kilitleniyor…
 Logic	Mantık
 Logo on the cover page	Kapak sayfasındaki logo
 Longer values are drawn smaller (0 = no limit)	Daha uzun değerler daha küçük çizilir (0 = sınır yok)
-Looked for at every start of this installation ({})	Bu kurulumun her başlangıcında aranır ({})
 Looking for updates…	Güncellemeler aranıyor…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub'da OpenECraft'ın yeni bir sürümünü arar; Ayarlar › Güncellemeler arka planda yüklenip yüklenmeyeceğini belirler
 Loop	Döngü
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	Bu 
 The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The horizontal wire	Yatay tel
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
+The installation file {} could not be read and switches nothing	Kurulum dosyası {} okunamadı ve hiçbir şeyi değiştirmiyor
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The items selected on the page go along with the request	Sayfada seçili öğeler istekle birlikte gönderilir
 The key {} cannot be written in a format.	{} anahtarı bir biçimde yazılamaz.
@@ -2743,6 +2743,7 @@ Update part links from Vault items	Parça bağlantılarını Vault öğelerinden
 Update report blocks	Rapor bloklarını güncelle
 Update {} changed macros	Değişen {} makroyu güncelle
 Updates	Güncellemeler
+Updates are looked for at every start of this installation ({})	Güncellemeler bu kurulumun her başlangıcında aranır ({})
 Updates the project parts with the current database data	Proje parçalarını geçerli veritabanı verileriyle günceller
 Updating the 3D routing	3D yönlendirme güncelleniyor
 Upgrade	Dönüştür
@@ -3005,7 +3006,6 @@ the project data (page list, devices, settings)	proje verileri (sayfa listesi, c
 then	ise
 unknown	bilinmiyor
 unsaved	kaydedilmedi
-update_check must be true or false, not {}	update_check true veya false olmalı, {} değil
 value set…	değer kümesi…
 vertical	dikey
 with bus cables	bus kablolarıyla

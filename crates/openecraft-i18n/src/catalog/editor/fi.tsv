@@ -1334,7 +1334,6 @@ Locking…	Lukitaan…
 Logic	Logiikka
 Logo on the cover page	Logo kansilehdellä
 Longer values are drawn smaller (0 = no limit)	Pidemmät arvot piirretään pienempinä (0 = ei rajaa)
-Looked for at every start of this installation ({})	Haetaan tämän asennuksen jokaisella käynnistyksellä ({})
 Looking for updates…	Etsitään päivityksiä…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Etsii OpenECraftin uutta versiota GitHubista; Asetukset › Päivitykset määrää, asennetaanko se taustalla
 Loop	Piiri
@@ -2614,6 +2613,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	Muo
 The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäinen osa.
 The horizontal wire	Vaakasuora johdin
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
+The installation file {} could not be read and switches nothing	Asennustiedostoa {} ei voitu lukea, eikä se muuta mitään
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
 The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.
@@ -2784,6 +2784,7 @@ Update part links from Vault items	Päivitä osalinkit Vault-nimikkeistä
 Update report blocks	Päivitä raporttilohkot
 Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
+Updates are looked for at every start of this installation ({})	Päivityksiä haetaan tämän asennuksen jokaisella käynnistyksellä ({})
 Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
 Upgrade	Muunna
@@ -3048,7 +3049,6 @@ the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, 
 then	niin
 unknown	tuntematon
 unsaved	tallentamaton
-update_check must be true or false, not {}	update_check-arvon on oltava true tai false, ei {}
 value set…	arvojoukko…
 vertical	pystysuora
 with bus cables	väyläkaapeleineen

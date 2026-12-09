@@ -1321,7 +1321,6 @@ Locking…	Se blochează…
 Logic	Logică
 Logo on the cover page	Sigla pe copertă
 Longer values are drawn smaller (0 = no limit)	Valorile mai lungi se desenează mai mic (0 = fără limită)
-Looked for at every start of this installation ({})	Căutat la fiecare pornire a acestei instalări ({})
 Looking for updates…	Se caută actualizări…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Caută o versiune nouă OpenECraft pe GitHub; Setări › Actualizări decide dacă se instalează în fundal
 Loop	Buclă
@@ -2584,6 +2583,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	For
 The format is empty: add its first part.	Formatul este gol: adăugați prima lui parte.
 The horizontal wire	Firul orizontal
 The input reads its connection again, the output follows the program	Intrarea își citește din nou conexiunea, ieșirea urmează programul
+The installation file {} could not be read and switches nothing	Fișierul de instalare {} nu a putut fi citit și nu comută nimic
 The items are selected and moved together	Elementele se selectează și se mută împreună
 The items selected on the page go along with the request	Elementele selectate pe pagină însoțesc cererea
 The key {} cannot be written in a format.	Cheia {} nu poate fi scrisă într-un format.
@@ -2742,6 +2742,7 @@ Update part links from Vault items	Actualizare legături de articole din element
 Update report blocks	Actualizare blocuri de raport
 Update {} changed macros	Actualizare {} macro-uri modificate
 Updates	Actualizări
+Updates are looked for at every start of this installation ({})	Actualizările sunt căutate la fiecare pornire a acestei instalări ({})
 Updates the project parts with the current database data	Actualizează articolele proiectului cu datele actuale din baza de date
 Updating the 3D routing	Se actualizează pozarea 3D
 Upgrade	Convertire
@@ -3004,7 +3005,6 @@ the project data (page list, devices, settings)	datele proiectului (lista de pag
 then	atunci
 unknown	necunoscută
 unsaved	nesalvat
-update_check must be true or false, not {}	update_check trebuie să fie true sau false, nu {}
 value set…	set de valori…
 vertical	vertical
 with bus cables	cu cabluri de magistrală

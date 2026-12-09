@@ -441,7 +441,6 @@ Off	关
 On	开
 Only rows containing this text	仅包含此文本的行
 Only web and e-mail addresses (http, https, mailto) are links	只有网址和电子邮件地址（http、https、mailto）可作为链接
-Open the last page of the reopened project	打开重新打开的项目的上一页
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft 不提供任何担保。其计算和检查用于辅助设计；必须由具备资质的人员对照适用的标准和法规核实结果。
 Operating pressure	工作压力
@@ -655,6 +654,7 @@ Short-circuit current	短路电流
 Short-circuit voltage	短路电压
 Show history	显示历史记录
 Show the logos of the catalogs	显示目录的标志
+Show the page that was open last in the reopened project	在重新打开的项目中显示上次打开的页面
 Show the row after the column	在列后显示行
 Side	侧
 Sign in	登录

@@ -447,7 +447,6 @@ Off	Откл.
 On	Вкл.
 Only rows containing this text	Только строки с этим текстом
 Only web and e-mail addresses (http, https, mailto) are links	Ссылками могут быть только веб- и почтовые адреса (http, https, mailto)
-Open the last page of the reopened project	Открывать последнюю страницу открытого проекта
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft предоставляется без гарантий. Его расчёты и проверки помогают при проектировании; квалифицированный специалист должен проверить результаты на соответствие действующим стандартам и нормам.
 Operating pressure	Рабочее давление
@@ -662,6 +661,7 @@ Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
 Show history	Показать историю
 Show the logos of the catalogs	Показывать логотипы каталогов
+Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
 Sign in	Войти

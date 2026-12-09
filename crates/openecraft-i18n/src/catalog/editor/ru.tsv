@@ -1320,7 +1320,6 @@ Locking…	Блокировка…
 Logic	Логика
 Logo on the cover page	Логотип на титульном листе
 Longer values are drawn smaller (0 = no limit)	Более длинные значения рисуются мельче (0 = без ограничения)
-Looked for at every start of this installation ({})	Проверяется при каждом запуске этой установки ({})
 Looking for updates…	Поиск обновлений…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Ищет новую версию OpenECraft на GitHub; Настройки › Обновления определяют, устанавливается ли она в фоне
 Loop	Контур
@@ -2583,6 +2582,7 @@ The format changed while this dialog was open. Reopen it to edit the format.	Ф�
 The format is empty: add its first part.	Формат пуст: добавьте его первую часть.
 The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
+The installation file {} could not be read and switches nothing	Файл установки {} не удалось прочитать, он ничего не переключает
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
 The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
@@ -2742,6 +2742,7 @@ Update part links from Vault items	Обновить связи изделий п
 Update report blocks	Обновить блоки отчётов
 Update {} changed macros	Обновить изменённые макросы ({})
 Updates	Обновления
+Updates are looked for at every start of this installation ({})	Обновления проверяются при каждом запуске этой установки ({})
 Updates the project parts with the current database data	Обновляет изделия проекта текущими данными из базы данных
 Updating the 3D routing	Обновление 3D-прокладки
 Upgrade	Преобразовать
@@ -3004,7 +3005,6 @@ the project data (page list, devices, settings)	данные проекта (с�
 then	то
 unknown	неизвестна
 unsaved	не сохранён
-update_check must be true or false, not {}	update_check должен быть true или false, а не {}
 value set…	набор значений…
 vertical	вертикально
 with bus cables	с шинными кабелями

@@ -1323,6 +1323,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
         }
         return Err(tr_fmt!("{} cannot be changed for a single object", d.title()));
     }
+    if d.setting && crate::settings::machine_only(&d.key) && !value.trim().is_empty() {
+        return Err(tr_fmt!("{} is a setting of this computer: set it with set_setting_level", d.key));
+    }
     let v = check(&d, value)?;
     if let Object::Function(id)=obj {
         if let Some((field,index))=crate::model::plc_hw::bindings::property(key) {

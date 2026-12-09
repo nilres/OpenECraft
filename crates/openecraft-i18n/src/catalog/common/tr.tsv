@@ -447,7 +447,6 @@ Off	Kapalı
 On	Açık
 Only rows containing this text	Yalnızca bu metni içeren satırlar
 Only web and e-mail addresses (http, https, mailto) are links	Yalnızca web ve e-posta adresleri (http, https, mailto) bağlantı olabilir
-Open the last page of the reopened project	Yeniden açılan projenin son sayfasını aç
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft garantisiz sunulur. Hesapları ve kontrolleri planlamayı destekler; sonuçları geçerli standartlara ve yönetmeliklere göre yetkin bir kişinin doğrulaması gerekir.
 Operating pressure	Çalışma basıncı
@@ -662,6 +661,7 @@ Short-circuit current	Kısa devre akımı
 Short-circuit voltage	Kısa devre gerilimi
 Show history	Geçmişi göster
 Show the logos of the catalogs	Katalogların logolarını göster
+Show the page that was open last in the reopened project	Yeniden açılan projede en son açık olan sayfayı göster
 Show the row after the column	Satırı sütundan sonra göster
 Side	Taraf
 Sign in	Oturum aç

@@ -447,7 +447,6 @@ Off	Uit
 On	Aan
 Only rows containing this text	Alleen rijen die deze tekst bevatten
 Only web and e-mail addresses (http, https, mailto) are links	Alleen web- en e-mailadressen (http, https, mailto) zijn links
-Open the last page of the reopened project	De laatste pagina van het heropende project openen
 OpenECraft	OpenECraft
 OpenECraft comes without warranty. Its calculations and checks support the planning; a qualified person has to verify the results against the standards and regulations that apply.	OpenECraft wordt zonder garantie geleverd. De berekeningen en controles ondersteunen het ontwerp; een gekwalificeerd persoon moet de resultaten toetsen aan de geldende normen en voorschriften.
 Operating pressure	Werkdruk
@@ -662,6 +661,7 @@ Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
 Show history	Geschiedenis weergeven
 Show the logos of the catalogs	De logo's van de catalogi weergeven
+Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
 Sign in	Aanmelden

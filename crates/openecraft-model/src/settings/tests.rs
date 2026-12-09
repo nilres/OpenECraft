@@ -132,3 +132,21 @@ fn the_start_settings_are_read_from_a_level_file() {
     });
     assert_eq!(parse(r#"{ "reopen_last_page": "maybe" }"#).unwrap().1.len(), 1);
 }
+
+#[test]
+fn the_start_settings_are_refused_at_the_project_level() {
+    let mut prj = Project::default();
+    for key in [REOPEN_PROJECT, "reopen_last_page"] {
+        let e = set(&mut prj, key, "true").unwrap_err();
+        assert!(e.contains("set_setting_level"), "{e}");
+    }
+    // Removing is no value either way; the project lists none of them.
+    assert!(reset(&mut prj, REOPEN_PROJECT).is_ok());
+    assert!(!project_values(&prj).contains_key(REOPEN_PROJECT));
+    // Only the levels of this computer give them a value.
+    let user = Levels { user: values(&[(REOPEN_PROJECT, "true")]), ..Default::default() };
+    with_levels(user, || {
+        assert_eq!(resolve(&prj, REOPEN_PROJECT), ("true".to_string(), SettingLevel::User));
+        assert!(machine_only(REOPEN_PAGE) && !machine_only(WARN_MOVED));
+    });
+}
