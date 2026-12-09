@@ -426,6 +426,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punkty przerwa
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 Invalid title block elements: {}	Nieprawidłowe elementy tabliczki rysunkowej: {}
+Invalid value for {}: {}	Nieprawidłowa wartość dla {}: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
 Item id	Identyfikator elementu
 Item id of the frame	Identyfikator elementu ramki
@@ -913,6 +914,7 @@ Report blocks and report schemes	Bloki raportów i wzorce raportów
 Report name as shown by list_reports	Nazwa raportu wyświetlana przez list_reports
 Report scheme: its filter, sort order and columns	Wzorzec raportu: jego filtr, kolejność sortowania i kolumny
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezerwuje przestrzeń nad płytą montażową: wolną od tras lub tylko dla jednej klasy
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Rozwiązuje kolizję numerów klienta przed scaleniem: jeśli druga strona też wzięła numer klienta tej kopii roboczej, ta kopia bierze nowy numer i przenumerowuje swoje obiekty i właściwości niestandardowe, których baza scalania nie ma, wraz ze wszystkimi odwołaniami do nich; porzucony numer jest zapisywany na tym komputerze, aby programy nadal pracujące z nim przestały zapisywać (nie dla projektów dzielonych); wynik wymienia zmienione identyfikatory (resolve_client_clash wiersza poleceń czyta obie strony z git)
 Rest (mm)	Reszta (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Zwraca natywne makro utworzone z elementów strony (makro okna) lub z całej strony (makro strony), z definicjami symboli, urządzeniami, kablami i artykułami, których używa
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Zwraca program wykonywany przez PLC w symulacji (tekst strukturalny), jego czas cyklu, wejścia i wyjścia, które może nazwać, oraz to, co jest w nim błędne
@@ -1093,6 +1095,7 @@ Text when the revision is approved but not released	Tekst, gdy rewizja jest zatw
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Tekst, gdy rewizja jest projektem lub nic nie zostało jeszcze wydane (symbole zastępcze dozwolone; pusty: brak)
 Text while a revision is in review or was rejected	Tekst, gdy rewizja jest w przeglądzie lub została odrzucona
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst; symbole zastępcze, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania
+The ID this computer has in the project, as its entry in the client table holds it	Identyfikator tego komputera w projekcie, taki jak w jego wpisie w tabeli klientów
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramiona narożnika to jeden kierunek pionowy i jeden poziomy, np. down left, nie {}
 The cable definition line crosses no wire	Linia definicji kabla nie przecina żadnego przewodu
 The cable definition line has no length	Linia definicji kabla nie ma długości
@@ -1101,6 +1104,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Klasy mogą się nakładać (brak kolizji)
 The configuration (JSON)	Konfiguracja (JSON)
 The copies would leave the page	Kopie wyszłyby poza stronę
+The counters this computer kept for the project, by client number	Liczniki, które ten komputer zachował dla projektu, według numeru klienta
 The counting step must be at least 1	Krok numeracji musi wynosić co najmniej 1
 The cycle time has to be between 1 and 10000 ms	Czas cyklu musi mieścić się w zakresie od 1 do 10000 ms
 The devices do not fit onto rail {}	Urządzenia nie mieszczą się na szynie {}
@@ -1111,6 +1115,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Pierwszy numer strony nie może być ujemny
 The format xlsx needs a path	Format xlsx wymaga ścieżki
 The items would leave the page	Elementy wyszłyby poza stronę
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klucz projektu w rejestrze tego komputera, pod którym zapisywane są porzucone numery (domyślnie: projekt, do którego należy identyfikator komputera)
 The length must not be negative	Długość nie może być ujemna
 The line of a crossing is vertical or horizontal, not {}	Linia skrzyżowania to vertical lub horizontal, nie {}
 The linked file, relative to the project folder or absolute	Powiązany plik, względem folderu projektu lub bezwzględny
@@ -1125,6 +1130,8 @@ The plugin program did not answer within {} s and was stopped	Program wtyczki ni
 The plugin program failed: {}	Program wtyczki zakończył się błędem: {}
 The program as Structured Text	Program jako tekst strukturalny
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nie ma kodów literowych: wybierz system lub ustaw kody klas
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt bazy scalania jako JSON pliku projektu (brak: nic nie było wspólne)
+The project of the other side, as the JSON of a project file	Projekt drugiej strony jako JSON pliku projektu
 The reference drawing {} has no layer {}	Rysunek referencyjny {} nie ma warstwy {}
 The rotation must be 0, 90, 180 or 270	Obrót musi wynosić 0, 90, 180 lub 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia prosta skrzyżowania: vertical lub horizontal (domyślnie vertical)

@@ -111,8 +111,8 @@ session du programme.
   les exports : les outils du serveur MCP.
 - Une modification vous attend : *Autoriser*, *Autoriser dans cette discussion*,
   *Toujours autoriser* ou *Ignorer*. Ce qui ne fait que lire s'exécute aussitôt.
-- Chaque requête est une étape d'annulation ; *Restaurer* sur une requête revient à
-  l'état d'avant, avec le projet et la discussion.
+- Chaque modification de l'assistant est une étape d'annulation à part ; *Restaurer*
+  sur une requête revient à l'état d'avant, avec le projet et la discussion.
 - Les boutons au-dessus de la saisie choisissent ce qui accompagne une requête : la page
   affichée, la sélection et les messages du contrôle. `#` désigne une page ou un
   appareil, `/` lance une invite des plugins

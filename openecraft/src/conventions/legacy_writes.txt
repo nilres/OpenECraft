@@ -51,7 +51,6 @@ crates/openecraft-remote/src/remote.rs 2
 crates/openecraft-session/src/session.rs 9
 openecraft/src/app.rs 3
 openecraft/src/app/arrange_ui.rs 3
-openecraft/src/app/assistant_ui.rs 5
 openecraft/src/app/buildings_ui.rs 6
 openecraft/src/app/cable_rename.rs 1
 openecraft/src/app/command_search.rs 2
@@ -60,12 +59,10 @@ openecraft/src/app/config_ui.rs 2
 openecraft/src/app/cross_select_ui.rs 3
 openecraft/src/app/dock_ui.rs 3
 openecraft/src/app/drawing_ui.rs 24
-openecraft/src/app/engineering.rs 16
+openecraft/src/app/engineering.rs 13
 openecraft/src/app/field_ui.rs 24
 openecraft/src/app/files.rs 19
 openecraft/src/app/harness_ui.rs 1
-openecraft/src/app/insert_center_ui.rs 5
-openecraft/src/app/integration_ui.rs 5
 openecraft/src/app/layout_panes.rs 8
 openecraft/src/app/numbering_ui.rs 2
 openecraft/src/app/part_drop.rs 3
@@ -76,13 +73,12 @@ openecraft/src/app/properties_ui.rs 3
 openecraft/src/app/released_ui.rs 1
 openecraft/src/app/remote_ui.rs 5
 openecraft/src/app/report_blocks_ui.rs 2
-openecraft/src/app/review_ui.rs 4
 openecraft/src/app/sections_ui.rs 3
 openecraft/src/app/settings_ui.rs 1
 openecraft/src/app/symbol_editor.rs 5
 openecraft/src/app/tables_ui.rs 1
 openecraft/src/app/transfer_ui.rs 2
-openecraft/src/app/vault_ui.rs 2
+openecraft/src/app/vault_ui.rs 1
 openecraft/src/app/windows.rs 9
 openecraft/src/app/wires_ui.rs 1
 openecraft/src/app/xref_ui.rs 1

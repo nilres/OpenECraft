@@ -21,14 +21,19 @@
 //! which is still where it was ([`Computer::place`]). The folder opened first counts as
 //! the original. A folder in a git work tree is never told: it cannot be told from a
 //! clone, which goes on as the same project, as the client numbers above expect.
-//! shortcut: a clash (two copies took the same number before either pushed) shows as a conflict of the client file in a merge; renumbering the local copy before the merge is roadmap 3.28 PR 2
-//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is roadmap 3.28 PR 2
+//!
+//! Two copies that took the same number before either pushed clash: a pull or merge
+//! brings in the client file of that number with another computer, or objects of it this
+//! copy does not have. Before the merge the local copy takes a new number and renumbers
+//! the objects the merge base does not have, with every reference to them
+//! ([`Project::resolve_clash`], [`resolve_here`]); what was pushed keeps its id.
+//! shortcut: copies on one computer share its number; two edited at the same time each go on from the counter read when they were opened and can give the same ids, a number per open session is left to a later pull request of 3.28
 
 use crate::fsys::{FileSystem, Native};
 use crate::model::Project;
 use crate::objectid::{Client, Clients};
 use serde::{Deserialize, Serialize};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::Path;
 use std::sync::Mutex;
 
@@ -38,6 +43,10 @@ pub const FILE: &str = "computer.json";
 /// The highest client number a working copy takes: an id (`client × 2^47 + counter`)
 /// stays below 2^53, a number JSON readers such as JavaScript keep exactly.
 pub const MAX_NUMBER: u16 = 63;
+
+/// The key of the projects without an ID of their own (split projects, folders whose
+/// manifest has none): `store::layout::project_key` gives it to all of them.
+pub const SHARED: &str = "*";
 
 /// The name of the client of a working copy in the client table.
 pub const NAME: &str = "working copy";
@@ -56,6 +65,11 @@ pub struct Computer {
     /// it forgot (`forgotten`), a counter it keeps changes none.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub folders: BTreeMap<String, Vec<String>>,
+    /// The client numbers each project gave up when a clash was resolved
+    /// ([`Installed::retire`]): a program that still creates objects as one of them
+    /// stops writing ([`Installed::keep`]) and none takes it again.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub retired: BTreeMap<String, BTreeSet<u16>>,
     /// The places [`Computer::place`] and [`Computer::accept`] recorded since the record
     /// was last written.
     #[serde(skip)]
@@ -123,8 +137,7 @@ impl Computer {
     /// Each project starts elsewhere, so that two computers that meet in one project do
     /// not meet in every other one too.
     pub fn seed(&self, project: &str) -> u64 {
-        let own = self.id_in(project);
-        own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+        seed_of(&self.id_in(project))
     }
 
     /// The ID this computer registers its number with in `project`: made from its own ID
@@ -132,6 +145,11 @@ impl Computer {
     pub fn id_in(&self, project: &str) -> String {
         use sha2::{Digest, Sha256};
         Sha256::digest(format!("{}\n{project}", self.id)).iter().take(16).map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// Whether `project` gave up the client number `client` ([`Computer::retired`]).
+    pub fn is_retired(&self, project: &str, client: u16) -> bool {
+        self.retired.get(project).is_some_and(|r| r.contains(&client))
     }
 
     /// The counter `client` of `project` goes on from (0: none kept).
@@ -157,6 +175,9 @@ impl Computer {
             for (client, next) in counters {
                 self.keep(project, *client, *next);
             }
+        }
+        for (project, numbers) in &other.retired {
+            self.retired.entry(project.clone()).or_default().extend(numbers);
         }
         self.folders = other.folders.clone();
         for (id, places) in &self.added {
@@ -288,6 +309,11 @@ impl Computer {
     }
 }
 
+/// [`Computer::seed`] of the ID a computer has in a project.
+fn seed_of(own: &str) -> u64 {
+    own.get(..16).and_then(|h| u64::from_str_radix(h, 16).ok()).unwrap_or_default()
+}
+
 fn cannot_write(path: &Path, e: &std::io::Error) -> String {
     openecraft_i18n::tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(e))
 }
@@ -313,11 +339,17 @@ pub fn random() -> u64 {
 /// `clients`: the one registered to it, otherwise the first unused number of 1 to
 /// [`MAX_NUMBER`] from `random` on (and none when all are taken).
 pub fn choose(clients: &Clients, computer: &str, random: u64) -> Option<u16> {
-    if let Some(own) = clients.of_computer(computer) {
+    choose_without(clients, computer, &BTreeSet::new(), random)
+}
+
+/// [`choose`] without the numbers `retired` (given up in a clash): a number of the
+/// computer that is one of them is not taken again.
+pub fn choose_without(clients: &Clients, computer: &str, retired: &BTreeSet<u16>, random: u64) -> Option<u16> {
+    if let Some(own) = clients.0.iter().find(|c| !computer.is_empty() && c.computer == computer && !retired.contains(&c.number)) {
         return Some(own.number);
     }
     let start = (random % u64::from(MAX_NUMBER)) as u16 + 1;
-    (start..=MAX_NUMBER).chain(1..start).find(|n| clients.get(*n).is_none())
+    (start..=MAX_NUMBER).chain(1..start).find(|n| clients.get(*n).is_none() && !retired.contains(n))
 }
 
 /// What makes a project a working copy: its client number, the client table with its
@@ -339,7 +371,8 @@ impl Project {
             return false;
         }
         let own = computer.id_in(project);
-        let Some(number) = choose(&self.clients, &own, random) else { return false };
+        let retired = computer.retired.get(project).cloned().unwrap_or_default();
+        let Some(number) = choose_without(&self.clients, &own, &retired, random) else { return false };
         let new = self.clients.get(number).is_none();
         if new {
             self.clients.add(Client { number, name: NAME.into(), computer: own });
@@ -406,6 +439,300 @@ impl Project {
     }
 }
 
+/// The client numbers of this working copy (`ours`, on the computer whose ID in the project
+/// is `own`, [`Computer::id_in`]) that the other side of a pull or merge (`theirs`) clashes
+/// with: its own number and every number registered to the computer (an undone resolve
+/// leaves the one given up registered). A number clashes when the other side registers it
+/// to someone else, or, not registering it at all, holds objects of it that this copy does
+/// not have.
+fn clash(ours: &Project, ours_ids: &BTreeSet<u64>, theirs: &Project, theirs_ids: &BTreeSet<u64>, own: &str) -> Vec<u16> {
+    if ours.subprojects.parent.is_some() {
+        return Vec::new();
+    }
+    let mut numbers: BTreeSet<u16> = ours.clients.0.iter().filter(|c| !own.is_empty() && c.computer == own).map(|c| c.number).collect();
+    numbers.insert(ours.client);
+    numbers.remove(&0);
+    numbers
+        .into_iter()
+        .filter(|n| match theirs.clients.get(*n) {
+            Some(c) => own.is_empty() || c.computer != own,
+            None => theirs_ids.iter().any(|id| crate::objectid::client_of(*id) == *n && !ours_ids.contains(id)),
+        })
+        .collect()
+}
+
+/// What [`Project::resolve_clash`] did: the client numbers given up, the one taken, the
+/// objects renumbered (old id to new id) and the custom properties renumbered (old
+/// property id to new one).
+#[derive(Clone, Debug, PartialEq)]
+pub struct Renumbered {
+    pub from: Vec<u16>,
+    pub to: u16,
+    pub ids: BTreeMap<u64, u64>,
+    pub props: BTreeMap<u32, u32>,
+}
+
+/// The lowest id of a client other than 0.
+const FIRST_ID: u64 = 1 << crate::objectid::CLIENT_SHIFT;
+
+/// The ids of the objects of a project of clients other than 0, taken from where the model
+/// keeps them: the objects it lists ([`Project::object_ids`]) and every `id` field of its
+/// JSON (`json`, the project's own file form), so that an object the list misses is found
+/// too. Texts, property values and other numbers are never taken for ids.
+fn object_ids_in(prj: &Project, json: &serde_json::Value) -> BTreeSet<u64> {
+    fn walk(v: &serde_json::Value, found: &mut BTreeSet<u64>) {
+        use serde_json::Value;
+        match v {
+            Value::Array(list) => list.iter().for_each(|x| walk(x, found)),
+            Value::Object(fields) => {
+                for (key, x) in fields {
+                    match x {
+                        Value::Number(n) if key == "id" => found.extend(n.as_u64()),
+                        _ if VALUE_FIELDS.contains(&key.as_str()) => {}
+                        _ => walk(x, found),
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+    let mut found: BTreeSet<u64> = prj.object_ids().into_iter().collect();
+    walk(json, &mut found);
+    found.retain(|id| *id >= FIRST_ID);
+    found
+}
+
+/// The project of one side of a pull or merge, given as its JSON, and the ids it holds.
+fn read_side(json: &serde_json::Value) -> Result<(Project, BTreeSet<u64>), String> {
+    let prj = Project::from_json(&json.to_string())?;
+    let ids = object_ids_in(&prj, json);
+    Ok((prj, ids))
+}
+
+/// The custom property ids of the client number `client` ([`crate::properties::PropId`]).
+fn prop_range(client: u16) -> std::ops::Range<u32> {
+    ((u32::from(client) + 1) << 16)..((u32::from(client) + 2) << 16)
+}
+
+/// The property ids a project defines or has values of.
+fn prop_ids(prj: &Project) -> BTreeSet<u32> {
+    prj.property_db.properties.iter().map(|d| d.id.0).chain(prj.property_rows.props().into_iter().map(|p| p.0)).collect()
+}
+
+/// The fields of a property value ([`crate::model::prop_rows`]): what they hold is the
+/// user's, never an id.
+const VALUE_FIELDS: [&str; 7] = ["text", "int", "real", "bool", "date", "datetime", "quantity"];
+
+/// The maps of a project file keyed by the id of an object.
+const ID_KEYED: [&str; 1] = ["page_links"];
+
+/// The end of the keys of the export baseline that hold the id of a page as text
+/// (`integration::baseline`, written by `openecraft-integration`).
+const BASELINE_PAGE_ID: &str = "|page_id";
+
+/// Replaces the ids of `map` in the JSON of a project: the whole numbers that hold one
+/// (fields and references, which the model writes as numbers) and the keys of the maps
+/// keyed by id ([`ID_KEYED`], `keyed`). Texts and property values stay as they are.
+fn renumber_json(v: &mut serde_json::Value, map: &BTreeMap<u64, u64>, keyed: bool) {
+    use serde_json::Value;
+    match v {
+        Value::Number(n) => {
+            if let Some(new) = n.as_u64().and_then(|id| map.get(&id)) {
+                *v = Value::from(*new);
+            }
+        }
+        Value::Array(list) => list.iter_mut().for_each(|x| renumber_json(x, map, false)),
+        Value::Object(fields) => {
+            let old = std::mem::take(fields);
+            for (key, mut x) in old {
+                if !VALUE_FIELDS.contains(&key.as_str()) {
+                    renumber_json(&mut x, map, ID_KEYED.contains(&key.as_str()));
+                }
+                let key = match key.parse::<u64>().ok().filter(|_| keyed).and_then(|id| map.get(&id)) {
+                    Some(new) => new.to_string(),
+                    None => key,
+                };
+                fields.insert(key, x);
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Replaces the custom property ids of `map` in the JSON of a project where the model keeps
+/// them: the definitions (`property_db.properties[].id`), the names bound in their formats
+/// (`format.bindings[].id`) and the value rows (`property_rows[].prop`).
+fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
+    use serde_json::Value;
+    let swap = |v: Option<&mut Value>| {
+        if let Some(v) = v {
+            if let Some(new) = v.as_u64().and_then(|p| u32::try_from(p).ok()).and_then(|p| map.get(&p)) {
+                *v = Value::from(*new);
+            }
+        }
+    };
+    if let Some(defs) = json.pointer_mut("/property_db/properties").and_then(Value::as_array_mut) {
+        for d in defs {
+            swap(d.get_mut("id"));
+            if let Some(bindings) = d.pointer_mut("/format/bindings").and_then(Value::as_array_mut) {
+                bindings.iter_mut().for_each(|b| swap(b.get_mut("id")));
+            }
+        }
+    }
+    if let Some(rows) = json.get_mut("property_rows").and_then(Value::as_array_mut) {
+        rows.iter_mut().for_each(|r| swap(r.get_mut("prop")));
+    }
+}
+
+/// Replaces the ids of `map` where the project keeps one as text: the page ids of the export
+/// baseline ([`BASELINE_PAGE_ID`]) and the object a check message accepted was about (the
+/// last part of `Issue::fingerprint`, `code:hash:item`).
+fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
+    let new = |text: &str| text.parse::<u64>().ok().and_then(|id| map.get(&id)).map(u64::to_string);
+    for values in prj.integration.baseline.values_mut() {
+        for (_, value) in values.iter_mut().filter(|(k, _)| k.ends_with(BASELINE_PAGE_ID)) {
+            if let Some(id) = new(value) {
+                *value = id;
+            }
+        }
+    }
+    for accepted in &mut prj.check_settings.accepted {
+        if let Some((head, item)) = accepted.id.rsplit_once(':') {
+            if let Some(id) = new(item) {
+                accepted.id = format!("{head}:{id}");
+            }
+        }
+    }
+}
+
+impl Project {
+    /// Resolves a clash of this working copy with `theirs`, the other side of a pull or
+    /// merge, before the merge: the copy goes on as a number of the computer (whose ID in
+    /// the project is `own`) that does not clash (the one the other side registers to it,
+    /// one it registered here, otherwise one that neither side uses), and its objects and
+    /// custom properties of the clashing numbers that `base` (the common ancestor; none:
+    /// nothing is shared) does not have get ids of that number, with every reference to
+    /// them; the clashing numbers are no longer registered to it. `counters` are the
+    /// counters the computer kept for the project by client number, `retired` the numbers
+    /// it gave up in it ([`Installed::retire`]): never taken again. Both sides are given
+    /// as their JSON, read once. `Ok(None)`: there is no clash; an error names why a clash
+    /// cannot be resolved.
+    pub fn resolve_clash(&mut self, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, counters: &BTreeMap<u16, u64>, retired: &BTreeSet<u16>) -> Result<Option<Renumbered>, String> {
+        use crate::objectid::{client_of, counter_of, make};
+        use openecraft_i18n::{tr, tr_fmt};
+        if own.is_empty() {
+            return Err(tr("This computer has no ID in the project").into());
+        }
+        let (theirs, theirs_ids) = read_side(theirs)?;
+        let registered = |clients: &Clients| clients.0.iter().any(|c| c.computer == own);
+        if self.clients.get(self.client).is_some_and(|c| !c.computer.is_empty()) && !registered(&self.clients) && !registered(&theirs.clients) {
+            return Err(tr("This computer is registered in the client table of neither side").into());
+        }
+        let mut json: serde_json::Value = serde_json::from_str(&self.to_json()).map_err(|e| e.to_string())?;
+        let ours_ids = object_ids_in(self, &json);
+        let from = clash(self, &ours_ids, &theirs, &theirs_ids, own);
+        if from.is_empty() {
+            // The clash of two other computers (the merge driver names it): resolved in a copy of one of them.
+            for c in self.clients.0.iter().filter(|c| !c.computer.is_empty()) {
+                if let Some(other) = theirs.clients.get(c.number).filter(|t| !t.computer.is_empty() && t.computer != c.computer) {
+                    return Err(tr_fmt!("Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge", c.number, c.computer, other.computer));
+                }
+            }
+            return Ok(None);
+        }
+        let (ours_props, theirs_props) = (prop_ids(self), prop_ids(&theirs));
+        let free = |n: &u16| !from.contains(n) && !retired.contains(n);
+        let mine = self.clients.0.iter().filter(|c| c.computer == own && free(&c.number)).map(|c| c.number).min();
+        let registered = theirs.clients.0.iter().find(|c| c.computer == own && free(&c.number)).map(|c| c.number);
+        let to = match registered.or(mine) {
+            Some(to) => to,
+            None => {
+                let mut taken = self.clients.clone();
+                for c in &theirs.clients.0 {
+                    taken.add(c.clone());
+                }
+                for number in retired {
+                    if taken.get(*number).is_none() {
+                        taken.add(Client { number: *number, ..Default::default() });
+                    }
+                }
+                let props = ours_props.iter().chain(&theirs_props).filter(|p| **p >= 1 << 16).map(|p| ((p >> 16) - 1) as u16);
+                for number in ours_ids.iter().chain(&theirs_ids).map(|id| client_of(*id)).chain(props) {
+                    if taken.get(number).is_none() {
+                        taken.add(Client { number, ..Default::default() });
+                    }
+                }
+                choose(&taken, "", seed_of(own).rotate_left(17)).ok_or_else(|| tr("No client number is left for this working copy"))?
+            }
+        };
+        let (pushed, pushed_props) = match base {
+            Some(base) => {
+                let (base, ids) = read_side(base)?;
+                (ids, prop_ids(&base))
+            }
+            None => Default::default(),
+        };
+        let used = ours_ids.iter().chain(&theirs_ids).filter(|id| client_of(**id) == to).map(|id| counter_of(*id) + 1).max();
+        let start = counters.get(&to).copied().unwrap_or(0).max(used.unwrap_or(0));
+        let ids: BTreeMap<u64, u64> = ours_ids.iter().filter(|id| from.contains(&client_of(**id)) && !pushed.contains(id)).zip(start..).map(|(old, counter)| (*old, make(to, counter))).collect();
+        let range = prop_range(to);
+        let first = ours_props.iter().chain(&theirs_props).filter(|p| range.contains(p)).max().map_or(range.start, |p| p + 1);
+        let moved = ours_props.iter().filter(|p| from.iter().any(|n| prop_range(*n).contains(p)) && !pushed_props.contains(p));
+        let props: BTreeMap<u32, u32> = moved.zip(first..range.end).map(|(old, new)| (*old, new)).collect();
+        // The file of a subproject taken out keeps the old ids: inserted later it would bring them back.
+        for child in self.subprojects.children.iter().filter(|c| c.out) {
+            let first = (child.first_id >= FIRST_ID).then(|| client_of(child.first_id));
+            if child.pages.iter().any(|p| ids.contains_key(p)) || first.is_some_and(|n| from.contains(&n)) {
+                return Err(tr_fmt!("Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash", child.name));
+            }
+        }
+        renumber_json(&mut json, &ids, false);
+        renumber_props(&mut json, &props);
+        let mut prj = Project::from_json(&json.to_string())?;
+        renumber_texts(&mut prj, &ids);
+        let mut clients = self.clients.clone();
+        clients.0.retain(|c| !((from.contains(&c.number) && (c.computer == own || c.computer.is_empty())) || (retired.contains(&c.number) && c.computer == own)));
+        if clients.get(to).is_none() {
+            clients.add(Client { number: to, name: NAME.into(), computer: own.into() });
+        }
+        prj.clients = clients;
+        prj.use_client(to);
+        prj.id_floor.0 = prj.id_floor.0.max(start + ids.len() as u64);
+        *self = prj;
+        Ok(Some(Renumbered { from, to, ids, props }))
+    }
+}
+
+/// [`Project::resolve_clash`] with the record put in place by [`install`]: the counters of
+/// the project (`project`, refused when `own` is not the computer's ID in it; none: the project whose ID of this
+/// computer is `own`) are read again from the record first, and the numbers given up are
+/// recorded there ([`Installed::retire`]) before the project changes, so that the other
+/// programs of the computer stop creating objects as them. The editor, the command line
+/// and MCP clients all resolve through this.
+pub fn resolve_here(prj: &mut Project, theirs: &serde_json::Value, base: Option<&serde_json::Value>, own: &str, project: Option<&str>, counters: &BTreeMap<u16, u64>) -> Result<Option<Renumbered>, String> {
+    if let Some(key) = project {
+        if with_installed(|r| r.computer().id_in(key) != own).unwrap_or(false) {
+            return Err(openecraft_i18n::tr_fmt!("The computer ID does not belong to project {}", key));
+        }
+    }
+    let key = project.map(str::to_string).or_else(|| with_installed(|r| r.project_of(own)).flatten());
+    let mut counters = counters.clone();
+    if let Some(kept) = key.as_deref().and_then(|key| with_installed(|r| r.counters(key))) {
+        for (number, next) in kept {
+            let c = counters.entry(number).or_default();
+            *c = (*c).max(next);
+        }
+    }
+    let retired = key.as_deref().and_then(|key| with_installed(|r| r.computer().retired.get(key).cloned().unwrap_or_default())).unwrap_or_default();
+    let mut next = prj.clone();
+    let Some(done) = next.resolve_clash(theirs, base, own, &counters, &retired)? else { return Ok(None) };
+    if let Some(key) = &key {
+        with_installed(|r| r.retire(key, &done.from)).transpose()?;
+    }
+    *prj = next;
+    Ok(Some(done))
+}
+
 /// Reads and writes the record of this computer (a file in the local data folder, the
 /// browser's storage).
 pub struct Store {
@@ -430,11 +757,64 @@ impl Installed {
         Installed { computer, store, unsaved: false }
     }
 
+    /// The record as this program holds it.
+    pub fn computer(&self) -> &Computer {
+        &self.computer
+    }
+
+    /// Whether the record is kept beyond this run (a file, the browser's storage): without
+    /// one the client number of a project is one for this run alone.
+    pub fn keeps(&self) -> bool {
+        self.store.is_some()
+    }
+
+    /// Records that `project` gave up the client numbers `numbers` (a clash was resolved):
+    /// written at once, so that the other programs of the computer stop creating objects as
+    /// them. Not for split projects ([`SHARED`]): they share one key, so a number given up
+    /// by one would stop all the others; their open sessions are not stopped.
+    pub fn retire(&mut self, project: &str, numbers: &[u16]) -> Result<(), String> {
+        if project == SHARED || project.is_empty() {
+            return Ok(());
+        }
+        self.reread();
+        self.computer.retired.entry(project.into()).or_default().extend(numbers);
+        self.write()
+    }
+
+    /// The project the computer has the ID `own` in ([`Computer::id_in`]), among those its
+    /// record knows.
+    pub fn project_of(&self, own: &str) -> Option<String> {
+        let c = &self.computer;
+        c.counters.keys().chain(c.retired.keys()).chain(c.folders.keys()).find(|key| c.id_in(key) == own).cloned()
+    }
+
+    /// The counters of `project` by client number, from the record read again first.
+    pub fn counters(&mut self, project: &str) -> BTreeMap<u16, u64> {
+        self.reread();
+        self.computer.counters.get(project).cloned().unwrap_or_default()
+    }
+
+    /// Joins the record as another program of the computer left it.
+    fn reread(&mut self) {
+        let Some(store) = &self.store else { return };
+        if let Some(stored) = Computer::parse((store.read)().as_deref()).filter(|c| c.id == self.computer.id) {
+            self.computer.merge(&stored);
+        }
+    }
+
     /// [`Project::keep_counter`]; the record is written when the counter changed or the
-    /// last write failed. An error means the files with the new ids must not be written.
+    /// last write failed. An error means the files must not be written: also every time a
+    /// working copy works as a number given up ([`Installed::retire`]), checked on the
+    /// record read again before each save, so that a program stops at its next save.
     pub fn keep(&mut self, prj: &Project, project: &str) -> Result<(), String> {
-        let grown = prj.keep_counter(&mut self.computer, project);
-        if grown || self.unsaved {
+        if prj.client != 0 {
+            // Another program may have given the number up since (a clash resolved).
+            self.reread();
+            if self.computer.is_retired(project, prj.client) {
+                return Err(openecraft_i18n::tr_fmt!("Client number {} of this working copy was given up when a clash was resolved: open the project again", prj.client));
+            }
+        }
+        if prj.keep_counter(&mut self.computer, project) || self.unsaved {
             self.write()?;
         }
         Ok(())
@@ -454,7 +834,7 @@ impl Installed {
     /// [`Computer::place`] on the record read again first (another program of the
     /// computer may have recorded places since); written when it changed.
     pub fn place(&mut self, id: &str, at: &str, clone: bool, held: impl Fn(&str) -> Held, same: impl Fn(&str) -> bool) -> Place {
-        self.reread_places();
+        self.reread();
         let before = (self.computer.folders.get(id).cloned(), self.computer.forgotten.get(id).cloned());
         let place = self.computer.place(id, at, clone, held, same);
         if (self.computer.folders.get(id).cloned(), self.computer.forgotten.get(id).cloned()) != before {
@@ -466,7 +846,7 @@ impl Installed {
 
     /// [`Computer::accept`] on the record read again first; written when it changed.
     pub fn accept(&mut self, id: &str, at: &str) {
-        self.reread_places();
+        self.reread();
         let before = self.computer.folders.get(id).cloned();
         self.computer.accept(id, at);
         if self.computer.folders.get(id) != before.as_ref() {
@@ -474,13 +854,6 @@ impl Installed {
         }
     }
 
-    /// Joins the places of the record as another program of the computer left it.
-    fn reread_places(&mut self) {
-        let Some(store) = &self.store else { return };
-        if let Some(stored) = Computer::parse((store.read)().as_deref()).filter(|c| c.id == self.computer.id) {
-            self.computer.merge(&stored);
-        }
-    }
 }
 
 static THIS: Mutex<Option<Installed>> = Mutex::new(None);

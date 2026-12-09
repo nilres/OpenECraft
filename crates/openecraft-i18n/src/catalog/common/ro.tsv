@@ -850,6 +850,7 @@ yes	da
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
+{} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} is not defined	{} nu este definit
 {} mm	{} mm
