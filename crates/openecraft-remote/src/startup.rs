@@ -3,6 +3,8 @@
 //! copy of a server project. The status bar and Save show it ([`Origin`]).
 
 use crate::remote::Link;
+use openecraft_core::model::Project;
+use openecraft_core::settings::{self, SettingLevel};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
 
@@ -102,6 +104,45 @@ pub fn plan(startup: &Startup, file: Option<&str>, server: Option<&ServerProject
         Startup::Project(Target::File(path)) if server.is_none() && file == Some(path.as_str()) => Action::Keep,
         Startup::Project(target) => Action::Open(target.clone()),
     }
+}
+
+/// The setting of the levels of this computer whether to reopen the last project
+/// ([`settings::REOPEN_PROJECT`]) and the level it comes from; `None` while no level has a
+/// value. The project level does not count: it is asked before a project is open.
+pub fn reopen_setting() -> Option<(bool, SettingLevel)> {
+    settings::outer(settings::REOPEN_PROJECT).map(|(v, level)| (v == "true", level))
+}
+
+/// The page of a project reopened at the start is shown again ([`settings::REOPEN_PAGE`]
+/// of the levels of this computer).
+pub fn reopen_page_setting() -> bool {
+    settings::outer(settings::REOPEN_PAGE).is_some_and(|(v, _)| v == "true")
+}
+
+/// What the start does: a value of the settings levels ([`reopen_setting`]) wins over the
+/// choice stored by Settings › On startup. On, the last project is reopened; off, a stored
+/// *Reopen last project* shows the start page instead and the other choices stay.
+pub fn effective(stored: &Startup, reopen: Option<bool>) -> Startup {
+    match reopen {
+        Some(true) => Startup::ReopenLast,
+        Some(false) if *stored == Startup::ReopenLast => Startup::ProjectManager,
+        _ => stored.clone(),
+    }
+}
+
+/// The page of the reopened project to show: the one with the id `last` shown when the
+/// editor ended, while [`settings::REOPEN_PAGE`] is on; `None` for a page that is gone.
+pub fn last_page(prj: &Project, last: u64, reopen_page: bool) -> Option<usize> {
+    if !reopen_page || last == 0 {
+        return None;
+    }
+    prj.pages.iter().position(|p| p.id == last)
+}
+
+/// The file of the restored project when it is gone (`exists` says it is not there any
+/// more): the start does not show the copy of a file that was moved or deleted.
+pub fn gone(file: Option<&str>, exists: impl Fn(&str) -> bool) -> Option<&str> {
+    file.filter(|f| !exists(f))
 }
 
 /// Where the open project comes from and where Save puts it.

@@ -1645,6 +1645,7 @@ Locking…	Sperren…	Verrouillage…	Bloqueando…
 Logic	Logik	Logique	Lógica
 Logo on the cover page	Logo auf dem Deckblatt	Logo sur la page de garde	Logotipo en la portada
 Longer values are drawn smaller (0 = no limit)	Längere Werte werden kleiner gezeichnet (0 = keine Begrenzung)	Les valeurs plus longues sont dessinées plus petites (0 = sans limite)	Los valores más largos se dibujan más pequeños (0 = sin límite)
+Looked for at every start of this installation ({})	Bei jedem Start dieser Installation gesucht ({})	Recherché à chaque démarrage de cette installation ({})	Se busca en cada inicio de esta instalación ({})
 Looking for updates…	Suche nach Updates…	Recherche de mises à jour…	Buscando actualizaciones…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Sucht auf GitHub nach einer neuen Version von OpenECraft; Einstellungen › Updates legt fest, ob sie im Hintergrund installiert wird	Recherche une nouvelle version d'OpenECraft sur GitHub ; Paramètres › Mises à jour décide si elle est installée en arrière-plan	Busca una nueva versión de OpenECraft en GitHub; Ajustes › Actualizaciones decide si se instala en segundo plano
 Loop	Stelle	Boucle	Lazo
@@ -3031,6 +3032,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Die Schranktür auf- oder zuschwenken (Türgeräte und ihre Drähte bewegen sich mit); der Winkel steht im Menü eines Rechtsklicks	Ouvrir ou fermer la porte de l'armoire (les appareils de porte et leurs fils suivent) ; l'angle est dans le menu du clic droit	Abrir o cerrar la puerta del armario (los aparatos de la puerta y sus hilos se mueven con ella); el ángulo está en el menú del clic derecho
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Die Schwenkrahmen aus dem offenen Schaltschrank ausschwenken oder wieder einschwenken: Was auf einem Rahmen montiert ist, dreht sich mit, seine Drähte bis zum Scharnier	Faire pivoter les cadres pivotants hors de l'armoire ouverte ou les rentrer : ce qui est monté sur un cadre tourne avec lui, ses fils jusqu'à la charnière	Girar los bastidores pivotantes hacia fuera del armario abierto o volver a meterlos: lo montado en un bastidor gira con él, sus hilos hasta la bisagra
 Switch off the check \"{}\"	Prüfung \"{}\" abschalten	Désactiver la vérification \"{}\"	Desactivar la comprobación \"{}\"
+Switched off for this installation ({})	Für diese Installation abgeschaltet ({})	Désactivé pour cette installation ({})	Desactivado para esta instalación ({})
 Switched off on this computer ({})	Auf diesem Computer abgeschaltet ({})	Désactivé sur cet ordinateur ({})	Desactivado en este equipo ({})
 Switches	Schalter	Interrupteurs	Interruptores
 Switches the options with a condition by the configurator options	Schaltet die Optionen mit Bedingung nach den Konfigurator-Optionen	Commute les options avec condition selon les options du configurateur	Conmuta las opciones con condición según las opciones del configurador
@@ -3680,6 +3682,7 @@ then	dann	alors	entonces
 transformer-rated	Wandlermessung	sur transformateurs	indirecta
 unknown	unbekannt	inconnue	desconocida
 unsaved	nicht gespeichert	non enregistré	sin guardar
+update_check must be true or false, not {}	update_check muss true oder false sein, nicht {}	update_check doit valoir true ou false, pas {}	update_check debe ser true o false, no {}
 value set…	Wertesatz …	jeu de valeurs…	conjunto de valores…
 vertical	senkrecht	verticale	vertical
 with bus cables	mit Buskabeln	avec câbles de bus	con cables de bus
@@ -3848,6 +3851,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} objects pasted	{} Objekte eingefügt	{} objets collés	{} objetos pegados
 {} objects selected	{} Objekte ausgewählt	{} objets sélectionnés	{} objetos seleccionados
 {} objects, {} pages	{} Objekte, {} Seiten	{} objets, {} pages	{} objetos, {} páginas
+{} of the last session is gone; OpenECraft starts without a project.	{} der letzten Sitzung ist nicht mehr da; OpenECraft startet ohne Projekt.	{} de la dernière session a disparu ; OpenECraft démarre sans projet.	{} de la última sesión ya no existe; OpenECraft se inicia sin proyecto.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} der letzten Sitzung ist nicht mehr da; die ungespeicherten Änderungen bleiben geöffnet, Speichern fragt nach dem Ort.	{} de la dernière session a disparu ; ses modifications non enregistrées restent ouvertes, Enregistrer demande où les garder.	{} de la última sesión ya no existe; sus cambios sin guardar siguen abiertos, Guardar pregunta dónde guardarlos.
 {} of {} approvals	{} von {} Genehmigungen	{} approbations sur {}	{} de {} aprobaciones
 {} of {} connections numbered	{} von {} Verbindungen nummeriert	{} liaisons sur {} numérotées	{} de {} conexiones numeradas
 {} of {} devices shown – refine the search	{} von {} Betriebsmitteln angezeigt – Suche verfeinern	{} appareils affichés sur {} – affinez la recherche	{} de {} dispositivos mostrados – refine la búsqueda

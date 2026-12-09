@@ -1334,6 +1334,7 @@ Locking…	Lukitaan…
 Logic	Logiikka
 Logo on the cover page	Logo kansilehdellä
 Longer values are drawn smaller (0 = no limit)	Pidemmät arvot piirretään pienempinä (0 = ei rajaa)
+Looked for at every start of this installation ({})	Haetaan tämän asennuksen jokaisella käynnistyksellä ({})
 Looking for updates…	Etsitään päivityksiä…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Etsii OpenECraftin uutta versiota GitHubista; Asetukset › Päivitykset määrää, asennetaanko se taustalla
 Loop	Piiri
@@ -2511,6 +2512,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Käännä kotelon ovi auki tai kiinni (oven laitteet ja niiden johtimet liikkuvat mukana); kulma on hiiren oikean painikkeen valikossa
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Käännä kääntökehykset ulos avoimesta kaapista tai takaisin: kehykseen asennettu kääntyy sen mukana, sen johtimet saranaan asti
 Switch off the check \"{}\"	Poista tarkistus \"{}\" käytöstä
+Switched off for this installation ({})	Poistettu käytöstä tässä asennuksessa ({})
 Switched off on this computer ({})	Poistettu käytöstä tässä tietokoneessa ({})
 Switches	Kytkimet
 Switches the options with a condition by the configurator options	Kytkee ehdolliset vaihtoehdot konfiguraattorin vaihtoehtojen mukaan
@@ -3046,6 +3048,7 @@ the project data (page list, devices, settings)	projektin tiedot (sivuluettelo, 
 then	niin
 unknown	tuntematon
 unsaved	tallentamaton
+update_check must be true or false, not {}	update_check-arvon on oltava true tai false, ei {}
 value set…	arvojoukko…
 vertical	pystysuora
 with bus cables	väyläkaapeleineen
@@ -3190,6 +3193,8 @@ x y	x y
 {} objects pasted	{} objektia liitetty
 {} objects selected	{} objektia valittu
 {} objects, {} pages	{} objektia, {} sivua
+{} of the last session is gone; OpenECraft starts without a project.	Viimeisimmän istunnon {} on poistunut; OpenECraft käynnistyy ilman projektia.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Viimeisimmän istunnon {} on poistunut; tallentamattomat muutokset pysyvät auki, Tallenna kysyy tallennuspaikan.
 {} of {} approvals	{}/{} hyväksyntää
 {} of {} connections numbered	{}/{} yhteyttä numeroitu
 {} of {} enclosures	{} / {} koteloa

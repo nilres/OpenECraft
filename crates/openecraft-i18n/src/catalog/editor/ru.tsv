@@ -1320,6 +1320,7 @@ Locking…	Блокировка…
 Logic	Логика
 Logo on the cover page	Логотип на титульном листе
 Longer values are drawn smaller (0 = no limit)	Более длинные значения рисуются мельче (0 = без ограничения)
+Looked for at every start of this installation ({})	Проверяется при каждом запуске этой установки ({})
 Looking for updates…	Поиск обновлений…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Ищет новую версию OpenECraft на GitHub; Настройки › Обновления определяют, устанавливается ли она в фоне
 Loop	Контур
@@ -2481,6 +2482,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Открыть или закрыть дверь шкафа (устройства на двери и их провода движутся вместе с ней); угол — в меню правого щелчка
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернуть поворотные рамы из открытого шкафа или обратно: всё, что смонтировано на раме, поворачивается с ней, её провода — до петли
 Switch off the check \"{}\"	Отключить проверку «{}»
+Switched off for this installation ({})	Отключено для этой установки ({})
 Switched off on this computer ({})	Отключено на этом компьютере ({})
 Switches	Выключатели
 Switches the options with a condition by the configurator options	Переключает опции с условием по параметрам конфигуратора
@@ -3002,6 +3004,7 @@ the project data (page list, devices, settings)	данные проекта (с�
 then	то
 unknown	неизвестна
 unsaved	не сохранён
+update_check must be true or false, not {}	update_check должен быть true или false, а не {}
 value set…	набор значений…
 vertical	вертикально
 with bus cables	с шинными кабелями
@@ -3145,6 +3148,8 @@ x y	x y
 {} objects pasted	Вставлено объектов: {}
 {} objects selected	Выбрано объектов: {}
 {} objects, {} pages	Объектов: {}, листов: {}
+{} of the last session is gone; OpenECraft starts without a project.	{} последнего сеанса больше нет; OpenECraft запускается без проекта.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} последнего сеанса больше нет; несохранённые изменения остаются открытыми, Сохранить спросит, куда их сохранить.
 {} of {} approvals	{} из {} утверждений
 {} of {} connections numbered	Пронумеровано соединений: {} из {}
 {} of {} enclosures	{} из {} корпусов

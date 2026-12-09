@@ -147,7 +147,12 @@ o *No buscar actualizaciones* (solo *Buscar actualizaciones* mira, y solo ofrece
 vez no* impide que un instalador de Windows descargado se ejecute al cerrar el editor, se
 ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPDATE_CHECK`
 (cualquier valor) desactiva la comprobación al inicio para todos los usuarios de un
-equipo. La versión web no tiene actualización propia.
+equipo. Un archivo `installation.json` junto al programa (en Linux también
+`/etc/openecraft/installation.json`) la decide para todos los usuarios de la
+instalación: `{"update_check": false}` desactiva la comprobación al inicio,
+`{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*
+(y entonces solo avisa de una versión nueva); *Ajustes › Actualizaciones* nombra el
+archivo. La versión web no tiene actualización propia.
 
 Al primer inicio de una versión nueva, la ventana *Novedades de OpenECraft* muestra los
 cambios de las versiones desde la que se usó por última vez, tal como los lista

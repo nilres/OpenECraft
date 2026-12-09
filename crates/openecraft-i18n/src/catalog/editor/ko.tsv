@@ -1295,6 +1295,7 @@ Locking…	잠그는 중…
 Logic	로직
 Logo on the cover page	표지의 로고
 Longer values are drawn smaller (0 = no limit)	더 긴 값은 더 작게 그려집니다(0 = 제한 없음)
+Looked for at every start of this installation ({})	이 설치는 시작할 때마다 확인합니다({})
 Looking for updates…	업데이트 확인 중…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub에서 OpenECraft의 새 릴리스를 찾습니다. 백그라운드에서 설치할지는 설정 › 업데이트에서 정합니다
 Loop	루프
@@ -2437,6 +2438,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	외함 도어를 열거나 닫습니다(도어 기기와 전선이 함께 움직임). 각도는 마우스 오른쪽 클릭 메뉴에 있습니다
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	회전 프레임을 열린 외함 밖으로 회전하거나 되돌립니다: 프레임에 장착된 것은 함께 회전하고, 전선은 힌지까지 회전합니다
 Switch off the check \"{}\"	\"{}\" 검사 끄기
+Switched off for this installation ({})	이 설치에서 꺼져 있습니다({})
 Switched off on this computer ({})	이 PC에서 꺼져 있습니다({})
 Switches	스위치
 Switches the options with a condition by the configurator options	조건이 있는 옵션을 컨피규레이터 옵션에 따라 전환합니다
@@ -2950,6 +2952,7 @@ the device before it	앞의 장치
 the project data (page list, devices, settings)	프로젝트 데이터(페이지 목록, 장치, 설정)
 then	그러면
 unsaved	저장되지 않음
+update_check must be true or false, not {}	update_check는 true 또는 false여야 하며 {}일 수 없습니다
 value set…	값 세트…
 vertical	수직
 with bus cables	버스 케이블 포함
@@ -3089,6 +3092,8 @@ x y	x y
 {} objects pasted	개체 {}개 붙여넣음
 {} objects selected	개체 {}개 선택됨
 {} objects, {} pages	개체 {}개, 페이지 {}개
+{} of the last session is gone; OpenECraft starts without a project.	지난 세션의 {}이(가) 없습니다. OpenECraft가 프로젝트 없이 시작됩니다.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	지난 세션의 {}이(가) 없습니다. 저장하지 않은 변경 내용은 열린 채로 남고, 저장할 때 위치를 묻습니다.
 {} of {} approvals	승인 {1}개 중 {0}개
 {} of {} connections numbered	연결 {1}개 중 {0}개 번호 지정됨
 {} of {} enclosures	외함 {1}개 중 {0}개

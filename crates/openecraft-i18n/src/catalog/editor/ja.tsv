@@ -1297,6 +1297,7 @@ Locking…	ロックしています…
 Logic	ロジック
 Logo on the cover page	表紙のロゴ
 Longer values are drawn smaller (0 = no limit)	長い値は小さく描画されます (0 = 制限なし)
+Looked for at every start of this installation ({})	このインストールでは起動のたびに確認します（{}）
 Looking for updates…	更新を確認しています…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub で OpenECraft の新しいリリースを探します。バックグラウンドでインストールするかどうかは 設定 › 更新 で決まります
 Loop	ループ
@@ -2440,6 +2441,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	盤の扉を開閉します（扉の機器とその電線も一緒に動きます）。角度は右クリックのメニューにあります
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	スイングフレームを開いたエンクロージャーから外へ出すか戻します: フレームに取り付けたものは一緒に回り、電線はヒンジまで回ります
 Switch off the check \"{}\"	チェック「{}」をオフにする
+Switched off for this installation ({})	このインストールではオフになっています（{}）
 Switched off on this computer ({})	このコンピューターではオフになっています（{}）
 Switches	スイッチ
 Switches the options with a condition by the configurator options	条件付きのオプションをコンフィギュレーターのオプションに従って切り替えます
@@ -2954,6 +2956,7 @@ the device before it	前の機器
 the project data (page list, devices, settings)	プロジェクトデータ (ページリスト、デバイス、設定)
 then	結果
 unsaved	未保存
+update_check must be true or false, not {}	update_check は true または false である必要があります。{} ではありません
 value set…	値セット…
 vertical	垂直
 with bus cables	バスケーブル付き
@@ -3094,6 +3097,8 @@ x y	x y
 {} objects pasted	{} 個のオブジェクトを貼り付けました
 {} objects selected	{} 個のオブジェクトを選択
 {} objects, {} pages	オブジェクト {} 個、ページ {} 個
+{} of the last session is gone; OpenECraft starts without a project.	前回のセッションの {} はもうありません。OpenECraft はプロジェクトなしで起動します。
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	前回のセッションの {} はもうありません。未保存の変更は開いたままで、保存時に保存先を確認します。
 {} of {} approvals	{} / {} 件の承認
 {} of {} connections numbered	{} / {} 件の接続に番号を付けました
 {} of {} enclosures	{1} 個中 {0} 個のエンクロージャー

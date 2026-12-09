@@ -226,9 +226,85 @@ pub fn supported() -> bool {
     openecraft_ui::io::has_file_system()
 }
 
-/// The check at start is not switched off for this computer.
+/// The check at start is not switched off for this computer by [`DISABLE_VAR`].
 pub fn allowed_at_start() -> bool {
     std::env::var_os(DISABLE_VAR).is_none()
+}
+
+/// The settings file of the installation (roadmap F01.1): beside the program, on Linux also
+/// in `/etc/openecraft` (packages of a distribution keep the program in `/usr/bin`). Its
+/// `"update_check"` switches the check at start off (`false`) or on (`true`) for every user
+/// of the installation, whatever Settings › Updates says.
+pub const INSTALL_FILE: &str = "installation.json";
+
+/// What the settings file of the installation says about the check at start.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Installation {
+    /// `None`: the file says nothing (or there is none), Settings › Updates decides.
+    pub update_check: Option<bool>,
+    /// The file that was read.
+    pub file: Option<PathBuf>,
+}
+
+impl Installation {
+    /// The settings file of this installation, read once.
+    pub fn get() -> &'static Installation {
+        static READ: std::sync::OnceLock<Installation> = std::sync::OnceLock::new();
+        READ.get_or_init(|| match std::env::current_exe() {
+            Ok(exe) => Installation::read(&install_files(std::env::consts::OS, &exe)),
+            Err(_) => Installation::default(),
+        })
+    }
+
+    /// The first of `files` that is there; one that cannot be read switches nothing and is logged.
+    fn read(files: &[PathBuf]) -> Installation {
+        for file in files {
+            let Ok(text) = std::fs::read_to_string(file) else { continue };
+            match parse_installation(&text) {
+                Ok(update_check) => return Installation { update_check, file: Some(file.clone()) },
+                Err(e) => log::warn!("{}: {e}", file.display()),
+            }
+        }
+        Installation::default()
+    }
+}
+
+/// The places of [`INSTALL_FILE`] for the program `exe` on `os`, the first one found counts.
+fn install_files(os: &str, exe: &Path) -> Vec<PathBuf> {
+    let mut files: Vec<PathBuf> = exe.parent().map(|d| d.join(INSTALL_FILE)).into_iter().collect();
+    if os == "linux" {
+        files.push(Path::new("/etc/openecraft").join(INSTALL_FILE));
+    }
+    files
+}
+
+/// The `"update_check"` of a settings file of the installation: `true` / `false` (also as
+/// text, `"on"` / `"off"`); `None` without it. Other keys are left for later settings.
+pub fn parse_installation(text: &str) -> Result<Option<bool>, String> {
+    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| tr_fmt!("Not a settings file: {}", e))?;
+    match map.get("update_check") {
+        None | Some(serde_json::Value::Null) => Ok(None),
+        Some(serde_json::Value::Bool(b)) => Ok(Some(*b)),
+        Some(serde_json::Value::String(s)) if matches!(s.trim(), "true" | "on") => Ok(Some(true)),
+        Some(serde_json::Value::String(s)) if matches!(s.trim(), "false" | "off") => Ok(Some(false)),
+        Some(other) => Err(tr_fmt!("update_check must be true or false, not {}", other)),
+    }
+}
+
+/// The policy of the check when the editor starts, `None` for no check: [`DISABLE_VAR`]
+/// (`env_off`) and an installation file that switches it off win; one that switches it on
+/// looks even with updates off in Settings › Updates, and then only tells of a new release.
+pub fn at_start(policy: Policy, installation: Option<bool>, env_off: bool) -> Option<Policy> {
+    match (env_off, installation) {
+        (true, _) | (false, Some(false)) => None,
+        (false, Some(true)) => Some(if policy == Policy::Off { Policy::Ask } else { policy }),
+        (false, None) => policy.looks_at_start().then_some(policy),
+    }
+}
+
+/// [`at_start`] for this computer and installation.
+pub fn policy_at_start(policy: Policy) -> Option<Policy> {
+    at_start(policy, Installation::get().update_check, !allowed_at_start())
 }
 
 impl Updater {

@@ -1322,6 +1322,7 @@ Locking…	Blokowanie…
 Logic	Logika
 Logo on the cover page	Logo na stronie tytułowej
 Longer values are drawn smaller (0 = no limit)	Dłuższe wartości są rysowane mniejsze (0 = bez ograniczenia)
+Looked for at every start of this installation ({})	Sprawdzane przy każdym starcie tej instalacji ({})
 Looking for updates…	Szukanie aktualizacji…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Szuka nowej wersji OpenECraft w serwisie GitHub; Ustawienia › Aktualizacje decydują, czy jest instalowana w tle
 Loop	Pętla
@@ -2483,6 +2484,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otwórz lub zamknij drzwi szafy (urządzenia na drzwiach i ich przewody poruszają się razem z nimi); kąt jest w menu prawego kliknięcia
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Wychyl ramy uchylne z otwartej szafy lub z powrotem: to, co jest zamontowane na ramie, obraca się z nią, jej przewody do zawiasu
 Switch off the check \"{}\"	Wyłącz kontrolę \"{}\"
+Switched off for this installation ({})	Wyłączone dla tej instalacji ({})
 Switched off on this computer ({})	Wyłączone na tym komputerze ({})
 Switches	Łączniki
 Switches the options with a condition by the configurator options	Przełącza opcje z warunkiem zgodnie z opcjami konfiguratora
@@ -3005,6 +3007,7 @@ the project data (page list, devices, settings)	dane projektu (lista stron, urz�
 then	to
 unknown	nieznana
 unsaved	niezapisany
+update_check must be true or false, not {}	update_check musi mieć wartość true lub false, a nie {}
 value set…	zestaw wartości…
 vertical	pionowo
 with bus cables	z kablami magistrali
@@ -3151,6 +3154,8 @@ x y	x y
 {} objects pasted	Wklejone obiekty: {}
 {} objects selected	Zaznaczone obiekty: {}
 {} objects, {} pages	Obiekty: {}, strony: {}
+{} of the last session is gone; OpenECraft starts without a project.	{} z ostatniej sesji już nie istnieje; OpenECraft uruchamia się bez projektu.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} z ostatniej sesji już nie istnieje; niezapisane zmiany pozostają otwarte, Zapisz zapyta, gdzie je zachować.
 {} of {} approvals	{} z {} zatwierdzeń
 {} of {} connections numbered	Ponumerowano {} z {} połączeń
 {} of {} enclosures	{} z {} obudów

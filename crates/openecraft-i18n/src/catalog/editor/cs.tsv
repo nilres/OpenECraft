@@ -1321,6 +1321,7 @@ Locking…	Zamykání…
 Logic	Logika
 Logo on the cover page	Logo na titulním listu
 Longer values are drawn smaller (0 = no limit)	Delší hodnoty se kreslí menší (0 = bez omezení)
+Looked for at every start of this installation ({})	Hledá se při každém spuštění této instalace ({})
 Looking for updates…	Hledání aktualizací…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Hledá novou verzi OpenECraft na GitHubu; Nastavení › Aktualizace určuje, zda se nainstaluje na pozadí
 Loop	Smyčka
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Otevřít nebo zavřít dveře rozvaděče (přístroje na dveřích a jejich vodiče se pohybují s nimi); úhel je v nabídce pravého kliknutí
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Vyklopit výklopné rámy z otevřeného rozváděče nebo zpět: co je na rámu namontováno, otáčí se s ním, jeho vodiče až k závěsu
 Switch off the check \"{}\"	Vypnout kontrolu \"{}\"
+Switched off for this installation ({})	Vypnuto pro tuto instalaci ({})
 Switched off on this computer ({})	Vypnuto na tomto počítači ({})
 Switches	Spínače
 Switches the options with a condition by the configurator options	Přepne volby s podmínkou podle voleb konfigurátoru
@@ -3003,6 +3005,7 @@ the project data (page list, devices, settings)	data projektu (seznam stránek, 
 then	pak
 unknown	neznámá
 unsaved	neuloženo
+update_check must be true or false, not {}	update_check musí být true nebo false, ne {}
 value set…	sada hodnot…
 vertical	svisle
 with bus cables	se sběrnicovými kabely
@@ -3146,6 +3149,8 @@ x y	x y
 {} objects pasted	Vloženo objektů: {}
 {} objects selected	Vybráno objektů: {}
 {} objects, {} pages	{} objektů, {} stránek
+{} of the last session is gone; OpenECraft starts without a project.	{} z poslední relace už neexistuje; OpenECraft se spouští bez projektu.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} z poslední relace už neexistuje; neuložené změny zůstávají otevřené, Uložit se zeptá, kam je uložit.
 {} of {} approvals	{} z {} schválení
 {} of {} connections numbered	Očíslováno {} z {} spojení
 {} of {} enclosures	{} z {} skříní

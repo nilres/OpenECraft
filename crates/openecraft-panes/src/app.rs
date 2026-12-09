@@ -134,6 +134,9 @@ pub struct ShellState {
     pub placement: crate::dock::Placement,
     /// The pages of the second pages (number, page id).
     pub page_views: Vec<(u32, u64)>,
+    /// The id of the page shown when the editor ended (0: none), shown again at the start
+    /// with the setting `project.reopen_last_page` on.
+    pub last_page: u64,
     /// Placement and floating panes of the other workspaces.
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -206,6 +209,7 @@ impl Default for ShellState {
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
             page_views: Vec::new(),
+            last_page: 0,
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             hidden: crate::dock::Hidden::default(),

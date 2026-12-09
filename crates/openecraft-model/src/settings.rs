@@ -16,6 +16,13 @@ use std::sync::RwLock;
 /// Moving a device leaves its lines and lists a warning per line (roadmap 1.25).
 pub const WARN_MOVED: &str = "project.warn_moved";
 
+/// The editor reopens the project of the last session when it starts (roadmap F01.1).
+/// Asked before a project is open: only the levels of this computer count ([`outer`]).
+pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
+
+/// A project reopened at the start shows the page that was shown when the editor ended.
+pub const REOPEN_PAGE: &str = "project.reopen_last_page";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 

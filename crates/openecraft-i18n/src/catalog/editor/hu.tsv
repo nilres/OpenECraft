@@ -1321,6 +1321,7 @@ Locking…	Zárolás…
 Logic	Logika
 Logo on the cover page	Logó a fedlapon
 Longer values are drawn smaller (0 = no limit)	A hosszabb értékek kisebben jelennek meg (0 = nincs korlát)
+Looked for at every start of this installation ({})	E telepítés minden indításakor keresi ({})
 Looking for updates…	Frissítések keresése…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Az OpenECraft új verzióját keresi a GitHubon; a Beállítások › Frissítések határozza meg, hogy a háttérben települ-e
 Loop	Kör
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	A szekrényajtó kinyitása vagy becsukása (az ajtón lévő készülékek és vezetékeik vele mozognak); a szög a jobb kattintás menüjében van
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	A lengőkeretek kifordítása a nyitott szekrényből vagy vissza: ami a keretre van szerelve, vele fordul, vezetékei a zsanérig
 Switch off the check \"{}\"	A(z) \"{}\" ellenőrzés kikapcsolása
+Switched off for this installation ({})	Ennél a telepítésnél kikapcsolva ({})
 Switched off on this computer ({})	Ezen a számítógépen kikapcsolva ({})
 Switches	Kapcsolók
 Switches the options with a condition by the configurator options	A feltétellel rendelkező opciókat a konfigurátoropciók szerint kapcsolja
@@ -3002,6 +3004,7 @@ the project data (page list, devices, settings)	a projektadatok (oldallista, ké
 then	akkor
 unknown	ismeretlen
 unsaved	nincs mentve
+update_check must be true or false, not {}	Az update_check értéke true vagy false lehet, nem {}
 value set…	értékkészlet…
 vertical	függőleges
 with bus cables	buszkábelekkel
@@ -3145,6 +3148,8 @@ x y	x y
 {} objects pasted	{} objektum beillesztve
 {} objects selected	{} objektum kijelölve
 {} objects, {} pages	{} objektum, {} oldal
+{} of the last session is gone; OpenECraft starts without a project.	Az utolsó munkamenet {} fájlja már nem létezik; az OpenECraft projekt nélkül indul.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Az utolsó munkamenet {} fájlja már nem létezik; a nem mentett módosítások nyitva maradnak, a Mentés megkérdezi, hová kerüljenek.
 {} of {} approvals	{} / {} jóváhagyás
 {} of {} connections numbered	{} / {} összeköttetés számozva
 {} of {} enclosures	{} / {} szekrény

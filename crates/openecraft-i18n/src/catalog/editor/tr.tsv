@@ -1321,6 +1321,7 @@ Locking…	Kilitleniyor…
 Logic	Mantık
 Logo on the cover page	Kapak sayfasındaki logo
 Longer values are drawn smaller (0 = no limit)	Daha uzun değerler daha küçük çizilir (0 = sınır yok)
+Looked for at every start of this installation ({})	Bu kurulumun her başlangıcında aranır ({})
 Looking for updates…	Güncellemeler aranıyor…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	GitHub'da OpenECraft'ın yeni bir sürümünü arar; Ayarlar › Güncellemeler arka planda yüklenip yüklenmeyeceğini belirler
 Loop	Döngü
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Pano kapısını açar veya kapatır (kapı cihazları ve kabloları onunla birlikte hareket eder); açı sağ tıklama menüsündedir
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Döner çerçeveleri açık panodan dışarı veya geri döndür: çerçeveye monte edilenler onunla, telleri menteşeye kadar döner
 Switch off the check \"{}\"	\"{}\" kontrolünü kapat
+Switched off for this installation ({})	Bu kurulum için kapatıldı ({})
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
 Switches	Anahtarlar
 Switches the options with a condition by the configurator options	Koşullu seçenekleri yapılandırıcı seçeneklerine göre değiştirir
@@ -3003,6 +3005,7 @@ the project data (page list, devices, settings)	proje verileri (sayfa listesi, c
 then	ise
 unknown	bilinmiyor
 unsaved	kaydedilmedi
+update_check must be true or false, not {}	update_check true veya false olmalı, {} değil
 value set…	değer kümesi…
 vertical	dikey
 with bus cables	bus kablolarıyla
@@ -3146,6 +3149,8 @@ x y	x y
 {} objects pasted	{} nesne yapıştırıldı
 {} objects selected	{} nesne seçildi
 {} objects, {} pages	{} nesne, {} sayfa
+{} of the last session is gone; OpenECraft starts without a project.	Son oturumdaki {} artık yok; OpenECraft projesiz başlıyor.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Son oturumdaki {} artık yok; kaydedilmemiş değişiklikleri açık kalır, Kaydet nereye kaydedileceğini sorar.
 {} of {} approvals	{} / {} onay
 {} of {} connections numbered	{} / {} bağlantı numaralandırıldı
 {} of {} enclosures	{1} panodan {0}

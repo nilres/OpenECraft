@@ -134,8 +134,12 @@ or *Do not look for updates* (only *Check for updates* looks, and it only offers
 *Skip this version* passes a release over until a newer one comes out; *Not this time*
 keeps a downloaded Windows setup from running when the editor is closed, it is offered
 again at the next start. The environment variable `OPENECRAFT_NO_UPDATE_CHECK` (any
-value) switches the check at start off for all users of a computer. The web version has
-no update of its own.
+value) switches the check at start off for all users of a computer. A file
+`installation.json` beside the program (on Linux also `/etc/openecraft/installation.json`)
+decides it for every user of the installation: `{"update_check": false}` switches the
+check at start off, `{"update_check": true}` looks at every start even with *Do not look
+for updates* (and then only tells of a new release); *Settings › Updates* names the
+file. The web version has no update of its own.
 
 At the first start of a new version the window *What's new in OpenECraft* shows the
 changes of the versions since the one used last, as `CHANGELOG.md` lists them (in

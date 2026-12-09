@@ -1298,6 +1298,7 @@ Locking…	正在锁定…
 Logic	逻辑
 Logo on the cover page	封面上的标志
 Longer values are drawn smaller (0 = no limit)	较长的值将以较小字号绘制（0 = 无限制）
+Looked for at every start of this installation ({})	此安装每次启动时都会检查（{}）
 Looking for updates…	正在检查更新…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	在 GitHub 上查找 OpenECraft 的新版本；设置 › 更新 决定是否在后台安装
 Loop	回路
@@ -2440,6 +2441,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	打开或关闭机柜门（门上设备及其导线随之移动）；角度在右键菜单中
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	将旋转框架从打开的机柜中转出或转回：安装在框架上的内容随之转动，其导线到铰链为止
 Switch off the check \"{}\"	关闭检查 \"{}\"
+Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
 Switches	开关
 Switches the options with a condition by the configurator options	根据配置器选项切换带条件的选项
@@ -2953,6 +2955,7 @@ the device before it	前一个设备
 the project data (page list, devices, settings)	项目数据（页列表、设备、设置）
 then	则
 unsaved	未保存
+update_check must be true or false, not {}	update_check 必须为 true 或 false，而不是 {}
 value set…	值集…
 vertical	垂直
 with bus cables	带总线电缆
@@ -3093,6 +3096,8 @@ x y	x y
 {} objects pasted	已粘贴 {} 个对象
 {} objects selected	已选择 {} 个对象
 {} objects, {} pages	{} 个对象，{} 页
+{} of the last session is gone; OpenECraft starts without a project.	上次会话的 {} 已不存在；OpenECraft 将在不打开项目的情况下启动。
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	上次会话的 {} 已不存在；其未保存的更改保持打开，保存时会询问保存位置。
 {} of {} approvals	{} / {} 个审批
 {} of {} connections numbered	已为 {} / {} 个连接编号
 {} of {} enclosures	{1} 个机柜中的 {0} 个

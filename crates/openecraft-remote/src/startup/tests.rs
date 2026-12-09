@@ -73,3 +73,55 @@ fn the_setting_is_stored() {
     let json = serde_json::to_string(&s).unwrap();
     assert_eq!(serde_json::from_str::<Startup>(&json).unwrap(), s);
 }
+
+fn user(values: &[(&str, &str)]) -> settings::Levels {
+    settings::Levels { user: values.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() }
+}
+
+#[test]
+fn the_setting_of_the_levels_wins_over_the_stored_choice() {
+    let file = Startup::Project(Target::File("a.oec".into()));
+    assert_eq!(effective(&Startup::ProjectManager, Some(true)), Startup::ReopenLast);
+    assert_eq!(effective(&file, Some(true)), Startup::ReopenLast);
+    // Off, a stored reopen shows the start page; other choices stay.
+    assert_eq!(effective(&Startup::ReopenLast, Some(false)), Startup::ProjectManager);
+    assert_eq!(effective(&file, Some(false)), file);
+    // Without a value at any level the stored choice of earlier versions counts.
+    assert_eq!(effective(&Startup::ReopenLast, None), Startup::ReopenLast);
+    assert_eq!(effective(&Startup::ProjectServer, None), Startup::ProjectServer);
+}
+
+#[test]
+fn the_setting_is_read_from_the_levels_of_this_computer() {
+    settings::with_levels(settings::Levels::default(), || assert_eq!(reopen_setting(), None));
+    settings::with_levels(user(&[(settings::REOPEN_PROJECT, "true")]), || assert_eq!(reopen_setting(), Some((true, SettingLevel::User))));
+    // The user's value wins over the company's.
+    let mut levels = user(&[(settings::REOPEN_PROJECT, "false")]);
+    levels.company.insert(settings::REOPEN_PROJECT.into(), "true".into());
+    settings::with_levels(levels.clone(), || assert_eq!(reopen_setting(), Some((false, SettingLevel::User))));
+    levels.user.clear();
+    settings::with_levels(levels, || assert_eq!(reopen_setting(), Some((true, SettingLevel::Company))));
+}
+
+#[test]
+fn the_last_page_is_found_by_its_id() {
+    let mut prj = Project::default();
+    prj.pages.clear();
+    for (id, name) in [(11, "1"), (12, "2"), (13, "3")] {
+        prj.pages.push(openecraft_core::model::Page::new(id, name, "", openecraft_core::model::PageKind::Schematic));
+    }
+    assert_eq!(last_page(&prj, 12, true), Some(1));
+    // Off, none stored, or the page was deleted: the project opens as before.
+    assert_eq!(last_page(&prj, 12, false), None);
+    assert_eq!(last_page(&prj, 0, true), None);
+    assert_eq!(last_page(&prj, 99, true), None);
+}
+
+#[test]
+fn a_restored_file_that_is_gone_is_told() {
+    let there = |f: &str| f == "a.oec";
+    assert_eq!(gone(Some("b.oec"), there), Some("b.oec"));
+    assert_eq!(gone(Some("a.oec"), there), None);
+    // A new project has no file to miss.
+    assert_eq!(gone(None, there), None);
+}

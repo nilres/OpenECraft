@@ -1321,6 +1321,7 @@ Locking…	Se blochează…
 Logic	Logică
 Logo on the cover page	Sigla pe copertă
 Longer values are drawn smaller (0 = no limit)	Valorile mai lungi se desenează mai mic (0 = fără limită)
+Looked for at every start of this installation ({})	Căutat la fiecare pornire a acestei instalări ({})
 Looking for updates…	Se caută actualizări…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Caută o versiune nouă OpenECraft pe GitHub; Setări › Actualizări decide dacă se instalează în fundal
 Loop	Buclă
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Deschide sau închide ușa dulapului (aparatele de pe ușă și firele lor se mișcă odată cu ea); unghiul este în meniul clicului dreapta
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Rabatează cadrele rabatabile în afara dulapului deschis sau înapoi: ce este montat pe un cadru se rotește cu el, firele lui până la balama
 Switch off the check \"{}\"	Dezactivare verificare \"{}\"
+Switched off for this installation ({})	Dezactivat pentru această instalare ({})
 Switched off on this computer ({})	Dezactivat pe acest computer ({})
 Switches	Întrerupătoare
 Switches the options with a condition by the configurator options	Comută opțiunile cu condiție conform opțiunilor configuratorului
@@ -3002,6 +3004,7 @@ the project data (page list, devices, settings)	datele proiectului (lista de pag
 then	atunci
 unknown	necunoscută
 unsaved	nesalvat
+update_check must be true or false, not {}	update_check trebuie să fie true sau false, nu {}
 value set…	set de valori…
 vertical	vertical
 with bus cables	cu cabluri de magistrală
@@ -3145,6 +3148,8 @@ x y	x y
 {} objects pasted	{} obiecte lipite
 {} objects selected	{} obiecte selectate
 {} objects, {} pages	{} obiecte, {} pagini
+{} of the last session is gone; OpenECraft starts without a project.	{} din ultima sesiune nu mai există; OpenECraft pornește fără proiect.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} din ultima sesiune nu mai există; modificările nesalvate rămân deschise, Salvare întreabă unde să le păstreze.
 {} of {} approvals	{} din {} avize
 {} of {} connections numbered	{} din {} conexiuni numerotate
 {} of {} enclosures	{} din {} carcase

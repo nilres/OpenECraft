@@ -119,3 +119,16 @@ fn the_full_key_wins_over_the_short_name_with_a_note() {
     assert_eq!(read, values(&[(WARN_MOVED, "false")]));
     assert_eq!(notes.len(), 1);
 }
+
+#[test]
+fn the_start_settings_are_read_from_a_level_file() {
+    let (read, notes) = parse(r#"{ "reopen_last_project": true, "project.reopen_last_page": "yes" }"#).unwrap();
+    assert_eq!(read, values(&[(REOPEN_PAGE, "true"), (REOPEN_PROJECT, "true")]));
+    assert!(notes.is_empty(), "{notes:?}");
+    let user = Levels { user: read, ..Default::default() };
+    with_levels(user, || {
+        assert_eq!(outer(REOPEN_PROJECT), Some(("true".to_string(), SettingLevel::User)));
+        assert_eq!(outer(REOPEN_PAGE).map(|v| v.1), Some(SettingLevel::User));
+    });
+    assert_eq!(parse(r#"{ "reopen_last_page": "maybe" }"#).unwrap().1.len(), 1);
+}

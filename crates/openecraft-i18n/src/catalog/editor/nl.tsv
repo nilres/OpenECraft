@@ -1321,6 +1321,7 @@ Locking…	Vergrendelen…
 Logic	Logica
 Logo on the cover page	Logo op het voorblad
 Longer values are drawn smaller (0 = no limit)	Langere waarden worden kleiner getekend (0 = geen limiet)
+Looked for at every start of this installation ({})	Bij elke start van deze installatie gezocht ({})
 Looking for updates…	Zoeken naar updates…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Zoekt op GitHub naar een nieuwe versie van OpenECraft; Instellingen › Updates bepaalt of die op de achtergrond wordt geïnstalleerd
 Loop	Lus
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	De kastdeur open- of dichtzwaaien (deurapparaten en hun draden bewegen mee); de hoek staat in het menu van een rechtsklik
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	De zwenkframes uit de open kast zwenken of weer terug: wat op een frame gemonteerd is, draait mee, de draden tot aan het scharnier
 Switch off the check \"{}\"	De controle \"{}\" uitschakelen
+Switched off for this installation ({})	Uitgeschakeld voor deze installatie ({})
 Switched off on this computer ({})	Uitgeschakeld op deze computer ({})
 Switches	Schakelaars
 Switches the options with a condition by the configurator options	Schakelt de opties met een voorwaarde volgens de configuratoropties
@@ -3003,6 +3005,7 @@ the project data (page list, devices, settings)	de projectgegevens (paginalijst,
 then	dan
 unknown	onbekend
 unsaved	niet opgeslagen
+update_check must be true or false, not {}	update_check moet true of false zijn, niet {}
 value set…	waardenset…
 vertical	verticaal
 with bus cables	met buskabels
@@ -3146,6 +3149,8 @@ x y	x y
 {} objects pasted	{} objecten geplakt
 {} objects selected	{} objecten geselecteerd
 {} objects, {} pages	{} objecten, {} pagina's
+{} of the last session is gone; OpenECraft starts without a project.	{} van de laatste sessie bestaat niet meer; OpenECraft start zonder project.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} van de laatste sessie bestaat niet meer; de niet-opgeslagen wijzigingen blijven open, Opslaan vraagt waar ze bewaard worden.
 {} of {} approvals	{} van {} goedkeuringen
 {} of {} connections numbered	{} van {} verbindingen genummerd
 {} of {} enclosures	{} van {} behuizingen

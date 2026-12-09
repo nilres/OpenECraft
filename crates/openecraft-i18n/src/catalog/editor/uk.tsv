@@ -1320,6 +1320,7 @@ Locking…	Блокування…
 Logic	Логіка
 Logo on the cover page	Логотип на титульній сторінці
 Longer values are drawn smaller (0 = no limit)	Довші значення відображаються меншими (0 = без обмеження)
+Looked for at every start of this installation ({})	Перевіряється під час кожного запуску цієї інсталяції ({})
 Looking for updates…	Пошук оновлень…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Шукає нову версію OpenECraft на GitHub; Параметри › Оновлення визначають, чи встановлюється вона у фоні
 Loop	Контур
@@ -2481,6 +2482,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Відчинити або зачинити двері шафи (пристрої на дверях і їхні дроти рухаються разом із ними); кут — у меню правого клацання
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернути поворотні рами з відкритої шафи або назад: усе, що змонтовано на рамі, повертається з нею, її проводи — до петлі
 Switch off the check \"{}\"	Вимкнути перевірку «{}»
+Switched off for this installation ({})	Вимкнено для цієї інсталяції ({})
 Switched off on this computer ({})	Вимкнено на цьому комп'ютері ({})
 Switches	Вимикачі
 Switches the options with a condition by the configurator options	Перемикає опції з умовою відповідно до опцій конфігуратора
@@ -3002,6 +3004,7 @@ the project data (page list, devices, settings)	дані проєкту (спи�
 then	то
 unknown	невідома
 unsaved	не збережено
+update_check must be true or false, not {}	update_check має бути true або false, а не {}
 value set…	набір значень…
 vertical	вертикально
 with bus cables	із шинними кабелями
@@ -3145,6 +3148,8 @@ x y	x y
 {} objects pasted	Вставлено об’єктів: {}
 {} objects selected	Вибрано об’єктів: {}
 {} objects, {} pages	Об’єктів: {}, сторінок: {}
+{} of the last session is gone; OpenECraft starts without a project.	{} останнього сеансу більше немає; OpenECraft запускається без проєкту.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} останнього сеансу більше немає; незбережені зміни залишаються відкритими, Зберегти запитає, куди їх зберегти.
 {} of {} approvals	{} з {} погоджень
 {} of {} connections numbered	Пронумеровано {} з {} з’єднань
 {} of {} enclosures	{} з {} корпусів

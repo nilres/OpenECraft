@@ -1321,6 +1321,7 @@ Locking…	Låser…
 Logic	Logik
 Logo on the cover page	Logotyp på försättsbladet
 Longer values are drawn smaller (0 = no limit)	Längre värden ritas mindre (0 = ingen gräns)
+Looked for at every start of this installation ({})	Söks vid varje start av den här installationen ({})
 Looking for updates…	Söker efter uppdateringar…
 Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background	Söker efter en ny version av OpenECraft på GitHub; Inställningar › Uppdateringar avgör om den installeras i bakgrunden
 Loop	Slinga
@@ -2482,6 +2483,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sväng skåpsdörren öppen eller stängd (dörrapparater och deras ledare följer med); vinkeln finns i högerklicksmenyn
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sväng ut svängramarna ur det öppna skåpet eller in igen: det som är monterat på en ram vrids med den, dess ledare fram till gångjärnet
 Switch off the check \"{}\"	Stäng av kontrollen \"{}\"
+Switched off for this installation ({})	Avstängt för den här installationen ({})
 Switched off on this computer ({})	Avstängt på den här datorn ({})
 Switches	Strömbrytare
 Switches the options with a condition by the configurator options	Kopplar alternativen med villkor enligt konfiguratoralternativen
@@ -3003,6 +3005,7 @@ the project data (page list, devices, settings)	projektdata (sidlista, apparater
 then	så
 unknown	okänd
 unsaved	inte sparat
+update_check must be true or false, not {}	update_check måste vara true eller false, inte {}
 value set…	värdeuppsättning…
 vertical	vertikal
 with bus cables	med busskablar
@@ -3146,6 +3149,8 @@ x y	x y
 {} objects pasted	{} objekt inklistrade
 {} objects selected	{} objekt markerade
 {} objects, {} pages	{} objekt, {} sidor
+{} of the last session is gone; OpenECraft starts without a project.	{} från den senaste sessionen finns inte längre; OpenECraft startar utan projekt.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} från den senaste sessionen finns inte längre; dess osparade ändringar förblir öppna, Spara frågar var de ska sparas.
 {} of {} approvals	{} av {} godkännanden
 {} of {} connections numbered	{} av {} förbindelser numrerade
 {} of {} enclosures	{} av {} kapslingar

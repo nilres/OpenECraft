@@ -318,3 +318,42 @@ fn the_setup_runs_silently_and_keeps_its_log() {
     expected.push("/RESTART=1".into());
     assert_eq!(args(true), expected);
 }
+
+#[test]
+fn the_installation_file_switches_the_check_at_start() {
+    assert_eq!(parse_installation(r#"{"update_check": false}"#), Ok(Some(false)));
+    assert_eq!(parse_installation("\u{feff}{\"update_check\": \"on\", \"later\": 1}"), Ok(Some(true)));
+    assert_eq!(parse_installation(r#"{"update_check": "off"}"#), Ok(Some(false)));
+    assert_eq!(parse_installation(r#"{"other": true}"#), Ok(None));
+    assert!(parse_installation(r#"{"update_check": 3}"#).is_err());
+    assert!(parse_installation("update_check = false").is_err());
+    // Off wins over every policy, so does the variable of the computer.
+    for policy in Policy::ALL {
+        assert_eq!(at_start(policy, Some(false), false), None);
+        assert_eq!(at_start(policy, None, true), None);
+        assert_eq!(at_start(policy, Some(true), true), None);
+    }
+    // On looks even with updates off, and then only tells.
+    assert_eq!(at_start(Policy::Off, Some(true), false), Some(Policy::Ask));
+    assert_eq!(at_start(Policy::Automatic, Some(true), false), Some(Policy::Automatic));
+    // Without a file the user's policy decides, as before.
+    assert_eq!(at_start(Policy::Off, None, false), None);
+    assert_eq!(at_start(Policy::Ask, None, false), Some(Policy::Ask));
+}
+
+#[test]
+fn the_installation_file_is_read_beside_the_program() {
+    let dir = temp("installation");
+    let exe = dir.join("openecraft.exe");
+    let files = install_files("windows", &exe);
+    assert_eq!(files, vec![dir.join(INSTALL_FILE)]);
+    assert_eq!(install_files("linux", &exe).last(), Some(&Path::new("/etc/openecraft").join(INSTALL_FILE)));
+    // None there: the policy decides.
+    assert_eq!(Installation::read(&files), Installation::default());
+    // A file that cannot be read switches nothing; the next one counts.
+    let broken = dir.join("broken.json");
+    std::fs::write(&broken, "not json").unwrap();
+    std::fs::write(dir.join(INSTALL_FILE), r#"{"update_check": false}"#).unwrap();
+    let read = Installation::read(&[broken, dir.join(INSTALL_FILE)]);
+    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)) });
+}

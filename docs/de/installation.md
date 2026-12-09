@@ -148,8 +148,13 @@ oben, die Voreinstellung), *Neue Versionen melden, erst auf meinen Wunsch instal
 eine Version aus, bis eine neuere erscheint; *Diesmal nicht* hält ein heruntergeladenes
 Windows-Setup davon ab, beim Schließen des Editors zu laufen, es wird beim nächsten Start
 wieder angeboten. Die Umgebungsvariable `OPENECRAFT_NO_UPDATE_CHECK` (beliebiger Wert)
-schaltet die Prüfung beim Start für alle Benutzer eines Rechners ab. Die Web-Version hat
-kein eigenes Update.
+schaltet die Prüfung beim Start für alle Benutzer eines Rechners ab. Eine Datei
+`installation.json` neben dem Programm (unter Linux auch
+`/etc/openecraft/installation.json`) entscheidet sie für alle Benutzer der Installation:
+`{"update_check": false}` schaltet die Prüfung beim Start ab, `{"update_check": true}`
+sucht bei jedem Start, auch mit *Nicht nach Updates suchen* (und meldet dann nur eine
+neue Version); *Einstellungen › Updates* nennt die Datei. Die Web-Version hat kein
+eigenes Update.
 
 Beim ersten Start einer neuen Version zeigt das Fenster *Neu in OpenECraft* die
 Änderungen der Versionen seit der zuletzt verwendeten, wie `CHANGELOG.md` sie aufführt

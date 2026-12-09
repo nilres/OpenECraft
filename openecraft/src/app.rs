@@ -742,8 +742,8 @@ impl App {
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
         // In the background: without a connection nothing waits for it.
-        if app.shell.updates.looks_at_start() && crate::updater::allowed_at_start() {
-            let wish = app.shell.updates.wish(false, &app.shell.skipped_version);
+        if let Some(policy) = crate::updater::policy_at_start(app.shell.updates) {
+            let wish = policy.wish(false, &app.shell.skipped_version);
             app.updater.start(&cc.egui_ctx, false, wish);
         }
         // On the desktop the stored values are there at once.
@@ -799,10 +799,12 @@ impl App {
     }
 
     fn apply_startup(&mut self, discarded: bool) {
-        use crate::startup::Action;
+        use crate::startup::{Action, Startup};
         let unsaved = self.session.dirty() && !discarded;
-        match crate::startup::plan(&self.shell.startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
-            Action::Keep => {}
+        // The setting of the levels of this computer wins over Settings › On startup.
+        let startup = crate::startup::effective(&self.shell.startup, crate::startup::reopen_setting().map(|(on, _)| on));
+        match crate::startup::plan(&startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
+            Action::Keep => self.keep_last(unsaved, startup == Startup::ReopenLast),
             Action::ShowStart => {
                 // Unsaved work of the last session stays open behind File › Start;
                 // otherwise no project is open until one is chosen there.
@@ -822,6 +824,30 @@ impl App {
                 self.remote.list();
             }
             Action::Open(target) => self.open_at_start(target),
+        }
+    }
+
+    /// The project of the last session stays open: on the page shown when the editor ended
+    /// when it is reopened with that setting on. A file that is gone is told: without
+    /// unsaved changes the editor starts without a project, unsaved changes stay detached
+    /// from the file (Save asks where to).
+    fn keep_last(&mut self, unsaved: bool, reopened: bool) {
+        let exists = |f: &str| !openecraft_ui::io::has_file_system() || std::path::Path::new(f).exists();
+        if let Some(path) = crate::startup::gone(self.session.file_name.as_deref(), exists).map(str::to_string) {
+            let text = if unsaved {
+                self.detach();
+                tr_fmt!("{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.", io::short_name(&path))
+            } else {
+                self.close_project();
+                tr_fmt!("{} of the last session is gone; OpenECraft starts without a project.", io::short_name(&path))
+            };
+            self.post_at(0.0, Message { text, detail: path, level: crate::style::Level::Warning });
+            return;
+        }
+        let reopen_page = reopened && crate::startup::reopen_page_setting();
+        if let Some(page) = crate::startup::last_page(&self.session.prj, self.shell.last_page, reopen_page) {
+            // Not `goto_page`: the start keeps the workspace it chose (`--wiring`).
+            self.session.page = page;
         }
     }
 
@@ -948,11 +974,16 @@ impl App {
     }
 
     fn post(&mut self, ctx: &egui::Context, msg: Message) {
+        self.post_at(ctx.input(|i| i.time), msg);
+    }
+
+    /// [`App::post`] at the time `time` of the input (0 before the first frame).
+    fn post_at(&mut self, time: f64, msg: Message) {
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
         }
-        self.message = Some((msg, ctx.input(|i| i.time)));
+        self.message = Some((msg, time));
     }
 
     /// Every action that replaces the project (or closes the window) comes here: with
@@ -1688,6 +1719,7 @@ impl eframe::App for App {
         shell.view_3d = self.panel_ui.prefs_3d;
         shell.workspace = self.workspace.key().to_string();
         shell.page_views = self.views_to_store();
+        shell.last_page = if self.closed { 0 } else { self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id) };
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);
         stored::set(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::chosen_lang().code());

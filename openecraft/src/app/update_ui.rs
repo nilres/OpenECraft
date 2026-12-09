@@ -152,6 +152,15 @@ impl App {
         if !crate::updater::allowed_at_start() {
             ui.colored_label(crate::style::warning(), tr_fmt!("Switched off on this computer ({})", crate::updater::DISABLE_VAR));
         }
+        let installation = crate::updater::Installation::get();
+        if let (Some(on), Some(file)) = (installation.update_check, &installation.file) {
+            let file = file.display().to_string();
+            if on {
+                ui.weak(tr_fmt!("Looked for at every start of this installation ({})", file));
+            } else {
+                ui.colored_label(crate::style::warning(), tr_fmt!("Switched off for this installation ({})", file));
+            }
+        }
         ui.label(match (self.shell.updates, self.updater.install()) {
             (Policy::Off, _) => tr("OpenECraft does not look for new releases on its own; Check for updates looks when you ask."),
             (_, Install::Other) => tr("This installation is updated by its package manager or by hand: OpenECraft only tells of a new release."),

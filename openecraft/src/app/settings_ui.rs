@@ -128,11 +128,15 @@ impl App {
     /// What opens when the editor starts: the start page, the last project, the project
     /// server or a chosen local file or server project.
     fn startup_settings(&mut self, ui: &mut egui::Ui) {
-        use crate::startup::{ServerProject, Startup, Target, MODES};
+        use crate::startup::{Mode, ServerProject, Startup, Target, MODES};
+        use openecraft_core::settings;
         let local = FileIo::can_save_in_place();
         ui.weak(tr("A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking."));
         ui.add_space(4.0);
-        let mode = self.shell.startup.mode();
+        // The settings levels of this computer win over the stored choice (roadmap F01.1).
+        let reopen = crate::startup::reopen_setting();
+        let mode = crate::startup::effective(&self.shell.startup, reopen.map(|(on, _)| on)).mode();
+        let files = openecraft_ui::io::has_file_system();
         for (m, title, tip) in MODES {
             if ui.radio(mode == m, tr(title)).clicked() {
                 // A specific project starts as the open one.
@@ -142,8 +146,19 @@ impl App {
                     _ => Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() }),
                 };
                 self.shell.startup.set_mode(m, target);
+                if files {
+                    let on = if m == Mode::ReopenLast { "true" } else { "false" };
+                    if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, on) {
+                        self.notify_error(ui.ctx(), e);
+                    }
+                }
             }
-            ui.indent(("startup_tip", title), |ui| ui.weak(tr(tip)));
+            ui.indent(("startup_tip", title), |ui| {
+                ui.weak(tr(tip));
+                if m == Mode::ReopenLast && mode == m {
+                    self.reopen_page_row(ui, reopen.map(|(_, level)| level), files);
+                }
+            });
         }
         let Startup::Project(target) = &mut self.shell.startup else { return };
         ui.separator();
@@ -202,6 +217,30 @@ impl App {
             }
             self.remote.list();
         }
+    }
+
+    /// Under *Reopen last project*: the level the choice comes from and whether the last
+    /// page is shown too, kept as the user's setting (desktop: the browser has no levels).
+    fn reopen_page_row(&mut self, ui: &mut egui::Ui, level: Option<openecraft_core::settings::SettingLevel>, files: bool) {
+        use openecraft_core::settings;
+        if let Some(level) = level {
+            ui.weak(origin_text(level));
+        }
+        if !files {
+            return;
+        }
+        let (mut on, page_level) = match settings::outer(settings::REOPEN_PAGE) {
+            Some((v, l)) => (v == "true", l),
+            None => (false, settings::SettingLevel::Default),
+        };
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut on, tr("Open the last page of the reopened project")).changed() {
+                if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            ui.weak(origin_text(page_level));
+        });
     }
 
     fn appearance_settings(&mut self, ui: &mut egui::Ui) {
