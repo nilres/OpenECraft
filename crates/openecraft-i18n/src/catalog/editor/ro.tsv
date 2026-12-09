@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
+Kept in the settings file of the user: every project without a value of its own takes them.	Păstrate în fișierul de setări al utilizatorului: orice proiect fără valoare proprie le preia.
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
 Keyboard shortcuts	Comenzi rapide de la tastatură
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Asistentul cite�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistentul trimite cererile dvs., ceea ce le însoțește (pagina, selecția, mesajele verificării) și rezultatele instrumentelor sale către serviciul IA ales. Condițiile acestuia decid ce se întâmplă cu ele.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Browserul nu păstrează un fișier de setări: aceste setări vin din proiect sau din valoarea implicită a programului.
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
@@ -2881,6 +2883,7 @@ With its middle where the roof was clicked in the 3D view	Cu mijlocul unde s-a d
 With the current pages; the approvals so far become void	Cu paginile curente; avizele de până acum devin nule
 With values only	Numai cu valori
 Withdraw	Retragere
+Without a name the name of the account is written. A project may set its own values in its properties.	Fără nume se scrie numele contului. Un proiect își poate stabili propriile valori în proprietățile sale.
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
 Without approvers a new revision is released directly.	Fără avizatori, o revizie nouă este aprobată direct.
 Without bus system	Fără sistem de magistrală

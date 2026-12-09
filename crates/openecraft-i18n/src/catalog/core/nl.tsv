@@ -561,6 +561,7 @@ Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
+Entries in the list of recent projects	Items in de lijst van recente projecten
 Environment	Omgeving
 Equipment accessible for operation, inspection and maintenance	Materieel toegankelijk voor bediening, inspectie en onderhoud
 Equipment and protective measures suit the external influences	Materieel en beschermingsmaatregelen passen bij de uitwendige invloeden
@@ -1102,6 +1103,7 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Name written as creator and editor	Naam die als maker en bewerker wordt geschreven
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1177,6 +1179,7 @@ Number of poles	Poolaantal
 Number of sheets	Aantal bladen
 Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
+Number of undo steps	Aantal stappen ongedaan maken
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
 Ohm	Ohm

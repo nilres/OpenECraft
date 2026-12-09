@@ -561,6 +561,7 @@ Energy	Energia
 Energy limitation class	Energianrajoitusluokka
 Engineered	Suunnittelu valmis
 Engineering unit	Fysikaalinen yksikkö
+Entries in the list of recent projects	Viimeisimpien projektien luettelon merkinnät
 Environment	Ympäristö
 Equipment accessible for operation, inspection and maintenance	Laitteet käytettävissä käyttöä, tarkastusta ja huoltoa varten
 Equipment and protective measures suit the external influences	Laitteet ja suojaustoimenpiteet sopivat ulkoisiin olosuhteisiin
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Sulkeutuva kosketin, vetoviive KT (GOST)
 NO contact, on-delay TLR (JIS)	Sulkeutuva kosketin, vetoviive TLR (JIS)
 NO contact, timed closing (NFPA)	Sulkeutuva kosketin, hidastettu sulkeutuminen (NFPA)
 Nailboard {}	Naulalauta {}
+Name written as creator and editor	Luojana ja muokkaajana kirjoitettava nimi
 Network (m)	Verkko (m)
 Neutral (N)	Nollajohdin (N)
 Neutral and protective conductors identified	Nolla- ja suojajohtimet merkitty
@@ -1176,6 +1178,7 @@ Number of poles	Napaluku
 Number of sheets	Arkkien määrä
 Number of switch positions	Kytkinasentojen määrä
 Number of symbols	Symbolien määrä
+Number of undo steps	Kumoamisvaiheiden määrä
 Numbers (1, 2, 3)	Numerot (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ei OK tai Ei sovellu
 Ohm	Ohmi

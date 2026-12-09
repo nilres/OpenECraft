@@ -549,6 +549,7 @@ Energy	エネルギー
 Energy limitation class	エネルギー制限クラス
 Engineered	設計済み
 Engineering unit	工学単位
+Entries in the list of recent projects	最近のプロジェクト一覧の項目数
 Environment	環境
 Equipment accessible for operation, inspection and maintenance	操作、点検、保守のために機器に近づける
 Equipment and protective measures suit the external influences	機器と保護方式は外部の影響に適合
@@ -1076,6 +1077,7 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Name written as creator and editor	作成者と編集者として書き込む名前
 Network (m)	ネットワーク (m)
 Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
@@ -1143,6 +1145,7 @@ Number of poles	極数
 Number of sheets	シート数
 Number of switch positions	切替位置の数
 Number of symbols	シンボル数
+Number of undo steps	元に戻す手順の数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
 Ohm	オーム

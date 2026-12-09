@@ -561,6 +561,7 @@ Energy	Energia
 Energy limitation class	Classe di limitazione energetica
 Engineered	Progettato
 Engineering unit	Unità fisica
+Entries in the list of recent projects	Voci nell'elenco dei progetti recenti
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Apparecchiature accessibili per esercizio, verifica e manutenzione
 Equipment and protective measures suit the external influences	Apparecchiature e misure di protezione adatte alle influenze esterne
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Contatto NA, ritardato all'eccitazione KT (GOST)
 NO contact, on-delay TLR (JIS)	Contatto NA, ritardato all'eccitazione TLR (JIS)
 NO contact, timed closing (NFPA)	Contatto NA, chiusura ritardata (NFPA)
 Nailboard {}	Tavola chiodata {}
+Name written as creator and editor	Nome scritto come autore e redattore
 Network (m)	Rete (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Conduttori di neutro e di protezione identificati
@@ -1176,6 +1178,7 @@ Number of poles	Numero di poli
 Number of sheets	Numero di fogli
 Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
+Number of undo steps	Numero di passi di annullamento
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
 Ohm	Ohm

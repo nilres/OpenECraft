@@ -55,6 +55,7 @@ impl App {
                     Node::Servers => self.server_links(ui),
                     Node::Assistant => self.assistant_settings(ui),
                     Node::Updates => self.update_settings(ui),
+                    Node::General => self.general_settings(ui),
                 });
             });
         });
@@ -688,6 +689,70 @@ impl App {
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Import failed: {}", e)),
         }
+    }
+}
+
+impl App {
+    /// The settings of the user for every project (roadmap F27B.9): the name written as
+    /// creator and editor, the undo steps and the entries of the recent projects, kept in
+    /// the user's settings file. The browser has none.
+    fn general_settings(&mut self, ui: &mut egui::Ui) {
+        use openecraft_core::settings::{self, SettingLevel, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
+        let can = openecraft_ui::io::has_file_system();
+        ui.weak(tr("Kept in the settings file of the user: every project without a value of its own takes them."));
+        if !can {
+            ui.weak(tr("The browser keeps no settings file: these settings come from the project or the program default."));
+        }
+        ui.add_space(4.0);
+        let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let mut write: Option<(&str, String)> = None;
+        egui::Grid::new("general_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
+            let (value, level) = settings::resolve(&self.session.prj, IDENTITY);
+            ui.label(name(IDENTITY));
+            let mut text = self.settings.identity.clone().unwrap_or(value);
+            let r = ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(self.remote.user.clone()));
+            if r.changed() {
+                self.settings.identity = Some(text);
+            }
+            if r.lost_focus() {
+                if let Some(t) = self.settings.identity.take() {
+                    write = Some((IDENTITY, t.trim().to_string()));
+                }
+            }
+            ui.weak(origin_text(level));
+            if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                write = Some((IDENTITY, String::new()));
+            }
+            ui.end_row();
+            for (key, mut n, range) in [(UNDO_STEPS, settings::undo_steps(&self.session.prj), 1..=10_000), (RECENT_PROJECTS, settings::recent_projects(), 0..=100)] {
+                let level = if key == RECENT_PROJECTS { settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l) } else { settings::resolve(&self.session.prj, key).1 };
+                ui.label(name(key));
+                if ui.add_enabled(can, egui::DragValue::new(&mut n).range(range)).changed() {
+                    write = Some((key, n.to_string()));
+                }
+                ui.weak(origin_text(level));
+                if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                    write = Some((key, String::new()));
+                }
+                ui.end_row();
+            }
+        });
+        ui.add_space(4.0);
+        ui.weak(tr("Without a name the name of the account is written. A project may set its own values in its properties."));
+        if let Some((key, value)) = write {
+            match crate::io::set_user_setting(key, &value) {
+                Ok(()) => self.user_settings_changed(),
+                Err(e) => self.notify_error(ui.ctx(), e),
+            }
+        }
+    }
+
+    /// The user's settings for every project changed: the undo steps and the recent
+    /// projects take the new values at once.
+    pub(super) fn user_settings_changed(&mut self) {
+        let steps = openecraft_core::settings::undo_steps(&self.session.prj);
+        self.session.history.set_limit(steps);
+        self.recent.truncate(openecraft_core::settings::recent_projects());
     }
 }
 

@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
+Kept in the settings file of the user: every project without a value of its own takes them.	Sparas i användarens inställningsfil: varje projekt utan eget värde tar dem.
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
 Keyboard shortcuts	Kortkommandon
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Assistenten läs
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten skickar dina förfrågningar, det som följer med dem (sida, markering, meddelanden från kontrollen) och resultaten av sina verktyg till den valda AI-tjänsten. Tjänstens villkor avgör vad som händer med dem.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten använder den AI-tjänst du ansluter, med din egen nyckel. Nycklar sparas i systemets autentiseringsarkiv (Windows) eller bara för den här sessionen; aldrig i inställningarna eller projektet.
 The assistant wants to change the project: {}	Assistenten vill ändra projektet: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Webbläsaren har ingen inställningsfil: dessa inställningar kommer från projektet eller programmets standard.
 The changes are written in English.	Ändringarna är skrivna på engelska.
 The check warns about cable ducts filled above this level	Kontrollen varnar för kabelkanaler som är fyllda över den här nivån
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerna håller avstånden mellan klasser och låter klasser överlappa enligt inställningarna i Layoutkontroller
@@ -2882,6 +2884,7 @@ With its middle where the roof was clicked in the 3D view	Med mitten där taket 
 With the current pages; the approvals so far become void	Med de aktuella sidorna; de hittillsvarande godkännandena blir ogiltiga
 With values only	Endast med värden
 Withdraw	Dra tillbaka
+Without a name the name of the account is written. A project may set its own values in its properties.	Utan namn skrivs kontots namn. Ett projekt kan ange egna värden i sina egenskaper.
 Without a reference point the plant is measured from its origin, north towards the rear.	Utan referenspunkt mäts anläggningen från sitt origo, norr bakåt.
 Without approvers a new revision is released directly.	Utan godkännare frisläpps en ny revision direkt.
 Without bus system	Utan bussystem

@@ -652,7 +652,7 @@ impl Session {
     pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
         self.edit(origin, command, |prj| {
             let before = prj.clone();
-            let author = prj.info.creator.clone();
+            let author = openecraft_core::settings::identity_or(prj, &prj.info.creator);
             let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
             if result.is_err() {
                 *prj = before;

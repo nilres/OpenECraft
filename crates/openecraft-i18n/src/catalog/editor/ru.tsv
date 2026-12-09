@@ -1215,6 +1215,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Сохранять эту трассу при пересчёте, пока это возможно
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Оставляет лист на месте: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Kept changes	Сохранённые изменения
+Kept in the settings file of the user: every project without a value of its own takes them.	Хранятся в файле настроек пользователя: каждый проект без собственного значения берёт их.
 Key tips of the ribbon	Клавиши доступа ленты
 Key: {}	Ключ: {}
 Keyboard shortcuts	Сочетания клавиш
@@ -2555,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Помощник
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Помощник отправляет ваши запросы, то, что к ним прилагается (лист, выделение, сообщения проверки), и результаты своих инструментов выбранной ИИ-службе. Что с ними происходит, определяют её условия.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Помощник использует подключённую вами ИИ-службу с вашим собственным ключом. Ключи хранятся в хранилище учётных данных системы (Windows) или только в течение этого сеанса; никогда в настройках или в проекте.
 The assistant wants to change the project: {}	Помощник хочет изменить проект: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Браузер не хранит файл настроек: эти настройки берутся из проекта или из значения программы по умолчанию.
 The changes are written in English.	Изменения описаны на английском языке.
 The check warns about cable ducts filled above this level	Проверка предупреждает о кабельных каналах, заполненных сверх этого уровня
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Проверки соблюдают расстояния между классами и допускают перекрытие классов, как задано в «Проверках компоновки»
@@ -2881,6 +2883,7 @@ With its middle where the roof was clicked in the 3D view	Серединой т�
 With the current pages; the approvals so far become void	С текущими листами; полученные утверждения аннулируются
 With values only	Только со значениями
 Withdraw	Отозвать
+Without a name the name of the account is written. A project may set its own values in its properties.	Без имени записывается имя учётной записи. Проект может задать собственные значения в своих свойствах.
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорной точки установка измеряется от начала координат, север — назад.
 Without approvers a new revision is released directly.	Без утверждающих новая ревизия выпускается сразу.
 Without bus system	Без шинной системы

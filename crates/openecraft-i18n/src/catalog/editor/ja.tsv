@@ -1198,6 +1198,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Kept changes	保管された変更
+Kept in the settings file of the user: every project without a value of its own takes them.	ユーザーの設定ファイルに保存されます：自分の値がないプロジェクトはすべてこれを使います。
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
 Keyboard shortcuts	キーボードショートカット
@@ -2513,6 +2514,7 @@ The assistant reads the project and answers; it changes nothing	アシスタン�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	アシスタントは、リクエスト、それと一緒に送る情報 (ページ、選択、チェックのメッセージ)、ツールの結果を選択した AI サービスに送信します。そのデータがどうなるかはサービスの規約によって決まります。
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	アシスタントは、接続した AI サービスをご自身のキーで使用します。キーはシステムの資格情報ストア (Windows) に保存されるか、このセッションの間だけ保持されます。設定やプロジェクトには保存されません。
 The assistant wants to change the project: {}	アシスタントがプロジェクトを変更しようとしています: {}
+The browser keeps no settings file: these settings come from the project or the program default.	ブラウザーには設定ファイルがありません：これらの設定はプロジェクトまたはプログラムの既定値から来ます。
 The changes are written in English.	変更内容は英語で書かれています。
 The check warns about cable ducts filled above this level	この充填率を超えた配線ダクトについてチェックで警告します
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
@@ -2836,6 +2838,7 @@ With its middle where the roof was clicked in the 3D view	中心を 3D ビュー
 With the current pages; the approvals so far become void	現在のページで再提出します。これまでの承認は無効になります
 With values only	値があるもののみ
 Withdraw	取り下げ
+Without a name the name of the account is written. A project may set its own values in its properties.	名前がない場合はアカウントの名前が書き込まれます。プロジェクトはプロパティで独自の値を設定できます。
 Without a reference point the plant is measured from its origin, north towards the rear.	基準点がない場合、設備は原点から測定され、北は後方です。
 Without approvers a new revision is released directly.	承認者がいない場合、新しいリビジョンは直接リリースされます。
 Without bus system	バスシステムなし

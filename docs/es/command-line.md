@@ -58,6 +58,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   el nombre de una incluida ocupa su lugar. `new_project --edit` abre una plantilla en
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
+- **Ajustes del usuario**: `project.identity` es el nombre escrito como creador de un
+  proyecto nuevo, como autor de una revisión nueva y de los comentarios en lugar del
+  nombre de la cuenta; `project.undo_steps` los pasos de deshacer que se guardan (200
+  sin valor, de 1 a 10.000) y `project.recent_projects` las entradas de la lista de
+  proyectos recientes (12 sin valor, de 0 a 100). Son ajustes de los niveles de abajo:
+  `set_setting_level --level user --key identity --value "J. Doe"` guarda uno para cada
+  proyecto, y *Ajustes › General* del editor escribe el mismo archivo.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que

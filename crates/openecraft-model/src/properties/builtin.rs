@@ -571,4 +571,7 @@ pub(super) const ROWS: &[Row] = &[
     r("device.bounce_time", tr_const!("Bounce time"), Device, Contacts, Real, "ms"),
     r("device.runup_time", tr_const!("Run-up time"), Device, Motor, Real, "s"),
     r("project.warn_moved", tr_const!("Warn about lines left by a move"), Project, General, Bool, "").setting(),
+    r("project.identity", tr_const!("Name written as creator and editor"), Project, General, Text, "").setting(),
+    r("project.undo_steps", tr_const!("Number of undo steps"), Project, General, Integer, "").setting(),
+    r("project.recent_projects", tr_const!("Entries in the list of recent projects"), Project, General, Integer, "").setting(),
 ];

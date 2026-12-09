@@ -561,6 +561,7 @@ Energy	Energie
 Energy limitation class	Třída omezení energie
 Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
+Entries in the list of recent projects	Položky v seznamu nedávných projektů
 Environment	Prostředí
 Equipment accessible for operation, inspection and maintenance	Zařízení přístupná pro obsluhu, kontrolu a údržbu
 Equipment and protective measures suit the external influences	Zařízení a ochranná opatření odpovídají vnějším vlivům
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Spínací kontakt, zpožděný přítah KT (GOST)
 NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
+Name written as creator and editor	Jméno zapisované jako autor a editor
 Network (m)	Síť (m)
 Neutral (N)	Střední vodič (N)
 Neutral and protective conductors identified	Nulové a ochranné vodiče označeny
@@ -1176,6 +1178,7 @@ Number of poles	Počet pólů
 Number of sheets	Počet listů
 Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
+Number of undo steps	Počet kroků zpět
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
 Ohm	Ohm

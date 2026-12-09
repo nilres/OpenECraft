@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Yeniden hesaplarken, mümkün olduğu sürece bu güzergâhı koru
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Sayfayı yerinde tutar: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Kept changes	Saklanan değişiklikler
+Kept in the settings file of the user: every project without a value of its own takes them.	Kullanıcının ayar dosyasında tutulur: kendi değeri olmayan her proje bunları alır.
 Key tips of the ribbon	Şeridin erişim tuşları
 Key: {}	Anahtar: {}
 Keyboard shortcuts	Klavye kısayolları
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Asistan projeyi 
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asistan isteklerinizi, onlarla birlikte gidenleri (sayfa, seçim, kontrol mesajları) ve araçlarının sonuçlarını seçtiğiniz yapay zeka hizmetine gönderir. Bunlara ne olacağını hizmetin koşulları belirler.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistan, bağladığınız yapay zeka hizmetini kendi anahtarınızla kullanır. Anahtarlar sistemin kimlik bilgisi deposunda (Windows) veya yalnızca bu oturum için tutulur; asla ayarlarda veya projede tutulmaz.
 The assistant wants to change the project: {}	Asistan projeyi değiştirmek istiyor: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Tarayıcı ayar dosyası tutmaz: bu ayarlar projeden veya programın varsayılanından gelir.
 The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
@@ -2882,6 +2884,7 @@ With its middle where the roof was clicked in the 3D view	Ortası 3B görünümd
 With the current pages; the approvals so far become void	Geçerli sayfalarla; şimdiye kadarki onaylar geçersiz olur
 With values only	Yalnızca değerli olanlar
 Withdraw	Geri çek
+Without a name the name of the account is written. A project may set its own values in its properties.	Ad yoksa hesabın adı yazılır. Bir proje kendi özelliklerinde kendi değerlerini belirleyebilir.
 Without a reference point the plant is measured from its origin, north towards the rear.	Referans noktası yoksa tesis orijininden ölçülür, kuzey arkaya doğrudur.
 Without approvers a new revision is released directly.	Onaylayıcı yoksa yeni bir revizyon doğrudan yayımlanır.
 Without bus system	Bus sistemi olmadan

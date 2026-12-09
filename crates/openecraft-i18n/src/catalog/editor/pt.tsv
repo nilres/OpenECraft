@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Manter esta rota ao recalcular, enquanto ainda for possível
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Mantém a página onde está: referências cruzadas e saltos dos navegadores abrem o destino em uma segunda página
 Kept changes	Alterações guardadas
+Kept in the settings file of the user: every project without a value of its own takes them.	Guardadas no arquivo de configurações do usuário: todo projeto sem valor próprio as usa.
 Key tips of the ribbon	Teclas de acesso da faixa de opções
 Key: {}	Chave: {}
 Keyboard shortcuts	Atalhos de teclado
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	O assistente lê
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	O assistente envia suas solicitações, o que as acompanha (página, seleção, mensagens da verificação) e os resultados de suas ferramentas ao serviço de IA escolhido. Os termos desse serviço decidem o que acontece com eles.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	O assistente usa o serviço de IA que você conectar, com sua própria chave. As chaves ficam no armazenamento de credenciais do sistema (Windows) ou apenas nesta sessão; nunca nas configurações ou no projeto.
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
+The browser keeps no settings file: these settings come from the project or the program default.	O navegador não guarda arquivo de configurações: estas configurações vêm do projeto ou do padrão do programa.
 The changes are written in English.	As alterações estão escritas em inglês.
 The check warns about cable ducts filled above this level	A verificação avisa sobre canaletas ocupadas acima deste nível
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
@@ -2882,6 +2884,7 @@ With its middle where the roof was clicked in the 3D view	Com o centro onde o te
 With the current pages; the approvals so far become void	Com as páginas atuais; as aprovações até agora perdem a validade
 With values only	Somente com valores
 Withdraw	Retirar
+Without a name the name of the account is written. A project may set its own values in its properties.	Sem nome, é escrito o nome da conta. Um projeto pode definir valores próprios em suas propriedades.
 Without a reference point the plant is measured from its origin, north towards the rear.	Sem ponto de referência, a instalação é medida a partir da origem, com o norte para trás.
 Without approvers a new revision is released directly.	Sem aprovadores, uma nova revisão é liberada diretamente.
 Without bus system	Sem sistema de barramento

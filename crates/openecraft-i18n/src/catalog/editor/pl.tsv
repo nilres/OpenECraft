@@ -1217,6 +1217,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Zachowaj tę trasę przy ponownym obliczaniu, dopóki jest to możliwe
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pozostawia stronę na miejscu: odsyłacze i skoki z nawigatorów otwierają cel na drugiej stronie
 Kept changes	Zachowane zmiany
+Kept in the settings file of the user: every project without a value of its own takes them.	Zapisane w pliku ustawień użytkownika: każdy projekt bez własnej wartości je przejmuje.
 Key tips of the ribbon	Klawisze dostępu wstążki
 Key: {}	Klucz: {}
 Keyboard shortcuts	Skróty klawiaturowe
@@ -2557,6 +2558,7 @@ The assistant reads the project and answers; it changes nothing	Asystent czyta p
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Asystent wysyła Twoje żądania, to, co im towarzyszy (strona, zaznaczenie, komunikaty kontroli), i wyniki swoich narzędzi do wybranej usługi AI. Jej warunki decydują, co się z nimi dzieje.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asystent korzysta z połączonej przez Ciebie usługi AI z Twoim własnym kluczem. Klucze są przechowywane w magazynie poświadczeń systemu (Windows) lub tylko na czas tej sesji; nigdy w ustawieniach ani w projekcie.
 The assistant wants to change the project: {}	Asystent chce zmienić projekt: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Przeglądarka nie przechowuje pliku ustawień: te ustawienia pochodzą z projektu lub z wartości domyślnej programu.
 The changes are written in English.	Zmiany są opisane po angielsku.
 The check warns about cable ducts filled above this level	Kontrola ostrzega przed kanałami kablowymi wypełnionymi powyżej tego poziomu
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrole zachowują odstępy między klasami i pozwalają klasom nakładać się zgodnie z ustawieniami w Kontrolach zabudowy
@@ -2884,6 +2886,7 @@ With its middle where the roof was clicked in the 3D view	Ze środkiem w miejscu
 With the current pages; the approvals so far become void	Z bieżącymi stronami; dotychczasowe zatwierdzenia tracą ważność
 With values only	Tylko z wartościami
 Withdraw	Wycofaj
+Without a name the name of the account is written. A project may set its own values in its properties.	Bez nazwy zapisywana jest nazwa konta. Projekt może ustawić własne wartości w swoich właściwościach.
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez punktu odniesienia instalacja jest mierzona od początku układu, północ do tyłu.
 Without approvers a new revision is released directly.	Bez zatwierdzających nowa rewizja jest wydawana od razu.
 Without bus system	Bez systemu magistrali

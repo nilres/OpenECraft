@@ -453,6 +453,7 @@ impl App {
             layouts = stored::get(storage, crate::workspaces::STORAGE_KEY).unwrap_or_default();
             dock = storage.get_string(crate::dock::STORAGE_KEY).and_then(|s| crate::dock::from_json(&s));
             recent = stored::get(storage, RECENT_KEY).unwrap_or_default();
+            recent.truncate(openecraft_core::settings::recent_projects());
             shell = stored::get(storage, UI_KEY).unwrap_or_default();
             if let Some(c) = storage.get_string(crate::ribbon::STORAGE_KEY).and_then(|s| crate::ribbon::Custom::from_json(&s).ok()) {
                 ribbon.custom = c;
@@ -998,6 +999,7 @@ impl App {
     fn new_project(&self) -> Project {
         let mut prj = Project::new_default();
         prj.xref.page = self.shell.xref_page;
+        openecraft_core::settings::sign_new(&mut prj);
         prj
     }
 
@@ -1099,7 +1101,7 @@ impl App {
     fn remember_recent(&mut self, path: &str) {
         self.recent.retain(|p| p != path);
         self.recent.insert(0, path.to_string());
-        self.recent.truncate(12);
+        self.recent.truncate(openecraft_core::settings::recent_projects());
     }
 
     /// Shows item `id` (0: the page only) of page `page`, reached by a reference: in the

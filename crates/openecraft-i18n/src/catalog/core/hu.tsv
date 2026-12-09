@@ -561,6 +561,7 @@ Energy	Energia
 Energy limitation class	Energiakorlátozási osztály
 Engineered	Megtervezve
 Engineering unit	Fizikai egység
+Entries in the list of recent projects	A legutóbbi projektek listájának bejegyzései
 Environment	Környezet
 Equipment accessible for operation, inspection and maintenance	Berendezések hozzáférhetők kezelésre, ellenőrzésre és karbantartásra
 Equipment and protective measures suit the external influences	Berendezések és védelmi intézkedések megfelelnek a külső hatásoknak
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Záróérintkező, meghúzáskésleltetett KT (GO
 NO contact, on-delay TLR (JIS)	Záróérintkező, meghúzáskésleltetett TLR (JIS)
 NO contact, timed closing (NFPA)	Záróérintkező, késleltetett zárás (NFPA)
 Nailboard {}	Szögestábla: {}
+Name written as creator and editor	Létrehozóként és szerkesztőként írt név
 Network (m)	Hálózat (m)
 Neutral (N)	Nullavezető (N)
 Neutral and protective conductors identified	Nulla- és védővezetők jelölve
@@ -1176,6 +1178,7 @@ Number of poles	Pólusszám
 Number of sheets	Lapok száma
 Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
+Number of undo steps	Visszavonási lépések száma
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
 Ohm	Ohm

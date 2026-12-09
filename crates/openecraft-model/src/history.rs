@@ -34,6 +34,8 @@ pub struct History {
     /// Changes are grouped ([`History::begin_group`]): `Some(true)` once the group
     /// has its undo step.
     group: Option<bool>,
+    /// Most undo steps kept (`settings::UNDO_STEPS`).
+    limit: usize,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
     /// the fields beside its objects ([`History::set_known`]).
     known: bool,
@@ -41,8 +43,9 @@ pub struct History {
 
 impl History {
     pub fn new(prj: &Project) -> History {
+        let limit = crate::settings::undo_steps(prj);
         History {
-            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS),
+            engine: Engine::new(prj.clone()).with_limit(limit),
             undo: Vec::new(),
             redo: Vec::new(),
             state: 1,
@@ -54,8 +57,27 @@ impl History {
             origin: Origin::default(),
             time_ms: 0,
             group: None,
+            limit,
             known: false,
         }
+    }
+
+    /// The most undo steps kept.
+    pub fn limit(&self) -> usize {
+        self.limit
+    }
+
+    /// Changes the most undo steps kept (the setting changed); steps beyond it are dropped
+    /// now, the oldest first.
+    pub fn set_limit(&mut self, steps: usize) {
+        let steps = steps.max(1);
+        if steps == self.limit {
+            return;
+        }
+        self.limit = steps;
+        self.engine.set_limit(steps);
+        let over = self.undo.len().saturating_sub(steps);
+        self.undo.drain(..over);
     }
 
     /// Call once per frame. `can_commit` is false while the user is still dragging
@@ -125,7 +147,7 @@ impl History {
         }
         let state = self.new_state();
         self.undo.push(std::mem::replace(&mut self.state, state));
-        if self.undo.len() > MAX_STEPS {
+        if self.undo.len() > self.limit {
             self.undo.remove(0);
         }
         self.redo.clear();
@@ -138,6 +160,7 @@ impl History {
     /// project before. `rev` goes on, so that caches are rebuilt.
     pub fn replace(&mut self, prj: &Project, command: &str) {
         self.engine.replace(self.client, self.origin, command, self.time_ms, prj.clone());
+        self.set_limit(crate::settings::undo_steps(prj));
         self.undo.clear();
         self.redo.clear();
         self.state = self.new_state();

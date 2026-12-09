@@ -561,6 +561,7 @@ Energy	Энергия
 Energy limitation class	Класс ограничения энергии
 Engineered	Спроектирован
 Engineering unit	Единица измерения
+Entries in the list of recent projects	Записи в списке недавних проектов
 Environment	Окружающая среда
 Equipment accessible for operation, inspection and maintenance	Оборудование доступно для управления, проверки и обслуживания
 Equipment and protective measures suit the external influences	Оборудование и меры защиты соответствуют внешним воздействиям
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Замыкающий контакт с задер
 NO contact, on-delay TLR (JIS)	Замыкающий контакт с задержкой срабатывания TLR (JIS)
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
+Name written as creator and editor	Имя, записываемое как автор и редактор
 Network (m)	Сеть (м)
 Neutral (N)	Нейтральный проводник (N)
 Neutral and protective conductors identified	Нулевые и защитные проводники обозначены
@@ -1176,6 +1178,7 @@ Number of poles	Число полюсов
 Number of sheets	Количество листов
 Number of switch positions	Число положений переключателя
 Number of symbols	Число символов
+Number of undo steps	Число шагов отмены
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
 Ohm	Ом

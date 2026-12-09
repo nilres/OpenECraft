@@ -1,7 +1,7 @@
 //! The settings dialog: one window with a tree of the project settings (wire numbering,
 //! cross references, wire crossings, checks, marking, settings scheme, and the tools
-//! that keep further project settings) and the user settings (appearance, keys and
-//! gestures, ribbon, servers, AI assistant).
+//! that keep further project settings) and the user settings (general, appearance, keys
+//! and gestures, ribbon, servers, AI assistant).
 
 use super::*;
 use crate::gestures::MouseAction;
@@ -25,11 +25,12 @@ pub enum Node {
     Servers,
     Assistant,
     Updates,
+    General,
 }
 
 impl Node {
     pub const PROJECT: [Node; 7] = [Node::WireNumbering, Node::CrossReferences, Node::Wires, Node::Checks, Node::Marking, Node::Scheme, Node::ProjectTools];
-    pub const USER: [Node; 7] = [Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
+    pub const USER: [Node; 8] = [Node::General, Node::Appearance, Node::Startup, Node::Shortcuts, Node::Ribbon, Node::Servers, Node::Assistant, Node::Updates];
 
     /// The node shown: the settings of the project wait for one (greyed out while none
     /// is open), the dialog shows the appearance instead.
@@ -53,6 +54,7 @@ impl Node {
             Node::Servers => tr("Servers"),
             Node::Assistant => tr("AI assistant"),
             Node::Updates => tr("Updates"),
+            Node::General => tr("General"),
         }
     }
 }
@@ -74,6 +76,8 @@ pub struct SettingsUi {
     pub recording: Option<(MouseAction, bool)>,
     /// Why the gesture recorded last was not taken.
     pub refused: bool,
+    /// The override identity being typed, kept when the field loses the focus.
+    pub identity: Option<String>,
 }
 
 /// The parts of the keys and gestures.
@@ -112,6 +116,7 @@ impl Default for SettingsUi {
             section: Section::Keys,
             recording: None,
             refused: false,
+            identity: None,
         }
     }
 }

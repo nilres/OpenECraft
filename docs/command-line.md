@@ -57,6 +57,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --edit` opens a template itself, `get_template`, `set_template_parameter`,
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
+- **Settings of the user**: `project.identity` is the name written as creator of a new
+  project, as author of a new revision and of comments in place of the name of the
+  account; `project.undo_steps` the undo steps kept (200 without a value, 1 to 10,000)
+  and `project.recent_projects` the entries of the list of recent projects (12 without a
+  value, 0 to 100). They are settings of the levels below: `set_setting_level --level
+  user --key identity --value "J. Doe"` keeps one for every project, and *Settings ›
+  General* of the editor writes the same file.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

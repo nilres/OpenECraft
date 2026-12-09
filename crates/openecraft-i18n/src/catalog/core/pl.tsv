@@ -568,6 +568,7 @@ Energy	Energia
 Energy limitation class	Klasa ograniczenia energii
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
+Entries in the list of recent projects	Pozycje na liście ostatnich projektów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
@@ -1113,6 +1114,7 @@ NO contact, on-delay KT (GOST)	Styk zwierny, opóźnione zadziałanie KT (GOST)
 NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
+Name written as creator and editor	Nazwa zapisywana jako twórca i edytor
 Network (m)	Sieć (m)
 Neutral (N)	Przewód neutralny (N)
 Neutral and protective conductors identified	Przewody neutralne i ochronne oznaczone
@@ -1187,6 +1189,7 @@ Number of poles	Liczba biegunów
 Number of sheets	Liczba arkuszy
 Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
+Number of undo steps	Liczba kroków cofania
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
 Ohm	Om

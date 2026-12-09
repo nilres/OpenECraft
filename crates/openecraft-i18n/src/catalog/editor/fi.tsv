@@ -1229,6 +1229,7 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
+Kept in the settings file of the user: every project without a value of its own takes them.	Tallennetaan käyttäjän asetustiedostoon: jokainen projekti ilman omaa arvoa käyttää niitä.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
 Keyboard shortcuts	Pikanäppäimet
@@ -2586,6 +2587,7 @@ The assistant reads the project and answers; it changes nothing	Avustaja lukee p
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Avustaja lähettää pyyntösi, niiden mukana menevät tiedot (sivu, valinta, tarkistuksen viestit) ja työkalujensa tulokset valitsemallesi tekoälypalvelulle. Palvelun ehdot määräävät, mitä niille tapahtuu.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Avustaja käyttää yhdistämääsi tekoälypalvelua omalla avaimellasi. Avaimet säilytetään järjestelmän tunnistetietojen säilössä (Windows) tai vain tämän istunnon ajan; ei koskaan asetuksissa tai projektissa.
 The assistant wants to change the project: {}	Avustaja haluaa muuttaa projektia: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Selain ei säilytä asetustiedostoa: nämä asetukset tulevat projektista tai ohjelman oletuksesta.
 The changes are written in English.	Muutokset on kirjoitettu englanniksi.
 The check warns about cable ducts filled above this level	Tarkistus varoittaa johtokouruista, joiden täyttö ylittää tämän tason
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Tarkistukset pitävät luokkien väliset etäisyydet ja sallivat luokkien päällekkäisyyden kohdassa Asennustarkistukset asetetulla tavalla
@@ -2924,6 +2926,7 @@ With its middle where the roof was clicked in the 3D view	Keskikohta siinä, mis
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
 With values only	Vain arvolliset
 Withdraw	Peru
+Without a name the name of the account is written. A project may set its own values in its properties.	Ilman nimeä kirjoitetaan tilin nimi. Projekti voi asettaa omat arvonsa ominaisuuksissaan.
 Without a reference point the plant is measured from its origin, north towards the rear.	Ilman vertailupistettä laitos mitataan origostaan, pohjoinen taaksepäin.
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää

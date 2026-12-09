@@ -561,6 +561,7 @@ Energy	Energi
 Energy limitation class	Energibegrænsningsklasse
 Engineered	Projekteret
 Engineering unit	Fysisk enhed
+Entries in the list of recent projects	Poster i listen over seneste projekter
 Environment	Miljø
 Equipment accessible for operation, inspection and maintenance	Materiel tilgængeligt for betjening, eftersyn og vedligeholdelse
 Equipment and protective measures suit the external influences	Materiel og beskyttelsesforanstaltninger passer til de ydre påvirkninger
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Sluttekontakt, tiltrækningsforsinket KT (GOST)
 NO contact, on-delay TLR (JIS)	Sluttekontakt, tiltrækningsforsinket TLR (JIS)
 NO contact, timed closing (NFPA)	Sluttekontakt, forsinket lukning (NFPA)
 Nailboard {}	Sømbræt {}
+Name written as creator and editor	Navn, der skrives som opretter og redaktør
 Network (m)	Net (m)
 Neutral (N)	Nulleder (N)
 Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
@@ -1176,6 +1178,7 @@ Number of poles	Poltal
 Number of sheets	Antal ark
 Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
+Number of undo steps	Antal fortryd-trin
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
 Ohm	Ohm

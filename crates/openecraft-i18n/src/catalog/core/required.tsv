@@ -676,6 +676,7 @@ Energy meter 3-phase	Energiezähler 3-phasig	Compteur d'énergie triphasé	Conta
 Energy meter 3-phase, transformer-operated	Energiezähler 3-phasig, Wandlermessung	Compteur d'énergie triphasé, sur transformateurs	Contador de energía trifásico, con transformadores
 Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
+Entries in the list of recent projects	Einträge in der Liste der zuletzt geöffneten Projekte	Entrées de la liste des projets récents	Entradas de la lista de proyectos recientes
 Environment	Umgebung	Environnement	Entorno
 Equipment accessible for operation, inspection and maintenance	Betriebsmittel für Bedienung, Prüfung und Wartung zugänglich	Matériel accessible pour l'exploitation, la vérification et la maintenance	Equipos accesibles para el manejo, la inspección y el mantenimiento
 Equipment and protective measures suit the external influences	Betriebsmittel und Schutzmaßnahmen passend zu den äußeren Einflüssen	Matériel et mesures de protection adaptés aux influences externes	Equipos y medidas de protección adecuados a las influencias externas
@@ -1313,6 +1314,7 @@ NO contact, on-delay TLR (JIS)	Schließer, einschaltverzögert TLR (JIS)	Contact
 NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Contact NO, fermeture temporisée (NFPA)	Contacto NA, cierre temporizado (NFPA)
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
+Name written as creator and editor	Als Ersteller und Bearbeiter geschriebener Name	Nom inscrit comme créateur et éditeur	Nombre escrito como creador y editor
 Network (m)	Netz (m)	Réseau (m)	Red (m)
 Neutral (N)	Neutralleiter (N)	Neutre (N)	Neutro (N)
 Neutral and protective conductors identified	Neutral- und Schutzleiter gekennzeichnet	Conducteurs neutre et de protection repérés	Conductores neutro y de protección identificados
@@ -1424,6 +1426,7 @@ Number of poles	Polzahl	Nombre de pôles	Número de polos
 Number of sheets	Anzahl der Blätter	Nombre de feuilles	Número de hojas
 Number of switch positions	Anzahl Schaltstellungen	Nombre de positions	Número de posiciones
 Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
+Number of undo steps	Anzahl der Rückgängig-Schritte	Nombre d'étapes d'annulation	Número de pasos de deshacer
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable

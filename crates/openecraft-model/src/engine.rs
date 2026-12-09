@@ -42,9 +42,19 @@ impl Engine {
 
     /// Keeps at most `steps` undo steps per client (the oldest are dropped).
     pub fn with_limit(mut self, steps: usize) -> Engine {
+        self.set_limit(steps);
+        self
+    }
+
+    /// Changes the most undo steps kept per client; steps beyond it are dropped now, the
+    /// oldest first.
+    pub fn set_limit(&mut self, steps: usize) {
         self.limit = steps;
         self.log.limit = steps.saturating_mul(2);
-        self
+        for stack in self.undo.values_mut() {
+            let over = stack.len().saturating_sub(steps);
+            stack.drain(..over);
+        }
     }
 
     /// Replaces the list of typed commands: in debug and test builds a transaction of one

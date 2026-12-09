@@ -477,3 +477,6 @@
 477	device.bounce_time
 478	device.runup_time
 479	project.warn_moved
+480	project.identity
+481	project.undo_steps
+482	project.recent_projects

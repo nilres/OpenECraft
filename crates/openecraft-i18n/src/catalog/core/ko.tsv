@@ -545,6 +545,7 @@ Energy	에너지
 Energy limitation class	에너지 제한 등급
 Engineered	설계 완료
 Engineering unit	공학 단위
+Entries in the list of recent projects	최근 프로젝트 목록의 항목 수
 Environment	환경
 Equipment accessible for operation, inspection and maintenance	조작, 점검 및 유지보수를 위해 기기에 접근 가능
 Equipment and protective measures suit the external influences	기기와 보호 조치가 외부 영향에 적합
@@ -1061,6 +1062,7 @@ NO contact, on-delay KT (GOST)	a접점, 온 딜레이 KT(GOST)
 NO contact, on-delay TLR (JIS)	a접점, 온 딜레이 TLR(JIS)
 NO contact, timed closing (NFPA)	a접점, 지연 닫힘(NFPA)
 Nailboard {}	네일보드 {}
+Name written as creator and editor	작성자와 편집자로 기록되는 이름
 Network (m)	네트워크(m)
 Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
@@ -1128,6 +1130,7 @@ Number of poles	극수
 Number of sheets	시트 수
 Number of switch positions	스위치 위치 수
 Number of symbols	심볼 수
+Number of undo steps	실행 취소 단계 수
 Numbers (1, 2, 3)	숫자(1, 2, 3)
 OK, Not OK or Not applicable	OK, 불합격 또는 해당 없음
 Ohm	옴

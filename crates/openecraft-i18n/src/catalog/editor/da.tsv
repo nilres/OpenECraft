@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Bevar denne føring ved genberegning, så længe den stadig er mulig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Holder siden fast: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Kept changes	Gemte ændringer
+Kept in the settings file of the user: every project without a value of its own takes them.	Gemmes i brugerens indstillingsfil: hvert projekt uden egen værdi tager dem.
 Key tips of the ribbon	Båndets genvejstaster
 Key: {}	Nøgle: {}
 Keyboard shortcuts	Tastaturgenveje
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Assistenten læs
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten sender dine anmodninger, det der følger med dem (side, markering, meddelelser fra kontrollen) og resultaterne af sine værktøjer til den valgte AI-tjeneste. Tjenestens vilkår afgør, hvad der sker med dem.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Browseren har ingen indstillingsfil: disse indstillinger kommer fra projektet eller programmets standard.
 The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
@@ -2882,6 +2884,7 @@ With its middle where the roof was clicked in the 3D view	Med midten, hvor der b
 With the current pages; the approvals so far become void	Med de aktuelle sider; de hidtidige godkendelser bortfalder
 With values only	Kun med værdier
 Withdraw	Træk tilbage
+Without a name the name of the account is written. A project may set its own values in its properties.	Uden navn skrives kontoens navn. Et projekt kan angive egne værdier i sine egenskaber.
 Without a reference point the plant is measured from its origin, north towards the rear.	Uden referencepunkt måles anlægget fra sit origo, nord bagud.
 Without approvers a new revision is released directly.	Uden godkendere frigives en ny revision direkte.
 Without bus system	Uden bussystem

@@ -544,6 +544,7 @@ Energy	能量
 Energy limitation class	能量限制等级
 Engineered	已设计
 Engineering unit	工程单位
+Entries in the list of recent projects	最近项目列表中的条目数
 Environment	环境
 Equipment accessible for operation, inspection and maintenance	设备便于操作、检查和维护
 Equipment and protective measures suit the external influences	设备和保护措施适合外部影响
@@ -1054,6 +1055,7 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Name written as creator and editor	作为创建者和编辑者写入的名称
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
@@ -1121,6 +1123,7 @@ Number of poles	极数
 Number of sheets	图纸张数
 Number of switch positions	开关挡位数
 Number of symbols	符号数
+Number of undo steps	撤销步数
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
 Ohm	欧姆

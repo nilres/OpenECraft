@@ -1216,6 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Újraszámításkor e nyomvonal megtartása, amíg lehetséges
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Helyben tartja az oldalt: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Kept changes	Megőrzött módosítások
+Kept in the settings file of the user: every project without a value of its own takes them.	A felhasználó beállításfájljában tárolva: minden saját érték nélküli projekt ezeket veszi át.
 Key tips of the ribbon	A menüszalag gyorsbillentyűi
 Key: {}	Kulcs: {}
 Keyboard shortcuts	Billentyűparancsok
@@ -2556,6 +2557,7 @@ The assistant reads the project and answers; it changes nothing	Az asszisztens o
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Az asszisztens elküldi a kéréseit, a hozzájuk tartozó adatokat (oldal, kijelölés, az ellenőrzés üzenetei) és eszközei eredményeit a választott MI-szolgáltatásnak. Annak feltételei döntik el, mi történik velük.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Az asszisztens az Ön által csatlakoztatott MI-szolgáltatást használja, az Ön saját kulcsával. A kulcsok a rendszer hitelesítőadat-tárolójában (Windows) vagy csak erre a munkamenetre maradnak meg; soha nem a beállításokban vagy a projektben.
 The assistant wants to change the project: {}	Az asszisztens módosítani szeretné a projektet: {}
+The browser keeps no settings file: these settings come from the project or the program default.	A böngésző nem tárol beállításfájlt: ezek a beállítások a projektből vagy a program alapértékéből jönnek.
 The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
@@ -2881,6 +2883,7 @@ With its middle where the roof was clicked in the 3D view	A közepével ott, aho
 With the current pages; the approvals so far become void	Az aktuális oldalakkal; az eddigi jóváhagyások érvényüket vesztik
 With values only	Csak értékkel rendelkezők
 Withdraw	Visszavonás
+Without a name the name of the account is written. A project may set its own values in its properties.	Név nélkül a fiók neve íródik be. Egy projekt a tulajdonságaiban saját értékeket adhat meg.
 Without a reference point the plant is measured from its origin, north towards the rear.	Referenciapont nélkül a létesítményt az origójától mérik, észak hátrafelé.
 Without approvers a new revision is released directly.	Jóváhagyók nélkül az új revízió közvetlenül kiadásra kerül.
 Without bus system	Buszrendszer nélkül

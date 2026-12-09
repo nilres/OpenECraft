@@ -58,6 +58,13 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
+  d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires à la
+  place du nom du compte ; `project.undo_steps` le nombre d'étapes d'annulation gardées
+  (200 sans valeur, de 1 à 10 000) et `project.recent_projects` les entrées de la liste
+  des projets récents (12 sans valeur, de 0 à 100). Ce sont des réglages des niveaux
+  ci-dessous : `set_setting_level --level user --key identity --value "J. Doe"` en garde
+  un pour chaque projet, et *Paramètres › Général* de l'éditeur écrit le même fichier.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont

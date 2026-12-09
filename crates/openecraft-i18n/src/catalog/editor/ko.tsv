@@ -1196,6 +1196,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
+Kept in the settings file of the user: every project without a value of its own takes them.	사용자의 설정 파일에 저장됩니다: 자체 값이 없는 모든 프로젝트가 이를 사용합니다.
 Key tips of the ribbon	리본의 액세스 키
 Key: {}	키: {}
 Keyboard shortcuts	바로 가기 키
@@ -2510,6 +2511,7 @@ The assistant reads the project and answers; it changes nothing	어시스턴트�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	어시스턴트는 요청, 함께 보내는 내용(페이지, 선택, 검사 메시지) 및 도구의 결과를 선택한 AI 서비스로 보냅니다. 이 데이터의 처리는 해당 서비스의 약관에 따릅니다.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	어시스턴트는 사용자가 연결한 AI 서비스를 사용자 자신의 키로 사용합니다. 키는 시스템 자격 증명 저장소(Windows)에 보관되거나 이 세션 동안만 유지되며, 설정이나 프로젝트에는 절대 저장되지 않습니다.
 The assistant wants to change the project: {}	어시스턴트가 프로젝트를 변경하려고 합니다: {}
+The browser keeps no settings file: these settings come from the project or the program default.	브라우저에는 설정 파일이 없습니다: 이 설정은 프로젝트 또는 프로그램 기본값에서 옵니다.
 The changes are written in English.	변경 내용은 영어로 작성되어 있습니다.
 The check warns about cable ducts filled above this level	이 한계를 초과하여 채워진 케이블 덕트에 대해 검사가 경고합니다
 The checks keep the distances between classes and let classes overlap as set in Layout checks	검사는 레이아웃 검사에 설정된 대로 클래스 간 거리를 유지하고 클래스 간 겹침을 허용합니다
@@ -2832,6 +2834,7 @@ With its middle where the roof was clicked in the 3D view	3D 보기에서 지붕
 With the current pages; the approvals so far become void	현재 페이지로 제출합니다. 지금까지의 승인은 무효가 됩니다
 With values only	값이 있는 항목만
 Withdraw	철회
+Without a name the name of the account is written. A project may set its own values in its properties.	이름이 없으면 계정의 이름이 기록됩니다. 프로젝트는 속성에서 자체 값을 설정할 수 있습니다.
 Without a reference point the plant is measured from its origin, north towards the rear.	기준점이 없으면 설비는 원점에서 측정되며 북쪽은 뒤쪽입니다.
 Without approvers a new revision is released directly.	승인자가 없으면 새 개정이 바로 릴리스됩니다.
 Without bus system	버스 시스템 없음

@@ -65,3 +65,27 @@ fn origin_text_names_the_level() {
         assert_eq!(origin_text(SettingLevel::Default), "From: Program default");
     });
 }
+
+#[test]
+fn the_general_settings_of_the_user_change_the_editor() {
+    use openecraft_core::settings::{with_levels, Levels, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
+    let user = [(IDENTITY, "J. Doe"), (UNDO_STEPS, "2"), (RECENT_PROJECTS, "3")].into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.remote.user = "account".into();
+    assert_eq!(app.user_name(), "account");
+    assert_eq!(app.new_project().info.creator, "");
+    with_levels(Levels { user, ..Default::default() }, || {
+        assert_eq!(app.user_name(), "J. Doe");
+        assert_eq!(app.new_project().info.creator, "J. Doe");
+        for n in 0..5 {
+            app.remember_recent(&format!("p{n}.oec"));
+        }
+        assert_eq!(app.recent, ["p4.oec", "p3.oec", "p2.oec"]);
+        app.user_settings_changed();
+        assert_eq!(app.session.history.limit(), 2);
+        app.settings.open_at(Node::General);
+        ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+        assert_eq!(app.settings.node, Node::General);
+    });
+}

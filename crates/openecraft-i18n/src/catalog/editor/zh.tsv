@@ -1199,6 +1199,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	重新计算时保留此布线（只要仍然可行）
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	保持页不变：交叉引用和导航器中的跳转在第二页中打开其目标
 Kept changes	保留的更改
+Kept in the settings file of the user: every project without a value of its own takes them.	保存在用户的设置文件中：没有自己的值的每个项目都使用它们。
 Key tips of the ribbon	功能区访问键
 Key: {}	键：{}
 Keyboard shortcuts	键盘快捷方式
@@ -2513,6 +2514,7 @@ The assistant reads the project and answers; it changes nothing	助手读取项�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	助手会将您的请求、随附内容（页、选择、检查消息）及其工具的结果发送给您选择的 AI 服务。该服务的条款决定如何处理这些内容。
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	助手使用您连接的 AI 服务和您自己的密钥。密钥保存在系统的安全存储中（Windows）或仅在本次会话中保留；绝不会保存在设置或项目中。
 The assistant wants to change the project: {}	助手请求更改项目：{}
+The browser keeps no settings file: these settings come from the project or the program default.	浏览器没有设置文件：这些设置来自项目或程序默认值。
 The changes are written in English.	更改内容用英文编写。
 The check warns about cable ducts filled above this level	线槽填充率超过此值时检查会发出警告
 The checks keep the distances between classes and let classes overlap as set in Layout checks	检查会保持类别之间的距离，并按“布局检查”中的设置允许类别重叠
@@ -2835,6 +2837,7 @@ With its middle where the roof was clicked in the 3D view	中心位于在 3D 视
 With the current pages; the approvals so far become void	使用当前页；之前的审批将失效
 With values only	仅显示有值的
 Withdraw	撤回
+Without a name the name of the account is written. A project may set its own values in its properties.	没有名称时写入帐户的名称。项目可以在其属性中设置自己的值。
 Without a reference point the plant is measured from its origin, north towards the rear.	没有参考点时，设施从其原点测量，北向后方。
 Without approvers a new revision is released directly.	没有审批人时，新修订将直接发布。
 Without bus system	无总线系统

@@ -561,6 +561,7 @@ Energy	Енергія
 Energy limitation class	Клас обмеження енергії
 Engineered	Спроєктовано
 Engineering unit	Фізична одиниця
+Entries in the list of recent projects	Записи в списку нещодавніх проєктів
 Environment	Навколишнє середовище
 Equipment accessible for operation, inspection and maintenance	Обладнання доступне для керування, перевірки та обслуговування
 Equipment and protective measures suit the external influences	Обладнання та заходи захисту відповідають зовнішнім впливам
@@ -1103,6 +1104,7 @@ NO contact, on-delay KT (GOST)	Замикальний контакт, із за�
 NO contact, on-delay TLR (JIS)	Замикальний контакт, із затримкою ввімкнення TLR (JIS)
 NO contact, timed closing (NFPA)	Замикальний контакт із затримкою замикання (NFPA)
 Nailboard {}	Шаблон джгута {}
+Name written as creator and editor	Ім'я, що записується як автор і редактор
 Network (m)	Мережа (м)
 Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені
@@ -1176,6 +1178,7 @@ Number of poles	Кількість полюсів
 Number of sheets	Кількість аркушів
 Number of switch positions	Кількість положень перемикача
 Number of symbols	Кількість символів
+Number of undo steps	Кількість кроків скасування
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
 Ohm	Ом

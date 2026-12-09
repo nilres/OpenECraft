@@ -1,0 +1,1 @@
+- **Settings of the user:** *Settings › General* names the user written as creator of new projects, as author of revisions and of comments in place of the account name, and sets the number of undo steps and the entries of the recent projects; they are kept in the settings file of the user, and the command line sets them with `set_setting_level` (roadmap F27B.9).

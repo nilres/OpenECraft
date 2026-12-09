@@ -1215,6 +1215,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Зберігати цю трасу під час перерахунку, доки це можливо
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Залишає сторінку на місці: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Kept changes	Збережені зміни
+Kept in the settings file of the user: every project without a value of its own takes them.	Зберігаються у файлі налаштувань користувача: кожен проєкт без власного значення бере їх.
 Key tips of the ribbon	Клавіші доступу стрічки
 Key: {}	Ключ: {}
 Keyboard shortcuts	Сполучення клавіш
@@ -2555,6 +2556,7 @@ The assistant reads the project and answers; it changes nothing	Помічник
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Помічник надсилає ваші запити, те, що до них додається (сторінку, виділення, повідомлення перевірки), і результати своїх інструментів обраній ШІ-службі. Що з ними відбувається, визначають її умови.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
+The browser keeps no settings file: these settings come from the project or the program default.	Браузер не зберігає файл налаштувань: ці налаштування беруться з проєкту або зі значення програми за замовчуванням.
 The changes are written in English.	Зміни описано англійською мовою.
 The check warns about cable ducts filled above this level	Перевірка попереджає про кабельні канали, заповнені понад цей рівень
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
@@ -2881,6 +2883,7 @@ With its middle where the roof was clicked in the 3D view	Серединою т�
 With the current pages; the approvals so far become void	З поточними сторінками; наявні погодження втрачають чинність
 With values only	Лише зі значеннями
 Withdraw	Відкликати
+Without a name the name of the account is written. A project may set its own values in its properties.	Без імені записується ім'я облікового запису. Проєкт може задати власні значення у своїх властивостях.
 Without a reference point the plant is measured from its origin, north towards the rear.	Без опорної точки установка вимірюється від початку координат, північ — назад.
 Without approvers a new revision is released directly.	Без погоджувачів нова ревізія затверджується одразу.
 Without bus system	Без шинної системи

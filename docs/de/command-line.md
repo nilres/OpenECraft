@@ -60,6 +60,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Einstellungen des Benutzers**: `project.identity` ist der Name, der statt des Namens
+  des Kontos als Ersteller eines neuen Projekts, als Autor einer neuen Revision und von
+  Kommentaren geschrieben wird; `project.undo_steps` die gehaltenen Rückgängig-Schritte
+  (200 ohne Wert, 1 bis 10.000) und `project.recent_projects` die Einträge der Liste der
+  zuletzt geöffneten Projekte (12 ohne Wert, 0 bis 100). Es sind Einstellungen der
+  Ebenen unten: `set_setting_level --level user --key identity --value "J. Doe"` hält
+  einen Wert für jedes Projekt, und *Einstellungen › Allgemein* des Editors schreibt
+  dieselbe Datei.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
