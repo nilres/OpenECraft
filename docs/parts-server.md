@@ -181,7 +181,10 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Search (`POST /search`): text (every word must occur), top group, group, subgroup,
   manufacturer, catalog, lifecycle and technical data (voltage, current, power and the
   `Name: value` lines of the technical data), sorted and paged, with facets that count
-  the matching parts per value.
+  the matching parts per value (at most 150 values per facet). The technical data
+  also offer *Series* (the product series from the type number, `3RT2015-1BB41` →
+  `3RT20`) and *3D model*, *2D view*, *Datasheet* and *EPLAN macro* (`yes` for the
+  parts that have one); values without content (`-`, `0`, file paths) are left out.
 - Web page: `http://<server>:8090/` – dashboard, search with facets, part details with
   files, links to the manufacturer's pages and files (product page, manuals, EDZ, 3D
   models, …) and history, catalogs with the manufacturer's download pages, sign-in and favorites, in English, German, French and
