@@ -138,9 +138,8 @@ impl App {
             return true;
         }
         // Painted every frame: a drawn item is found in loaded drawn fields only and edited as a copy,
-        // which is written back only when it changed.
+        // which is written back only when it differs from the item.
         if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.shapes().iter().position(|x| x.id == id).map(|i| (i, g.shapes()[i].clone()))) {
-            let before = edited.clone();
             let s = &mut edited;
             ui.label(RichText::new(shape_title(s.kind)).strong());
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
@@ -177,13 +176,12 @@ impl App {
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
             }
-            if edited != before {
+            if pg.graphics_ready().is_none_or(|g| g.shapes()[i] != edited) {
                 pg.graphics_mut().shapes_mut()[i] = edited;
             }
             return true;
         }
         if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.dimensions().iter().position(|x| x.id == id).map(|i| (i, g.dimensions()[i].clone()))) {
-            let before = edited.clone();
             let d = &mut edited;
             ui.label(RichText::new(tr("Dimension")).strong());
             egui::Grid::new("dimprops").num_columns(2).show(ui, |ui| {
@@ -218,13 +216,12 @@ impl App {
                 layer_combo(ui, "dlayer", &mut d.layer, &names);
                 ui.end_row();
             });
-            if edited != before {
+            if pg.graphics_ready().is_none_or(|g| g.dimensions()[i] != edited) {
                 pg.graphics_mut().dimensions_mut()[i] = edited;
             }
             return true;
         }
         if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.images().iter().position(|x| x.id == id).map(|i| (i, g.images()[i].clone()))) {
-            let before = edited.clone();
             let img = &mut edited;
             ui.label(RichText::new(tr("Image")).strong());
             ui.label(RichText::new(&img.file.name).monospace());
@@ -253,7 +250,7 @@ impl App {
                 ui.end_row();
             });
             ui.weak(tr("The aspect ratio is kept."));
-            if edited != before {
+            if pg.graphics_ready().is_none_or(|g| g.images()[i] != edited) {
                 pg.graphics_mut().images_mut()[i] = edited;
             }
             return true;

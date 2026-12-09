@@ -10,7 +10,7 @@ use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::index::Index;
 use openecraft_core::ext::CheckQueries;
-use openecraft_core::model::{PageKind, Project, ReportId};
+use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
 use openecraft_core::table::Table;
 use openecraft_core::working_copy;
 use crate::copies::{self, CopyNotice};
@@ -1448,12 +1448,24 @@ impl Session {
     }
 
     /// What deleting page `page` loses: its items (a document page counts its file);
-    /// an empty page is deleted without asking. For the delete command, which keeps the count
-    /// for its confirmation: it takes the drawn fields of the page.
+    /// an empty page is deleted without asking. For the delete command: it takes the drawn
+    /// fields of the page.
     pub fn page_items(&self, page: usize) -> usize {
-        let Some(p) = self.prj.pages.get(page) else { return 0 };
-        let g = p.graphics();
-        p.symbols.len() + p.wires.len() + p.texts.len() + g.shapes().len() + g.dimensions().len() + g.images().len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(g.document().is_some())
+        self.page_items_with(page, |p| Some(p.graphics())).unwrap_or(0)
+    }
+
+    /// [`Self::page_items`] for painting (the confirmation of the delete): none while the drawn
+    /// fields of the page are not loaded, so that it never waits.
+    pub fn page_items_ready(&self, page: usize) -> Option<usize> {
+        self.page_items_with(page, Page::graphics_ready)
+    }
+
+    fn page_items_with<'a>(&'a self, page: usize, drawn: impl FnOnce(&'a Page) -> Option<PageGraphics<'a>>) -> Option<usize> {
+        let p = self.prj.pages.get(page)?;
+        // Every drawn field, from the one list of them, so that a new one is counted too.
+        let (document, shapes, dimensions, images, ref_drawings) = drawn(p)?.parts();
+        let drawn = usize::from(document.is_some()) + shapes.len() + dimensions.len() + images.len() + ref_drawings.len();
+        Some(drawn + p.symbols.len() + p.wires.len() + p.texts.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len())
     }
 }
 

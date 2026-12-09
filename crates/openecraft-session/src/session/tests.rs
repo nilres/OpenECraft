@@ -219,14 +219,23 @@ fn the_guard_asks_only_with_unsaved_changes() {
 #[test]
 fn deleting_a_page_counts_its_drawn_items_and_its_document() {
     use openecraft_core::document::Document;
-    use openecraft_core::model::{Dimension, ImageItem, Shape};
+    use openecraft_core::model::{Dimension, ImageItem, RefDrawing, Shape};
     let mut pg = Page::new(1, "1", "", PageKind::Document);
     pg.graphics_mut().shapes_mut().push(Shape { id: 2, ..Default::default() });
     pg.graphics_mut().dimensions_mut().push(Dimension { id: 3, ..Default::default() });
     pg.graphics_mut().images_mut().push(ImageItem { id: 4, ..Default::default() });
+    pg.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 6, ..Default::default() });
     *pg.graphics_mut().document_mut() = Some(Document::new("a.txt", b"a"));
-    let s = Session::new(Project { pages: vec![pg, Page::new(5, "2", "", PageKind::Schematic)], ..Default::default() }, None);
-    assert_eq!(s.page_items(0), 4, "a shape, a dimension, an image and the document");
+    let mut only_drawing = Page::new(5, "2", "", PageKind::Schematic);
+    only_drawing.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 7, ..Default::default() });
+    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)], ..Default::default() }, None);
+    assert_eq!(s.page_items(0), 5, "a shape, a dimension, an image, a reference drawing and the document");
+    assert_eq!(s.page_items(1), 1, "a page holding only a reference drawing asks");
+    assert_eq!(s.page_items(2), 0);
+    for page in 0..3 {
+        assert_eq!(s.page_items_ready(page), Some(s.page_items(page)), "loaded fields are counted for the confirmation too");
+    }
+    assert_eq!(s.page_items_ready(9), None, "no page");
 }
 
 #[test]

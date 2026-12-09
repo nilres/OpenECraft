@@ -215,6 +215,9 @@ impl App {
             return;
         };
         let name = self.session.prj.pages[page].name.clone();
+        // Counted again while the drawn fields are loaded (the page may have changed since the command,
+        // by a merge or an agent); otherwise the count of the command.
+        let items = self.session.page_items_ready(page).unwrap_or(items);
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm_delete_page")).show(ctx, |ui| {
             ui.set_width(380.0);
