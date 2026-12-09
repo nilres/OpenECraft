@@ -82,7 +82,7 @@ Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
 Ampere-hour meter	Amper-saat sayacı
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	{1} dosyası olmayan {0} istemcisinin bir kimliği (bu istemcinin dosyalardaki kimlikleri: {2})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	{1} dosyası olmayan {0} istemcisinin bir kimliği (dosyalarda bu istemcinin {2} kimliği var)
 An address expected instead of {}	{} yerine bir adres bekleniyor
 An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
@@ -213,6 +213,7 @@ Cam profile switch NC	Profil kam şalteri NK
 Cam profile switch NO	Profil kam şalteri NA
 Cam switch NC	Kam şalteri NK
 Cam switch NO	Kam şalteri NA
+Cannot be read at this line	Bu satırda okunamıyor
 Cannot delete {}: {}	{} silinemiyor: {}
 Cannot read the DWG file: {}	DWG dosyası okunamıyor: {}
 Cannot read the position switch: {}	Konum şalteri okunamıyor: {}
@@ -1916,6 +1917,7 @@ The function definition needs a key and a name	Fonksiyon tanımı için bir anah
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
 The key {} is no ID of the form client.counter	{} anahtarı client.counter biçiminde bir kimlik değil
+The key {} is written more than once	{} anahtarı birden fazla kez yazılmış
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Kat planlarında {} olarak çizilen cihazların türü: odalarında cihaz bağlantı kutusu olarak dururlar
 The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır

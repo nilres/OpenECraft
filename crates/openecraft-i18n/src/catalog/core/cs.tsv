@@ -82,7 +82,7 @@ Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
 Ampere-hour meter	Elektroměr ampérhodin
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID klienta {}, který nemá soubor {} (ID tohoto klienta v souborech: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID klienta {}, který nemá soubor {} (počet ID tohoto klienta v souborech: {})
 An address expected instead of {}	Místo {} se očekává adresa
 An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
@@ -213,6 +213,7 @@ Cam profile switch NC	Křivkový spínač, rozpínací
 Cam profile switch NO	Křivkový spínač, spínací
 Cam switch NC	Vačkový spínač, rozpínací
 Cam switch NO	Vačkový spínač, spínací
+Cannot be read at this line	Na tomto řádku nelze přečíst
 Cannot delete {}: {}	{} nelze odstranit: {}
 Cannot read the DWG file: {}	Soubor DWG nelze přečíst: {}
 Cannot read the position switch: {}	Polohový spínač nelze přečíst: {}
@@ -1917,6 +1918,7 @@ The function definition needs a key and a name	Definice funkce potřebuje klíč
 The index of the project names no file layout: it was not written by OpenECraft	Index projektu neuvádí rozložení souborů: nebyl zapsán aplikací OpenECraft
 The item is no frame in an opening of a side wall	Prvek není rámeček v otvoru boční stěny
 The key {} is no ID of the form client.counter	Klíč {} není ID ve tvaru client.counter
+The key {} is written more than once	Klíč {} je zapsán vícekrát
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Druh přístrojů nakreslených v půdorysech jako {}: stojí ve svých místnostech jako přípojné krabice přístrojů
 The last page cannot be deleted	Poslední stránku nelze odstranit
 The letter code scheme needs a name	Systém písmenných kódů potřebuje název

@@ -172,14 +172,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   nombrado en su índice (`parse`), ID que no son un número entero formado por un
   cliente y un contador (también ID escritos como texto), páginas sin ID y claves de un
   archivo de grupo que no nombran su registro (`malformed_id`), ID usados más de una vez (`duplicate_id`), referencias a secciones,
-  envolventes, elementos de armario, niveles del edificio, filas de los identificadores de estructura,
+  envolventes, elementos de montaje, niveles del edificio, filas de los identificadores de estructura,
   páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
   cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
   archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno, con los problemas como
   JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
   toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
   JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la
-  biblioteca de una carpeta de proyecto solo se analizan. La comprobación de los
+  biblioteca de una carpeta de proyecto solo se analizan. Mientras un archivo no sea
+  JSON válido, no se comprueban los ID usados más de una vez, ni tampoco mientras un
+  problema nombrado impida abrir el proyecto; mientras el manifiesto o el índice no sea
+  JSON válido, o para un proyecto de una versión anterior, solo se nombran los archivos
+  que no son JSON válido: vuelva a ejecutarlo después de corregirlos. La comprobación de los
   archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
 
   ```bash

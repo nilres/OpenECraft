@@ -76,7 +76,7 @@ Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
 Ampere-hour meter	安时计
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
 An address expected instead of {}	此处应为地址，而不是 {}
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An option cannot hide all pages	选项不能隐藏所有页
@@ -201,6 +201,7 @@ Cam profile switch NC	曲线凸轮开关，常闭
 Cam profile switch NO	曲线凸轮开关，常开
 Cam switch NC	凸轮开关，常闭
 Cam switch NO	凸轮开关，常开
+Cannot be read at this line	此行无法读取
 Cannot delete {}: {}	无法删除 {}：{}
 Cannot read the DWG file: {}	无法读取 DWG 文件：{}
 Cannot read the position switch: {}	无法读取位置开关：{}
@@ -1845,6 +1846,7 @@ The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
 The key {} is no ID of the form client.counter	键 {} 不是 client.counter 形式的 ID
+The key {} is written more than once	键 {} 被写了多次
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面图中绘制为 {} 的设备的类型：它们在房间中作为设备接线盒
 The last page cannot be deleted	无法删除最后一页
 The letter code scheme needs a name	字母代码方案需要名称

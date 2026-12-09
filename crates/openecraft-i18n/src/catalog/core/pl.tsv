@@ -82,7 +82,7 @@ Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
 Ampere-hour meter	Licznik amperogodzin
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID klienta {}, który nie ma pliku {} (ID tego klienta w plikach: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID klienta {}, który nie ma pliku {} (ID tego klienta w plikach: {})
 An address expected instead of {}	Oczekiwano adresu zamiast {}
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
@@ -215,6 +215,7 @@ Cam profile switch NC	Łącznik z krzywką profilową, rozwierny
 Cam profile switch NO	Łącznik z krzywką profilową, zwierny
 Cam switch NC	Łącznik krzywkowy, rozwierny
 Cam switch NO	Łącznik krzywkowy, zwierny
+Cannot be read at this line	Nie można odczytać w tym wierszu
 Cannot delete {}: {}	Nie można usunąć {}: {}
 Cannot read the DWG file: {}	Nie można odczytać pliku DWG: {}
 Cannot read the position switch: {}	Nie można odczytać łącznika pozycyjnego: {}
@@ -1934,6 +1935,7 @@ The function definition needs a key and a name	Definicja funkcji wymaga klucza i
 The index of the project names no file layout: it was not written by OpenECraft	Indeks projektu nie podaje układu plików: nie został zapisany przez OpenECraft
 The item is no frame in an opening of a side wall	Element nie jest ramką w otworze ściany bocznej
 The key {} is no ID of the form client.counter	Klucz {} nie jest ID w postaci client.counter
+The key {} is written more than once	Klucz {} występuje więcej niż raz
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Rodzaj urządzeń narysowanych na rzutach jako {}: stoją w swoich pomieszczeniach jako puszki przyłączeniowe urządzeń
 The last page cannot be deleted	Nie można usunąć ostatniej strony
 The letter code scheme needs a name	System kodów literowych musi mieć nazwę

@@ -82,7 +82,7 @@ Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv strøm
 Ampere	Ampere
 Ampere-hour meter	Amperetimetæller
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	Et ID for klient {}, som ikke har filen {} (ID'er for denne klient i filerne: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Et ID for klient {}, som ikke har filen {} ({} ID'er for denne klient i filerne)
 An address expected instead of {}	Der forventes en adresse i stedet for {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller et layoutelement viser en anden betegnelse end navnet på sin enhed
 An option cannot hide all pages	En option kan ikke skjule alle sider
@@ -213,6 +213,7 @@ Cam profile switch NC	Kurveafbryder, bryde
 Cam profile switch NO	Kurveafbryder, slutte
 Cam switch NC	Kamafbryder, bryde
 Cam switch NO	Kamafbryder, slutte
+Cannot be read at this line	Kan ikke læses på denne linje
 Cannot delete {}: {}	Kan ikke slette {}: {}
 Cannot read the DWG file: {}	Kan ikke læse DWG-filen: {}
 Cannot read the position switch: {}	Kan ikke læse positionsafbryderen: {}
@@ -1917,6 +1918,7 @@ The function definition needs a key and a name	Funktionsdefinitionen skal have e
 The index of the project names no file layout: it was not written by OpenECraft	Projektets indeks angiver intet fillayout: det er ikke skrevet af OpenECraft
 The item is no frame in an opening of a side wall	Elementet er ingen ramme i en åbning i en sidevæg
 The key {} is no ID of the form client.counter	Nøglen {} er intet ID af formen client.counter
+The key {} is written more than once	Nøglen {} er skrevet mere end én gang
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen af de apparater, der er tegnet som {} i plantegninger: de står i deres rum som apparattilslutningsdåser
 The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn

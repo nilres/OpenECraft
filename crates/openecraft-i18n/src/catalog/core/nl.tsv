@@ -82,7 +82,7 @@ Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	Een ID van client {}, die geen bestand {} heeft (ID's van deze client in de bestanden: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Een ID van client {}, die geen bestand {} heeft ({} ID's van deze client in de bestanden)
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
@@ -213,6 +213,7 @@ Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
 Cam switch NC	Nokkenschakelaar verbreekcontact
 Cam switch NO	Nokkenschakelaar maakcontact
+Cannot be read at this line	Kan op deze regel niet gelezen worden
 Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
 Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
@@ -1918,6 +1919,7 @@ The function definition needs a key and a name	De functiedefinitie heeft een sle
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
 The key {} is no ID of the form client.counter	De sleutel {} is geen ID van de vorm client.counter
+The key {} is written more than once	De sleutel {} staat er meer dan eens
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Het soort van de apparaten die in plattegronden als {} zijn getekend: ze staan in hun ruimtes als apparaataansluitdozen
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig

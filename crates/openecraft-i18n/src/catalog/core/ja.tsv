@@ -77,7 +77,7 @@ Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	クライアント {} の ID ですが、ファイル {} がありません (ファイル内のこのクライアントの ID: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	クライアント {} の ID ですが、ファイル {} がありません (ファイル内のこのクライアントの ID の数: {})
 An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
@@ -202,6 +202,7 @@ Cam profile switch NC	カムプロファイルスイッチ b接点
 Cam profile switch NO	カムプロファイルスイッチ a接点
 Cam switch NC	カムスイッチ b接点
 Cam switch NO	カムスイッチ a接点
+Cannot be read at this line	この行で読み取れません
 Cannot delete {}: {}	{} を削除できません: {}
 Cannot read the DWG file: {}	DWG ファイルを読み取れません: {}
 Cannot read the position switch: {}	位置スイッチを読み取れません: {}
@@ -1871,6 +1872,7 @@ The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
 The key {} is no ID of the form client.counter	キー {} は client.counter 形式の ID ではありません
+The key {} is written more than once	キー {} が複数回書かれています
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The last page cannot be deleted	最後のページは削除できません
 The letter code scheme needs a name	英字コードのスキームには名前が必要です

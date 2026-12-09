@@ -82,7 +82,7 @@ Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID клиента {}, у которого нет файла {} (ID этого клиента в файлах: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клиента {}, у которого нет файла {} (число ID этого клиента в файлах: {})
 An address expected instead of {}	Вместо {} ожидается адрес
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An option cannot hide all pages	Опция не может скрыть все листы
@@ -213,6 +213,7 @@ Cam profile switch NC	Выключатель с профильным кулач�
 Cam profile switch NO	Выключатель с профильным кулачком, замыкающий контакт
 Cam switch NC	Кулачковый выключатель, размыкающий контакт
 Cam switch NO	Кулачковый выключатель, замыкающий контакт
+Cannot be read at this line	Не читается в этой строке
 Cannot delete {}: {}	Не удалось удалить {}: {}
 Cannot read the DWG file: {}	Не удаётся прочитать файл DWG: {}
 Cannot read the position switch: {}	Не удаётся прочитать позиционный выключатель: {}
@@ -1917,6 +1918,7 @@ The function definition needs a key and a name	Для определения ф�
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
 The item is no frame in an opening of a side wall	Элемент не является рамкой в проёме боковой стенки
 The key {} is no ID of the form client.counter	Ключ {} не является ID вида client.counter
+The key {} is written more than once	Ключ {} записан более одного раза
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид устройств, нарисованных на планах помещений как {}: они стоят в своих помещениях как коробки подключения устройств
 The last page cannot be deleted	Последний лист нельзя удалить
 The letter code scheme needs a name	Системе буквенных кодов нужно имя

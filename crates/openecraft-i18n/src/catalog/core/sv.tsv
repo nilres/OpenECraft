@@ -82,7 +82,7 @@ Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	Ett ID för klient {}, som saknar filen {} (ID:n för denna klient i filerna: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Ett ID för klient {}, som saknar filen {} ({} ID:n för denna klient i filerna)
 An address expected instead of {}	En adress förväntas i stället för {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
@@ -213,6 +213,7 @@ Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
 Cam switch NC	Kambrytare, brytande
 Cam switch NO	Kambrytare, slutande
+Cannot be read at this line	Kan inte läsas på den här raden
 Cannot delete {}: {}	Det går inte att ta bort {}: {}
 Cannot read the DWG file: {}	Det går inte att läsa DWG-filen: {}
 Cannot read the position switch: {}	Det går inte att läsa lägesbrytaren: {}
@@ -1917,6 +1918,7 @@ The function definition needs a key and a name	Funktionsdefinitionen behöver en
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
 The key {} is no ID of the form client.counter	Nyckeln {} är inget ID av formen client.counter
+The key {} is written more than once	Nyckeln {} står mer än en gång
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen av de apparater som ritats som {} i planritningar: de står i sina rum som apparatanslutningsdosor
 The last page cannot be deleted	Den sista sidan kan inte tas bort
 The letter code scheme needs a name	Schemat för bokstavskoder behöver ett namn

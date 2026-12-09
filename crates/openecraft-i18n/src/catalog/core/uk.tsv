@@ -82,7 +82,7 @@ Ammeter	Амперметр
 Ammeter, reactive current	Амперметр, реактивний струм
 Ampere	Ампер
 Ampere-hour meter	Лічильник ампер-годин
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID клієнта {}, у якого немає файлу {} (ID цього клієнта у файлах: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клієнта {}, у якого немає файлу {} (кількість ID цього клієнта у файлах: {})
 An address expected instead of {}	Замість {} очікується адреса
 An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An option cannot hide all pages	Опція не може приховати всі сторінки
@@ -213,6 +213,7 @@ Cam profile switch NC	Копірний вимикач, розмикальний
 Cam profile switch NO	Копірний вимикач, замикальний
 Cam switch NC	Кулачковий вимикач, розмикальний
 Cam switch NO	Кулачковий вимикач, замикальний
+Cannot be read at this line	Не читається в цьому рядку
 Cannot delete {}: {}	Не вдалося видалити {}: {}
 Cannot read the DWG file: {}	Не вдається прочитати файл DWG: {}
 Cannot read the position switch: {}	Не вдається прочитати кінцевий вимикач: {}
@@ -1917,6 +1918,7 @@ The function definition needs a key and a name	Визначенню функці
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
 The key {} is no ID of the form client.counter	Ключ {} не є ID вигляду client.counter
+The key {} is written more than once	Ключ {} записано більше одного разу
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид пристроїв, намальованих на планах приміщень як {}: вони стоять у своїх приміщеннях як коробки підключення пристроїв
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва

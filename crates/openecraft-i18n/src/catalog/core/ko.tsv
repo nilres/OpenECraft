@@ -77,7 +77,7 @@ Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
 Ampere-hour meter	암페어시 계량기
-An ID of client {}, which has no file {} (IDs of this client in the files: {})	클라이언트 {}의 ID이지만 파일 {}이(가) 없습니다 (파일에 있는 이 클라이언트의 ID: {})
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	클라이언트 {}의 ID이지만 파일 {}이(가) 없습니다 (파일에 있는 이 클라이언트의 ID 수: {})
 An address expected instead of {}	{} 대신 주소가 필요합니다
 An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
@@ -203,6 +203,7 @@ Cam profile switch NC	캠 프로파일 스위치 b접점
 Cam profile switch NO	캠 프로파일 스위치 a접점
 Cam switch NC	캠 스위치 b접점
 Cam switch NO	캠 스위치 a접점
+Cannot be read at this line	이 줄에서 읽을 수 없습니다
 Cannot delete {}: {}	{}을(를) 삭제할 수 없음: {}
 Cannot read the DWG file: {}	DWG 파일을 읽을 수 없습니다: {}
 Cannot read the position switch: {}	위치 스위치를 읽을 수 없습니다: {}
@@ -1851,6 +1852,7 @@ The formula ends too early	수식이 너무 일찍 끝납니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
 The item is no frame in an opening of a side wall	이 항목은 측벽 개구부에 있는 프레임이 아닙니다
 The key {} is no ID of the form client.counter	키 {}은(는) client.counter 형식의 ID가 아닙니다
+The key {} is written more than once	키 {}이(가) 두 번 이상 있습니다
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	평면도에서 {}(으)로 그려진 장치의 종류: 방에서는 장치 연결 상자로 배치됩니다
 The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니다
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다

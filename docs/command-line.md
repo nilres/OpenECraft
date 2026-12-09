@@ -166,7 +166,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
   project of this version; a manifest or an index that does not parse is named before
   its version is read. The parts and symbols of a project folder's library are only
-  parsed. Checking the files against their schemas and a pre-commit
+  parsed. While a file does not parse, IDs used more than once are not checked, and
+  neither are they while a problem it names keeps the project from opening; while the
+  manifest or the index does not parse, or for a project of an older version, only the
+  files that do not parse are named: run it again after fixing them. Checking the files against their schemas and a pre-commit
   hook come later.
 
   ```bash

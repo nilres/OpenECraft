@@ -180,7 +180,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text
   geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
   Datensatz nennen (`malformed_id`), mehrfach verwendete
-  IDs (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauteile, Gebäudeebenen,
+  IDs (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
   Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
   (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
   (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
@@ -189,7 +189,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
   Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
   gelesen wird. Die Artikel und Symbole der Bibliothek eines Projektordners werden nur
-  geparst. Die Prüfung der
+  geparst. Solange eine Datei kein gültiges JSON ist, werden mehrfach verwendete IDs
+  nicht geprüft, ebenso wenig, solange ein genanntes Problem das Öffnen des Projekts
+  verhindert; solange das Manifest oder der Index kein gültiges JSON ist, oder bei einem
+  Projekt einer älteren Version, werden nur die Dateien genannt, die kein gültiges JSON
+  sind: Führen Sie es nach der Korrektur erneut aus. Die Prüfung der
   Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
 
   ```bash
