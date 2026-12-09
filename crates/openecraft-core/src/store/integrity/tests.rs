@@ -105,3 +105,9 @@ fn markers_alone_are_checked_without_parsing() {
     assert!(check_markers("pages/1.json", b"{ not json").is_ok());
     assert!(check_markers("pages/1.json", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n").unwrap_err().contains("pages/1.json"));
 }
+
+#[test]
+fn a_client_file_merged_as_text_names_the_clash_command() {
+    let err = check_markers("data/clients/12.json", b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n").unwrap_err();
+    assert!(err.contains("data/clients/12.json") && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
+}

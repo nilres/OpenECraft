@@ -136,3 +136,15 @@ fn stream_lengths_and_sizes_out_of_range_are_safe() {
     assert_eq!(decode(&dict, &z, 4096).map(|d| d.len()), Some(4096));
     assert_eq!(decode(&dict, &z, 4095), None);
 }
+
+#[test]
+fn coordinates_that_are_no_finite_number_are_not_read() {
+    let mut objs = commented();
+    objs[8] = (14, "<< /Type /Annot /Subtype /Line /Rect [-nan +inf 100 100] /L [-nan 0 +infinity 566.93] /T (Anna) >>".into());
+    let mut prj = demo_project();
+    import(&mut prj, &pdf(&objs), "me", "2026-10-25").unwrap();
+    let finite = |p: openecraft_core::geom::P| p.x.is_finite() && p.y.is_finite();
+    assert!(prj.review.markups.iter().all(|m| finite(m.a) && finite(m.b)));
+    assert!(prj.review.comments.iter().all(|c| finite(c.pos)));
+    assert_eq!(prj.review, prj.review.clone(), "a review that holds no number but a finite one equals itself");
+}

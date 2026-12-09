@@ -1,5 +1,7 @@
 # English<TAB>Italiano – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(solo server MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Sono in corso un merge squash, un revert o file non ancora uniti: annullarli prima (git reset --merge o git revert --abort), poi eseguire resolve_client_clash
 A template needs a name	Un modello richiede un nome
 Access token for changes	Token di accesso per le modifiche
 Access token of a Vault session or an Autodesk account instead of user and password	Token di accesso di una sessione Vault o di un account Autodesk invece di utente e password
@@ -21,18 +23,21 @@ Archive file (.oecz)	File di archivio (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Assegna un articolo a un dispositivo (dal progetto, dal catalogo integrato o dal server articoli)
 Author of comments without one (default: the user name)	Autore dei commenti senza autore (predefinito: il nome utente)
 AutomationML file	File AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Prima di un merge di una cartella di progetto o di un progetto suddiviso in git, dopo git fetch o dopo un pull fermatosi sul file client e interrotto: se l'altro lato ha preso anch'esso il numero client di questa copia di lavoro (due copie che lo hanno preso prima di qualsiasi push), questa copia prende un nuovo numero e rinumera i suoi oggetti non inviati (che la base di merge con la revisione indicata non ha: anche gli oggetti inviati solo a un altro ramo vengono rinumerati), con tutti i riferimenti a essi; fare commit dei file modificati, poi il merge (git pull --no-rebase: un rebase riapplica i commit precedenti alla rinumerazione)
 CSV content instead of a file	Contenuto CSV invece di un file
 CSV file	File CSV
 CSV or Excel file	File CSV o Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	File CSV o JSON, netlist KiCad (.net) o documento FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	File CSV, JSON, BMEcat, EPLAN XML o EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	File CSV, JSON, BMEcat, EPLAN XML, EDZ o ZIP
+Cannot run git: {}	Impossibile eseguire git: {}
 Catalog data; without id it is derived from the name	Dati del catalogo; senza ID viene derivato dal nome
 Changes project properties	Modifica le proprietà del progetto
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Modifica le proprietà di progetto in molti file di progetto contemporaneamente (campi name, description, company, creator, date, revision o proprietà di progetto)
 Changes the number of a part on the parts server	Modifica il codice di un articolo sul server articoli
 Check scheme file (JSON)	File dello schema di verifica (JSON)
 Check-in comment	Commento del check-in
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Il numero client {} è stato preso da due copie di lavoro, dei computer {} e {}: interrompere il merge, eseguire resolve_client_clash in una copia di uno di questi due rami e fare commit, poi ripetere il merge (un merge, non un rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access si trova solo davanti a un server dei componenti OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mappatura delle colonne {codice campo: nome colonna} (aggiunta a quella del profilo)
 Comment stored in the archive	Commento salvato nell'archivio
@@ -95,6 +100,7 @@ Further parameters of the export as name=value, separated by commas	Altri parame
 GSDML or ESI file	File GSDML o ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genera una pagina di schema per ogni dispositivo pianificato che ha una macro di pagina e non è ancora nello schema
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rigenera le pagine dei blocchi di report (sostituendo le pagine generate in precedenza)
+Git revision of the other side (default: the upstream branch of the current one)	Revisione git dell'altro lato (predefinita: il ramo upstream di quello attuale)
 Give a device tag	Indicare una sigla di dispositivo
 Give either template or path	Indica template oppure path
 Give the project (path) or its files (files)	Indicare il progetto (path) o i suoi file (files)
@@ -163,6 +169,7 @@ No profile named {}	Nessun profilo denominato {}
 No role {} defined	Nessun ruolo {} definito
 No simulation is running: simulation_step starts one	Nessuna simulazione in corso: simulation_step ne avvia una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nessuna cartella dei modelli: indica --templates <cartella> o imposta OPENECRAFT_TEMPLATES
+Not a git revision: {}	Non è una revisione git: {}
 Not a valid catalog: {}	Non è un catalogo valido: {}
 Not a valid part: {}	Articolo non valido: {}
 Not connected to a vault: use vault_connect first	Non connesso a un vault: usa prima vault_connect
@@ -290,11 +297,15 @@ The catalog needs a name	Il catalogo richiede un nome
 The open project has unsaved changes: save it first or pass discard	Il progetto aperto contiene modifiche non salvate: salvalo prima o indica discard
 The part number must not be empty	Il codice articolo non può essere vuoto
 The parts server has no form library yet	Il server articoli non ha ancora una libreria dei moduli
+The plugin Project management is switched off	Il plugin Gestione progetto è disattivato
 The project has no file yet: pass a path	Il progetto non ha ancora un file: indica un percorso
 The project has no title blocks, report schemes or plot frames of its own	Il progetto non ha cartigli, schemi di report o cornici propri
+The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Il repository è superficiale, quindi gli oggetti inviati non si possono riconoscere: recuperarne prima la cronologia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Lo stato della simulazione in corso: dispositivi con tensione, corrente e potenza, potenziali e i cambi di stato avvenuti finora
 The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
+This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro
 Title block of the project (list_title_blocks)	Cartiglio del progetto (list_title_blocks)
 Top edge in mm from the top of the title block area	Bordo superiore in mm dall'alto dell'area del cartiglio
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Riduce la cronologia di tutti gli articoli sul server degli articoli, rimuove i file non più usati e compatta il database (solo amministratori)
@@ -333,6 +344,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (predefinito) o eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad o freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad o exchange
+git {} failed: {}	git {} non riuscito: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach richiede l'indirizzo e il token dell'editor (impostazioni dell'assistente IA): --attach <url> --token <token> o OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN
 on page {}	nella pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nInoltra i messaggi al server MCP dell'editor in esecuzione (indirizzo e token nelle impostazioni del suo assistente IA, anche OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN): l'agente lavora sul progetto aperto nell'editor.\n

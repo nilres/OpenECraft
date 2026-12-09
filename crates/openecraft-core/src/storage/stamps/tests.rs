@@ -165,6 +165,17 @@ fn the_clock_file_has_one_name_and_goes_again() {
 }
 
 #[test]
+fn the_clock_is_taken_while_another_program_holds_its_file() {
+    let fs = folder();
+    // Something at the name that cannot be removed (another program's clock, here a folder):
+    // the time is taken with a file of this call, which goes again too.
+    fs.create_dir_all(&Path::new(DIR).join(CLOCK)).unwrap();
+    let before = listed(&fs).len();
+    assert!(now(&fs, Path::new(DIR)).is_some());
+    assert_eq!(listed(&fs).len(), before);
+}
+
+#[test]
 fn an_unchanged_folder_on_the_disk_needs_no_read() {
     let dir = std::env::temp_dir().join(format!("openecraft-stamps-{}-native", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
