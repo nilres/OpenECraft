@@ -60,6 +60,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `new_project --edit` öffnet eine Vorlage selbst, `get_template`,
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
+- **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
+  dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
+  `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
+  (`--level user`), `get_setting --key warn_moved` zeigt den Wert auf jeder Ebene,
+  `set_setting --key warn_moved --value true` setzt den Wert des Projekts und
+  `reset_setting` entfernt ihn, sodass wieder die Ebene darüber gilt. `set_setting_level
+  --level user|workstation|company` schreibt eine Datei dieses Computers:
+  `settings/user.json` im Datenordner des Benutzers, `settings/workstation.json` in seinem
+  lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
+  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
+  Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
+  neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
+  Programmvorgabe und Projekt.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
   `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular und Regelwerk sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine

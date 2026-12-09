@@ -5,7 +5,7 @@
 
 use super::{Fields, Files};
 use crate::document::Document;
-use crate::model::{Dimension, ImageItem, Page, RefDrawing, Shape};
+use crate::model::{Dimension, ImageItem, Page, PageGraphics, RefDrawing, Shape};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -48,19 +48,23 @@ fn none<T>(list: &[T]) -> bool {
 }
 
 impl<'a> Graphics<'a> {
-    pub(crate) fn of(pg: &'a Page) -> Graphics<'a> {
-        Graphics {
-            document: pg.document.as_ref().map(Cow::Borrowed),
-            shapes: Cow::Borrowed(&pg.shapes),
-            dimensions: Cow::Borrowed(&pg.dimensions),
-            images: Cow::Borrowed(&pg.images),
-            ref_drawings: Cow::Borrowed(&pg.ref_drawings),
-        }
+    /// The graphics file of a page whose drawn fields are loaded; none for a page whose graphics
+    /// are on disk, which a save leaves as they are: it never loads them (plan 3.27, section 6).
+    pub(crate) fn of(pg: &'a Page) -> Option<Graphics<'a>> {
+        pg.graphics_if_loaded().map(Graphics::from)
     }
+}
 
-    /// The page has no drawn content: no graphics file, unless it had one ([`stay`]).
-    pub(crate) fn is_empty(&self) -> bool {
-        self.document.is_none() && self.shapes.is_empty() && self.dimensions.is_empty() && self.images.is_empty() && self.ref_drawings.is_empty()
+impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
+    fn from(g: PageGraphics<'a>) -> Graphics<'a> {
+        let (document, shapes, dimensions, images, ref_drawings) = g.parts();
+        Graphics {
+            document: document.map(Cow::Borrowed),
+            shapes: Cow::Borrowed(shapes),
+            dimensions: Cow::Borrowed(dimensions),
+            images: Cow::Borrowed(images),
+            ref_drawings: Cow::Borrowed(ref_drawings),
+        }
     }
 }
 
@@ -152,7 +156,9 @@ pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
 
 /// The page of `own` (its engineering) with the graphics of `drawn`.
 pub(crate) fn combined(own: &Page, drawn: &Page) -> Page {
-    Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ref_drawings: drawn.ref_drawings.clone(), ..own.clone() }
+    let mut pg = own.clone();
+    pg.graphics_mut().assign(drawn.graphics());
+    pg
 }
 
 /// The graphics files of `old` that `new` (all files of a project) lacks while it has their

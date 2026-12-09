@@ -285,7 +285,11 @@ où elle est. Avec *Retracer les connexions des éléments déplacés*
 les coins qui le suivent, jusqu'au prochain point de connexion, à la prochaine jonction
 ou dérivation, sur le chemin de moindre poids : sa longueur en pas de grille, 1,2 par
 coude et 1,5 par fil croisé ; une liaison sans un tel chemin est rendue orthogonale comme
-auparavant.
+auparavant. *Lister un avertissement par ligne au lieu de reconnecter les appareils
+déplacés* dans la même boîte de dialogue indique le niveau dont provient sa valeur ;
+*Revenir au niveau supérieur* supprime la valeur du projet et *Utiliser comme ma valeur
+par défaut* l'écrit dans le fichier de réglages de l'utilisateur, que prend chaque
+projet sans valeur propre.
 
 Un fil déplacé reste lui aussi connecté : son extrémité sur un point de connexion d'un
 symbole qui reste reçoit un nouveau tronçon à partir de ce point (un décrochement à la

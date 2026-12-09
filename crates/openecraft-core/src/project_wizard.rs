@@ -196,6 +196,23 @@ impl Default for Wizard {
     }
 }
 
+impl Wizard {
+    /// The name of the first number among the answers that is no finite number (one too large for an `f32`
+    /// arrives infinite from JSON); `Ok` when all are.
+    pub fn check(&self) -> Result<(), &'static str> {
+        let numbers = [
+            ("service_fuse", self.service_fuse),
+            ("heat_pump_kw", self.heat_pump_kw),
+            ("charging_kw", self.charging_kw),
+            ("pv_kwp", self.pv_kwp),
+            ("commercial_kw", self.commercial_kw),
+            ("main_breaker", self.main_breaker),
+            ("reserve", self.reserve),
+        ];
+        numbers.iter().find(|(_, x)| !x.is_finite()).map_or(Ok(()), |(name, _)| Err(*name))
+    }
+}
+
 /// What a final circuit feeds.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Load {

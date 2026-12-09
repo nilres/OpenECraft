@@ -297,6 +297,7 @@ Jumper	Punte
 Junction box with terminals	Doză de derivație cu cleme
 Junction box with terminals three-phase	Doză de derivație cu cleme trifazată
 Key	Cheie
+Key of the setting, e.g. project.warn_moved or warn_moved	Cheia setării, de ex. project.warn_moved sau warn_moved
 Kind	Tip
 Language	Limbă
 Languages	Limbi
@@ -425,6 +426,7 @@ None	Niciuna
 Not OK	Nu este OK
 Not a language code: {}	Nu este un cod de limbă: {}
 Not a macro file: {}	Nu este un fișier de macro-uri: {}
+Not a settings file: {}	Nu este un fișier de setări: {}
 Not a symbol id: {}	Nu este un ID de simbol: {}
 Not a title block file: {}	Nu este un fișier de cartușe: {}
 Not a valid rule set file: {}	Nu este un fișier valid de set de reguli: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Schemă de raport necunoscută: {}
 Unknown report: {}	Raport necunoscut: {}
 Unknown scheme: {}	Schemă necunoscută: {}
 Unknown segment	Segment necunoscut
+Unknown setting: {}	Setare necunoscută: {}
 Unknown symbol {}	Simbol necunoscut {}
 Unknown symbol: {}	Simbol necunoscut: {}
 Update	Actualizare

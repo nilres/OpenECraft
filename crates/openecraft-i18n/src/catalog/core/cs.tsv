@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Objednací seznam pro nákup (CSV)
 Production line 1	Výrobní linka 1
 Production of {}{} failed: {}	Výroba {}{} selhala: {}
 Production wire list (CSV)	Výrobní seznam vodičů (CSV)
+Program default	Výchozí hodnota programu
 Project description	Popis projektu
 Project description on one line	Popis projektu na jednom řádku
 Project number	Číslo projektu
@@ -2064,6 +2065,7 @@ Unknown macro box	Neznámý rámeček makra
 Unknown name {} in the formula	Neznámý název {} ve vzorci
 Unknown object: {}	Neznámý objekt: {}
 Unknown revision	Neznámá revize
+Unknown settings level: {}	Neznámá úroveň nastavení: {}
 Unknown symbol '{}'	Neznámý symbol '{}'
 Unknown tool {}	Neznámý nástroj {}
 Unknown type {}	Neznámý typ {}
@@ -2105,6 +2107,7 @@ Wall {}	Stěna {}
 Wall {} is not at a right angle	Stěna {} není v pravém úhlu
 Wall {} is shorter than {} mm	Stěna {} je kratší než {} mm
 Walls {} and {} cross	Stěny {} a {} se kříží
+Warn about lines left by a move	Upozornit na čáry ponechané přesunem
 Warranty until	Záruka do
 Water	Voda
 Watt	Watt
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	Uvnitř řady, montáž na stěnu
 Within a suite, wall mounted, roof covered	Uvnitř řady, montáž na stěnu, zakrytá střecha
 Word document	Dokument Word
 Working line	Pracovní vedení
+Workstation	Pracovní stanice
 Wrong number of values for {}	Nesprávný počet hodnot pro {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby

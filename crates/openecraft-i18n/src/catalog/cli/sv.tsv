@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Söktermer, t.ex. comp
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Söker bland valvets objekt (nummer, titel, revision, livscykelstatus, artikelnummer)
 Segment path (default: all segments)	Segmentsökväg (standard: alla segment)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, t.ex. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Anger en inställning för varje projekt på den här datorn: i inställningsfilen för användaren, arbetsstationen eller företaget (OPENECRAFT_COMPANY_SETTINGS); projektets eget värde går före
 Sets the parts server (URL and access token, or user and password) and shows its state	Anger artikelservern (URL och åtkomsttoken, eller användare och lösenord) och visar dess status
 Settings scheme file (JSON)	Inställningsschemafil (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Visar en fil i en projektmapp eller ett delat projekt med namnet efter varje objekt-ID (apparat- och kabelbeteckning, sidnamn, ledningsnummer, strukturbeteckning)
@@ -292,6 +293,7 @@ The parts server has no form library yet	Artikelservern har inget formulärbibli
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Den pågående simuleringens tillstånd: apparater med spänning, ström och effekt, potentialer och tillståndsändringarna hittills
+The value; empty removes the value of the level	Värdet; tomt tar bort nivåns värde
 This command needs a project: --project <file>	Det här kommandot kräver ett projekt: --project <fil>
 Title block of the project (list_title_blocks)	Namnruta i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Överkant i mm från namnrutans överkant
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	avsnitt {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo och redo fungerar bara i en MCP-session: kommandoraden öppnar projektet på nytt för varje kommando
 user or group	user eller group
+user, workstation or company	user, workstation eller company
 wire {} on page {}	ledning {} på sida {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} är ett arkiv och lämnas oförändrat: spara projektet som projektfil (save_project --path <file>.oec) eller konvertera arkivet (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} är ett arkiv: ange en sökväg för att spara projektet som projektfil

@@ -158,6 +158,9 @@ pub struct PropDef {
     /// Property of the same object read while no value is set.
     #[serde(skip)]
     pub fallback: String,
+    /// A setting of the project, resolved through the outer levels as well (`crate::settings`).
+    #[serde(skip)]
+    pub setting: bool,
     /// Fields this version does not know, kept as they were read.
     #[serde(flatten, skip_serializing_if = "crate::model::extra::Extra::is_empty")]
     pub extra: crate::model::extra::Extra,

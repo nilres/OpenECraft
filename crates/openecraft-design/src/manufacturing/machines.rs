@@ -20,7 +20,7 @@ pub fn parse_tools(text: &str) -> Result<Vec<Tool>, String> {
             None => v.iter().map(|t| t.number).max().unwrap_or(0) + 1,
         };
         let (letter, size) = spec.split_at(spec.chars().next().map(char::len_utf8).unwrap_or(0));
-        let parse = |s: &str| s.replace(',', ".").parse::<f32>().ok().filter(|v| *v > 0.0);
+        let parse = |s: &str| s.replace(',', ".").parse::<f32>().ok().filter(|v| *v > 0.0 && v.is_finite());
         let kind = match letter.to_ascii_uppercase().as_str() {
             "D" => ToolKind::Drill,
             "M" => ToolKind::Tap,

@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hakuehdot, esim. compa
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Hakee Vaultin nimikkeitä (numero, otsikko, revisio, elinkaaren tila, osanumero)
 Segment path (default: all segments)	Segmentin polku (oletus: kaikki segmentit)
 Server URL, e.g. http://127.0.0.1:8090	Palvelimen URL, esim. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen
 Sets the parts server (URL and access token, or user and password) and shows its state	Asettaa osapalvelimen (URL ja käyttöoikeustokeni tai käyttäjä ja salasana) ja näyttää sen tilan
 Settings scheme file (JSON)	Asetusskeematiedosto (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Näyttää projektikansion tai jaetun projektin tiedoston ja jokaisen objektitunnuksen perässä sen nimen (laitteen ja kaapelin tunnus, sivun nimi, johdon numero, rakennetunnus)
@@ -293,6 +294,7 @@ The parts server is behind Cloudflare Access and refused the request: sign in wi
 The project has no file yet: pass a path	Projektilla ei ole vielä tiedostoa: anna polku
 The project has no title blocks, report schemes or plot frames of its own	Projektilla ei ole omia nimiöitä, raporttimalleja tai piirustuskehyksiä
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Käynnissä olevan simulaation tila: laitteet jännitteineen, virtoineen ja tehoineen, potentiaalit ja tähänastiset tilanmuutokset
+The value; empty removes the value of the level	Arvo; tyhjä poistaa tason arvon
 This command needs a project: --project <file>	Tämä komento vaatii projektin: --project <tiedosto>
 Title block of the project (list_title_blocks)	Projektin nimiö (list_title_blocks)
 Top edge in mm from the top of the title block area	Yläreuna millimetreinä nimiöalueen yläreunasta
@@ -339,6 +341,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	osio {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo ja redo toimivat vain MCP-istunnossa: komentorivi avaa projektin uudelleen jokaista komentoa varten
 user or group	user tai group
+user, workstation or company	user, workstation tai company
 wire {} on page {}	johto {} sivulla {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} on arkisto eikä muutu: tallenna projekti projektitiedostona (save_project --path <file>.oec) tai muunna arkisto (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} on arkisto: anna polku tallentaaksesi projektin projektitiedostona

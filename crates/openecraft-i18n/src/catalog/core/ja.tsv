@@ -1405,6 +1405,7 @@ Procurement order list (CSV)	調達用発注リスト (CSV)
 Production line 1	生産ライン 1
 Production of {}{} failed: {}	{}{} の製造に失敗しました: {}
 Production wire list (CSV)	製造用電線リスト (CSV)
+Program default	プログラムの既定値
 Project description	プロジェクトの説明
 Project description on one line	1行のプロジェクトの説明
 Project number	プロジェクト番号
@@ -2013,6 +2014,7 @@ Unknown macro box	不明なマクロボックス
 Unknown name {} in the formula	数式に不明な名前 {} があります
 Unknown object: {}	不明なオブジェクト: {}
 Unknown revision	不明なリビジョン
+Unknown settings level: {}	不明な設定レベル: {}
 Unknown symbol '{}'	不明なシンボル '{}'
 Unknown tool {}	不明な工具 {}
 Unknown type {}	不明な型 {}
@@ -2054,6 +2056,7 @@ Wall {}	壁 {}
 Wall {} is not at a right angle	壁 {} が直角ではありません
 Wall {} is shorter than {} mm	壁 {} は {} mm より短いです
 Walls {} and {} cross	壁 {} と {} が交差しています
+Warn about lines left by a move	移動で残った線を警告
 Warranty until	保証期限
 Water	水
 Watt	ワット
@@ -2107,6 +2110,7 @@ Within a suite, wall mounted	列盤の中間、壁掛け型
 Within a suite, wall mounted, roof covered	列盤の中間、壁掛け型、天井覆い付き
 Word document	Word 文書
 Working line	作動ライン
+Workstation	ワークステーション
 Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年

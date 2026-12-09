@@ -2,9 +2,8 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::io::Purpose;
-use openecraft_core::engine::Origin;
 use openecraft_core::letter_codes::{self, LetterScheme};
-use openecraft_core::structure::{self, Aspect, Dt, PageAspectKind, WorkArea, PAGE_ASPECTS, TEMPLATES};
+use openecraft_core::structure::{self, Aspect, PageAspectKind, PAGE_ASPECTS, TEMPLATES};
 use egui::RichText;
 use std::collections::HashMap;
 pub(crate) use openecraft_panes::app::structure_ui::*;
@@ -21,7 +20,9 @@ impl App {
         let codes = structure::code_overview(&self.session.prj);
         let letter_rows = letter_codes::code_rows(&self.session.prj);
         let st = &mut self.structure_ui;
-        let structures = &mut self.session.prj.legacy_mut().structures;
+        // Typing edits the copy (an open edit, see `open_structures`), the clicks become steps.
+        let mut structures = self.session.prj.structures.clone();
+        let structures = &mut structures;
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Template"));
@@ -31,7 +32,7 @@ impl App {
                     }
                 });
                 if ui.button(tr("Apply template")).on_hover_text(tr("Sets the aspects of the pages and adds the template's identifiers")).clicked() {
-                    action = Some(Action::Template);
+                    action = Some(Action::Edit(Step::Template(st.template)));
                 }
                 ui.separator();
                 if ui.button(tr("Load template…")).clicked() {
@@ -58,16 +59,12 @@ impl App {
                 }
                 if changed {
                     aspects.sort();
-                    structures.aspects = aspects;
+                    action = Some(Action::Edit(Step::Aspects(aspects)));
                 }
                 for kind in PAGE_ASPECTS {
                     let mut on = structures.page_aspect(kind.key).is_some();
                     if ui.checkbox(&mut on, format!("{} {}", kind.title(), kind.prefix)).on_hover_text(tr("Part of the page designation only (=A1+CAB1&EFS/3): devices do not inherit it. Switching it off removes its codes")).changed() {
-                        if on {
-                            structures.page_aspect_mut(kind.key);
-                        } else {
-                            structures.page_aspects.retain(|p| p.key != kind.key);
-                        }
+                        action = Some(Action::Edit(Step::PageAspect(kind, on)));
                     }
                 }
             });
@@ -77,7 +74,7 @@ impl App {
                 let shown = current.as_ref().map_or_else(|| tr("Letters of the symbols (not checked)").to_string(), letter_codes::title);
                 egui::ComboBox::from_id_salt("letter_scheme").selected_text(shown).width(260.0).show_ui(ui, |ui| {
                     if ui.selectable_label(current.is_none(), tr("Letters of the symbols (not checked)")).clicked() && current.is_some() {
-                        action = Some(Action::Letters(None, false));
+                        action = Some(Action::Edit(Step::Letters(None)));
                     }
                     if let Some(c) = current.as_ref().filter(|c| !schemes.iter().any(|s| s.name == c.name)) {
                         ui.selectable_label(true, letter_codes::title(c)).on_hover_text(letter_codes::description(c));
@@ -85,7 +82,7 @@ impl App {
                     for s in &schemes {
                         let on = current.as_ref().is_some_and(|c| c.name == s.name);
                         if ui.selectable_label(on, letter_codes::title(s)).on_hover_text(letter_codes::description(s)).clicked() && !on {
-                            action = Some(Action::Letters(Some(s.clone()), false));
+                            action = Some(Action::Edit(Step::Letters(Some(s.clone()))));
                         }
                     }
                 })
@@ -95,7 +92,7 @@ impl App {
                     if not_fitting > 0 {
                         ui.colored_label(crate::style::lock(), tr_fmt!("{} devices do not fit", not_fitting));
                         if icons::text_button(ui, Icon::Renumber, tr("Rename devices")).on_hover_text(tr("Gives the devices whose letters do not fit the code of their class (all their functions); a tag that is taken gets the next number")).clicked() {
-                            action = Some(Action::Letters(Some(c.clone()), true));
+                            action = Some(Action::Edit(Step::ConvertLetters(c.clone())));
                         }
                     } else {
                         ui.weak(tr("All devices fit"));
@@ -109,10 +106,10 @@ impl App {
                 ui.label(RichText::new(tr("Identifiers")).strong());
                 ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter…")).desired_width(120.0));
                 if ui.button(tr("Define all used")).on_hover_text(tr("Adds the identifiers used on pages and in device tags")).clicked() {
-                    action = Some(Action::DefineUsed);
+                    action = Some(Action::Edit(Step::DefineUsed));
                 }
                 if ui.button(tr("Remove unused")).on_hover_text(tr("Removes the definitions no page or device uses")).clicked() {
-                    action = Some(Action::RemoveUnused);
+                    action = Some(Action::Edit(Step::RemoveUnused));
                 }
             });
             let f = st.filter.to_lowercase();
@@ -204,7 +201,7 @@ impl App {
                             if renaming {
                                 if ui.button(tr("Rename")).on_hover_text(tr("Renames the identifier and the levels below it on all pages and in all device tags")).clicked() {
                                     if let Some((a, old, new)) = st.renaming.take() {
-                                        action = Some(Action::Rename(a, old, new));
+                                        action = Some(Action::Edit(Step::Rename(a, old, new)));
                                     }
                                 }
                                 if icons::button(ui, Icon::Close, tr("Cancel")).clicked() {
@@ -219,17 +216,17 @@ impl App {
                                 // Among the rows of the level, which a filter hides.
                                 let movable = f.is_empty() && structures.segment(aspect, id).is_some();
                                 if ui.add_enabled_ui(movable && at > 0, |ui| icons::button(ui, Icon::ChevronUp, tr("Move up"))).inner.clicked() {
-                                    action = Some(Action::Move(aspect, id.clone(), Some(level[at - 1].clone())));
+                                    action = Some(Action::Edit(Step::Move(aspect, id.clone(), Some(level[at - 1].clone()))));
                                 }
                                 if ui.add_enabled_ui(movable && at + 1 < level.len(), |ui| icons::button(ui, Icon::ChevronDown, tr("Move down"))).inner.clicked() {
-                                    action = Some(Action::Move(aspect, id.clone(), level.get(at + 2).map(|s| s.to_string())));
+                                    action = Some(Action::Edit(Step::Move(aspect, id.clone(), level.get(at + 2).map(|s| s.to_string()))));
                                 }
                                 if structures.entry(aspect, id).is_none() {
                                     if icons::button(ui, Icon::Plus, tr("Define")).clicked() {
-                                        structures.define(aspect, id, "");
+                                        action = Some(Action::Edit(Step::Define(aspect, id.clone(), String::new())));
                                     }
                                 } else if icons::button(ui, Icon::Delete, tr("Remove the definition (pages and devices keep the identifier)")).clicked() {
-                                    structures.remove(aspect, id);
+                                    action = Some(Action::Edit(Step::Remove(aspect, id.clone())));
                                 }
                             }
                         });
@@ -252,7 +249,7 @@ impl App {
                     ui.colored_label(crate::style::error(), e);
                 }
                 if ui.add_enabled_ui(free, |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner.clicked() {
-                    structures.define(st.new_aspect, &id, &st.new_description);
+                    action = Some(Action::Edit(Step::Define(st.new_aspect, id, st.new_description.clone())));
                     st.new_id.clear();
                     st.new_description.clear();
                 }
@@ -271,7 +268,6 @@ impl App {
 
             ui.label(RichText::new(tr("Work areas")).strong());
             ui.weak(tr("A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2."));
-            let mut delete = None;
             egui::Grid::new("work_areas").num_columns(Aspect::ALL.len() + 2).striped(true).show(ui, |ui| {
                 ui.strong(tr("Name"));
                 for a in Aspect::ALL {
@@ -285,64 +281,32 @@ impl App {
                         ui.add(egui::TextEdit::singleline(w.filter.get_mut(a)).desired_width(80.0));
                     }
                     if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                        delete = Some(i);
+                        action = Some(Action::Edit(Step::DeleteWorkArea(i, w.name.clone())));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(i) = delete {
-                structures.work_areas.remove(i);
-            }
             if icons::text_button(ui, Icon::Plus, tr("Work area")).clicked() {
-                let n = (1..).map(|n| tr_fmt!("Work area {}", n)).find(|n| structures.work_area(n).is_none()).unwrap_or_default();
-                structures.work_areas.push(WorkArea { name: n, filter: Dt::default() });
+                action = Some(Action::Edit(Step::AddWorkArea));
             }
         });
+        if let Err(e) = open_structures(&mut self.session, std::mem::take(structures)) {
+            self.notify_error(ctx, e);
+        }
         match action {
-            Some(Action::Template) => {
-                let n = structure::apply_template(&mut self.session.prj.legacy_mut().structures, &TEMPLATES[self.structure_ui.template]);
-                self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
-            }
             Some(Action::LoadTemplate) => self.io.open(ctx, Purpose::StructureTemplate),
             Some(Action::SaveTemplate) => {
                 let json = self.session.prj.structures.to_json();
                 self.export(ctx, "structure.json".into(), (tr("OpenECraft structure template"), "json"), json);
             }
-            Some(Action::DefineUsed) => {
-                let n = structure::define_used(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} structure identifiers added", n));
-            }
-            Some(Action::RemoveUnused) => {
-                let n = structure::remove_unused(self.session.prj.legacy_mut());
-                self.notify(ctx, tr_fmt!("{} unused structure identifiers removed", n));
-            }
-            Some(Action::Rename(a, old, new)) => self.rename_level(ctx, a, old, new),
-            Some(Action::Move(a, id, before)) => {
-                let mut args = serde_json::Map::new();
-                args.insert("aspect".into(), a.key().into());
-                args.insert("id".into(), id.into());
-                if let Some(b) = before {
-                    args.insert("before".into(), b.into());
-                }
-                if let Some(command) = self.plugins.command("move_structure") {
-                    if let Err(e) = self.session.run_command(&self.plugins, command, Origin::Editor, &args) {
-                        self.notify_error(ctx, e);
-                    }
-                }
-            }
-            Some(Action::Letters(None, _)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = None),
-            Some(Action::Letters(Some(s), false)) => self.session.edit(Origin::Editor, "set_letter_codes", |prj| prj.structures.letters = Some(letter_codes::stored(&s))),
-            Some(Action::Letters(Some(s), true)) => self.convert_letter_codes(ctx, s),
-            Some(Action::LetterCode(class, code)) => {
-                if let Err(e) = self.session.edit(Origin::Editor, "set_letter_code", |prj| letter_codes::set_code(prj, &class, Some(&code))) {
-                    self.notify_error(ctx, e);
-                }
-            }
-            Some(Action::RenameCode(kind, old, new)) => match structure::check_code(kind, &new).and_then(|new| structure::rename_code(self.session.prj.legacy_mut(), kind, &old, &new)) {
-                Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", kind.format(&old), n)),
+            Some(Action::SortPages) => self.run(ctx, crate::commands::Cmd::SortPages),
+            Some(Action::Edit(Step::Rename(a, old, new))) => self.rename_level(ctx, a, old, new),
+            Some(Action::Edit(Step::ConvertLetters(s))) => self.convert_letter_codes(ctx, s),
+            Some(Action::Edit(step)) => match structure_step(&mut self.session, &self.plugins, step) {
+                Ok(Some(text)) => self.notify(ctx, text),
+                Ok(None) => {}
                 Err(e) => self.notify_error(ctx, e),
             },
-            Some(Action::SortPages) => self.run(ctx, crate::commands::Cmd::SortPages),
             None => {}
         }
     }
@@ -352,8 +316,8 @@ impl App {
     /// Renames a level of the structure; on released pages the prompt offers the next revision, which takes the rename.
     pub(super) fn rename_level(&mut self, ctx: &egui::Context, a: Aspect, old: String, new: String) {
         openecraft_core::model::released::clear();
-        match self.session.edit(Origin::Editor, "rename_structure", |prj| openecraft_core::ops::rename_level(prj, a, &old, &new)) {
-            Ok(n) => self.notify(ctx, tr_fmt!("{} renamed: {} pages and devices", a.format(&old), n)),
+        match structure_step(&mut self.session, &self.plugins, Step::Rename(a, old.clone(), new.clone())) {
+            Ok(text) => self.notify(ctx, text.unwrap_or_default()),
             Err(e) => {
                 let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("rename_structure", refusal, move |prj| openecraft_core::ops::rename_level(prj, a, &old, &new).map(|_| ())));
                 if !asked {
@@ -366,8 +330,8 @@ impl App {
     /// Renames the devices to the letter codes of the scheme `s`; released pages are offered the next revision.
     pub(super) fn convert_letter_codes(&mut self, ctx: &egui::Context, s: LetterScheme) {
         openecraft_core::model::released::clear();
-        match self.session.edit(Origin::Editor, "convert_letter_codes", |prj| letter_codes::convert(prj, &s)) {
-            Ok(renamed) => self.notify(ctx, tr_fmt!("{} devices renamed", renamed.len())),
+        match structure_step(&mut self.session, &self.plugins, Step::ConvertLetters(s.clone())) {
+            Ok(text) => self.notify(ctx, text.unwrap_or_default()),
             Err(e) => {
                 let asked = openecraft_core::model::released::take(&e).is_some_and(|refusal| self.ask_next_revision("convert_letter_codes", refusal, move |prj| letter_codes::convert(prj, &s).map(|_| ())));
                 if !asked {
@@ -377,3 +341,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

@@ -80,6 +80,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	아직 페이지가 없는 층마다 한 페이지
 A picture kept in the form, e.g. the company logo	양식에 저장되는 이미지(예: 회사 로고)
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	프로필은 중립 필드를 특정 시스템의 열 이름에 매핑합니다(예: SAP에서 ERP 번호의 MATNR). 매핑이 없으면 일반적인 영어 및 독일어 이름이 인식됩니다.
+A profile needs a name that no other profile has	프로필에는 다른 프로필에 없는 이름이 필요합니다
 A project definition based on this one, with its own defaults and scheme	이 정의를 기반으로 고유 기본값과 스키마를 가진 프로젝트 정의
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	대신 파일 관리자에서 연 프로젝트 파일이 열립니다. 마지막 세션의 저장되지 않은 변경 사항은 확인 없이 버려지지 않습니다.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	프로젝트 폴더는 파일이 들어 있는 폴더입니다. 브라우저에서는 열 수 없습니다. 먼저 프로젝트 파일(.oec)로 변환하세요.
@@ -793,6 +794,7 @@ Each example builds on the one before and shows more of the features.	각 예제
 Each point-to-point connection can belong to a harness	각 점대점 연결은 하네스에 속할 수 있습니다
 Each request can still be taken back with one undo or Restore	각 요청은 실행 취소 한 번이나 복원으로 되돌릴 수 있습니다
 Earlier in the order of the pages	페이지 순서에서 앞으로
+Earlier versions of OpenECraft cannot open the upgraded project.	이전 버전의 OpenECraft에서는 변환된 프로젝트를 열 수 없습니다.
 Earth electrodes	접지극
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	건물의 접지극 (기초 및 환상 접지극, 배치도에서 클릭해 놓는 접지봉)과 지붕에 클릭해 놓는 피뢰침을 포함한 피뢰
 Earth fault	지락
@@ -840,6 +842,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	편집기와 플러그인의 모든 명령을 이름으로
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	각 연결은 모든 전선에 대해 하나의 번호를 받습니다. 단자의 양쪽은 별개의 연결입니다.
 Every item of the scope that meets the conditions must meet the requirement.	범위 내에서 조건을 충족하는 모든 항목은 요구 사항을 충족해야 합니다.
+Every project without a value of its own takes this one	자체 값이 없는 모든 프로젝트가 이 값을 사용합니다
 Every request of the assistant is one undo step	어시스턴트의 각 요청은 실행 취소 한 단계입니다
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	모든 도구는 창입니다. 탭을 페이지 옆, 탐색기 안 또는 바깥으로 끌어 별도 창으로 만듭니다.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	두 연결 지점 사이의 각 전선은 고유 번호를 받습니다. 예: 미리 절단한 전선의 경우 A에서 B를 거쳐 C로 이어진 연결은 두 개를 받습니다.
@@ -967,6 +970,7 @@ From the left end	왼쪽 끝에서
 From the part data	부품 데이터에서
 From the top left corner of the drawing area	도면 영역의 왼쪽 위 모서리부터
 From – to	시작 – 끝
+From: {}	출처: {}
 Full screen	전체 화면
 Fullest stretch	가장 많이 찬 구간
 Function definitions	기능 정의
@@ -2056,6 +2060,7 @@ Reset all to the defaults	모두 기본값으로 재설정
 Reset pane layout	창 배치 재설정
 Reset the ribbon	리본 초기화
 Reset to automatic placement	자동 배치로 되돌리기
+Reset to level above	위 수준으로 재설정
 Reset to standard	표준으로 재설정
 Restart and update	다시 시작하여 업데이트
 Restore	복원
@@ -2569,12 +2574,14 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
 The plastic covers of all panels of the field grids of every enclosure	모든 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
+The plugin of integration is switched off	통합 플러그인이 꺼져 있습니다
 The plugin of process engineering is switched off	프로세스 엔지니어링 플러그인이 꺼져 있습니다
 The plugin of the simulation is switched off	시뮬레이션 플러그인이 꺼져 있습니다
 The plugin of wiring is switched off	배선 작업 플러그인이 꺼져 있습니다
 The point's coordinates in the coordinate reference system	좌표 참조계에서의 점의 좌표
 The post; its accessories are the table beams, rails and clamps	말뚝; 부속품은 가대 보, 레일과 클램프입니다
 The pre-planning plugin is switched off	사전 계획 플러그인이 꺼져 있습니다
+The profile is not there any more	프로필이 더 이상 없습니다
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	시뮬레이션에서 PLC가 실행하는 프로그램(구조화 텍스트)과 확인하고 수동으로 설정할 수 있는 입력, 출력 및 변수
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사
@@ -2691,12 +2698,17 @@ Update report blocks	보고서 블록 업데이트
 Update {} changed macros	변경된 매크로 {}개 업데이트
 Updates	업데이트
 Updates the project parts with the current database data	현재 데이터베이스 데이터로 프로젝트 부품을 업데이트합니다
+Upgrade	변환
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 저장하면 원본을 덮어씁니다: 백업이 보관되지 않습니다.
+Upgrade {} from file format {} to {}? The original is kept as {}.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 {}(으)로 보관됩니다.
+Upgrade {} from file format {} to {}? The original stays as it is.	{}을(를) 파일 형식 {}에서 {}(으)로 변환하시겠습니까? 원본은 그대로 유지됩니다.
 Upload	업로드
 Upload database ({})	데이터베이스 업로드({})
 Upload selected part	선택한 부품 업로드
 Upload the current project as a new shared project:	현재 프로젝트를 새 공유 프로젝트로 업로드:
 Upload to {}	{}에 업로드
 Upstream part	상위 부품
+Use as my default	내 기본값으로 사용
 Use as project default	프로젝트 기본값으로 사용
 Use for all pages	모든 페이지에 사용
 Use key	키 사용
@@ -3141,6 +3153,7 @@ x y	x y
 {} warnings	경고 {}개
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	그동안 {}이(가) 프로젝트 서버에서 변경되었습니다. 입력한 내용은 유지됩니다. 현재 저장된 상태를 복사하려면 사본을 다시 만드세요.
 {} was imported into the parts database; its page no longer exists	{}을(를) 부품 데이터베이스로 가져왔습니다. 해당 페이지는 더 이상 없습니다
+{} was not opened: the original could not be kept.	{}을(를) 열지 못했습니다: 원본을 보관할 수 없습니다.
 {} windows	창 {}개
 {} wire pieces joined	전선 조각 {}개 결합됨
 {} wires are cores of the cable	전선 {}개가 케이블의 심선입니다

@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Termeni de căutare, d
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Caută elementele din vault (număr, titlu, revizie, stare ciclu de viață, număr de articol)
 Segment path (default: all segments)	Calea segmentului (implicit: toate segmentele)
 Server URL, e.g. http://127.0.0.1:8090	URL server, de ex. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Stabilește o setare pentru fiecare proiect de pe acest computer: în fișierul de setări al utilizatorului, al stației de lucru sau al companiei (OPENECRAFT_COMPANY_SETTINGS); valoarea proprie a proiectului are prioritate
 Sets the parts server (URL and access token, or user and password) and shows its state	Setează serverul de articole (URL și token de acces sau utilizator și parolă) și afișează starea acestuia
 Settings scheme file (JSON)	Fișier de schemă de setări (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Afișează un fișier al unui dosar de proiect sau al unui proiect divizat cu numele după fiecare ID de obiect (identificator de dispozitiv și de cablu, numele paginii, numărul conductorului, identificator de structură)
@@ -292,6 +293,7 @@ The parts server has no form library yet	Serverul de piese nu are încă o bibli
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
+The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
 Title block of the project (list_title_blocks)	Cartuș al proiectului (list_title_blocks)
 Top edge in mm from the top of the title block area	Marginea de sus în mm de la partea de sus a zonei cartușului
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	secțiunea {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo și redo funcționează doar într-o sesiune MCP: linia de comandă redeschide proiectul pentru fiecare comandă
 user or group	user sau group
+user, workstation or company	user, workstation sau company
 wire {} on page {}	conductorul {} pe pagina {}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} este o arhivă și rămâne neschimbată: salvați proiectul ca fișier de proiect (save_project --path <file>.oec) sau convertiți arhiva (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} este o arhivă: indicați o cale pentru a salva proiectul ca fișier de proiect

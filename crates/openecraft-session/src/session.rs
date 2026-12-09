@@ -715,7 +715,7 @@ impl Session {
             if let Some(i) = same {
                 let Op::Typed(TypedOp::SetField { before, after: now }) = &mut self.open[found + i] else { return };
                 *now = after.clone();
-                if before == now {
+                if before.same(now) {
                     self.open.remove(found + i);
                 }
                 return;
@@ -1286,6 +1286,17 @@ impl Session {
     /// is done, runs at the next `refresh`, so that the screen stays meanwhile.
     pub fn opening_shown(&mut self) {
         self.shown = self.waiting.is_some();
+    }
+
+    /// Refreshes until the project just opened is analysed, as the window does while it
+    /// shows the loading screen (benchmarks and tests that start from an open project).
+    pub fn wait_opened(&mut self, plugins: &Plugins) {
+        self.refresh(plugins, false);
+        while self.opening().is_some() {
+            self.opening_shown();
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            self.refresh(plugins, false);
+        }
     }
 
     /// Starts building the analysis of the project on another thread, or (without

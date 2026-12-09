@@ -5,7 +5,7 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_integration::integration::{self, CONNECTORS};
+use openecraft_integration::integration::CONNECTORS;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 use serde_json::Map;
@@ -47,12 +47,17 @@ impl App {
         match using {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {
-                    // Saving goes back to the vault (Check in project), not to a local file.
-                    self.replace_project(prj, None);
                     let folder = if file.parent_folder_id.is_empty() { self.vault.folder() } else { file.parent_folder_id.clone() };
-                    self.vault.origin = Some(Origin { folder, name: file.name.clone() });
-                    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number()));
-                    self.notify(ctx, note);
+                    let origin = Origin { folder, name: file.name.clone() };
+                    let note = tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number());
+                    let open = Box::new(move |app: &mut App, _: &egui::Context| {
+                        // Saving goes back to the vault (Check in project), not to a local file.
+                        app.replace_project(prj, None);
+                        app.vault.origin = Some(origin);
+                    });
+                    // Earlier versions stay in the vault.
+                    let up = super::files::Upgrade { name: file.name.clone(), conv, keep: super::files::Keep::Stays, question: String::new(), note: Some(note), handle: None, open, decline: |_| {} };
+                    self.ask_upgrade(ctx, up);
                 }
                 Err(e) => self.notify_error(ctx, e),
             },
@@ -351,8 +356,10 @@ impl App {
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                Ok(integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today).into_bytes())
+                match crate::app::integration_ui::integration_step(&mut self.session, &self.plugins, crate::app::integration_ui::Step::Export(c, today))? {
+                    crate::app::integration_ui::Done::Text(text) => Ok(text.into_bytes()),
+                    _ => Err("the export gave no file".to_string()),
+                }
             }
         }
     }
@@ -402,3 +409,6 @@ impl App {
         })
     }
 }
+
+#[cfg(test)]
+mod tests;

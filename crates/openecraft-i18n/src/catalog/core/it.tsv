@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Elenco ordini acquisti (CSV)
 Production line 1	Linea di produzione 1
 Production of {}{} failed: {}	Produzione di {}{} non riuscita: {}
 Production wire list (CSV)	Lista conduttori di produzione (CSV)
+Program default	Predefinito del programma
 Project description	Descrizione progetto
 Project description on one line	Descrizione progetto su una riga
 Project number	Numero di progetto
@@ -2064,6 +2065,7 @@ Unknown macro box	Riquadro macro sconosciuto
 Unknown name {} in the formula	Nome {} sconosciuto nella formula
 Unknown object: {}	Oggetto sconosciuto: {}
 Unknown revision	Revisione sconosciuta
+Unknown settings level: {}	Livello di impostazioni sconosciuto: {}
 Unknown symbol '{}'	Simbolo sconosciuto '{}'
 Unknown tool {}	Utensile sconosciuto {}
 Unknown type {}	Tipo sconosciuto {}
@@ -2105,6 +2107,7 @@ Wall {}	Parete {}
 Wall {} is not at a right angle	La parete {} non è ad angolo retto
 Wall {} is shorter than {} mm	La parete {} è più corta di {} mm
 Walls {} and {} cross	Le pareti {} e {} si incrociano
+Warn about lines left by a move	Avvisa delle linee lasciate da uno spostamento
 Warranty until	Garanzia fino al
 Water	Acqua
 Watt	Watt
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	All'interno di una fila, montaggio a parete
 Within a suite, wall mounted, roof covered	All'interno di una fila, montaggio a parete, tetto coperto
 Word document	Documento Word
 Working line	Linea di lavoro
+Workstation	Postazione di lavoro
 Wrong number of values for {}	Numero di valori errato per {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Anno di costruzione

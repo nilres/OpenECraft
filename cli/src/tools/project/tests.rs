@@ -151,6 +151,17 @@ fn new_project_from_the_wizard() {
     assert!(run(&mut s, "new_project", json!({ "wizard": { "units": "many" }, "discard": true })).unwrap_err().contains("wizard"));
 }
 
+/// Answers of the wizard too large for the project are refused as by generate_meter_cabinet; the open project stays.
+#[test]
+fn new_project_refuses_wizard_numbers_that_are_too_large() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let before = s.project().unwrap().clone();
+    let e = run(&mut s, "new_project", json!({ "wizard": { "building": "single_family", "operator": "de-bs-netz", "pv_kwp": 1e39 }, "discard": true })).unwrap_err();
+    assert_eq!(e, "pv_kwp: 1e+39 is too large");
+    assert_eq!(s.project().unwrap(), &before);
+}
+
 #[test]
 fn opening_a_merged_project_folder_checks_the_project_data() {
     let dir = temp_dir("project-merged");
@@ -380,4 +391,17 @@ fn a_change_answered_by_a_list_still_says_that_it_is_not_written() {
     assert!(out["warning"].as_str().unwrap().contains("upgrade"), "{out}");
     assert_eq!(out["result"][0]["name"], "SF1", "{out}");
     assert_eq!(relative_bytes(&dir.join("plant")), before);
+}
+
+#[test]
+fn set_project_info_writes_a_setting_as_set_setting_does() {
+    use openecraft_core::settings::{project_values, WARN_MOVED};
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Old" })).unwrap();
+    assert!(run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "maybe" } })).is_err());
+    assert!(project_values(s.project().unwrap()).is_empty(), "a value the setting refuses is not stored");
+    // A project of an older file: the field goes with the value removed.
+    s.legacy_mut().unwrap().wire_settings.warn_moved = true;
+    run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "" } })).unwrap();
+    assert!(!project_values(s.project().unwrap()).contains_key(WARN_MOVED));
 }

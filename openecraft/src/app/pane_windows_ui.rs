@@ -78,6 +78,7 @@ impl App {
         if std::mem::take(&mut self.raise_main) {
             ctx.send_viewport_cmd_to(egui::ViewportId::ROOT, egui::ViewportCommand::Focus);
         }
+        self.windows_busy = false;
         if self.shell.windows.is_empty() {
             return;
         }
@@ -121,6 +122,7 @@ impl App {
             // the frame is done (`deferred`).
             self.in_dock = true;
             ctx.show_viewport_immediate(viewport_id(id), builder, |ui, class| {
+                self.windows_busy |= super::project_windows_ui::viewport_busy(ui.ctx());
                 if class == egui::ViewportClass::EmbeddedWindow {
                     ui.set_min_size(egui::vec2(480.0, 320.0));
                     request = self.window_tree_ui(ui, idx, id);

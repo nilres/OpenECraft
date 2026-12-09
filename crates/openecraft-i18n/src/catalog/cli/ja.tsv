@@ -246,6 +246,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	検索条件 (例: com
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Vault のアイテム (番号、タイトル、リビジョン、ライフサイクル状態、部品番号) を検索します
 Segment path (default: all segments)	セグメントパス (既定: すべてのセグメント)
 Server URL, e.g. http://127.0.0.1:8090	サーバー URL (例: http://127.0.0.1:8090)
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます
 Sets the parts server (URL and access token, or user and password) and shows its state	部品サーバー (URL とアクセストークン、またはユーザーとパスワード) を設定し、その状態を表示します
 Settings scheme file (JSON)	設定スキームファイル (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	プロジェクトフォルダーまたは分割プロジェクトのファイルを、各オブジェクト ID の後にその名前を付けて表示します (デバイスとケーブルのタグ、ページ名、電線番号、構造の識別子)
@@ -285,6 +286,7 @@ The parts server has no form library yet	部品サーバーにはまだフォー
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
+The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
 Top edge in mm from the top of the title block area	上端。表題欄領域の上端からの mm
@@ -331,6 +333,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	セクション {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo と redo は MCP セッションでのみ機能します: コマンドラインはコマンドごとにプロジェクトを開き直します
 user or group	user または group
+user, workstation or company	user、workstation または company
 wire {} on page {}	ページ {1} 上の電線 {0}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください

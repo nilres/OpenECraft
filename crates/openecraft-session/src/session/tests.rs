@@ -367,6 +367,18 @@ fn without_threads_the_opened_project_is_analysed_once_its_loading_screen_was_sh
 }
 
 #[test]
+fn waiting_for_the_opened_project_leaves_it_analysed() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for threaded in [true, false] {
+        let mut s = Session::new(demo_project(), None);
+        s.threaded = threaded;
+        s.wait_opened(&plugins);
+        assert!(s.opening().is_none());
+        assert!(!s.analysis.index.devices.is_empty());
+    }
+}
+
+#[test]
 fn a_routing_searched_elsewhere_is_awaited_and_taken() {
     let plugins = Plugins::new(Vec::<String>::new());
     let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "conveyor").unwrap().build)();
@@ -2238,4 +2250,24 @@ fn a_renamed_library_item_keeps_its_id_in_the_project_folder() {
     assert_eq!(stored.library_ids["part"][&number], id);
     assert!(stored.library_ids["layer"].contains_key("Hidden"));
     let _ = std::fs::remove_dir_all(dir);
+}
+
+#[test]
+fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_is_not_a_number() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = demo_project();
+    prj.forms.frames.push(openecraft_core::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, columns: 10, ..Default::default() });
+    let mut s = Session::new(prj, None);
+    s.mark_saved();
+    let rev = s.history.rev;
+    for columns in [11, 10] {
+        let mut next = s.prj.forms.clone();
+        next.frames[0].columns = columns;
+        let op = TypedOp::set_field(FieldValue::forms(s.prj.forms.clone()), FieldValue::forms(next));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    }
+    assert!(!s.has_open_ops());
+    s.commit(true);
+    assert_eq!(s.history.rev, rev);
+    assert!(!s.dirty());
 }

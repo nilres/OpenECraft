@@ -2,7 +2,7 @@
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
 use openecraft_base::{geom, issue, parallel, raster, table, units, wallscan};
-use openecraft_model::{changes, devdesc, document, engine, frame, functions, graphics, model, parts, properties, sections, structure, symbols, symlib, text};
+use openecraft_model::{changes, devdesc, document, engine, frame, functions, graphics, model, parts, properties, sections, settings, structure, symbols, symlib, text};
 
 pub mod cabledef;
 pub mod climate;

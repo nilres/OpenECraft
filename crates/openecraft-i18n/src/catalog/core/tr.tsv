@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Satın alma sipariş listesi (CSV)
 Production line 1	Üretim hattı 1
 Production of {}{} failed: {}	{}{} üretimi başarısız oldu: {}
 Production wire list (CSV)	Üretim tel listesi (CSV)
+Program default	Program varsayılanı
 Project description	Proje açıklaması
 Project description on one line	Tek satırda proje açıklaması
 Project number	Proje numarası
@@ -2063,6 +2064,7 @@ Unknown macro box	Bilinmeyen makro kutusu
 Unknown name {} in the formula	Formülde bilinmeyen ad {}
 Unknown object: {}	Bilinmeyen nesne: {}
 Unknown revision	Bilinmeyen revizyon
+Unknown settings level: {}	Bilinmeyen ayar düzeyi: {}
 Unknown symbol '{}'	Bilinmeyen sembol '{}'
 Unknown tool {}	Bilinmeyen takım {}
 Unknown type {}	Bilinmeyen tip {}
@@ -2104,6 +2106,7 @@ Wall {}	Duvar {}
 Wall {} is not at a right angle	Duvar {} dik açıda değil
 Wall {} is shorter than {} mm	Duvar {}, {} mm'den kısa
 Walls {} and {} cross	{} ve {} duvarları kesişiyor
+Warn about lines left by a move	Taşımanın bıraktığı hatlar için uyar
 Warranty until	Garanti bitişi
 Water	Su
 Watt	Vat
@@ -2157,6 +2160,7 @@ Within a suite, wall mounted	Dizi içinde, duvara monte
 Within a suite, wall mounted, roof covered	Dizi içinde, duvara monte, üstü kapalı
 Word document	Word belgesi
 Working line	Çalışma hattı
+Workstation	İş istasyonu
 Wrong number of values for {}	{} için yanlış sayıda değer
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Üretim yılı

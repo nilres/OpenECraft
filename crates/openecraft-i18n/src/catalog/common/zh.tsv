@@ -291,6 +291,7 @@ Jumper	跳线
 Junction box with terminals	带端子的接线盒
 Junction box with terminals three-phase	带端子的三相接线盒
 Key	键
+Key of the setting, e.g. project.warn_moved or warn_moved	设置的键，例如 project.warn_moved 或 warn_moved
 Kind	类型
 Language	语言
 Languages	语言
@@ -419,6 +420,7 @@ None	无
 Not OK	不合格
 Not a language code: {}	不是语言代码：{}
 Not a macro file: {}	不是宏文件：{}
+Not a settings file: {}	不是设置文件：{}
 Not a symbol id: {}	不是符号 ID：{}
 Not a title block file: {}	不是标题栏文件：{}
 Not a valid rule set file: {}	不是有效的规则集文件：{}
@@ -773,6 +775,7 @@ Unknown report scheme: {}	未知报表方案：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
 Unknown segment	未知规划段
+Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
 Update	更新

@@ -34,19 +34,8 @@ impl App {
             };
         });
         match action {
-            Some(Action::Open(path)) => match fs::read_file(&path).and_then(|b| io::open_project(&path, &b).map(|o| (o, b))) {
-                Ok((io::Opened { project: prj, conversion: conv, archive: is_archive, tracked, changed }, bytes)) => {
-                    // The messages go with the project: the question about unsaved changes may hold it back.
-                    let mut notes = vec![super::Message { text: super::files::opened_note(&path, &bytes, &conv, is_archive), detail: String::new(), level: crate::style::Level::Ok }];
-                    notes.extend(io::changed_note(&prj, &changed).map(|text| super::Message { text, detail: String::new(), level: crate::style::Level::Warning }));
-                    self.opened = tracked;
-                    let r = super::Replace::Project(Box::new(prj), (!is_archive).then(|| path.clone()), notes);
-                    if let Some(r) = self.discard.request(self.session.dirty(), r) {
-                        self.perform(ctx, r);
-                    }
-                }
-                Err(e) => self.notify_failure(ctx, tr("The file could not be opened as an OpenECraft project."), e),
-            },
+            // Like a recent file: the questions about unsaved changes and an older format first.
+            Some(Action::Open(path)) => self.request_replace(ctx, super::Replace::Path(path)),
             Some(Action::Goto(page, id)) => self.goto(page, id),
             Some(Action::Notify(msg)) => self.notify(ctx, msg),
             Some(Action::Extract) => self.extract_subproject(ctx),

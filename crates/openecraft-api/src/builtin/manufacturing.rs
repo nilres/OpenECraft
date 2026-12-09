@@ -8,6 +8,7 @@ use openecraft_core::panel::EnclosureExt;
 use openecraft_core::production::SheetExt;
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind};
+use super::{add_ctx_commands, CtxSpec};
 use crate::{Ctx, Registry, Table};
 use crate::{Info, Plugin, Text};
 use openecraft_core::manufacturing::{self as mf, bars, configurator, feedback, handoff, machines, post, strategy, BarPlace, BarRules, CopperBar, Machine, Method, Strategy};
@@ -37,173 +38,8 @@ impl Plugin for PanelManufacturing {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
+        add_ctx_commands(reg, CTX_COMMANDS)?;
         reg.check("panel_manufacturing", tr_const!("Panel manufacturing"), |prj, _| Ok(issues(prj)))
-            .command("cnc_machines", tr_const!("Lists the CNC machines (built-in and of the project) with their tools and the machine of every face"), vec![], |prj, _| Ok(machines_json(prj)))
-            .command_ctx(
-                "set_cnc_machine",
-                tr_const!("Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it"),
-                vec![
-                    param("id", Kind::Str, tr_const!("Machine id (snake_case)")),
-                    optional("name", Kind::Str, tr_const!("Name of the machine")),
-                    optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
-                    optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
-                    optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
-                    optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
-                    optional("area_y", Kind::Num, tr_const!("Working area in y, mm")),
-                    optional("max_thickness", Kind::Num, tr_const!("Thickest sheet or bar, mm")),
-                    optional("rapid", Kind::Num, tr_const!("Rapid traverse, mm/min")),
-                    optional("feed", Kind::Num, tr_const!("Milling feed, mm/min")),
-                    optional("hit_time", Kind::Num, tr_const!("Time per drilling, punching or bending operation, s")),
-                    optional("tool_change", Kind::Num, tr_const!("Time per tool change, s")),
-                    optional("time_factor", Kind::Num, tr_const!("Correction of the time estimate")),
-                    optional("remove", Kind::Bool, tr_const!("Removes the machine from the project")),
-                ],
-                set_machine,
-            )
-            .command_ctx(
-                "machining_strategy",
-                tr_const!("Shows or changes the machining strategy and which machine makes which face"),
-                vec![
-                    optional("sheet_machine", Kind::Str, tr_const!("Machine of the sheet metal faces")),
-                    optional("bar_machine", Kind::Str, tr_const!("Machine of the copper bars")),
-                    optional("face", Kind::Str, FACE),
-                    optional("machine", Kind::Str, tr_const!("Machine of that face (empty: the sheet machine)")),
-                    optional("cutouts", Kind::Str, tr_const!("Openings: auto (punch of the size, else contour) or contour")),
-                    optional("tap", Kind::Bool, tr_const!("Cut threads on the machine")),
-                    optional("drill_max", Kind::Num, tr_const!("Larger round holes are milled, mm")),
-                    optional("tolerance", Kind::Num, tr_const!("Largest difference between hole and tool, mm")),
-                    optional("nibble_overlap", Kind::Num, tr_const!("Overlap of nibbling hits (0 … 0.9)")),
-                    optional("optimize", Kind::Bool, tr_const!("Shortest path between the hits of a tool")),
-                    optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
-                ],
-                set_strategy,
-            )
-            .command(
-                "machining_plan",
-                tr_const!("Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make"),
-                vec![param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
-                |prj, a| plan_json(prj, a, false),
-            )
-            .command(
-                "cnc_program",
-                tr_const!("Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)"),
-                vec![param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
-                |prj, a| plan_json(prj, a, true),
-            )
-            .command_ctx(
-                "add_copper_bar",
-                tr_const!("Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)"),
-                vec![
-                    param("enclosure", Kind::Str, ENCLOSURE),
-                    param("name", Kind::Str, tr_const!("Name of the bar, e.g. L1 -Q1")),
-                    param("segments", Kind::Str, tr_const!("Outer lengths of the straight segments, mm, e.g. 200, 150, 300")),
-                    optional("bends", Kind::Str, tr_const!("Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10")),
-                    optional("width", Kind::Num, tr_const!("Bar width, mm (default 20)")),
-                    optional("thickness", Kind::Num, tr_const!("Bar thickness, mm (default 5)")),
-                    optional("count", Kind::Int, tr_const!("Number of equal bars")),
-                    optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30")),
-                    optional("end_holes", Kind::Num, tr_const!("Diameter of a hole at both ends (0: none)")),
-                ],
-                add_bar,
-            )
-            .command_ctx(
-                "place_copper_bar",
-                tr_const!("Places a copper bar in its enclosure: the start of the bar on a face or at a connection point of a device, the direction of its first segment and of its width"),
-                vec![
-                    param("id", Kind::Int, tr_const!("Bar id")),
-                    optional("face", Kind::Str, FACE),
-                    optional("x", Kind::Num, tr_const!("x of the start (the middle of the bar's end) on the face, mm")),
-                    optional("y", Kind::Num, tr_const!("y of the start on the face, mm")),
-                    optional("z", Kind::Num, tr_const!("Distance of the start from the face, mm (default: half the thickness, lying on the face)")),
-                    optional("to", Kind::Str, tr_const!("Start at a connection point of a device instead, on the device's face, joined to the device: tag:point, e.g. -Q1:2")),
-                    optional("along", Kind::Str, tr_const!("Direction of the first segment on the face: x, -x, y, -y, z (into the enclosure), -z or three numbers (default x)")),
-                    optional("across", Kind::Str, tr_const!("Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)")),
-                    optional("pitch", Kind::Str, tr_const!("Offset of each further bar of the count on the face: three numbers, mm (default: side by side across the bar, the busbar distance of the class rules apart, otherwise the bar's width; at most 16 bars are placed)")),
-                    optional("start_joint", Kind::Str, tr_const!("What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)")),
-                    optional("end_joint", Kind::Str, tr_const!("What the end of the bar is joined to: a device tag or another copper bar's name")),
-                    optional("clear", Kind::Bool, tr_const!("Removes the place: the bar is only made")),
-                ],
-                |ctx, a| ctx.edit(|prj| place_bar(prj, a)),
-            )
-            .command_ctx("remove_copper_bar", tr_const!("Removes a copper bar"), vec![param("id", Kind::Int, tr_const!("Bar id"))], |ctx, a| {
-                ctx.edit(|prj| {
-                    let id = a.int("id").unwrap_or(0) as u64;
-                    let bars = &mut prj.layout.manufacturing.bars;
-                    let i = bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
-                    bars.remove(i);
-                    Ok(json!({ "removed": id }))
-                })
-            })
-            .command("copper_bars", tr_const!("Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths"), vec![], |prj, _| Ok(bars_json(prj)))
-            .command_ctx(
-                "copper_bar_rules",
-                tr_const!("Shows or changes the rules of copper bars; lengths in mm"),
-                vec![
-                    optional("k_factor", Kind::Num, tr_const!("Position of the neutral fibre (0 … 1, 0: DIN 6935)")),
-                    optional("radius", Kind::Num, tr_const!("Inner radius as a multiple of the thickness")),
-                    optional("min_radius", Kind::Num, tr_const!("Smallest inner radius as a multiple of the thickness")),
-                    optional("min_flange", Kind::Num, tr_const!("Shortest straight length next to a bend")),
-                    optional("springback", Kind::Num, tr_const!("Springback in percent of the angle")),
-                    optional("stock_length", Kind::Num, tr_const!("Stock length of the bars")),
-                    optional("kerf", Kind::Num, tr_const!("Saw cut")),
-                    optional("end_distance", Kind::Num, tr_const!("End holes from the bar end as a multiple of the width")),
-                    optional("min_web", Kind::Num, tr_const!("Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)")),
-                    optional("reset", Kind::Bool, tr_const!("Back to the default rules first")),
-                ],
-                bar_rules,
-            )
-            .command(
-                "copper_bar_program",
-                tr_const!("Generates the program of the busbar machine: cuts, punched holes and bends"),
-                vec![optional("enclosure", Kind::Str, ENCLOSURE), optional("machine", Kind::Str, tr_const!("Machine id (default: the busbar machine)"))],
-                bar_program,
-            )
-            .command("export_enclosure_configuration", tr_const!("Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining"), vec![param("enclosure", Kind::Str, ENCLOSURE)], |prj, a| {
-                Ok(configurator::export(prj, enclosure(prj, a)?))
-            })
-            .command_ctx(
-                "import_enclosure_configuration",
-                tr_const!("Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts"),
-                vec![param("text", Kind::Str, tr_const!("The configuration (JSON)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
-                import_configuration,
-            )
-            .command_ctx(
-                "configure_enclosure",
-                tr_const!("Finds the smallest standard size of an enclosure system that holds the layout and applies it"),
-                vec![param("enclosure", Kind::Str, ENCLOSURE), optional("system", Kind::Str, tr_const!("Enclosure system (default: the enclosure's)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
-                configure,
-            )
-            .command_ctx(
-                "manufacturing_handoff",
-                tr_const!("Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars"),
-                vec![param("enclosure", Kind::Str, ENCLOSURE), optional("date", Kind::Str, DATE), optional("dry_run", Kind::Bool, tr_const!("Only shows the package, no job is recorded"))],
-                handoff_cmd,
-            )
-            .command_ctx(
-                "production_feedback",
-                tr_const!("Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message"),
-                vec![param("text", Kind::Str, tr_const!("The feedback (CSV with header or JSON)"))],
-                |ctx, a| {
-                    ctx.edit(|prj| {
-                        let n = feedback::import(prj, a.req("text"))?;
-                        Ok(json!({ "imported": n, "jobs": status_json(prj), "problems": feedback::problems(prj) }))
-                    })
-                },
-            )
-            .command("production_status", tr_const!("State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off"), vec![], |prj, _| {
-                Ok(json!({ "jobs": status_json(prj), "problems": feedback::problems(prj), "changed": changed_json(prj) }))
-            })
-            .command_ctx(
-                "calibrate_machines",
-                tr_const!("Calibrates the time estimate of the machines from the actual times of the production feedback"),
-                vec![optional("apply", Kind::Bool, tr_const!("Stores the calibrated factors"))],
-                |ctx, a| {
-                    ctx.edit(|prj| {
-                        let v = feedback::calibrate(prj, a.flag("apply"));
-                        Ok(Value::Array(v.into_iter().map(|(id, old, new, n)| json!({ "machine": id, "factor": old, "calibrated": (new * 1000.0).round() / 1000.0, "programs": n })).collect()))
-                    })
-                },
-            )
             .report("cnc_operations", tr_const!("CNC operations"), |prj, _| operations_report(prj))
             .report("copper_bar_cutting", tr_const!("Copper bar cutting list"), |prj, _| Ok(cutting_report(prj)))
             .report("production_status", tr_const!("Production status"), |prj, _| Ok(status_report(prj)))
@@ -217,6 +53,201 @@ impl Plugin for PanelManufacturing {
         Ok(())
     }
 }
+
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project in one `Ctx::edit`, so each is one named step of typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
+        name: "cnc_machines",
+        help: tr_const!("Lists the CNC machines (built-in and of the project) with their tools and the machine of every face"),
+        params: &[],
+        run: |c, _| Ok(machines_json(c.project())),
+    },
+    CtxSpec {
+        name: "set_cnc_machine",
+        help: tr_const!("Adds or changes a machine of the project (a built-in machine of the same id is replaced) or removes it"),
+        params: &[
+            param("id", Kind::Str, tr_const!("Machine id (snake_case)")),
+            optional("name", Kind::Str, tr_const!("Name of the machine")),
+            optional("kind", Kind::Str, tr_const!("Kind: machining, punching or busbar")),
+            optional("dialect", Kind::Str, tr_const!("Program format: iso, heidenhain, punch or csv")),
+            optional("tools", Kind::Str, tr_const!("Tools, e.g. D4.2 T1; M5 T21; F10 T30; R22.5 T101; Q92x92 T120")),
+            optional("area_x", Kind::Num, tr_const!("Working area in x, mm")),
+            optional("area_y", Kind::Num, tr_const!("Working area in y, mm")),
+            optional("max_thickness", Kind::Num, tr_const!("Thickest sheet or bar, mm")),
+            optional("rapid", Kind::Num, tr_const!("Rapid traverse, mm/min")),
+            optional("feed", Kind::Num, tr_const!("Milling feed, mm/min")),
+            optional("hit_time", Kind::Num, tr_const!("Time per drilling, punching or bending operation, s")),
+            optional("tool_change", Kind::Num, tr_const!("Time per tool change, s")),
+            optional("time_factor", Kind::Num, tr_const!("Correction of the time estimate")),
+            optional("remove", Kind::Bool, tr_const!("Removes the machine from the project")),
+        ],
+        run: set_machine,
+    },
+    CtxSpec {
+        name: "machining_strategy",
+        help: tr_const!("Shows or changes the machining strategy and which machine makes which face"),
+        params: &[
+            optional("sheet_machine", Kind::Str, tr_const!("Machine of the sheet metal faces")),
+            optional("bar_machine", Kind::Str, tr_const!("Machine of the copper bars")),
+            optional("face", Kind::Str, FACE),
+            optional("machine", Kind::Str, tr_const!("Machine of that face (empty: the sheet machine)")),
+            optional("cutouts", Kind::Str, tr_const!("Openings: auto (punch of the size, else contour) or contour")),
+            optional("tap", Kind::Bool, tr_const!("Cut threads on the machine")),
+            optional("drill_max", Kind::Num, tr_const!("Larger round holes are milled, mm")),
+            optional("tolerance", Kind::Num, tr_const!("Largest difference between hole and tool, mm")),
+            optional("nibble_overlap", Kind::Num, tr_const!("Overlap of nibbling hits (0 … 0.9)")),
+            optional("optimize", Kind::Bool, tr_const!("Shortest path between the hits of a tool")),
+            optional("reset", Kind::Bool, tr_const!("Back to the default strategy first")),
+        ],
+        run: set_strategy,
+    },
+    CtxSpec {
+        name: "machining_plan",
+        help: tr_const!("Plans the machining of a face: operations (drilling, tapping, milling, punching, nibbling), tools, path, time and what the machine cannot make"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
+        run: |c, a| plan_json(c.project(), a, false),
+    },
+    CtxSpec {
+        name: "cnc_program",
+        help: tr_const!("Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), param("face", Kind::Str, SHEET), optional("machine", Kind::Str, MACHINE)],
+        run: |c, a| plan_json(c.project(), a, true),
+    },
+    CtxSpec {
+        name: "add_copper_bar",
+        help: tr_const!("Adds a bent and drilled copper bar (or replaces the one of the same name in the enclosure)"),
+        params: &[
+            param("enclosure", Kind::Str, ENCLOSURE),
+            param("name", Kind::Str, tr_const!("Name of the bar, e.g. L1 -Q1")),
+            param("segments", Kind::Str, tr_const!("Outer lengths of the straight segments, mm, e.g. 200, 150, 300")),
+            optional("bends", Kind::Str, tr_const!("Bends between the segments: angle, e for edgewise, r<radius>, e.g. 90; -90 e; 45 r10")),
+            optional("width", Kind::Num, tr_const!("Bar width, mm (default 20)")),
+            optional("thickness", Kind::Num, tr_const!("Bar thickness, mm (default 5)")),
+            optional("count", Kind::Int, tr_const!("Number of equal bars")),
+            optional("holes", Kind::Str, tr_const!("Holes: segment:distance:diameter, a<mm> off the middle across the bar, s<mm> the length of a slot, e.g. 0:20:9; 2:30:13 a-25; 1:50:11 s30")),
+            optional("end_holes", Kind::Num, tr_const!("Diameter of a hole at both ends (0: none)")),
+        ],
+        run: add_bar,
+    },
+    CtxSpec {
+        name: "place_copper_bar",
+        help: tr_const!("Places a copper bar in its enclosure: the start of the bar on a face or at a connection point of a device, the direction of its first segment and of its width"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Bar id")),
+            optional("face", Kind::Str, FACE),
+            optional("x", Kind::Num, tr_const!("x of the start (the middle of the bar's end) on the face, mm")),
+            optional("y", Kind::Num, tr_const!("y of the start on the face, mm")),
+            optional("z", Kind::Num, tr_const!("Distance of the start from the face, mm (default: half the thickness, lying on the face)")),
+            optional("to", Kind::Str, tr_const!("Start at a connection point of a device instead, on the device's face, joined to the device: tag:point, e.g. -Q1:2")),
+            optional("along", Kind::Str, tr_const!("Direction of the first segment on the face: x, -x, y, -y, z (into the enclosure), -z or three numbers (default x)")),
+            optional("across", Kind::Str, tr_const!("Direction across the width, towards the edge that positive holes and edgewise bends turn to (default: the one for which a bend up turns the bar into the enclosure, -y for a bar along x on the plate)")),
+            optional("pitch", Kind::Str, tr_const!("Offset of each further bar of the count on the face: three numbers, mm (default: side by side across the bar, the busbar distance of the class rules apart, otherwise the bar's width; at most 16 bars are placed)")),
+            optional("start_joint", Kind::Str, tr_const!("What the start of the bar is joined to: a device tag or another copper bar's name; its joint is not checked against it (default: the device of to)")),
+            optional("end_joint", Kind::Str, tr_const!("What the end of the bar is joined to: a device tag or another copper bar's name")),
+            optional("clear", Kind::Bool, tr_const!("Removes the place: the bar is only made")),
+        ],
+        run: |ctx, a| ctx.edit(|prj| place_bar(prj, a)),
+    },
+    CtxSpec {
+        name: "remove_copper_bar",
+        help: tr_const!("Removes a copper bar"),
+        params: &[param("id", Kind::Int, tr_const!("Bar id"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let id = a.int("id").unwrap_or(0) as u64;
+                let bars = &mut prj.layout.manufacturing.bars;
+                let i = bars.iter().position(|b| b.id == id).ok_or_else(|| tr_fmt!("No copper bar {}", id))?;
+                bars.remove(i);
+                Ok(json!({ "removed": id }))
+            })
+        },
+    },
+    CtxSpec {
+        name: "copper_bars",
+        help: tr_const!("Lists the copper bars developed flat: length, bends in their order, holes, problems, and the cutting from stock lengths"),
+        params: &[],
+        run: |c, _| Ok(bars_json(c.project())),
+    },
+    CtxSpec {
+        name: "copper_bar_rules",
+        help: tr_const!("Shows or changes the rules of copper bars; lengths in mm"),
+        params: &[
+            optional("k_factor", Kind::Num, tr_const!("Position of the neutral fibre (0 … 1, 0: DIN 6935)")),
+            optional("radius", Kind::Num, tr_const!("Inner radius as a multiple of the thickness")),
+            optional("min_radius", Kind::Num, tr_const!("Smallest inner radius as a multiple of the thickness")),
+            optional("min_flange", Kind::Num, tr_const!("Shortest straight length next to a bend")),
+            optional("springback", Kind::Num, tr_const!("Springback in percent of the angle")),
+            optional("stock_length", Kind::Num, tr_const!("Stock length of the bars")),
+            optional("kerf", Kind::Num, tr_const!("Saw cut")),
+            optional("end_distance", Kind::Num, tr_const!("End holes from the bar end as a multiple of the width")),
+            optional("min_web", Kind::Num, tr_const!("Smallest web from a hole to the edges and between holes as a multiple of the thickness (at least 1 mm)")),
+            optional("reset", Kind::Bool, tr_const!("Back to the default rules first")),
+        ],
+        run: bar_rules,
+    },
+    CtxSpec {
+        name: "copper_bar_program",
+        help: tr_const!("Generates the program of the busbar machine: cuts, punched holes and bends"),
+        params: &[optional("enclosure", Kind::Str, ENCLOSURE), optional("machine", Kind::Str, tr_const!("Machine id (default: the busbar machine)"))],
+        run: |c, a| bar_program(c.project(), a),
+    },
+    CtxSpec {
+        name: "export_enclosure_configuration",
+        help: tr_const!("Configuration of an enclosure for the configurator of the enclosure maker: system, size, components, accessories and machining"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE)],
+        run: |c, a| Ok(configurator::export(c.project(), enclosure(c.project(), a)?)),
+    },
+    CtxSpec {
+        name: "import_enclosure_configuration",
+        help: tr_const!("Takes over an enclosure configured in the configurator of the enclosure maker (JSON): system, size, components, accessories and cutouts"),
+        params: &[param("text", Kind::Str, tr_const!("The configuration (JSON)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
+        run: import_configuration,
+    },
+    CtxSpec {
+        name: "configure_enclosure",
+        help: tr_const!("Finds the smallest standard size of an enclosure system that holds the layout and applies it"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), optional("system", Kind::Str, tr_const!("Enclosure system (default: the enclosure's)")), optional("dry_run", Kind::Bool, tr_const!("Only shows what would change"))],
+        run: configure,
+    },
+    CtxSpec {
+        name: "manufacturing_handoff",
+        help: tr_const!("Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars"),
+        params: &[param("enclosure", Kind::Str, ENCLOSURE), optional("date", Kind::Str, DATE), optional("dry_run", Kind::Bool, tr_const!("Only shows the package, no job is recorded"))],
+        run: handoff_cmd,
+    },
+    CtxSpec {
+        name: "production_feedback",
+        help: tr_const!("Takes over feedback of the production (CSV or JSON): job, program, operation, item, status, deviations, time, message"),
+        params: &[param("text", Kind::Str, tr_const!("The feedback (CSV with header or JSON)"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let n = feedback::import(prj, a.req("text"))?;
+                Ok(json!({ "imported": n, "jobs": status_json(prj), "problems": feedback::problems(prj) }))
+            })
+        },
+    },
+    CtxSpec {
+        name: "production_status",
+        help: tr_const!("State of the jobs handed off to production: progress, failures, rework, programs changed since the hand-off"),
+        params: &[],
+        run: |c, _| {
+            let prj = c.project();
+            Ok(json!({ "jobs": status_json(prj), "problems": feedback::problems(prj), "changed": changed_json(prj) }))
+        },
+    },
+    CtxSpec {
+        name: "calibrate_machines",
+        help: tr_const!("Calibrates the time estimate of the machines from the actual times of the production feedback"),
+        params: &[optional("apply", Kind::Bool, tr_const!("Stores the calibrated factors"))],
+        run: |ctx, a| {
+            ctx.edit(|prj| {
+                let v = feedback::calibrate(prj, a.flag("apply"));
+                Ok(Value::Array(v.into_iter().map(|(id, old, new, n)| json!({ "machine": id, "factor": old, "calibrated": (new * 1000.0).round() / 1000.0, "programs": n })).collect()))
+            })
+        },
+    },
+];
 
 fn enclosure(prj: &Project, a: &Args) -> Result<usize, String> {
     let name = a.req("enclosure");
@@ -395,7 +426,7 @@ fn set_strategy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn plan_json(prj: &mut Project, a: &Args, with_program: bool) -> Result<Value, String> {
+fn plan_json(prj: &Project, a: &Args, with_program: bool) -> Result<Value, String> {
     let enc = enclosure(prj, a)?;
     let key = a.req("face");
     let sheet = production::sheet_from_key(&prj.layout.enclosures[enc], key).ok_or_else(|| tr_fmt!("Unknown face {}", key))?;
@@ -534,7 +565,7 @@ fn place_bar(prj: &mut Project, a: &Args) -> Result<Value, String> {
                 Some(f) => e.face_from_key(f).ok_or_else(|| tr_fmt!("Unknown face: {}", f))?,
                 None => Face::Plate,
             };
-            let (Some(x), Some(y)) = (a.num("x"), a.num("y")) else { return Err(tr("Give x and y or a connection point (to)").to_string()) };
+            let (Some(x), Some(y)) = (num_in(a, "x", f32::MIN, NO_MAX)?, num_in(a, "y", f32::MIN, NO_MAX)?) else { return Err(tr("Give x and y or a connection point (to)").to_string()) };
             let z = num_in(a, "z", 0.0, NO_MAX)?.unwrap_or(bar.thickness / 2.0);
             (face, [x, y, z])
         }
@@ -623,7 +654,7 @@ fn bar_rules_in(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }))
 }
 
-fn bar_program(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn bar_program(prj: &Project, a: &Args) -> Result<Value, String> {
     let id = a.str("machine").unwrap_or(&prj.layout.manufacturing.bar_machine).to_string();
     let m = machines::get(prj, &id)?;
     let enc = a.str("enclosure").filter(|s| !s.is_empty());

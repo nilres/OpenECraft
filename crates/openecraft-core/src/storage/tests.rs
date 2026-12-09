@@ -51,8 +51,8 @@ fn pages_and_records_are_canonical_files() {
     let files = split(&prj).unwrap();
     for pg in &prj.pages {
         let page: Page = serde_json::from_slice(&files[&format!("pages/{}.json", pg.id)]).unwrap();
-        assert!(graphics::engineering_eq(&page, pg) && Graphics::of(&page).is_empty(), "{}", pg.id);
-        assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
+        assert!(graphics::engineering_eq(&page, pg) && !page.has_graphics(), "{}", pg.id);
+        assert_eq!(files.contains_key(&graphics::path(pg.id)), pg.has_graphics());
     }
     let index: serde_json::Value = serde_json::from_slice(&files[INDEX]).unwrap();
     assert_eq!(index["layout"], LAYOUT);
@@ -652,7 +652,7 @@ fn a_page_without_drawn_content_has_no_graphics_file() {
     assert!(files.contains_key(&format!("pages/{id}.json")) && !files.contains_key(&graphics::path(id)));
     // The demo's pages without anything drawn have none either.
     for pg in &prj.pages {
-        assert_eq!(files.contains_key(&graphics::path(pg.id)), !Graphics::of(pg).is_empty());
+        assert_eq!(files.contains_key(&graphics::path(pg.id)), pg.has_graphics());
     }
 }
 

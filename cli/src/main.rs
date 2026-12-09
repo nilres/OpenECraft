@@ -21,6 +21,9 @@ use std::process::ExitCode;
 fn main() -> ExitCode {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     install_computer();
+    for note in openecraft_client::places::install_settings() {
+        eprintln!("{note}");
+    }
     match command_line::run(&argv) {
         Ok(out) => {
             print!("{out}");

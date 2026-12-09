@@ -186,7 +186,7 @@ Layers, bottom up (a module may use its own layer and the layers below):
    kind), `sections` (page sections: tree, numbers in the page names), `page_tree`
    (the pages grouped by the levels of their designation, sorting by designation), `frame`, `wirenum`, `history`, `translation`, `options`,
    `objectid` (hidden object ids: client number and counter, the client table) and `identity` (all ids of a project, the ids of its devices and of the levels of its structure identifiers), `working_copy` (roadmap 3.28: the client number a working copy of a project folder takes, registered in `data/clients/<n>.json` with an ID made from a random computer ID and the project, and the computer's record of each client's counter outside git, `computer.json` in the local data folder of the computer, which the editor and the command line put in place at start, and where it opened each project folder, so that `store::layout::recognise` tells a folder copied by hand, roadmap 3.18), `names` (file format 8: the names of devices, cables and harnesses as rows `{ id, structure, name, verbatim }`, the store form of `Project::names` and the tags of cables and harnesses: `structure` holds the ids of the rows of the structure identifiers the tag names, `name` the own part such as `-K1`, stored once, and `verbatim` the whole tag when it cannot be rebuilt from the two, an aspect twice, the aspects in another order, a level without a row or blanks around it, which the check `irregular_tags` lists; in memory `Project::names` is a `model::name_table::NameTable` (roadmap 2.2b PR 2, decision 9): the rows `ObjectName` of the devices by hidden id, with the index by tag made from them, so the calls of the former map by tag (`get`, `entry`, `iter` in the order of the tags) work as before, and a rename moves the name of an id; the row holds the whole tag as written, the split into structure and own name is still made when a project is written (`Project::names()`, which makes the store rows, kept in `Project::stored_names` while a file is read, `Project::resolve_names` reads them back and joins equal names with two ids to the lower one, decision 10; `collab::merge` takes theirs), so undo, redo and merges of devices work on the table and the exchange form keeps the map `device_ids` by tag; deriving the tag text from the structure rows waits for the references to refer to ids (PR 3 and 4); the references of the project still hold text until the following steps of plan 2.2b), `model::by_device` (`ByDevice<T>`, roadmap 2.2b PR 2: `Project::devices`, `strips`, `plugs` and `plc_cards` keep their rows under the hidden id of their device and answer the calls of a map by tag, `get`, `entry`, `insert`, `remove`, `keys`, `iter`, in the order of the tags, so no report or export changes its order; a rename moves the tag and keeps the id and the row (`ByDevice::rename`), the written forms are the maps by tag as before, so no file format changes; a row put in by its tag alone has a pending id until `sync_device_ids` gives it the id `names` has, the engine ops do the same for the row they touch (`Project::adopt_device_id`), ids take no part in `==` and `Project::device_tables_agree` is the check that rows sit under the ids of their names, which `verify` reports and repairs, and a whole-table `SetField` re-adopts after it put the table),
-   `potentials`, `functions`, `properties`, `schema` (the registry of property definitions: by id, full and short name; `model::prop_value` / `model::prop_rows`: the values and the property rows of a project), `block_format` (block properties, with the replacement tables of `block_format::tables`: the project's and the property library's, `Library::project_replacements` / `Library::replacements`: the format of a definition, `model::properties::FormatDef`, bound to property ids when the definition is saved, evaluated through `format_lang` over `schema::path` with one shared step budget, a cycle check and a nesting limit; a rename rewrites only the spans of the renamed name), `props`, `numbering` (device and page
+   `potentials`, `functions`, `properties`, `settings` (roadmap 3.23: settings as built-in properties of the project resolved through the program default and the company, workstation and user levels of this computer, which the front ends install at start, then the project), `schema` (the registry of property definitions: by id, full and short name; `model::prop_value` / `model::prop_rows`: the values and the property rows of a project), `block_format` (block properties, with the replacement tables of `block_format::tables`: the project's and the property library's, `Library::project_replacements` / `Library::replacements`: the format of a definition, `model::properties::FormatDef`, bound to property ids when the definition is saved, evaluated through `format_lang` over `schema::path` with one shared step budget, a cycle check and a nesting limit; a rename rewrites only the spans of the renamed name), `props`, `numbering` (device and page
    renumbering), `text` (free texts: lines,
    wrapping, rotation, path function texts), `engine` (owns a project, changes it by
    transactions of typed operations with a log and per-client undo: the `Rebase` marker and `Op::Typed` (`engine/object.rs`: `TypedOp` Create, Delete, SetProp, Update, Move, Reorder over hidden object ids, Device, DeviceId, RenameDevice and PartRow over the device and part tables (a device whose id sits at another tag is one `RenameDevice { id, before, after }`: the id and the row move, undo restores both; the id of a created or deleted device is a `DeviceId`) and SetField over a project field, `PropRef`, `page_ops`); `engine::diff` (`engine/ctx.rs`) finds the typed ops between two states of a project: the objects of the pages by id (created, deleted, reordered, set by property where one exists, else updated whole; a page field without a property updates the page), the device rows by tag, the device ids, the parts by index, and every other changed field as one `SetField`; only where ids repeat are the pages, device rows or parts set whole (`TypedOp::is_whole_objects`). `engine::Ctx` is what a built-in command works on: `ctx.project()` reads, `ctx.set` / `create` / `delete` make typed ops, `ctx.edit(|p| ..)` runs a core function that takes a `&mut Project` and records what it did as the ops of `diff`. A command registered with `Registry::command_ctx` / a `CtxSpec` table (`builtin::add_ctx_commands`) is run by `Plugins::run_txn` through a `Ctx`, and its ops are the step; one listed in `builtin::TYPED` (one line per area) must never set the objects whole: `Engine::apply` and `apply_over` panic in debug and test builds when its step does. Steps found by comparison (`History::track`, the `Spec` commands, the fixups that follow a command in `apply_over`) are the ops of `diff` too, so no step holds anything but typed ops (2.3 PR 16 removed `Op::Legacy`); what is left of plan 2.3 are the real bypasses counted in `legacy_writes.txt` (`legacy_mut()`, `Session::edit`, commands without a context body and the comparisons that find their change; `&mut Project` parameters inside a step are not counted), which 1.2 turns into explicit edits before `track` goes; `ops::emit` turns the edits of `ops` into typed ops, so `ops` uses `engine` and `engine` uses `geom`; `history` is a thin wrapper over it: `docs/roadmap/plans/2-3-operations.md`), `changes` (the input keys of the query engine that a transaction changed, from the engine's patches).
@@ -254,7 +254,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
    named by its number (`storage::part_file`: `data/parts/SIE/3RT2015-1BB41.json`); `storage::graphics` puts what a page only draws (lines and shapes, dimensions,
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
-   the same form; `storage::merge` is the merge driver, record by record), `store` (`ProjectStore`: a project
+   the same form; `storage::merge` is the merge driver, record by record; `storage::stamps` is the one table of file
+   stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
    suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
@@ -506,13 +507,44 @@ takes minutes and many GB of memory (more than 12 GB at the time of writing, nev
 completion on a runner: the first dispatch run sets its limits, and a runner with less memory
 needs a larger one).
 
-Deliberate deviation from "CI fails a pull request over a budget": the limits are 2 to 40
-times the targets, because the editor is not at the targets yet (open and edit cost about as
+Deliberate deviation from "CI fails a pull request over a budget": the limits of `speed.rs` are 2
+to 40 times the targets, because the editor is not at the targets yet (open and edit cost about as
 much as a full analysis; the incremental queries of the architecture change that). A pull
 request that makes a measured step noticeably slower still fails once it crosses a limit, and
 each limit is lowered towards its target as the architecture lands. The 5,000-page project
 is checked nightly and on request, not on every pull request. Switching to another page
 (target 50 ms) is measured as drawing a page not drawn before, without a view cache.
+
+    cargo bench -p openecraft-canvas --bench frame             # a page of 1,000 pages
+    cargo bench -p openecraft-canvas --bench frame -- big      # one size: 1000, 5000, big
+    cargo bench -p openecraft-canvas --bench frame -- all      # all three
+    cargo bench -p openecraft-canvas --bench frame -- big drag # one scenario: pan, zoom, scale, drag
+
+`crates/openecraft-canvas/benches/frame.rs` measures a frame of the page editor (roadmap 1.4): `Editor::ui` in a
+headless `egui::Context` of 1920 × 1080 points on the middle page of the 1,000- or 5,000-page project or on a page of
+100,000 entities (`sample::big_page_project`: 10,000 symbols, 50,000 wires, 20,000 texts and a reference drawing of
+20,000 elements on an A0 page), then egui's tessellation. Its scenarios are 120 frames panning, 60 zooming, 120
+dragging a symbol one grid step each (the session's refresh after each frame, as the app runs it, reported apart) and
+60 alternating between 1.0 and 1.5 pixels per point; a frame of the big page takes seconds with today's painter, so
+there each scenario runs a twelfth of these frames and its times are checked by their median, not a 95th percentile
+of ten frames. The drag zooms in until a grid step is 16 points (as a user would on a page fitted to the window), and
+its session part is the commit of finished edits and the refresh, the release included. Per frame it takes the
+processor time of the canvas (median and 95th percentile), the bytes the glow painter would upload (vertices, indices, texture updates), its draw calls (the
+tessellated meshes) and the rebuilds of the font atlas. The target is 16 ms per frame (60 fps) and no geometry
+uploaded while panning; the limits are the first measurements on a desktop about × 2 for the 1,000 pages, which CI enforces on every push on
+slower runners, and × 1.5 for the big page (seconds per frame: a thousand times the target until the retained scene
+lands); the 5,000 pages take the canvas limits of the 1,000 until the nightly run measures them. They are lowered as
+the retained scene lands. The time of the graphics card is not measured: runners have none; the frame statistics of
+the editor (`frame_stats`) are to show it, from timer queries, for a run by hand (a later step of 1.4). The `bench`
+job of CI runs the 1,000-page page, `bench.yml` all three nightly. The picture tests of the same plan draw pages
+through `Editor::ui` and egui's tessellation into a processor rasteriser (`crates/openecraft-canvas/src/raster.rs`,
+test-only) that blends as egui_glow does. Two drawings of a page by the same path must be identical; the painter and
+the retained scene are to be compared with a tolerance (at most 0.5 % of the pixels off by more than 24 of 255, no
+3 × 3 block off by more than 64). A failure writes both pictures and their difference as PNG under `pictures/` in
+cargo's target folder (`CARGO_TARGET_DIR` when set). The sweep over every scale, theme and page of the demo and the
+examples takes many minutes in a debug build: it is `#[ignore]`d and runs nightly in release in `bench.yml`
+(`cargo test -p openecraft-canvas --release -- --ignored every_page_draws_the_same_twice`), which keeps its pictures
+as an artifact when it fails.
 
 `cargo bench -p openecraft-core --bench storage -- 500 2000 5000` (`crates/openecraft-core/benches/storage.rs`)
 measures the files of the same project on disk: today's split format, a prototype of the line format and kind blocks

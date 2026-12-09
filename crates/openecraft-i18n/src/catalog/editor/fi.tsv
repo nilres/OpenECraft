@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Sivu jokaiselle kerrokselle, jolla ei vielä ole sivua
 A picture kept in the form, e.g. the company logo	Lomakkeeseen tallennettu kuva, esim. yrityksen logo
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profiili yhdistää neutraalit kentät tietyn järjestelmän sarakkeiden nimiin (esim. MATNR ERP-numerolle SAP:ssa). Ilman määritystä tunnistetaan yleiset englannin- ja saksankieliset nimet.
+A profile needs a name that no other profile has	Profiililla on oltava nimi, jota millään toisella profiililla ei ole
 A project definition based on this one, with its own defaults and scheme	Tähän perustuva projektimäärittely omine oletusarvoineen ja skeemoineen
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Tiedostonhallinnasta avattu projektitiedosto avautuu sen sijaan. Viime istunnon tallentamattomia muutoksia ei koskaan hylätä kysymättä.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Projektikansio on tiedostokansio: selain ei voi avata sitä. Muunna se ensin projektitiedostoksi (.oec).
@@ -816,6 +817,7 @@ Each example builds on the one before and shows more of the features.	Jokainen e
 Each point-to-point connection can belong to a harness	Jokainen pisteestä pisteeseen -yhteys voi kuulua johtosarjaan
 Each request can still be taken back with one undo or Restore	Jokaisen pyynnön voi edelleen perua yhdellä kumoamisella tai Palauta-toiminnolla
 Earlier in the order of the pages	Aiemmaksi sivujen järjestyksessä
+Earlier versions of OpenECraft cannot open the upgraded project.	OpenECraftin aiemmat versiot eivät voi avata muunnettua projektia.
 Earth electrodes	Maadoituselektrodit
 Earth electrodes of a building (foundation and ring earth electrodes, earth rods clicked into the site plan) and its lightning protection with the air-termination rods clicked onto its roofs	Rakennuksen maadoituselektrodit (perustus- ja rengasmaadoitus, asemapiirrokseen napsautetut maadoitussauvat) ja sen ukkossuojaus katoille napsautettuine ukkosenjohdatintankoineen
 Earth fault	Maasulku
@@ -865,6 +867,7 @@ Estimated air temperature in front of the mounting plate (power loss of the devi
 Every command of the editor and of the plugins by name	Editorin ja laajennusten kaikki komennot nimen mukaan
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Jokainen yhteys saa yhden numeron kaikille johdoilleen; riviliittimen kaksi puolta ovat erillisiä yhteyksiä.
 Every item of the scope that meets the conditions must meet the requirement.	Jokaisen alueen kohteen, joka täyttää ehdot, on täytettävä vaatimus.
+Every project without a value of its own takes this one	Jokainen projekti ilman omaa arvoa käyttää tätä
 Every request of the assistant is one undo step	Jokainen avustajan pyyntö on yksi kumoamisvaihe
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Jokainen työkalu on ruutu: vedä sen välilehti sivun viereen, navigaattoreihin tai ulos ikkunaksi.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Jokainen kahden liitäntäpisteen välinen johto saa oman numeronsa, esim. valmiiksi katkaistuja johtoja varten: A:sta B:n kautta C:hen kulkeva yhteys saa kaksi.
@@ -995,6 +998,7 @@ From the left end	Vasemmasta päästä
 From the part data	Osan tiedoista
 From the top left corner of the drawing area	Piirustusalueen vasemmasta yläkulmasta
 From – to	Mistä – mihin
+From: {}	Lähde: {}
 Full screen	Koko näyttö
 Fullest stretch	Eniten täytetty osuus
 Function definitions	Toimintomäärittelyt
@@ -2117,6 +2121,7 @@ Reset all to the defaults	Palauta kaikki oletuksiin
 Reset pane layout	Palauta paneelien asettelu
 Reset the ribbon	Palauta valintanauha
 Reset to automatic placement	Palauta automaattinen sijoittelu
+Reset to level above	Palauta yläpuolisen tason arvoon
 Reset to standard	Palauta vakioasetukset
 Restart and update	Käynnistä uudelleen ja päivitä
 Restore	Palauta
@@ -2645,12 +2650,14 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin of integration is switched off	Integraation laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä
 The plugin of wiring is switched off	Johdotuksen laajennus on poistettu käytöstä
 The point's coordinates in the coordinate reference system	Pisteen koordinaatit koordinaattijärjestelmässä
 The post; its accessories are the table beams, rails and clamps	Paalu; sen tarvikkeita ovat pöydän palkit, kiskot ja kiinnittimet
 The pre-planning plugin is switched off	Esisuunnittelun laajennus on poistettu käytöstä
+The profile is not there any more	Profiilia ei ole enää
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Ohjelma, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sekä sen tulot, lähdöt ja muuttujat seurattaviksi ja käsin asetettaviksi
 The project changed since the search.	Projekti on muuttunut haun jälkeen.
 The project check	Projektin tarkistus
@@ -2781,12 +2788,17 @@ Update {} changed macros	Päivitä {} muuttunutta makroa
 Updates	Päivitykset
 Updates the project parts with the current database data	Päivittää projektin osat tietokannan nykyisillä tiedoilla
 Updating the 3D routing	Päivitetään 3D-reititystä
+Upgrade	Muunna
+Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Tallentaminen korvaa alkuperäisen: varmuuskopiota ei säilytetä.
+Upgrade {} from file format {} to {}? The original is kept as {}.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilytetään nimellä {}.
+Upgrade {} from file format {} to {}? The original stays as it is.	Muunnetaanko {} tiedostomuodosta {} muotoon {}? Alkuperäinen säilyy ennallaan.
 Upload	Lataa palvelimelle
 Upload database ({})	Lataa tietokanta palvelimelle ({})
 Upload selected part	Lataa valittu osa palvelimelle
 Upload the current project as a new shared project:	Lataa nykyinen projekti palvelimelle uutena jaettuna projektina:
 Upload to {}	Lataa kohteeseen {}
 Upstream part	Edeltävä osa
+Use as my default	Käytä oletuksenani
 Use as project default	Käytä projektin oletuksena
 Use for all pages	Käytä kaikille sivuille
 Use key	Käytä avainta
@@ -3244,6 +3256,7 @@ x y	x y
 {} warnings	Varoituksia: {}
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	Projektia {} on sillä välin muutettu projektipalvelimella. Syöttämäsi tiedot säilyvät; luo kopio uudelleen, jotta nykyinen tallennettu tila kopioidaan.
 {} was imported into the parts database; its page no longer exists	{} tuotiin osatietokantaan; sen sivua ei enää ole
+{} was not opened: the original could not be kept.	Tiedostoa {} ei avattu: alkuperäistä ei voitu säilyttää.
 {} windows	{} ikkunaa
 {} wire pieces joined	{} johdonpalaa yhdistetty
 {} wires are cores of the cable	{} johtoa on kaapelin johtimia

@@ -3,11 +3,18 @@ use super::pane_windows_ui::viewport_id;
 use crate::projects::MAIN;
 pub(crate) use openecraft_panes::app::project_windows_ui::*;
 
+/// The mouse is down or a field has the focus in the viewport being drawn. egui keeps
+/// a field's focus when the window loses the system's focus: it counts only meanwhile.
+pub(super) fn viewport_busy(ctx: &egui::Context) -> bool {
+    ctx.input(|i| i.pointer.any_down()) || (ctx.input(|i| i.viewport().focused != Some(false)) && ctx.memory(|m| m.focused().is_some()))
+}
+
 impl App {
     /// Whether an edit may be in progress (mouse down, text field focused, drag): the
     /// device index follows every frame and nothing is committed.
     pub(super) fn input_busy(&self, ctx: &egui::Context) -> bool {
-        ctx.input(|i| i.pointer.any_down()) || ctx.memory(|m| m.focused().is_some()) || self.editor.busy() || self.panel_ui.busy() || self.symed.busy() || self.forms_ui.busy()
+        // The windows of panes are drawn before the commit (`update` hands the refresh the previous frame's).
+        viewport_busy(ctx) || self.windows_busy || self.editor.busy() || self.panel_ui.busy() || self.symed.busy() || self.forms_ui.busy()
     }
 
     /// Makes the project `project` the one in `session` and `editor`; what was there is

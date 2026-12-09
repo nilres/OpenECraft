@@ -253,6 +253,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Keresési kifejezések
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Keres a vault elemei között (szám, cím, revízió, életciklus-állapot, cikkszám)
 Segment path (default: all segments)	Szegmens elérési útja (alapértelmezés: minden szegmens)
 Server URL, e.g. http://127.0.0.1:8090	Szerver URL-címe, pl. http://127.0.0.1:8090
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Beállítást ad meg a számítógép minden projektjéhez: a felhasználó, a munkaállomás vagy a vállalat beállításfájljában (OPENECRAFT_COMPANY_SETTINGS); a projekt saját értéke erősebb
 Sets the parts server (URL and access token, or user and password) and shows its state	Beállítja az alkatrészszervert (URL és hozzáférési token, vagy felhasználó és jelszó), és megjeleníti az állapotát
 Settings scheme file (JSON)	Beállításséma-fájl (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Megjeleníti egy projektmappa vagy felosztott projekt fájlját, minden objektumazonosító után a nevével (készülék- és kábelazonosító, oldalnév, vezetékszám, struktúraazonosító)
@@ -292,6 +293,7 @@ The parts server has no form library yet	Az alkatrészkiszolgálón még nincs �
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
+The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
@@ -338,6 +340,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	{}. szakasz
 undo and redo work in an MCP session only: the command line opens the project anew for every command	Az undo és a redo csak MCP-munkamenetben működik: a parancssor minden parancshoz újra megnyitja a projektet
 user or group	user vagy group
+user, workstation or company	user, workstation vagy company
 wire {} on page {}	{} vezeték a(z) {}. oldalon
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	A(z) {} archívum, és nem változik: mentse a projektet projektfájlként (save_project --path <file>.oec), vagy alakítsa át az archívumot (convert_project)
 {} is an archive: pass a path to save the project as a project file	A(z) {} archívum: adjon meg egy elérési utat a projekt projektfájlként való mentéséhez

@@ -296,7 +296,7 @@ impl PropDef {
         let bad = || tr_fmt!("{}: invalid value \"{}\" ({})", self.title(), v, self.ty.title());
         match self.ty {
             DataType::Quantity => match self.unit_group() {
-                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).map(value::number_text).map_err(|_| bad()),
+                Some(g) => crate::units::parse_in(v, g, g.unit(&self.unit).unwrap_or(g.base())).ok().filter(|x| x.is_finite()).map(value::number_text).ok_or_else(bad),
                 None => Ok(v.to_string()),
             },
             DataType::DateTime => value::date_time(v).ok_or_else(bad),
@@ -374,6 +374,7 @@ pub fn builtin() -> &'static [PropDef] {
                 read_only: r.read_only,
                 field: r.field,
                 fallback: r.fallback.into(),
+                setting: r.setting,
                 ..Default::default()
             })
             .collect()
@@ -692,7 +693,7 @@ pub fn parse_bounds(text: &str) -> Result<Option<Bounds>, String> {
     let (lo, hi) = text.split_once("..").ok_or_else(bad)?;
     let side = |s: &str| -> Result<Option<f64>, String> {
         let s = s.trim();
-        if s.is_empty() { Ok(None) } else { s.replace(',', ".").parse().map(Some).map_err(|_| bad()) }
+        if s.is_empty() { Ok(None) } else { s.replace(',', ".").parse::<f64>().ok().filter(|x| x.is_finite()).map(Some).ok_or_else(bad) }
     };
     let b = Bounds { min: side(lo)?, max: side(hi)? };
     if b.min.zip(b.max).is_some_and(|(a, z)| a > z) {
@@ -1137,6 +1138,8 @@ pub enum Level {
     Page,
     /// Value set for the whole project.
     Project,
+    /// A setting's value of the user, the workstation or the company (`crate::settings`).
+    Outer,
     /// Default of the property definition.
     Default,
 }
@@ -1144,17 +1147,19 @@ pub enum Level {
 /// The order in which the levels are asked; fixed here, data cannot change it. The slot
 /// of the region (2.37) is added when regions exist. The symbol stays before the part,
 /// as the function definition's defaults always were. No built-in property reads the
-/// device or the page level yet.
-pub const CHAIN: [Level; 7] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Default];
+/// device or the page level yet. Only a setting is asked at the outer levels.
+pub const CHAIN: [Level; 8] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
 
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
+        Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
+        Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
-        Level::Model | Level::Device | Level::Page | Level::Part => None,
+        Level::Model | Level::Device | Level::Page | Level::Part | Level::Outer => None,
     }
 }
 
@@ -1259,16 +1264,25 @@ pub enum Origin {
     Page,
     /// From the value set for the project.
     Project,
+    /// A setting from the levels of this computer (`crate::settings`).
+    User,
+    Workstation,
+    Company,
     /// From the definition's default.
     Default,
 }
 
 pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
+    get_origin(prj, obj, key).1
+}
+
+/// The value of a property ("" = none) and where it comes from, in one walk of the chain.
+pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
     let (value, level) = resolve(prj, obj, key);
     if value.is_empty() {
-        return Origin::None;
+        return (value, Origin::None);
     }
-    match level {
+    let origin = match level {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
@@ -1276,8 +1290,14 @@ pub fn origin(prj: &Project, obj: &Object, key: &str) -> Origin {
         Level::Part => Origin::Part,
         Level::Page => Origin::Page,
         Level::Project => Origin::Project,
+        Level::Outer => match crate::settings::outer(key).map(|(_, l)| l) {
+            Some(crate::settings::SettingLevel::Workstation) => Origin::Workstation,
+            Some(crate::settings::SettingLevel::Company) => Origin::Company,
+            _ => Origin::User,
+        },
         Level::Default => Origin::Default,
-    }
+    };
+    (value, origin)
 }
 
 /// Sets a property ("" removes the value).
@@ -1312,6 +1332,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     }
     if d.field {
         return set_field(prj, obj, key, &v);
+    }
+    if d.setting {
+        crate::settings::clear_legacy(prj, key);
     }
     let missing = tr_fmt!("No such object: {}", obj.title(prj));
     if rows_backed(&d) {

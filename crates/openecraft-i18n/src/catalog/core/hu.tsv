@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Beszerzési rendelési lista (CSV)
 Production line 1	1. gyártósor
 Production of {}{} failed: {}	{}{} gyártása sikertelen: {}
 Production wire list (CSV)	Gyártási vezetéklista (CSV)
+Program default	Program alapértéke
 Project description	Projektleírás
 Project description on one line	Projektleírás egy sorban
 Project number	Projektszám
@@ -2064,6 +2065,7 @@ Unknown macro box	Ismeretlen makródoboz
 Unknown name {} in the formula	Ismeretlen név a képletben: {}
 Unknown object: {}	Ismeretlen objektum: {}
 Unknown revision	Ismeretlen revízió
+Unknown settings level: {}	Ismeretlen beállítási szint: {}
 Unknown symbol '{}'	Ismeretlen szimbólum: '{}'
 Unknown tool {}	Ismeretlen szerszám: {}
 Unknown type {}	Ismeretlen típus: {}
@@ -2105,6 +2107,7 @@ Wall {}	{}. fal
 Wall {} is not at a right angle	A(z) {}. fal nem derékszögű
 Wall {} is shorter than {} mm	A(z) {}. fal rövidebb {} mm-nél
 Walls {} and {} cross	A(z) {}. és {}. fal keresztezi egymást
+Warn about lines left by a move	Figyelmeztetés az áthelyezés után hagyott vonalakra
 Warranty until	Garancia lejárata
 Water	Víz
 Watt	Watt
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	Sor belsejében, falra szerelt
 Within a suite, wall mounted, roof covered	Sor belsejében, falra szerelt, tetővel fedett
 Word document	Word-dokumentum
 Working line	Munkavezeték
+Workstation	Munkaállomás
 Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év

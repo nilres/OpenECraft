@@ -297,6 +297,7 @@ Jumper	Silta
 Junction box with terminals	Jakorasia liittimillä
 Junction box with terminals three-phase	Jakorasia liittimillä kolmivaiheinen
 Key	Avain
+Key of the setting, e.g. project.warn_moved or warn_moved	Asetuksen avain, esim. project.warn_moved tai warn_moved
 Kind	Laji
 Language	Kieli
 Languages	Kielet
@@ -425,6 +426,7 @@ None	Ei mitään
 Not OK	Ei OK
 Not a language code: {}	Ei kielikoodi: {}
 Not a macro file: {}	Ei makrotiedosto: {}
+Not a settings file: {}	Ei asetustiedosto: {}
 Not a symbol id: {}	Ei symbolin tunnus: {}
 Not a title block file: {}	Ei nimiötiedosto: {}
 Not a valid rule set file: {}	Ei kelvollinen sääntökokoelmatiedosto: {}
@@ -781,6 +783,7 @@ Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown scheme: {}	Tuntematon skeema: {}
 Unknown segment	Tuntematon segmentti
+Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
 Update	Päivitä

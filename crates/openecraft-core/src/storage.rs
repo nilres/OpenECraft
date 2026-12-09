@@ -34,6 +34,7 @@ pub mod graphics;
 pub mod library;
 pub mod merge;
 pub mod part_file;
+pub mod stamps;
 
 pub use canonical::canonical;
 
@@ -520,11 +521,19 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
                         } else {
                             files.insert(name, structure_refs::pages_scope(|| graphics::engineering_file(pg))?);
                         }
-                        if was.is_some_and(|was| Graphics::of(was) == gfx) {
-                            kept.pages.insert(drawn);
-                        } else if !gfx.is_empty() || was.is_some() {
+                        match gfx {
+                            // Graphics on disk stay as their file is (none until pages load on demand).
+                            None => {
+                                kept.pages.insert(drawn);
+                            }
+                            Some(gfx) if was.and_then(|was| Graphics::of(was)).is_some_and(|was| was == gfx) => {
+                                kept.pages.insert(drawn);
+                            }
                             // A page that had drawn content keeps its file ([`graphics::stay`]).
-                            files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
+                            Some(gfx) if pg.has_graphics() || was.is_some() => {
+                                files.insert(drawn, structure_refs::pages_scope(|| canonical(&gfx))?);
+                            }
+                            Some(_) => {}
                         }
                     }
                     index.pages.push(pg.id.to_string());
