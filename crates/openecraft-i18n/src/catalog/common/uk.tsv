@@ -395,6 +395,7 @@ No circuits found	Кола не знайдено
 No connection point {}	Немає точки підключення {}
 No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
+No fixing {}	Немає кріплення {}
 No item with id {}	Немає елемента з ідентифікатором {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
@@ -408,6 +409,7 @@ No parts found	Виробів не знайдено
 No planned device {}	Немає запланованого пристрою {}
 No plug {}	Немає штекера {}
 No project is open: use open_project or new_project first	Жоден проєкт не відкрито: спочатку використайте open_project або new_project
+No protection {}	Немає захисту {}
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
 No report block {}	Немає блоку звітів {}
@@ -415,7 +417,10 @@ No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
 No station {}	Немає станції {}
 No such PV array	Немає такого фотоелектричного поля
+No such building	Немає такої будівлі
+No such level	Немає такого рівня
 No such page	Такої сторінки немає
+No such roof	Немає такого даху
 No such section	Такого розділу немає
 No symbol with id {}	Немає символу з ідентифікатором {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
@@ -474,6 +479,7 @@ Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
+Page name {} is used more than once: cross references are ambiguous	Назва сторінки {} використовується кілька разів: перехресні посилання неоднозначні
 Page names, separated by ','	Назви сторінок через ','
 Page properties	Властивості сторінки
 Page templates	Шаблони сторінок
@@ -583,6 +589,7 @@ Reason for the test	Причина випробування
 Rectangle	Прямокутник
 Rectangular	Прямокутний
 Redo	Повторити
+Reference drawings	Опорні креслення
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Позначення (J1) або префікси позначень (J) компонентів, контакти яких стають точками підключення, через кому (за замовчуванням: роз’єми)
 Refresh	Оновити
 Register entry	Запис у реєстрі
@@ -689,6 +696,7 @@ Sort by	Сортувати за
 Source	Джерело
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
+Standards	Стандарти
 Start	Пуск
 Start page	Початкова сторінка
 Started	Розпочато
@@ -774,6 +782,7 @@ Unknown field: {}	Невідоме поле: {}
 Unknown format: {}	Невідомий формат: {}
 Unknown function definition: {}	Невідоме визначення функції: {}
 Unknown language: {}	Невідома мова: {}
+Unknown node: {}	Невідомий вузол: {}
 Unknown option {}	Невідомий параметр {}
 Unknown parameter: {}	Невідомий параметр: {}
 Unknown part: {}	Невідомий виріб: {}
@@ -782,6 +791,7 @@ Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown scheme: {}	Невідома схема: {}
 Unknown segment	Невідомий сегмент
+Unknown segment: {}	Невідома ділянка: {}
 Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
@@ -850,6 +860,7 @@ yes	так
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
+{} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} is not defined	{} не визначено
 {} mm	{} мм

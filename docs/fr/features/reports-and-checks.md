@@ -163,7 +163,9 @@ révisions et qui a approuvé la dernière révision.
 gauche et à droite, en haut et en bas séparément si besoin), les colonnes et les lignes
 des renvois et leurs bandes, aussi répétées à droite de la zone de dessin et en dessous
 (*Repères de lignes aussi à droite*, *Repères de colonnes aussi en bas* ; `set_frame` avec
-`margin_y`, `right_strip`, `bottom_strip`).
+`margin_y`, `right_strip`, `bottom_strip`). Un cadre pris dans une norme du projet
+(*Normes* ci-dessous) est listé avec sa norme et ne peut pas être modifié : copiez-le pour
+le modifier.
 **Tampon** : un grand texte en travers de chaque page qui suit le circuit d'approbation
 des révisions, par exemple BROUILLON pendant qu'une révision est préparée, POUR
 APPROBATION en relecture, rien (ou TEL QUE CONSTRUIT) une fois validée (*Formulaires ›
@@ -171,7 +173,8 @@ Cartouches › Tampon*, `set_stamp`).
 **Bibliothèque de l'entreprise** : les cartouches, schémas de rapport et cadres propres
 au projet sont publiés sur le serveur d'articles et chargés dans d'autres projets
 (*Cartouches › Bibliothèque de l'entreprise*, `parts_company_forms` (`publish`) ; la
-publication demande le droit de modifier les catalogues). Les formulaires de rapport
+publication demande le droit de modifier les catalogues) ; les cadres qu'une norme du
+projet a sont écartés du chargement et cités. Les formulaires de rapport
 choisissent les colonnes, leur ordre (commande `move_report_column` pour les rapports
 intégrés), le titre et les lignes par page de rapport,
 l'alignement de chaque colonne, les colonnes totalisées dans une ligne de total sous la
@@ -218,3 +221,11 @@ entre projets. Commandes :
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message` ;
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
+
+**Normes** (vérification `standards`) : un projet peut chercher ses cadres, macros 3D,
+modèles de page et sa table de styles de tracé dans une liste ordonnée de normes placées
+avant General (`set_standards`). La vérification avertit quand un cadre utilisé par les pages
+vient d'une norme plus bas dans la liste que la première qui a
+des éléments de son type, afin qu'un cadre d'une norme inférieure ne soit pas pris par
+erreur ; un élément épinglé à une norme (`pin_library_item`), General compris, est voulu et
+n'est pas signalé.

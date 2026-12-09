@@ -67,13 +67,19 @@ impl ModelOptions {
 
 /// Ids of a page's items (not the page itself).
 pub fn item_ids(pg: &Page) -> Vec<u64> {
+    item_ids_with(pg, pg.graphics())
+}
+
+/// Ids of a page's items, the drawn ones read from `g`, the graphics of `pg` (of
+/// [`Page::with_graphics`] for a reader of the whole project); in the order of [`item_ids_mut`].
+pub fn item_ids_with(pg: &Page, g: page_graphics::PageGraphics<'_>) -> Vec<u64> {
     let mut ids: Vec<u64> = pg.symbols.iter().map(|x| x.id).collect();
     ids.extend(pg.wires.iter().map(|x| x.id));
     ids.extend(pg.texts.iter().map(|x| x.id));
-    ids.extend(pg.shapes.iter().map(|x| x.id));
-    ids.extend(pg.dimensions.iter().map(|x| x.id));
-    ids.extend(pg.images.iter().map(|x| x.id));
-    ids.extend(pg.ref_drawings.iter().map(|x| x.id));
+    ids.extend(g.shapes().iter().map(|x| x.id));
+    ids.extend(g.dimensions().iter().map(|x| x.id));
+    ids.extend(g.images().iter().map(|x| x.id));
+    ids.extend(g.ref_drawings().iter().map(|x| x.id));
     ids.extend(pg.conn_defs.iter().map(|x| x.id));
     ids.extend(pg.cable_defs.iter().map(|x| x.id));
     ids.extend(pg.junctions.iter().map(|x| x.id));
@@ -81,8 +87,9 @@ pub fn item_ids(pg: &Page) -> Vec<u64> {
     ids
 }
 
-/// Calls `f` with the id of each item of a page (not the page itself), in the order of
-/// [`item_ids`], to give them new ones.
+/// Hands the id of every item of a page to `f`, in the order of [`item_ids`]: the one walk of
+/// those that give items new ids (the repair of duplicate ids, a page taken from another
+/// project, an inserted subproject).
 pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
     pg.symbols.iter_mut().for_each(|x| f(&mut x.id));
     pg.wires.iter_mut().for_each(|x| f(&mut x.id));
