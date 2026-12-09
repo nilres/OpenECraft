@@ -510,15 +510,10 @@ pub fn print_html(html: &str) -> Result<(), String> {
     }
 }
 
-/// What a point of a window on a screen of `native_pixels_per_point` covers in the space
-/// the screens share, where the windows of the app are compared with each other: macOS
-/// lays its screens out in points, Windows and X11 in physical pixels.
-pub fn screen_scale(native_pixels_per_point: f32) -> f32 {
-    if cfg!(target_os = "macos") {
-        1.0
-    } else {
-        native_pixels_per_point
-    }
+/// Whether the system lays its screens out in points (macOS), not in physical pixels
+/// (Windows, X11): the space the windows of the app are compared in.
+pub fn screens_in_points() -> bool {
+    cfg!(target_os = "macos")
 }
 
 /// The command that opens a file with the default application of the system: the

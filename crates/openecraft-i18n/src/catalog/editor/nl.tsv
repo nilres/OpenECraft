@@ -2610,6 +2610,7 @@ The logo is fitted into this area keeping its aspect ratio	Het logo wordt met be
 The logo of the project properties, e.g. the customer's	Het logo uit de projecteigenschappen, bijv. dat van de klant
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	De logo's van de catalogi van de fabrikanten op de artikelserver, naast de details van een artikel
 The macro library has no page macros (Macros › Save page as macro…).	De macrobibliotheek heeft geen paginamacro's (Macro's › Pagina opslaan als macro…).
+The main project is closed: nothing can be copied into it.	Het hoofdproject is gesloten: er kan niets naartoe worden gekopieerd.
 The messages of the project check go along with the request	De meldingen van de projectcontrole gaan mee met de aanvraag
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Het midden van het aanzicht op de pagina in mm vanaf de linkerbovenhoek van het tekengebied; anders naast de andere aanzichten
 The model declined the request.	Het model heeft de aanvraag geweigerd.
@@ -2644,6 +2645,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	Het project is gewijzigd sinds de zoekopdracht.
 The project check	De projectcontrole
 The project data is locked by {}: the properties cannot be changed now.	De projectgegevens zijn vergrendeld door {}: de eigenschappen kunnen nu niet worden gewijzigd.
+The project data of {} is locked by {}: nothing can be copied into it.	De projectgegevens van {} zijn vergrendeld door {}: er kan niets naartoe worden gekopieerd.
 The project database needs the desktop version: the browser cannot search folders.	De projectdatabase vereist de desktopversie: de browser kan geen mappen doorzoeken.
 The project folder has a new project ID	De projectmap heeft een nieuwe project-ID
 The project has no reference drawings	Het project heeft geen referentietekeningen
@@ -2689,6 +2691,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Hun plaatsen, mat
 Theme	Thema
 There are several planned devices {} in the segment: change the tag of one of them	Er zijn meerdere geplande apparaten {} in het segment: wijzig de aanduiding van een ervan
 There are several segments {}: rename one of them	Er zijn meerdere segmenten {}: hernoem er een
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Deze opties zijn meegekomen zonder hun configuratorvoorwaarde, die het doel niet heeft of waaraan het niet voldoet: {}
 These settings are edited in their panes:	Deze instellingen worden in hun panelen bewerkt:
 Thickness	Dikte
 Thinner air needs more air flow	IJlere lucht vereist een grotere luchtstroom

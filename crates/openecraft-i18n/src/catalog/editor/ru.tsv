@@ -2609,6 +2609,7 @@ The logo is fitted into this area keeping its aspect ratio	Логотип впи
 The logo of the project properties, e.g. the customer's	Логотип из свойств проекта, например логотип заказчика
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипы каталогов производителей на сервере изделий, рядом со сведениями об изделии
 The macro library has no page macros (Macros › Save page as macro…).	В библиотеке макросов нет макросов листов (Макросы › Сохранить лист как макрос…).
+The main project is closed: nothing can be copied into it.	Основной проект закрыт: в него ничего нельзя скопировать.
 The messages of the project check go along with the request	Сообщения проверки проекта прилагаются к запросу
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вида на странице в мм от левого верхнего угла области чертежа; иначе рядом с другими видами
 The model declined the request.	Модель отклонила запрос.
@@ -2643,6 +2644,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	Проект изменился после поиска.
 The project check	Проверка проекта
 The project data is locked by {}: the properties cannot be changed now.	Данные проекта заблокированы пользователем {}: свойства сейчас изменить нельзя.
+The project data of {} is locked by {}: nothing can be copied into it.	Данные проекта {} заблокированы пользователем {}: в него ничего нельзя скопировать.
 The project database needs the desktop version: the browser cannot search folders.	Для базы данных проектов требуется настольная версия: браузер не может просматривать папки.
 The project folder has a new project ID	У папки проекта новый ID проекта
 The project has no reference drawings	В проекте нет опорных чертежей
@@ -2688,6 +2690,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Их места, 
 Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	В сегменте несколько запланированных устройств {}: измените обозначение одного из них
 There are several segments {}: rename one of them	Есть несколько сегментов {}: переименуйте один из них
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Эти опции скопированы без условия конфигуратора, которого в цели нет или которое там не выполняется: {}
 These settings are edited in their panes:	Эти настройки изменяются в их панелях:
 Thickness	Толщина
 Thinner air needs more air flow	Разреженный воздух требует большего расхода воздуха

@@ -2610,6 +2610,7 @@ The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dett
 The logo of the project properties, e.g. the customer's	Logoet fra projektegenskaberne, f.eks. kundens
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logoerne for producenternes kataloger på artikelserveren, ved siden af en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har ingen sidemakroer (Makroer › Gem side som makro…).
+The main project is closed: nothing can be copied into it.	Hovedprojektet er lukket: intet kan kopieres ind i det.
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
 The model declined the request.	Modellen afviste anmodningen.
@@ -2644,6 +2645,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
+The project data of {} is locked by {}: nothing can be copied into it.	Projektdataene for {} er låst af {}: intet kan kopieres ind i det.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project has no reference drawings	Projektet har ingen referencetegninger
@@ -2689,6 +2691,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Deres placeringer
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Der er flere planlagte enheder {} i segmentet: ændr mærkningen af en af dem
 There are several segments {}: rename one of them	Der er flere segmenter {}: omdøb et af dem
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Disse indstillinger kom med uden deres konfiguratorbetingelse, som målet ikke har eller ikke opfylder: {}
 These settings are edited in their panes:	Disse indstillinger redigeres i deres paneler:
 Thickness	Tykkelse
 Thinner air needs more air flow	Tyndere luft kræver større luftstrøm

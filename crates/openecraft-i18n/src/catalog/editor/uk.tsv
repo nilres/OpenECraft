@@ -2609,6 +2609,7 @@ The logo is fitted into this area keeping its aspect ratio	Логотип впи
 The logo of the project properties, e.g. the customer's	Логотип із властивостей проєкту, наприклад логотип замовника
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипи каталогів виробників на сервері виробів, поруч із відомостями про виріб
 The macro library has no page macros (Macros › Save page as macro…).	Бібліотека макросів не містить макросів сторінок (Макроси › Зберегти сторінку як макрос…).
+The main project is closed: nothing can be copied into it.	Основний проєкт закрито: до нього нічого не можна скопіювати.
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вигляду на сторінці в мм від лівого верхнього кута області креслення; інакше поруч з іншими виглядами
 The model declined the request.	Модель відхилила запит.
@@ -2643,6 +2644,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	Проєкт змінився після пошуку.
 The project check	Перевірка проєкту
 The project data is locked by {}: the properties cannot be changed now.	Дані проєкту заблокував користувач {}: властивості зараз змінити не можна.
+The project data of {} is locked by {}: nothing can be copied into it.	Дані проєкту {} заблоковано користувачем {}: до нього нічого не можна скопіювати.
 The project database needs the desktop version: the browser cannot search folders.	Для бази даних проєктів потрібна настільна версія: браузер не може шукати в папках.
 The project folder has a new project ID	Папка проєкту має новий ID проєкту
 The project has no reference drawings	У проєкті немає опорних креслень
@@ -2688,6 +2690,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Їхні місц
 Theme	Тема
 There are several planned devices {} in the segment: change the tag of one of them	У сегменті кілька запланованих пристроїв {}: змініть позначення одного з них
 There are several segments {}: rename one of them	Є кілька сегментів {}: перейменуйте один із них
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Ці опції скопійовано без умови конфігуратора, якої в цілі немає або яка там не виконується: {}
 These settings are edited in their panes:	Ці параметри змінюються в їхніх панелях:
 Thickness	Товщина
 Thinner air needs more air flow	Розріджене повітря потребує більшої витрати повітря

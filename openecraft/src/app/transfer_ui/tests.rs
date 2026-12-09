@@ -129,6 +129,33 @@ fn nothing_is_copied_into_a_shared_main_project_the_user_may_only_view_or_onto_a
     assert!(error && note.contains("ben"), "{note}");
     app.copy_pages_to(&ctx, &[page.id], MAIN);
     assert_eq!(app.session_of(MAIN).unwrap().prj.pages.len(), main.pages.len() + 1, "new pages are no page held");
+    // The project data held by another user: neither pages nor objects come in.
+    let main = app.session_of(MAIN).unwrap().prj.clone();
+    app.remote.shared.as_mut().unwrap().locks.push(Lock { target: Target::Project, user: "carl".into(), session: "s3".into() });
+    app.copy_pages_to(&ctx, &[page.id], MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, main);
+    let (note, error) = last_note(&app);
+    assert!(error && note.contains("carl"), "{note}");
+    assert!(app.describe_copy(page_dnd::Dragged::Page(app.session.prj.pages.iter().position(|p| p.id == page.id).unwrap()), MAIN).is_err(), "the drag shows it");
+    app.remote.shared.as_mut().unwrap().locks.retain(|l| l.target != Target::Page(held));
+    app.copy_objects_to(&ctx, page.id, &one, MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, main);
+}
+
+#[test]
+fn nothing_is_copied_into_the_main_project_while_it_is_closed() {
+    let (mut app, ctx, n) = two_projects();
+    app.close_project();
+    app.activate(n);
+    app.session.edit(openecraft_core::engine::Origin::Editor, "test", |prj| *prj = openecraft_core::sample::demo_project());
+    assert!(app.copy_targets().is_empty(), "the main window shows File › Start");
+    let i = app.session.prj.pages.iter().position(|p| p.kind == PageKind::Schematic && !p.symbols.is_empty()).unwrap();
+    assert!(app.describe_copy(page_dnd::Dragged::Page(i), MAIN).is_err());
+    let before = app.session_of(MAIN).unwrap().prj.clone();
+    let id = app.session.prj.pages[i].id;
+    app.copy_pages_to(&ctx, &[id], MAIN);
+    assert_eq!(app.session_of(MAIN).unwrap().prj, before);
+    assert!(last_note(&app).1);
 }
 
 #[test]

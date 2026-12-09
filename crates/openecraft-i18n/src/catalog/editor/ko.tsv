@@ -2564,6 +2564,7 @@ The logo is fitted into this area keeping its aspect ratio	로고는 가로세�
 The logo of the project properties, e.g. the customer's	프로젝트 속성의 로고(예: 고객의 로고)
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	부품 서버에 있는 제조업체 카탈로그의 로고를 부품 세부 정보 옆에 표시
 The macro library has no page macros (Macros › Save page as macro…).	매크로 라이브러리에 페이지 매크로가 없습니다(매크로 › 페이지를 매크로로 저장…).
+The main project is closed: nothing can be copied into it.	기본 프로젝트가 닫힘 상태입니다. 아무것도 복사할 수 없습니다.
 The messages of the project check go along with the request	프로젝트 검사 메시지를 요청과 함께 보냅니다
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	도면 영역 왼쪽 위 모서리로부터 페이지 위 뷰의 중심(mm). 그렇지 않으면 다른 뷰 옆
 The model declined the request.	모델이 요청을 거부했습니다.
@@ -2597,6 +2598,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	검색 이후 프로젝트가 변경되었습니다.
 The project check	프로젝트 검사
 The project data is locked by {}: the properties cannot be changed now.	프로젝트 데이터를 {}이(가) 잠갔습니다. 지금은 속성을 변경할 수 없습니다.
+The project data of {} is locked by {}: nothing can be copied into it.	{}의 프로젝트 데이터가 {}에 의해 잠겨 있습니다. 아무것도 복사할 수 없습니다.
 The project database needs the desktop version: the browser cannot search folders.	프로젝트 데이터베이스에는 데스크톱 버전이 필요합니다. 브라우저에서는 폴더를 검색할 수 없습니다.
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
 The project has no reference drawings	프로젝트에 참조 도면이 없습니다
@@ -2641,6 +2643,7 @@ Their places, sizes and busbars are set in the Buildings pane.	위치, 치수 �
 Theme	테마
 There are several planned devices {} in the segment: change the tag of one of them	세그먼트에 계획된 장치 {}이(가) 여러 개 있습니다. 그중 하나의 태그를 바꾸십시오
 There are several segments {}: rename one of them	세그먼트 {}이(가) 여러 개 있습니다. 그중 하나의 이름을 바꾸십시오
+These options came along without their configurator condition, which the target does not have or does not meet: {}	이 옵션은 구성기 조건 없이 복사되었습니다. 대상에 해당 조건이 없거나 조건을 충족하지 않습니다: {}
 These settings are edited in their panes:	이 설정은 각 창에서 편집합니다:
 Thickness	두께
 Thinner air needs more air flow	공기가 희박하면 더 많은 풍량이 필요합니다

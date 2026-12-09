@@ -5,9 +5,11 @@ use openecraft_core::transfer::{self, Copied};
 use crate::projects::{PageDrop, Projects};
 
 impl App {
-    /// The other open projects a page or the selection can be copied into, with their names.
+    /// The other open projects a page or the selection can be copied into, with their names:
+    /// not the main window's while its project is closed (File › Start covers an empty one).
     pub(super) fn copy_targets(&self) -> Vec<(u32, String)> {
-        self.projects.ids().iter().copied().filter(|n| *n != self.current && self.parked.iter().any(|p| p.project == *n)).map(|n| (n, self.project_label(n))).collect()
+        let open = |n: u32| n != crate::projects::MAIN || !self.closed;
+        self.projects.ids().iter().copied().filter(|n| *n != self.current && open(*n) && self.parked.iter().any(|p| p.project == *n)).map(|n| (n, self.project_label(n))).collect()
     }
 
     /// Whether Copy to project has something to copy: the selection, or else the current
@@ -51,18 +53,25 @@ impl App {
         }
     }
 
-    /// Why nothing may be copied into the open project `to`, or onto its page `page`: the
-    /// rights of the main project on the project server (`to` is the main project), a
-    /// page locked by another user.
+    /// Why nothing may be copied into the open project `to`, or onto its page `page`, when
+    /// `to` is the main project: it is closed, the rights of the main project on the
+    /// project server, its project data or the page locked by another user.
     fn copy_refused(&self, to: u32, page: Option<usize>) -> Option<String> {
         if to != crate::projects::MAIN {
             return None;
+        }
+        if self.closed {
+            return Some(tr("The main project is closed: nothing can be copied into it.").to_string());
         }
         let name = self.plain_name(to);
         if self.remote.viewer() {
             return Some(tr_fmt!("You may only view {}: nothing can be copied into it.", name));
         }
         let sh = self.remote.shared.as_ref()?;
+        // New pages and the data of devices, parts and symbols are project data.
+        if let Some(holder) = sh.holder(openecraft_core::collab::Target::Project) {
+            return Some(tr_fmt!("The project data of {} is locked by {}: nothing can be copied into it.", name, holder.user));
+        }
         let pg = self.session_of(to)?.prj.pages.get(page?)?;
         let holder = sh.holder(openecraft_core::collab::Target::Page(pg.id))?;
         Some(tr_fmt!("Page {} is locked by {}: nothing can be copied onto it.", pg.name, holder.user))
@@ -145,12 +154,13 @@ impl App {
             1 => Some(tr_fmt!("{} was taken there and is now {}.", r.renamed[0].0, r.renamed[0].1)),
             n => Some(tr_fmt!("{} names were taken there and were given new ones.", n)),
         };
+        let unconditioned = (!r.unconditioned.is_empty()).then(|| tr_fmt!("These options came along without their configurator condition, which the target does not have or does not meet: {}", r.unconditioned.join(", ")));
         let unlinked = match r.unlinked.len() {
             0 => None,
             1 => Some(tr("1 reference drawing lost the link to its file: link it again.").to_string()),
             n => Some(tr_fmt!("{} reference drawings lost the link to their files: link them again.", n)),
         };
-        let text = std::iter::once(text).chain(renamed).chain(unlinked).collect::<Vec<_>>().join("\n");
+        let text = std::iter::once(text).chain(renamed).chain(unconditioned).chain(unlinked).collect::<Vec<_>>().join("\n");
         self.notify(ctx, text);
     }
 
@@ -176,11 +186,13 @@ impl App {
 
 /// A rectangle of a window in the space the screens share.
 fn on_screen(r: egui::Rect, v: &egui::ViewportInfo, zoom: f32) -> egui::Rect {
-    Projects::on_screen(r, openecraft_ui::io::screen_scale(v.native_pixels_per_point.unwrap_or(1.0)), zoom)
+    Projects::on_screen(r, Projects::screen_scale(v.native_pixels_per_point.unwrap_or(1.0), openecraft_ui::io::screens_in_points()), zoom)
 }
 
 /// The content rectangles of the windows a page can be dropped onto, in the space the
 /// screens share: not those minimized or hidden by other windows, which keep their place.
+/// Only macOS tells that a window is hidden; windows of other applications and other
+/// virtual desktops are not known elsewhere, so a window under them still takes the page.
 fn drop_rects(viewports: &egui::ViewportIdMap<egui::ViewportInfo>, zoom: f32) -> Vec<(egui::ViewportId, egui::Rect)> {
     viewports.iter().filter(|(_, v)| v.minimized != Some(true) && v.occluded != Some(true)).filter_map(|(id, v)| Some((*id, on_screen(v.inner_rect?, v, zoom)))).collect()
 }

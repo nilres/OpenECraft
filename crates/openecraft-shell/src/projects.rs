@@ -119,32 +119,53 @@ impl Projects {
 
     /// Where a page dragged from the window `from` (`None`: the main window) and released
     /// at `at` is dropped: into the project of the top window under it, by the order the
-    /// windows last had the focus. Where a window that never had the focus lies under the
-    /// pointer with others, which is on top is not known. `rects` are the windows' content
-    /// rectangles on the screen; `at` and `rects` in the space the screens share
-    /// ([`Projects::on_screen`]).
+    /// windows last had the focus. A window that never had the focus counts as below the
+    /// window the drag comes from (which has the focus); without that window under the
+    /// pointer, which is on top is not known where windows that would take the page
+    /// differently lie under it with one that never had the focus. `rects` are the
+    /// windows' content rectangles on the screen; `at` and `rects` in the space the
+    /// screens share ([`Projects::on_screen`]).
     pub fn drop_target(&self, windows: &PaneWindows, rects: &[(Option<u32>, egui::Rect)], from: Option<u32>, at: egui::Pos2) -> PageDrop {
         let under: Vec<Option<u32>> = rects.iter().filter(|(_, r)| r.contains(at)).map(|(w, _)| *w).collect();
         let rank = |w: &Option<u32>| self.raised.iter().position(|r| r == w);
-        let top = match under.as_slice() {
-            [] => return PageDrop::Here,
-            [one] => *one,
-            _ => match under.iter().map(|w| rank(w).map(|r| (r, *w))).collect::<Option<Vec<_>>>() {
-                // Each window is once in the order: the highest rank is on top.
-                Some(ranked) => ranked.into_iter().max_by_key(|(r, _)| *r).map(|(_, w)| w).unwrap_or(from),
-                None => return PageDrop::Unclear,
-            },
+        let outcome = |w: Option<u32>| {
+            if w == from {
+                return PageDrop::Here;
+            }
+            Self::project_of_window(windows, w).filter(|p| self.open.contains(p)).map_or(PageDrop::Here, PageDrop::Into)
         };
-        if top == from {
-            return PageDrop::Here;
+        // Each window is once in the order: the highest rank is on top.
+        let top = under.iter().filter_map(|w| rank(w).map(|r| (r, *w))).max_by_key(|(r, _)| *r).map(|(_, w)| w);
+        let unranked: Vec<Option<u32>> = under.iter().copied().filter(|w| rank(w).is_none()).collect();
+        match (top, unranked.as_slice()) {
+            (None, []) => PageDrop::Here,
+            (Some(w), []) => outcome(w),
+            (None, [w]) => outcome(*w),
+            (Some(w), _) if under.contains(&from) && rank(&from).is_some() => outcome(w),
+            (top, _) => {
+                let mut outcomes = unranked.iter().copied().chain(top).map(outcome);
+                let first = outcomes.next().unwrap_or(PageDrop::Here);
+                if outcomes.all(|o| o == first) { first } else { PageDrop::Unclear }
+            }
         }
-        Self::project_of_window(windows, top).filter(|p| self.open.contains(p)).map_or(PageDrop::Here, PageDrop::Into)
+    }
+
+    /// What a point of a window on a screen of `native_pixels_per_point` covers in the
+    /// space the screens share, where the windows of the app are compared with each other:
+    /// a point on macOS, which lays its screens out in points (`in_points`,
+    /// `openecraft_ui::io::screens_in_points`), the screen's pixels per point on Windows
+    /// and X11, which lay them out in physical pixels.
+    pub fn screen_scale(native_pixels_per_point: f32, in_points: bool) -> f32 {
+        if in_points {
+            1.0
+        } else {
+            native_pixels_per_point
+        }
     }
 
     /// A point or rectangle of a window in the space the screens share: egui gives them in
     /// the points of the window, times the zoom; `scale` is what a point of the window
-    /// covers in that space (`openecraft_ui::io::screen_scale`: its screen's pixels per
-    /// point on Windows and X11, 1 on macOS, which lays its screens out in points).
+    /// covers in that space ([`Projects::screen_scale`]).
     pub fn on_screen(rect: egui::Rect, scale: f32, zoom: f32) -> egui::Rect {
         rect * (scale * zoom)
     }

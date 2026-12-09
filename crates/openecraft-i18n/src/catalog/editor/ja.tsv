@@ -2567,6 +2567,7 @@ The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を
 The logo of the project properties, e.g. the customer's	プロジェクトのプロパティのロゴ（例: 顧客のロゴ）
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部品サーバーにあるメーカーのカタログのロゴを、部品の詳細の横に表示します
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
+The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。
@@ -2600,6 +2601,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
 The project data is locked by {}: the properties cannot be changed now.	プロジェクトデータは {} によってロックされています: 現在プロパティは変更できません。
+The project data of {} is locked by {}: nothing can be copied into it.	{} のプロジェクトデータは {} によってロックされています。ここには何もコピーできません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
 The project has no reference drawings	プロジェクトに参照図面はありません
@@ -2645,6 +2647,7 @@ Their places, sizes and busbars are set in the Buildings pane.	位置、寸法�
 Theme	テーマ
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
+These options came along without their configurator condition, which the target does not have or does not meet: {}	これらのオプションは構成条件なしでコピーされました。コピー先にその条件がないか、条件を満たしていません: {}
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
 Thickness	厚さ
 Thinner air needs more air flow	空気が薄いほど多くの風量が必要です

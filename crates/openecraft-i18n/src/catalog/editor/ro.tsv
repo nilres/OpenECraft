@@ -2610,6 +2610,7 @@ The logo is fitted into this area keeping its aspect ratio	Sigla este încadrat�
 The logo of the project properties, e.g. the customer's	Sigla din proprietățile proiectului, de ex. cea a clientului
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logourile cataloagelor producătorilor de pe serverul de articole, lângă detaliile unui articol
 The macro library has no page macros (Macros › Save page as macro…).	Biblioteca de macro-uri nu are macro-uri de pagină (Macro-uri › Salvare pagină ca macro…).
+The main project is closed: nothing can be copied into it.	Proiectul principal este închis: nu se poate copia nimic în el.
 The messages of the project check go along with the request	Mesajele verificării proiectului însoțesc cererea
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Mijlocul vederii pe pagină în mm din colțul stânga sus al zonei de desen; altfel lângă celelalte vederi
 The model declined the request.	Modelul a refuzat cererea.
@@ -2643,6 +2644,7 @@ The program the PLC runs in the simulation (Structured Text) and its inputs, out
 The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
+The project data of {} is locked by {}: nothing can be copied into it.	Datele proiectului {} sunt blocate de {}: nu se poate copia nimic în el.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou
 The project has no reference drawings	Proiectul nu are desene de referință
@@ -2688,6 +2690,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Locurile, dimensi
 Theme	Temă
 There are several planned devices {} in the segment: change the tag of one of them	În segment există mai multe dispozitive planificate {}: schimbați marcajul unuia dintre ele
 There are several segments {}: rename one of them	Există mai multe segmente {}: redenumiți unul dintre ele
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Aceste opțiuni au fost copiate fără condiția lor de configurator, pe care ținta nu o are sau nu o îndeplinește: {}
 These settings are edited in their panes:	Aceste setări se editează în panourile lor:
 Thickness	Grosime
 Thinner air needs more air flow	Aerul mai rarefiat necesită un debit de aer mai mare

@@ -85,9 +85,9 @@ impl App {
             self.page_drag.screen = Some(at);
         }
         // Held over the window of another project, on top where it lies, the page is
-        // copied there.
-        let elsewhere = match (dragged, self.page_drag.screen) {
-            (Dragged::Page(_), Some(at)) => self.page_drop_project(&ctx, at),
+        // copied there; over a place of its own list it is moved, whatever lies behind.
+        let elsewhere = match (dragged, self.page_drag.screen, drop) {
+            (Dragged::Page(_), Some(at), None) => self.page_drop_project(&ctx, at),
             _ => PageDrop::Here,
         };
         let key = (self.current, dragged, drop, elsewhere);
@@ -139,11 +139,13 @@ impl App {
                     }
                     return None;
                 }
-                (_, Err(e)) => {
-                    self.notify_error(&ctx, e.clone());
+                // Refused, or unclear (always described as an error).
+                (_, text) => {
+                    if let Err(e) = text {
+                        self.notify_error(&ctx, e.clone());
+                    }
                     return None;
                 }
-                (PageDrop::Unclear, Ok(_)) => return None,
             }
             // Released outside the window where the system does not tell where the windows
             // are (Wayland): the way that copies without them.

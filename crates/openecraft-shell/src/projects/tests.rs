@@ -138,17 +138,39 @@ fn a_window_of_panes_that_shows_the_main_projects_page_takes_the_page_into_the_m
 }
 
 #[test]
-fn a_window_that_never_had_the_focus_makes_an_overlap_unclear() {
-    let (mut projects, windows, _main, a) = two_projects();
+fn a_window_that_never_had_the_focus_lies_below_the_window_the_drag_comes_from() {
+    let (mut projects, mut windows, mut main, a) = two_projects();
     let win = windows.of_project(a).unwrap();
     let r = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(w, h));
     let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(win), r(500.0, 100.0, 600.0, 500.0))];
-    // The main window had the focus, A's window over it never.
+    let both = egui::pos2(700.0, 300.0);
+    // Nothing had the focus yet: which window is on top is not known.
+    assert_eq!(projects.drop_target(&windows, &rects, None, both), PageDrop::Unclear);
+    // The main window had the focus (the drag starts there), A's window behind it never:
+    // the page stays, so that it can be moved in its own list.
     projects.raise(None);
-    assert_eq!(projects.drop_target(&windows, &rects, None, egui::pos2(700.0, 300.0)), PageDrop::Unclear);
-    projects.raise(Some(win));
+    assert_eq!(projects.drop_target(&windows, &rects, None, both), PageDrop::Here);
+    // A window of panes that follows the project in front, behind the maximised main
+    // window, never had the focus: a drag in the main window stays there.
+    let tools = windows.open(&mut main, Pane::LayoutView).unwrap();
+    let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(tools), r(0.0, 0.0, 600.0, 500.0))];
+    assert_eq!(projects.drop_target(&windows, &rects, None, egui::pos2(100.0, 100.0)), PageDrop::Here);
+}
+
+#[test]
+fn windows_under_the_pointer_that_take_the_page_alike_make_no_overlap_unclear() {
+    let (mut projects, mut windows, mut main, a) = two_projects();
+    let win = windows.of_project(a).unwrap();
+    let tools = windows.open(&mut main, Pane::LayoutView).unwrap();
+    let r = |x: f32, y: f32, w: f32, h: f32| egui::Rect::from_min_size(egui::pos2(x, y), egui::vec2(w, h));
+    let rects = [(None, r(0.0, 0.0, 1000.0, 800.0)), (Some(win), r(1100.0, 0.0, 600.0, 500.0)), (Some(tools), r(1200.0, 100.0, 300.0, 300.0))];
     projects.raise(None);
-    assert_eq!(projects.drop_target(&windows, &rects, None, egui::pos2(700.0, 300.0)), PageDrop::Here);
+    // From the main window over A's window and a window of panes, neither focused: one
+    // would copy into A, the other not, so it is not known.
+    assert_eq!(projects.drop_target(&windows, &rects, None, egui::pos2(1300.0, 200.0)), PageDrop::Unclear);
+    // From A's window, which never had the focus here, over its own window and the window
+    // of panes: it stays either way.
+    assert_eq!(projects.drop_target(&windows, &rects, Some(win), egui::pos2(1300.0, 200.0)), PageDrop::Here);
 }
 
 #[test]
@@ -198,11 +220,13 @@ fn windows_on_screens_of_different_scales_are_compared_in_pixels() {
     projects.raise(None);
     // Windows: the main window on a screen at 150 %, pixels 0..2560; A's window on one at
     // 100 %, pixels 2560..4480. Egui gives each rectangle in the points of its own window.
-    let main = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(2560.0 / 1.5, 1440.0 / 1.5)), 1.5, 1.0);
-    let other = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(2560.0, 0.0), egui::pos2(4480.0, 1080.0)), 1.0, 1.0);
+    let (hi, lo) = (Projects::screen_scale(1.5, false), Projects::screen_scale(1.0, false));
+    assert_eq!(hi, 1.5, "a point covers the screen's pixels per point");
+    let main = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(2560.0 / 1.5, 1440.0 / 1.5)), hi, 1.0);
+    let other = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(2560.0, 0.0), egui::pos2(4480.0, 1080.0)), lo, 1.0);
     let rects = [(None, main), (Some(win), other)];
     // Released at pixel x 3000: 2000 in the points of the main window.
-    let at = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), 1.5, 1.0).min;
+    let at = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), hi, 1.0).min;
     assert_eq!(at.x, 3000.0);
     assert_eq!(projects.drop_target(&windows, &rects, None, at), PageDrop::Into(a));
     // In points of the main window the point would miss A's window.
@@ -215,12 +239,14 @@ fn on_macos_windows_on_screens_of_different_scales_are_compared_in_points() {
     let win = windows.of_project(a).unwrap();
     projects.raise(None);
     // A Retina screen (2 pixels per point) at points 0..1512 and a screen of 1 pixel per
-    // point right of it; macOS gives both windows' rectangles in these points, its scale
-    // is 1 (`screen_scale`).
-    let main = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1512.0, 982.0)), 1.0, 1.0);
-    let other = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(1600.0, 0.0), egui::pos2(2800.0, 900.0)), 1.0, 1.0);
+    // point right of it; macOS gives both windows' rectangles in these points, so a point
+    // of either covers one there.
+    let (retina, plain) = (Projects::screen_scale(2.0, true), Projects::screen_scale(1.0, true));
+    assert_eq!(retina, 1.0);
+    let main = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1512.0, 982.0)), retina, 1.0);
+    let other = Projects::on_screen(egui::Rect::from_min_max(egui::pos2(1600.0, 0.0), egui::pos2(2800.0, 900.0)), plain, 1.0);
     let rects = [(None, main), (Some(win), other)];
-    let at = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), 1.0, 1.0).min;
+    let at = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), retina, 1.0).min;
     assert_eq!(projects.drop_target(&windows, &rects, None, at), PageDrop::Into(a));
     // Times the Retina screen's scale the point would miss A's window.
     let doubled = Projects::on_screen(egui::Rect::from_min_size(egui::pos2(2000.0, 200.0), egui::Vec2::ZERO), 2.0, 1.0).min;
