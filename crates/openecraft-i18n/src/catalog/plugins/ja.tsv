@@ -365,6 +365,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	ブスバー加工機のプログラム (切断、パンチ穴、曲げ) を生成します
 Give a device tag or a part number	機器記号または部品番号を指定してください
 Give either a page or a building and a level	ページ、または建物とレベルのどちらかを指定してください
+Give x and y or a symbol	x と y、またはシンボルを指定してください
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
@@ -420,6 +421,7 @@ Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
+Invalid region type: {}	無効な領域タイプ: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
@@ -652,6 +654,7 @@ No plot frame named {}	{} という名前の図枠はありません
 No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
 No reference drawing {}	参照図面 {} はありません
+No region with id {}	id {} の領域はありません
 No routed item {}	配線済みのアイテム {} はありません
 No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
 No routing path or reservation {}	配線経路または予約領域 {} はありません
@@ -732,6 +735,7 @@ Other end, e.g. -X1:3	もう一方の端 (例: -X1:3)
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	ほかの主機能 (モータ保護スイッチ、遮断器 …) も補助接点の接点イメージを描画 (既定 false)
 Outer diameter in mm, 0 = estimated	外径 (mm、0 = 推定)
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直線区間の外寸 (mm) (例: 200, 150, 300)
+Outlines on a page whose objects take their structure identifiers and property values	ページ上の輪郭で、その中のオブジェクトが構造識別子とプロパティ値を受け取ります
 Overlap of nibbling hits (0 … 0.9)	ニブリングのヒットの重なり (0 … 0.9)
 PCT loop {} already exists	計装ループ {} は既に存在します
 PLC hardware: stations, cards, bus systems and port connections	PLC ハードウェア: ステーション、カード、バスシステム、ポート接続
@@ -859,6 +863,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
 Rear left corner of the line-up in mm, towards the front	列盤の左後隅 (mm、前方向)
 Reference drawing: its id, or its name if no other has it	参照図面：その ID、または他に同じ名前がなければ名前
+Regions	領域
 Relative humidity of the ambient air in % (0: no condensation check)	周囲空気の相対湿度 (%) (0: 結露チェックなし)
 Release instead of freeze	固定ではなく解除する
 Released pages keep their names: {}	リリース済みのページは名前を保持します: {}

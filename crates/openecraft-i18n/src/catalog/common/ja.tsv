@@ -468,6 +468,7 @@ Packaging quantity	梱包数量
 Page	ページ
 Page description	ページの説明
 Page name as shown by list_pages	list_pages で表示されるページ名
+Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page names, separated by ','	ページ名 (',' 区切り)
 Page properties	ページプロパティ
 Page templates	ページテンプレート

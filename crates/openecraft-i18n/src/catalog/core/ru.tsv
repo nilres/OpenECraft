@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Ревизии, проверка и запросы на изменение
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
+A corner of the region is no finite number	Угол области не является конечным числом
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
@@ -30,6 +31,7 @@ A name expected instead of {}	Вместо {} ожидается имя
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A region needs at least 3 corners	Области нужно не менее 3 углов
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
 A room needs at least four walls	Помещению нужны минимум четыре стены
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Сохранение этого проекта было прервано до завершения. Откройте проект один раз в настольной программе, которая завершит сохранение, а затем снова откройте его здесь.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
 Page name	Имя листа
-Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
 Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
 Page number	Номер листа
 Page order	Порядок листов
@@ -1527,6 +1528,8 @@ Redline	Красная правка
 Redundancy	Резервирование
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорный чертёж (имя или id): страница, которая содержит его в своих координатах, чтобы другая специальность приняла его как внешнюю ссылку
 Reference to another page	Ссылка на другой лист
+Region {} on page {}: {}	Область {} на странице {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	Области {} и {} на странице {} перекрываются, но ни одна не лежит внутри другой
 Relay / contactor coil	Катушка реле / контактора
 Relay coil (NFPA)	Катушка реле (NFPA)
 Relay coil K (GOST)	Катушка реле K (ГОСТ)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	В списке цепей �
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
 The option needs a name	Для опции требуется имя
+The outline of the region crosses itself	Контур области пересекает сам себя
+The outline of the region encloses no area	Контур области не охватывает площади
 The page needs a number	Для листа требуется номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Страница {} заполнена: следующий выключатель его проходной схемы должен быть нарисован на той же странице
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
@@ -2309,6 +2314,7 @@ yellow	жёлтый
 {} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
+{} is inside the region {} but has another structure	{} находится в области {}, но имеет другую структуру
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры

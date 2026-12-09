@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Vygeneruje program stroje na zpracování přípojnic: řezy, děrované otvory a ohyby
 Give a device tag or a part number	Zadejte označení přístroje nebo číslo dílu
 Give either a page or a building and a level	Zadejte buď stránku, nebo budovu a hladinu
+Give x and y or a symbol	Zadejte x a y nebo symbol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá budově ochranu před bleskem nebo ji změní: třídu, počet svodů a díl vodičů; jímací vedení na hřebenech a nárožích (mřížová soustava na plochých střechách), svody se zkušebními svorkami k zemničům; nebo ji odstraní
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
@@ -423,6 +424,7 @@ Integration profiles and status	Integrační profily a stav
 Interruption point {} is not vertical: its texts already run along the conductor	Bod přerušení {} není svislý: jeho texty už vedou podél vodiče
 Interruption points refer to: all (default), star, pairs or chain	Body přerušení odkazují na: all (výchozí), star, pairs nebo chain
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
+Invalid region type: {}	Neplatný typ oblasti: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
@@ -659,6 +661,7 @@ No plot frame named {}	Žádný rámeček výkresu s názvem {}
 No potential definition {}	Žádná definice potenciálu {}
 No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
+No region with id {}	Žádná oblast s id {}
 No routed item {}	Žádný vedený prvek {}
 No routed wire {} – {}	Žádný vedený vodič {} – {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Druhý konec, např. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Další hlavní funkce (motorové spouštěče, jističe …) také kreslí zrcadlo svých pomocných kontaktů (výchozí false)
 Outer diameter in mm, 0 = estimated	Vnější průměr v mm, 0 = odhadnuto
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Vnější délky rovných úseků, mm, např. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Obrysy na stránce, jejichž objekty přebírají označení struktury a hodnoty vlastností
 Overlap of nibbling hits (0 … 0.9)	Překrytí zdvihů při prostřihování (0 … 0.9)
 PCT loop {} already exists	Smyčka MaR {} již existuje
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stanice, karty, sběrnicové systémy a spojení portů
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Zadní levý roh řady skříní v mm, doprava
 Rear left corner of the line-up in mm, towards the front	Zadní levý roh řady skříní v mm, dopředu
 Reference drawing: its id, or its name if no other has it	Referenční výkres: jeho id, nebo jeho název, pokud jej nemá žádný jiný
+Regions	Oblasti
 Relative humidity of the ambient air in % (0: no condensation check)	Relativní vlhkost okolního vzduchu v % (0: bez kontroly kondenzace)
 Release instead of freeze	Uvolnit místo zmrazení
 Released pages keep their names: {}	Uvolněné stránky si ponechají své názvy: {}

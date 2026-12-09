@@ -792,9 +792,9 @@ impl Session {
             return false;
         }
         // Typed ops alone since the last commit: they name the pages they changed, so the commit
-        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
+        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes and regions
         // rename devices on other pages: with them the whole project is compared.
-        let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+        let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
         let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
             .flatten();

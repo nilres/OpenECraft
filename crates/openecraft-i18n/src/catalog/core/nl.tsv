@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revisies, review en wijzigingsverzoeken
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
+A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
@@ -30,6 +31,7 @@ A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
@@ -1282,7 +1284,6 @@ Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page name	Paginanaam
-Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
 Page number	Paginanummer
 Page order	Paginavolgorde
@@ -1528,6 +1529,8 @@ Redline	Redline
 Redundancy	Redundantie
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referentietekening (naam of id): de pagina die hem in haar coördinaten heeft, zodat het andere vakgebied hem als externe referentie overneemt
 Reference to another page	Verwijzing naar een andere pagina
+Region {} on page {}: {}	Gebied {} op pagina {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	De gebieden {} en {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Relay / contactor coil	Relais- / magneetschakelaarspoel
 Relay coil (NFPA)	Relaisspoel (NFPA)
 Relay coil K (GOST)	Relaisspoel K (GOST)
@@ -1917,6 +1920,8 @@ The netlist has no component {} with connected pins	De netlijst heeft geen compo
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
 The option needs a name	De optie heeft een naam nodig
+The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
+The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
@@ -2310,6 +2315,7 @@ yellow	geel
 {} is damaged: {}	{} is beschadigd: {}
 {} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
+{} is inside the region {} but has another structure	{} ligt in het gebied {} maar heeft een andere structuur
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer

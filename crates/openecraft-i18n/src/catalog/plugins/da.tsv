@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Genererer programmet til skinnebearbejdningsmaskinen: snit, stansede huller og bukninger
 Give a device tag or a part number	Angiv en enhedsbetegnelse eller et artikelnummer
 Give either a page or a building and a level	Angiv enten en side eller en bygning og en etage
+Give x and y or a symbol	Angiv x og y eller et symbol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Giver en bygning en lynbeskyttelse eller ændrer den: klasse, antal nedledere og ledernes del; fangledere på rygninger og grater (en maske på flade tage), nedledere med målesamlinger til jordelektroderne; eller fjerner den
 Greatest distance of the conductor holders, mm (default 1000)	Største afstand mellem lederholderne, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Største afstand mellem tagkrogene langs en skinne (jordmonteret: mellem stolperne langs et bord) i mm
@@ -423,6 +424,7 @@ Integration profiles and status	Integrationsprofiler og -status
 Interruption point {} is not vertical: its texts already run along the conductor	Afbrydelsespunkt {} er ikke lodret: dets tekster løber allerede langs lederen
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
+Invalid region type: {}	Ugyldig områdetype: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
 It goes back by itself while nothing moves it forward	Den går selv tilbage, så længe intet bevæger den fremad
@@ -659,6 +661,7 @@ No plot frame named {}	Ingen plotramme med navnet {}
 No potential definition {}	Ingen potentialedefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referencetegning {}
+No region with id {}	Intet område med id {}
 No routed item {}	Intet ført element {}
 No routed wire {} – {}	Ingen ført ledning {} – {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Den anden ende, f.eks. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andre hovedfunktioner (motorværn, afbrydere …) tegner også et kontaktspejl af deres hjælpekontakter (standard false)
 Outer diameter in mm, 0 = estimated	Udvendig diameter i mm, 0 = anslået
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Udvendige længder af de lige afsnit, mm, f.eks. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Omrids på en side, hvis objekter får deres strukturbetegnelser og egenskabsværdier
 Overlap of nibbling hits (0 … 0.9)	Overlapning af niblingsslag (0 … 0.9)
 PCT loop {} already exists	PCT-sløjfen {} findes allerede
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stationer, kort, bussystemer og portforbindelser
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
 Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
+Regions	Områder
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivelsesluftens relative luftfugtighed i % (0: ingen kontrol af kondensation)
 Release instead of freeze	Frigiv i stedet for at fastlåse
 Released pages keep their names: {}	Frigivne sider beholder deres navne: {}

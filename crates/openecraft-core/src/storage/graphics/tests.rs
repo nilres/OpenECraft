@@ -52,6 +52,7 @@ fn every_page_field_has_a_side() {
         values: "engineering",
         macro_boxes: "engineering",
         structure_boxes: "engineering",
+        regions: "engineering",
         moved_lines: "engineering",
         extra: "engineering",
     );

@@ -18,6 +18,7 @@
 7 · Revisions, review and change requests	7 · 修订、审查和变更请求
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
+A corner of the region is no finite number	区域的一个角点不是有限数
 A device tag must not be empty	设备标识不能为空
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
@@ -27,6 +28,7 @@ A name expected instead of {}	此处应为名称，而不是 {}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
+A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
 A section number consists of letters and digits and does not start with 0	分节号由字母和数字组成，且不以 0 开头
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
@@ -1224,7 +1226,6 @@ Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
-Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page number	页码
 Page order	页顺序
@@ -1465,6 +1466,8 @@ Redline	红线
 Redundancy	冗余
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参考图纸（名称或 ID）：包含它的页，使用该页的坐标，供其他专业作为外部参照引入
 Reference to another page	到其他页的引用
+Region {} on page {}: {}	区域 {}（页面 {}）：{}
+Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页面 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
 Relay coil (NFPA)	继电器线圈 (NFPA)
 Relay coil K (GOST)	继电器线圈 K (GOST)
@@ -1842,6 +1845,8 @@ The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
 The option needs a name	选项需要名称
+The outline of the region crosses itself	区域的轮廓自相交
+The outline of the region encloses no area	区域的轮廓没有围成面积
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
@@ -2226,6 +2231,7 @@ yellow	黄色
 {} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
+{} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头

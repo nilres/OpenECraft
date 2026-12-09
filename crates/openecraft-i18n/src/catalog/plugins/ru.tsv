@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Создаёт программу станка для обработки шин: резы, пробитые отверстия и гибы
 Give a device tag or a part number	Укажите обозначение устройства или номер изделия
 Give either a page or a building and a level	Укажите либо страницу, либо здание и уровень
+Give x and y or a symbol	Укажите x и y или символ
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
@@ -423,6 +424,7 @@ Integration profiles and status	Профили и состояние интег�
 Interruption point {} is not vertical: its texts already run along the conductor	Точка разрыва {} не вертикальна: её тексты уже идут вдоль проводника
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
+Invalid region type: {}	Недопустимый тип области: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
 It goes back by itself while nothing moves it forward	Оно возвращается само, пока ничто не двигает его вперёд
@@ -659,6 +661,7 @@ No plot frame named {}	Нет рамки листа с именем {}
 No potential definition {}	Нет определения потенциала {}
 No project function definition {}	Нет определения функции проекта {}
 No reference drawing {}	Нет опорного чертежа {}
+No region with id {}	Нет области с id {}
 No routed item {}	Нет проложенного элемента {}
 No routed wire {} – {}	Нет проложенного провода {} – {}
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Другой конец, например -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Другие основные функции (автоматы защиты двигателя, автоматические выключатели …) тоже рисуют зеркало своих вспомогательных контактов (по умолчанию false)
 Outer diameter in mm, 0 = estimated	Наружный диаметр в мм, 0 = оценивается
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Наружные длины прямых участков, мм, например 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Контуры на странице, объекты внутри которых получают обозначения структуры и значения свойств
 Overlap of nibbling hits (0 … 0.9)	Перекрытие ударов высечки (0 … 0.9)
 PCT loop {} already exists	Контур КИПиА {} уже существует
 PLC hardware: stations, cards, bus systems and port connections	Аппаратная часть ПЛК: станции, платы, шинные системы и соединения портов
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
 Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
+Regions	Области
 Relative humidity of the ambient air in % (0: no condensation check)	Относительная влажность окружающего воздуха в % (0: без проверки конденсации)
 Release instead of freeze	Освободить вместо фиксации
 Released pages keep their names: {}	Выпущенные листы сохраняют свои имена: {}

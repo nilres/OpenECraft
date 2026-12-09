@@ -91,6 +91,21 @@ que uno esté dentro del otro, y los dispositivos dentro de un recuadro cuyo
 identificador tiene otro valor para un aspecto que el recuadro fija.
 Comandos `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+Las **regiones** hacen lo mismo con un contorno de cualquier forma: un polígono de al
+menos tres esquinas que no se cruza a sí mismo. Un dispositivo cuya función principal
+está dentro toma los aspectos que da la región, como en un recuadro de estructura;
+regiones y recuadros se anidan según su geometría, gana el más interior, y mover un
+dispositivo dentro o fuera de una región lo renombra en el mismo paso de deshacer. Una
+región también da valores de propiedades: una propiedad de usuario definida con
+`inherit_from_region` toma, para un objeto sin valor propio, el valor de la región más
+interior a su alrededor que tenga uno (las propiedades muestran *De una región que lo
+contiene*); estos valores no se guardan en los objetos, sino que se deducen de dónde están. La
+comprobación *Identificadores de estructura* notifica los contornos que no son una región
+y las regiones de un mismo tipo que se solapan sin que una esté dentro de la otra. Las
+regiones se dibujan con un contorno de trazo y punto; su dibujo en el editor vendrá
+después. Comandos `add_region`, `update_region`, `delete_region`, `list_regions`,
+`get_regions_at`.
+
 **Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de
 estructura pueden llevar una asignación funcional (`==`), un lugar de instalación
 (`++`), otro aspecto (`#`) y un producto de nivel superior (`-`), en el orden de un

@@ -78,6 +78,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pattern", Kind::Str, tr_const!("Regular expression a value has to match")),
             optional("overrides", Kind::Str, tr_const!("Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)")),
             optional("format", Kind::Str, tr_const!("Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it")),
+            optional("inherit_from_region", Kind::Bool, tr_const!("An object without a value of its own takes the value of the innermost region that contains it and has one")),
         ],
         run: |c, a| c.edit(|prj| define_property(prj, a)),
     },
@@ -293,6 +294,7 @@ fn def_json(d: &PropDef) -> Value {
         "indices": d.indices,
         "read_only": d.read_only,
         "format": d.format.text,
+        "inherit_from_region": d.inherit_from_region,
         "builtin": d.builtin,
         "overrides": OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).map(OverrideLevel::key).collect::<Vec<_>>(),
     })
@@ -368,6 +370,7 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
             },
             ..Default::default()
         },
+        inherit_from_region: a.flag("inherit_from_region"),
         ..Default::default()
     };
     properties::define(prj, d)?;
@@ -482,6 +485,7 @@ fn origin_key(o: Origin) -> &'static str {
         Origin::Model => "model",
         Origin::FunctionDefinition => "function_definition",
         Origin::Device => "device",
+        Origin::Region => "region",
         Origin::Part => "part",
         Origin::Page => "page",
         Origin::Project => "project",

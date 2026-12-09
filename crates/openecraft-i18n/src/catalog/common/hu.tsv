@@ -474,6 +474,7 @@ Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
+Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
 Page templates	Oldalsablonok

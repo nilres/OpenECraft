@@ -18,6 +18,7 @@
 7 · Revisions, review and change requests	7 · 개정, 검토 및 변경 요청
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
+A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
@@ -27,6 +28,7 @@ A name expected instead of {}	{} 대신 이름이 필요합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
+A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
 A section number consists of letters and digits and does not start with 0	구역 번호는 문자와 숫자로 이루어지며 0으로 시작하지 않습니다
@@ -1231,7 +1233,6 @@ Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
 Page name	페이지 이름
-Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
 Page number	페이지 번호
 Page order	페이지 순서
@@ -1473,6 +1474,8 @@ Redline	레드라인
 Redundancy	이중화
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	참조 도면(이름 또는 ID): 그것을 가진 페이지를 해당 페이지의 좌표로, 다른 공종이 외부 참조로 가져갈 수 있도록
 Reference to another page	다른 페이지에 대한 참조
+Region {} on page {}: {}	영역 {}(페이지 {}): {}
+Regions {} and {} on page {} overlap without one lying inside the other	영역 {}과(와) {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Relay / contactor coil	릴레이 / 접촉기 코일
 Relay coil (NFPA)	릴레이 코일(NFPA)
 Relay coil K (GOST)	릴레이 코일 K(GOST)
@@ -1848,6 +1851,8 @@ The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 �
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
 The option needs a name	옵션에는 이름이 필요합니다
+The outline of the region crosses itself	영역의 윤곽이 자기 자신과 교차합니다
+The outline of the region encloses no area	영역의 윤곽이 면적을 둘러싸지 않습니다
 The page needs a number	페이지에는 번호가 필요합니다
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{}의 페이지가 가득 찼습니다: 3로 회로의 다음 스위치는 같은 페이지에 그려야 합니다
 The pages were changed after the submission; submit the revision again	제출 후 페이지가 변경되었습니다. 개정을 다시 제출하세요
@@ -2235,6 +2240,7 @@ yellow	노랑
 {} is damaged: {}	{}이(가) 손상되었습니다: {}
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
+{} is inside the region {} but has another structure	{}은(는) 영역 {} 안에 있지만 구조가 다릅니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다

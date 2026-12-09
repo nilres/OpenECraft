@@ -474,6 +474,7 @@ Packaging quantity	Quantidade por embalagem
 Page	Página
 Page description	Descrição da página
 Page name as shown by list_pages	Nome da página conforme exibido por list_pages
+Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
 Page names, separated by ','	Nomes de página, separados por ','
 Page properties	Propriedades da página
 Page templates	Modelos de página

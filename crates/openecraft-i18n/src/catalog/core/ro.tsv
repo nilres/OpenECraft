@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revizii, verificare și cereri de modificare
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
+A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
@@ -30,6 +31,7 @@ A name expected instead of {}	Se așteaptă un nume în loc de {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
+A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	O salvare a acestui proiect a fost întreruptă înainte de a se termina. Deschideți proiectul o dată în programul desktop, care finalizează salvarea, apoi deschideți-l din nou aici.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
 Page name	Nume pagină
-Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
 Page number	Număr pagină
 Page order	Ordinea paginilor
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundanță
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desen de referință (nume sau id): pagina care îl are, în coordonatele ei, pentru ca cealaltă specialitate să îl preia ca referință externă
 Reference to another page	Trimitere la altă pagină
+Region {} on page {}: {}	Regiunea {} de pe pagina {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	Regiunile {} și {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Relay / contactor coil	Bobină de releu / contactor
 Relay coil (NFPA)	Bobină de releu (NFPA)
 Relay coil K (GOST)	Bobină de releu K (GOST)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	Lista de conexiuni nu are ni
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista de conexiuni nu are conectori (referințe J, P, X, CN, TB): indicați componentele ai căror pini sunt conexiunile plăcii
 The next free id is already in use	Următorul ID liber este deja utilizat
 The option needs a name	Opțiunea necesită un nume
+The outline of the region crosses itself	Conturul regiunii se intersectează cu el însuși
+The outline of the region encloses no area	Conturul regiunii nu închide nicio suprafață
 The page needs a number	Pagina necesită un număr
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Pagina lui {} este plină: următorul întrerupător al circuitului său cap-scară trebuie desenat pe aceeași pagină
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
@@ -2309,6 +2314,7 @@ yellow	galben
 {} is damaged: {}	{} este deteriorat: {}
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
+{} is inside the region {} but has another structure	{} se află în regiunea {}, dar are altă structură
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră

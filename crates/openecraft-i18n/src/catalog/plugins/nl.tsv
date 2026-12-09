@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Genereert het programma van de railbewerkingsmachine: snedes, geponste gaten en buigingen
 Give a device tag or a part number	Geef een apparaataanduiding of een artikelnummer op
 Give either a page or a building and a level	Geef een pagina of een gebouw en een niveau op
+Give x and y or a symbol	Geef x en y of een symbool op
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Geeft een gebouw een bliksembeveiliging of wijzigt die: de klasse, het aantal afleidingen en het artikel van de geleiders; opvanggeleiders op de nokken en hoekkepers (een maas op platte daken), afleidingen met meetverbindingen naar de aardelektroden; of verwijdert die
 Greatest distance of the conductor holders, mm (default 1000)	Grootste afstand van de geleiderhouders, mm (standaard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Grootste afstand van de dakhaken langs een rail (vrijstaand: van de palen langs een tafel) in mm
@@ -423,6 +424,7 @@ Integration profiles and status	Integratieprofielen en -status
 Interruption point {} is not vertical: its texts already run along the conductor	Onderbrekingspunt {} is niet verticaal: de teksten lopen al langs de geleider
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
+Invalid region type: {}	Ongeldig gebiedstype: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
 It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
@@ -659,6 +661,7 @@ No plot frame named {}	Geen plotkader met de naam {}
 No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
 No reference drawing {}	Geen referentietekening {}
+No region with id {}	Geen gebied met id {}
 No routed item {}	Geen gerouteerd element {}
 No routed wire {} – {}	Geen gerouteerde draad {} – {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Ander uiteinde, bijv. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Andere hoofdfuncties (motorbeveiligingsschakelaars, vermogensschakelaars …) tekenen ook een contactspiegel van hun hulpcontacten (standaard false)
 Outer diameter in mm, 0 = estimated	Buitendiameter in mm, 0 = geschat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Buitenmaten van de rechte segmenten, mm, bijv. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Omtrekken op een pagina waarvan de objecten hun structuuraanduidingen en eigenschapswaarden krijgen
 Overlap of nibbling hits (0 … 0.9)	Overlapping van de nibbelslagen (0 … 0.9)
 PCT loop {} already exists	PCT-lus {} bestaat al
 PLC hardware: stations, cards, bus systems and port connections	PLC-hardware: stations, kaarten, bussystemen en poortverbindingen
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
 Rear left corner of the line-up in mm, towards the front	Linkerachterhoek van de kastrij in mm, naar voren
 Reference drawing: its id, or its name if no other has it	Referentietekening: zijn id, of zijn naam als geen andere die heeft
+Regions	Gebieden
 Relative humidity of the ambient air in % (0: no condensation check)	Relatieve vochtigheid van de omgevingslucht in % (0: geen condensatiecontrole)
 Release instead of freeze	Vrijgeven in plaats van bevriezen
 Released pages keep their names: {}	Vrijgegeven pagina's behouden hun naam: {}

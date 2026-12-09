@@ -964,6 +964,7 @@ Freeze page	ページを固定
 Freeze page: cross references and jumps from the navigators open their target in a second page	ページを固定：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Freeze route	ルートを固定
 From / to	接続元 / 接続先
+From a region that contains it	それを含む領域から
 From a template file…	テンプレートファイルから…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
 From the function definition	機能定義から

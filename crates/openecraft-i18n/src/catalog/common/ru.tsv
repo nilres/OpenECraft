@@ -474,6 +474,7 @@ Packaging quantity	Количество в упаковке
 Page	Лист
 Page description	Описание листа
 Page name as shown by list_pages	Имя листа, как его показывает list_pages
+Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
 Page names, separated by ','	Имена листов через ','
 Page properties	Свойства листа
 Page templates	Шаблоны листов

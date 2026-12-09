@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revisioner, granskning och ändringsbegäranden
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
+A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
@@ -30,6 +31,7 @@ A name expected instead of {}	Ett namn förväntas i stället för {}
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
+A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
-Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
 Page name {} is used more than once: cross references are ambiguous	Sidnamnet {} används mer än en gång: korsreferenserna är tvetydiga
 Page number	Sidnummer
 Page order	Sidordning
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
+Region {} on page {}: {}	Område {} på sidan {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	Områdena {} och {} på sidan {} överlappar utan att det ena ligger i det andra
 Relay / contactor coil	Relä- / kontaktorspole
 Relay coil (NFPA)	Reläspole (NFPA)
 Relay coil K (GOST)	Reläspole K (GOST)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	Nätlistan har ingen kompone
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
 The option needs a name	Alternativet behöver ett namn
+The outline of the region crosses itself	Områdets kontur korsar sig själv
+The outline of the region encloses no area	Områdets kontur omsluter ingen yta
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
@@ -2309,6 +2314,7 @@ yellow	gul
 {} is damaged: {}	{} är skadad: {}
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
+{} is inside the region {} but has another structure	{} ligger i området {} men har en annan struktur
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra

@@ -564,31 +564,59 @@ pub fn boxes_at(page: &Page, q: Pt) -> Vec<&StructureBox> {
     v
 }
 
+/// The identifiers given at `q` by the structure boxes and regions containing it,
+/// outermost (largest) first.
+fn givers_at(page: &Page, q: Pt) -> Vec<&Dt> {
+    let boxes = boxes_at(page, q).into_iter().map(|b| (b.area(), &b.structure));
+    let mut v: Vec<(f32, &Dt)> = boxes.chain(page.regions_at(q).into_iter().map(|r| (r.area(), &r.assigns))).collect();
+    v.sort_by(|a, b| b.0.total_cmp(&a.0));
+    v.into_iter().map(|(_, dt)| dt).collect()
+}
+
 /// Structure in effect at `q`: the page's, with the aspects set by the structure
-/// boxes containing `q`; of nested boxes the innermost wins.
+/// boxes and regions containing `q`; of nested ones the innermost wins.
 pub fn scope(page: &Page, q: Pt) -> Dt {
     let mut dt = Dt::of_page(page);
-    for b in boxes_at(page, q) {
+    for given in givers_at(page, q) {
         for a in Aspect::ALL {
-            if !b.structure.get(a).is_empty() {
-                *dt.get_mut(a) = b.structure.get(a).to_string();
+            if !given.get(a).is_empty() {
+                *dt.get_mut(a) = given.get(a).to_string();
             }
         }
     }
     dt
 }
 
-/// Structure inside a box (not counting the boxes nested in it): the page's with the
-/// aspects of the boxes enclosing it and its own.
-pub fn box_scope(page: &Page, b: &StructureBox) -> Dt {
+/// The value of `aspect` the innermost structure box or region at `q` that sets it gives.
+pub fn given_at(page: &Page, q: Pt, aspect: Aspect) -> Option<&str> {
+    givers_at(page, q).into_iter().rev().map(|dt| dt.get(aspect)).find(|v| !v.is_empty())
+}
+
+/// Whether structure boxes or regions on the page give structure identifiers.
+pub fn has_givers(page: &Page) -> bool {
+    !page.structure_boxes.is_empty() || !page.regions.is_empty()
+}
+
+/// The page with only the regions that enclose the box and are larger.
+fn with_regions_around(page: &Page, b: &StructureBox) -> Page {
+    let r = b.rect();
+    let corners = [r.min, Pt { x: r.max.x, y: r.min.y }, r.max, Pt { x: r.min.x, y: r.max.y }];
     let mut around = page.clone();
+    around.regions.retain(|o| o.encloses(&corners) && o.area() > b.area());
+    around
+}
+
+/// Structure inside a box (not counting the boxes nested in it): the page's with the
+/// aspects of the boxes and regions enclosing it and its own.
+pub fn box_scope(page: &Page, b: &StructureBox) -> Dt {
+    let mut around = with_regions_around(page, b);
     around.structure_boxes.retain(|o| o.id == b.id || (o.rect().contains_rect(&b.rect()) && o.area() > b.area()));
     scope(&around, b.rect().center())
 }
 
 /// Structure around a box: [`box_scope`] without the box's own aspects.
 pub fn around_box(page: &Page, b: &StructureBox) -> Dt {
-    let mut around = page.clone();
+    let mut around = with_regions_around(page, b);
     around.structure_boxes.retain(|o| o.id != b.id && o.rect().contains_rect(&b.rect()) && o.area() > b.area());
     scope(&around, b.rect().center())
 }
@@ -1194,7 +1222,7 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
     };
     let mut counts = Vec::new();
     for pg in &prj.pages {
-        for dt in std::iter::once(Dt::of_page(pg)).chain(pg.structure_boxes.iter().map(|b| b.structure.clone())) {
+        for dt in std::iter::once(Dt::of_page(pg)).chain(pg.area_structures().cloned()) {
             for a in Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()) {
                 counts.push((row(a, dt.get(a)), true));
             }

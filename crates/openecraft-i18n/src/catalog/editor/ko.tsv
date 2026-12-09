@@ -962,6 +962,7 @@ Freeze page	페이지 고정
 Freeze page: cross references and jumps from the navigators open their target in a second page	페이지 고정: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Freeze route	경로 고정
 From / to	시작 / 끝
+From a region that contains it	그것을 포함하는 영역에서
 From a template file…	템플릿 파일에서…
 From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 그늘 없음
 From the function definition	기능 정의에서

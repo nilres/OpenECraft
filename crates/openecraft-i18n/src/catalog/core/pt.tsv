@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revisões, análise e solicitações de alteração
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
+A corner of the region is no finite number	Um canto da região não é um número finito
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
@@ -30,6 +31,7 @@ A name expected instead of {}	Um nome é esperado em vez de {}
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A plot boundary has at least three corners	Um limite de terreno tem pelo menos três vértices
 A port cannot be connected to itself	Uma porta não pode ser conectada a si mesma
+A region needs at least 3 corners	Uma região precisa de pelo menos 3 cantos
 A room goes before or after another room	Uma sala vai antes ou depois de outra sala
 A room needs at least four walls	Uma sala precisa de pelo menos quatro paredes
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Um salvamento deste projeto foi interrompido antes de terminar. Abra o projeto uma vez no programa de desktop, que conclui o salvamento, e depois abra-o aqui novamente.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Página / coluna (3.4.1)
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page name	Nome da página
-Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
 Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
 Page number	Número da página
 Page order	Ordem das páginas
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundância
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desenho de referência (nome ou id): a página que o contém, em suas coordenadas, para que a outra disciplina o incorpore como referência externa
 Reference to another page	Referência a outra página
+Region {} on page {}: {}	Região {} na página {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	As regiões {} e {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Relay / contactor coil	Bobina de relé / contator
 Relay coil (NFPA)	Bobina de relé (NFPA)
 Relay coil K (GOST)	Bobina de relé K (GOST)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	A netlist não tem nenhum co
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
 The option needs a name	A opção precisa de um nome
+The outline of the region crosses itself	O contorno da região cruza a si mesmo
+The outline of the region encloses no area	O contorno da região não envolve nenhuma área
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
@@ -2309,6 +2314,7 @@ yellow	amarelo
 {} is damaged: {}	{} está danificado: {}
 {} is declared twice	{} está declarado duas vezes
 {} is defined twice	{} está definido duas vezes
+{} is inside the region {} but has another structure	{} está dentro da região {} mas tem outra estrutura
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito

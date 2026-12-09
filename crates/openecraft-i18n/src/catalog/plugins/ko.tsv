@@ -365,6 +365,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	부스바 가공기 프로그램(절단, 펀칭 구멍 및 굽힘)을 생성합니다
 Give a device tag or a part number	장치 태그 또는 부품 번호를 입력하십시오
 Give either a page or a building and a level	페이지 또는 건물과 층 중 하나를 지정하세요
+Give x and y or a symbol	x와 y 또는 기호를 지정하십시오
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	건물에 피뢰 시스템을 설정하거나 변경합니다: 등급, 인하 도선 수 및 도체 부품; 용마루와 추녀마루의 수뢰 도체(평지붕에서는 메시), 시험 단자가 있는 인하 도선이 접지극까지; 또는 삭제합니다
 Greatest distance of the conductor holders, mm (default 1000)	도체 지지대 최대 간격, mm (기본값 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	레일을 따라 지붕 후크의 최대 간격 (지상형: 가대를 따라 말뚝의 최대 간격) (mm)
@@ -420,6 +421,7 @@ Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
+Invalid region type: {}	잘못된 영역 유형: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
@@ -652,6 +654,7 @@ No plot frame named {}	이름이 {}인 플롯 프레임 없음
 No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
 No reference drawing {}	참조 도면 {}이(가) 없습니다
+No region with id {}	id가 {}인 영역이 없습니다
 No routed item {}	배선 경로가 지정된 항목 {} 없음
 No routed wire {} – {}	배선 경로가 지정된 전선 {} – {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
@@ -732,6 +735,7 @@ Other end, e.g. -X1:3	다른 쪽 끝(예: -X1:3)
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	다른 주 기능(모터 보호 스위치, 차단기 …)도 보조 접점의 접점 이미지 그리기(기본값 false)
 Outer diameter in mm, 0 = estimated	외경(mm), 0 = 추정
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	직선 구간의 외부 길이(mm, 예: 200, 150, 300)
+Outlines on a page whose objects take their structure identifiers and property values	페이지의 윤곽으로, 안의 개체가 구조 식별자와 속성 값을 받습니다
 Overlap of nibbling hits (0 … 0.9)	니블링 타격 겹침(0 … 0.9)
 PCT loop {} already exists	PCT 루프 {}이(가) 이미 있습니다
 PLC hardware: stations, cards, bus systems and port connections	PLC 하드웨어: 스테이션, 카드, 버스 시스템 및 포트 연결
@@ -859,6 +863,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
 Rear left corner of the line-up in mm, towards the front	열 배치의 왼쪽 뒤 모서리(mm), 앞쪽 방향
 Reference drawing: its id, or its name if no other has it	참조 도면: 해당 ID, 같은 이름이 다른 곳에 없으면 이름
+Regions	영역
 Relative humidity of the ambient air in % (0: no condensation check)	주위 공기의 상대 습도(%, 0: 결로 검사 안 함)
 Release instead of freeze	고정 대신 고정 해제
 Released pages keep their names: {}	릴리스된 페이지는 이름을 유지합니다: {}

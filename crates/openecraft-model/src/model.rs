@@ -37,6 +37,7 @@ pub mod project_template;
 pub mod structure;
 pub mod structure_levels;
 pub mod structure_refs;
+pub mod region;
 pub mod names;
 pub mod by_device;
 pub mod name_table;
@@ -987,6 +988,10 @@ pub struct Page {
     /// the page's (`crate::structure::scope`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub structure_boxes: Vec<structure::StructureBox>,
+    /// Regions: outlines whose objects take their structure identifiers and property
+    /// values (`region::Region`, roadmap 2.37).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub regions: Vec<region::Region>,
     /// Lines left open by a move of their device ([`WireSettings::warn_moved`]): the
     /// check "Lines left by a move" lists those that still end open.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1397,6 +1402,7 @@ impl Page {
             values: BTreeMap::new(),
             macro_boxes: Vec::new(),
             structure_boxes: Vec::new(),
+            regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
         }
@@ -1413,6 +1419,7 @@ impl Page {
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
             && self.structure_boxes.is_empty()
+            && self.regions.is_empty()
     }
 }
 

@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Генерує програму верстата для обробки шин: різи, пробиті отвори та згини
 Give a device tag or a part number	Вкажіть позначення пристрою або номер виробу
 Give either a page or a building and a level	Вкажіть або сторінку, або будівлю та поверх
+Give x and y or a symbol	Вкажіть x і y або символ
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Дає будівлі блискавкозахист або змінює його: клас, кількість струмовідводів і виріб провідників; блискавкоприймальні провідники на гребенях і ребрах (сітка на плоских дахах), струмовідводи з контрольними з'єднаннями до заземлювачів; або видаляє його
 Greatest distance of the conductor holders, mm (default 1000)	Найбільша відстань між тримачами провідника, мм (типово 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Найбільша відстань між покрівельними гаками вздовж рейки (наземне поле: між стійками вздовж стола) в мм
@@ -423,6 +424,7 @@ Integration profiles and status	Профілі та стан інтеграці�
 Interruption point {} is not vertical: its texts already run along the conductor	Точка розриву {} не вертикальна: її тексти вже йдуть уздовж провідника
 Interruption points refer to: all (default), star, pairs or chain	Точки розриву посилаються на: all (за замовчуванням), star, pairs або chain
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
+Invalid region type: {}	Неприпустимий тип області: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
 It goes back by itself while nothing moves it forward	Він повертається сам, поки ніщо не рухає його вперед
@@ -659,6 +661,7 @@ No plot frame named {}	Немає рамки аркуша з назвою {}
 No potential definition {}	Немає визначення потенціалу {}
 No project function definition {}	Немає визначення функції проєкту {}
 No reference drawing {}	Немає опорного креслення {}
+No region with id {}	Немає області з id {}
 No routed item {}	Немає прокладеного елемента {}
 No routed wire {} – {}	Немає прокладеного проводу {} – {}
 No routing path or reservation {}	Немає траси прокладання або резервування {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Інший кінець, напр. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Інші основні функції (автомати захисту двигуна, автоматичні вимикачі …) теж відображають свої допоміжні контакти (за замовчуванням false)
 Outer diameter in mm, 0 = estimated	Зовнішній діаметр у мм, 0 = оцінюється
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Зовнішні довжини прямих ділянок, мм, напр. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Контури на сторінці, об'єкти всередині яких отримують позначення структури та значення властивостей
 Overlap of nibbling hits (0 … 0.9)	Перекриття ударів висічки (0 … 0.9)
 PCT loop {} already exists	Контур КВПіА {} вже існує
 PLC hardware: stations, cards, bus systems and port connections	Апаратне забезпечення ПЛК: станції, плати, шинні системи та з’єднання портів
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Задній лівий кут ряду в мм, праворуч
 Rear left corner of the line-up in mm, towards the front	Задній лівий кут ряду в мм, вперед
 Reference drawing: its id, or its name if no other has it	Опорне креслення: його id або його назва, якщо її немає в іншого
+Regions	Області
 Relative humidity of the ambient air in % (0: no condensation check)	Відносна вологість навколишнього повітря в % (0: без перевірки конденсації)
 Release instead of freeze	Розблокувати замість фіксації
 Released pages keep their names: {}	Затверджені сторінки зберігають свої назви: {}

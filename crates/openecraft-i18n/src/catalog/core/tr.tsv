@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revizyonlar, inceleme ve değişiklik talepleri
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
+A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
@@ -30,6 +31,7 @@ A name expected instead of {}	{} yerine bir ad bekleniyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
+A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Bu projenin kaydı tamamlanmadan durduruldu. Projeyi bir kez kaydı tamamlayan masaüstü programında açın, ardından burada yeniden açın.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
 Page name	Sayfa adı
-Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
 Page name {} is used more than once: cross references are ambiguous	{} sayfa adı birden fazla kez kullanılıyor: çapraz referanslar belirsiz
 Page number	Sayfa numarası
 Page order	Sayfa sırası
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Yedeklilik
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referans çizimi (ad veya kimlik): onu koordinatlarında taşıyan sayfa, diğer disiplinin harici başvuru olarak alması için
 Reference to another page	Başka bir sayfaya referans
+Region {} on page {}: {}	{} bölgesi, sayfa {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	{} ve {} bölgeleri (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Relay / contactor coil	Röle / kontaktör bobini
 Relay coil (NFPA)	Röle bobini (NFPA)
 Relay coil K (GOST)	Röle bobini K (GOST)
@@ -1915,6 +1918,8 @@ The netlist has no component {} with connected pins	Net listesinde pinleri bağl
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The option needs a name	Seçenek için bir ad gerekli
+The outline of the region crosses itself	Bölgenin dış hattı kendini kesiyor
+The outline of the region encloses no area	Bölgenin dış hattı hiçbir alanı çevrelemiyor
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
@@ -2308,6 +2313,7 @@ yellow	sarı
 {} is damaged: {}	{} hasarlı: {}
 {} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
+{} is inside the region {} but has another structure	{} {} bölgesinin içinde ama başka bir yapıya sahip
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı

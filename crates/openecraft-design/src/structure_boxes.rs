@@ -9,18 +9,23 @@
 //! [`follow`] renames the device (all its functions and data) so that its inherited
 //! aspects match the new place; a tag that exists already is refused and reported
 //! instead of merging two devices.
+//!
+//! Regions (roadmap 2.37, `crate::model::region`) give structure identifiers in the same way
+//! with an outline of any shape; until device tags are derived from their structure (2.2b),
+//! devices follow them by the same rename.
 
 use openecraft_i18n::tr_fmt;
 use crate::geom::{p, P, R};
 use crate::issue::{Issue, Severity};
+use crate::model::region::{self, Region};
 use crate::model::{Page, Project};
 use crate::structure::{self, Aspect, Dt, StructureBox};
 use crate::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
-/// Value of `aspect` set by the innermost box at `q` (None: no box sets it).
+/// Value of `aspect` set by the innermost box or region at `q` (None: none sets it).
 fn box_value(page: &Page, q: P, aspect: Aspect) -> Option<String> {
-    structure::box_for(page, q, aspect).map(|b| b.structure.get(aspect).to_string())
+    structure::given_at(page, q, aspect).map(str::to_string)
 }
 
 /// The tag a device placed at `old_pos` on `old` gets at `new_pos` on `new`: aspects
@@ -43,16 +48,16 @@ pub fn moved_tag(old: &Page, old_pos: P, new: &Page, new_pos: P, tag: &str) -> S
 /// structure scope get their device renamed. Returns the devices that could not
 /// follow, with the reason.
 pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
-    // Called after every edit in the editor: without boxes there is nothing to do.
-    let boxed: HashMap<u64, &Page> = before.pages.iter().filter(|p| !p.structure_boxes.is_empty()).map(|p| (p.id, p)).collect();
-    if boxed.is_empty() && prj.pages.iter().all(|p| p.structure_boxes.is_empty()) {
+    // Called after every edit in the editor: without boxes or regions there is nothing to do.
+    let boxed: HashMap<u64, &Page> = before.pages.iter().filter(|p| structure::has_givers(p)).map(|p| (p.id, p)).collect();
+    if boxed.is_empty() && !prj.pages.iter().any(structure::has_givers) {
         return Vec::new();
     }
     let mut moved: Vec<(String, String, String)> = Vec::new();
     for page in &prj.pages {
         let old = match boxed.get(&page.id) {
             Some(old) => *old,
-            None if page.structure_boxes.is_empty() => continue,
+            None if !structure::has_givers(page) => continue,
             None => match before.pages.iter().find(|o| o.id == page.id) {
                 Some(old) => old,
                 None => continue,
@@ -117,15 +122,45 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
         for b in pg.structure_boxes.iter().filter(|b| b.identifiers().is_empty()) {
             v.push(crate::issue!(Severity::Info, Some((pi, b.id)), "Structure box on page {} sets no structure identifier", pg.name));
         }
-        if pg.structure_boxes.is_empty() {
+        v.extend(region_problems(pi, pg));
+        if !structure::has_givers(pg) {
             continue;
         }
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty() && !crate::device_boxes::continues_device(prj, pg, s)) {
-            let around = structure::boxes_at(pg, s.pos);
-            let Some(inner) = around.last() else { continue };
             let (want, have) = (structure::scope(pg, s.pos), Dt::parse(&s.tag));
-            if Aspect::ALL.into_iter().any(|a| around.iter().any(|b| !b.structure.get(a).is_empty()) && want.get(a) != have.get(a)) {
-                v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, inner.identifiers()));
+            if !Aspect::ALL.into_iter().any(|a| structure::given_at(pg, s.pos, a).is_some() && want.get(a) != have.get(a)) {
+                continue;
+            }
+            let size = |r: R| r.width() * r.height();
+            let inner_box = structure::boxes_at(pg, s.pos).last().copied();
+            match (inner_box, pg.regions_at(s.pos).first()) {
+                (Some(b), Some(r)) if size(b.rect()) <= r.area() => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, b.identifiers())),
+                (_, Some(r)) => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the region {} but has another structure", s.tag, region_name(r))),
+                (Some(b), None) => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, b.identifiers())),
+                (None, None) => {}
+            }
+        }
+    }
+    v
+}
+
+/// The name of a region in messages: its name, else what it gives, else its id.
+pub fn region_name(r: &Region) -> String {
+    [r.name.clone(), r.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| r.id.to_string())
+}
+
+/// Regions with an outline that is no region, and regions of one kind that overlap without
+/// one lying inside the other (their common area has no clear structure).
+fn region_problems(pi: usize, pg: &Page) -> Vec<Issue> {
+    let mut v = Vec::new();
+    for (i, r) in pg.regions.iter().enumerate() {
+        if let Err(e) = region::check_polygon(&r.polygon) {
+            v.push(crate::issue!(Severity::Error, Some((pi, r.id)), "Region {} on page {}: {}", region_name(r), pg.name, e));
+            continue;
+        }
+        for o in pg.regions[i + 1..].iter().filter(|o| o.kind() == r.kind() && r.bounds().overlaps(&o.bounds())) {
+            if r.overlaps_without_nesting(o) {
+                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Regions {} and {} on page {} overlap without one lying inside the other", region_name(r), region_name(o), pg.name));
             }
         }
     }

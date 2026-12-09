@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Generuje program maszyny do obróbki szyn: cięcia, wykrawane otwory i gięcia
 Give a device tag or a part number	Podaj oznaczenie urządzenia lub numer części
 Give either a page or a building and a level	Podaj stronę albo budynek i poziom
+Give x and y or a symbol	Podaj x i y albo symbol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Nadaje budynkowi ochronę odgromową lub ją zmienia: klasę, liczbę przewodów odprowadzających i część przewodów; zwody na kalenicach i narożach (siatka na dachach płaskich), przewody odprowadzające ze złączami kontrolnymi do uziomów; albo ją usuwa
 Greatest distance of the conductor holders, mm (default 1000)	Największy odstęp uchwytów przewodu, mm (domyślnie 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Największy odstęp haków dachowych wzdłuż szyny (pole naziemne: słupów wzdłuż stołu) w mm
@@ -424,6 +425,7 @@ Integration profiles and status	Profile i stan integracji
 Interruption point {} is not vertical: its texts already run along the conductor	Punkt przerwania {} nie jest pionowy: jego teksty biegną już wzdłuż przewodu
 Interruption points refer to: all (default), star, pairs or chain	Punkty przerwania odsyłają do: all (domyślnie), star, pairs lub chain
 Invalid answer of the plugin: {}	Nieprawidłowa odpowiedź wtyczki: {}
+Invalid region type: {}	Nieprawidłowy typ obszaru: {}
 Invalid segment name: {}	Nieprawidłowa nazwa segmentu: {}
 Invalid title block elements: {}	Nieprawidłowe elementy tabliczki rysunkowej: {}
 It goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
@@ -660,6 +662,7 @@ No plot frame named {}	Brak ramki rysunku o nazwie {}
 No potential definition {}	Brak definicji potencjału {}
 No project function definition {}	Brak definicji funkcji projektu {}
 No reference drawing {}	Brak rysunku referencyjnego {}
+No region with id {}	Brak obszaru o id {}
 No routed item {}	Brak poprowadzonego elementu {}
 No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No routing path or reservation {}	Brak ścieżki prowadzenia lub rezerwacji {}
@@ -740,6 +743,7 @@ Other end, e.g. -X1:3	Drugi koniec, np. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Inne funkcje główne (wyłączniki silnikowe, wyłączniki …) też rysują obraz swoich styków pomocniczych (domyślnie false)
 Outer diameter in mm, 0 = estimated	Średnica zewnętrzna w mm, 0 = szacowana
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Długości zewnętrzne prostych odcinków, mm, np. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Obrysy na stronie, których obiekty przejmują oznaczenia struktury i wartości właściwości
 Overlap of nibbling hits (0 … 0.9)	Nakładanie się uderzeń przy nadkrawaniu (0 … 0.9)
 PCT loop {} already exists	Pętla AKPiA {} już istnieje
 PLC hardware: stations, cards, bus systems and port connections	Sprzęt PLC: stacje, karty, systemy magistral i połączenia portów
@@ -868,6 +872,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
 Rear left corner of the line-up in mm, towards the front	Tylny lewy narożnik szeregu szaf w mm, do przodu
 Reference drawing: its id, or its name if no other has it	Rysunek referencyjny: jego id lub jego nazwa, jeśli nie ma jej żaden inny
+Regions	Obszary
 Relative humidity of the ambient air in % (0: no condensation check)	Wilgotność względna powietrza otoczenia w % (0: bez sprawdzania kondensacji)
 Release instead of freeze	Zwolnij zamiast zamrażać
 Released pages keep their names: {}	Wydane strony zachowują swoje nazwy: {}

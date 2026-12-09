@@ -521,6 +521,7 @@ Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por
 Page	Seite	Page	Página
 Page description	Seitenbeschreibung	Description de la page	Descripción de la página
 Page name as shown by list_pages	Seitenname wie von list_pages angezeigt	Nom de page tel qu'affiché par list_pages	Nombre de página como lo muestra list_pages
+Page name as shown by list_pages (default: all pages)	Seitenname wie von list_pages angezeigt (Standard: alle Seiten)	Nom de la page tel qu'affiché par list_pages (par défaut : toutes les pages)	Nombre de la página como lo muestra list_pages (por defecto: todas las páginas)
 Page names, separated by ','	Seitennamen, durch ',' getrennt	Noms de page, séparés par ','	Nombres de página, separados por ','
 Page properties	Seiteneigenschaften	Propriétés de la page	Propiedades de la página
 Page templates	Seitenvorlagen	Modèles de page	Plantillas de página

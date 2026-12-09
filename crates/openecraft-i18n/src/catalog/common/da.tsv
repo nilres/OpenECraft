@@ -474,6 +474,7 @@ Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
 Page name as shown by list_pages	Sidenavn som vist af list_pages
+Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page names, separated by ','	Sidenavne adskilt af ','
 Page properties	Sideegenskaber
 Page templates	Sideskabeloner

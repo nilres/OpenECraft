@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revize, kontrola a žádosti o změnu
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
+A corner of the region is no finite number	Roh oblasti není konečné číslo
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
 A let line is a variable, not an element	Řádek let je proměnná, ne prvek
@@ -30,6 +31,7 @@ A name expected instead of {}	Místo {} se očekává název
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
+A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
 Page name	Název stránky
-Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page number	Číslo stránky
 Page order	Pořadí stránek
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundance
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenční výkres (název nebo id): stránka, která jej obsahuje, v jeho souřadnicích, aby jej jiná profese převzala jako externí referenci
 Reference to another page	Odkaz na jinou stránku
+Region {} on page {}: {}	Oblast {} na stránce {}: {}
+Regions {} and {} on page {} overlap without one lying inside the other	Oblasti {} a {} na stránce {} se překrývají, aniž by jedna ležela v druhé
 Relay / contactor coil	Cívka relé / stykače
 Relay coil (NFPA)	Cívka relé (NFPA)
 Relay coil K (GOST)	Cívka relé K (GOST)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	Seznam sítí neobsahuje sou
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
 The option needs a name	Volba potřebuje název
+The outline of the region crosses itself	Obrys oblasti protíná sám sebe
+The outline of the region encloses no area	Obrys oblasti neuzavírá žádnou plochu
 The page needs a number	Stránka potřebuje číslo
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Stránka {} je plná: další přepínač jeho střídavého zapojení musí být nakreslen na stejné stránce
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
@@ -2309,6 +2314,7 @@ yellow	žlutá
 {} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
+{} is inside the region {} but has another structure	{} leží v oblasti {}, ale má jinou strukturu
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
 {} is no valid name: letters, digits and _, not starting with a digit	{} není platný název: písmena, číslice a _, nesmí začínat číslicí

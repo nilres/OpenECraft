@@ -474,6 +474,7 @@ Packaging quantity	Кількість в упаковці
 Page	Сторінка
 Page description	Опис сторінки
 Page name as shown by list_pages	Назва сторінки, як її показує list_pages
+Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page names, separated by ','	Назви сторінок через ','
 Page properties	Властивості сторінки
 Page templates	Шаблони сторінок

@@ -18,6 +18,7 @@
 7 · Revisions, review and change requests	7 · リビジョン、レビュー、変更要求
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
+A corner of the region is no finite number	領域の角が有限の数ではありません
 A device tag must not be empty	機器タグは空にできません
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
@@ -27,6 +28,7 @@ A name expected instead of {}	{} ではなく名前が必要です
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
+A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
 A section number consists of letters and digits and does not start with 0	セクション番号は英字と数字からなり、0 で始まりません
@@ -1246,7 +1248,6 @@ Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page name	ページ名
-Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
 Page number	ページ番号
 Page order	ページ順序
@@ -1490,6 +1491,8 @@ Redline	レッドライン
 Redundancy	冗長性
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参照図面（名前または ID）：それを持つページを、そのページの座標で、他の工種が外部参照として取り込めるように
 Reference to another page	他のページへの参照
+Region {} on page {}: {}	領域 {}（ページ {}）: {}
+Regions {} and {} on page {} overlap without one lying inside the other	領域 {} と {}（ページ {}）が、一方が他方に含まれることなく重なっています
 Relay / contactor coil	リレー / 電磁接触器コイル
 Relay coil (NFPA)	リレーコイル (NFPA)
 Relay coil K (GOST)	リレーコイル K (GOST)
@@ -1868,6 +1871,8 @@ The loop does not end within a cycle	ループが 1 サイクル内に終了し�
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
 The option needs a name	オプションには名前が必要です
+The outline of the region crosses itself	領域の輪郭が自己交差しています
+The outline of the region encloses no area	領域の輪郭が面積を囲んでいません
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
@@ -2255,6 +2260,7 @@ yellow	黄
 {} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
+{} is inside the region {} but has another structure	{} は領域 {} の中にありますが、構造が異なります
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません

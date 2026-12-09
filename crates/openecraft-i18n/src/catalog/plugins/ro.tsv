@@ -368,6 +368,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Generează programul mașinii de prelucrare a barelor: tăieri, găuri poansonate și îndoiri
 Give a device tag or a part number	Indicați o identificare de aparat sau un număr de articol
 Give either a page or a building and a level	Indicați o pagină sau o clădire și un nivel
+Give x and y or a symbol	Indicați x și y sau un simbol
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dă unei clădiri o protecție contra trăsnetului sau o modifică: clasa, numărul conductoarelor de coborâre și articolul conductoarelor; conductoare de captare pe coame și muchii (o rețea pe acoperișurile plate), conductoare de coborâre cu piese de separație până la prizele de pământ; sau o elimină
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
@@ -423,6 +424,7 @@ Integration profiles and status	Profiluri de integrare și stare
 Interruption point {} is not vertical: its texts already run along the conductor	Punctul de întrerupere {} nu este vertical: textele lui merg deja de-a lungul conductorului
 Interruption points refer to: all (default), star, pairs or chain	Punctele de întrerupere fac referire la: all (implicit), star, pairs sau chain
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
+Invalid region type: {}	Tip de regiune nevalid: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
 It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
@@ -659,6 +661,7 @@ No plot frame named {}	Niciun chenar cu numele {}
 No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
 No reference drawing {}	Niciun desen de referință {}
+No region with id {}	Nicio regiune cu id-ul {}
 No routed item {}	Niciun element pozat {}
 No routed wire {} – {}	Niciun conductor pozat {} – {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
@@ -739,6 +742,7 @@ Other end, e.g. -X1:3	Celălalt capăt, de ex. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Alte funcții principale (întrerupătoare de protecție a motorului, întrerupătoare automate …) desenează și imaginea contactelor lor auxiliare (implicit false)
 Outer diameter in mm, 0 = estimated	Diametru exterior în mm, 0 = estimat
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Lungimile exterioare ale segmentelor drepte, mm, de ex. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Contururi pe o pagină ale căror obiecte preiau identificatorii de structură și valorile proprietăților
 Overlap of nibbling hits (0 … 0.9)	Suprapunerea loviturilor de nibelare (0 … 0.9)
 PCT loop {} already exists	Bucla AMC {} există deja
 PLC hardware: stations, cards, bus systems and port connections	Hardware PLC: stații, carduri, sisteme de magistrală și conexiuni de port
@@ -867,6 +871,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
 Reference drawing: its id, or its name if no other has it	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are
+Regions	Regiuni
 Relative humidity of the ambient air in % (0: no condensation check)	Umiditatea relativă a aerului ambiant în % (0: fără verificarea condensului)
 Release instead of freeze	Eliberare în loc de fixare
 Released pages keep their names: {}	Paginile aprobate își păstrează numele: {}

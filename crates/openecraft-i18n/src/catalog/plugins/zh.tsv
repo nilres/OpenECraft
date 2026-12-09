@@ -365,6 +365,7 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	生成母线加工机的程序：切割、冲孔和折弯
 Give a device tag or a part number	请给出设备标识或部件号
 Give either a page or a building and a level	请指定一个页，或一个建筑和一个楼层
+Give x and y or a symbol	请给出 x 和 y 或一个符号
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
@@ -420,6 +421,7 @@ Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
+Invalid region type: {}	无效的区域类型：{}
 Invalid segment name: {}	无效的规划段名称：{}
 Invalid title block elements: {}	无效的标题栏元素：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
@@ -652,6 +654,7 @@ No plot frame named {}	没有名为 {} 的图框
 No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
+No region with id {}	没有 id 为 {} 的区域
 No routed item {}	没有已布线的元素 {}
 No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
@@ -732,6 +735,7 @@ Other end, e.g. -X1:3	另一端，例如 -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	其他主功能（电动机保护开关、断路器 …）也绘制其辅助触点的触点映像（默认 false）
 Outer diameter in mm, 0 = estimated	外径 (mm)，0 = 估算
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	直线段的外部长度，mm，例如 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	页面上的轮廓，其中的对象获得其结构标识和属性值
 Overlap of nibbling hits (0 … 0.9)	步冲冲程的重叠率 (0 … 0.9)
 PCT loop {} already exists	PCT 回路 {} 已存在
 PLC hardware: stations, cards, bus systems and port connections	PLC 硬件：站、卡件、总线系统和端口连接
@@ -859,6 +863,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	柜排左后角，单位 mm，向右
 Rear left corner of the line-up in mm, towards the front	柜排左后角，单位 mm，向前
 Reference drawing: its id, or its name if no other has it	参考图纸：其 ID，若无其他同名则为其名称
+Regions	区域
 Relative humidity of the ambient air in % (0: no condensation check)	环境空气相对湿度，单位 %（0：不检查凝露）
 Release instead of freeze	释放而不是冻结
 Released pages keep their names: {}	已发布页保留其名称：{}

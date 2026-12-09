@@ -335,6 +335,9 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     if !pg.structure_boxes.is_empty() {
         v["structure_boxes"] = serde_json::to_value(&pg.structure_boxes).unwrap_or_default();
     }
+    if !pg.regions.is_empty() {
+        v["regions"] = serde_json::to_value(&pg.regions).unwrap_or_default();
+    }
     Ok(v)
 }
 

@@ -21,6 +21,7 @@
 7 · Revisions, review and change requests	7 · Revíziók, ellenőrzés és módosítási kérelmek
 8 · Control cabinets in a line-up	8 · Sorolt kapcsolószekrények
 9 · Electrical room	9 · Villamos helyiség
+A corner of the region is no finite number	A tartomány egyik sarka nem véges szám
 A device tag must not be empty	Az eszközazonosító nem lehet üres
 A harness or a cable accessory shows a tag other than the name of its device	Egy kábelköteg vagy kábeltartozék a készüléke nevétől eltérő azonosítót mutat
 A let line is a variable, not an element	Egy let sor változó, nem elem
@@ -30,6 +31,7 @@ A name expected instead of {}	{} helyett név várható
 A pipe run turns at right angles	A csővezeték-nyomvonal derékszögben fordul
 A plot boundary has at least three corners	Egy telekhatárnak legalább három sarka van
 A port cannot be connected to itself	Egy port nem köthető össze önmagával
+A region needs at least 3 corners	Egy tartománynak legalább 3 sarok kell
 A room goes before or after another room	Egy helyiség csak egy másik helyiség elé vagy mögé kerülhet
 A room needs at least four walls	Egy helyiségnek legalább négy fal kell
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	A projekt mentése befejezés előtt megszakadt. Nyissa meg egyszer a projektet az asztali programban, amely befejezi a mentést, majd nyissa meg itt újra.
@@ -1281,7 +1283,6 @@ Page / column (3.4.1)	Oldal / oszlop (3.4.1)
 Page designation	Oldaljelölés
 Page designation (=A1+CAB1&EFS)	Oldaljelölés (=A1+CAB1&EFS)
 Page name	Oldalnév
-Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
 Page number	Oldalszám
 Page order	Oldalsorrend
@@ -1527,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundancia
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenciarajz (név vagy azonosító): az oldal, amelyik tartalmazza, az ő koordinátáiban, hogy a másik szakág külső hivatkozásként átvegye
 Reference to another page	Hivatkozás egy másik oldalra
+Region {} on page {}: {}	{} tartomány a(z) {} oldalon: {}
+Regions {} and {} on page {} overlap without one lying inside the other	A(z) {} és {} tartomány a(z) {} oldalon átfedi egymást úgy, hogy egyik sincs a másikban
 Relay / contactor coil	Relé- / mágneskapcsoló-tekercs
 Relay coil (NFPA)	Relétekercs (NFPA)
 Relay coil K (GOST)	Relétekercs K (GOST)
@@ -1916,6 +1919,8 @@ The netlist has no component {} with connected pins	A hálózati listában nincs
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
 The option needs a name	Az opcióhoz név szükséges
+The outline of the region crosses itself	A tartomány körvonala önmagát metszi
+The outline of the region encloses no area	A tartomány körvonala nem zár be területet
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
@@ -2309,6 +2314,7 @@ yellow	sárga
 {} is damaged: {}	{} sérült: {}
 {} is declared twice	A(z) {} kétszer van deklarálva
 {} is defined twice	A(z) {} kétszer van definiálva
+{} is inside the region {} but has another structure	{} a(z) {} tartományban van, de más a struktúrája
 {} is neither the protective device nor a device of the circuit of {}	A(z) {} se nem védőkészülék, se nem a(z) {} áramkörének készüléke
 {} is no cabinet: only cabinets have mounting planes	{} nem szekrény: csak szekrényeknek van szerelősíkjuk
 {} is no valid name: letters, digits and _, not starting with a digit	A(z) {} nem érvényes név: betűk, számjegyek és _, nem kezdődhet számjeggyel

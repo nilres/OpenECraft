@@ -474,6 +474,7 @@ Packaging quantity	Ambalaj miktarı
 Page	Sayfa
 Page description	Sayfa açıklaması
 Page name as shown by list_pages	list_pages tarafından gösterilen sayfa adı
+Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
 Page names, separated by ','	Sayfa adları, ',' ile ayrılmış
 Page properties	Sayfa özellikleri
 Page templates	Sayfa şablonları

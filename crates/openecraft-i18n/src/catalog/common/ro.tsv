@@ -474,6 +474,7 @@ Packaging quantity	Unitate de ambalare
 Page	Pagină
 Page description	Descrierea paginii
 Page name as shown by list_pages	Numele paginii așa cum îl afișează list_pages
+Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page names, separated by ','	Nume de pagini, separate prin ','
 Page properties	Proprietăți pagină
 Page templates	Șabloane de pagină

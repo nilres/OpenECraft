@@ -474,6 +474,7 @@ Packaging quantity	Unità di imballaggio
 Page	Pagina
 Page description	Descrizione pagina
 Page name as shown by list_pages	Nome pagina come mostrato da list_pages
+Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
 Page names, separated by ','	Nomi delle pagine, separati da ','
 Page properties	Proprietà pagina
 Page templates	Modelli di pagina

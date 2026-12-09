@@ -1130,6 +1130,9 @@ pub enum Level {
     Own,
     /// The device of a function.
     Device,
+    /// The innermost region containing the object that has a value (roadmap 2.37), for
+    /// properties that opt in ([`PropDef::inherit_from_region`]).
+    Region,
     /// Default of the function definition.
     Symbol,
     /// The property's fallback (part data).
@@ -1144,22 +1147,35 @@ pub enum Level {
     Default,
 }
 
-/// The order in which the levels are asked; fixed here, data cannot change it. The slot
-/// of the region (2.37) is added when regions exist. The symbol stays before the part,
-/// as the function definition's defaults always were. No built-in property reads the
-/// device or the page level yet. Only a setting is asked at the outer levels.
-pub const CHAIN: [Level; 8] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
+/// The order in which the levels are asked; fixed here, data cannot change it. The region
+/// is placed by the user on the object's page, so it comes before the symbol and the part.
+/// The symbol stays before the part, as the function definition's defaults always were. No
+/// built-in property reads the device or the page level yet. Only a setting is asked at the
+/// outer levels.
+pub const CHAIN: [Level; 9] = [Level::Own, Level::Device, Level::Region, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
+
+/// The value of `key` the innermost region containing the object gives: a function by the
+/// insertion point of its symbol, a device by that of its main function.
+fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let (pi, s) = match obj {
+        Object::Function(id) => find_symbol(prj, *id)?,
+        Object::Device(tag) => device_symbols(prj, tag).first().copied()?,
+        _ => return None,
+    };
+    prj.pages[pi].regions_at(s.pos).into_iter().find_map(|r| r.values.get(key).filter(|v| !v.is_empty()).cloned())
+}
 
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
+        Level::Region if d.inherit_from_region => region_value(prj, obj, key),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
-        Level::Model | Level::Device | Level::Page | Level::Part | Level::Outer => None,
+        Level::Model | Level::Device | Level::Region | Level::Page | Level::Part | Level::Outer => None,
     }
 }
 
@@ -1258,6 +1274,8 @@ pub enum Origin {
     FunctionDefinition,
     /// From the device of the object.
     Device,
+    /// From a region that contains the object.
+    Region,
     /// From part data (the property's fallback).
     Part,
     /// From the page of the object.
@@ -1286,6 +1304,7 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
+        Level::Region => Origin::Region,
         Level::Symbol => Origin::FunctionDefinition,
         Level::Part => Origin::Part,
         Level::Page => Origin::Page,

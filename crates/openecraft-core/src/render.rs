@@ -181,6 +181,9 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         let ink = if opts.selected.contains(&b.id) { Ink::Selected } else { b.color.map(Ink::Color).unwrap_or(Ink::Line) };
         draw_structure_box(d, b, ink);
     }
+    for r in &page.regions {
+        draw_region(d, r, if opts.selected.contains(&r.id) { Ink::Selected } else { Ink::Line });
+    }
     let dots = netlist::junctions(prj, page);
     let bent = draw_sheet_wires(d, prj, an, page, opts, &dots);
     let style = &prj.wire_settings;
@@ -202,7 +205,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         draw_junction_with(d, prj, page, j, ink, &links);
     }
     draw_wire_labels(d, prj, an, page_i, labels);
-    let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
+    let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
         let ink = if opts.selected.contains(&s.id) { Ink::Selected } else { opts.symbol_inks.get(&s.id).copied().unwrap_or(Ink::Line) };
@@ -363,6 +366,23 @@ pub fn draw_structure_box(d: &mut dyn Draw, b: &structure::StructureBox, ink: In
     for (i, l) in lines.iter().enumerate() {
         let y = if top { at.y + i as f32 * step } else { at.y - (n - 1.0 - i as f32) * step };
         d.text(p(at.x, y), l, TAG_SIZE, h, if top { VAnchor::Top } else { VAnchor::Bottom }, ink);
+    }
+}
+
+/// Outline of a region (dash-dot) with its name and the identifiers it gives beside its
+/// first corner.
+pub fn draw_region(d: &mut dyn Draw, r: &crate::model::region::Region, ink: Ink) {
+    let n = r.polygon.len();
+    if n < 2 {
+        return;
+    }
+    for i in 0..n {
+        dash_dot(d, r.polygon[i], r.polygon[(i + 1) % n], SYMBOL_W, ink);
+    }
+    let at = r.polygon[0] + p(1.0, 1.0);
+    let lines = [r.identifiers(), r.name.clone()];
+    for (i, l) in lines.iter().filter(|l| !l.is_empty()).enumerate() {
+        d.text(p(at.x, at.y + i as f32 * TAG_SIZE * 1.35), l, TAG_SIZE, Anchor::Left, VAnchor::Top, ink);
     }
 }
 
@@ -588,7 +608,7 @@ pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
         }
     }
     let page = &prj.pages[page_i];
-    let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
+    let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     let mut links = Links(Vec::new());
     draw_page_symbol(&mut links, prj, idx, page_i, structured, false, def, s, Ink::Line);
     links.0

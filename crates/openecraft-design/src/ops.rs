@@ -699,7 +699,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
     let here = crate::structure::Dt::of_page(page);
     let in_page_structure = |s: &SymbolInst| {
         let mut s = s.clone();
-        if !s.tag.is_empty() && !page.structure_boxes.is_empty() {
+        if !s.tag.is_empty() && crate::structure::has_givers(page) {
             s.set_tag(here.complete(&crate::structure::relative_at(page, s.pos, &s.tag)));
         }
         s
@@ -1148,11 +1148,11 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
     }
 }
 
-/// Pasted devices whose main function lies in a structure box take the aspects the
-/// box sets in place of the page's (a used tag gets the next free number there).
+/// Pasted devices whose main function lies in a structure box or region take the aspects
+/// it sets in place of the page's (a used tag gets the next free number there).
 fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     let page = &prj.pages[page_i];
-    if page.structure_boxes.is_empty() {
+    if !crate::structure::has_givers(page) {
         return;
     }
     let (here, symbols) = (crate::structure::Dt::of_page(page), prj.symbol_table());
@@ -1161,8 +1161,8 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
         let Some(def) = symbols.get(&s.sym).filter(|d| matches!(d.func, Func::Main { .. })) else { continue };
         let mut dt = crate::structure::Dt::parse(&s.tag);
         for a in crate::structure::Aspect::ALL {
-            if let Some(b) = crate::structure::box_for(page, s.pos, a).filter(|_| dt.get(a) == here.get(a)) {
-                *dt.get_mut(a) = b.structure.get(a).to_string();
+            if let Some(given) = crate::structure::given_at(page, s.pos, a).filter(|_| dt.get(a) == here.get(a)) {
+                *dt.get_mut(a) = given.to_string();
             }
         }
         if dt.tag() != s.tag && !moves.iter().any(|(from, _, _): &(String, _, _)| *from == s.tag) {

@@ -92,6 +92,21 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Bereiche** tun dasselbe mit einem Umriss beliebiger Form: einem Polygon mit mindestens
+drei Ecken, das sich nicht selbst kreuzt. Ein Betriebsmittel, dessen Hauptfunktion darin
+liegt, erhält die Aspekte, die der Bereich gibt, wie bei einem Strukturkasten; Bereiche
+und Kästen schachteln sich nach ihrer Geometrie, der innerste gewinnt, und das Schieben
+eines Betriebsmittels in einen Bereich hinein oder heraus benennt es im selben
+Rückgängig-Schritt um. Ein Bereich gibt auch Eigenschaftswerte: eine mit
+`inherit_from_region` definierte Benutzereigenschaft erhält für ein Objekt ohne eigenen
+Wert den Wert des innersten umgebenden Bereichs, der einen hat (die Eigenschaften zeigen
+*Aus einem Bereich, der es enthält*); diese Werte werden nicht an den Objekten
+gespeichert, sondern folgen daraus, wo sie liegen. Die Prüfung *Strukturkennzeichen* meldet Umrisse,
+die kein Bereich sind, und Bereiche eines Typs, die sich überlappen, ohne dass einer im
+anderen liegt. Bereiche werden strichpunktiert umrandet gezeichnet; das Zeichnen im
+Editor folgt. Befehle `add_region`, `update_region`, `delete_region`, `list_regions`,
+`get_regions_at`.
+
 **Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine
 funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspekt
 (`#`) und ein übergeordnetes Produkt (`-`) tragen, in der Reihenfolge eines

@@ -89,6 +89,21 @@ chevauchent sans que l'un soit à l'intérieur de l'autre, et les appareils à l
 d'un cadre dont le repère a une autre valeur pour un aspect que le cadre fixe.
 Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+Les **régions** font de même avec un contour de forme quelconque : un polygone d'au moins
+trois sommets qui ne se croise pas lui-même. Un appareil dont la fonction principale s'y
+trouve prend les aspects que donne la région, comme dans un cadre de structure ; régions
+et cadres s'imbriquent selon leur géométrie, le plus intérieur l'emporte, et déplacer un
+appareil dans une région ou hors d'elle le renomme dans la même étape d'annulation. Une
+région donne aussi des valeurs de propriétés : une propriété utilisateur définie avec
+`inherit_from_region` prend, pour un objet sans valeur propre, la valeur de la région la
+plus intérieure autour de lui qui en a une (les propriétés affichent *D'une région qui
+le contient*) ; ces valeurs ne sont pas enregistrées sur les objets mais découlent de
+l'endroit où ils se trouvent. La vérification *Identifiants de structure* signale les
+contours qui ne forment pas de région et les régions d'un même type qui se chevauchent
+sans que l'une soit à l'intérieur de l'autre. Les régions sont dessinées avec un contour
+en trait mixte ; leur dessin dans l'éditeur suivra. Commandes `add_region`,
+`update_region`, `delete_region`, `list_regions`, `get_regions_at`.
+
 **Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de
 structure peuvent porter une affectation fonctionnelle (`==`), un lieu d'installation
 (`++`), un autre aspect (`#`) et un produit de niveau supérieur (`-`), dans l'ordre
