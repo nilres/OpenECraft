@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Wróć do stanu sprzed 
 Go on working locally; Save saves to a local file	Pracuj dalej lokalnie; Zapisz zapisuje do pliku lokalnego
 Go to page	Przejdź do strony
 Goes back by itself while nothing moves it forward	Wraca samoczynnie, dopóki nic nie porusza go do przodu
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Wraca do poprzedniego widoku: strony i powiększenia sprzed dopasowania, skoku do innej strony lub elementu albo powiększania i przesuwania
+Goes forward to the view left by View back	Przechodzi do widoku opuszczonego przez Poprzedni widok
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Przechodzi do następnego ze wszystkich otwartych paneli: karty za innymi, panele pływające, panele we własnych oknach i panele ukryte przy krawędzi
 Graphic line	Linia graficzna
 Graphic rectangle	Prostokąt graficzny
@@ -2798,7 +2800,9 @@ Vertical position	Położenie pionowe
 Vertically	W pionie
 Via:	Przez:
 View	Widok
+View back	Poprzedni widok
 View buttons	Przyciski widoku
+View forward	Następny widok
 View {}	Widok {}
 Visible	Widoczna
 Voltage (line to line)	Napięcie (międzyfazowe)

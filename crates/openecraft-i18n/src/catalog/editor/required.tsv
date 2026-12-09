@@ -1298,6 +1298,8 @@ Go back to before this request: the project and the chat	Zum Stand vor dieser An
 Go on working locally; Save saves to a local file	Lokal weiterarbeiten; Speichern speichert in eine lokale Datei	Continuer en local ; Enregistrer enregistre dans un fichier local	Seguir trabajando localmente; Guardar guarda en un archivo local
 Go to page	Zur Seite	Aller à la page	Ir a la página
 Goes back by itself while nothing moves it forward	Fährt von selbst zurück, solange nichts sie vorwärts bewegt	Revient de lui-même tant que rien ne le fait avancer	Vuelve por sí solo mientras nada lo mueve hacia delante
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Geht zur Ansicht davor zurück: die Seite und der Zoom vor einem Einpassen, einem Sprung zu einer anderen Seite oder einem Element oder vor dem Zoomen und Verschieben	Revient à la vue d'avant : la page et le zoom affichés avant un ajustement, un saut vers une autre page ou un élément, ou un zoom et un déplacement	Vuelve a la vista anterior: la página y el zoom mostrados antes de un ajuste, un salto a otra página o elemento, o de hacer zoom y desplazar
+Goes forward to the view left by View back	Geht zur Ansicht, die Ansicht zurück verlassen hat	Va à la vue quittée par Vue précédente	Va a la vista que dejó Vista anterior
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Wechselt zum nächsten aller offenen Fenster: Registerkarten hinter anderen, schwebende Fenster, Fenster in eigenen Programmfenstern und an einen Rand ausgeblendete Fenster	Passe au panneau suivant parmi tous les panneaux ouverts : onglets derrière d'autres, panneaux flottants, panneaux dans leur propre fenêtre et panneaux masqués sur un bord	Pasa al siguiente de todos los paneles abiertos: pestañas detrás de otras, paneles flotantes, paneles en ventanas propias y paneles ocultos en un borde
 Graphic	Grafik	Graphique	Gráfico
 Graphic line	Grafische Linie	Ligne graphique	Línea gráfica
@@ -3433,7 +3435,9 @@ Vertical position	Vertikale Lage	Position verticale	Posición vertical
 Vertically	Vertikal	Verticalement	Verticalmente
 Via:	Über:	Via :	Por:
 View	Ansicht	Affichage	Ver
+View back	Ansicht zurück	Vue précédente	Vista anterior
 View buttons	Ansichtsschaltflächen	Boutons d'affichage	Botones de vista
+View forward	Ansicht vorwärts	Vue suivante	Vista siguiente
 View {}	Ansicht {}	Vue {}	Vista {}
 Visibility	Sichtbarkeit	Visibilité	Visibilidad
 Visible	Sichtbar	Visible	Visible

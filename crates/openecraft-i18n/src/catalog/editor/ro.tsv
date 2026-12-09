@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Revenire la starea dina
 Go on working locally; Save saves to a local file	Continuă lucrul local; Salvează salvează într-un fișier local
 Go to page	Salt la pagină
 Goes back by itself while nothing moves it forward	Revine singură cât timp nimic nu o mișcă înainte
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Revine la vizualizarea dinainte: pagina și zoomul afișate înainte de o încadrare, un salt la altă pagină sau element, ori de zoom și deplasare
+Goes forward to the view left by View back	Merge la vizualizarea părăsită de Vizualizarea anterioară
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Trece la următorul dintre toate panourile deschise: file în spatele altora, panouri flotante, panouri în ferestre proprii și panouri ascunse la o margine
 Graphic line	Linie grafică
 Graphic rectangle	Dreptunghi grafic
@@ -2795,7 +2797,9 @@ Vertical position	Poziție verticală
 Vertically	Vertical
 Via:	Prin:
 View	Vizualizare
+View back	Vizualizarea anterioară
 View buttons	Butoane de vizualizare
+View forward	Vizualizarea următoare
 View {}	Vedere {}
 Visible	Vizibil
 Voltage (line to line)	Tensiune (între faze)

@@ -1010,6 +1010,8 @@ Go back to before this request: the project and the chat	回到此请求之前�
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
 Go to page	转到页
 Goes back by itself while nothing moves it forward	没有设备使其前进时自行返回
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	返回之前的视图：适合页面、跳转到其他页面或元素、或缩放和平移之前显示的页面和缩放
+Goes forward to the view left by View back	前往上一视图离开的视图
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	转到所有打开窗格中的下一个：其他选项卡后面的选项卡、浮动窗格、单独窗口中的窗格以及隐藏到边缘的窗格
 Graphic line	图形线
 Graphic rectangle	图形矩形
@@ -2750,7 +2752,9 @@ Vertical position	垂直位置
 Vertically	垂直
 Via:	经过：
 View	视图
+View back	上一视图
 View buttons	视图按钮
+View forward	下一视图
 View {}	视图 {}
 Visible	可见
 Voltage (line to line)	电压（线电压）

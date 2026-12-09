@@ -1007,6 +1007,8 @@ Go back to before this request: the project and the chat	이 요청 이전으로
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
 Go to page	페이지로 이동
 Goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아감
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	이전 보기로 돌아갑니다: 맞춤, 다른 페이지나 요소로의 이동, 또는 확대/축소와 이동 전에 표시된 페이지와 배율
+Goes forward to the view left by View back	이전 보기 이후의 보기로 이동합니다
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	열려 있는 모든 창 중 다음 창으로 이동합니다: 다른 탭 뒤의 탭, 분리된 창, 자체 창에 있는 창, 가장자리에 숨긴 창
 Graphic line	그래픽 선
 Graphic rectangle	그래픽 사각형
@@ -2746,7 +2748,9 @@ Vertical position	수직 위치
 Vertically	세로
 Via:	경유:
 View	보기
+View back	이전 보기
 View buttons	보기 버튼
+View forward	다음 보기
 View {}	뷰 {}
 Visible	표시
 Voltage (line to line)	전압(선간)

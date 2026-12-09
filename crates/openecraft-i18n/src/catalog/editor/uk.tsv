@@ -1023,6 +1023,8 @@ Go back to before this request: the project and the chat	Повернутися 
 Go on working locally; Save saves to a local file	Працювати далі локально; «Зберегти» зберігає в локальний файл
 Go to page	Перейти до сторінки
 Goes back by itself while nothing moves it forward	Повертається сам, поки ніщо не рухає його вперед
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Повертає до попереднього вигляду: сторінка й масштаб до вміщення, переходу на іншу сторінку чи елемент або до масштабування й зсуву
+Goes forward to the view left by View back	Переходить до вигляду, залишеного командою Попередній вигляд
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Переходить до наступної з усіх відкритих панелей: вкладки за іншими, плаваючі панелі, панелі у власних вікнах і панелі, приховані біля краю
 Graphic line	Графічна лінія
 Graphic rectangle	Графічний прямокутник
@@ -2795,7 +2797,9 @@ Vertical position	Вертикальне положення
 Vertically	По вертикалі
 Via:	Через:
 View	Вигляд
+View back	Попередній вигляд
 View buttons	Кнопки вигляду
+View forward	Наступний вигляд
 View {}	Вигляд {}
 Visible	Видимий
 Voltage (line to line)	Напруга (лінійна)

@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Torna allo stato preced
 Go on working locally; Save saves to a local file	Continua a lavorare in locale; Salva salva in un file locale
 Go to page	Vai alla pagina
 Goes back by itself while nothing moves it forward	Torna indietro da solo finché nulla lo muove in avanti
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Torna alla vista precedente: la pagina e lo zoom mostrati prima di un adattamento, di un salto a un'altra pagina o elemento, o di zoom e spostamento
+Goes forward to the view left by View back	Va alla vista lasciata da Vista precedente
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Passa al successivo di tutti i riquadri aperti: schede dietro ad altre, riquadri mobili, riquadri in finestre proprie e riquadri nascosti su un bordo
 Graphic line	Linea grafica
 Graphic rectangle	Rettangolo grafico
@@ -2796,7 +2798,9 @@ Vertical position	Posizione verticale
 Vertically	Verticalmente
 Via:	Tramite:
 View	Visualizza
+View back	Vista precedente
 View buttons	Pulsanti di visualizzazione
+View forward	Vista successiva
 View {}	Vista {}
 Visible	Visibile
 Voltage (line to line)	Tensione (concatenata)

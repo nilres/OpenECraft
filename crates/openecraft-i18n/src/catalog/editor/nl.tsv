@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Terug naar de toestand 
 Go on working locally; Save saves to a local file	Lokaal verder werken; Opslaan slaat op in een lokaal bestand
 Go to page	Naar pagina
 Goes back by itself while nothing moves it forward	Gaat vanzelf terug zolang niets het vooruit beweegt
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Gaat terug naar de weergave ervoor: de pagina en de zoom van vóór passend maken, een sprong naar een andere pagina of een ander element, of zoomen en verschuiven
+Goes forward to the view left by View back	Gaat naar de weergave die Vorige weergave verliet
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Gaat naar het volgende van alle geopende panelen: tabbladen achter andere, zwevende panelen, panelen in eigen vensters en panelen verborgen aan een rand
 Graphic line	Grafische lijn
 Graphic rectangle	Grafische rechthoek
@@ -2796,7 +2798,9 @@ Vertical position	Verticale positie
 Vertically	Verticaal
 Via:	Via:
 View	Beeld
+View back	Vorige weergave
 View buttons	Weergaveknoppen
+View forward	Volgende weergave
 View {}	Aanzicht {}
 Visible	Zichtbaar
 Voltage (line to line)	Spanning (fase-fase)

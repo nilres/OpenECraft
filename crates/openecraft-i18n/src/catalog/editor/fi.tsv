@@ -1035,6 +1035,8 @@ Go back to before this request: the project and the chat	Palaa tätä pyyntöä 
 Go on working locally; Save saves to a local file	Jatka työtä paikallisesti; Tallenna tallentaa paikalliseen tiedostoon
 Go to page	Siirry sivulle
 Goes back by itself while nothing moves it forward	Palaa itsestään, kun mikään ei liikuta sitä eteenpäin
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Palaa edelliseen näkymään: sivu ja zoomaus ennen sovitusta, siirtymistä toiselle sivulle tai kohteeseen tai zoomausta ja panorointia
+Goes forward to the view left by View back	Siirtyy näkymään, josta Edellinen näkymä lähti
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Siirtyy kaikista avoimista ruuduista seuraavaan: muiden takana olevat välilehdet, kelluvat ruudut, omissa ikkunoissaan olevat ruudut ja reunaan piilotetut ruudut
 Graphic line	Grafiikkaviiva
 Graphic rectangle	Grafiikkasuorakulmio
@@ -2838,7 +2840,9 @@ Vertical position	Pystysijainti
 Vertically	Pystysuunnassa
 Via:	Kautta:
 View	Näytä
+View back	Edellinen näkymä
 View buttons	Näkymäpainikkeet
+View forward	Seuraava näkymä
 View {}	Näkymä {}
 Visible	Näkyvä
 Voltage (line to line)	Jännite (pääjännite)

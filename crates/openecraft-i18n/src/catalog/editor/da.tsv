@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Gå tilbage til før de
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
 Goes back by itself while nothing moves it forward	Går selv tilbage, så længe intet bevæger den fremad
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Går tilbage til visningen før: siden og zoomen vist før en tilpasning, et spring til en anden side eller et andet element, eller zoom og panorering
+Goes forward to the view left by View back	Går til visningen, som Forrige visning forlod
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går til det næste af alle åbne paneler: faner bag andre, flydende paneler, paneler i egne vinduer og paneler skjult ved en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
@@ -2796,7 +2798,9 @@ Vertical position	Lodret position
 Vertically	Lodret
 Via:	Via:
 View	Vis
+View back	Forrige visning
 View buttons	Visningsknapper
+View forward	Næste visning
 View {}	Visning {}
 Visible	Synlig
 Voltage (line to line)	Spænding (mellem faser)

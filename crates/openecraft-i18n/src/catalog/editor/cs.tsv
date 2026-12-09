@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Vrátit se do stavu př
 Go on working locally; Save saves to a local file	Pokračovat místně; Uložit ukládá do místního souboru
 Go to page	Přejít na stránku
 Goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Vrátí se k předchozímu pohledu: stránka a zvětšení před přizpůsobením, skokem na jinou stránku nebo prvek nebo před zvětšováním a posouváním
+Goes forward to the view left by View back	Přejde na pohled opuštěný příkazem Předchozí pohled
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Přejde na další ze všech otevřených panelů: karty za jinými, plovoucí panely, panely ve vlastních oknech a panely skryté u okraje
 Graphic line	Grafická čára
 Graphic rectangle	Grafický obdélník
@@ -2796,7 +2798,9 @@ Vertical position	Svislá poloha
 Vertically	Svisle
 Via:	Přes:
 View	Zobrazení
+View back	Předchozí pohled
 View buttons	Tlačítka zobrazení
+View forward	Další pohled
 View {}	Pohled {}
 Visible	Viditelná
 Voltage (line to line)	Napětí (sdružené)

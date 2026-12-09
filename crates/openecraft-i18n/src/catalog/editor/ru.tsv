@@ -1023,6 +1023,8 @@ Go back to before this request: the project and the chat	Вернуться к �
 Go on working locally; Save saves to a local file	Продолжить работу локально; «Сохранить» сохраняет в локальный файл
 Go to page	Перейти к листу
 Goes back by itself while nothing moves it forward	Возвращается само, пока ничто не двигает его вперёд
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Возврат к предыдущему виду: лист и масштаб до вписывания, перехода на другой лист или элемент либо до масштабирования и сдвига
+Goes forward to the view left by View back	Переход к виду, покинутому командой Предыдущий вид
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Переходит к следующей из всех открытых панелей: вкладки за другими, плавающие панели, панели в собственных окнах и панели, скрытые у края
 Graphic line	Графическая линия
 Graphic rectangle	Графический прямоугольник
@@ -2795,7 +2797,9 @@ Vertical position	Положение по вертикали
 Vertically	По вертикали
 Via:	Через:
 View	Вид
+View back	Предыдущий вид
 View buttons	Кнопки вида
+View forward	Следующий вид
 View {}	Вид {}
 Visible	Видимый
 Voltage (line to line)	Напряжение (линейное)

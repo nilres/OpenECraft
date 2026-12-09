@@ -1009,6 +1009,8 @@ Go back to before this request: the project and the chat	このリクエスト�
 Go on working locally; Save saves to a local file	ローカルで作業を続ける。「保存」はローカルファイルに保存します
 Go to page	ページへ移動
 Goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻る
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	前のビューに戻ります：ページに合わせる、別のページや要素へのジャンプ、またはズームとパンの前に表示していたページとズーム
+Goes forward to the view left by View back	前のビューで離れたビューに進みます
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	開いているすべてのペインの次へ移動します: ほかのタブの後ろにあるタブ、フローティングペイン、独自のウィンドウにあるペイン、端に隠したペイン
 Graphic line	図形線
 Graphic rectangle	図形四角形
@@ -2750,7 +2752,9 @@ Vertical position	垂直位置
 Vertically	垂直方向
 Via:	経由:
 View	表示
+View back	前のビュー
 View buttons	表示ボタン
+View forward	次のビュー
 View {}	ビュー {}
 Visible	表示
 Voltage (line to line)	電圧 (線間)

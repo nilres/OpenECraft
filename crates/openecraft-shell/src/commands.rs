@@ -136,6 +136,8 @@ pub enum Cmd {
     ZoomActual,
     ZoomIn,
     ZoomOut,
+    ViewBack,
+    ViewForward,
     PreviousPage,
     NextPage,
     NextPane,
@@ -698,6 +700,10 @@ pub static ALL: &[Def] = &[
     d(C::ZoomActual, "zoom_actual", tr_const!("Zoom 100 %"), I::Scale).tip(tr_const!("Real size on a 96 dpi screen")),
     d(C::ZoomIn, "zoom_in", tr_const!("Zoom in"), I::ZoomIn),
     d(C::ZoomOut, "zoom_out", tr_const!("Zoom out"), I::ZoomOut),
+    d(C::ViewBack, "view_back", tr_const!("View back"), I::ChevronLeft)
+        .keys("Alt+Left")
+        .tip(tr_const!("Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning")),
+    d(C::ViewForward, "view_forward", tr_const!("View forward"), I::ChevronRight).keys("Alt+Right").tip(tr_const!("Goes forward to the view left by View back")),
     d(C::PreviousPage, "previous_page", tr_const!("Previous page"), I::Previous).keys("PageUp"),
     d(C::NextPage, "next_page", tr_const!("Next page"), I::Next).keys("PageDown"),
     d(C::NextPane, "next_pane", tr_const!("Next pane"), I::Panes).keys("F6"),

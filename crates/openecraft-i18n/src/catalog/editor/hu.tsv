@@ -1024,6 +1024,8 @@ Go back to before this request: the project and the chat	Visszatérés a kérés
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
 Goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Visszatér az előző nézethez: az illesztés, egy másik oldalra vagy elemre ugrás, illetve a nagyítás és mozgatás előtti oldal és nagyítás
+Goes forward to the view left by View back	Az Előző nézet által elhagyott nézetre lép
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Az összes nyitott panel közül a következőre lép: mások mögötti lapok, lebegő panelek, saját ablakban lévő panelek és szélre elrejtett panelek
 Graphic line	Grafikus vonal
 Graphic rectangle	Grafikus téglalap
@@ -2795,7 +2797,9 @@ Vertical position	Függőleges helyzet
 Vertically	Függőlegesen
 Via:	Érintendő:
 View	Nézet
+View back	Előző nézet
 View buttons	Nézetgombok
+View forward	Következő nézet
 View {}	{}. nézet
 Visible	Látható
 Voltage (line to line)	Feszültség (vonali)

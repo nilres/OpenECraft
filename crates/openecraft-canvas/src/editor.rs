@@ -31,6 +31,8 @@ use openecraft_core::spatial::{Kind, PageIndex, Snap, SnapKind, SnapKinds};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use std::sync::{Arc, Mutex};
 
+mod views;
+
 #[derive(Clone, Debug, PartialEq)]
 pub enum Tool {
     Select,
@@ -746,6 +748,8 @@ pub struct Editor {
     /// Symbols of the page that belong to the devices selected in the page worked in (on
     /// a second page): drawn highlighted.
     pub linked: BTreeSet<u64>,
+    /// View › Back and Forward.
+    views: views::Views,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -846,6 +850,7 @@ impl Default for Editor {
             clip_text: String::new(),
             clip_page: None,
             linked: BTreeSet::new(),
+            views: views::Views::default(),
         }
     }
 }
@@ -1046,6 +1051,7 @@ impl Editor {
     /// from, even where their ids are the same.
     pub fn project_replaced(&mut self) {
         self.clip_page = None;
+        self.forget_views();
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
@@ -1512,6 +1518,7 @@ impl Editor {
             self.fit_pending = true;
         }
         self.frame = frame;
+        let jump = self.view_jumps();
         // Wait for a sensible canvas size (the first web frame can be tiny).
         if self.fit_pending && rect.width() > 200.0 && rect.height() > 150.0 {
             self.fit(rect.size());
@@ -1532,6 +1539,7 @@ impl Editor {
         if panning {
             self.offset += resp.drag_delta();
         }
+        self.track_view(prj, page_i, jump, ui.input(|i| i.time));
         // Fingers navigating, or the left button panning with a modifier, leave out the
         // selection window; a move already under way goes on.
         let navigating = gesture.touch || (panning && resp.dragged_by(PointerButton::Primary));
@@ -2159,6 +2167,7 @@ impl Editor {
         }
         if fit {
             self.fit(self.canvas_size);
+            self.fitted_by_key();
         }
         if all {
             let page = &prj.pages[page_i];
