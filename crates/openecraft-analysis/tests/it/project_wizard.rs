@@ -177,3 +177,11 @@ fn hager_cabinets_take_hager_panels() {
         assert!(openecraft_core::grid::problems(&prj).is_empty(), "{:?}", openecraft_core::grid::problems(&prj));
     }
 }
+
+#[test]
+fn the_check_names_the_first_answer_that_is_no_finite_number() {
+    assert_eq!(Wizard::default().check(), Ok(()));
+    let w: Wizard = serde_json::from_value(serde_json::json!({ "charging_kw": 11, "pv_kwp": 1e39, "reserve": 1e300 })).unwrap();
+    assert_eq!(w.check(), Err("pv_kwp"));
+    assert_eq!(Wizard { main_breaker: f32::NAN, ..Default::default() }.check(), Err("main_breaker"));
+}

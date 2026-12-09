@@ -325,6 +325,7 @@ No grants: users have the rights of their role	Keine Zuweisungen: Benutzer haben
 No groups	Keine Gruppen	Aucun groupe	Sin grupos
 No open sessions	Keine offenen Sitzungen	Aucune session ouverte	No hay sesiones abiertas
 No projects found	Keine Projekte gefunden	Aucun projet trouvé	No se encontraron proyectos
+No settings file for the level {}	Keine Einstellungsdatei für die Ebene {}	Aucun fichier de réglages pour le niveau {}	Ningún archivo de ajustes para el nivel {}
 No users	Keine Benutzer	Aucun utilisateur	Ningún usuario
 Nobody works on a project	Niemand arbeitet an einem Projekt	Personne ne travaille sur un projet	Nadie trabaja en un proyecto
 Non-return valves	Rückschlagventile	Clapets anti-retour	Válvulas de retención
@@ -678,6 +679,7 @@ you	Sie	vous	usted
 {} ({}, {})	{} ({}, {})	{} ({}, {})	{} ({}, {})
 {} connections of the EPLAN macro are missing in its symbols	{} Anschlüsse des EPLAN-Makros fehlen in seinen Symbolen	{} connexions de la macro EPLAN manquent dans ses symboles	Faltan {} conexiones de la macro EPLAN en sus símbolos
 {} has no checksum in SHA256SUMS	{} hat keine Prüfsumme in SHA256SUMS	{} n'a pas de somme de contrôle dans SHA256SUMS	{} no tiene suma de comprobación en SHA256SUMS
+{} must name an absolute path: {}	{} muss einen absoluten Pfad nennen: {}	{} doit indiquer un chemin absolu : {}	{} debe indicar una ruta absoluta: {}
 {} parts in {} catalogs, revision {}	{} Artikel in {} Katalogen, Revision {}	{} articles dans {} catalogues, révision {}	{} artículos en {} catálogos, revisión {}
 {} parts, {} catalogs, {}	{} Artikel, {} Kataloge, {}	{} articles, {} catalogues, {}	{} artículos, {} catálogos, {}
 {} projects	{} Projekte	{} projets	{} proyectos

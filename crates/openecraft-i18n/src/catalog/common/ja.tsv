@@ -291,6 +291,7 @@ Jumper	ジャンパー
 Junction box with terminals	端子付きジャンクションボックス
 Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Key	キー
+Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
 Language	言語
 Languages	言語
@@ -419,6 +420,7 @@ None	なし
 Not OK	NG
 Not a language code: {}	言語コードではありません: {}
 Not a macro file: {}	マクロファイルではありません: {}
+Not a settings file: {}	設定ファイルではありません: {}
 Not a symbol id: {}	シンボル ID ではありません: {}
 Not a title block file: {}	表題欄ファイルではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
@@ -773,6 +775,7 @@ Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
 Unknown segment	不明なセグメント
+Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
 Update	更新

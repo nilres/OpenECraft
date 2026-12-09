@@ -297,6 +297,7 @@ Jumper	Bygel
 Junction box with terminals	Kopplingsdosa med plintar
 Junction box with terminals three-phase	Kopplingsdosa med plintar trefas
 Key	Nyckel
+Key of the setting, e.g. project.warn_moved or warn_moved	Inställningens nyckel, t.ex. project.warn_moved eller warn_moved
 Kind	Typ
 Language	Språk
 Languages	Språk
@@ -425,6 +426,7 @@ None	Inga
 Not OK	Inte OK
 Not a language code: {}	Inte en språkkod: {}
 Not a macro file: {}	Inte en makrofil: {}
+Not a settings file: {}	Ingen inställningsfil: {}
 Not a symbol id: {}	Inget symbol-ID: {}
 Not a title block file: {}	Inte en namnrutefil: {}
 Not a valid rule set file: {}	Inte en giltig regelverksfil: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Okänt rapportschema: {}
 Unknown report: {}	Okänd rapport: {}
 Unknown scheme: {}	Okänt schema: {}
 Unknown segment	Okänt segment
+Unknown setting: {}	Okänd inställning: {}
 Unknown symbol {}	Okänd symbol {}
 Unknown symbol: {}	Okänd symbol: {}
 Update	Uppdatera

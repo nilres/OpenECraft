@@ -297,6 +297,7 @@ Jumper	Перемычка
 Junction box with terminals	Распределительная коробка с клеммами
 Junction box with terminals three-phase	Распределительная коробка с клеммами трёхфазная
 Key	Ключ
+Key of the setting, e.g. project.warn_moved or warn_moved	Ключ настройки, например project.warn_moved или warn_moved
 Kind	Вид
 Language	Язык
 Languages	Языки
@@ -425,6 +426,7 @@ None	Нет
 Not OK	Не OK
 Not a language code: {}	Не код языка: {}
 Not a macro file: {}	Не файл макросов: {}
+Not a settings file: {}	Не файл настроек: {}
 Not a symbol id: {}	Не идентификатор символа: {}
 Not a title block file: {}	Не файл основных надписей: {}
 Not a valid rule set file: {}	Недопустимый файл набора правил: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
 Unknown segment	Неизвестный сегмент
+Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
 Update	Обновить

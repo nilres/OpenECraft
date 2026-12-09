@@ -301,6 +301,7 @@ Jumper	Mostek
 Junction box with terminals	Puszka rozgałęźna z zaciskami
 Junction box with terminals three-phase	Puszka rozgałęźna z zaciskami trójfazowa
 Key	Klucz
+Key of the setting, e.g. project.warn_moved or warn_moved	Klucz ustawienia, np. project.warn_moved lub warn_moved
 Kind	Rodzaj
 Language	Język
 Languages	Języki
@@ -429,6 +430,7 @@ None	Brak
 Not OK	Nie OK
 Not a language code: {}	To nie jest kod języka: {}
 Not a macro file: {}	To nie jest plik makr: {}
+Not a settings file: {}	To nie jest plik ustawień: {}
 Not a symbol id: {}	To nie jest identyfikator symbolu: {}
 Not a title block file: {}	To nie jest plik tabliczek rysunkowych: {}
 Not a valid rule set file: {}	To nie jest prawidłowy plik zestawu reguł: {}
@@ -784,6 +786,7 @@ Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown scheme: {}	Nieznany schemat: {}
 Unknown segment	Nieznany segment
+Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
 Update	Aktualizuj

@@ -297,6 +297,7 @@ Jumper	Áthidalás
 Junction box with terminals	Kötődoboz kapcsokkal
 Junction box with terminals three-phase	Háromfázisú kötődoboz kapcsokkal
 Key	Kulcs
+Key of the setting, e.g. project.warn_moved or warn_moved	A beállítás kulcsa, pl. project.warn_moved vagy warn_moved
 Kind	Fajta
 Language	Nyelv
 Languages	Nyelvek
@@ -425,6 +426,7 @@ None	Nincs
 Not OK	Nem OK
 Not a language code: {}	Nem nyelvkód: {}
 Not a macro file: {}	Nem makrófájl: {}
+Not a settings file: {}	Nem beállításfájl: {}
 Not a symbol id: {}	Nem szimbólumazonosító: {}
 Not a title block file: {}	Nem szövegmezőfájl: {}
 Not a valid rule set file: {}	Nem érvényes szabálykészletfájl: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens
+Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}
 Update	Frissítés

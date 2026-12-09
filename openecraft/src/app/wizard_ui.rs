@@ -54,7 +54,7 @@ impl App {
         }
         if create {
             let prj = wizard::project(&s.w, &s.plan, &s.parts);
-            self.request_replace(ctx, Replace::Project(Box::new(prj), None, Vec::new()));
+            self.request_replace(ctx, Replace::Project(Box::new(prj), None));
         } else if open && !cancel {
             self.wizard_ui.state = Some(s);
         }

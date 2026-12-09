@@ -524,6 +524,7 @@ Lists the report schemes (named report forms) with their settings	Lista os esque
 Lists the reports (built-in and of plugins): name for report and title	Lista os relatórios (integrados e de plug-ins): nome para report e título
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Lista os fios roteados do layout do painel como lista de verificação de fiação com tratamento da extremidade, estado e progresso
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Lista os segmentos em ordem de árvore com estrutura, potência planejada e os dispositivos planejados com seu estado no esquema elétrico
+Lists the settings with their value and the level it comes from	Lista as configurações com seu valor e o nível de onde ele vem
 Lists the simulation scenarios of the project with their steps	Lista os cenários de simulação do projeto com seus passos
 Lists the source and target languages of the project texts with the number of untranslated lines	Lista os idiomas de origem e de destino dos textos do projeto com o número de linhas não traduzidas
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Lista o gerenciamento de estruturas: aspectos das páginas, identificadores definidos e usados, áreas de trabalho
@@ -698,6 +699,7 @@ Numbers the pages with a start value and step; released pages keep their name	Nu
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numera os bornes de uma régua de 1 … n na ordem da régua; designações não numéricas, como PE, permanecem
 Numbers the wires by the numbering scheme of the project	Numera os fios conforme o esquema de numeração do projeto
 OPTION=value, OPTION!=value, OPTION=a|b joined by & (empty: always)	OPTION=valor, OPTION!=valor, OPTION=a|b unidos por & (vazio: sempre)
+Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)	Objetos do projeto aberto repetem um ID: repare-os primeiro (Verificar projeto, check_project_data com repair)
 Offset from the symbol position in mm (default: below the symbol)	Deslocamento em relação à posição do símbolo em mm (padrão: abaixo do símbolo)
 Offset of the cable tag shown at the wire from its automatic place, one point [dx, dy] in mm (no point = automatic)	Deslocamento do identificador do cabo mostrado no fio em relação à posição automática, um ponto [dx, dy] em mm (sem ponto = automático)
 Offset of the core designation from its automatic place, one point [dx, dy] in mm (no point = automatic)	Deslocamento da designação da veia em relação à posição automática, um ponto [dx, dy] em mm (sem ponto = automático)
@@ -712,6 +714,7 @@ Only list the new tags, change nothing	Somente listar os novos identificadores, 
 Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma ordem é registrada
 Only shows what would change	Somente mostra o que mudaria
 Only the pages of this work area (list_structure)	Apenas as páginas desta área de trabalho (list_structure)
+Only the settings that come from this level: default, company, workstation, user or project	Só as configurações que vêm deste nível: default, company, workstation, user ou project
 Only these identifying letters (separated by commas, e.g. K,Q)	Somente estas letras de identificação (separadas por vírgulas, por exemplo, K,Q)
 Only these kinds, separated by commas: page, device, function_text, text, wire_number, terminal, cable, part, description, property	Somente estes tipos, separados por vírgulas: page, device, function_text, text, wire_number, terminal, cable, part, description, property
 Only these kinds, separated by commas: page, function_text, text, description	Somente estes tipos, separados por vírgulas: page, function_text, text, description
@@ -893,6 +896,7 @@ Removes the bus connection of a port	Remove a conexão de barramento de uma port
 Removes the bus system with its connections	Remove o sistema de barramento com suas conexões
 Removes the definition of a structure identifier (pages and devices keep it)	Remove a definição de um identificador de estrutura (páginas e dispositivos o mantêm)
 Removes the machine from the project	Remove a máquina do projeto
+Removes the project's value, so the setting resolves from the level above	Remove o valor do projeto, de modo que a configuração vem do nível acima
 Removes the rule	Remove a regra
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais
 Renames a device with all its functions	Renomeia um dispositivo com todas as suas funções
@@ -945,6 +949,7 @@ Segments not to use, comma separated	Trechos a não usar, separados por vírgula
 Selective up to this short-circuit current in kA (0: not given)	Seletivo até esta corrente de curto-circuito em kA (0: não informado)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Seletividade e proteção back-up de pares de dispositivos a partir das tabelas dos fabricantes, por número de peça; adiciona, substitui ou remove uma entrada
 Separator: semicolon, comma or tab	Separador: semicolon, comma ou tab
+Sets a setting for the project; the project level wins over user, workstation and company	Define uma configuração para o projeto; o nível do projeto prevalece sobre usuário, estação de trabalho e empresa
 Sets how cross references are shown (only the given settings) and shows the settings	Define como as referências cruzadas são mostradas (somente as configurações informadas) e mostra as configurações
 Sets how the terminals of a jumper are bridged	Define como os bornes de uma ponte são interligados
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Define como as extremidades de fio sem terminação escolhida são terminadas: com ponteiras ou desencapadas, e com terminais tubulares duplos onde dois fios compartilham um ponto de conexão
@@ -970,6 +975,8 @@ Sets the title block of all pages that do not choose one, or of the pages of one
 Sets the translation of a line of the project texts (empty removes it)	Define a tradução de uma linha dos textos do projeto (vazio a remove)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Define a cor do fio e a seção transversal das redes sem potencial definido (vazio = nenhuma)
 Sets whether a cable that leaves an enclosure and finds no free gland gets one of its size: in the roof for a device in the room, in the bottom for the field or a cabinet hanging on the wall (on by default)	Define se um cabo que sai de um invólucro e não encontra prensa-cabo livre recebe um do seu tamanho: no teto para um dispositivo na sala, no fundo para o campo ou um invólucro pendurado na parede (ligado por padrão)
+Settings levels	Níveis de configuração
+Settings of the project resolved through the program default, company, workstation, user and project levels	Configurações do projeto resolvidas pelos níveis padrão do programa, empresa, estação de trabalho, usuário e projeto
 Share of the capacity kept free in percent	Parcela da capacidade mantida livre em porcentagem
 Shield connected at: both, first, second or none	Blindagem conectada em: both, first, second ou none
 Shift downwards in mm	Deslocamento para baixo em mm
@@ -984,6 +991,7 @@ Shortest straight length next to a bend	Menor comprimento reto junto a uma dobra
 Show as \"Name: value\"	Mostrar como \"Nome: valor\"
 Show the content	Mostrar o conteúdo
 Shows a property as a text beside a symbol	Mostra uma propriedade como texto ao lado de um símbolo
+Shows a setting, the level it resolves from and the value at each level	Mostra uma configuração, o nível de onde ela resulta e o valor em cada nível
 Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers	Mostra uma régua de bornes: bornes na ordem da régua com nível, ponte e destinos, os blocos no trilho e as pontes
 Shows how wires cross and connect on the pages and whether moving items routes their connections anew, and changes those given	Mostra como os fios se cruzam e se unem nas páginas e se mover itens retraça suas conexões, e altera os valores informados
 Shows or changes the machining strategy and which machine makes which face	Mostra ou altera a estratégia de usinagem e qual máquina fabrica qual face
@@ -1123,6 +1131,7 @@ The text height must be at least 0.5 mm	A altura do texto deve ser de pelo menos
 The time of a motion has to be between 0.01 and 3600 s	O tempo de um movimento deve estar entre 0,01 e 3600 s
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Os dois braços de um canto, vertical e horizontal, p. ex. down left (padrão: conforme os fios no local, senão down right)
 The value must be a number	O valor deve ser um número
+The value; empty removes the project's value	O valor; vazio remove o valor do projeto
 The width factor must be from 0.1 to 10	O fator de largura deve estar entre 0,1 e 10
 The wire has no length	A ligação não tem comprimento
 The wire that jumps: vertical or horizontal	O fio que salta: vertical ou horizontal
@@ -1202,7 +1211,6 @@ Unknown prompt: {}	Prompt desconhecido: {}
 Unknown segment kind: {}	Tipo de trecho desconhecido: {}
 Unknown segment: {}	Trecho desconhecido: {}
 Unknown separator: {}	Separador desconhecido: {}
-Unknown setting: {}	Configuração desconhecida: {}
 Unknown shield ends: {}	Extremidades de blindagem desconhecidas: {}
 Unknown side of a rack: {} (front or rear)	Lado de rack desconhecido: {} (front ou rear)
 Unknown side {} (socket or pin)	Lado desconhecido {} (socket ou pin)
@@ -1345,3 +1353,4 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {}: part {} is discontinued	{}: a peça {} foi descontinuada
 {}: part {} is discontinued, successor {}	{}: a peça {} foi descontinuada, sucessora {}
 {}: the program to run is missing	{}: o programa a executar está ausente
+{}: {} is too large	{}: {} é grande demais

@@ -286,7 +286,11 @@ verlegen* (*Verbindungen › Leitungskreuzungen…*, standardmäßig aus) wird e
 Leitung zusammen mit den Ecken nach ihr neu verlegt, bis zum nächsten Anschlusspunkt,
 Abzweig oder zur nächsten Verzweigung, auf dem Weg des geringsten Gewichts: ihre Länge in
 Rasterschritten, 1,2 je Knick und 1,5 je gekreuzter Leitung; eine Verbindung ohne solchen
-Weg wird wie zuvor rechtwinklig gemacht.
+Weg wird wie zuvor rechtwinklig gemacht. *Je Linie eine Warnung auflisten, statt
+verschobene Geräte neu zu verbinden* im selben Dialog zeigt, von welcher Ebene sein Wert
+stammt; *Auf die Ebene darüber zurücksetzen* entfernt den Wert des Projekts und *Als
+meine Vorgabe verwenden* schreibt ihn in die Einstellungsdatei des Benutzers, die jedes
+Projekt ohne eigenen Wert übernimmt.
 
 Auch eine verschobene Leitung bleibt verbunden: Ihr Ende an einem Anschlusspunkt eines
 Symbols, das bleibt, erhält ein neues Stück von diesem Punkt aus (stattdessen einen

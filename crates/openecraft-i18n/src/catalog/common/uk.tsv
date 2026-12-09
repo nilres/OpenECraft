@@ -297,6 +297,7 @@ Jumper	Перемичка
 Junction box with terminals	Відгалужувальна коробка з клемами
 Junction box with terminals three-phase	Відгалужувальна коробка з клемами трифазна
 Key	Ключ
+Key of the setting, e.g. project.warn_moved or warn_moved	Ключ налаштування, наприклад project.warn_moved або warn_moved
 Kind	Вид
 Language	Мова
 Languages	Мови
@@ -425,6 +426,7 @@ None	Немає
 Not OK	Не OK
 Not a language code: {}	Не код мови: {}
 Not a macro file: {}	Не файл макросів: {}
+Not a settings file: {}	Не файл налаштувань: {}
 Not a symbol id: {}	Не є ідентифікатором символу: {}
 Not a title block file: {}	Не файл основних написів: {}
 Not a valid rule set file: {}	Недійсний файл набору правил: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Невідома схема звіту: {}
 Unknown report: {}	Невідомий звіт: {}
 Unknown scheme: {}	Невідома схема: {}
 Unknown segment	Невідомий сегмент
+Unknown setting: {}	Невідомий параметр: {}
 Unknown symbol {}	Невідомий символ {}
 Unknown symbol: {}	Невідомий символ: {}
 Update	Оновити

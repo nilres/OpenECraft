@@ -131,3 +131,26 @@ fn a_failed_folder_commit_leaves_the_store_as_it_was() {
     assert!(store.load().unwrap().project == prj);
     let _ = std::fs::remove_dir_all(&dir);
 }
+#[test]
+fn the_original_is_kept_under_a_name_of_its_own() {
+    let dir = temp_dir("backup-names");
+    let file = dir.join("old.oec");
+    let conv = Conversion { from: 0, steps: Vec::new() };
+    std::fs::write(&file, "now").unwrap();
+    std::fs::write(dir.join("old.oec.format0.bak"), "another original").unwrap();
+    // The bytes as they were read, not as the file is now.
+    let kept = backup_original(&file, &conv, Some(b"read")).unwrap().unwrap();
+    assert_eq!(kept, dir.join("old.oec.format0.1.bak"));
+    assert_eq!(std::fs::read(&kept).unwrap(), b"read");
+    assert_eq!(std::fs::read_to_string(dir.join("old.oec.format0.bak")).unwrap(), "another original");
+    // The same original is kept once; the name the question shows is the one written.
+    assert_eq!(backup_path(&file, 0, b"read").unwrap(), kept);
+    assert_eq!(backup_original(&file, &conv, Some(b"read")).unwrap(), Some(kept));
+    // Nothing converted: nothing read or written.
+    assert_eq!(backup_original(&dir.join("missing.oec"), &Conversion { from: crate::model::FORMAT, steps: Vec::new() }, None).unwrap(), None);
+    // A file that is gone needs no copy; one that cannot be read refuses.
+    assert_eq!(backup_original(&dir.join("missing.oec"), &conv, None).unwrap(), None);
+    std::fs::create_dir_all(dir.join("folder.oec")).unwrap();
+    assert!(backup_original(&dir.join("folder.oec"), &conv, None).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

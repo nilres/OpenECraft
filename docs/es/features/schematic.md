@@ -288,7 +288,11 @@ queda donde está. Con *Volver a trazar las conexiones de los elementos movidos*
 traza de nuevo junto con las esquinas que le siguen, hasta el siguiente punto de
 conexión, derivación o ramal, por el camino de menor peso: su longitud en pasos de
 rejilla, 1,2 por codo y 1,5 por hilo cruzado; una conexión sin tal camino se hace
-ortogonal como antes.
+ortogonal como antes. *Listar una advertencia por línea en lugar de reconectar los
+aparatos movidos* en el mismo cuadro de diálogo muestra el nivel del que procede su
+valor; *Volver al nivel superior* elimina el valor del proyecto y *Usar como mi valor
+predeterminado* lo escribe en el archivo de ajustes del usuario, que toma cada proyecto
+sin valor propio.
 
 Un hilo movido también sigue conectado: su extremo en un punto de conexión de un símbolo
 que no se mueve recibe un tramo nuevo desde ese punto (un escalón en su lugar donde el

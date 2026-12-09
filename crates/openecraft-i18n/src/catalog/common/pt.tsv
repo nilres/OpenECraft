@@ -297,6 +297,7 @@ Jumper	Ponte
 Junction box with terminals	Caixa de derivação com bornes
 Junction box with terminals three-phase	Caixa de derivação com bornes trifásica
 Key	Chave
+Key of the setting, e.g. project.warn_moved or warn_moved	Chave da configuração, p. ex. project.warn_moved ou warn_moved
 Kind	Tipo
 Language	Idioma
 Languages	Idiomas
@@ -425,6 +426,7 @@ None	Nenhum
 Not OK	Não OK
 Not a language code: {}	Não é um código de idioma: {}
 Not a macro file: {}	Não é um arquivo de macro: {}
+Not a settings file: {}	Não é um arquivo de configurações: {}
 Not a symbol id: {}	Não é um ID de símbolo: {}
 Not a title block file: {}	Não é um arquivo de selo: {}
 Not a valid rule set file: {}	Não é um arquivo de conjunto de regras válido: {}
@@ -780,6 +782,7 @@ Unknown report scheme: {}	Esquema de relatório desconhecido: {}
 Unknown report: {}	Relatório desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido
+Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
 Update	Atualizar

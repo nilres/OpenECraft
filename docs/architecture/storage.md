@@ -185,8 +185,9 @@ providers of tablets and phones, which hand out handles rather than paths. Nothi
 operating system's file functions.
 
 **Hash and date together.** The hash says whether two copies differ. Every hash of the project is BLAKE3: library
-items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (SHA-256 today,
-changed by [plan 3.27](../roadmap/plans/3-27-open-cache.md) PR 1, which keeps the SHA-256 hashes beside them for older builds). The item's history and its date say
+items, `journal/folded.json`, the open cache, snapshots and the tracking of the split files (`journal/folded.json`
+and the tracking since [3.27](../roadmap/phase-3-project-file.md#3-27) PR 1, which keeps the SHA-256 hashes beside them
+for older builds). The item's history and its date say
 which copy is newer, so an older version is never taken over a newer one.
 
 - Every library item, document, model and cached result records the hash of its content.
@@ -248,6 +249,41 @@ every page file in full, with the graphics files beside it. A page keeps its gra
 erased, until the page goes: git stops at a file one branch removed and the other changed. A page file that still holds
 graphics (layout 3, or a git merge of one with a file of layout 4) is joined with the graphics file by id; a document
 that differs between the two is reported and the project is not opened.
+
+**Readers of the drawn fields (plan [3.27](../roadmap/plans/3-27-open-cache.md#6-graphics-on-demand-33), PR 7).**
+Before the graphics of a page can stay on disk until it is shown, every read and write of `document`, `shapes`,
+`dimensions`, `images` and `ref_drawings` goes through the accessors of `Page` (`openecraft_model::model::page_graphics`):
+`graphics()` (loads; jobs, commands, exports), `graphics_mut()` (an edit), `graphics_ready()` (what drawing uses: none
+and a load requested while on disk), `graphics_if_loaded()` (never loads), `has_graphics()` and `with_graphics(f)`
+(whole-project readers: loads for one call). `PageGraphics::parts` is the one list of the five fields; comparison,
+`assign` and the graphics file (`storage::graphics::Graphics`) are built on it, and the test of the sides of `Page`
+fails for a drawn field that `PageGraphics::FIELDS` lacks. Until the last part of PR 7 the fields stay public and
+loaded and the accessors borrow them; the readers move crate by crate. `openecraft/src/conventions/graphics_fields.txt`
+counts the direct uses per file and only lets them fall: `.document`, `.shapes`, `.dimensions`, `.images` and
+`.ref_drawings` that are not a method call, outside comments and strings, and the five names passed to a macro of the
+same file (`renumber!` of `verify` and `subproject`, `take_list!` of `options`, `page_objects!` of the engine, which
+expand to `pg.shapes`). Fields of the same names of other types are not counted (`OTHER_HOLDERS`: the clipboard `Clip`
+of copy, macros and page templates, the reference drawings of levels, `ModelView::dimensions`, import results, the PDF
+writer's images, `self`). The uses of a page's fields when the accessors came:
+
+| Crate | Uses | Kind: files |
+| --- | --- | --- |
+| `openecraft-core` | 49 | Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions and images, `renumber!`), `subproject` (inserted pages renumbered, `renumber!`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
+| `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
+| `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
+| `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
+| `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
+| `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
+| `openecraft-api` | 2 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
+| `openecraft-pdf` | 1 | Export: the document of a document page attached |
+| `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
+| `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
+| `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
+
+No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)
+reaches them, and the repair of `verify` renumbers the IDs of drawn objects directly (`renumber!`); its check of
+duplicate IDs reads them through `options::item_ids`. Both have to load the graphics of every page once they are on
+disk. Tests read the fields directly and are not counted.
 
 **Group files (built so far).** Cables and harnesses, the kinds already keyed by ID, are in group files since
 split layout 5 and folder layout 8 (`storage::Rule::Group`): `data/cables/0.16-31.json` holds the cables whose IDs
@@ -409,6 +445,18 @@ record**, stored with the project and shared in a session; the other levels are 
 and the workstation's profile, the master library), never part of it. A setting shows the level it comes from and
 can be reset to the level above ([E-01-010](https://github.com/Wildness7471/OpenECraft/blob/docs/eplan-reference/docs/eplan-reference/01-project.md)).
 
+**Built (3.23, part 1).** `openecraft_core::settings`: a setting is a built-in property of the project marked as one
+(`PropDef::setting`); the project level is its own value (`info.properties`), the levels of this computer are JSON
+files of key and value (user: `settings/user.json` in the data folder, workstation: `settings/workstation.json` in the
+local data folder, company: the file `OPENECRAFT_COMPANY_SETTINGS` names, until master libraries bring the
+`schemes/settings` item), read by the editor and the command line at start and never saved in the project. They
+take the slot `Outer` of the resolution order ([properties.md](properties.md#property-definitions)); the browser has only
+the program default and the project. Commands `list_settings`, `get_setting`, `set_setting`, `reset_setting`, the tool
+`set_setting_level`. The first setting is `project.warn_moved` (1.25); its old field `wire_settings.warn_moved`
+is read while the project has no value and cleared when the setting is written, nothing is written when a project
+is opened. The other settings move by the same recipe: a row of `properties/builtin.rs` marked `.setting()`, a line
+in `builtin_ids.tsv`, the old field read by `settings::legacy` and cleared by `settings::clear_legacy`.
+
 - **Schemes.** A settings scheme is a `schemes/settings` item holding values for a set of settings; applying one is a
   batch that sets those properties. Comparison schemes for settings ([queries.md](queries.md#comparison)) read the
   same properties.
@@ -449,8 +497,11 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   operation journal (3.26) takes over, out of git so two branches never conflict on it; opening parses the files
   whose hash differs (all of them without a record) for conflict markers and names the first file the reader
   cannot parse; a record that did not change is not written again, and one that cannot be written does not fail
-  the write. Files that differ are listed on every open until this app writes the folder. The hashes are
-  SHA-256 like the rest of the folder code until plan [3.27](../roadmap/plans/3-27-open-cache.md) PR 1 adds BLAKE3.
+  the write. Files that differ are listed on every open until this app writes the folder. The hashes are BLAKE3
+  (`"blake3"`, 3.27 PR 1); the SHA-256 hashes of the builds before stay beside them (`"hashes"`, for every file the
+  record names: taken over from the record for a file whose BLAKE3 hash it has, computed for the others), so that an
+  older build still finds only the files really changed; they go with the first release after 3.26. No layout was
+  raised: the hashes are not in the project files, and embedded files keep their SHA-256 names.
 - **After a git merge** a file that git merged as text, with both versions in it, is named on open, and
   `check_project_data --repair` renumbers IDs used twice. Built (3.17a): the files that differ from the recorded
   hashes come with the loaded project (`Loaded::changed`); the command line answers `open_project`, a
@@ -583,7 +634,7 @@ A new run fills the *gc* column and corrects these numbers:
 | Batched folds | The changed files are written after 2 s without an edit, at most every 10 s, and at once on Save, close, a branch switch and before a commit, all in one save; a burst of edits writes each file once |
 | Only changed files | The writer knows which pages and records an operation touched, so a save writes those files and compares nothing else |
 | Bulk operations in one save | Inserting a macro or renaming a thousand devices is one journal entry and one save |
-| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed |
+| Open cache | `.cache/open.bin` holds a binary image of the model, checked against the size and change time of each file from the folder listing (no file is read when they match) and the hash of any file whose size or time changed; changed files are read in parallel and the cache is updated. A file whose change time is within the file system's time resolution of the moment the cache was written (2 s on FAT and some shares) is hashed anyway, as git does, so an edit of the same size right after the cache was written is not missed. Built so far (3.27 PR 1): the stamps, one table for the split project's tracking (`Tracked`) and the project folder (`storage::stamps`): size, change time (on Unix also the inode's change time and number), BLAKE3 hash and the time of the file system at which the stamp was taken: the change time of the file a save wrote or of the file `.oecclock.tmp` a save writes into the folder and removes before it lists it, never the clock; reading a project writes nothing, so the stamps of a read have no time and the next check hashes their files. The racily clean rule is per stamp: a file whose change time is not older than its stamp's time minus the resolution (2 s when every listed time is a whole second, otherwise the coarsest of 100, 10 and 1 ms the times show) is hashed at every check until a later stamp of it is older, so a table written later cannot make it look clean. A link is stat'ed through to its target and hashed at every check (its target may lie on another file system, with another clock and resolution); one whose target is gone gets the hash `gone`, so a save counts it as changed by another program and keeps it; saves write into the target of a link. A `Tracked` keeps its stamps under `stamps`: those of a version before (SHA-256, under `files`) are compared once by SHA-256 at the next save, and a version before finds no `files` in the new form, so to it every file is unknown, never falsely its own. The project folder records its stamps in the same table but, until the open cache (PR 2), still reads every file at open. Left open: Windows lists no inode, so a file restored with the size and time of its stamp is missed until its next change |
 | Results cache | The same cache layer as the open cache, with the same staleness check: per-page results (the page's scan, its index entries, the findings of local checks) keyed by the BLAKE3 hashes of every input the query read (the page's engineering file and the records, parts, library items and standards it looked up, as the incremental queries record them), the engine version and the language, in `.cache/results/`; a reopen recomputes only changed pages, and project-wide results are rebuilt from the cached per-page ones |
 | Indexes at open | The in-memory indexes the engine needs are named and kept in the open cache with the model, so an open does not scan every record: links back to their source, objects made by a generator, finding states by key, library keys, and the last change of each object and page (revision, author, time), derived from `history/` and the journal rather than stored in the files |
 | Pages on demand | Opening reads the index, the records and the engineering file of every page (analysis needs them, from the open cache when valid); a page's graphics file is read when the page is shown or exported. On tablets and phones this is required, not only faster: memory, not time, is the limit there |

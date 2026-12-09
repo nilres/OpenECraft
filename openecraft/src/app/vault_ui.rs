@@ -47,12 +47,17 @@ impl App {
         match using {
             Use::Project => match openecraft_core::archive::read_project(&bytes) {
                 Ok((prj, conv)) => {
-                    // Saving goes back to the vault (Check in project), not to a local file.
-                    self.replace_project(prj, None);
                     let folder = if file.parent_folder_id.is_empty() { self.vault.folder() } else { file.parent_folder_id.clone() };
-                    self.vault.origin = Some(Origin { folder, name: file.name.clone() });
-                    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number()));
-                    self.notify(ctx, note);
+                    let origin = Origin { folder, name: file.name.clone() };
+                    let note = tr_fmt!("Opened {} from Vault (version {})", file.name, file.version_number());
+                    let open = Box::new(move |app: &mut App, _: &egui::Context| {
+                        // Saving goes back to the vault (Check in project), not to a local file.
+                        app.replace_project(prj, None);
+                        app.vault.origin = Some(origin);
+                    });
+                    // Earlier versions stay in the vault.
+                    let up = super::files::Upgrade { name: file.name.clone(), conv, keep: super::files::Keep::Stays, question: String::new(), note: Some(note), handle: None, open, decline: |_| {} };
+                    self.ask_upgrade(ctx, up);
                 }
                 Err(e) => self.notify_error(ctx, e),
             },

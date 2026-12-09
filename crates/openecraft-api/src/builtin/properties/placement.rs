@@ -9,6 +9,9 @@ use openecraft_core::symbols::Anchor;
 use openecraft_i18n::{tr_const, tr_fmt};
 use serde_json::{json, Value};
 
+/// The largest shift of a text from its symbol (`dx`, `dy`) in mm, either way.
+const OFFSET_MAX: f32 = 1e6;
+
 pub const PARAMS: &[Param] = &[
     param("id", Kind::Int, tr_const!("Symbol id")),
     param("key", Kind::Str, tr_const!("Property key")),
@@ -107,10 +110,10 @@ pub fn apply_arranged(at: &mut ArrangedText, a: &Args) -> Result<(), String> {
     if let Some(angle) = num_in(a, "angle", -360.0, 360.0)? {
         at.angle = angle;
     }
-    if let Some(dx) = a.num("dx") {
+    if let Some(dx) = num_in(a, "dx", -OFFSET_MAX, OFFSET_MAX)? {
         at.offset.x = dx;
     }
-    if let Some(dy) = a.num("dy") {
+    if let Some(dy) = num_in(a, "dy", -OFFSET_MAX, OFFSET_MAX)? {
         at.offset.y = dy;
     }
     Ok(())
@@ -118,10 +121,10 @@ pub fn apply_arranged(at: &mut ArrangedText, a: &Args) -> Result<(), String> {
 
 /// Sets the settings the arguments name; the others stay.
 pub fn apply(pp: &mut PlacedProp, a: &Args) -> Result<(), String> {
-    if let Some(dx) = a.num("dx") {
+    if let Some(dx) = num_in(a, "dx", -OFFSET_MAX, OFFSET_MAX)? {
         pp.offset.x = dx;
     }
-    if let Some(dy) = a.num("dy") {
+    if let Some(dy) = num_in(a, "dy", -OFFSET_MAX, OFFSET_MAX)? {
         pp.offset.y = dy;
     }
     if let Some(size) = num_in(a, "size", 1.0, 10.0)? {

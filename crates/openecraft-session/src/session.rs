@@ -715,7 +715,7 @@ impl Session {
             if let Some(i) = same {
                 let Op::Typed(TypedOp::SetField { before, after: now }) = &mut self.open[found + i] else { return };
                 *now = after.clone();
-                if before == now {
+                if before.same(now) {
                     self.open.remove(found + i);
                 }
                 return;

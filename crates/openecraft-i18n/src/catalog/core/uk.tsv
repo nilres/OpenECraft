@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Список замовлень для закупі
 Production line 1	Виробнича лінія 1
 Production of {}{} failed: {}	Помилка виготовлення {}{}: {}
 Production wire list (CSV)	Виробничий перелік проводів (CSV)
+Program default	Типове значення програми
 Project description	Опис проєкту
 Project description on one line	Опис проєкту в один рядок
 Project number	Номер проєкту
@@ -2064,6 +2065,7 @@ Unknown macro box	Невідома рамка макросу
 Unknown name {} in the formula	Невідома назва {} у формулі
 Unknown object: {}	Невідомий об’єкт: {}
 Unknown revision	Невідома ревізія
+Unknown settings level: {}	Невідомий рівень налаштувань: {}
 Unknown symbol '{}'	Невідомий символ '{}'
 Unknown tool {}	Невідомий інструмент {}
 Unknown type {}	Невідомий тип {}
@@ -2105,6 +2107,7 @@ Wall {}	Стіна {}
 Wall {} is not at a right angle	Стіна {} не під прямим кутом
 Wall {} is shorter than {} mm	Стіна {} коротша за {} мм
 Walls {} and {} cross	Стіни {} і {} перетинаються
+Warn about lines left by a move	Попереджати про лінії, залишені переміщенням
 Warranty until	Гарантія до
 Water	Вода
 Watt	Ват
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	Усередині ряду, настінна
 Within a suite, wall mounted, roof covered	Усередині ряду, настінна, дах закрито
 Word document	Документ Word
 Working line	Робоча лінія
+Workstation	Робоча станція
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення

@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Список заказов для закупок (
 Production line 1	Производственная линия 1
 Production of {}{} failed: {}	Сбой изготовления {}{}: {}
 Production wire list (CSV)	Производственный список проводов (CSV)
+Program default	Значение программы по умолчанию
 Project description	Описание проекта
 Project description on one line	Описание проекта в одну строку
 Project number	Номер проекта
@@ -2064,6 +2065,7 @@ Unknown macro box	Неизвестная рамка макроса
 Unknown name {} in the formula	Неизвестное имя {} в формуле
 Unknown object: {}	Неизвестный объект: {}
 Unknown revision	Неизвестная ревизия
+Unknown settings level: {}	Неизвестный уровень настроек: {}
 Unknown symbol '{}'	Неизвестный символ '{}'
 Unknown tool {}	Неизвестный инструмент {}
 Unknown type {}	Неизвестный тип {}
@@ -2105,6 +2107,7 @@ Wall {}	Стена {}
 Wall {} is not at a right angle	Стена {} не под прямым углом
 Wall {} is shorter than {} mm	Стена {} короче {} мм
 Walls {} and {} cross	Стены {} и {} пересекаются
+Warn about lines left by a move	Предупреждать о линиях, оставленных перемещением
 Warranty until	Гарантия до
 Water	Вода
 Watt	Ватт
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	В середине ряда, настенный
 Within a suite, wall mounted, roof covered	В середине ряда, настенный, крыша закрыта
 Word document	Документ Word
 Working line	Рабочая линия
+Workstation	Рабочая станция
 Wrong number of values for {}	Неверное количество значений для {}
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска

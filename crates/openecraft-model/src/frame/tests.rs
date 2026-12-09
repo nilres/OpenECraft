@@ -127,3 +127,13 @@ fn cross_references_follow_the_strips() {
     // In the right strip the last column still counts.
     assert_eq!(reference(&prj, 0, p(407.0, 250.0)), format!("/3{}10{}F", prj.xref.separator, prj.xref.separator));
 }
+
+#[test]
+fn frames_with_a_measure_that_is_not_a_number_are_the_same() {
+    let f = PlotFrame { margin: f32::NAN, margin_y: Some(f32::NAN), ..Default::default() };
+    assert!(f != f.clone() && f.same(&f.clone()));
+    assert!(!f.same(&PlotFrame { columns: 3, ..f.clone() }));
+    assert!(!f.same(&PlotFrame { margin: 5.0, ..f.clone() }));
+    assert!(!f.same(&PlotFrame { margin_y: None, ..f.clone() }));
+    assert!(PlotFrame::default().same(&PlotFrame::default()));
+}

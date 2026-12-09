@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Indkøbsordreliste (CSV)
 Production line 1	Produktionslinje 1
 Production of {}{} failed: {}	Produktion af {}{} mislykkedes: {}
 Production wire list (CSV)	Ledningsliste til produktion (CSV)
+Program default	Programmets standard
 Project description	Projektbeskrivelse
 Project description on one line	Projektbeskrivelse på én linje
 Project number	Projektnummer
@@ -2063,6 +2064,7 @@ Unknown macro box	Ukendt makroboks
 Unknown name {} in the formula	Ukendt navn {} i formlen
 Unknown object: {}	Ukendt objekt: {}
 Unknown revision	Ukendt revision
+Unknown settings level: {}	Ukendt indstillingsniveau: {}
 Unknown symbol '{}'	Ukendt symbol '{}'
 Unknown tool {}	Ukendt værktøj {}
 Unknown type {}	Ukendt type {}
@@ -2104,6 +2106,7 @@ Wall {}	Væg {}
 Wall {} is not at a right angle	Væg {} er ikke i ret vinkel
 Wall {} is shorter than {} mm	Væg {} er kortere end {} mm
 Walls {} and {} cross	Væggene {} og {} krydser hinanden
+Warn about lines left by a move	Advar om linjer, som en flytning efterlader
 Warranty until	Garanti til
 Water	Vand
 Watt	Watt
@@ -2157,6 +2160,7 @@ Within a suite, wall mounted	Inde i en række, vægmonteret
 Within a suite, wall mounted, roof covered	Inde i en række, vægmonteret, tag tildækket
 Word document	Word-dokument
 Working line	Arbejdsledning
+Workstation	Arbejdsstation
 Wrong number of values for {}	Forkert antal værdier for {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Byggeår

@@ -1442,6 +1442,7 @@ Procurement order list (CSV)	Listă de comenzi pentru achiziții (CSV)
 Production line 1	Linia de producție 1
 Production of {}{} failed: {}	Producția {}{} a eșuat: {}
 Production wire list (CSV)	Listă de conductoare pentru producție (CSV)
+Program default	Implicit al programului
 Project description	Descrierea proiectului
 Project description on one line	Descrierea proiectului pe un singur rând
 Project number	Număr proiect
@@ -2064,6 +2065,7 @@ Unknown macro box	Casetă macro necunoscută
 Unknown name {} in the formula	Nume necunoscut {} în formulă
 Unknown object: {}	Obiect necunoscut: {}
 Unknown revision	Revizie necunoscută
+Unknown settings level: {}	Nivel de setări necunoscut: {}
 Unknown symbol '{}'	Simbol necunoscut '{}'
 Unknown tool {}	Sculă necunoscută {}
 Unknown type {}	Tip necunoscut {}
@@ -2105,6 +2107,7 @@ Wall {}	Peretele {}
 Wall {} is not at a right angle	Peretele {} nu este în unghi drept
 Wall {} is shorter than {} mm	Peretele {} este mai scurt de {} mm
 Walls {} and {} cross	Pereții {} și {} se intersectează
+Warn about lines left by a move	Avertizează pentru liniile lăsate de o mutare
 Warranty until	Garanție până la
 Water	Apă
 Watt	Watt
@@ -2158,6 +2161,7 @@ Within a suite, wall mounted	În interiorul unui rând, montat pe perete
 Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe perete, cu partea superioară acoperită
 Word document	Document Word
 Working line	Conductă de lucru
+Workstation	Stație de lucru
 Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație

@@ -545,3 +545,62 @@ fn a_page_of_another_project_leaves_the_page_of_the_main_project_where_it_is() {
     app.goto(0, 0);
     assert_eq!(app.shell.windows.find(Pane::Page), Some(view));
 }
+
+/// A frame of the windows with the primary button pressed or released.
+fn pointer_frame(app: &mut App, ctx: &egui::Context, pressed: bool) {
+    let event = egui::Event::PointerButton { pos: egui::pos2(700., 450.), button: egui::PointerButton::Primary, pressed, modifiers: Default::default() };
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), events: vec![event], ..Default::default() }, |ui| {
+        let idx = std::mem::take(&mut app.session.index);
+        app.pane_windows(ui.ctx(), &idx);
+        app.session.index = idx;
+    })
+    .drop_without_applying_deltas();
+}
+
+#[test]
+fn a_window_in_use_keeps_the_open_edit_uncommitted() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    // The mouse is down in the window (embedded here, so its input is the frame's).
+    pointer_frame(&mut app, &ctx, true);
+    assert!(app.windows_busy, "the window in use is recorded");
+
+    // The main window is idle: the edit waits for the gesture in the window to end.
+    let undo = app.session.can_undo();
+    app.session.prj.legacy_mut().info.name = "Typed".into();
+    assert!(!app.session.commit(!app.input_busy(&egui::Context::default())));
+    assert_eq!(app.session.can_undo(), undo);
+
+    // Once the window is idle again the edit is one undo step.
+    pointer_frame(&mut app, &ctx, false);
+    frame(&mut app, &ctx);
+    assert!(!app.windows_busy);
+    assert!(app.session.commit(!app.input_busy(&egui::Context::default())));
+    assert!(app.session.can_undo());
+}
+
+#[test]
+fn a_field_left_focused_in_a_window_without_the_system_focus_lets_edits_commit() {
+    let (mut app, ctx) = app();
+    app.run(&ctx, Cmd::View3dInWindow);
+    // A field of the window has the focus; the window has (or has lost) the system's focus.
+    let focused_frame = |app: &mut App, window_focused: bool| {
+        let mut input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1400., 900.))), ..Default::default() };
+        input.viewports.insert(egui::ViewportId::ROOT, egui::ViewportInfo { focused: Some(window_focused), ..Default::default() });
+        ctx.run_ui(input, |ui| {
+            ui.ctx().memory_mut(|m| m.request_focus(egui::Id::unique("field in the window")));
+            let idx = std::mem::take(&mut app.session.index);
+            app.pane_windows(ui.ctx(), &idx);
+            app.session.index = idx;
+        })
+        .drop_without_applying_deltas();
+    };
+    focused_frame(&mut app, true);
+    assert!(app.windows_busy, "typing in the window holds the commit");
+
+    // The user went on in the main window: the field still has egui's focus.
+    focused_frame(&mut app, false);
+    assert!(!app.windows_busy);
+    app.session.prj.legacy_mut().info.name = "Moved".into();
+    assert!(app.session.commit(!app.input_busy(&egui::Context::default())));
+}

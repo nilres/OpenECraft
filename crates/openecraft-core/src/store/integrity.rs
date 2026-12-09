@@ -4,7 +4,8 @@
 //! `backup.oecz`, kept for seven days when it was taken at an upgrade.
 //! The hashes live in `journal/folded.json`, which the operation journal (roadmap 3.26)
 //! takes over; like the journal they stay out of git, so two branches never conflict
-//! on them. shortcut: SHA-256 as the rest of the folder code, not BLAKE3 yet (ADR 0015)
+//! on them. They are BLAKE3 (`storage::stamps`); the SHA-256 hashes of the builds before
+//! stay beside them, so that such a build still finds only the files really changed.
 
 use crate::archive;
 use crate::fsys::FileSystem;
@@ -22,28 +23,36 @@ pub const BACKUP: &str = "backup.oecz";
 pub const KEEP_DAYS: u64 = 7;
 
 /// The content of [`HASHES`]: hash by path in the folder.
-#[derive(Debug, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Folded {
+    /// SHA-256, the hashes of the builds before BLAKE3, which read only these.
+    /// shortcut: kept until the first release after the operation journal (plan 3.27, question 8)
     pub hashes: BTreeMap<String, String>,
+    /// BLAKE3 (`storage::stamps::hash`); none in a record of a build before.
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    pub blake3: BTreeMap<String, String>,
 }
 
 /// The hashes recorded in the folder, if any.
-pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<BTreeMap<String, String>> {
+pub fn read_hashes(fs: &dyn FileSystem, dir: &Path) -> Option<Folded> {
     let bytes = fs.read(&dir.join(HASHES)).ok()?;
-    serde_json::from_slice::<Folded>(&bytes).ok().map(|f| f.hashes)
+    serde_json::from_slice::<Folded>(&bytes).ok()
 }
 
-/// The JSON of [`HASHES`] for `seen` (files known by name only, without a hash, left out).
-pub fn hashes_json(seen: &BTreeMap<String, String>) -> String {
-    let hashes = seen.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
-    serde_json::to_string_pretty(&Folded { hashes }).unwrap_or_default() + "\n"
+/// The JSON of [`HASHES`] for the files `seen` (files known by name only, without a hash,
+/// left out).
+pub fn hashes_json(seen: &Folded) -> String {
+    let known = |hashes: &BTreeMap<String, String>| hashes.iter().filter(|(_, h)| !h.is_empty()).map(|(p, h)| (p.clone(), h.clone())).collect();
+    serde_json::to_string_pretty(&Folded { hashes: known(&seen.hashes), blake3: known(&seen.blake3) }).unwrap_or_default() + "\n"
 }
 
 /// The files of `read` whose hash is not the recorded one, and recorded files that are
-/// gone; nothing without a record (a folder no version with these checks wrote).
-pub fn changed(recorded: Option<&BTreeMap<String, String>>, read: &BTreeMap<String, String>) -> Vec<String> {
+/// gone; nothing without a record (a folder no version with these checks wrote). Compared
+/// by BLAKE3, or by SHA-256 when a build before BLAKE3 wrote the record.
+pub fn changed(recorded: Option<&Folded>, read: &Folded) -> Vec<String> {
     let Some(recorded) = recorded else { return Vec::new() };
+    let (recorded, read) = if recorded.blake3.is_empty() { (&recorded.hashes, &read.hashes) } else { (&recorded.blake3, &read.blake3) };
     let read: BTreeMap<_, _> = read.iter().filter(|(_, h)| !h.is_empty()).collect();
     let mut changed: Vec<String> = read.iter().filter(|(p, h)| recorded.get(p.as_str()) != Some(**h)).map(|(p, _)| p.to_string()).collect();
     changed.extend(recorded.keys().filter(|p| !read.contains_key(p)).cloned());

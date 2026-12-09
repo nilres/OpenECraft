@@ -32,6 +32,40 @@ pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
 }
 
+/// Keeps the original of a project of an older format before it is written over: a
+/// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
+/// project file or archive as `<file>.format<N>.bak` ([`backup_path`]). `read`: the bytes
+/// of the file as they were read and converted; without them the file is read now. Returns
+/// the copy, or none when nothing was converted or there is no file.
+pub fn backup_original(path: &Path, conv: &Conversion, read: Option<&[u8]>) -> Result<Option<PathBuf>, String> {
+    use fsys::FileSystem as _;
+    if !conv.converted() {
+        return Ok(None);
+    }
+    if is_folder(path) {
+        return layout::backup_original(path, conv);
+    }
+    if let Some(bytes) = read {
+        return crate::archive::keep_bytes(path, bytes, conv.from).map(Some);
+    }
+    match fsys::Native.read(path) {
+        Ok(bytes) => crate::archive::backup_original(path, &bytes, conv),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e))),
+    }
+}
+
+/// Where [`backup_original`] keeps the original of `path` of the format `from` (`read`:
+/// the bytes of a file as they were read). Refused for a folder at the root of a drive.
+pub fn backup_path(path: &Path, from: u32, read: &[u8]) -> Result<PathBuf, String> {
+    if is_folder(path) { layout::backup_path(path, from) } else { Ok(crate::archive::backup_path(path, from, read)) }
+}
+
+/// A project folder or split project: kept as a copy of its folder.
+fn is_folder(path: &Path) -> bool {
+    layout::is_manifest(path) || is_split_index(path)
+}
+
 /// Counts the commits of a store; a store opened from storage starts at 0.
 pub type Revision = u64;
 

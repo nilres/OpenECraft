@@ -29,8 +29,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 106: `new_project_id` writes the manifest of the project folder; 108:
     // `add_reference_drawing` and `reload_reference_drawings` read the linked files.
     // 111: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
-    // disk, which a plugin command never sees.
-    assert!(all().count() <= 111, "the project commands are plugin commands: {}", all().count());
+    // disk, which a plugin command never sees; 112: `set_setting_level` writes a settings
+    // file of this computer.
+    assert!(all().count() <= 112, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
