@@ -4,6 +4,7 @@ use super::{UserPin, UserSymbol};
 use crate::geom::{p, P};
 use crate::symbols::{Anchor, Prim};
 use openecraft_parts::xml::{self, Element};
+use openecraft_parts::PartRef;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 pub mod connections;
@@ -30,6 +31,9 @@ pub struct Variant {
     /// Schematic connection metadata, separate from native wire segments.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub connection_markers: Vec<ConnectionMarker>,
+    /// Cable definition lines of a project page; the importer turns them into cables.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub cable_lines: Vec<CableLine>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub transfers: Vec<Transfer>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -51,6 +55,17 @@ pub struct ConnectionMarker {
     pub properties: BTreeMap<String, String>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub designations: Vec<String>,
+}
+
+/// A cable definition line of a project page: the line that makes the wires it
+/// crosses cores of a cable. `cable` is the designation the export gives the cable
+/// (`-W1`), empty when it names none.
+#[derive(Debug, Serialize, Deserialize)]
+pub struct CableLine {
+    pub object: String,
+    pub a: P,
+    pub b: P,
+    pub cable: String,
 }
 
 #[derive(Debug, Serialize, Deserialize)]
@@ -80,6 +95,9 @@ pub struct Device {
     pub tag: String,
     pub position: P,
     pub symbol: UserSymbol,
+    /// The parts the device's functions name ([`part_refs`]), each part once.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub parts: Vec<PartRef>,
 }
 
 impl Variant {
@@ -90,6 +108,27 @@ impl Variant {
 
 fn device_tag(el: &Element) -> Option<&str> {
     el.child("P11")?.attribute("P20006").filter(|tag| !tag.is_empty())
+}
+
+/// The parts a function names: the part numbers `P20100_1`, `P20100_2` … of its `P11`
+/// and their counts `P20101_n` (1 when missing), in the order of their numbers.
+pub fn part_refs(el: &Element) -> Vec<PartRef> {
+    let Some(props) = el.child("P11") else { return Vec::new() };
+    let mut refs: Vec<(u32, PartRef)> = props
+        .attributes
+        .iter()
+        .filter_map(|(name, number)| {
+            let n = name.strip_prefix("P20100_")?.parse::<u32>().ok()?;
+            let number = number.trim();
+            if number.is_empty() {
+                return None;
+            }
+            let count = props.attribute(&format!("P20101_{n}")).and_then(|c| c.trim().parse::<u32>().ok()).filter(|c| *c > 0).unwrap_or(1);
+            Some((n, PartRef { number: number.to_string(), count, total: false }))
+        })
+        .collect();
+    refs.sort_by_key(|(n, _)| *n);
+    refs.into_iter().map(|(_, r)| r).collect()
 }
 
 /// The designation of the device a function of a project page belongs to, as a device
@@ -107,6 +146,12 @@ pub fn designation_of(el: &Element) -> String {
         }
     }
     String::new()
+}
+
+/// A function of the terminal category (`A1381` 100) is a terminal: its designation on
+/// its strip is the `P20030` of its `P11`, empty when the export names none.
+fn terminal(el: &Element) -> Option<String> {
+    el.attribute("A1381").is_some_and(|a| a.trim() == "100").then(|| el.child("P11").and_then(|p| p.attribute("P20030")).unwrap_or("").trim().to_string())
 }
 
 fn number(s: &str) -> Option<f32> {
@@ -351,7 +396,13 @@ impl Reader<'_> {
             return;
         }
         if lib == "SPECIAL" && id == "4" && el.child("S31x5").is_some() {
-            self.marker(el, f, "cable definition line");
+            // A cable definition line of a project page becomes a cable of its own;
+            // in a window macro it stays a connection marker.
+            if self.per_function {
+                self.cable_line(el, f);
+            } else {
+                self.marker(el, f, "cable definition line");
+            }
             return;
         }
         if lib == "SPECIAL" && (id != "40" || self.result.function_type == 4) && contact::decode(el, f, id, variant, &mut self.result.symbol) {
@@ -368,6 +419,34 @@ impl Reader<'_> {
             _ => "function master or pin layout unavailable",
         };
         self.unresolved(el, f, reason);
+    }
+
+    /// Whether an `O17` is a cable definition line: a SPECIAL/4 function with a line.
+    fn is_cable_line(&self, el: &Element) -> bool {
+        let lib = el.attribute("A1261").unwrap_or("");
+        let lib = self.libraries.get(lib).copied().unwrap_or(lib);
+        lib == "SPECIAL" && el.attribute("A1262").unwrap_or("") == "4" && el.child("S31x5").is_some()
+    }
+
+    /// A cable definition line of a project page: its `S31x5` line in page
+    /// coordinates (PXF omits zero-valued positions, so a missing attribute is the
+    /// origin). A line without a length stays a connection marker.
+    fn cable_line(&mut self, el: &Element, f: Frame) {
+        let point = |key: &str| match el.child("S31x5").and_then(|s| s.attribute(key)) {
+            Some(s) => xy(s),
+            None => Some(P::default()),
+        };
+        let (a, b) = (point("A531"), point("A532"));
+        let (Some(a), Some(b)) = (a, b) else {
+            self.marker(el, f, "cable definition line");
+            return;
+        };
+        let (a, b) = (f.at(a), f.at(b));
+        if a.same(b) {
+            self.marker(el, f, "cable definition line");
+            return;
+        }
+        self.result.cable_lines.push(CableLine { object: el.attribute("A1").unwrap_or("").into(), a, b, cable: designation_of(el) });
     }
 
     fn marker(&mut self, el: &Element, f: Frame, kind: &str) {
@@ -481,7 +560,16 @@ impl Reader<'_> {
 
     fn walk(&mut self, el: &Element, frame: Frame, depth: usize) -> Result<(), String> {
         if self.split_devices && el.name == "O17" {
-            let tag = if self.per_function { Some(designation_of(el)) } else { device_tag(el).map(str::to_string) };
+            let tag = if self.per_function {
+                // A cable definition line of a page is a cable of that page, not a device
+                // of its own; in a window macro it stays the device it is drawn as.
+                if self.is_cable_line(el) {
+                    return self.object(el, frame, depth);
+                }
+                Some(designation_of(el))
+            } else {
+                device_tag(el).map(str::to_string)
+            };
             if let Some(tag) = tag {
                 let index = if self.per_function { None } else { self.result.devices.iter().position(|m| m.tag == tag) };
                 let mut member = match index {
@@ -494,12 +582,21 @@ impl Reader<'_> {
                             library: "EPLAN".into(),
                             ..Default::default()
                         };
-                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol }
+                        Device { tag, position: frame.local(el).unwrap_or(frame).origin, symbol, parts: Vec::new() }
                     }
                 };
+                for part in part_refs(el) {
+                    if !member.parts.iter().any(|p| p.number == part.number) {
+                        member.parts.push(part);
+                    }
+                }
                 std::mem::swap(&mut self.result.symbol, &mut member.symbol);
                 let result = self.object(el, frame, depth);
                 std::mem::swap(&mut self.result.symbol, &mut member.symbol);
+                if let Some(label) = terminal(el) {
+                    member.symbol.func = crate::symbols::Func::Terminal;
+                    member.symbol.default_label = label;
+                }
                 self.result.devices.push(member);
                 return result;
             }
@@ -797,6 +894,7 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
             connection_markers: Vec::new(),
             transfers: Vec::new(),
             placeholders: Vec::new(),
+            cable_lines: Vec::new(),
             connections: Connections::default(),
         },
         budget: 250_000,
@@ -838,7 +936,10 @@ pub fn decode_variant(v: &Element, source: &Source, which: Which) -> Result<Vari
         for pin in &mut device.symbol.pins {
             pin.pos = pin.pos - device.position;
         }
-        device.symbol.func = func;
+        // A terminal of a multi-line page stays a terminal.
+        if !(function_type == 1 && device.symbol.func == crate::symbols::Func::Terminal) {
+            device.symbol.func = func;
+        }
         device.symbol.single_line = function_type == 2;
         device.symbol.ema_revision = Some(revision(&device.symbol));
     }

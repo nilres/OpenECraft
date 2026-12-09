@@ -2,12 +2,15 @@
 //! file whose root `EplanPxfRoot` is of the type `Project` (the window macros `.ema`
 //! share the format, `symlib::ema`). Step one reads the pages: every schematic page
 //! becomes a page with the drawing and the devices on it, drawn with the symbols the
-//! export itself defines (`symlib::ema::definitions`). One way only; devices' parts,
-//! terminals, cables, potentials and the panel layout come in later steps. Every
-//! function placement is a symbol of its own, tagged by its designation (the same
-//! tag on two pages of the same page structure is one device; a tag reused under another
-//! structure is left untagged, as the export does not name the structure texts); the wires
-//! are the automatic connections.
+//! export itself defines (`symlib::ema::definitions`); step two reads the parts the project
+//! uses (`O117`) and gives each device the parts its functions name. One way only; the
+//! terminals of a terminal strip arrive as the terminals of their strips, ordered by their
+//! designation, the cable definition lines become cables of the wires they cross, while
+//! potentials and the panel layout come in later steps. Every
+//! function placement is a symbol of its own, tagged by its designation (the same tag on two pages
+//! of the same page structure is one device; a tag reused under another structure is left
+//! untagged, as the export does not name the structure texts); the wires are the automatic
+//! connections.
 //!
 //! Exports are large (hundreds of MB), so there is no DOM of the file: the pages are
 //! found as `O4` blocks and only schematic ones are parsed, the symbol definitions
@@ -24,9 +27,16 @@
 //! | `O4/P11` | `P11011` | page description (language texts) |
 //! | `O4/P11` | `P11016` | name of the page's form (plot frame); `P11048` the drawing scale: the sheet is the form's size times the scale |
 //! | `O21` | `A902` | form record, named; `P11` `P12033` width, `P12034` height in mm |
+//! | `O117/P11` | `P22001`, `P22002`, `P22007` … | part record: the properties of the part by number (`P22001` the part number, `P22002` the type number, `P22007` the manufacturer, …) |
+//! | `O117/S99x5` | `A1381`, `A1382`, `A1383`; `P11` `P21000_n`, `P21007_n`, `P20030` | the function templates of the part: the function definition (category, group, id) and its connection point (designations, description, plug), read as the `functiontemplate` elements of the parts XML; one without connection designations is a main function and gives no template |
+//! | `O17` | `A1381`, `A1382`, `A1383` | the function definition of the placement: the category (`A1381`) 100 is a terminal, the group and the id name it within its category |
+//! | `O17/P11` | `P20030` | the designation a terminal has on its strip: the label of its symbol; the terminals of a strip stay ordered by it |
 //! | `O17/P150` | `P20013`, `P20014` | letter code and counter of the designation of the function's device (`P144` likewise) |
+//! | `O17` | `A1261`, `A1262` 4; `S31x5` `A531`, `A532` | cable definition line: a SPECIAL/4 function with a line across wires; it becomes a cable definition and the wires it crosses the cores of its cable, which its `P150` names; the cable takes the structure texts of the box its line lies in, as a device does |
+//! | `O17/P11` | `P20100_1`, `P20101_1` … | the parts the function names: the part number and the count of each (`_2`, `_3` … the further ones); a device gets the parts of all its functions |
 //! | root | `Name` | project name |
 
+use crate::cabledef;
 use crate::frame::{self, Paper, PlotFrame};
 use crate::geom::p;
 use crate::macros;
@@ -36,6 +46,7 @@ use crate::symlib::ema::{self, definitions, Source, Which};
 use crate::symlib::UserSymbol;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_parts::xml::{self, Element};
+use openecraft_parts::{from_project_properties, function_templates_from_export, Part, PartRef};
 use std::collections::{BTreeMap, BTreeSet};
 
 /// A project read from an export.
@@ -142,8 +153,14 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
     let mut project = Project::default();
     project.pages.clear();
     project.info.name = name.trim().to_string();
+    // The parts of the project (O117 records), one per part number.
+    project.parts = parts(text);
+    let parts_added = project.parts.len();
     let mut used = BTreeSet::new();
     let (mut renamed, mut scaled, mut guessed, mut structured, mut wires) = (0, 0, 0, 0, 0);
+    // The cables of the export by their tags (one cable can be drawn on several pages).
+    let mut cables: BTreeSet<String> = BTreeSet::new();
+    let mut cores = 0;
     let mut owners: BTreeMap<String, String> = BTreeMap::new();
     let mut clashes: BTreeSet<(String, String)> = BTreeSet::new();
     let mut warnings = BTreeSet::new();
@@ -173,6 +190,37 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
         let before = project.pages[at].wires.len();
         project.pages[at].wires.retain(|w| !added.contains(&w.id) || !breaks.iter().any(|q| touches(w.a, w.b, *q)));
         wires += added.len() - (before - project.pages[at].wires.len());
+        // A cable definition line becomes a cable: the wires it crosses are its cores.
+        for line in &v.cable_lines {
+            // The cable has the structure texts of the box its line lies in, as a device
+            // has; the same designation under another structure is another cable.
+            let mid = (line.a + line.b) * 0.5;
+            let tag = if line.cable.is_empty() { String::new() } else { crate::structure::complete_at(&project.pages[at], mid, &line.cable) };
+            // A cable the export names twice under another structure is a second cable
+            // the import cannot tell apart: the first keeps the tag, this line is left out.
+            if !tag.is_empty() && *owners.entry(tag.clone()).or_insert_with(|| key.to_string()) != key {
+                clashes.insert((key.to_string(), tag));
+                continue;
+            }
+            // A cable drawn on a further page is the cable of the first one, whose cores
+            // are already numbered: the line gets as many cores as it has wires left.
+            if !tag.is_empty() && project.cable(&tag).is_some() {
+                let plan = cabledef::plan(&project, at, line.a, line.b, &tag);
+                add_cores(&mut project, &tag, plan.missing.len());
+            }
+            let id = cabledef::add(&mut project, at, line.a, line.b, &tag);
+            // The crossed wires already belong to another cable, so no cable is created
+            // for the line: no definition stays behind.
+            let named = project.pages[at].cable_defs.iter().find(|d| d.id == id).is_some_and(|d| project.cable(&d.cable).is_some());
+            if !named {
+                project.pages[at].cable_defs.retain(|d| d.id != id);
+                continue;
+            }
+            if let Some(def) = project.pages[at].cable_defs.iter().find(|d| d.id == id) {
+                cables.insert(def.cable.clone());
+            }
+        }
+        cores += project.pages[at].wires.iter().filter(|w| !w.cable.is_empty()).count();
         imported += 1;
     }
     if imported == 0 {
@@ -180,7 +228,12 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
     }
     one_main_function(&mut project);
     project.sync_device_ids();
-    left_out.extend(summary(&Summary { pages: &pages, imported, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
+    let linked = project.devices.values().filter(|d| !d.parts.is_empty()).count();
+    left_out.extend(summary(&Summary { pages: &pages, imported, parts: parts_added, linked, renamed, scaled, guessed, structured, clashes: clashes.len(), wires, warnings: warnings.len(), markers, placeholders, transfers, unresolved }));
+    if !cables.is_empty() {
+        left_out.push(tr_fmt!("{} cables are defined by the cable definition lines; {} wires are their cores", cables.len(), cores));
+    }
+    left_out.push(tr("Potentials and the panel layout of the export were not imported yet").into());
     Ok(Import { project, left_out })
 }
 
@@ -189,32 +242,68 @@ pub fn import(bytes: &[u8]) -> Result<Import, String> {
 /// one anew), so the tags are set once the items are on the page.
 fn insert_page(project: &mut Project, after: usize, variant: &ema::Variant, key: &str, owners: &mut BTreeMap<String, String>, clashes: &mut BTreeSet<(String, String)>) -> usize {
     let mut page = macros::eplan_page(variant);
-    let mut tags = Vec::new();
+    let mut placed = Vec::new();
     for symbol in &mut page.clip.symbols {
-        tags.push(symbol.tag.clone());
+        let device = variant.devices.iter().find(|d| d.symbol.key == symbol.sym);
+        // A terminal keeps the designation it has on its strip as its label.
+        let label = device.filter(|d| d.symbol.func == crate::symbols::Func::Terminal).map_or("", |d| d.symbol.default_label.as_str()).to_string();
+        placed.push((symbol.tag.clone(), label, device.map(|d| d.parts.clone()).unwrap_or_default()));
         symbol.set_tag("");
     }
     let at = macros::insert_page(project, after, &page, &BTreeMap::new());
     // The tag of a function has the structure texts of the box its place lies in (the
     // page itself names none), then its designation.
     let page = &mut project.pages[at];
-    let first = page.symbols.len().saturating_sub(tags.len());
-    let full: Vec<(usize, String)> = tags
+    let first = page.symbols.len().saturating_sub(placed.len());
+    let full: Vec<(usize, String, String, Vec<PartRef>)> = placed
         .into_iter()
         .enumerate()
-        .filter(|(_, tag)| !tag.is_empty())
-        .map(|(i, tag)| (first + i, crate::structure::complete_at(page, page.symbols[first + i].pos, &tag)))
+        .filter(|(_, (tag, _, _))| !tag.is_empty())
+        .map(|(i, (tag, label, parts))| (first + i, crate::structure::complete_at(page, page.symbols[first + i].pos, &tag), label, parts))
         .collect();
-    for (i, tag) in full {
+    let mut linked = Vec::new();
+    for (i, tag, label, parts) in full {
         // The same tag under another structure key is another device the import cannot
         // tell apart: the first keeps the tag, the later ones are left without.
         if owners.entry(tag.clone()).or_insert_with(|| key.to_string()) == key {
-            page.symbols[i].set_tag(tag);
+            page.symbols[i].set_tag(tag.clone());
+            if !label.is_empty() {
+                page.symbols[i].label = label;
+            }
+            if !parts.is_empty() {
+                linked.push((tag, parts));
+            }
         } else {
             clashes.insert((key.to_string(), tag));
         }
     }
+    // The parts of a device's functions are the parts of the device, each part once.
+    for (tag, parts) in linked {
+        let device = project.devices.entry(tag).or_default();
+        for part in parts {
+            if !device.parts.iter().any(|p| p.number == part.number) {
+                device.parts.push(part);
+            }
+        }
+    }
     at
+}
+
+/// Numbers as many further cores of a cable as `n` wires still need: a cable drawn on a
+/// further page keeps the cores its wires already have, so the new ones follow them.
+fn add_cores(project: &mut Project, tag: &str, n: usize) {
+    let Some(cable) = project.cables.iter_mut().find(|c| c.tag == tag) else { return };
+    let mut cores = cable.core_list();
+    let want = cores.len() + n;
+    let mut i = 1;
+    while cores.len() < want {
+        let name = i.to_string();
+        i += 1;
+        if !cores.contains(&name) {
+            cores.push(name);
+        }
+    }
+    cable.cores = cores.join(" ");
 }
 
 /// The first function placement of a device, in page order, is its main function; its
@@ -335,6 +424,36 @@ fn forms(text: &str) -> BTreeMap<String, (f32, f32)> {
     out
 }
 
+/// The parts the project uses (`O117` records): the attributes of each record's first
+/// `P11` child by number and its `S99x5` function templates, read into a part. Two
+/// records of the same part number give one part.
+fn parts(text: &str) -> Vec<Part> {
+    let mut out: Vec<Part> = Vec::new();
+    let mut numbers = BTreeSet::new();
+    let mut at = 0;
+    while let Some(start) = text[at..].find("<O117 ").map(|i| at + i) {
+        let Some(head) = text[start..].find('>').map(|i| start + i) else { break };
+        at = head + 1;
+        if text[..head].ends_with('/') {
+            continue;
+        }
+        let end = text[at..].find("</O117>").map_or(text.len(), |i| at + i);
+        if let Ok(el) = xml::parse(&format!("<O117>{}</O117>", &text[at..end])) {
+            if let Some(p11) = el.child("P11") {
+                let props: BTreeMap<String, String> = p11.attributes.iter().cloned().collect();
+                let templates = function_templates_from_export(&el);
+                if let Some(part) = from_project_properties(&props, &templates) {
+                    if numbers.insert(part.number.clone()) {
+                        out.push(part);
+                    }
+                }
+            }
+        }
+        at = end;
+    }
+    out
+}
+
 /// The text between the root tag and the first record that is not a table of the
 /// header, as one element: the symbol library table `ESymLib` and the layers `O76`.
 fn header(text: &str) -> Result<Element, String> {
@@ -439,6 +558,8 @@ fn page_name(page: &Element, used: &mut BTreeSet<String>) -> (String, bool) {
 struct Summary<'a> {
     pages: &'a Pages,
     imported: usize,
+    parts: usize,
+    linked: usize,
     renamed: usize,
     scaled: usize,
     guessed: usize,
@@ -484,7 +605,7 @@ fn summary(s: &Summary) -> Vec<String> {
         out.push(tr_fmt!("{} pages have structure numbers in their identifier; the export does not link them to the structure texts, so only structure boxes give tags their = and + texts", s.structured));
     }
     if s.clashes > 0 {
-        out.push(tr_fmt!("{} devices have the tag of a device in another structure and were left without a tag", s.clashes));
+        out.push(tr_fmt!("{} devices or cables have the tag of a device or cable in another structure and were left without a tag", s.clashes));
     }
     if s.unresolved > 0 {
         out.push(tr_fmt!("{} placements on the schematic pages were left out: the export holds no symbol definition OpenECraft can draw for them", s.unresolved));
@@ -495,8 +616,13 @@ fn summary(s: &Summary) -> Vec<String> {
     if s.warnings > 0 {
         out.push(tr_fmt!("{} kinds of records or drawings on the schematic pages could not be read (missing drawings, unknown records)", s.warnings));
     }
-    out.push(tr_fmt!("{} wires were drawn between the connection points that meet; the wires, numbers and cables of the export were not read", s.wires));
-    out.push(tr("Parts, terminals, cables, potentials and the panel layout of the export were not imported yet").into());
+    out.push(tr_fmt!("{} wires were drawn between the connection points that meet; the wires and wire numbers of the export were not read", s.wires));
+    if s.parts > 0 {
+        out.push(tr_fmt!("{} parts of the project were imported with their function templates", s.parts));
+    }
+    if s.linked > 0 {
+        out.push(tr_fmt!("{} devices were linked to their parts", s.linked));
+    }
     out
 }
 
