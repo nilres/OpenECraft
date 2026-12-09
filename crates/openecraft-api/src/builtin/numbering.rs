@@ -5,8 +5,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
-use openecraft_core::item_number::ItemNumber;
-use openecraft_core::{item_numbers, item_schemes};
+use openecraft_core::{item_numbers, item_schemes, symbols};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -18,7 +17,12 @@ impl Plugin for Numbering {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_ctx_commands(reg, CTX_COMMANDS)
+        add_ctx_commands(reg, CTX_COMMANDS)?;
+        // Both read only shipped data: they run before a project is open.
+        for c in &mut reg.commands {
+            c.needs_project = false;
+        }
+        Ok(())
     }
 }
 
@@ -33,7 +37,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         name: "library_items",
         help: tr_const!("Lists the shipped library items of a kind with their item numbers, in number order"),
         params: &[
-            param("kind", Kind::Str, tr_const!("Kind of library item, e.g. symbol, function_definition, part, plot_frame")),
+            param("kind", Kind::Str, tr_const!("Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)")),
             optional("prefix", Kind::Str, tr_const!("Only the items whose number starts with these segments, e.g. 1.10")),
         ],
         run: |_, a| items(a),
@@ -53,11 +57,11 @@ fn schemes() -> Value {
 
 fn items(a: &Args) -> Result<Value, String> {
     let kind = a.req("kind");
-    if item_schemes::scheme(kind).is_none() {
+    let Some(scheme) = item_schemes::scheme(kind) else {
         return Err(tr_fmt!("Unknown kind of library item: {}", kind));
-    }
+    };
     let prefix = match a.str("prefix").map(str::trim).filter(|p| !p.is_empty()) {
-        Some(p) => Some(ItemNumber::parse(p).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?.to_string()),
+        Some(p) => Some(scheme.parse(p).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?.to_string()),
         None => None,
     };
     // By the text at a dot: the last segment of a part number (and a macro name) holds dots of
@@ -66,7 +70,13 @@ fn items(a: &Args) -> Result<Value, String> {
         .into_iter()
         .map(|(key, n)| (key, n.to_string()))
         .filter(|(_, n)| prefix.as_ref().is_none_or(|p| n == p || n.strip_prefix(p.as_str()).is_some_and(|rest| rest.starts_with('.'))))
-        .map(|(key, n)| json!({ "key": key, "number": n }))
+        .map(|(key, n)| {
+            // A symbol's copies in the other sets share its number: the set tells them apart.
+            match symbols::builtin(&key).filter(|_| kind == "symbol") {
+                Some(d) => json!({ "key": key, "number": n, "set": item_schemes::symbol_set(d.category) }),
+                None => json!({ "key": key, "number": n }),
+            }
+        })
         .collect();
     Ok(json!({ "kind": kind, "count": items.len(), "items": items }))
 }

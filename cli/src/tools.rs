@@ -147,7 +147,7 @@ impl Entry {
         match self {
             Entry::Tool(t) => t.needs_project,
             Entry::Output(t) => t.needs_project,
-            Entry::Plugin(_) => true,
+            Entry::Plugin(c) => c.needs_project,
         }
     }
 }
@@ -188,7 +188,7 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     if let (Err(_), Some(prj)) = (&result, before) {
         session.restore(prj);
     }
-    if let (Ok(_), Entry::Plugin(_)) = (&result, &entry) {
+    if let (Ok(_), Entry::Plugin(_), true) = (&result, &entry, session.project().is_ok()) {
         session.follow_report_blocks()?;
     }
     session.commit();

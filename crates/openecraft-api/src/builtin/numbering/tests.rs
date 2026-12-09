@@ -1,6 +1,7 @@
 use super::*;
 use crate::builtin::testing::*;
 use crate::Effect;
+use openecraft_core::item_number::ItemNumber;
 
 #[test]
 fn numbering_commands_run_through_plugins() {
@@ -8,6 +9,7 @@ fn numbering_commands_run_through_plugins() {
     for name in ["list_numbering_schemes", "library_items"] {
         assert!(crate::builtin::TYPED.contains(&name) && s.plugins.command(name).unwrap().ctx.is_some(), "{name}");
         assert_eq!(crate::builtin::effect(name), Effect::Read, "{name}");
+        assert!(!s.plugins.command(name).unwrap().needs_project, "{name} reads only shipped data");
     }
     let schemes = run(&mut s, "list_numbering_schemes", json!({})).unwrap();
     let symbol = schemes["schemes"].as_array().unwrap().iter().find(|v| v["kind"] == "symbol").unwrap().clone();
@@ -43,4 +45,22 @@ fn part_numbers_with_dots_are_found_by_their_prefix() {
     // A prefix ends at a dot: `1.1` is not the start of `1.10`.
     let one = run(&mut s, "library_items", json!({ "kind": "function_definition", "prefix": "1.1" })).unwrap();
     assert_eq!(one["count"], 0);
+}
+
+/// A symbol and its copies in the other sets share a number; each record names its set, in
+/// the order of the sets.
+#[test]
+fn symbol_records_name_their_set() {
+    let mut s = new_session();
+    let found = run(&mut s, "library_items", json!({ "kind": "symbol", "prefix": "1.10.20.10.2.0.1.A" })).unwrap();
+    let items = found["items"].as_array().unwrap();
+    let sets: Vec<&str> = items.iter().map(|v| v["set"].as_str().unwrap()).collect();
+    assert!(items.len() > 1 && items[0]["key"] == "no" && sets[0] == "iec", "{items:?}");
+    let order: Vec<usize> = sets.iter().map(|s| item_schemes::SYMBOL_SETS.iter().position(|x| x == s).unwrap()).collect();
+    assert!(order.windows(2).all(|w| w[0] < w[1]), "{sets:?}");
+    let defs = run(&mut s, "library_items", json!({ "kind": "function_definition", "prefix": "1.10.20" })).unwrap();
+    assert!(defs["items"].as_array().unwrap().iter().all(|v| v.get("set").is_none()));
+    // The macro library is the user's: no shipped macro; the panel's 3D macros are a kind of their own.
+    assert_eq!(run(&mut s, "library_items", json!({ "kind": "macro" })).unwrap()["count"], 0);
+    assert!(run(&mut s, "library_items", json!({ "kind": "panel_macro" })).unwrap()["count"].as_u64().unwrap() > 0);
 }
