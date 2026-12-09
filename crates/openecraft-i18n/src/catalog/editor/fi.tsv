@@ -2614,6 +2614,7 @@ The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäin
 The horizontal wire	Vaakasuora johdin
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
 The installation file {} could not be read and switches nothing	Asennustiedostoa {} ei voitu lukea, eikä se muuta mitään
+The installation file {} has a value of update_check OpenECraft does not know: {}	Asennustiedostossa {} on update_check-arvo, jota OpenECraft ei tunne: {}
 The installation file {} has settings OpenECraft does not know: {}	Asennustiedostossa {} on asetuksia, joita OpenECraft ei tunne: {}
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
@@ -3194,6 +3195,7 @@ x y	x y
 {} objects pasted	{} objektia liitetty
 {} objects selected	{} objektia valittu
 {} objects, {} pages	{} objektia, {} sivua
+{} of the last session is gone.	Viimeisimmän istunnon {} on poistunut.
 {} of the last session is gone; OpenECraft starts without a project.	Viimeisimmän istunnon {} on poistunut; OpenECraft käynnistyy ilman projektia.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Viimeisimmän istunnon {} on poistunut; tallentamattomat muutokset pysyvät auki, Tallenna kysyy tallennuspaikan.
 {} of {} approvals	{}/{} hyväksyntää

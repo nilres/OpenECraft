@@ -38,11 +38,12 @@ fn the_last_page_is_stored_with_the_shell() {
 /// The editor at its start with the demo project restored from `file`, the last session
 /// ended on its last page; the start runs with the user level `user`.
 fn started(file: Option<String>, unsaved: bool, user: &[(&str, &str)]) -> App {
-    started_with(file, unsaved, user, None)
+    started_with(file, unsaved, user, None, crate::startup::Startup::ReopenLast)
 }
 
-/// As [`started`], the editor started with the file `arg` of the command line.
-fn started_with(file: Option<String>, unsaved: bool, user: &[(&str, &str)], arg: Option<String>) -> App {
+/// As [`started`], the editor started with the file `arg` of the command line and the
+/// choice `startup` of Settings › On startup.
+fn started_with(file: Option<String>, unsaved: bool, user: &[(&str, &str)], arg: Option<String>, startup: crate::startup::Startup) -> App {
     use openecraft_core::settings;
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
@@ -51,8 +52,10 @@ fn started_with(file: Option<String>, unsaved: bool, user: &[(&str, &str)], arg:
     if unsaved {
         app.session.mark_unsaved();
     }
-    app.shell.startup = crate::startup::Startup::ReopenLast;
+    app.shell.startup = startup;
     app.shell.last_page = app.session.prj.pages.last().unwrap().id;
+    // As `App::new` asks it for the restored file.
+    app.gone_at_start = app.restored_gone();
     let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
     settings::with_levels(levels, || app.open_first(arg, false));
     app
@@ -62,6 +65,8 @@ fn start_dir(name: &str) -> std::path::PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-start-{name}-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
+    // A folder that holds something: an empty one may be a mount point that is not mounted.
+    std::fs::write(dir.join("other.txt"), "").unwrap();
     dir
 }
 
@@ -104,19 +109,50 @@ fn a_gone_project_folder_is_let_go_whichever_way_the_editor_starts() {
     assert!(is_gone(&manifest), "the folder of the project is not there, the one it was in is");
     // Started with another file: the unsaved changes are detached, so Save does not make the folder again.
     let other = dir.join("broken.oec").display().to_string();
-    let app = started_with(Some(manifest.clone()), true, &[], Some(other));
+    let app = started_with(Some(manifest.clone()), true, &[], Some(other.clone()), crate::startup::Startup::ReopenLast);
     assert!(app.session.file_name.is_none() && app.session.dirty());
     assert!(app.messages.iter().any(|m| m.text.contains("unsaved changes stay open")));
+    // Without unsaved changes another project opens: the warning says only that it is gone.
+    let app = started_with(Some(manifest.clone()), false, &[], Some(other), crate::startup::Startup::ReopenLast);
+    let told = app.messages.last().expect("a warning");
+    assert!(told.text.ends_with("of the last session is gone.") && told.detail == manifest, "{}", told.text);
 }
 
 #[test]
-fn a_project_on_a_missing_drive_or_root_is_kept() {
-    let path = if cfg!(windows) {
-        ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| std::path::Path::new(d).try_exists().is_ok_and(|t| !t)).map(|d| format!(r"{d}plans\plant.oec"))
-    } else {
-        Some("/openecraft-no-such-mount/plans/plant.oec".to_string())
-    };
-    let Some(path) = path else { return };
+fn a_gone_specific_project_of_the_start_is_not_opened_again() {
+    use crate::startup::{Startup, Target};
+    let dir = start_dir("specific");
+    let file = dir.join("plant.oec").display().to_string();
+    let specific = Startup::Project(Target::File(file.clone()));
+    // Unsaved changes stay open, detached: no discard question for a file that is not there.
+    let app = started_with(Some(file.clone()), true, &[], None, specific.clone());
+    assert!(app.discard.pending().is_none(), "no discard question");
+    assert!(!app.closed && app.session.file_name.is_none() && app.session.dirty());
+    assert!(app.messages.last().is_some_and(|m| m.text.contains("unsaved changes stay open")));
+    // Without them the editor starts without a project and tries no open.
+    let app = started_with(Some(file), false, &[], None, specific);
+    assert!(app.closed && app.discard.pending().is_none());
+    assert!(app.messages.last().is_some_and(|m| m.text.contains("starts without a project")));
+}
+
+#[test]
+fn a_project_on_a_missing_drive_is_kept() {
+    // A file at the root of a drive letter no volume has: only the check of the root keeps it.
+    let free = ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| cfg!(windows) && std::path::Path::new(d).try_exists().is_ok_and(|t| !t));
+    let Some(drive) = free else { return };
+    let path = format!("{drive}plant.oec");
+    assert!(!is_gone(&path), "{path}");
+    let app = started(Some(path.clone()), false, &[]);
+    assert!(!app.closed && app.session.file_name.as_deref() == Some(path.as_str()));
+}
+
+#[test]
+fn a_file_in_an_empty_folder_is_kept() {
+    // An unmounted mount point stays an empty folder.
+    let dir = start_dir("mount");
+    let mount = dir.join("nas");
+    std::fs::create_dir_all(&mount).unwrap();
+    let path = mount.join("plant.oec").display().to_string();
     assert!(!is_gone(&path), "{path}");
     let app = started(Some(path.clone()), false, &[]);
     assert!(!app.closed && app.session.file_name.as_deref() == Some(path.as_str()));

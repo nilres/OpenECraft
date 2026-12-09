@@ -2541,6 +2541,7 @@ The format is empty: add its first part.	格式为空：请添加第一部分。
 The horizontal wire	水平导线
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
 The installation file {} could not be read and switches nothing	无法读取安装文件 {}，它不会更改任何设置
+The installation file {} has a value of update_check OpenECraft does not know: {}	安装文件 {} 的 update_check 值 OpenECraft 不认识：{}
 The installation file {} has settings OpenECraft does not know: {}	安装文件 {} 含有 OpenECraft 不认识的设置：{}
 The items are selected and moved together	这些元素将一起被选择和移动
 The items selected on the page go along with the request	页上所选对象随请求一起发送
@@ -3097,6 +3098,7 @@ x y	x y
 {} objects pasted	已粘贴 {} 个对象
 {} objects selected	已选择 {} 个对象
 {} objects, {} pages	{} 个对象，{} 页
+{} of the last session is gone.	上次会话的 {} 已不存在。
 {} of the last session is gone; OpenECraft starts without a project.	上次会话的 {} 已不存在；OpenECraft 将在不打开项目的情况下启动。
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	上次会话的 {} 已不存在；其未保存的更改保持打开，保存时会询问保存位置。
 {} of {} approvals	{} / {} 个审批

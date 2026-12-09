@@ -1156,6 +1156,8 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
+        // A setting of this computer has no project value, also not one stored by hand.
+        Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
@@ -1394,6 +1396,9 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
     }
     if !value.trim().is_empty() && !d.allows(OverrideLevel::Project) {
         return Err(tr_fmt!("{} cannot be changed for the project", d.title()));
+    }
+    if d.setting {
+        crate::settings::check_project(&d.key, value)?;
     }
     let v = d.check(value)?;
     if v.is_empty() {

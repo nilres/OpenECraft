@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The horizontal wire	Yatay tel
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
 The installation file {} could not be read and switches nothing	Kurulum dosyası {} okunamadı ve hiçbir şeyi değiştirmiyor
+The installation file {} has a value of update_check OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı bir update_check değeri içeriyor: {}
 The installation file {} has settings OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı ayarlar içeriyor: {}
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The items selected on the page go along with the request	Sayfada seçili öğeler istekle birlikte gönderilir
@@ -3150,6 +3151,7 @@ x y	x y
 {} objects pasted	{} nesne yapıştırıldı
 {} objects selected	{} nesne seçildi
 {} objects, {} pages	{} nesne, {} sayfa
+{} of the last session is gone.	Son oturumdaki {} artık yok.
 {} of the last session is gone; OpenECraft starts without a project.	Son oturumdaki {} artık yok; OpenECraft projesiz başlıyor.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Son oturumdaki {} artık yok; kaydedilmemiş değişiklikleri açık kalır, Kaydet nereye kaydedileceğini sorar.
 {} of {} approvals	{} / {} onay

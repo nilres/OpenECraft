@@ -154,74 +154,111 @@ fn the_last_page_is_found_by_its_id() {
     for (id, name) in [(11, "1"), (12, "2"), (13, "3")] {
         prj.pages.push(openecraft_core::model::Page::new(id, name, "", openecraft_core::model::PageKind::Schematic));
     }
-    assert_eq!(last_page(&prj, 12, true), Some(1));
-    // Off, none stored, or the page was deleted: the project opens as before.
-    assert_eq!(last_page(&prj, 12, false), None);
-    assert_eq!(last_page(&prj, 0, true), None);
-    assert_eq!(last_page(&prj, 99, true), None);
+    assert_eq!(last_page(&prj, 12), Some(1));
+    // None stored, or the page was deleted: the project opens as before.
+    assert_eq!(last_page(&prj, 0), None);
+    assert_eq!(last_page(&prj, 99), None);
+}
+
+/// A file system of the folders `there` (each holding something), `empty` and `mounted`
+/// (mount points); every other path is not there, a root included unless named.
+fn fs<'a>(there: &'a [&'a str], empty: &'a [&'a str]) -> impl Fn(&Path) -> std::io::Result<Found> + 'a {
+    move |p: &Path| {
+        let named = |list: &[&str]| list.iter().any(|d| Path::new(d) == p);
+        Ok(if named(empty) { Found::Unsure } else if named(there) { Found::Yes } else { Found::No })
+    }
+}
+
+fn root() -> &'static str {
+    if cfg!(windows) { r"C:\" } else { "/" }
+}
+
+fn at(parts: &[&str]) -> String {
+    parts.iter().fold(std::path::PathBuf::from(root()), |p, s| p.join(s)).display().to_string()
 }
 
 #[test]
 fn only_a_file_that_is_not_there_in_a_folder_that_is_counts_as_gone() {
     use std::io::{Error, ErrorKind};
-    let file = if cfg!(windows) { r"C:\work\b.oec" } else { "/work/b.oec" };
-    let folder = Path::new(file).parent().unwrap().to_path_buf();
+    let file = at(&["work", "b.oec"]);
+    let work = at(&["work"]);
     // The folder is there, the file is not: gone.
-    assert_eq!(gone(Some(file), |p| Ok(p == folder)), Some(file));
-    assert_eq!(gone(Some(file), |_| Ok(true)), None);
-    // The folder is not there either (an unplugged drive, an unmounted share): not judged.
-    assert_eq!(gone(Some(file), |_| Ok(false)), None);
+    assert_eq!(gone(Some(&file), fs(&[&work, root()], &[])), Some(file.as_str()));
+    assert_eq!(gone(Some(&file), |_| Ok(Found::Yes)), None);
+    // The folder is not there either: two levels missing for a plain file, not judged.
+    assert_eq!(gone(Some(&file), fs(&[root()], &[])), None);
     // An I/O error (no right to the folder) keeps the project.
-    assert_eq!(gone(Some(file), |p| if p == folder { Err(Error::from(ErrorKind::PermissionDenied)) } else { Ok(false) }), None);
+    assert_eq!(gone(Some(&file), |p| if p == Path::new(&work) { Err(Error::from(ErrorKind::PermissionDenied)) } else { Ok(Found::No) }), None);
     // A relative path depends on the folder the editor started in: not judged.
-    assert_eq!(gone(Some("b.oec"), |p| Ok(p == Path::new(""))), None);
+    assert_eq!(gone(Some("b.oec"), |_| Ok(Found::No)), None);
     // A new project has no file to miss.
-    assert_eq!(gone(None, |_| Ok(false)), None);
+    assert_eq!(gone(None, |_| Ok(Found::No)), None);
 }
 
 #[test]
-fn a_missing_drive_or_root_is_not_taken_for_gone() {
-    // A root folder that is not there, as an unmounted share: the system says "not found".
-    let root = if cfg!(windows) {
-        // A drive letter no volume has.
+fn a_file_at_the_root_of_a_missing_drive_is_not_taken_for_gone() {
+    // One level below the root: the root is all that tells.
+    let file = at(&["plant.oec"]);
+    assert_eq!(gone(Some(&file), fs(&[], &[])), None, "the root is not there");
+    assert_eq!(gone(Some(&file), fs(&[root()], &[])), Some(file.as_str()), "the root is there");
+    // A manifest at the root may miss two levels: without the check of the root, the root
+    // that is not there would count as its folder and the project as gone.
+    let manifest = at(&["Plant.oecproj"]);
+    assert_eq!(gone(Some(&manifest), fs(&[], &[])), None, "the root is not there");
+    assert_eq!(gone(Some(&manifest), fs(&[root()], &[])), Some(manifest.as_str()), "the root is there");
+    if cfg!(windows) {
+        // A drive letter no volume has, on the real file system.
         let free = ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| Path::new(d).try_exists().is_ok_and(|t| !t));
-        free.map(|d| format!(r"{d}plans\plant.oec"))
-    } else {
-        Some("/openecraft-no-such-mount/plans/plant.oec".to_string())
-    };
-    if let Some(path) = root {
-        assert_eq!(gone(Some(&path), |p| p.try_exists()), None, "{path}");
+        if let Some(drive) = free {
+            let path = format!("{drive}plant.oec");
+            let look = |p: &Path| p.try_exists().map(|t| if t { Found::Yes } else { Found::No });
+            assert_eq!(gone(Some(&path), look), None, "{path}");
+        }
     }
-    // In a folder that is there, a file that is not is gone.
-    let dir = std::env::temp_dir();
-    let missing = dir.join(format!("openecraft-gone-{}.oec", std::process::id())).display().to_string();
-    assert_eq!(gone(Some(&missing), |p| p.try_exists()), Some(missing.as_str()));
+}
+
+#[test]
+fn a_file_in_an_empty_folder_or_on_a_mount_point_is_not_taken_for_gone() {
+    // `/mnt/nas` stays an empty folder while the share is not mounted.
+    let nas = at(&["mnt", "nas"]);
+    let file = at(&["mnt", "nas", "plant.oec"]);
+    let manifest = at(&["mnt", "nas", "Plant.oecproj", "Plant.oecproj"]);
+    let mnt = at(&["mnt"]);
+    for path in [&file, &manifest] {
+        assert_eq!(gone(Some(path), fs(&[&mnt, root()], &[&nas])), None, "{path}");
+        // The same folder holding something (mounted, the file deleted): gone.
+        assert_eq!(gone(Some(path), fs(&[&nas, &mnt, root()], &[])), Some(path.as_str()), "{path}");
+    }
+}
+
+#[test]
+fn a_project_folder_that_is_gone_is_told_by_its_manifest() {
+    let work = at(&["work"]);
+    let manifest = at(&["work", "Plant.oecproj", "Plant.oecproj"]);
+    // The folder of the project is not there, the folder it was in is.
+    assert_eq!(gone(Some(&manifest), fs(&[&work, root()], &[])), Some(manifest.as_str()));
+    // A plain file two folders down is not judged so far up.
+    let file = at(&["work", "sub", "b.oec"]);
+    assert_eq!(gone(Some(&file), fs(&[&work, root()], &[])), None);
 }
 
 #[test]
 fn the_pending_page_belongs_to_its_project() {
-    let server = |name: &str| Target::Server(ServerProject { url: String::new(), name: name.into() });
+    let server = |name: &str| Target::Server(ServerProject { url: "http://srv:8091".into(), name: name.into() });
     let mut pending = Some(PendingPage { of: Target::File("a.oec".into()), page: 12 });
     // Another project opens: the page is dropped, not shown there.
     assert_eq!(PendingPage::take_for(&mut pending, &Target::File("b.oec".into())), None);
     assert_eq!(pending, None);
     let mut pending = Some(PendingPage { of: Target::File("a.oec".into()), page: 12 });
     assert_eq!(PendingPage::take_for(&mut pending, &Target::File("a.oec".into())), Some(12));
-    // A server project is known by its name, whatever the address looks like.
+    // A server project is known by its server and its name.
     let mut pending = Some(PendingPage { of: Target::Server(plant()), page: 7 });
     assert_eq!(PendingPage::take_for(&mut pending, &server("other")), None);
     let mut pending = Some(PendingPage { of: Target::Server(plant()), page: 7 });
     assert_eq!(PendingPage::take_for(&mut pending, &server("plant")), Some(7));
     assert_eq!(PendingPage::take_for(&mut pending, &server("plant")), None, "taken once");
+    let mut pending = Some(PendingPage { of: Target::Server(plant()), page: 7 });
+    let other_server = Target::Server(ServerProject { url: "http://other:8091".into(), name: "plant".into() });
+    assert_eq!(PendingPage::take_for(&mut pending, &other_server), None, "the same name on another server");
 }
 
-#[test]
-fn a_project_folder_that_is_gone_is_told_by_its_manifest() {
-    let base = if cfg!(windows) { r"C:\work" } else { "/work" };
-    let manifest = Path::new(base).join("Plant.oecproj").join("Plant.oecproj").display().to_string();
-    // The folder of the project is not there, the folder it was in is.
-    assert_eq!(gone(Some(&manifest), |p| Ok(p == Path::new(base) || p.parent().is_none())), Some(manifest.as_str()));
-    // A plain file two folders down is not judged so far up.
-    let file = Path::new(base).join("sub").join("b.oec").display().to_string();
-    assert_eq!(gone(Some(&file), |p| Ok(p == Path::new(base) || p.parent().is_none())), None);
-}

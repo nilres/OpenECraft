@@ -949,7 +949,7 @@ Segments not to use, comma separated	Trechos a não usar, separados por vírgula
 Selective up to this short-circuit current in kA (0: not given)	Seletivo até esta corrente de curto-circuito em kA (0: não informado)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Seletividade e proteção back-up de pares de dispositivos a partir das tabelas dos fabricantes, por número de peça; adiciona, substitui ou remove uma entrada
 Separator: semicolon, comma or tab	Separador: semicolon, comma ou tab
-Sets a setting for the project; the project level wins over user, workstation and company	Define uma configuração para o projeto; o nível do projeto prevalece sobre usuário, estação de trabalho e empresa
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Define uma configuração para o projeto; o nível do projeto prevalece sobre usuário, estação de trabalho e empresa (exceto as configurações deste computador, como project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Define como as referências cruzadas são mostradas (somente as configurações informadas) e mostra as configurações
 Sets how the terminals of a jumper are bridged	Define como os bornes de uma ponte são interligados
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Define como as extremidades de fio sem terminação escolhida são terminadas: com ponteiras ou desencapadas, e com terminais tubulares duplos onde dois fios compartilham um ponto de conexão

@@ -949,7 +949,7 @@ Segments not to use, comma separated	Úseky, které se nemají použít, odděle
 Selective up to this short-circuit current in kA (0: not given)	Selektivní až do tohoto zkratového proudu v kA (0: neuvedeno)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivita a záložní ochrana dvojic přístrojů z tabulek výrobců podle čísla artiklu; přidá, nahradí nebo odebere položku
 Separator: semicolon, comma or tab	Oddělovač: semicolon, comma nebo tab
-Sets a setting for the project; the project level wins over user, workstation and company	Nastaví nastavení pro projekt; úroveň projektu má přednost před uživatelem, pracovní stanicí a firmou
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Nastaví nastavení pro projekt; úroveň projektu má přednost před uživatelem, pracovní stanicí a firmou (kromě nastavení tohoto počítače, jako je project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Nastaví, jak se zobrazují křížové odkazy (pouze zadaná nastavení), a zobrazí nastavení
 Sets how the terminals of a jumper are bridged	Nastaví, jak se propojí svorky propojky
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Nastaví zakončení konců vodičů bez zvoleného zakončení: s dutinkami nebo holé, a s dvojitými dutinkami tam, kde dva vodiče sdílejí přípojný bod

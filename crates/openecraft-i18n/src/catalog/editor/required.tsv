@@ -3154,6 +3154,7 @@ The holes and cutouts the device is fitted with: its part's own or a further pat
 The horizontal wire	Die waagerechte Leitung	Le fil horizontal	El cable horizontal
 The input reads its connection again, the output follows the program	Der Eingang liest wieder seinen Anschluss, der Ausgang folgt dem Programm	L'entrée lit de nouveau sa connexion, la sortie suit le programme	La entrada vuelve a leer su conexión, la salida sigue al programa
 The installation file {} could not be read and switches nothing	Die Installationsdatei {} konnte nicht gelesen werden und schaltet nichts	Le fichier d'installation {} n'a pas pu être lu et ne change rien	No se pudo leer el archivo de instalación {} y no cambia nada
+The installation file {} has a value of update_check OpenECraft does not know: {}	Die Installationsdatei {} hat einen Wert von update_check, den OpenECraft nicht kennt: {}	Le fichier d'installation {} a une valeur de update_check qu'OpenECraft ne connaît pas : {}	El archivo de instalación {} tiene un valor de update_check que OpenECraft no conoce: {}
 The installation file {} has settings OpenECraft does not know: {}	Die Installationsdatei {} enthält Einstellungen, die OpenECraft nicht kennt: {}	Le fichier d'installation {} contient des paramètres qu'OpenECraft ne connaît pas : {}	El archivo de instalación {} tiene ajustes que OpenECraft no conoce: {}
 The items are selected and moved together	Die Elemente werden gemeinsam ausgewählt und verschoben	Les éléments sont sélectionnés et déplacés ensemble	Los elementos se seleccionan y se mueven juntos
 The items selected on the page go along with the request	Die auf der Seite ausgewählten Objekte gehen mit der Anfrage mit	Les éléments sélectionnés sur la page accompagnent la requête	Los elementos seleccionados en la página acompañan a la solicitud
@@ -3852,6 +3853,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} objects pasted	{} Objekte eingefügt	{} objets collés	{} objetos pegados
 {} objects selected	{} Objekte ausgewählt	{} objets sélectionnés	{} objetos seleccionados
 {} objects, {} pages	{} Objekte, {} Seiten	{} objets, {} pages	{} objetos, {} páginas
+{} of the last session is gone.	{} der letzten Sitzung ist nicht mehr da.	{} de la dernière session a disparu.	{} de la última sesión ya no existe.
 {} of the last session is gone; OpenECraft starts without a project.	{} der letzten Sitzung ist nicht mehr da; OpenECraft startet ohne Projekt.	{} de la dernière session a disparu ; OpenECraft démarre sans projet.	{} de la última sesión ya no existe; OpenECraft se inicia sin proyecto.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} der letzten Sitzung ist nicht mehr da; die ungespeicherten Änderungen bleiben geöffnet, Speichern fragt nach dem Ort.	{} de la dernière session a disparu ; ses modifications non enregistrées restent ouvertes, Enregistrer demande où les garder.	{} de la última sesión ya no existe; sus cambios sin guardar siguen abiertos, Guardar pregunta dónde guardarlos.
 {} of {} approvals	{} von {} Genehmigungen	{} approbations sur {}	{} de {} aprobaciones

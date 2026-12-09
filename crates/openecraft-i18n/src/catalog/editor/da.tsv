@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	Formatet er tomt: tilføj dets første 
 The horizontal wire	Den vandrette ledning
 The input reads its connection again, the output follows the program	Indgangen læser igen sin tilslutning, udgangen følger programmet
 The installation file {} could not be read and switches nothing	Installationsfilen {} kunne ikke læses og ændrer intet
+The installation file {} has a value of update_check OpenECraft does not know: {}	Installationsfilen {} har en værdi af update_check, som OpenECraft ikke kender: {}
 The installation file {} has settings OpenECraft does not know: {}	Installationsfilen {} har indstillinger, som OpenECraft ikke kender: {}
 The items are selected and moved together	Elementerne markeres og flyttes samlet
 The items selected on the page go along with the request	De elementer, der er markeret på siden, følger med anmodningen
@@ -3150,6 +3151,7 @@ x y	x y
 {} objects pasted	{} objekter indsat
 {} objects selected	{} objekter markeret
 {} objects, {} pages	{} objekter, {} sider
+{} of the last session is gone.	{} fra den seneste session findes ikke længere.
 {} of the last session is gone; OpenECraft starts without a project.	{} fra den seneste session findes ikke længere; OpenECraft starter uden projekt.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} fra den seneste session findes ikke længere; de ikke-gemte ændringer forbliver åbne, Gem spørger, hvor de skal gemmes.
 {} of {} approvals	{} af {} godkendelser

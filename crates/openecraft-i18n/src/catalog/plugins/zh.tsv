@@ -941,7 +941,7 @@ Segments not to use, comma separated	不得使用的布线段，以逗号分隔
 Selective up to this short-circuit current in kA (0: not given)	在此短路电流（kA）以下具有选择性（0：未给定）
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	按部件编号查询制造商表中设备对的选择性和后备保护；添加、替换或删除条目
 Separator: semicolon, comma or tab	分隔符：semicolon, comma 或 tab
-Sets a setting for the project; the project level wins over user, workstation and company	为项目设置一项设置；项目级别优先于用户、工作站和公司级别
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	为项目设置一项设置；项目级别优先于用户、工作站和公司级别（project.reopen_last_project 等此计算机的设置除外）
 Sets how cross references are shown (only the given settings) and shows the settings	设置交叉引用的显示方式（仅设置给定的项）并显示设置
 Sets how the terminals of a jumper are bridged	设置跳线的端子桥接方式
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	设置未选择端接方式的导线端如何处理：使用冷压端子或剥线，两根导线共用一个连接点时使用双线管型端子

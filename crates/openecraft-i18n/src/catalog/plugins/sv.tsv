@@ -949,7 +949,7 @@ Segments not to use, comma separated	Avsnitt som inte ska användas, kommaavgrä
 Selective up to this short-circuit current in kA (0: not given)	Selektiv upp till den här kortslutningsströmmen i kA (0: inte angiven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selektivitet och back-up-skydd för apparatpar från tillverkarnas tabeller, efter artikelnummer; lägger till, ersätter eller tar bort en post
 Separator: semicolon, comma or tab	Avgränsare: semicolon, comma eller tab
-Sets a setting for the project; the project level wins over user, workstation and company	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Anger en inställning för projektet; projektnivån går före användare, arbetsstation och företag (utom inställningar för den här datorn som project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Anger hur korsreferenser visas (endast de angivna inställningarna) och visar inställningarna
 Sets how the terminals of a jumper are bridged	Anger hur plintarna i en bygel byglas
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Anger hur ledningsändar utan vald avslutning avslutas: med ändhylsor eller avskalade, och med dubbla ändhylsor där två ledare delar en anslutningspunkt

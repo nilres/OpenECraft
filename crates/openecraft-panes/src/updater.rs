@@ -251,6 +251,9 @@ pub struct Installation {
     pub file: Option<PathBuf>,
     /// Why the file could not be read (English, technical): it switches nothing.
     pub error: Option<String>,
+    /// The value of `update_check` the file has that OpenECraft does not know: it switches
+    /// nothing.
+    pub bad_value: Option<String>,
     /// The keys of the file OpenECraft does not know (a misspelt `update_check`, say).
     pub unknown: Vec<String>,
 }
@@ -260,7 +263,11 @@ impl Installation {
     pub fn get() -> &'static Installation {
         static READ: std::sync::OnceLock<Installation> = std::sync::OnceLock::new();
         READ.get_or_init(|| match std::env::current_exe() {
-            Ok(exe) => Installation::read(&install_files(std::env::consts::OS, &exe, std::env::var_os("APPIMAGE").map(PathBuf::from).as_deref())),
+            Ok(exe) => {
+                let var = |name: &str| std::env::var_os(name).map(PathBuf::from);
+                let appimage = var("APPIMAGE").zip(var("APPDIR"));
+                Installation::read(&install_files(std::env::consts::OS, &exe, appimage.as_ref().map(|(a, d)| (a.as_path(), d.as_path()))))
+            }
             Err(_) => Installation::default(),
         })
     }
@@ -271,36 +278,45 @@ impl Installation {
         for file in files {
             let read = match std::fs::read(file) {
                 Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
-                Err(e) => Err(e.to_string()),
-                Ok(bytes) => decode_text(&bytes).and_then(|text| parse_installation(&text)),
+                Err(e) => Err(Unread::Error(e.to_string())),
+                Ok(bytes) => decode_text(&bytes).map_err(Unread::Error).and_then(|text| parse_installation(&text)),
             };
-            return match read {
+            let mut found = Installation { file: Some(file.clone()), ..Default::default() };
+            match read {
                 Ok((update_check, unknown)) => {
                     if !unknown.is_empty() {
                         log::warn!("{}: unknown keys {}", file.display(), unknown.join(", "));
                     }
-                    Installation { update_check, file: Some(file.clone()), error: None, unknown }
+                    found.update_check = update_check;
+                    found.unknown = unknown;
                 }
-                Err(e) => {
+                Err(Unread::Error(e)) => {
                     log::warn!("{}: {e}", file.display());
-                    Installation { update_check: None, file: Some(file.clone()), error: Some(e), unknown: Vec::new() }
+                    found.error = Some(e);
                 }
-            };
+                Err(Unread::BadValue(v, unknown)) => {
+                    log::warn!("{}: update_check must be true or false, not {v}", file.display());
+                    found.bad_value = Some(v);
+                    found.unknown = unknown;
+                }
+            }
+            return found;
         }
         Installation::default()
     }
 }
 
-/// The places of [`INSTALL_FILE`] for the program `exe` on `os` (`appimage`: `$APPIMAGE`
-/// on Linux, the `.AppImage` file whose read-only mount `exe` is in), the first one found
-/// counts.
-fn install_files(os: &str, exe: &Path, appimage: Option<&Path>) -> Vec<PathBuf> {
+/// The places of [`INSTALL_FILE`] for the program `exe` on `os`, the first one found counts.
+/// `appimage`: `$APPIMAGE` and `$APPDIR` on Linux; the `.AppImage` file counts when `exe`
+/// runs from its read-only mount `$APPDIR` (another program started from an AppImage
+/// inherits both).
+fn install_files(os: &str, exe: &Path, appimage: Option<(&Path, &Path)>) -> Vec<PathBuf> {
     let mut files = Vec::new();
     if os == "macos" {
         files.push(Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
     }
     let program = match appimage {
-        Some(file) if os == "linux" => file,
+        Some((file, mount)) if os == "linux" && exe.starts_with(mount) => file,
         _ => exe,
     };
     files.extend(program.parent().map(|d| d.join(INSTALL_FILE)));
@@ -324,13 +340,23 @@ pub fn decode_text(bytes: &[u8]) -> Result<String, String> {
     }
 }
 
+/// Why a settings file of the installation switches nothing.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Unread {
+    /// It cannot be read, decoded or parsed (English, technical).
+    Error(String),
+    /// Its `update_check` has a value OpenECraft does not know (the value as JSON), with the
+    /// keys it does not know.
+    BadValue(String, Vec<String>),
+}
+
 /// The `"update_check"` of a settings file of the installation (`None` without it) and the
 /// keys the file has that OpenECraft does not know. Its value is `true`, `yes`, `1`, `on`,
 /// `x` or `false`, `no`, `0`, `off` in any case, as JSON text, boolean or number. Errors
 /// are English (logged, shown as detail).
-pub fn parse_installation(text: &str) -> Result<(Option<bool>, Vec<String>), String> {
-    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| format!("not a settings file: {e}"))?;
-    let unknown = map.keys().filter(|k| *k != "update_check").cloned().collect();
+pub fn parse_installation(text: &str) -> Result<(Option<bool>, Vec<String>), Unread> {
+    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| Unread::Error(format!("not a settings file: {e}")))?;
+    let unknown: Vec<String> = map.keys().filter(|k| *k != "update_check").cloned().collect();
     let word = |w: &str| match w.trim().to_lowercase().as_str() {
         "true" | "yes" | "1" | "on" | "x" => Some(true),
         "false" | "no" | "0" | "off" => Some(false),
@@ -343,7 +369,7 @@ pub fn parse_installation(text: &str) -> Result<(Option<bool>, Vec<String>), Str
         Some(serde_json::Value::Number(n)) => word(&n.to_string()),
         Some(_) => None,
     };
-    let value = value.ok_or_else(|| format!("update_check must be true or false, not {}", map["update_check"]))?;
+    let value = value.ok_or_else(|| Unread::BadValue(map["update_check"].to_string(), unknown.clone()))?;
     Ok((Some(value), unknown))
 }
 

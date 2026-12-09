@@ -2583,6 +2583,7 @@ The format is empty: add its first part.	Формат пуст: добавьте
 The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
 The installation file {} could not be read and switches nothing	Файл установки {} не удалось прочитать, он ничего не переключает
+The installation file {} has a value of update_check OpenECraft does not know: {}	Файл установки {} содержит значение update_check, которого OpenECraft не знает: {}
 The installation file {} has settings OpenECraft does not know: {}	Файл установки {} содержит настройки, которых OpenECraft не знает: {}
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
@@ -3149,6 +3150,7 @@ x y	x y
 {} objects pasted	Вставлено объектов: {}
 {} objects selected	Выбрано объектов: {}
 {} objects, {} pages	Объектов: {}, листов: {}
+{} of the last session is gone.	{} последнего сеанса больше нет.
 {} of the last session is gone; OpenECraft starts without a project.	{} последнего сеанса больше нет; OpenECraft запускается без проекта.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} последнего сеанса больше нет; несохранённые изменения остаются открытыми, Сохранить спросит, куда их сохранить.
 {} of {} approvals	{} из {} утверждений

@@ -162,7 +162,8 @@ quand je le décide*. La valeur est `true`, `yes`, `1`, `on`, `x` ou `false`, `n
 d'ordre des octets (comme l'écrit Windows PowerShell 5.1).
 `OPENECRAFT_NO_UPDATE_CHECK` l'emporte sur le fichier. *Paramètres › Mises à jour* nomme le
 fichier qui décide ; un fichier illisible ne change rien et y est signalé, de même que
-les clés qu'OpenECraft ne connaît pas (un `update_check` mal écrit). Le Flatpak et
+les clés qu'OpenECraft ne connaît pas (un `update_check` mal écrit) ; toute autre valeur de
+`update_check` ne change rien et y est aussi signalée. Le Flatpak et
 le Snap ne voient aucun de ces emplacements : seuls la variable et le réglage y comptent.
 La version web n'a pas de mise à jour propre.
 

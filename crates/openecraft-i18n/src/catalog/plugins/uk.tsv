@@ -949,7 +949,7 @@ Segments not to use, comma separated	Ділянки, яких слід уник�
 Selective up to this short-circuit current in kA (0: not given)	Селективний до цього струму короткого замикання в kA (0: не задано)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Селективність і резервний захист пар пристроїв із таблиць виробників за номером виробу; додає, замінює або вилучає запис
 Separator: semicolon, comma or tab	Роздільник: semicolon, comma або tab
-Sets a setting for the project; the project level wins over user, workstation and company	Задає налаштування для проєкту; рівень проєкту має перевагу над користувачем, робочим місцем і компанією
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Задає налаштування для проєкту; рівень проєкту має перевагу над користувачем, робочим місцем і компанією (крім налаштувань цього комп'ютера, як-от project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Задає спосіб показу перехресних посилань (лише задані параметри) і показує параметри
 Sets how the terminals of a jumper are bridged	Задає спосіб з’єднання клем перемички
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Задає оконцювання кінців проводів без вибраного оконцювання: з наконечниками або без них, і з подвійними наконечниками там, де два проводи підключені до однієї точки

@@ -949,7 +949,7 @@ Segments not to use, comma separated	Segmente care nu trebuie folosite, separate
 Selective up to this short-circuit current in kA (0: not given)	Selectiv până la acest curent de scurtcircuit în kA (0: neindicat)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectivitatea și protecția de rezervă a perechilor de dispozitive din tabelele producătorilor, după numărul de articol; adaugă, înlocuiește sau elimină o intrare
 Separator: semicolon, comma or tab	Separator: semicolon, comma sau tab
-Sets a setting for the project; the project level wins over user, workstation and company	Stabilește o setare pentru proiect; nivelul proiectului are prioritate față de utilizator, stație de lucru și companie
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stabilește o setare pentru proiect; nivelul proiectului are prioritate față de utilizator, stație de lucru și companie (cu excepția setărilor acestui computer, precum project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Setează modul de afișare a referințelor încrucișate (numai setările indicate) și afișează setările
 Sets how the terminals of a jumper are bridged	Setează modul în care sunt puntate bornele unei punți
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Stabilește cum se termină capetele de conductor fără terminație aleasă: cu manșoane de capăt sau dezizolate, și cu manșoane duble unde două conductoare împart un punct de conexiune

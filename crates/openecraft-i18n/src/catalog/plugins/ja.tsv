@@ -941,7 +941,7 @@ Segments not to use, comma separated	使用しない区間 (カンマ区切り)
 Selective up to this short-circuit current in kA (0: not given)	この短絡電流 (kA) まで選択遮断 (0: 指定なし)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	メーカーの表に基づくデバイスペアの選択遮断とバックアップ保護 (部品番号ごと)。エントリを追加、置換、または削除します
 Separator: semicolon, comma or tab	区切り文字: semicolon、comma または tab
-Sets a setting for the project; the project level wins over user, workstation and company	プロジェクトの設定を指定します。プロジェクトのレベルはユーザー、ワークステーション、会社より優先されます
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	プロジェクトの設定を指定します。プロジェクトのレベルはユーザー、ワークステーション、会社より優先されます（project.reopen_last_project などこのコンピューターの設定を除く）
 Sets how cross references are shown (only the given settings) and shows the settings	相互参照の表示方法を設定 (指定した設定のみ) し、設定を表示します
 Sets how the terminals of a jumper are bridged	ジャンパーの端子の橋絡方法を設定します
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	端末処理が選ばれていない電線端の処理を設定します: フェルール付きか剥き出しか、2本の電線が接続ポイントを共有する場合はツインフェルール

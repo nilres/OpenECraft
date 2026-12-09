@@ -949,7 +949,7 @@ Segments not to use, comma separated	Kerülendő szakaszok, vesszővel elválasz
 Selective up to this short-circuit current in kA (0: not given)	Szelektív eddig a zárlati áramig, kA-ban (0: nincs megadva)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Készülékpárok szelektivitása és tartalékvédelme a gyártói táblázatokból, cikkszám szerint; bejegyzést ad hozzá, cserél le vagy távolít el
 Separator: semicolon, comma or tab	Elválasztó: semicolon, comma vagy tab
-Sets a setting for the project; the project level wins over user, workstation and company	Beállítást ad meg a projekthez; a projekt szintje erősebb a felhasználó, a munkaállomás és a vállalat szintjénél
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Beállítást ad meg a projekthez; a projekt szintje erősebb a felhasználó, a munkaállomás és a vállalat szintjénél (kivéve a számítógép beállításait, például a project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Beállítja a kereszthivatkozások megjelenítését (csak a megadott beállításokat), és megjeleníti a beállításokat
 Sets how the terminals of a jumper are bridged	Beállítja, hogyan legyenek áthidalva egy áthidalás sorkapcsai
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Beállítja a kiválasztott lezárás nélküli vezetékvégek kialakítását: érvéghüvellyel vagy csupaszon, és iker érvéghüvellyel, ahol két vezeték osztozik egy csatlakozási ponton

@@ -160,7 +160,8 @@ Versionen melden, erst auf meinen Wunsch installieren* wirkt. Der Wert ist `true
 Byte-Order-Mark (wie Windows PowerShell 5.1 sie schreibt). `OPENECRAFT_NO_UPDATE_CHECK` hat Vorrang vor der Datei.
 *Einstellungen › Updates* nennt die Datei, die entscheidet; eine Datei, die nicht gelesen
 werden kann, schaltet nichts und wird dort angezeigt, ebenso Schlüssel, die OpenECraft
-nicht kennt (ein falsch geschriebenes `update_check`). Flatpak und Snap sehen keinen der
+nicht kennt (ein falsch geschriebenes `update_check`); jeder andere Wert von
+`update_check` schaltet nichts und wird dort ebenfalls angezeigt. Flatpak und Snap sehen keinen der
 beiden Orte: dort zählen nur die Variable und die Einstellung. Die Web-Version hat kein
 eigenes Update.
 

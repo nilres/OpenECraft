@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	O formato está vazio: adicione a prime
 The horizontal wire	O fio horizontal
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
 The installation file {} could not be read and switches nothing	O arquivo de instalação {} não pôde ser lido e não altera nada
+The installation file {} has a value of update_check OpenECraft does not know: {}	O arquivo de instalação {} tem um valor de update_check que o OpenECraft não conhece: {}
 The installation file {} has settings OpenECraft does not know: {}	O arquivo de instalação {} tem configurações que o OpenECraft não conhece: {}
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The items selected on the page go along with the request	Os itens selecionados na página acompanham a solicitação
@@ -3150,6 +3151,7 @@ x y	x y
 {} objects pasted	{} objetos colados
 {} objects selected	{} objetos selecionados
 {} objects, {} pages	{} objetos, {} páginas
+{} of the last session is gone.	{} da última sessão não existe mais.
 {} of the last session is gone; OpenECraft starts without a project.	{} da última sessão não existe mais; o OpenECraft inicia sem projeto.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} da última sessão não existe mais; as alterações não salvas continuam abertas, Salvar pergunta onde guardá-las.
 {} of {} approvals	{} de {} aprovações

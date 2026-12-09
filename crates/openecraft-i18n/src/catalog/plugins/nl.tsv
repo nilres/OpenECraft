@@ -949,7 +949,7 @@ Segments not to use, comma separated	Niet te gebruiken segmenten, gescheiden doo
 Selective up to this short-circuit current in kA (0: not given)	Selectief tot deze kortsluitstroom in kA (0: niet opgegeven)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Selectiviteit en back-upbeveiliging van apparaatparen uit de tabellen van de fabrikanten, op artikelnummer; voegt een item toe, vervangt of verwijdert het
 Separator: semicolon, comma or tab	Scheidingsteken: semicolon, comma of tab
-Sets a setting for the project; the project level wins over user, workstation and company	Stelt een instelling voor het project in; het projectniveau gaat voor gebruiker, werkplek en bedrijf
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Stelt een instelling voor het project in; het projectniveau gaat voor gebruiker, werkplek en bedrijf (behalve instellingen van deze computer zoals project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Stelt in hoe kruisverwijzingen worden weergegeven (alleen de opgegeven instellingen) en toont de instellingen
 Sets how the terminals of a jumper are bridged	Stelt in hoe de klemmen van een brug worden doorverbonden
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Bepaalt hoe draadeinden zonder gekozen afwerking worden afgewerkt: met adereindhulzen of blank, en met dubbele adereindhulzen waar twee draden een aansluitpunt delen

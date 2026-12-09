@@ -34,7 +34,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "set_setting_level",
-        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins"),
+        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer"),
         params: &[
             param("key", Kind::Str, tr_const!("Key of the setting, e.g. project.warn_moved or warn_moved")),
             param("value", Kind::Str, tr_const!("The value; empty removes the value of the level")),

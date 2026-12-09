@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	De indeling is leeg: voeg het eerste de
 The horizontal wire	De horizontale draad
 The input reads its connection again, the output follows the program	De ingang leest weer zijn aansluiting, de uitgang volgt het programma
 The installation file {} could not be read and switches nothing	Het installatiebestand {} kon niet worden gelezen en schakelt niets
+The installation file {} has a value of update_check OpenECraft does not know: {}	Het installatiebestand {} heeft een waarde van update_check die OpenECraft niet kent: {}
 The installation file {} has settings OpenECraft does not know: {}	Het installatiebestand {} bevat instellingen die OpenECraft niet kent: {}
 The items are selected and moved together	De elementen worden samen geselecteerd en verplaatst
 The items selected on the page go along with the request	De op de pagina geselecteerde elementen gaan mee met de aanvraag
@@ -3150,6 +3151,7 @@ x y	x y
 {} objects pasted	{} objecten geplakt
 {} objects selected	{} objecten geselecteerd
 {} objects, {} pages	{} objecten, {} pagina's
+{} of the last session is gone.	{} van de laatste sessie bestaat niet meer.
 {} of the last session is gone; OpenECraft starts without a project.	{} van de laatste sessie bestaat niet meer; OpenECraft start zonder project.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} van de laatste sessie bestaat niet meer; de niet-opgeslagen wijzigingen blijven open, Opslaan vraagt waar ze bewaard worden.
 {} of {} approvals	{} van {} goedkeuringen

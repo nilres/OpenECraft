@@ -146,6 +146,8 @@ impl App {
                 self.discard.cancel();
                 // What was read for the cancelled open belongs to no project.
                 self.opened = None;
+                // The start's project is not opened: its page waits no more.
+                self.pending_page = None;
             }
             None => {}
         }

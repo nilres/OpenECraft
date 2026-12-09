@@ -949,7 +949,7 @@ Segments not to use, comma separated	Käyttämättä jätettävät osuudet pilku
 Selective up to this short-circuit current in kA (0: not given)	Selektiivinen tähän oikosulkuvirtaan asti kA (0: ei annettu)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Laiteparien selektiivisyys ja varasuojaus valmistajien taulukoista osanumeron mukaan; lisää, korvaa tai poistaa merkinnän
 Separator: semicolon, comma or tab	Erotin: semicolon, comma tai tab
-Sets a setting for the project; the project level wins over user, workstation and company	Asettaa asetuksen projektille; projektitaso ohittaa käyttäjän, työaseman ja yrityksen
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Asettaa asetuksen projektille; projektitaso ohittaa käyttäjän, työaseman ja yrityksen (paitsi tämän tietokoneen asetukset, kuten project.reopen_last_project)
 Sets how cross references are shown (only the given settings) and shows the settings	Määrittää, miten ristiviittaukset näytetään (vain annetut asetukset), ja näyttää asetukset
 Sets how the terminals of a jumper are bridged	Määrittää, miten sillan riviliittimet silloitetaan
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Määrittää, miten johtojen päät ilman valittua päätettä päätetään: pääteholkeilla tai kuorittuina, ja kaksoispääteholkeilla, kun kaksi johdinta jakaa liitäntäpisteen

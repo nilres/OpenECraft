@@ -331,9 +331,10 @@ fn the_installation_file_switches_the_check_at_start() {
         assert_eq!(parse_installation(&format!(r#"{{"update_check": {on}}}"#)), Ok((Some(true), vec![])), "{on}");
     }
     assert_eq!(parse_installation(r#"{"other": true}"#), Ok((None, vec!["other".to_string()])));
-    assert!(parse_installation(r#"{"update_check": 3}"#).is_err());
-    assert!(parse_installation(r#"{"update_check": "maybe"}"#).is_err());
-    assert!(parse_installation("update_check = false").is_err());
+    // A value it does not know is told apart from a file that cannot be read.
+    assert_eq!(parse_installation(r#"{"update_check": 3}"#), Err(Unread::BadValue("3".into(), vec![])));
+    assert_eq!(parse_installation(r#"{"update_check": "maybe"}"#), Err(Unread::BadValue(r#""maybe""#.into(), vec![])));
+    assert!(matches!(parse_installation("update_check = false"), Err(Unread::Error(_))));
     // Off wins over every policy, so does the variable of the computer.
     for policy in Policy::ALL {
         assert_eq!(at_start(policy, Some(false), false), None);
@@ -362,7 +363,7 @@ fn the_installation_file_is_read_beside_the_program() {
     std::fs::write(dir.join(INSTALL_FILE), r#"{"update_check": false}"#).unwrap();
     let missing = dir.join("missing.json");
     let read = Installation::read(&[missing.clone(), dir.join(INSTALL_FILE)]);
-    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)), error: None, unknown: vec![] });
+    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)), error: None, bad_value: None, unknown: vec![] });
     // A file that is there but cannot be read switches nothing, stops the search and is told.
     let broken = dir.join("broken.json");
     std::fs::write(&broken, "not json").unwrap();
@@ -375,10 +376,14 @@ fn the_installation_file_is_read_beside_the_program() {
 fn an_appimage_reads_the_installation_file_beside_the_appimage() {
     let mount = Path::new("/tmp/.mount_abc123/usr/bin/openecraft");
     let appimage = Path::new("/opt/apps/OpenECraft.AppImage");
-    let files = install_files("linux", mount, Some(appimage));
+    let appdir = Path::new("/tmp/.mount_abc123");
+    let files = install_files("linux", mount, Some((appimage, appdir)));
     assert_eq!(files, vec![Path::new("/opt/apps").join(INSTALL_FILE), Path::new("/etc/openecraft").join(INSTALL_FILE)]);
+    // A program outside the mount inherited `$APPIMAGE` from an AppImage that started it.
+    let tarball = Path::new("/opt/openecraft/openecraft");
+    assert_eq!(install_files("linux", tarball, Some((appimage, appdir)))[0], Path::new("/opt/openecraft").join(INSTALL_FILE));
     // Elsewhere `$APPIMAGE` means nothing.
-    assert_eq!(install_files("windows", Path::new("/x/openecraft.exe"), Some(appimage)), vec![Path::new("/x").join(INSTALL_FILE)]);
+    assert_eq!(install_files("windows", Path::new("/x/openecraft.exe"), Some((appimage, Path::new("/x")))), vec![Path::new("/x").join(INSTALL_FILE)]);
 }
 
 #[test]
@@ -388,7 +393,7 @@ fn an_installation_file_in_utf16_is_read() {
     let be: Vec<u8> = [0xfe, 0xff].into_iter().chain(text.encode_utf16().flat_map(u16::to_be_bytes)).collect();
     let utf8: Vec<u8> = [0xef, 0xbb, 0xbf].into_iter().chain(text.bytes()).collect();
     for bytes in [le.clone(), be, utf8, text.as_bytes().to_vec()] {
-        assert_eq!(decode_text(&bytes).and_then(|t| parse_installation(&t)), Ok((Some(false), vec![])));
+        assert_eq!(decode_text(&bytes).map_err(Unread::Error).and_then(|t| parse_installation(&t)), Ok((Some(false), vec![])));
     }
     // As Windows PowerShell 5.1 writes it.
     let dir = temp("installation-utf16");
@@ -396,6 +401,15 @@ fn an_installation_file_in_utf16_is_read() {
     std::fs::write(&file, le).unwrap();
     assert_eq!(Installation::read(std::slice::from_ref(&file)).update_check, Some(false));
     assert!(decode_text(&[0x80, 0x81]).is_err());
+}
+
+#[test]
+fn a_value_of_the_installation_file_it_does_not_know_is_told() {
+    let dir = temp("installation-value");
+    let file = dir.join(INSTALL_FILE);
+    std::fs::write(&file, r#"{"update_check": "maybe"}"#).unwrap();
+    let read = Installation::read(std::slice::from_ref(&file));
+    assert_eq!((read.update_check, read.error, read.bad_value), (None, None, Some(r#""maybe""#.to_string())));
 }
 
 #[test]

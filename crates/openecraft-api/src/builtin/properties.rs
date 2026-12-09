@@ -557,6 +557,9 @@ fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
 
 fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let values: Map<String, Value> = a.value("values").and_then(Value::as_object).cloned().unwrap_or_default();
+    // A setting of this computer (`project.reopen_last_project`) is no value of the project:
+    // it is skipped and named, the other values are set.
+    let (skipped, values): (Vec<_>, Vec<_>) = values.into_iter().partition(|(k, _)| openecraft_core::settings::machine_only(k));
     for (k, v) in &values {
         let text = match v {
             Value::String(t) => t.clone(),
@@ -565,7 +568,8 @@ fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {
         };
         properties::set_project_default(prj, k, &text)?;
     }
-    Ok(json!({ "defaults": prj.property_db.project_defaults }))
+    let skipped: Vec<String> = skipped.into_iter().map(|(k, _)| k).collect();
+    Ok(json!({ "defaults": prj.property_db.project_defaults, "skipped": skipped }))
 }
 
 fn function_json(d: &FunctionDef, used: usize) -> Value {

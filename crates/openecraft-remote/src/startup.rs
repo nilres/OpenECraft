@@ -173,24 +173,36 @@ pub fn effective(stored: &Startup, chosen: bool, reopen: &Reopen) -> Startup {
     }
 }
 
-/// The page of the reopened project to show: the one with the id `last` shown when the
-/// editor ended, while [`settings::REOPEN_PAGE`] is on; `None` for a page that is gone.
-pub fn last_page(prj: &Project, last: u64, reopen_page: bool) -> Option<usize> {
-    if !reopen_page || last == 0 {
+/// The position of the page with the id `last` (shown when the editor ended); `None` for
+/// none (0) or a page that is gone.
+pub fn last_page(prj: &Project, last: u64) -> Option<usize> {
+    if last == 0 {
         return None;
     }
     prj.pages.iter().position(|p| p.id == last)
 }
 
+/// What the file system tells of a path for [`gone`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Found {
+    /// Not there.
+    No,
+    /// There.
+    Yes,
+    /// There, but it cannot tell of what is below it: an empty folder (an unmounted mount
+    /// point stays one) or a mount point.
+    Unsure,
+}
+
 /// The file of the restored project when it is gone: the start does not show the copy of
-/// a file that was moved or deleted. `exists` asks the file system (`Path::try_exists`).
-/// Only a file that is not there in a folder that is counts (for the manifest of a project
-/// folder or the index of a split project, also the project's folder that is not there in
-/// a folder that is): a missing drive, share or mount point (the system answers "not
-/// found" for those too) and any error leave the project as it is. A relative path (of a
-/// program before paths were kept absolute) depends on the folder the editor started in
-/// and is not judged.
-pub fn gone(file: Option<&str>, exists: impl Fn(&Path) -> std::io::Result<bool>) -> Option<&str> {
+/// a file that was moved or deleted. `look` asks the file system. Only a file that is not
+/// there in a folder that is there and holds something counts (for the manifest of a
+/// project folder or the index of a split project, also the project's folder that is not
+/// there in such a folder). A drive or share that is not there, an empty folder (a mount
+/// point that is not mounted), a mount point and any error leave the project as it is. A
+/// relative path (of a program before paths were kept absolute) depends on the folder the
+/// editor started in and is not judged.
+pub fn gone(file: Option<&str>, look: impl Fn(&Path) -> std::io::Result<Found>) -> Option<&str> {
     file.filter(|f| {
         let path = Path::new(f);
         if !path.is_absolute() {
@@ -200,10 +212,11 @@ pub fn gone(file: Option<&str>, exists: impl Fn(&Path) -> std::io::Result<bool>)
         // The missing path and the folders above it up to the first one that is there.
         let mut missing = 0;
         for p in path.ancestors() {
-            match exists(p) {
-                Ok(true) => break,
-                Ok(false) if p.parent().is_some() => missing += 1,
-                // A root that is not there (a drive, a share) or an error: not told.
+            match look(p) {
+                Ok(Found::Yes) => break,
+                Ok(Found::No) if p.parent().is_some() => missing += 1,
+                // A root that is not there (a drive, a share), an empty folder or a mount
+                // point, or an error: not told.
                 _ => return false,
             }
         }
@@ -222,11 +235,11 @@ pub struct PendingPage {
 
 impl PendingPage {
     /// The page for the project `opened`, taken; when another project opens it is dropped.
-    /// A server project is known by its name.
+    /// A server project is known by its server and its name.
     pub fn take_for(pending: &mut Option<PendingPage>, opened: &Target) -> Option<u64> {
         let same = |of: &Target| match (of, opened) {
             (Target::File(a), Target::File(b)) => a == b,
-            (Target::Server(a), Target::Server(b)) => a.name == b.name,
+            (Target::Server(a), Target::Server(b)) => a.url == b.url && a.name == b.name,
             _ => false,
         };
         pending.take().filter(|p| same(&p.of)).map(|p| p.page)

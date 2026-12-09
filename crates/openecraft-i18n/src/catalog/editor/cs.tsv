@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	Formát je prázdný: přidejte jeho pr
 The horizontal wire	Vodorovný vodič
 The input reads its connection again, the output follows the program	Vstup opět čte své připojení, výstup se řídí programem
 The installation file {} could not be read and switches nothing	Instalační soubor {} nelze přečíst a nic nepřepíná
+The installation file {} has a value of update_check OpenECraft does not know: {}	Instalační soubor {} má hodnotu update_check, kterou OpenECraft nezná: {}
 The installation file {} has settings OpenECraft does not know: {}	Instalační soubor {} obsahuje nastavení, která OpenECraft nezná: {}
 The items are selected and moved together	Prvky se vybírají a přesouvají společně
 The items selected on the page go along with the request	Prvky vybrané na stránce se odešlou s požadavkem
@@ -3150,6 +3151,7 @@ x y	x y
 {} objects pasted	Vloženo objektů: {}
 {} objects selected	Vybráno objektů: {}
 {} objects, {} pages	{} objektů, {} stránek
+{} of the last session is gone.	{} z poslední relace už neexistuje.
 {} of the last session is gone; OpenECraft starts without a project.	{} z poslední relace už neexistuje; OpenECraft se spouští bez projektu.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} z poslední relace už neexistuje; neuložené změny zůstávají otevřené, Uložit se zeptá, kam je uložit.
 {} of {} approvals	{} z {} schválení

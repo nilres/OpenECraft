@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	A formátum üres: adja hozzá az első
 The horizontal wire	A vízszintes vezeték
 The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
 The installation file {} could not be read and switches nothing	A(z) {} telepítési fájl nem olvasható, és semmit sem kapcsol
+The installation file {} has a value of update_check OpenECraft does not know: {}	A(z) {} telepítési fájlban az update_check értéke olyan, amelyet az OpenECraft nem ismer: {}
 The installation file {} has settings OpenECraft does not know: {}	A(z) {} telepítési fájlban olyan beállítások vannak, amelyeket az OpenECraft nem ismer: {}
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The items selected on the page go along with the request	Az oldalon kijelölt elemek a kéréssel együtt mennek
@@ -3149,6 +3150,7 @@ x y	x y
 {} objects pasted	{} objektum beillesztve
 {} objects selected	{} objektum kijelölve
 {} objects, {} pages	{} objektum, {} oldal
+{} of the last session is gone.	Az utolsó munkamenet {} fájlja már nem létezik.
 {} of the last session is gone; OpenECraft starts without a project.	Az utolsó munkamenet {} fájlja már nem létezik; az OpenECraft projekt nélkül indul.
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Az utolsó munkamenet {} fájlja már nem létezik; a nem mentett módosítások nyitva maradnak, a Mentés megkérdezi, hová kerüljenek.
 {} of {} approvals	{} / {} jóváhagyás

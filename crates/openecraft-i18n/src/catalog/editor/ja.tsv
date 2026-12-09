@@ -2541,6 +2541,7 @@ The format is empty: add its first part.	書式は空です。最初の部分を
 The horizontal wire	水平の配線
 The input reads its connection again, the output follows the program	入力は再び接続から値を読み取り、出力はプログラムに従います
 The installation file {} could not be read and switches nothing	インストールファイル {} を読み込めないため、何も切り替わりません
+The installation file {} has a value of update_check OpenECraft does not know: {}	インストールファイル {} の update_check に OpenECraft の知らない値があります: {}
 The installation file {} has settings OpenECraft does not know: {}	インストールファイル {} に OpenECraft の知らない設定があります: {}
 The items are selected and moved together	アイテムはまとめて選択、移動されます
 The items selected on the page go along with the request	ページで選択した項目がリクエストに添付されます
@@ -3098,6 +3099,7 @@ x y	x y
 {} objects pasted	{} 個のオブジェクトを貼り付けました
 {} objects selected	{} 個のオブジェクトを選択
 {} objects, {} pages	オブジェクト {} 個、ページ {} 個
+{} of the last session is gone.	前回のセッションの {} はもうありません。
 {} of the last session is gone; OpenECraft starts without a project.	前回のセッションの {} はもうありません。OpenECraft はプロジェクトなしで起動します。
 {} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	前回のセッションの {} はもうありません。未保存の変更は開いたままで、保存時に保存先を確認します。
 {} of {} approvals	{} / {} 件の承認

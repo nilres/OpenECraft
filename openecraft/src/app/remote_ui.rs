@@ -14,7 +14,7 @@ impl App {
     fn take_opened(&mut self, ctx: &egui::Context, name: &str, opened: Opened) {
         // The server project reopened at the start shows the page of the last session; another
         // one opened while the start waits does not.
-        let page = self.take_pending_page(&crate::startup::Target::Server(crate::startup::ServerProject { url: String::new(), name: name.into() }));
+        let page = self.take_pending_page(&crate::startup::Target::Server(crate::startup::ServerProject { url: self.remote.url.clone(), name: name.into() }));
         let (shared, prj) = Shared::open(name, opened);
         let next_id = prj.next_id;
         self.replace_project(prj, None);

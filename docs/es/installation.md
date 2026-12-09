@@ -160,7 +160,8 @@ diga*. El valor es `true`, `yes`, `1`, `on`, `x` o `false`, `no`, `0`,
 de bytes (como lo escribe Windows PowerShell 5.1). `OPENECRAFT_NO_UPDATE_CHECK`
 prevalece sobre el archivo. *Ajustes › Actualizaciones* nombra el archivo que decide; un
 archivo que no se puede leer no cambia nada y se muestra allí, igual que las claves que
-OpenECraft no conoce (un `update_check` mal escrito). El Flatpak y el Snap no
+OpenECraft no conoce (un `update_check` mal escrito); cualquier otro valor de
+`update_check` no cambia nada y también se muestra allí. El Flatpak y el Snap no
 ven ninguno de esos lugares: allí solo cuentan la variable y el ajuste. La versión web no
 tiene actualización propia.
 

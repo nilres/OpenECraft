@@ -144,7 +144,8 @@ for updates*, which then acts like *Tell me of new releases, install them when I
 The value is `true`, `yes`, `1`, `on`, `x` or `false`, `no`, `0`, `off`, in any case;
 the file is UTF-8, or UTF-16 with a byte order mark (as Windows PowerShell 5.1 writes it). `OPENECRAFT_NO_UPDATE_CHECK` wins over the file. *Settings ›
 Updates* names the file that decides, a file that cannot be read switches nothing
-and is shown there, as are keys OpenECraft does not know (a misspelt `update_check`). The Flatpak and the Snap see neither place: there only the variable
+and is shown there, as are keys OpenECraft does not know (a misspelt `update_check`); any other value of
+`update_check` switches nothing and is shown there too. The Flatpak and the Snap see neither place: there only the variable
 and the policy count. The web version has no update of its own.
 
 At the first start of a new version the window *What's new in OpenECraft* shows the

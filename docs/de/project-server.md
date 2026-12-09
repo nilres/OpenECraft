@@ -229,11 +229,13 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   gewählt hat (jeder Klick auf eine Wahl zählt; Einstellungen früherer Versionen zählen
   eine andere Wahl als die Startseite); die Ebene, deren Wert entscheidet, steht unter der
   Wahl, die sie trifft. Ist die Datei oder der Ordner des letzten Projekts nicht mehr da,
-  meldet eine Warnung das und der Editor startet ohne Projekt (auch wenn er mit einer
-  anderen Datei oder einem Link startet); ungespeicherte Änderungen bleiben geöffnet,
-  Speichern fragt nach dem Ort. Nur eine Datei, die in einem vorhandenen Ordner fehlt,
-  gilt als verschwunden: ein Laufwerk, eine Freigabe oder ein Einhängepunkt, die nicht da
-  sind (ein abgezogener Stick, ein getrenntes Netzlaufwerk), behalten das Projekt. Kann der Server das Projekt
+  meldet eine Warnung das: ohne ungespeicherte Änderungen startet der Editor ohne Projekt
+  oder öffnet die Datei, den Link oder das Projekt, mit dem er startet; ungespeicherte
+  Änderungen bleiben geöffnet, Speichern fragt nach dem Ort. Nur eine Datei, die in einem
+  vorhandenen Ordner mit Inhalt fehlt, gilt als verschwunden: ein Laufwerk oder eine
+  Freigabe, die nicht da sind (ein abgezogener Stick, ein getrenntes Netzlaufwerk), ein
+  leerer Ordner (ein nicht eingehängter Einhängepunkt) und ein Einhängepunkt behalten das
+  Projekt. Kann der Server das Projekt
   nicht öffnen, bietet ein Dialog an, es erneut zu versuchen, sich anzumelden, ein
   anderes Projekt zu wählen oder mit der lokalen Kopie weiterzuarbeiten; nicht
   gespeicherte Änderungen der Kopie werden zuerst gespeichert oder verworfen, nie
