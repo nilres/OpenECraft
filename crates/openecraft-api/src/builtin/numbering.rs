@@ -8,6 +8,7 @@ use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::{item_numbers, item_schemes, symbols};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
+use std::collections::HashMap;
 
 pub struct Numbering;
 
@@ -18,8 +19,9 @@ impl Plugin for Numbering {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         add_ctx_commands(reg, CTX_COMMANDS)?;
-        // Both read only shipped data: they run before a project is open.
-        for c in &mut reg.commands {
+        // Both read only shipped data: they run before a project is open. Only this plugin's
+        // commands: a registry shared by several plugins keeps the others as they are.
+        for c in reg.commands.iter_mut().filter(|c| CTX_COMMANDS.iter().any(|s| s.name == c.name)) {
             c.needs_project = false;
         }
         Ok(())
@@ -61,24 +63,46 @@ fn items(a: &Args) -> Result<Value, String> {
         return Err(tr_fmt!("Unknown kind of library item: {}", kind));
     };
     let prefix = match a.str("prefix").map(str::trim).filter(|p| !p.is_empty()) {
-        Some(p) => Some(scheme.parse(p).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?.to_string()),
+        Some(p) => {
+            // Blanks around a segment are no part of it (`1. 10`).
+            let trimmed = p.split('.').map(str::trim).collect::<Vec<_>>().join(".");
+            Some(comparable(&scheme.parse(&trimmed).ok_or_else(|| tr_fmt!("Invalid item number: {}", p))?.to_string()))
+        }
         None => None,
     };
+    // A symbol's copies in the other sets share its number: the set tells them apart.
+    let sets: HashMap<&str, &str> = if kind == "symbol" { symbols::library().iter().map(|d| (d.key, item_schemes::symbol_set(d.category))).collect() } else { HashMap::new() };
     // By the text at a dot: the last segment of a part number (and a macro name) holds dots of
     // its own, so a number printed here and the start of a part number find their items.
     let items: Vec<Value> = item_numbers::shipped(kind)
         .into_iter()
         .map(|(key, n)| (key, n.to_string()))
-        .filter(|(_, n)| prefix.as_ref().is_none_or(|p| n == p || n.strip_prefix(p.as_str()).is_some_and(|rest| rest.starts_with('.'))))
-        .map(|(key, n)| {
-            // A symbol's copies in the other sets share its number: the set tells them apart.
-            match symbols::builtin(&key).filter(|_| kind == "symbol") {
-                Some(d) => json!({ "key": key, "number": n, "set": item_schemes::symbol_set(d.category) }),
-                None => json!({ "key": key, "number": n }),
-            }
+        .filter(|(_, n)| {
+            prefix.as_ref().is_none_or(|p| {
+                let n = comparable(n);
+                n == *p || n.strip_prefix(p.as_str()).is_some_and(|rest| rest.starts_with('.'))
+            })
+        })
+        .map(|(key, n)| match sets.get(key.as_str()) {
+            Some(set) => json!({ "key": key, "number": n, "set": set }),
+            None => json!({ "key": key, "number": n }),
         })
         .collect();
     Ok(json!({ "kind": kind, "count": items.len(), "items": items }))
+}
+
+/// A number as the prefix is compared with it: in lower case, digit segments without leading
+/// zeros (`01.10` is `1.10`, `1.10.20.10.2.0.1.a` the NO contact).
+fn comparable(number: &str) -> String {
+    number
+        .split('.')
+        .map(|s| match s.trim_start_matches('0') {
+            _ if s.is_empty() || !s.bytes().all(|c| c.is_ascii_digit()) => s.to_lowercase(),
+            "" => "0".to_string(),
+            digits => digits.to_string(),
+        })
+        .collect::<Vec<_>>()
+        .join(".")
 }
 
 #[cfg(test)]

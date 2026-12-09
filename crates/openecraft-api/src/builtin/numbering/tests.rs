@@ -64,3 +64,26 @@ fn symbol_records_name_their_set() {
     assert_eq!(run(&mut s, "library_items", json!({ "kind": "macro" })).unwrap()["count"], 0);
     assert!(run(&mut s, "library_items", json!({ "kind": "panel_macro" })).unwrap()["count"].as_u64().unwrap() > 0);
 }
+
+/// In a registry shared with other plugins only the numbering commands need no project.
+#[test]
+fn only_the_numbering_commands_need_no_project_in_a_shared_registry() {
+    let mut reg = Registry::default();
+    crate::builtin::management::Management.register(&mut reg).unwrap();
+    let before = reg.commands.len();
+    Numbering.register(&mut reg).unwrap();
+    assert!(before > 0 && reg.commands[..before].iter().all(|c| c.needs_project), "the commands of the plugin before stay as they were");
+    assert!(reg.commands[before..].iter().all(|c| !c.needs_project));
+}
+
+/// Blanks around a segment, leading zeros and the case of a letter do not hide an item.
+#[test]
+fn a_prefix_is_compared_without_blanks_zeros_and_case() {
+    let mut s = new_session();
+    let count = |s: &mut crate::builtin::testing::Session, prefix: &str| run(s, "library_items", json!({ "kind": "symbol", "prefix": prefix })).unwrap()["count"].as_u64().unwrap();
+    let all = count(&mut s, "1.10");
+    assert!(all > 0);
+    assert_eq!(count(&mut s, "1. 10"), all);
+    assert_eq!(count(&mut s, "01.10"), all);
+    assert!(count(&mut s, "1.10.20.10.2.0.1.a") > 0, "the NO contact");
+}
