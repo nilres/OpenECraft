@@ -70,6 +70,9 @@ fn conflict_marker(line: &str) -> bool {
 /// the file (`rel`, its path in the folder).
 pub fn check_markers(rel: &str, content: &[u8]) -> Result<(), String> {
     if String::from_utf8_lossy(content).lines().any(conflict_marker) {
+        if crate::storage::merge::client_file(rel) {
+            return Err(crate::storage::merge::client_conflict(rel));
+        }
         return Err(tr_fmt!("{} holds both sides of a merge conflict: resolve the conflict in git, then open the project again", rel));
     }
     Ok(())

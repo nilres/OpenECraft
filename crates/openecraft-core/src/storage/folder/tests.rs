@@ -764,7 +764,7 @@ fn a_save_over_an_index_of_a_newer_format_writes_nothing() {
     save_tracked(&index, &base, &mut tracked).unwrap();
     // A pull brings the project upgraded by a newer version.
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (crate::model::FORMAT + 1).into();
+    file["project"]["format"] = (crate::model::NEWEST_FORMAT + 1).into();
     change(&index, &serde_json::to_vec(&file).unwrap());
     let before = texts(&dir);
     let mut ours = base.clone();

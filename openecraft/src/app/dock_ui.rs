@@ -328,6 +328,9 @@ impl App {
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
                 }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if let Some(pi) = out.jump {
                     self.goto(pi, 0);
                 }
@@ -336,6 +339,9 @@ impl App {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);
                 let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if out.import {
                     self.io.open(&ctx, Purpose::ChangeRequests);
                 }
@@ -346,7 +352,7 @@ impl App {
                     self.goto_page(pi, 0);
                 }
                 if let Some(hit) = out.review {
-                    self.review_ui.selected = Some(hit);
+                    self.review_ui.select(Some(hit));
                     self.show_tab(LeftTab::Review);
                 }
             }
@@ -405,6 +411,9 @@ impl App {
                 }
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
                 }
             }
             T::Configurator => self.config_pane(ui),
@@ -519,7 +528,7 @@ impl App {
         if let (Some(id), Some(part)) = (out.placed, out.placed_part) {
             self.placed(page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
-                self.arm_part(&part,None);
+                self.arm_part(&ctx, &part, None);
             }
         } else if let Some(id) = out.placed {
             if let Some(s) = self.session.prj.pages[page].symbols.iter().find(|s| s.id == id && s.sym.starts_with("user:ema:")) {
@@ -548,7 +557,7 @@ impl App {
             popup.show(|ui| self.page_context_menu(ui));
         }
         if let Some(input) = out.review {
-            self.review_input(input);
+            self.review_input(&ctx, input);
         } else if let Some(at) = out.clicked {
             if self.simulation.sim.running() {
                 self.simulation_click(&ctx, page, at);

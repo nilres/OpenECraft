@@ -417,7 +417,10 @@ No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
 No station {}	Geen station {}
 No such PV array	Geen dergelijk PV-veld
+No such building	Geen dergelijk gebouw
+No such level	Geen dergelijke verdieping
 No such page	Deze pagina bestaat niet
+No such roof	Geen dergelijk dak
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
@@ -585,6 +588,7 @@ Reason for the test	Reden van de test
 Rectangle	Rechthoek
 Rectangular	Rechthoekig
 Redo	Opnieuw
+Reference drawings	Referentietekeningen
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenties (J1) of referentievoorvoegsels (J) van de componenten waarvan de pennen aansluitpunten worden, gescheiden door komma's (standaard: de connectoren)
 Refresh	Vernieuwen
 Register entry	Inschrijving in het register
@@ -691,6 +695,7 @@ Sort by	Sorteren op
 Source	Bron
 Stand-offs	Afstandsbouten
 Standard	Norm
+Standards	Normen
 Start	Begin
 Start page	Startpagina
 Started	Gestart
@@ -851,6 +856,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
+{} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} is not defined	{} is niet gedefinieerd
 {} mm	{} mm
