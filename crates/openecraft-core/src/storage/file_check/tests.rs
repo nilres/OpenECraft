@@ -435,3 +435,104 @@ fn an_item_of_a_page_at_its_defaults_is_no_reference_to_a_row() {
     let line = |page: &str| format!("{page}:{}", line_of(&files, page, &format!("\"id\": {id}")));
     assert_eq!(sorted(of(&found, Problem::DuplicateId)), sorted(vec![line(&page), line(&other)]), "{found:?}");
 }
+
+#[test]
+fn a_file_name_stays_one_line_that_reads_as_written() {
+    assert_eq!(one_line("data/a\u{2028}b\u{202E}c\nd.json"), "data/a\\u{2028}b\\u{202e}c\\nd.json");
+    assert_eq!(one_line("data/Gerät.json"), "data/Gerät.json");
+}
+
+#[test]
+fn a_byte_order_mark_and_utf_16_are_named() {
+    let mut files = demo();
+    let page = first_page(&files);
+    let text = files[&page].clone();
+    files.insert(page.clone(), [&[0xEF, 0xBB, 0xBF][..], &text].concat());
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::Parse), vec![format!("{page}:1")]);
+    assert!(found[0].message.contains("byte order mark"), "{found:?}");
+    let utf16: Vec<u8> = [0xFF, 0xFE].into_iter().chain(String::from_utf8(text).unwrap().encode_utf16().flat_map(u16::to_le_bytes)).collect();
+    files.insert(page.clone(), utf16);
+    let found = run(&files);
+    assert!(found.len() == 1 && found[0].message.contains("UTF-16"), "{found:?}");
+}
+
+#[test]
+fn json_of_another_form_than_the_reader_takes_is_named_in_its_file() {
+    let mut files = demo();
+    let order = files.keys().find(|n| n.starts_with("data/") && n.ends_with("/order.json")).unwrap().clone();
+    files.insert(order.clone(), b"[\n  1\n]\n".to_vec());
+    let found = run(&files);
+    assert_eq!(found.iter().map(|f| (f.file.as_str(), f.line, f.problem)).collect::<Vec<_>>(), vec![(order.as_str(), 2, Problem::Parse)], "{found:?}");
+}
+
+#[test]
+fn a_record_file_of_layout_4_names_no_client_and_its_order_entry_is_known() {
+    let mut files = demo();
+    let path = file_with(&files, "data/cables/0.");
+    let group = read(&files, &path);
+    let (key, record) = group.as_object().unwrap().iter().next().map(|(k, v)| (k.clone(), v.clone())).unwrap();
+    let id = parse_id_key(&key).unwrap();
+    let mut rest = group.as_object().unwrap().clone();
+    rest.remove(&key);
+    write(&mut files, &path, &serde_json::Value::Object(rest));
+    // As layout 4 wrote it: data/cables/<x>/<id>.json, named in the order by its plain number.
+    let old = format!("data/cables/1/{}.json", objectid::counter_of(id));
+    write(&mut files, &old, &record);
+    let mut order = read(&files, "data/cables/order.json");
+    for item in order.as_array_mut().unwrap() {
+        if *item == json!(key) {
+            *item = json!(objectid::counter_of(id).to_string());
+        }
+    }
+    write(&mut files, "data/cables/order.json", &order);
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::ClientWithoutFile), Vec::<String>::new(), "{found:?}");
+    assert_eq!(of(&found, Problem::MissingObject), Vec::<String>::new(), "{found:?}");
+}
+
+#[test]
+fn a_page_in_a_subfolder_of_the_pages_is_checked() {
+    let mut files = demo();
+    let page = first_page(&files);
+    let moved = format!("pages/old/{}", page.strip_prefix("pages/").unwrap());
+    let mut pg = read(&files, &page);
+    pg["section"] = json!(objectid::make(0, 99_997));
+    files.remove(&page);
+    write(&mut files, &moved, &pg);
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::WrongFile), vec![format!("{moved}:{}", line_of(&files, &moved, "\"id\":"))], "{found:?}");
+    assert_eq!(of(&found, Problem::MissingObject).iter().filter(|f| f.starts_with(&moved)).count(), 1, "{found:?}");
+}
+
+#[test]
+fn the_records_importers_keep_are_no_objects_of_the_project() {
+    let mut files = demo();
+    write(&mut files, "data/import_sources/x.json", &json!({ "x": [{ "id": -1, "name": "X" }, { "id": 123_456_789_012_345_678u64, "type": "net" }] }));
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::MalformedId), Vec::<String>::new(), "{found:?}");
+    assert_eq!(of(&found, Problem::ClientWithoutFile), Vec::<String>::new(), "{found:?}");
+}
+
+#[test]
+fn a_client_number_that_is_no_whole_number_names_no_file() {
+    let mut files = demo();
+    files.insert("data/clients/0.json".into(), b"{\n  \"number\": 0.0\n}\n".to_vec());
+    assert_eq!(of(&run(&files), Problem::WrongFile), Vec::<String>::new());
+}
+
+#[test]
+fn ids_written_as_texts_are_named_in_the_index_and_the_structures() {
+    let mut files = demo();
+    let mut index = read(&files, INDEX);
+    index["project"]["sections"][0]["id"] = json!("5");
+    write(&mut files, INDEX, &index);
+    let found = run(&files);
+    assert!(of(&found, Problem::MalformedId).contains(&format!("{INDEX}:{}", line_of(&files, INDEX, "\"id\": \"5\""))), "{found:?}");
+    let mut files = demo();
+    let mut rows = read(&files, STRUCTURES);
+    rows["segments"][0]["id"] = json!("6");
+    write(&mut files, STRUCTURES, &rows);
+    let found = run(&files);
+    assert!(of(&found, Problem::MalformedId).contains(&format!("{STRUCTURES}:{}", line_of(&files, STRUCTURES, "\"id\": \"6\""))), "{found:?}");
+}

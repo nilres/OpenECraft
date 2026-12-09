@@ -4,7 +4,7 @@
 //! only the IDs used twice come from the project read from them (`Project::object_ids`).
 //! Matching the files against their schemas is roadmap 3.21, a pre-commit hook 3.29.
 
-use super::{alone_path, conflict_line, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, ungrouped_file, Files, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
+use super::{alone_path, conflict_line, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, ungrouped_file, Fields, Files, Index, Raw, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
 use crate::model::Project;
 use crate::objectid;
 use openecraft_i18n::{tr, tr_args, tr_const, tr_fmt};
@@ -13,13 +13,16 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The kind of a problem of [`check`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Problem {
-    /// The file is no JSON, or git left both sides of a merge conflict in it; also a project
-    /// whose files all parse but that does not open from them (named at the index).
+    /// The file is no JSON, git left both sides of a merge conflict in it, or it is JSON of
+    /// another form than the reader takes (an order that is no list of texts, a key written twice
+    /// in an object other than a record of a map or group file); also a save of a split project
+    /// that was stopped, and a project whose files all pass but that does not open from them
+    /// (named at the index).
     Parse,
     /// An ID that is no whole number of a client and a counter (also one written as a text), a
     /// page without an ID, or a key of a group file that does not name the ID of its record.
     MalformedId,
-    /// Two objects with the same ID.
+    /// Two objects with the same ID, or a record key written twice in a map or group file.
     DuplicateId,
     /// A reference to an object, a record or a file the project does not have.
     MissingObject,
@@ -99,6 +102,17 @@ impl Node {
         match &self.value {
             Value::Object(members) => members.iter().for_each(|(_, _, node)| node.walk(f)),
             Value::Array(items) => items.iter().for_each(|node| node.walk(f)),
+            _ => {}
+        }
+    }
+
+    /// Every node of the tree that is the project's own, this one first: not into the values
+    /// other programs wrote that the project keeps as they were ([`FOREIGN`]).
+    fn walk_own<'a>(&'a self, f: &mut impl FnMut(&'a Node)) {
+        f(self);
+        match &self.value {
+            Value::Object(members) => members.iter().filter(|(key, _, _)| !FOREIGN.contains(&key.as_str())).for_each(|(_, _, node)| node.walk_own(f)),
+            Value::Array(items) => items.iter().for_each(|node| node.walk_own(f)),
             _ => {}
         }
     }
@@ -230,6 +244,13 @@ pub fn parse_problem(name: &str, content: &[u8]) -> Option<Finding> {
     if let Some(line) = conflict_line(content) {
         return Some(Finding { file: name.to_string(), line, problem: Problem::Parse, message: tr("Holds both sides of a merge conflict of git").to_string() });
     }
+    // Saved by an editor of Windows with a byte order mark, or as UTF-16.
+    if content.starts_with(&[0xEF, 0xBB, 0xBF]) {
+        return Some(Finding { file: name.to_string(), line: 1, problem: Problem::Parse, message: tr("Starts with a byte order mark: save the file as UTF-8 without one").to_string() });
+    }
+    if content.starts_with(&[0xFF, 0xFE]) || content.starts_with(&[0xFE, 0xFF]) {
+        return Some(Finding { file: name.to_string(), line: 1, problem: Problem::Parse, message: tr("Is UTF-16: save the file as UTF-8").to_string() });
+    }
     // Not UTF-8 (a file saved in a code page): at the line of the first byte that is not.
     if let Err(e) = std::str::from_utf8(content) {
         let line = content[..e.valid_up_to()].iter().filter(|b| **b == b'\n').count() + 1;
@@ -240,10 +261,12 @@ pub fn parse_problem(name: &str, content: &[u8]) -> Option<Finding> {
     Some(Finding { file: name.to_string(), line: e.line().max(1), problem: Problem::Parse, message: tr_fmt!("Does not parse as JSON: {}", one_line(&e.to_string())) })
 }
 
-/// A text of a file or an error on one line, its control characters escaped: a finding stays
-/// one line of `file:line: message (kind)`.
+/// A text of a file or an error on one line, its control characters, line and paragraph
+/// separators and the marks of the direction of text escaped: a finding stays one line of
+/// `file:line: message (kind)` and reads as written.
 pub fn one_line(text: &str) -> String {
-    text.chars().flat_map(|c| if c.is_control() { c.escape_default().collect::<Vec<_>>() } else { vec![c] }).collect()
+    let escaped = |c: char| c.is_control() || matches!(c, '\u{2028}' | '\u{2029}' | '\u{200E}' | '\u{200F}' | '\u{061C}' | '\u{202A}'..='\u{202E}' | '\u{2066}'..='\u{2069}');
+    text.chars().flat_map(|c| if escaped(c) { c.escape_default().collect::<Vec<_>>() } else { vec![c] }).collect()
 }
 
 /// A text of a file as a finding shows it: quoted, its quotes and control characters escaped.
@@ -286,7 +309,14 @@ pub fn check(files: &Files, open: impl FnOnce() -> Option<Result<Project, String
             Err(line) => {
                 out.push(Finding { file: name.clone(), line, problem: Problem::Parse, message: tr("Cannot be read at this line").to_string() });
                 failed.insert(name.as_str());
+                continue;
             }
+        }
+        // JSON, but not of the form the reader takes: named here at its line, not at the index.
+        if let Some(e) = form_error(name, content) {
+            out.push(Finding { file: name.clone(), line: e.line().max(1), problem: Problem::Parse, message: tr_fmt!("Not of the form the reader takes: {}", one_line(&e.to_string())) });
+            failed.insert(name.as_str());
+            trees.remove(name.as_str());
         }
     }
     let mut check = Check { files, trees: &trees, failed: &failed, out };
@@ -334,7 +364,7 @@ impl Check<'_> {
         let mut found = Vec::new();
         for (&name, tree) in self.trees {
             let records = name.strip_prefix("data/").and_then(|rest| RULES.iter().find(|(field, _)| rest.strip_prefix(field).is_some_and(|end| end.starts_with('/')))).is_some_and(|(_, rule)| matches!(rule, Rule::Map | Rule::Group));
-            tree.walk(&mut |node| {
+            tree.walk_own(&mut |node| {
                 let mut seen = BTreeSet::new();
                 for (key, line, _) in node.members() {
                     if !seen.insert(key.as_str()) {
@@ -352,7 +382,6 @@ impl Check<'_> {
     /// Records in the file their key or ID names.
     fn places(&mut self) {
         for (&name, tree) in self.trees {
-            self.item_ids(name, tree);
             if let Some(stem) = page_stem(name) {
                 self.page(name, stem, tree);
                 continue;
@@ -387,7 +416,8 @@ impl Check<'_> {
                 }
                 Rule::Numbered(key) => {
                     let Some(node) = tree.get(key) else { continue };
-                    let Some(number) = number(node) else { continue };
+                    // A number that is no whole number names no file: the reader refuses it.
+                    let Some(number) = number(node).filter(|n| n.bytes().all(|b| b.is_ascii_digit())) else { continue };
                     let expected = record_path(&folder, number, false);
                     if expected != name {
                         self.push(name, node.line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", number, quoted(&expected)));
@@ -423,25 +453,6 @@ impl Check<'_> {
         }
     }
 
-    /// The IDs of the items of a page and its graphics file, and of the enclosures, panel items
-    /// and building levels of the panel layout, written as something else than a number.
-    fn item_ids(&mut self, name: &str, tree: &Node) {
-        let mut bad = Vec::new();
-        {
-            let mut take = |node: &Node| bad.extend(node.get("id").filter(|id| number(id).is_none()).map(|id| (id.line, malformed_text(id))));
-            if page_stem(name).is_some() || graphics_file(name) {
-                PAGE_ITEMS.iter().flat_map(|key| tree.get(key).map(items).unwrap_or_default()).for_each(&mut take);
-            } else if name == LAYOUT_FILE {
-                for path in [&["enclosures"][..], &["enclosures", "items"], &["buildings", "levels"]] {
-                    at_path(tree, path, &mut take);
-                }
-            }
-        }
-        for (line, shown) in bad {
-            self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", shown));
-        }
-    }
-
     /// The records of a group file are keyed by their IDs, in the file of their range.
     fn group(&mut self, name: &str, folder: &str, tree: &Node) {
         // A record file of a layout before 5 (`data/cables/<x>/<id>.json`).
@@ -473,10 +484,18 @@ impl Check<'_> {
     fn ids(&mut self) {
         let mut clients: BTreeMap<u16, (String, usize, usize)> = BTreeMap::new();
         let mut malformed = Vec::new();
-        for (&name, tree) in self.trees.iter().filter(|(name, _)| **name != PROPERTY_DB) {
+        let mut texts = Vec::new();
+        for (&name, tree) in self.trees.iter().filter(|(name, _)| own_ids(name)) {
             owners(name, tree, &mut |node| {
                 let Some(id) = node.get("id") else { return };
-                let Some(written) = number(id) else { return };
+                // Some objects have IDs that are texts (checks, harness parts, rules): only a text
+                // of a number is one written as a text.
+                let Some(written) = number(id) else {
+                    if id.text().is_some_and(|text| !text.is_empty() && text.bytes().all(|b| b.is_ascii_digit()) || parse_id_key(text).is_some()) {
+                        texts.push((name, id));
+                    }
+                    return;
+                };
                 match id_of(written) {
                     Some(id) => clients.entry(objectid::client_of(id)).or_insert_with(|| (name.to_string(), node_line(node, "id"), 0)).2 += 1,
                     None => malformed.push((name, id.line, written)),
@@ -485,6 +504,9 @@ impl Check<'_> {
         }
         for (name, line, written) in malformed {
             self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", written));
+        }
+        for (name, id) in texts {
+            self.malformed(name, id);
         }
         // The clients may also be listed whole in `data/clients.json`, which the reader then takes
         // instead of the folder; one that does not parse names none of them missing.
@@ -503,8 +525,11 @@ impl Check<'_> {
             }
         }
         // The client a group file is named after, when no ID of the files is one of it.
-        for &name in self.trees.keys().filter(|name| group_kind(name).is_some()) {
-            let client = name.rsplit('/').next().and_then(|file| file.split_once('.')).and_then(|(client, _)| client.parse::<u16>().ok());
+        // Only a file of a range or of one record (`3.0-15.json`, `3.5.json`): not the order nor a
+        // record file of a layout before 5 (`data/cables/1/17.json`).
+        for &name in self.trees.keys().filter(|name| group_kind(name).is_some() && name.matches('/').count() == 2) {
+            let stem = name.rsplit('/').next().and_then(|file| file.strip_suffix(".json"));
+            let client = stem.and_then(|stem| stem.split_once('.')).and_then(|(client, _)| client.parse::<u16>().ok());
             if let Some((client, file)) = client.filter(|client| !clients.contains_key(client)).and_then(|client| without_file(client).map(|file| (client, file))) {
                 found.push((name.to_string(), 1, tr_fmt!("The file is named after client {}, which has no file {}", client, quoted(&file))));
             }
@@ -571,6 +596,9 @@ impl Check<'_> {
             if page_stem(name).is_some() || name == "data/report_blocks.json" || name == "data/preplanning.json" {
                 tree.walk(&mut |node| {
                     for (_, _, value) in node.members().iter().filter(|(key, _, _)| ASPECTS.contains(&key.as_str())) {
+                        if let (Some(written), 1) = (value.get("id"), value.members().len()) {
+                            malformed.extend(not_numbers(written).into_iter().map(|bad| (name, bad)));
+                        }
                         if let (Some(id), 1) = (value.get("id").and_then(number).and_then(id_of), value.members().len()) {
                             if id != 0 && !rows.contains(&id) {
                                 missing.push((name, node_line(value, "id"), id, ROW));
@@ -609,10 +637,18 @@ impl Check<'_> {
                 continue;
             }
             let held: BTreeSet<&str> = self.trees.iter().filter(|(name, _)| name.starts_with(&folder) && **name != file).flat_map(|(_, tree)| tree.members().iter().map(|(key, _, _)| key.as_str())).collect();
+            // The IDs the group files hold, those of the record files of a layout before 5 too:
+            // an order of that layout names them as plain numbers, as the reader takes them.
+            let mut held_ids: BTreeSet<u64> = held.iter().filter_map(|key| parse_id_key(key)).collect();
+            for (name, tree) in self.trees.iter().filter(|(name, _)| name.starts_with(&folder) && ungrouped_file(name)) {
+                held_ids.extend(tree.get("id").and_then(number).and_then(|n| n.parse::<u64>().ok()));
+                held_ids.extend(name.rsplit('/').next().and_then(|f| f.strip_suffix(".json")).and_then(|stem| stem.parse::<u64>().ok()));
+            }
             for item in items(order) {
                 let Some(stem) = item.text() else { continue };
+                let known = |stem: &str| held.contains(stem) || parse_id_key(stem).or_else(|| stem.parse().ok()).is_some_and(|id| held_ids.contains(&id));
                 let wanted = match rule {
-                    Rule::Group => (!held.contains(stem)).then(|| quoted(stem)),
+                    Rule::Group => (!known(stem)).then(|| quoted(stem)),
                     Rule::List(_) | Rule::Part => Some(list_path(&folder[..folder.len() - 1], stem, true)).filter(|path| !self.files.contains_key(path)).map(|path| quoted(&path)),
                     _ => None,
                 };
@@ -643,7 +679,7 @@ impl Check<'_> {
             return;
         }
         let mut places: BTreeMap<u64, Vec<(&str, usize)>> = BTreeMap::new();
-        for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name) && **name != PROPERTY_DB) {
+        for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name) && own_ids(name)) {
             owners(name, tree, &mut |node| {
                 let Some(id) = node.get("id").and_then(number).and_then(id_of) else { return };
                 if twice.contains(&id) {
@@ -665,6 +701,9 @@ const STRUCTURES: &str = "data/structures.json";
 const LAYOUT_FILE: &str = "data/layout.json";
 /// The properties: their `id`s and those of the bindings of formats are property numbers.
 const PROPERTY_DB: &str = "data/property_db.json";
+/// Members whose values other programs wrote, kept as they were read: not checked as the
+/// project's own objects.
+const FOREIGN: [&str; 2] = ["import_sources", "source_data"];
 /// The clients listed whole, instead of a file each in `data/clients/`.
 const CLIENTS_FILE: &str = "data/clients.json";
 /// The members of a page, a structure box, a report block or a pre-planning segment that name a
@@ -700,7 +739,7 @@ fn graphics_file(name: &str) -> bool {
 /// with nothing but an ID names another one, a structure row), and every item of the lists of
 /// a page, which leaves out what is at its default (a text at the origin without text).
 fn owners<'a>(name: &str, tree: &'a Node, f: &mut impl FnMut(&'a Node)) {
-    tree.walk(&mut |node| {
+    tree.walk_own(&mut |node| {
         if node.get("id").is_some() && node.members().len() > 1 {
             f(node);
         }
@@ -714,10 +753,39 @@ fn owners<'a>(name: &str, tree: &'a Node, f: &mut impl FnMut(&'a Node)) {
     }
 }
 
-/// The stem of a page file (`pages/12.json`: `12`); none for another file.
+/// The stem of a page file (`pages/12.json`: `12`), also of one in a subfolder the reader takes
+/// as well (`pages/old/12.json`: `old/12`); none for another file.
 fn page_stem(name: &str) -> Option<&str> {
     let stem = name.strip_prefix("pages/")?.strip_suffix(".json")?;
-    (!stem.contains('/') && !name.ends_with(graphics::EXT)).then_some(stem)
+    (stem.matches('/').count() <= 1 && !name.ends_with(graphics::EXT)).then_some(stem)
+}
+
+/// Whether the IDs of a file are the project's own: not the properties (their `id`s are property
+/// numbers) nor the records importers keep in the form of their source.
+fn own_ids(name: &str) -> bool {
+    name != PROPERTY_DB && !name.starts_with("data/import_sources/") && name != "data/import_sources.json"
+}
+
+/// The error of a file that is JSON but not of the form the reader of the project takes: the
+/// index, the orders (lists of file stems or keys) and the record files of maps and groups and
+/// the pages (objects).
+fn form_error(name: &str, content: &[u8]) -> Option<serde_json::Error> {
+    if name == INDEX {
+        return serde_json::from_slice::<Index>(content).err();
+    }
+    if page_stem(name).is_some() || graphics_file(name) {
+        return serde_json::from_slice::<Fields>(content).err();
+    }
+    let rest = name.strip_prefix("data/")?;
+    let (field, rule) = RULES.iter().find(|(field, _)| rest.strip_prefix(field).is_some_and(|end| end.starts_with('/')))?;
+    if name == format!("data/{field}/{ORDER}.json") {
+        return serde_json::from_slice::<Vec<String>>(content).err();
+    }
+    match rule {
+        Rule::Map => serde_json::from_slice::<Fields>(content).err(),
+        Rule::Group if !ungrouped_file(name) => serde_json::from_slice::<Fields>(content).err(),
+        _ => serde_json::from_slice::<Raw>(content).err(),
+    }
 }
 
 /// The number a node holds, as written.
