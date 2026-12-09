@@ -177,3 +177,16 @@ fn print_document_takes_the_mode() {
     let bw = crate::svg::print_document_pages(&prj, &an, &[0], OutputMode::BlackWhite);
     assert!(colour.contains("#555") && !bw.contains("#555"));
 }
+
+#[test]
+fn a_table_of_a_standard_is_drawn_with_and_not_edited_in_general() {
+    let mut prj = Project::default();
+    assert!(!PlotDraw::needed(&prj, OutputMode::Colour));
+    prj.standards.libraries.entry("acme".into()).or_default().plot_style_table = Some(crate::model::graphics::PlotTable::default());
+    prj.standards.order = vec!["acme".into()];
+    assert!(PlotDraw::needed(&prj, OutputMode::Colour), "the table of a standard counts");
+    let refused = prj.refuse_shadowed("plot_style_table", crate::model::standards::ONE).unwrap_err();
+    assert!(refused.contains("acme") && refused.contains("plot style table"), "{refused}");
+    prj.standards.order.clear();
+    assert!(!PlotDraw::needed(&prj, OutputMode::Colour) && prj.refuse_shadowed("plot_style_table", crate::model::standards::ONE).is_ok());
+}

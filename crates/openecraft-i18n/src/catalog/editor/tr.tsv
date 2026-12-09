@@ -82,6 +82,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Henüz sayfası olmayan her kat için bir sayfa
 A picture kept in the form, e.g. the company logo	Formda saklanan bir görüntü, ör. şirket logosu
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Profil, nötr alanları belirli bir sistemin sütun adlarıyla eşler (ör. SAP'de ERP numarası için MATNR). Eşleme yoksa İngilizce ve Almanca yaygın adlar tanınır.
+A profile needs a name that no other profile has	Bir profilin, başka hiçbir profilde olmayan bir adı olmalıdır
 A project definition based on this one, with its own defaults and scheme	Kendi varsayılanları ve şemasıyla bu tanıma dayanan bir proje tanımı
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Bunun yerine dosya yöneticisinden açılan proje dosyası açılır. Son oturumun kaydedilmemiş değişiklikleri sormadan asla atılmaz.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Proje klasörü bir dosya klasörüdür: tarayıcı onu açamaz. Önce bir proje dosyasına (.oec) dönüştürün.
@@ -297,6 +298,7 @@ Boxes	Kutular
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Şebekenin her koruma cihazında kısa devre akımına karşı kesme kapasitesi, devresinin sonundaki en düşük arıza akımında açma, kabloların kısa devre dayanımı ve üst kademedeki cihazla seçicilik.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Köprü: dört tel; bağlantı bir taraftan gelir ve diğer üçüne gider, önce karşı tarafa
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Panel pencerelerini ana pencerenin monitörüne getirir (bir monitörün bağlantısı kesildikten sonra)
+Build {}	Derleme {}
 Building {} added with a level at ground level	{} binası zemin seviyesinde bir katla eklendi
 Building {} at x {} m, z {} m	Bina {}: x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bina {}: x {} m, z {} m, {}° döndürülmüş
@@ -853,11 +855,11 @@ Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin:
 Entry	Giriş
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Montaj plakasının önündeki tahmini hava sıcaklığı (cihazların güç kaybı, iklim)
+Every change of the assistant is an undo step of its own	Asistanın her değişikliği ayrı bir geri alma adımıdır
 Every command of the editor and of the plugins by name	Düzenleyicinin ve eklentilerin her komutu adıyla
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Her bağlantı tüm telleri için tek bir numara alır; bir klemensin iki tarafı ayrı bağlantılardır.
 Every item of the scope that meets the conditions must meet the requirement.	Kapsamdaki koşulları karşılayan her öğe gereksinimi karşılamalıdır.
 Every project without a value of its own takes this one	Kendi değeri olmayan her proje bunu alır
-Every request of the assistant is one undo step	Asistanın her isteği bir geri alma adımıdır
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Her araç bir paneldir: sekmesini sayfanın yanına, gezginlere veya dışarı pencere olarak sürükleyin.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	İki bağlantı noktası arasındaki her tel kendi numarasını alır, ör. önceden kesilmiş teller için: A'dan B üzerinden C'ye giden bir bağlantı iki numara alır.
 Everything	Tümü
@@ -985,6 +987,7 @@ From the 3D routing	3D güzergâhtan
 From the function definition	Fonksiyon tanımından
 From the left end	Sol uçtan
 From the part data	Parça verilerinden
+From the standard {}: copy it to change it	{} standardından: değiştirmek için kopyalayın
 From the top left corner of the drawing area	Çizim alanının sol üst köşesinden
 From – to	Başlangıç – bitiş
 From: {}	Kaynak: {}
@@ -1588,6 +1591,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Değiştirilme
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Henüz bağlı değil: cihaz yok, kablo yok. Devresinin koruma cihazını seçin.
 Not declared	Belirtilmedi
 Not found: {}	Bulunamadı: {}
+Not imported, as a standard of the project has them: {}	İçe aktarılmadı, çünkü projenin bir standardında var: {}
 Not in the project parts – synchronize in parts management	Proje parçalarında yok – parça yönetiminde eşitleyin
 Not led through its control points: see the messages	Ara noktalarından geçmiyor: mesajlara bakın
 Not on a wire	Bir tel üzerinde değil
@@ -1995,7 +1999,6 @@ Reference drawing {} placed: {} drawing elements	{} referans çizimi yerleştiri
 Reference drawing {} placed: {} drawing elements (not shown: {})	{} referans çizimi yerleştirildi: {} çizim öğesi (gösterilmeyen: {})
 Reference drawing {} read again: {} drawing elements	{} referans çizimi yeniden okundu: {} çizim öğesi
 Reference drawing {} read again: {} drawing elements (not shown: {})	{} referans çizimi yeniden okundu: {} çizim öğesi (gösterilmeyen: {})
-Reference drawings	Referans çizimleri
 Reference drawing…	Referans çizimi…
 Reference point	Referans noktası
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referans noktası x {} m, z {} m konumuna yerleştirildi; koordinatlarını Binalar panelinde girin
@@ -2562,6 +2565,7 @@ The changes are written in English.	Değişiklikler İngilizce yazılmıştır.
 The check warns about cable ducts filled above this level	Kontrol, bu düzeyin üzerinde dolu kablo kanalları için uyarır
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Tüm eklentilerin komutları eklentiye göre, aramayla; yıldız bir komutu Eklentiler sekmesine sabitler
+The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.
 The crossed wires get free cores of the cable in order	Kesişen teller kablonun boş damarlarını sırayla alır
 The current page belongs to option {}.	Geçerli sayfa {} seçeneğine ait.
@@ -2598,6 +2602,7 @@ The logo is fitted into this area keeping its aspect ratio	Logo, en boy oranı k
 The logo of the project properties, e.g. the customer's	Proje özelliklerindeki logo, ör. müşterinin logosu
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Parça sunucusundaki üretici kataloglarının logoları, bir parçanın ayrıntılarının yanında
 The macro library has no page macros (Macros › Save page as macro…).	Makro kütüphanesinde sayfa makrosu yok (Makrolar › Sayfayı makro olarak kaydet…).
+The macro {} is not a page macro	{} makrosu bir sayfa makrosu değildir
 The messages of the project check go along with the request	Proje kontrolünün mesajları istekle birlikte gönderilir
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Görünüşün sayfadaki ortası, çizim alanının sol üst köşesinden mm cinsinden; aksi halde diğer görünüşlerin yanında
 The model declined the request.	Model isteği reddetti.
@@ -2621,16 +2626,21 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
 The plastic covers of all panels of the field grids of every enclosure	Her panonun alan ızgaralarındaki tüm panellerin plastik kapakları
+The plugin Buildings is switched off	Binalar eklentisi kapalı
 The plugin Check settings is switched off	Kontrol ayarları eklentisi kapalı
+The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
+The plugin of integration is switched off	Entegrasyon eklentisi kapalı
 The plugin of process engineering is switched off	Proses mühendisliği eklentisi kapalı
 The plugin of the simulation is switched off	Simülasyon eklentisi kapalı
 The plugin of wiring is switched off	Kablolama eklentisi kapalı
 The point's coordinates in the coordinate reference system	Noktanın koordinat referans sistemindeki koordinatları
 The post; its accessories are the table beams, rails and clamps	Direk; aksesuarları masa kirişleri, raylar ve kelepçelerdir
 The pre-planning plugin is switched off	Ön planlama eklentisi kapalı
+The profile is not there any more	Profil artık yok
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	PLC'nin simülasyonda çalıştırdığı program (Yapılandırılmış Metin) ile izlenecek ve elle ayarlanacak girişleri, çıkışları ve değişkenleri
 The project changed since the search.	Proje aramadan bu yana değişti.
 The project check	Proje kontrolü
+The project could not be restored to before this request: {}	Proje bu istekten önceki duruma geri yüklenemedi: {}
 The project data is locked by {}: the properties cannot be changed now.	Proje verileri {} tarafından kilitlendi: özellikler şu anda değiştirilemez.
 The project database needs the desktop version: the browser cannot search folders.	Proje veritabanı için masaüstü sürümü gerekir: tarayıcı klasörlerde arama yapamaz.
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
@@ -2660,6 +2670,7 @@ The service cannot be reached: {}	Hizmete ulaşılamıyor: {}
 The service is busy or the limit of the account is reached ({}): {}	Hizmet meşgul veya hesabın sınırına ulaşıldı ({}): {}
 The service refused the key ({}): {}	Hizmet anahtarı reddetti ({}): {}
 The side of {} is open	{} tarafı açık
+The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
 The symbol is placed in the project	Sembol projede kullanılıyor
@@ -3036,6 +3047,7 @@ x y	x y
 {} (project server, revision {})	{} (proje sunucusu, revizyon {})
 {} (revision {})	{} (revizyon {})
 {} (spare)	{} (yedek)
+{} (standard {})	{} (standart {})
 {} (subproject of {})	{0} ({1} alt projesi)
 {} (template of the user)	{} (kullanıcı şablonu)
 {} (unused)	{} (kullanılmıyor)

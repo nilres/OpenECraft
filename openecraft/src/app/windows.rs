@@ -467,7 +467,10 @@ impl App {
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.parts_ui.no_project = self.closed;
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut());
+        // Built only for a search, so that an edit does not read the part files.
+        // Kept per state, built again when the pane edited the text of a part between commits.
+        let narrowing = if self.parts_ui.filters_project_text() { self.session.parts_narrowing() } else { None };
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), narrowing.as_deref());
         self.parts_actions(&ctx, actions);
     }
 

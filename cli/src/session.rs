@@ -12,7 +12,10 @@ use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
 use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
+use openecraft_core::store::parts_index::PartsIndex;
+use openecraft_parts::api::{PartQuery, SearchResult};
 use openecraft_session::copies::{self, CopyNotice};
+use std::cell::RefCell;
 use std::path::{Path, PathBuf};
 
 /// Whether a project of an older file format may be written over in the current format.
@@ -80,6 +83,9 @@ pub struct Session {
     pub origin: openecraft_core::engine::Origin,
     /// The running simulation of the open project (`simulation_step`).
     pub simulation: Option<openecraft_core::simulation::Run>,
+    /// The search index of the parts of the project folder as last read, by the manifest
+    /// ([`Session::search_local`]); none inside: the folder cannot hold one.
+    parts_index: RefCell<Option<(PathBuf, Option<PartsIndex>)>>,
 }
 
 impl Session {
@@ -108,6 +114,7 @@ impl Session {
             templates: None,
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
+            parts_index: RefCell::new(None),
         }
     }
 
@@ -165,6 +172,7 @@ impl Session {
     /// Like [`Session::replace`], with the files of a split project as they were read.
     fn replace_tracked(&mut self, mut prj: Project, path: Option<PathBuf>, tracked: Option<folder::Tracked>) {
         prj.normalize();
+        self.forget_parts_index();
         self.rows_checked = false;
         self.older = None;
         self.working = path.as_deref().and_then(layout::project_key).map(|key| {
@@ -194,7 +202,8 @@ impl Session {
     }
 
     /// Opens a project file or archive, converted to the current file format in memory:
-    /// nothing is written. Whether a file of an older format may be written over is `upgrade`.
+    /// nothing is written but the open cache of a project folder, in its `.cache/`, which
+    /// ignores itself in git. Whether a file of an older format may be written over is `upgrade`.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);
@@ -274,6 +283,7 @@ impl Session {
 
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
+        self.forget_parts_index();
         self.legacy_mut()?.sync_device_ids();
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
@@ -431,6 +441,33 @@ impl Session {
         }
     }
 
+    /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with
+    /// the same result: through the search index of a project folder (roadmap 3.10), read once
+    /// after an open or save; only the parts in memory that are as their files were indexed are
+    /// narrowed by it (a part edited since, or whose file another program changed, is searched).
+    pub fn search_local(&self, query: &PartQuery) -> SearchResult {
+        let prj = self.project.as_ref();
+        let local = openecraft_core::parts::local_parts(prj);
+        // A query without words keeps every part: nothing to narrow.
+        let words = query.q.as_deref().is_some_and(|q| !q.trim().is_empty());
+        let folder = self.path.as_deref().filter(|path| words && layout::is_manifest(path));
+        let mut cached = self.parts_index.borrow_mut();
+        if let (Some(_), Some(path)) = (prj, folder) {
+            if cached.as_ref().is_none_or(|(at, _)| at != path) {
+                *cached = Some((path.to_path_buf(), ProjectFolderStore::open(path).ok().and_then(|store| store.parts_index()).map(|(index, _)| index)));
+            }
+        }
+        match (prj, cached.as_ref().and_then(|(_, index)| index.as_ref()).filter(|_| folder.is_some())) {
+            (Some(prj), Some(index)) => index.narrowing(&prj.parts).search(query, &prj.parts, &local[prj.parts.len()..], 0),
+            _ => query.search(&local.into_iter().cloned().collect::<Vec<_>>(), 0),
+        }
+    }
+
+    /// The files of the project changed: the search index is read again.
+    fn forget_parts_index(&self) {
+        self.parts_index.borrow_mut().take();
+    }
+
     /// The project has changes that are not in its file.
     pub fn unsaved(&self) -> bool {
         self.project.is_some() && self.saved != self.project
@@ -524,14 +561,27 @@ impl Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`).
+/// Reads a project file, the index of a split project or an archive (`true`), only to read
+/// it: a project folder gets no open cache and is not remembered for a save.
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, false)
+}
+
+/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
+/// the files of a project folder are remembered for the save that follows, its open cache is
+/// not written ([`ProjectFolderStore::load_to_save`]).
+pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, true)
+}
+
+fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, bool), String> {
     if folder::is_index(path) {
         let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     if layout::is_manifest(path) {
-        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.load()?;
+        let store = ProjectFolderStore::open(path)?;
+        let Loaded { project: prj, conversion: conv, .. } = if write { store.load_to_save()? } else { store.peek()? };
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

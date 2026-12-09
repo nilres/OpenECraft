@@ -36,7 +36,8 @@ use std::time::{Duration, SystemTime};
 pub const GONE: &str = "gone";
 
 /// The file [`now`] writes into a folder and removes again: one name, so that one a
-/// failed removal left is written over by the next.
+/// failed removal left is written over by the next. While another program has it, a name
+/// of this call is taken instead.
 pub const CLOCK: &str = ".oecclock.tmp";
 
 /// The stamps of the files of a folder, by their names in the store.
@@ -114,9 +115,18 @@ pub fn resolution<'a>(stats: impl IntoIterator<Item = &'a Stat>) -> Duration {
 /// every check.
 pub fn now(fs: &dyn FileSystem, dir: &Path) -> Option<SystemTime> {
     let path = dir.join(CLOCK);
-    fs.write(&path, b"").ok()?;
-    let time = fs.stat(&path).ok().and_then(|s| s.modified);
     let _ = fs.remove_file(&path);
+    // Another program taking the time in the folder may have made the file again, or
+    // removed it before it was read.
+    time_of(fs, &path).or_else(|| time_of(fs, &dir.join(format!(".oecclock.{:016x}.tmp", fs.nonce()))))
+}
+
+/// The change time of the file `path` made anew (never written through a link at its
+/// name) and removed again.
+fn time_of(fs: &dyn FileSystem, path: &Path) -> Option<SystemTime> {
+    fs.create_new(path, b"").ok()?;
+    let time = fs.stat(path).ok().and_then(|s| s.modified);
+    let _ = fs.remove_file(path);
     time
 }
 

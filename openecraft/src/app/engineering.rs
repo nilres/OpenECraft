@@ -4,6 +4,7 @@ use super::App;
 use crate::editor::Tool;
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
+use openecraft_panes::app::insert_center_ui::{insert_center_step, Done, Step as InsertStep};
 use openecraft_core::macros::{self, Macro, MacroKind};
 use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
@@ -27,17 +28,48 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
-    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
+    /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
+    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {
-            let at = macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &self.eng.macro_values);
-            self.goto_page(at, 0);
-            self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+            let page = self.session.page;
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
+                Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+                Ok(_) => {}
+                Err(e) => self.notify_warning(ctx, e),
+            }
+        } else if accept {
+            match insert_center_step(&mut self.session, InsertStep::TakeProperties(m.clone())) {
+                Ok(_) => self.window_macro_ready(m),
+                Err(e) => self.notify_warning(ctx, e),
+            }
         } else {
-            self.editor.insert = Some(m.resolve(&self.eng.macro_values));
-            self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
-            self.editor.set_tool(Tool::Insert);
-            self.set_workspace(super::Workspace::Schematic);
+            self.window_macro_ready(m);
         }
+    }
+
+    /// Inserts the macro `i` of the library with the values typed in the list; the question about its property
+    /// definitions keeps them.
+    fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
+        let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
+        let page = self.session.page;
+        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
+            Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
+            Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+            Ok(_) => self.window_macro_ready(m),
+            Err(e) => self.notify_warning(ctx, e),
+        }
+    }
+
+    fn macro_page_inserted(&mut self, ctx: &egui::Context, m: &Macro, at: usize) {
+        self.goto_page(at, 0);
+        self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+    }
+
+    fn window_macro_ready(&mut self, m: Macro) {
+        self.editor.insert = Some(m.resolve(&self.eng.macro_values));
+        self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
+        self.editor.set_tool(Tool::Insert);
+        self.set_workspace(super::Workspace::Schematic);
     }
 
     /// Opens the question about the missing definitions of a macro that is to be
@@ -69,10 +101,7 @@ impl App {
             if cancel || esc {
                 return;
             }
-            if yes {
-                self.session.edit(openecraft_core::engine::Origin::Editor, "accept_macro_properties", |prj| macros::accept_properties(prj, &m));
-            }
-            self.insert_macro_now(ctx, m);
+            self.insert_macro_now(ctx, m, yes);
         }
     }
 
@@ -334,15 +363,7 @@ impl App {
             self.save_as_macro(whole_page);
         }
         match action {
-            Some(MacroAction::Insert(i)) => {
-                let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
-                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| macros::import_properties(prj, &m, true));
-                if missing.is_empty() {
-                    self.insert_macro_now(ctx, m);
-                } else {
-                    self.eng.accepting = Some((m, missing));
-                }
-            }
+            Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
             Some(MacroAction::Delete(i)) => {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;

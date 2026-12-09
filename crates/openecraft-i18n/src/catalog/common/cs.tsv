@@ -415,7 +415,10 @@ No scenario named {}	Žádný scénář s názvem {}
 No segment {}	Žádný segment {}
 No station {}	Žádná stanice {}
 No such PV array	Takové FV pole neexistuje
+No such building	Taková budova neexistuje
+No such level	Takové podlaží neexistuje
 No such page	Taková stránka neexistuje
+No such roof	Taková střecha neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
@@ -583,6 +586,7 @@ Reason for the test	Důvod revize
 Rectangle	Obdélník
 Rectangular	Obdélníkový
 Redo	Znovu
+Reference drawings	Referenční výkresy
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Reference (J1) nebo předpony referencí (J) součástek, jejichž piny se stanou připojovacími body, oddělené čárkami (výchozí: konektory)
 Refresh	Obnovit
 Register entry	Zápis v rejstříku
@@ -689,6 +693,7 @@ Sort by	Seřadit podle
 Source	Zdroj
 Stand-offs	Distanční sloupky
 Standard	Norma
+Standards	Normy
 Start	Začátek
 Start page	Úvodní stránka
 Started	Zahájeno
@@ -850,6 +855,7 @@ yes	ano
 {} does not stand on the floor: choose a part marked for floor mounting	{} nestojí na podlaze: zvolte artikl označený pro montáž na podlahu
 {} exists already	{} již existuje
 {} exists already: pass overwrite to replace it	{} již existuje: pro nahrazení zadejte overwrite
+{} is missing at this revision	{} v této revizi chybí
 {} is not a PNG or JPEG image	{} není obrázek PNG ani JPEG
 {} is not defined	{} není definováno
 {} mm	{} mm
