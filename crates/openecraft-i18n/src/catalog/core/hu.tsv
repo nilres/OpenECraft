@@ -264,6 +264,8 @@ Circuit diagrams	Áramútrajzok
 Circuits, protective devices, switches and terminals labelled	Áramkörök, védőkészülékek, kapcsolók és sorkapcsok jelölve
 Circular milling	Körkörös marás
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	A 2019-es kiadás osztályai az eredendő funkció szerint: -KF1 relé, -QA1 mágneskapcsoló, -SJ1 nyomógomb
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	A(z) {} kliensszám ezen az oldalon a(z) {} számítógéphez, a másikon a(z) {} számítógéphez tartozik: a két ág egyikének egy példányában futtatni kell a resolve_client_clash parancsot az egyesítés előtt
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Ennek a munkapéldánynak a(z) {} kliensszámáról lemondtak egy ütközés feloldásakor: nyissa meg újra a projektet
 Clip / snap-on	Bepattintás
 Clockwise	Jobbra forgás
 Cloud	Felhő
@@ -857,6 +859,7 @@ Isolating and switching devices in the right places	Leválasztó és kapcsolók�
 Item	Elem
 Item ID	Tételazonosító
 Items	Elemek
+Items from standards further down the list	A listában lejjebb álló szabványok elemei
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Áthidalások
@@ -1109,6 +1112,7 @@ Neutral and protective conductors identified	Nulla- és védővezetők jelölve
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	A nullavezetőknek világoskéknek kell lenniük (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	A szemrevételezés új saját pontja
 Nibbling	Nibbelés
+No client number is left for this working copy	Ennek a munkapéldánynak nem maradt szabad kliensszám
 No connection {}	Nincs {} összeköttetés
 No core {} on cable {}	Nincs {} ér a(z) {} kábelen
 No devices to add to the single-line diagram	Nincs az egyvonalas rajzhoz hozzáadandó készülék
@@ -1313,6 +1317,7 @@ Part description	Alkatrészleírás
 Part differs	Eltérő alkatrész
 Part note	Alkatrész-megjegyzés
 Part numbers	Cikkszámok
+Part numbers that differ only in case	Csak kis- és nagybetűkben eltérő cikkszámok
 Part {} is {} in the PLM system (used by {})	A(z) {} alkatrész állapota a PLM-rendszerben: {} (használja: {})
 Partial	Részleges
 Partition {}	Válaszfal {}
@@ -1353,6 +1358,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Műanyag
 Plastic enclosure	Műanyag szekrény
 Plate {}	Lap {}
+Plot frame {} comes from standard {}, further down the list than {}	A(z) {} rajzkeret a(z) {} szabványból származik, a listában lejjebb, mint a(z) {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Csatlakozók az alkatrészeikkel: egy érzékelő M12-n és egy szelep M8-on, egy ventilátor és termosztátja GX16 és GX12 csatlakozókon, egy berregő D-sub 9-en és egy kezelőpanel szalagkábelen két IDC aljzat között; a csatlakozók ablaka minden csatlakozó lábkiosztását mutatja a csatlakozó felületein a vezetékek és erek színeivel.
 Plug data of {} without pins	{} csatlakozódugó-adatai érintkezőtűk nélkül
 Plug female socket	Csatlakozódugó-hüvely
@@ -1788,6 +1794,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Alhálózati maszk
 Subproject {} is already out	A(z) {} alprojekt már ki van emelve
 Subproject {} is being edited outside (since {})	A(z) {} alprojektet külsőleg szerkesztik ({} óta)
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	A(z) {} alprojekt az ütköző kliensszám azonosítóival van kivéve: előbb illessze vissza, majd oldja fel az ütközést
 Subproject {} was not taken out of this project	A(z) {} alprojektet nem ebből a projektből emelték ki
 Subproject {}: {} of its pages no longer exist	{} alprojekt: {} oldala már nem létezik
 Substation 1	1. alállomás
@@ -1862,6 +1869,7 @@ Termination (from)	Lezárás (honnan)
 Termination (to)	Lezárás (hová)
 Text file	Szövegfájl
 Texts of symbols that show a parameter of the placed symbol	Szimbólumok szövegei, amelyek az elhelyezett szimbólum egy paraméterét mutatják
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} 3D-makró a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The DXF file contains nothing that can be imported	A DXF-fájl nem tartalmaz importálható elemet
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	A FreeCAD-dokumentum nem tartalmaz OpenECraft-készülékeket (OEC_Tag tulajdonságú objektumokat)
 The KiCad symbol library has no symbols	A KiCad szimbólumkönyvtár nem tartalmaz szimbólumokat
@@ -1883,6 +1891,7 @@ The cable of {} needs at least {} cores	A(z) {} kábelének legalább {} érre v
 The change would change what {} stands for in another element	A módosítás megváltoztatná, mit jelent {} egy másik elemben
 The codes set class by class for this project; a project template passes them on	Az ehhez a projekthez osztályonként megadott kódok; a projektsablon továbbadja őket
 The comment does not end	A megjegyzés nincs lezárva
+The computer ID does not belong to project {}	A számítógép azonosítója nem tartozik a(z) {} projekthez
 The configuration is not a JSON object	A konfiguráció nem JSON-objektum
 The connection point at {} has no name.	A(z) {} helyen lévő csatlakozási pontnak nincs neve.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	A szállítószalag az első kiadás után: kiadott és zárolt revízió, az azóta jelölt változások, ellenőrzési megjegyzések piros jelölésekkel, egy módosítási kérelem, a B revízió a jóváhagyási folyamatban és egy összehasonlítási alapállapot.
@@ -1914,13 +1923,19 @@ The macro box has no items left	A makródoboznak nem maradt eleme
 The netlist has no component {} with connected pins	A hálózati listában nincs csatlakoztatott érintkezőkkel rendelkező {} alkatrész
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A hálózati listában nincsenek csatlakozók (J, P, X, CN, TB referenciák): adja meg azokat az alkatrészeket, amelyek érintkezői a NYÁK csatlakozásai
 The next free id is already in use	A következő szabad azonosító már foglalt
+The operation journal cannot be written ({}): {}	A műveletnapló nem írható ({}): {}
+The operation journal stopped: its lines are not written	A műveletnapló leállt: a sorai nem íródnak ki
 The option needs a name	Az opcióhoz név szükséges
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} oldalsablon a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
+The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The plot boundary crosses itself	A telekhatár önmagát metszi
 The plot boundary encloses no area	A telekhatár nem zár körül területet
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	A telekhatár nem sokszög: önmagát metszi, vagy háromnál kevesebb sarka van
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} rajzkeret a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A nyomtatási stílustábla a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
 The project cannot be written as files: {}	A projekt nem írható ki fájlokként: {}
 The project file {} is missing	A(z) {} projektfájl hiányzik
 The project folder holds a backup of {}: {}	A projektmappában van egy {} napi biztonsági mentés: {}
@@ -1961,6 +1976,8 @@ Thermistor (PTC)	Termisztor (PTC)
 Thermistor NTC	NTC termisztor
 Thermistor PTC	Termisztor, PTC
 Thermometer / pyrometer	Hőmérő / pirométer
+This computer has no ID in the project	Ennek a számítógépnek nincs azonosítója a projektben
+This computer is registered in the client table of neither side	Ez a számítógép egyik oldal klienstáblájában sem szerepel
 This format needs a page	Ehhez a formátumhoz oldal szükséges
 This is subproject {} of {}	Ez a(z) {} alprojekt, szülőprojekt: {}
 This project is not a subproject	Ez a projekt nem alprojekt
@@ -2297,6 +2314,7 @@ yellow	sárga
 {} has no input {}	{}: nincs {} bemenet
 {} has nothing to manufacture	{} esetén nincs mit gyártani
 {} has three phases: it needs a three-phase protective device	A(z) {} háromfázisú: háromfázisú védőkészülékre van szüksége
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} git-egyesítési ütközést tartalmaz: két munkapéldány ugyanazt a kliensszámot vette fel. Szakítsa meg az egyesítést (git merge --abort), futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában, véglegesítsen, és egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase); állítsa be az egyesítési illesztőt; az egyik változat megtartása kétszer használt azonosítókat hagyna
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	A(z) {} feloldatlan git egyesítési ütközést tartalmaz: a fájl szövegként lett egyesítve. Vegye át a fájl egyik verzióját (git checkout --ours vagy --theirs), majd az újabb egyesítés előtt állítsa be a felosztott projektek egyesítő illesztőjét (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} egy egyesítési ütközés mindkét oldalát tartalmazza: oldja fel az ütközést a gitben, majd nyissa meg újra a projektet
 {} is a built-in function definition	{} beépített funkciódefiníció

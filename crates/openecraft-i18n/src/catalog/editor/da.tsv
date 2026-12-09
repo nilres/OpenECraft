@@ -49,6 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = endnu ikke i diagrammet
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	En DXF eller DWG fra et andet fag under tegningen: knyttet til sin fil, gemt som en indlejret kopi, placeret efter sin oprindelse
+A baseline needs a name	En baseline skal have et navn
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	En baseline gemmer hele projektet (sider, enheder, artikler, indstillinger). Når en revision frigives, gemmes en.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Et printkort designet i KiCad som enhedsboks med et tilslutningspunkt for hvert ben på dets stik, ud fra dets netliste
 A bug report takes along what the import knows about the file; the file itself is not sent.	En fejlrapport tager det med, som importen ved om filen; selve filen sendes ikke.
@@ -81,6 +82,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	En side for hver etage, der endnu ikke har en
 A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formularen, f.eks. firmalogoet
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil knytter de neutrale felter til kolonnenavnene i et bestemt system (f.eks. MATNR for ERP-nummeret i SAP). Uden en tilknytning genkendes almindelige engelske og tyske navne.
+A profile needs a name that no other profile has	En profil skal have et navn, som ingen anden profil har
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baseret på denne, med egne standardværdier og eget skema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	En projektfil åbnet fra filhåndteringen åbnes i stedet. Ikke-gemte ændringer fra sidste session kasseres aldrig uden at spørge.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	En projektmappe er en mappe med filer: browseren kan ikke åbne den. Konverter den først til en projektfil (.oec).
@@ -296,6 +298,7 @@ Boxes	Dåser
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brydeevne mod kortslutningsstrømmen ved hver beskyttelsesenhed i forsyningsnettet, udkobling ved den laveste fejlstrøm i slutningen af dens kreds, kablernes kortslutningsstyrke og selektivitet med den foranliggende enhed.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Bro: fire ledere; forbindelsen kommer ind på én side og går til de tre andre, den modsatte side først
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Henter panelernes vinduer til hovedvinduets skærm (efter at en skærm er koblet fra)
+Build {}	Build {}
 Building {} added with a level at ground level	Bygning {} tilføjet med en etage i terrænniveau
 Building {} at x {} m, z {} m	Bygning {} ved x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Bygning {} ved x {} m, z {} m, drejet {}°
@@ -852,11 +855,11 @@ Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre 
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
+Every change of the assistant is an undo step of its own	Hver ændring fra assistenten er sit eget fortryd-trin
 Every command of the editor and of the plugins by name	Alle kommandoer i editoren og i plugins efter navn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Hver forbindelse får ét nummer for alle sine ledninger; de to sider af en klemme er separate forbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
-Every request of the assistant is one undo step	Hver anmodning fra assistenten er ét fortryd-trin
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Hver ledning mellem to tilslutningspunkter får sit eget nummer, f.eks. til forafkortede ledninger: en forbindelse fra A over B til C får to.
 Everything	Alt
@@ -984,6 +987,7 @@ From the 3D routing	Fra 3D-føringen
 From the function definition	Fra funktionsdefinitionen
 From the left end	Fra venstre ende
 From the part data	Fra artikeldata
+From the standard {}: copy it to change it	Fra standarden {}: kopiér den for at ændre den
 From the top left corner of the drawing area	Fra tegneområdets øverste venstre hjørne
 From – to	Fra – til
 From: {}	Fra: {}
@@ -1042,6 +1046,8 @@ Group the devices by their type (%, the type number of their part)	Gruppér enhe
 Groups shown	Viste grupper
 HEATER=yes	VARMER=ja
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Hardwarekonfiguration og PLC-variabler til TIA Portal og andre PLC-værktøjer
+Harness {} cannot be told from another one by its tag: rename it	Ledningsnettet {} kan ikke kendes fra et andet på sin mærkning: omdøb det
+Harness {} has blanks around its tag: remove them	Ledningsnettet {} har mellemrum omkring sin mærkning: fjern dem
 Head (CPU / coupler)	Hoved (CPU / kobler)
 Header row	Overskriftsrække
 Heat map	Varmekort
@@ -1587,6 +1593,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Ikke ændret: 
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ikke tilsluttet endnu: ingen enhed, intet kabel. Vælg beskyttelsesenheden for dens gruppe.
 Not declared	Ikke angivet
 Not found: {}	Ikke fundet: {}
+Not imported, as a standard of the project has them: {}	Ikke importeret, da en standard i projektet har dem: {}
 Not in the project parts – synchronize in parts management	Ikke i projektets artikler – synkroniser i artikelstyringen
 Not led through its control points: see the messages	Ikke ført gennem sine støttepunkter: se meddelelserne
 Not on a wire	Ikke på en ledning
@@ -1994,7 +2001,6 @@ Reference drawing {} placed: {} drawing elements	Referencetegningen {} placeret:
 Reference drawing {} placed: {} drawing elements (not shown: {})	Referencetegningen {} placeret: {} tegneelementer (vises ikke: {})
 Reference drawing {} read again: {} drawing elements	Referencetegningen {} læst igen: {} tegneelementer
 Reference drawing {} read again: {} drawing elements (not shown: {})	Referencetegningen {} læst igen: {} tegneelementer (vises ikke: {})
-Reference drawings	Referencetegninger
 Reference drawing…	Referencetegning…
 Reference point	Referencepunkt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referencepunktet placeret ved x {} m, z {} m; indtast dets koordinater i ruden Bygninger
@@ -2556,10 +2562,13 @@ The assistant reads the project and answers; it changes nothing	Assistenten læs
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Assistenten sender dine anmodninger, det der følger med dem (side, markering, meddelelser fra kontrollen) og resultaterne af sine værktøjer til den valgte AI-tjeneste. Tjenestens vilkår afgør, hvad der sker med dem.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Assistenten bruger den AI-tjeneste, du forbinder, med din egen nøgle. Nøgler gemmes i systemets lager til legitimationsoplysninger (Windows) eller kun i denne session; aldrig i indstillingerne eller projektet.
 The assistant wants to change the project: {}	Assistenten vil ændre projektet: {}
+The baselines changed meanwhile	Baselines er ændret i mellemtiden
+The change request is gone	Ændringsanmodningen findes ikke mere
 The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandoerne fra alle plugins efter plugin, med søgning; stjernen fastgør en kommando til fanen Plugins
+The comment or markup is no longer in the project	Kommentaren eller markeringen er ikke længere i projektet
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopien oprettes ud fra den tilstand, der er gemt på projektserveren. Ændringer, som andre brugere endnu ikke har gemt, er ikke med. Sessioner, låse og adgangsrettigheder kopieres ikke; originalen forbliver, som den er.
 The crossed wires get free cores of the cable in order	De krydsede ledninger får kablets ledige ledere i rækkefølge
 The current page belongs to option {}.	Den aktuelle side tilhører option {}.
@@ -2567,7 +2576,9 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Enhederne passer ikke på skinnen
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Simuleringens enheder med tilstand, spænding og strøm samt projektets scenarier
 The dictionary is empty: collect the texts from the project.	Ordbogen er tom: Indsaml teksterne fra projektet.
+The differences changed meanwhile	Forskellene er ændret i mellemtiden
 The disk image could not be opened	Diskbilledet kunne ikke åbnes
+The distance must be a finite number	Afstanden skal være et endeligt tal
 The door seen from the front: door devices and cutouts	Døren set forfra: dørenheder og udskæringer
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Døren set indefra (spejlvendt): kabelkanaler og ledningsføringen bag døren
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Elementet tegnes kun, når denne tekst med sine pladsholdere ikke er tom, f.eks. rækkerne i en revisionstabel
@@ -2589,25 +2600,31 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Niveauerne for siderne grupperet efter struktur: navigator, PDF-bogmærker, indholdsfortegnelse og sortering. Uden niveauer grupperes siderne efter hele deres betegnelse.
 The linked file changed since it was read	Den tilknyttede fil er ændret, siden den blev læst
 The linked file is not found; the embedded copy is drawn	Den tilknyttede fil findes ikke; den indlejrede kopi tegnes
+The list changed since it was shown	Listen er ændret, siden den blev vist
+The list changed since it was shown. Try again.	Listen er ændret, siden den blev vist. Prøv igen.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
 The lock was refused	Låsen blev afvist
 The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dette område med bevaret billedformat
 The logo of the project properties, e.g. the customer's	Logoet fra projektegenskaberne, f.eks. kundens
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logoerne for producenternes kataloger på artikelserveren, ved siden af en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har ingen sidemakroer (Makroer › Gem side som makro…).
+The macro {} is not a page macro	Makroen {} er ikke en sidemakro
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
 The model declined the request.	Modellen afviste anmodningen.
 The model gave no answer.	Modellen gav intet svar.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Modifikatortasterne, der får hjulet til at panorere sidelæns eller zoome, indstilles under Modifikatortaster.
 The modules no string takes yet in series, on the first inverter	Modulerne, som ingen streng tager endnu, i serie, på den første inverter
+The name is empty or used by another report block	Navnet er tomt eller bruges af en anden rapportblok
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Navnet på serveren består af bogstaver, cifre, mellemrum, - _ . (højst 64 tegn).
+The name {} is used twice: rename one of them	Navnet {} bruges to gange: omdøb det ene
 The names of its pages follow	Navnene på dets sider følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
 The open project already has your version	Det åbne projekt har allerede din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
+The page has changed	Siden er ændret
 The page name gets the section number	Sidenavnet får afsnitsnummeret
 The page shown goes along with the request	Den viste side følger med anmodningen
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
@@ -2618,17 +2635,25 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
+The plugin Buildings is switched off	Pluginet Bygninger er slået fra
 The plugin Check settings is switched off	Pluginet Kontrolindstillinger er slået fra
+The plugin Field wiring is switched off	Pluginet Feltledningsføring er slået fra
+The plugin Harnesses is switched off	Pluginet Ledningsnet er slået fra
+The plugin Project management is switched off	Pluginet Projektstyring er slået fra
+The plugin of integration is switched off	Integrationens plugin er slået fra
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
+The plugin of properties is switched off	Egenskabernes plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The plugin of this command is switched off	Pluginet til denne kommando er slået fra
 The plugin of wiring is switched off	Ledningsføringens plugin er slået fra
 The point's coordinates in the coordinate reference system	Punktets koordinater i referencesystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
 The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
+The profile is not there any more	Profilen findes ikke længere
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
+The project could not be restored to before this request: {}	Projektet kunne ikke gendannes til før denne anmodning: {}
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
@@ -2647,6 +2672,7 @@ The recalculation keeps frozen routes as long as they are still possible	Genbere
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Gendannelseskopien fra den sidste session kunne ikke åbnes; den bevares, indtil det åbne projekt ændres.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Rapporten Summer for kabelkanaler og skinner (stænger) medtager også skinnerne i samleskinnesystemerne
 The report as tables and report pages	Rapporten som tabeller og rapportsider
+The report block has changed	Rapportblokken er ændret
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Båndet med fanen Filer erstatter menuerne; Ctrl+Shift+P finder enhver kommando.
 The rooms of the level side by side; click the level again for all of the plant	Etagens rum side om side; klik på etagen igen for hele anlægget
 The second fault is checked at the line-to-earth voltage	Dobbeltfejlen kontrolleres ved spændingen fase–jord
@@ -2658,9 +2684,11 @@ The service cannot be reached: {}	Tjenesten kan ikke nås: {}
 The service is busy or the limit of the account is reached ({}): {}	Tjenesten er optaget, eller kontoens grænse er nået ({}): {}
 The service refused the key ({}): {}	Tjenesten afviste nøglen ({}): {}
 The side of {} is open	Siden af {} er åben
+The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The symbol is placed in the project	Symbolet bruges i projektet
+The target languages changed meanwhile	Målsprogene er ændret i mellemtiden
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemmeartiklerne angiver ingen endeholdere eller endeplader (tekniske data End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Teksten har en fejl: ret den på fanen Tekst for at redigere dens elementer.
 The timing diagram follows this value now	Tidsdiagrammet følger nu denne værdi
@@ -2734,6 +2762,8 @@ Undo list	Fortryd-liste
 Undo {} steps	Fortryd {} trin
 Unexpected answer of the service: {}	Uventet svar fra tjenesten: {}
 Ungroup	Opdel gruppe
+Unknown connection	Ukendt forbindelse
+Unknown harness	Ukendt ledningsnet
 Unlock all	Lås alle op
 Unplaced	Ikke placeret
 Unplaced ({})	Ikke placeret ({})
@@ -3023,6 +3053,7 @@ x y	x y
 {} (archive)	{} (arkiv)
 {} (built-in)	{} (indbygget)
 {} (class {})	{} (klasse {})
+{} (copy {})	{} (kopi {})
 {} (copy)	{} (kopi)
 {} (default)	{} (standard)
 {} (first column)	{} (første kolonne)
@@ -3033,6 +3064,7 @@ x y	x y
 {} (project server, revision {})	{} (projektserver, revision {})
 {} (revision {})	{} (revision {})
 {} (spare)	{} (reserve)
+{} (standard {})	{} (standard {})
 {} (subproject of {})	{} (delprojekt af {})
 {} (template of the user)	{} (brugerens skabelon)
 {} (unused)	{} (ubrugt)

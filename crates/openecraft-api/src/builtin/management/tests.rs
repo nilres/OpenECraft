@@ -22,3 +22,34 @@ fn the_management_commands_make_typed_steps_that_undo() {
     with_child.subprojects.children[0].name = "Ctrl".into();
     step(&p, &with_child, "discard_subproject", json!({ "name": "Ctrl" }), true, &[]);
 }
+
+#[test]
+fn a_working_copy_whose_number_the_other_side_took_is_renumbered() {
+    use openecraft_core::working_copy::Computer;
+    let p = crate::Plugins::new(Vec::<String>::new());
+    let run = |prj: &mut openecraft_core::model::Project, args: serde_json::Value| p.run(p.command("renumber_working_copy").unwrap(), prj, args.as_object().unwrap());
+    let base = openecraft_core::sample::demo_project();
+    let (one, two) = (Computer::new(|| 1), Computer::new(|| 2));
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.work_as(&one, "p", 7);
+    theirs.work_as(&two, "p", 7);
+    let page = ours.new_id();
+    ours.pages.push(openecraft_core::model::Page::new(page, "O", "O", openecraft_core::model::PageKind::Schematic));
+    let json = |prj: &openecraft_core::model::Project| serde_json::from_str::<serde_json::Value>(&prj.to_json()).unwrap();
+    let number = ours.client;
+    let out = run(&mut ours, json!({ "theirs": json(&theirs), "base": json(&base), "computer": one.id_in("p"), "counters": { "5": 3 } })).unwrap();
+    assert_eq!(out["clash"], json!(true));
+    let to = out["to"].as_u64().unwrap() as u16;
+    assert_ne!(to, number);
+    assert_eq!(ours.client, to);
+    assert!(ours.pages.iter().any(|p| p.name == "O" && openecraft_core::objectid::client_of(p.id) == to));
+    // Again: no clash left.
+    assert_eq!(run(&mut ours, json!({ "theirs": json(&theirs), "computer": one.id_in("p") })).unwrap(), json!({ "clash": false }));
+    // What cannot be resolved is an error, never "no clash".
+    let mut fresh = base.clone();
+    fresh.work_as(&one, "p", 7);
+    let bad = run(&mut fresh.clone(), json!({ "theirs": json(&theirs), "computer": one.id_in("p"), "counters": { "x": "y" } })).unwrap_err();
+    assert!(bad.contains("counters"), "{bad}");
+    assert!(run(&mut fresh.clone(), json!({ "theirs": json(&theirs), "computer": "" })).is_err());
+    assert!(run(&mut fresh, json!({ "theirs": { "pages": 5 }, "computer": one.id_in("p") })).is_err());
+}

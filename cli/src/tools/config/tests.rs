@@ -1,6 +1,7 @@
 use super::*;
 use crate::testing::*;
 use openecraft_core::macros::from_page;
+use openecraft_core::engine::Origin;
 use openecraft_core::sample::demo_project;
 
 #[test]
@@ -47,7 +48,9 @@ fn preplanning_is_imported_from_csv_and_pages_generated() {
     std::fs::write(&lib, serde_json::to_string(&openecraft_core::macros::MacroLibrary { macros: vec![m] }).unwrap()).unwrap();
     let g = run(&mut s, "generate_preplanning_pages", json!({ "macros": lib.to_str().unwrap(), "segment": "Plant/Pumps" })).unwrap();
     assert_eq!(g["pages"].as_array().unwrap().len(), 1);
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
     assert!(run(&mut s, "generate_preplanning_pages", json!({ "macros": lib.to_str().unwrap(), "segment": "Nope" })).is_err());
+    assert!(*s.project().unwrap() == before && s.steps() == steps, "a failure changes nothing and records no step");
 }
 
 #[test]
@@ -102,7 +105,9 @@ fn plot_style_tables_are_read() {
     assert_eq!(r["styles"], 1);
     assert!(s.project().unwrap().plot_table.is_some());
     std::fs::write(&file, b"nothing").unwrap();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
     assert!(run(&mut s, "import_plot_styles", json!({ "path": file.to_str().unwrap() })).is_err());
+    assert!(*s.project().unwrap() == before && s.steps() == steps, "a failure changes nothing and records no step");
 }
 
 #[test]
@@ -142,4 +147,81 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     let lib = MacroLibrary::from_json(&std::fs::read_to_string(&file).unwrap()).unwrap();
     assert_eq!(lib.macros[0].variant_names(), ["A"]);
     assert!(run(&mut s, "delete_macro", json!({ "macros": path, "name": "Feeder" })).is_err());
+}
+
+/// Runs `tool` and checks that it was one undo step named after it that undo takes back exactly
+/// (and redo brings back).
+fn one_step(s: &mut Session, tool: &str, args: Value) -> Value {
+    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
+    let r = run(s, tool, args).unwrap();
+    let after_steps = s.steps();
+    assert_eq!(after_steps.len(), steps + 1, "{tool}: one step");
+    assert_eq!(after_steps.last(), Some(&(Origin::Cli, tool.to_string())), "{tool}: named after the tool, from the command line");
+    let after = s.project().unwrap().clone();
+    assert_ne!(after, before, "{tool} changed nothing");
+    run(s, "undo", json!({})).unwrap();
+    assert!(*s.project().unwrap() == before, "{tool}: undo takes the step back exactly");
+    run(s, "redo", json!({})).unwrap();
+    assert!(*s.project().unwrap() == after, "{tool}: redo brings it back");
+    r
+}
+
+#[test]
+fn every_changing_configuration_tool_is_one_named_step() {
+    let dir = temp_dir("config-steps");
+    let path = |name: &str| dir.join(name).to_str().unwrap().to_string();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+
+    // Settings and check schemes taken from another project.
+    let mut other = demo_project();
+    other.wire_colors = !s.project().unwrap().wire_colors;
+    std::fs::write(path("settings.json"), openecraft_core::settings_scheme::export(&other)).unwrap();
+    // The settings carry the check scheme too: the one imported after them differs.
+    other.check_settings.disabled.push("cables".into());
+    std::fs::write(path("checks.json"), openecraft_core::checks::scheme_json(&other)).unwrap();
+    one_step(&mut s, "import_settings", json!({ "path": path("settings.json") }));
+    one_step(&mut s, "import_check_scheme", json!({ "path": path("checks.json") }));
+    let body = "lineweight_table{\n 0=0.0\n}\nplot_style{\n 0{\n  name=\"Normal\"\n  color=-1006632961\n  screen=100\n  lineweight=0\n }\n}\n";
+    std::fs::write(path("table.stb"), format!("PIAFILEVERSION_2.0,STBVER1\n{body}")).unwrap();
+    one_step(&mut s, "import_plot_styles", json!({ "path": path("table.stb") }));
+
+    // A window macro placed from a library file, then updated from a changed one.
+    let page = s.project().unwrap().pages[1].clone();
+    let motor = page.symbols.iter().find(|x| x.tag == "-M1").unwrap().id;
+    run(&mut s, "save_macro", json!({ "macros": path("macros.json"), "page": page.name, "ids": [motor], "name": "Motor" })).unwrap();
+    run(&mut s, "save_macro", json!({ "macros": path("macros.json"), "page": page.name, "name": "Feeder" })).unwrap();
+    one_step(&mut s, "insert_library_macro", json!({ "macros": path("macros.json"), "page": page.name, "name": "Motor", "x": 300, "y": 200 }));
+    let mut lib = MacroLibrary::from_json(&std::fs::read_to_string(path("macros.json")).unwrap()).unwrap();
+    let m = lib.macros.iter_mut().find(|m| m.name == "Motor").unwrap();
+    m.clip.texts.push(openecraft_core::model::TextItem { id: 1, text: "NEW".into(), size: 3.0, ..Default::default() });
+    std::fs::write(path("changed.json"), serde_json::to_string(&lib).unwrap()).unwrap();
+    assert_eq!(one_step(&mut s, "update_macro_boxes", json!({ "macros": path("changed.json") }))["updated"], 1);
+
+    // Pre-planning imported, then its pages generated.
+    std::fs::write(path("plan.csv"), "Segment;Tag;Kind;Description;Power (kW);Voltage;Part;Macro\nPlant/Pumps;-M60;Motor;Pump 1;7,5;400 V;;Feeder\n").unwrap();
+    one_step(&mut s, "import_preplanning", json!({ "path": path("plan.csv") }));
+    let g = one_step(&mut s, "generate_preplanning_pages", json!({ "macros": path("macros.json") }));
+    assert_eq!(g["pages"].as_array().unwrap().len(), 1);
+
+    // Pages generated by the rules of the configurator.
+    run(&mut s, "set_option", json!({ "name": "LINE", "choices": "L1, L2", "value": "L2" })).unwrap();
+    run(&mut s, "add_rule", json!({ "macro": "Feeder", "condition": "LINE=L2" })).unwrap();
+    assert_eq!(one_step(&mut s, "generate_pages", json!({ "macros": path("macros.json") }))["pages"].as_array().unwrap().len(), 1);
+}
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
 }

@@ -31,9 +31,6 @@ pub struct History {
     pub origin: Origin,
     /// The core has no clock on wasm: the front end sets the time of the next steps.
     pub time_ms: u64,
-    /// Changes are grouped ([`History::begin_group`]): `Some(true)` once the group
-    /// has its undo step.
-    group: Option<bool>,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
     /// the fields beside its objects ([`History::set_known`]).
     known: bool,
@@ -53,7 +50,6 @@ impl History {
             client: ClientId::default(),
             origin: Origin::default(),
             time_ms: 0,
-            group: None,
             known: false,
         }
     }
@@ -110,18 +106,6 @@ impl History {
     fn stepped(&mut self, done: bool) -> bool {
         if !done {
             return false;
-        }
-        if self.group == Some(true) {
-            // A later change of the group: its undo step stays the one before the group.
-            self.engine.join_last(self.client);
-            self.state = self.new_state();
-            self.redo.clear();
-            self.rev += 1;
-            self.record();
-            return true;
-        }
-        if self.group.is_some() {
-            self.group = Some(true);
         }
         let state = self.new_state();
         self.undo.push(std::mem::replace(&mut self.state, state));
@@ -180,20 +164,6 @@ impl History {
         set
     }
 
-    /// The changes committed until [`History::end_group`] become one undo step (the
-    /// requests of an AI assistant with many tool calls each).
-    pub fn begin_group(&mut self) {
-        self.group = Some(false);
-    }
-
-    pub fn end_group(&mut self) {
-        self.group = None;
-    }
-
-    pub fn in_group(&self) -> bool {
-        self.group.is_some()
-    }
-
     /// Makes `prj` part of the committed state without an undo step of its own: changes
     /// that follow from the last one (pages of report blocks that follow the project),
     /// so that undo takes both back at once. A new state (it is not the one saved).
@@ -237,9 +207,22 @@ impl History {
     }
 
     /// Applies `f` to the project and all undo / redo steps (changes of other users
-    /// of a shared project, which undo must not take back).
+    /// of a shared project, which undo must not take back); steps left without a change are dropped.
     pub fn rebase(&mut self, prj: &mut Project, f: impl Fn(&Project) -> Project) {
-        self.engine.rebase(self.client, self.origin, self.time_ms, &f);
+        let (undo, redo) = self.engine.rebase(self.client, self.origin, self.time_ms, &f);
+        // The ids run parallel to the engine's stacks, aligned at their newest ends.
+        let keep = |ids: &mut Vec<u64>, stay: &[bool]| {
+            let n = ids.len();
+            let mut i = 0;
+            ids.retain(|_| {
+                // How far from the newest end this id is, and the step as far from the end of `stay`.
+                let back = n - 1 - i;
+                i += 1;
+                stay.len().checked_sub(back + 1).is_none_or(|j| stay[j])
+            });
+        };
+        keep(&mut self.undo, &undo);
+        keep(&mut self.redo, &redo);
         // Every state changes: none of them is a state seen before.
         let mut next = self.next_state;
         for id in self.undo.iter_mut().chain(self.redo.iter_mut()) {
@@ -273,9 +256,6 @@ impl History {
     pub fn undo(&mut self, prj: &mut Project) {
         // Fails only when the engine's project was changed behind its back: nothing to undo then.
         if let Ok(Some(_)) = self.engine.undo(self.client, self.time_ms) {
-            if self.group.is_some() {
-                self.group = Some(false);
-            }
             if let Some(id) = self.undo.pop() {
                 self.redo.push(std::mem::replace(&mut self.state, id));
             }
@@ -285,9 +265,6 @@ impl History {
 
     pub fn redo(&mut self, prj: &mut Project) {
         if let Ok(Some(_)) = self.engine.redo(self.client, self.time_ms) {
-            if self.group.is_some() {
-                self.group = Some(false);
-            }
             if let Some(id) = self.redo.pop() {
                 self.undo.push(std::mem::replace(&mut self.state, id));
             }

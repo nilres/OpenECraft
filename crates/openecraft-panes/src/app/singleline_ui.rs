@@ -2,8 +2,8 @@
 //! the schematic with their status, and the transformation between both.
 
 use openecraft_i18n::{tr, tr_fmt};
+use super::edit_copy;
 use crate::session::Session;
-use openecraft_core::engine::Origin;
 use openecraft_core::singleline::{self, Status};
 use egui::{Color32, RichText};
 
@@ -23,39 +23,87 @@ pub fn status_color(s: Status) -> Color32 {
     }
 }
 
+/// A click of the pane: one undo step each.
+pub enum Step {
+    /// The schematic of the single-line symbols of the page of the row and the id, on a new page.
+    ToMultiline(usize, u64),
+    /// The single-line diagram of the power devices after the page of the row and the id, on a new page.
+    ToSingleline(usize, u64),
+    /// Copies the function texts between both representations where one is empty.
+    Synchronize,
+}
+
+/// What a step did.
+#[derive(Debug, PartialEq)]
+pub enum Done {
+    /// A page was generated: its index, the symbols and the wires on it.
+    Generated(usize, usize, usize),
+    /// How many function texts were copied.
+    Synchronized(usize),
+}
+
+/// Runs the click `step` as one undo step; a refusal gives the reason and changes nothing.
+pub fn singleline_step(session: &mut Session, step: Step) -> Result<Done, String> {
+    let generate = |session: &mut Session, name: &str, page: usize, id: u64, run: fn(&mut openecraft_core::model::Project, usize) -> Result<singleline::Generated, String>| {
+        let mut done = None;
+        edit_copy(session, name, |prj| {
+            if prj.pages.get(page).map(|p| p.id) != Some(id) {
+                return Err(tr("No such page").to_string());
+            }
+            let g = run(prj, page)?;
+            done = Some(Done::Generated(g.page, g.symbols, g.wires));
+            Ok(())
+        })?;
+        Ok(done.unwrap_or(Done::Generated(page, 0, 0)))
+    };
+    match step {
+        Step::ToMultiline(page, id) => generate(session, "singleline_to_multiline", page, id, singleline::to_multiline),
+        Step::ToSingleline(page, id) => generate(session, "singleline_to_singleline", page, id, singleline::to_singleline),
+        Step::Synchronize => {
+            let mut n = 0;
+            edit_copy(session, "singleline_synchronize", |prj| {
+                n = singleline::synchronize(prj);
+                Ok(())
+            })?;
+            Ok(Done::Synchronized(n))
+        }
+    }
+}
+
+/// The sentence for what a step did; a generated page becomes the current one.
+pub fn report(session: &mut Session, done: Result<Done, String>) -> String {
+    match done {
+        Ok(Done::Generated(page, symbols, wires)) => {
+            session.page = page;
+            tr_fmt!("{} symbols and {} wires generated on page {}", symbols, wires, session.prj.pages[page].name)
+        }
+        Ok(Done::Synchronized(n)) => tr_fmt!("{} function texts copied", n),
+        Err(e) => e,
+    }
+}
+
 /// Draws the pane; returns the item a click asked to jump to.
 pub fn singleline_pane(session: &mut Session, st: &mut SingleLineUi, ui: &mut egui::Ui) -> Option<(usize, u64)> {
     let mut jump = None;
+    let mut step = None;
     ui.scope(|ui| {
         ui.weak(tr("Devices are planned with single-line symbols and engineered in the multi-line schematic; both share the device tag."));
         let page = session.page;
+        let page_id = session.prj.pages[page].id;
         let can_edit = !session.prj.pages[page].locked;
         ui.horizontal_wrapped(|ui| {
             let multi = ui
                 .add_enabled(can_edit, egui::Button::new(tr("Generate schematic from this page")))
                 .on_hover_text(tr("Multi-line power symbols and conductors for the single-line symbols of the current page, on a new page"));
             if multi.clicked() {
-                st.message = match session.edit(Origin::Editor, "singleline_to_multiline", |prj| singleline::to_multiline(prj, page)) {
-                    Ok(g) => {
-                        session.page = g.page;
-                        tr_fmt!("{} symbols and {} wires generated on page {}", g.symbols, g.wires, session.prj.pages[g.page].name)
-                    }
-                    Err(e) => e,
-                };
+                step = Some(Step::ToMultiline(page, page_id));
             }
             let single = ui.button(tr("Generate single-line diagram")).on_hover_text(tr("Single-line symbols for the power devices of the schematic that have none yet, on a new overview page"));
             if single.clicked() {
-                st.message = match session.edit(Origin::Editor, "singleline_to_singleline", |prj| singleline::to_singleline(prj, page)) {
-                    Ok(g) => {
-                        session.page = g.page;
-                        tr_fmt!("{} symbols and {} wires generated on page {}", g.symbols, g.wires, session.prj.pages[g.page].name)
-                    }
-                    Err(e) => e,
-                };
+                step = Some(Step::ToSingleline(page, page_id));
             }
             if ui.button(tr("Synchronize function texts")).on_hover_text(tr("Copies function texts between both representations where one is empty")).clicked() {
-                let n = session.edit(Origin::Editor, "singleline_synchronize", singleline::synchronize);
-                st.message = tr_fmt!("{} function texts copied", n);
+                step = Some(Step::Synchronize);
             }
         });
         if !st.message.is_empty() {
@@ -96,5 +144,10 @@ pub fn singleline_pane(session: &mut Session, st: &mut SingleLineUi, ui: &mut eg
             });
         });
     });
+    if let Some(step) = step {
+        let done = singleline_step(session, step);
+        st.message = report(session, done);
+        ui.ctx().request_repaint();
+    }
     jump
 }

@@ -654,3 +654,189 @@ fn the_files_of_layout_8_hold_no_library_files_of_the_further_kinds() {
     assert!(!old.keys().any(|p| KINDS[FIRST_KINDS..].iter().any(|k| p.starts_with(&item_dir(k)) || *p == order_path(k))));
     assert!(std::str::from_utf8(&old[storage::INDEX]).unwrap().contains("plot_table"));
 }
+
+#[test]
+fn the_hash_of_an_item_does_not_change_with_key_order_or_blanks() {
+    let a: Value = serde_json::from_str(r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#).unwrap();
+    let b: Value = serde_json::from_str("{\"body\":{\"z\":[{\"a\":false,\"b\":true}],\n\t\"h\":null,\"w\":10},\"pins\":[1,2.5,\"x\"],\"key\":\"K1\"}").unwrap();
+    let hash = item_hash(&a);
+    assert_eq!(hash, item_hash(&b));
+    assert!(hash.len() == 64 && hash.chars().all(|c| c.is_ascii_hexdigit()), "{hash}");
+    // Any field, also inside, and the order of a list change it.
+    for other in [
+        r#"{"key": "K2", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [2.5, 1, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 11, "h": null, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "z": [{"b": true, "a": false}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": true}]}}"#,
+        r#"{"key": "K1", "pins": [1, 2.5, "x"], "body": {"w": 10, "h": null, "z": [{"b": true, "a": false}]}, "new": 0}"#,
+    ] {
+        assert_ne!(item_hash(&serde_json::from_str(other).unwrap()), hash, "{other}");
+    }
+}
+
+/// The hash of the item `key` of `kind` among the items of `prj`.
+fn hash_of(prj: &Project, kind: &str, key: &str) -> String {
+    items(prj).unwrap().items.into_iter().find(|i| i.kind == kind && i.key == key).unwrap_or_else(|| panic!("no {kind} {key}")).hash
+}
+
+#[test]
+fn every_kind_is_listed_with_the_id_and_hash_of_its_file() {
+    let prj = with_every_kind();
+    let listed = items(&prj).unwrap().items;
+    let kinds: BTreeSet<&str> = listed.iter().map(|i| i.kind.as_str()).collect();
+    assert_eq!(kinds, KINDS.iter().map(|k| k.name).collect());
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    for item in &listed {
+        assert_eq!(item.id, prj.library_id(&item.kind, &item.key), "{item:?}");
+        let (path, content) = files.iter().filter(|(p, _)| p.starts_with(&format!("{DIR}/{STANDARD}/{}/", item.kind))).find(|(_, c)| serde_json::from_slice::<Value>(c).unwrap()["key"] == item.key.as_str()).unwrap();
+        let file: Value = serde_json::from_slice(content).unwrap();
+        assert_eq!(item_hash(&file["item"]), item.hash, "{path}");
+    }
+}
+
+#[test]
+fn the_hash_does_not_change_with_the_id_and_changes_with_the_content_and_a_rename() {
+    let prj = with_every_kind();
+    let (symbol, title_block) = (hash_of(&prj, "symbol", "user:x"), hash_of(&prj, "title_block", "TB"));
+    // Another ID: the same hash.
+    let mut other = prj.clone();
+    other.library_ids.entry("symbol".into()).or_default().insert("user:x".into(), "0193a4c2-0000-7000-8000-000000000001".into());
+    let item = items(&other).unwrap().items.into_iter().find(|i| i.key == "user:x").unwrap();
+    assert_eq!((item.id.as_str(), item.hash), ("0193a4c2-0000-7000-8000-000000000001", symbol.clone()));
+    // A field of the content.
+    let mut edited = prj.clone();
+    edited.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().name = "Y".into();
+    assert_ne!(hash_of(&edited, "symbol", "user:x"), symbol);
+    edited.electrical.rule_sets.iter_mut().find(|r| r.name == "Plant rules").unwrap().active = false;
+    assert_ne!(hash_of(&edited, "rule_set", "Plant rules"), hash_of(&prj, "rule_set", "Plant rules"));
+    // A rename of a list kind and of a whole-file kind; the ID follows.
+    let mut renamed = prj.clone();
+    renamed.symbols.iter_mut().find(|s| s.key == "user:x").unwrap().key = "user:y".into();
+    renamed.forms.title_blocks.iter_mut().find(|f| f.name == "TB").unwrap().name = "TB2".into();
+    renamed.follow_library_ids(&prj);
+    assert_ne!(hash_of(&renamed, "symbol", "user:y"), symbol);
+    assert_ne!(hash_of(&renamed, "title_block", "TB2"), title_block);
+    assert_eq!(renamed.library_id("symbol", "user:y"), prj.library_id("symbol", "user:x"));
+    // Other items keep their hash.
+    assert_eq!(hash_of(&renamed, "rule_set", "Plant rules"), hash_of(&prj, "rule_set", "Plant rules"));
+}
+
+#[test]
+fn a_repeated_key_leaves_out_only_its_entries_and_the_others_keep_the_hash_of_their_own_file() {
+    let mut prj = with_every_kind();
+    prj.forms.title_blocks.push(crate::model::forms::Form { name: "Other".into(), ..Default::default() });
+    prj.sync_library_ids(&Project::default());
+    let before = items(&prj).unwrap();
+    assert!(before.skipped.is_empty(), "{:?}", before.skipped);
+    let mut repeated = prj.clone();
+    repeated.forms.title_blocks.push(crate::model::forms::Form { name: "TB".into(), ..Default::default() });
+    let part = repeated.parts[0].clone();
+    repeated.parts.push(part.clone());
+    // Both kinds stay in their records.
+    let mut files = storage::split(&repeated).unwrap();
+    extract(&mut files).unwrap();
+    assert!(files.contains_key("data/parts.json") && !files.keys().any(|p| p.starts_with("library/general/part/") || p.starts_with("library/general/title_block/")));
+    let after = items(&repeated).unwrap();
+    let skipped: BTreeSet<(&str, &str, &str)> = after.skipped.iter().map(|s| (s.kind.as_str(), s.key.as_str(), s.reason)).collect();
+    assert_eq!(skipped, BTreeSet::from([("part", part.number.as_str(), "repeated_key"), ("title_block", "TB", "repeated_key")]));
+    assert_eq!(after.skipped.len(), 4);
+    // The other entries of both kinds are listed with the ID and the hash they had in their own file.
+    let others = |listed: &Items| -> Vec<Item> { listed.items.iter().filter(|i| (i.kind == "part" && i.key != part.number) || (i.kind == "title_block" && i.key != "TB")).cloned().collect() };
+    let (was, now) = (others(&before), others(&after));
+    assert!(was.iter().any(|i| i.kind == "part") && was.iter().any(|i| i.key == "Other"), "{was:?}");
+    let sorted = |mut list: Vec<Item>| {
+        list.sort_by(|a, b| (&a.kind, &a.key).cmp(&(&b.kind, &b.key)));
+        list
+    };
+    assert_eq!(sorted(now), sorted(was));
+    // The other kinds are as before.
+    assert_eq!(after.items.iter().filter(|i| i.kind != "part" && i.kind != "title_block").collect::<Vec<_>>(), before.items.iter().filter(|i| i.kind != "part" && i.kind != "title_block").collect::<Vec<_>>());
+}
+
+#[test]
+fn the_normal_form_writes_whole_floats_as_integers_keeps_utf_8_and_sorts_keys_by_bytes() {
+    let normal = |text: &str| {
+        let mut out = String::new();
+        normal_form(&serde_json::from_str(text).unwrap(), &mut out);
+        out
+    };
+    assert_eq!(normal(r#"{"w": 60.0, "h": -2.0}"#), normal(r#"{"w": 60, "h": -2}"#));
+    assert_eq!(normal(r#"{"w": 60.0, "h": -2.0}"#), r#"{"h":-2,"w":60}"#);
+    assert_eq!(item_hash(&serde_json::from_str(r#"{"w": 60.0}"#).unwrap()), item_hash(&serde_json::from_str(r#"{"w": 60}"#).unwrap()));
+    assert_eq!(normal(r#"{"name": "Größe ✓ \"x\"\n"}"#), "{\"name\":\"Größe ✓ \\\"x\\\"\\n\"}");
+    // Small and large floats in their shortest form, as serde_json writes them.
+    assert_eq!(normal(r#"[0.1, 2.5, -0.25]"#), "[0.1,2.5,-0.25]");
+    let small: Value = serde_json::from_str("[1e-7, 1.5e300]").unwrap();
+    assert_eq!(normal("[1e-7, 1.5e300]"), serde_json::to_string(&small).unwrap());
+    assert!(!normal("[1e-7]").contains("0000"), "{}", normal("[1e-7]"));
+    // Control characters: the short escapes, else lower-case \u00xx; DEL and "/" stay as they are.
+    assert_eq!(normal(r#"["a\u0008\u000C\n\u0001\u001F\u007f/"]"#), "[\"a\\b\\f\\n\\u0001\\u001f\u{7f}/\"]");
+    // By UTF-8 bytes: upper case before lower case, "é" after "z".
+    assert_eq!(normal(r#"{"é": 1, "z": 2, "Z": 3, "a": 4}"#), "{\"Z\":3,\"a\":4,\"z\":2,\"é\":1}");
+}
+
+#[test]
+fn the_items_of_the_library_records_alone_are_those_of_the_whole_project() {
+    let prj = with_every_kind();
+    let mut files = storage::split(&prj).unwrap();
+    extract(&mut files).unwrap();
+    assert_eq!(items(&prj).unwrap(), items_of(&files).unwrap());
+    let only = storage::split_only(&prj, &record_fields()).unwrap();
+    assert!(!only.keys().any(|p| p.starts_with("pages/")), "{:?}", only.keys().collect::<Vec<_>>());
+}
+
+#[test]
+fn thousands_of_parts_with_one_repeated_number_are_listed_but_for_that_number() {
+    let mut prj = with_every_kind();
+    let part = prj.parts[0].clone();
+    prj.parts = (0..4000).map(|i| crate::model::Part { number: format!("P-{i:05}"), ..part.clone() }).collect();
+    prj.parts.push(crate::model::Part { number: "P-00007".into(), ..part });
+    let listed = items(&prj).unwrap();
+    assert_eq!(listed.items.iter().filter(|i| i.kind == "part").count(), 3999);
+    assert_eq!(listed.skipped.iter().map(|s| (s.key.as_str(), s.reason)).collect::<Vec<_>>(), [("P-00007", "repeated_key"), ("P-00007", "repeated_key")]);
+}
+
+#[test]
+fn a_symbol_with_an_empty_key_is_skipped() {
+    let mut prj = with_every_kind();
+    prj.symbols.push(crate::model::symlib::UserSymbol { key: String::new(), name: "Nameless".into(), ..Default::default() });
+    let listed = items(&prj).unwrap();
+    assert!(!listed.items.iter().any(|i| i.key.is_empty()), "{:?}", listed.items.iter().filter(|i| i.key.is_empty()).collect::<Vec<_>>());
+    assert_eq!(listed.skipped, [Skipped { kind: "symbol".into(), key: String::new(), reason: "empty_key" }]);
+    // The other symbol is still listed.
+    assert!(listed.items.iter().any(|i| i.kind == "symbol" && i.key == "user:x"));
+}
+
+/// The numbers of the normal form as serde_json 1.0.154 (zmij) writes them: pinned, so that a
+/// change of the formatter shows here and in the documented form (docs/plugins.md).
+#[test]
+fn the_normal_form_writes_numbers_in_the_documented_form() {
+    let normal = |text: &str| {
+        let mut out = String::new();
+        normal_form(&serde_json::from_str(text).unwrap(), &mut out);
+        out
+    };
+    for (text, written) in [
+        ("1e21", "1e+21"),
+        ("1e-7", "1e-7"),
+        ("1.5e300", "1.5e+300"),
+        ("-2.5e-10", "-2.5e-10"),
+        ("0.00001", "0.00001"),
+        ("0.1", "0.1"),
+        ("123.456", "123.456"),
+        ("1e16", "1e+16"),
+        ("9007199254740994.0", "9007199254740994.0"),
+        ("60.0", "60"),
+        ("-0.0", "-0.0"),
+        ("0.0", "0"),
+        ("12345678901234567890", "12345678901234567890"),
+        ("-9223372036854775808", "-9223372036854775808"),
+        ("9007199254740993", "9007199254740993"),
+    ] {
+        assert_eq!(normal(&format!("[{text}]")), format!("[{written}]"), "{text}");
+    }
+    // -0.0 keeps its sign, so its hash is not that of 0.
+    assert_ne!(item_hash(&serde_json::from_str("[-0.0]").unwrap()), item_hash(&serde_json::from_str("[0]").unwrap()));
+}
