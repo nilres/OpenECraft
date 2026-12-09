@@ -940,14 +940,17 @@ fn document_pages_in(prj: &Project, an: &Analysis, sel: &[usize], options: Optio
         let (width, height) = (frame.width() * K, frame.height() * K);
         let mut annots = Vec::new();
         let pg = &prj.pages[i];
-        if let (PageKind::Document, Some(doc)) = (pg.kind, &pg.document) {
-            if let Ok(bytes) = doc.bytes() {
-                let (annot, name, spec) = write_attachment(&mut w, &mut next, (&doc.name, doc.mime()), &bytes, &frame, pdfa);
-                annots.push(format!("{annot} 0 R"));
-                attachments.push(format!("{name} {spec} 0 R"));
-                files.push(format!("{spec} 0 R"));
+        // The document through `with_graphics`: an export of the whole project.
+        pg.with_graphics(|g| {
+            if let (PageKind::Document, Some(doc)) = (pg.kind, g.document()) {
+                if let Ok(bytes) = doc.bytes() {
+                    let (annot, name, spec) = write_attachment(&mut w, &mut next, (&doc.name, doc.mime()), &bytes, &frame, pdfa);
+                    annots.push(format!("{annot} 0 R"));
+                    attachments.push(format!("{name} {spec} 0 R"));
+                    files.push(format!("{spec} 0 R"));
+                }
             }
-        }
+        });
         for (rect, target) in &d.links {
             let Some(target) = sel.iter().position(|x| x == target).filter(|t| *t != k) else { continue };
             let body = format!(

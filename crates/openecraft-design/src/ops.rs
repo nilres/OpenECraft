@@ -328,13 +328,14 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     if let Some(t) = page.texts.iter().find(|t| t.id == id) {
         return Some(text_bounds(t));
     }
-    if let Some(s) = page.shapes.iter().find(|s| s.id == id) {
+    let g = page.graphics();
+    if let Some(s) = g.shapes().iter().find(|s| s.id == id) {
         return Some(crate::graphics::shape_bounds(s));
     }
-    if let Some(d) = page.dimensions.iter().find(|d| d.id == id) {
+    if let Some(d) = g.dimensions().iter().find(|d| d.id == id) {
         return Some(crate::graphics::dim_bounds(d));
     }
-    if let Some(i) = page.images.iter().find(|i| i.id == id) {
+    if let Some(i) = g.images().iter().find(|i| i.id == id) {
         return Some(crate::graphics::image_bounds(i));
     }
     if let Some(c) = page.conn_defs.iter().find(|c| c.id == id) {
@@ -350,14 +351,15 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
 }
 
 pub fn all_ids(page: &Page) -> Vec<u64> {
+    let g = page.graphics();
     page.symbols
         .iter()
         .map(|s| s.id)
         .chain(page.wires.iter().map(|w| w.id))
         .chain(page.texts.iter().map(|t| t.id))
-        .chain(page.shapes.iter().map(|s| s.id))
-        .chain(page.dimensions.iter().map(|s| s.id))
-        .chain(page.images.iter().map(|s| s.id))
+        .chain(g.shapes().iter().map(|s| s.id))
+        .chain(g.dimensions().iter().map(|s| s.id))
+        .chain(g.images().iter().map(|s| s.id))
         .chain(page.conn_defs.iter().map(|s| s.id))
         .chain(page.cable_defs.iter().map(|s| s.id))
         .chain(page.junctions.iter().map(|s| s.id))
@@ -370,14 +372,14 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
     for t in page.texts.iter_mut().filter(|t| sel.contains(&t.id)) {
         t.pos = f(t.pos);
     }
-    for s in page.shapes.iter_mut().filter(|s| sel.contains(&s.id)) {
+    for s in page.graphics_mut().shapes_mut().iter_mut().filter(|s| sel.contains(&s.id)) {
         crate::graphics::map_shape(s, &f);
     }
-    for d in page.dimensions.iter_mut().filter(|d| sel.contains(&d.id)) {
+    for d in page.graphics_mut().dimensions_mut().iter_mut().filter(|d| sel.contains(&d.id)) {
         d.a = f(d.a);
         d.b = f(d.b);
     }
-    for i in page.images.iter_mut().filter(|i| sel.contains(&i.id)) {
+    for i in page.graphics_mut().images_mut().iter_mut().filter(|i| sel.contains(&i.id)) {
         let (a, b) = (f(i.a), f(i.b));
         let r = R::from_points(a, b);
         i.a = r.min;
@@ -619,10 +621,10 @@ pub fn rotate(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>) {
         j.turn();
     }
     // Images keep their size and turn: their middle goes round.
-    let images: Vec<(u64, P, P)> = page.images.iter().filter(|i| sel.contains(&i.id)).map(|i| (i.id, i.a, i.b)).collect();
+    let images: Vec<(u64, P, P)> = page.graphics().images().iter().filter(|i| sel.contains(&i.id)).map(|i| (i.id, i.a, i.b)).collect();
     map_items(page, sel, rot);
     for (id, a, b) in images {
-        if let Some(i) = page.images.iter_mut().find(|i| i.id == id) {
+        if let Some(i) = page.graphics_mut().images_mut().iter_mut().find(|i| i.id == id) {
             let half = (b - a) * 0.5;
             let mid = rot(a + half);
             (i.a, i.b) = (mid - half, mid + half);
@@ -662,9 +664,9 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.symbols.retain(|s| !sel.contains(&s.id));
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
-    page.shapes.retain(|s| !sel.contains(&s.id));
-    page.dimensions.retain(|s| !sel.contains(&s.id));
-    page.images.retain(|s| !sel.contains(&s.id));
+    page.graphics_mut().shapes_mut().retain(|s| !sel.contains(&s.id));
+    page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
+    page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
     page.conn_defs.retain(|s| !sel.contains(&s.id));
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
@@ -725,9 +727,9 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         plc_stations: Vec::new(),
         wires: page.wires.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         texts: page.texts.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
-        shapes: page.shapes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
-        dimensions: page.dimensions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
-        images: page.images.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        shapes: page.graphics().shapes().iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        dimensions: page.graphics().dimensions().iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        images: page.graphics().images().iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         conn_defs: page.conn_defs.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         cable_defs: page.cable_defs.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         symbol_cache: Default::default(),
@@ -1101,7 +1103,7 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         s.id = prj.new_id();
         crate::graphics::map_shape(&mut s, |q| q + d);
         new_ids.insert(s.id);
-        prj.pages[page_i].shapes.push(s);
+        prj.pages[page_i].graphics_mut().shapes_mut().push(s);
     }
     for x in &clip.dimensions {
         let mut x = x.clone();
@@ -1109,7 +1111,7 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.a = x.a + d;
         x.b = x.b + d;
         new_ids.insert(x.id);
-        prj.pages[page_i].dimensions.push(x);
+        prj.pages[page_i].graphics_mut().dimensions_mut().push(x);
     }
     for x in &clip.images {
         let mut x = x.clone();
@@ -1117,7 +1119,7 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         x.a = x.a + d;
         x.b = x.b + d;
         new_ids.insert(x.id);
-        prj.pages[page_i].images.push(x);
+        prj.pages[page_i].graphics_mut().images_mut().push(x);
     }
     // Only cable references backed by a portable definition may be retained.
     for x in &clip.conn_defs {
@@ -1690,7 +1692,7 @@ pub fn add_document_page(prj: &mut Project, after: usize, name: &str, bytes: &[u
     let at = add_page(prj, PageKind::Document, after + 1);
     let doc = crate::document::Document::new(name, bytes);
     prj.pages[at].description = name.rsplit_once('.').map(|(n, _)| n).unwrap_or(name).to_string();
-    prj.pages[at].document = Some(doc);
+    *prj.pages[at].graphics_mut().document_mut() = Some(doc);
     at
 }
 
