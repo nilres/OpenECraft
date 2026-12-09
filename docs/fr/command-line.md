@@ -152,6 +152,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
+  Deux copies de travail d'un dossier de projet ou d'un projet fractionné qui ont pris le
+  même numéro de client avant que l'une d'elles ne pousse entrent en collision : le pilote
+  échoue sur leur fichier de client (`data/clients/<n>.json`), nomme les deux ordinateurs
+  et `resolve_client_clash`, qu'une copie de l'une des deux branches exécute ; un fichier de client que git a fusionné comme texte (sans le
+  pilote) est signalé avec le même conseil à l'ouverture du projet. Exécutez-le avant la
+  fusion, après `git fetch` (`git merge --abort` d'abord si elle a commencé ; il refuse
+  pendant une fusion, un rebase, un cherry-pick, une fusion squash ou un revert en cours
+  ou tant que des fichiers ne sont pas fusionnés) :
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (par défaut : la branche amont) donne à cette copie un nouveau numéro de client et
+  renumérote ses objets et propriétés personnalisées non poussés, avec toutes les
+  références à eux, y compris les identifiants de pages des exports de connecteurs et les
+  objets des messages de vérification acceptés ; les textes et les valeurs de propriétés
+  restent tels quels, et le résultat liste les identifiants modifiés. Validez les fichiers
+  modifiés et fusionnez à nouveau par une fusion, pas un rebase (`git pull --no-rebase`) :
+  un rebase rejoue les commits d'avant la renumérotation. Poussé signifie ce que contient
+  la base de fusion avec la révision donnée : les objets poussés seulement sur une autre
+  branche sont renumérotés aussi ; résolvez donc contre la branche que la copie partage,
+  avant que d'autres ne s'appuient dessus. Un sous-projet sorti avec des identifiants à
+  renuméroter doit d'abord être réinséré. Le numéro abandonné est noté sur l'ordinateur :
+  un éditeur ou une session MCP encore ouverts sur le dossier de projet cessent
+  d'enregistrer à leur prochain enregistrement, et les modifications faites après la
+  résolution sont perdues : fermez-les avant de résoudre ou rouvrez-y le projet. Les
+  projets fractionnés partagent une même clé dans ce registre, leurs sessions ouvertes ne
+  sont donc pas arrêtées : fermez-les avant. Limites : tous les programmes de l'ordinateur
+  doivent être de cette version (un programme plus ancien écrit le registre sans les
+  numéros abandonnés) ; la commande doit s'exécuter avec le registre avec lequel la copie
+  a été modifiée (pas depuis WSL ou un autre compte pour un éditeur sous Windows), sinon
+  elle nomme les deux ordinateurs au lieu de résoudre ; les autres clones du projet sur
+  cet ordinateur prennent leur propre numéro à leur prochaine ouverture (un numéro par
+  session ouverte viendra dans une demande de fusion ultérieure de 3.28).
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
@@ -192,11 +223,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   peut pas être écrit (pas de dossier de données, un navigateur qui ne garde rien), une
   exécution prend un numéro libre pour elle seule et n'en inscrit aucun.
   - Deux ordinateurs qui ont tiré le même numéro avant que l'un d'eux ait poussé (environ
-    1 sur 63 pour deux copies) se rencontrent dans un conflit de fusion de
-    `data/clients/<n>.json`. La copie locale n'est pas encore renumérotée : fermez le
-    projet dans l'éditeur et terminez toute session MCP qui l'utilise, abandonnez la fusion
-    (`git merge --abort`), ramenez la branche à celle qui a été tirée, rouvrez le projet et
-    refaites les modifications locales ; l'ordinateur prend alors un autre numéro.
+    1 sur 63 pour deux copies) entrent en collision lors d'une fusion : le pilote de
+    fusion échoue sur `data/clients/<n>.json` et nomme `resolve_client_clash`, qui
+    renumérote la copie locale avant la fusion (voir le pilote de fusion plus haut).
   - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones ou
     worktrees ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
     numéro et peuvent donner les mêmes identifiants. Lancez

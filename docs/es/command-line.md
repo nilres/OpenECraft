@@ -149,6 +149,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   versiones en el archivo; un archivo así se
   nombra al abrir el proyecto: tome una versión (`git checkout --ours` o `--theirs`) y
   configure el controlador.
+  Dos copias de trabajo de una carpeta de proyecto o de un proyecto dividido que tomaron
+  el mismo número de cliente antes de que una de ellas hiciera push colisionan: el
+  controlador falla en su archivo de cliente (`data/clients/<n>.json`), nombra los dos
+  equipos y `resolve_client_clash`, que ejecuta una copia de una de las dos ramas; un archivo de cliente que git fusionó como texto (sin el
+  controlador) se indica con el mismo consejo al abrir el proyecto. Ejecútelo antes de la
+  fusión, después de `git fetch` (antes `git merge --abort` si ya empezó; se niega
+  mientras haya una fusión, un rebase, un cherry-pick, una fusión squash o un revert en
+  curso o archivos sin fusionar):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (predeterminado: la rama upstream) da a esta copia un número de cliente nuevo y renumera
+  sus objetos y propiedades personalizadas no enviados, con todas las referencias a ellos,
+  también los identificadores de página de las exportaciones de conectores y los objetos
+  de los mensajes de comprobación aceptados; los textos y los valores de propiedades
+  quedan como están, y el resultado lista los identificadores que cambiaron. Confirme los
+  archivos modificados y fusione de nuevo con una fusión, no con un rebase
+  (`git pull --no-rebase`): un rebase vuelve a aplicar los commits de antes de la
+  renumeración. Enviado significa lo que tiene la base de la fusión con la revisión
+  indicada: los objetos enviados solo a otra rama también se renumeran, así que resuelva
+  contra la rama que comparte la copia antes de que otros trabajen sobre ella. Un
+  subproyecto extraído con identificadores por renumerar debe insertarse primero. El
+  número abandonado se anota en el ordenador: un editor o una sesión MCP que aún tenga
+  abierta la carpeta de proyecto deja de guardar en su próximo guardado, y los cambios
+  hechos allí después de resolver se pierden: ciérrelo antes de resolver o vuelva a abrir allí el proyecto. Los proyectos
+  divididos comparten una misma clave en ese registro, así que sus sesiones abiertas no se
+  detienen: ciérrelas antes. Límites: todos los programas del ordenador deben ser de esta
+  versión (uno más antiguo escribe el registro sin los números abandonados); el comando
+  debe ejecutarse con el registro con el que se editó la copia (no desde WSL ni desde otra
+  cuenta para un editor en Windows), si no nombra los dos equipos en lugar de resolver;
+  los demás clones del proyecto en este ordenador toman un número propio la próxima vez
+  que se abren (un número por sesión abierta llegará en una solicitud de cambios
+  posterior de 3.28).
 - **Herramientas de archivos** para archivos editados a mano o por un agente, en la línea
   de comandos y por MCP: `fmt` escribe cada archivo de una carpeta de proyecto o de un
   proyecto dividido (`--path`: el índice, `pages/`, `data/` y `library/`), o los archivos
@@ -188,11 +219,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Donde ese archivo no se puede escribir (sin carpeta de datos, un navegador que no guarda
   nada), una ejecución toma un número libre solo para sí y no registra ninguno.
   - Dos ordenadores que eligieron el mismo número antes de que ninguno hiciera push (cerca
-    de 1 entre 63 para dos copias) se encuentran en un conflicto de fusión de
-    `data/clients/<n>.json`. La copia local aún no se renumera: cierre el proyecto en el
-    editor y termine toda sesión MCP que lo use, cancele la fusión (`git merge --abort`),
-    devuelva la rama a la traída, vuelva a abrir el proyecto y vuelva a hacer los cambios
-    locales; el ordenador toma entonces otro número.
+    de 1 entre 63 para dos copias) colisionan en una fusión: el controlador de fusión falla
+    en `data/clients/<n>.json` y nombra `resolve_client_clash`, que renumera la copia local
+    antes de la fusión (vea el controlador de fusión más arriba).
   - Dos copias de un proyecto editadas a la vez en un mismo ordenador (dos clones o
     worktrees abiertos en dos editores, o el editor y una sesión MCP) comparten su número y
     pueden dar los mismos identificadores. Ejecute

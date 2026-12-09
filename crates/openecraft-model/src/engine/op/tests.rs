@@ -105,6 +105,58 @@ fn cables_with_a_length_that_is_not_a_number_are_no_change() {
 }
 
 #[test]
+fn buildings_with_a_value_that_is_not_a_number_are_no_change() {
+    let mut a = Project::default();
+    a.layout.buildings.push(crate::model::panel::Building { id: 1, name: "+B1".into(), roofs: vec![crate::model::panel::Roof { id: 2, pitch: f32::NAN, ..Default::default() }], ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    assert!(FieldValue::layout(b.layout.clone()).is_in(&a));
+    // A real change of the buildings or of the rest of the layout is still one.
+    let mut c = a.clone();
+    c.layout.buildings[0].name = "+B2".into();
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["layout"]);
+    assert!(!FieldValue::layout(c.layout.clone()).is_in(&a));
+    let mut d = a.clone();
+    d.layout.wire_reserve += 1.0;
+    assert!(!d.layout.same(&a.layout));
+}
+
+#[test]
+fn a_layout_with_a_room_that_is_not_a_number_wide_is_no_change() {
+    let mut a = Project::default();
+    a.layout.enclosures.push(crate::model::panel::Enclosure { width: f32::NAN, ..Default::default() });
+    let b = a.clone();
+    assert!(FieldValue::layout(b.layout.clone()).is_in(&a));
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    let mut c = a.clone();
+    c.layout.enclosures[0].height += 1.0;
+    assert!(!c.layout.same(&a.layout));
+}
+
+#[test]
+fn a_layout_compares_the_pictures_of_its_floor_plans_and_every_field_beside_a_value_that_is_not_a_number() {
+    use crate::model::panel::{Building, FloorPlan, Level, Roof};
+    let plan = |bytes: &[u8]| FloorPlan { image: crate::document::Document::new("plan.png", bytes), ..Default::default() };
+    let mut a = Project::default();
+    a.layout.buildings.push(Building { id: 1, levels: vec![Level { id: 2, plan: Some(plan(b"one")), ..Default::default() }], roofs: vec![Roof { id: 3, pitch: f32::NAN, ..Default::default() }], ..Default::default() });
+    let b = a.clone();
+    assert!(b.layout.same(&a.layout));
+    // Another picture under the level is a change, the pitch that is not a number beside it.
+    let mut c = a.clone();
+    c.layout.buildings[0].levels[0].plan = Some(plan(b"two"));
+    assert!(!c.layout.same(&a.layout));
+    // So is a change of a field of the layout beside the buildings.
+    let mut d = a.clone();
+    d.layout.installation_pages.push(7);
+    assert!(!d.layout.same(&a.layout));
+    let mut e = a.clone();
+    e.layout.enclosures.push(crate::model::panel::Enclosure::default());
+    assert!(!e.layout.same(&a.layout));
+}
+
+#[test]
 fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
     let mut a = Project::default();
     a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, ..Default::default() });

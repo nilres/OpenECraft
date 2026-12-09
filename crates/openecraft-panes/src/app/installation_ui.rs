@@ -5,6 +5,7 @@
 //! of the schematic with their cables, lengths (3D routing) and voltage drops, read only
 //! (`openecraft_core::installation`).
 
+use super::buildings_ui::{At, Step, Target};
 use crate::panel_ui::site_plan;
 use egui::{vec2, RichText};
 use openecraft_core::analysis::Analysis;
@@ -64,7 +65,7 @@ impl InstallationUi {
 
     /// Putting devices in for a protective device, the devices of its circuit and the
     /// circuits of the schematic.
-    pub fn section(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
+    pub fn section(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, steps: &mut Vec<Step>) {
         let nl = &an.netlist;
         self.refresh(prj, an);
         ui.label(RichText::new(tr("Electrical installation")).strong());
@@ -124,7 +125,7 @@ impl InstallationUi {
         }
         self.devices_section(ui, prj);
         ui.add_space(4.0);
-        self.circuits_section(ui, prj, an);
+        self.circuits_section(ui, prj, an, steps);
         if !self.status.is_empty() {
             ui.weak(self.status.as_str());
         }
@@ -176,12 +177,12 @@ impl InstallationUi {
 
     /// The circuits of the schematic, read only: what they show comes from the schematic
     /// and the 3D routing.
-    pub fn circuits_section(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis) {
+    pub fn circuits_section(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, steps: &mut Vec<Step>) {
         ui.horizontal_wrapped(|ui| {
             ui.label(RichText::new(tr("Circuits of the schematic")).strong());
             let tip = tr("Writes the lengths of the cables of the circuits (of their 3D routes, estimated where not routed yet) into the cable list");
             if self.circuits.iter().any(|c| !c.cables().is_empty()) && ui.button(tr("Write cable lengths")).on_hover_text(tip).clicked() {
-                self.status = tr_fmt!("{} cables written", inst::write_cables(prj, &self.circuits));
+                steps.push(Step::WriteCableLengths(self.circuits.clone()));
             }
         });
         if self.circuits.is_empty() {
@@ -236,30 +237,34 @@ impl InstallationUi {
 
     /// A click at `p` for device `tag` of the schematic: an item placed there without a
     /// device tag becomes the device, otherwise the device is placed where clicked
-    /// (with the part chosen when it has none and that part is of its kind); then on to
-    /// the next device not placed yet.
-    pub fn place_device(&mut self, prj: &mut Project, sc: &inst::Circuit, tag: &str, plan: &site_plan::SitePlan, frame: &site_plan::Frame, p: egui::Pos2) {
+    /// (with the part chosen when it has none and that part is of its kind). `None` for a
+    /// click outside the rooms.
+    pub fn place_step(&mut self, prj: &Project, sc: inst::Circuit, tag: String, plan: &site_plan::SitePlan, frame: &site_plan::Frame, p: egui::Pos2) -> Option<Step> {
         let free = site_plan::installation_at(prj, plan, frame, p).filter(|id| prj.layout.enclosures.iter().filter_map(|e| e.item(*id)).any(|it| it.tag.is_empty()));
-        let done = match (free, site_plan::room_at(prj, plan, frame, p)) {
-            (Some(item), _) => inst::link_device(prj, sc, tag, item),
+        let at = match (free, site_plan::room_at(prj, plan, frame, p)) {
+            (Some(item), _) => Target::Item(item),
             (None, Some(ri)) => {
-                let chosen = choices(prj).iter().any(|c| c.0 == self.part && sc.device(tag).is_some_and(|d| d.kind == c.1));
-                inst::place_device(prj, sc, tag, ri, if chosen { self.part.as_str() } else { "" }, frame.plant(p)).map(|_| ())
+                let chosen = choices(prj).iter().any(|c| c.0 == self.part && sc.device(&tag).is_some_and(|d| d.kind == c.1));
+                Target::Room { room: At::new(ri, prj.layout.enclosures[ri].id), part: if chosen { self.part.clone() } else { String::new() }, at: frame.plant(p) }
             }
-            (None, None) => Err(tr("Click in a room").to_string()),
+            (None, None) => {
+                self.status = tr("Click in a room").to_string();
+                return None;
+            }
         };
-        match done {
-            Ok(()) => {
-                self.status.clear();
-                let at = sc.devices.iter().position(|d| d.tag == tag).unwrap_or(0);
-                self.device = sc.devices.iter().skip(at + 1).chain(sc.devices.iter().take(at)).find(|d| d.placed.is_none() && d.tag != tag).map(|d| d.tag.clone());
-            }
-            Err(e) => self.status = e,
-        }
+        Some(Step::PlaceDevice { circuit: Box::new(sc), tag, at })
+    }
+
+    /// Device `tag` of circuit `sc` placed: on to the next device not placed yet.
+    pub fn placed(&mut self, sc: &inst::Circuit, tag: &str) {
+        self.status.clear();
+        let at = sc.devices.iter().position(|d| d.tag == tag).unwrap_or(0);
+        self.device = sc.devices.iter().skip(at + 1).chain(sc.devices.iter().take(at)).find(|d| d.placed.is_none() && d.tag != tag).map(|d| d.tag.clone());
     }
 
     /// The installation over the site plan drawn in `size`, and the clicks on it.
-    pub fn overlay(&mut self, ui: &egui::Ui, prj: &mut Project, resp: &egui::Response, size: egui::Rect, bi: usize, level: u64) {
+    #[allow(clippy::too_many_arguments)]
+    pub fn overlay(&mut self, ui: &egui::Ui, prj: &Project, resp: &egui::Response, size: egui::Rect, bi: usize, level: u64, steps: &mut Vec<Step>) {
         let plan = site_plan::level_plan(prj, bi, level);
         site_plan::paint_installation(ui, size, prj, &plan, &self.circuits, Some(self.breaker.as_str()));
         if !self.picking() {
@@ -274,25 +279,21 @@ impl InstallationUi {
         let Some(p) = resp.interact_pointer_pos().filter(|_| resp.clicked()) else { return };
         let frame = site_plan::frame(size, prj, &plan);
         if let (Some(tag), Some(sc)) = (self.device.clone(), self.circuit().cloned()) {
-            self.place_device(prj, &sc, &tag, &plan, &frame, p);
+            steps.extend(self.place_step(prj, sc, tag, &plan, &frame, p));
         } else if self.placing {
             let Some(ri) = site_plan::room_at(prj, &plan, &frame, p) else {
                 self.status = tr("Click in a room").to_string();
                 return;
             };
             // Data and antenna outlets and smoke alarms only into the room.
-            if !inst::find_part(prj, &self.part).and_then(inst::kind_of).is_none_or(inst::Kind::mains) {
-                self.status = match inst::place(prj, ri, &self.part, frame.plant(p)) {
-                    Ok(_) => tr("Placed").to_string(),
-                    Err(e) => e,
-                };
-                return;
-            }
-            let opts = inst::Options { from: Some(self.from.clone()).filter(|f| !f.is_empty()), ..Default::default() };
-            self.status = match inst::add_device(prj, &self.breaker, &self.part, ri, frame.plant(p), &opts) {
-                Ok(tag) => tr_fmt!("{} is in the schematic", tag),
-                Err(e) => e,
-            };
+            let mains = inst::find_part(prj, &self.part).and_then(inst::kind_of).is_none_or(inst::Kind::mains);
+            steps.push(Step::PutIn {
+                part: self.part.clone(),
+                room: At::new(ri, prj.layout.enclosures[ri].id),
+                at: frame.plant(p),
+                breaker: mains.then(|| self.breaker.clone()),
+                from: Some(self.from.clone()).filter(|f| !f.is_empty()),
+            });
         }
     }
 

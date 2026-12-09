@@ -106,8 +106,8 @@ switched off or read only. A chat goes on with the session of the program.
   exports: the tools of the MCP server.
 - A change waits for you: *Allow*, *Allow in this chat*, *Always allow* or *Skip*. What
   only reads runs at once.
-- Every request is one undo step; *Restore* on a request goes back to before it, with
-  the project and the chat.
+- Every change of the assistant is an undo step of its own; *Restore* on a request goes
+  back to before it, with the project and the chat.
 - The buttons above the input choose what goes along with a request: the page shown,
   the selection and the messages of the check. `#` names a page or a device, `/` starts
   a prompt of the plugins (`/draw_circuit a motor starter with overload relay`).

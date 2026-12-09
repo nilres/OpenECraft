@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Onderbrekingsp
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
+Invalid value for {}: {}	Ongeldige waarde voor {}: {}
 It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zolang niets het vooruit beweegt
 Item id	Element-id
 Item id of the frame	Element-id van het frame
@@ -912,6 +913,7 @@ Report blocks and report schemes	Rapportblokken en rapportschema's
 Report name as shown by list_reports	Rapportnaam zoals weergegeven door list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: het filter, de sorteervolgorde en de kolommen ervan
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserveert ruimte boven de montageplaat: vrij van routes, of alleen voor één klasse
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Lost een conflict van clientnummers op vóór een merge: als de andere kant het clientnummer van deze werkkopie ook nam, neemt deze kopie een nieuw nummer en hernummert haar objecten en eigen eigenschappen die de mergebasis niet heeft, met alle verwijzingen ernaar; het opgegeven nummer wordt op deze computer vastgelegd, zodat programma's die er nog mee werken stoppen met opslaan (niet voor gesplitste projecten); het resultaat somt de gewijzigde ID's op (resolve_client_clash van de opdrachtregel leest beide kanten uit git)
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Geeft een native macro terug uit elementen van een pagina (venstermacro) of van de hele pagina (paginamacro), met de symbooldefinities, apparaten, kabels en artikelen die hij gebruikt
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Retourneert het programma dat de PLC in de simulatie uitvoert (gestructureerde tekst), de cyclustijd ervan, de ingangen en uitgangen die het kan benoemen en wat er mis mee is
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Tekst als de revisie is goed
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Tekst zolang een revisie een concept is of nog niets is vrijgegeven (plaatshouders toegestaan; leeg: geen)
 Text while a revision is in review or was rejected	Tekst zolang een revisie in beoordeling is of is afgewezen
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst; tijdelijke aanduidingen zoals {page} of {prop:Name} worden bij het tekenen ingevuld
+The ID this computer has in the project, as its entry in the client table holds it	De ID die deze computer in het project heeft, zoals zijn regel in de clienttabel die bevat
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	De armen van een hoek zijn een verticale en een horizontale richting, bv. down left, niet {}
 The cable definition line crosses no wire	De kabeldefinitielijn kruist geen draad
 The cable definition line has no length	De kabeldefinitielijn heeft geen lengte
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	De klassen mogen overlappen (geen botsing)
 The configuration (JSON)	De configuratie (JSON)
 The copies would leave the page	De kopieën zouden buiten de pagina komen
+The counters this computer kept for the project, by client number	De tellers die deze computer voor het project bijhield, per clientnummer
 The counting step must be at least 1	De telstap moet minstens 1 zijn
 The cycle time has to be between 1 and 10000 ms	De cyclustijd moet tussen 1 en 10000 ms liggen
 The devices do not fit onto rail {}	De apparaten passen niet op rail {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Het eerste paginanummer mag niet negatief zijn
 The format xlsx needs a path	De indeling xlsx vereist een pad
 The items would leave the page	De elementen zouden buiten de pagina komen
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	De sleutel van het project in het register van deze computer, waaronder de opgegeven nummers worden vastgelegd (standaard: het project waartoe de computer-ID behoort)
 The length must not be negative	De lengte mag niet negatief zijn
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Het pluginprogramm
 The plugin program failed: {}	Het pluginprogramma is mislukt: {}
 The program as Structured Text	Het programma als gestructureerde tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Het project heeft geen lettercodes: kies een schema of stel de codes van de klassen in
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Het project van de mergebasis, als de JSON van een projectbestand (geen: er werd niets gedeeld)
+The project of the other side, as the JSON of a project file	Het project van de andere kant, als de JSON van een projectbestand
 The reference drawing {} has no layer {}	De referentietekening {} heeft geen laag {}
 The rotation must be 0, 90, 180 or 270	De draaiing moet 0, 90, 180 of 270 zijn
 The straight line of a crossing: vertical or horizontal (default vertical)	De rechte lijn van een kruising: vertical of horizontal (standaard vertical)

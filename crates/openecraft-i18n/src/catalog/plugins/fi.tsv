@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Katkoskohdat v
 Invalid answer of the plugin: {}	Laajennuksen virheellinen vastaus: {}
 Invalid segment name: {}	Virheellinen segmentin nimi: {}
 Invalid title block elements: {}	Virheelliset nimiön elementit: {}
+Invalid value for {}: {}	Virheellinen arvo kohteelle {}: {}
 It goes back by itself while nothing moves it forward	Se palaa itsestään, kun mikään ei liikuta sitä eteenpäin
 Item id	Kohteen tunniste
 Item id of the frame	Kehyksen kohteen tunnus
@@ -912,6 +913,7 @@ Report blocks and report schemes	Raporttilohkot ja raporttimallit
 Report name as shown by list_reports	Raportin nimi sellaisena kuin list_reports sen näyttää
 Report scheme: its filter, sort order and columns	Raporttimalli: sen suodatin, lajittelujärjestys ja sarakkeet
 Reserves space over the mounting plate: kept free of routes, or for one class only	Varaa tilaa asennuslevyn yltä: pidetään vapaana reiteistä tai vain yhdelle luokalle
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Ratkaisee asiakasnumeroiden ristiriidan ennen yhdistämistä: jos toinen puoli otti myös tämän työkopion asiakasnumeron, kopio ottaa uuden numeron ja numeroi uudelleen objektinsa ja omat ominaisuutensa, joita yhdistämiskannassa ei ole, kaikkine viittauksineen; luovutettu numero kirjataan tälle tietokoneelle, jotta sillä yhä toimivat ohjelmat lopettavat tallentamisen (ei jaetuille projekteille); tulos luettelee muuttuneet tunnukset (komentorivin resolve_client_clash lukee molemmat puolet gitistä)
 Rest (mm)	Jäännös (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Palauttaa natiivin makron, joka koostuu sivun kohteista (ikkunamakro) tai koko sivusta (sivumakro), sekä sen käyttämät symbolimäärittelyt, laitteet, kaapelit ja osat
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Palauttaa ohjelman, jota PLC suorittaa simulaatiossa (rakenteinen teksti), sen kiertoajan, tulot ja lähdöt, jotka se voi nimetä, sekä sen, mikä siinä on vialla
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Teksti, kun revisio on hyvä
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Teksti, kun revisio on luonnos tai mitään ei ole vielä julkaistu (paikkamerkit sallittu; tyhjä: ei mitään)
 Text while a revision is in review or was rejected	Teksti, kun revisio on tarkastettavana tai se hylättiin
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Teksti; paikkamerkit, kuten {page} tai {prop:Name}, täytetään piirrettäessä
+The ID this computer has in the project, as its entry in the client table holds it	Tämän tietokoneen tunnus projektissa sellaisena kuin sen rivi asiakastaulukossa sen sisältää
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Kulman haarat ovat yksi pysty- ja yksi vaakasuunta, esim. down left, ei {}
 The cable definition line crosses no wire	Kaapelimäärittelyviiva ei leikkaa yhtään johdinta
 The cable definition line has no length	Kaapelimäärittelyviivalla ei ole pituutta
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Luokat saavat olla päällekkäin (ei törmäystä)
 The configuration (JSON)	Konfiguraatio (JSON)
 The copies would leave the page	Kopiot joutuisivat sivun ulkopuolelle
+The counters this computer kept for the project, by client number	Laskurit, jotka tämä tietokone tallensi projektille, asiakasnumeroittain
 The counting step must be at least 1	Laskennan askeleen on oltava vähintään 1
 The cycle time has to be between 1 and 10000 ms	Kiertoajan on oltava välillä 1–10000 ms
 The devices do not fit onto rail {}	Laitteet eivät mahdu kiskolle {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Ensimmäinen sivunumero ei saa olla negatiivinen
 The format xlsx needs a path	Muoto xlsx vaatii polun
 The items would leave the page	Kohteet joutuisivat sivun ulkopuolelle
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektin avain tämän tietokoneen tietueessa, jonka alle luovutetut numerot kirjataan (oletus: projekti, johon tietokoneen tunnus kuuluu)
 The length must not be negative	Pituus ei saa olla negatiivinen
 The line of a crossing is vertical or horizontal, not {}	Risteyksen linja on vertical tai horizontal, ei {}
 The linked file, relative to the project folder or absolute	Linkitetty tiedosto, suhteessa projektikansioon tai absoluuttinen
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Laajennusohjelma e
 The plugin program failed: {}	Laajennusohjelma epäonnistui: {}
 The program as Structured Text	Ohjelma rakenteisena tekstinä
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektilla ei ole kirjaintunnuksia: valitse skeema tai aseta luokkien tunnukset
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Yhdistämiskannan projekti projektitiedoston JSON-muodossa (ei mitään: mitään ei jaettu)
+The project of the other side, as the JSON of a project file	Toisen puolen projekti projektitiedoston JSON-muodossa
 The reference drawing {} has no layer {}	Viitepiirustuksella {} ei ole tasoa {}
 The rotation must be 0, 90, 180 or 270	Kierron on oltava 0, 90, 180 tai 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Risteyksen suora linja: vertical tai horizontal (oletus vertical)

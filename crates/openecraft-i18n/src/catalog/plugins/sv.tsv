@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Avbrottspunkte
 Invalid answer of the plugin: {}	Ogiltigt svar från plugin: {}
 Invalid segment name: {}	Ogiltigt segmentnamn: {}
 Invalid title block elements: {}	Ogiltiga element i namnrutan: {}
+Invalid value for {}: {}	Ogiltigt värde för {}: {}
 It goes back by itself while nothing moves it forward	Den går tillbaka av sig själv så länge ingenting flyttar den framåt
 Item id	Objekt-ID
 Item id of the frame	Elementets id för ramen
@@ -912,6 +913,7 @@ Report blocks and report schemes	Rapportblock och rapportscheman
 Report name as shown by list_reports	Rapportnamn som det visas av list_reports
 Report scheme: its filter, sort order and columns	Rapportschema: dess filter, sorteringsordning och kolumner
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserverar utrymme över monteringsplåten: hålls fritt från dragningar, eller endast för en klass
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Löser en krock mellan klientnummer före en sammanslagning: om den andra sidan också tog denna arbetskopias klientnummer tar kopian ett nytt nummer och numrerar om sina objekt och egna egenskaper som sammanslagningsbasen inte har, med alla referenser till dem; det uppgivna numret antecknas på den här datorn så att program som fortfarande arbetar med det slutar spara (inte för delade projekt); resultatet listar de ID:n som ändrades (resolve_client_clash på kommandoraden läser båda sidor från git)
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnerar ett nativt makro av objekt på en sida (fönstermakro) eller av hela sidan (sidmakro), med de symboldefinitioner, apparater, kablar och artiklar det använder
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnerar programmet som PLC:n kör i simuleringen (strukturerad text), dess cykeltid, de ingångar och utgångar det kan namnge och vad som är fel i det
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Text när revisionen är god
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text medan en revision är ett utkast eller inget är släppt ännu (platshållare tillåtna; tomt: ingen)
 Text while a revision is in review or was rejected	Text medan en revision granskas eller har avvisats
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; platshållare som {page} eller {prop:Name} fylls i när den ritas
+The ID this computer has in the project, as its entry in the client table holds it	Det ID den här datorn har i projektet, så som dess post i klienttabellen anger det
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ett hörns armar är en lodrät och en vågrät riktning, t.ex. down left, inte {}
 The cable definition line crosses no wire	Kabeldefinitionslinjen korsar ingen ledning
 The cable definition line has no length	Kabeldefinitionslinjen har ingen längd
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Klasserna får överlappa (ingen kollision)
 The configuration (JSON)	Konfigurationen (JSON)
 The copies would leave the page	Kopiorna skulle hamna utanför sidan
+The counters this computer kept for the project, by client number	Räknarna som den här datorn sparade för projektet, per klientnummer
 The counting step must be at least 1	Räknesteget måste vara minst 1
 The cycle time has to be between 1 and 10000 ms	Cykeltiden måste ligga mellan 1 och 10000 ms
 The devices do not fit onto rail {}	Apparaterna får inte plats på skena {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Första sidnumret får inte vara negativt
 The format xlsx needs a path	Formatet xlsx kräver en sökväg
 The items would leave the page	Objekten skulle hamna utanför sidan
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nyckel i den här datorns register, under vilken uppgivna nummer antecknas (standard: projektet som dator-ID:t hör till)
 The length must not be negative	Längden får inte vara negativ
 The line of a crossing is vertical or horizontal, not {}	En korsnings linje är vertical eller horizontal, inte {}
 The linked file, relative to the project folder or absolute	Den länkade filen, relativ till projektmappen eller absolut
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Plugin-programmet 
 The plugin program failed: {}	Plugin-programmet misslyckades: {}
 The program as Structured Text	Programmet som strukturerad text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har inga bokstavskoder: välj ett schema eller ange klassernas koder
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Sammanslagningsbasens projekt, som JSON för en projektfil (inget: inget delades)
+The project of the other side, as the JSON of a project file	Den andra sidans projekt, som JSON för en projektfil
 The reference drawing {} has no layer {}	Referensritningen {} har inget lager {}
 The rotation must be 0, 90, 180 or 270	Rotationen måste vara 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En korsnings raka linje: vertical eller horizontal (standard vertical)

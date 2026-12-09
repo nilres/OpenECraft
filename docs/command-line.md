@@ -137,6 +137,34 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   or neighbouring lines leave both versions in the file; such a file is named when the
   project is opened: take one version (`git checkout --ours` or `--theirs`) and set
   up the driver.
+  Two working copies of a project folder or split project that took the same client
+  number before either pushed clash: the driver fails on its client file
+  (`data/clients/<n>.json`), names both computers and `resolve_client_clash`, which a copy
+  of one of the two branches runs; a client file git merged as text (without the driver)
+  is named with the same advice when the project is opened.
+  Run it before the merge, after `git fetch` (`git merge --abort` first if one started;
+  it refuses while a merge, rebase, cherry-pick, squash merge or revert is under way
+  or files are not merged yet):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (default: the upstream branch) gives this copy a new client number and renumbers its
+  objects and custom properties that were not pushed, with every reference to them, also
+  the page ids of connector exports and the objects of accepted check messages; texts and
+  property values stay as they are, and the result lists the ids that changed. Commit the
+  changed files and merge again with a merge, not a rebase (`git pull --no-rebase`): a
+  rebase replays the commits from before the renumbering. Pushed means what the merge
+  base with the revision given has: objects pushed only to another branch are renumbered
+  too, so resolve against the branch the copy shares before others build on it. A
+  subproject taken out with ids to renumber has to be inserted first. The number given up
+  is recorded on the computer: an editor or MCP session still open on the project folder
+  stops saving at its next save, and edits made there after the resolve are lost: close
+  it before resolving, or open the project there again. Split projects share one key in
+  that record, so their open sessions are not stopped: close them first. Limits: all
+  programs on the computer have to be of this version (an older one writes the record
+  without the numbers given up); the command has to run with the record the copy was
+  edited with (not from WSL or another account for an editor on Windows), otherwise it
+  names the two computers instead of resolving; other clones of the project on this
+  computer take a number of their own when they are opened next (one number per open
+  session is left to a later pull request of 3.28).
 - **File tools** for files edited by hand or by an agent, on the command line and over
   MCP: `fmt` writes every file of a project folder or split project (`--path`: the index,
   `pages/`, `data/` and `library/`), or the files of `--files` (separated by `;`), in the
@@ -173,11 +201,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   written (no data folder, a browser that keeps no storage), a run takes an unused
   number for itself and registers none.
   - Two computers that picked the same number before either pushed (about 1 in 63 for
-    two copies) meet in a merge conflict of `data/clients/<n>.json`. The local copy is
-    not renumbered yet: close the project in the editor and end any MCP session on it,
-    abort the merge (`git merge --abort`), reset the branch to the one pulled, open the
-    project again and make the local changes again; the computer then takes another
-    number.
+    two copies) clash in a merge: the merge driver fails on `data/clients/<n>.json` and
+    names `resolve_client_clash`, which renumbers the local copy before the merge (see
+    the merge driver above).
   - Two copies of one project edited at the same time on one computer (two clones or
     worktrees open in two editors, or the editor and an MCP session) share its number
     and can give the same ids. Run `openecraft-cli -p plant/plant.oecp check_project_data`

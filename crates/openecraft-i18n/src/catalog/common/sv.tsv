@@ -415,7 +415,10 @@ No scenario named {}	Inget scenario med namnet {}
 No segment {}	Inget segment {}
 No station {}	Ingen station {}
 No such PV array	Inget sådant solcellsfält
+No such building	Ingen sådan byggnad
+No such level	Inget sådant plan
 No such page	Sidan finns inte
+No such roof	Inget sådant tak
 No such section	Avsnittet finns inte
 No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
@@ -850,6 +853,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} står inte på golvet: välj en artikel som är märkt för golvmontage
 {} exists already	{} finns redan
 {} exists already: pass overwrite to replace it	{} finns redan: ange overwrite för att ersätta den
+{} is missing at this revision	{} saknas i denna revision
 {} is not a PNG or JPEG image	{} är inte en PNG- eller JPEG-bild
 {} is not defined	{} är inte definierad
 {} mm	{} mm
