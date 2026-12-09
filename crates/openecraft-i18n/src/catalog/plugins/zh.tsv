@@ -468,6 +468,7 @@ Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
+Library items	库条目
 Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
 Linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
@@ -500,6 +501,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	列出字母代码类别及其符号的字母和在项目方案中的代码
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	列出项目的库条目及其类型、键、ID 和内容散列；条目的每次更改（若条目包含其名称，则包括重命名）都会改变散列
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the pages of the project	列出项目的页
@@ -706,6 +708,7 @@ Only lines without a translation into this language	仅限未翻译为此语言�
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
+Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
 Only the pages of this work area (list_structure)	仅限此工作区的页 (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
@@ -1103,6 +1106,7 @@ The first page number must not be negative	起始页码不能为负数
 The format xlsx needs a path	xlsx 格式需要路径
 The items would leave the page	这些元素将移出页面
 The length must not be negative	长度不能为负数
+The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
@@ -1177,6 +1181,7 @@ Unknown insulation: {}	未知绝缘：{}
 Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
+Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
 Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}

@@ -17,6 +17,7 @@
 //!   searched. Only the searched fields are compared, never the whole part (its models and
 //!   pictures).
 
+use super::cache;
 use super::layout::{rel_path, walk_listed, CACHE};
 use crate::fsys::FileSystem;
 use crate::storage::library;
@@ -34,10 +35,8 @@ pub const FILE: &str = "parts-index.json";
 pub const FORMAT: &str = "openecraft.parts-index";
 /// The version of the index: another version is rebuilt.
 pub const VERSION: u32 = 2;
-/// The `.gitignore` the cache folder gets: nothing of it goes into git.
-const IGNORE: &[u8] = b"# OpenECraft: caches, rebuilt when missing
-*
-";
+/// The `.gitignore` the cache folder gets, the one of the open cache: nothing of it goes into git.
+const IGNORE: &[u8] = cache::IGNORE_ALL;
 
 /// A library file of a part as the index knows it.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]

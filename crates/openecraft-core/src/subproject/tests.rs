@@ -92,6 +92,19 @@ fn colliding_ids_are_renumbered() {
 }
 
 #[test]
+fn a_colliding_reference_drawing_id_is_renumbered() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["4".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "PLC", "", &ids, "").unwrap();
+    let other = prj.pages[1].symbols[0].id;
+    sub.pages[0].graphics_mut().ref_drawings_mut().push(crate::model::RefDrawing { id: other, name: "xref".into(), ..Default::default() });
+    let r = insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(r.renumbered, 1);
+    let x = prj.pages[3].graphics().ref_drawings().iter().find(|r| r.name == "xref").unwrap().id;
+    assert_ne!(x, other);
+}
+
+#[test]
 fn discarding_unlocks_the_pages() {
     let mut prj = demo_project();
     prj.pages[2].locked = true;

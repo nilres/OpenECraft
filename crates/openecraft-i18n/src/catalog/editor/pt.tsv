@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Uma página para cada nível que ainda não tem
 A picture kept in the form, e.g. the company logo	Uma imagem guardada no formulário, p. ex. o logotipo da empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
+A profile needs a name that no other profile has	Um perfil precisa de um nome que nenhum outro perfil tenha
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Um arquivo de projeto aberto pelo gerenciador de arquivos abre em seu lugar. Alterações não salvas da última sessão nunca são descartadas sem perguntar.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Uma pasta de projeto é uma pasta de arquivos: o navegador não consegue abri-la. Converta-a primeiro em um arquivo de projeto (.oec).
@@ -296,6 +297,7 @@ Boxes	Caixas
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacidade de interrupção em relação à corrente de curto-circuito em cada dispositivo de proteção da rede, seccionamento com a menor corrente de falta no fim de seu circuito, suportabilidade a curto-circuito dos cabos e seletividade com o dispositivo a montante.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quatro fios; a conexão entra por um lado e vai para os outros três, primeiro para o lado oposto
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Traz as janelas dos painéis para o monitor da janela principal (depois de um monitor ser desligado)
+Build {}	Compilação {}
 Building {} added with a level at ground level	Edifício {} adicionado com um piso ao nível do solo
 Building {} at x {} m, z {} m	Edifício {} em x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edifício {} em x {} m, z {} m, girado {}°
@@ -852,11 +854,11 @@ Enter a user name: other users see it on your locks.	Digite um nome de usuário:
 Entry	Entrada
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura do ar estimada à frente da placa de montagem (potência dissipada dos dispositivos, clima)
+Every change of the assistant is an undo step of its own	Cada alteração do assistente é um passo de desfazer próprio
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
-Every request of the assistant is one undo step	Cada solicitação do assistente é um passo de desfazer
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
 Everything	Tudo
@@ -1994,7 +1996,6 @@ Reference drawing {} placed: {} drawing elements	Desenho de referência {} posic
 Reference drawing {} placed: {} drawing elements (not shown: {})	Desenho de referência {} posicionado: {} elementos de desenho (não mostrados: {})
 Reference drawing {} read again: {} drawing elements	Desenho de referência {} lido novamente: {} elementos de desenho
 Reference drawing {} read again: {} drawing elements (not shown: {})	Desenho de referência {} lido novamente: {} elementos de desenho (não mostrados: {})
-Reference drawings	Desenhos de referência
 Reference drawing…	Desenho de referência…
 Reference point	Ponto de referência
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Ponto de referência colocado em x {} m, z {} m; insira suas coordenadas no painel Edifícios
@@ -2560,6 +2561,7 @@ The changes are written in English.	As alterações estão escritas em inglês.
 The check warns about cable ducts filled above this level	A verificação avisa sobre canaletas ocupadas acima deste nível
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Os comandos de todos os plug-ins por plug-in, com pesquisa; a estrela fixa um comando na guia Plug-ins
+The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The crossed wires get free cores of the cable in order	Os fios cruzados recebem veias livres do cabo em ordem
 The current page belongs to option {}.	A página atual pertence à opção {}.
@@ -2595,6 +2597,7 @@ The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustad
 The logo of the project properties, e.g. the customer's	O logotipo das propriedades do projeto, p. ex. o do cliente
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Os logotipos dos catálogos dos fabricantes no servidor de peças, ao lado dos detalhes de uma peça
 The macro library has no page macros (Macros › Save page as macro…).	A biblioteca de macros não tem macros de página (Macros › Salvar página como macro…).
+The macro {} is not a page macro	A macro {} não é uma macro de página
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
 The model declined the request.	O modelo recusou a solicitação.
@@ -2618,16 +2621,21 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
+The plugin Buildings is switched off	O plugin Edifícios está desativado
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
+The plugin Project management is switched off	O plug-in Gerenciamento de projetos está desativado
+The plugin of integration is switched off	O plug-in da integração está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
 The point's coordinates in the coordinate reference system	As coordenadas do ponto no sistema de referência de coordenadas
 The post; its accessories are the table beams, rails and clamps	A estaca; seus acessórios são as vigas da mesa, os trilhos e as braçadeiras
 The pre-planning plugin is switched off	O plug-in de pré-planejamento está desativado
+The profile is not there any more	O perfil não existe mais
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	O programa que o CLP executa na simulação (texto estruturado) e suas entradas, saídas e variáveis para observar e definir manualmente
 The project changed since the search.	O projeto foi alterado desde a pesquisa.
 The project check	A verificação do projeto
+The project could not be restored to before this request: {}	Não foi possível restaurar o projeto ao estado anterior a esta solicitação: {}
 The project data is locked by {}: the properties cannot be changed now.	Os dados do projeto estão bloqueados por {}: as propriedades não podem ser alteradas agora.
 The project database needs the desktop version: the browser cannot search folders.	O banco de dados de projetos precisa da versão desktop: o navegador não pode pesquisar pastas.
 The project folder has a new project ID	A pasta de projeto tem um novo ID de projeto

@@ -64,7 +64,7 @@ plugin par domaine de commandes de projet (pages, feuilles, dessin, boîtes d'ap
 appareils, connecteurs, automates, potentiels, génie des procédés, schémas unifilaires,
 tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
-structure, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
+éléments de bibliothèque, structure, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
 liste ses commandes dans une table `COMMANDS` de `Spec` (`builtin/<area>.rs`) ; la ligne de
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les contrôles de projet eux-mêmes sont des entrées de registre de
@@ -919,3 +919,46 @@ Un chemin de propriété désigne une propriété d'un objet : `device.rated_pow
 ```
 
 Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`. `define_property` accepte aussi `id` (modifier cette propriété), `kinds` (classes d'objet séparées par des virgules), `unit_group` (p. ex. `power`), `bounds` (`min..max`) et `pattern`, ainsi que le type `quantity` ; `list_property_definitions` montre `id`, `kinds` et `unit_group` ; `rename_property` donne une nouvelle clé à une propriété utilisateur et conserve son `id`, ses valeurs et ses placements. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas. Ajout ultérieur : `define_property` accepte `overrides` (les niveaux auxquels une valeur peut être définie, séparés par des virgules : `project`, `function`, `object` ; tous par défaut, `library` pour aucun), `set_properties` et `define_function` refusent une valeur à un niveau non autorisé, `set_project_defaults` définit des valeurs pour tout le projet (le niveau entre la pièce et la valeur par défaut de la définition ; `get_properties` indique `origin` `project` et `overridden`), et `reset_property` supprime la valeur d un objet pour que la valeur héritée s affiche de nouveau. Propriétés de bloc : `define_property` accepte `format` (le texte d'un format qui calcule la valeur, dans le langage de formats ; une nouvelle définition sans `format` garde le format, un texte vide le supprime), `list_property_definitions` l'indique, `get_properties` indique `error` là où un format échoue (la valeur est alors `#ERR`), et la commande `eval_format` (`object`, `text`) donne la valeur comme `text`, son `type`, les `steps` utilisés, les propriétés lues `reads` et les `errors`. La commande `check_format` (`text`, `class` de la propriété, `device` par défaut) vérifie le texte d'un format sans l'évaluer : `ok`, les `errors` (une erreur de syntaxe avec sa position, un nom qu'aucune propriété n'a), les propriétés lues `reads` et son `cost`, les étapes estimées (le chemin le plus long dans le format compilé, un chemin qui traverse un ensemble compte avec la taille que l'ensemble peut avoir dans le projet) ; `expensive` dit que le coût dépasse la `limit` de 2000 étapes, ce que la vérification `expensive_formats` signale pour les formats des définitions de propriétés. Chaque format s'exécute compilé et son programme est gardé selon le texte lié. Une valeur posée à un niveau de remplacement que la définition autorise l'emporte sur le format ; sans un tel niveau (`overrides` `library`), `set_properties` la refuse. Les formats qui se lisent entre eux partagent un budget de 10000 étapes et ne s'imbriquent pas au-delà de 16 niveaux ; un cycle donne une erreur à chaque propriété qui en fait partie. Expressions régulières et tables de remplacement : les formats ont `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` et `regex_captures` (y compris les motifs avec références arrière et assertions de contexte ; un motif qui revient en arrière au-delà des étapes restantes donne l'erreur d'un format qui dépasse son budget) et `replace(value, table)`. Les commandes `define_replacement_table` (`name`, `entries` comme objet de valeurs et des textes qui les remplacent, `level` `project` ou `global`, `fallback`) et `remove_replacement_table` (`name`, `level`) gèrent les tables : les tables globales sont exportées et importées avec la bibliothèque de propriétés, celles du projet ne le sont pas. Une table qu'un format nomme ne peut pas être supprimée tant qu'elle est la dernière de son nom, et `check_format` signale un format qui nomme une table qu'aucun niveau n'a. Les ajouts sont rétrocompatibles. Ajouts aux formats : les fonctions d'adresse `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` et `address_next_even_byte` travaillent sur des adresses d'automate écrites `octet.bit` (`2.3`, aussi après un opérande comme `I0.6` ou `%IX1.7`, que le résultat conserve ; un nombre seulement s'il est entier ; le résultat est une adresse sous forme de texte), `error(text)` termine un format par une valeur d'erreur (`#ERR`, le texte comme erreur de la propriété : son info-bulle dans le panneau des propriétés et `error` dans `get_properties` ; `on_error` l'intercepte), et la commande `freeze_property` (`object`, `keys`) écrit la valeur que calcule le format d'une propriété comme valeur propre de l'objet, en une étape d'annulation, là où la définition autorise une valeur propre sur un objet et où aucune valeur de l'objet ou du projet ne l'emporte sur le format (`reset_property` rétablit le format). Les ajouts sont rétrocompatibles.
+
+### Empreintes des éléments de bibliothèque
+
+`list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
+du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
+types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary` ; un autre
+nom est une erreur qui les énumère.
+
+L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
+une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
+triées selon leurs octets UTF-8. Dans les chaînes, seuls `"` et `\` sont échappés (`\"`,
+`\\`) ainsi que les caractères de contrôle U+0000 à U+001F, en `\b`, `\f`, `\n`, `\r`,
+`\t` ou sinon `\u00xx` avec des chiffres hexadécimaux minuscules ; tout autre caractère reste
+en UTF-8. Un entier de 64 bits (un nombre écrit sans `.` ni exposant, de -2^63 à 2^64-1) est
+écrit exactement avec ses chiffres, aussi au-delà de 2^53. Un flottant entier de valeur
+absolue inférieure à 2^53 est écrit comme un entier (`60.0` comme `60`), sauf -0.0, qui garde
+son signe et s'écrit `-0.0`. Tout autre flottant est écrit sous la forme la plus courte qui se
+relit comme la même valeur, comme l'écrit serde_json 1.0.154 (avec zmij) : avec un point
+décimal quand son premier chiffre est entre 10^-5 et 10^15 (`0.00001`, `123.456`), sinon avec
+un exposant qui a son signe et pas de zéros en tête (`1e-7`, `1e+21`, `1.5e+300`).
+
+L'identifiant, la clé et le nom de l'enveloppe ne sont pas hachés. Là où l'élément contient
+son nom (`key` d'un symbole, `number` d'un article, `name` d'un cartouche), un renommage
+change ce champ et donc l'empreinte ; le formulaire d'un type de rapport (`report_form`) ne
+contient pas le rapport auquel il sert, son renommage garde donc l'empreinte. L'identifiant
+dit que deux éléments sont le même. L'empreinte est celle de l'élément dans son fichier, et
+une sauvegarde qui ne change rien la garde.
+
+Une entrée n'est pas listée quand sa clé est vide, quand une autre entrée de son type a la
+même clé ou quand sa clé donne le nom de fichier d'une autre entrée ; chacune de ces entrées
+figure sous `skipped` avec `kind`, `key` et `reason` (`empty_key`, `repeated_key`,
+`same_file`), une clé répétée donne donc une entrée pour chaque entrée qui la partage. Une clé
+répétée ou un nom de fichier partagé garde tout le type dans son fichier de données au lieu
+d'un fichier par élément, de même qu'une clé vide pour les types gardés dans un fichier de
+données ; les articles et les symboles écrivent une entrée à clé vide dans un fichier propre.
+Les autres entrées d'un type gardé dans son fichier de données sont quand même listées, avec
+l'empreinte qu'aurait leur propre fichier. L'ajout est rétrocompatible ; `API_VERSION` ne
+change pas.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```

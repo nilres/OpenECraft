@@ -361,11 +361,11 @@ fn a_link_at_the_temporary_file_is_not_written_through() {
 #[test]
 fn the_cache_folder_ignores_itself_in_git() {
     let (_, fs, dir) = memory_folder();
-    // A folder of an older version: its `.gitignore` does not list `/.cache/` yet.
+    // A folder of an older version: its `.gitignore` does not list `/.cache/`.
     fs.write(&dir.join(".gitignore"), b"/journal/\n").unwrap();
     open(&*fs, &dir).unwrap();
     assert_eq!(fs.read(&dir.join(CACHE).join(".gitignore")).unwrap(), IGNORE);
-    assert_eq!(fs.read(&dir.join(".gitignore")).unwrap(), b"/journal/\n", "the project's own is left to a save");
+    assert_eq!(fs.read(&dir.join(".gitignore")).unwrap(), b"/journal/\n", "the project's own is not changed for it");
     // One there is stays as it is.
     fs.write(&dir.join(CACHE).join(".gitignore"), b"mine\n").unwrap();
     open(&*fs, &dir).unwrap();
@@ -412,9 +412,10 @@ fn a_link_at_the_clock_file_is_not_written_through() {
     fs.create_dir_all(&dir.join(CACHE)).unwrap();
     let clock = dir.join(CACHE).join(stamps::CLOCK);
     memory.link(&clock, &outside).unwrap();
-    assert!(open(&*fs, &dir).is_none());
+    // The link goes (`stamps::now` takes the time with a file made anew), its target stays as it was.
+    assert!(open(&*fs, &dir).is_some());
     assert_eq!(fs.read(&outside).unwrap(), b"mine");
-    assert!(fs.link_target(&clock).is_some(), "the link is left as it was");
+    assert!(!fs.exists(&clock) && fs.link_target(&clock).is_none());
     // A plain file a failed removal left is replaced.
     let (_, fs, dir) = memory_folder();
     fs.create_dir_all(&dir.join(CACHE)).unwrap();

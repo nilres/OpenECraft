@@ -264,6 +264,8 @@ Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
 Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клиента {} закреплён за компьютером {} на этой стороне и за компьютером {} на другой: копия одной из этих двух веток должна выполнить resolve_client_clash перед слиянием
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клиента {} этой рабочей копии был отдан при разрешении конфликта: откройте проект заново
 Clip / snap-on	Защёлка
 Clockwise	Вращение вправо
 Cloud	Облако
@@ -1109,6 +1111,7 @@ Neutral and protective conductors identified	Нулевые и защитные 
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральные проводники должны быть голубыми (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новый собственный пункт осмотра
 Nibbling	Высечка
+No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection {}	Нет соединения {}
 No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
@@ -1790,6 +1793,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Подпроект {} извлечён с ID конфликтующего номера клиента: сначала вставьте его, затем разрешите конфликт
 Subproject {} was not taken out of this project	Подпроект {} не выносился из этого проекта
 Subproject {}: {} of its pages no longer exist	Подпроект {}: его листов больше не существует: {}
 Substation 1	Подстанция 1
@@ -1885,6 +1889,7 @@ The cable of {} needs at least {} cores	Кабелю {} нужно не мене
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
+The computer ID does not belong to project {}	ID компьютера не относится к проекту {}
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The connection point at {} has no name.	У точки подключения в {} нет имени.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
@@ -1916,6 +1921,8 @@ The macro box has no items left	В рамке макроса не осталос
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
+The operation journal stopped: its lines are not written	Журнал операций остановлен: его строки не записываются
 The option needs a name	Для опции требуется имя
 The page needs a number	Для листа требуется номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Страница {} заполнена: следующий выключатель его проходной схемы должен быть нарисован на той же странице
@@ -1964,6 +1971,8 @@ Thermistor (PTC)	Термистор (PTC)
 Thermistor NTC	Термистор NTC
 Thermistor PTC	Термистор PTC
 Thermometer / pyrometer	Термометр / пирометр
+This computer has no ID in the project	У этого компьютера нет ID в проекте
+This computer is registered in the client table of neither side	Этот компьютер не зарегистрирован в таблице клиентов ни одной из сторон
 This format needs a page	Для этого формата нужен лист
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
@@ -2300,6 +2309,7 @@ yellow	жёлтый
 {} has no input {}	У {} нет входа {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} содержит обе стороны конфликта слияния: разрешите конфликт в git, затем снова откройте проект
 {} is a built-in function definition	{} – встроенное определение функции

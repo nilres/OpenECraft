@@ -367,6 +367,18 @@ fn without_threads_the_opened_project_is_analysed_once_its_loading_screen_was_sh
 }
 
 #[test]
+fn waiting_for_the_opened_project_leaves_it_analysed() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for threaded in [true, false] {
+        let mut s = Session::new(demo_project(), None);
+        s.threaded = threaded;
+        s.wait_opened(&plugins);
+        assert!(s.opening().is_none());
+        assert!(!s.analysis.index.devices.is_empty());
+    }
+}
+
+#[test]
 fn a_routing_searched_elsewhere_is_awaited_and_taken() {
     let plugins = Plugins::new(Vec::<String>::new());
     let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "conveyor").unwrap().build)();
@@ -2324,4 +2336,25 @@ fn the_narrowing_of_the_parts_is_kept_until_an_edit_changes_their_searched_text(
     s.commit(true);
     assert!(!Arc::ptr_eq(&second, &s.parts_narrowing().unwrap()));
     assert!(Session::new(demo_project(), None).parts_narrowing().is_none(), "no folder, no narrowing");
+}
+
+#[test]
+fn a_review_value_changed_and_back_in_one_gesture_is_no_step_with_a_position_that_is_not_a_number() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = demo_project();
+    let page = prj.pages[0].id;
+    let id = openecraft_core::review::add_comment(&mut prj, page, openecraft_core::geom::p(f32::NAN, 1.0), "a", "d", "");
+    let mut s = Session::new(prj, None);
+    s.mark_saved();
+    let rev = s.history.rev;
+    for text in ["x", ""] {
+        let mut next = s.prj.review.clone();
+        next.comments.iter_mut().find(|c| c.id == id).unwrap().text = text.into();
+        let op = TypedOp::set_field(FieldValue::review(s.prj.review.clone()), FieldValue::review(next));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    }
+    assert!(!s.has_open_ops());
+    s.commit(true);
+    assert_eq!(s.history.rev, rev);
+    assert!(!s.dirty());
 }

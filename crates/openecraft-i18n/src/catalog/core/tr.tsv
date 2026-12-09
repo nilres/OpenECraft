@@ -264,6 +264,8 @@ Circuit diagrams	Devre şemaları
 Circuits, protective devices, switches and terminals labelled	Devreler, koruma cihazları, anahtarlar ve klemensler etiketli
 Circular milling	Dairesel frezeleme
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	2019 baskısının doğal fonksiyona göre sınıfları: -KF1 röle, -QA1 kontaktör, -SJ1 buton
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	İstemci numarası {} bu tarafta {} bilgisayarına, diğer tarafta {} bilgisayarına kayıtlı: bu iki daldan birinin kopyası birleştirmeden önce resolve_client_clash çalıştırmalı
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Bu çalışma kopyasının istemci numarası {} bir çakışma çözülürken bırakıldı: projeyi yeniden açın
 Clip / snap-on	Klips / geçmeli
 Clockwise	Sağa dönüş
 Cloud	Bulut
@@ -1109,6 +1111,7 @@ Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaret
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nötr iletkenler açık mavi olmalıdır (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Gözle muayenenin yeni kendi maddesi
 Nibbling	Nibbling
+No client number is left for this working copy	Bu çalışma kopyası için istemci numarası kalmadı
 No connection {}	{} bağlantısı yok
 No core {} on cable {}	{1} kablosunda {0} damarı yok
 No devices to add to the single-line diagram	Tek hat şemasına eklenecek cihaz yok
@@ -1789,6 +1792,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Alt ağ maskesi
 Subproject {} is already out	{} alt projesi zaten dışarıda
 Subproject {} is being edited outside (since {})	{} alt projesi dışarıda düzenleniyor ({} tarihinden beri)
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Alt proje {}, çakışan istemci numarasının kimlikleriyle dışarı alınmış: önce geri ekleyin, sonra çakışmayı çözün
 Subproject {} was not taken out of this project	{} alt projesi bu projeden dışarı alınmadı
 Subproject {}: {} of its pages no longer exist	{} alt projesi: sayfalarından {} tanesi artık mevcut değil
 Substation 1	Trafo merkezi 1
@@ -1884,6 +1888,7 @@ The cable of {} needs at least {} cores	{} kablosu en az {} damar gerektirir
 The change would change what {} stands for in another element	Değişiklik, {} adının başka bir öğedeki anlamını değiştirir
 The codes set class by class for this project; a project template passes them on	Bu proje için sınıf sınıf belirlenen kodlar; bir proje şablonu bunları aktarır
 The comment does not end	Açıklama sonlanmıyor
+The computer ID does not belong to project {}	Bilgisayar kimliği {} projesine ait değil
 The configuration is not a JSON object	Yapılandırma bir JSON nesnesi değil
 The connection point at {} has no name.	{} konumundaki bağlantı noktasının adı yok.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	İlk yayından sonra konveyör: yayınlanmış ve kilitlenmiş bir revizyon, o zamandan beri işaretlenen değişiklikler, kırmızı işaretlemeli inceleme yorumları, bir değişiklik talebi, onay sürecindeki B revizyonu ve karşılaştırma için bir temel durum.
@@ -1915,6 +1920,8 @@ The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Net listesinde konnektör yok (referanslar J, P, X, CN, TB): pinleri kartın bağlantıları olan bileşenleri belirtin
 The next free id is already in use	Sonraki boş kimlik zaten kullanımda
+The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
+The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
@@ -1963,6 +1970,8 @@ Thermistor (PTC)	Termistör (PTC)
 Thermistor NTC	Termistör NTC
 Thermistor PTC	Termistör PTC
 Thermometer / pyrometer	Termometre / pirometre
+This computer has no ID in the project	Bu bilgisayarın projede kimliği yok
+This computer is registered in the client table of neither side	Bu bilgisayar iki tarafın da istemci tablosunda kayıtlı değil
 This format needs a page	Bu biçim bir sayfa gerektirir
 This is subproject {} of {}	Bu, {1} projesinin {0} alt projesidir
 This project is not a subproject	Bu proje bir alt proje değil
@@ -2299,6 +2308,7 @@ yellow	sarı
 {} has no input {}	{}: {} girişi yok
 {} has nothing to manufacture	{} için üretilecek bir şey yok
 {} has three phases: it needs a three-phase protective device	{} üç fazlıdır: üç fazlı bir koruma cihazı gerektirir
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bir git birleştirme çakışması içeriyor: iki çalışma kopyası aynı istemci numarasını aldı. Birleştirmeyi iptal edin (git merge --abort), iki daldan birinin kopyasında resolve_client_clash çalıştırın, commit edin ve yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase); birleştirme sürücüsünü kurun; tek bir sürümü almak iki kez kullanılan kimlikleri bırakır
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} çözülmemiş bir git birleştirme çakışması içeriyor: dosya metin olarak birleştirildi. Dosyanın bir sürümünü alın (git checkout --ours veya --theirs), ardından yeniden birleştirmeden önce bölünmüş projeler için birleştirme sürücüsünü kurun (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bir birleştirme çakışmasının iki tarafını da içeriyor: çakışmayı git'te çözün, ardından projeyi yeniden açın
 {} is a built-in function definition	{} yerleşik bir fonksiyon tanımıdır

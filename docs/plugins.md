@@ -58,7 +58,7 @@ and exports of `openecraft-core`, project statistics, panel layout checks, panel
 manufacturing, part lifecycle, and one plugin per area of project commands (pages,
 sheets, drawing, device boxes, devices, plugs, PLC, potentials, process engineering, single-line
 diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, 19-inch racks, routing, field
-wiring, wiring, harnesses, integration, languages, structure, properties, configurator, report
+wiring, wiring, harnesses, integration, languages, library items, structure, properties, configurator, report
 blocks, project management). An area lists its commands in a `COMMANDS` table of
 `Spec`s (`builtin/<area>.rs`); the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The project checks themselves are registry
@@ -845,3 +845,42 @@ A property path names a property of an object: `device.rated_power` (full name),
 ```
 
 Each result has `object` (as `get_properties` reads it), `title` and `value`. `define_property` also takes `id` (change that property), `kinds` (object classes separated by commas), `unit_group` (e.g. `power`), `bounds` (`min..max`) and `pattern`, and the type `quantity`; `list_property_definitions` shows `id`, `kinds` and `unit_group`; `rename_property` gives a user property a new key and keeps its `id`, values and placements. The additions are backwards compatible; `API_VERSION` is unchanged. A later addition: `define_property` takes `overrides` (the levels at which a value may be set, separated by commas: `project`, `function`, `object`; all by default, `library` for none), `set_properties` and `define_function` refuse a value at a level the definition does not allow, `set_project_defaults` sets values for the whole project (the level between the part and the definition default; `get_properties` shows `origin` `project` and `overridden`), and `reset_property` removes the value of an object so that the inherited one shows again. Block properties: `define_property` takes `format` (the text of a format that computes the value, in the format language; a redefinition without `format` keeps the format, an empty one removes it), `list_property_definitions` shows it, `get_properties` shows `error` where a format fails (the value is then `#ERR`), and the command `eval_format` (`object`, `text`) gives the value as `text`, its `type`, the `steps` taken, the properties it `reads` and the `errors`. The command `check_format` (`text`, `class` of the property, `device` by default) checks the text of a format without evaluating it: `ok`, the `errors` (a syntax error with its place, a name no property has), the properties it `reads` and its `cost`, the steps it is estimated to take (the longest way through the compiled format, a path that goes through a set weighted by the size the set may have in the project); `expensive` says that the cost is above the `limit` of 2000 steps, which the check `expensive_formats` reports for the formats of the property definitions. Every format runs compiled and its program is kept by the bound text. A value set at an override level the definition allows wins over the format; without one (`overrides` `library`) `set_properties` refuses it. Formats that read each other share one budget of 10000 steps and nest at most 16 deep; a cycle gives every property in it an error. Regular expressions and replacement tables: formats have `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` and `regex_captures` (patterns with backreferences and look-arounds included; a pattern that backtracks beyond the steps left gives the error of a format over its budget) and `replace(value, table)`. The commands `define_replacement_table` (`name`, `entries` as an object of values and the texts that replace them, `level` `project` or `global`, `fallback`) and `remove_replacement_table` (`name`, `level`) keep the tables: the global ones are exported and imported with the property library, the project's own are not. A table a format names cannot be removed while it is the last of its name, and `check_format` reports a format that names a table no level has. The additions are backwards compatible. Format additions: address functions `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` and `address_next_even_byte` work on PLC addresses written `byte.bit` (`2.3`, also after an operand such as `I0.6` or `%IX1.7`, which the result keeps; a number only when it is whole; the result is an address as text), `error(text)` ends a format with an error value (`#ERR`, the text as the error of the property: its tooltip in the property panel and `error` in `get_properties`; `on_error` catches it), and the command `freeze_property` (`object`, `keys`) writes the value a property's format computes as the object's own value in one undo step, where the definition allows a value of its own at an object and no value of the object or the project wins over the format (`reset_property` lets the format apply again). The additions are backwards compatible.
+
+### Library item hashes
+
+`list_library_items` (plugin `library`, read only) lists the library items of the project
+(parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
+project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; another name is an error that
+lists these.
+
+The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
+`item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8
+bytes. In strings only `"` and `\` are escaped (`\"`, `\\`) and the control characters,
+U+0000 to U+001F, as `\b`, `\f`, `\n`, `\r`, `\t` or else `\u00xx` with lower-case hex
+digits; every other character stays UTF-8. An integer of 64 bits (a number written without
+`.` and exponent, from -2^63 to 2^64-1) is written exactly as its digits, also above 2^53. A
+whole float within 2^53 is written as an integer (`60.0` as `60`), except -0.0, which keeps
+its sign and is written `-0.0`. Every other float is written in the shortest form that reads
+back as the same value, as serde_json 1.0.154 writes it (with zmij): with a decimal point when
+its leading digit is from 10^-5 to 10^15 (`0.00001`, `123.456`), otherwise with an exponent
+that has its sign and no leading zeros (`1e-7`, `1e+21`, `1.5e+300`).
+
+The ID, the key and the name of the envelope are not hashed. Where the item holds its name
+(`key` of a symbol, `number` of a part, `name` of a title block), a rename changes that field
+and so the hash; the form of a report kind (`report_form`) does not hold the report it is for,
+so renaming it keeps the hash. The ID says that two items are the same. The hash equals that
+of the item in its file, and a save that changes nothing keeps it.
+
+An entry is not listed when its key is empty, when another entry of its kind has the same key,
+or when its key gives the file name of another entry; each such entry is named under `skipped`
+with `kind`, `key` and `reason` (`empty_key`, `repeated_key`, `same_file`), so a repeated key
+gives one entry for every entry that shares it. A repeated key or a shared file name keeps the
+whole kind in its data file instead of one file per item, and so does an empty key in the
+kinds kept in one data file; parts and symbols write an entry with an empty key to a file of
+its own. The other entries of a kind kept in its data file are still listed, with the hash
+their own file would have. The addition is backwards compatible; `API_VERSION` is unchanged.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```
