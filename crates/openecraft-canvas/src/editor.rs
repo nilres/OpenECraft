@@ -733,6 +733,8 @@ pub struct Editor {
     /// is built afresh once a frame.
     index_frame: Option<u64>,
     page_index: Mutex<Option<(PageIndexKey, Arc<PageIndex>)>>,
+    /// View › Back and Forward.
+    views: views::Views,
     /// The user's keyboard shortcuts.
     pub shortcuts: crate::shortcuts::Shortcuts,
     /// The user's mouse gestures and modifier keys.
@@ -748,8 +750,6 @@ pub struct Editor {
     /// Symbols of the page that belong to the devices selected in the page worked in (on
     /// a second page): drawn highlighted.
     pub linked: BTreeSet<u64>,
-    /// View › Back and Forward.
-    views: views::Views,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -843,6 +843,7 @@ impl Default for Editor {
             index_analysis: None,
             index_frame: None,
             page_index: Mutex::new(None),
+            views: views::Views::default(),
             text_proto: None,
             place_once: None,
             keys_active: true,
@@ -850,7 +851,6 @@ impl Default for Editor {
             clip_text: String::new(),
             clip_page: None,
             linked: BTreeSet::new(),
-            views: views::Views::default(),
         }
     }
 }
@@ -1050,8 +1050,8 @@ impl Editor {
     /// Another project was opened: its pages are not the page the clip was copied
     /// from, even where their ids are the same.
     pub fn project_replaced(&mut self) {
-        self.clip_page = None;
         self.forget_views();
+        self.clip_page = None;
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
@@ -1513,12 +1513,12 @@ impl Editor {
         take_keys(ui, &resp);
         let rect = resp.rect;
         self.canvas_size = rect.size();
+        let jump = self.view_jumps();
         let frame = openecraft_core::frame::of_page(prj, page_i);
         if frame.size() != self.frame.size() {
             self.fit_pending = true;
         }
         self.frame = frame;
-        let jump = self.view_jumps();
         // Wait for a sensible canvas size (the first web frame can be tiny).
         if self.fit_pending && rect.width() > 200.0 && rect.height() > 150.0 {
             self.fit(rect.size());
