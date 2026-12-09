@@ -553,9 +553,9 @@ impl PartQuery {
     }
 
     fn sort(&self, hits: &mut [&Part]) {
-        // The keys of every part once (a large database sorts many parts); equal keys
-        // (natural order holds A-01 and A-1 equal) in the order of their numbers,
-        // whatever the order of the parts. The same order as `compare`.
+        // The keys of every part once (a large database sorts many parts). The same
+        // order as `compare`; the natural key of the number is equal only for equal
+        // numbers, and part numbers are unique, so no two parts tie.
         #[derive(PartialEq, Eq, PartialOrd, Ord)]
         enum First {
             None,
@@ -576,7 +576,7 @@ impl PartQuery {
                 Sort::Price => First::Price(price(p.price)),
                 Sort::Modified => First::Time(p.modified),
             };
-            (first, crate::text::NaturalKey::new(&p.number), p.number.clone())
+            (first, crate::text::NaturalKey::new(&p.number))
         });
         if self.descending {
             hits.reverse();
@@ -603,7 +603,9 @@ impl PartQuery {
     /// its values stay selectable while one of them is chosen.
     pub fn search(&self, parts: &[Part], revision: u64) -> SearchResult {
         // Text, numbers and attributes once per part: every facet below counts all parts
-        // again with one filter left out, and a large database has many parts.
+        // again with one filter left out, and a large database has many parts. The
+        // attributes of every base-matching part stay alive for the whole search: for
+        // a search without filters that is every part.
         let base: Vec<bool> = parts.iter().map(|p| self.matches_base(p)).collect();
         let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).map(|(p, &b)| if b { attributes(p) } else { Vec::new() }).collect();
         let (base, attrs) = (&base, &attrs);

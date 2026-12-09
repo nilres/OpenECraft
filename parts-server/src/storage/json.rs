@@ -173,11 +173,12 @@ impl Backend for JsonBackend {
     }
 
     fn candidates(&self, words: &[String], numbers: &[String], brief_parts: bool) -> io::Result<Vec<Part>> {
+        let numbers: std::collections::HashSet<&str> = numbers.iter().map(String::as_str).collect();
         Ok(self
             .db
             .parts
             .iter()
-            .filter(|p| numbers.is_empty() || numbers.contains(&p.number))
+            .filter(|p| numbers.is_empty() || numbers.contains(p.number.as_str()))
             .filter(|p| {
                 let text = super::search_text(p);
                 words.iter().all(|w| text.contains(w.as_str()))

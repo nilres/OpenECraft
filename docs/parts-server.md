@@ -142,7 +142,10 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   catalogs) and built at startup. On a host with little memory the start option
   `--search-index false`, `OPENECRAFT_SEARCH_INDEX` or `search_index` in the
   configuration file builds it for each such request and drops it afterwards: little
-  memory at rest, but every search reads all parts.
+  memory at rest, but every search reads all parts. The index is resident memory the
+  server keeps for as long as it runs: count it in when sizing a container or a small
+  host. A search without filters needs more for as long as it runs, since it holds the
+  technical attributes of every part to count them.
 - Exports carry the version of the server, so that a later version can convert them
   when they are imported: `GET /export.json` is an object with `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) and `parts`
