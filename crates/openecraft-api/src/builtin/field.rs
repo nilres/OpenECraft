@@ -335,7 +335,8 @@ fn remove(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
             "place" => {
                 let n = f.places.len();
-                f.places.retain(|p| p.tag != key);
+                // A tag typed in the table may have blanks around it.
+                f.places.retain(|p| p.tag.trim() != key);
                 f.places.len() != n
             }
             "outline" => {

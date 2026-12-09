@@ -558,7 +558,9 @@ impl App {
         };
         let mut report = false;
         ui.horizontal(|ui| {
-            if gated(ui, on, true, |ui| icons::text_button(ui, Icon::Plus, tr("Bonding conductor"))).clicked() {
+            // A bond needs a second bonding point beside the main earthing terminal.
+            let second = names.iter().any(|n| *n != field.rules.main_earth);
+            if gated(ui, on, second, |ui| icons::text_button(ui, Icon::Plus, tr("Bonding conductor"))).clicked() {
                 steps.push(Step::AddBond);
             }
             report = icons::text_button(ui, Icon::Report, tr("Report")).clicked();

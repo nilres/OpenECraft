@@ -2635,8 +2635,8 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
-The plugin Field wiring is switched off	A Terepi huzalozás bővítmény ki van kapcsolva
 The plugin Buildings is switched off	Az Épületek bővítmény ki van kapcsolva
+The plugin Field wiring is switched off	A Terepi huzalozás bővítmény ki van kapcsolva
 The plugin Harnesses is switched off	A Kábelkötegek bővítmény ki van kapcsolva
 The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin of integration is switched off	Az integráció bővítménye ki van kapcsolva

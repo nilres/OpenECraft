@@ -331,6 +331,22 @@ fn a_row_whose_id_another_row_has_is_refused_and_the_plugin_removes_an_outline_b
 }
 
 #[test]
+fn a_place_whose_tag_has_blanks_around_it_is_removed_and_never_another() {
+    let (session, _) = plant();
+    let mut prj = project(&session);
+    prj.field.places[1].tag = " -M1 ".into();
+    let mut blanks = Session::new(prj.clone(), None);
+    one_step(&mut blanks, Step::RemovePlace(1, " -M1 ".into()));
+    assert_eq!(blanks.prj.field.places.iter().map(|p| p.tag.as_str()).collect::<Vec<_>>(), ["+CAB1"]);
+    // Another place answers to the same tag: neither is removed.
+    let node = prj.field.places[0].node;
+    prj.field.places.push(Place { tag: "-M1".into(), node, drop: 0.0 });
+    let mut clash = Session::new(prj, None);
+    let error = refused(&mut clash, &plugins(), Step::RemovePlace(1, " -M1 ".into()));
+    assert!(error.contains("-M1"), "{error}");
+}
+
+#[test]
 fn a_new_outline_never_takes_the_name_of_one_that_is_there() {
     let (mut session, [.., outline]) = plant();
     for _ in 0..2 {

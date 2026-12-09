@@ -159,10 +159,15 @@ pub fn field_step(session: &mut Session, plugins: &Plugins, step: Step) -> Resul
         }
         Step::RemovePlace(row, tag) => {
             let places = &session.prj.field.places;
-            if places.get(row).is_none_or(|p| p.tag != tag) || places.iter().filter(|p| p.tag == tag).count() > 1 {
+            if places.get(row).is_none_or(|p| p.tag != tag) {
                 return Err(stale());
             }
-            remove(session, "place", tag)
+            // The plugin removes every place of the tag without the blanks around it.
+            let key = tag.trim().to_string();
+            if places.iter().filter(|p| p.tag.trim() == key).count() > 1 {
+                return Err(tr_fmt!("The name {} is used twice: rename one of them", key));
+            }
+            remove(session, "place", key)
         }
         Step::RemoveOutline(row, id) => {
             row_of(&session.prj.field.outlines, row, id, |o| o.id)?;
