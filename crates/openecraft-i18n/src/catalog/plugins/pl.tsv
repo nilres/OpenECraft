@@ -672,7 +672,6 @@ No standard size of {} holds the layout of {}	Żaden rozmiar standardowy {} nie 
 No terminal strip {}	Brak listwy zaciskowej {}
 No text with id {}	Brak tekstu o identyfikatorze {}
 No three wires meet at {} / {} mm: give the direction of the stem	W {} / {} mm nie spotykają się trzy przewody: podaj kierunek trzonu
-No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No transformer: set {} first	Brak transformatora: najpierw ustaw {}
 No wire at {} / {} mm	Brak przewodu w punkcie {} / {} mm
 No wire with id {}	Brak przewodu o identyfikatorze {}

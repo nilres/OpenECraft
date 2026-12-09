@@ -671,7 +671,6 @@ No standard size of {} holds the layout of {}	Ни один стандартны
 No terminal strip {}	Нет клеммной колодки {}
 No text with id {}	Нет текста с идентификатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	В точке {} / {} мм не сходятся три провода: укажите направление ножки
-No title block named {}	Нет основной надписи с именем {}
 No transformer: set {} first	Нет трансформатора: сначала задайте {}
 No wire at {} / {} mm	В точке {} / {} мм нет провода
 No wire with id {}	Нет провода с ID {}

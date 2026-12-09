@@ -401,6 +401,7 @@ No labeling scheme named {}	Žádné schéma popisování s názvem {}
 No machine {}	Žádný stroj {}
 No macro named {}	Žádné makro s názvem {}
 No page named {}	Žádná stránka s názvem {}
+No page with id {}	Žádná stránka s ID {}
 No page {}	Žádná stránka {}
 No part {}	Žádný artikl {}
 No part {} in the project	Žádný díl {} v projektu
@@ -419,6 +420,7 @@ No such page	Taková stránka neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
+No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
 No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 Nominal size	Jmenovitá světlost

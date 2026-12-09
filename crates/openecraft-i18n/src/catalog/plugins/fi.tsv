@@ -671,7 +671,6 @@ No standard size of {} holds the layout of {}	Mikään kohteen {} vakiokoko ei r
 No terminal strip {}	Riviliitinrimaa {} ei ole
 No text with id {}	Tekstiä tunnuksella {} ei ole
 No three wires meet at {} / {} mm: give the direction of the stem	Kohdassa {} / {} mm ei kohtaa kolmea johdinta: anna rungon suunta
-No title block named {}	Nimiötä {} ei ole
 No transformer: set {} first	Ei muuntajaa: aseta ensin {}
 No wire at {} / {} mm	Kohdassa {} / {} mm ei ole johdinta
 No wire with id {}	Ei johtoa tunnisteella {}

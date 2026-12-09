@@ -671,7 +671,6 @@ No standard size of {} holds the layout of {}	{0} standart boyutlarından hiçbi
 No terminal strip {}	{} klemens şeridi yok
 No text with id {}	{} kimlikli metin yok
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm'de üç tel birleşmiyor: gövdenin yönünü belirtin
-No title block named {}	{} adında antet yok
 No transformer: set {} first	Transformatör yok: önce {} ayarlayın
 No wire at {} / {} mm	{} / {} mm konumunda tel yok
 No wire with id {}	{} kimlikli tel yok

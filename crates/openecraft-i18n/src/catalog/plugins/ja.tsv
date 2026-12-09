@@ -664,7 +664,6 @@ No standard size of {} holds the layout of {}	{} の標準サイズには {} の
 No terminal strip {}	端子台 {} がありません
 No text with id {}	ID {} のテキストがありません
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に3本の接続線が交わっていません：軸の方向を指定してください
-No title block named {}	{} という名前の表題欄はありません
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください
 No wire at {} / {} mm	{} / {} mm に電線はありません
 No wire with id {}	ID {} の電線はありません

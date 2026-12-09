@@ -664,7 +664,6 @@ No standard size of {} holds the layout of {}	{} 的任何标准尺寸都无法�
 No terminal strip {}	端子排 {} 不存在
 No text with id {}	不存在 ID 为 {} 的文本
 No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm 处没有三条连接线相交：请给出主干方向
-No title block named {}	没有名为 {} 的标题栏
 No transformer: set {} first	无变压器：请先设置 {}
 No wire at {} / {} mm	{} / {} mm 处没有导线
 No wire with id {}	没有 ID 为 {} 的导线

@@ -395,6 +395,7 @@ No labeling scheme named {}	{} という名前のラベリングスキームは�
 No machine {}	機械 {} がありません
 No macro named {}	{} という名前のマクロはありません
 No page named {}	{} という名前のページはありません
+No page with id {}	ID {} のページがありません
 No page {}	ページ {} がありません
 No part {}	部品 {} がありません
 No part {} in the project	プロジェクトに部品 {} がありません
@@ -413,6 +414,7 @@ No such page	該当するページはありません
 No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
+No title block named {}	{} という名前の表題欄はありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
 No user defined property {}	ユーザー定義プロパティ {} がありません
 Nominal size	呼び径

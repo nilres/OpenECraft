@@ -401,6 +401,7 @@ No labeling scheme named {}	Intet mærkningsskema med navnet {}
 No machine {}	Ingen maskine {}
 No macro named {}	Ingen makro med navnet {}
 No page named {}	Ingen side med navnet {}
+No page with id {}	Ingen side med id {}
 No page {}	Ingen side {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen del {} i projektet
@@ -419,6 +420,7 @@ No such page	Siden findes ikke
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
+No title block named {}	Intet tegningshoved med navnet {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
 No user defined property {}	Ingen brugerdefineret egenskab {}
 Nominal size	Nominel størrelse

@@ -395,6 +395,7 @@ No labeling scheme named {}	이름이 {}인 라벨링 스키마가 없습니다
 No machine {}	기계 {}이(가) 없습니다
 No macro named {}	이름이 {}인 매크로 없음
 No page named {}	이름이 {}인 페이지 없음
+No page with id {}	ID가 {}인 페이지가 없습니다
 No page {}	{} 페이지가 없습니다
 No part {}	부품 {} 없음
 No part {} in the project	프로젝트에 부품 {}이(가) 없습니다
@@ -413,6 +414,7 @@ No such page	해당 페이지가 없습니다
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
+No title block named {}	이름이 {}인 표제란이 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
 No user defined property {}	사용자 정의 속성 {}이(가) 없습니다
 Nominal size	호칭경

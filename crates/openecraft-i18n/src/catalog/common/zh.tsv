@@ -395,6 +395,7 @@ No labeling scheme named {}	没有名为 {} 的标记方案
 No machine {}	机器 {} 不存在
 No macro named {}	没有名为 {} 的宏
 No page named {}	没有名为 {} 的页
+No page with id {}	不存在 ID 为 {} 的页
 No page {}	页 {} 不存在
 No part {}	没有部件 {}
 No part {} in the project	项目中没有部件 {}
@@ -413,6 +414,7 @@ No such page	该页不存在
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
+No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏
 No user defined property {}	用户定义属性 {} 不存在
 Nominal size	公称尺寸

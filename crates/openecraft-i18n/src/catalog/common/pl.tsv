@@ -405,6 +405,7 @@ No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
 No machine {}	Brak maszyny {}
 No macro named {}	Brak makra o nazwie {}
 No page named {}	Brak strony o nazwie {}
+No page with id {}	Brak strony o identyfikatorze {}
 No page {}	Brak strony {}
 No part {}	Brak artykułu {}
 No part {} in the project	Brak części {} w projekcie
@@ -423,6 +424,7 @@ No such page	Taka strona nie istnieje
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
+No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
 Nominal size	Średnica nominalna
