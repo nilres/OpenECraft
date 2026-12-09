@@ -368,7 +368,7 @@ Give either a page or a building and a level	请指定一个页，或一个建�
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	为建筑物设置或更改防雷系统：类别、引下线数量和导体部件；屋脊和斜脊上的接闪导体（平屋顶上为网格），带测试接头通往接地极的引下线；或将其删除
 Greatest distance of the conductor holders, mm (default 1000)	导体支架的最大间距，mm（默认 1000）
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	屋面挂钩沿导轨的最大间距（地面安装：立柱沿支架的最大间距），单位 mm
-Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm：1、2、4、8 或 16，编辑器在此页上捕捉到它；0：无自身栅格，使用用户的栅格大小
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it; 0: none of its own, the user's grid size applies	页面的栅格大小，单位 mm，为编辑器的栅格大小之一（视图 › 栅格大小），编辑器在此页上捕捉到它；0：无自身栅格，使用用户的栅格大小
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	将元素组合为可一起选择和移动的组件；不指定名称时，元素将脱离其组件
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	将机柜的程序作为作业移交生产：所有面和铜排的清单和程序
 Has a divider between power and signal cables	动力电缆与信号电缆之间有隔板
@@ -705,7 +705,7 @@ Only doors and windows open	只有门和窗可以开启
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	仅用于此类型的页：schematic、cover、report、mounting、overview、graphic 或 document
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
-Only schematic, overview and graphics pages keep a grid size	只有原理图页、总览页和图形页保留栅格大小
+Only schematic, overview and graphics pages keep a grid size	只有原理图页、概览页和图形页保留栅格大小
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
 Only the pages of this work area (list_structure)	仅限此工作区的页 (list_structure)

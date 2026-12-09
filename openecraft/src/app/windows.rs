@@ -512,6 +512,8 @@ impl App {
             let structures = self.session.prj.structures.clone();
             let reports = self.report_list("");
             let levels: Vec<(u64, String)> = self.session.prj.layout.buildings.iter().flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name)))).collect();
+            // The same rule as the Grid size menu and `set_page --grid`.
+            let grid_editable = self.page_editable();
             let sections = (!self.session.prj.sections.is_empty()).then(|| (self.section_choices(), openecraft_core::sections::of_page(&self.session.prj, pi)));
             egui::ScrollArea::vertical().id_salt("page_properties").show(ui, |ui| {
                 let prj = self.session.prj.legacy_mut();
@@ -525,6 +527,7 @@ impl App {
                     ui.text_edit_singleline(&mut pg.description);
                     ui.end_row();
                     ui.label(tr("Page type"));
+                    let kind = pg.kind;
                     egui::ComboBox::from_id_salt("pgkind").selected_text(pg.kind.label()).show_ui(ui, |ui| {
                         ui.selectable_value(&mut pg.kind, PageKind::Schematic, PageKind::Schematic.label());
                         ui.selectable_value(&mut pg.kind, PageKind::Overview, PageKind::Overview.label());
@@ -551,6 +554,9 @@ impl App {
                             }
                         }
                     });
+                    if pg.kind != kind {
+                        pg.set_kind(pg.kind);
+                    }
                     ui.end_row();
                 });
                 ui.horizontal(|ui| {
@@ -584,16 +590,7 @@ impl App {
                         ui.add(egui::DragValue::new(&mut pg.scale).range(0.001..=100_000.0).clamp_existing_to_range(false).speed(0.5).prefix("1 : "))
                             .on_hover_text(tr("Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it"));
                     });
-                    ui.horizontal(|ui| {
-                        ui.label(tr("Grid"));
-                        let shown = |g: f32| if g > 0.0 { format!("{g} mm") } else { tr("(your grid size)").to_string() };
-                        egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.own_grid().unwrap_or(0.0))).show_ui(ui, |ui| {
-                            ui.selectable_value(&mut pg.grid, 0.0, shown(0.0));
-                            for g in Page::GRIDS {
-                                ui.selectable_value(&mut pg.grid, g, shown(g));
-                            }
-                        }).response.on_hover_text(tr("A grid size the page keeps as its own; (your grid size): the page uses yours"));
-                    });
+                    page_grid_row(ui, pg, grid_editable);
                 }
                 if let PageKind::InstallationPlan(level) = pg.kind {
                     plan_page_options(ui, pg, &prj.layout, level);
@@ -687,6 +684,23 @@ impl App {
             None => {}
         }
     }
+}
+
+/// The Grid row of the page properties: the grid size the page keeps, changed only where the page
+/// may be edited (`editable`). Gives the response of its combo box.
+fn page_grid_row(ui: &mut egui::Ui, pg: &mut Page, editable: bool) -> egui::Response {
+    ui.horizontal(|ui| {
+        ui.label(tr("Grid"));
+        let shown = |g: f32| if g > 0.0 { format!("{g} mm") } else { tr("(your grid size)").to_string() };
+        ui.add_enabled_ui(editable, |ui| {
+            egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.own_grid().unwrap_or(0.0))).show_ui(ui, |ui| {
+                ui.selectable_value(&mut pg.grid, 0.0, shown(0.0));
+                for g in Page::GRIDS {
+                    ui.selectable_value(&mut pg.grid, g, shown(g));
+                }
+            }).response.on_hover_text(tr("A grid size the page keeps as its own; (your grid size): the page uses yours"))
+        }).inner
+    }).inner
 }
 
 #[cfg(test)]

@@ -1364,8 +1364,9 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
-    /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: only
-    /// these, so that the 4 mm connection points of the symbols stay on grid points (EPLAN's sizes).
+    /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: EPLAN's
+    /// sizes. On 8 and 16 mm some of the 4 mm connection points sit between grid points; the snap
+    /// lines catch them.
     pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
 
     /// The grid size the page keeps (`grid`); none when the user's applies. Checked here, the one
@@ -1373,6 +1374,15 @@ impl Page {
     /// NaN) or on a page that is no drawing gives the user's.
     pub fn own_grid(&self) -> Option<f32> {
         Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
+    }
+
+    /// Sets the type of the page; one that is no drawing keeps no grid size, which nothing could
+    /// show or clear there and which would come back with a drawing type.
+    pub fn set_kind(&mut self, kind: PageKind) {
+        self.kind = kind;
+        if !kind.is_drawing() {
+            self.grid = 0.0;
+        }
     }
 
     pub fn new(id: u64, name: &str, description: &str, kind: PageKind) -> Page {

@@ -106,6 +106,12 @@ impl App {
         !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
     }
 
+    /// The grid size of the session's page: its own or the user's. Worked out from the session, not
+    /// read from the editor, which follows the page only while it draws it.
+    pub(super) fn page_grid(&self) -> f32 {
+        self.editor.grid_for(self.session.prj.pages.get(self.session.page).and_then(Page::own_grid))
+    }
+
     /// Sets the grid size the page worked on keeps (0: none of its own) as one undo step.
     fn set_page_grid(&mut self, grid: f32) {
         use openecraft_core::engine::{Origin, PropRef, TypedOp, Value, PROJECT};
@@ -922,10 +928,9 @@ impl App {
                 self.cmd_button(ui, Cmd::LayersPane);
             }
             Cmd::GridSize => {
-                // A page that keeps a grid size of its own changes it; any other page the user's. Worked
-                // out from the session's page: the editor follows it only while the page is drawn.
+                // A page that keeps a grid size of its own changes it; any other page the user's.
                 let own = self.session.prj.pages.get(page).and_then(Page::own_grid);
-                let shown = self.editor.grid_for(own);
+                let shown = self.page_grid();
                 let editable = self.page_editable();
                 for g in Page::GRIDS {
                     let r = ui.add_enabled(editable || own.is_none(), egui::Button::selectable(shown == g, format!("{g:.0} mm")));

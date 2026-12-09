@@ -42,7 +42,7 @@ fn set_page_changes_its_fields_as_property_ops() {
 }
 
 /// F02.6: the grid size a page keeps is a property op of its own, undone exactly; 0 takes it
-/// away again, and a size the editor does not offer (review 15) is refused.
+/// away again, and a size the editor does not offer is refused.
 #[test]
 fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     let (p, prj) = setup();
@@ -65,7 +65,7 @@ fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     }
 }
 
-/// F02.6 review 9: a page that is no drawing keeps no grid size, which the editor could neither
+/// A page that is no drawing keeps no grid size, which the editor could neither
 /// show nor clear there; 0 is taken.
 #[test]
 fn set_page_refuses_a_grid_size_on_a_page_that_is_no_drawing() {

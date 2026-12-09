@@ -371,7 +371,7 @@ Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerr
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Antaa rakennukselle ukkossuojauksen tai muuttaa sitä: luokka, alastulojohtimien määrä ja johtimien osa; sieppausjohtimet harjoilla ja taitteilla (silmukka tasakatoilla), alastulojohtimet mittausliitoksin maadoituselektrodeille; tai poistaa sen
 Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden suurin väli, mm (oletus 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
-Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä: 1, 2, 4, 8 tai 16, johon editori kohdistaa sivulla; 0: ei omaa, käyttäjän ruudukon koko on voimassa
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä, jokin editorin ruudukon koista (Näytä › Ruudukon koko), johon editori kohdistaa sivulla; 0: ei omaa, käyttäjän ruudukon koko on voimassa
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Luovuttaa kotelon ohjelmat tuotantoon työnä: kaikkien sen pintojen ja kuparikiskojen manifesti ja ohjelmat
 Has a divider between power and signal cables	Teho- ja signaalikaapelien välissä on erotin
@@ -712,7 +712,7 @@ Only doors and windows open	Vain ovet ja ikkunat avautuvat
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Vain tämän tyyppisille sivuille: schematic, cover, report, mounting, overview, graphic tai document
 Only lines without a translation into this language	Vain rivit, joilla ei ole käännöstä tälle kielelle
 Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muuta mitään
-Only schematic, overview and graphics pages keep a grid size	Vain kytkentäkaavio-, yleiskuva- ja grafiikkasivut säilyttävät ruudukon koon
+Only schematic, overview and graphics pages keep a grid size	Vain piirikaavio-, yleiskatsaus- ja grafiikkasivut säilyttävät ruudukon koon
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)

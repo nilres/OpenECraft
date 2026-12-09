@@ -46,7 +46,7 @@ fn pages_are_saved_as_templates_with_their_content() {
     assert!(Library::from_json("42").is_err());
 }
 
-/// F02.6 review 5 / 8: a template keeps the grid size of its page and gives it to the pages made
+/// F02.6: a template keeps the grid size of its page and gives it to the pages made
 /// from it; a template file written before has none.
 #[test]
 fn a_template_carries_the_grid_size_of_its_page() {
@@ -63,4 +63,16 @@ fn a_template_carries_the_grid_size_of_its_page() {
     let at = insert(&mut prj, &old, 2);
     assert_eq!(prj.pages[at].own_grid(), None);
     assert!(!serde_json::to_string(&old).unwrap().contains("grid"));
+}
+
+/// F02.6: a size the page does not keep (none of the offered sizes, or a page that is no
+/// drawing) does not go into its template.
+#[test]
+fn a_template_leaves_out_a_grid_size_its_page_does_not_keep() {
+    let mut prj = Project::default();
+    prj.pages[0].grid = 3.7;
+    assert_eq!(from_page(&prj, 0, "Odd").grid, 0.0);
+    prj.pages[0].grid = 8.0;
+    prj.pages[0].kind = PageKind::Cover;
+    assert_eq!(from_page(&prj, 0, "Cover").grid, 0.0);
 }

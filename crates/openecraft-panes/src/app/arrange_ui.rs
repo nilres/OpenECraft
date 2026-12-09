@@ -4,9 +4,6 @@
 use openecraft_i18n::tr;
 use openecraft_core::arrange::Align;
 
-/// Grid sizes offered (mm): those a page can keep.
-pub const GRIDS: [f32; 5] = openecraft_core::model::Page::GRIDS;
-
 pub struct ArrangeUi {
     pub coord: String,
     pub core_labels: Option<(u64, u64, bool, f32)>,

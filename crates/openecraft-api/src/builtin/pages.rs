@@ -113,7 +113,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); empty = the project default")),
             optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
             optional("scale", Kind::Num, tr_const!("Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)")),
-            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies")),
+            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it; 0: none of its own, the user's grid size applies")),
             optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page; the devices on the page move along")),
             optional("function", Kind::Str, tr_const!("Function aspect (=) of the page; the devices on the page move along")),
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),

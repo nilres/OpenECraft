@@ -174,7 +174,7 @@ fn a_page_without_a_stored_grid_size_loads_and_saves_as_before() {
     assert_eq!(back, pg);
 }
 
-/// F02.6 review 1 / 9: a stored size is checked where it is read: one that is none of the sizes a
+/// F02.6: a stored size is checked where it is read: one that is none of the sizes a
 /// page can keep, not a number, or on a page that is no drawing gives the user's grid size.
 #[test]
 fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
@@ -187,5 +187,18 @@ fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
     pg.grid = 8.0;
     assert_eq!(pg.own_grid(), Some(8.0));
     pg.kind = PageKind::Cover;
+    assert_eq!(pg.own_grid(), None);
+}
+
+/// F02.6: a page that becomes no drawing drops its grid size, so it does not come back hidden
+/// when the page is a drawing again.
+#[test]
+fn a_page_that_becomes_no_drawing_drops_its_grid_size() {
+    let mut pg = Page { grid: 8.0, ..Page::default() };
+    pg.set_kind(PageKind::Graphic);
+    assert_eq!(pg.own_grid(), Some(8.0));
+    pg.set_kind(PageKind::Cover);
+    assert_eq!((pg.kind, pg.grid), (PageKind::Cover, 0.0));
+    pg.set_kind(PageKind::Schematic);
     assert_eq!(pg.own_grid(), None);
 }

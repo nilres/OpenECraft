@@ -28,3 +28,22 @@ fn project_property_renames_keep_the_value() {
     assert!(!rename_property(&mut props, "Missing", "Other".into()));
     assert_eq!(props, before);
 }
+
+/// F02.6: the Grid row of the page properties follows the rule of the Grid size menu and
+/// `set_page --grid`: a released page cannot take a grid size there.
+#[test]
+fn the_grid_row_cannot_change_a_released_page() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    for (locked, enabled) in [(true, false), (false, true)] {
+        let mut prj = Project::default();
+        prj.pages[0].locked = locked;
+        app.replace_project(prj, None);
+        app.session.page = 0;
+        let editable = app.page_editable();
+        let mut pg = app.session.prj.pages[0].clone();
+        let mut response = None;
+        ctx.run_ui(egui::RawInput::default(), |ui| response = Some(page_grid_row(ui, &mut pg, editable))).textures_delta.clear();
+        assert_eq!(response.unwrap().enabled(), enabled, "locked: {locked}");
+    }
+}

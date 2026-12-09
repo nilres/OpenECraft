@@ -50,7 +50,7 @@ fn a_hand_over_gives_the_users_grid_size_to_an_editor_on_a_page_of_its_own() {
     assert_eq!(second.grid, 1.0);
 }
 
-/// Review 3 / 4: the grid size of a page is known before the editor has drawn it: the menu shows
+/// The grid size of a page is known before the editor has drawn it: the menu shows
 /// and keeps the user's size on a page of none, not the size of the page drawn last.
 #[test]
 fn the_grid_size_of_a_page_not_drawn_yet_is_its_own_or_the_users() {
