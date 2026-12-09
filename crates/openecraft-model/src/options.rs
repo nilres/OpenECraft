@@ -127,6 +127,11 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
         if !in_pages(prj, id) {
             return Err(tr_fmt!("No page or page item with id {}", id));
         }
+        // A region gives structure and values to what lies in it: it stays in effect, so it
+        // cannot be parked with an option.
+        if prj.pages.iter().any(|pg| pg.regions.iter().any(|r| r.id == id)) {
+            return Err(tr_fmt!("Region {} cannot belong to a model option", id));
+        }
     }
     for o in &mut prj.model_options.options {
         for id in ids {

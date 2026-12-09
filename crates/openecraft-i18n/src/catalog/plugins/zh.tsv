@@ -405,7 +405,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	超链接 (URL)
 IP address or bus address	IP 地址或总线地址
 IT system with distributed neutral	带中性线的 IT 系统
-Id of a symbol on the page: its insertion point is asked	页面上符号的 id：使用它的插入点
+Id of a symbol on the page: the regions at its insertion point are listed	页面上符号的 id：列出其插入点处的区域
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	单个端子符号的 ID（见 get_strip）：层只设在该符号上，因此同一代号在多个层上的端子可以不同；跳线属于端子的键（代号@层）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
@@ -524,7 +524,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	列出对象的属性及其值和来源
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	列出属性定义（内置和用户定义）及其对象类别、组、类型和单位
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	列出页和楼层的参考图纸（其他专业的 DXF / DWG）及其放置和图层
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	列出页面（或所有页面）的区域及其轮廓、给出的内容和其中的设备
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	列出页面（或所有页面）的区域及其轮廓、给出的内容和获得它的设备
 Lists the report blocks with their report, scheme, groups and generated pages	列出报表块及其报表、方案、组和生成的页
 Lists the report schemes (named report forms) with their settings	列出报表方案（命名的报表表单）及其设置
 Lists the reports (built-in and of plugins): name for report and title	列出报表（内置和插件的）：用于 report 的名称和标题
@@ -881,7 +881,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	柜排左后角，单位 mm，向右
 Rear left corner of the line-up in mm, towards the front	柜排左后角，单位 mm，向前
 Reference drawing: its id, or its name if no other has it	参考图纸：其 ID，若无其他同名则为其名称
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	区域类型：structure_box (default), device_box, macro_box, mounting_panel 或自定义键
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	区域类型：structure_box (默认), device_box, macro_box, mounting_panel 或自定义键
 Regions	区域
 Relative humidity of the ambient air in % (0: no condensation check)	环境空气相对湿度，单位 %（0：不检查凝露）
 Release instead of freeze	释放而不是冻结
@@ -1343,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	接闪杆底部�
 {} and {} are needed together	{} 和 {} 需要同时指定
 {} cannot be bayed to itself	{} 不能与自身并柜
 {} cannot be mounted on the {}	{} 无法安装在 {} 上
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} 不能取区域的值：只有没有格式且允许按对象设值的设备和功能属性可以
 {} exists already: pass merge to make both one identifier	{} 已存在：指定 merge 可将两者合并为一个标识符
 {} has no enclosure bayed to its right side	{} 的右侧没有并柜的机柜
 {} has no enclosure system; give one	{} 没有机柜系统；请指定一个

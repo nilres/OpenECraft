@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adresse eller busadresse
 IT system with distributed neutral	IT-system med fremført nulleder
-Id of a symbol on the page: its insertion point is asked	Id på et symbol på siden: dets indsætningspunkt bruges
+Id of a symbol on the page: the regions at its insertion point are listed	Id på et symbol på siden: områderne ved dets indsætningspunkt vises
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id for ét klemmesymbol (se get_strip): dets etage sættes kun på dette symbol, så klemmer med samme betegnelse på flere etager kan være forskellige; en lus hører til klemmens nøgle (betegnelse@etage)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Viser et objekts egenskaber med deres værdier og deres oprindelse
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Viser egenskabsdefinitionerne (indbyggede og brugerdefinerede) med objektklasse, gruppe, type og enhed
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Viser referencetegningerne (DXF / DWG fra andre fag) for siderne og etagerne med deres placering og lag
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Viser områderne på en side (eller på alle sider) med deres omrids, hvad de giver, og enhederne i dem
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Viser områderne på en side (eller på alle sider) med deres omrids, hvad de giver, og de enheder, der får det
 Lists the report blocks with their report, scheme, groups and generated pages	Viser rapportblokkene med deres rapport, skema, grupper og genererede sider
 Lists the report schemes (named report forms) with their settings	Viser rapportskemaerne (navngivne rapportformularer) med deres indstillinger
 Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
 Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdetype: structure_box (default), device_box, macro_box, mounting_panel eller en egen nøgle
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdetype: structure_box (standard), device_box, macro_box, mounting_panel eller en egen nøgle
 Regions	Områder
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivelsesluftens relative luftfugtighed i % (0: ingen kontrol af kondensation)
 Release instead of freeze	Frigiv i stedet for at fastlåse
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	z for stangens fo
 {} and {} are needed together	{} og {} skal angives sammen
 {} cannot be bayed to itself	{} kan ikke sammenbygges med sig selv
 {} cannot be mounted on the {}	{} kan ikke monteres på {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} kan ikke få et områdes værdi: det kan kun egenskaber for enheder og funktioner uden format, der tillader en værdi pr. objekt
 {} exists already: pass merge to make both one identifier	{} findes allerede: angiv merge for at samle begge til én betegnelse
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammenbygget på sin højre side
 {} has no enclosure system; give one	{} har intet kapslingssystem; angiv et

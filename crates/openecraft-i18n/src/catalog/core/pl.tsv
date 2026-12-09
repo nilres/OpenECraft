@@ -31,6 +31,7 @@ A name expected instead of {}	Oczekiwano nazwy zamiast {}
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
+A region has at most {} corners	Obszar ma co najwyżej {} narożników
 A region needs at least 3 corners	Obszar wymaga co najmniej 3 narożników
 A room goes before or after another room	Pomieszczenie można przenieść tylko przed inne pomieszczenie lub za nie
 A room needs at least four walls	Pomieszczenie wymaga co najmniej czterech ścian
@@ -1542,6 +1543,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Odsyłacz do innej strony
 Region	Obszar
 Region {} and structure box {} on page {} overlap without one lying inside the other	Obszar {} i ramka struktury {} na stronie {} nakładają się, choć żadne nie leży w drugim
+Region {} cannot belong to a model option	Obszar {} nie może należeć do opcji modelu
 Region {} on page {}: {}	Obszar {} na stronie {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Obszary {} i {} na stronie {} nakładają się, choć żaden nie leży w drugim
 Relay / contactor coil	Cewka przekaźnika / stycznika
@@ -2263,6 +2265,7 @@ not routed: {}	nie poprowadzono: {}
 on the door	na drzwiach
 on the left	po lewej
 on the right	po prawej
+only the format number changed	zmienił się tylko numer formatu
 orange	pomarańczowy
 over the door hinge, direct	przez zawias drzwi, bezpośrednio
 over the door hinge, via cable ducts	przez zawias drzwi, kanałami kablowymi
@@ -2302,7 +2305,6 @@ yellow	żółty
 {} cannot be changed	Nie można zmienić {}
 {} cannot be removed	Nie można usunąć {}
 {} cannot be renamed	Nie można zmienić nazwy {}
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} nie może przejąć wartości obszaru: mogą to tylko właściwości urządzeń i funkcji bez formatu
 {} differences taken over	Przejęte różnice: {}
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}

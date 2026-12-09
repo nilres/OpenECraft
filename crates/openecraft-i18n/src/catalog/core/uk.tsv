@@ -31,6 +31,7 @@ A name expected instead of {}	Замість {} очікується ім’я
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A region has at most {} corners	Область має щонайбільше {} кутів
 A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Посилання на іншу сторінку
 Region	Область
 Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} і рамка структури {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
+Region {} cannot belong to a model option	Область {} не може належати до опції моделі
 Region {} on page {}: {}	Область {} на сторінці {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Області {} і {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Relay / contactor coil	Котушка реле / контактора
@@ -2245,6 +2247,7 @@ not routed: {}	не прокладено: {}
 on the door	на дверях
 on the left	ліворуч
 on the right	праворуч
+only the format number changed	змінився лише номер формату
 orange	помаранчевий
 over the door hinge, direct	через петлю дверей, напряму
 over the door hinge, via cable ducts	через петлю дверей, кабельними каналами
@@ -2284,7 +2287,6 @@ yellow	жовтий
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} не може отримувати значення області: це можуть лише властивості пристроїв і функцій без формату
 {} differences taken over	Перенесено відмінностей: {}
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}

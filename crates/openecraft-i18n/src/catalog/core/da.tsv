@@ -31,6 +31,7 @@ A name expected instead of {}	Der forventes et navn i stedet for {}
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
+A region has at most {} corners	Et område har højst {} hjørner
 A region needs at least 3 corners	Et område skal have mindst 3 hjørner
 A room goes before or after another room	Et rum flyttes før eller efter et andet rum
 A room needs at least four walls	Et rum skal have mindst fire vægge
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Henvisning til en anden side
 Region	Område
 Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} og strukturboksen {} på side {} overlapper, uden at den ene ligger i den anden
+Region {} cannot belong to a model option	Området {} kan ikke høre til en modelindstilling
 Region {} on page {}: {}	Område {} på side {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Områderne {} og {} på side {} overlapper, uden at det ene ligger i det andet
 Relay / contactor coil	Relæ- / kontaktorspole
@@ -2244,6 +2246,7 @@ not routed: {}	ikke ført: {}
 on the door	på døren
 on the left	til venstre
 on the right	til højre
+only the format number changed	kun formatnummeret blev ændret
 orange	orange
 over the door hinge, direct	over dørhængslet, direkte
 over the door hinge, via cable ducts	over dørhængslet, via kabelkanaler
@@ -2283,7 +2286,6 @@ yellow	gul
 {} cannot be changed	{} kan ikke ændres
 {} cannot be removed	{} kan ikke fjernes
 {} cannot be renamed	{} kan ikke omdøbes
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} kan ikke få et områdes værdi: det kan kun egenskaber for enheder og funktioner uden format
 {} differences taken over	{} forskelle overtaget
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}

@@ -31,6 +31,7 @@ A name expected instead of {}	Se așteaptă un nume în loc de {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
+A region has at most {} corners	O regiune are cel mult {} colțuri
 A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Trimitere la altă pagină
 Region	Regiune
 Region {} and structure box {} on page {} overlap without one lying inside the other	Regiunea {} și caseta de structură {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
+Region {} cannot belong to a model option	Regiunea {} nu poate aparține unei opțiuni de model
 Region {} on page {}: {}	Regiunea {} de pe pagina {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Regiunile {} și {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Relay / contactor coil	Bobină de releu / contactor
@@ -2245,6 +2247,7 @@ not routed: {}	nepozat: {}
 on the door	pe ușă
 on the left	la stânga
 on the right	la dreapta
+only the format number changed	s-a schimbat doar numărul formatului
 orange	portocaliu
 over the door hinge, direct	peste balamaua ușii, direct
 over the door hinge, via cable ducts	peste balamaua ușii, prin canale de cablu
@@ -2284,7 +2287,6 @@ yellow	galben
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} nu poate prelua valoarea unei regiuni: pot doar proprietățile dispozitivelor și funcțiilor fără format
 {} differences taken over	{} diferențe preluate
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}

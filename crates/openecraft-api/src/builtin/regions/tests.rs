@@ -134,3 +134,40 @@ fn a_device_is_listed_under_the_innermost_box_or_region_of_its_main_function() {
     let other = run(&p, &mut prj, "add_region", json!({ "page": "1", "points": [[280, 230], [320, 230], [320, 270], [280, 270]], "location": "X" })).unwrap();
     assert_eq!(other["devices"], json!([]));
 }
+
+#[test]
+fn a_value_can_always_be_removed_and_the_flag_is_refused_where_it_cannot_apply() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let mut run = |name: &str, args: Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    let square = json!([[0, 0], [20, 0], [20, 20], [0, 20]]);
+    let r = run("add_region", json!({ "page": "1", "points": square, "values": { "user.zone": "Z1", "user.area": "" } })).unwrap();
+    // The property no longer takes region values: its value is still removed, by null or "".
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": false })).unwrap();
+    assert!(run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": "Z2" } })).is_err());
+    let r = run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": null, "user.gone": "" } })).unwrap();
+    assert_eq!(r["values"], json!({}));
+    // Asking for the flag where it cannot apply is refused; a redefinition keeping it drops it.
+    let err = run("define_property", json!({ "key": "user.plan", "name": "Plan", "class": "function", "overrides": "project", "inherit_from_region": true })).unwrap_err();
+    assert!(err.contains("per object"), "{err}");
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    let d = run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "overrides": "project" })).unwrap();
+    assert_eq!(d["inherit_from_region"], false);
+}
+
+#[test]
+fn a_region_with_values_lists_the_devices_that_take_one_of_them() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    run(&p, &mut prj, "define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    run(&p, &mut prj, "define_property", json!({ "key": "user.hall", "name": "Hall", "class": "function", "inherit_from_region": true })).unwrap();
+    run(&p, &mut prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 50, "y": 50 })).unwrap();
+    let outer = run(&p, &mut prj, "add_region", json!({ "page": "1", "points": [[0, 0], [200, 0], [200, 200], [0, 200]], "values": { "user.hall": "H1" } })).unwrap();
+    // An inner region with another key: the device still takes the hall of the outer one.
+    let inner = run(&p, &mut prj, "add_region", json!({ "page": "1", "points": [[20, 20], [80, 20], [80, 80], [20, 80]], "values": { "user.zone": "Z1" } })).unwrap();
+    assert_eq!(inner["devices"], json!(["-K1"]));
+    let list = run(&p, &mut prj, "list_regions", json!({})).unwrap();
+    let outer = list.as_array().unwrap().iter().find(|r| r["id"] == outer["id"]).unwrap();
+    assert_eq!(outer["devices"], json!(["-K1"]));
+}

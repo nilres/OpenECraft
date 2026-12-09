@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlänk (URL)
 IP address or bus address	IP-adress eller bussadress
 IT system with distributed neutral	IT-system med distribuerad neutralledare
-Id of a symbol on the page: its insertion point is asked	Id för en symbol på sidan: dess insättningspunkt används
+Id of a symbol on the page: the regions at its insertion point are listed	Id för en symbol på sidan: områdena vid dess insättningspunkt listas
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id för en plintsymbol (se get_strip): dess våning sätts bara på den symbolen, så plintar med samma beteckning på flera våningar kan skilja sig; en bygel hör till plintens nyckel (beteckning@våning)
 Id of the door or window (as listed by list_rooms)	Id för dörren eller fönstret (som list_rooms listar)
 Id of the panel item (from mounting_list)	Layoutobjektets ID (från mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Listar egenskaperna för ett objekt med deras värden och ursprung
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listar egenskapsdefinitionerna (inbyggda och användardefinierade) med objektklass, grupp, typ och enhet
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Listar referensritningarna (DXF / DWG från andra discipliner) för sidorna och våningarna med deras placering och lager
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Listar områdena på en sida (eller på alla sidor) med deras kontur, vad de ger och apparaterna i dem
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Listar områdena på en sida (eller på alla sidor) med deras kontur, vad de ger och apparaterna som får det
 Lists the report blocks with their report, scheme, groups and generated pages	Listar rapportblocken med deras rapport, schema, grupper och genererade sidor
 Lists the report schemes (named report forms) with their settings	Listar rapportschemana (namngivna rapportformulär) med deras inställningar
 Lists the reports (built-in and of plugins): name for report and title	Listar rapporterna (inbyggda och från plugins): namn för report och titel
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Skåpsradens bakre vänstra hörn i mm, åt höger
 Rear left corner of the line-up in mm, towards the front	Skåpsradens bakre vänstra hörn i mm, framåt
 Reference drawing: its id, or its name if no other has it	Referensritning: dess id, eller dess namn om ingen annan har det
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdestyp: structure_box (default), device_box, macro_box, mounting_panel eller en egen nyckel
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdestyp: structure_box (standard), device_box, macro_box, mounting_panel eller en egen nyckel
 Regions	Områden
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivningsluftens relativa fuktighet i % (0: ingen kondenskontroll)
 Release instead of freeze	Frigör i stället för att frysa
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} and {} are needed together	{} och {} krävs tillsammans
 {} cannot be bayed to itself	{} kan inte byggas samman med sig själv
 {} cannot be mounted on the {}	{} kan inte monteras på {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} kan inte få ett områdes värde: det kan bara egenskaper för apparater och funktioner utan format som tillåter ett värde per objekt
 {} exists already: pass merge to make both one identifier	{} finns redan: ange merge för att slå ihop båda till en beteckning
 {} has no enclosure bayed to its right side	{} har ingen kapsling sammanbyggd på sin högra sida
 {} has no enclosure system; give one	{} har inget kapslingssystem; ange ett

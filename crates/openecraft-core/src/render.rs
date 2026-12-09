@@ -369,8 +369,8 @@ pub fn draw_structure_box(d: &mut dyn Draw, b: &structure::StructureBox, ink: In
     }
 }
 
-/// Outline of a region (dash-dot) with its name and the identifiers it gives beside its
-/// first corner.
+/// Outline of a region (dash-dot) with its name and the identifiers it gives inside it at its
+/// top left ([`crate::model::region::Region::label_pos`]).
 pub fn draw_region(d: &mut dyn Draw, r: &crate::model::region::Region, ink: Ink) {
     let n = r.polygon.len();
     if n < 2 {
@@ -379,7 +379,7 @@ pub fn draw_region(d: &mut dyn Draw, r: &crate::model::region::Region, ink: Ink)
     for i in 0..n {
         dash_dot(d, r.polygon[i], r.polygon[(i + 1) % n], SYMBOL_W, ink);
     }
-    let at = r.polygon[0] + p(1.0, 1.0);
+    let at = r.label_pos();
     let lines = [r.identifiers(), r.name.clone()];
     for (i, l) in lines.iter().filter(|l| !l.is_empty()).enumerate() {
         d.text(p(at.x, at.y + i as f32 * TAG_SIZE * 1.35), l, TAG_SIZE, Anchor::Left, VAnchor::Top, ink);

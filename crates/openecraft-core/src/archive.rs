@@ -240,6 +240,10 @@ pub fn convert(text: &str) -> Result<(Project, Conversion), String> {
             steps.push(tr_fmt!("{} device, cable and harness names saved as rows", names));
         }
     }
+    if from < 9 && steps.is_empty() {
+        // Format 9 adds regions, which older files do not have: nothing to convert.
+        steps.push(tr("only the format number changed").into());
+    }
     Ok((prj, Conversion { from, steps }))
 }
 

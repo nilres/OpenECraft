@@ -7,11 +7,14 @@ use super::properties::Values;
 use super::structure::Dt;
 use super::Page;
 use crate::geom::{dist_to_segment, P, R};
-use openecraft_i18n::tr;
+use openecraft_i18n::{tr, tr_fmt};
 use serde::{Deserialize, Serialize};
 
 /// The kind of a region without one: a structure box.
 pub const STRUCTURE_BOX: &str = "structure_box";
+
+/// The most corners an outline may have: its checks compare every edge with every other.
+pub const MAX_CORNERS: usize = 1000;
 
 /// A region on a page: the objects whose insertion point lies inside `polygon` (edges included)
 /// take the aspects of `assigns` instead of the page's and, for properties that opt in
@@ -74,6 +77,24 @@ impl Region {
         overlaps(&self.polygon, other)
     }
 
+    /// Whether a crossing selection window `w` touches the outline or its inside (not only its
+    /// bounds): a corner of one lies in the other or an edge of the outline meets the window.
+    pub fn touches(&self, w: R) -> bool {
+        let corners = [w.min, P { x: w.max.x, y: w.min.y }, w.max, P { x: w.min.x, y: w.max.y }];
+        self.polygon.iter().any(|q| w.contains(*q)) || corners.iter().any(|q| self.contains(*q)) || edges(&self.polygon).any(|(a, b)| edges(&corners).any(|(c, d)| segments_meet(a, b, c, d)))
+    }
+
+    /// Where the label starts: inside the outline at its top left, whatever corner the outline
+    /// starts with (the top left of the bounds, else the top left corner, else any corner,
+    /// moved 1 mm inwards; the middle of the bounds as the last resort).
+    pub fn label_pos(&self) -> P {
+        let b = self.bounds();
+        let inward = |q: P| [P { x: q.x + 1.0, y: q.y + 1.0 }, P { x: q.x - 1.0, y: q.y + 1.0 }, P { x: q.x + 1.0, y: q.y - 1.0 }, P { x: q.x - 1.0, y: q.y - 1.0 }];
+        let mut corners = self.polygon.clone();
+        corners.sort_by(|a, c| (a.y, a.x).partial_cmp(&(c.y, c.x)).unwrap_or(std::cmp::Ordering::Equal));
+        std::iter::once(b.min).chain(corners).flat_map(inward).find(|q| strictly_inside(&self.polygon, *q)).unwrap_or_else(|| b.center())
+    }
+
     /// Whether `q` lies on the outline.
     pub fn on_outline(&self, q: P) -> bool {
         on_outline(&self.polygon, q)
@@ -82,6 +103,11 @@ impl Region {
     /// Whether the region gives a structure identifier.
     pub fn gives_structure(&self) -> bool {
         !self.assigns.structure().is_empty()
+    }
+
+    /// How messages and lists name the region: its name, else its identifiers, else its id.
+    pub fn title(&self) -> String {
+        [self.name.clone(), self.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| self.id.to_string())
     }
 
     /// The identifiers the region gives, e.g. `=A1+CAB1` (empty if none).
@@ -133,14 +159,38 @@ fn segments_cross(a: P, b: P, c: P, d: P) -> bool {
     ((d1 > 0.0 && d2 < 0.0) || (d1 < 0.0 && d2 > 0.0)) && ((d3 > 0.0 && d4 < 0.0) || (d3 < 0.0 && d4 > 0.0))
 }
 
+/// Whether the segments cross, touch or overlap on a line.
+fn segments_meet(a: P, b: P, c: P, d: P) -> bool {
+    segments_cross(a, b, c, d) || [dist_to_segment(a, c, d), dist_to_segment(b, c, d), dist_to_segment(c, a, b), dist_to_segment(d, a, b)].iter().any(|x| *x < 0.01)
+}
+
 /// Whether an edge of one outline crosses an edge of the other.
 fn crosses(a: &[P], b: &[P]) -> bool {
     edges(a).any(|(p1, p2)| edges(b).any(|(q1, q2)| segments_cross(p1, p2, q1, q2)))
 }
 
-/// Whether the outline `b` lies inside the outline `a` (touching included).
+/// Whether the outline `b` lies inside the outline `a` (touching included). Besides its corners
+/// the middle of every piece of an edge of `b` between the corners of `a` on it must lie in `a`:
+/// an edge of `b` that only touches `a` at corners or runs along an edge of `a` may still leave it
+/// (the notch of a U).
 pub fn encloses(a: &[P], b: &[P]) -> bool {
-    !b.is_empty() && b.iter().all(|q| contains(a, *q)) && !crosses(a, b)
+    if b.is_empty() || crosses(a, b) || !b.iter().all(|q| contains(a, *q)) {
+        return false;
+    }
+    edges(b).all(|(p, q)| {
+        let d = q - p;
+        let l2 = d.x * d.x + d.y * d.y;
+        if l2 <= f32::EPSILON {
+            return true;
+        }
+        let mut ts: Vec<f32> = a.iter().filter(|v| dist_to_segment(**v, p, q) < 0.01).map(|v| ((v.x - p.x) * d.x + (v.y - p.y) * d.y) / l2).collect();
+        ts.extend([0.0, 1.0]);
+        ts.sort_by(f32::total_cmp);
+        ts.windows(2).all(|w| {
+            let t = (w[0] + w[1]) * 0.5;
+            contains(a, P { x: p.x + d.x * t, y: p.y + d.y * t })
+        })
+    })
 }
 
 /// Whether `q` lies inside the outline and not on it.
@@ -165,11 +215,15 @@ pub fn overlaps(a: &[P], b: &[P]) -> bool {
     crosses(a, b) || samples(b).any(|q| strictly_inside(a, q)) || samples(a).any(|q| strictly_inside(b, q))
 }
 
-/// Refuses an outline that is no region: fewer than 3 corners, a coordinate that is no finite
-/// number, no area, or edges that cross each other.
+/// Refuses an outline that is no region: fewer than 3 or more than [`MAX_CORNERS`] corners, a
+/// coordinate that is no finite number, no area, or edges that cross, touch or run over each
+/// other (a retraced edge would count its area twice and its inside as outside).
 pub fn check_polygon(poly: &[P]) -> Result<(), String> {
     if poly.len() < 3 {
         return Err(tr("A region needs at least 3 corners").into());
+    }
+    if poly.len() > MAX_CORNERS {
+        return Err(tr_fmt!("A region has at most {} corners", MAX_CORNERS));
     }
     if poly.iter().any(|q| !q.x.is_finite() || !q.y.is_finite()) {
         return Err(tr("A corner of the region is no finite number").into());
@@ -178,13 +232,19 @@ pub fn check_polygon(poly: &[P]) -> Result<(), String> {
         return Err(tr("The outline of the region encloses no area").into());
     }
     let n = poly.len();
+    let crossed = || Err(tr("The outline of the region crosses itself").into());
     for i in 0..n {
+        let (a, b, c) = (poly[i], poly[(i + 1) % n], poly[(i + 2) % n]);
+        // A corner on no edge of its own, and an edge that turns back on the one before.
+        if dist_to_segment(a, b, b) < 0.01 || dist_to_segment(c, a, b) < 0.01 || dist_to_segment(a, b, c) < 0.01 {
+            return crossed();
+        }
         for j in i + 2..n {
             if i == 0 && j == n - 1 {
                 continue;
             }
-            if segments_cross(poly[i], poly[(i + 1) % n], poly[j], poly[(j + 1) % n]) {
-                return Err(tr("The outline of the region crosses itself").into());
+            if segments_meet(poly[i], poly[(i + 1) % n], poly[j], poly[(j + 1) % n]) {
+                return crossed();
             }
         }
     }

@@ -87,9 +87,10 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut};
 /// structure identifier ([`crate::structure::segments`]), 6 the identifiers of pages and
 /// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
-/// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
-/// ([`crate::archive::convert`]).
-pub const FORMAT: u32 = 8;
+/// ([`crate::names`]), 9 regions ([`region`]), whose identifiers are written by row as well:
+/// a version of format 8 would keep them as unknown data and drop their rows. Files of the
+/// formats 0 to 8 are converted when opened ([`crate::archive::convert`]).
+pub const FORMAT: u32 = 9;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);

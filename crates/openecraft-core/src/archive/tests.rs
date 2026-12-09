@@ -437,3 +437,16 @@ fn file_format_reads_the_top_level_format() {
     assert_eq!(file_format(b"PK not json"), 0);
     assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::FORMAT + 1).as_bytes()).is_err());
 }
+
+#[test]
+fn a_file_of_format_8_opens_and_is_saved_in_format_9_for_its_regions() {
+    let mut prj = crate::model::Project::default();
+    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), "\"format\": 8,", 1);
+    let (back, conv) = convert(&text).unwrap();
+    assert_eq!((conv.from, conv.steps.len()), (8, 1));
+    assert!(conv.message().unwrap().contains(&format!("{FORMAT}")));
+    assert_eq!(back.pages.len(), prj.pages.len());
+    // A version of format 8 refuses what this one writes instead of dropping the rows of regions.
+    prj.pages[0].regions.push(crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() });
+    assert!(prj.to_json().contains("\"format\": 9,"));
+}

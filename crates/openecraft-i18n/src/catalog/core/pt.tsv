@@ -31,6 +31,7 @@ A name expected instead of {}	Um nome é esperado em vez de {}
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A plot boundary has at least three corners	Um limite de terreno tem pelo menos três vértices
 A port cannot be connected to itself	Uma porta não pode ser conectada a si mesma
+A region has at most {} corners	Uma região tem no máximo {} cantos
 A region needs at least 3 corners	Uma região precisa de pelo menos 3 cantos
 A room goes before or after another room	Uma sala vai antes ou depois de outra sala
 A room needs at least four walls	Uma sala precisa de pelo menos quatro paredes
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Referência a outra página
 Region	Região
 Region {} and structure box {} on page {} overlap without one lying inside the other	A região {} e a caixa de estrutura {} na página {} se sobrepõem sem que uma esteja dentro da outra
+Region {} cannot belong to a model option	A região {} não pode pertencer a uma opção de modelo
 Region {} on page {}: {}	Região {} na página {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	As regiões {} e {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Relay / contactor coil	Bobina de relé / contator
@@ -2245,6 +2247,7 @@ not routed: {}	não roteado: {}
 on the door	na porta
 on the left	à esquerda
 on the right	à direita
+only the format number changed	apenas o número do formato mudou
 orange	laranja
 over the door hinge, direct	pela dobradiça da porta, direto
 over the door hinge, via cable ducts	pela dobradiça da porta, pelas canaletas
@@ -2284,7 +2287,6 @@ yellow	amarelo
 {} cannot be changed	{} não pode ser alterado
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} não pode receber o valor de uma região: só propriedades de dispositivos e funções sem formato podem
 {} differences taken over	{} diferenças aplicadas
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}

@@ -811,6 +811,34 @@ fn window_and_crossing_selection_edge_cases() {
 }
 
 #[test]
+fn a_crossing_window_selects_structure_boxes_and_regions_only_across_their_outline() {
+    use openecraft_core::model::region::Region;
+    use openecraft_core::structure::StructureBox;
+    let mut prj = Project::default();
+    prj.pages[0].structure_boxes.push(StructureBox { id: 7, a: p(20.0, 20.0), b: p(80.0, 80.0), ..Default::default() });
+    // An L with the bottom right cut away.
+    let l = vec![p(100.0, 100.0), p(200.0, 100.0), p(200.0, 150.0), p(150.0, 150.0), p(150.0, 200.0), p(100.0, 200.0)];
+    prj.pages[0].regions.push(Region { id: 8, polygon: l, ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    // From the right inside the box and inside the region: neither is selected.
+    drag(&mut ed, &ctx, &mut prj, 0, p(60.0, 40.0), p(40.0, 60.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    drag(&mut ed, &ctx, &mut prj, 0, p(130.0, 110.0), p(110.0, 130.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    // In the cut-away corner of the region: inside its bounds, outside its outline.
+    drag(&mut ed, &ctx, &mut prj, 0, p(190.0, 170.0), p(170.0, 190.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    // Across the outlines: selected.
+    drag(&mut ed, &ctx, &mut prj, 0, p(90.0, 40.0), p(70.0, 60.0));
+    assert_eq!(ed.selection, BTreeSet::from([7]));
+    drag(&mut ed, &ctx, &mut prj, 0, p(160.0, 90.0), p(140.0, 110.0));
+    assert_eq!(ed.selection, BTreeSet::from([8]));
+}
+
+#[test]
 fn hints_name_the_device_and_the_users_keys() {
     let mut ed = Editor::default();
     ed.set_tool(Tool::Place("coil"));

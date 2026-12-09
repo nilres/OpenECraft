@@ -52,6 +52,7 @@ A paper space layout per page (AutoCAD 2004) instead of the pages side by side i
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
 A port cannot be connected to itself	Ein Port kann nicht mit sich selbst verbunden werden	Un port ne peut pas être relié à lui-même	Un puerto no se puede conectar consigo mismo
+A region has at most {} corners	Eine Region hat höchstens {} Ecken	Une région a au plus {} sommets	Una región tiene como máximo {} esquinas
 A region needs at least 3 corners	Eine Region braucht mindestens 3 Ecken	Une région a besoin d'au moins 3 sommets	Una región necesita al menos 3 esquinas
 A room goes before or after another room	Ein Raum kommt vor oder hinter einen anderen Raum	Une salle se place avant ou après une autre salle	Una sala va antes o después de otra sala
 A room needs at least four walls	Ein Raum braucht mindestens vier Wände	Une salle doit avoir au moins quatre murs	Una sala necesita al menos cuatro paredes
@@ -1560,7 +1561,7 @@ Page {} is locked	Seite {} ist gesperrt	La page {} est verrouillée	La página {
 Page {} is out in subproject {}: insert or discard the subproject first	Seite {} ist in das Teilprojekt {} ausgelagert: fügen Sie das Teilprojekt zuerst wieder ein oder verwerfen Sie es	La page {} est sortie dans le sous-projet {} : réinsérez ou abandonnez d'abord le sous-projet	La página {} está fuera en el subproyecto {}: inserte o descarte primero el subproyecto
 Page {} is released: unlock it to rename its devices	Seite {} ist freigegeben: Entsperren Sie sie, um ihre Betriebsmittel umzubenennen	La page {} est validée : déverrouillez-la pour renommer ses appareils	La página {} está liberada: desbloquéela para renombrar sus dispositivos
 Page {} shows an enclosure that no longer exists	Seite {} zeigt ein Gehäuse, das nicht mehr existiert	La page {} montre une armoire qui n'existe plus	La página {} muestra un armario que ya no existe
-Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Seite {}: Ein Strukturkennzeichen der Seite, einer Strukturbox oder einer Region nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Page {} : un identifiant de structure de la page, d'un cadre de structure ou d'une région désigne la ligne {}, absente du fichier : à redéfinir	Página {}: un identificador de estructura de la página, de un cuadro de estructura o de una región nombra la fila {}, que falta en el archivo: vuelva a definirlo
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Seite {}: Ein Strukturkennzeichen der Seite, eines Strukturkastens oder einer Region nennt die Zeile {}, die in der Datei fehlt: Bitte erneut setzen	Page {} : un identifiant de structure de la page, d'un cadre de structure ou d'une région désigne la ligne {}, absente du fichier : à redéfinir	Página {}: un identificador de estructura de la página, de un recuadro de estructura o de una región nombra la fila {}, que falta en el archivo: vuelva a definirlo
 Page {}: its enclosure no longer exists	Seite {}: ihr Gehäuse existiert nicht mehr	Page {} : son armoire n'existe plus	Página {}: su envolvente ya no existe
 Page {}: mounting layout pages stay in the main project	Seite {}: Aufbauplan-Seiten bleiben im Hauptprojekt	Page {} : les pages d'implantation restent dans le projet principal	Página {}: las páginas de montaje permanecen en el proyecto principal
 Page {}: unknown symbol {}	Seite {}: unbekanntes Symbol {}	Page {} : symbole inconnu {}	Página {}: símbolo desconocido {}
@@ -1821,6 +1822,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Verweis auf eine andere Seite	Renvoi vers une autre page	Referencia a otra página
 Region	Region	Région	Región
 Region {} and structure box {} on page {} overlap without one lying inside the other	Die Region {} und der Strukturkasten {} auf Seite {} überlappen sich, ohne dass eines im anderen liegt	La région {} et le cadre de structure {} de la page {} se chevauchent sans que l'un soit à l'intérieur de l'autre	La región {} y el recuadro de estructura {} de la página {} se solapan sin que uno esté dentro del otro
+Region {} cannot belong to a model option	Die Region {} kann nicht zu einer Modelloption gehören	La région {} ne peut pas appartenir à une option de modèle	La región {} no puede pertenecer a una opción de modelo
 Region {} on page {}: {}	Region {} auf Seite {}: {}	Région {} de la page {} : {}	Región {} de la página {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Die Regionen {} und {} auf Seite {} überlappen sich, ohne dass eine in der anderen liegt	Les régions {} et {} de la page {} se chevauchent sans que l'une soit à l'intérieur de l'autre	Las regiones {} y {} de la página {} se solapan sin que una esté dentro de la otra
 Relay / contactor coil	Relais- / Schützspule	Bobine de relais / contacteur	Bobina de relé / contactor
@@ -2706,6 +2708,7 @@ olive	oliv	olive	oliva
 on the door	auf der Tür	sur la porte	en la puerta
 on the left	links	à gauche	a la izquierda
 on the right	rechts	à droite	a la derecha
+only the format number changed	nur die Formatnummer hat sich geändert	seul le numéro de format a changé	solo cambió el número de formato
 orange	orange	orange	naranja
 over the door hinge, direct	über das Türscharnier, direkt	par la charnière de porte, direct	por la bisagra de la puerta, directo
 over the door hinge, via cable ducts	über das Türscharnier, durch Kabelkanäle	par la charnière de porte, via les goulottes	por la bisagra de la puerta, por canaletas
@@ -2758,7 +2761,6 @@ yellow	gelb	jaune	amarillo
 {} cannot be changed for the project	{} kann nicht für das Projekt geändert werden	{} ne peut pas être modifié pour le projet	{} no se puede cambiar para el proyecto
 {} cannot be removed	{} kann nicht entfernt werden	{} ne peut pas être supprimé	{} no se puede quitar
 {} cannot be renamed	{} kann nicht umbenannt werden	{} ne peut pas être renommé	{} no se puede renombrar
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} kann den Wert einer Region nicht übernehmen: Das können nur Eigenschaften von Betriebsmitteln und Funktionen ohne Format	{} ne peut pas prendre la valeur d'une région : seules les propriétés des appareils et des fonctions sans format le peuvent	{} no puede tomar el valor de una región: solo pueden hacerlo las propiedades de dispositivos y funciones sin formato
 {} connection markers, {} placeholders and {} transfers on the schematic pages were left out	{} Verbindungsmarken, {} Platzhalter und {} Übergaben auf den Stromlaufplanseiten wurden ausgelassen	{} repères de connexion, {} espaces réservés et {} reports sur les pages de schéma ont été ignorés	{} marcas de conexión, {} marcadores de posición y {} transferencias en las páginas de esquema se omitieron
 {} custom property values moved to property rows	{} Werte benutzerdefinierter Eigenschaften wurden in Eigenschaftszeilen verschoben	{} valeurs de propriétés personnalisées déplacées vers des lignes de propriétés	{} valores de propiedades personalizadas movidos a filas de propiedades
 {} device, cable and harness names saved as rows	{} Namen von Geräten, Kabeln und Kabelbäumen als Zeilen gespeichert	{} noms d'appareils, de câbles et de faisceaux enregistrés en lignes	{} nombres de aparatos, cables y mazos guardados como filas

@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Гиперссылка (URL)
 IP address or bus address	IP-адрес или адрес на шине
 IT system with distributed neutral	Система IT с распределённой нейтралью
-Id of a symbol on the page: its insertion point is asked	Id символа на странице: берётся его точка вставки
+Id of a symbol on the page: the regions at its insertion point are listed	Id символа на странице: перечисляются области в его точке вставки
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id одного символа клеммы (см. get_strip): ярус задаётся только на этом символе, так что клеммы с одним обозначением на нескольких ярусах могут различаться; перемычка принадлежит ключу клеммы (обозначение@ярус)
 Id of the door or window (as listed by list_rooms)	Id двери или окна (как в list_rooms)
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Выводит список свойств объекта с их значениями и источником
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Выводит список определений свойств (встроенных и пользовательских) с классом объекта, группой, типом и единицей измерения
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Перечисляет опорные чертежи (DXF / DWG других специальностей) страниц и уровней с их размещением и слоями
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Перечисляет области страницы (или всех страниц) с их контуром, тем, что они задают, и устройствами в них
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Перечисляет области страницы (или всех страниц) с их контуром, тем, что они задают, и устройствами, которые это получают
 Lists the report blocks with their report, scheme, groups and generated pages	Выводит список блоков отчётов с их отчётом, схемой, группами и созданными листами
 Lists the report schemes (named report forms) with their settings	Выводит список схем отчётов (именованных форм отчётов) с их настройками
 Lists the reports (built-in and of plugins): name for report and title	Выводит список отчётов (встроенных и из плагинов): имя для report и заголовок
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Задний левый угол ряда корпусов в мм, вправо
 Rear left corner of the line-up in mm, towards the front	Задний левый угол ряда корпусов в мм, вперёд
 Reference drawing: its id, or its name if no other has it	Опорный чертёж: его id или его имя, если его нет у другого
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Тип области: structure_box (default), device_box, macro_box, mounting_panel или собственный ключ
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Тип области: structure_box (по умолчанию), device_box, macro_box, mounting_panel или собственный ключ
 Regions	Области
 Relative humidity of the ambient air in % (0: no condensation check)	Относительная влажность окружающего воздуха в % (0: без проверки конденсации)
 Release instead of freeze	Освободить вместо фиксации
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} and {} are needed together	{} и {} требуются вместе
 {} cannot be bayed to itself	{} нельзя пристыковать к самому себе
 {} cannot be mounted on the {}	{} нельзя установить на: {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} не может получать значение области: это могут только свойства устройств и функций без формата, допускающие значение для объекта
 {} exists already: pass merge to make both one identifier	{} уже существует: укажите merge, чтобы объединить оба в один идентификатор
 {} has no enclosure bayed to its right side	К {} справа не пристыкован ни один шкаф
 {} has no enclosure system; give one	У {} нет системы корпусов; укажите её

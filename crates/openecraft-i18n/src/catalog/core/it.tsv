@@ -31,6 +31,7 @@ A name expected instead of {}	È atteso un nome al posto di {}
 A pipe run turns at right angles	Un percorso tubazioni gira ad angolo retto
 A plot boundary has at least three corners	Un confine del lotto ha almeno tre vertici
 A port cannot be connected to itself	Una porta non può essere collegata a se stessa
+A region has at most {} corners	Una regione ha al massimo {} vertici
 A region needs at least 3 corners	Una regione richiede almeno 3 vertici
 A room goes before or after another room	Un locale va prima o dopo un altro locale
 A room needs at least four walls	Un locale richiede almeno quattro pareti
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Rimando a un'altra pagina
 Region	Regione
 Region {} and structure box {} on page {} overlap without one lying inside the other	La regione {} e il riquadro di struttura {} nella pagina {} si sovrappongono senza che uno sia dentro l'altro
+Region {} cannot belong to a model option	La regione {} non può appartenere a un'opzione di modello
 Region {} on page {}: {}	Regione {} nella pagina {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Le regioni {} e {} nella pagina {} si sovrappongono senza che una sia dentro l'altra
 Relay / contactor coil	Bobina relè / contattore
@@ -2245,6 +2247,7 @@ not routed: {}	non instradato: {}
 on the door	sulla porta
 on the left	a sinistra
 on the right	a destra
+only the format number changed	è cambiato solo il numero di formato
 orange	arancione
 over the door hinge, direct	attraverso la cerniera della porta, diretto
 over the door hinge, via cable ducts	attraverso la cerniera della porta, tramite canaline
@@ -2284,7 +2287,6 @@ yellow	giallo
 {} cannot be changed	{} non può essere modificato
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} non può prendere il valore di una regione: possono farlo solo le proprietà di dispositivi e funzioni senza formato
 {} differences taken over	{} differenze acquisite
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}

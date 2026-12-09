@@ -31,6 +31,7 @@ A name expected instead of {}	Odotetaan nimeä eikä {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
+A region has at most {} corners	Alueella on enintään {} kulmaa
 A region needs at least 3 corners	Alue tarvitsee vähintään 3 kulmaa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Viittaus toiselle sivulle
 Region	Alue
 Region {} and structure box {} on page {} overlap without one lying inside the other	Alue {} ja rakennelaatikko {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
+Region {} cannot belong to a model option	Alue {} ei voi kuulua malliasetukseen
 Region {} on page {}: {}	Alue {} sivulla {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Alueet {} ja {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Relay / contactor coil	Releen / kontaktorin kela
@@ -2247,6 +2249,7 @@ not routed: {}	ei reititetty: {}
 on the door	ovessa
 on the left	vasemmalla
 on the right	oikealla
+only the format number changed	vain muodon numero muuttui
 orange	oranssi
 over the door hinge, direct	oven saranan yli, suoraan
 over the door hinge, via cable ducts	oven saranan yli, johtokourujen kautta
@@ -2286,7 +2289,6 @@ yellow	keltainen
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} ei voi saada alueen arvoa: vain laitteiden ja toimintojen ominaisuudet ilman muotoa voivat
 {} differences taken over	{} eroa otettu käyttöön
 {} does not take these values	{} ei hyväksy näitä arvoja
 {} does not take {} and {}	{} ei hyväksy arvoja {} ja {}

@@ -563,13 +563,6 @@ impl StructureBox {
     }
 }
 
-/// The structure boxes of a page that contain `q`, outermost (largest) first.
-pub fn boxes_at(page: &Page, q: Pt) -> Vec<&StructureBox> {
-    let mut v: Vec<&StructureBox> = page.structure_boxes.iter().filter(|b| b.contains(q)).collect();
-    v.sort_by(|a, b| b.area().total_cmp(&a.area()));
-    v
-}
-
 /// A structure box or a region (its id): what gives structure identifiers to a place.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Giver {
@@ -626,11 +619,6 @@ pub fn scope(page: &Page, q: Pt) -> Dt {
     Here::at(page, q).scope
 }
 
-/// The value of `aspect` the innermost structure box or region at `q` that sets it gives.
-pub fn given_at(page: &Page, q: Pt, aspect: Aspect) -> Option<&str> {
-    Here::at(page, q).giver_of(aspect).map(|(_, v)| v)
-}
-
 /// The innermost structure box or region at `q` that gives a structure identifier: the one a
 /// device whose main function lies at `q` belongs to.
 pub fn innermost_giver(page: &Page, q: Pt) -> Option<Giver> {
@@ -664,11 +652,6 @@ pub fn around_box(page: &Page, b: &StructureBox) -> Dt {
     let mut around = with_regions_around(page, b);
     around.structure_boxes.retain(|o| o.id != b.id && o.rect().contains_rect(&b.rect()) && o.area() > b.area());
     scope(&around, b.rect().center())
-}
-
-/// The innermost structure box at `q` that sets `aspect`.
-pub fn box_for(page: &Page, q: Pt, aspect: Aspect) -> Option<&StructureBox> {
-    boxes_at(page, q).into_iter().rev().find(|b| !b.structure.get(aspect).is_empty())
 }
 
 /// Complete tag of a tag entered at `q` on a page (see [`scope`]).

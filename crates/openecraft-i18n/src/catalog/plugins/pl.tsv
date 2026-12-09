@@ -409,7 +409,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hiperłącze (URL)
 IP address or bus address	Adres IP lub adres magistrali
 IT system with distributed neutral	Układ IT z rozprowadzonym przewodem neutralnym
-Id of a symbol on the page: its insertion point is asked	Id symbolu na stronie: pytany jest jego punkt wstawienia
+Id of a symbol on the page: the regions at its insertion point are listed	Id symbolu na stronie: wyświetlane są obszary w jego punkcie wstawienia
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id jednego symbolu zacisku (zob. get_strip): jego piętro ustawia się tylko na tym symbolu, więc zaciski o tym samym oznaczeniu na kilku piętrach mogą się różnić; mostek należy do klucza zacisku (oznaczenie@piętro)
 Id of the door or window (as listed by list_rooms)	Id drzwi lub okna (jak w list_rooms)
 Id of the panel item (from mounting_list)	Identyfikator elementu zabudowy (z mounting_list)
@@ -532,7 +532,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Wyświetla listę właściwości obiektu z ich wartościami i pochodzeniem
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Wyświetla listę definicji właściwości (wbudowanych i zdefiniowanych przez użytkownika) z klasą obiektu, grupą, typem i jednostką
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Wyświetla rysunki referencyjne (DXF / DWG innych branż) stron i poziomów wraz z ich położeniem i warstwami
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Wyświetla obszary strony (lub wszystkich stron) z ich obrysem, tym, co nadają, i urządzeniami w nich
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Wyświetla obszary strony (lub wszystkich stron) z ich obrysem, tym, co nadają, i urządzeniami, które to przejmują
 Lists the report blocks with their report, scheme, groups and generated pages	Wyświetla listę bloków raportów z ich raportem, wzorcem, grupami i wygenerowanymi stronami
 Lists the report schemes (named report forms) with their settings	Wyświetla listę wzorców raportów (nazwanych formularzy raportów) z ich ustawieniami
 Lists the reports (built-in and of plugins): name for report and title	Wyświetla listę raportów (wbudowanych i z wtyczek): nazwa dla report i tytuł
@@ -890,7 +890,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Tylny lewy narożnik szeregu szaf w mm, w prawo
 Rear left corner of the line-up in mm, towards the front	Tylny lewy narożnik szeregu szaf w mm, do przodu
 Reference drawing: its id, or its name if no other has it	Rysunek referencyjny: jego id lub jego nazwa, jeśli nie ma jej żaden inny
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Typ obszaru: structure_box (default), device_box, macro_box, mounting_panel lub własny klucz
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Typ obszaru: structure_box (domyślnie), device_box, macro_box, mounting_panel lub własny klucz
 Regions	Obszary
 Relative humidity of the ambient air in % (0: no condensation check)	Wilgotność względna powietrza otoczenia w % (0: bez sprawdzania kondensacji)
 Release instead of freeze	Zwolnij zamiast zamrażać
@@ -1354,6 +1354,7 @@ z of the foot of the rod in the floor plan of the building, mm	z podstawy iglicy
 {} and {} are needed together	{} i {} muszą być podane razem
 {} cannot be bayed to itself	{} nie może być szeregowana sama ze sobą
 {} cannot be mounted on the {}	{} nie może być zamontowany na: {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nie może przejąć wartości obszaru: mogą to tylko właściwości urządzeń i funkcji bez formatu, które dopuszczają wartość dla obiektu
 {} exists already: pass merge to make both one identifier	{} już istnieje: podaj merge, aby połączyć oba w jeden identyfikator
 {} has no enclosure bayed to its right side	{} nie ma obudowy szeregowanej z prawej strony
 {} has no enclosure system; give one	{} nie ma systemu obudów; podaj go

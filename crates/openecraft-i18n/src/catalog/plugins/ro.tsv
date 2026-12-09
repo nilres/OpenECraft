@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	Adresă IP sau adresă de magistrală
 IT system with distributed neutral	Sistem IT cu neutru distribuit
-Id of a symbol on the page: its insertion point is asked	Id-ul unui simbol de pe pagină: se folosește punctul său de inserare
+Id of a symbol on the page: the regions at its insertion point are listed	Id-ul unui simbol de pe pagină: se listează regiunile din punctul său de inserare
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id-ul unui simbol de bornă (vezi get_strip): nivelul se setează doar pe acel simbol, astfel încât bornele cu aceeași denumire pe mai multe niveluri pot diferi; o punte aparține cheii bornei (denumire@nivel)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Listează proprietățile unui obiect cu valorile lor și proveniența acestora
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listează definițiile de proprietăți (integrate și definite de utilizator) cu clasa de obiect, grupul, tipul și unitatea
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Listează desenele de referință (DXF / DWG ale altor specialități) ale paginilor și ale nivelurilor cu plasarea și straturile lor
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Listează regiunile unei pagini (sau ale tuturor paginilor) cu conturul lor, ce dau și dispozitivele din ele
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Listează regiunile unei pagini (sau ale tuturor paginilor) cu conturul lor, ce dau și dispozitivele care preiau aceasta
 Lists the report blocks with their report, scheme, groups and generated pages	Listează blocurile de raport cu raportul, schema, grupele și paginile generate
 Lists the report schemes (named report forms) with their settings	Listează schemele de raport (formulare de raport denumite) cu setările lor
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
 Reference drawing: its id, or its name if no other has it	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tipul regiunii: structure_box (default), device_box, macro_box, mounting_panel sau o cheie proprie
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tipul regiunii: structure_box (implicit), device_box, macro_box, mounting_panel sau o cheie proprie
 Regions	Regiuni
 Relative humidity of the ambient air in % (0: no condensation check)	Umiditatea relativă a aerului ambiant în % (0: fără verificarea condensului)
 Release instead of freeze	Eliberare în loc de fixare
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} and {} are needed together	{} și {} sunt necesare împreună
 {} cannot be bayed to itself	{} nu poate fi alăturat lui însuși
 {} cannot be mounted on the {}	{} nu poate fi montat pe {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nu poate prelua valoarea unei regiuni: pot doar proprietățile dispozitivelor și funcțiilor fără format care permit o valoare pe obiect
 {} exists already: pass merge to make both one identifier	{} există deja: indicați merge pentru a le uni într-un singur identificator
 {} has no enclosure bayed to its right side	{} nu are nicio carcasă alăturată în partea dreaptă
 {} has no enclosure system; give one	{} nu are sistem de carcase; indicați unul

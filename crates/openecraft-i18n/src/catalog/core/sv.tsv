@@ -31,6 +31,7 @@ A name expected instead of {}	Ett namn förväntas i stället för {}
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
+A region has at most {} corners	Ett område har högst {} hörn
 A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Hänvisning till en annan sida
 Region	Område
 Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
+Region {} cannot belong to a model option	Området {} kan inte höra till ett modellalternativ
 Region {} on page {}: {}	Område {} på sidan {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Områdena {} och {} på sidan {} överlappar utan att det ena ligger i det andra
 Relay / contactor coil	Relä- / kontaktorspole
@@ -2245,6 +2247,7 @@ not routed: {}	inte dragen: {}
 on the door	på dörren
 on the left	till vänster
 on the right	till höger
+only the format number changed	bara formatnumret ändrades
 orange	orange
 over the door hinge, direct	över dörrgångjärnet, direkt
 over the door hinge, via cable ducts	över dörrgångjärnet, via kabelkanaler
@@ -2284,7 +2287,6 @@ yellow	gul
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
 {} cannot be renamed	{} kan inte byta namn
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} kan inte få ett områdes värde: det kan bara egenskaper för apparater och funktioner utan format
 {} differences taken over	{} skillnader överförda
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}

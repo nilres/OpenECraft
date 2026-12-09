@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlinkki (URL)
 IP address or bus address	IP-osoite tai väyläosoite
 IT system with distributed neutral	IT-järjestelmä jaetulla nollajohtimella
-Id of a symbol on the page: its insertion point is asked	Sivulla olevan symbolin tunnus: sen lisäyspistettä kysytään
+Id of a symbol on the page: the regions at its insertion point are listed	Sivulla olevan symbolin tunnus: sen lisäyspisteen alueet luetellaan
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Yhden riviliitinsymbolin id (katso get_strip): sen kerros asetetaan vain tälle symbolille, joten samannimiset riviliittimet eri kerroksissa voivat erota; silta kuuluu riviliittimen avaimelle (nimitys@kerros)
 Id of the door or window (as listed by list_rooms)	Oven tai ikkunan tunnus (kuten list_rooms luettelee)
 Id of the panel item (from mounting_list)	Asennusosan ID (komennosta mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Luettelee objektin ominaisuudet sekä niiden arvot ja alkuperän
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Luettelee ominaisuusmäärittelyt (sisäiset ja käyttäjän määrittämät) sekä niiden objektiluokan, ryhmän, tyypin ja yksikön
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Luettelee sivujen ja kerrosten viitepiirustukset (muiden alojen DXF / DWG) sijoituksineen ja tasoineen
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Luettelee sivun (tai kaikkien sivujen) alueet ääriviivoineen, mitä ne antavat ja niiden laitteet
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Luettelee sivun (tai kaikkien sivujen) alueet ääriviivoineen, mitä ne antavat ja laitteet, jotka sen saavat
 Lists the report blocks with their report, scheme, groups and generated pages	Luettelee raporttilohkot raportteineen, malleineen, ryhmineen ja luotuine sivuineen
 Lists the report schemes (named report forms) with their settings	Luettelee raporttimallit (nimetyt raporttilomakkeet) asetuksineen
 Lists the reports (built-in and of plugins): name for report and title	Luettelee raportit (sisäiset ja laajennusten): nimi komennolle report ja otsikko
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Kaappirivin vasen takakulma mm, oikealle
 Rear left corner of the line-up in mm, towards the front	Kaappirivin vasen takakulma mm, eteenpäin
 Reference drawing: its id, or its name if no other has it	Viitepiirustus: sen id tai sen nimi, jos millään toisella ei ole sitä
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Aluetyyppi: structure_box (default), device_box, macro_box, mounting_panel tai oma avain
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Aluetyyppi: structure_box (oletus), device_box, macro_box, mounting_panel tai oma avain
 Regions	Alueet
 Relative humidity of the ambient air in % (0: no condensation check)	Ympäröivän ilman suhteellinen kosteus % (0: ei kondensaatiotarkistusta)
 Release instead of freeze	Vapauta lukitsemisen sijaan
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} and {} are needed together	{} ja {} tarvitaan yhdessä
 {} cannot be bayed to itself	Kohdetta {} ei voi rivittää itseensä
 {} cannot be mounted on the {}	Kohdetta {} ei voi asentaa pintaan {}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} ei voi saada alueen arvoa: vain laitteiden ja toimintojen ominaisuudet ilman muotoa, jotka sallivat arvon objektikohtaisesti, voivat
 {} exists already: pass merge to make both one identifier	{} on jo olemassa: yhdistä molemmat yhdeksi tunnukseksi antamalla merge
 {} has no enclosure bayed to its right side	Kohteen {} oikealle puolelle ei ole rivitetty koteloa
 {} has no enclosure system; give one	Kohteella {} ei ole kotelojärjestelmää; anna sellainen

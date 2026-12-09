@@ -54,8 +54,9 @@ fn a_symbol_inside_a_region_takes_its_structure_and_outside_the_pages() {
     pg.regions.push(region(1, vec![p(0.0, 0.0), p(100.0, 0.0), p(0.0, 100.0)], "FIELD"));
     assert_eq!(structure::scope(&pg, p(10.0, 10.0)).structure(), "=SYS+FIELD");
     assert_eq!(structure::scope(&pg, p(90.0, 90.0)).structure(), "=SYS+CAB1");
-    assert_eq!(structure::given_at(&pg, p(10.0, 10.0), Aspect::Location), Some("FIELD"));
-    assert_eq!(structure::given_at(&pg, p(10.0, 10.0), Aspect::Function), None);
+    let here = structure::Here::at(&pg, p(10.0, 10.0));
+    assert_eq!(here.giver_of(Aspect::Location), Some((structure::Giver::Region(1), "FIELD")));
+    assert_eq!(here.giver_of(Aspect::Function), None);
 }
 
 #[test]
@@ -203,10 +204,118 @@ fn renaming_and_removing_a_property_reaches_its_region_values() {
 fn only_properties_of_devices_and_functions_without_a_format_take_region_values() {
     use crate::model::properties::{FormatDef, ObjectClass, PropDef};
     let mut prj = Project::default();
+    // The flag is dropped where it cannot apply, so that a definition carrying it still saves.
     let cable = PropDef { key: "user.route".into(), name: "Route".into(), class: ObjectClass::Cable, inherit_from_region: true, ..Default::default() };
-    assert!(properties::define(&mut prj, cable).is_err());
+    properties::define(&mut prj, cable).unwrap();
+    assert!(!properties::def(&prj, "user.route").unwrap().inherit_from_region);
     let block = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, format: FormatDef { text: "\"A\"".into(), ..Default::default() }, ..Default::default() };
-    assert!(properties::define(&mut prj, block).is_err());
+    properties::define(&mut prj, block).unwrap();
+    assert!(!properties::def(&prj, "user.zone").unwrap().inherit_from_region);
+    properties::undefine(&mut prj, "user.zone").unwrap();
     let device = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Device, inherit_from_region: true, ..Default::default() };
-    assert!(properties::define(&mut prj, device).is_ok());
+    properties::define(&mut prj, device).unwrap();
+    assert!(properties::def(&prj, "user.zone").unwrap().inherit_from_region);
+    // Editing the definition later (other name, flag carried along) never fails.
+    let renamed = PropDef { name: "Area".into(), ..properties::def(&prj, "user.zone").unwrap().clone() };
+    properties::define(&mut prj, renamed).unwrap();
+    assert!(properties::def(&prj, "user.zone").unwrap().inherit_from_region);
+}
+
+#[test]
+fn a_region_value_respects_the_override_levels_of_the_property() {
+    use crate::model::properties::{ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let id = prj.new_id();
+    prj.pages[0].symbols.push(crate::model::SymbolInst { id, sym: "coil".into(), pos: p(30.0, 30.0), ..Default::default() });
+    let mut r = region(1, square(0.0, 0.0, 100.0), "");
+    r.values.insert("user.zone".into(), "REGION".into());
+    prj.pages[0].regions.push(r);
+    let obj = Object::Function(id);
+    // A definition kept to the project: defining drops the flag, and one that still holds it (an
+    // older file) takes no region value either, so the project value wins.
+    let project_only = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, override_levels: vec!["project".into()], ..Default::default() };
+    properties::define(&mut prj, project_only.clone()).unwrap();
+    assert!(!properties::def(&prj, "user.zone").unwrap().inherit_from_region);
+    prj.property_db.properties.iter_mut().find(|d| d.key == "user.zone").unwrap().inherit_from_region = true;
+    properties::set_project_default(&mut prj, "user.zone", "PROJECT").unwrap();
+    assert_eq!(properties::get(&prj, &obj, "user.zone"), "PROJECT");
+    // Kept to the function definitions: no region value either.
+    let function_only = PropDef { override_levels: vec!["function".into()], ..project_only };
+    properties::define(&mut prj, function_only).unwrap();
+    assert!(!properties::def(&prj, "user.zone").unwrap().inherit_from_region);
+    prj.property_db.properties.iter_mut().find(|d| d.key == "user.zone").unwrap().inherit_from_region = true;
+    assert_ne!(properties::get_origin(&prj, &obj, "user.zone").1, Origin::Region);
+}
+
+#[test]
+fn an_outline_inside_another_must_not_leave_it_between_corners() {
+    // A U whose notch is open at the top: a rectangle across the notch has all its corners in the
+    // U and no crossing edge, yet its top edge runs through the notch.
+    let u = vec![p(0.0, 0.0), p(30.0, 0.0), p(30.0, 30.0), p(20.0, 30.0), p(20.0, 10.0), p(10.0, 10.0), p(10.0, 30.0), p(0.0, 30.0)];
+    let across = rect(5.0, 10.0, 25.0, 30.0);
+    assert!(!encloses(&u, &across));
+    assert!(overlaps(&u, &across));
+    assert!(encloses(&u, &rect(0.0, 0.0, 30.0, 10.0)));
+    assert!(encloses(&u, &rect(2.0, 12.0, 8.0, 28.0)));
+}
+
+#[test]
+fn outlines_with_retraced_or_touching_edges_are_refused() {
+    // A notch drawn back over its own edge.
+    let retraced = vec![p(0.0, 0.0), p(30.0, 0.0), p(30.0, 20.0), p(10.0, 20.0), p(10.0, 10.0), p(20.0, 10.0), p(20.0, 20.0), p(0.0, 20.0)];
+    assert!(check_polygon(&retraced).is_err());
+    // The outline drawn twice, a corner given twice and a spike back along an edge.
+    let mut twice = square(0.0, 0.0, 10.0);
+    twice.extend(square(0.0, 0.0, 10.0));
+    assert!(check_polygon(&twice).is_err());
+    assert!(check_polygon(&[p(0.0, 0.0), p(10.0, 0.0), p(10.0, 0.0), p(10.0, 10.0)]).is_err());
+    assert!(check_polygon(&[p(0.0, 0.0), p(10.0, 0.0), p(5.0, 0.0), p(5.0, 10.0)]).is_err());
+    // An L stays valid.
+    assert!(check_polygon(&[p(0.0, 0.0), p(10.0, 0.0), p(10.0, 5.0), p(5.0, 5.0), p(5.0, 10.0), p(0.0, 10.0)]).is_ok());
+}
+
+#[test]
+fn an_outline_has_at_most_a_thousand_corners() {
+    let circle = |n: usize| {
+        (0..n)
+            .map(|i| {
+                let a = i as f32 / n as f32 * std::f32::consts::TAU;
+                p(1000.0 + 900.0 * a.cos(), 1000.0 + 900.0 * a.sin())
+            })
+            .collect::<Vec<_>>()
+    };
+    assert!(check_polygon(&circle(MAX_CORNERS)).is_ok());
+    assert!(check_polygon(&circle(MAX_CORNERS + 1)).unwrap_err().contains("1000"));
+}
+
+#[test]
+fn the_label_lies_inside_the_outline_whatever_corner_it_starts_with() {
+    // An L whose first corner is the bottom right and whose top right is cut away.
+    let l = Region { polygon: vec![p(10.0, 10.0), p(0.0, 10.0), p(0.0, 0.0), p(5.0, 0.0), p(5.0, 5.0), p(10.0, 5.0)], ..Default::default() };
+    assert_eq!(l.label_pos(), p(1.0, 1.0));
+    // A triangle without a corner at the top left of its bounds.
+    let t = Region { polygon: vec![p(10.0, 0.0), p(10.0, 10.0), p(0.0, 10.0)], ..Default::default() };
+    assert!(strictly_inside(&t.polygon, t.label_pos()));
+}
+
+#[test]
+fn a_window_touches_a_region_only_at_its_outline_or_inside() {
+    // An L with the bottom right cut away: a window in the notch touches the bounds only.
+    let l = Region { polygon: vec![p(0.0, 0.0), p(10.0, 0.0), p(10.0, 5.0), p(5.0, 5.0), p(5.0, 10.0), p(0.0, 10.0)], ..Default::default() };
+    let w = |x0: f32, y0: f32, x1: f32, y1: f32| R { min: p(x0, y0), max: p(x1, y1) };
+    assert!(!l.touches(w(7.0, 7.0, 9.0, 9.0)));
+    assert!(l.touches(w(4.0, 7.0, 6.0, 9.0)));
+    assert!(l.touches(w(1.0, 1.0, 2.0, 2.0)));
+    assert!(l.touches(w(-5.0, -5.0, 20.0, 20.0)));
+}
+
+#[test]
+fn region_values_count_in_the_statistics() {
+    use crate::model::properties::{ObjectClass, PropDef};
+    let mut prj = Project::default();
+    properties::define(&mut prj, PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+    let mut r = region(1, square(0.0, 0.0, 10.0), "");
+    r.values.insert("user.zone".into(), "Z1".into());
+    prj.pages[0].regions.push(r);
+    assert_eq!(properties::statistics(&prj).get(&ObjectClass::Function), Some(&1));
 }

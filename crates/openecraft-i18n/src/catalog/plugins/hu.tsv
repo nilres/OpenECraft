@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hivatkozás (URL)
 IP address or bus address	IP-cím vagy buszcím
 IT system with distributed neutral	IT-rendszer kivezetett nullavezetővel
-Id of a symbol on the page: its insertion point is asked	Egy szimbólum azonosítója az oldalon: a beszúrási pontját kérdezi
+Id of a symbol on the page: the regions at its insertion point are listed	Egy szimbólum azonosítója az oldalon: a beszúrási pontjánál lévő tartományokat sorolja fel
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Egy sorkapocs-szimbólum azonosítója (lásd get_strip): a szintje csak ezen a szimbólumon áll be, így az azonos jelölésű, több szinten lévő sorkapcsok különbözhetnek; az áthidalás a sorkapocs kulcsához tartozik (jelölés@szint)
 Id of the door or window (as listed by list_rooms)	Az ajtó vagy ablak azonosítója (ahogy a list_rooms felsorolja)
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Felsorolja egy objektum tulajdonságait az értékeikkel és azok eredetével
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Felsorolja a tulajdonságdefiníciókat (beépített és felhasználó által definiált) objektumosztállyal, csoporttal, típussal és mértékegységgel
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Felsorolja az oldalak és a szintek referenciarajzait (más szakágak DXF / DWG fájljai) az elhelyezésükkel és rétegeikkel
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Felsorolja egy oldal (vagy az összes oldal) tartományait a körvonalukkal, azzal, amit adnak, és a bennük lévő készülékekkel
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Felsorolja egy oldal (vagy az összes oldal) tartományait a körvonalukkal, azzal, amit adnak, és az azt kapó készülékekkel
 Lists the report blocks with their report, scheme, groups and generated pages	Felsorolja a kimutatásblokkokat a kimutatásukkal, sémájukkal, csoportjaikkal és generált oldalaikkal
 Lists the report schemes (named report forms) with their settings	Felsorolja a kimutatássémákat (elnevezett kimutatás-űrlapok) a beállításaikkal
 Lists the reports (built-in and of plugins): name for report and title	Felsorolja a kimutatásokat (beépítetteket és a bővítményekét): név a report számára és cím
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	A szekrénysor hátsó bal sarka mm-ben, jobbra
 Rear left corner of the line-up in mm, towards the front	A szekrénysor hátsó bal sarka mm-ben, előre
 Reference drawing: its id, or its name if no other has it	Referenciarajz: az azonosítója, vagy a neve, ha másnak nincs ilyen
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tartománytípus: structure_box (default), device_box, macro_box, mounting_panel vagy saját kulcs
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tartománytípus: structure_box (alapértelmezés), device_box, macro_box, mounting_panel vagy saját kulcs
 Regions	Tartományok
 Relative humidity of the ambient air in % (0: no condensation check)	A környezeti levegő relatív páratartalma %-ban (0: nincs páralecsapódás-ellenőrzés)
 Release instead of freeze	Feloldás rögzítés helyett
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} and {} are needed together	{} és {} csak együtt adható meg
 {} cannot be bayed to itself	{} nem sorolható önmagához
 {} cannot be mounted on the {}	{0} nem szerelhető erre: {1}
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli, objektumonkénti értéket engedő készülék- és funkciótulajdonságok képesek
 {} exists already: pass merge to make both one identifier	A(z) {} már létezik: adja meg a merge paramétert a kettő egyesítéséhez
 {} has no enclosure bayed to its right side	{} jobb oldalához nincs szekrény sorolva
 {} has no enclosure system; give one	{} nem rendelkezik szekrényrendszerrel; adjon meg egyet

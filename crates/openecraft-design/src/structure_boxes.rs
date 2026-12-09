@@ -144,7 +144,7 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
 
 /// The name of a region in messages: its name, else what it gives, else its id.
 pub fn region_name(r: &Region) -> String {
-    [r.name.clone(), r.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| r.id.to_string())
+    r.title()
 }
 
 /// Whether both give a value for one aspect.
@@ -164,12 +164,14 @@ fn compete(a: &Region, b: &Region) -> bool {
 /// common edge of two regions that give them different values.
 fn region_problems(pi: usize, pg: &Page) -> Vec<Issue> {
     let mut v = Vec::new();
+    // Each outline is checked once per run.
+    let mut valid: Vec<&Region> = Vec::new();
     for r in &pg.regions {
-        if let Err(e) = region::check_polygon(&r.polygon) {
-            v.push(crate::issue!(Severity::Error, Some((pi, r.id)), "Region {} on page {}: {}", region_name(r), pg.name, e));
+        match region::check_polygon(&r.polygon) {
+            Ok(()) => valid.push(r),
+            Err(e) => v.push(crate::issue!(Severity::Error, Some((pi, r.id)), "Region {} on page {}: {}", region_name(r), pg.name, e)),
         }
     }
-    let valid: Vec<&Region> = pg.regions.iter().filter(|r| region::check_polygon(&r.polygon).is_ok()).collect();
     for (i, r) in valid.iter().enumerate() {
         for o in valid[i + 1..].iter().filter(|o| compete(r, o) && r.bounds().overlaps(&o.bounds())) {
             if r.overlaps_without_nesting(&o.polygon) {
@@ -192,6 +194,20 @@ fn region_problems(pi: usize, pg: &Page) -> Vec<Issue> {
         }
     }
     v
+}
+
+/// Whether a crossing selection window `sel` leaves out the structure box or region `id` that its
+/// bounds alone would select: a crossing window inside one touches its devices, not it, and one
+/// that touches only the bounds of a region, not its outline or inside, misses the region.
+pub fn window_passes_over(page: &Page, id: u64, sel: R, crossing: bool) -> bool {
+    if !crossing {
+        return false;
+    }
+    if page.structure_boxes.iter().any(|b| b.id == id && b.rect().contains_rect(&sel)) {
+        return true;
+    }
+    let corners = [sel.min, p(sel.max.x, sel.min.y), sel.max, p(sel.min.x, sel.max.y)];
+    page.regions.iter().find(|r| r.id == id).is_some_and(|r| r.encloses(&corners) || !r.touches(sel))
 }
 
 /// A new structure box with the corners `a` and `b` (in any order).

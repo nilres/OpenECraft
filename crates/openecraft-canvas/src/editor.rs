@@ -2943,8 +2943,8 @@ impl Editor {
         let page = &prj.pages[page_i];
         for id in ops::all_ids(page) {
             let usable = graphics::item_layer(page, id).is_none_or(|l| graphics::shown(prj, l, false) && !graphics::locked(prj, l));
-            // A crossing window inside a structure box touches its devices, not the box.
-            let within_box = crossing && page.structure_boxes.iter().any(|b| b.id == id && b.rect().contains_rect(&sel));
+            // A crossing window inside a structure box or region touches its devices, not it.
+            let within_box = structure_boxes::window_passes_over(page, id, sel, crossing);
             if usable && !within_box && ops::item_bounds(&symbols, page, id).is_some_and(|bb| box_selects(sel, crossing, bb)) {
                 self.selection.insert(id);
             }

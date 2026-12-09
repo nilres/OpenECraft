@@ -377,6 +377,10 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         },
         ..Default::default()
     };
+    // Asked for, the flag must take effect; kept from before, `define` drops it when it no longer can.
+    if a.value("inherit_from_region").is_some_and(|v| v.as_bool() == Some(true)) && !(properties::inherits_from_regions(&d) && d.format.is_empty()) {
+        return Err(tr_fmt!("{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can", key));
+    }
     properties::define(prj, d)?;
     Ok(def_json(properties::def(prj, key).unwrap()))
 }

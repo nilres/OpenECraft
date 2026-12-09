@@ -405,7 +405,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	ハイパーリンク (URL)
 IP address or bus address	IP アドレスまたはバスアドレス
 IT system with distributed neutral	中性線を配線した IT 系統
-Id of a symbol on the page: its insertion point is asked	ページ上のシンボルの id: その挿入点を使います
+Id of a symbol on the page: the regions at its insertion point are listed	ページ上のシンボルの id: その挿入点にある領域を一覧表示します
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	端子記号1つのID（get_strip を参照）: 段はその記号だけに設定されるので、同じ名前で段の違う端子を区別できます。ジャンパーは端子のキー（名前@段）に属します
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
@@ -524,7 +524,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	オブジェクトのプロパティを値とその由来とともに一覧表示します
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	プロパティ定義 (組み込みおよびユーザー定義) をオブジェクトクラス、グループ、型、単位とともに一覧表示します
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	ページとレベルの参照図面（他の工種の DXF / DWG）を、配置とレイヤーとともに一覧表示します
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	ページ (またはすべてのページ) の領域を、輪郭、与える内容、中のデバイスとともに一覧表示します
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	ページ (またはすべてのページ) の領域を、輪郭、与える内容、それを受け取るデバイスとともに一覧表示します
 Lists the report blocks with their report, scheme, groups and generated pages	レポートブロックを、レポート、スキーム、グループ、生成されたページと共に一覧表示します
 Lists the report schemes (named report forms) with their settings	レポートスキーム (名前付きレポートフォーム) をその設定と共に一覧表示します
 Lists the reports (built-in and of plugins): name for report and title	レポート (組み込みおよびプラグイン) を一覧表示します: report 用の名前とタイトル
@@ -881,7 +881,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	列盤の左後隅 (mm、右方向)
 Rear left corner of the line-up in mm, towards the front	列盤の左後隅 (mm、前方向)
 Reference drawing: its id, or its name if no other has it	参照図面：その ID、または他に同じ名前がなければ名前
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	領域タイプ: structure_box (default), device_box, macro_box, mounting_panel または独自のキー
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	領域タイプ: structure_box (既定), device_box, macro_box, mounting_panel または独自のキー
 Regions	領域
 Relative humidity of the ambient air in % (0: no condensation check)	周囲空気の相対湿度 (%) (0: 結露チェックなし)
 Release instead of freeze	固定ではなく解除する
@@ -1343,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} and {} are needed together	{} と {} は同時に指定する必要があります
 {} cannot be bayed to itself	{} は自分自身に連結できません
 {} cannot be mounted on the {}	{} は {} に取り付けできません
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} は領域の値を受け取れません: 受け取れるのは、書式がなくオブジェクトごとの値を許すデバイスと機能のプロパティだけです
 {} exists already: pass merge to make both one identifier	{} は既に存在します: 両方を 1 つの識別子にまとめるには merge を指定してください
 {} has no enclosure bayed to its right side	{} の右側に連結されたエンクロージャーはありません
 {} has no enclosure system; give one	{} にはエンクロージャーシステムがありません。指定してください

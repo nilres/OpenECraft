@@ -147,3 +147,21 @@ fn content_of_an_option_on_a_page_of_another_one() {
     set_active(&mut prj, "X", true).unwrap();
     assert!(visible(&prj, sym));
 }
+
+#[test]
+fn a_region_cannot_belong_to_an_option_but_follows_its_page() {
+    let mut prj = with_pages(2);
+    let id = prj.new_id();
+    let poly = vec![openecraft_core::geom::p(0.0, 0.0), openecraft_core::geom::p(50.0, 0.0), openecraft_core::geom::p(50.0, 50.0)];
+    prj.pages[1].regions.push(region::Region { id, polygon: poly, ..Default::default() });
+    define(&mut prj, "Off", "", "").unwrap();
+    set_active(&mut prj, "Off", false).unwrap();
+    assert!(assign(&mut prj, "Off", &[id]).unwrap_err().contains(&id.to_string()));
+    assert!(prj.model_options.get("Off").unwrap().members.is_empty());
+    // Parked with its page and put back with it.
+    let page = prj.pages[1].id;
+    assign(&mut prj, "Off", &[page]).unwrap();
+    assert!(!in_pages(&prj, id));
+    unassign(&mut prj, &[page]);
+    assert_eq!(prj.pages[1].regions[0].id, id);
+}

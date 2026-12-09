@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adres of busadres
 IT system with distributed neutral	IT-stelsel met meegevoerde neutrale geleider
-Id of a symbol on the page: its insertion point is asked	Id van een symbool op de pagina: zijn invoegpunt wordt gevraagd
+Id of a symbol on the page: the regions at its insertion point are listed	Id van een symbool op de pagina: de gebieden op zijn invoegpunt worden getoond
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id van één klemsymbool (zie get_strip): de etage wordt alleen op dat symbool gezet, zodat klemmen met dezelfde aanduiding op meerdere etages kunnen verschillen; een brug hoort bij de sleutel van de klem (aanduiding@etage)
 Id of the door or window (as listed by list_rooms)	Id van de deur of het raam (zoals vermeld door list_rooms)
 Id of the panel item (from mounting_list)	ID van het element (uit mounting_list)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Toont de eigenschappen van een object met hun waarden en hun herkomst
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Toont de eigenschapsdefinities (ingebouwd en door de gebruiker gedefinieerd) met objectklasse, groep, type en eenheid
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Toont de referentietekeningen (DXF / DWG van andere vakgebieden) van de pagina's en de niveaus met hun plaatsing en lagen
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Toont de gebieden van een pagina (of van alle pagina's) met hun omtrek, wat ze geven en de apparaten erin
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Toont de gebieden van een pagina (of van alle pagina's) met hun omtrek, wat ze geven en de apparaten die het krijgen
 Lists the report blocks with their report, scheme, groups and generated pages	Geeft een lijst van de rapportblokken met hun rapport, schema, groepen en gegenereerde pagina's
 Lists the report schemes (named report forms) with their settings	Geeft een lijst van de rapportschema's (benoemde rapportformulieren) met hun instellingen
 Lists the reports (built-in and of plugins): name for report and title	Toont de rapporten (ingebouwd en van plugins): naam voor report en titel
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Linkerachterhoek van de kastrij in mm, naar rechts
 Rear left corner of the line-up in mm, towards the front	Linkerachterhoek van de kastrij in mm, naar voren
 Reference drawing: its id, or its name if no other has it	Referentietekening: zijn id, of zijn naam als geen andere die heeft
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Gebiedstype: structure_box (default), device_box, macro_box, mounting_panel of een eigen sleutel
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Gebiedstype: structure_box (standaard), device_box, macro_box, mounting_panel of een eigen sleutel
 Regions	Gebieden
 Relative humidity of the ambient air in % (0: no condensation check)	Relatieve vochtigheid van de omgevingslucht in % (0: geen condensatiecontrole)
 Release instead of freeze	Vrijgeven in plaats van bevriezen
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	z van de voet van
 {} and {} are needed together	{} en {} zijn samen vereist
 {} cannot be bayed to itself	{} kan niet aan zichzelf worden gekoppeld
 {} cannot be mounted on the {}	{} kan niet op {} worden gemonteerd
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} kan de waarde van een gebied niet krijgen: dat kunnen alleen eigenschappen van apparaten en functies zonder indeling die een waarde per object toestaan
 {} exists already: pass merge to make both one identifier	{} bestaat al: geef merge op om beide tot één aanduiding samen te voegen
 {} has no enclosure bayed to its right side	Aan de rechterzijde van {} is geen behuizing gekoppeld
 {} has no enclosure system; give one	{} heeft geen behuizingssysteem; geef er een op

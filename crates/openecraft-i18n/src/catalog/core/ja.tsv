@@ -28,6 +28,7 @@ A name expected instead of {}	{} ではなく名前が必要です
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
+A region has at most {} corners	領域の角は最大 {} 個です
 A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
@@ -1493,6 +1494,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	他のページへの参照
 Region	領域
 Region {} and structure box {} on page {} overlap without one lying inside the other	領域 {} と構造ボックス {} (ページ {}) が、一方が他方に含まれることなく重なっています
+Region {} cannot belong to a model option	領域 {} はモデル オプションに属することができません
 Region {} on page {}: {}	領域 {}（ページ {}）: {}
 Regions {} and {} on page {} overlap without one lying inside the other	領域 {} と {}（ページ {}）が、一方が他方に含まれることなく重なっています
 Relay / contactor coil	リレー / 電磁接触器コイル
@@ -2193,6 +2195,7 @@ not routed: {}	未配線: {}
 on the door	扉上
 on the left	左
 on the right	右
+only the format number changed	形式番号だけが変わりました
 orange	橙
 over the door hinge, direct	扉ヒンジ経由、直接
 over the door hinge, via cable ducts	扉ヒンジ経由、配線ダクト経由
@@ -2231,7 +2234,6 @@ yellow	黄
 {} cannot be changed	{} は変更できません
 {} cannot be removed	{} は削除できません
 {} cannot be renamed	{} の名前は変更できません
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} は領域の値を受け取れません: 受け取れるのは書式のないデバイスと機能のプロパティだけです
 {} differences taken over	{} 件の相違点を反映しました
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません

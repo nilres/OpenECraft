@@ -42,7 +42,7 @@ const PRODUCT: Param = optional("product", Kind::Str, tr_const!("Product (-) the
 pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_regions",
-        help: tr_const!("Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside"),
+        help: tr_const!("Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it"),
         params: &[optional("page", Kind::Str, tr_const!("Page name as shown by list_pages (default: all pages)"))],
         run: |c, a| list_regions(c.project(), a),
     },
@@ -53,7 +53,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             PAGE,
             optional("x", Kind::Num, tr_const!("X position in mm")),
             optional("y", Kind::Num, tr_const!("Y position in mm (downwards)")),
-            optional("symbol", Kind::Int, tr_const!("Id of a symbol on the page: its insertion point is asked")),
+            optional("symbol", Kind::Int, tr_const!("Id of a symbol on the page: the regions at its insertion point are listed")),
         ],
         run: |c, a| regions_at(c.project(), a),
     },
@@ -93,14 +93,17 @@ fn points_json(r: &Region) -> Value {
     Value::Array(r.polygon.iter().map(|q| json!([q.x, q.y])).collect())
 }
 
-/// The devices whose main function lies in `r`: for a region that gives structure identifiers
-/// those it is the innermost giver of (as `list_structure_boxes` lists those of a box), for one
-/// with values only those it is the innermost region of.
+/// The devices whose main function lies in `r` and take something from it: its structure
+/// identifiers where it is the innermost giver (as `list_structure_boxes` lists those of a box), or
+/// a value where it is the innermost region that has one for the key.
 fn devices_inside(prj: &Project, pg: &Page, r: &Region) -> Vec<String> {
     let symbols = prj.symbol_table();
-    let holds = |q| match r.gives_structure() {
-        true => structure::innermost_giver(pg, q) == Some(Giver::Region(r.id)),
-        false => pg.regions_at(q).first().is_some_and(|i| i.id == r.id),
+    let holds = |q| {
+        let gives_value = || {
+            let around = pg.regions_at(q);
+            r.values.keys().any(|k| around.iter().find(|o| o.values.get(k).is_some_and(|v| !v.is_empty())).is_some_and(|o| o.id == r.id))
+        };
+        (r.gives_structure() && structure::innermost_giver(pg, q) == Some(Giver::Region(r.id))) || gives_value()
     };
     let mut tags: Vec<String> = pg
         .symbols
@@ -179,15 +182,20 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
     }
     if let Some(values) = a.value("values").and_then(Value::as_object) {
         for (key, v) in values {
-            let d = properties::valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
-            if !d.inherit_from_region {
-                return Err(tr_fmt!("Property {} is not inherited from regions", key));
-            }
             let text = match v {
                 Value::String(s) => s.clone(),
                 Value::Null => String::new(),
                 other => other.to_string(),
             };
+            // A value is always removed, also one of a property that no longer takes region values.
+            if text.trim().is_empty() {
+                r.values.remove(key);
+                continue;
+            }
+            let d = properties::valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
+            if !d.inherit_from_region {
+                return Err(tr_fmt!("Property {} is not inherited from regions", key));
+            }
             let checked = d.check(&text)?;
             if checked.is_empty() {
                 r.values.remove(key);

@@ -350,3 +350,35 @@ fn select_all_moves_regions_and_page_macros_keep_them() {
     crate::ops::delete(&mut prj.pages[0], &all);
     assert!(prj.pages[0].regions.is_empty());
 }
+
+#[test]
+fn a_crossing_window_selects_a_region_only_across_its_outline() {
+    let mut prj = project();
+    // An L with the bottom right cut away, and a structure box.
+    let r = region(&mut prj, &[(100.0, 100.0), (200.0, 100.0), (200.0, 150.0), (150.0, 150.0), (150.0, 200.0), (100.0, 200.0)], "", "+YARD");
+    let pg = &prj.pages[0];
+    let w = |x0: f32, y0: f32, x1: f32, y1: f32| R { min: p(x0, y0), max: p(x1, y1) };
+    // Inside: its devices, not the region.
+    assert!(window_passes_over(pg, r, w(110.0, 110.0, 130.0, 130.0), true));
+    // In the cut-away corner: within the bounds only.
+    assert!(window_passes_over(pg, r, w(170.0, 170.0, 190.0, 190.0), true));
+    // Across the outline.
+    assert!(!window_passes_over(pg, r, w(140.0, 90.0, 160.0, 110.0), true));
+    assert!(!window_passes_over(pg, r, w(90.0, 90.0, 110.0, 110.0), true));
+    // A window that encloses it (not crossing) is not left out here either.
+    assert!(!window_passes_over(pg, r, w(50.0, 50.0, 250.0, 250.0), false));
+}
+
+#[test]
+fn a_macro_with_a_region_brings_the_definitions_of_its_values() {
+    use crate::properties::{self, PropDef};
+    let mut prj = project();
+    properties::define(&mut prj, PropDef { key: "user.zone".into(), name: "Zone".into(), class: crate::properties::ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+    let r = region(&mut prj, &[(100.0, 100.0), (200.0, 100.0), (200.0, 200.0)], "", "");
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "Z1".into());
+    let m = crate::macros::capture(&prj, 0, Some(&BTreeSet::from([r])), "zone").unwrap();
+    assert!(m.properties.iter().any(|d| d.key == "user.zone" && d.inherit_from_region));
+    let mut target = Project::default();
+    crate::macros::import_properties(&mut target, &m, false);
+    assert!(properties::def(&target, "user.zone").is_some_and(|d| d.inherit_from_region));
+}

@@ -31,6 +31,7 @@ A name expected instead of {}	Místo {} se očekává název
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
+A region has at most {} corners	Oblast má nejvýše {} rohů
 A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Odkaz na jinou stránku
 Region	Oblast
 Region {} and structure box {} on page {} overlap without one lying inside the other	Oblast {} a rámeček struktury {} na stránce {} se překrývají, aniž by jedno leželo v druhém
+Region {} cannot belong to a model option	Oblast {} nemůže patřit k možnosti modelu
 Region {} on page {}: {}	Oblast {} na stránce {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Oblasti {} a {} na stránce {} se překrývají, aniž by jedna ležela v druhé
 Relay / contactor coil	Cívka relé / stykače
@@ -2245,6 +2247,7 @@ not routed: {}	nevedeno: {}
 on the door	na dveřích
 on the left	vlevo
 on the right	vpravo
+only the format number changed	změnilo se jen číslo formátu
 orange	oranžová
 over the door hinge, direct	přes závěs dveří, přímo
 over the door hinge, via cable ducts	přes závěs dveří, kabelovými kanály
@@ -2284,7 +2287,6 @@ yellow	žlutá
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} nemůže převzít hodnotu oblasti: mohou to jen vlastnosti přístrojů a funkcí bez formátu
 {} differences taken over	Převzato rozdílů: {}
 {} does not take these values	{} tyto hodnoty nepřijímá
 {} does not take {} and {}	{} nepřijímá {} a {}

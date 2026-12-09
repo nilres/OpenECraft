@@ -408,7 +408,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Köprü (URL)
 IP address or bus address	IP adresi veya bus adresi
 IT system with distributed neutral	Nötrü dağıtılmış IT sistemi
-Id of a symbol on the page: its insertion point is asked	Sayfadaki bir sembolün kimliği: ekleme noktası sorgulanır
+Id of a symbol on the page: the regions at its insertion point are listed	Sayfadaki bir sembolün kimliği: ekleme noktasındaki bölgeler listelenir
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Bir klemens sembolünün kimliği (bkz. get_strip): katı yalnızca o sembolde ayarlanır, böylece aynı tanımlı çok katlı klemensler farklı olabilir; köprü klemensin anahtarına aittir (tanım@kat)
 Id of the door or window (as listed by list_rooms)	Kapı veya pencerenin kimliği (list_rooms listesindeki gibi)
 Id of the panel item (from mounting_list)	Pano öğesinin kimliği (mounting_list çıktısından)
@@ -531,7 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Bir nesnenin özelliklerini değerleri ve kaynaklarıyla birlikte listeler
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Özellik tanımlarını (yerleşik ve kullanıcı tanımlı) nesne sınıfı, grup, tür ve birimle birlikte listeler
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Sayfaların ve seviyelerin referans çizimlerini (başka disiplinlerin DXF / DWG dosyaları) yerleşimleri ve katmanlarıyla listeler
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Bir sayfanın (veya tüm sayfaların) bölgelerini dış hatları, verdikleri ve içlerindeki cihazlarla listeler
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Bir sayfanın (veya tüm sayfaların) bölgelerini dış hatları, verdikleri ve bunu alan cihazlarla listeler
 Lists the report blocks with their report, scheme, groups and generated pages	Rapor bloklarını raporu, düzeni, grupları ve oluşturulan sayfalarıyla listeler
 Lists the report schemes (named report forms) with their settings	Rapor düzenlerini (adlandırılmış rapor formları) ayarlarıyla listeler
 Lists the reports (built-in and of plugins): name for report and title	Raporları listeler (yerleşik ve eklentilere ait): report için ad ve başlık
@@ -889,7 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
 Rear left corner of the line-up in mm, towards the front	Pano dizisinin mm cinsinden arka sol köşesi, öne doğru
 Reference drawing: its id, or its name if no other has it	Referans çizimi: kimliği veya başka hiçbirinde yoksa adı
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Bölge türü: structure_box (default), device_box, macro_box, mounting_panel veya kendi anahtarınız
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Bölge türü: structure_box (varsayılan), device_box, macro_box, mounting_panel veya kendi anahtarınız
 Regions	Bölgeler
 Relative humidity of the ambient air in % (0: no condensation check)	% cinsinden ortam havasının bağıl nemi (0: yoğuşma kontrolü yok)
 Release instead of freeze	Dondurmak yerine serbest bırak
@@ -1351,6 +1351,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} and {} are needed together	{} ve {} birlikte gerekli
 {} cannot be bayed to itself	{} kendisine yan yana bağlanamaz
 {} cannot be mounted on the {}	{}, {} üzerine monte edilemez
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{} bir bölgenin değerini alamaz: bunu yalnızca formatı olmayan ve nesne başına değere izin veren cihaz ve fonksiyon özellikleri yapabilir
 {} exists already: pass merge to make both one identifier	{} zaten var: ikisini tek tanımlayıcıda birleştirmek için merge belirtin
 {} has no enclosure bayed to its right side	{} panosunun sağ tarafına yan yana bağlı pano yok
 {} has no enclosure system; give one	{} için pano sistemi yok; bir tane belirtin

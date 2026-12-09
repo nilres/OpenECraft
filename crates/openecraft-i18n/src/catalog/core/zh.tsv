@@ -28,6 +28,7 @@ A name expected instead of {}	此处应为名称，而不是 {}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
+A region has at most {} corners	区域最多有 {} 个角点
 A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
 A section number consists of letters and digits and does not start with 0	分节号由字母和数字组成，且不以 0 开头
@@ -1468,6 +1469,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	到其他页的引用
 Region	区域
 Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页面 {}）重叠，但二者互不包含
+Region {} cannot belong to a model option	区域 {} 不能属于模型选项
 Region {} on page {}: {}	区域 {}（页面 {}）：{}
 Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页面 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
@@ -2164,6 +2166,7 @@ not routed: {}	未布线：{}
 on the door	在柜门上
 on the left	左侧
 on the right	右侧
+only the format number changed	仅更改了格式编号
 orange	橙色
 over the door hinge, direct	经过门铰链，直接
 over the door hinge, via cable ducts	经过门铰链，经由线槽
@@ -2202,7 +2205,6 @@ yellow	黄色
 {} cannot be changed	{} 无法更改
 {} cannot be removed	{} 无法删除
 {} cannot be renamed	{} 无法重命名
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} 不能取区域的值：只有没有格式的设备和功能属性可以
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}

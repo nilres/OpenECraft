@@ -28,6 +28,7 @@ A name expected instead of {}	{} 대신 이름이 필요합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
+A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
 A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
@@ -1476,6 +1477,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	다른 페이지에 대한 참조
 Region	영역
 Region {} and structure box {} on page {} overlap without one lying inside the other	영역 {}과(와) 구조 박스 {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
+Region {} cannot belong to a model option	영역 {}은(는) 모델 옵션에 속할 수 없습니다
 Region {} on page {}: {}	영역 {}(페이지 {}): {}
 Regions {} and {} on page {} overlap without one lying inside the other	영역 {}과(와) {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Relay / contactor coil	릴레이 / 접촉기 코일
@@ -2173,6 +2175,7 @@ not routed: {}	배선 경로 지정 안 됨: {}
 on the door	도어 위
 on the left	왼쪽
 on the right	오른쪽
+only the format number changed	형식 번호만 바뀌었습니다
 orange	주황
 over the door hinge, direct	도어 힌지 경유, 직접
 over the door hinge, via cable ducts	도어 힌지 경유, 케이블 덕트 경유
@@ -2211,7 +2214,6 @@ yellow	노랑
 {} cannot be changed	{}은(는) 변경할 수 없습니다
 {} cannot be removed	{}을(를) 제거할 수 없습니다
 {} cannot be renamed	{}의 이름을 바꿀 수 없습니다
-{} cannot take the value of a region: only properties of devices and functions without a format can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없는 장치와 기능의 속성만 받을 수 있습니다
 {} differences taken over	차이점 {}개 가져옴
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다

@@ -31,6 +31,7 @@ A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
 A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
@@ -1531,6 +1532,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Verwijzing naar een andere pagina
 Region	Gebied
 Region {} and structure box {} on page {} overlap without one lying inside the other	Gebied {} en structuurkader {} op pagina {} overlappen zonder dat het ene in het andere ligt
+Region {} cannot belong to a model option	Gebied {} kan niet bij een modeloptie horen
 Region {} on page {}: {}	Gebied {} op pagina {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	De gebieden {} en {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Relay / contactor coil	Relais- / magneetschakelaarspoel
@@ -2246,6 +2248,7 @@ not routed: {}	niet gerouteerd: {}
 on the door	op de deur
 on the left	links
 on the right	rechts
+only the format number changed	alleen het formaatnummer is gewijzigd
 orange	oranje
 over the door hinge, direct	over het deurscharnier, direct
 over the door hinge, via cable ducts	over het deurscharnier, via kabelgoten
@@ -2285,7 +2288,6 @@ yellow	geel
 {} cannot be changed	{} kan niet worden gewijzigd
 {} cannot be removed	{} kan niet worden verwijderd
 {} cannot be renamed	{} kan niet worden hernoemd
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} kan de waarde van een gebied niet krijgen: dat kunnen alleen eigenschappen van apparaten en functies zonder indeling
 {} differences taken over	{} verschillen overgenomen
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet

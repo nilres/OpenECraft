@@ -31,6 +31,7 @@ A name expected instead of {}	Вместо {} ожидается имя
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A region has at most {} corners	У области не более {} углов
 A region needs at least 3 corners	Области нужно не менее 3 углов
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
 A room needs at least four walls	Помещению нужны минимум четыре стены
@@ -1530,6 +1531,7 @@ Reference drawing (name or id): the page that has it in its coordinates, for the
 Reference to another page	Ссылка на другой лист
 Region	Область
 Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на странице {} перекрываются, но ни одна не лежит внутри другой
+Region {} cannot belong to a model option	Область {} не может принадлежать опции модели
 Region {} on page {}: {}	Область {} на странице {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Области {} и {} на странице {} перекрываются, но ни одна не лежит внутри другой
 Relay / contactor coil	Катушка реле / контактора
@@ -2245,6 +2247,7 @@ not routed: {}	не проложено: {}
 on the door	на двери
 on the left	слева
 on the right	справа
+only the format number changed	изменился только номер формата
 orange	оранжевый
 over the door hinge, direct	через петлю двери, напрямую
 over the door hinge, via cable ducts	через петлю двери, по кабельным каналам
@@ -2284,7 +2287,6 @@ yellow	жёлтый
 {} cannot be changed	{} нельзя изменить
 {} cannot be removed	{} нельзя удалить
 {} cannot be renamed	{} нельзя переименовать
-{} cannot take the value of a region: only properties of devices and functions without a format can	{} не может получать значение области: это могут только свойства устройств и функций без формата
 {} differences taken over	Перенесено различий: {}
 {} does not take these values	{} не принимает такие значения
 {} does not take {} and {}	{} не принимает {} и {}

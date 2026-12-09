@@ -405,7 +405,7 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	하이퍼링크(URL)
 IP address or bus address	IP 주소 또는 버스 주소
 IT system with distributed neutral	중성선이 배선된 IT 계통
-Id of a symbol on the page: its insertion point is asked	페이지에 있는 기호의 id: 그 삽입점을 사용합니다
+Id of a symbol on the page: the regions at its insertion point are listed	페이지에 있는 기호의 id: 그 삽입점에 있는 영역을 나열합니다
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	단자 기호 하나의 ID(get_strip 참조): 단은 그 기호에만 설정되므로 같은 이름의 여러 단 단자가 서로 다를 수 있습니다. 점퍼는 단자의 키(이름@단)에 속합니다
 Id of the door or window (as listed by list_rooms)	문 또는 창의 Id(list_rooms에 나열된 대로)
 Id of the panel item (from mounting_list)	패널 항목의 ID(mounting_list에서)
@@ -524,7 +524,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	개체의 속성을 값 및 출처와 함께 나열합니다
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	속성 정의(기본 제공 및 사용자 정의)를 개체 클래스, 그룹, 유형 및 단위와 함께 나열합니다
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	페이지와 층의 참조 도면(다른 공종의 DXF / DWG)을 배치 및 레이어와 함께 나열합니다
-Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	페이지(또는 모든 페이지)의 영역을 윤곽, 주는 내용, 안의 장치와 함께 나열합니다
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	페이지(또는 모든 페이지)의 영역을 윤곽, 주는 내용, 그것을 받는 장치와 함께 나열합니다
 Lists the report blocks with their report, scheme, groups and generated pages	보고서, 스키마, 그룹 및 생성된 페이지와 함께 보고서 블록을 나열합니다
 Lists the report schemes (named report forms) with their settings	설정과 함께 보고서 스키마(이름이 지정된 보고서 양식)를 나열합니다
 Lists the reports (built-in and of plugins): name for report and title	보고서(기본 제공 및 플러그인)를 나열합니다: report에 사용할 이름과 제목
@@ -881,7 +881,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	열 배치의 왼쪽 뒤 모서리(mm), 오른쪽 방향
 Rear left corner of the line-up in mm, towards the front	열 배치의 왼쪽 뒤 모서리(mm), 앞쪽 방향
 Reference drawing: its id, or its name if no other has it	참조 도면: 해당 ID, 같은 이름이 다른 곳에 없으면 이름
-Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	영역 유형: structure_box (default), device_box, macro_box, mounting_panel 또는 사용자 키
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	영역 유형: structure_box (기본값), device_box, macro_box, mounting_panel 또는 사용자 키
 Regions	영역
 Relative humidity of the ambient air in % (0: no condensation check)	주위 공기의 상대 습도(%, 0: 결로 검사 안 함)
 Release instead of freeze	고정 대신 고정 해제
@@ -1343,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	건물 평면도�
 {} and {} are needed together	{}과(와) {}은(는) 함께 필요합니다
 {} cannot be bayed to itself	{}은(는) 자신에게 결합할 수 없습니다
 {} cannot be mounted on the {}	{0}은(는) {1}에 장착할 수 없습니다
+{} cannot take the value of a region: only properties of devices and functions without a format that allow a value per object can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없고 개체별 값을 허용하는 장치와 기능의 속성만 받을 수 있습니다
 {} exists already: pass merge to make both one identifier	{}이(가) 이미 있습니다: 둘을 하나의 식별자로 합치려면 merge를 지정하십시오
 {} has no enclosure bayed to its right side	{}의 오른쪽 측면에 결합된 외함이 없습니다
 {} has no enclosure system; give one	{}에 외함 시스템이 없습니다. 하나를 지정하세요

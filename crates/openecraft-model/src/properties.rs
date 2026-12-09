@@ -632,9 +632,6 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
         return Err(tr_fmt!("Unknown unit group: {}", d.unit_group));
     }
     let mut d = PropDef { builtin: false, read_only: false, field: false, fallback: String::new(), ..d };
-    if d.inherit_from_region && !inherits_from_regions(&d) {
-        return Err(tr_fmt!("{} cannot take the value of a region: only properties of devices and functions without a format can", d.key));
-    }
     // A format has one text for the whole definition; its names are bound below, once the
     // property has its id (it may read itself, which evaluation reports as a cycle).
     let format_text = d.format.text.clone();
@@ -654,6 +651,9 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     if !d.override_levels.is_empty() {
         d.override_levels = OverrideLevel::parse_list(&d.override_levels.join(","))?;
     }
+    // A definition that can no longer take region values drops the flag instead of being refused,
+    // so that a draft carrying it along (the editor shows no control for it) still saves.
+    d.inherit_from_region &= inherits_from_regions(&d) && format_text.trim().is_empty();
     // The default is stored like a value: a quantity in SI, so the text API never mixes units.
     // The stored default itself is not read again (a re-save would take SI as the display unit).
     let old = prj.property_db.properties.iter().find(|x| x.key == d.key);
@@ -769,11 +769,14 @@ fn quantity_group(p: &PropDef) -> Option<String> {
 }
 
 /// Whether the definition can take values of regions ([`PropDef::inherit_from_region`]): a
-/// property of devices or functions without a format (a format is computed, not inherited).
+/// property of devices or functions without a format (a format is computed, not inherited) that
+/// allows a value per object: a region gives its objects a value as if it was their own, so it
+/// never wins over a value the definition keeps to the project or the function definitions.
 pub fn inherits_from_regions(d: &PropDef) -> bool {
     let classes = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
     classes.iter().all(|c| matches!(c, ObjectClass::Device | ObjectClass::Function | ObjectClass::Terminal | ObjectClass::PlcPoint))
         && d.format.is_empty()
+        && d.allows(OverrideLevel::Object)
 }
 
 /// Whether any object has a value of the user defined property, as a row or as text.
@@ -1181,7 +1184,7 @@ fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) ->
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
-        Level::Region if d.inherit_from_region => region_value(prj, obj, key),
+        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
@@ -1900,6 +1903,7 @@ pub fn statistics(prj: &Project) -> BTreeMap<ObjectClass, usize> {
     count(&prj.info.properties);
     prj.pages.iter().for_each(|p| count(&p.values));
     prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values));
+    prj.pages.iter().flat_map(|p| p.regions.iter()).for_each(|r| count(&r.values));
     prj.devices.values().for_each(|d| count(&d.values));
     prj.cables.iter().for_each(|c| count(&c.values));
     let schema = crate::schema::Schema::of(prj);
