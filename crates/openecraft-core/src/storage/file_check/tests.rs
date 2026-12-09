@@ -4,7 +4,12 @@ use crate::storage::{canonical, join, split};
 use serde_json::{json, Value};
 
 fn run(files: &Files) -> Vec<Finding> {
-    check(files, || join(files).map(|(prj, _)| prj))
+    check(files, || Some(join(files).map(|(prj, _)| prj)))
+}
+
+/// `text` with both sides of a merge conflict of git, as a merge leaves it.
+fn conflicted(text: &[u8]) -> Vec<u8> {
+    [b"<<<<<<< ours\n".as_slice(), text, b"=======\n", text, b">>>>>>> theirs\n"].concat()
 }
 
 /// The findings of one kind, as `file:line`.
@@ -76,12 +81,17 @@ fn files_that_do_not_parse_are_named_with_their_line() {
     files.insert(page.clone(), b"{\n  \"id\": 2,\n  \"name\" \"x\"\n}\n".to_vec());
     files.insert("data/forms.json".into(), b"{\n<<<<<<< ours\n  \"a\": 1\n=======\n  \"a\": 2\n>>>>>>> theirs\n}\n".to_vec());
     let mut opened = false;
+    // The index too, with a mark without the name of its side.
+    let index = files[INDEX].clone();
+    files.insert(INDEX.into(), [b"{\n".as_slice(), b"=======\n", &index[2..]].concat());
     let found = check(&files, || {
         opened = true;
-        join(&files).map(|(prj, _)| prj)
+        Some(join(&files).map(|(prj, _)| prj))
     });
-    assert_eq!(of(&found, Problem::Parse), vec!["data/forms.json:2".to_string(), format!("{page}:3")]);
+    assert_eq!(of(&found, Problem::Parse), sorted(vec!["data/forms.json:2".to_string(), format!("{INDEX}:2"), format!("{page}:3")]));
     assert!(!opened, "a project with a file that does not parse is not opened");
+    assert_eq!(parse_problem("demo.oecproj", b"{\n<<<<<<<\n}\n").map(|f| (f.file, f.line)), Some(("demo.oecproj".to_string(), 2)));
+    assert_eq!(parse_problem("demo.oecproj", b"{\"layout\": 3}"), None);
     // The library is parsed too.
     let mut files = demo();
     files.insert("library/general/symbol.order.json".into(), b"[\n  \"a\",\n".to_vec());
@@ -91,9 +101,35 @@ fn files_that_do_not_parse_are_named_with_their_line() {
 #[test]
 fn a_project_that_does_not_open_is_named_at_its_index() {
     let files = demo();
-    let found = check(&files, || Err("broken".into()));
+    // The position serde gives is one in the project joined from the files, not in the index.
+    let found = check(&files, || Some(Err("broken: invalid type: string \"x\" at line 1 column 482113".into())));
     assert_eq!(of(&found, Problem::Parse), vec![format!("{INDEX}:1")]);
-    assert!(found[0].message.contains("broken"));
+    assert!(found[0].message.contains("broken") && !found[0].message.contains("column"), "{}", found[0].message);
+    // A project the caller cannot read names nothing more.
+    assert_eq!(check(&files, || None), vec![]);
+}
+
+#[test]
+fn a_reference_into_a_file_that_does_not_parse_is_not_followed() {
+    let mut files = demo();
+    // Without their rows and enclosures, the files name rows and enclosures that are missing.
+    let mut emptied = files.clone();
+    let mut structures = read(&emptied, STRUCTURES);
+    structures["segments"] = json!([]);
+    write(&mut emptied, STRUCTURES, &structures);
+    let mut layout = read(&emptied, LAYOUT_FILE);
+    layout["enclosures"] = json!([]);
+    write(&mut emptied, LAYOUT_FILE, &layout);
+    assert!(!of(&run(&emptied), Problem::MissingObject).is_empty());
+    // With both sides of a conflict in them they may still hold them: only the files are named.
+    let cables = file_with(&files, "data/cables/0.");
+    for name in [STRUCTURES, LAYOUT_FILE, cables.as_str()] {
+        let text = conflicted(&files[name]);
+        files.insert(name.to_string(), text);
+    }
+    let found = run(&files);
+    assert_eq!(sorted(of(&found, Problem::Parse)), sorted(vec![format!("{cables}:1"), format!("{LAYOUT_FILE}:1"), format!("{STRUCTURES}:1")]), "{found:?}");
+    assert!(found.iter().all(|f| f.problem == Problem::Parse), "{found:?}");
 }
 
 #[test]
@@ -103,11 +139,13 @@ fn malformed_ids_are_named() {
     let cables = file_with(&files, "data/cables/0.");
     let text = String::from_utf8(files[&cables].clone()).unwrap();
     let key = text.lines().nth(1).unwrap().trim().split('"').nth(1).unwrap().to_string();
-    files.insert(cables.clone(), text.replacen(&format!("\"{key}\""), "\"0.x\"", 1).into_bytes());
+    // A key with a line break: the finding stays one line.
+    files.insert(cables.clone(), text.replacen(&format!("\"{key}\""), "\"0.x\\npages/1.json:1: fake\"", 1).into_bytes());
     let harnesses = file_with(&files, "data/harnesses/0.");
     let mut group = read(&files, &harnesses);
     let (hkey, record) = group.as_object_mut().unwrap().iter_mut().next().unwrap();
-    record["id"] = json!(parse_id_key(hkey).unwrap() + 1);
+    let mismatched = parse_id_key(hkey).unwrap() + 1;
+    record["id"] = json!(mismatched);
     write(&mut files, &harnesses, &group);
     // An ID written as a fraction and one below zero.
     let page = drawn_pages(&files)[0].clone();
@@ -115,14 +153,31 @@ fn malformed_ids_are_named() {
     pg["symbols"][0]["id"] = json!(2.5);
     pg["wires"][0]["id"] = json!(-4);
     write(&mut files, &page, &pg);
+    // IDs written as texts or `true`: of a page, an item of a page, the section of a page, a record.
+    let other = drawn_pages(&files)[1].clone();
+    let mut pg = read(&files, &other);
+    pg["id"] = json!("140737488355330");
+    pg["symbols"][0]["id"] = json!("5");
+    pg["section"] = json!(true);
+    write(&mut files, &other, &pg);
+    let mut group = read(&files, &harnesses);
+    group[id_key(objectid::make(0, 99_999))] = json!({ "id": "7", "name": "W9" });
+    write(&mut files, &harnesses, &group);
     let found = run(&files);
     let expected = vec![
         format!("{cables}:2"),
-        format!("{harnesses}:{}", line_of(&files, &harnesses, "\"id\":")),
+        format!("{harnesses}:{}", line_of(&files, &harnesses, "\"id\": \"7\"")),
+        format!("{harnesses}:{}", line_of(&files, &harnesses, &format!("\"id\": {mismatched}"))),
         format!("{page}:{}", line_of(&files, &page, "2.5")),
         format!("{page}:{}", line_of(&files, &page, "-4")),
+        format!("{other}:{}", line_of(&files, &other, "140737488355330")),
+        format!("{other}:{}", line_of(&files, &other, "\"id\": \"5\"")),
+        format!("{other}:{}", line_of(&files, &other, "\"section\": true")),
     ];
     assert_eq!(sorted(of(&found, Problem::MalformedId)), sorted(expected), "{found:?}");
+    assert!(found.iter().all(|f| !f.message.contains('\n')), "{found:?}");
+    assert!(found.iter().any(|f| f.message.contains("\"0.x\\npages/1.json:1: fake\"")), "{found:?}");
+    assert!(found.iter().any(|f| f.message.contains("\"140737488355330\"")), "{found:?}");
 }
 
 #[test]
@@ -137,6 +192,12 @@ fn an_id_used_twice_is_named_at_each_place() {
     let line = |page: &str| format!("{page}:{}", line_of(&files, page, &format!("\"id\": {id},")));
     assert_eq!(sorted(of(&found, Problem::DuplicateId)), sorted(vec![line(&pages[0]), line(&pages[1])]), "{found:?}");
     assert!(found.iter().filter(|f| f.problem == Problem::DuplicateId).all(|f| f.message.contains(&id_key(id))));
+    // A property number equal to the ID is no place of it.
+    let places = sorted(vec![line(&pages[0]), line(&pages[1])]);
+    let prj = join(&files).unwrap().0;
+    write(&mut files, PROPERTY_DB, &json!({ "formats": [{ "bindings": [{ "start": 0, "end": 1, "id": id }] }] }));
+    let found = check(&files, || Some(Ok(prj)));
+    assert_eq!(sorted(of(&found, Problem::DuplicateId)), places, "{found:?}");
 }
 
 #[test]
@@ -156,14 +217,24 @@ fn references_to_missing_objects_are_named() {
     write(&mut files, "data/cables/order.json", &order);
     // Graphics of a page that has no file.
     files.insert(graphics::path(9005), b"{}\n".to_vec());
+    // A drilling pattern and a model view of an enclosure, an installation plan of a level.
+    let others: Vec<String> = drawn_pages(&files).into_iter().filter(|other| *other != page).take(3).collect();
+    let kinds = [("Drilling", 9006), ("Model", 9007), ("InstallationPlan", 9008)];
+    for (other, (kind, id)) in others.iter().zip(kinds) {
+        let mut pg = read(&files, other);
+        pg["kind"] = json!({ kind: id });
+        write(&mut files, other, &pg);
+    }
+    assert_eq!(others.len(), 3);
     let found = run(&files);
-    let expected = vec![
+    let mut expected: Vec<String> = others.iter().zip(kinds).map(|(other, (_, id))| format!("{other}:{}", line_of(&files, other, &id.to_string()))).collect();
+    expected.extend([
         format!("data/cables/order.json:{}", line_of(&files, "data/cables/order.json", "0.9004")),
         format!("{}:1", graphics::path(9005)),
         format!("{page}:{}", line_of(&files, &page, "9002")),
         format!("{page}:{}", line_of(&files, &page, "9001")),
         format!("{INDEX}:{}", line_of(&files, INDEX, "9003")),
-    ];
+    ]);
     assert_eq!(sorted(of(&found, Problem::MissingObject)), sorted(expected), "{found:?}");
 }
 
@@ -194,9 +265,26 @@ fn ids_of_a_client_without_its_file_are_named() {
     write(&mut files, "data/cables/order.json", &json!([id_key(id)]));
     let found = run(&files);
     assert_eq!(of(&found, Problem::ClientWithoutFile), vec![format!("{own}:{}", line_of(&files, &own, "\"id\":"))], "{found:?}");
+    assert!(found.iter().any(|f| f.problem == Problem::ClientWithoutFile && f.message.contains("client 3") && f.message.contains(": 1)")), "{found:?}");
     // With its file the client is known.
     write(&mut files, "data/clients/3.json", &json!({ "number": 3, "name": "working copy" }));
     assert_eq!(of(&run(&files), Problem::ClientWithoutFile), Vec::<String>::new());
+}
+
+#[test]
+fn a_group_file_named_after_a_client_without_its_file_is_named() {
+    let mut files = demo();
+    // The records of client 0 in a file named after client 3: they belong elsewhere, and the
+    // name is of a client without its file, though no ID is one of it.
+    let path = file_with(&files, "data/cables/0.");
+    let content = files.remove(&path).unwrap();
+    files.insert("data/cables/3.0-99.json".into(), content);
+    let found = run(&files);
+    let named: Vec<&Finding> = found.iter().filter(|f| f.problem == Problem::ClientWithoutFile).collect();
+    assert_eq!(named.len(), 1, "{found:?}");
+    assert_eq!((named[0].file.as_str(), named[0].line), ("data/cables/3.0-99.json", 1));
+    assert!(named[0].message.contains("named after client 3"), "{}", named[0].message);
+    assert!(!of(&found, Problem::WrongFile).is_empty(), "{found:?}");
 }
 
 #[test]

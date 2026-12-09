@@ -33,7 +33,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "check_files",
-        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any"),
+        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line"),
         params: &[param("path", Kind::Str, PROJECT)],
         needs_project: false,
         run: check_files,
@@ -215,25 +215,42 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "files": files.len(), "changed": names, "not_typed": untyped }))
 }
 
-/// Checks the files of a project as `storage::file_check` does, each problem with its file and line.
+/// Checks the files of a project as `storage::file_check` does, each problem with its file and
+/// line: the lines as text, then the findings as JSON on the last line.
 fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
     let on = OnDisk::named(Path::new(a.req("path")))?;
-    // The files of an older layout are named and grouped otherwise.
-    if !on.is_current()? {
-        return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
-    }
     let mut files = storage::Files::new();
     for file in on.files() {
         let name = on.name_of(&file);
         files.insert(if name == on.index { storage::INDEX.to_string() } else { name }, read(&file)?);
     }
-    let found = file_check::check(&files, || on.open());
+    // The manifest and the index first: one that does not parse is named with its line, before
+    // the check of the version reads them.
+    let manifest = if layout::is_manifest(&on.opener) { Some(read(&on.opener)?) } else { None };
+    let mut found: Vec<file_check::Finding> = manifest.and_then(|bytes| file_check::parse_problem(&on.name_of(&on.opener), &bytes)).into_iter().collect();
+    let heads = found.is_empty() && files.get(storage::INDEX).is_none_or(|index| file_check::parse_problem(storage::INDEX, index).is_none());
+    if heads {
+        // The files of an older layout are named and grouped otherwise.
+        if !on.is_current()? {
+            return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
+        }
+        found.extend(file_check::check(&files, || Some(on.open())));
+    } else {
+        // Of a layout not known: only the files that do not parse.
+        found.extend(file_check::check(&files, || None).into_iter().filter(|f| f.problem == file_check::Problem::Parse));
+        found.sort();
+    }
     if found.is_empty() {
         return Ok(json!({ "files": files.len(), "findings": [] }));
     }
     let shown = |file: &str| if file == storage::INDEX { on.index.clone() } else { file.to_string() };
     let lines: Vec<String> = found.iter().map(|f| format!("{}:{}: {} ({})", shown(&f.file), f.line, f.message, f.problem.name())).collect();
-    Err(tr_fmt!("Problems in the files of the project ({}):\n{}", found.len(), lines.join("\n")))
+    let records: Vec<Value> = found.iter().map(|f| json!({ "file": shown(&f.file), "line": f.line, "problem": f.problem.name(), "message": f.message })).collect();
+    let text = tr_fmt!("Problems in the files of the project ({}):
+{}", found.len(), lines.join("
+"));
+    Err(format!("{text}
+{}", json!({ "files": files.len(), "findings": records })))
 }
 
 /// The name of every object of the project by its id.

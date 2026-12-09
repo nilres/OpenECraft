@@ -956,8 +956,18 @@ fn parse<'a, T: Deserialize<'a>>(files: &'a Files, path: &str) -> Result<T, Stri
 
 /// Git wrote both versions of a conflict into the file.
 fn conflict_markers(bytes: &[u8]) -> bool {
-    let mut lines = bytes.split(|b| *b == b'\n');
-    lines.any(|l| l.starts_with(b"<<<<<<< ")) && bytes.split(|b| *b == b'\n').any(|l| l.starts_with(b">>>>>>> "))
+    conflict_line(bytes).is_some()
+}
+
+/// The line (from 1) of the first mark git leaves where a merge kept both sides of a conflict:
+/// `<<<<<<<`, `|||||||` or `>>>>>>>` alone or before a space, or `=======` (the rule of the
+/// check of a project folder, `store::integrity`).
+pub fn conflict_line(bytes: &[u8]) -> Option<usize> {
+    let marker = |line: &[u8]| {
+        let line = line.strip_suffix(b"\r").unwrap_or(line);
+        line == b"=======" || [b"<<<<<<<", b"|||||||", b">>>>>>>"].iter().any(|m| line.strip_prefix(*m).is_some_and(|rest| rest.is_empty() || rest.starts_with(b" ")))
+    };
+    bytes.split(|b| *b == b'\n').position(marker).map(|at| at + 1)
 }
 
 fn raw<T: Serialize>(value: &T) -> Raw {

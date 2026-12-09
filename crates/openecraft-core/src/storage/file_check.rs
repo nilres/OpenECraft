@@ -4,7 +4,7 @@
 //! only the IDs used twice come from the project read from them (`Project::object_ids`).
 //! Matching the files against their schemas is roadmap 3.21, a pre-commit hook 3.29.
 
-use super::{alone_path, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, Files, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
+use super::{alone_path, conflict_line, file_stem, graphics, group_kind, group_path, id_key, keyed, library, list_path, old_part_file, parse_id_key, part_file, record_path, ungrouped_file, Files, Rule, INDEX, ORDER, PAGES, PARTS, PART_KEY, RULES};
 use crate::model::Project;
 use crate::objectid;
 use openecraft_i18n::{tr, tr_args, tr_const, tr_fmt};
@@ -13,10 +13,11 @@ use std::collections::{BTreeMap, BTreeSet};
 /// The kind of a problem of [`check`].
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Problem {
-    /// The file is no JSON, or git left both sides of a merge conflict in it.
+    /// The file is no JSON, or git left both sides of a merge conflict in it; also a project
+    /// whose files all parse but that does not open from them (named at the index).
     Parse,
-    /// An ID that is no whole number of a client and a counter, or a key of a group file that
-    /// does not name the ID of its record.
+    /// An ID that is no whole number of a client and a counter (also one written as a text), a
+    /// page without an ID, or a key of a group file that does not name the ID of its record.
     MalformedId,
     /// Two objects with the same ID.
     DuplicateId,
@@ -66,7 +67,8 @@ enum Value {
     /// The number as written.
     Number(String),
     String(String),
-    Other,
+    Null,
+    Bool(bool),
 }
 
 impl Node {
@@ -173,10 +175,14 @@ impl Reader<'_> {
                 Value::Number(String::from_utf8_lossy(&self.text[start..self.at]).into_owned())
             }
             _ => {
+                let start = self.at;
                 while self.text.get(self.at).is_some_and(u8::is_ascii_alphabetic) {
                     self.at += 1;
                 }
-                Value::Other
+                match &self.text[start..self.at] {
+                    b"null" => Value::Null,
+                    word => Value::Bool(word == b"true"),
+                }
             }
         };
         Some(Node { line, value })
@@ -200,15 +206,6 @@ impl Reader<'_> {
     }
 }
 
-/// The line of the first mark git leaves where a merge kept both sides of a conflict.
-fn conflict_line(content: &[u8]) -> Option<usize> {
-    let marker = |line: &[u8]| {
-        let line = line.strip_suffix(b"\r").unwrap_or(line);
-        line == b"=======" || [b"<<<<<<<", b"|||||||", b">>>>>>>"].iter().any(|m| line.strip_prefix(*m).is_some_and(|rest| rest.is_empty() || rest.starts_with(b" ")))
-    };
-    content.split(|b| *b == b'\n').position(marker).map(|at| at + 1)
-}
-
 /// The ID a number written in a file holds: a whole number of a client and a counter
 /// (none: it is no such number).
 fn id_of(number: &str) -> Option<u64> {
@@ -220,27 +217,55 @@ fn checked(name: &str) -> bool {
     name == INDEX || name.ends_with(".json") && (name.starts_with("pages/") || name.starts_with("data/") || library::is_file(name))
 }
 
-
 /// Copies of the project as it was (baselines, the pages of revisions): they repeat the IDs of
 /// the objects and name objects gone since.
 fn snapshot(name: &str) -> bool {
     name.starts_with("data/baselines/") || name == "data/revisions.json"
 }
 
+/// The finding of a file that does not parse: git left both sides of a merge conflict in it, or
+/// it is no JSON (none: it parses). `name` is the name the finding gives the file.
+pub fn parse_problem(name: &str, content: &[u8]) -> Option<Finding> {
+    if let Some(line) = conflict_line(content) {
+        return Some(Finding { file: name.to_string(), line, problem: Problem::Parse, message: tr("Holds both sides of a merge conflict of git").to_string() });
+    }
+    let e = serde_json::from_slice::<serde::de::IgnoredAny>(content).err()?;
+    Some(Finding { file: name.to_string(), line: e.line().max(1), problem: Problem::Parse, message: tr_fmt!("Does not parse as JSON: {}", one_line(&e.to_string())) })
+}
+
+/// A text of a file or an error on one line, its control characters escaped: a finding stays
+/// one line of `file:line: message (kind)`.
+fn one_line(text: &str) -> String {
+    text.chars().flat_map(|c| if c.is_control() { c.escape_default().collect::<Vec<_>>() } else { vec![c] }).collect()
+}
+
+/// A text of a file as a finding shows it: quoted, its quotes and control characters escaped.
+fn quoted(text: &str) -> String {
+    format!("{text:?}")
+}
+
+/// The error of a project that does not open without the position serde gives: it is one in
+/// the project joined from the files, not in a file.
+fn without_position(e: &str) -> String {
+    let digits = |s: &str| !s.is_empty() && s.bytes().all(|b| b.is_ascii_digit());
+    let cut = e.rfind(" at line ").filter(|&at| e[at + " at line ".len()..].split_once(" column ").is_some_and(|(line, column)| digits(line) && digits(column)));
+    one_line(cut.map_or(e, |at| &e[..at]))
+}
+
 /// The findings of the files of a split project or project folder, named as [`Files`] names
 /// them (the index is [`INDEX`]), sorted by file and line. `open` reads the project of the
 /// files, for the IDs used twice: it is called only when every file parses, and its error is a
-/// finding of the index.
-pub fn check(files: &Files, open: impl FnOnce() -> Result<Project, String>) -> Vec<Finding> {
+/// finding of the index; it gives none when the caller names why the project cannot be read
+/// (a manifest that does not parse). A reference into a file that does not parse is not
+/// followed: that file may well hold what it names.
+pub fn check(files: &Files, open: impl FnOnce() -> Option<Result<Project, String>>) -> Vec<Finding> {
     let mut out = Vec::new();
     let mut trees: BTreeMap<&str, Node> = BTreeMap::new();
+    let mut failed = BTreeSet::new();
     for (name, content) in files.iter().filter(|(name, _)| checked(name)) {
-        if let Some(line) = conflict_line(content) {
-            out.push(Finding { file: name.clone(), line, problem: Problem::Parse, message: tr("Holds both sides of a merge conflict of git").to_string() });
-            continue;
-        }
-        if let Err(e) = serde_json::from_slice::<serde::de::IgnoredAny>(content) {
-            out.push(Finding { file: name.clone(), line: e.line().max(1), problem: Problem::Parse, message: tr_fmt!("Does not parse as JSON: {}", e) });
+        if let Some(finding) = parse_problem(name, content) {
+            out.push(finding);
+            failed.insert(name.as_str());
             continue;
         }
         // The library items have IDs of their own (UUIDs): only parsed.
@@ -248,15 +273,15 @@ pub fn check(files: &Files, open: impl FnOnce() -> Result<Project, String>) -> V
             trees.extend(Reader::read(content).map(|tree| (name.as_str(), tree)));
         }
     }
-    let parsed = out.is_empty();
-    let mut check = Check { files, trees: &trees, out };
+    let mut check = Check { files, trees: &trees, failed: &failed, out };
     check.places();
     check.ids();
     check.references();
-    if parsed {
+    if failed.is_empty() {
         match open() {
-            Ok(prj) => check.duplicates(&prj),
-            Err(e) => check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", e)),
+            Some(Ok(prj)) => check.duplicates(&prj),
+            Some(Err(e)) => check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", without_position(&e))),
+            None => {}
         }
     }
     let mut out = check.out;
@@ -268,12 +293,27 @@ pub fn check(files: &Files, open: impl FnOnce() -> Result<Project, String>) -> V
 struct Check<'a> {
     files: &'a Files,
     trees: &'a BTreeMap<&'a str, Node>,
+    /// The checked files that do not parse.
+    failed: &'a BTreeSet<&'a str>,
     out: Vec<Finding>,
 }
 
 impl Check<'_> {
     fn push(&mut self, file: &str, line: usize, problem: Problem, message: String) {
         self.out.push(Finding { file: file.to_string(), line, problem, message });
+    }
+
+    /// An ID written as something else than a number (a text, `true`).
+    fn malformed(&mut self, name: &str, node: &Node) {
+        let shown = match &node.value {
+            Value::String(text) => quoted(text),
+            Value::Number(number) => number.clone(),
+            Value::Null => "null".into(),
+            Value::Object(_) => "{}".into(),
+            Value::Array(_) => "[]".into(),
+            Value::Bool(value) => value.to_string(),
+        };
+        self.push(name, node.line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", shown));
     }
 
     /// Records in the file their key or ID names.
@@ -295,20 +335,20 @@ impl Check<'_> {
                     for (key, line, _) in tree.members() {
                         let expected = record_path(&folder, &file_stem(key), true);
                         if expected != name {
-                            self.push(name, *line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", key, expected));
+                            self.push(name, *line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", quoted(key), quoted(&expected)));
                         }
                     }
                 }
                 Rule::List(key) => {
                     let Some(node) = tree.get(key) else { continue };
                     let (shown, stem) = match &node.value {
-                        Value::String(text) => (text.clone(), file_stem(text)),
+                        Value::String(text) => (quoted(text), file_stem(text)),
                         Value::Number(number) if number.bytes().all(|b| b.is_ascii_digit()) => (number.clone(), number.clone()),
                         _ => continue,
                     };
                     let expected = list_path(&folder, &stem, true);
                     if expected != name {
-                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", shown, expected));
+                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", shown, quoted(&expected)));
                     }
                 }
                 Rule::Numbered(key) => {
@@ -316,7 +356,7 @@ impl Check<'_> {
                     let Some(number) = number(node) else { continue };
                     let expected = record_path(&folder, number, false);
                     if expected != name {
-                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", number, expected));
+                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", number, quoted(&expected)));
                     }
                 }
                 // The part files of a layout before 6 are named by a hash of their number.
@@ -325,7 +365,7 @@ impl Check<'_> {
                     let Some(number) = node.text() else { continue };
                     let expected = list_path(PARTS, &part_file::stem(number), true);
                     if expected != name {
-                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The part {} belongs in {}", number, expected));
+                        self.push(name, node.line, Problem::WrongFile, tr_fmt!("The part {} belongs in {}", quoted(number), quoted(&expected)));
                     }
                 }
                 _ => {}
@@ -333,36 +373,51 @@ impl Check<'_> {
         }
     }
 
-    /// A page file holds the page its name names.
+    /// A page file holds the page its name names; the page and its items have IDs that are
+    /// numbers (a number that is no ID is named by `ids`).
     fn page(&mut self, name: &str, stem: &str, tree: &Node) {
         let Some(node) = tree.get("id") else {
             self.push(name, tree.line, Problem::MalformedId, tr("The page has no ID").to_string());
             return;
         };
+        for key in PAGE_ITEMS {
+            for id in tree.get(key).map(items).unwrap_or_default().iter().filter_map(|item| item.get("id")) {
+                if number(id).is_none() {
+                    self.malformed(name, id);
+                }
+            }
+        }
+        if number(node).is_none() {
+            self.malformed(name, node);
+        }
         let Some(id) = number(node).and_then(id_of) else { return };
         if stem != id.to_string() {
-            self.push(name, node.line, Problem::WrongFile, tr_fmt!("The page {} belongs in {}", id, format!("{PAGES}/{id}.json")));
+            self.push(name, node.line, Problem::WrongFile, tr_fmt!("The page {} belongs in {}", id, quoted(&format!("{PAGES}/{id}.json"))));
         }
     }
 
     /// The records of a group file are keyed by their IDs, in the file of their range.
     fn group(&mut self, name: &str, folder: &str, tree: &Node) {
         // A record file of a layout before 5 (`data/cables/<x>/<id>.json`).
-        if name.matches('/').count() > 2 {
+        if ungrouped_file(name) {
             return;
         }
         for (key, line, record) in tree.members() {
             let Some(id) = parse_id_key(key) else {
-                self.push(name, *line, Problem::MalformedId, tr_fmt!("The key {} is no ID of the form client.counter", key));
+                self.push(name, *line, Problem::MalformedId, tr_fmt!("The key {} is no ID of the form client.counter", quoted(key)));
                 continue;
             };
+            if let Some(written) = record.get("id").filter(|own| number(own).is_none()) {
+                self.malformed(name, written);
+                continue;
+            }
             if let Some(own) = record.get("id").and_then(number).and_then(id_of).filter(|own| *own != id) {
-                self.push(name, node_line(record, "id"), Problem::MalformedId, tr_fmt!("The record of the key {} has the ID {}", key, id_key(own)));
+                self.push(name, node_line(record, "id"), Problem::MalformedId, tr_fmt!("The record of the key {} has the ID {}", quoted(key), id_key(own)));
                 continue;
             }
             let range = group_path(folder, id);
             if name != range && name != alone_path(folder, id) {
-                self.push(name, *line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", key, range));
+                self.push(name, *line, Problem::WrongFile, tr_fmt!("The record {} belongs in {}", quoted(key), quoted(&range)));
             }
         }
     }
@@ -372,7 +427,7 @@ impl Check<'_> {
     fn ids(&mut self) {
         let mut clients: BTreeMap<u16, (String, usize, usize)> = BTreeMap::new();
         let mut malformed = Vec::new();
-        for (&name, tree) in self.trees {
+        for (&name, tree) in self.trees.iter().filter(|(name, _)| **name != PROPERTY_DB) {
             tree.walk(&mut |node| {
                 // An object with nothing but an ID names another one (a structure row of a page).
                 let Some(id) = node.get("id").filter(|_| node.members().len() > 1) else { return };
@@ -386,31 +441,39 @@ impl Check<'_> {
         for (name, line, written) in malformed {
             self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", written));
         }
-        // The client a group file is named after.
-        for &name in self.trees.keys().filter(|name| group_kind(name).is_some()) {
-            let client = name.rsplit('/').next().and_then(|file| file.split_once('.')).and_then(|(client, _)| client.parse::<u16>().ok());
-            if let Some(client) = client {
-                clients.entry(client).or_insert_with(|| (name.to_string(), 1, 0));
+        let without_file = |client: u16| Some(record_path("data/clients", &client.to_string(), false)).filter(|file| client != 0 && !self.files.contains_key(file));
+        let mut found = Vec::new();
+        for (&client, (name, line, count)) in &clients {
+            if let Some(file) = without_file(client) {
+                found.push((name.clone(), *line, tr_fmt!("An ID of client {}, which has no file {} (IDs of this client in the files: {})", client, quoted(&file), count)));
             }
         }
-        for (client, (name, line, count)) in clients.into_iter().filter(|(client, _)| *client != 0) {
-            let file = record_path("data/clients", &client.to_string(), false);
-            if !self.files.contains_key(&file) {
-                self.push(&name, line, Problem::ClientWithoutFile, tr_fmt!("{} objects have IDs of client {}, which has no file {}", count, client, file));
+        // The client a group file is named after, when no ID of the files is one of it.
+        for &name in self.trees.keys().filter(|name| group_kind(name).is_some()) {
+            let client = name.rsplit('/').next().and_then(|file| file.split_once('.')).and_then(|(client, _)| client.parse::<u16>().ok());
+            if let Some((client, file)) = client.filter(|client| !clients.contains_key(client)).and_then(|client| without_file(client).map(|file| (client, file))) {
+                found.push((name.to_string(), 1, tr_fmt!("The file is named after client {}, which has no file {}", client, quoted(&file))));
             }
+        }
+        for (name, line, message) in found {
+            self.push(&name, line, Problem::ClientWithoutFile, message);
         }
     }
 
-    /// The IDs of the objects at `path` in a file.
-    fn targets(&self, file: &str, path: &[&str]) -> BTreeSet<u64> {
+    /// The IDs of the objects at `path` in a file; none when the file does not parse.
+    fn targets(&self, file: &str, path: &[&str]) -> Option<BTreeSet<u64>> {
+        if self.failed.contains(file) {
+            return None;
+        }
         let mut ids = BTreeSet::new();
         if let Some(tree) = self.trees.get(file) {
             at_path(tree, path, &mut |node| ids.extend(node.get("id").and_then(number).and_then(id_of)));
         }
-        ids
+        Some(ids)
     }
 
-    /// References to objects the files do not have.
+    /// References to objects the files do not have, and IDs written there as something else
+    /// than a number. A reference into a file that does not parse is not followed.
     fn references(&mut self) {
         let sections = self.targets(INDEX, &["project", "sections"]);
         let rows = self.targets(STRUCTURES, &["segments"]);
@@ -418,10 +481,14 @@ impl Check<'_> {
         let items = self.targets(LAYOUT_FILE, &["enclosures", "items"]);
         let levels = self.targets(LAYOUT_FILE, &["buildings", "levels"]);
         let mut missing: Vec<(&str, usize, u64, &str)> = Vec::new();
+        let mut malformed: Vec<(&str, &Node)> = Vec::new();
         for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name)) {
-            let mut refer = |path: &[&str], key: &str, known: &BTreeSet<u64>, what: &'static str| {
+            let mut refer = |path: &[&str], key: &str, known: &Option<BTreeSet<u64>>, what: &'static str| {
                 at_path(tree, path, &mut |node| {
-                    for (line, id) in node.get(key).map(numbers).unwrap_or_default() {
+                    let Some(value) = node.get(key) else { return };
+                    malformed.extend(not_numbers(value).into_iter().map(|bad| (name, bad)));
+                    let Some(known) = known else { return };
+                    for (line, id) in numbers(value) {
                         if id != 0 && !known.contains(&id) {
                             missing.push((name, line, id, what));
                         }
@@ -430,7 +497,11 @@ impl Check<'_> {
             };
             if page_stem(name).is_some() {
                 refer(&[], "section", &sections, SECTION);
-                refer(&["kind"], "Mounting", &enclosures, ENCLOSURE);
+                // The pages of an enclosure and the installation plan of a building level.
+                for kind in ["Mounting", "Drilling", "Model"] {
+                    refer(&["kind"], kind, &enclosures, ENCLOSURE);
+                }
+                refer(&["kind"], "InstallationPlan", &levels, LEVEL);
             } else if name == INDEX {
                 refer(&["project", "sections"], "parent", &sections, SECTION);
                 refer(&["project", "names"], "structure", &rows, ROW);
@@ -441,6 +512,7 @@ impl Check<'_> {
                 refer(&["enclosures"], "level", &levels, LEVEL);
             }
             // The structure identifiers of pages, report blocks and pre-planning name their rows.
+            let Some(rows) = &rows else { continue };
             if page_stem(name).is_some() || name == "data/report_blocks.json" || name == "data/preplanning.json" {
                 tree.walk(&mut |node| {
                     if let (Some(id), 1) = (node.get("id").and_then(number).and_then(id_of), node.members().len()) {
@@ -450,6 +522,9 @@ impl Check<'_> {
                     }
                 });
             }
+        }
+        for (name, node) in malformed {
+            self.malformed(name, node);
         }
         for (name, line, id, what) in missing {
             self.push(name, line, Problem::MissingObject, tr_args(what, &[&id]));
@@ -464,7 +539,7 @@ impl Check<'_> {
             for item in items(order) {
                 let file = item.text().map(|stem| format!("{PAGES}/{stem}.json"));
                 if let Some(file) = file.filter(|file| !self.files.contains_key(file)) {
-                    missing.push((INDEX.to_string(), item.line, file));
+                    missing.push((INDEX.to_string(), item.line, quoted(&file)));
                 }
             }
         }
@@ -472,12 +547,16 @@ impl Check<'_> {
             let folder = format!("data/{field}/");
             let file = format!("{folder}{ORDER}.json");
             let Some(order) = self.trees.get(file.as_str()) else { continue };
+            // The records of a file that does not parse are unknown.
+            if self.failed.iter().any(|name| name.starts_with(&folder)) {
+                continue;
+            }
             let held: BTreeSet<&str> = self.trees.iter().filter(|(name, _)| name.starts_with(&folder) && **name != file).flat_map(|(_, tree)| tree.members().iter().map(|(key, _, _)| key.as_str())).collect();
             for item in items(order) {
                 let Some(stem) = item.text() else { continue };
                 let wanted = match rule {
-                    Rule::Group => (!held.contains(stem)).then(|| stem.to_string()),
-                    Rule::List(_) | Rule::Part => Some(list_path(&folder[..folder.len() - 1], stem, true)).filter(|path| !self.files.contains_key(path)),
+                    Rule::Group => (!held.contains(stem)).then(|| quoted(stem)),
+                    Rule::List(_) | Rule::Part => Some(list_path(&folder[..folder.len() - 1], stem, true)).filter(|path| !self.files.contains_key(path)).map(|path| quoted(&path)),
                     _ => None,
                 };
                 if let Some(wanted) = wanted {
@@ -487,7 +566,7 @@ impl Check<'_> {
         }
         for name in self.files.keys().filter(|name| name.ends_with(graphics::EXT)) {
             if let Some(page) = graphics::page_file(name).filter(|page| !self.files.contains_key(page)) {
-                missing.push((name.clone(), 1, page));
+                missing.push((name.clone(), 1, quoted(&page)));
             }
         }
         for (name, line, wanted) in missing {
@@ -495,7 +574,8 @@ impl Check<'_> {
         }
     }
 
-    /// The IDs the project holds more than once, at the lines of the files that give them.
+    /// The IDs the project holds more than once, at the lines of the files that give them (not
+    /// in the properties, whose `id`s are numbers of their own).
     fn duplicates(&mut self, prj: &Project) {
         let mut count: BTreeMap<u64, usize> = BTreeMap::new();
         for id in prj.object_ids() {
@@ -506,7 +586,7 @@ impl Check<'_> {
             return;
         }
         let mut places: BTreeMap<u64, Vec<(&str, usize)>> = BTreeMap::new();
-        for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name)) {
+        for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name) && **name != PROPERTY_DB) {
             tree.walk(&mut |node| {
                 let Some(id) = node.get("id").filter(|_| node.members().len() > 1).and_then(number).and_then(id_of) else { return };
                 if twice.contains(&id) {
@@ -526,6 +606,10 @@ impl Check<'_> {
 
 const STRUCTURES: &str = "data/structures.json";
 const LAYOUT_FILE: &str = "data/layout.json";
+/// The properties: their `id`s and those of the bindings of formats are property numbers.
+const PROPERTY_DB: &str = "data/property_db.json";
+/// The lists of a page whose items have IDs that are numbers.
+const PAGE_ITEMS: [&str; 7] = ["symbols", "wires", "texts", "shapes", "dimensions", "images", "ref_drawings"];
 // What a reference names that the files lack.
 const SECTION: &str = tr_const!("Names section {}, which the files do not have");
 const ENCLOSURE: &str = tr_const!("Names enclosure {}, which the files do not have");
@@ -553,6 +637,16 @@ fn numbers(node: &Node) -> Vec<(usize, u64)> {
     match &node.value {
         Value::Array(list) => list.iter().filter_map(one).collect(),
         _ => one(node).into_iter().collect(),
+    }
+}
+
+/// The values written where IDs belong that are no numbers (a text, `true`), alone or in a
+/// list; `null` is no ID given.
+fn not_numbers(node: &Node) -> Vec<&Node> {
+    let bad = |node: &&Node| matches!(node.value, Value::String(_) | Value::Bool(_));
+    match &node.value {
+        Value::Array(list) => list.iter().filter(bad).collect(),
+        _ => Some(node).filter(bad).into_iter().collect(),
     }
 }
 
