@@ -86,22 +86,23 @@ fn the_folder_stores_conform_on_a_memory_file_system() {
 
 /// The folder stores on the mirror of the browser's private file system (`fsys::mirror`):
 /// a store is reopened from what reached the disk only, the log of the mirror replayed
-/// through its encoding as the worker of the page replays it.
+/// through its encoding as the worker of the page replays it and the folder of the store
+/// read back alone, as the worker reads it.
 #[test]
 fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
     use fsys::mirror::{self, Batch, MirrorFs};
     let demo = demo_project();
     let disk = fsys::MemoryFs::shared();
     let mirror = std::cell::RefCell::new(std::sync::Arc::new(MirrorFs::new(1)));
-    // The disk takes the changes of the mirror; a new mirror reads the disk back.
-    let reload = || {
+    // The disk takes the changes of the mirror; a new mirror reads the folder back.
+    let reload = |folder: &Path| {
         let batch = Batch::decode(&mirror.borrow().take().encode().unwrap()).unwrap();
         for change in &batch.changes {
             mirror::apply(&*disk, change).unwrap();
         }
-        mirror.borrow().confirm(batch.last());
+        assert!(mirror.borrow().confirm(batch.mirror, batch.last()));
         let fresh = MirrorFs::new(1);
-        fresh.load(mirror::snapshot(&*disk, Path::new("/opfs")).unwrap()).unwrap();
+        fresh.load(mirror::snapshot(&*disk, folder).unwrap()).unwrap();
         *mirror.borrow_mut() = std::sync::Arc::new(fresh);
     };
     let fs = || -> Fs { mirror.borrow().clone() };
@@ -116,7 +117,7 @@ fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
         },
         |store| {
             drop(store);
-            reload();
+            reload(index(count.get()).parent().unwrap());
             FolderStore::open_in(&fs(), &index(count.get())).unwrap()
         },
     );
@@ -131,11 +132,46 @@ fn the_folder_stores_conform_on_the_mirror_of_the_browser() {
         },
         |store| {
             drop(store);
-            reload();
+            reload(manifest(count.get()).parent().unwrap());
             ProjectFolderStore::open_in(&fs(), &manifest(count.get())).unwrap()
         },
     );
+    // Another store of the page writes through the same mirror. A change another tab
+    // makes on the disk is not seen before the folder is read again (the plan's
+    // "Several tabs": the Web Lock keeps such a tab read only).
+    conformance::foreign_change(
+        &demo,
+        |prj| {
+            count.set(count.get() + 1);
+            ProjectFolderStore::create_in(&fs(), &manifest(count.get()), prj).unwrap()
+        },
+        |_, page, theirs| fs().write(&manifest(count.get()).parent().unwrap().join(page), theirs).unwrap(),
+    );
+    reload(Path::new("/opfs"));
     assert!(disk.files().len() > 100, "the stores reached the disk through the log");
+}
+
+/// The change times of a mirror restart with every load of the page: a stamp saved by
+/// one load never holds for a file changed on the disk before the next (another tab),
+/// even with the same size.
+#[test]
+fn a_stamp_of_an_earlier_mirror_does_not_hold() {
+    use crate::storage::stamps::{self, Stamp};
+    use fsys::mirror::{snapshot, MirrorFs};
+    use fsys::FileSystem;
+    let (disk, dir) = (fsys::MemoryFs::new(), Path::new("/opfs/p"));
+    disk.create_dir_all(dir).unwrap();
+    disk.write(&dir.join("page.json"), b"{\"v\":1}").unwrap();
+    let first = MirrorFs::new(1);
+    first.load(snapshot(&disk, dir).unwrap()).unwrap();
+    let stat = first.stat(&dir.join("page.json")).unwrap();
+    let stamp = Stamp::new(&stat, stamps::hash(b"{\"v\":1}"), stamps::now(&first, dir));
+    disk.write(&dir.join("page.json"), b"{\"v\":2}").unwrap();
+    let second = MirrorFs::new(2);
+    second.load(snapshot(&disk, dir).unwrap()).unwrap();
+    let now = second.stat(&dir.join("page.json")).unwrap();
+    assert_eq!(now.len, stat.len);
+    assert!(!stamp.holds(&now, stamps::resolution([&now])), "the file is read and its change found");
 }
 
 #[test]

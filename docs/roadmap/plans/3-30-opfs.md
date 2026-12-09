@@ -39,12 +39,20 @@ editor (egui on the page's canvas) runs on the page's thread, which must never b
 
 **`MirrorFs`** (`crates/openecraft-base/src/fsys/mirror.rs`, no browser code, tested natively): a `MemoryFs` with an
 ordered log of `Change`s (`Write`, `Rename`, `RemoveFile`, `RemoveDir`, `CreateDir`, `Flush`) numbered from 1. A
-failed call logs nothing. `take()` hands the changes since the last call to the page's glue as a `Batch`, which
-`Batch::encode` makes one buffer (a versioned binary format, transferred to the worker without a copy); `confirm(n)`
-takes the worker's answer, `confirmed()` says which changes are on the disk; `fail(message)` takes a failure of the
-worker (quota used up, OPFS cleared) and refuses every later change, so the journal turns the editor read-only
-(3.26) instead of losing an operation. `load` takes a `snapshot` of a folder that the worker read, without logging
-it. `apply` is the reference of how the worker makes one change; the native tests replay batches through it.
+failed call logs nothing, nor does a `create_dir_all` of a folder that exists; a path the worker could not make
+(`..`, a drive, no UTF-8) is refused before the memory changes, and paths go to the worker in one spelling (`wire`:
+the names joined by `/`). `take()` hands the changes since the last call to the page's glue as a `Batch`, which
+`Batch::encode` makes one buffer (a versioned binary format, transferred to the worker without a copy); the batch
+carries the id of its mirror, and the worker's answers carry it back, so that an answer for the mirror of a project
+closed meanwhile is not taken by the next one. `confirm(mirror, n)` takes the worker's answer (ignoring one for
+another mirror or for a change not handed out), `confirmed()` says which changes are on the disk; `fail(mirror, n,
+message)` takes a failure of the worker on change `n` (quota used up, OPFS cleared): the changes before `n` are on
+the disk, the changes not handed out yet never are (the disk keeps a prefix of the log), and every later change is
+refused, so the journal turns the editor read-only (3.26) instead of losing an operation. `load` takes a `snapshot`
+of a folder that the worker read (the folder first, so an empty one exists too), without logging it, and replaces
+what the mirror held below it; it is refused while the worker has not confirmed every change logged, as the
+snapshot may be older than they are. `apply` is the reference of how the worker makes one change; the native tests
+replay batches through it.
 
 **Order is the contract.** Changes are never merged or reordered, not even two writes of one file in one batch:
 a page killed at any time leaves the changes up to some point of the log, as a disk does after a crash. The atomic
@@ -55,31 +63,37 @@ logs a barrier and returns at once; the worker flushes the files written before 
 them as `Batch::decode` does and makes each change in order: a write by `createSyncAccessHandle`, `truncate(0)`,
 `write`, `flush` at a barrier and `close`; a rename by `FileSystemHandle.move` where the browser has it and by a copy
 and a removal otherwise (**Assumption**: `move` of OPFS entries is in Chromium, Safari and Firefox at the versions the
-editor supports); a folder rename recursively. It answers `{done: last}` or `{failed: number, message}`; `{load:
-path}` answers a snapshot of a folder. The glue in `openecraft_ui::io` (slice 2, small: the page's worker already
+editor supports); a folder rename recursively. It answers `{mirror, done: last}` or `{mirror, failed: number, message}`; `{load:
+path}` answers a snapshot of a folder. Every answer carries the `mirror` of its batch. The glue in `openecraft_ui::io` (slice 2, small: the page's worker already
 exists for routings) starts the worker, posts `take()` after every frame that logged changes, and passes the answers
 to `confirm` and `fail`.
 
 **Several tabs.** OPFS is shared by the tabs of an origin, the mirror is not. The worker holds a Web Lock
 (`navigator.locks`) named after the project folder while it is open; a second tab that does not get it opens the
 folder read-only, as a second program on a folder does until 5.11 (3.26). `MirrorFs::nonce` takes a number the page
-drew (`crypto.getRandomValues`), so that lock files of two tabs differ.
+drew (`crypto.getRandomValues`), so that lock files of two tabs differ. The mirror never reads the disk again after
+`load`: a change another tab made behind it (without the lock) is seen only when the folder is read again. The
+store conformance test checks a foreign change made through the mirror, not one made behind it.
 
 **Limits, for later slices.** The mirror holds every file of the open folders in memory: right for the projects the
 web editor holds in memory anyway, not for pages on demand (3.3), which will keep the size and time of a file not yet
-read and fetch its content through the worker. The change times of the mirror count from the load, so the open cache
-(3.27) needs the real times of the files from the worker's snapshot (`File.lastModified`), which needs a `MemoryFs`
-method to set a time (after #642, which changes `fsys.rs`). The journal's `append` (#642) is a whole write in the
+read and fetch its content through the worker. The change times of the memory count from the load and would repeat
+on the next load of the page, while the stamps of a split folder (`folder::Tracked`, kept with the editor's state)
+take an equal size and time for an unchanged file. So `MirrorFs` reports no change times (`stat` and `list` give
+`modified: None`): every stamp check hashes the file, as it does for a folder that was only read. The open cache
+(3.27) and the quick check of the stamps need the real times of the files from the worker's snapshot
+(`File.lastModified`), which needs a `MemoryFs` method to set a time (after #642, which changes `fsys.rs`): slice 3. The journal's `append` (#642) is a whole write in the
 log until the mirror overrides it with an `Append` change (a new tag, wire version 2).
 
 ## Slices
 
 1. **Mirror and protocol** (this pull request): `MirrorFs`, `Batch` with its encoding, `apply`, `snapshot`; its
-   tests (order, every prefix a state the mirror went through, numbering, failures, damaged batches, locks), and the
-   store conformance suite on the mirror with every reopen read from what the replayed log left on a disk.
+   tests (the shared file system contract and locks, order, every prefix a state the mirror went through, numbering,
+   answers of another mirror, failures, loads, damaged batches), and the store conformance suite and the foreign
+   change check on the mirror with every reopen reading the store's folder from what the replayed log left on a disk.
 2. **Worker and glue**: `opfs.js`, the glue in `openecraft_ui::io`, the Web Lock, a page test in a browser
    (`wasm-bindgen-test` in a headless browser in CI); the journal tests (3.26 PR 1, #642) on the mirror.
 3. **The web editor on OPFS** (3.14): a project folder kept on OPFS instead of the IndexedDB autosave, with a
-   migration of the autosaved project; the times of the snapshot for the open cache; `Append`.
+   migration of the autosaved project; the times of the snapshot for the stamps and the open cache; `Append`.
 
 Project files: unchanged.
