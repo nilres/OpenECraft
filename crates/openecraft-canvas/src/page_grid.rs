@@ -10,6 +10,12 @@ impl Editor {
         self.user_grid.unwrap_or(self.grid)
     }
 
+    /// The grid size page `own` (the size it keeps, none) is snapped to, also before the editor
+    /// has drawn it: [`Editor::grid`] follows the page only in `ui`.
+    pub fn grid_for(&self, own: Option<f32>) -> f32 {
+        own.unwrap_or(self.user_grid())
+    }
+
     /// Sets the user's grid size; a page with a grid size of its own keeps showing that.
     pub fn set_user_grid(&mut self, grid: f32) {
         match &mut self.user_grid {

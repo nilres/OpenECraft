@@ -101,6 +101,11 @@ impl App {
 
     /// Whether the current page can be edited by this user (no page while the
     /// simulation runs).
+    pub(super) fn page_editable(&self) -> bool {
+        let page = self.session.page;
+        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
+    }
+
     /// Sets the grid size the page worked on keeps (0: none of its own) as one undo step.
     fn set_page_grid(&mut self, grid: f32) {
         use openecraft_core::engine::{Origin, PropRef, TypedOp, Value, PROJECT};
@@ -110,11 +115,6 @@ impl App {
             let pg = &prj.pages[page];
             Ok(if pg.grid == grid { Vec::new() } else { vec![TypedOp::SetProp { object: pg.id, page: PROJECT, prop: PropRef::PageGrid, before: Value::Num(pg.grid), after: Value::Num(grid) }] })
         });
-    }
-
-    pub(super) fn page_editable(&self) -> bool {
-        let page = self.session.page;
-        !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
     }
 
     /// Whether a toggle is on; `None` for commands that are no toggles.
@@ -922,11 +922,13 @@ impl App {
                 self.cmd_button(ui, Cmd::LayersPane);
             }
             Cmd::GridSize => {
-                // A page that keeps a grid size of its own changes it; any other page the user's.
+                // A page that keeps a grid size of its own changes it; any other page the user's. Worked
+                // out from the session's page: the editor follows it only while the page is drawn.
                 let own = self.session.prj.pages.get(page).and_then(Page::own_grid);
+                let shown = self.editor.grid_for(own);
                 let editable = self.page_editable();
-                for g in super::arrange_ui::GRIDS {
-                    let r = ui.add_enabled(editable || own.is_none(), egui::Button::selectable(self.editor.grid == g, format!("{g:.0} mm")));
+                for g in Page::GRIDS {
+                    let r = ui.add_enabled(editable || own.is_none(), egui::Button::selectable(shown == g, format!("{g:.0} mm")));
                     if r.clicked() {
                         if own.is_some() {
                             self.set_page_grid(g);
@@ -940,7 +942,7 @@ impl App {
                 let r = ui.add_enabled(editable, egui::Checkbox::new(&mut keep, tr("Keep on this page")))
                     .on_hover_text(tr("The page keeps this grid size; the other pages use yours"));
                 if r.changed() {
-                    self.set_page_grid(if keep { self.editor.grid } else { 0.0 });
+                    self.set_page_grid(if keep { shown } else { 0.0 });
                 }
             }
             Cmd::Panes => {

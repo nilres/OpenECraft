@@ -587,12 +587,12 @@ impl App {
                     ui.horizontal(|ui| {
                         ui.label(tr("Grid"));
                         let shown = |g: f32| if g > 0.0 { format!("{g} mm") } else { tr("(your grid size)").to_string() };
-                        egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.grid)).show_ui(ui, |ui| {
+                        egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.own_grid().unwrap_or(0.0))).show_ui(ui, |ui| {
                             ui.selectable_value(&mut pg.grid, 0.0, shown(0.0));
-                            for g in super::arrange_ui::GRIDS {
+                            for g in Page::GRIDS {
                                 ui.selectable_value(&mut pg.grid, g, shown(g));
                             }
-                        }).response.on_hover_text(tr("The page keeps this grid size; the other pages use yours"));
+                        }).response.on_hover_text(tr("A grid size the page keeps as its own; (your grid size): the page uses yours"));
                     });
                 }
                 if let PageKind::InstallationPlan(level) = pg.kind {
