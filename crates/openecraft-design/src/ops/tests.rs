@@ -45,5 +45,6 @@ fn moving_symbols_alone_leaves_the_drawn_items_where_they_are() {
     translate(&mut page, &BTreeSet::from([8]), &[], pt(5.0, 0.0));
     let shape = &page.graphics().shapes()[0];
     assert_eq!((shape.a.x, shape.b.x), (0.0, 20.0));
-    assert!(copy(&page, &BTreeSet::from([8])).shapes.is_empty());
+    let clip = copy(&page, &BTreeSet::from([8]));
+    assert!(clip.shapes.is_empty());
 }
