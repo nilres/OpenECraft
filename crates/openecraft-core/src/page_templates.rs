@@ -67,6 +67,7 @@ pub fn insert(prj: &mut Project, t: &PageTemplate, at: usize) -> usize {
     page.frame = t.frame.clone();
     page.title_block = t.title_block.clone();
     page.scale = t.scale;
+    page.grid = t.grid;
     if !t.description.is_empty() {
         page.description = t.description.clone();
     }
@@ -89,6 +90,7 @@ pub fn from_page(prj: &Project, page_i: usize, name: &str) -> PageTemplate {
         title_block: page.title_block.clone(),
         description: page.description.clone(),
         scale: page.scale,
+        grid: page.grid,
         structure: Dt::of_page(page),
         values: page.values.clone(),
         content: ops::copy(page, &all),

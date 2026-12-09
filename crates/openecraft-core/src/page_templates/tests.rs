@@ -45,3 +45,22 @@ fn pages_are_saved_as_templates_with_their_content() {
     assert!(remove(&mut other, "Motor page") && !remove(&mut other, "Motor page"));
     assert!(Library::from_json("42").is_err());
 }
+
+/// F02.6 review 5 / 8: a template keeps the grid size of its page and gives it to the pages made
+/// from it; a template file written before has none.
+#[test]
+fn a_template_carries_the_grid_size_of_its_page() {
+    let mut prj = Project::default();
+    prj.pages[0].grid = 8.0;
+    let t = from_page(&prj, 0, "Fine grid");
+    assert_eq!(t.grid, 8.0);
+    let text = serde_json::to_string(&t).unwrap();
+    assert!(text.contains(r#""grid":8.0"#), "{text}");
+    let at = insert(&mut prj, &serde_json::from_str(&text).unwrap(), 1);
+    assert_eq!(prj.pages[at].own_grid(), Some(8.0));
+    let old: PageTemplate = serde_json::from_str(r#"{"name": "Old", "kind": "Schematic"}"#).unwrap();
+    assert_eq!(old.grid, 0.0);
+    let at = insert(&mut prj, &old, 2);
+    assert_eq!(prj.pages[at].own_grid(), None);
+    assert!(!serde_json::to_string(&old).unwrap().contains("grid"));
+}
