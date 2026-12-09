@@ -285,17 +285,22 @@ centres), *Distribute* (evenly, horizontally or vertically), *Move selection by�
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
 
-**Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (Ctrl+E) opens a small
+**Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
 window while a placing or drawing tool waits for a point: `x y` and `length<angle` start
 from the base point, `@dx dy` and `@length<angle` from the last point and `!x y` from the
-page origin (mm, degrees counter-clockwise); every point typed acts like a click and the
-window stays open for the next one. *Set base point* takes the next click or typed point
-as the base point, marked on the page by a circled cross; the status bar then shows the
+page origin (always mm, also while the status bar counts in grid units; degrees
+counter-clockwise); every point typed acts like a click and the
+window stays open for the next one, and Enter on its empty field ends a wire, polyline or
+polygon. *Set base point* takes the next click or typed point as the base point of the
+page shown, marked on it by a circled cross (a typed `x y` starts from the base point
+shown before, as the status bar counted; `!x y` is a page point); other pages keep the
+origin; the status bar then shows the
 position of the cursor relative to it, marked Δ, until *Reset base point*. *Coordinates
 in grid units* counts the coordinates of the status bar in steps of the grid. *Increment*
-is the step of the keyboard cursor: the grid size unless another step is chosen. Base
+is the step of the arrow keys that move the selection: the grid size unless another step
+is chosen. Base
 point, increment and grid units belong to the editor, like zoom, and are not saved in the
-project.
+project; opening or creating a project forgets the base point.
 
 ## Texts
 

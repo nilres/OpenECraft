@@ -407,7 +407,7 @@ Click on the 4 mm grid	4mm 그리드를 클릭하세요
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	캐비닛의 장착 플레이트, 벽, 지붕 또는 바닥을 클릭하십시오
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	장착 플레이트, 벽, 지붕 또는 바닥을 클릭: 그 앞에 장착면 배치 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
 Click on the wall: the part goes there at its mounting height	벽을 클릭하십시오: 부품이 설치 높이에 놓입니다
-Click or type the base point the coordinates are shown relative to · Esc to cancel	좌표의 기준이 되는 기준점을 클릭하거나 입력 · Esc로 취소
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	좌표의 기준이 되는 기준점을 클릭하거나 입력 (입력한 x y 는 현재 기준점에서, !x y 는 페이지의 점) · Esc로 취소
 Click or window: add to the selection or take out of it	클릭 또는 창: 선택에 추가하거나 선택에서 제거
 Click start and end point	시작점과 끝점을 클릭하세요
 Click the corners of a machine or building, double-click to finish	기계 또는 건물의 모서리를 클릭하고 두 번 클릭하여 완료
@@ -1400,6 +1400,10 @@ Move right	오른쪽으로 이동
 Move right in the 3D view (held)	3D 보기에서 오른쪽으로 이동(누른 채로)
 Move selection by	선택 항목 이동 거리
 Move selection by…	선택 항목 이동…
+Move selection down by one increment	선택 항목을 한 증분 아래로 이동
+Move selection left by one increment	선택 항목을 한 증분 왼쪽으로 이동
+Move selection right by one increment	선택 항목을 한 증분 오른쪽으로 이동
+Move selection up by one increment	선택 항목을 한 증분 위로 이동
 Move the devices of this page into the new structure	이 페이지의 장치를 새 구조로 이동
 Move to section	구역으로 이동
 Move to window	창으로 이동
@@ -1559,7 +1563,7 @@ Node	노드
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
-Not a point: type x y, @dx dy or @length<angle	점이 아닙니다. x y, @dx dy 또는 @길이<각도를 입력하세요
+Not a point: type x y, @dx dy, @length<angle or !x y	점이 아닙니다: x y, @dx dy, @길이<각도 또는 !x y 를 입력
 Not a symbol library: {}	심볼 라이브러리가 아님: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	잠금이 거부되어 변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not changed: {}	변경되지 않음: {}
@@ -2571,7 +2575,7 @@ The modules no string takes yet in series, on the first inverter	아직 어느 �
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	서버의 이름에는 문자, 숫자, 공백, - _ . 을 사용합니다(최대 64자).
 The names of its pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
-The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	다음 클릭이나 입력한 점이 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
 The open project already has your version	열린 프로젝트에 이미 내 버전이 있습니다
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	열린 프로젝트에 아직 프로젝트 서버에 저장되지 않은 변경 내용이 있습니다. 먼저 저장할지 묻습니다. 저장된 변경 내용만 사본에 포함됩니다.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	열린 프로젝트는 이 프로젝트의 로컬 복구 사본입니다. 그 변경 내용은 프로젝트 서버에 없으며 사본에 포함되지 않습니다.
@@ -2627,7 +2631,7 @@ The side of {} is open	{}의 측면이 개방되어 있습니다
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
 The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
-The step of the keyboard cursor: the grid size or a step of its own	키보드 커서의 증분: 그리드 크기 또는 별도의 값
+The step of the arrow keys that move the selection: the grid size or a step of its own	선택 항목을 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	단자 부품에 엔드 브래킷이나 엔드 플레이트가 지정되어 있지 않습니다(기술 데이터 End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	텍스트에 오류가 있습니다. 요소를 편집하려면 텍스트 탭에서 고치십시오.
@@ -2800,7 +2804,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
-While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
 Whole line-up	전체 열
@@ -2971,7 +2975,7 @@ value set…	값 세트…
 vertical	수직
 with bus cables	버스 케이블 포함
 x y	x y
-x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (mm, 시계 반대 방향 각도)
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (항상 mm, 그리드 단위에서도; 시계 반대 방향 각도) · 빈 필드에서 Enter 는 도형을 끝냄
 {}   {} m east, {} m north of the reference point	{}   기준점에서 동쪽 {} m, 북쪽 {} m
 {}  (door)	{}  (도어)
 {}  (free)	{}  (빈 항목)

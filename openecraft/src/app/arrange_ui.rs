@@ -13,15 +13,29 @@ impl App {
             .add(egui::TextEdit::singleline(&mut self.arrange_ui.coord).desired_width(80.0).hint_text(tr("x y")))
             .on_hover_text(tr("Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool"));
         if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-            match self.editor.coords.parse(&self.arrange_ui.coord, self.editor.last_point) {
-                Some(q) => {
-                    self.editor.typed = Some(q);
-                    self.arrange_ui.coord.clear();
-                }
-                None => {
-                    let ctx = ui.ctx().clone();
-                    self.notify(&ctx, tr("Not a point: type x y, @dx dy or @length<angle"));
-                }
+            let (ctx, text) = (ui.ctx().clone(), self.arrange_ui.coord.clone());
+            if self.type_point(&ctx, &text) {
+                self.arrange_ui.coord.clear();
+            }
+        }
+    }
+
+    /// The id of the page worked in (its base point); 0 without pages.
+    fn shown_page_id(&self) -> u64 {
+        self.session.prj.pages.get(self.session.page).map_or(0, |pg| pg.id)
+    }
+
+    /// A typed point (the coordinate field, the coordinate window) goes to the tool like a
+    /// click; a text that is no point is reported. True when it was a point.
+    pub(super) fn type_point(&mut self, ctx: &egui::Context, text: &str) -> bool {
+        match self.editor.coords.parse(self.shown_page_id(), text, self.editor.last_point) {
+            Some(q) => {
+                self.editor.typed = Some(q);
+                true
+            }
+            None => {
+                self.notify(ctx, tr("Not a point: type x y, @dx dy, @length<angle or !x y"));
+                false
             }
         }
     }
@@ -78,45 +92,46 @@ impl App {
     }
 
     /// Enter coordinates: a point typed while a tool waits for one goes to it like a click;
-    /// the window stays open for the next point until Esc or Close.
+    /// the window stays open for the next point until Esc or Close. Enter on the empty field
+    /// ends the wire or shape drawn; Esc while the base point is picked cancels picking first.
     fn coordinate_window(&mut self, ctx: &egui::Context) {
         let Some(mut text) = self.editor.coords.entry.take() else { return };
         let waits = self.cmd_enabled(Cmd::EnterCoordinates);
         let (window, esc) = self.dialogs.window(ctx, tr("Enter coordinates"), "enter_coordinates", None);
-        let mut open = !esc && waits;
-        let mut close = false;
-        let mut typed = None;
-        let mut wrong = false;
-        let (coords, last) = (&self.editor.coords, self.editor.last_point);
+        let cancel_picking = esc && self.editor.coords.picking_base;
+        if cancel_picking {
+            self.editor.coords.picking_base = false;
+        }
+        let mut open = (cancel_picking || !esc) && waits;
+        let (mut close, mut apply, mut finish) = (false, false, false);
+        // Only when the window opens or after a point: the page keeps its keys otherwise.
+        let focus = std::mem::take(&mut self.editor.coords.entry_focus);
+        let base = self.editor.coords.base_text(self.shown_page_id());
         window.open(&mut open).resizable(false).show(ctx, |ui| {
-            ui.label(tr("x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)"));
+            ui.label(tr("x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape"));
             let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(tr("x y")));
-            // The field takes the keys back after a click into the page; another field keeps them.
-            if ui.memory(|m| m.focused().is_none()) {
+            if focus {
                 r.request_focus();
             }
             let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
             ui.horizontal(|ui| {
                 let ok = ui.button(tr("Apply")).clicked();
                 close = ui.button(tr("Close")).clicked();
-                if (enter || ok) && !text.trim().is_empty() {
-                    match coords.parse(&text, last) {
-                        Some(q) => typed = Some(q),
-                        None => wrong = true,
-                    }
-                }
+                apply = (enter || ok) && !text.trim().is_empty();
+                finish = enter && text.trim().is_empty();
             });
-            match coords.base {
-                Some(b) => ui.weak(tr_fmt!("Base point: {} / {} mm", b.x, b.y)),
+            match &base {
+                Some((x, y)) => ui.weak(tr_fmt!("Base point: {} / {} mm", x, y)),
                 None => ui.weak(tr("Base point: page origin")),
             };
         });
-        if wrong {
-            self.notify(ctx, tr("Not a point: type x y, @dx dy or @length<angle"));
-        }
-        if let Some(q) = typed {
-            self.editor.typed = Some(q);
+        if apply && self.type_point(ctx, &text) {
             text.clear();
+            self.editor.coords.entry_focus = true;
+        }
+        if finish {
+            self.editor.coords.finish = true;
+            self.editor.coords.entry_focus = true;
         }
         if open && !close {
             self.editor.coords.entry = Some(text);

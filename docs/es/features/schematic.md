@@ -324,18 +324,22 @@ selección…* y *Copia múltiple…* (n copias a una distancia fija, identifica
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
 `distribute_items`, `copy_items`.
 
-**Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (Ctrl+E) abre una
+**Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (F8) abre una
 pequeña ventana mientras una herramienta de colocar o dibujar espera un punto: `x y` y
 `longitud<ángulo` parten del punto base, `@dx dy` y `@longitud<ángulo` del último punto
-y `!x y` del origen de la página (mm, grados en sentido antihorario); cada punto escrito
-actúa como un clic y la ventana queda abierta para el siguiente. *Fijar punto base* toma
-el siguiente clic o punto escrito como punto base, marcado en la página con una cruz en
-un círculo; la barra de estado muestra entonces la posición del cursor respecto a él,
+y `!x y` del origen de la página (siempre en mm, también cuando la barra de estado cuenta en unidades de rejilla;
+grados en sentido antihorario); cada punto escrito
+actúa como un clic y la ventana queda abierta para el siguiente; Enter en el campo vacío
+termina un hilo, una polilínea o un polígono. *Fijar punto base* toma el siguiente clic
+o punto escrito como punto base de la página mostrada, marcado en ella con una cruz en
+un círculo (un `x y` escrito parte del punto base mostrado antes, como contaba la barra
+de estado; `!x y` es un punto de la página); las demás páginas conservan el origen; la barra de estado muestra entonces la posición del cursor respecto a él,
 marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de rejilla*
 cuenta las coordenadas de la barra de estado en pasos de la rejilla. *Incremento* es el
-paso del cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El
+paso de las teclas de flecha que mueven la selección: el tamaño de la rejilla, salvo que
+se elija otro paso. El
 punto base, el incremento y las unidades de rejilla pertenecen al editor, como el zoom,
-y no se guardan en el proyecto.
+y no se guardan en el proyecto; abrir o crear un proyecto olvida el punto base.
 
 ## Textos
 

@@ -37,8 +37,9 @@ impl App {
             ui.spacing_mut().item_spacing.x = 6.0;
             if on_page {
                 // Relative to the base point (marked Δ), in mm or in steps of the grid.
-                let pos = self.editor.coords.readout(self.editor.hover, self.editor.grid, width > 900.0);
-                let tip = if self.editor.coords.base.is_some() { tr("Position of the cursor from the base point") } else { tr("Position of the cursor") };
+                let page_id = self.session.prj.pages[self.session.page].id;
+                let pos = self.editor.coords.readout(page_id, self.editor.hover, self.editor.grid, width > 900.0);
+                let tip = if self.editor.coords.base_on(page_id).is_some() { tr("Position of the cursor from the base point") } else { tr("Position of the cursor") };
                 ui.monospace(pos).on_hover_text(tip);
                 if width > 1100.0 {
                     self.coordinate_field(ui);

@@ -1,5 +1,5 @@
 //! Coordinates of the page editor (F02.6): the base point the status bar measures from,
-//! the increment of the keyboard cursor, coordinates in grid units and typed points.
+//! the increment of the arrow keys, coordinates in grid units and typed points.
 //! View state of the editor like zoom and offset: nothing of it is saved in the project.
 
 use openecraft_core::arrange;
@@ -10,66 +10,103 @@ pub const INCREMENTS: [f32; 6] = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0];
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Coords {
-    /// The point coordinates are shown and typed relative to; none: the page origin.
-    pub base: Option<P>,
+    /// The page (id) and the point on it coordinates are shown and typed relative to;
+    /// none, and on every other page: the page origin.
+    pub base: Option<(u64, P)>,
     /// The next click or typed point sets the base point.
     pub picking_base: bool,
-    /// Step of the keyboard cursor (mm); none: the grid size.
+    /// Step of the arrow keys (mm); none: the grid size.
     pub increment: Option<f32>,
     /// The status bar shows coordinates in steps of the grid instead of mm.
     pub grid_units: bool,
     /// The text of the coordinate entry window while it is open.
     pub entry: Option<String>,
+    /// The field of the coordinate entry window takes the keys in its next frame.
+    pub entry_focus: bool,
+    /// Enter on the empty field of the window: the editor finishes the wire or shape.
+    pub finish: bool,
+}
+
+/// `v` as shown with `decimals` places: a value that rounds to zero is 0, never -0.
+fn shown(v: f32, decimals: i32) -> f32 {
+    if (v * 10f32.powi(decimals)).round() == 0.0 { 0.0 } else { v }
 }
 
 impl Coords {
-    /// The base point: the page origin when none is set.
-    pub fn origin(&self) -> P {
-        self.base.unwrap_or_default()
+    /// The base point on page `page`: none on every other page.
+    pub fn base_on(&self, page: u64) -> Option<P> {
+        self.base.filter(|(id, _)| *id == page).map(|(_, q)| q)
     }
 
-    /// Sets the base point; the page origin is no base point of its own.
-    pub fn set_base(&mut self, q: P) {
-        self.base = (q != P::default()).then_some(q);
+    /// The point coordinates on page `page` start from: its base point or the origin.
+    pub fn origin(&self, page: u64) -> P {
+        self.base_on(page).unwrap_or_default()
+    }
+
+    /// Sets the base point of page `page`; the page origin is no base point of its own.
+    pub fn set_base(&mut self, page: u64, q: P) {
+        self.base = (q != P::default()).then_some((page, q));
         self.picking_base = false;
     }
 
-    /// The step of the keyboard cursor with grid size `grid`.
+    /// Opens the coordinate entry window with an empty field that takes the keys.
+    pub fn open_entry(&mut self) {
+        self.entry = Some(String::new());
+        self.entry_focus = true;
+    }
+
+    /// Forgets what belongs to the project shown: the base point, picking it and the window.
+    pub fn project_replaced(&mut self) {
+        self.base = None;
+        self.picking_base = false;
+        self.entry = None;
+        self.finish = false;
+    }
+
+    /// The step of the arrow keys with grid size `grid`.
     pub fn increment(&self, grid: f32) -> f32 {
         self.increment.filter(|i| i.is_finite() && *i > 0.0).unwrap_or(grid)
     }
 
-    /// `q` relative to the base point, in mm or in steps of `grid`.
-    pub fn relative(&self, q: P, grid: f32) -> (f32, f32) {
-        let d = q - self.origin();
+    /// `q` on page `page` relative to its base point, in mm or in steps of `grid`.
+    pub fn relative(&self, page: u64, q: P, grid: f32) -> (f32, f32) {
+        let d = q - self.origin(page);
         if self.grid_units && grid > 0.0 { (d.x / grid, d.y / grid) } else { (d.x, d.y) }
     }
 
-    /// The position `q` as the status bar shows it (`wide`: with labels and unit); `Δ`
-    /// marks coordinates relative to a base point other than the origin.
-    pub fn readout(&self, q: Option<P>, grid: f32, wide: bool) -> String {
+    /// The position `q` on page `page` as the status bar shows it (`wide`: with labels and
+    /// unit); `Δ` marks coordinates relative to a base point other than the origin.
+    pub fn readout(&self, page: u64, q: Option<P>, grid: f32, wide: bool) -> String {
         let Some(q) = q else { return "x –  y –".to_string() };
-        let (x, y) = self.relative(q, grid);
-        let delta = if self.base.is_some() { "Δ " } else { "" };
+        let (x, y) = self.relative(page, q, grid);
+        let delta = if self.base_on(page).is_some() { "Δ " } else { "" };
         match (wide, self.grid_units && grid > 0.0) {
-            (true, false) => format!("{delta}x {x:>7.1}  y {y:>7.1} mm"),
-            (true, true) => format!("{delta}x {x:>6.2}  y {y:>6.2} × {grid} mm"),
-            (false, false) => format!("{delta}{x:.0} / {y:.0}"),
-            (false, true) => format!("{delta}{x:.1} / {y:.1}"),
+            (true, false) => format!("{delta}x {:>7.1}  y {:>7.1} mm", shown(x, 1), shown(y, 1)),
+            (true, true) => format!("{delta}x {:>6.2}  y {:>6.2} × {grid} mm", shown(x, 2), shown(y, 2)),
+            (false, false) => format!("{delta}{:.0} / {:.0}", shown(x, 0), shown(y, 0)),
+            (false, true) => format!("{delta}{:.1} / {:.1}", shown(x, 1), shown(y, 1)),
         }
     }
 
-    /// A typed point ([`arrange::parse_point`]): `x y` and `length<angle` from the base
-    /// point, `@dx dy` and `@length<angle` from `last`, and with `!` before them `x y`
-    /// and `length<angle` from the page origin.
-    pub fn parse(&self, text: &str, last: Option<P>) -> Option<P> {
+    /// The base point of page `page` as the coordinate window shows it: one decimal like
+    /// the status bar.
+    pub fn base_text(&self, page: u64) -> Option<(String, String)> {
+        self.base_on(page).map(|b| (format!("{:.1}", shown(b.x, 1)), format!("{:.1}", shown(b.y, 1))))
+    }
+
+    /// A point typed on page `page` ([`arrange::parse_point`]), always in mm, also while the
+    /// status bar counts in grid steps: `x y` and `length<angle` from the base point (also
+    /// while a new base point is picked: what the status bar showed), `@dx dy` and
+    /// `@length<angle` from `last`, and with `!` before them `x y` and `length<angle` from
+    /// the page origin.
+    pub fn parse(&self, page: u64, text: &str, last: Option<P>) -> Option<P> {
         let t = text.trim();
-        let (page, t) = match t.strip_prefix('!') {
+        let (on_page, t) = match t.strip_prefix('!') {
             Some(rest) => (true, rest.trim_start()),
             None => (false, t),
         };
         let q = arrange::parse_point(t, last)?;
-        let q = if page || t.starts_with('@') { q } else { q + self.origin() };
+        let q = if on_page || t.starts_with('@') { q } else { q + self.origin(page) };
         (q.x.is_finite() && q.y.is_finite()).then_some(q)
     }
 
@@ -78,6 +115,16 @@ impl Coords {
     pub fn take_settings(&mut self, from: &Coords) {
         self.increment = from.increment;
         self.grid_units = from.grid_units;
+    }
+
+    /// Another editor becomes the one worked in: it takes over picking the base point and
+    /// the coordinate window, as it takes over the tool.
+    pub fn hand_over(&mut self, to: &mut Coords) {
+        to.take_settings(self);
+        to.picking_base = std::mem::take(&mut self.picking_base);
+        to.entry = self.entry.take();
+        to.entry_focus = std::mem::take(&mut self.entry_focus);
+        to.finish = std::mem::take(&mut self.finish);
     }
 }
 

@@ -98,7 +98,7 @@ impl App {
             // A point is typed while a tool waits for one (or for the base point).
             Cmd::EnterCoordinates => pages > 0 && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
             Cmd::SetBasePoint => pages > 0,
-            Cmd::ResetBasePoint => self.editor.coords.base.is_some(),
+            Cmd::ResetBasePoint => self.session.prj.pages.get(page).is_some_and(|pg| self.editor.coords.base_on(pg.id).is_some()),
             _ => true,
         }
     }
@@ -487,7 +487,7 @@ impl App {
             Cmd::SnapPerpendicular => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Perpendicular),
             Cmd::SnapTangent => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Centre),
-            Cmd::EnterCoordinates => self.editor.coords.entry = Some(String::new()),
+            Cmd::EnterCoordinates => self.editor.coords.open_entry(),
             Cmd::SetBasePoint => self.editor.coords.picking_base = !self.editor.coords.picking_base,
             Cmd::ResetBasePoint => self.editor.coords.base = None,
             Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,

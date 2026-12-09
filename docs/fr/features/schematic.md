@@ -323,18 +323,23 @@ numéros de bornes) ;
 les extrémités de fil attachées suivent. Commandes : `align_items`, `distribute_items`,
 `copy_items`.
 
-**Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (Ctrl+E) ouvre une
+**Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (F8) ouvre une
 petite fenêtre pendant qu'un outil de placement ou de dessin attend un point : `x y` et
 `longueur<angle` partent du point de base, `@dx dy` et `@longueur<angle` du dernier point
-et `!x y` de l'origine de la page (mm, degrés dans le sens antihoraire) ; chaque point
-saisi agit comme un clic et la fenêtre reste ouverte pour le suivant. *Définir le point
-de base* prend le prochain clic ou point saisi comme point de base, marqué sur la page
-par une croix dans un cercle ; la barre d'état affiche alors la position du curseur par
+et `!x y` de l'origine de la page (toujours en mm, même quand la barre d'état compte en unités de grille ; degrés
+dans le sens antihoraire) ; chaque point
+saisi agit comme un clic et la fenêtre reste ouverte pour le suivant ; Entrée dans le
+champ vide termine un fil, une polyligne ou un polygone. *Définir le point de base*
+prend le prochain clic ou point saisi comme point de base de la page affichée, marqué
+sur elle par une croix dans un cercle (un `x y` saisi part du point de base affiché
+avant, comme la barre d'état comptait ; `!x y` est un point de la page) ; les autres
+pages gardent l'origine ; la barre d'état affiche alors la position du curseur par
 rapport à lui, marquée Δ, jusqu'à *Réinitialiser le point de base*. *Coordonnées en
 unités de grille* compte les coordonnées de la barre d'état en pas de grille.
-*Incrément* est le pas du curseur clavier : la taille de la grille, sauf si un autre pas
-est choisi. Point de base, incrément et unités de grille appartiennent à l'éditeur,
-comme le zoom, et ne sont pas enregistrés dans le projet.
+*Incrément* est le pas des touches fléchées qui déplacent la sélection : la taille de la
+grille, sauf si un autre pas est choisi. Point de base, incrément et unités de grille appartiennent à l'éditeur,
+comme le zoom, et ne sont pas enregistrés dans le projet ; ouvrir ou créer un projet
+oublie le point de base.
 
 ## Textes
 

@@ -981,7 +981,7 @@ impl Editor {
     /// What the current tool expects, with the user's keys.
     pub fn hint(&self) -> String {
         if self.coords.picking_base {
-            return tr("Click or type the base point the coordinates are shown relative to · Esc to cancel").to_string();
+            return tr("Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel").to_string();
         }
         let finish = Action::FinishPolyline.id();
         match &self.tool {
@@ -1052,6 +1052,7 @@ impl Editor {
     /// from, even where their ids are the same.
     pub fn project_replaced(&mut self) {
         self.clip_page = None;
+        self.coords.project_replaced();
     }
 
     /// True when `text` is the clip copied last (line ends and surrounding space aside).
@@ -1233,6 +1234,7 @@ impl Editor {
         self.cancel();
         to.cancel();
         to.take_settings(self);
+        self.coords.hand_over(&mut to.coords);
         to.tool = std::mem::replace(&mut self.tool, Tool::Select);
         to.place_rot = self.place_rot;
         to.place_mirror = self.place_mirror;
@@ -1609,9 +1611,17 @@ impl Editor {
         if kb {
             self.keyboard(ui, prj, page_i, &mut out);
         }
+        // Enter on the empty field of the coordinate window.
+        if std::mem::take(&mut self.coords.finish) && editable {
+            self.finish_shape(prj, page_i);
+        }
+        // Something dragged onto the page ends picking the base point: the drop is placed.
+        if drop_hover {
+            self.coords.picking_base = false;
+        }
 
         // ------------------------------------------------------------ mouse
-        if self.tool == Tool::Select && pointer_tools && resp.clicked_by(PointerButton::Primary) {
+        if self.tool == Tool::Select && pointer_tools && !self.coords.picking_base && resp.clicked_by(PointerButton::Primary) {
             out.clicked = world;
         }
         // Right click selects what is under the cursor; the app shows the context menu.
@@ -1630,10 +1640,11 @@ impl Editor {
             }
         }
         if self.coords.picking_base {
-            // Set base point: the next click or typed point, on any page; no tool sees it.
+            // Set base point: the next click or typed point sets it for this page; no tool,
+            // the simulation or the review sees it.
             let click = resp.clicked_by(PointerButton::Primary).then_some(snapped.or(world)).flatten().or_else(|| self.typed.take());
             if let Some(q) = click {
-                self.coords.set_base(q);
+                self.coords.set_base(prj.pages[page_i].id, q);
             }
         } else if !pointer_tools {
             // The fingers navigate.
@@ -1776,7 +1787,7 @@ impl Editor {
             painter.with_clip_rect(rect).text(at + vec2(10.0, -10.0), Align2::LEFT_BOTTOM, label, FontId::proportional(11.0), crate::style::snap());
         }
         // The base point the coordinates are shown relative to: a small cross in a circle.
-        if let Some(base) = self.coords.base {
+        if let Some(base) = self.coords.base_on(prj.pages[page_i].id) {
             let (at, stroke) = (self.w2s(rect, base), Stroke::new(1.0, crate::style::snap()));
             let clip = painter.with_clip_rect(rect);
             clip.circle_stroke(at, 4.0, stroke);
@@ -2144,7 +2155,8 @@ impl Editor {
 
     fn keyboard(&mut self, ui: &egui::Ui, prj: &mut Project, page_i: usize, out: &mut CanvasOutput) {
         let editable = prj.pages[page_i].is_editable() && !self.read_only;
-        let g = self.grid;
+        // The arrow keys step by the increment (the grid size unless one is chosen).
+        let g = self.coords.increment(self.grid);
         let sc = &self.shortcuts;
         let (esc, enter, r, m, a, del, space, fit, all, arrows, next, events) = ui.input(|i| {
             (
@@ -2200,11 +2212,7 @@ impl Editor {
             return;
         }
         if enter {
-            if self.tool == Tool::Wire {
-                self.wire_start = None;
-            } else {
-                self.finish_poly(prj, page_i);
-            }
+            self.finish_shape(prj, page_i);
         }
         if a && self.tool == Tool::Wire {
             self.autoroute = !self.autoroute;
@@ -2282,6 +2290,15 @@ impl Editor {
     }
 
     /// Ends a polyline / polygon (if it has enough points).
+    /// Enter: ends the wire, the polyline or the polygon drawn.
+    fn finish_shape(&mut self, prj: &mut Project, page_i: usize) {
+        if self.tool == Tool::Wire {
+            self.wire_start = None;
+        } else {
+            self.finish_poly(prj, page_i);
+        }
+    }
+
     fn finish_poly(&mut self, prj: &mut Project, page_i: usize) {
         let Some(kind) = self.tool.shape_kind().filter(|k| matches!(k, ShapeKind::Polyline | ShapeKind::Polygon)) else { return };
         let mut pts = std::mem::take(&mut self.pts);
