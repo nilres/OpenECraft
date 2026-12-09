@@ -307,8 +307,7 @@ impl Backend for SqliteBackend {
     fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
         // SQLite's lower() folds ASCII letters only: other numbers keep the full search.
         if !number.is_ascii() {
-            let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
-            return Ok(self.candidates(&words, &[], true)?.into_iter().map(|p| p.number).collect());
+            return super::numbers_found_by_search(self, number);
         }
         let mut stmt = self.conn.prepare_cached("SELECT number FROM parts WHERE lower(number) = lower(?1)").map_err(err)?;
         let rows = stmt.query_map([number], |r| r.get::<_, String>(0)).map_err(err)?;

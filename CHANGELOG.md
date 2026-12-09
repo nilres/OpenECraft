@@ -701,7 +701,7 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   word. The setup now moves the running programs aside first: they keep running until
   they end, the new version is installed, and the next setup removes the old files. It
   writes its log to `%TEMP%\openecraft-update\setup.log`.
-- **Parts server imports large catalogs faster:** the check for part numbers that differ only in case uses an index instead of reading every part, so importing a large manufacturer catalog (tested with 357,000 parts of an EPLAN export) no longer slows down as the database grows.
+- **Parts server imports large catalogs faster:** the check for part numbers that differ only in case uses an index instead of reading every part, so importing a large manufacturer catalog (tested with 357,000 parts of an EPLAN export) no longer slows down as the database grows. The first start with an existing database builds the index once, which takes a moment on a large one.
 
 ## [0.1.5] - 2026-12-04
 
