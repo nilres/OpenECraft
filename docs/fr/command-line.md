@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - En ligne de commande, chaque modification est aussitôt réécrite dans `--project`. Dans une
   session MCP, le projet reste ouvert en mémoire : `save_project` l'écrit, `undo` / `redo`
   annulent ou rétablissent des appels d'outils isolés (`help mcp`) ; la ligne de commande
-  refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
+  refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Un enregistrement qui donne aux appareils
+  leurs identifiants cachés est une étape d'annulation à part : `undo` juste après `save_project` n'annule que ces identifiants. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
 - **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se

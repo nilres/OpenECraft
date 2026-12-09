@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Auf der Kommandozeile wird jede Änderung sofort nach `--project` zurückgeschrieben. In
   einer MCP-Sitzung bleibt das Projekt im Speicher geöffnet: `save_project` schreibt es,
   `undo` / `redo` nehmen einzelne Werkzeugaufrufe zurück (`help mcp`); die Kommandozeile
-  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein als
+  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein Speichern, das Betriebsmitteln
+  ihre verborgenen IDs gibt, ist ein eigener Rückgängig-Schritt: `undo` direkt nach `save_project` nimmt nur diese IDs zurück. Ein als
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).

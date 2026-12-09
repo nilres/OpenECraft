@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - En la línea de comandos cada cambio se escribe de inmediato en `--project`. En una sesión
   MCP el proyecto permanece abierto en memoria: `save_project` lo escribe, `undo` / `redo`
   revierten llamadas individuales a herramientas (`help mcp`); la línea de comandos rechaza
-  `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un archivo comprimido
+  `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un guardado que da a los dispositivos sus
+  identificadores ocultos es un paso para deshacer propio: `undo` justo después de `save_project` solo revierte esos identificadores. Un archivo comprimido
   indicado como `--project` no se modifica: guarde el proyecto como archivo de proyecto
   (`save_project --path <file>.oec`) o convierta el archivo comprimido (`convert_project`).
 - **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior se

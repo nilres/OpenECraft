@@ -3,8 +3,7 @@
 # commands without a context body (`Spec` entries, `Registry::command`) and the comparisons (`track`, `track_as`, `amend`);
 # `&mut Project` parameters and `Ctx::edit` are not (D-R3). Checked by openecraft/src/conventions/tests.rs; frozen for new
 # entries, the counts may only fall (plans 2-3). One line per file, sorted.
-cli/src/session.rs 4
-cli/src/tools.rs 1
+cli/src/session.rs 2
 cli/src/tools/config.rs 8
 cli/src/tools/devices.rs 1
 cli/src/tools/integration.rs 3
@@ -12,7 +11,6 @@ cli/src/tools/languages.rs 1
 cli/src/tools/management.rs 2
 cli/src/tools/pages.rs 2
 cli/src/tools/panel.rs 1
-cli/src/tools/parts.rs 4
 cli/src/tools/plc.rs 1
 cli/src/tools/project.rs 3
 cli/src/tools/properties.rs 1

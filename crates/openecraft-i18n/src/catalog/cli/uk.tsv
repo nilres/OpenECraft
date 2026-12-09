@@ -287,6 +287,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Текст для заміни
 Text to search for	Текст для пошуку
 The catalog needs a name	Каталогу потрібна назва
+The change could not be made an undo step and was not made	Зміну не вдалося зробити кроком скасування, і її не виконано
 The open project has unsaved changes: save it first or pass discard	Відкритий проєкт має незбережені зміни: спочатку збережіть його або передайте discard
 The part number must not be empty	Номер виробу не може бути порожнім
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм

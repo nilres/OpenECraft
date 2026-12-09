@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - On the command line every change is written back to `--project` at once. In an MCP
   session the project stays open in memory: `save_project` writes it, `undo` / `redo`
   revert single tool calls (`help mcp`); the command line refuses `undo` / `redo`, as it
-  opens the project anew for every command. An archive given as `--project` stays
+  opens the project anew for every command. A save that gives devices their hidden ids is
+  an undo step of its own: `undo` right after `save_project` takes back only those ids. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
 - **Older file formats:** a project of an older file format opens and is read like any

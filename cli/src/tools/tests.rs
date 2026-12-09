@@ -142,3 +142,61 @@ fn tools_that_only_read_are_tools_and_leave_the_project_as_it_is() {
     }
     assert!(ran > 40, "{ran}");
 }
+
+#[test]
+fn a_page_of_add_page_is_one_named_step_and_a_tool_that_reads_makes_none() {
+    use crate::testing::{new_session, one_step, refused, run};
+    let mut s = new_session();
+    let r = one_step(&mut s, "add_page", json!({ "name": "9", "description": "Added" }), "add_page");
+    assert_eq!(r["name"], "9");
+    refused(&mut s, "add_page", json!({ "kind": "nonsense" }));
+    refused(&mut s, "add_page", json!({ "frame": "No such frame" }));
+    let steps = s.steps();
+    run(&mut s, "check", json!({})).unwrap();
+    run(&mut s, "report", json!({ "kind": "device_list" })).unwrap();
+    assert_eq!(s.steps(), steps, "tools that only read make no step");
+}
+
+#[test]
+fn pages_a_report_block_follows_a_command_with_are_in_its_undo_step() {
+    use crate::testing::run;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_scheme", json!({ "name": "Short", "kind": "device_list", "form": { "rows": 2 } })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "scheme": "Short", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    run(&mut s, "add_page", json!({ "name": "S1" })).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let pages = |s: &Session| s.project().unwrap().pages.len();
+    // Two rows a page: one of two new devices starts a page.
+    let mut followed = false;
+    for y in [100, 140] {
+        let (before, n) = (s.project().unwrap().clone(), pages(&s));
+        run(&mut s, "place_symbol", json!({ "page": "S1", "symbol": "coil", "x": 100, "y": y })).unwrap();
+        if pages(&s) > n {
+            followed = true;
+            let after = s.project().unwrap().clone();
+            run(&mut s, "undo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == before, "one undo takes back the device and the page");
+            run(&mut s, "redo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == after);
+            break;
+        }
+    }
+    assert!(followed, "the block got a page");
+}
+
+#[test]
+fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
+    use crate::testing::{run, temp_dir};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
+    let mut s = session();
+    s.replace(prj, None);
+    let path = temp_dir("report-nan").join("devices.xlsx");
+    let r = run(&mut s, "report", json!({ "kind": "device_list", "format": "xlsx", "path": path.to_str().unwrap() })).unwrap();
+    assert_eq!(r["path"], path.to_str().unwrap());
+    assert!(path.is_file());
+    assert!(r["warning"].is_string(), "{r}");
+}
