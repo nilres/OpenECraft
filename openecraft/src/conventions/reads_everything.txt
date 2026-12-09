@@ -11,7 +11,6 @@ report bill_of_materials 692.8
 report device_list 566.5
 report marking 260.1
 report terminal_connections 205.9
-report structure_overview 163.7
 report project_statistics 157.9
 check fluid_and_process 149.4
 report electro_fluid 138.3
