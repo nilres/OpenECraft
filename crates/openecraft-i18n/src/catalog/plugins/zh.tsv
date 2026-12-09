@@ -1205,8 +1205,8 @@ Unknown insulation: {}	未知绝缘：{}
 Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
-Unknown kind of library item: {} (one of {})	未知的库项类型：{}（应为 {} 之一）
 Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
+Unknown kind of library item: {} (one of {})	未知的库项类型：{}（应为 {} 之一）
 Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}
