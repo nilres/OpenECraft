@@ -7,7 +7,6 @@
 cli/src/tools/sheets.rs 1
 crates/openecraft-api/src/builtin/common.rs 1
 crates/openecraft-api/src/builtin/pages.rs 1
-crates/openecraft-canvas/src/editor.rs 14
 crates/openecraft-core/src/arrange.rs 3
 crates/openecraft-core/src/compare.rs 5
 crates/openecraft-core/src/dxf.rs 1

@@ -2084,3 +2084,28 @@ fn symbols_of_the_devices_selected_elsewhere_are_drawn_highlighted() {
     frame(&mut ed, &ctx, &mut prj, page, Vec::new());
     assert!(ed.linked.contains(&id) && ed.selection.is_empty(), "drawn without selecting it");
 }
+
+#[test]
+fn drawn_items_are_hit_framed_and_found_in_a_clip_through_the_graphics_accessors() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 2, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.texts.push(TextItem { id: 4, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    let ed = Editor { zoom: 8., ..Default::default() };
+    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "shape outline");
+    let line = graphics::dim_geom(&prj.pages[0].graphics().dimensions()[0]).line;
+    assert_eq!(ed.hit(&prj, 0, (line.0 + line.1) * 0.5), Some(2), "dimension line");
+    assert_eq!(ed.hit(&prj, 0, p(120., 115.)), Some(3), "image");
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    for id in 1..=4 {
+        assert_eq!(ready_bounds(&symbols, page, id), ops::item_bounds(&symbols, page, id), "item {id}");
+    }
+    let drawn = ops::copy(page, &BTreeSet::from([1, 3]));
+    assert!(holds_copy(page, &drawn) && holds_drawn_copy(page, &drawn));
+    let text = ops::copy(page, &BTreeSet::from([4]));
+    assert!(holds_copy(page, &text), "the text is on the page");
+    assert!(!holds_drawn_copy(page, &text), "a clip without drawn items never reads the drawn fields");
+}

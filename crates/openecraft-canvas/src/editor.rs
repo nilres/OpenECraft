@@ -755,9 +755,26 @@ fn holds_copy(page: &Page, clip: &Clip) -> bool {
     clip.symbols.iter().any(|c| page.symbols.iter().any(|s| (&s.sym, s.pos, s.rot, s.mirror) == (&c.sym, c.pos, c.rot, c.mirror)))
         || clip.wires.iter().any(|c| page.wires.iter().any(|w| same_ends((w.a, w.b), (c.a, c.b))))
         || clip.texts.iter().any(|c| page.texts.iter().any(|t| (t.pos, &t.text) == (c.pos, &c.text)))
-        || clip.shapes.iter().any(|c| page.shapes.iter().any(|s| s.kind == c.kind && (s.a, s.b, &s.pts) == (c.a, c.b, &c.pts)))
-        || clip.dimensions.iter().any(|c| page.dimensions.iter().any(|d| (d.a, d.b) == (c.a, c.b)))
-        || clip.images.iter().any(|c| page.images.iter().any(|i| (i.a, i.b) == (c.a, c.b)))
+        || holds_drawn_copy(page, clip)
+}
+
+/// [`holds_copy`] for the drawn items of `clip`; the drawn fields of the page are only read
+/// when the clip has drawn items.
+fn holds_drawn_copy(page: &Page, clip: &Clip) -> bool {
+    if clip.shapes.is_empty() && clip.dimensions.is_empty() && clip.images.is_empty() {
+        return false;
+    }
+    let g = page.graphics();
+    clip.shapes.iter().any(|c| g.shapes().iter().any(|s| s.kind == c.kind && (s.a, s.b, &s.pts) == (c.a, c.b, &c.pts)))
+        || clip.dimensions.iter().any(|c| g.dimensions().iter().any(|d| (d.a, d.b) == (c.a, c.b)))
+        || clip.images.iter().any(|c| g.images().iter().any(|i| (i.a, i.b) == (c.a, c.b)))
+}
+
+/// [`ops::item_bounds`] for drawing: none while the drawn fields of the page are not loaded,
+/// so that a paint never waits on the disk (the front end repaints once they are).
+fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
+    page.graphics_ready()?;
+    ops::item_bounds(symbols, page, id)
 }
 
 /// The extent of `clip` with the graphics of its symbols, not only their insertion
@@ -1355,17 +1372,19 @@ impl Editor {
         if let Some((_, id)) = graphic {
             return Some(id);
         }
-        if let Some(d) = near.of(Kind::Dimension).iter().map(|i| &page.dimensions[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
+        // Drawn items are hit once their fields are loaded: hit tests never wait on the disk.
+        let drawn = page.graphics_ready();
+        if let Some(d) = drawn.and_then(|g| near.of(Kind::Dimension).iter().map(|i| &g.dimensions()[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol))) {
             return Some(d.id);
         }
-        if let Some(s) = near.of(Kind::Shape).iter().map(|i| &page.shapes[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
+        if let Some(s) = drawn.and_then(|g| near.of(Kind::Shape).iter().map(|i| &g.shapes()[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol))) {
             return Some(s.id);
         }
         // A structure box is picked at its outline, so that clicks inside reach its devices.
         if let Some(b) = near.of(Kind::StructureBox).iter().map(|i| &page.structure_boxes[*i]).find(|b| structure_boxes::outline_distance(b, q) <= tol) {
             return Some(b.id);
         }
-        near.of(Kind::Image).iter().map(|i| &page.images[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+        drawn.and_then(|g| near.of(Kind::Image).iter().map(|i| &g.images()[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q))).map(|i| i.id)
     }
 
     /// The spatial index of page `page_i`: kept while the analysis of the project, the
@@ -1374,11 +1393,12 @@ impl Editor {
     fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
         let page = &prj.pages[page_i];
         let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
+        let (dimensions, shapes, images) = page.graphics_ready().map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
         let key = (
             page.id,
             analysis,
             self.index_frame,
-            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), page.dimensions.len(), page.shapes.len(), page.structure_boxes.len(), page.images.len()],
+            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), dimensions, shapes, page.structure_boxes.len(), images],
         );
         let mut cache = self.page_index.lock().unwrap_or_else(|e| e.into_inner());
         match cache.as_ref().filter(|(k, _)| *k == key) {
@@ -1487,7 +1507,8 @@ impl Editor {
     /// Loads textures of the page's images and of the pictures of its title block
     /// and report form that are new or changed.
     fn update_textures(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize) {
-        for img in &prj.pages[page_i].images {
+        // Nothing to load while the drawn fields are not: drawing never waits on the disk.
+        for img in prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()) {
             let fp = fingerprint(&img.file);
             if self.textures.get(&img.id).is_some_and(|t| t.0 == fp) {
                 continue;
@@ -1874,7 +1895,7 @@ impl Editor {
                         s += &format!("   |  {} {} {}", sym.tag, name, sym.label);
                     } else if let Some(net) = an.netlist.net_of_wire(id) {
                         s += &tr_fmt!("   |  Potential {}", net.name);
-                    } else if let Some(dm) = page.dimensions.iter().find(|d| d.id == id) {
+                    } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
                         s += &format!("   |  {}", graphics::dim_text(dm));
                     } else if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {
                         s += &format!("   |  {}", c.cable);
@@ -2267,7 +2288,7 @@ impl Editor {
         if pts.len() >= needed {
             let id = prj.new_id();
             let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
-            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer, ..Default::default() });
+            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, layer, ..Default::default() });
         }
     }
 
@@ -2283,7 +2304,7 @@ impl Editor {
                 dm.offset = graphics::dim_offset_through(&dm, pts[2]);
                 if graphics::dim_length(&dm).abs() > 0.01 {
                     dm.id = prj.new_id();
-                    prj.pages[page_i].dimensions.push(dm);
+                    prj.pages[page_i].graphics_mut().dimensions_mut().push(dm);
                 }
             }
             Tool::StructureBox => {
@@ -2323,7 +2344,7 @@ impl Editor {
                 }
                 let id = prj.new_id();
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Shape);
-                prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
+                prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
             }
         }
     }
@@ -2875,7 +2896,7 @@ impl Editor {
             }
             return;
         }
-        if let Some(b) = ops::item_bounds(&prj.symbol_table(), page, id) {
+        if let Some(b) = ready_bounds(&prj.symbol_table(), page, id) {
             let r = Rect::from_min_max(self.w2s(rect, b.min), self.w2s(rect, b.max)).expand(2.0);
             painter.rect_filled(r, 2.0, color.gamma_multiply(0.3));
             painter.rect_stroke(r, 2.0, Stroke::new(1.0, color), egui::StrokeKind::Outside);
