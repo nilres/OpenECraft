@@ -104,6 +104,10 @@ impl Clip {
         }
         for s in &mut self.shapes {
             crate::graphics::map_shape(s, f);
+            // A mirrored arc (or sector) runs the other way round from its start.
+            if mirror && s.kind == ShapeKind::Arc {
+                s.sweep = -s.sweep;
+            }
         }
         for d in &mut self.dimensions {
             d.a = f(d.a);

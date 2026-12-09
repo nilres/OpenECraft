@@ -28,10 +28,10 @@ fn arc_runs_counter_clockwise() {
 
 #[test]
 fn a_sector_is_its_arc_closed_by_the_two_radii() {
-    let s = Shape { kind: ShapeKind::Sector, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, fill: true, ..Default::default() };
+    let s = Shape { kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, fill: true, ..Default::default() };
     let (pts, closed) = outline(&s);
-    assert!(closed);
-    assert!(openecraft_core::graphics::closed(ShapeKind::Sector));
+    assert!(closed && is_sector(&s) && shape_closed(&s));
+    assert!(!shape_closed(&Shape { pie: false, ..s.clone() }), "a plain arc is open");
     assert!(pts[0].dist(p(0.0, 0.0)) < 0.01, "{pts:?}");
     assert!(pts[1].dist(p(10.0, 0.0)) < 0.01, "{pts:?}");
     assert!(pts.last().unwrap().dist(p(0.0, -10.0)) < 0.01, "{pts:?}");
@@ -41,6 +41,37 @@ fn a_sector_is_its_arc_closed_by_the_two_radii() {
     // The outline runs along both radii and the quarter of the circle.
     let (_, len) = shape_size(&s);
     assert!((len - (20.0 + std::f32::consts::FRAC_PI_2 * 10.0)).abs() < 0.1, "{len}");
+}
+
+#[test]
+fn a_sector_is_stored_as_an_arc_that_older_versions_read() {
+    let page: Page = serde_json::from_str(r#"{"shapes":[{"id":1,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true},{"id":2,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0}]}"#).unwrap();
+    let shapes = &page.shapes;
+    assert!(is_sector(&shapes[0]));
+    assert!(!shapes[1].pie && !is_sector(&shapes[1]), "without pie: a plain arc");
+    let text = serde_json::to_string(&shapes[0]).unwrap();
+    assert!(text.contains(r#""kind":"Arc""#) && text.contains(r#""pie":true"#), "{text}");
+    assert!(!serde_json::to_string(&shapes[1]).unwrap().contains("pie"));
+}
+
+#[test]
+fn a_shape_of_a_newer_kind_loads_and_draws_nothing() {
+    let page: Page = serde_json::from_str(r#"{"shapes":[{"id":1,"kind":"Spline","pts":[{"x":0.0,"y":0.0},{"x":5.0,"y":5.0}]},{"id":2,"kind":"Line","b":{"x":10.0,"y":0.0}}]}"#).unwrap();
+    assert_eq!(page.shapes[0].kind, ShapeKind::Unknown);
+    assert!(outline(&page.shapes[0]).0.is_empty());
+    assert_eq!(page.shapes[1].kind, ShapeKind::Line);
+}
+
+#[test]
+fn a_mirrored_clip_turns_its_sectors_the_other_way() {
+    let mut clip = openecraft_core::model::ops::Clip::default();
+    clip.shapes.push(Shape { kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, ..Default::default() });
+    clip.transform(0, true);
+    // The upper right quarter (y down) becomes the upper left one.
+    let (pts, _) = outline(&clip.shapes[0]);
+    assert!(pts[1].dist(p(-10.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts.last().unwrap().dist(p(0.0, -10.0)) < 0.01, "{pts:?}");
+    assert!(pts.iter().all(|q| q.x <= 0.01 && q.y <= 0.01), "{pts:?}");
 }
 
 #[test]

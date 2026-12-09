@@ -86,7 +86,7 @@ impl Tool {
             Tool::Circle => ShapeKind::Circle,
             Tool::Ellipse => ShapeKind::Ellipse,
             Tool::Arc => ShapeKind::Arc,
-            Tool::Sector => ShapeKind::Sector,
+            Tool::Sector => ShapeKind::Arc,
             Tool::Polyline => ShapeKind::Polyline,
             Tool::Polygon => ShapeKind::Polygon,
             _ => return None,
@@ -1944,7 +1944,10 @@ impl Editor {
             }
             Tool::Arc | Tool::Sector => match self.pts.as_slice() {
                 [c] => g.line(*c, sn, render::SYMBOL_W, Ink::Ghost, true),
-                [c, s] => ghost_shape(g, self.tool.shape_kind().unwrap_or_default(), *c, *s, Vec::new(), sweep(*c, *s, sn)),
+                [c, s] => {
+                    let arc = Shape { kind: ShapeKind::Arc, a: *c, b: *s, sweep: sweep(*c, *s, sn), pie: self.tool == Tool::Sector, ..Default::default() };
+                    render::draw_shape(g, &arc, Ink::Ghost);
+                }
                 _ => {}
             },
             Tool::Polyline | Tool::Polygon => {
@@ -2320,14 +2323,14 @@ impl Editor {
             tool => {
                 let Some(kind) = tool.shape_kind() else { return };
                 let (a, b) = (pts[0], pts[1]);
-                let swept = matches!(kind, ShapeKind::Arc | ShapeKind::Sector);
+                let swept = kind == ShapeKind::Arc;
                 let sweep_deg = if swept { sweep(a, b, pts[2]) } else { 0.0 };
                 if a.same(b) || (swept && sweep_deg == 0.0) {
                     return;
                 }
                 let id = prj.new_id();
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Shape);
-                prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
+                prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, pie: tool == Tool::Sector, layer, ..Default::default() });
             }
         }
     }

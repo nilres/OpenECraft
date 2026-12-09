@@ -35,6 +35,12 @@ fn an_alias_runs_its_command() {
 }
 
 #[test]
+fn sec_keeps_the_second_page_and_pie_draws_a_sector() {
+    assert_eq!(best_cmd("sec", en), Some(Cmd::SecondPageRight));
+    assert_eq!(best_cmd("pie", en), Some(Cmd::SectorTool));
+}
+
+#[test]
 fn every_command_runs_by_its_name() {
     for d in commands::ALL {
         assert_eq!(best_cmd(d.id, en), Some(d.cmd), "{}", d.id);

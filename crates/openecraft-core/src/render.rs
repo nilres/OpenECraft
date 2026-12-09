@@ -318,7 +318,11 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
         return;
     }
     if s.fill && closed && ink != Ink::Ghost {
-        d.poly(&pts, true, 0.0, ink, true);
+        if graphics::is_sector(s) {
+            d.fan(pts[0], &pts[1..], ink);
+        } else {
+            d.poly(&pts, true, 0.0, ink, true);
+        }
     }
     let dotted = !s.dashed && look.line_type() == graphics::LineType::DashDot;
     let dashed = s.dashed || look.line_type() == graphics::LineType::Dashed;

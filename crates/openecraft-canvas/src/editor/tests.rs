@@ -574,7 +574,7 @@ fn the_sector_tool_draws_a_pie_from_its_centre_start_and_end() {
         click(&mut ed, &ctx, &mut prj, 0, q);
     }
     let s = &prj.pages[0].shapes[0];
-    assert_eq!((s.kind, s.a, s.b), (ShapeKind::Sector, p(60.0, 60.0), p(80.0, 60.0)));
+    assert_eq!((s.kind, s.pie, s.a, s.b), (ShapeKind::Arc, true, p(60.0, 60.0), p(80.0, 60.0)));
     assert!((s.sweep - 90.0).abs() < 0.01, "{}", s.sweep);
 }
 

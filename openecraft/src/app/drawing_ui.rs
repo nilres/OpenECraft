@@ -138,7 +138,7 @@ impl App {
             return true;
         }
         if let Some(s) = pg.shapes.iter_mut().find(|s| s.id == id) {
-            ui.label(RichText::new(shape_title(s.kind)).strong());
+            ui.label(RichText::new(shape_title(s)).strong());
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Line width"));
                 ui.horizontal(|ui| {
@@ -151,12 +151,12 @@ impl App {
                 ui.label(tr("Dashed"));
                 ui.checkbox(&mut s.dashed, "");
                 ui.end_row();
-                if graphics::closed(s.kind) {
+                if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
                     ui.end_row();
                 }
-                if matches!(s.kind, ShapeKind::Arc | ShapeKind::Sector) {
+                if s.kind == ShapeKind::Arc {
                     ui.label(tr("Angle"));
                     ui.add(egui::DragValue::new(&mut s.sweep).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
                     ui.end_row();

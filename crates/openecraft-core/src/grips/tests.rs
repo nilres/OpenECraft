@@ -96,8 +96,9 @@ fn circles_change_their_radius_and_arcs_their_ends() {
 #[test]
 fn a_sector_has_the_grips_of_an_arc() {
     let mut prj = Project::default();
-    let id = shape(&mut prj, ShapeKind::Sector, p(0.0, 0.0), p(10.0, 0.0));
-    prj.pages[0].shapes.last_mut().unwrap().sweep = 90.0;
+    let id = shape(&mut prj, ShapeKind::Arc, p(0.0, 0.0), p(10.0, 0.0));
+    let s = prj.pages[0].shapes.last_mut().unwrap();
+    (s.sweep, s.pie) = (90.0, true);
     assert_eq!(grips(&prj, 0, id).len(), 2);
     assert!(close(grips(&prj, 0, id)[1].1, p(0.0, -10.0)));
     pull(&mut prj, id, Grip::ArcEnd, p(-10.0, 0.0)).unwrap();
@@ -105,6 +106,7 @@ fn a_sector_has_the_grips_of_an_arc() {
     pull(&mut prj, id, Grip::Point(1), p(0.0, 10.0)).unwrap();
     assert!((shape_of(&prj, id).sweep - 270.0).abs() < 0.01);
     assert!(close(shape_of(&prj, id).a, p(0.0, 0.0)), "the centre stays");
+    assert!(shape_of(&prj, id).pie, "still a sector");
 }
 
 #[test]

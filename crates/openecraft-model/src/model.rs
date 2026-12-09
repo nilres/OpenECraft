@@ -2900,9 +2900,9 @@ pub enum ShapeKind {
     Polyline,
     /// Closed area through `pts`.
     Polygon,
-    /// Pie of a circle: centre `a`, start point `b`, `sweep` degrees counter-clockwise,
-    /// closed by the two radii.
-    Sector,
+    /// A kind of a newer version: loads, but draws and exports nothing.
+    #[serde(other)]
+    Unknown,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]
@@ -2923,6 +2923,10 @@ pub struct Shape {
     /// Arc angle in degrees.
     #[serde(skip_serializing_if = "is_zero")]
     pub sweep: f32,
+    /// Arcs: closed by the two radii into a sector (pie of a circle). Stored beside
+    /// the kind `Arc`, so that older versions read a sector and show its arc.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub pie: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
     /// degrees, counter-clockwise. Other shapes turn their points.
     #[serde(skip_serializing_if = "is_zero")]

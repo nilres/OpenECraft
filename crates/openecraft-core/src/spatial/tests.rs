@@ -101,7 +101,7 @@ fn arc_has_its_ends_and_only_its_own_sweep() {
 
 #[test]
 fn a_sector_snaps_to_its_centre_its_ends_and_the_middles_of_its_radii() {
-    let sector = Shape { id: 101, kind: ShapeKind::Sector, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, ..Default::default() };
+    let sector = Shape { id: 101, kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, ..Default::default() };
     let ix = page_with(&[], vec![sector]);
     let end = only(SnapKind::Endpoint);
     assert!(near(ix.snap(p(10.2, 0.2), 1.0, None, end).unwrap().point, p(10.0, 0.0)));

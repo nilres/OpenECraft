@@ -420,6 +420,12 @@ impl Draw for DxfDraw {
         self.entity("SEQEND", ink, false);
     }
 
+    fn fan(&mut self, c: P, pts: &[P], ink: Ink) {
+        for w in pts.windows(2) {
+            self.poly(&[c, w[0], w[1]], true, 0.0, ink, true);
+        }
+    }
+
     fn circle(&mut self, c: P, r: f32, _width: f32, ink: Ink, _fill: bool) {
         self.entity("CIRCLE", ink, false);
         self.pt(10, c);

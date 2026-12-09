@@ -71,7 +71,8 @@ pub fn layer_combo(ui: &mut egui::Ui, id_source: &str, layer: &mut String, names
 
 /// Sizes of a shape at the drawing scale `scale` of its page: width and height of
 /// rectangles and ellipses, the length of lines and the radius of circles, arcs and
-/// sectors can be changed; the outline length of the others is shown.
+/// sectors can be changed; the outline length of arcs, sectors, polylines and polygons
+/// is shown.
 pub fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
     use openecraft_core::geom::{p, R};
     let size = |ui: &mut egui::Ui, v: &mut f32| ui.add(egui::DragValue::new(v).range(0.01..=1_000_000.0).clamp_existing_to_range(false).speed(0.5 * scale).suffix(" mm")).changed();
@@ -110,7 +111,7 @@ pub fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
             }
             ui.end_row();
         }
-        ShapeKind::Arc | ShapeKind::Sector => {
+        ShapeKind::Arc => {
             let mut r = s.a.dist(s.b) * scale;
             ui.label(tr("Radius"));
             let r0 = s.a.dist(s.b);
@@ -122,6 +123,7 @@ pub fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
             ui.label(format!("{:.1} mm", length * scale));
             ui.end_row();
         }
+        ShapeKind::Unknown => {}
         ShapeKind::Polyline | ShapeKind::Polygon => {
             ui.label(tr("Size"));
             ui.label(format!("{:.1} × {:.1} mm", extent.x * scale, extent.y * scale));
@@ -302,16 +304,17 @@ pub fn device_menu(ui: &mut egui::Ui, placing: bool) -> Option<DeviceAction> {
     a
 }
 
-pub fn shape_title(kind: ShapeKind) -> &'static str {
-    match kind {
+pub fn shape_title(s: &Shape) -> &'static str {
+    match s.kind {
         ShapeKind::Line => tr("Graphic line"),
         ShapeKind::Rect => tr("Graphic rectangle"),
         ShapeKind::Circle => tr("Circle"),
         ShapeKind::Ellipse => tr("Ellipse"),
+        ShapeKind::Arc if s.pie => tr("Sector"),
         ShapeKind::Arc => tr("Arc"),
-        ShapeKind::Sector => tr("Sector"),
         ShapeKind::Polyline => tr("Polyline"),
         ShapeKind::Polygon => tr("Polygon"),
+        ShapeKind::Unknown => tr("Shape"),
     }
 }
 

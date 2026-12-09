@@ -264,6 +264,10 @@ impl Draw for PlotDraw<'_> {
         let (ink, width) = self.map(ink, width);
         self.inner.poly(pts, closed, width, ink, fill);
     }
+    fn fan(&mut self, c: P, pts: &[P], ink: Ink) {
+        let (ink, _) = self.map(ink, 0.0);
+        self.inner.fan(c, pts, ink);
+    }
     fn circle(&mut self, c: P, r: f32, width: f32, ink: Ink, fill: bool) {
         let (ink, width) = self.map(ink, width);
         self.inner.circle(c, r, width, ink, fill);
