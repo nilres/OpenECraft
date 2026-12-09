@@ -1,15 +1,17 @@
-//! The views the page editor showed (View › Back, View › Forward): page, zoom and pan.
+//! The views the page editor showed (View › History › View back / View forward): page,
+//! zoom and the point in the middle.
 //! A deliberate change of the view (fit, a jump to another page or to an item) keeps
 //! the view it leaves; wheel zoom and panning are one entry until they pause. View state
 //! like the zoom: not saved, not undone. No UI code: the editor records and applies.
 
-/// A view of the page editor: the page (id), pixels per millimetre and the screen
-/// offset of the page origin.
+/// A view of the page editor: the page (id), pixels per millimetre and the point of the
+/// page (mm) in the middle of the canvas, so that it is shown alike in a canvas of
+/// another size.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct View {
     pub page: u64,
     pub zoom: f32,
-    pub offset: [f32; 2],
+    pub centre: [f32; 2],
 }
 
 /// How the view changed.
@@ -70,11 +72,6 @@ impl ViewHistory {
     /// The view after `current` (after going back); views of deleted pages are dropped.
     pub fn forward(&mut self, current: View, exists: impl Fn(u64) -> bool) -> Option<View> {
         step(&mut self.forward, &mut self.back, current, exists, &mut self.last_continuous)
-    }
-
-    /// Forgets every view (another project).
-    pub fn clear(&mut self) {
-        *self = ViewHistory::default();
     }
 }
 

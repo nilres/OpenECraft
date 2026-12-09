@@ -733,7 +733,7 @@ pub struct Editor {
     /// is built afresh once a frame.
     index_frame: Option<u64>,
     page_index: Mutex<Option<(PageIndexKey, Arc<PageIndex>)>>,
-    /// View › Back and Forward.
+    /// View › History › View back / View forward.
     views: views::Views,
     /// The user's keyboard shortcuts.
     pub shortcuts: crate::shortcuts::Shortcuts,
@@ -1048,7 +1048,8 @@ impl Editor {
     }
 
     /// Another project was opened: its pages are not the page the clip was copied
-    /// from, even where their ids are the same.
+    /// from nor the pages of the views kept for View back and View forward, even where
+    /// their ids are the same.
     pub fn project_replaced(&mut self) {
         self.forget_views();
         self.clip_page = None;
@@ -1513,7 +1514,6 @@ impl Editor {
         take_keys(ui, &resp);
         let rect = resp.rect;
         self.canvas_size = rect.size();
-        let jump = self.view_jumps();
         let frame = openecraft_core::frame::of_page(prj, page_i);
         if frame.size() != self.frame.size() {
             self.fit_pending = true;
@@ -1523,9 +1523,11 @@ impl Editor {
         if self.fit_pending && rect.width() > 200.0 && rect.height() > 150.0 {
             self.fit(rect.size());
             self.fit_pending = false;
+            self.view_jumped();
         }
         if let Some(c) = self.center_on.take() {
             self.offset = rect.size() / 2.0 - vec2(c.x, c.y) * self.zoom;
+            self.view_jumped();
         }
 
         // ------------------------------------------------------------ navigation
@@ -1539,7 +1541,7 @@ impl Editor {
         if panning {
             self.offset += resp.drag_delta();
         }
-        self.track_view(prj, page_i, jump, ui.input(|i| i.time));
+        self.track_view(prj, page_i, ui.input(|i| i.time));
         // Fingers navigating, or the left button panning with a modifier, leave out the
         // selection window; a move already under way goes on.
         let navigating = gesture.touch || (panning && resp.dragged_by(PointerButton::Primary));
@@ -2167,7 +2169,7 @@ impl Editor {
         }
         if fit {
             self.fit(self.canvas_size);
-            self.fitted_by_key();
+            self.view_jumped();
         }
         if all {
             let page = &prj.pages[page_i];

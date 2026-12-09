@@ -137,3 +137,60 @@ fn undo_from_the_ribbon_leaves_the_device_index_to_the_next_frame() {
     frame(&mut app, Cmd::Redo);
     assert_eq!(devices(&app), placed);
 }
+
+/// An app with the demo project whose page editor has a view to go back to.
+fn app_with_a_view_left() -> (App, egui::Context) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.active_doc = Pane::Page;
+    app.session.page = 0;
+    app.editor.fit_pending = false;
+    app.editor.track_view(&app.session.prj, 0, 0.0);
+    app.editor.zoom *= 2.0;
+    app.editor.track_view(&app.session.prj, 0, 1.0);
+    assert!(app.cmd_enabled(Cmd::ViewBack));
+    (app, ctx)
+}
+
+#[test]
+fn view_back_leaves_alt_left_to_a_text_field_with_the_keyboard() {
+    use egui::text::{CCursor, CCursorRange, CharIndex};
+    use egui::text_edit::TextEditState;
+    let (mut app, ctx) = app_with_a_view_left();
+    let zoom = app.editor.zoom;
+    let id = egui::Id::unique("typed");
+    let mut text = String::from("hello world");
+    let screen = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0)));
+    ctx.run_ui(egui::RawInput { screen_rect: screen, ..Default::default() }, |ui| {
+        ui.add(egui::TextEdit::singleline(&mut text).id(id)).request_focus();
+    })
+    .textures_delta
+    .clear();
+    let mut state = TextEditState::load(&ctx, id).unwrap_or_default();
+    state.cursor.set_char_range(Some(CCursorRange::one(CCursor::new(CharIndex(11)))));
+    state.store(&ctx, id);
+    let alt_left = egui::Event::Key { key: egui::Key::ArrowLeft, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::ALT };
+    let input = egui::RawInput { screen_rect: screen, events: vec![egui::Event::ModifiersChanged(egui::Modifiers::ALT), alt_left], ..Default::default() };
+    ctx.run_ui(input, |ui| {
+        app.command_keys(ui.ctx());
+        ui.add(egui::TextEdit::singleline(&mut text).id(id));
+    })
+    .textures_delta
+    .clear();
+    let cursor = TextEditState::load(&ctx, id).and_then(|s| s.cursor.char_range()).expect("cursor");
+    assert_eq!(cursor.primary.index, CharIndex(6), "a word to the left");
+    assert_eq!(app.editor.zoom, zoom);
+    assert!(!app.editor.can_step_view(&app.session.prj, true), "no step was made");
+}
+
+#[test]
+fn view_back_waits_while_the_panel_layout_is_worked_in() {
+    let (mut app, ctx) = app_with_a_view_left();
+    app.active_doc = Pane::LayoutView;
+    let workspace = app.workspace;
+    assert!(!app.cmd_enabled(Cmd::ViewBack));
+    app.run(&ctx, Cmd::ViewBack);
+    assert_eq!((app.active_doc, app.workspace, app.session.page), (Pane::LayoutView, workspace, 0));
+    assert!(!app.editor.can_step_view(&app.session.prj, true), "no step was made");
+}

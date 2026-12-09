@@ -1,7 +1,7 @@
 use super::*;
 
 fn v(page: u64, zoom: f32) -> View {
-    View { page, zoom, offset: [0.0, 0.0] }
+    View { page, zoom, centre: [0.0, 0.0] }
 }
 
 fn all(_: u64) -> bool {
@@ -89,12 +89,10 @@ fn views_of_deleted_pages_are_skipped() {
 }
 
 #[test]
-fn the_same_view_is_kept_once_and_clear_forgets_all() {
+fn the_same_view_is_kept_once() {
     let mut h = ViewHistory::default();
     h.record(v(1, 1.0), Change::Jump, 0.0);
     h.record(v(1, 1.0), Change::Jump, 1.0);
     assert_eq!(h.back(v(1, 2.0), all), Some(v(1, 1.0)));
     assert!(!h.can_back(all));
-    h.clear();
-    assert!(!h.can_back(all) && !h.can_forward(all));
 }

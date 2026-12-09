@@ -150,7 +150,7 @@ pub static TABS: &[Tab] = &[
         key_tip: 'V',
         context: false,
         groups: &[
-            g("zoom", tr_const!("Zoom"), &[L(C::FitPage), S(C::ZoomActual), S(C::ZoomIn), S(C::ZoomOut), S(C::ViewBack), S(C::ViewForward)]),
+            g("zoom", tr_const!("Zoom"), &[L(C::FitPage), S(C::ZoomActual), S(C::ZoomIn), S(C::ZoomOut)]),
             g("pages", tr_const!("Pages"), &[S(C::PreviousPage), S(C::NextPage), S(C::NextPageTab), S(C::ClosePageTab)]),
             g("second_page", tr_const!("Second page"), &[S(C::SecondPageRight), S(C::SecondPageBelow), S(C::SecondPageInWindow), S(C::FreezePage)]),
             g("show", tr_const!("Show"), &[S(C::Grid), S(C::GridSize), S(C::ConnectionPoints), S(C::RevisionMarks), S(C::MacroBoxes), S(C::WireColours), S(C::HighlightDevice)]),
@@ -171,6 +171,8 @@ pub static TABS: &[Tab] = &[
                 ],
             ),
             g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon)]),
+            // Last, so that the key tips of the groups before stay as they were.
+            g("history", tr_const!("History"), &[S(C::ViewBack), S(C::ViewForward)]),
         ],
     },
     Tab {

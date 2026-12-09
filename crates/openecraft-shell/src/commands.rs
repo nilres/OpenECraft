@@ -483,10 +483,13 @@ pub struct Def {
     pub pane: Option<Pane>,
     /// The page editor handles the keys itself (rotate the symbol being placed, …).
     pub canvas_keys: bool,
+    /// Its keys never act while a text field has the keyboard: they move the cursor
+    /// there (Alt+Left: a word to the left).
+    pub not_typing: bool,
 }
 
 const fn d(cmd: Cmd, id: &'static str, title: &'static str, icon: Icon) -> Def {
-    Def { cmd, id, title, tip: "", icon, kind: Kind::Button, keys: "", pane: None, canvas_keys: false }
+    Def { cmd, id, title, tip: "", icon, kind: Kind::Button, keys: "", pane: None, canvas_keys: false, not_typing: false }
 }
 
 impl Def {
@@ -518,6 +521,10 @@ impl Def {
     }
     const fn canvas(mut self) -> Def {
         self.canvas_keys = true;
+        self
+    }
+    const fn not_typing(mut self) -> Def {
+        self.not_typing = true;
         self
     }
 
@@ -702,8 +709,9 @@ pub static ALL: &[Def] = &[
     d(C::ZoomOut, "zoom_out", tr_const!("Zoom out"), I::ZoomOut),
     d(C::ViewBack, "view_back", tr_const!("View back"), I::ChevronLeft)
         .keys("Alt+Left")
+        .not_typing()
         .tip(tr_const!("Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning")),
-    d(C::ViewForward, "view_forward", tr_const!("View forward"), I::ChevronRight).keys("Alt+Right").tip(tr_const!("Goes forward to the view left by View back")),
+    d(C::ViewForward, "view_forward", tr_const!("View forward"), I::ChevronRight).keys("Alt+Right").not_typing().tip(tr_const!("Goes forward to the view left by View back")),
     d(C::PreviousPage, "previous_page", tr_const!("Previous page"), I::Previous).keys("PageUp"),
     d(C::NextPage, "next_page", tr_const!("Next page"), I::Next).keys("PageDown"),
     d(C::NextPane, "next_pane", tr_const!("Next pane"), I::Panes).keys("F6"),
