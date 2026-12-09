@@ -2614,6 +2614,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
 The pages, page templates, plot frames and page types that chose it get the default	Az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
+The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
@@ -2658,6 +2659,7 @@ The service refused the key ({}): {}	A szolgáltatás elutasította a kulcsot ({
 The side of {} is open	{} oldala nyitott
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
+The symbol is no longer in the library	A szimbólum már nincs a könyvtárban
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	A sorkapocs-alkatrészek nem adnak meg végbakot vagy zárófedelet (End bracket, End plate műszaki adat).
 The text has an error: correct it on the Text tab to edit its elements.	A szöveg hibás: javítsa a Szöveg lapon az elemei szerkesztéséhez.

@@ -2571,6 +2571,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	ページはすでに識別子順に並んでいます
 The pages it generated stay	生成されたページは残ります
 The pages, page templates, plot frames and page types that chose it get the default	それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
+The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
@@ -2615,6 +2616,7 @@ The service refused the key ({}): {}	サービスがキーを拒否しました 
 The side of {} is open	{} の側面は開放されています
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
+The symbol is no longer in the library	シンボルはもうライブラリにありません
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
 The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。

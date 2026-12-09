@@ -739,7 +739,7 @@ impl App {
         let name = crate::io::short_name(&loaded.name).to_string();
         match openecraft_core::forms::picture(&name, &loaded.bytes) {
             Some(pic) if loaded.purpose == Purpose::Logo => self.session.edit(openecraft_core::engine::Origin::Editor, "set_logo", |prj| prj.info.logo = Some(pic)),
-            Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(pic.file),
+            Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(ctx, pic.file),
             Some(pic) => self.forms_ui.picture_loaded(pic),
             None => self.notify(ctx, tr_fmt!("{} is not a PNG or JPEG image", name)),
         }

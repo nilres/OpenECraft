@@ -2614,6 +2614,7 @@ The page type, plot frame, title block, structure, description and the whole con
 The pages are already in the order of their designation	As páginas já estão na ordem de sua designação
 The pages it generated stay	As páginas geradas por ele permanecem
 The pages, page templates, plot frames and page types that chose it get the default	As páginas, modelos de página, molduras de plotagem e tipos de página que o escolheram recebem o padrão
+The part picture is no longer in the symbol	A imagem da peça não está mais no símbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	O banco de dados de peças é compartilhado por todos os projetos. As peças são copiadas para um projeto quando são atribuídas a um dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
@@ -2659,6 +2660,7 @@ The service refused the key ({}): {}	O serviço recusou a chave ({}): {}
 The side of {} is open	O lado de {} está aberto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
+The symbol is no longer in the library	O símbolo não está mais na biblioteca
 The symbol is placed in the project	O símbolo está posicionado no projeto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	As peças de borne não indicam suportes finais nem tampas finais (dados técnicos End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	O texto tem um erro: corrija-o na guia Texto para editar os elementos.
