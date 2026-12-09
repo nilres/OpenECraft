@@ -87,3 +87,50 @@ fn region_edits_are_typed_steps_that_undo() {
     let after = step(&p, &after, "update_region", json!({ "page": page.name, "id": id, "points": [[10, 10], [60, 10], [10, 60]] }), true, &[page.id]);
     step(&p, &after, "delete_region", json!({ "page": page.name, "id": id }), true, &[page.id]);
 }
+
+#[test]
+fn region_values_need_a_key_that_is_inherited_from_regions() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let mut run = |name: &str, args: Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    run("define_property", json!({ "key": "user.plain", "name": "Plain", "class": "function" })).unwrap();
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    let square = json!([[0, 0], [20, 0], [20, 20], [0, 20]]);
+    let err = run("add_region", json!({ "page": "1", "points": square, "values": { "user.plain": "x" } })).unwrap_err();
+    assert!(err.contains("not inherited from regions"), "{err}");
+    assert!(run("add_region", json!({ "page": "1", "points": square, "values": { "user.zone[3]": "x" } })).is_err());
+    let r = run("add_region", json!({ "page": "1", "points": square, "values": { "user.zone": "Z1" } })).unwrap();
+    // A client that sends every field: `points: null` leaves the outline.
+    let r = run("update_region", json!({ "page": "1", "id": r["id"], "name": "Zone", "points": null })).unwrap();
+    assert_eq!((r["name"].as_str(), r["points"].as_array().map(Vec::len)), (Some("Zone"), Some(4)));
+}
+
+#[test]
+fn redefining_a_property_without_the_flag_keeps_it() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    let mut run = |name: &str, args: Value| p.run(p.command(name).unwrap(), &mut prj, args.as_object().unwrap());
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "inherit_from_region": true })).unwrap();
+    let d = run("define_property", json!({ "key": "user.zone", "name": "Zone name", "class": "function" })).unwrap();
+    assert_eq!(d["inherit_from_region"], true);
+    let d = run("define_property", json!({ "key": "user.zone", "name": "Zone name", "class": "function", "inherit_from_region": false })).unwrap();
+    assert_eq!(d["inherit_from_region"], false);
+    assert!(run("define_property", json!({ "key": "user.route", "name": "Route", "class": "cable", "inherit_from_region": true })).is_err());
+}
+
+#[test]
+fn a_device_is_listed_under_the_innermost_box_or_region_of_its_main_function() {
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = Project::default();
+    prj.pages[0].function = "SYS".into();
+    let coil = run(&p, &mut prj, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 30, "y": 30 })).unwrap();
+    run(&p, &mut prj, "place_symbol", json!({ "page": "1", "symbol": "no", "x": 300, "y": 250, "tag": coil["tag"] })).unwrap();
+    run(&p, &mut prj, "add_structure_box", json!({ "page": "1", "x1": 0, "y1": 0, "x2": 200, "y2": 150, "function": "A1" })).unwrap();
+    let r = run(&p, &mut prj, "add_region", json!({ "page": "1", "points": [[10, 10], [60, 10], [60, 60], [10, 60]], "function": "A2" })).unwrap();
+    assert_eq!(r["devices"], json!(["=A2-K1"]));
+    let boxes = run(&p, &mut prj, "list_structure_boxes", json!({})).unwrap();
+    assert_eq!(boxes[0]["devices"], json!([]));
+    // A contact of the device inside another region does not make it one of its devices.
+    let other = run(&p, &mut prj, "add_region", json!({ "page": "1", "points": [[280, 230], [320, 230], [320, 270], [280, 270]], "location": "X" })).unwrap();
+    assert_eq!(other["devices"], json!([]));
+}

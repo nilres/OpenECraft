@@ -632,6 +632,9 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
         return Err(tr_fmt!("Unknown unit group: {}", d.unit_group));
     }
     let mut d = PropDef { builtin: false, read_only: false, field: false, fallback: String::new(), ..d };
+    if d.inherit_from_region && !inherits_from_regions(&d) {
+        return Err(tr_fmt!("{} cannot take the value of a region: only properties of devices and functions without a format can", d.key));
+    }
     // A format has one text for the whole definition; its names are bound below, once the
     // property has its id (it may read itself, which evaluation reports as a cycle).
     let format_text = d.format.text.clone();
@@ -765,6 +768,14 @@ fn quantity_group(p: &PropDef) -> Option<String> {
     (p.ty == DataType::Quantity).then(|| p.unit_group.trim().to_string())
 }
 
+/// Whether the definition can take values of regions ([`PropDef::inherit_from_region`]): a
+/// property of devices or functions without a format (a format is computed, not inherited).
+pub fn inherits_from_regions(d: &PropDef) -> bool {
+    let classes = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
+    classes.iter().all(|c| matches!(c, ObjectClass::Device | ObjectClass::Function | ObjectClass::Terminal | ObjectClass::PlcPoint))
+        && d.format.is_empty()
+}
+
 /// Whether any object has a value of the user defined property, as a row or as text.
 fn has_values(prj: &Project, d: &PropDef) -> bool {
     let has = |v: &Values| v.keys().any(|k| split_key(k).0 == d.key);
@@ -772,7 +783,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
         || has(&prj.property_db.project_defaults)
         || prj.property_db.functions.iter().any(|f| has(&f.defaults))
         || has(&prj.info.properties)
-        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)))
+        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)) || pg.regions.iter().any(|r| has(&r.values)))
         || prj.devices.values().any(|x| has(&x.values))
         || prj.cables.iter().any(|c| has(&c.values))
 }
@@ -928,6 +939,7 @@ pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     purge(&mut prj.property_db.project_defaults);
     prj.pages.iter_mut().for_each(|pg| purge(&mut pg.values));
     prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).for_each(|s| purge(&mut s.values));
+    prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()).for_each(|r| purge(&mut r.values));
     prj.devices.values_mut().for_each(|d| purge(&mut d.values));
     prj.cables.iter_mut().for_each(|c| purge(&mut c.values));
     for s in prj.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()) {

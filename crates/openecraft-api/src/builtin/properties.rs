@@ -370,7 +370,11 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
             },
             ..Default::default()
         },
-        inherit_from_region: a.flag("inherit_from_region"),
+        // Left out keeps the flag, like the format.
+        inherit_from_region: match a.value("inherit_from_region").filter(|v| !v.is_null()) {
+            Some(_) => a.flag("inherit_from_region"),
+            None => properties::def(prj, key).is_some_and(|d| d.inherit_from_region),
+        },
         ..Default::default()
     };
     properties::define(prj, d)?;

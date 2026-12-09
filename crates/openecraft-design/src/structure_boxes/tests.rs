@@ -267,3 +267,86 @@ fn device_box_tags_typed_inside_a_box_take_its_structure() {
     let outside = add_box(&mut prj, 0, p(20.0, 20.0), p(60.0, 44.0), "-A2", "").unwrap();
     assert_eq!(tag(&prj, outside), "=SYS+CAB1-A2");
 }
+
+fn region(prj: &mut Project, poly: &[(f32, f32)], kind: &str, structure: &str) -> u64 {
+    let id = prj.new_id();
+    let polygon = poly.iter().map(|(x, y)| p(*x, *y)).collect();
+    prj.pages[0].regions.push(Region { id, kind: kind.into(), polygon, assigns: Dt::parse_structure(structure), ..Default::default() });
+    id
+}
+
+fn messages(prj: &Project) -> Vec<String> {
+    problems(prj).iter().map(|i| i.message().to_string()).collect()
+}
+
+#[test]
+fn regions_of_other_kinds_and_boxes_that_overlap_with_one_aspect_are_reported() {
+    let mut prj = project();
+    // A device box region and a structure box region giving one aspect, half on top of each
+    // other along shared edge lines.
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "device_box", "=A1");
+    region(&mut prj, &[(50.0, 300.0), (150.0, 300.0), (150.0, 380.0), (50.0, 380.0)], "", "=A2");
+    assert_eq!(messages(&prj).len(), 1, "{:?}", messages(&prj));
+    // A region crossing the structure box +FIELD and giving a location too.
+    region(&mut prj, &[(150.0, 50.0), (250.0, 50.0), (250.0, 150.0), (150.0, 150.0)], "mounting_panel", "+CAB2");
+    let found = messages(&prj);
+    assert!(found.iter().any(|m| m.contains("+CAB2") && m.contains("+FIELD")), "{found:?}");
+    // A region of another kind giving another aspect does not compete.
+    let mut prj = project();
+    region(&mut prj, &[(150.0, 50.0), (250.0, 50.0), (250.0, 150.0), (150.0, 150.0)], "mounting_panel", "=A3");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+}
+
+#[test]
+fn the_warning_names_the_giver_that_sets_the_differing_aspect() {
+    let mut prj = project();
+    // A region with values only inside the box +FIELD.
+    let id = region(&mut prj, &[(120.0, 120.0), (180.0, 120.0), (180.0, 180.0), (120.0, 180.0)], "", "");
+    prj.pages[0].regions[0].name = "Zone A".into();
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "A".into());
+    sym(&mut prj, "no", 150.0, 150.0, "=SYS+OTHER-K1");
+    assert_eq!(messages(&prj), ["=SYS+OTHER-K1 is inside the structure box +FIELD but has another structure"]);
+    prj.pages[0].regions.retain(|r| r.id != id);
+    region(&mut prj, &[(120.0, 120.0), (180.0, 120.0), (180.0, 180.0), (120.0, 180.0)], "", "+YARD");
+    assert_eq!(messages(&prj), ["=SYS+OTHER-K1 is inside the region +YARD but has another structure"]);
+}
+
+#[test]
+fn a_device_on_the_common_edge_of_two_regions_is_reported() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "", "+Z1");
+    region(&mut prj, &[(100.0, 300.0), (200.0, 300.0), (200.0, 380.0), (100.0, 380.0)], "", "+Z2");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    // The lower id wins: the first region.
+    sym(&mut prj, "no", 100.0, 340.0, "=SYS+Z1-K1");
+    let found = messages(&prj);
+    assert_eq!(found, ["=SYS+Z1-K1 lies on the common edge of the regions +Z1 and +Z2, which give it different values"]);
+}
+
+#[test]
+fn select_all_moves_regions_and_page_macros_keep_them() {
+    let mut prj = project();
+    let r = region(&mut prj, &[(300.0, 300.0), (400.0, 300.0), (350.0, 380.0)], "", "+YARD");
+    let coil = sym(&mut prj, "coil", 350.0, 330.0, "=SYS+YARD-K1");
+    let all: BTreeSet<u64> = crate::ops::all_ids(&prj.pages[0]).into_iter().collect();
+    assert!(all.contains(&r));
+    assert_eq!(crate::ops::item_bounds(&prj.symbol_table(), &prj.pages[0], r).map(|b| b.min), Some(p(300.0, 300.0)));
+    let before = prj.clone();
+    crate::ops::translate(&mut prj.pages[0], &all, &[], p(100.0, 0.0));
+    assert!(follow(&mut prj, &before).is_empty());
+    assert_eq!(prj.pages[0].regions[0].polygon[0], p(400.0, 300.0));
+    assert_eq!(tag(&prj, coil), "=SYS+YARD-K1");
+    // A page macro keeps the region; pasted, it gets a new id.
+    let m = crate::macros::from_page(&prj.pages[0], "page");
+    assert_eq!(m.clip.regions.len(), 1);
+    assert!(!crate::ops::Clip { regions: m.clip.regions.clone(), ..Default::default() }.is_empty());
+    let mut target = Project::default();
+    let ids = crate::ops::paste(&mut target, 0, &m.clip, m.clip.bounds().min);
+    let pasted = &target.pages[0].regions;
+    assert_eq!(pasted.len(), 1);
+    assert!(ids.contains(&pasted[0].id));
+    assert_eq!(pasted[0].assigns.location, "YARD");
+    // Deleting the selection deletes it.
+    crate::ops::delete(&mut prj.pages[0], &all);
+    assert!(prj.pages[0].regions.is_empty());
+}

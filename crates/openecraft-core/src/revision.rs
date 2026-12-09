@@ -219,6 +219,7 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                     (tr_const!("Page properties"), o.values != n.values),
                     (tr_const!("Macro"), o.macro_boxes != n.macro_boxes),
                     (tr_const!("Report"), o.report != n.report),
+                    (tr_const!("Region"), o.regions != n.regions),
                 ] {
                     if differs {
                         details.push(Detail { field, old: String::new(), new: String::new() });

@@ -9,7 +9,8 @@ use openecraft_core::geom::{p, P};
 use openecraft_core::model::region::{self, Region};
 use openecraft_core::model::{Page, Project};
 use openecraft_core::properties;
-use openecraft_core::structure::{self, Aspect};
+use openecraft_core::structure::{self, Aspect, Giver};
+use openecraft_core::symbols::Func;
 use openecraft_core::structure_boxes;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -92,9 +93,21 @@ fn points_json(r: &Region) -> Value {
     Value::Array(r.polygon.iter().map(|q| json!([q.x, q.y])).collect())
 }
 
-/// The tags of the symbols whose innermost region is `r`.
-fn devices_inside(pg: &Page, r: &Region) -> Vec<String> {
-    let mut tags: Vec<String> = pg.symbols.iter().filter(|s| !s.tag.is_empty() && pg.regions_at(s.pos).first().is_some_and(|i| i.id == r.id)).map(|s| s.tag.clone()).collect();
+/// The devices whose main function lies in `r`: for a region that gives structure identifiers
+/// those it is the innermost giver of (as `list_structure_boxes` lists those of a box), for one
+/// with values only those it is the innermost region of.
+fn devices_inside(prj: &Project, pg: &Page, r: &Region) -> Vec<String> {
+    let symbols = prj.symbol_table();
+    let holds = |q| match r.gives_structure() {
+        true => structure::innermost_giver(pg, q) == Some(Giver::Region(r.id)),
+        false => pg.regions_at(q).first().is_some_and(|i| i.id == r.id),
+    };
+    let mut tags: Vec<String> = pg
+        .symbols
+        .iter()
+        .filter(|s| !s.tag.is_empty() && matches!(symbols.get(&s.sym).map(|d| d.func), Some(Func::Main { .. })) && holds(s.pos))
+        .map(|s| s.tag.clone())
+        .collect();
     tags.sort();
     tags.dedup();
     tags
@@ -112,7 +125,7 @@ fn region_json(prj: &Project, page: usize, r: &Region) -> Value {
         "identifiers": r.identifiers(),
         "aspects": aspects,
         "values": r.values,
-        "devices": devices_inside(pg, r),
+        "devices": devices_inside(prj, pg, r),
     })
 }
 
@@ -146,7 +159,7 @@ fn polygon(a: &Args) -> Result<Vec<P>, String> {
 
 /// Applies the optional properties of a region.
 fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
-    if a.value("points").is_some() {
+    if a.value("points").is_some_and(|v| !v.is_null()) {
         r.polygon = polygon(a)?;
     }
     if let Some(n) = a.str("name") {
@@ -166,7 +179,10 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
     }
     if let Some(values) = a.value("values").and_then(Value::as_object) {
         for (key, v) in values {
-            let d = properties::def(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
+            let d = properties::valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?;
+            if !d.inherit_from_region {
+                return Err(tr_fmt!("Property {} is not inherited from regions", key));
+            }
             let text = match v {
                 Value::String(s) => s.clone(),
                 Value::Null => String::new(),
@@ -197,7 +213,8 @@ fn add_region(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let i = editable(prj, a.req("page"))?;
         let before = prj.clone();
-        let mut r = Region { id: prj.new_id(), polygon: polygon(a)?, ..Default::default() };
+        // `points` is required, so `apply` sets the outline.
+        let mut r = Region { id: prj.new_id(), ..Default::default() };
         apply(prj, &mut r, a)?;
         let id = r.id;
         prj.pages[i].regions.push(r);

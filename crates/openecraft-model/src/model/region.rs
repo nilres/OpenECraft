@@ -13,9 +13,6 @@ use serde::{Deserialize, Serialize};
 /// The kind of a region without one: a structure box.
 pub const STRUCTURE_BOX: &str = "structure_box";
 
-/// The kinds every project knows (a company may use further keys).
-pub const KINDS: [&str; 4] = [STRUCTURE_BOX, "device_box", "macro_box", "mounting_panel"];
-
 /// A region on a page: the objects whose insertion point lies inside `polygon` (edges included)
 /// take the aspects of `assigns` instead of the page's and, for properties that opt in
 /// (`PropDef::inherit_from_region`), the values of `values`. Regions nest by their geometry: of
@@ -27,7 +24,9 @@ pub struct Region {
     /// Shown name; need not be unique.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub name: String,
-    /// Region type ([`KINDS`] or a company key); empty = [`STRUCTURE_BOX`].
+    /// Region type (`structure_box`, `device_box`, `macro_box`, `mounting_panel` or a company
+    /// key, as the help of the `kind` parameter of the region commands lists them); empty =
+    /// [`STRUCTURE_BOX`].
     #[serde(skip_serializing_if = "String::is_empty")]
     pub kind: String,
     /// Corners of the closed outline in page coordinates (at least 3, not crossing itself).
@@ -67,12 +66,22 @@ impl Region {
 
     /// Whether the outline of `other` lies inside this one (touching included).
     pub fn encloses(&self, other: &[P]) -> bool {
-        !other.is_empty() && other.iter().all(|q| self.contains(*q)) && !crosses(&self.polygon, other)
+        encloses(&self.polygon, other)
     }
 
-    /// Whether the two outlines overlap without one lying inside the other.
-    pub fn overlaps_without_nesting(&self, other: &Region) -> bool {
-        crosses(&self.polygon, &other.polygon)
+    /// Whether the two outlines overlap without one lying inside the other (see [`overlaps`]).
+    pub fn overlaps_without_nesting(&self, other: &[P]) -> bool {
+        overlaps(&self.polygon, other)
+    }
+
+    /// Whether `q` lies on the outline.
+    pub fn on_outline(&self, q: P) -> bool {
+        on_outline(&self.polygon, q)
+    }
+
+    /// Whether the region gives a structure identifier.
+    pub fn gives_structure(&self) -> bool {
+        !self.assigns.structure().is_empty()
     }
 
     /// The identifiers the region gives, e.g. `=A1+CAB1` (empty if none).
@@ -91,12 +100,17 @@ pub fn area(poly: &[P]) -> f32 {
     (edges(poly).map(|(a, b)| a.x * b.y - b.x * a.y).sum::<f32>() * 0.5).abs()
 }
 
+/// Whether `q` lies on the closed outline.
+pub fn on_outline(poly: &[P], q: P) -> bool {
+    edges(poly).any(|(a, b)| dist_to_segment(q, a, b) < 0.01)
+}
+
 /// Whether `q` lies inside the closed outline or on it (crossing number).
 pub fn contains(poly: &[P], q: P) -> bool {
     if poly.len() < 3 {
         return false;
     }
-    if edges(poly).any(|(a, b)| dist_to_segment(q, a, b) < 0.01) {
+    if on_outline(poly, q) {
         return true;
     }
     let mut inside = false;
@@ -122,6 +136,33 @@ fn segments_cross(a: P, b: P, c: P, d: P) -> bool {
 /// Whether an edge of one outline crosses an edge of the other.
 fn crosses(a: &[P], b: &[P]) -> bool {
     edges(a).any(|(p1, p2)| edges(b).any(|(q1, q2)| segments_cross(p1, p2, q1, q2)))
+}
+
+/// Whether the outline `b` lies inside the outline `a` (touching included).
+pub fn encloses(a: &[P], b: &[P]) -> bool {
+    !b.is_empty() && b.iter().all(|q| contains(a, *q)) && !crosses(a, b)
+}
+
+/// Whether `q` lies inside the outline and not on it.
+fn strictly_inside(poly: &[P], q: P) -> bool {
+    !on_outline(poly, q) && contains(poly, q)
+}
+
+/// The corners and the middles of the edges of an outline: where an outline that shares edge
+/// lines with another shows whether their insides meet.
+fn samples(poly: &[P]) -> impl Iterator<Item = P> + '_ {
+    edges(poly).flat_map(|(a, b)| [a, P { x: (a.x + b.x) * 0.5, y: (a.y + b.y) * 0.5 }])
+}
+
+/// Whether two outlines share inside area without one lying inside the other; equal outlines
+/// overlap too (their common area has no innermost one). Outlines that only touch, side by side
+/// on a common edge, do not overlap.
+pub fn overlaps(a: &[P], b: &[P]) -> bool {
+    let (ab, ba) = (encloses(a, b), encloses(b, a));
+    if ab || ba {
+        return ab && ba;
+    }
+    crosses(a, b) || samples(b).any(|q| strictly_inside(a, q)) || samples(a).any(|q| strictly_inside(b, q))
 }
 
 /// Refuses an outline that is no region: fewer than 3 corners, a coordinate that is no finite
@@ -151,12 +192,13 @@ pub fn check_polygon(poly: &[P]) -> Result<(), String> {
 }
 
 impl Page {
-    /// The regions of the page that contain `q`, innermost (smallest) first: the containment
-    /// query of `docs/architecture/queries.md#regions`.
+    /// The regions of the page that contain `q`, innermost (smallest, of equal ones the lower id)
+    /// first: the containment query of `docs/architecture/queries.md#regions`. The order is the
+    /// one of `structure::givers_at`, so structure and property values come from the same region.
     pub fn regions_at(&self, q: P) -> Vec<&Region> {
-        let mut v: Vec<&Region> = self.regions.iter().filter(|r| r.bounds().contains(q) && r.contains(q)).collect();
-        v.sort_by(|a, b| a.area().total_cmp(&b.area()));
-        v
+        let mut v: Vec<(f32, &Region)> = self.regions.iter().filter(|r| r.bounds().contains(q) && r.contains(q)).map(|r| (r.area(), r)).collect();
+        v.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.id.cmp(&b.1.id)));
+        v.into_iter().map(|(_, r)| r).collect()
     }
 
     /// The structure identifiers the structure boxes and regions of the page give.

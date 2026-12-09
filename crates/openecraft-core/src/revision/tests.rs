@@ -173,6 +173,18 @@ fn all_page_content_counts_as_a_change() {
 }
 
 #[test]
+fn a_region_value_change_is_a_change_of_the_page() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "", "", "", false);
+    prj.pages[1].regions.push(crate::model::region::Region { id: 900_010, ..Default::default() });
+    let old = prj.pages.clone();
+    prj.pages[1].regions[0].values.insert("user.zone".into(), "Z2".into());
+    let changes = compare(&old, &prj.pages);
+    let page = changes[0].changes.iter().find(|c| c.what == "Page").unwrap();
+    assert_eq!(page.details.iter().map(|d| d.field).collect::<Vec<_>>(), ["Region"]);
+}
+
+#[test]
 fn changes_after_the_approval_need_a_new_submission() {
     let mut prj = demo_project();
     create(&mut prj, "A", "", "", "", false);

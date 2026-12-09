@@ -551,9 +551,15 @@ impl StructureBox {
         self.structure.structure()
     }
 
-    fn area(&self) -> f32 {
+    pub fn area(&self) -> f32 {
         let r = self.rect();
         r.width() * r.height()
+    }
+
+    /// The corners of the rectangle as an outline.
+    pub fn outline(&self) -> [Pt; 4] {
+        let r = self.rect();
+        [r.min, Pt { x: r.max.x, y: r.min.y }, r.max, Pt { x: r.min.x, y: r.max.y }]
     }
 }
 
@@ -564,43 +570,82 @@ pub fn boxes_at(page: &Page, q: Pt) -> Vec<&StructureBox> {
     v
 }
 
-/// The identifiers given at `q` by the structure boxes and regions containing it,
-/// outermost (largest) first.
-fn givers_at(page: &Page, q: Pt) -> Vec<&Dt> {
-    let boxes = boxes_at(page, q).into_iter().map(|b| (b.area(), &b.structure));
-    let mut v: Vec<(f32, &Dt)> = boxes.chain(page.regions_at(q).into_iter().map(|r| (r.area(), &r.assigns))).collect();
-    v.sort_by(|a, b| b.0.total_cmp(&a.0));
-    v.into_iter().map(|(_, dt)| dt).collect()
+/// A structure box or a region (its id): what gives structure identifiers to a place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Giver {
+    Box(u64),
+    Region(u64),
+}
+
+/// The structure boxes and regions containing `q` with the identifiers they give, innermost
+/// first. One order for every reader: by area, of equal ones a region before a box, then the
+/// lower id ([`Page::regions_at`] orders regions alike).
+pub fn givers_at(page: &Page, q: Pt) -> Vec<(Giver, &Dt)> {
+    let boxes = page.structure_boxes.iter().filter(|b| b.contains(q)).map(|b| (b.area(), 1, b.id, Giver::Box(b.id), &b.structure));
+    let regions = page.regions_at(q).into_iter().map(|r| (r.area(), 0, r.id, Giver::Region(r.id), &r.assigns));
+    let mut v: Vec<_> = boxes.chain(regions).collect();
+    v.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+    v.into_iter().map(|(_, _, _, g, dt)| (g, dt)).collect()
+}
+
+/// What [`givers_at`] gives for a place, collected once: the structure in effect and, per
+/// aspect, the innermost giver that sets it.
+pub struct Here<'a> {
+    pub scope: Dt,
+    givers: Vec<(Giver, &'a Dt)>,
+}
+
+impl<'a> Here<'a> {
+    pub fn at(page: &'a Page, q: Pt) -> Self {
+        let givers = givers_at(page, q);
+        let mut scope = Dt::of_page(page);
+        for (_, given) in givers.iter().rev() {
+            for a in Aspect::ALL {
+                if !given.get(a).is_empty() {
+                    *scope.get_mut(a) = given.get(a).to_string();
+                }
+            }
+        }
+        Here { scope, givers }
+    }
+
+    /// The innermost giver that sets `aspect`, with its value.
+    pub fn giver_of(&self, aspect: Aspect) -> Option<(Giver, &'a str)> {
+        self.givers.iter().map(|(g, dt)| (*g, dt.get(aspect))).find(|(_, v)| !v.is_empty())
+    }
+
+    /// The innermost giver that sets a structure identifier.
+    pub fn innermost(&self) -> Option<Giver> {
+        self.givers.iter().find(|(_, dt)| !dt.structure().is_empty()).map(|(g, _)| *g)
+    }
 }
 
 /// Structure in effect at `q`: the page's, with the aspects set by the structure
 /// boxes and regions containing `q`; of nested ones the innermost wins.
 pub fn scope(page: &Page, q: Pt) -> Dt {
-    let mut dt = Dt::of_page(page);
-    for given in givers_at(page, q) {
-        for a in Aspect::ALL {
-            if !given.get(a).is_empty() {
-                *dt.get_mut(a) = given.get(a).to_string();
-            }
-        }
-    }
-    dt
+    Here::at(page, q).scope
 }
 
 /// The value of `aspect` the innermost structure box or region at `q` that sets it gives.
 pub fn given_at(page: &Page, q: Pt, aspect: Aspect) -> Option<&str> {
-    givers_at(page, q).into_iter().rev().map(|dt| dt.get(aspect)).find(|v| !v.is_empty())
+    Here::at(page, q).giver_of(aspect).map(|(_, v)| v)
 }
 
-/// Whether structure boxes or regions on the page give structure identifiers.
+/// The innermost structure box or region at `q` that gives a structure identifier: the one a
+/// device whose main function lies at `q` belongs to.
+pub fn innermost_giver(page: &Page, q: Pt) -> Option<Giver> {
+    Here::at(page, q).innermost()
+}
+
+/// Whether structure boxes or regions on the page give structure identifiers. A region with
+/// property values only gives none: it never renames a device.
 pub fn has_givers(page: &Page) -> bool {
-    !page.structure_boxes.is_empty() || !page.regions.is_empty()
+    !page.structure_boxes.is_empty() || page.regions.iter().any(|r| r.gives_structure())
 }
 
 /// The page with only the regions that enclose the box and are larger.
 fn with_regions_around(page: &Page, b: &StructureBox) -> Page {
-    let r = b.rect();
-    let corners = [r.min, Pt { x: r.max.x, y: r.min.y }, r.max, Pt { x: r.min.x, y: r.max.y }];
+    let corners = b.outline();
     let mut around = page.clone();
     around.regions.retain(|o| o.encloses(&corners) && o.area() > b.area());
     around
@@ -644,6 +689,8 @@ pub enum Source {
     Page,
     /// Inherited from a structure box (its id).
     Box(u64),
+    /// Inherited from a region (its id).
+    Region(u64),
     /// Set on the device itself, differing from the structure around it.
     Device,
 }
@@ -652,15 +699,19 @@ pub enum Source {
 /// an aspect equal to the structure in effect there is inherited, any other is the
 /// device's own.
 pub fn sources(page: &Page, q: Pt, tag: &str) -> Vec<(Aspect, String, Source)> {
-    let (dt, here) = (Dt::parse(tag), scope(page, q));
+    let (dt, here) = (Dt::parse(tag), Here::at(page, q));
     Aspect::ALL
         .into_iter()
         .filter(|a| !dt.get(*a).is_empty())
         .map(|a| {
-            let source = if dt.get(a) != here.get(a) {
+            let source = if dt.get(a) != here.scope.get(a) {
                 Source::Device
             } else {
-                box_for(page, q, a).map_or(Source::Page, |b| Source::Box(b.id))
+                match here.giver_of(a) {
+                    Some((Giver::Box(id), _)) => Source::Box(id),
+                    Some((Giver::Region(id), _)) => Source::Region(id),
+                    None => Source::Page,
+                }
             };
             (a, dt.get(a).to_string(), source)
         })

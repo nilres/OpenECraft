@@ -26,7 +26,7 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && structure::boxes_at(pg, s.pos).last().is_some_and(|i| i.id == id))
+            .filter(|s| !s.tag.is_empty() && structure::innermost_giver(pg, s.pos) == Some(structure::Giver::Box(id)))
             .filter(|s| matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();

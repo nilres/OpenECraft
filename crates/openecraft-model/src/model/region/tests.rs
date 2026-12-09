@@ -42,8 +42,8 @@ fn the_regions_at_a_point_are_listed_innermost_first_and_nesting_is_geometry() {
     assert_eq!(ids(p(60.0, 60.0)), [1]);
     assert!(ids(p(200.0, 0.0)).is_empty());
     assert!(pg.regions[1].encloses(&pg.regions[0].polygon));
-    assert!(!pg.regions[1].overlaps_without_nesting(&pg.regions[0]));
-    assert!(region(3, square(90.0, 90.0, 20.0), "").overlaps_without_nesting(&pg.regions[1]));
+    assert!(!pg.regions[1].overlaps_without_nesting(&pg.regions[0].polygon));
+    assert!(region(3, square(90.0, 90.0, 20.0), "").overlaps_without_nesting(&pg.regions[1].polygon));
 }
 
 #[test]
@@ -105,4 +105,108 @@ fn a_region_round_trips_with_its_identifiers_in_the_store_form() {
     let row = renamed.structures.segments.iter().find(|s| s.identifier == "FIELD").unwrap().id;
     renamed.rename_level(row, "FIELD", "YARD").unwrap();
     assert_eq!(renamed.pages[0].regions[0].assigns.location, "YARD");
+}
+
+fn rect(x0: f32, y0: f32, x1: f32, y1: f32) -> Vec<P> {
+    vec![p(x0, y0), p(x1, y0), p(x1, y1), p(x0, y1)]
+}
+
+#[test]
+fn outlines_that_overlap_along_shared_edge_lines_or_are_equal_overlap() {
+    // Side by side at the same height, half on top of each other: no edge crosses another.
+    assert!(overlaps(&rect(0.0, 0.0, 100.0, 80.0), &rect(50.0, 0.0, 150.0, 80.0)));
+    assert!(overlaps(&rect(0.0, 0.0, 10.0, 10.0), &rect(5.0, 0.0, 15.0, 10.0)));
+    // The same outline twice (a doubled command or a paste in place).
+    assert!(overlaps(&rect(0.0, 0.0, 10.0, 10.0), &rect(0.0, 0.0, 10.0, 10.0)));
+    // Touching on a common edge, or nested touching an edge: no overlap.
+    assert!(!overlaps(&rect(0.0, 0.0, 100.0, 80.0), &rect(100.0, 0.0, 200.0, 80.0)));
+    assert!(!overlaps(&rect(0.0, 0.0, 100.0, 80.0), &rect(0.0, 0.0, 50.0, 80.0)));
+    assert!(!overlaps(&rect(0.0, 0.0, 10.0, 10.0), &rect(20.0, 0.0, 30.0, 10.0)));
+}
+
+#[test]
+fn of_two_equal_regions_structure_and_values_come_from_the_same_one() {
+    let mut prj = Project::default();
+    properties::define(&mut prj, crate::model::properties::PropDef { key: "user.zone".into(), name: "Zone".into(), class: crate::model::properties::ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+    let id = prj.new_id();
+    // On the common edge of two regions of the same size.
+    prj.pages[0].symbols.push(crate::model::SymbolInst { id, sym: "coil".into(), pos: p(100.0, 40.0), ..Default::default() });
+    let mut z1 = region(7, rect(0.0, 0.0, 100.0, 80.0), "Z1");
+    z1.values.insert("user.zone".into(), "1".into());
+    let mut z2 = region(3, rect(100.0, 0.0, 200.0, 80.0), "Z2");
+    z2.values.insert("user.zone".into(), "2".into());
+    for order in [vec![z1.clone(), z2.clone()], vec![z2, z1]] {
+        prj.pages[0].regions = order;
+        let pg = &prj.pages[0];
+        // The lower id wins, whatever the order of the list.
+        assert_eq!(pg.regions_at(p(100.0, 40.0))[0].id, 3);
+        assert_eq!(structure::scope(pg, p(100.0, 40.0)).location, "Z2");
+        assert_eq!(structure::innermost_giver(pg, p(100.0, 40.0)), Some(structure::Giver::Region(3)));
+        assert_eq!(properties::get(&prj, &Object::Function(id), "user.zone"), "2");
+    }
+    // A region and a structure box of the same size: the region is the inner one.
+    let mut pg = Project::default().pages.remove(0);
+    pg.regions.push(region(9, rect(0.0, 0.0, 10.0, 10.0), "R"));
+    pg.structure_boxes.push(structure::StructureBox { id: 1, a: p(0.0, 0.0), b: p(10.0, 10.0), structure: Dt { location: "B".into(), ..Default::default() }, ..Default::default() });
+    assert_eq!(structure::scope(&pg, p(5.0, 5.0)).location, "R");
+}
+
+#[test]
+fn the_source_of_an_aspect_given_by_a_region_is_the_region() {
+    let mut pg = Project::default().pages.remove(0);
+    pg.function = "SYS".into();
+    pg.location = "CAB1".into();
+    pg.structure_boxes.push(structure::StructureBox { id: 1, a: p(0.0, 0.0), b: p(200.0, 150.0), structure: Dt { location: "CAB2".into(), ..Default::default() }, ..Default::default() });
+    pg.regions.push(region(2, rect(10.0, 10.0, 60.0, 60.0), "FIELD"));
+    let sources = structure::sources(&pg, p(30.0, 30.0), "=SYS+FIELD-K1");
+    assert_eq!(sources[1], (Aspect::Location, "FIELD".to_string(), structure::Source::Region(2)));
+    assert_eq!(sources[0].2, structure::Source::Page);
+    assert_eq!(structure::sources(&pg, p(100.0, 100.0), "=SYS+CAB2-K1")[1].2, structure::Source::Box(1));
+    // The device belongs to the region nested in the box, not to the box.
+    assert_eq!(structure::innermost_giver(&pg, p(30.0, 30.0)), Some(structure::Giver::Region(2)));
+    assert_eq!(structure::innermost_giver(&pg, p(100.0, 100.0)), Some(structure::Giver::Box(1)));
+}
+
+#[test]
+fn a_region_with_values_only_gives_no_structure() {
+    let mut pg = Project::default().pages.remove(0);
+    let mut r = region(1, rect(0.0, 0.0, 10.0, 10.0), "");
+    r.values.insert("user.zone".into(), "Z1".into());
+    pg.regions.push(r);
+    assert!(!structure::has_givers(&pg));
+    assert_eq!(structure::innermost_giver(&pg, p(5.0, 5.0)), None);
+    pg.regions[0].assigns.location = "FIELD".into();
+    assert!(structure::has_givers(&pg));
+}
+
+#[test]
+fn renaming_and_removing_a_property_reaches_its_region_values() {
+    use crate::model::properties::{DataType, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let zone = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, ..Default::default() };
+    properties::define(&mut prj, zone.clone()).unwrap();
+    let mut r = region(1, rect(0.0, 0.0, 100.0, 100.0), "");
+    r.values.insert("user.zone".into(), "Z1".into());
+    prj.pages[0].regions.push(r);
+    // Values held by a region only still guard a change of the type.
+    let quantity = PropDef { ty: DataType::Quantity, unit_group: "power".into(), ..zone.clone() };
+    assert!(properties::define(&mut prj, quantity).unwrap_err().contains("has values"));
+    let id = properties::def(&prj, "user.zone").unwrap().id;
+    assert_eq!(crate::schema::rename(&mut prj, id, "user.area").unwrap(), 1);
+    assert_eq!(prj.pages[0].regions[0].values.get("user.area").map(String::as_str), Some("Z1"));
+    assert!(!prj.pages[0].regions[0].values.contains_key("user.zone"));
+    assert_eq!(properties::undefine(&mut prj, "user.area").unwrap(), 1);
+    assert!(prj.pages[0].regions[0].values.is_empty());
+}
+
+#[test]
+fn only_properties_of_devices_and_functions_without_a_format_take_region_values() {
+    use crate::model::properties::{FormatDef, ObjectClass, PropDef};
+    let mut prj = Project::default();
+    let cable = PropDef { key: "user.route".into(), name: "Route".into(), class: ObjectClass::Cable, inherit_from_region: true, ..Default::default() };
+    assert!(properties::define(&mut prj, cable).is_err());
+    let block = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Function, inherit_from_region: true, format: FormatDef { text: "\"A\"".into(), ..Default::default() }, ..Default::default() };
+    assert!(properties::define(&mut prj, block).is_err());
+    let device = PropDef { key: "user.zone".into(), name: "Zone".into(), class: ObjectClass::Device, inherit_from_region: true, ..Default::default() };
+    assert!(properties::define(&mut prj, device).is_ok());
 }

@@ -19,25 +19,20 @@ use crate::geom::{p, P, R};
 use crate::issue::{Issue, Severity};
 use crate::model::region::{self, Region};
 use crate::model::{Page, Project};
-use crate::structure::{self, Aspect, Dt, StructureBox};
+use crate::structure::{self, Aspect, Dt, Giver, Here, StructureBox};
 use crate::symbols::Func;
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-
-/// Value of `aspect` set by the innermost box or region at `q` (None: none sets it).
-fn box_value(page: &Page, q: P, aspect: Aspect) -> Option<String> {
-    structure::given_at(page, q, aspect).map(str::to_string)
-}
 
 /// The tag a device placed at `old_pos` on `old` gets at `new_pos` on `new`: aspects
 /// whose structure box changed and that were inherited take the new value. Changes
 /// of the page structure itself are left to `ops::set_page_structure`.
 pub fn moved_tag(old: &Page, old_pos: P, new: &Page, new_pos: P, tag: &str) -> String {
-    let (before, after) = (structure::scope(old, old_pos), structure::scope(new, new_pos));
+    let (before, after) = (Here::at(old, old_pos), Here::at(new, new_pos));
     let mut dt = Dt::parse(tag);
     for a in Aspect::ALL {
-        let (was, now) = (box_value(old, old_pos, a), box_value(new, new_pos, a));
-        if (was.is_some() || now.is_some()) && was != now && dt.get(a) == before.get(a) {
-            *dt.get_mut(a) = after.get(a).to_string();
+        let (was, now) = (before.giver_of(a).map(|g| g.1), after.giver_of(a).map(|g| g.1));
+        if (was.is_some() || now.is_some()) && was != now && dt.get(a) == before.scope.get(a) {
+            *dt.get_mut(a) = after.scope.get(a).to_string();
         }
     }
     if dt == Dt::parse(tag) { tag.to_string() } else { dt.tag() }
@@ -91,7 +86,7 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
     for (from, targets) in wanted {
         if targets.len() > 1 {
             let list: Vec<&str> = targets.iter().map(String::as_str).collect();
-            problems.push(tr_fmt!("{} keeps its structure: its main functions lie in different structure boxes ({})", from, list.join(", ")));
+            problems.push(tr_fmt!("{} keeps its structure: its main functions lie in different structure boxes or regions ({})", from, list.join(", ")));
             continue;
         }
         let Some(to) = targets.into_iter().next() else { continue };
@@ -111,8 +106,9 @@ pub fn follow(prj: &mut Project, before: &Project) -> Vec<String> {
 }
 
 /// Structure boxes that overlap without one lying inside the other (their common
-/// area has no clear structure), boxes that set no identifier, and devices inside a
-/// box whose tag has another value for an aspect the box sets.
+/// area has no clear structure), boxes that set no identifier, devices inside a box
+/// or region whose tag has another value for an aspect it sets, and the problems of
+/// regions ([`region_problems`]).
 pub fn problems(prj: &Project) -> Vec<Issue> {
     let mut v = Vec::new();
     for (pi, pg) in prj.pages.iter().enumerate() {
@@ -127,17 +123,19 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
             continue;
         }
         for s in pg.symbols.iter().filter(|s| !s.tag.is_empty() && !crate::device_boxes::continues_device(prj, pg, s)) {
-            let (want, have) = (structure::scope(pg, s.pos), Dt::parse(&s.tag));
-            if !Aspect::ALL.into_iter().any(|a| structure::given_at(pg, s.pos, a).is_some() && want.get(a) != have.get(a)) {
-                continue;
-            }
-            let size = |r: R| r.width() * r.height();
-            let inner_box = structure::boxes_at(pg, s.pos).last().copied();
-            match (inner_box, pg.regions_at(s.pos).first()) {
-                (Some(b), Some(r)) if size(b.rect()) <= r.area() => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, b.identifiers())),
-                (_, Some(r)) => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the region {} but has another structure", s.tag, region_name(r))),
-                (Some(b), None) => v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, b.identifiers())),
-                (None, None) => {}
+            let (here, have) = (Here::at(pg, s.pos), Dt::parse(&s.tag));
+            // The innermost giver of an aspect the tag has another value for.
+            let giver = Aspect::ALL.into_iter().filter(|a| here.scope.get(*a) != have.get(*a)).find_map(|a| here.giver_of(a)).map(|g| g.0);
+            match giver {
+                Some(Giver::Box(id)) => {
+                    let ids = pg.structure_boxes.iter().find(|b| b.id == id).map(StructureBox::identifiers).unwrap_or_default();
+                    v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the structure box {} but has another structure", s.tag, ids));
+                }
+                Some(Giver::Region(id)) => {
+                    let name = pg.regions.iter().find(|r| r.id == id).map(region_name).unwrap_or_default();
+                    v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} is inside the region {} but has another structure", s.tag, name));
+                }
+                None => {}
             }
         }
     }
@@ -149,19 +147,48 @@ pub fn region_name(r: &Region) -> String {
     [r.name.clone(), r.identifiers()].into_iter().find(|t| !t.is_empty()).unwrap_or_else(|| r.id.to_string())
 }
 
-/// Regions with an outline that is no region, and regions of one kind that overlap without
-/// one lying inside the other (their common area has no clear structure).
+/// Whether both give a value for one aspect.
+fn share_aspect(a: &Dt, b: &Dt) -> bool {
+    Aspect::ALL.into_iter().any(|x| !a.get(x).is_empty() && !b.get(x).is_empty())
+}
+
+/// Whether the two regions compete for what the objects in their common area take: they are of
+/// one kind, give one aspect or give a value of one property.
+fn compete(a: &Region, b: &Region) -> bool {
+    a.kind() == b.kind() || share_aspect(&a.assigns, &b.assigns) || a.values.keys().any(|k| b.values.contains_key(k))
+}
+
+/// Regions with an outline that is no region; regions that overlap without one lying inside
+/// the other while they compete (see [`compete`]), and regions that overlap a structure box so
+/// while both give one aspect: their common area has no clear structure; and objects on the
+/// common edge of two regions that give them different values.
 fn region_problems(pi: usize, pg: &Page) -> Vec<Issue> {
     let mut v = Vec::new();
-    for (i, r) in pg.regions.iter().enumerate() {
+    for r in &pg.regions {
         if let Err(e) = region::check_polygon(&r.polygon) {
             v.push(crate::issue!(Severity::Error, Some((pi, r.id)), "Region {} on page {}: {}", region_name(r), pg.name, e));
-            continue;
         }
-        for o in pg.regions[i + 1..].iter().filter(|o| o.kind() == r.kind() && r.bounds().overlaps(&o.bounds())) {
-            if r.overlaps_without_nesting(o) {
+    }
+    let valid: Vec<&Region> = pg.regions.iter().filter(|r| region::check_polygon(&r.polygon).is_ok()).collect();
+    for (i, r) in valid.iter().enumerate() {
+        for o in valid[i + 1..].iter().filter(|o| compete(r, o) && r.bounds().overlaps(&o.bounds())) {
+            if r.overlaps_without_nesting(&o.polygon) {
                 v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Regions {} and {} on page {} overlap without one lying inside the other", region_name(r), region_name(o), pg.name));
             }
+        }
+        for b in pg.structure_boxes.iter().filter(|b| share_aspect(&r.assigns, &b.structure) && r.bounds().overlaps(&b.rect())) {
+            if r.overlaps_without_nesting(&b.outline()) {
+                v.push(crate::issue!(Severity::Warning, Some((pi, r.id)), "Region {} and structure box {} on page {} overlap without one lying inside the other", region_name(r), b.identifiers(), pg.name));
+            }
+        }
+    }
+    for s in pg.symbols.iter().filter(|s| !s.tag.is_empty()) {
+        let on: Vec<&Region> = valid.iter().copied().filter(|r| r.bounds().contains(s.pos) && r.on_outline(s.pos)).collect();
+        let split = on.iter().enumerate().find_map(|(i, a)| {
+            on[i + 1..].iter().find(|b| (a.assigns != b.assigns || a.values != b.values) && !a.encloses(&b.polygon) && !b.encloses(&a.polygon)).map(|b| (*a, *b))
+        });
+        if let Some((a, b)) = split {
+            v.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{} lies on the common edge of the regions {} and {}, which give it different values", s.tag, region_name(a), region_name(b)));
         }
     }
     v

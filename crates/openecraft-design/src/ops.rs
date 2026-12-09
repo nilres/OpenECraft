@@ -346,6 +346,9 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
         return Some(b.rect());
     }
+    if let Some(r) = page.regions.iter().find(|r| r.id == id) {
+        return Some(r.bounds());
+    }
     page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b))
 }
 
@@ -362,6 +365,7 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .chain(page.cable_defs.iter().map(|s| s.id))
         .chain(page.junctions.iter().map(|s| s.id))
         .chain(page.structure_boxes.iter().map(|s| s.id))
+        .chain(page.regions.iter().map(|s| s.id))
         .collect()
 }
 
@@ -397,6 +401,9 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
         let r = R::from_points(f(b.a), f(b.b));
         b.a = r.min;
         b.b = r.max;
+    }
+    for r in page.regions.iter_mut().filter(|r| sel.contains(&r.id)) {
+        r.polygon.iter_mut().for_each(|q| *q = f(*q));
     }
 }
 
@@ -669,6 +676,7 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
     page.structure_boxes.retain(|s| !sel.contains(&s.id));
+    page.regions.retain(|s| !sel.contains(&s.id));
 }
 
 /// Removes zero length wires and merges exact duplicates.
@@ -733,6 +741,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         symbol_cache: Default::default(),
         junctions: page.junctions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         structure_boxes: page.structure_boxes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        regions: page.regions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
     }
 }
 
@@ -997,6 +1006,13 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
         new_ids.insert(x.id);
         prj.pages[page_i].structure_boxes.push(x);
     }
+    for x in &clip.regions {
+        let mut x = x.clone();
+        x.id = prj.new_id();
+        x.polygon.iter_mut().for_each(|q| *q = *q + d);
+        new_ids.insert(x.id);
+        prj.pages[page_i].regions.push(x);
+    }
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
     let placed: BTreeSet<String> = prj.all_tags().into_iter().collect();
@@ -1159,9 +1175,9 @@ fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     let mut moves = Vec::new();
     for s in page.symbols.iter().filter(|s| pasted.contains(&s.id) && !s.tag.is_empty()) {
         let Some(def) = symbols.get(&s.sym).filter(|d| matches!(d.func, Func::Main { .. })) else { continue };
-        let mut dt = crate::structure::Dt::parse(&s.tag);
+        let (mut dt, at) = (crate::structure::Dt::parse(&s.tag), crate::structure::Here::at(page, s.pos));
         for a in crate::structure::Aspect::ALL {
-            if let Some(given) = crate::structure::given_at(page, s.pos, a).filter(|_| dt.get(a) == here.get(a)) {
+            if let Some((_, given)) = at.giver_of(a).filter(|_| dt.get(a) == here.get(a)) {
                 *dt.get_mut(a) = given.to_string();
             }
         }
