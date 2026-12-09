@@ -67,18 +67,41 @@ impl ModelOptions {
 
 /// Ids of a page's items (not the page itself).
 pub fn item_ids(pg: &Page) -> Vec<u64> {
+    item_ids_with(pg, pg.graphics())
+}
+
+/// Ids of a page's items, the drawn ones read from `g`, the graphics of `pg` (of
+/// [`Page::with_graphics`] for a reader of the whole project); in the order of [`item_ids_mut`].
+pub fn item_ids_with(pg: &Page, g: page_graphics::PageGraphics<'_>) -> Vec<u64> {
     let mut ids: Vec<u64> = pg.symbols.iter().map(|x| x.id).collect();
     ids.extend(pg.wires.iter().map(|x| x.id));
     ids.extend(pg.texts.iter().map(|x| x.id));
-    ids.extend(pg.shapes.iter().map(|x| x.id));
-    ids.extend(pg.dimensions.iter().map(|x| x.id));
-    ids.extend(pg.images.iter().map(|x| x.id));
-    ids.extend(pg.ref_drawings.iter().map(|x| x.id));
+    ids.extend(g.shapes().iter().map(|x| x.id));
+    ids.extend(g.dimensions().iter().map(|x| x.id));
+    ids.extend(g.images().iter().map(|x| x.id));
+    ids.extend(g.ref_drawings().iter().map(|x| x.id));
     ids.extend(pg.conn_defs.iter().map(|x| x.id));
     ids.extend(pg.cable_defs.iter().map(|x| x.id));
     ids.extend(pg.junctions.iter().map(|x| x.id));
     ids.extend(pg.structure_boxes.iter().map(|x| x.id));
     ids
+}
+
+/// Hands the id of every item of a page to `f`, in the order of [`item_ids`]: the one walk of
+/// those that give items new ids (the repair of duplicate ids, a page taken from another
+/// project, an inserted subproject).
+pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
+    pg.symbols.iter_mut().for_each(|x| f(&mut x.id));
+    pg.wires.iter_mut().for_each(|x| f(&mut x.id));
+    pg.texts.iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().shapes_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().dimensions_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().images_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().ref_drawings_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.conn_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.cable_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.junctions.iter_mut().for_each(|x| f(&mut x.id));
+    pg.structure_boxes.iter_mut().for_each(|x| f(&mut x.id));
 }
 
 fn option_mut<'a>(prj: &'a mut Project, name: &str) -> Result<&'a mut ModelOption, String> {

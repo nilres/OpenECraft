@@ -393,7 +393,7 @@ working copies' IDs and counters. Nothing is converted on open.
   `folded.json` (plan 3.26 to be amended with it), and its PR 4 takes over the writer of PR 2; 3.15 adds the hash
   chain of segments, the history queries that absorb `library_history`, and its clean-up command keeps library
   entries ([question 2](#open-questions-for-the-maintainer)); 3.27 PR 5 keeps the library history index in the open
-  cache; 3.28 PR 2 (a number per open session) leaves `copy` as it is; 3.8 (master data) builds on PR 4's rule for
+  cache; a later pull request of 3.28 (a number per open session) leaves `copy` as it is; 3.8 (master data) builds on PR 4's rule for
   following, pinning and sending back items; 3.9 updates macros with it; 3.29 shows the history of an item with
   git's.
 

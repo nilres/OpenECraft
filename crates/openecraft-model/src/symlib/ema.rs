@@ -1034,12 +1034,7 @@ pub fn install(symbols: &mut Vec<UserSymbol>, variants: &[Variant]) -> usize {
             continue;
         }
         if let Some(old) = symbols.iter_mut().find(|s| s.key == symbol.key) {
-            if old.ema_revision != symbol.ema_revision
-                && unedited(old)
-                && old.pins == symbol.pins
-                && old.bridges == symbol.bridges
-                && compatible_function(old, symbol)
-            {
+            if refreshes(old, symbol) {
                 *old = symbol.clone();
             }
             continue;
@@ -1048,6 +1043,21 @@ pub fn install(symbols: &mut Vec<UserSymbol>, variants: &[Variant]) -> usize {
         added += 1;
     }
     added
+}
+
+/// Whether [`install`] would change `symbols`: a definition of the variants is missing, or an unedited one is older and
+/// would be refreshed. Reads only.
+pub fn install_changes(symbols: &[UserSymbol], variants: &[Variant]) -> bool {
+    variants
+        .iter()
+        .flat_map(Variant::definitions)
+        .filter(|symbol| !(symbol.prims.is_empty() && symbol.pins.is_empty()))
+        .any(|symbol| symbols.iter().find(|s| s.key == symbol.key).is_none_or(|old| refreshes(old, symbol)))
+}
+
+/// Whether [`install`] replaces the definition `old` by `new`: unedited, older, and every electrical endpoint preserved.
+fn refreshes(old: &UserSymbol, new: &UserSymbol) -> bool {
+    old.ema_revision != new.ema_revision && unedited(old) && old.pins == new.pins && old.bridges == new.bridges && compatible_function(old, new)
 }
 
 /// Explicit reimport can add newly understood pins to an unedited definition.
@@ -1120,14 +1130,76 @@ pub fn part_symbol_for_card(
     key: Option<&str>,
     card: Option<&str>,
 ) -> Option<(&'static str, Vec<String>)> {
-    if !part.symbol.is_empty() {
-        if let Some(def) = project.symbol(key.unwrap_or(&part.symbol)) {
-            return Some((def.key, def.pins.iter().map(|pin| pin.label.to_owned()).collect()));
+    if let Some(found) = project_symbol(project, part, key) {
+        return Some(found);
+    }
+    let selected = pick_variant(project, part, key, card)?;
+    // Install the sibling definitions as well, so the PLC navigator can offer the unused channels.
+    if let Some(family) = selected["symbol"]["plc_channel"]["family"].as_str() {
+        for value in &part.eplan_variants {
+            if value["symbol"]["plc_channel"]["family"].as_str() == Some(family) && !installed(project, value) {
+                let variant = Variant::deserialize(value.as_ref()).ok()?;
+                import_project(project, &[variant]);
+            }
         }
     }
+    let k = selected["symbol"]["key"].as_str()?;
+    if !installed(project, selected) {
+        let v = Variant::deserialize(selected).ok()?;
+        install(&mut project.symbols, &[v]);
+    }
+    symbol_of(project, k)
+}
+
+/// What [`part_symbol_ready`] finds.
+#[derive(Debug, PartialEq)]
+pub enum Ready {
+    /// A definition has to be put into the project first ([`part_symbol`] does).
+    NeedsInstall,
+    /// The symbol and the pin labels, or none: the part has no function with a symbol.
+    Symbol(Option<(&'static str, Vec<String>)>),
+}
+
+/// What [`part_symbol`] gives, when it has nothing to install; otherwise [`Ready::NeedsInstall`]. Reads only.
+pub fn part_symbol_ready(project: &crate::model::Project, part: &openecraft_parts::Part, key: Option<&str>) -> Ready {
+    if let Some(found) = project_symbol(project, part, key) {
+        return Ready::Symbol(Some(found));
+    }
+    let Some(selected) = pick_variant(project, part, key, None) else { return Ready::Symbol(None) };
+    let family = selected["symbol"]["plc_channel"]["family"].as_str();
+    let siblings_there = family.is_none_or(|f| part.eplan_variants.iter().filter(|v| v["symbol"]["plc_channel"]["family"].as_str() == Some(f)).all(|v| installed(project, v)));
+    if !siblings_there || !installed(project, selected) {
+        return Ready::NeedsInstall;
+    }
+    Ready::Symbol(selected["symbol"]["key"].as_str().and_then(|k| symbol_of(project, k)))
+}
+
+fn symbol_of(project: &crate::model::Project, key: &str) -> Option<(&'static str, Vec<String>)> {
+    let def = project.symbol(key)?;
+    Some((def.key, def.pins.iter().map(|p| p.label.to_owned()).collect()))
+}
+
+/// The symbol the project holds for the part's own symbol key.
+fn project_symbol(project: &crate::model::Project, part: &openecraft_parts::Part, key: Option<&str>) -> Option<(&'static str, Vec<String>)> {
+    if part.symbol.is_empty() {
+        return None;
+    }
+    symbol_of(project, key.unwrap_or(&part.symbol))
+}
+
+/// Whether the project has the symbol of the representation in its current revision.
+fn installed(project: &crate::model::Project, value: &serde_json::Value) -> bool {
+    let sym = &value["symbol"];
+    project.symbols.iter().any(|s| Some(s.key.as_str()) == sym["key"].as_str() && s.ema_revision.as_deref() == sym["ema_revision"].as_str())
+}
+
+/// The representation the part places: the one of `key`, otherwise the main function; of a PLC family the first channel
+/// of the card that is not placed yet.
+fn pick_variant<'a>(project: &crate::model::Project, part: &'a openecraft_parts::Part, key: Option<&str>, card: Option<&str>) -> Option<&'a serde_json::Value> {
     let mut candidates = part
         .eplan_variants
         .iter()
+        .map(|v| v.as_ref())
         .filter(|v| match key {
             Some(k) => v["symbol"]["key"].as_str() == Some(k),
             None => v["function_type"].as_u64() == Some(1),
@@ -1138,38 +1210,15 @@ pub fn part_symbol_for_card(
         .find(|v| !v["symbol"]["plc_channel"].is_null())
         .or_else(|| candidates.clone().find(|v| v["symbol"]["pins"].as_array().is_some_and(|pins| !pins.is_empty())))
         .or_else(|| candidates.find(|v| v["symbol"]["prims"].as_array().is_some_and(|g| !g.is_empty())))?;
-    let mut selected = first;
-    if let Some(family) = first["symbol"]["plc_channel"]["family"].as_str() {
-        let card = card.or_else(|| project.latest_imported_card(family, Some(&part.number))).map(str::to_owned);
-        // Install the sibling definitions as well, so the PLC navigator can offer the unused channels.
-        let mut channels = Vec::new();
-        for value in &part.eplan_variants {
-            if value["symbol"]["plc_channel"]["family"].as_str() == Some(family) {
-                let metadata = crate::symbols::PlcChannel::deserialize(&value["symbol"]["plc_channel"]).ok()?;
-                let sym = &value["symbol"];
-                let current = project.symbols.iter().find(|s| Some(s.key.as_str()) == sym["key"].as_str());
-                if !current.is_some_and(|s| s.ema_revision.as_deref() == sym["ema_revision"].as_str()) {
-                    let variant = Variant::deserialize(value.as_ref()).ok()?;
-                    import_project(project, &[variant]);
-                }
-                channels.push((value, metadata));
-            }
-        }
-        if key.is_none() {
-            channels.sort_by_key(|(_, c)| c.index);
-            selected = channels
-                .iter()
-                .find(|(_, c)| card.as_deref().is_none_or(|tag| !project.channel_placed(tag, family, c.input, c.index)))
-                .or_else(|| channels.first())?
-                .0;
-        }
+    let Some(family) = first["symbol"]["plc_channel"]["family"].as_str() else { return Some(first) };
+    if key.is_some() {
+        return Some(first);
     }
-    let sym = &selected["symbol"];
-    let k = sym["key"].as_str()?;
-    if !project.symbols.iter().any(|s| s.key == k && s.ema_revision.as_deref() == sym["ema_revision"].as_str()) {
-        let v = Variant::deserialize(selected.as_ref()).ok()?;
-        install(&mut project.symbols, &[v]);
+    let card = card.or_else(|| project.latest_imported_card(family, Some(&part.number)));
+    let mut channels = Vec::new();
+    for value in part.eplan_variants.iter().map(|v| v.as_ref()).filter(|v| v["symbol"]["plc_channel"]["family"].as_str() == Some(family)) {
+        channels.push((value, crate::symbols::PlcChannel::deserialize(&value["symbol"]["plc_channel"]).ok()?));
     }
-    let def = project.symbol(k)?;
-    Some((def.key, def.pins.iter().map(|p| p.label.to_owned()).collect()))
+    channels.sort_by_key(|(_, c)| c.index);
+    channels.iter().find(|(_, c)| card.is_none_or(|tag| !project.channel_placed(tag, family, c.input, c.index))).or_else(|| channels.first()).map(|(v, _)| *v)
 }

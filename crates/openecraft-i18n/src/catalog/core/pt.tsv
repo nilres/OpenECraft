@@ -264,6 +264,8 @@ Circuit diagrams	Esquemas elétricos
 Circuits, protective devices, switches and terminals labelled	Circuitos, dispositivos de proteção, interruptores e bornes identificados
 Circular milling	Fresamento circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classes da edição de 2019 segundo a função inerente: -KF1 relé, -QA1 contator, -SJ1 botão
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	O número de cliente {} está registrado para o computador {} deste lado e para o computador {} do outro: uma cópia de um desses dois ramos deve executar resolve_client_clash antes da mesclagem
+Client number {} of this working copy was given up when a clash was resolved: open the project again	O número de cliente {} desta cópia de trabalho foi abandonado ao resolver uma colisão: abra o projeto novamente
 Clip / snap-on	Clipe / encaixe
 Clockwise	Sentido horário
 Cloud	Nuvem
@@ -857,6 +859,7 @@ Isolating and switching devices in the right places	Dispositivos de seccionament
 Item	Item
 Item ID	ID do item
 Items	Itens
+Items from standards further down the list	Itens de normas mais abaixo na lista
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Pontes
@@ -1109,6 +1112,7 @@ Neutral and protective conductors identified	Condutores neutro e de proteção i
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutros devem ser azul-claro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Novo item próprio da inspeção visual
 Nibbling	Roedura
+No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
@@ -1282,7 +1286,6 @@ Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page name	Nome da página
 Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
-Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
 Page number	Número da página
 Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
@@ -1314,6 +1317,7 @@ Part description	Descrição da peça
 Part differs	Peça diferente
 Part note	Observação da peça
 Part numbers	Números de peça
+Part numbers that differ only in case	Números de peça que diferem apenas em maiúsculas e minúsculas
 Part {} is {} in the PLM system (used by {})	A peça {} está {} no sistema PLM (usada por {})
 Partial	Parcial
 Partition {}	Divisória {}
@@ -1354,6 +1358,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plástico
 Plastic enclosure	Caixa plástica
 Plate {}	Placa {}
+Plot frame {} comes from standard {}, further down the list than {}	A moldura de plotagem {} vem da norma {}, mais abaixo na lista que {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectores com suas peças: um sensor em M12 e uma válvula em M8, um ventilador e seu termostato em conectores aviação GX16 e GX12, uma campainha em um D-sub 9 e um painel de operação em um cabo flat entre dois soquetes IDC; a janela de conectores mostra a pinagem de cada conector em suas faces de acoplamento com as cores dos fios e condutores.
 Plug data of {} without pins	Dados de plugue de {} sem pinos
 Plug female socket	Soquete fêmea de plugue
@@ -1789,6 +1794,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
 Subproject {} is being edited outside (since {})	O subprojeto {} está sendo editado externamente (desde {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	O subprojeto {} está extraído com IDs do número de cliente em colisão: insira-o primeiro e depois resolva a colisão
 Subproject {} was not taken out of this project	O subprojeto {} não foi retirado deste projeto
 Subproject {}: {} of its pages no longer exist	Subprojeto {}: {} de suas páginas não existem mais
 Substation 1	Subestação 1
@@ -1863,6 +1869,7 @@ Termination (from)	Terminação (de)
 Termination (to)	Terminação (para)
 Text file	Arquivo de texto
 Texts of symbols that show a parameter of the placed symbol	Textos de símbolos que mostram um parâmetro do símbolo colocado
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
@@ -1884,6 +1891,7 @@ The cable of {} needs at least {} cores	O cabo de {} precisa de pelo menos {} ve
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
+The computer ID does not belong to project {}	O ID do computador não pertence ao projeto {}
 The configuration is not a JSON object	A configuração não é um objeto JSON
 The connection point at {} has no name.	O ponto de conexão em {} não tem nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	O transportador após a primeira liberação: uma revisão liberada e bloqueada, alterações marcadas desde então, comentários de análise com marcações em vermelho, uma solicitação de alteração, a revisão B no fluxo de aprovação e uma linha de base para comparar.
@@ -1915,13 +1923,19 @@ The macro box has no items left	A caixa de macro não tem mais itens
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
+The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O modelo de página {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
+The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
@@ -1962,6 +1976,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termômetro / pirômetro
+This computer has no ID in the project	Este computador não tem ID no projeto
+This computer is registered in the client table of neither side	Este computador não está registrado na tabela de clientes de nenhum dos lados
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
@@ -2298,6 +2314,7 @@ yellow	amarelo
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash numa cópia de um dos dois ramos, faça commit e mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase); configure o driver de mesclagem; ficar com uma versão manteria IDs usados duas vezes
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contém um conflito de mesclagem do git não resolvido: o arquivo foi mesclado como texto. Use uma versão do arquivo (git checkout --ours ou --theirs) e depois configure o driver de mesclagem para projetos divididos (merge_project_file) antes de mesclar novamente
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} contém os dois lados de um conflito de mesclagem: resolva o conflito no git e abra o projeto novamente
 {} is a built-in function definition	{} é uma definição de função integrada

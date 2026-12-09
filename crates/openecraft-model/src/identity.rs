@@ -18,6 +18,13 @@ impl Project {
             ids.push(pg.id);
             ids.extend(crate::options::item_ids(pg));
         }
+        ids.extend(self.ids_off_pages());
+        ids
+    }
+
+    /// The ids of [`Self::object_ids`] after those of the pages and their items.
+    pub fn ids_off_pages(&self) -> Vec<u64> {
+        let mut ids = Vec::new();
         for e in &self.layout.enclosures {
             ids.push(e.id);
             ids.extend(e.items.iter().map(|i| i.id));

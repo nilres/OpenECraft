@@ -146,16 +146,16 @@ fn an_index_of_a_newer_layout_is_not_merged() {
 
 #[test]
 fn an_index_of_a_newer_format_is_not_merged() {
-    use crate::model::FORMAT;
+    use crate::model::{FORMAT, NEWEST_FORMAT};
     let index = |format: u32, name: &str| format!(r#"{{"layout":{},"pages":["1"],"project":{{"format":{format},"info":{{"name":"{name}"}}}}}}"#, crate::storage::LAYOUT);
     let (base, ours) = (index(FORMAT, "A"), index(FORMAT, "B"));
-    let newer = index(FORMAT + 1, "C");
+    let newer = index(NEWEST_FORMAT + 1, "C");
     // The index of a split project and `project.json` of a project folder.
     for file in ["p.oecp", "project.json"] {
         assert!(merge_file(file, base.as_bytes(), ours.as_bytes(), ours.as_bytes()).is_ok(), "{file}");
         for (o, t) in [(&ours, &newer), (&newer, &ours)] {
             let err = merge_file(file, base.as_bytes(), o.as_bytes(), t.as_bytes()).unwrap_err();
-            assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)), "{file}: {err}");
+            assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{file}: {err}");
         }
     }
     // The other files do not name the format of the project.
@@ -1141,4 +1141,54 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
         assert!(conflicts.is_empty(), "{conflicts:?}");
         assert!(join_folder(&out).marking.schemes.is_empty());
     }
+}
+
+#[test]
+fn a_merged_index_takes_the_format_its_standards_need() {
+    use crate::model::{FORMAT, NEWEST_FORMAT};
+    let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
+    let mut base = demo_project();
+    base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
+    // We add a frame to NFPA (format 9 as before), they take IEC's out (format 8): the standards
+    // are a conflict that keeps ours, the format must not take their change alone.
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.standards.libraries.entry("nfpa".into()).or_default().plot_frame.push(frame("B"));
+    theirs.standards.libraries.clear();
+    let (files, conflicts) = merge_files(&split(&base).unwrap(), &split(&ours).unwrap(), &split(&theirs).unwrap());
+    assert_eq!(conflicts, ["project.oecp: project.standards"]);
+    let merged = join(&files).unwrap().0;
+    assert!(merged.standards.libraries.contains_key("nfpa"));
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(NEWEST_FORMAT));
+    // Both sides without standards: the older format stays.
+    let plain = demo_project();
+    let mut renamed = plain.clone();
+    renamed.info.name = "Renamed".into();
+    let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
+}
+
+#[test]
+fn the_client_file_of_two_copies_with_one_number_is_a_clash() {
+    let file = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n").into_bytes();
+    assert_eq!(client_clash("data/clients/12.json", &file("aa"), &file("bb")), Some((12, "aa".into(), "bb".into())));
+    assert_eq!(client_clash("P/data/clients/12.json", &file("aa"), &file("aa")), None, "the same copy");
+    assert_eq!(client_clash("data/12.json", &file("aa"), &file("bb")), None, "no client file");
+    assert_eq!(client_clash("data/clients/12.json", &file(""), &file("bb")), None, "no computer of ours");
+}
+
+#[test]
+fn pages_added_on_two_branches_merge_in_the_page_order_of_a_project_folder() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    let id = ours.new_id();
+    ours.pages.push(Page::new(id, "90", "Ours", crate::model::PageKind::Schematic));
+    theirs.next_id += 100;
+    let id = theirs.new_id();
+    theirs.pages.push(Page::new(id, "91", "Theirs", crate::model::PageKind::Schematic));
+    // `project.json` names the pages as the index of a split project does.
+    let index = |prj: &Project| split(prj).unwrap().into_iter().find(|(path, _)| path.ends_with(&format!(".{}", crate::storage::INDEX_EXT))).unwrap().1;
+    let merged = merge_file("project.json", &index(&base), &index(&ours), &index(&theirs)).unwrap();
+    assert!(merged.conflicts.is_empty(), "{:?}", merged.conflicts);
+    let text = String::from_utf8(merged.content).unwrap();
+    assert!(text.contains(&format!("\"{}\"", ours.pages.last().unwrap().id)) && text.contains(&format!("\"{}\"", theirs.pages.last().unwrap().id)), "{text}");
 }

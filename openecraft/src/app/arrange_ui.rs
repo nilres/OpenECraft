@@ -1,8 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::arrange::{self};
-use openecraft_core::geom::p;
-use openecraft_core::routing;
+use openecraft_core::arrange;
 pub(crate) use openecraft_panes::app::arrange_ui::*;
 
 impl App {
@@ -68,7 +66,10 @@ impl App {
             self.editor.core_label_preview_page = Some(page_id);
         });
         if apply && self.page_editable() {
-            render::align_core_labels(self.session.prj.legacy_mut(), pi, id, before, gap);
+            let step = Step::AlignCoreLabels { page: pi, page_id, definition: id, before, gap };
+            if let Err(error) = arrange_step(&mut self.session, step) {
+                self.notify(ctx, error);
+            }
         }
         if !open || apply || cancel {
             self.arrange_ui.core_labels = None;
@@ -88,10 +89,10 @@ impl App {
             window.open(&mut open).resizable(false).show(ctx, |ui| {
                 egui::Grid::new("movesel").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Horizontal (mm)"));
-                    ui.add(egui::DragValue::new(&mut st.move_by.0).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.move_by.0).range(-1e6..=1e6).speed(1.0));
                     ui.end_row();
                     ui.label(tr("Vertical (mm, downwards)"));
-                    ui.add(egui::DragValue::new(&mut st.move_by.1).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.move_by.1).range(-1e6..=1e6).speed(1.0));
                     ui.end_row();
                 });
                 ui.horizontal(|ui| {
@@ -102,7 +103,11 @@ impl App {
             if apply && !self.editor.selection.is_empty() && self.page_editable() {
                 let (dx, dy) = self.arrange_ui.move_by;
                 let items = self.editor.items(&self.session.prj, page);
-                routing::move_selection_keeping(self.session.prj.legacy_mut(), page, &items, p(dx, dy), self.editor.keep_connections);
+                let page_id = self.session.prj.pages[page].id;
+                let step = Step::MoveSelection { page, page_id, items, by: (dx, dy), keep: self.editor.keep_connections };
+                if let Err(error) = arrange_step(&mut self.session, step) {
+                    self.notify(ctx, error);
+                }
             }
             self.arrange_ui.show_move = open && !apply && !cancel;
         }
@@ -119,10 +124,10 @@ impl App {
                     ui.add(egui::DragValue::new(&mut st.count).range(1..=100).clamp_existing_to_range(false));
                     ui.end_row();
                     ui.label(tr("Horizontal (mm)"));
-                    ui.add(egui::DragValue::new(&mut st.copy_by.0).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.copy_by.0).range(-1e6..=1e6).speed(1.0));
                     ui.end_row();
                     ui.label(tr("Vertical (mm, downwards)"));
-                    ui.add(egui::DragValue::new(&mut st.copy_by.1).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.copy_by.1).range(-1e6..=1e6).speed(1.0));
                     ui.end_row();
                 });
                 ui.horizontal(|ui| {
@@ -133,9 +138,15 @@ impl App {
             if apply && !self.editor.selection.is_empty() && self.page_editable() {
                 let (count, (dx, dy)) = (self.arrange_ui.count, self.arrange_ui.copy_by);
                 let items = self.editor.items(&self.session.prj, page);
-                let ids = arrange::multiple_copy(self.session.prj.legacy_mut(), page, &items, count, p(dx, dy));
-                self.notify(ctx, if ids.len() == 1 { tr("1 item copied").to_string() } else { tr_fmt!("{} items copied", ids.len()) });
-                self.editor.selection = ids;
+                let page_id = self.session.prj.pages[page].id;
+                match arrange_step(&mut self.session, Step::MultipleCopy { page, page_id, items, count, by: (dx, dy) }) {
+                    Ok(Done::Copied(ids)) => {
+                        self.notify(ctx, if ids.len() == 1 { tr("1 item copied").to_string() } else { tr_fmt!("{} items copied", ids.len()) });
+                        self.editor.selection = ids;
+                    }
+                    Ok(_) => {}
+                    Err(error) => self.notify(ctx, error),
+                }
             }
             self.arrange_ui.show_copy = open && !apply && !cancel;
         }
