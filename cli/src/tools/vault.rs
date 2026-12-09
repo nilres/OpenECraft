@@ -262,7 +262,7 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
         }
         let c = connector(a)?;
         let text = integration::export(prj, &an, c, "");
-        return Ok((text.into_bytes(), c.file_name(&prj.info.name)));
+        return Ok((text.into_bytes(), c.file_name(&stem)));
     }
     let prj = s.project()?;
     let default = match &s.vault.origin {

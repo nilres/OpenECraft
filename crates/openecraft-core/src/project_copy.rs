@@ -253,14 +253,8 @@ pub fn write_copy(mut copy: Project, original: &Original, scope: Scope, to: &Pat
 /// archive too, and the copy of an archive says so ([`archive_of`]). Nothing is written
 /// over ([`projects::check_free`]). Returns where the copy went.
 pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path: &Path, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
-    use crate::store::layout::{self, ProjectFolder};
-    let path = if crate::store::is_split_index(path) {
-        crate::store::split_folder::place(path)
-    } else if layout::is_manifest(path) {
-        layout::place(path)
-    } else {
-        path.to_path_buf()
-    };
+    use crate::store::layout;
+    let path = layout::place_new(path);
     projects::check_free(&path)?;
     if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
         std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
@@ -269,13 +263,10 @@ pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path:
     let from_archive = original.and_then(|o| o.archive);
     let opts = from_archive.map_or_else(|| archive.clone(), |bytes| archive_of(bytes, scope, archive));
     let reports = if opts.pdf.is_some() { reports.to_vec() } else { Vec::new() };
-    let folder_entries = from_archive
-        .filter(|_| is_archive_file(&path))
-        .and_then(|bytes| crate::zip::read_zip(bytes).ok())
-        .filter(|entries| entries.iter().any(|(n, _)| !n.contains('/') && layout::is_manifest(Path::new(n))));
-    if let Some(entries) = folder_entries {
-        // A folder archive stays one, with the files beside the project.
-        let bytes = ProjectFolder::archive_copy(copy, &entries, history, &opts, reports)?;
+    // A folder archive stays one, with the files beside the project.
+    let folder_archive = from_archive.filter(|_| is_archive_file(&path)).and_then(|bytes| layout::archive_copy(copy, bytes, history, &opts, reports.clone()));
+    if let Some(bytes) = folder_archive {
+        let bytes = bytes?;
         std::fs::write(&path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
         return Ok(path);
     }
@@ -283,7 +274,7 @@ pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path:
     // A project never saved has no folder yet.
     let from_folder = original.map(|o| o.path).filter(|p| layout::is_manifest(p) && p.is_file());
     if let (Some(from), true) = (from_folder, layout::is_manifest(&path)) {
-        ProjectFolder::open(from)?.copy_beside_project(&path, history)?;
+        layout::copy_beside_project(from, &path, history)?;
     }
     Ok(path)
 }

@@ -103,11 +103,11 @@ pub struct Connector {
 }
 
 impl Connector {
-    /// The file of this connector's export of the project `project`: named after the
-    /// project ([`openecraft_core::projects::file_stem`]) and the connector, the same in
-    /// the editor and on the command line.
-    pub fn file_name(&self, project: &str) -> String {
-        format!("{}_{}.{}", openecraft_core::projects::file_stem(project), self.id, self.extension)
+    /// The file of this connector's export of a project whose files are named `stem`
+    /// (`openecraft_core::projects::file_stem`): the same in the editor and on the
+    /// command line.
+    pub fn file_name(&self, stem: &str) -> String {
+        format!("{stem}_{}.{}", self.id, self.extension)
     }
 }
 

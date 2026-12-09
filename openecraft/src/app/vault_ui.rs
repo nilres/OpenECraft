@@ -287,7 +287,7 @@ impl App {
         match what {
             What::Project => self.vault.origin.as_ref().map(|o| o.name.clone()).unwrap_or_else(|| self.suggested_name(PROJECT_EXT)),
             What::Export(name) => self.plugins.exporter(name).map(|e| self.suggested_name(&e.extension)).unwrap_or_default(),
-            What::Connector(i) => CONNECTORS.get(*i).map(|c| c.file_name(&self.session.prj.info.name)).unwrap_or_default(),
+            What::Connector(i) => CONNECTORS.get(*i).map(|c| c.file_name(&openecraft_core::projects::file_stem(&self.session.prj.info.name))).unwrap_or_default(),
         }
     }
 

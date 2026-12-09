@@ -861,7 +861,7 @@ impl ProjectFolder {
     /// Copies the files of this folder that are not the project ([`is_beside_project`]:
     /// `models/`, the `library/` files that are no records and, with `history`,
     /// `history/`) into the folder of the manifest `to`: a copy of the project keeps them.
-    pub fn copy_beside_project(&self, to: &Path, history: bool) -> Result<(), String> {
+    fn copy_beside_project(&self, to: &Path, history: bool) -> Result<(), String> {
         let fs = &*self.fs;
         for top in [MODELS, LIBRARY, "history"] {
             for path in walk(fs, &self.dir().join(top)) {
@@ -877,7 +877,7 @@ impl ProjectFolder {
     /// The archive of a new project folder (a project ID of its own) holding `prj` and,
     /// of the `entries` of the archive of another project folder, the files that are not
     /// the project ([`is_beside_project`]): the copy of a folder archive. Built in memory.
-    pub fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
+    fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
         let fs: Fs = std::sync::Arc::new(fsys::MemoryFs::new());
         let folder = ProjectFolder::create_in(&fs, Path::new("/copy"), prj)?;
         for (rel, content) in entries.iter().filter(|(rel, _)| is_beside_project(rel, history)) {
@@ -977,6 +977,34 @@ fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
 fn in_folder(name: &str) -> bool {
     let top = ["pages/", "data/", "documents/", "models/", "library/", "history/"].iter().any(|t| name.starts_with(t));
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
+}
+
+/// Where a new project chosen at `chosen` goes: a split project or project folder chosen
+/// among other files in a folder of its own ([`split_folder::place`], [`place`]), any other
+/// file as chosen.
+pub fn place_new(chosen: &Path) -> PathBuf {
+    if crate::store::is_split_index(chosen) {
+        split_folder::place(chosen)
+    } else if is_manifest(chosen) {
+        place(chosen)
+    } else {
+        chosen.to_path_buf()
+    }
+}
+
+/// Copies the files beside the project of the folder of the manifest `from` (`models/`,
+/// the `library/` files that are no records and, with `history`, `history/`) into the
+/// folder of the manifest `to`, the copy of that project.
+pub fn copy_beside_project(from: &Path, to: &Path, history: bool) -> Result<(), String> {
+    ProjectFolder::open(from)?.copy_beside_project(to, history)
+}
+
+/// The copy holding `prj` of the archive `bytes` if it is the archive of a project folder:
+/// the archive of a new folder (a project ID of its own) with the files beside the project
+/// of the original (`history/` with `history`). None for another archive.
+pub fn archive_copy(prj: &Project, bytes: &[u8], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Option<Result<Vec<u8>, String>> {
+    let entries = zip::read_zip(bytes).ok()?;
+    entries.iter().any(|(n, _)| !n.contains('/') && is_manifest(Path::new(n))).then(|| ProjectFolder::archive_copy(prj, &entries, history, opts, reports))
 }
 
 /// A file of a project folder (path in the folder) that a copy of the project takes beside
