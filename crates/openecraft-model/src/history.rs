@@ -34,11 +34,11 @@ pub struct History {
     /// Changes are grouped ([`History::begin_group`]): `Some(true)` once the group
     /// has its undo step.
     group: Option<bool>,
-    /// Most undo steps kept (`settings::UNDO_STEPS`).
-    limit: usize,
     /// The working project holds nothing but the next ops beyond the committed one, apart from
     /// the fields beside its objects ([`History::set_known`]).
     known: bool,
+    /// Most undo steps kept (`settings::UNDO_STEPS`).
+    limit: usize,
 }
 
 impl History {
@@ -57,8 +57,8 @@ impl History {
             origin: Origin::default(),
             time_ms: 0,
             group: None,
-            limit,
             known: false,
+            limit,
         }
     }
 

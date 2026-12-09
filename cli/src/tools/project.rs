@@ -155,10 +155,10 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         Project::new_default()
     };
+    openecraft_core::settings::sign_new(&mut prj);
     if let Some(name) = a.str("name") {
         prj.info.name = name.into();
     }
-    openecraft_core::settings::sign_new(&mut prj);
     s.replace(prj, None);
     if let Some(path) = a.str("path") {
         // A new project is a project folder unless the name asks for a file.

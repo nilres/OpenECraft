@@ -35,6 +35,88 @@ fn origin_names_the_level_a_setting_comes_from() {
     with_levels(levels("", "", "true"), || assert_eq!(std::thread::spawn(|| outer(WARN_MOVED)).join().unwrap(), None));
 }
 
+fn user(pairs: &[(&str, &str)]) -> Levels {
+    Levels { user: values(pairs), ..Levels::default() }
+}
+
+#[test]
+fn the_override_identity_takes_the_place_of_the_account_name() {
+    let mut prj = Project::default();
+    assert_eq!(identity_or(&prj, " jdoe "), "jdoe");
+    with_levels(user(&[(IDENTITY, "J. Doe")]), || {
+        assert_eq!(identity_or(&prj, "jdoe"), "J. Doe");
+        sign_new(&mut prj);
+    });
+    assert_eq!(prj.info.creator, "J. Doe");
+    // A project that names its creator keeps it.
+    with_levels(user(&[(IDENTITY, "Someone else")]), || sign_new(&mut prj));
+    assert_eq!(prj.info.creator, "J. Doe");
+    let mut fresh = Project::default();
+    sign_new(&mut fresh);
+    assert_eq!(fresh.info.creator, "");
+}
+
+#[test]
+fn the_override_identity_is_the_author_of_a_new_revision() {
+    let mut prj = Project::default();
+    prj.info.creator = "Creator".into();
+    with_levels(user(&[(IDENTITY, "Editor")]), || assert_eq!(identity_or(&prj, &prj.info.creator), "Editor"));
+    assert_eq!(identity_or(&prj, &prj.info.creator), "Creator");
+}
+
+#[test]
+fn the_undo_steps_limit_the_history() {
+    let mut prj = Project::default();
+    assert_eq!(undo_steps(&prj), crate::history::MAX_STEPS);
+    let mut h = with_levels(user(&[(UNDO_STEPS, "3")]), || crate::history::History::new(&prj));
+    assert_eq!(h.limit(), 3);
+    for name in ["A", "B", "C", "D", "E"] {
+        prj.info.name = name.into();
+        h.track(&prj, true);
+    }
+    assert_eq!(h.undo_steps(), 3);
+    while h.can_undo() {
+        h.undo(&mut prj);
+    }
+    assert_eq!(prj.info.name, "B");
+    // Fewer steps drop the oldest at once; a project's own value wins over the user's.
+    for name in ["F", "G", "H"] {
+        prj.info.name = name.into();
+        h.track(&prj, true);
+    }
+    h.set_limit(2);
+    assert_eq!(h.undo_steps(), 2);
+    h.undo(&mut prj);
+    h.undo(&mut prj);
+    assert!(!h.can_undo());
+    assert_eq!(prj.info.name, "F");
+    set(&mut prj, UNDO_STEPS, "7").unwrap();
+    with_levels(user(&[(UNDO_STEPS, "3")]), || assert_eq!(undo_steps(&prj), 7));
+}
+
+#[test]
+fn counts_of_settings_stay_in_their_range() {
+    let mut prj = Project::default();
+    set(&mut prj, UNDO_STEPS, "0").unwrap();
+    assert_eq!(undo_steps(&prj), 1);
+    set(&mut prj, UNDO_STEPS, "1000000").unwrap();
+    assert_eq!(undo_steps(&prj), 10_000);
+    assert!(set(&mut prj, UNDO_STEPS, "many").is_err());
+    assert_eq!(recent_projects(), RECENT_PROJECTS_DEFAULT);
+    with_levels(user(&[(RECENT_PROJECTS, "4")]), || assert_eq!(recent_projects(), 4));
+    with_levels(user(&[(RECENT_PROJECTS, "-2")]), || assert_eq!(recent_projects(), 0));
+    with_levels(user(&[(RECENT_PROJECTS, "500")]), || assert_eq!(recent_projects(), 100));
+}
+
+#[test]
+fn the_settings_of_the_user_are_read_from_their_file() {
+    let (values, notes) = parse(r#"{ "identity": "J. Doe", "undo_steps": 50, "recent_projects": "5" }"#).unwrap();
+    assert!(notes.is_empty(), "{notes:?}");
+    assert_eq!(values.get(IDENTITY).map(String::as_str), Some("J. Doe"));
+    assert_eq!(values.get(UNDO_STEPS).map(String::as_str), Some("50"));
+    assert_eq!(values.get(RECENT_PROJECTS).map(String::as_str), Some("5"));
+}
+
 #[test]
 fn reset_falls_back_to_the_level_above() {
     let mut prj = Project::default();
@@ -118,86 +200,4 @@ fn the_full_key_wins_over_the_short_name_with_a_note() {
     let (read, notes) = parse(r#"{ "warn_moved": true, "project.warn_moved": "false" }"#).unwrap();
     assert_eq!(read, values(&[(WARN_MOVED, "false")]));
     assert_eq!(notes.len(), 1);
-}
-
-fn user(pairs: &[(&str, &str)]) -> Levels {
-    Levels { user: values(pairs), ..Levels::default() }
-}
-
-#[test]
-fn the_override_identity_takes_the_place_of_the_account_name() {
-    let mut prj = Project::default();
-    assert_eq!(identity_or(&prj, " jdoe "), "jdoe");
-    with_levels(user(&[(IDENTITY, "J. Doe")]), || {
-        assert_eq!(identity_or(&prj, "jdoe"), "J. Doe");
-        sign_new(&mut prj);
-    });
-    assert_eq!(prj.info.creator, "J. Doe");
-    // A project that names its creator keeps it.
-    with_levels(user(&[(IDENTITY, "Someone else")]), || sign_new(&mut prj));
-    assert_eq!(prj.info.creator, "J. Doe");
-    let mut fresh = Project::default();
-    sign_new(&mut fresh);
-    assert_eq!(fresh.info.creator, "");
-}
-
-#[test]
-fn the_override_identity_is_the_author_of_a_new_revision() {
-    let mut prj = Project::default();
-    prj.info.creator = "Creator".into();
-    with_levels(user(&[(IDENTITY, "Editor")]), || assert_eq!(identity_or(&prj, &prj.info.creator), "Editor"));
-    assert_eq!(identity_or(&prj, &prj.info.creator), "Creator");
-}
-
-#[test]
-fn the_undo_steps_limit_the_history() {
-    let mut prj = Project::default();
-    assert_eq!(undo_steps(&prj), crate::history::MAX_STEPS);
-    let mut h = with_levels(user(&[(UNDO_STEPS, "3")]), || crate::history::History::new(&prj));
-    assert_eq!(h.limit(), 3);
-    for name in ["A", "B", "C", "D", "E"] {
-        prj.info.name = name.into();
-        h.track(&prj, true);
-    }
-    assert_eq!(h.undo_steps(), 3);
-    while h.can_undo() {
-        h.undo(&mut prj);
-    }
-    assert_eq!(prj.info.name, "B");
-    // Fewer steps drop the oldest at once; a project's own value wins over the user's.
-    for name in ["F", "G", "H"] {
-        prj.info.name = name.into();
-        h.track(&prj, true);
-    }
-    h.set_limit(2);
-    assert_eq!(h.undo_steps(), 2);
-    h.undo(&mut prj);
-    h.undo(&mut prj);
-    assert!(!h.can_undo());
-    assert_eq!(prj.info.name, "F");
-    set(&mut prj, UNDO_STEPS, "7").unwrap();
-    with_levels(user(&[(UNDO_STEPS, "3")]), || assert_eq!(undo_steps(&prj), 7));
-}
-
-#[test]
-fn counts_of_settings_stay_in_their_range() {
-    let mut prj = Project::default();
-    set(&mut prj, UNDO_STEPS, "0").unwrap();
-    assert_eq!(undo_steps(&prj), 1);
-    set(&mut prj, UNDO_STEPS, "1000000").unwrap();
-    assert_eq!(undo_steps(&prj), 10_000);
-    assert!(set(&mut prj, UNDO_STEPS, "many").is_err());
-    assert_eq!(recent_projects(), RECENT_PROJECTS_DEFAULT);
-    with_levels(user(&[(RECENT_PROJECTS, "4")]), || assert_eq!(recent_projects(), 4));
-    with_levels(user(&[(RECENT_PROJECTS, "-2")]), || assert_eq!(recent_projects(), 0));
-    with_levels(user(&[(RECENT_PROJECTS, "500")]), || assert_eq!(recent_projects(), 100));
-}
-
-#[test]
-fn the_settings_of_the_user_are_read_from_their_file() {
-    let (values, notes) = parse(r#"{ "identity": "J. Doe", "undo_steps": 50, "recent_projects": "5" }"#).unwrap();
-    assert!(notes.is_empty(), "{notes:?}");
-    assert_eq!(values.get(IDENTITY).map(String::as_str), Some("J. Doe"));
-    assert_eq!(values.get(UNDO_STEPS).map(String::as_str), Some("50"));
-    assert_eq!(values.get(RECENT_PROJECTS).map(String::as_str), Some("5"));
 }

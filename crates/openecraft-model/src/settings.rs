@@ -16,25 +16,6 @@ use std::sync::RwLock;
 /// Moving a device leaves its lines and lists a warning per line (roadmap 1.25).
 pub const WARN_MOVED: &str = "project.warn_moved";
 
-/// The name written as creator of a new project, as author of a revision and of comments,
-/// in place of the name of the account (roadmap F27B.9, override identity); none: the
-/// account's name.
-pub const IDENTITY: &str = "project.identity";
-
-/// The undo steps kept (roadmap F27B.9); none: [`crate::history::MAX_STEPS`].
-pub const UNDO_STEPS: &str = "project.undo_steps";
-
-/// The entries of the editor's list of recent projects (roadmap F27B.9); none:
-/// [`RECENT_PROJECTS_DEFAULT`].
-pub const RECENT_PROJECTS: &str = "project.recent_projects";
-
-/// The entries of the list of recent projects without a setting.
-pub const RECENT_PROJECTS_DEFAULT: usize = 12;
-
-/// The most undo steps and entries of the list of recent projects a setting may ask for.
-const MOST_UNDO_STEPS: usize = 10_000;
-const MOST_RECENT_PROJECTS: usize = 100;
-
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
@@ -233,6 +214,25 @@ pub fn resolve(prj: &Project, key: &str) -> (String, SettingLevel) {
 pub fn get_bool(prj: &Project, key: &str) -> bool {
     resolve(prj, key).0 == "true"
 }
+
+/// The name written as creator of a new project, as author of a revision and of comments,
+/// in place of the name of the account (roadmap F27B.9, override identity); none: the
+/// account's name.
+pub const IDENTITY: &str = "project.identity";
+
+/// The undo steps kept (roadmap F27B.9); none: [`crate::history::MAX_STEPS`].
+pub const UNDO_STEPS: &str = "project.undo_steps";
+
+/// The entries of the editor's list of recent projects (roadmap F27B.9); none:
+/// [`RECENT_PROJECTS_DEFAULT`].
+pub const RECENT_PROJECTS: &str = "project.recent_projects";
+
+/// The entries of the list of recent projects without a setting.
+pub const RECENT_PROJECTS_DEFAULT: usize = 12;
+
+/// The most undo steps and entries of the list of recent projects a setting may ask for.
+const MOST_UNDO_STEPS: usize = 10_000;
+const MOST_RECENT_PROJECTS: usize = 100;
 
 /// The name written as creator and editor: the override identity ([`IDENTITY`]) when one
 /// is set, else `account`.

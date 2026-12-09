@@ -58,15 +58,6 @@ fn the_project_settings_wait_for_a_project() {
 }
 
 #[test]
-fn origin_text_names_the_level() {
-    use openecraft_core::settings::SettingLevel;
-    openecraft_i18n::with_lang(Lang::En, || {
-        assert_eq!(origin_text(SettingLevel::User), "From: User");
-        assert_eq!(origin_text(SettingLevel::Default), "From: Program default");
-    });
-}
-
-#[test]
 fn the_general_settings_of_the_user_change_the_editor() {
     use openecraft_core::settings::{with_levels, Levels, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
     let user = [(IDENTITY, "J. Doe"), (UNDO_STEPS, "2"), (RECENT_PROJECTS, "3")].into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
@@ -87,5 +78,14 @@ fn the_general_settings_of_the_user_change_the_editor() {
         app.settings.open_at(Node::General);
         ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
         assert_eq!(app.settings.node, Node::General);
+    });
+}
+
+#[test]
+fn origin_text_names_the_level() {
+    use openecraft_core::settings::SettingLevel;
+    openecraft_i18n::with_lang(Lang::En, || {
+        assert_eq!(origin_text(SettingLevel::User), "From: User");
+        assert_eq!(origin_text(SettingLevel::Default), "From: Program default");
     });
 }
