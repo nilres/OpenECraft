@@ -356,7 +356,6 @@ fn to_keys(node: &mut Node) {
     }
 }
 
-/// The layout an index names.
 /// The file format an index names (`project.format`).
 fn format_of(index: &Node) -> Option<u32> {
     let Node::Map(fields) = index else { return None };
@@ -375,6 +374,7 @@ fn holds_standards(index: &Node) -> bool {
     matches!(get(standards, "libraries"), Some(Node::Map(libraries)) if libraries.iter().any(|(_, library)| !empty(library)))
 }
 
+/// The layout an index names.
 fn layout_of(index: &Node) -> Option<u32> {
     let Node::Map(fields) = index else { return None };
     match fields.iter().find(|(key, _)| key == "layout") {

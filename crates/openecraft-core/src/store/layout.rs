@@ -657,7 +657,9 @@ impl ProjectFolder {
         }
         let recorded = integrity::read_hashes(fs, dir);
         let changed = integrity::changed(recorded.as_ref(), &seen.folded());
-        Ok((Loaded { project, conversion: Conversion { from: crate::model::FORMAT, steps: Vec::new() }, changed }, seen))
+        // The format of the files the cache was written from (`normalize` stamps it: 9 with standards).
+        let from = project.format;
+        Ok((Loaded { project, conversion: Conversion { from, steps: Vec::new() }, changed }, seen))
     }
 
     /// Writes the open cache of `prj`, which the files `seen` hold; best effort: an error is
