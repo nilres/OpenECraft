@@ -481,7 +481,8 @@ impl Writer {
             self.unsynced.remove(&segment);
         }
         self.sync_error = None;
-        let synced = self.appended;
+        // Lines that wait to be written again after a failed flush have numbers appended before.
+        let synced = self.queue.iter().map(|q| q.seq - 1).min().map_or(self.appended, |s| s.min(self.appended));
         self.report(|s| s.synced = synced);
         self.publish();
         true
@@ -746,11 +747,11 @@ fn run(mut w: Writer, rx: &Receiver<Msg>, timing: Timing) {
             sync_at = None;
             w.settle();
         } else {
-            let before = w.appended;
             if !w.queue.is_empty() {
                 w.write();
             }
-            if w.appended > before && sync_at.is_none() {
+            // Also lines written again after a failed flush, whose numbers were appended before.
+            if !w.unsynced.is_empty() && sync_at.is_none() {
                 sync_at = Some(now + timing.sync);
             }
             if sync_at.is_some_and(|at| at <= now) || (retry && w.sync_error.is_some()) {

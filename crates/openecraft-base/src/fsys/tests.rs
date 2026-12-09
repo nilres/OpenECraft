@@ -50,13 +50,9 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.flush(&dir).unwrap();
 
     let log = dir.join("log.jsonl");
-    fs.append(&log, b"one
-").unwrap();
-    fs.append(&log, b"two
-").unwrap();
-    assert_eq!(fs.read(&log).unwrap(), b"one
-two
-", "an append makes the file and adds to its end");
+    fs.append(&log, b"one\n").unwrap();
+    fs.append(&log, b"two\n").unwrap();
+    assert_eq!(fs.read(&log).unwrap(), b"one\ntwo\n", "an append makes the file and adds to its end");
     assert!(fs.append(&dir.join("missing").join("log.jsonl"), b"x").is_err(), "an append needs its folder");
     fs.remove_file(&log).unwrap();
 

@@ -642,3 +642,45 @@ fn times_too_long_for_the_clock_mean_never() {
     journal.flush().unwrap();
     assert_eq!(disk.seqs(), vec![1], "the thread lives on");
 }
+
+#[test]
+fn lines_written_again_after_a_failed_flush_count_as_flushed_only_once_they_are() {
+    let disk = Disk::new();
+    let (mut w, status) = Journal::writer(Box::new(disk.clone()), 1, "s", 0);
+    let one = line(1, "s", "one");
+    w.push(1, one.date(), one.to_json());
+    assert!(w.write());
+    *disk.sync_fails.lock().unwrap() = 1;
+    assert!(!w.sync(), "the flush fails: the line waits to be written again");
+    *disk.full.lock().unwrap() = true;
+    assert!(!w.write(), "and writing it again fails too");
+    assert!(w.sync(), "nothing appended to flush");
+    assert_eq!(status.lock().unwrap().synced, 0, "the line is not on the disk");
+    *disk.full.lock().unwrap() = false;
+    assert!(w.write());
+    assert!(!w.unsynced.is_empty(), "written again, still to be flushed");
+    assert!(w.sync());
+    assert_eq!(status.lock().unwrap().synced, 1);
+}
+
+#[test]
+fn lines_written_again_after_a_failed_flush_are_flushed_by_the_thread() {
+    let disk = Disk::new();
+    *disk.sync_fails.lock().unwrap() = 1;
+    let timing = Timing { sync: Duration::from_millis(100), retry: Duration::from_millis(100), ..Timing::default() };
+    let mut journal = Journal::start(disk.clone(), 1, "s", 0, timing);
+    journal.record(&txn("one")).unwrap();
+    let started = Instant::now();
+    while journal.status().written < 1 {
+        assert!(started.elapsed() < Duration::from_secs(5), "never appended");
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    // The first try to write the line again, after the flush failed, fails too.
+    *disk.busy.lock().unwrap() = 1;
+    while *disk.syncs.lock().unwrap() < 2 || journal.status().synced < 1 {
+        assert!(started.elapsed() < Duration::from_secs(5), "the line written again was never flushed");
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    assert!(!journal.is_read_only());
+    assert_eq!(names(&*disk.fs, &disk.dir), vec!["1-2026-12-03-s.jsonl", "1-2026-12-03-s-1.jsonl"]);
+}
