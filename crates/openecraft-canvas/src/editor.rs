@@ -772,7 +772,10 @@ fn holds_drawn_copy(page: &Page, clip: &Clip) -> bool {
 
 /// [`ops::item_bounds`] for drawing: a shape, dimension or image only once the drawn fields
 /// of the page are loaded, so that a paint never waits on the disk (the front end repaints
-/// once they are); the other items as always.
+/// once they are); the other items as always. It repeats the dispatch of `item_bounds` by item
+/// kind until that takes the drawn fields as a parameter (a later part of PR 7, plan 3.27);
+/// the test `ready_bounds_frames_every_kind_of_item_as_ops_does` compares both for an item of
+/// every kind of `ops::all_ids`, so a kind added there and missed here fails it.
 fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     let drawn_kind = !(page.symbols.iter().any(|s| s.id == id)
         || page.wires.iter().any(|w| w.id == id)
@@ -1331,7 +1334,7 @@ impl Editor {
     /// Hit test: returns the id of the item under `q` (world), preferring texts and
     /// electrical symbols. Decorative symbols stay behind wires and their
     /// definitions. Items on hidden or locked layers are skipped. For the pointer of a
-    /// frame (hover, status line): shapes, dimensions and images are hit once their fields
+    /// frame (hover, cursor, status line, simulation hover): shapes, dimensions and images are hit once their fields
     /// are loaded, so that it never waits on the disk.
     pub fn hit(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
         self.hit_with(prj, page_i, q, prj.pages[page_i].graphics_ready())

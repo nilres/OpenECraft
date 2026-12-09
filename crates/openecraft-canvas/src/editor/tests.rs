@@ -2119,3 +2119,28 @@ fn drawn_items_are_hit_framed_and_found_in_a_clip_through_the_graphics_accessors
     assert!(holds_copy(page, &text), "the text is on the page");
     assert!(!holds_drawn_copy(page, &text), "a clip without drawn items holds no drawn copy");
 }
+
+#[test]
+fn ready_bounds_frames_every_kind_of_item_as_ops_does() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.symbols.push(coil(1, p(250., 100.), "-K1"));
+    pg.wires.push(Wire { id: 2, a: p(10., 150.), b: p(60., 150.), ..Default::default() });
+    pg.texts.push(TextItem { id: 3, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.junctions.push(Junction { id: 4, pos: p(30., 150.), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 5, pos: p(50., 150.), ..Default::default() });
+    pg.structure_boxes.push(StructureBox { id: 6, a: p(300., 10.), b: p(380., 60.), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 7, a: p(100., 180.), b: p(140., 180.), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: 8, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 9, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 10, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    let ids = ops::all_ids(page);
+    assert_eq!(ids.iter().copied().collect::<BTreeSet<_>>(), (1..=10).collect(), "the page holds an item of every kind ops knows");
+    for id in ids {
+        let bounds = ops::item_bounds(&symbols, page, id);
+        assert!(bounds.is_some(), "ops frames item {id}");
+        assert_eq!(ready_bounds(&symbols, page, id), bounds, "item {id} is framed as ops frames it");
+    }
+}
