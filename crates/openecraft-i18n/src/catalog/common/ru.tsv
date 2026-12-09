@@ -850,6 +850,7 @@ yes	да
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
+{} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} is not defined	{} не определён
 {} mm	{} мм

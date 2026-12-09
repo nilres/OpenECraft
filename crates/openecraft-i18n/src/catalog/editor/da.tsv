@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	En side for hver etage, der endnu ikke har en
 A picture kept in the form, e.g. the company logo	Et billede, der gemmes i formularen, f.eks. firmalogoet
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	En profil knytter de neutrale felter til kolonnenavnene i et bestemt system (f.eks. MATNR for ERP-nummeret i SAP). Uden en tilknytning genkendes almindelige engelske og tyske navne.
+A profile needs a name that no other profile has	En profil skal have et navn, som ingen anden profil har
 A project definition based on this one, with its own defaults and scheme	En projektdefinition baseret på denne, med egne standardværdier og eget skema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	En projektfil åbnet fra filhåndteringen åbnes i stedet. Ikke-gemte ændringer fra sidste session kasseres aldrig uden at spørge.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	En projektmappe er en mappe med filer: browseren kan ikke åbne den. Konverter den først til en projektfil (.oec).
@@ -852,11 +853,11 @@ Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre 
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
+Every change of the assistant is an undo step of its own	Hver ændring fra assistenten er sit eget fortryd-trin
 Every command of the editor and of the plugins by name	Alle kommandoer i editoren og i plugins efter navn
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Hver forbindelse får ét nummer for alle sine ledninger; de to sider af en klemme er separate forbindelser.
 Every item of the scope that meets the conditions must meet the requirement.	Hvert element i omfanget, der opfylder betingelserne, skal opfylde kravet.
 Every project without a value of its own takes this one	Hvert projekt uden egen værdi tager denne
-Every request of the assistant is one undo step	Hver anmodning fra assistenten er ét fortryd-trin
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Hvert værktøj er et panel: træk dets fane ved siden af siden, til navigatorerne eller ud som et vindue.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Hver ledning mellem to tilslutningspunkter får sit eget nummer, f.eks. til forafkortede ledninger: en forbindelse fra A over B til C får to.
 Everything	Alt
@@ -2560,6 +2561,7 @@ The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandoerne fra alle plugins efter plugin, med søgning; stjernen fastgør en kommando til fanen Plugins
+The comment or markup is no longer in the project	Kommentaren eller markeringen er ikke længere i projektet
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopien oprettes ud fra den tilstand, der er gemt på projektserveren. Ændringer, som andre brugere endnu ikke har gemt, er ikke med. Sessioner, låse og adgangsrettigheder kopieres ikke; originalen forbliver, som den er.
 The crossed wires get free cores of the cable in order	De krydsede ledninger får kablets ledige ledere i rækkefølge
 The current page belongs to option {}.	Den aktuelle side tilhører option {}.
@@ -2595,6 +2597,7 @@ The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dett
 The logo of the project properties, e.g. the customer's	Logoet fra projektegenskaberne, f.eks. kundens
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logoerne for producenternes kataloger på artikelserveren, ved siden af en artikels detaljer
 The macro library has no page macros (Macros › Save page as macro…).	Makrobiblioteket har ingen sidemakroer (Makroer › Gem side som makro…).
+The macro {} is not a page macro	Makroen {} er ikke en sidemakro
 The messages of the project check go along with the request	Projektkontrollens meddelelser følger med anmodningen
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Visningens midte på siden i mm fra tegneområdets øverste venstre hjørne; ellers ved siden af de andre visninger
 The model declined the request.	Modellen afviste anmodningen.
@@ -2619,15 +2622,18 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastafdækningerne på alle felter i feltrasterne i hver kapsling
 The plugin Check settings is switched off	Pluginet Kontrolindstillinger er slået fra
+The plugin of integration is switched off	Integrationens plugin er slået fra
 The plugin of process engineering is switched off	Procesteknikkens plugin er slået fra
 The plugin of the simulation is switched off	Simuleringens plugin er slået fra
 The plugin of wiring is switched off	Ledningsføringens plugin er slået fra
 The point's coordinates in the coordinate reference system	Punktets koordinater i referencesystemet
 The post; its accessories are the table beams, rails and clamps	Stolpen; dens tilbehør er bordbjælker, skinner og klemmer
 The pre-planning plugin is switched off	Forprojekterings-pluginet er slået fra
+The profile is not there any more	Profilen findes ikke længere
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programmet, som PLC'en kører i simuleringen (struktureret tekst), og dens indgange, udgange og variabler til at iagttage og sætte manuelt
 The project changed since the search.	Projektet er ændret siden søgningen.
 The project check	Projektkontrollen
+The project could not be restored to before this request: {}	Projektet kunne ikke gendannes til før denne anmodning: {}
 The project data is locked by {}: the properties cannot be changed now.	Projektdata er låst af {}: Egenskaberne kan ikke ændres nu.
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID

@@ -244,7 +244,7 @@ fn same_folder(at: &str, other: &str) -> bool {
 }
 
 /// The key of the projects that name no ID ([`project_key`]).
-pub const SHARED_KEY: &str = "*";
+pub const SHARED_KEY: &str = crate::working_copy::SHARED;
 
 /// Where a project folder saved as `chosen` goes: there, if the folder is empty or holds
 /// a project folder already, otherwise into a new folder named like the file.
@@ -332,6 +332,30 @@ fn copy_dir(fs: &dyn FileSystem, from: &Path, to: &Path) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// The project of a project folder or split project whose files are given by their paths in
+/// its folder (`pages/0.3.json`), as a commit of git holds them: `entry` is the name of its
+/// manifest (`.oecproj`) or index (`.oecp`), read as the folder on disk is read. For the
+/// other side of a pull or merge before it is merged (`resolve_client_clash`, [`crate::working_copy::resolve_here`]).
+pub fn read_files(entry: &str, files: &BTreeMap<String, Vec<u8>>) -> Result<Project, String> {
+    if !files.contains_key(entry) {
+        return Err(tr_fmt!("{} is missing at this revision", entry));
+    }
+    let memory = fsys::MemoryFs::shared();
+    let root = Path::new("/folder");
+    for (rel, content) in files {
+        let path = root.join(rel);
+        let written = path.parent().map_or(Ok(()), |dir| memory.create_dir_all(dir)).and_then(|()| memory.write(&path, content));
+        written.map_err(|e| cannot_write(&path, &e))?;
+    }
+    let fs: Fs = memory;
+    let path = root.join(entry);
+    if is_manifest(&path) {
+        ProjectFolder::open_in(&fs, &path)?.peek().map(|loaded| loaded.project)
+    } else {
+        storage::folder::open_in(&*fs, &path).map(|(prj, _)| prj)
+    }
 }
 
 /// An open project folder.
