@@ -61,4 +61,4 @@ Files name no writer version, so this table tells which release a format needs.
 | 3 | 0.1.5 writes its (upstream) format 3 for projects with designations, further aspects, letter codes or mounting planes; the format 3 with hidden object ids is opened from 0.1.6 |
 | 4 to 7 | 0.1.6 (written by its development builds only) |
 | 8 | 0.1.6, which writes it |
-| 9 | the first release with regions (roadmap 2.37), whose structure identifiers are written by row |
+| 9 | the first release with regions (roadmap 2.37), whose structure identifiers are written by row; only a project that holds regions is written in it, every other stays in format 8 |

@@ -95,23 +95,29 @@ Las **regiones** hacen lo mismo con un contorno de cualquier forma: un polígono
 menos tres esquinas que no se cruza a sí mismo. Un dispositivo cuya función principal
 está dentro toma los aspectos que da la región, como en un recuadro de estructura;
 regiones y recuadros se anidan según su geometría, gana el más interior (de dos del
-mismo tamaño la región, luego la añadida primero), y mover un dispositivo dentro o fuera
-de una región lo renombra en el mismo paso de deshacer. Una región también da valores de
-propiedades: una propiedad de usuario de dispositivos o funciones definida con
-`inherit_from_region` toma, para un objeto sin valor propio, el valor de la región más
-interior a su alrededor que tenga uno (las propiedades muestran *De una región que lo
-contiene*); estos valores no se guardan en los objetos, sino que se deducen de dónde
-están. Las regiones se copian, se pegan y se guardan en macros y plantillas de página con
-sus dispositivos. Una región tiene un tipo, el `kind` dado a `add_region`
-(`structure_box` por defecto). La comprobación *Identificadores de estructura* notifica
-los contornos que no son una región (menos de tres esquinas, sin superficie, lados que se
-cruzan); las regiones que se solapan sin que una esté dentro de la otra cuando son de un
-mismo tipo, dan un mismo aspecto o un valor de una misma propiedad; las regiones que
-solapan así un recuadro de estructura cuando ambos fijan un mismo aspecto; los
-dispositivos en el borde común de dos regiones que les dan valores distintos; y los
-dispositivos dentro de una región cuyo identificador tiene otro valor para un aspecto que
-la región da. Las regiones se dibujan con un contorno de trazo y punto; su dibujo en el
-editor vendrá después. Comandos `add_region`, `update_region`, `delete_region`,
+mismo tamaño la región; de dos regiones la añadida primero, de dos recuadros el añadido
+después), y mover un dispositivo dentro o fuera de una región lo renombra en el mismo
+paso de deshacer. Una región también da valores de propiedades: una propiedad de usuario
+de dispositivos, funciones, bornes o puntos de conexión de PLC que permite un valor por
+objeto, definida con `inherit_from_region` toma, para un objeto sin valor propio, el
+valor de la región más interior a su alrededor que tenga uno (las propiedades muestran
+*De una región que lo contiene*); estos valores no se guardan en los objetos, sino que
+se deducen de dónde están. Las regiones se copian, se pegan y se guardan en macros y
+plantillas de página con sus dispositivos. Una región tiene un tipo, el `kind` dado a
+`add_region` (`structure_box` por defecto); por ahora el tipo solo agrupa las regiones
+para la comprobación de solapes, y cada tipo da identificadores de estructura como un
+recuadro de estructura. La comprobación *Identificadores de estructura* notifica los
+contornos que no son una región (menos de tres o más de 1000 esquinas, una esquina que
+no es un número o está a más de 1000000 mm del origen, sin superficie, lados que se
+cruzan, se tocan o se superponen); las regiones que se solapan sin que una esté dentro
+de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una misma
+propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
+mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
+distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
+para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
+punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
+selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+en el formato de archivo 9. Comandos `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
 **Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de
