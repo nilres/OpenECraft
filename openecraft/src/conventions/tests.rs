@@ -425,7 +425,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("production", &["dxf", "dxf_header", "geom", "model", "netlist", "panel", "parts"]),
     ("parts", &["model", "symbols"]),
     ("tables", &["electrical", "index", "inspection", "model", "netlist", "ops", "panel", "parts", "plc", "plugs", "properties", "schema", "sizing", "strips", "symbols", "wirenum"]),
-    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "structure"]),
+    ("revision", &["compare", "geom", "graphics", "model", "properties", "review", "settings", "structure"]),
     ("review", &["geom", "model", "render", "structure", "symbols"]),
     ("compare", &["model", "objectid", "options", "panel", "properties", "revision", "settings", "structure"]),
     ("config", &["macros", "model"]),

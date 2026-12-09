@@ -43,9 +43,8 @@ pub struct History {
 
 impl History {
     pub fn new(prj: &Project) -> History {
-        let limit = crate::settings::undo_steps(prj);
         History {
-            engine: Engine::new(prj.clone()).with_limit(limit),
+            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS),
             undo: Vec::new(),
             redo: Vec::new(),
             state: 1,
@@ -58,7 +57,7 @@ impl History {
             time_ms: 0,
             group: None,
             known: false,
-            limit,
+            limit: MAX_STEPS,
         }
     }
 
@@ -67,8 +66,8 @@ impl History {
         self.limit
     }
 
-    /// Changes the most undo steps kept (the setting changed); steps beyond it are dropped
-    /// now, the oldest first.
+    /// Changes the most undo steps kept (the front ends give `settings::undo_steps`);
+    /// steps beyond it are dropped now, the oldest first.
     pub fn set_limit(&mut self, steps: usize) {
         let steps = steps.max(1);
         if steps == self.limit {
@@ -160,7 +159,6 @@ impl History {
     /// project before. `rev` goes on, so that caches are rebuilt.
     pub fn replace(&mut self, prj: &Project, command: &str) {
         self.engine.replace(self.client, self.origin, command, self.time_ms, prj.clone());
-        self.set_limit(crate::settings::undo_steps(prj));
         self.undo.clear();
         self.redo.clear();
         self.state = self.new_state();

@@ -180,6 +180,9 @@ impl Session {
             }
             None => self.history = Some(History::new(&prj)),
         }
+        if let Some(h) = &mut self.history {
+            h.set_limit(openecraft_core::settings::undo_steps(&prj));
+        }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
         self.archive = None;

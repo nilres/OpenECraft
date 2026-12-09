@@ -68,7 +68,8 @@ fn the_override_identity_is_the_author_of_a_new_revision() {
 fn the_undo_steps_limit_the_history() {
     let mut prj = Project::default();
     assert_eq!(undo_steps(&prj), crate::history::MAX_STEPS);
-    let mut h = with_levels(user(&[(UNDO_STEPS, "3")]), || crate::history::History::new(&prj));
+    let mut h = crate::history::History::new(&prj);
+    h.set_limit(with_levels(user(&[(UNDO_STEPS, "3")]), || undo_steps(&prj)));
     assert_eq!(h.limit(), 3);
     for name in ["A", "B", "C", "D", "E"] {
         prj.info.name = name.into();

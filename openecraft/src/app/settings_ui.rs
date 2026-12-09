@@ -727,7 +727,7 @@ impl App {
             for (key, mut n, range) in [(UNDO_STEPS, settings::undo_steps(&self.session.prj), 1..=10_000), (RECENT_PROJECTS, settings::recent_projects(), 0..=100)] {
                 let level = if key == RECENT_PROJECTS { settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l) } else { settings::resolve(&self.session.prj, key).1 };
                 ui.label(name(key));
-                if ui.add_enabled(can, egui::DragValue::new(&mut n).range(range)).changed() {
+                if ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false)).changed() {
                     write = Some((key, n.to_string()));
                 }
                 ui.weak(origin_text(level));

@@ -280,7 +280,8 @@ impl Session {
         let working = work(&mut prj, file_name.as_deref());
         let mut copies = CopyNotice::default();
         copies.check(file_name.as_deref().map(std::path::Path::new));
-        let history = History::new(&prj);
+        let mut history = History::new(&prj);
+        history.set_limit(openecraft_core::settings::undo_steps(&prj));
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
@@ -351,6 +352,7 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.history.replace(&self.prj, "replace_project");
+        self.history.set_limit(openecraft_core::settings::undo_steps(&self.prj));
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.mark_saved();
