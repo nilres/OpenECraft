@@ -1296,6 +1296,7 @@ Page {} is locked	Stránka {} je uzamčena
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Stránka {}: identifikátor struktury stránky, rámečku struktury nebo oblasti odkazuje na řádek {}, který v souboru chybí: nastavte jej znovu
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}

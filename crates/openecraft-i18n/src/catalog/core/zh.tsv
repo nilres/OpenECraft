@@ -1239,6 +1239,7 @@ Page {} is locked	页 {} 已锁定
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	页 {}：页、结构框或区域的结构标识符指向文件中缺少的行 {}：请重新设置
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}

@@ -1296,6 +1296,7 @@ Page {} is locked	La pagina {} è bloccata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
 Page {} shows an enclosure that no longer exists	La pagina {} mostra un armadio che non esiste più
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: un identificatore di struttura della pagina, di un riquadro di struttura o di una regione indica la riga {}, che manca nel file: impostarlo di nuovo
 Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esiste più
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}

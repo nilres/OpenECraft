@@ -1296,6 +1296,7 @@ Page {} is locked	A(z) {} oldal zárolva van
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	{}. oldal: az oldal, egy struktúrakeret vagy egy tartomány struktúraazonosítója a(z) {}. sorra hivatkozik, amely hiányzik a fájlból: állítsa be újra
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}

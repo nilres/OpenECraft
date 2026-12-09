@@ -1296,6 +1296,7 @@ Page {} is locked	Сторінку {} заблоковано
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Сторінка {}: ідентифікатор структури сторінки, рамки структури або області посилається на рядок {}, якого немає у файлі: задайте його знову
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
