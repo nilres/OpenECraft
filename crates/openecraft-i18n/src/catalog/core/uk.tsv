@@ -1322,6 +1322,7 @@ Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
 Part numbers	Номери виробів
+Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
 Partition {}	Перегородка {}
@@ -1931,6 +1932,7 @@ The option needs a name	Опції потрібна назва
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
+The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів

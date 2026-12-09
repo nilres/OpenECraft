@@ -415,7 +415,10 @@ No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
 No station {}	Немає станції {}
 No such PV array	Немає такого фотоелектричного поля
+No such building	Немає такої будівлі
+No such level	Немає такого рівня
 No such page	Такої сторінки немає
+No such roof	Немає такого даху
 No such section	Такого розділу немає
 No symbol with id {}	Немає символу з ідентифікатором {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
@@ -584,6 +587,7 @@ Reason for the test	Причина випробування
 Rectangle	Прямокутник
 Rectangular	Прямокутний
 Redo	Повторити
+Reference drawings	Опорні креслення
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Позначення (J1) або префікси позначень (J) компонентів, контакти яких стають точками підключення, через кому (за замовчуванням: роз’єми)
 Refresh	Оновити
 Register entry	Запис у реєстрі

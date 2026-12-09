@@ -297,6 +297,7 @@ Boxes	Коробки
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Відключна здатність щодо струму короткого замикання на кожному захисному пристрої мережі, вимкнення за найменшого струму замикання в кінці його кола, стійкість кабелів до короткого замикання та селективність із пристроєм, розташованим вище за схемою.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Міст: чотири проводи; з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Переносить вікна панелей на монітор головного вікна (після від'єднання монітора)
+Build {}	Збірка {}
 Building {} added with a level at ground level	Будівлю {} додано з поверхом на рівні землі
 Building {} at x {} m, z {} m	Будівля {} у x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Будівля {} у x {} м, z {} м, повернута на {}°
@@ -1995,7 +1996,6 @@ Reference drawing {} placed: {} drawing elements	Опорне креслення
 Reference drawing {} placed: {} drawing elements (not shown: {})	Опорне креслення {} розміщено: елементів креслення: {} (не показано: {})
 Reference drawing {} read again: {} drawing elements	Опорне креслення {} прочитано знову: елементів креслення: {}
 Reference drawing {} read again: {} drawing elements (not shown: {})	Опорне креслення {} прочитано знову: елементів креслення: {} (не показано: {})
-Reference drawings	Опорні креслення
 Reference drawing…	Опорне креслення…
 Reference point	Опорна точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорну точку розміщено в x {} м, z {} м; введіть її координати на панелі Будівлі
@@ -2621,7 +2621,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
+The plugin Buildings is switched off	Плагін «Будівлі» вимкнено
 The plugin Check settings is switched off	Плагін «Налаштування перевірки» вимкнено
+The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
 The plugin of integration is switched off	Плагін інтеграції вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено

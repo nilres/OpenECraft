@@ -297,6 +297,7 @@ Boxes	Puszki
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Zdolność wyłączania w odniesieniu do prądu zwarciowego w każdym urządzeniu zabezpieczającym sieci, wyłączenie przy najmniejszym prądzie zwarcia na końcu jego obwodu, wytrzymałość zwarciowa kabli i selektywność względem urządzenia zabezpieczającego przed nim.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Mostek: cztery przewody; połączenie wchodzi z jednej strony i idzie do trzech pozostałych, najpierw do przeciwległej
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Przenosi okna paneli na monitor okna głównego (po odłączeniu monitora)
+Build {}	Kompilacja {}
 Building {} added with a level at ground level	Dodano budynek {} z kondygnacją na poziomie terenu
 Building {} at x {} m, z {} m	Budynek {} w x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budynek {} w x {} m, z {} m, obrócony o {}°
@@ -1997,7 +1998,6 @@ Reference drawing {} placed: {} drawing elements	Rysunek referencyjny {} umieszc
 Reference drawing {} placed: {} drawing elements (not shown: {})	Rysunek referencyjny {} umieszczony: elementów rysunku: {} (niepokazane: {})
 Reference drawing {} read again: {} drawing elements	Rysunek referencyjny {} wczytany ponownie: elementów rysunku: {}
 Reference drawing {} read again: {} drawing elements (not shown: {})	Rysunek referencyjny {} wczytany ponownie: elementów rysunku: {} (niepokazane: {})
-Reference drawings	Rysunki referencyjne
 Reference drawing…	Rysunek referencyjny…
 Reference point	Punkt odniesienia
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punkt odniesienia umieszczony w x {} m, z {} m; wprowadź jego współrzędne w panelu Budynki
@@ -2623,7 +2623,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Osłona pola z tworzywa; bez niej widać ramę, szyny i okablowanie za nią
 The plastic covers of all panels of the field grid of this enclosure	Osłony z tworzywa wszystkich pól siatki pól tej obudowy
 The plastic covers of all panels of the field grids of every enclosure	Osłony z tworzywa wszystkich pól siatek pól każdej obudowy
+The plugin Buildings is switched off	Wtyczka Budynki jest wyłączona
 The plugin Check settings is switched off	Wtyczka Ustawienia kontroli jest wyłączona
+The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin of integration is switched off	Wtyczka integracji jest wyłączona
 The plugin of process engineering is switched off	Wtyczka inżynierii procesowej jest wyłączona
 The plugin of the simulation is switched off	Wtyczka symulacji jest wyłączona

@@ -264,8 +264,10 @@ fn archive_info(_: &mut Session, a: &Args) -> Result<Value, String> {
 
 fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = Path::new(a.req("path"));
-    let (prj, conv, is_archive) = crate::session::read_project(path)?;
     let format = a.str("format");
+    // A project folder converted in place is saved over next; any other source is only read.
+    let in_place = layout::is_manifest(path) && matches!(format, None | Some(layout::EXT)) && a.str("output").is_none_or(|o| Path::new(o) == path);
+    let (prj, conv, is_archive) = if in_place { crate::session::read_project_to_write(path)? } else { crate::session::read_project(path)? };
     if let Some(f) = format.filter(|f| !FORMATS.contains(f)) {
         return Err(tr_fmt!("Unknown format {}: give oec, oecproj, oecp or oecz", f));
     }

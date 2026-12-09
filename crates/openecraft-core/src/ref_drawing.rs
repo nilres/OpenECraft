@@ -210,7 +210,7 @@ pub enum Owner {
 
 /// All reference drawings of the project: those of the pages, then those of the levels.
 pub fn all(prj: &Project) -> Vec<(Owner, &RefDrawing)> {
-    let pages = prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.ref_drawings.iter().map(move |r| (Owner::Page(i), r)));
+    let pages = prj.pages.iter().enumerate().flat_map(|(i, pg)| pg.graphics().ref_drawings().iter().map(move |r| (Owner::Page(i), r)));
     let levels = prj.layout.buildings.iter().flat_map(|b| b.levels.iter()).flat_map(|l| l.ref_drawings.iter().map(move |r| (Owner::Level(l.id), r)));
     pages.chain(levels).collect()
 }
@@ -218,7 +218,7 @@ pub fn all(prj: &Project) -> Vec<(Owner, &RefDrawing)> {
 /// The reference drawings of a page or a level.
 pub fn of(prj: &Project, owner: Owner) -> &[RefDrawing] {
     match owner {
-        Owner::Page(i) => prj.pages.get(i).map_or(&[], |pg| &pg.ref_drawings),
+        Owner::Page(i) => prj.pages.get(i).map_or(&[], |pg| pg.graphics().ref_drawings()),
         Owner::Level(id) => prj.layout.buildings.iter().flat_map(|b| b.levels.iter()).find(|l| l.id == id).map_or(&[], |l| &l.ref_drawings),
     }
 }
@@ -226,7 +226,7 @@ pub fn of(prj: &Project, owner: Owner) -> &[RefDrawing] {
 /// The reference drawings of a page or a level to change.
 pub fn of_mut(prj: &mut Project, owner: Owner) -> Option<&mut Vec<RefDrawing>> {
     match owner {
-        Owner::Page(i) => prj.pages.get_mut(i).map(|pg| &mut pg.ref_drawings),
+        Owner::Page(i) => prj.pages.get_mut(i).map(|pg| pg.graphics_mut().ref_drawings_mut()),
         Owner::Level(id) => prj.layout.buildings.iter_mut().flat_map(|b| b.levels.iter_mut()).find(|l| l.id == id).map(|l| &mut l.ref_drawings),
     }
 }

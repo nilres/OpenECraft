@@ -297,6 +297,7 @@ Boxes	Krabice
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Vypínací schopnost vůči zkratovému proudu u každého ochranného přístroje sítě, odpojení při nejnižším poruchovém proudu na konci jeho obvodu, zkratová odolnost kabelů a selektivita s předřazeným přístrojem.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Most: čtyři vodiče; spojení přichází z jedné strany a jde ke třem ostatním, nejprve k protilehlé
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Přenese okna panelů na monitor hlavního okna (po odpojení monitoru)
+Build {}	Sestavení {}
 Building {} added with a level at ground level	Budova {} přidána s podlažím v úrovni terénu
 Building {} at x {} m, z {} m	Budova {} na x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Budova {} na x {} m, z {} m, otočená o {}°
@@ -1996,7 +1997,6 @@ Reference drawing {} placed: {} drawing elements	Referenční výkres {} umíst�
 Reference drawing {} placed: {} drawing elements (not shown: {})	Referenční výkres {} umístěn: prvků výkresu: {} (nezobrazeno: {})
 Reference drawing {} read again: {} drawing elements	Referenční výkres {} znovu načten: prvků výkresu: {}
 Reference drawing {} read again: {} drawing elements (not shown: {})	Referenční výkres {} znovu načten: prvků výkresu: {} (nezobrazeno: {})
-Reference drawings	Referenční výkresy
 Reference drawing…	Referenční výkres…
 Reference point	Referenční bod
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenční bod umístěn v x {} m, z {} m; zadejte jeho souřadnice v panelu Budovy
@@ -2622,7 +2622,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Plastový kryt pole; bez něj je vidět rám, lišty a zapojení za ním
 The plastic covers of all panels of the field grid of this enclosure	Plastové kryty všech polí mřížky polí této skříně
 The plastic covers of all panels of the field grids of every enclosure	Plastové kryty všech polí mřížek polí každé skříně
+The plugin Buildings is switched off	Zásuvný modul Budovy je vypnutý
 The plugin Check settings is switched off	Zásuvný modul Nastavení kontroly je vypnutý
+The plugin Project management is switched off	Zásuvný modul Správa projektů je vypnutý
 The plugin of integration is switched off	Plugin integrace je vypnutý
 The plugin of process engineering is switched off	Plugin procesní techniky je vypnutý
 The plugin of the simulation is switched off	Plugin simulace je vypnutý

@@ -475,6 +475,7 @@ Length of a shield pigtail in mm	Délka pigtailu stínění v mm
 Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
+Library items	Položky knihovny
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
 Line in the source language	Řádek ve zdrojovém jazyce
 Line-to-line voltage in V	Sdružené napětí ve V
@@ -508,6 +509,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Vypíše prvky rozvržení rozváděče v pořadí montáže s místem, velikostí, artiklem a stavem montáže
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Vypíše třídy písmenných kódů s písmeny jejich symbolů a jejich kódem v systému projektu
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Vypíše položky knihovny projektu s druhem, klíčem, ID a hashem obsahu; hash se mění s každou změnou položky, včetně přejmenování, pokud položka obsahuje svůj název
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the pages of the project	Vypíše stránky projektu
@@ -714,6 +716,7 @@ Only lines without a translation into this language	Jen řádky bez překladu do
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
+Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
@@ -1116,6 +1119,7 @@ The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The items would leave the page	Prvky by opustily stránku
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
 The length must not be negative	Délka nesmí být záporná
+The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
 The message text, kept for the list of accepted messages	Text hlášení, uchovaný pro seznam přijatých hlášení
@@ -1192,6 +1196,7 @@ Unknown insulation: {}	Neznámá izolace: {}
 Unknown jump style: {}	Neznámý styl přeskoku: {}
 Unknown jumper kind: {}	Neznámý druh propojky: {}
 Unknown jumping wire: {}	Neznámý přeskakující vodič: {}
+Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
 Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}
 Unknown labels: {}	Neznámé popisky: {}

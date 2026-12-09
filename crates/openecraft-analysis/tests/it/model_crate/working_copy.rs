@@ -396,6 +396,28 @@ fn the_record_keeps_the_larger_counters_of_the_apps_that_share_it() {
     let _ = std::fs::remove_dir_all(&dir);
 }
 
+#[cfg(unix)]
+#[test]
+fn the_record_is_readable_by_the_user_alone() {
+    use std::os::unix::fs::PermissionsExt;
+    let dir = std::env::temp_dir().join(format!("openecraft-core-{}-private", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let path = dir.join(FILE);
+    let mode = |path: &std::path::Path| std::fs::metadata(path).unwrap().permissions().mode() & 0o777;
+    Computer::load(&path).unwrap();
+    assert_eq!(mode(&path), 0o600);
+    // A record an older version wrote readable by others is made private when it is read
+    // (`Computer::load`, which `install_file` calls), before it is next written.
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
+    Computer::load(&path).unwrap();
+    assert_eq!(mode(&path), 0o600);
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o644)).unwrap();
+    Computer::load(&path).unwrap().save(&path).unwrap();
+    assert_eq!(mode(&path), 0o600);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// What the places in `there` hold: the project, anything else is gone.
 fn there(places: &'static [&'static str]) -> impl Fn(&str) -> Held {
     move |p: &str| if places.contains(&p) { Held::Project } else { Held::Gone }

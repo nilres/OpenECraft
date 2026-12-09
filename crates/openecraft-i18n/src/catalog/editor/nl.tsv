@@ -297,6 +297,7 @@ Boxes	Dozen
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Uitschakelvermogen ten opzichte van de kortsluitstroom bij elk beveiligingsapparaat van het net, uitschakeling bij de laagste foutstroom aan het einde van de stroomkring, kortsluitvastheid van de kabels en selectiviteit met het voorgeschakelde apparaat.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brug: vier draden; de verbinding komt aan één zijde binnen en gaat naar de drie andere, eerst de tegenoverliggende
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Haalt de vensters van de deelvensters naar de monitor van het hoofdvenster (nadat een monitor is losgekoppeld)
+Build {}	Build {}
 Building {} added with a level at ground level	Gebouw {} toegevoegd met een verdieping op maaiveldhoogte
 Building {} at x {} m, z {} m	Gebouw {} op x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Gebouw {} op x {} m, z {} m, {}° gedraaid
@@ -1996,7 +1997,6 @@ Reference drawing {} placed: {} drawing elements	Referentietekening {} geplaatst
 Reference drawing {} placed: {} drawing elements (not shown: {})	Referentietekening {} geplaatst: {} tekenelementen (niet getoond: {})
 Reference drawing {} read again: {} drawing elements	Referentietekening {} opnieuw ingelezen: {} tekenelementen
 Reference drawing {} read again: {} drawing elements (not shown: {})	Referentietekening {} opnieuw ingelezen: {} tekenelementen (niet getoond: {})
-Reference drawings	Referentietekeningen
 Reference drawing…	Referentietekening…
 Reference point	Referentiepunt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referentiepunt geplaatst op x {} m, z {} m; voer de coördinaten in het venster Gebouwen in
@@ -2622,7 +2622,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	De kunststof afdekking van het veld; zonder ziet men het frame, de rails en de bedrading erachter
 The plastic covers of all panels of the field grid of this enclosure	De kunststof afdekkingen van alle velden van het veldraster van deze behuizing
 The plastic covers of all panels of the field grids of every enclosure	De kunststof afdekkingen van alle velden van de veldrasters van elke behuizing
+The plugin Buildings is switched off	De plugin Gebouwen is uitgeschakeld
 The plugin Check settings is switched off	De plugin Controle-instellingen is uitgeschakeld
+The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
 The plugin of integration is switched off	De plugin van de integratie is uitgeschakeld
 The plugin of process engineering is switched off	De plugin van de procestechniek is uitgeschakeld
 The plugin of the simulation is switched off	De plugin van de simulatie is uitgeschakeld

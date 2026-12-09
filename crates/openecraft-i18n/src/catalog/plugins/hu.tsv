@@ -475,6 +475,7 @@ Length of a shield pigtail in mm	Az árnyékolás-pigtail hossza mm-ben
 Letter-code class (list_letter_codes), e.g. relay	Betűkód-osztály (list_letter_codes), pl. relay
 Library id or customer rule set name to no longer verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján már nem kell ellenőrizni
 Library id or customer rule set name to verify against	A könyvtár azonosítója vagy az ügyfél-szabálykészlet neve, amely alapján ellenőrizni kell
+Library items	Könyvtárelemek
 Library the symbols are listed under (default: KiCad)	A könyvtár, amely alatt a szimbólumok megjelennek (alapértelmezett: KiCad)
 Line in the source language	Sor a forrásnyelven
 Line-to-line voltage in V	Vonali feszültség V-ban
@@ -508,6 +509,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Felsorolja a szekrényelrendezés elemeit szerelési sorrendben, hellyel, mérettel, alkatrésszel és szerelési állapottal
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Felsorolja a feliratozóprogramokhoz való feliratozási sémákat (beépítetteket és a projekt sémáit), valamint a kiválasztottat
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Felsorolja a projekt könyvtárelemeit fajtával, kulccsal, azonosítóval és tartalom-hash-sel; a hash az elem minden változásával változik, átnevezéskor is, ha az elem tartalmazza a nevét
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the pages of the project	Felsorolja a projekt oldalait
@@ -714,6 +716,7 @@ Only lines without a translation into this language	Csak az erre a nyelvre le ne
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
+Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
@@ -1116,6 +1119,7 @@ The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The items would leave the page	Az elemek kikerülnének az oldalról
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	A projekt kulcsa a számítógép nyilvántartásában, amely alatt a feladott számokat rögzítik (alapértelmezés: a projekt, amelyhez a számítógép azonosítója tartozik)
 The length must not be negative	A hossz nem lehet negatív
+The library items of the project with their IDs and content hashes	A projekt könyvtárelemei azonosítóikkal és tartalom-hash-eikkel
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
 The message text, kept for the list of accepted messages	Az üzenet szövege, az elfogadott üzenetek listájához megőrizve
@@ -1192,6 +1196,7 @@ Unknown insulation: {}	Ismeretlen szigetelés: {}
 Unknown jump style: {}	Ismeretlen átugrási stílus: {}
 Unknown jumper kind: {}	Ismeretlen áthidalástípus: {}
 Unknown jumping wire: {}	Ismeretlen átugró vezeték: {}
+Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}
 Unknown kind: {}	Ismeretlen típus: {}
 Unknown labels: {}	Ismeretlen feliratok: {}

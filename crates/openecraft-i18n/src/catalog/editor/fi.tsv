@@ -297,6 +297,7 @@ Boxes	Rasiat
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Katkaisukyky oikosulkuvirtaa vastaan verkon jokaisessa suojalaitteessa, poiskytkentä pienimmällä vikavirralla piirin lopussa, kaapelien oikosulkukestoisuus ja selektiivisyys edeltävään laitteeseen.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Silta: neljä johdinta; liitos tulee yhdeltä sivulta ja jatkuu kolmelle muulle, ensin vastakkaiselle
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Tuo ruutujen ikkunat pääikkunan näytölle (kun näyttö on irrotettu)
+Build {}	Koontiversio {}
 Building {} added with a level at ground level	Rakennus {} lisätty, kerros maan tasolla
 Building {} at x {} m, z {} m	Rakennus {} kohdassa x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Rakennus {} kohdassa x {} m, z {} m, käännetty {}°
@@ -2017,7 +2018,6 @@ Reference drawing {} placed: {} drawing elements	Viitepiirustus {} sijoitettu: {
 Reference drawing {} placed: {} drawing elements (not shown: {})	Viitepiirustus {} sijoitettu: {} piirustuselementtiä (ei näytetä: {})
 Reference drawing {} read again: {} drawing elements	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä
 Reference drawing {} read again: {} drawing elements (not shown: {})	Viitepiirustus {} luettu uudelleen: {} piirustuselementtiä (ei näytetä: {})
-Reference drawings	Viitepiirustukset
 Reference drawing…	Viitepiirustus…
 Reference point	Vertailupiste
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Vertailupiste sijoitettu kohtaan x {} m, z {} m; anna sen koordinaatit Rakennukset-paneelissa
@@ -2652,6 +2652,8 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Kentän muovisuojus; ilman sitä näkyvät runko, kiskot ja niiden takana oleva johdotus
 The plastic covers of all panels of the field grid of this enclosure	Tämän kotelon kenttäruudukon kaikkien kenttien muovisuojukset
 The plastic covers of all panels of the field grids of every enclosure	Jokaisen kotelon kenttäruudukoiden kaikkien kenttien muovisuojukset
+The plugin Project management is switched off	Liitännäinen Projektinhallinta on poistettu käytöstä
+The plugin Buildings is switched off	Liitännäinen Rakennukset on poistettu käytöstä
 The plugin of integration is switched off	Integraation laajennus on poistettu käytöstä
 The plugin of process engineering is switched off	Prosessitekniikan laajennus on poistettu käytöstä
 The plugin of the simulation is switched off	Simulaation laajennus on poistettu käytöstä

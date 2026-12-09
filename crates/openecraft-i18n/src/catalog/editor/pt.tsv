@@ -297,6 +297,7 @@ Boxes	Caixas
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacidade de interrupção em relação à corrente de curto-circuito em cada dispositivo de proteção da rede, seccionamento com a menor corrente de falta no fim de seu circuito, suportabilidade a curto-circuito dos cabos e seletividade com o dispositivo a montante.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quatro fios; a conexão entra por um lado e vai para os outros três, primeiro para o lado oposto
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Traz as janelas dos painéis para o monitor da janela principal (depois de um monitor ser desligado)
+Build {}	Compilação {}
 Building {} added with a level at ground level	Edifício {} adicionado com um piso ao nível do solo
 Building {} at x {} m, z {} m	Edifício {} em x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edifício {} em x {} m, z {} m, girado {}°
@@ -1996,7 +1997,6 @@ Reference drawing {} placed: {} drawing elements	Desenho de referência {} posic
 Reference drawing {} placed: {} drawing elements (not shown: {})	Desenho de referência {} posicionado: {} elementos de desenho (não mostrados: {})
 Reference drawing {} read again: {} drawing elements	Desenho de referência {} lido novamente: {} elementos de desenho
 Reference drawing {} read again: {} drawing elements (not shown: {})	Desenho de referência {} lido novamente: {} elementos de desenho (não mostrados: {})
-Reference drawings	Desenhos de referência
 Reference drawing…	Desenho de referência…
 Reference point	Ponto de referência
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Ponto de referência colocado em x {} m, z {} m; insira suas coordenadas no painel Edifícios
@@ -2622,7 +2622,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
+The plugin Buildings is switched off	O plugin Edifícios está desativado
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
+The plugin Project management is switched off	O plug-in Gerenciamento de projetos está desativado
 The plugin of integration is switched off	O plug-in da integração está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado

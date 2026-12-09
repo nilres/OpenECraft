@@ -80,7 +80,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
   `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
-  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien und das Wörterbuch in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien und des Wörterbuchs (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) und behält seine übrigen Zeilen. Grenzen: Die Dateien einer Änderung werden nacheinander
+  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien und das Wörterbuch in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien und des Wörterbuchs (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) und behält seine übrigen Zeilen. Eine schon vorhandene `.gitignore` erhält die ihr fehlenden Zeilen von `/journal/` und `/backup.oecz` und behält ihre übrigen Zeilen; `.cache/` enthält eine eigene `.gitignore`, die alles darin auslässt. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
@@ -97,7 +97,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `backup.oecz`, die bei der ersten Änderung eines späteren Tages ersetzt wird; die
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
-  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`).
+  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest die Dateien und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
@@ -307,14 +307,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   beginnen, `*` alle (z. B. `core,panel*,parts_*`).
 - Jedes Werkzeug des MCP-Servers hat einen Titel (seinen Namen in Wörtern) und
   Annotationen, nach denen ein Client entscheidet, ob er seinen Benutzer vor einem
-  Aufruf fragt: `readOnlyHint` für ein Werkzeug, das nichts ändert (`list_…`, `get_…`,
+  Aufruf fragt: `readOnlyHint` für ein Werkzeug, das nichts am Projekt ändert (`list_…`, `get_…`,
   `check`, `parts_search` und andere), `destructiveHint` für eines, das ändern, ersetzen
   oder entfernen kann, was da ist (ein Werkzeug, das eine Datei schreiben kann, gehört
   dazu), `openWorldHint` für eines, das den Artikelserver, Autodesk Vault oder das Programm
   eines externen Plugins erreicht.
 - Ohne Artikelserver verwenden `parts_search` und `parts_get` die Artikel des Projekts
   und den eingebauten Katalog (`parts_search --local` immer), und `assign_part` nennt
-  ähnliche Artikel für eine Nummer, die es nicht kennt.
+  ähnliche Artikel für eine Nummer, die es nicht kennt. Eine Suche mit Wörtern in einem
+  Projektordner geht über den Suchcache `.cache/parts-index.json`, den sie anlegt oder
+  aktualisiert (mit einer `.cache/.gitignore`): die einzigen Dateien, die sie schreibt,
+  kein Teil des Projekts und aus den Artikeldateien neu aufgebaut, wenn sie fehlen.
 - `new_project --path` ersetzt keine vorhandene Datei, sofern nicht `overwrite`
   angegeben ist. `search_projects` durchsucht den aktuellen Ordner, sofern keine
   Datenbank und kein Ordner angegeben ist.

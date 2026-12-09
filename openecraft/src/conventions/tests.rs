@@ -479,7 +479,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "fsys", "model", "objectid", "parallel"]),
-    ("store", &["archive", "engine", "fsys", "model", "storage", "uuid", "working_copy", "zip"]),
+    ("store", &["archive", "engine", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
@@ -1109,7 +1109,7 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`renumber!(shapes, …)` expands to `pg.shapes`). The readers move crate by crate;
+/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
 /// the last part makes the fields private.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 

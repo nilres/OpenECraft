@@ -475,6 +475,7 @@ Length of a shield pigtail in mm	Lengte van een afschermingspigtail in mm
 Letter-code class (list_letter_codes), e.g. relay	Lettercodeklasse (list_letter_codes), bijv. relay
 Library id or customer rule set name to no longer verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen niet meer moet worden geverifieerd
 Library id or customer rule set name to verify against	Bibliotheek-id of naam van de klantspecifieke regelset waartegen moet worden geverifieerd
+Library items	Bibliotheekitems
 Library the symbols are listed under (default: KiCad)	Bibliotheek waaronder de symbolen worden vermeld (standaard: KiCad)
 Line in the source language	Regel in de brontaal
 Line-to-line voltage in V	Spanning tussen de fasen in V
@@ -508,6 +509,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Toont de elementen van de kastlay-out in montagevolgorde met plaats, afmeting, artikel en montagestatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Toont de markeringsschema's voor markeringsprogramma's (ingebouwd en van het project) en het geselecteerde schema
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Toont de lettercodeklassen met de letters van hun symbolen en hun code in het schema van het project
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Toont de bibliotheekitems van het project met soort, sleutel, ID en inhoudshash; de hash verandert bij elke wijziging van het item, ook bij een nieuwe naam als het item zijn naam bevat
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
@@ -714,6 +716,7 @@ Only lines without a translation into this language	Alleen regels zonder vertali
 Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, niets wijzigen
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
+Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
@@ -1116,6 +1119,7 @@ The format xlsx needs a path	De indeling xlsx vereist een pad
 The items would leave the page	De elementen zouden buiten de pagina komen
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	De sleutel van het project in het register van deze computer, waaronder de opgegeven nummers worden vastgelegd (standaard: het project waartoe de computer-ID behoort)
 The length must not be negative	De lengte mag niet negatief zijn
+The library items of the project with their IDs and content hashes	De bibliotheekitems van het project met hun ID's en inhoudshashes
 The line of a crossing is vertical or horizontal, not {}	De lijn van een kruising is vertical of horizontal, niet {}
 The linked file, relative to the project folder or absolute	Het gekoppelde bestand, relatief aan de projectmap of absoluut
 The message text, kept for the list of accepted messages	De meldingstekst, bewaard voor de lijst met geaccepteerde meldingen
@@ -1192,6 +1196,7 @@ Unknown insulation: {}	Onbekende isolatie: {}
 Unknown jump style: {}	Onbekende sprongstijl: {}
 Unknown jumper kind: {}	Onbekende brugsoort: {}
 Unknown jumping wire: {}	Onbekende springende draad: {}
+Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}
 Unknown kind: {}	Onbekende soort: {}
 Unknown labels: {}	Onbekende labels: {}

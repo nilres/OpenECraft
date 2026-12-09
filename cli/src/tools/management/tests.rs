@@ -385,6 +385,25 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert!(!dir.join("other.oecz.format0.bak").exists());
 }
 
+#[test]
+fn a_project_folder_converted_to_another_file_keeps_no_open_cache() {
+    let dir = temp_dir("mgmt-cache");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolderStore::create(&manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let cache = dir.join("plant").join(openecraft_core::store::cache::DIR);
+    let mut s = session();
+    let ctx = openecraft_core::store::cache::Context::new(b"the user's secret", "test build");
+    openecraft_core::store::layout::with_open_cache(ctx, || {
+        // Converted into a project file: the folder is only read.
+        run(&mut s, "convert_project", json!({ "path": manifest.display().to_string(), "format": "oec" })).unwrap();
+        assert!(dir.join("plant").join("Plant.oec").is_file());
+        assert!(!cache.exists(), "a read for another file writes no open cache");
+        // Converted in place: the save writes it.
+        run(&mut s, "convert_project", json!({ "path": manifest.display().to_string() })).unwrap();
+        assert!(cache.is_dir(), "the save over the folder writes the open cache");
+    });
+}
+
 /// The files of a project folder after a merge of `ours` and `theirs` from `base` as git
 /// merges them with the merge driver ([`merge::merge_files`]), and the conflicts, also the
 /// client files the driver refuses ([`merge::client_clash`]).

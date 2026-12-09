@@ -32,6 +32,7 @@ pub fn builtin() -> Vec<Check> {
     vec![
         reading("devices", tr_const!("Devices and connection points"), &[Area::Pages, Area::Rest, Area::Forms, Area::Template, Area::Index, Area::Netlist], |prj, rd| check(prj, rd.index(), rd.netlist())),
         entry("accessories", tr_const!("Part accessories"), |prj, an| check_accessories(prj, &an.index)),
+        Check::declared("part_number_case", tr_const!("Part numbers that differ only in case"), |prj| prj.parts.iter().map(|p| p.number.clone()).collect::<Vec<_>>(), |numbers| check_part_number_case(numbers)),
         entry("mounting_pages", tr_const!("Mounting layout pages"), |prj, _| check_layout(prj)),
         entry("busbars", tr_const!("Busbar systems"), |prj, an| openecraft_core::panel::busbars::problems(prj, &an.netlist)),
         entry("wires", tr_const!("Cables and wire numbers"), |prj, an| check_wires(prj, &an.netlist, &an.open)),
@@ -132,6 +133,23 @@ fn check_routing(routing: &openecraft_core::routing3d::Routing) -> Vec<Issue> {
         v.push(openecraft_core::issue!(Severity::Info, None, "{} frozen routes changed their length", routing.changes.len()));
     }
     v
+}
+
+/// Part numbers of the project that differ only in case: one issue per group, the numbers in
+/// the order of the parts. Their files are kept apart (`storage::part_file`), but a search or a
+/// system that ignores case takes them for one part.
+fn check_part_number_case(numbers: &[String]) -> Vec<Issue> {
+    let mut groups: BTreeMap<String, Vec<&str>> = BTreeMap::new();
+    for number in numbers {
+        // Upper case first: `STRASSE` and `Straße` are one number where numbers are compared in upper case.
+        let group = groups.entry(number.to_uppercase().to_lowercase()).or_default();
+        if !group.contains(&number.as_str()) {
+            group.push(number);
+        }
+    }
+    let mut groups: Vec<Vec<&str>> = groups.into_values().filter(|g| g.len() > 1).collect();
+    groups.sort_by_key(|g| numbers.iter().position(|n| n == g[0]));
+    groups.into_iter().map(|g| openecraft_core::issue!(Severity::Warning, None, "The part numbers {} differ only in case", g.join(", "))).collect()
 }
 
 /// Project texts without a translation into a target language.

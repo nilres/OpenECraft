@@ -1261,6 +1261,7 @@ Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
+Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1852,6 +1853,7 @@ The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
+The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点

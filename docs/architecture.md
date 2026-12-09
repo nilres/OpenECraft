@@ -255,9 +255,17 @@ Layers, bottom up (a module may use its own layer and the layers below):
    pictures, reference drawings, the document of a document page) in `pages/<id>.graphics.json` beside the page
    file ([storage.md](architecture/storage.md)); `storage/library` writes the items of a project's library, one file each in
    the same form; `storage::merge` is the merge driver, record by record; `storage::stamps` is the one table of file
-   stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with), `store` (`ProjectStore`: a project
+   stamps, size, times and BLAKE3 hash, that `.oecp` tracking and the project folder check the disk with;
+   `storage::sections` is the project in sections, the engineering of each page file and the rest of the project
+   as the converted model in the store form, encoded in JSON and decoded on all threads), `store` (`ProjectStore`: a project
    as a store of changesets, with a memory and a split folder backend and the conformance
-   suite every backend runs; `store/layout` is the project folder `Name.oecproj`:
+   suite every backend runs; `store/cache` is the open cache of a project folder, `.cache/open-<key>.bin` (a file per user, `.cache/` ignoring itself): a header
+   with the cache format, program version, build ID (`OPENECRAFT_BUILD_ID`), layouts, codec and folder, a hash keyed
+   by a secret of the user, the stamps of the files and the sections, read when every file holds its stamp and
+   written anew otherwise, never an error; `store/parts_index` is the search index of the part files of a project folder in
+   `.cache/parts-index.json`, a cache rebuilt from them, opened by
+   `ProjectFolderStore::parts_index` and read by `parts_search` and the parts pane's text filter of the project's
+   parts ([storage.md](architecture/storage.md)); `store/layout` is the project folder `Name.oecproj`:
    manifest with name, format, layout, project ID and standards, `project.json`,
    `pages/`, `data/`, `documents/`, `models/` and `library/general/<kind>/<stem>.json` (a part in
    the folder of its prefix, `library/general/part/SIE/3RT2015-1BB41.json`)
@@ -488,7 +496,10 @@ on every machine.
     cargo bench -p openecraft-analysis --bench speed -- 5000     # one size
 
 `crates/openecraft-analysis/benches/speed.rs` (no benchmark crate: the median of a few runs of a
-closure) measures opening (read the JSON, build the analysis), an edit of a symbol with the
+closure) measures opening (read the JSON, build the analysis; and a project folder of the
+project opened as the published builds open it, with the open cache: from its files, which
+writes the cache, from the cache, and saved whole, which writes it again; the benchmark is
+built without a build ID and gives the cache with `store::layout::with_open_cache`), an edit of a symbol with the
 analysis refreshed from the cache, a page drawn to the `Draw` trait (counting back end) and
 all built-in checks. Each result has a *target*, the budget above, which is only reported,
 and a *limit* that makes the benchmark exit with an error. The editor does not reach the

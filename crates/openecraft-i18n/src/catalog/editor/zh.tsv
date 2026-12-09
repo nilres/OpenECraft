@@ -294,6 +294,7 @@ Boxes	接线盒
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	电网中每个保护设备的分断能力与短路电流的对比、其电路末端最小故障电流时的切断、电缆的短路耐受能力以及与上级设备的选择性。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	桥接：四条连接线；连接从一侧进入并通往另外三侧，先到对侧
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	将窗格的窗口移到主窗口所在的显示器上（在断开某台显示器之后）
+Build {}	构建 {}
 Building {} added with a level at ground level	已添加建筑物 {}，含一个地面层
 Building {} at x {} m, z {} m	建筑物 {} 位于 x {} m，z {} m
 Building {} at x {} m, z {} m, turned {}°	建筑物 {} 位于 x {} m，z {} m，旋转 {}°
@@ -1962,7 +1963,6 @@ Reference drawing {} placed: {} drawing elements	已放置参考图纸 {}：{} �
 Reference drawing {} placed: {} drawing elements (not shown: {})	已放置参考图纸 {}：{} 个图纸元素（未显示：{}）
 Reference drawing {} read again: {} drawing elements	参考图纸 {} 已重新读取：{} 个图纸元素
 Reference drawing {} read again: {} drawing elements (not shown: {})	参考图纸 {} 已重新读取：{} 个图纸元素（未显示：{}）
-Reference drawings	参考图纸
 Reference drawing…	参考图纸…
 Reference point	参考点
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	参考点已放置在 x {} m、z {} m；请在建筑窗格中输入其坐标
@@ -2579,6 +2579,8 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
 The plastic covers of all panels of the field grids of every enclosure	每个机柜区域网格中所有面板的塑料盖板
+The plugin Project management is switched off	项目管理插件已关闭
+The plugin Buildings is switched off	插件建筑已关闭
 The plugin of integration is switched off	集成插件已关闭
 The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭

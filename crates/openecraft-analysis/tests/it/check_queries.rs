@@ -56,6 +56,25 @@ fn integration_reports_a_blocked_part_until_it_is_released() {
 }
 
 #[test]
+fn part_numbers_differing_only_in_case_follow_the_parts_and_ignore_the_rest() {
+    let (check, mut q, mut prj) = (declared("part_number_case"), CheckQueries::default(), Project::default());
+    let part = |number: &str| openecraft_core::model::Part { number: number.into(), ..Default::default() };
+    prj.parts = vec![part("SIE.3RT"), part("PX.1")];
+    prj.pages.push(openecraft_core::model::Page::new(1, "1", "", openecraft_core::model::PageKind::Schematic));
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    let first = q.recomputed();
+    prj.pages[0].name = "Renamed".into();
+    prj.parts[1].description = "Not a number".into();
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    assert_eq!(q.recomputed(), first, "only the numbers are read");
+    prj.parts[1].number = "sie.3rt".into();
+    let found = q.issues(&check, &prj, &Analysis::default()).unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(q.recomputed(), first + 1);
+    assert_eq!(found, (check.run)(&prj, &Analysis::default()).unwrap(), "the query gives what the function gives");
+}
+
+#[test]
 fn a_changed_language_recomputes_the_texts() {
     let (check, mut q, mut prj) = (declared("mounting_marks"), CheckQueries::default(), Project::default());
     prj.mounting_marks.push(stale_mark());
@@ -82,7 +101,7 @@ fn declared_checks_give_the_same_issues_as_their_function_on_the_examples() {
     let mut q = CheckQueries::default();
     for e in EXAMPLES {
         let prj = (e.build)();
-        for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models"] {
+        for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models", "part_number_case"] {
             let check = declared(name);
             let direct = (check.run)(&prj, &Analysis::default()).unwrap();
             assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct, "{} on {}", name, e.key);

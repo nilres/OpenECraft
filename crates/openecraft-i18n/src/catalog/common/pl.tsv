@@ -419,7 +419,10 @@ No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
 No such PV array	Brak takiej instalacji PV
+No such building	Brak takiego budynku
+No such level	Brak takiej kondygnacji
 No such page	Taka strona nie istnieje
+No such roof	Brak takiego dachu
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
@@ -588,6 +591,7 @@ Reason for the test	Powód badania
 Rectangle	Prostokąt
 Rectangular	Prostokątny
 Redo	Ponów
+Reference drawings	Rysunki referencyjne
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Oznaczenia (J1) lub prefiksy oznaczeń (J) komponentów, których piny stają się punktami przyłączeniowymi, oddzielone przecinkami (domyślnie: złącza)
 Refresh	Odśwież
 Register entry	Wpis do rejestru

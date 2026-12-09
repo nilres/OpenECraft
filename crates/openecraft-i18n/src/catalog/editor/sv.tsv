@@ -297,6 +297,7 @@ Boxes	Dosor
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Brytförmåga mot kortslutningsströmmen vid varje skyddsdon i nätet, frånkoppling vid den lägsta felströmmen i slutet av dess krets, kablarnas kortslutningshållfasthet och selektivitet mot skyddsdonet före.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Brygga: fyra ledare; förbindelsen kommer in på en sida och går till de tre andra, den motsatta sidan först
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Hämtar panelernas fönster till huvudfönstrets skärm (efter att en skärm kopplats bort)
+Build {}	Bygge {}
 Building {} added with a level at ground level	Byggnad {} tillagd med en våning i marknivå
 Building {} at x {} m, z {} m	Byggnad {} vid x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Byggnad {} vid x {} m, z {} m, vriden {}°
@@ -1996,7 +1997,6 @@ Reference drawing {} placed: {} drawing elements	Referensritningen {} placerad: 
 Reference drawing {} placed: {} drawing elements (not shown: {})	Referensritningen {} placerad: {} ritelement (visas inte: {})
 Reference drawing {} read again: {} drawing elements	Referensritningen {} inläst igen: {} ritelement
 Reference drawing {} read again: {} drawing elements (not shown: {})	Referensritningen {} inläst igen: {} ritelement (visas inte: {})
-Reference drawings	Referensritningar
 Reference drawing…	Referensritning…
 Reference point	Referenspunkt
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Referenspunkten placerad vid x {} m, z {} m; ange dess koordinater i panelen Byggnader
@@ -2622,7 +2622,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Fältets plastkåpa; utan den syns ramen, skenorna och ledningsdragningen bakom den
 The plastic covers of all panels of the field grid of this enclosure	Plastkåporna på alla fält i fältrastret i denna kapsling
 The plastic covers of all panels of the field grids of every enclosure	Plastkåporna på alla fält i fältrastren i varje kapsling
+The plugin Buildings is switched off	Tillägget Byggnader är avstängt
 The plugin Check settings is switched off	Tillägget Kontrollinställningar är avstängt
+The plugin Project management is switched off	Tillägget Projekthantering är avstängt
 The plugin of integration is switched off	Integrationens plugin är avstängt
 The plugin of process engineering is switched off	Processteknikens plugin är avstängt
 The plugin of the simulation is switched off	Simuleringens plugin är avstängt

@@ -1322,6 +1322,7 @@ Part description	Parça açıklaması
 Part differs	Parça farklı
 Part note	Parça notu
 Part numbers	Parça numaraları
+Part numbers that differ only in case	Yalnızca büyük/küçük harfte farklı parça numaraları
 Part {} is {} in the PLM system (used by {})	{0} parçası PLM sisteminde {1} durumunda ({2} tarafından kullanılıyor)
 Partial	Kısmi
 Partition {}	Bölme {}
@@ -1930,6 +1931,7 @@ The option needs a name	Seçenek için bir ad gerekli
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
+The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var

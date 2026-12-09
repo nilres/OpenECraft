@@ -415,7 +415,10 @@ No scenario named {}	{} adlı senaryo yok
 No segment {}	{} segmenti yok
 No station {}	{} istasyonu yok
 No such PV array	Böyle bir PV dizisi yok
+No such building	Böyle bir bina yok
+No such level	Böyle bir kat yok
 No such page	Böyle bir sayfa yok
+No such roof	Böyle bir çatı yok
 No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
@@ -584,6 +587,7 @@ Reason for the test	Test nedeni
 Rectangle	Dikdörtgen
 Rectangular	Dikdörtgen
 Redo	Yinele
+Reference drawings	Referans çizimleri
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Pinleri bağlantı noktasına dönüşen bileşenlerin referansları (J1) veya referans önekleri (J), virgülle ayrılmış (varsayılan: konnektörler)
 Refresh	Yenile
 Register entry	Sicil kaydı

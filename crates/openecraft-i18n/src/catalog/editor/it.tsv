@@ -297,6 +297,7 @@ Boxes	Scatole
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Potere di interruzione rispetto alla corrente di cortocircuito di ogni dispositivo di protezione della rete, interruzione alla corrente di guasto minima alla fine del suo circuito, tenuta al cortocircuito dei cavi e selettività con il dispositivo a monte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quattro conduttori; il collegamento entra da un lato e va agli altri tre, prima al lato opposto
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Porta le finestre dei riquadri sul monitor della finestra principale (dopo che un monitor è stato scollegato)
+Build {}	Build {}
 Building {} added with a level at ground level	Edificio {} aggiunto con un piano al livello del suolo
 Building {} at x {} m, z {} m	Edificio {} a x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edificio {} a x {} m, z {} m, ruotato di {}°
@@ -1996,7 +1997,6 @@ Reference drawing {} placed: {} drawing elements	Disegno di riferimento {} posiz
 Reference drawing {} placed: {} drawing elements (not shown: {})	Disegno di riferimento {} posizionato: {} elementi di disegno (non mostrati: {})
 Reference drawing {} read again: {} drawing elements	Disegno di riferimento {} riletto: {} elementi di disegno
 Reference drawing {} read again: {} drawing elements (not shown: {})	Disegno di riferimento {} riletto: {} elementi di disegno (non mostrati: {})
-Reference drawings	Disegni di riferimento
 Reference drawing…	Disegno di riferimento…
 Reference point	Punto di riferimento
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punto di riferimento posizionato in x {} m, z {} m; inserisci le sue coordinate nel riquadro Edifici
@@ -2622,7 +2622,9 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
 The plastic covers of all panels of the field grids of every enclosure	Le coperture in plastica di tutti i campi delle griglie di ogni involucro
+The plugin Buildings is switched off	Il plugin Edifici è disattivato
 The plugin Check settings is switched off	Il plugin Impostazioni di controllo è disattivato
+The plugin Project management is switched off	Il plugin Gestione progetti è disattivato
 The plugin of integration is switched off	Il plugin dell'integrazione è disattivato
 The plugin of process engineering is switched off	Il plugin dell'ingegneria di processo è disattivato
 The plugin of the simulation is switched off	Il plugin della simulazione è disattivato
