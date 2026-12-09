@@ -42,26 +42,45 @@ fn set_page_changes_its_fields_as_property_ops() {
 }
 
 /// F02.6: the grid size a page keeps is a property op of its own, undone exactly; 0 takes it
-/// away again and a size out of range is refused.
+/// away again, and a size the editor does not offer (review 15) is refused.
 #[test]
 fn set_page_stores_and_clears_the_grid_size_of_the_page() {
     let (p, prj) = setup();
-    let page = prj.pages[0].id;
-    let name = prj.pages[0].name.clone();
-    assert_eq!(prj.pages[0].own_grid(), None);
+    let i = prj.pages.iter().position(|pg| pg.kind.is_drawing()).unwrap();
+    let page = prj.pages[i].id;
+    let name = prj.pages[i].name.clone();
+    assert_eq!(prj.pages[i].own_grid(), None);
     let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 8.0 }), true, &[page]);
-    assert_eq!(after.pages[0].own_grid(), Some(8.0));
-    assert_eq!(page_json(&after.pages[0])["grid"], json!(8.0));
+    assert_eq!(after.pages[i].own_grid(), Some(8.0));
+    assert_eq!(page_json(&after.pages[i])["grid"], json!(8.0));
     let cleared = step(&p, &after, "set_page", json!({ "page": name, "grid": 0 }), true, &[page]);
-    assert_eq!(cleared.pages[0].own_grid(), None);
-    assert!(page_json(&cleared.pages[0]).get("grid").is_none());
-    for bad in [0.1, 200.0, -4.0] {
+    assert_eq!(cleared.pages[i].own_grid(), None);
+    assert!(page_json(&cleared.pages[i]).get("grid").is_none());
+    for bad in [0.1, 0.25, 3.7, 100.0, 200.0, -4.0] {
         let mut work = prj.clone();
         let mut h = History::new(&work);
         let args = json!({ "page": name, "grid": bad });
         assert!(p.run_txn(p.command("set_page").unwrap(), &mut h, &mut work, EngineOrigin::Cli, false, args.as_object().unwrap()).is_err(), "{bad}");
         assert_eq!(work, prj);
     }
+}
+
+/// F02.6 review 9: a page that is no drawing keeps no grid size, which the editor could neither
+/// show nor clear there; 0 is taken.
+#[test]
+fn set_page_refuses_a_grid_size_on_a_page_that_is_no_drawing() {
+    let (p, mut prj) = setup();
+    prj.pages[0].kind = PageKind::Cover;
+    let name = prj.pages[0].name.clone();
+    let mut work = prj.clone();
+    let mut h = History::new(&work);
+    let args = json!({ "page": name, "grid": 8.0 });
+    let err = p.run_txn(p.command("set_page").unwrap(), &mut h, &mut work, EngineOrigin::Cli, false, args.as_object().unwrap()).unwrap_err();
+    assert!(err.contains("grid size"), "{err}");
+    assert_eq!(work, prj);
+    prj.pages[0].grid = 8.0;
+    let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 0 }), true, &[prj.pages[0].id]);
+    assert_eq!(after.pages[0].grid, 0.0);
 }
 
 #[test]

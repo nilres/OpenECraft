@@ -173,3 +173,19 @@ fn a_page_without_a_stored_grid_size_loads_and_saves_as_before() {
     assert_eq!(back.own_grid(), Some(8.0));
     assert_eq!(back, pg);
 }
+
+/// F02.6 review 1 / 9: a stored size is checked where it is read: one that is none of the sizes a
+/// page can keep, not a number, or on a page that is no drawing gives the user's grid size.
+#[test]
+fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
+    for text in [r#"{"grid": 1000000.0}"#, r#"{"grid": 0.000001}"#, r#"{"grid": -4.0}"#, r#"{"grid": 3.7}"#] {
+        let pg: Page = serde_json::from_str(text).unwrap();
+        assert_eq!(pg.own_grid(), None, "{text}");
+    }
+    let mut pg = Page { grid: f32::NAN, ..Page::default() };
+    assert_eq!(pg.own_grid(), None);
+    pg.grid = 8.0;
+    assert_eq!(pg.own_grid(), Some(8.0));
+    pg.kind = PageKind::Cover;
+    assert_eq!(pg.own_grid(), None);
+}

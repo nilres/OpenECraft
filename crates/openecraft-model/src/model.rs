@@ -1364,12 +1364,15 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
-    /// The grid sizes a page can keep, in mm.
-    pub const GRIDS: std::ops::RangeInclusive<f32> = 0.25..=100.0;
+    /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: only
+    /// these, so that the 4 mm connection points of the symbols stay on grid points (EPLAN's sizes).
+    pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
 
-    /// The grid size the page keeps (`grid`); none when the user's applies.
+    /// The grid size the page keeps (`grid`); none when the user's applies. Checked here, the one
+    /// place a stored size is read: a size that is none of [`Page::GRIDS`] (a file edited by hand,
+    /// NaN) or on a page that is no drawing gives the user's.
     pub fn own_grid(&self) -> Option<f32> {
-        Some(self.grid).filter(|g| g.is_finite() && *g > 0.0)
+        Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
     }
 
     pub fn new(id: u64, name: &str, description: &str, kind: PageKind) -> Page {
