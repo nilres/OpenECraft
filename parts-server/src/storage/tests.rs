@@ -563,6 +563,10 @@ fn the_search_index_answers_like_the_whole_parts() {
             PartQuery { attributes: vec![("Poles".into(), "2".into())], group: Some("relays".into()), ..Default::default() },
             PartQuery { lifecycle: Some(Lifecycle::PhaseOut), ..Default::default() },
             PartQuery { sort: openecraft_parts::portal::Sort::Price, offset: Some(1), limit: Some(2), brief: true, ..Default::default() },
+            // A limit lists from the index (pages read in batches, with their models
+            // unless brief); without one a list scans the database.
+            PartQuery { q: Some("relay".into()), limit: Some(50), ..Default::default() },
+            PartQuery { manufacturer: Some("ACME".into()), offset: Some(1), limit: Some(1), ..Default::default() },
             PartQuery { changed_since: Some(revision.saturating_sub(1)), ..Default::default() },
             PartQuery { numbers: vec!["B-9".into(), "nope".into()], ..Default::default() },
         ]

@@ -289,7 +289,7 @@ fn sorting_by_keys_orders_like_the_comparison() {
             let mut by_keys: Vec<&Part> = parts.iter().collect();
             q.sort(&mut by_keys);
             let mut by_cmp: Vec<&Part> = parts.iter().collect();
-            by_cmp.sort_by(|a, b| q.compare(a, b).then_with(|| a.number.cmp(&b.number)));
+            by_cmp.sort_by(|a, b| q.compare(a, b));
             if descending {
                 by_cmp.reverse();
             }
