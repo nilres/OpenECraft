@@ -176,14 +176,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Betriebsmittel eines Namens (`-K1`). `check_files` prüft die Dateien eines Projekts
   (`--path`) und nennt jedes Problem mit Datei und Zeile (`Datei:Zeile: Meldung (Art)`):
   Dateien, die kein gültiges JSON sind oder beide Seiten eines Merge-Konflikts enthalten
-  (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind, und Schlüssel einer
-  Gruppendatei, die nicht ihren Datensatz nennen (`malformed_id`), mehrfach verwendete
-  IDs (`duplicate_id`), Verweise auf Abschnitte, Schaltschränke, Aufbauteile, Geschosse,
+  und ein Projekt, das sich aus ihnen nicht öffnen lässt, genannt bei seinem Index
+  (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text
+  geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
+  Datensatz nennen (`malformed_id`), mehrfach verwendete
+  IDs (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauteile, Gebäudeebenen,
   Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
   (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
   (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
   Schlüssel oder ihre ID nennt (`wrong_file`). Es schlägt fehl, wenn es welche gibt,
-  und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version. Die Prüfung der
+  mit den Befunden als JSON in der letzten Zeile (`file`, `line`, `problem`,
+  `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
+  Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
+  gelesen wird. Die Artikel und Symbole der Bibliothek eines Projektordners werden nur
+  geparst. Die Prüfung der
   Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
 
   ```bash

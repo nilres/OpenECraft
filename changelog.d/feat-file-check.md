@@ -3,4 +3,5 @@
   each problem with its file and line: files that do not parse or hold both sides of a
   merge conflict, IDs that are malformed or used twice, references to objects the files
   do not have, IDs of a client number without its file in `data/clients/` and records in
-  another file than the one their key or ID names (part of #525).
+  another file than the one their key or ID names, also as JSON for scripts and agents
+  (part of #525).

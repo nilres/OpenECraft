@@ -168,14 +168,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   de todos los dispositivos de un nombre (`-K1`). `check_files` comprueba los archivos
   de un proyecto (`--path`) y nombra cada problema con su archivo y su línea
   (`archivo:línea: mensaje (tipo)`): archivos que no son JSON válido o contienen ambos
-  lados de un conflicto de fusión (`parse`), ID que no son un número entero formado por
-  un cliente y un contador y claves de un archivo de grupo que no nombran su registro
-  (`malformed_id`), ID usados más de una vez (`duplicate_id`), referencias a secciones,
-  armarios, elementos de armario, plantas, filas de los identificadores de estructura,
+  lados de un conflicto de fusión, y un proyecto que no se abre a partir de ellos,
+  nombrado en su índice (`parse`), ID que no son un número entero formado por un
+  cliente y un contador (también ID escritos como texto), páginas sin ID y claves de un
+  archivo de grupo que no nombran su registro (`malformed_id`), ID usados más de una vez (`duplicate_id`), referencias a secciones,
+  envolventes, elementos de armario, niveles del edificio, filas de los identificadores de estructura,
   páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
   cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
-  archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno y, como
-  `fmt`, solo toma los archivos de un proyecto de esta versión. La comprobación de los
+  archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno, con los problemas como
+  JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
+  toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
+  JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la
+  biblioteca de una carpeta de proyecto solo se analizan. La comprobación de los
   archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
 
   ```bash

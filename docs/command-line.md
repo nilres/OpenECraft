@@ -154,14 +154,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). `check_files` checks the
   files of a project (`--path`) and names each problem with its file and line
   (`file:line: message (kind)`): files that do not parse or hold both sides of a merge
-  conflict (`parse`), IDs that are no whole number of a client and a counter and keys of
-  a group file that do not name their record (`malformed_id`), IDs used more than once
+  conflict, and a project that does not open from them, named at its index (`parse`),
+  IDs that are no whole number of a client and a counter (also IDs written as a text),
+  pages without an ID and keys of a group file that do not name their record
+  (`malformed_id`), IDs used more than once
   (`duplicate_id`), references to sections, enclosures, panel items, building levels,
   structure identifier rows, pages and records the files do not have
   (`missing_object`), IDs of a client number without its file in `data/clients/`
   (`client_without_file`) and records in another file than the one their key or ID
-  names (`wrong_file`). It fails if there are any and, like `fmt`, takes the files of a
-  project of this version. Checking the files against their schemas and a pre-commit
+  names (`wrong_file`). It fails if there are any, with the findings as JSON on the last
+  line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
+  project of this version; a manifest or an index that does not parse is named before
+  its version is read. The parts and symbols of a project folder's library are only
+  parsed. Checking the files against their schemas and a pre-commit
   hook come later.
 
   ```bash

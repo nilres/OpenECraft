@@ -171,15 +171,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   tous les appareils d'un nom (`-K1`). `check_files` vérifie les fichiers d'un projet
   (`--path`) et nomme chaque problème avec son fichier et sa ligne
   (`fichier:ligne: message (type)`) : fichiers qui ne sont pas du JSON valide ou
-  contiennent les deux côtés d'un conflit de fusion (`parse`), ID qui ne sont pas un
-  nombre entier formé d'un client et d'un compteur et clés d'un fichier de groupe qui ne
-  nomment pas leur enregistrement (`malformed_id`), ID utilisés plusieurs fois
-  (`duplicate_id`), références à des sections, armoires, éléments d'armoire, niveaux,
+  contiennent les deux côtés d'un conflit de fusion, et projet qui ne s'ouvre pas à
+  partir d'eux, nommé à son index (`parse`), ID qui ne sont pas un nombre entier formé
+  d'un client et d'un compteur (aussi les ID écrits comme texte), pages sans ID et clés
+  d'un fichier de groupe qui ne nomment pas leur enregistrement (`malformed_id`), ID utilisés plusieurs fois
+  (`duplicate_id`), références à des sections, enveloppes, éléments d'armoire, niveaux du bâtiment,
   lignes des identifiants de structure, pages et enregistrements que les fichiers n'ont
   pas (`missing_object`), ID d'un numéro de client sans son fichier dans `data/clients/`
   (`client_without_file`) et enregistrements dans un autre fichier que celui que nomme
-  leur clé ou leur ID (`wrong_file`). Il échoue s'il y en a et, comme `fmt`, ne prend
-  que les fichiers d'un projet de cette version. La vérification des fichiers par
+  leur clé ou leur ID (`wrong_file`). Il échoue s'il y en a, avec les problèmes en JSON
+  sur la dernière ligne (`file`, `line`, `problem`, `message`), et, comme `fmt`, ne
+  prend que les fichiers d'un projet de cette version ; un manifeste ou un index qui
+  n'est pas du JSON valide est nommé avant que sa version soit lue. Les articles et
+  symboles de la bibliothèque d'un dossier de projet sont seulement analysés. La vérification des fichiers par
   rapport à leurs schémas et un hook de pré-commit viendront plus tard.
 
   ```bash
