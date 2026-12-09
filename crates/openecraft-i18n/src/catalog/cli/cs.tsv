@@ -1,5 +1,6 @@
 # English<TAB>Čeština – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(jen server MCP)
+A save of the project was stopped: the next open finishes it, check the files after that	Uložení projektu bylo přerušeno: příští otevření ho dokončí, soubory zkontrolujte potom
 A template needs a name	Šablona potřebuje název
 Access token for changes	Přístupový token pro změny
 Access token of a Vault session or an Autodesk account instead of user and password	Přístupový token relace Vault nebo účtu Autodesk místo uživatele a hesla
@@ -33,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontroluje soubory složky projektu nebo rozděleného projektu a uvádí každý problém s jeho souborem a řádkem: soubory, které nejsou platný JSON nebo obsahují obě strany konfliktu sloučení gitu, chybná nebo dvakrát použitá ID, odkazy na objekty, které soubory nemají, ID čísla klienta bez jeho souboru v data/clients/ a záznamy v jiném souboru, než jaký určuje jejich klíč nebo ID. Selže, pokud nějaké jsou, a uvede je jako JSON na posledním řádku
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontroluje soubory složky projektu nebo rozděleného projektu a uvádí každý problém s jeho souborem a řádkem: soubory, které nejsou platný JSON nebo obsahují obě strany konfliktu sloučení gitu, chybná nebo dvakrát použitá ID, vícekrát zapsané klíče, odkazy na objekty, které soubory nemají, ID čísla klienta bez jeho souboru v data/clients/ a záznamy v jiném souboru, než jaký určuje jejich klíč nebo ID. Selže, pokud nějaké jsou, a uvede je jako JSON na posledním řádku
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu

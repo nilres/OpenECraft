@@ -1033,6 +1033,7 @@ Inverter DC/AC	Wechselrichter DC/AC	Onduleur DC/AC	Inversor DC/AC
 Inverter, DC/DC converter, charge controller	Wechselrichter, DC/DC-Wandler, Laderegler	Onduleur, convertisseur DC/DC, régulateur de charge	Inversor, convertidor CC/CC, regulador de carga
 Ipk (kA)	Ipk (kA)	Ipk (kA)	Ipk (kA)
 Irregular tags of devices, cables and harnesses	Unregelmäßige Kennzeichen von Betriebsmitteln, Kabeln und Kabelbäumen	Repères d'appareils, de câbles et de faisceaux irréguliers	Designaciones irregulares de aparatos, cables y mazos
+Is UTF-16: save the file as UTF-8	Ist UTF-16: Speichern Sie die Datei als UTF-8	Est en UTF-16 : enregistrez le fichier en UTF-8	Está en UTF-16: guarde el archivo como UTF-8
 Isolating and switching devices in the right places	Trenn- und Schaltgeräte an den richtigen Stellen	Dispositifs de sectionnement et de commande aux bons endroits	Dispositivos de seccionamiento y maniobra en los lugares correctos
 Isometric	Isometrisch	Isométrique	Isométrica
 Item	Element	Élément	Elemento
@@ -1419,6 +1420,7 @@ Not an image	Kein Bild	Pas une image	No es una imagen
 Not bounds as min..max: {}	Keine Grenzen als min..max: {}	Pas des bornes de la forme min..max : {}	No son límites como min..max: {}
 Not connected	Nicht aufgelegt	Non raccordé	No conectado
 Not in the single-line diagram	Nicht im Übersichtsschaltplan	Absent du schéma unifilaire	No está en el esquema unifilar
+Not of the form the reader takes: {}	Nicht in der Form, die der Leser annimmt: {}	Pas de la forme que le lecteur accepte : {}	No tiene la forma que acepta el lector: {}
 Nothing to show in this model view	Diese Modellansicht zeigt nichts	Rien à afficher dans cette vue du modèle	Esta vista del modelo no muestra nada
 Number of NC contacts	Anzahl Öffner	Nombre de contacts à ouverture	Número de contactos NC
 Number of NO contacts	Anzahl Schließer	Nombre de contacts à fermeture	Número de contactos NA
@@ -2093,6 +2095,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Startdatum	Date de début	Fecha de inicio
 Starting current ratio	Anlaufstromverhältnis	Rapport du courant de démarrage	Relación de corriente de arranque
 Starting torque	Anlaufmoment	Couple de démarrage	Par de arranque
+Starts with a byte order mark: save the file as UTF-8 without one	Beginnt mit einer Byte-Reihenfolge-Markierung: Speichern Sie die Datei als UTF-8 ohne sie	Commence par une marque d'ordre des octets : enregistrez le fichier en UTF-8 sans elle	Empieza con una marca de orden de bytes: guarde el archivo como UTF-8 sin ella
 State of the project: draft, in review, approved, released	Stand des Projekts: Entwurf, in Prüfung, freigegeben, veröffentlicht	État du projet : brouillon, en revue, approuvé, publié	Estado del proyecto: borrador, en revisión, aprobado, publicado
 Station 10: feeding	Station 10: Zuführung	Poste 10 : alimentation	Estación 10: alimentación
 Station 20: assembly	Station 20: Montage	Poste 20 : assemblage	Estación 20: montaje

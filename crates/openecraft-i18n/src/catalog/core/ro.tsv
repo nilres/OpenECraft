@@ -857,6 +857,7 @@ Invalid property key: {}	Cheie de proprietate nevalidă: {}
 Inverter / charger	Invertor / încărcător
 Inverter DC/AC	Invertor c.c./c.a.
 Inverter, DC/DC converter, charge controller	Invertor, convertor c.c./c.c., regulator de încărcare
+Is UTF-16: save the file as UTF-8	Este în UTF-16: salvați fișierul ca UTF-8
 Isolating and switching devices in the right places	Dispozitive de separare și comutare în locurile potrivite
 Item	Element
 Item ID	ID articol
@@ -1172,6 +1173,7 @@ Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
 Not in the single-line diagram	Nu este în schema monofilară
+Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND
 Number of changeover contacts	Număr de contacte comutatoare
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Data de început
 Starting current ratio	Raportul curentului de pornire
 Starting torque	Cuplu de pornire
+Starts with a byte order mark: save the file as UTF-8 without one	Începe cu un marcaj de ordine a octeților: salvați fișierul ca UTF-8 fără el
 State of the project: draft, in review, approved, released	Starea proiectului: ciornă, în verificare, aprobat, eliberat
 Station 10: feeding	Stația 10: alimentare
 Station 20: assembly	Stația 20: asamblare
@@ -1933,9 +1936,9 @@ The option needs a name	Opțiunea necesită un nume
 The page has no ID	Pagina nu are ID
 The page needs a number	Pagina necesită un număr
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Pagina lui {} este plină: următorul întrerupător al circuitului său cap-scară trebuie desenat pe aceeași pagină
-The page {} belongs in {}	Pagina {} aparține în {}
+The page {} belongs in {}	Pagina {} trebuie să fie în {}
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
-The part {} belongs in {}	Articolul {} aparține în {}
+The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
@@ -1952,7 +1955,7 @@ The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
 The record of the key {} has the ID {}	Înregistrarea cheii {} are ID-ul {}
-The record {} belongs in {}	Înregistrarea {} aparține în {}
+The record {} belongs in {}	Înregistrarea {} trebuie să fie în {}
 The reference drawing has no scale	Desenul de referință nu are scară
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
 The result of a format needs at least one part	Rezultatul unui format are nevoie de cel puțin o parte

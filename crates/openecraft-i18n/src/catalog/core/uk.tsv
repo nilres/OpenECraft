@@ -857,6 +857,7 @@ Invalid property key: {}	Недійсний ключ властивості: {}
 Inverter / charger	Інвертор / зарядний пристрій
 Inverter DC/AC	Інвертор DC/AC
 Inverter, DC/DC converter, charge controller	Інвертор, перетворювач DC/DC, контролер заряду
+Is UTF-16: save the file as UTF-8	У кодуванні UTF-16: збережіть файл в UTF-8
 Isolating and switching devices in the right places	Пристрої відключення та комутації в потрібних місцях
 Item	Елемент
 Item ID	Ідентифікатор позиції
@@ -1172,6 +1173,7 @@ Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
 Not connected	Не підключено
 Not in the single-line diagram	Немає в однолінійній схемі
+Not of the form the reader takes: {}	Не тієї форми, яку приймає читання: {}
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
 Number of changeover contacts	Кількість перемикальних контактів
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Дата початку
 Starting current ratio	Кратність пускового струму
 Starting torque	Пусковий момент
+Starts with a byte order mark: save the file as UTF-8 without one	Починається з мітки порядку байтів: збережіть файл в UTF-8 без неї
 State of the project: draft, in review, approved, released	Стан проєкту: чернетка, на перевірці, затверджено, випущено
 Station 10: feeding	Станція 10: подавання
 Station 20: assembly	Станція 20: складання

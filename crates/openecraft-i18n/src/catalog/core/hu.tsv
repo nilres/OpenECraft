@@ -857,6 +857,7 @@ Invalid property key: {}	Érvénytelen tulajdonságkulcs: {}
 Inverter / charger	Inverter / töltő
 Inverter DC/AC	Inverter DC/AC
 Inverter, DC/DC converter, charge controller	Inverter, DC/DC átalakító, töltésszabályozó
+Is UTF-16: save the file as UTF-8	UTF-16 kódolású: mentse a fájlt UTF-8 kódolással
 Isolating and switching devices in the right places	Leválasztó és kapcsolókészülékek a megfelelő helyen
 Item	Elem
 Item ID	Tételazonosító
@@ -1172,6 +1173,7 @@ Not actuated	Nincs működtetve
 Not an Excel workbook (.xlsx)	Nem Excel-munkafüzet (.xlsx)
 Not connected	Nincs bekötve
 Not in the single-line diagram	Nincs az egyvonalas rajzon
+Not of the form the reader takes: {}	Nem az olvasó által elfogadott formájú: {}
 Number of NC contacts	Nyitóérintkezők száma
 Number of NO contacts	Záróérintkezők száma
 Number of changeover contacts	Váltóérintkezők száma
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Kezdés dátuma
 Starting current ratio	Indítási áramviszony
 Starting torque	Indítónyomaték
+Starts with a byte order mark: save the file as UTF-8 without one	Bájtsorrend-jelöléssel kezdődik: mentse a fájlt UTF-8 kódolással, jelölés nélkül
 State of the project: draft, in review, approved, released	A projekt állapota: tervezet, ellenőrzés alatt, jóváhagyva, kiadva
 Station 10: feeding	10. állomás: adagolás
 Station 20: assembly	20. állomás: összeszerelés

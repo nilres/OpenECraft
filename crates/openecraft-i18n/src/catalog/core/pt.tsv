@@ -857,6 +857,7 @@ Invalid property key: {}	Chave de propriedade inválida: {}
 Inverter / charger	Inversor / carregador
 Inverter DC/AC	Inversor CC/CA
 Inverter, DC/DC converter, charge controller	Inversor, conversor CC/CC, controlador de carga
+Is UTF-16: save the file as UTF-8	Está em UTF-16: salve o arquivo como UTF-8
 Isolating and switching devices in the right places	Dispositivos de seccionamento e manobra nos lugares certos
 Item	Item
 Item ID	ID do item
@@ -1172,6 +1173,7 @@ Not actuated	Não acionado
 Not an Excel workbook (.xlsx)	Não é uma pasta de trabalho do Excel (.xlsx)
 Not connected	Não conectado
 Not in the single-line diagram	Fora do diagrama unifilar
+Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA
 Number of changeover contacts	Número de contatos reversores
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Data de início
 Starting current ratio	Relação de corrente de partida
 Starting torque	Torque de partida
+Starts with a byte order mark: save the file as UTF-8 without one	Começa com uma marca de ordem de bytes: salve o arquivo como UTF-8 sem ela
 State of the project: draft, in review, approved, released	Estado do projeto: rascunho, em revisão, aprovado, liberado
 Station 10: feeding	Estação 10: alimentação
 Station 20: assembly	Estação 20: montagem

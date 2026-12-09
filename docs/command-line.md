@@ -153,12 +153,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   identifier), `find_device` the file, the line and the record of a device by its full
   tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). `check_files` checks the
   files of a project (`--path`) and names each problem with its file and line
-  (`file:line: message (kind)`): files that do not parse or hold both sides of a merge
-  conflict, and a project that does not open from them, named at its index (`parse`),
-  IDs that are no whole number of a client and a counter (also IDs written as a text),
+  (`file:line: message (kind)`): files that do not parse, hold both sides of a merge
+  conflict, start with a byte order mark or are not of the form the reader takes (an
+  order that is no list of texts, for example), a key written twice in an object, a save
+  of a split project that was stopped, and a project that does not open from them, named
+  at its index (`parse`),
+  IDs that are no whole number of a client and a counter (also IDs written as a text of digits),
   pages without an ID and keys of a group file that do not name their record
-  (`malformed_id`), IDs used more than once
-  (`duplicate_id`), references to sections, enclosures, panel items, building levels,
+  (`malformed_id`), IDs used more than once and a record key written twice in a map or group
+  file (`duplicate_id`), references to sections, enclosures, panel items, building levels,
   structure identifier rows, pages and records the files do not have
   (`missing_object`), IDs of a client number without its file in `data/clients/`
   (`client_without_file`) and records in another file than the one their key or ID
@@ -166,10 +169,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
   project of this version; a manifest or an index that does not parse is named before
   its version is read. The parts and symbols of a project folder's library are only
-  parsed. While a file does not parse, IDs used more than once are not checked, and
+  parsed. While a file does not parse, IDs used more than once in different files are not
+  checked, and
   neither are they while a problem it names keeps the project from opening; while the
   manifest or the index does not parse, or for a project of an older version, only the
-  files that do not parse are named: run it again after fixing them. Checking the files against their schemas and a pre-commit
+  files that do not parse are named: run it again after fixing them. IDs are checked where
+  the project's own objects are: not in the properties, nor in the records importers keep
+  in the form of their source (`data/import_sources/`, `source_data`), nor where a kind
+  of object has IDs that are texts (checks, rules). A finding has no column: in a file
+  written on one line all findings are at line 1, and the same finding twice on a line
+  is named once. Checking the files against their schemas and a pre-commit
   hook come later.
 
   ```bash

@@ -867,6 +867,7 @@ Invalid property key: {}	Nieprawidłowy klucz właściwości: {}
 Inverter / charger	Falownik / ładowarka
 Inverter DC/AC	Falownik DC/AC
 Inverter, DC/DC converter, charge controller	Falownik, przetwornica DC/DC, regulator ładowania
+Is UTF-16: save the file as UTF-8	Jest w UTF-16: zapisz plik jako UTF-8
 Isolating and switching devices in the right places	Urządzenia odłączające i łączeniowe we właściwych miejscach
 Item	Element
 Item ID	Identyfikator pozycji
@@ -1183,6 +1184,7 @@ Not actuated	Nieprzełączony
 Not an Excel workbook (.xlsx)	To nie jest skoroszyt programu Excel (.xlsx)
 Not connected	Niepodłączony
 Not in the single-line diagram	Brak na schemacie jednokreskowym
+Not of the form the reader takes: {}	Nie ma postaci, którą przyjmuje czytnik: {}
 Number of NC contacts	Liczba styków rozwiernych
 Number of NO contacts	Liczba styków zwiernych
 Number of changeover contacts	Liczba styków przełącznych
@@ -1781,6 +1783,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Data rozpoczęcia
 Starting current ratio	Krotność prądu rozruchowego
 Starting torque	Moment rozruchowy
+Starts with a byte order mark: save the file as UTF-8 without one	Zaczyna się od znacznika kolejności bajtów: zapisz plik jako UTF-8 bez niego
 State of the project: draft, in review, approved, released	Stan projektu: projekt, w przeglądzie, zatwierdzony, wydany
 Station 10: feeding	Stacja 10: podawanie
 Station 20: assembly	Stacja 20: montaż

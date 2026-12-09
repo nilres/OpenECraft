@@ -344,8 +344,9 @@ old one. A part a branch of the older layout removed is a conflict of the merged
 branch wrote the part files (the old name, a hash, does not say which part file is the same part), so that the
 removal is not lost without a word, as for the cables of layout 4. An old file another program changed meanwhile (a pull) goes if its part equals the new file's; otherwise
 a project folder writes no part file in that commit (the parts stay in their old files until they are read again,
-counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. Not built yet: `check` reporting a file whose
-name does not fit its number (plan 3.25 PR 7), and the parts database of the editor in the same files (3.10).
+counted as foreign) and a split project's save names it changed by both, as for the record files of layout 4. `check_files`
+(`storage::file_check`) names a part in a file its number does not name (`wrong_file`). Not built yet: the parts
+database of the editor in the same files (3.10).
 
 **One property per line, not one file per object.** Every property of a record, a page and each symbol or wire on
 it is one line in a fixed key order, defaults left out; points and lists of numbers stay inline (`{"x": 120, "y": 80}`, `[12, 15, 18]`), a list of points has one

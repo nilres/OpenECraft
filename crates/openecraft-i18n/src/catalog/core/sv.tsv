@@ -857,6 +857,7 @@ Invalid property key: {}	Ogiltig egenskapsnyckel: {}
 Inverter / charger	Växelriktare / laddare
 Inverter DC/AC	Växelriktare DC/AC
 Inverter, DC/DC converter, charge controller	Växelriktare, DC/DC-omvandlare, laddregulator
+Is UTF-16: save the file as UTF-8	Är UTF-16: spara filen som UTF-8
 Isolating and switching devices in the right places	Frånskiljande och manöverdon på rätt platser
 Item	Objekt
 Item ID	Artikel-ID
@@ -1172,6 +1173,7 @@ Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
+Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of changeover contacts	Antal växlande kontakter
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Startdatum
 Starting current ratio	Startströmsförhållande
 Starting torque	Startmoment
+Starts with a byte order mark: save the file as UTF-8 without one	Börjar med en byteordningsmarkering: spara filen som UTF-8 utan den
 State of the project: draft, in review, approved, released	Projektets status: utkast, under granskning, godkänd, släppt
 Station 10: feeding	Station 10: inmatning
 Station 20: assembly	Station 20: montering

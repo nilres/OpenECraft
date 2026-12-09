@@ -833,6 +833,7 @@ Invalid property key: {}	잘못된 속성 키: {}
 Inverter / charger	인버터 / 충전기
 Inverter DC/AC	인버터 DC/AC
 Inverter, DC/DC converter, charge controller	인버터, DC/DC 컨버터, 충전 컨트롤러
+Is UTF-16: save the file as UTF-8	UTF-16입니다: 파일을 UTF-8로 저장하십시오
 Isolating and switching devices in the right places	분리 및 개폐 장치가 올바른 위치에 있음
 Item	항목
 Item ID	품목 ID
@@ -1124,6 +1125,7 @@ Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
 Not in the single-line diagram	단선도에 없음
+Not of the form the reader takes: {}	읽기가 받아들이는 형식이 아닙니다: {}
 Number of NC contacts	b접점 수
 Number of NO contacts	a접점 수
 Number of changeover contacts	c접점 수
@@ -1708,6 +1710,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	시작일
 Starting current ratio	기동 전류비
 Starting torque	기동 토크
+Starts with a byte order mark: save the file as UTF-8 without one	바이트 순서 표시로 시작합니다: 표시 없는 UTF-8로 파일을 저장하십시오
 State of the project: draft, in review, approved, released	프로젝트 상태: 초안, 검토 중, 승인됨, 릴리스됨
 Station 10: feeding	스테이션 10: 공급
 Station 20: assembly	스테이션 20: 조립
@@ -1843,7 +1846,7 @@ The embedded copy of the reference drawing is damaged	참조 도면의 포함된
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
-The file is named after client {}, which has no file {}	파일 이름은 클라이언트 {}를 따르지만 파일 {}이(가) 없습니다
+The file is named after client {}, which has no file {}	파일 이름은 클라이언트 {}을(를) 따르지만 파일 {}이(가) 없습니다
 The first column must be Key	첫 번째 열은 Key여야 합니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다

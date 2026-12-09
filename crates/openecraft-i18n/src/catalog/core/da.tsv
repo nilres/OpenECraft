@@ -857,6 +857,7 @@ Invalid property key: {}	Ugyldig egenskabsnøgle: {}
 Inverter / charger	Inverter / lader
 Inverter DC/AC	Vekselretter DC/AC
 Inverter, DC/DC converter, charge controller	Inverter, DC/DC-konverter, laderegulator
+Is UTF-16: save the file as UTF-8	Er UTF-16: gem filen som UTF-8
 Isolating and switching devices in the right places	Adskillelses- og koblingsudstyr de rigtige steder
 Item	Element
 Item ID	Vare-id
@@ -1172,6 +1173,7 @@ Not actuated	Ikke aktiveret
 Not an Excel workbook (.xlsx)	Ikke en Excel-projektmappe (.xlsx)
 Not connected	Ikke tilsluttet
 Not in the single-line diagram	Ikke i enstregsdiagrammet
+Not of the form the reader takes: {}	Ikke i den form, som læseren tager imod: {}
 Number of NC contacts	Antal brydekontakter
 Number of NO contacts	Antal sluttekontakter
 Number of changeover contacts	Antal skiftekontakter
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Startdato
 Starting current ratio	Startstrømsforhold
 Starting torque	Startmoment
+Starts with a byte order mark: save the file as UTF-8 without one	Begynder med en byte-rækkefølgemarkering: gem filen som UTF-8 uden den
 State of the project: draft, in review, approved, released	Projektets status: udkast, til gennemgang, godkendt, frigivet
 Station 10: feeding	Station 10: tilførsel
 Station 20: assembly	Station 20: montage

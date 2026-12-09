@@ -167,11 +167,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   línea y el registro de un dispositivo por su designación completa (`=PLANT+CAB1-K1`) o
   de todos los dispositivos de un nombre (`-K1`). `check_files` comprueba los archivos
   de un proyecto (`--path`) y nombra cada problema con su archivo y su línea
-  (`archivo:línea: mensaje (tipo)`): archivos que no son JSON válido o contienen ambos
-  lados de un conflicto de fusión, y un proyecto que no se abre a partir de ellos,
-  nombrado en su índice (`parse`), ID que no son un número entero formado por un
-  cliente y un contador (también ID escritos como texto), páginas sin ID y claves de un
-  archivo de grupo que no nombran su registro (`malformed_id`), ID usados más de una vez (`duplicate_id`), referencias a secciones,
+  (`archivo:línea: mensaje (tipo)`): archivos que no son JSON válido, contienen ambos lados de un conflicto de
+  fusión, empiezan con una marca de orden de bytes o no tienen la forma que acepta el
+  lector (un orden que no es una lista de textos, por ejemplo), una clave escrita dos
+  veces en un objeto, un guardado interrumpido de un proyecto dividido y un proyecto que
+  no se abre a partir de ellos, nombrado en su índice (`parse`), ID que no son un número entero formado por un
+  cliente y un contador (también ID escritos como texto de dígitos), páginas sin ID y claves de un
+  archivo de grupo que no nombran su registro (`malformed_id`), ID usados más de una vez y una clave de registro escrita dos veces en un
+  archivo de mapa o de grupo (`duplicate_id`), referencias a secciones,
   envolventes, elementos de montaje, niveles del edificio, filas de los identificadores de estructura,
   páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
   cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
@@ -179,11 +182,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
   toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
   JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la
-  biblioteca de una carpeta de proyecto solo se analizan. Mientras un archivo no sea
-  JSON válido, no se comprueban los ID usados más de una vez, ni tampoco mientras un
+  biblioteca de una carpeta de proyecto solo se analizan. Mientras un archivo no sea JSON válido, no se comprueban los ID usados más de una vez
+  en archivos distintos, ni tampoco mientras un
   problema nombrado impida abrir el proyecto; mientras el manifiesto o el índice no sea
   JSON válido, o para un proyecto de una versión anterior, solo se nombran los archivos
-  que no son JSON válido: vuelva a ejecutarlo después de corregirlos. La comprobación de los
+  que no son JSON válido: vuelva a ejecutarlo después de corregirlos. Los ID se comprueban donde están
+  los objetos propios del proyecto: no en las propiedades, ni en los registros que las
+  importaciones guardan en la forma de su origen (`data/import_sources/`, `source_data`),
+  ni donde un tipo de objeto tiene textos como ID (comprobaciones, reglas). Un problema no
+  tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
+  1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
   archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
 
   ```bash

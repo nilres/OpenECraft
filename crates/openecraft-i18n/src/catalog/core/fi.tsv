@@ -857,6 +857,7 @@ Invalid property key: {}	Virheellinen ominaisuusavain: {}
 Inverter / charger	Invertteri / laturi
 Inverter DC/AC	Vaihtosuuntaaja DC/AC
 Inverter, DC/DC converter, charge controller	Vaihtosuuntaaja, DC/DC-muunnin, lataussäädin
+Is UTF-16: save the file as UTF-8	On UTF-16-muodossa: tallenna tiedosto UTF-8-muodossa
 Isolating and switching devices in the right places	Erotus- ja kytkinlaitteet oikeissa paikoissa
 Item	Kohde
 Item ID	Nimikkeen ID
@@ -1172,6 +1173,7 @@ Not actuated	Ei aktivoitu
 Not an Excel workbook (.xlsx)	Ei Excel-työkirja (.xlsx)
 Not connected	Ei kytketty
 Not in the single-line diagram	Ei yksinapaisessa kaaviossa
+Not of the form the reader takes: {}	Ei lukijan hyväksymässä muodossa: {}
 Number of NC contacts	Avautuvien koskettimien määrä
 Number of NO contacts	Sulkeutuvien koskettimien määrä
 Number of changeover contacts	Vaihtokoskettimien määrä
@@ -1766,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Aloituspäivä
 Starting current ratio	Käynnistysvirtasuhde
 Starting torque	Käynnistysmomentti
+Starts with a byte order mark: save the file as UTF-8 without one	Alkaa tavujärjestysmerkillä: tallenna tiedosto UTF-8-muodossa ilman sitä
 State of the project: draft, in review, approved, released	Projektin tila: luonnos, tarkastettavana, hyväksytty, julkaistu
 Station 10: feeding	Asema 10: syöttö
 Station 20: assembly	Asema 20: kokoonpano

@@ -836,6 +836,7 @@ Invalid property key: {}	無効なプロパティキー: {}
 Inverter / charger	インバータ / 充電器
 Inverter DC/AC	インバーター DC/AC
 Inverter, DC/DC converter, charge controller	インバーター、DC/DC コンバーター、充電コントローラー
+Is UTF-16: save the file as UTF-8	UTF-16 です: ファイルを UTF-8 で保存してください
 Isolating and switching devices in the right places	断路器と開閉器の位置が正しい
 Item	アイテム
 Item ID	アイテム ID
@@ -1139,6 +1140,7 @@ Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
 Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
+Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
 Number of changeover contacts	c接点の数
@@ -1728,6 +1730,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	開始日
 Starting current ratio	始動電流比
 Starting torque	始動トルク
+Starts with a byte order mark: save the file as UTF-8 without one	バイト順マークで始まっています: マークなしの UTF-8 でファイルを保存してください
 State of the project: draft, in review, approved, released	プロジェクトの状態: ドラフト、レビュー中、承認済み、リリース済み
 Station 10: feeding	ステーション 10: 供給
 Station 20: assembly	ステーション 20: 組立

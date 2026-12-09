@@ -175,12 +175,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Betriebsmittels nach seinem vollständigen Kennzeichen (`=PLANT+CAB1-K1`) oder aller
   Betriebsmittel eines Namens (`-K1`). `check_files` prüft die Dateien eines Projekts
   (`--path`) und nennt jedes Problem mit Datei und Zeile (`Datei:Zeile: Meldung (Art)`):
-  Dateien, die kein gültiges JSON sind oder beide Seiten eines Merge-Konflikts enthalten
-  und ein Projekt, das sich aus ihnen nicht öffnen lässt, genannt bei seinem Index
-  (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text
-  geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
-  Datensatz nennen (`malformed_id`), mehrfach verwendete
-  IDs (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
+  Dateien, die kein gültiges JSON sind, beide Seiten eines Merge-Konflikts enthalten,
+  mit einer Byte-Reihenfolge-Markierung beginnen oder nicht die Form haben, die der Leser
+  annimmt (zum Beispiel eine Reihenfolge, die keine Liste von Texten ist), ein in einem
+  Objekt zweimal geschriebener Schlüssel, ein abgebrochenes Speichern eines geteilten
+  Projekts und ein Projekt, das sich aus ihnen nicht öffnen lässt, genannt bei seinem
+  Index (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text aus Ziffern geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
+  Datensatz nennen (`malformed_id`), mehrfach verwendete IDs und ein in einer Map- oder Gruppendatei zweimal
+  geschriebener Datensatzschlüssel (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
   Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
   (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
   (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
@@ -189,11 +191,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
   Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
   gelesen wird. Die Artikel und Symbole der Bibliothek eines Projektordners werden nur
-  geparst. Solange eine Datei kein gültiges JSON ist, werden mehrfach verwendete IDs
-  nicht geprüft, ebenso wenig, solange ein genanntes Problem das Öffnen des Projekts
+  geparst. Solange eine Datei kein gültiges JSON ist, werden in verschiedenen Dateien mehrfach
+  verwendete IDs nicht geprüft, ebenso wenig, solange ein genanntes Problem das Öffnen des Projekts
   verhindert; solange das Manifest oder der Index kein gültiges JSON ist, oder bei einem
   Projekt einer älteren Version, werden nur die Dateien genannt, die kein gültiges JSON
-  sind: Führen Sie es nach der Korrektur erneut aus. Die Prüfung der
+  sind: Führen Sie es nach der Korrektur erneut aus. IDs werden dort
+  geprüft, wo die eigenen Objekte des Projekts sind: nicht in den Eigenschaften, nicht in
+  den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
+  `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
+  Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
   Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
 
   ```bash

@@ -1,5 +1,6 @@
 # English<TAB>Русский – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(только сервер MCP)
+A save of the project was stopped: the next open finishes it, check the files after that	Сохранение проекта было прервано: следующее открытие завершит его, проверьте файлы после этого
 A template needs a name	Шаблону нужно имя
 Access token for changes	Маркер доступа для изменений
 Access token of a Vault session or an Autodesk account instead of user and password	Маркер доступа сеанса Vault или учётной записи Autodesk вместо пользователя и пароля
@@ -33,7 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON или содержащие обе стороны конфликта слияния git, неверные или дважды использованные ID, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть, и выводит их в виде JSON в последней строке
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON или содержащие обе стороны конфликта слияния git, неверные или дважды использованные ID, ключи, записанные более одного раза, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть, и выводит их в виде JSON в последней строке
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоит только перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
 Comment stored in the archive	Комментарий, сохраняемый в архиве

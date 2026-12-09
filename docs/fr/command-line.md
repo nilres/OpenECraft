@@ -170,12 +170,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ligne et l'enregistrement d'un appareil par son repère complet (`=PLANT+CAB1-K1`) ou de
   tous les appareils d'un nom (`-K1`). `check_files` vérifie les fichiers d'un projet
   (`--path`) et nomme chaque problème avec son fichier et sa ligne
-  (`fichier:ligne: message (type)`) : fichiers qui ne sont pas du JSON valide ou
-  contiennent les deux côtés d'un conflit de fusion, et projet qui ne s'ouvre pas à
-  partir d'eux, nommé à son index (`parse`), ID qui ne sont pas un nombre entier formé
-  d'un client et d'un compteur (aussi les ID écrits comme texte), pages sans ID et clés
-  d'un fichier de groupe qui ne nomment pas leur enregistrement (`malformed_id`), ID utilisés plusieurs fois
-  (`duplicate_id`), références à des sections, enveloppes, éléments d'implantation, niveaux du bâtiment,
+  (`fichier:ligne: message (type)`) : fichiers qui ne sont pas du JSON valide, contiennent les deux côtés d'un
+  conflit de fusion, commencent par une marque d'ordre des octets ou n'ont pas la forme
+  que le lecteur accepte (un ordre qui n'est pas une liste de textes, par exemple), clé
+  écrite deux fois dans un objet, enregistrement d'un projet fractionné interrompu, et
+  projet qui ne s'ouvre pas à partir d'eux, nommé à son index (`parse`), ID qui ne sont pas un nombre entier formé
+  d'un client et d'un compteur (aussi les ID écrits comme texte de chiffres), pages sans ID et clés
+  d'un fichier de groupe qui ne nomment pas leur enregistrement (`malformed_id`), ID utilisés plusieurs fois et clé d'enregistrement écrite deux fois dans
+  un fichier de table ou de groupe (`duplicate_id`), références à des sections, enveloppes, éléments d'implantation, niveaux du bâtiment,
   lignes des identifiants de structure, pages et enregistrements que les fichiers n'ont
   pas (`missing_object`), ID d'un numéro de client sans son fichier dans `data/clients/`
   (`client_without_file`) et enregistrements dans un autre fichier que celui que nomme
@@ -183,12 +185,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   sur la dernière ligne (`file`, `line`, `problem`, `message`), et, comme `fmt`, ne
   prend que les fichiers d'un projet de cette version ; un manifeste ou un index qui
   n'est pas du JSON valide est nommé avant que sa version soit lue. Les articles et
-  symboles de la bibliothèque d'un dossier de projet sont seulement analysés. Tant qu'un
-  fichier n'est pas du JSON valide, les ID utilisés plusieurs fois ne sont pas vérifiés,
+  symboles de la bibliothèque d'un dossier de projet sont seulement analysés. Tant qu'un fichier n'est pas du JSON valide, les ID utilisés plusieurs fois dans des
+  fichiers différents ne sont pas vérifiés,
   pas plus que tant qu'un problème nommé empêche d'ouvrir le projet ; tant que le
   manifeste ou l'index n'est pas du JSON valide, ou pour un projet d'une version plus
-  ancienne, seuls les fichiers qui ne sont pas du JSON valide sont nommés : relancez-le
-  après les avoir corrigés. La vérification des fichiers par
+  ancienne, seuls les fichiers qui ne sont pas du JSON valide sont nommés : relancez-le après les avoir corrigés. Les ID sont vérifiés là où
+  sont les objets propres du projet : ni dans les propriétés, ni dans les enregistrements
+  que les importations gardent sous la forme de leur source (`data/import_sources/`,
+  `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
+  Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
+  sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. La vérification des fichiers par
   rapport à leurs schémas et un hook de pré-commit viendront plus tard.
 
   ```bash
