@@ -122,7 +122,6 @@ fn shape_grips(s: &Shape) -> Vec<(Grip, P)> {
             vec![(Grip::Point(1), s.b), (Grip::ArcEnd, polar(s.a, r, angle(s.a, s.b) + s.sweep))]
         }
         ShapeKind::Polyline | ShapeKind::Polygon => s.pts.iter().enumerate().map(|(i, q)| (Grip::Point(i), *q)).collect(),
-        ShapeKind::Unknown => Vec::new(),
     }
 }
 

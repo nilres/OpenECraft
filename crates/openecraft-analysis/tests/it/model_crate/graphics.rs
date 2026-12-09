@@ -55,11 +55,18 @@ fn a_sector_is_stored_as_an_arc_that_older_versions_read() {
 }
 
 #[test]
-fn a_shape_of_a_newer_kind_loads_and_draws_nothing() {
-    let page: Page = serde_json::from_str(r#"{"shapes":[{"id":1,"kind":"Spline","pts":[{"x":0.0,"y":0.0},{"x":5.0,"y":5.0}]},{"id":2,"kind":"Line","b":{"x":10.0,"y":0.0}}]}"#).unwrap();
-    assert_eq!(page.shapes[0].kind, ShapeKind::Unknown);
-    assert!(outline(&page.shapes[0]).0.is_empty());
-    assert_eq!(page.shapes[1].kind, ShapeKind::Line);
+fn a_typed_radius_keeps_the_centre_the_start_angle_and_the_sweep() {
+    for pie in [false, true] {
+        let mut s = Shape { kind: ShapeKind::Arc, a: p(5.0, 5.0), b: p(8.0, 9.0), sweep: 120.0, pie, ..Default::default() };
+        // 500 mm at 1 : 50 is 10 mm on the page.
+        set_radius(&mut s, 500.0 / 50.0);
+        assert_eq!((s.a, s.sweep, s.pie), (p(5.0, 5.0), 120.0, pie));
+        assert!((s.a.dist(s.b) - 10.0).abs() < 1e-4, "{:?}", s.b);
+        assert!(s.b.dist(p(11.0, 13.0)) < 1e-4, "the start keeps its direction: {:?}", s.b);
+    }
+    let mut degenerate = Shape { kind: ShapeKind::Arc, a: p(5.0, 5.0), b: p(5.0, 5.0), sweep: 90.0, ..Default::default() };
+    set_radius(&mut degenerate, 10.0);
+    assert_eq!(degenerate.b, p(5.0, 5.0));
 }
 
 #[test]

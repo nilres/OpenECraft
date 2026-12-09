@@ -47,6 +47,7 @@ pub const ALIASES: &[(&str, Cmd)] = &[
     ("dv", Cmd::DimVertical),
     ("pg", Cmd::NewSchematicPage),
     ("sec", Cmd::SecondPageRight),
+    ("sect", Cmd::ModelViewSection),
 ];
 
 /// The aliases of a command.

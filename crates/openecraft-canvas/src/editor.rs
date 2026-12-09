@@ -913,8 +913,8 @@ fn decode_image(ctx: &egui::Context, doc: &openecraft_core::document::Document) 
     openecraft_ui::pictures::decode(&doc.bytes().ok()?, openecraft_ui::pictures::max_side(ctx))
 }
 
-fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P, pts: Vec<P>, sweep_deg: f32) {
-    let s = Shape { kind, a, b, pts, sweep: sweep_deg, ..Default::default() };
+fn ghost_shape(g: &mut dyn Draw, kind: ShapeKind, a: P, b: P, pts: Vec<P>) {
+    let s = Shape { kind, a, b, pts, ..Default::default() };
     render::draw_shape(g, &s, Ink::Ghost);
 }
 
@@ -1924,7 +1924,7 @@ impl Editor {
             }
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse => {
                 if let (Some(&a), Some(kind)) = (self.pts.first(), self.tool.shape_kind()) {
-                    ghost_shape(g, kind, a, sn, Vec::new(), 0.0);
+                    ghost_shape(g, kind, a, sn, Vec::new());
                 }
             }
             Tool::DeviceBox => {
@@ -1955,7 +1955,7 @@ impl Editor {
                     let mut pts = self.pts.clone();
                     pts.push(sn);
                     let kind = self.tool.shape_kind().unwrap_or_default();
-                    ghost_shape(g, kind, P::default(), P::default(), pts, 0.0);
+                    ghost_shape(g, kind, P::default(), P::default(), pts);
                 }
             }
             Tool::Dimension(kind) => match self.pts.as_slice() {

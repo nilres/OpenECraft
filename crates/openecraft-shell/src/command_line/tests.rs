@@ -38,6 +38,7 @@ fn an_alias_runs_its_command() {
 fn sec_keeps_the_second_page_and_pie_draws_a_sector() {
     assert_eq!(best_cmd("sec", en), Some(Cmd::SecondPageRight));
     assert_eq!(best_cmd("pie", en), Some(Cmd::SectorTool));
+    assert_eq!(best_cmd("sect", en), Some(Cmd::ModelViewSection));
 }
 
 #[test]

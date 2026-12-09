@@ -114,16 +114,14 @@ pub fn shape_size_rows(ui: &mut egui::Ui, s: &mut Shape, scale: f32) {
         ShapeKind::Arc => {
             let mut r = s.a.dist(s.b) * scale;
             ui.label(tr("Radius"));
-            let r0 = s.a.dist(s.b);
-            if size(ui, &mut r) && r0 > 0.0 {
-                s.b = s.a + (s.b - s.a) * (r / scale / r0);
+            if size(ui, &mut r) {
+                graphics::set_radius(s, r / scale);
             }
             ui.end_row();
             ui.label(tr("Length"));
             ui.label(format!("{:.1} mm", length * scale));
             ui.end_row();
         }
-        ShapeKind::Unknown => {}
         ShapeKind::Polyline | ShapeKind::Polygon => {
             ui.label(tr("Size"));
             ui.label(format!("{:.1} × {:.1} mm", extent.x * scale, extent.y * scale));
@@ -314,7 +312,6 @@ pub fn shape_title(s: &Shape) -> &'static str {
         ShapeKind::Arc => tr("Arc"),
         ShapeKind::Polyline => tr("Polyline"),
         ShapeKind::Polygon => tr("Polygon"),
-        ShapeKind::Unknown => tr("Shape"),
     }
 }
 

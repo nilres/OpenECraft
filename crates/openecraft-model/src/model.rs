@@ -2900,9 +2900,6 @@ pub enum ShapeKind {
     Polyline,
     /// Closed area through `pts`.
     Polygon,
-    /// A kind of a newer version: loads, but draws and exports nothing.
-    #[serde(other)]
-    Unknown,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]

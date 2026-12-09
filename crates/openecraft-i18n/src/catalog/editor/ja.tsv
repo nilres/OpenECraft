@@ -1787,7 +1787,7 @@ Pause	一時停止
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
 Picture of	画像の元
-Pie of a circle: centre, start point and end point	円のセクター：中心、始点、終点
+Pie of a circle: centre, start point and end point	扇形：中心、始点、終点
 Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
@@ -2229,7 +2229,7 @@ Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
 Section {} is now section {}	セクション {} はセクション {} になりました
 Section, exploded view and dimensions below belong to view 1.	下の断面、分解図、寸法はビュー 1 に属します。
-Sector	セクター
+Sector	扇形
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}

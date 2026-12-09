@@ -284,13 +284,21 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
         ShapeKind::Arc => (arc_pts(s), false),
         ShapeKind::Polyline => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
-        ShapeKind::Unknown => (Vec::new(), false),
     }
 }
 
 /// A sector: an arc closed by its two radii.
 pub fn is_sector(s: &Shape) -> bool {
     s.kind == ShapeKind::Arc && s.pie
+}
+
+/// Gives an arc or a sector the radius `r`: the centre, the start angle and the sweep
+/// stay. Nothing changes for a shape without a radius (start point on the centre).
+pub fn set_radius(s: &mut Shape, r: f32) {
+    let r0 = s.a.dist(s.b);
+    if r0 > 0.0 && r > 0.0 {
+        s.b = s.a + (s.b - s.a) * (r / r0);
+    }
 }
 
 /// Points along the arc of an arc or a sector.
