@@ -97,6 +97,9 @@ impl App {
         let n = page_views::view_of(pane)?;
         let focus = self.views.state.focus;
         if self.current != MAIN || n == focus {
+            if pressed {
+                self.views.jumped = None;
+            }
             self.editor.linked = self.probed_on_page();
             return None;
         }
@@ -116,8 +119,11 @@ impl App {
 
     /// After a page pane is drawn: the page pane worked in is back in place.
     pub(super) fn leave_page_view(&mut self, back: Option<u32>) {
-        if let Some(focus) = back {
-            self.swap_view(focus, false);
+        match back {
+            Some(focus) => self.swap_view(focus, false),
+            // The page pane worked in changed its own view: View back is its own again.
+            None if self.editor.take_view_moved() => self.views.jumped = None,
+            None => {}
         }
     }
 
@@ -265,7 +271,8 @@ impl App {
     /// The page pane View back and View forward act on when it is not the one worked
     /// in: the one that took the last jump of the frozen page pane worked in.
     fn stepped_view(&self) -> Option<u32> {
-        self.views.jumped.filter(|n| *n != self.views.state.focus && self.views.slots.iter().any(|s| s.view == *n))
+        let open = |n: &u32| self.open_views().contains(n) && self.views.slots.iter().any(|s| s.view == *n);
+        self.views.jumped.filter(|n| self.current == MAIN && *n != self.views.state.focus && open(n))
     }
 
     /// View back (`forward`: View forward) can go somewhere in the page pane it acts on.
@@ -285,7 +292,11 @@ impl App {
         };
         let mut slot = self.take_slot(n);
         if let Some(to) = slot.editor.step_view(&self.session.prj, forward) {
-            slot.turn_to(self.session.prj.pages[to].id);
+            let id = self.session.prj.pages[to].id;
+            if id != slot.page {
+                slot.editor.show_item(&self.session.prj, to, 0);
+            }
+            slot.turn_to(id);
         }
         self.views.slots.push(slot);
         let doc = self.active_doc;

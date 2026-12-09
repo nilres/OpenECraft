@@ -262,6 +262,13 @@ impl Shortcut {
         i.key_pressed(self.key) && self.held(i.modifiers)
     }
 
+    /// A key a text field edits with (Ctrl or Alt with an arrow, Delete, Backspace,
+    /// Home or End: a word to the left, the next word, …): it stays with a text field
+    /// that has the keyboard.
+    pub fn edits_text(&self) -> bool {
+        (self.command || self.alt) && matches!(self.key, Key::ArrowLeft | Key::ArrowRight | Key::ArrowUp | Key::ArrowDown | Key::Delete | Key::Backspace | Key::Home | Key::End)
+    }
+
     /// A key without Ctrl or Alt that the app only gives to the page (the others act
     /// in every pane).
     pub fn page_only(&self) -> bool {

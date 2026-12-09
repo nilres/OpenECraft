@@ -17,6 +17,8 @@ pub(super) struct Views {
     go: Option<View>,
     /// The view was changed on purpose (a fit, an item centred) since it was recorded.
     jump: bool,
+    /// A view left was kept since [`Editor::take_view_moved`] asked last.
+    moved: bool,
 }
 
 impl Editor {
@@ -50,10 +52,17 @@ impl Editor {
             if left.page != page || zoom != self.zoom || offset != self.offset {
                 let change = if self.views.jump || left.page != page { Change::Jump } else { Change::Continuous };
                 self.views.history.record(left, change, now);
+                self.views.moved = true;
             }
         }
         self.views.jump = false;
         self.views.shown = Some((self.view(page), self.zoom, self.offset));
+    }
+
+    /// The view changed by itself (zoom, pan, fit, another page) since the last call;
+    /// a view gone back or forward to does not count.
+    pub fn take_view_moved(&mut self) -> bool {
+        std::mem::take(&mut self.views.moved)
     }
 
     /// Forgets the views (another project).
