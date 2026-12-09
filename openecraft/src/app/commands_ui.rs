@@ -6,6 +6,7 @@ use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
 use openecraft_core::spatial::SnapKind;
+use openecraft_core::symlib;
 pub(crate) use openecraft_panes::app::commands_ui::*;
 
 impl App {
@@ -43,6 +44,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
+            Cmd::EditSymbol => self.selected_symbol().is_some(),
             Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
@@ -206,6 +208,12 @@ impl App {
     pub(super) fn selected_tag(&self) -> Option<String> {
         let page = self.session.prj.pages.get(self.session.page)?;
         page.symbols.iter().find(|s| self.editor.selection.contains(&s.id) && !s.tag.is_empty()).map(|s| s.tag.clone())
+    }
+
+    /// The user symbol of the project the selection is placed with, if any: its
+    /// definition is what the symbol editor edits.
+    pub(super) fn selected_symbol(&self) -> Option<String> {
+        symlib::selected(&self.session.prj, self.session.page, &self.editor.selection)
     }
 
     /// Undoes `k` steps and refreshes the analysis: the panes drawn later in this frame
@@ -514,6 +522,14 @@ impl App {
             Cmd::PartSelection => {
                 if let Some(tag) = self.selected_tag() {
                     self.parts_ui.select_for(&tag);
+                }
+            }
+            Cmd::EditSymbol => {
+                if let Some(key) = self.selected_symbol() {
+                    self.symed.sel = Some(key);
+                    self.symed.hit = None;
+                    self.symed.start = None;
+                    self.show_pane(Pane::Tool(ToolPane::SymbolEditor));
                 }
             }
             Cmd::ShowInLayout | Cmd::ShowIn3d => {

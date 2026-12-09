@@ -56,6 +56,9 @@ JIS C 0617 übernehmen
 4-mm-Raster, Funktion wie Hauptfunktion, Kontakt, Klemme, SPS-Punkt) oder von einem
 mitgelieferten Symbol kopiert; sie werden im Projekt gespeichert und als
 Bibliotheksdateien ausgetauscht.
+**Symbol bearbeiten** im Kontextmenü eines platzierten Symbols öffnet den Symboleditor
+mit seiner Definition: eine Änderung dort gilt für jede Platzierung des Symbols im
+Projekt.
 **Aus Bild…** macht aus einem Bild (PNG, JPEG) oder einer SVG-Zeichnung ein Symbol, das
 nach der Datei benannt ist: ein Bild wird zu einem Bild von 40 mm Breite in seinem
 Seitenverhältnis, eine SVG-Zeichnung zu ihren Linien, Formen und Texten; die linke obere

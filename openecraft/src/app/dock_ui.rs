@@ -668,6 +668,13 @@ impl App {
                 for c in placed {
                     self.cmd_button(ui, c);
                 }
+            }
+            // The definition of the placed symbol, in the symbol editor.
+            let edit_symbol = self.cmd_enabled(Cmd::EditSymbol);
+            if edit_symbol {
+                self.cmd_button(ui, Cmd::EditSymbol);
+            }
+            if self.selected_tag().is_some() || edit_symbol {
                 ui.separator();
             }
             for c in [Cmd::Cut, Cmd::Copy, Cmd::Delete, Cmd::Rotate, Cmd::Mirror].into_iter().filter(|c| shown(*c)) {

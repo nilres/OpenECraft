@@ -23,9 +23,10 @@ fn every_command_has_a_place_in_the_shell() {
             missing.push(d.id);
         }
     }
-    // Commands only reachable by key or from the page tabs are listed here on purpose.
-    let by_key_only = ["previous_page_tab"];
-    missing.retain(|id| !by_key_only.contains(id));
+    // Commands only reachable by key, from the page tabs or from the page's right-click
+    // menu are listed here on purpose.
+    let by_key_or_menu_only = ["previous_page_tab", "edit_symbol"];
+    missing.retain(|id| !by_key_or_menu_only.contains(id));
     assert!(missing.is_empty(), "commands without a place in the ribbon, the backstage or View › Panes: {missing:?}");
 }
 
