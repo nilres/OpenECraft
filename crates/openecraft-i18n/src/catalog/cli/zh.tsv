@@ -280,6 +280,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	要替换的文本
 Text to search for	要搜索的文本
 The catalog needs a name	目录需要名称
+The change could not be made an undo step and was not made	无法将此更改记录为撤销步骤，因此未执行
 The open project has unsaved changes: save it first or pass discard	已打开的项目有未保存的更改：请先保存或传递 discard
 The part number must not be empty	部件编号不能为空
 The parts server has no form library yet	零件服务器上还没有表单库

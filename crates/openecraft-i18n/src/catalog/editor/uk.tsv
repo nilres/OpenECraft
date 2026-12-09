@@ -49,6 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ще немає на схемі
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Файл DXF або DWG іншого фаху під кресленням: пов’язаний зі своїм файлом, зберігається як вбудована копія, розміщується за своєю початковою точкою
+A baseline needs a name	Базовій версії потрібна назва
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Базова версія зберігає весь проєкт (сторінки, пристрої, вироби, параметри). Затвердження ревізії зберігає базову версію.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Плата, розроблена в KiCad, як блок пристрою з точкою підключення для кожного контакту її роз’ємів, за її списком з’єднань
 A bug report takes along what the import knows about the file; the file itself is not sent.	Повідомлення про помилку містить те, що імпорт знає про файл; сам файл не надсилається.
@@ -81,6 +82,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Сторінка для кожного рівня, який її ще не має
 A picture kept in the form, e.g. the company logo	Зображення, збережене у формі, наприклад логотип компанії
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Профіль зіставляє нейтральні поля з назвами стовпців певної системи (напр. MATNR для номера ERP у SAP). Без зіставлення розпізнаються поширені англійські та німецькі назви.
+A profile needs a name that no other profile has	Профілю потрібна назва, якої немає в жодного іншого профілю
 A project definition based on this one, with its own defaults and scheme	Визначення проєкту на основі цього, з власними стандартними значеннями та схемою
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Натомість відкривається файл проєкту, відкритий із файлового менеджера. Незбережені зміни останнього сеансу ніколи не відкидаються без запиту.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Папка проєкту — це папка з файлами: браузер не може її відкрити. Спочатку перетворіть її на файл проєкту (.oec).
@@ -296,6 +298,7 @@ Boxes	Коробки
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Відключна здатність щодо струму короткого замикання на кожному захисному пристрої мережі, вимкнення за найменшого струму замикання в кінці його кола, стійкість кабелів до короткого замикання та селективність із пристроєм, розташованим вище за схемою.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Міст: чотири проводи; з'єднання надходить з одного боку і йде до трьох інших, спочатку до протилежного
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Переносить вікна панелей на монітор головного вікна (після від'єднання монітора)
+Build {}	Збірка {}
 Building {} added with a level at ground level	Будівлю {} додано з поверхом на рівні землі
 Building {} at x {} m, z {} m	Будівля {} у x {} м, z {} м
 Building {} at x {} m, z {} m, turned {}°	Будівля {} у x {} м, z {} м, повернута на {}°
@@ -851,11 +854,11 @@ Enter a user name: other users see it on your locks.	Введіть ім’я к
 Entry	Запис
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Розрахункова температура повітря перед монтажною панеллю (втрати потужності пристроїв, клімат)
+Every change of the assistant is an undo step of its own	Кожна зміна помічника – окремий крок скасування
 Every command of the editor and of the plugins by name	Будь-яка команда редактора та плагінів за назвою
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Кожне з’єднання отримує один номер для всіх своїх проводів; дві сторони клеми – окремі з’єднання.
 Every item of the scope that meets the conditions must meet the requirement.	Кожен елемент області, що відповідає умовам, має відповідати вимозі.
 Every project without a value of its own takes this one	Кожен проєкт без власного значення бере це
-Every request of the assistant is one undo step	Кожен запит помічника – один крок скасування
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Кожен інструмент — це панель: перетягніть її вкладку поруч зі сторінкою, до навігаторів або назовні як вікно.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Кожен провід між двома точками підключення отримує власний номер, наприклад для заздалегідь нарізаних проводів: з’єднання від A через B до C отримує два.
 Everything	Усе
@@ -983,6 +986,7 @@ From the 3D routing	З 3D-трасування
 From the function definition	З визначення функції
 From the left end	Від лівого кінця
 From the part data	З даних виробу
+From the standard {}: copy it to change it	Зі стандарту {}: скопіюйте, щоб змінити
 From the top left corner of the drawing area	Від лівого верхнього кута області креслення
 From – to	Від – до
 From: {}	З: {}
@@ -1041,6 +1045,8 @@ Group the devices by their type (%, the type number of their part)	Групув�
 Groups shown	Показані групи
 HEATER=yes	НАГРІВАЧ=так
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	Апаратна конфігурація та змінні ПЛК для TIA Portal та інших засобів ПЛК
+Harness {} cannot be told from another one by its tag: rename it	Джгут {} не можна відрізнити від іншого за позначенням: перейменуйте його
+Harness {} has blanks around its tag: remove them	Навколо позначення джгута {} є пробіли: видаліть їх
 Head (CPU / coupler)	Головний модуль (CPU / з’єднувач)
 Header row	Рядок заголовка
 Heat map	Теплова карта
@@ -1586,6 +1592,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Не змін�
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ще не підключено: немає пристрою, немає кабелю. Виберіть захисний пристрій його кола.
 Not declared	Не вказано
 Not found: {}	Не знайдено: {}
+Not imported, as a standard of the project has them: {}	Не імпортовано, бо вони є у стандарті проєкту: {}
 Not in the project parts – synchronize in parts management	Немає у виробах проєкту – синхронізуйте в керуванні виробами
 Not led through its control points: see the messages	Не проходить через свої опорні точки: див. повідомлення
 Not on a wire	Не на проводі
@@ -1993,7 +2000,6 @@ Reference drawing {} placed: {} drawing elements	Опорне креслення
 Reference drawing {} placed: {} drawing elements (not shown: {})	Опорне креслення {} розміщено: елементів креслення: {} (не показано: {})
 Reference drawing {} read again: {} drawing elements	Опорне креслення {} прочитано знову: елементів креслення: {}
 Reference drawing {} read again: {} drawing elements (not shown: {})	Опорне креслення {} прочитано знову: елементів креслення: {} (не показано: {})
-Reference drawings	Опорні креслення
 Reference drawing…	Опорне креслення…
 Reference point	Опорна точка
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Опорну точку розміщено в x {} м, z {} м; введіть її координати на панелі Будівлі
@@ -2555,10 +2561,13 @@ The assistant reads the project and answers; it changes nothing	Помічник
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	Помічник надсилає ваші запити, те, що до них додається (сторінку, виділення, повідомлення перевірки), і результати своїх інструментів обраній ШІ-службі. Що з ними відбувається, визначають її умови.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Помічник використовує підключену вами ШІ-службу з вашим власним ключем. Ключі зберігаються у сховищі облікових даних системи (Windows) або лише протягом цього сеансу; ніколи в параметрах чи в проєкті.
 The assistant wants to change the project: {}	Помічник хоче змінити проєкт: {}
+The baselines changed meanwhile	Базові версії тим часом змінилися
+The change request is gone	Запиту на зміни більше немає
 The changes are written in English.	Зміни описано англійською мовою.
 The check warns about cable ducts filled above this level	Перевірка попереджає про кабельні канали, заповнені понад цей рівень
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команди всіх плагінів за плагінами, з пошуком; зірочка закріплює команду на вкладці «Плагіни»
+The comment or markup is no longer in the project	Коментаря або позначки більше немає в проєкті
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копія створюється зі стану, збереженого на сервері проєктів. Зміни, які інші користувачі ще не зберегли, до неї не входять. Сеанси, блокування та права доступу не копіюються; оригінал лишається як є.
 The crossed wires get free cores of the cable in order	Перетнуті проводи по черзі отримують вільні жили кабелю
 The current page belongs to option {}.	Поточна сторінка належить до опції {}.
@@ -2566,7 +2575,9 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Пристрої не вміщуються на рейці
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Пристрої симуляції з їхнім станом, напругою та струмом, а також сценарії проєкту
 The dictionary is empty: collect the texts from the project.	Словник порожній: зберіть тексти з проєкту.
+The differences changed meanwhile	Відмінності тим часом змінилися
 The disk image could not be opened	Не вдалося відкрити образ диска
+The distance must be a finite number	Відстань має бути скінченним числом
 The door seen from the front: door devices and cutouts	Двері спереду: пристрої на дверях і вирізи
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	Двері зсередини (дзеркально): кабельні канали та монтаж проводів за дверима
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	Елемент малюється, лише якщо цей текст із заповнювачами не порожній, наприклад рядки таблиці змін
@@ -2589,18 +2600,21 @@ The levels of the pages grouped by structure: navigator, PDF bookmarks, table of
 The linked file changed since it was read	Пов’язаний файл змінився від часу читання
 The linked file is not found; the embedded copy is drawn	Пов’язаний файл не знайдено; малюється вбудована копія
 The list changed since it was shown	Список змінився відтоді, як його було показано
+The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
 The logo of the project properties, e.g. the customer's	Логотип із властивостей проєкту, наприклад логотип замовника
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Логотипи каталогів виробників на сервері виробів, поруч із відомостями про виріб
 The macro library has no page macros (Macros › Save page as macro…).	Бібліотека макросів не містить макросів сторінок (Макроси › Зберегти сторінку як макрос…).
+The macro {} is not a page macro	Макрос {} — не макрос сторінки
 The messages of the project check go along with the request	Повідомлення перевірки проєкту додаються до запиту
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Середина вигляду на сторінці в мм від лівого верхнього кута області креслення; інакше поруч з іншими виглядами
 The model declined the request.	Модель відхилила запит.
 The model gave no answer.	Модель не дала відповіді.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	Модифікатори, з якими коліщатко зсуває вбік або масштабує, задаються в розділі «Клавіші-модифікатори».
 The modules no string takes yet in series, on the first inverter	Модулі, не зайняті жодним ланцюжком, послідовно, на першому інверторі
+The name is empty or used by another report block	Ім'я порожнє або вже використовується іншим блоком звітів
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Назва на сервері складається з літер, цифр, пробілів, - _ . (до 64 символів).
 The name {} is used twice: rename one of them	Ім'я {} використовується двічі: перейменуйте одне з них
 The names of its pages follow	Імена його сторінок змінюються разом із ним
@@ -2609,6 +2623,7 @@ The open project already has your version	Відкритий проєкт уже
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	У відкритому проєкті є зміни, ще не збережені на сервері проєктів. Вас запитають, чи зберегти їх спочатку; до копії входять лише збережені зміни.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Відкритий проєкт — локальна копія відновлення цього проєкту. Його змін немає на сервері проєктів, і до копії вони не входять.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Відкритий проєкт – локальна копія відновлення. Його зміни не збережено на сервері проєктів; перед відкриттям спільного проєкту ви вирішуєте, зберегти їх локально чи відкинути.
+The page has changed	Сторінка змінилася
 The page name gets the section number	Ім'я сторінки отримує номер розділу
 The page shown goes along with the request	Показана сторінка додається до запиту
 The page type, plot frame, title block, structure, description and the whole content are saved.	Зберігаються тип сторінки, рамка аркуша, основний напис, структура, опис і весь вміст.
@@ -2619,17 +2634,24 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
 The plastic covers of all panels of the field grids of every enclosure	Пластикові кришки всіх полів сіток полів кожної шафи
+The plugin Buildings is switched off	Плагін «Будівлі» вимкнено
 The plugin Check settings is switched off	Плагін «Налаштування перевірки» вимкнено
 The plugin Field wiring is switched off	Плагін «Польовий монтаж» вимкнено
+The plugin Harnesses is switched off	Плагін «Джгути» вимкнено
+The plugin Project management is switched off	Плагін «Керування проєктами» вимкнено
+The plugin of integration is switched off	Плагін інтеграції вимкнено
 The plugin of process engineering is switched off	Плагін технології процесів вимкнено
+The plugin of properties is switched off	Плагін властивостей вимкнено
 The plugin of the simulation is switched off	Плагін симуляції вимкнено
 The plugin of wiring is switched off	Плагін монтажу проводів вимкнено
 The point's coordinates in the coordinate reference system	Координати точки в системі координат
 The post; its accessories are the table beams, rails and clamps	Стійка; її аксесуари — балки стола, рейки й затискачі
 The pre-planning plugin is switched off	Плагін попереднього планування вимкнено
+The profile is not there any more	Профілю більше немає
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Програма, яку ПЛК виконує в симуляції (структурований текст), та його входи, виходи і змінні для спостереження й задавання вручну
 The project changed since the search.	Проєкт змінився після пошуку.
 The project check	Перевірка проєкту
+The project could not be restored to before this request: {}	Не вдалося відновити проєкт до стану перед цим запитом: {}
 The project data is locked by {}: the properties cannot be changed now.	Дані проєкту заблокував користувач {}: властивості зараз змінити не можна.
 The project database needs the desktop version: the browser cannot search folders.	Для бази даних проєктів потрібна настільна версія: браузер не може шукати в папках.
 The project folder has a new project ID	Папка проєкту має новий ID проєкту
@@ -2648,6 +2670,7 @@ The recalculation keeps frozen routes as long as they are still possible	Під 
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Не вдалося відкрити копію відновлення останнього сеансу; вона зберігається, доки відкритий проєкт не зміниться.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	Звіт «Підсумки каналів і рейок (хлисти)» також наводить шини систем збірних шин
 The report as tables and report pages	Протокол у вигляді таблиць і сторінок звітів
+The report block has changed	Блок звітів змінився
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	Стрічка з вкладкою Файл замінює меню; Ctrl+Shift+P знаходить будь-яку команду.
 The rooms of the level side by side; click the level again for all of the plant	Приміщення поверху поруч; клацніть поверх ще раз, щоб побачити всю установку
 The second fault is checked at the line-to-earth voltage	Подвійне замикання перевіряється при напрузі між фазою та землею
@@ -2659,9 +2682,11 @@ The service cannot be reached: {}	Служба недоступна: {}
 The service is busy or the limit of the account is reached ({}): {}	Служба зайнята або досягнуто ліміту облікового запису ({}): {}
 The service refused the key ({}): {}	Служба відхилила ключ ({}): {}
 The side of {} is open	Сторона {} відкрита
+The standard {} has a template of this name: choose another name	У стандарті {} є шаблон із цією назвою: виберіть іншу назву
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Стан збереження показано в рядку стану та на панелі «Сервер проєктів»: збережено, ще не збережено, збереження, очікування сервера, помилка або збережено частково. Локальна копія відновлення ведеться додатково; вона не є збереженням на сервері проєктів.
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
 The symbol is placed in the project	Символ використовується в проєкті
+The target languages changed meanwhile	Цільові мови тим часом змінилися
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Вироби клем не вказують кінцевих фіксаторів або кінцевих кришок (технічні дані End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	У тексті помилка: виправте її на вкладці «Текст», щоб змінити його елементи.
 The timing diagram follows this value now	Часова діаграма тепер відстежує це значення
@@ -2735,6 +2760,8 @@ Undo list	Список скасування
 Undo {} steps	Скасувати кроків: {}
 Unexpected answer of the service: {}	Неочікувана відповідь служби: {}
 Ungroup	Розгрупувати
+Unknown connection	Невідоме з'єднання
+Unknown harness	Невідомий джгут
 Unlock all	Розблокувати все
 Unplaced	Не розміщено
 Unplaced ({})	Не розміщено ({})
@@ -3024,6 +3051,7 @@ x y	x y
 {} (archive)	{} (архів)
 {} (built-in)	{} (вбудований)
 {} (class {})	{} (клас {})
+{} (copy {})	{} (копія {})
 {} (copy)	{} (копія)
 {} (default)	{} (за замовчуванням)
 {} (first column)	{} (перший стовпець)
@@ -3034,6 +3062,7 @@ x y	x y
 {} (project server, revision {})	{} (сервер проєктів, ревізія {})
 {} (revision {})	{} (ревізія {})
 {} (spare)	{} (резерв)
+{} (standard {})	{} (стандарт {})
 {} (subproject of {})	{} (підпроєкт {})
 {} (template of the user)	{} (шаблон користувача)
 {} (unused)	{} (не використовується)

@@ -395,6 +395,7 @@ No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
+No fixing {}	Nincs rögzítés: {}
 No item with id {}	Nincs {} azonosítójú elem
 No items to save in {}	Nincs menthető elem itt: {}
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
@@ -408,6 +409,7 @@ No parts found	Nem található alkatrész
 No planned device {}	Nincs ilyen tervezett készülék: {}
 No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
+No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
@@ -415,7 +417,10 @@ No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
 No station {}	Nincs {} állomás
 No such PV array	Nincs ilyen PV-mező
+No such building	Nincs ilyen épület
+No such level	Nincs ilyen szint
 No such page	Nincs ilyen oldal
+No such roof	Nincs ilyen tető
 No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
@@ -583,6 +588,7 @@ Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
 Rectangular	Téglalap alakú
 Redo	Mégis
+Reference drawings	Referenciarajzok
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Azon alkatrészek referenciái (J1) vagy referencia-előtagjai (J), amelyek érintkezői csatlakozási pontokká válnak, vesszővel elválasztva (alapértelmezett: a csatlakozók)
 Refresh	Frissítés
 Register entry	Cégjegyzékszám
@@ -689,6 +695,7 @@ Sort by	Rendezés
 Source	Forrás
 Stand-offs	Távtartók
 Standard	Szabvány
+Standards	Szabványok
 Start	Kezdés
 Start page	Kezdőlap
 Started	Elkezdve
@@ -852,6 +859,7 @@ yes	igen
 {} does not stand on the floor: choose a part marked for floor mounting	{} nem a padlón áll: válasszon padlóra szerelésre jelölt alkatrészt
 {} exists already	{} már létezik
 {} exists already: pass overwrite to replace it	{} már létezik: a cseréhez adja meg az overwrite paramétert
+{} is missing at this revision	{} hiányzik ebből a revízióból
 {} is not a PNG or JPEG image	{} nem PNG- vagy JPEG-kép
 {} is not defined	{} nincs definiálva
 {} mm	{} mm
