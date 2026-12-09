@@ -76,3 +76,21 @@ fn a_template_leaves_out_a_grid_size_its_page_does_not_keep() {
     prj.pages[0].kind = PageKind::Cover;
     assert_eq!(from_page(&prj, 0, "Cover").grid, 0.0);
 }
+
+/// F02.6: a template gives a page only a size it can keep: none on a type that is no drawing or
+/// for a size that is none of the offered ones, so no hidden size comes back later.
+#[test]
+fn inserting_a_template_keeps_only_a_grid_size_the_page_can_keep() {
+    let mut prj = Project::default();
+    let cover = PageTemplate { name: "Cover".into(), kind: PageKind::Cover, grid: 8.0, ..Default::default() };
+    let at = insert(&mut prj, &cover, 1);
+    assert_eq!(prj.pages[at].grid, 0.0);
+    prj.pages[at].set_kind(PageKind::Schematic);
+    assert_eq!(prj.pages[at].own_grid(), None);
+    let odd = PageTemplate { name: "Odd".into(), grid: 3.7, ..Default::default() };
+    let at = insert(&mut prj, &odd, 2);
+    assert_eq!(prj.pages[at].grid, 0.0);
+    let fine = PageTemplate { name: "Fine".into(), grid: 2.0, ..Default::default() };
+    let at = insert(&mut prj, &fine, 3);
+    assert_eq!(prj.pages[at].own_grid(), Some(2.0));
+}

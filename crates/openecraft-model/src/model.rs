@@ -938,7 +938,7 @@ pub struct Page {
     pub scale: f32,
     /// Grid size of the page in mm (EPLAN's page property): the editor snaps to it on this
     /// page; 0 = none of its own, the user's grid size applies.
-    #[serde(skip_serializing_if = "is_zero_f32")]
+    #[serde(skip_serializing_if = "no_grid_size", deserialize_with = "grid_size")]
     pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
@@ -1162,6 +1162,19 @@ fn is_zero_f32(v: &f32) -> bool {
     *v == 0.0
 }
 
+/// A stored grid size (`Page::grid`) that is none of [`Page::GRIDS`]: not written, so a file never
+/// gets one (a non-finite size would be written as `null`, which no `f32` reads).
+fn no_grid_size(v: &f32) -> bool {
+    !Page::GRIDS.contains(v)
+}
+
+/// Reads a stored grid size: one that is none of [`Page::GRIDS`] (too large for an `f32`, negative,
+/// `null`, a size of a file edited by hand) is read as 0, none of its own.
+fn grid_size<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f32, D::Error> {
+    let g = Option::<f64>::deserialize(d)?.unwrap_or(0.0) as f32;
+    Ok(if Page::GRIDS.contains(&g) { g } else { 0.0 })
+}
+
 impl ModelView {
     pub fn is_default(&self) -> bool {
         *self == ModelView::default()
@@ -1369,9 +1382,9 @@ impl Page {
     /// lines catch them.
     pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
 
-    /// The grid size the page keeps (`grid`); none when the user's applies. Checked here, the one
-    /// place a stored size is read: a size that is none of [`Page::GRIDS`] (a file edited by hand,
-    /// NaN) or on a page that is no drawing gives the user's.
+    /// The grid size the page keeps, as shown and snapped to; none when the user's applies. A size
+    /// that is none of [`Page::GRIDS`] (set in memory, NaN) or on a page that is no drawing gives
+    /// none; files are read and written through `grid_size` and `no_grid_size`.
     pub fn own_grid(&self) -> Option<f32> {
         Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
     }

@@ -692,14 +692,21 @@ fn page_grid_row(ui: &mut egui::Ui, pg: &mut Page, editable: bool) -> egui::Resp
     ui.horizontal(|ui| {
         ui.label(tr("Grid"));
         let shown = |g: f32| if g > 0.0 { format!("{g} mm") } else { tr("(your grid size)").to_string() };
-        ui.add_enabled_ui(editable, |ui| {
-            egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.own_grid().unwrap_or(0.0))).show_ui(ui, |ui| {
-                ui.selectable_value(&mut pg.grid, 0.0, shown(0.0));
+        // The size the page keeps as shown: an odd stored value highlights "(your grid size)".
+        let own = pg.own_grid().unwrap_or(0.0);
+        let mut chosen = own;
+        let r = ui.add_enabled_ui(editable, |ui| {
+            egui::ComboBox::from_id_salt("pggrid").selected_text(shown(own)).show_ui(ui, |ui| {
+                ui.selectable_value(&mut chosen, 0.0, shown(0.0));
                 for g in Page::GRIDS {
-                    ui.selectable_value(&mut pg.grid, g, shown(g));
+                    ui.selectable_value(&mut chosen, g, shown(g));
                 }
             }).response.on_hover_text(tr("A grid size the page keeps as its own; (your grid size): the page uses yours"))
-        }).inner
+        }).inner;
+        if chosen != own {
+            pg.grid = chosen;
+        }
+        r
     }).inner
 }
 

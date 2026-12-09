@@ -24,7 +24,7 @@ pub struct PageTemplate {
     #[serde(skip_serializing_if = "super::is_unit")]
     pub scale: f32,
     /// Grid size of the page in mm (`Page::grid`); 0: none of its own.
-    #[serde(skip_serializing_if = "super::is_zero_f32")]
+    #[serde(skip_serializing_if = "super::no_grid_size", deserialize_with = "super::grid_size")]
     pub grid: f32,
     pub structure: Dt,
     /// Initial editable page properties, including fields of imported frames.

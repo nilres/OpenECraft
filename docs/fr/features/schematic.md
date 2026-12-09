@@ -307,7 +307,7 @@ extrémité se déplace, elle se connecte à ce sur quoi elle est déposée et l
 orthogonal. Commandes :
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage), qu'une page de schéma, de vue d'ensemble ou graphique conserve comme la sienne avec *Conserver sur cette page* ou la ligne *Grille* des propriétés de la page (`set_page --grid`) ;
+Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage), qu'une page de schéma, de vue d'ensemble ou graphique conserve comme la sienne avec *Conserver sur cette page* ou la ligne *Grille* des propriétés de la page (`set_page --grid`) ; sur une telle page, le menu *Taille de la grille* change la taille de la page, une modification qu'*Annuler* reprend et qu'une page validée refuse ;
 les points de connexion et les extrémités de fil hors de cette grille (dessins importés,
 boîtes d'appareil de taille quelconque) ajoutent des lignes de grille invisibles qui les
 traversent, de sorte que le pointeur s'y accroche là où elles sont plus proches que la

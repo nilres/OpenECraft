@@ -308,7 +308,7 @@ quadratischen Griff an diesem Ende ziehen: Nur dieses Ende bewegt sich, es verbi
 mit dem, worauf es abgelegt wird, und die Leitung bleibt rechtwinklig. Befehle:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht), die eine Schaltplan-, Übersichts- oder Grafikseite mit *Auf dieser Seite behalten* oder der Zeile *Raster* der Seiteneigenschaften als eigene behält (`set_page --grid`);
+Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht), die eine Schaltplan-, Übersichts- oder Grafikseite mit *Auf dieser Seite behalten* oder der Zeile *Raster* der Seiteneigenschaften als eigene behält (`set_page --grid`); auf einer solchen Seite ändert das Menü *Rastergröße* die Größe der Seite, eine Änderung, die *Rückgängig* zurücknimmt und die eine freigegebene Seite ablehnt;
 Anschlusspunkte und Leitungsenden abseits dieses Rasters (importierte Zeichnungen,
 Geräteboxen beliebiger Größe) fügen unsichtbare Rasterlinien durch sie hinzu, sodass der
 Mauszeiger dort an ihnen fängt, wo sie näher sind als das Raster, Leitungen an solchen

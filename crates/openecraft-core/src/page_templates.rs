@@ -67,7 +67,9 @@ pub fn insert(prj: &mut Project, t: &PageTemplate, at: usize) -> usize {
     page.frame = t.frame.clone();
     page.title_block = t.title_block.clone();
     page.scale = t.scale;
+    // Only a size the page can keep: none of `Page::GRIDS` or a type that is no drawing gives none.
     page.grid = t.grid;
+    page.grid = page.own_grid().unwrap_or(0.0);
     if !t.description.is_empty() {
         page.description = t.description.clone();
     }

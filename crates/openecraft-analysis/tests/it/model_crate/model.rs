@@ -202,3 +202,21 @@ fn a_page_that_becomes_no_drawing_drops_its_grid_size() {
     pg.set_kind(PageKind::Schematic);
     assert_eq!(pg.own_grid(), None);
 }
+
+/// F02.6: a grid size no `f32` holds, `null` or an odd size is read as none, and a size the page
+/// cannot keep is never written: the file always opens again (a non-finite size would be `null`).
+#[test]
+fn a_grid_size_out_of_range_never_reaches_the_next_save() {
+    for text in [r#"{"grid": 1e39}"#, r#"{"grid": null}"#, r#"{"grid": 3.7}"#, r#"{"grid": -8.0}"#] {
+        let pg: Page = serde_json::from_str(text).unwrap();
+        assert_eq!(pg.grid, 0.0, "{text}");
+        let again: Page = serde_json::from_str(&serde_json::to_string(&pg).unwrap()).unwrap();
+        assert_eq!(again.grid, 0.0, "{text}");
+    }
+    for odd in [f32::INFINITY, f32::NAN, 3.7] {
+        let pg = Page { grid: odd, ..Page::default() };
+        let text = serde_json::to_string(&pg).unwrap();
+        assert!(!text.contains("grid"), "{text}");
+        assert_eq!(serde_json::from_str::<Page>(&text).unwrap().grid, 0.0);
+    }
+}
