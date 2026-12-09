@@ -660,7 +660,6 @@ No potential definition {}	Nincs {} potenciáldefiníció
 No project function definition {}	Nincs ilyen projektfunkció-definíció: {}
 No reference drawing {}	Nincs {} referenciarajz
 No routed item {}	Nincs {} fektetett elem
-No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No routing path or reservation {}	Nincs {} fektetési út vagy foglalás
 No rule for {} and {}	Nincs szabály ehhez: {} és {}
 No rule library or rule set {}	Nincs {} szabálykönyvtár vagy szabálykészlet
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Eltávolítja egy port buszkapcsolatát
 Removes the bus system with its connections	Eltávolítja a buszrendszert a kapcsolataival együtt
 Removes the definition of a structure identifier (pages and devices keep it)	Eltávolítja egy struktúraazonosító definícióját (az oldalak és a készülékek megtartják)
 Removes the machine from the project	Eltávolítja a gépet a projektből
+Removes the mounting marks of panel items that no longer exist	Eltávolítja a már nem létező elrendezési elemek szerelési jelöléseit
 Removes the project's value, so the setting resolves from the level above	Eltávolítja a projekt értékét, így a beállítás a fölötte lévő szintről származik
 Removes the rule	Eltávolítja a szabályt
 Removes the wiring marks of wires that no longer exist	Eltávolítja a már nem létező vezetékek huzalozási jelöléseit

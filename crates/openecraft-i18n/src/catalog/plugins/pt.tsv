@@ -660,7 +660,6 @@ No potential definition {}	Nenhuma definição de potencial {}
 No project function definition {}	Nenhuma definição de função de projeto {}
 No reference drawing {}	Nenhum desenho de referência {}
 No routed item {}	Nenhum item roteado {}
-No routed wire {} – {}	Nenhum fio roteado {} – {}
 No routing path or reservation {}	Nenhum caminho de roteamento ou reserva {}
 No rule for {} and {}	Nenhuma regra para {} e {}
 No rule library or rule set {}	Nenhuma biblioteca de regras ou conjunto de regras {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Remove a conexão de barramento de uma port
 Removes the bus system with its connections	Remove o sistema de barramento com suas conexões
 Removes the definition of a structure identifier (pages and devices keep it)	Remove a definição de um identificador de estrutura (páginas e dispositivos o mantêm)
 Removes the machine from the project	Remove a máquina do projeto
+Removes the mounting marks of panel items that no longer exist	Remove as marcas de montagem de itens do painel que não existem mais
 Removes the project's value, so the setting resolves from the level above	Remove o valor do projeto, de modo que a configuração vem do nível acima
 Removes the rule	Remove a regra
 Removes the wiring marks of wires that no longer exist	Remove as marcas de fiação de fios que não existem mais

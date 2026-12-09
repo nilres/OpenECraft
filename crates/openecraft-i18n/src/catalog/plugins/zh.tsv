@@ -653,7 +653,6 @@ No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No routed item {}	没有已布线的元素 {}
-No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则
 No rule library or rule set {}	没有规则库或规则集 {}
@@ -888,6 +887,7 @@ Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
 Removes the definition of a structure identifier (pages and devices keep it)	移除结构标识符的定义（页和设备保留该标识符）
 Removes the machine from the project	从项目中删除该机器
+Removes the mounting marks of panel items that no longer exist	移除已不存在的布局元件的安装标记
 Removes the project's value, so the setting resolves from the level above	删除项目的值，使设置来自上一级别
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记

@@ -660,7 +660,6 @@ No potential definition {}	Ingen potentialdefinition {}
 No project function definition {}	Ingen funktionsdefinition {} i projektet
 No reference drawing {}	Ingen referensritning {}
 No routed item {}	Inget draget objekt {}
-No routed wire {} – {}	Ingen dragen ledning {} – {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
 No rule for {} and {}	Ingen regel för {} och {}
 No rule library or rule set {}	Inget regelbibliotek eller regelverk {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Tar bort bussanslutningen för en port
 Removes the bus system with its connections	Tar bort bussystemet med dess anslutningar
 Removes the definition of a structure identifier (pages and devices keep it)	Tar bort definitionen av en strukturbeteckning (sidor och apparater behåller den)
 Removes the machine from the project	Tar bort maskinen från projektet
+Removes the mounting marks of panel items that no longer exist	Tar bort monteringsmarkeringarna för layoutobjekt som inte längre finns
 Removes the project's value, so the setting resolves from the level above	Tar bort projektets värde, så att inställningen kommer från nivån ovanför
 Removes the rule	Tar bort regeln
 Removes the wiring marks of wires that no longer exist	Tar bort inkopplingsmarkeringarna för ledningar som inte längre finns

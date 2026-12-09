@@ -660,7 +660,6 @@ No potential definition {}	Ei potentiaalin määritystä {}
 No project function definition {}	Projektin toimintomäärittelyä {} ei ole
 No reference drawing {}	Ei viitepiirustusta {}
 No routed item {}	Ei reititettyä kohdetta {}
-No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}
 No rule library or rule set {}	Ei sääntökirjastoa tai sääntökokoelmaa {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Poistaa portin väyläyhteyden
 Removes the bus system with its connections	Poistaa väyläjärjestelmän yhteyksineen
 Removes the definition of a structure identifier (pages and devices keep it)	Poistaa rakennetunnuksen määrityksen (sivut ja laitteet säilyttävät sen)
 Removes the machine from the project	Poistaa koneen projektista
+Removes the mounting marks of panel items that no longer exist	Poistaa asennusmerkinnät asennusosista, joita ei enää ole
 Removes the project's value, so the setting resolves from the level above	Poistaa projektin arvon, jolloin asetus määräytyy yläpuolisesta tasosta
 Removes the rule	Poistaa säännön
 Removes the wiring marks of wires that no longer exist	Poistaa johdotusmerkinnät johdoista, joita ei enää ole

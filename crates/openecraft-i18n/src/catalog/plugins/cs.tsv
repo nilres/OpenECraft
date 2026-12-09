@@ -660,7 +660,6 @@ No potential definition {}	Žádná definice potenciálu {}
 No project function definition {}	Žádná projektová definice funkce {}
 No reference drawing {}	Žádný referenční výkres {}
 No routed item {}	Žádný vedený prvek {}
-No routed wire {} – {}	Žádný vedený vodič {} – {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
 No rule library or rule set {}	Žádná knihovna pravidel ani sada pravidel {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Odebere sběrnicové spojení portu
 Removes the bus system with its connections	Odebere sběrnicový systém s jeho spojeními
 Removes the definition of a structure identifier (pages and devices keep it)	Odebere definici identifikátoru struktury (stránky a přístroje si jej ponechají)
 Removes the machine from the project	Odebere stroj z projektu
+Removes the mounting marks of panel items that no longer exist	Odebere značky montáže prvků rozváděče, které již neexistují
 Removes the project's value, so the setting resolves from the level above	Odstraní hodnotu projektu, takže nastavení vyplývá z úrovně nad ním
 Removes the rule	Odebere pravidlo
 Removes the wiring marks of wires that no longer exist	Odebere značky zapojení vodičů, které již neexistují

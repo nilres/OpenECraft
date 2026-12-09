@@ -653,7 +653,6 @@ No potential definition {}	전위 정의 {} 없음
 No project function definition {}	프로젝트 기능 정의 {}이(가) 없습니다
 No reference drawing {}	참조 도면 {}이(가) 없습니다
 No routed item {}	배선 경로가 지정된 항목 {} 없음
-No routed wire {} – {}	배선 경로가 지정된 전선 {} – {} 없음
 No routing path or reservation {}	배선 경로 또는 예약 {} 없음
 No rule for {} and {}	{}과(와) {}에 대한 규칙이 없습니다
 No rule library or rule set {}	규칙 라이브러리 또는 규칙 세트 {} 없음
@@ -888,6 +887,7 @@ Removes the bus connection of a port	포트의 버스 연결을 제거합니다
 Removes the bus system with its connections	버스 시스템을 해당 연결과 함께 제거합니다
 Removes the definition of a structure identifier (pages and devices keep it)	구조 식별자의 정의를 제거합니다(페이지와 장치는 식별자를 유지함)
 Removes the machine from the project	프로젝트에서 기계를 제거합니다
+Removes the mounting marks of panel items that no longer exist	더 이상 없는 패널 항목의 장착 표시를 제거합니다
 Removes the project's value, so the setting resolves from the level above	프로젝트의 값을 제거하여 설정이 위 수준에서 정해지게 합니다
 Removes the rule	규칙을 제거합니다
 Removes the wiring marks of wires that no longer exist	더 이상 없는 전선의 배선 작업 표시를 제거합니다

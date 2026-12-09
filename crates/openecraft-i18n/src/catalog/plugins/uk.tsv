@@ -660,7 +660,6 @@ No potential definition {}	Немає визначення потенціалу 
 No project function definition {}	Немає визначення функції проєкту {}
 No reference drawing {}	Немає опорного креслення {}
 No routed item {}	Немає прокладеного елемента {}
-No routed wire {} – {}	Немає прокладеного проводу {} – {}
 No routing path or reservation {}	Немає траси прокладання або резервування {}
 No rule for {} and {}	Немає правила для {} і {}
 No rule library or rule set {}	Немає бібліотеки правил або набору правил {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Вилучає шинне з’єднанн
 Removes the bus system with its connections	Вилучає шинну систему з її з’єднаннями
 Removes the definition of a structure identifier (pages and devices keep it)	Вилучає визначення структурного позначення (сторінки та пристрої зберігають його)
 Removes the machine from the project	Вилучає верстат із проєкту
+Removes the mounting marks of panel items that no longer exist	Вилучає позначки монтажу елементів компонування, яких більше не існує
 Removes the project's value, so the setting resolves from the level above	Видаляє значення проєкту, і налаштування береться з рівня вище
 Removes the rule	Вилучає правило
 Removes the wiring marks of wires that no longer exist	Вилучає позначки монтажу проводів, яких більше не існує

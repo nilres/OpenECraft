@@ -660,7 +660,6 @@ No potential definition {}	Nicio definiție de potențial {}
 No project function definition {}	Nu există definiția de funcție a proiectului {}
 No reference drawing {}	Niciun desen de referință {}
 No routed item {}	Niciun element pozat {}
-No routed wire {} – {}	Niciun conductor pozat {} – {}
 No routing path or reservation {}	Nicio cale de pozare sau rezervare {}
 No rule for {} and {}	Nicio regulă pentru {} și {}
 No rule library or rule set {}	Nicio bibliotecă de reguli sau set de reguli {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Elimină conexiunea de magistrală a unui p
 Removes the bus system with its connections	Elimină sistemul de magistrală cu conexiunile sale
 Removes the definition of a structure identifier (pages and devices keep it)	Elimină definiția unui identificator de structură (paginile și dispozitivele îl păstrează)
 Removes the machine from the project	Elimină mașina din proiect
+Removes the mounting marks of panel items that no longer exist	Elimină marcajele de montare ale elementelor de tablou care nu mai există
 Removes the project's value, so the setting resolves from the level above	Elimină valoarea proiectului, astfel încât setarea provine de la nivelul de deasupra
 Removes the rule	Elimină regula
 Removes the wiring marks of wires that no longer exist	Elimină marcajele de cablare ale conductoarelor care nu mai există

@@ -653,7 +653,6 @@ No potential definition {}	電位定義 {} はありません
 No project function definition {}	プロジェクト機能定義 {} がありません
 No reference drawing {}	参照図面 {} はありません
 No routed item {}	配線済みのアイテム {} はありません
-No routed wire {} – {}	配線ルートが設定された電線 {} – {} はありません
 No routing path or reservation {}	配線経路または予約領域 {} はありません
 No rule for {} and {}	{} と {} のルールがありません
 No rule library or rule set {}	ルールライブラリまたはルールセット {} はありません
@@ -888,6 +887,7 @@ Removes the bus connection of a port	ポートのバス接続を削除します
 Removes the bus system with its connections	バスシステムをその接続と共に削除します
 Removes the definition of a structure identifier (pages and devices keep it)	構造識別子の定義を削除します (ページとデバイスは識別子を保持します)
 Removes the machine from the project	機械をプロジェクトから削除します
+Removes the mounting marks of panel items that no longer exist	存在しなくなった盤アイテムの取付マークを削除します
 Removes the project's value, so the setting resolves from the level above	プロジェクトの値を削除し、設定が上のレベルから決まるようにします
 Removes the rule	ルールを削除します
 Removes the wiring marks of wires that no longer exist	存在しなくなった電線の配線マークを削除します

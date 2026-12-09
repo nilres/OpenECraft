@@ -660,7 +660,6 @@ No potential definition {}	Geen potentiaaldefinitie {}
 No project function definition {}	Geen projectfunctiedefinitie {}
 No reference drawing {}	Geen referentietekening {}
 No routed item {}	Geen gerouteerd element {}
-No routed wire {} – {}	Geen gerouteerde draad {} – {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
 No rule for {} and {}	Geen regel voor {} en {}
 No rule library or rule set {}	Geen regelbibliotheek of regelset {}
@@ -896,6 +895,7 @@ Removes the bus connection of a port	Verwijdert de busverbinding van een poort
 Removes the bus system with its connections	Verwijdert het bussysteem met de verbindingen ervan
 Removes the definition of a structure identifier (pages and devices keep it)	Verwijdert de definitie van een structuuraanduiding (pagina's en apparaten behouden deze)
 Removes the machine from the project	Verwijdert de machine uit het project
+Removes the mounting marks of panel items that no longer exist	Verwijdert de montagemarkeringen van elementen die niet meer bestaan
 Removes the project's value, so the setting resolves from the level above	Verwijdert de waarde van het project, zodat de instelling uit het niveau erboven volgt
 Removes the rule	Verwijdert de regel
 Removes the wiring marks of wires that no longer exist	Verwijdert de bedradingsmarkeringen van draden die niet meer bestaan

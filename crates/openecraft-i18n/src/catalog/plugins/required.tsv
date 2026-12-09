@@ -1032,7 +1032,6 @@ No roof {} in {}	Kein Dach {} in {}	Pas de toit {} dans {}	No hay cubierta {} en
 No room named {}	Kein Raum namens {}	Aucune pièce nommée {}	Ninguna sala llamada {}
 No room named {} on the level of the page	Kein Raum namens {} auf der Ebene der Seite	Aucune pièce nommée {} au niveau de la page	Ninguna sala llamada {} en el nivel de la página
 No routed item {}	Kein verlegtes Element {}	Aucun élément routé {}	Ningún elemento tendido {}
-No routed wire {} – {}	Kein verlegter Draht {} – {}	Aucun fil acheminé {} – {}	Ningún cable enrutado {} – {}
 No routing path or reservation {}	Kein Verlegeweg und keine Reservierung {}	Aucun chemin de routage ni réservation {}	Ninguna ruta de tendido ni reserva {}
 No rule for {} and {}	Keine Regel für {} und {}	Aucune règle pour {} et {}	No hay regla para {} y {}
 No rule library or rule set {}	Keine Regelbibliothek und kein Regelwerk {}	Pas de bibliothèque ni de jeu de règles {}	No hay biblioteca ni conjunto de reglas {}
@@ -1394,6 +1393,7 @@ Removes the bus connection of a port	Entfernt die Busverbindung eines Ports	Supp
 Removes the bus system with its connections	Entfernt das Bussystem mit seinen Verbindungen	Supprime le système de bus avec ses liaisons	Elimina el sistema de bus con sus conexiones
 Removes the definition of a structure identifier (pages and devices keep it)	Entfernt die Definition eines Strukturkennzeichens (Seiten und Betriebsmittel behalten es)	Supprime la définition d'un identificateur de structure (les pages et appareils le gardent)	Elimina la definición de un identificador de estructura (páginas y dispositivos lo conservan)
 Removes the machine from the project	Entfernt die Maschine aus dem Projekt	Supprime la machine du projet	Elimina la máquina del proyecto
+Removes the mounting marks of panel items that no longer exist	Entfernt die Montagemarkierungen von Teilen, die es nicht mehr gibt	Supprime les marques de montage des éléments qui n'existent plus	Elimina las marcas de montaje de los elementos que ya no existen
 Removes the place: the bar is only made	Entfernt den Platz: die Schiene wird nur gefertigt	Supprime l'emplacement : la barre est seulement fabriquée	Quita la posición: la pletina solo se fabrica
 Removes the project's value, so the setting resolves from the level above	Entfernt den Wert des Projekts, sodass sich die Einstellung aus der Ebene darüber ergibt	Supprime la valeur du projet, le réglage provient alors du niveau supérieur	Elimina el valor del proyecto, de modo que el ajuste procede del nivel superior
 Removes the rule	Entfernt die Regel	Supprime la règle	Elimina la regla
