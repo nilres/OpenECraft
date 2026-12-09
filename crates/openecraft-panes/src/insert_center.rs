@@ -127,8 +127,8 @@ fn set_title(set: &str) -> String {
 /// The symbols the search finds: first a node per user library (its symbols have no item
 /// number yet), then the built-in symbols as the tree of their numbers (trade, area, category),
 /// below a node per symbol set when more than one set has symbols to show. A search finds a
-/// symbol by its texts, the titles of the nodes it lies in (trade, area, category, symbol set)
-/// and the start of its number (`1.10.20`).
+/// symbol by its texts, the titles of the nodes it lies in (trade, area, category, symbol set),
+/// the title of its symbol category (with the standard it names) and its number (`1.10.20`).
 pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<CatalogNode> {
     use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols::{self, Category};
@@ -155,11 +155,12 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     for d in symbols::library() {
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
         let set = symbol_set(d.category);
-        if searching && !center.matches_number(number) {
+        if searching {
+            // The titles shown above the symbol, and its category's own title with the standard it names.
             let set_title = set_title(set);
-            let mut texts = vec![d.name, tr(d.name), d.letter, set_title.as_str()];
+            let mut texts = vec![d.name, tr(d.name), d.letter, set_title.as_str(), d.category.title()];
             texts.extend(scheme.titles(number));
-            if !center.matches(&texts) {
+            if !center.matches_entry(&texts, Some(number)) {
                 continue;
             }
         }
@@ -195,7 +196,7 @@ pub fn macro_tree(lib: &openecraft_core::macros::MacroLibrary, center: &InsertCe
     let mut loose = Vec::new();
     for m in &lib.macros {
         let number = macro_number(&m.category, &m.name);
-        if searching && !center.matches(&[&m.name, &m.category, &m.description]) && !number.as_ref().is_some_and(|n| center.matches_number(n)) {
+        if searching && !center.matches_entry(&[&m.name, &m.category, &m.description], number.as_ref()) {
             continue;
         }
         let entry = Entry::Macro(m.name.clone());
@@ -311,20 +312,23 @@ impl InsertCenter {
     /// Whether the texts of an entry match the search (all words, `*` / `?` placeholders);
     /// the abbreviations and synonyms of the texts count too ("RCD", "MCB", "FI").
     pub fn matches(&self, texts: &[&str]) -> bool {
+        self.matches_entry(texts, None)
+    }
+
+    /// Whether every word of the search matches the texts of an entry ([`Self::matches`]) or its
+    /// item number, so that a number and a word (`1.10.20 nc`) find an entry together.
+    pub fn matches_entry(&self, texts: &[&str], number: Option<&ItemNumber>) -> bool {
         let mut all = texts.join(" ");
         let keywords = openecraft_core::keywords::keywords(&all);
         all.push(' ');
         all.push_str(&keywords);
-        self.query.split_whitespace().all(|w| crate::commands::wildcard_match(w, &all))
+        let number = number.map(|n| n.to_string().to_lowercase());
+        self.query.split_whitespace().all(|w| crate::commands::wildcard_match(w, &all) || number.as_deref().is_some_and(|n| number_word(w, n)))
     }
 
-    /// Whether the search is the start of an item number, whole segments (`1.10.20`, not `1.1`).
-    /// Only a search of two segments or more counts: a digit alone (`3`) would find a whole
-    /// trade, so it finds the texts only.
+    /// Whether every word of the search matches the item number ([`number_word`]).
     pub fn matches_number(&self, number: &ItemNumber) -> bool {
-        let query = self.query.trim();
-        let number = number.to_string();
-        query.contains('.') && (number == query || number.strip_prefix(query).is_some_and(|rest| rest.starts_with('.')))
+        !self.query.trim().is_empty() && self.matches_entry(&[], Some(number))
     }
 
     /// The favorites, then the recent entries, as entries (unknown keys skipped).
@@ -359,6 +363,20 @@ impl InsertCenter {
         }
         Ok(n)
     }
+}
+
+/// Whether a word of the search matches an item number (in lower case): only a word with a dot,
+/// as a digit alone (`3`) would find a whole trade; the start of the number in whole segments
+/// (`1.10.20`, not `1.1`; a dot at the end while typing is fine), ignoring case, or with `*` /
+/// `?` placeholders (`1.?0.20`).
+fn number_word(word: &str, number: &str) -> bool {
+    if !word.contains('.') {
+        return false;
+    }
+    let word = word.to_lowercase();
+    let start = word.trim_end_matches('.');
+    let prefix = !start.is_empty() && (number == start || number.strip_prefix(start).is_some_and(|rest| rest.starts_with('.')));
+    prefix || (word.contains(['*', '?']) && crate::commands::wildcard_match(&word, number))
 }
 
 /// Registered symbols of the project symbol library, sorted by library and name.

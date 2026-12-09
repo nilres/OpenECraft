@@ -15,7 +15,10 @@ use std::sync::OnceLock;
 /// `<paper>.<orientation>.<n>`): frozen in `item_numbers/frozen.tsv` (`kind<TAB>key<TAB>number`),
 /// so a shipped item keeps its number when another one is inserted before it. An item not in
 /// the file yet takes the next free count of its group; `UPDATE_GOLDEN=1` of the test
-/// `frozen_numbers_cover_shipped_items` appends it and never changes a line.
+/// `frozen_numbers_cover_shipped_items` appends it and never changes a line. The frozen symbol
+/// numbers (`item_schemes::SYMBOLS_TSV`) follow the same rule but are appended by the example
+/// `number_items` of `openecraft-model`: a symbol's number needs the filing table of that
+/// example, which this crate does not see; each failing test names its own procedure.
 pub const COUNTED: &[&str] = &["plot_frame", "title_block", "page_template", "property_scheme", "letter_scheme", "numbering_scheme"];
 
 /// The frozen numbers of the counted kinds.
@@ -39,7 +42,15 @@ fn frozen_numbers() -> &'static HashMap<(&'static str, &'static str), ItemNumber
 /// the frozen number, else the next free count of the group in the step of the scheme's last
 /// segment (counts of removed items stay taken).
 fn counted(kind: &str, items: impl IntoIterator<Item = (String, ItemNumber)>) -> Vec<(String, ItemNumber)> {
-    let step = item_schemes::scheme(kind).and_then(|s| s.segments.last()).map_or(1, |g| u64::from(g.step));
+    counted_by(kind, step_of(kind), items)
+}
+
+/// The step of new numbers of a kind: that of the last segment of its scheme.
+fn step_of(kind: &str) -> u64 {
+    item_schemes::scheme(kind).and_then(|s| s.segments.last()).map_or(1, |g| u64::from(g.step))
+}
+
+fn counted_by(kind: &str, step: u64, items: impl IntoIterator<Item = (String, ItemNumber)>) -> Vec<(String, ItemNumber)> {
     let table = frozen_numbers();
     let mut taken: Vec<ItemNumber> = table.iter().filter(|((k, _), _)| *k == kind).map(|(_, n)| n.clone()).collect();
     let mut out = Vec::new();
@@ -70,12 +81,12 @@ pub const CATEGORY_SEPARATOR: &str = " / ";
 
 /// The number of a macro: the levels of its category path ([`CATEGORY_SEPARATOR`] between
 /// them), then its name as one segment, dots and all; `None` for a macro without a name.
-/// The name is the key of a macro in its library, so two macros never have the same number;
+/// The name, blanks and all, is the key of a macro in its library, so two macros never have the same number;
 /// a name with dots can print like a deeper path (`A` › `B.C` and `A` › `B` › `C` both print
 /// `A.B.C`), which is why lists give the name beside the number.
 pub fn macro_number(category: &str, name: &str) -> Option<ItemNumber> {
-    let name = name.trim();
-    if name.is_empty() {
+    // The name as it is, blanks and all: it is the key (`Motor` and `Motor ` are two macros).
+    if name.trim().is_empty() {
         return None;
     }
     ItemNumber::from_segments(category.split(CATEGORY_SEPARATOR).map(str::trim).filter(|s| !s.is_empty()).chain([name]))
@@ -115,8 +126,9 @@ pub fn shipped(kind: &str) -> Vec<(String, ItemNumber)> {
         _ => Vec::new(),
     };
     if kind == "symbol" {
-        let set = |key: &str| symbols::builtin(key).map_or(usize::MAX, |d| item_schemes::SYMBOL_SETS.iter().position(|s| *s == item_schemes::symbol_set(d.category)).unwrap_or(usize::MAX));
-        out.sort_by(|a, b| a.1.cmp(&b.1).then_with(|| set(&a.0).cmp(&set(&b.0))));
+        // The order of the sets, worked out once per symbol.
+        let rank: HashMap<&str, usize> = symbols::library().iter().map(|d| (d.key, item_schemes::SYMBOL_SETS.iter().position(|s| *s == item_schemes::symbol_set(d.category)).unwrap_or(usize::MAX))).collect();
+        out.sort_by(|a, b| a.1.cmp(&b.1).then_with(|| rank.get(a.0.as_str()).cmp(&rank.get(b.0.as_str()))));
     } else {
         out.sort_by(|a, b| a.1.cmp(&b.1));
     }

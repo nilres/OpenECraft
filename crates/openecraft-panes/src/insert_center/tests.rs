@@ -127,6 +127,33 @@ fn a_digit_alone_finds_texts_only() {
     }));
 }
 
+/// A number and a word, placeholders, lower case and a dot at the end while typing find an entry.
+#[test]
+fn a_number_is_one_word_of_the_search() {
+    let n = ItemNumber::parse("1.10.20.10.2.0.1.A").unwrap();
+    for query in ["1.10.20", "1.10.20.", "1.10.*", "1.?0.20", "1.10.20.10.2.0.1.a"] {
+        assert!(InsertCenter { query: query.into(), ..Default::default() }.matches_number(&n), "{query}");
+    }
+    assert!(!InsertCenter { query: "1.".into(), ..Default::default() }.matches_number(&ItemNumber::parse("2.10").unwrap()));
+    let center = InsertCenter { query: "1.10.20 nc".into(), ..Default::default() };
+    let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
+    assert!(found.contains(&Entry::Symbol("nc".into())) && !found.contains(&Entry::Symbol("no".into())), "{found:?}");
+    let mut lib = openecraft_core::macros::MacroLibrary::default();
+    lib.macros.push(openecraft_core::macros::Macro { name: "M1".into(), category: "Motors".into(), ..Default::default() });
+    let tree = macro_tree(&lib, &InsertCenter { query: "motors.m1".into(), ..Default::default() });
+    assert_eq!(tree.count, 1);
+}
+
+/// The titles of the symbol categories, with the standards they name, still find their symbols.
+#[test]
+fn category_titles_and_their_standards_find_symbols() {
+    for (query, key) in [("P&ID", "pid_pump"), ("10628", "pid_pump"), ("Motors / Loads", "motor3")] {
+        let center = InsertCenter { query: query.into(), ..Default::default() };
+        let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
+        assert!(found.contains(&Entry::Symbol(key.into())), "{query}: {key}");
+    }
+}
+
 /// The titles shown in the tree find their symbols: a category, an area, a trade, a set.
 #[test]
 fn searching_a_node_title_lists_its_symbols() {

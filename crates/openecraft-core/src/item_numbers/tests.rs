@@ -128,12 +128,19 @@ fn symbols_of_one_number_in_set_order() {
     assert!(order.windows(2).all(|w| w[0] < w[1]), "{sets:?}");
 }
 
-/// A new item of a counted kind takes the step of the scheme's last segment.
+/// A new item of a counted kind takes the step of the scheme's last segment: the shipped kinds
+/// count in ones, a step of 10 goes to the next ten above the frozen counts.
 #[test]
 fn counted_items_take_the_step_of_their_scheme() {
-    let step = item_schemes::scheme("title_block").and_then(|s| s.segments.last()).unwrap().step;
+    assert!(COUNTED.iter().all(|k| step_of(k) == 1), "the shipped kinds count in ones");
     let group = ItemNumber::parse("title_block").unwrap();
-    let new = counted("title_block", [("New".to_string(), group.clone())]);
-    let taken: Vec<ItemNumber> = frozen_numbers().iter().filter(|((k, _), _)| *k == "title_block").map(|(_, n)| n.clone()).collect();
-    assert_eq!(new[0].1, group.next_child(u64::from(step), &taken));
+    let ten = counted_by("title_block", 10, [("New".to_string(), group.clone()), ("Newer".to_string(), group)]);
+    assert_eq!(ten.iter().map(|(_, n)| n.to_string()).collect::<Vec<_>>(), ["title_block.10", "title_block.20"], "1 to 3 are frozen");
+}
+
+/// Two macros whose names differ in blanks are two macros with two numbers.
+#[test]
+fn names_that_differ_in_blanks_have_their_own_numbers() {
+    assert_ne!(macro_number("Motors", "Motor"), macro_number("Motors", "Motor "));
+    assert_eq!(macro_number("Motors", "Motor ").unwrap().segments(), ["Motors", "Motor "]);
 }

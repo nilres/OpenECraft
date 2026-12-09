@@ -304,7 +304,10 @@ pub fn symbol_set(c: Category) -> &'static str {
     }
 }
 
-/// The frozen numbers of the built-in symbols, `key<TAB>number` per line.
+/// The frozen numbers of the built-in symbols, `key<TAB>number` per line: lines are only
+/// appended, by the example `number_items` (`cargo run -p openecraft-model --example
+/// number_items`), never changed. The counted kinds have a table of the same rule in
+/// `openecraft_core::item_numbers::FROZEN_TSV`, appended by its test with `UPDATE_GOLDEN=1`.
 pub const SYMBOLS_TSV: &str = include_str!("item_schemes/symbols.tsv");
 
 fn symbol_numbers() -> &'static HashMap<&'static str, ItemNumber> {
