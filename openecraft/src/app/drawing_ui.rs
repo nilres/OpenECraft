@@ -137,10 +137,7 @@ impl App {
             text_properties(ui, t, &names);
             return true;
         }
-        // Painted every frame: a drawn item is found in loaded drawn fields only and edited as a copy,
-        // which is written back only when it differs from the item.
-        if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.shapes().iter().position(|x| x.id == id).map(|i| (i, g.shapes()[i].clone()))) {
-            let s = &mut edited;
+        if edit_drawn(pg, id, |g| g.shapes(), |g| g.shapes_mut(), |x| x.id, |s| {
             ui.label(RichText::new(shape_title(s.kind)).strong());
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Line width"));
@@ -176,13 +173,10 @@ impl App {
             if scale != 1.0 {
                 ui.weak(tr_fmt!("Sizes at the scale of the page, {}", graphics::scale_text(scale)));
             }
-            if pg.graphics_ready().is_none_or(|g| g.shapes()[i] != edited) {
-                pg.graphics_mut().shapes_mut()[i] = edited;
-            }
+        }) {
             return true;
         }
-        if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.dimensions().iter().position(|x| x.id == id).map(|i| (i, g.dimensions()[i].clone()))) {
-            let d = &mut edited;
+        if edit_drawn(pg, id, |g| g.dimensions(), |g| g.dimensions_mut(), |x| x.id, |d| {
             ui.label(RichText::new(tr("Dimension")).strong());
             egui::Grid::new("dimprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Direction"));
@@ -216,13 +210,10 @@ impl App {
                 layer_combo(ui, "dlayer", &mut d.layer, &names);
                 ui.end_row();
             });
-            if pg.graphics_ready().is_none_or(|g| g.dimensions()[i] != edited) {
-                pg.graphics_mut().dimensions_mut()[i] = edited;
-            }
+        }) {
             return true;
         }
-        if let Some((i, mut edited)) = pg.graphics_ready().and_then(|g| g.images().iter().position(|x| x.id == id).map(|i| (i, g.images()[i].clone()))) {
-            let img = &mut edited;
+        if edit_drawn(pg, id, |g| g.images(), |g| g.images_mut(), |x| x.id, |img| {
             ui.label(RichText::new(tr("Image")).strong());
             ui.label(RichText::new(&img.file.name).monospace());
             ui.weak(tr_fmt!("{} × {} pixels, {}", img.px[0], img.px[1], openecraft_core::document::size_text(img.file.size())));
@@ -250,9 +241,7 @@ impl App {
                 ui.end_row();
             });
             ui.weak(tr("The aspect ratio is kept."));
-            if pg.graphics_ready().is_none_or(|g| g.images()[i] != edited) {
-                pg.graphics_mut().images_mut()[i] = edited;
-            }
+        }) {
             return true;
         }
         if pg.conn_defs.iter().any(|c| c.id == id) {
@@ -1123,6 +1112,23 @@ impl App {
             self.rename_device = Some((old, new));
         }
     }
+}
+
+/// The property panel `panel` of the drawn item `id` of `pg` in the list `list` of its drawn
+/// fields. Painted every frame: the item is found in loaded fields only and edited as a copy,
+/// which is written back through `list_mut` only when it differs from the item. False if the
+/// list holds no such item.
+fn edit_drawn<T: Clone + PartialEq>(pg: &mut Page, id: u64, list: fn(PageGraphics<'_>) -> &[T], list_mut: fn(PageGraphicsMut<'_>) -> &mut Vec<T>, id_of: fn(&T) -> u64, panel: impl FnOnce(&mut T)) -> bool {
+    let found = pg.graphics_ready().and_then(|g| {
+        let items = list(g);
+        items.iter().position(|x| id_of(x) == id).map(|i| (i, items[i].clone()))
+    });
+    let Some((i, mut edited)) = found else { return false };
+    panel(&mut edited);
+    if pg.graphics_ready().is_none_or(|g| list(g)[i] != edited) {
+        list_mut(pg.graphics_mut())[i] = edited;
+    }
+    true
 }
 
 /// The commands the Layers pane runs after a frame (`names` the layers as drawn), in order:

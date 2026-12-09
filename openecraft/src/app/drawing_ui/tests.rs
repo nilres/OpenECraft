@@ -33,3 +33,17 @@ fn the_wires_of_a_repeated_core_designation_are_listed_once() {
     assert_eq!(rows.iter().map(Vec::len).collect::<Vec<_>>(), [1, 0, 2, 0]);
     assert_eq!(rows[0][0].2, 7);
 }
+
+#[test]
+fn a_drawn_item_is_edited_as_a_copy_and_written_back() {
+    let mut pg = Page::new(1, "1", "", PageKind::Schematic);
+    pg.graphics_mut().shapes_mut().push(Shape { id: 2, width: 0.5, ..Default::default() });
+    assert!(edit_drawn(&mut pg, 2, |g| g.shapes(), |g| g.shapes_mut(), |x| x.id, |s| s.width = 1.0));
+    assert_eq!(pg.graphics().shapes()[0].width, 1.0, "the changed copy is written back");
+    assert!(edit_drawn(&mut pg, 2, |g| g.shapes(), |g| g.shapes_mut(), |x| x.id, |_| ()), "unchanged");
+    assert_eq!(pg.graphics().shapes()[0].width, 1.0);
+    let mut called = false;
+    assert!(!edit_drawn(&mut pg, 3, |g| g.shapes(), |g| g.shapes_mut(), |x| x.id, |_| called = true), "no such shape");
+    assert!(!edit_drawn(&mut pg, 2, |g| g.images(), |g| g.images_mut(), |x| x.id, |_| called = true), "not an image");
+    assert!(!called, "no panel without the item");
+}
