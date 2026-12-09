@@ -1817,6 +1817,7 @@ Pause	Pause
 Peak power	Spidseffekt
 Pick a part in the list.	Vælg en del på listen.
 Picture of	Billede af
+Pie of a circle: centre, start point and end point	Cirkeludsnit: centrum, startpunkt og slutpunkt
 Pin-out	Benforbindelse
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
@@ -2265,6 +2266,7 @@ Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
 Section {} is now section {}	Afsnit {} er nu afsnit {}
 Section, exploded view and dimensions below belong to view 1.	Snit, sprængt visning og mål nedenfor hører til visning 1.
+Sector	Cirkeludsnit
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment {}	Segment {}

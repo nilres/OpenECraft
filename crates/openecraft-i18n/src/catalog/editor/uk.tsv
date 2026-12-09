@@ -1816,6 +1816,7 @@ Pause	Пауза
 Peak power	Пікова потужність
 Pick a part in the list.	Виберіть виріб у списку.
 Picture of	Зображення з
+Pie of a circle: centre, start point and end point	Сектор кола: центр, початкова точка і кінцева точка
 Pin-out	Розпіновка
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
@@ -2264,6 +2265,7 @@ Section properties	Властивості розділу
 Section properties…	Властивості розділу…
 Section {} is now section {}	Розділ {} тепер розділ {}
 Section, exploded view and dimensions below belong to view 1.	Розріз, рознесений вигляд і розміри нижче належать до вигляду 1.
+Sector	Сектор
 See-through PV modules	Прозорі модулі ФЕ
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Вигляд з боку з'єднання; кольори відповідають проводам і жилам кабелів на контактах.
 Segment {}	Сегмент {}

@@ -417,6 +417,12 @@ fn shape_prims(s: &crate::model::Shape, geo: &mut Vec<Prim>) {
     match s.kind {
         ShapeKind::Circle => geo.push(Prim::Circle { c: s.a, r: s.a.dist(s.b) }),
         ShapeKind::Arc => geo.push(Prim::Arc { c: s.a, r: s.a.dist(s.b), start: angle_of(s.a, s.b), sweep: s.sweep }),
+        ShapeKind::Sector => {
+            let (r, start) = (s.a.dist(s.b), angle_of(s.a, s.b));
+            let t = (start + s.sweep).to_radians();
+            let end = s.a + p(r * t.cos(), -r * t.sin());
+            geo.extend([Prim::Arc { c: s.a, r, start, sweep: s.sweep }, Prim::Seg(s.a, s.b), Prim::Seg(s.a, end)]);
+        }
         ShapeKind::Ellipse => geo.push(Prim::Centre(R::from_points(s.a, s.b).center())),
         _ => {
             let (pts, closed) = graphics::outline(s);

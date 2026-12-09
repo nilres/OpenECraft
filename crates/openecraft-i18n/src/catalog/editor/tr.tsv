@@ -1817,6 +1817,7 @@ Pause	Duraklat
 Peak power	Tepe gücü
 Pick a part in the list.	Listeden bir parça seçin.
 Picture of	Resmin kaynağı
+Pie of a circle: centre, start point and end point	Daire dilimi: merkez, başlangıç noktası ve bitiş noktası
 Pin-out	Pin dizilimi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
@@ -2265,6 +2266,7 @@ Section properties	Bölüm özellikleri
 Section properties…	Bölüm özellikleri…
 Section {} is now section {}	{} bölümü artık {} bölümü
 Section, exploded view and dimensions below belong to view 1.	Aşağıdaki kesit, patlatılmış görünüş ve ölçüler görünüş 1'e aittir.
+Sector	Daire dilimi
 See-through PV modules	Saydam PV modülleri
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Eşleşme yüzlerinden görünüm; renkler pinlerdeki tellerin ve kablo damarlarının renkleridir.
 Segment {}	Segment {}

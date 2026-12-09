@@ -1817,6 +1817,7 @@ Pause	Szünet
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
 Picture of	Kép forrása
+Pie of a circle: centre, start point and end point	Körcikk: középpont, kezdőpont és végpont
 Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
@@ -2265,6 +2266,7 @@ Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
 Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
+Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens

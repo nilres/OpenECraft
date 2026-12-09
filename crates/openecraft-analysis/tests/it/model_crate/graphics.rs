@@ -27,6 +27,23 @@ fn arc_runs_counter_clockwise() {
 }
 
 #[test]
+fn a_sector_is_its_arc_closed_by_the_two_radii() {
+    let s = Shape { kind: ShapeKind::Sector, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, fill: true, ..Default::default() };
+    let (pts, closed) = outline(&s);
+    assert!(closed);
+    assert!(openecraft_core::graphics::closed(ShapeKind::Sector));
+    assert!(pts[0].dist(p(0.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts[1].dist(p(10.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts.last().unwrap().dist(p(0.0, -10.0)) < 0.01, "{pts:?}");
+    // Filled: a point inside the pie hits, one beside it in the same circle does not.
+    assert!(shape_hit(&s, p(3.0, -3.0), 0.1));
+    assert!(!shape_hit(&s, p(-3.0, 3.0), 0.1));
+    // The outline runs along both radii and the quarter of the circle.
+    let (_, len) = shape_size(&s);
+    assert!((len - (20.0 + std::f32::consts::FRAC_PI_2 * 10.0)).abs() < 0.1, "{len}");
+}
+
+#[test]
 fn polygon_hit_inside() {
     let s = Shape { kind: ShapeKind::Polygon, pts: vec![p(0.0, 0.0), p(10.0, 0.0), p(0.0, 10.0)], fill: true, ..Default::default() };
     assert!(shape_hit(&s, p(2.0, 2.0), 0.1));

@@ -117,7 +117,7 @@ fn shape_grips(s: &Shape) -> Vec<(Grip, P)> {
             let r = s.a.dist(s.b);
             [p(r, 0.0), p(0.0, r), p(-r, 0.0), p(0.0, -r)].into_iter().enumerate().map(|(i, d)| (Grip::Radius(i as u8), s.a + d)).collect()
         }
-        ShapeKind::Arc => {
+        ShapeKind::Arc | ShapeKind::Sector => {
             let r = s.a.dist(s.b);
             vec![(Grip::Point(1), s.b), (Grip::ArcEnd, polar(s.a, r, angle(s.a, s.b) + s.sweep))]
         }
@@ -250,13 +250,13 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
                     let r = s.a.dist(to).max(MIN_SIZE / 2.0);
                     s.b = polar(s.a, r, angle(s.a, s.b));
                 }
-                (ShapeKind::Arc, Grip::Point(1)) if !to.same(s.a) => {
+                (ShapeKind::Arc | ShapeKind::Sector, Grip::Point(1)) if !to.same(s.a) => {
                     // The start moves, the end stays.
                     let end = angle(s.a, s0.b) + s0.sweep;
                     s.b = to;
                     s.sweep = sweep_like(end - angle(s.a, to), s0.sweep);
                 }
-                (ShapeKind::Arc, Grip::ArcEnd) if !to.same(s.a) => s.sweep = sweep_like(angle(s.a, to) - angle(s.a, s.b), s0.sweep),
+                (ShapeKind::Arc | ShapeKind::Sector, Grip::ArcEnd) if !to.same(s.a) => s.sweep = sweep_like(angle(s.a, to) - angle(s.a, s.b), s0.sweep),
                 _ => return Ok(()),
             }
             if let Some(t) = prj.pages[page_i].shapes.iter_mut().find(|t| t.id == g.id) {

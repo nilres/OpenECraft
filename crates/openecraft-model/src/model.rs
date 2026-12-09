@@ -2900,6 +2900,9 @@ pub enum ShapeKind {
     Polyline,
     /// Closed area through `pts`.
     Polygon,
+    /// Pie of a circle: centre `a`, start point `b`, `sweep` degrees counter-clockwise,
+    /// closed by the two radii.
+    Sector,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]

@@ -101,6 +101,7 @@ pub enum Cmd {
     CircleTool,
     EllipseTool,
     ArcTool,
+    SectorTool,
     PolylineTool,
     PolygonTool,
     InsertImage,
@@ -433,6 +434,7 @@ pub fn changes_page(cmd: Cmd) -> bool {
             | Cmd::CircleTool
             | Cmd::EllipseTool
             | Cmd::ArcTool
+            | Cmd::SectorTool
             | Cmd::PolylineTool
             | Cmd::PolygonTool
             | Cmd::InsertImage
@@ -652,6 +654,7 @@ pub static ALL: &[Def] = &[
     d(C::CircleTool, "circle_tool", tr_const!("Circle"), I::Circle),
     d(C::EllipseTool, "ellipse_tool", tr_const!("Ellipse"), I::Ellipse),
     d(C::ArcTool, "arc_tool", tr_const!("Arc"), I::Arc),
+    d(C::SectorTool, "sector_tool", tr_const!("Sector"), I::Sector).tip(tr_const!("Pie of a circle: centre, start point and end point")),
     d(C::PolylineTool, "polyline_tool", tr_const!("Polyline"), I::Polyline),
     d(C::PolygonTool, "polygon_tool", tr_const!("Polygon"), I::Polygon),
     d(C::InsertImage, "image", tr_const!("Image…"), I::Image).tip(tr_const!("PNG or JPEG bitmap, e.g. a logo or a photo")),
