@@ -80,6 +80,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
+A profile needs a name that no other profile has	プロファイルには、他のプロファイルにない名前が必要です
 A project definition based on this one, with its own defaults and scheme	これを基にした、独自の既定値とスキームを持つプロジェクト定義
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	代わりにファイルマネージャーから開いたプロジェクトファイルが開きます。前回のセッションの未保存の変更は、確認なしに破棄されることはありません。
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	プロジェクトフォルダーはファイルのフォルダーです。ブラウザーでは開けません。先にプロジェクトファイル（.oec）に変換してください。
@@ -840,11 +841,11 @@ Enter a user name: other users see it on your locks.	ユーザー名を入力し
 Entry	エントリ
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	取付板前面の推定空気温度 (デバイスの損失電力、気候)
+Every change of the assistant is an undo step of its own	アシスタントの各変更はそれぞれ 1 つの元に戻すステップです
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
 Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
-Every request of the assistant is one undo step	アシスタントの各リクエストは 1 つの元に戻すステップです
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Everything	すべて
@@ -2517,6 +2518,7 @@ The changes are written in English.	変更内容は英語で書かれていま�
 The check warns about cable ducts filled above this level	この充填率を超えた配線ダクトについてチェックで警告します
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	すべてのプラグインのコマンドをプラグインごとに検索付きで表示します。星を付けるとコマンドがプラグインタブに固定されます
+The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	コピーはプロジェクトサーバーに保存されている状態から作成されます。他のユーザーがまだ保存していない変更は含まれません。セッション、ロック、アクセス権はコピーされません。元のプロジェクトはそのままです。
 The crossed wires get free cores of the cable in order	横切った電線にケーブルの空き心線が順番に割り当てられます
 The current page belongs to option {}.	現在のページはオプション {} に属しています。
@@ -2552,6 +2554,7 @@ The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を
 The logo of the project properties, e.g. the customer's	プロジェクトのプロパティのロゴ（例: 顧客のロゴ）
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部品サーバーにあるメーカーのカタログのロゴを、部品の詳細の横に表示します
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
+The macro {} is not a page macro	マクロ {} はページマクロではありません
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。
@@ -2576,15 +2579,18 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
 The plugin Buildings is switched off	プラグイン 建物はオフです
+The plugin of integration is switched off	統合のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています
 The point's coordinates in the coordinate reference system	座標参照系での点の座標
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
+The profile is not there any more	プロファイルはもう存在しません
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
+The project could not be restored to before this request: {}	プロジェクトをこのリクエストの前の状態に復元できませんでした: {}
 The project data is locked by {}: the properties cannot be changed now.	プロジェクトデータは {} によってロックされています: 現在プロパティは変更できません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました

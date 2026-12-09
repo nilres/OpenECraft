@@ -337,3 +337,17 @@ fn attach_passes_the_messages_on_to_the_editor() {
     assert_eq!((lines[1]["id"].clone(), lines[1]["error"]["code"].clone()), (json!(2), json!(-32000)));
     assert!(editor_from(Some("http://127.0.0.1:9/mcp"), Some("t")).is_ok());
 }
+
+#[test]
+fn the_git_revision_of_a_clash_is_no_path() {
+    let root = crate::testing::temp_dir("mcp-revision");
+    let mut args = json!({ "theirs": "origin/main" });
+    anchor(&root, "resolve_client_clash", args.as_object_mut().unwrap());
+    assert_eq!(args["theirs"], json!("origin/main"));
+    assert!(confine(&root, "resolve_client_clash", args.as_object().unwrap()).is_ok());
+    // The file of the merge driver is one.
+    let mut args = json!({ "theirs": "theirs.json" });
+    anchor(&root, "merge_project_file", args.as_object_mut().unwrap());
+    assert_eq!(args["theirs"], json!(root.join("theirs.json").display().to_string()));
+    let _ = std::fs::remove_dir_all(&root);
+}

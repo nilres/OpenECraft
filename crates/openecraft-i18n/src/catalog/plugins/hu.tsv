@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	A megszakítá
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
+Invalid value for {}: {}	Érvénytelen érték ehhez: {}: {}
 It goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
@@ -912,6 +913,7 @@ Report blocks and report schemes	Kimutatásblokkok és kimutatássémák
 Report name as shown by list_reports	A kimutatás neve, ahogy a list_reports megjeleníti
 Report scheme: its filter, sort order and columns	Kimutatásséma: annak szűrője, rendezése és oszlopai
 Reserves space over the mounting plate: kept free of routes, or for one class only	Teret foglal a szerelőlap fölött: nyomvonalaktól mentesen tartva, vagy csak egy osztály számára
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Feloldja a kliensszámok ütközését egyesítés előtt: ha a másik oldal is felvette ennek a munkapéldánynak a kliensszámát, ez a példány új számot vesz fel, és átszámozza azokat az objektumait és egyéni tulajdonságait, amelyek az egyesítési alapban nincsenek meg, minden rájuk mutató hivatkozással együtt; a feladott számot ezen a számítógépen rögzíti, hogy a vele még dolgozó programok ne mentsenek tovább (osztott projekteknél nem); az eredmény felsorolja a megváltozott azonosítókat (a parancssor resolve_client_clash parancsa mindkét oldalt a gitből olvassa)
 Rest (mm)	Maradék (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Egy oldal elemeiből (ablakmakró) vagy a teljes oldalból (oldalmakró) álló natív makrót ad vissza az általa használt szimbólumdefiníciókkal, készülékekkel, kábelekkel és alkatrészekkel
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Visszaadja a programot, amelyet a PLC a szimulációban futtat (strukturált szöveg), a ciklusidejét, a be- és kimeneteket, amelyeket megnevezhet, valamint a program hibáit
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Szöveg, ha a revízió jóv
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Szöveg, amíg egy revízió tervezet, vagy még semmi sincs kiadva (helyőrzők megengedettek; üres: nincs)
 Text while a revision is in review or was rejected	Szöveg, amíg egy revízió ellenőrzés alatt áll vagy elutasították
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Szöveg; a helyőrzők, például {page} vagy {prop:Name}, rajzoláskor töltődnek ki
+The ID this computer has in the project, as its entry in the client table holds it	A számítógép azonosítója a projektben, ahogy a klienstábla bejegyzése tartalmazza
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	A sarok karjai egy függőleges és egy vízszintes irány, pl. down left, nem {}
 The cable definition line crosses no wire	A kábeldefiníciós vonal nem keresztez vezetéket
 The cable definition line has no length	A kábeldefiníciós vonalnak nincs hossza
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Az osztályok átfedhetik egymást (nincs ütközés)
 The configuration (JSON)	A konfiguráció (JSON)
 The copies would leave the page	A másolatok kikerülnének az oldalról
+The counters this computer kept for the project, by client number	A számítógép által a projekthez tárolt számlálók kliensszám szerint
 The counting step must be at least 1	A számlálási lépésköz legalább 1 legyen
 The cycle time has to be between 1 and 10000 ms	A ciklusidő 1 és 10000 ms között legyen
 The devices do not fit onto rail {}	A készülékek nem férnek el a(z) {} sínen
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Az első oldalszám nem lehet negatív
 The format xlsx needs a path	Az xlsx formátumhoz elérési út szükséges
 The items would leave the page	Az elemek kikerülnének az oldalról
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	A projekt kulcsa a számítógép nyilvántartásában, amely alatt a feladott számokat rögzítik (alapértelmezés: a projekt, amelyhez a számítógép azonosítója tartozik)
 The length must not be negative	A hossz nem lehet negatív
 The line of a crossing is vertical or horizontal, not {}	A kereszteződés vonala vertical vagy horizontal, nem {}
 The linked file, relative to the project folder or absolute	A kapcsolt fájl, a projektmappához képest relatív vagy abszolút
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	A bővítményprog
 The plugin program failed: {}	A bővítményprogram futása sikertelen: {}
 The program as Structured Text	A program strukturált szövegként
 The project has no letter codes: choose a scheme or set the codes of the classes	A projektnek nincsenek betűkódjai: válasszon sémát, vagy adja meg az osztályok kódjait
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Az egyesítési alap projektje egy projektfájl JSON-jaként (nincs: semmi sem volt közös)
+The project of the other side, as the JSON of a project file	A másik oldal projektje egy projektfájl JSON-jaként
 The reference drawing {} has no layer {}	A(z) {} referenciarajznak nincs {} rétege
 The rotation must be 0, 90, 180 or 270	Az elforgatás csak 0, 90, 180 vagy 270 lehet
 The straight line of a crossing: vertical or horizontal (default vertical)	A kereszteződés egyenes vonala: vertical vagy horizontal (alapértelmezés vertical)

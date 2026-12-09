@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Kesme noktalar
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
+Invalid value for {}: {}	{} için geçersiz değer: {}
 It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
@@ -912,6 +913,7 @@ Report blocks and report schemes	Rapor blokları ve rapor düzenleri
 Report name as shown by list_reports	list_reports tarafından gösterilen rapor adı
 Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıralaması ve sütunları
 Reserves space over the mounting plate: kept free of routes, or for one class only	Montaj plakasının üzerinde alan ayırır: güzergâhlardan boş tutulur veya yalnızca bir sınıf için
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Bir birleştirmeden önce istemci numarası çakışmasını çözer: diğer taraf da bu çalışma kopyasının istemci numarasını aldıysa, bu kopya yeni bir numara alır ve birleştirme tabanında olmayan nesnelerini ve özel özelliklerini, onlara yapılan tüm başvurularla birlikte yeniden numaralandırır; bırakılan numara bu bilgisayara kaydedilir, böylece onunla çalışmaya devam eden programlar kaydetmeyi bırakır (bölünmüş projeler için değil); sonuç değişen kimlikleri listeler (komut satırının resolve_client_clash komutu iki tarafı git'ten okur)
 Rest (mm)	Kalan (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Bir sayfanın öğelerinden (pencere makrosu) veya sayfanın tamamından (sayfa makrosu) oluşan yerel bir makroyu, kullandığı sembol tanımları, cihazlar, kablolar ve parçalarla birlikte döndürür
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	PLC'nin simülasyonda çalıştırdığı programı (Yapılandırılmış Metin), çevrim süresini, adlandırabileceği giriş ve çıkışları ve programdaki hataları döndürür
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Revizyon onaylandığında a
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Bir revizyon taslakken veya henüz hiçbir şey yayımlanmamışken metin (yer tutuculara izin verilir; boş: yok)
 Text while a revision is in review or was rejected	Bir revizyon incelemedeyken veya reddedildiyse metin
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Metin; {page} veya {prop:Name} gibi yer tutucular çizilirken doldurulur
+The ID this computer has in the project, as its entry in the client table holds it	Bu bilgisayarın projedeki kimliği, istemci tablosundaki kaydında olduğu gibi
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Bir köşenin kolları bir dikey ve bir yatay yöndür, örn. down left, {} değil
 The cable definition line crosses no wire	Kablo tanımlama çizgisi hiçbir teli kesmiyor
 The cable definition line has no length	Kablo tanımlama çizgisinin uzunluğu yok
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakışma yok)
 The configuration (JSON)	Yapılandırma (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
+The counters this computer kept for the project, by client number	Bu bilgisayarın proje için tuttuğu sayaçlar, istemci numarasına göre
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
 The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	İlk sayfa numarası negatif olamaz
 The format xlsx needs a path	xlsx formatı için bir yol gerekli
 The items would leave the page	Öğeler sayfanın dışına çıkar
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
 The length must not be negative	Uzunluk negatif olamaz
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Eklenti programı 
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
+The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The straight line of a crossing: vertical or horizontal (default vertical)	Bir kesişmenin düz çizgisi: vertical veya horizontal (varsayılan vertical)

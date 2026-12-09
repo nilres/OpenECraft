@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Точки р�
 Invalid answer of the plugin: {}	Недійсна відповідь плагіна: {}
 Invalid segment name: {}	Недійсна назва сегмента: {}
 Invalid title block elements: {}	Недійсні елементи основного напису: {}
+Invalid value for {}: {}	Неприпустиме значення для {}: {}
 It goes back by itself while nothing moves it forward	Він повертається сам, поки ніщо не рухає його вперед
 Item id	Ідентифікатор елемента
 Item id of the frame	Ідентифікатор елемента рамки
@@ -912,6 +913,7 @@ Report blocks and report schemes	Блоки звітів і схеми звіт�
 Report name as shown by list_reports	Назва звіту, як її показує list_reports
 Report scheme: its filter, sort order and columns	Схема звіту: її фільтр, порядок сортування та стовпці
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервує простір над монтажною панеллю: вільний від трас або лише для одного класу
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Розв'язує конфлікт номерів клієнтів перед злиттям: якщо інша сторона теж узяла номер клієнта цієї робочої копії, ця копія бере новий номер і перенумеровує свої об'єкти та власні властивості, яких немає в базі злиття, з усіма посиланнями на них; відданий номер позначається на цьому комп'ютері, щоб програми, які ще працюють з ним, перестали зберігати (не для розділених проєктів); результат перелічує змінені ID (resolve_client_clash командного рядка читає обидві сторони з git)
 Rest (mm)	Залишок (мм)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Повертає нативний макрос з елементів сторінки (макрос вікна) або всієї сторінки (макрос сторінки) з визначеннями символів, пристроями, кабелями й виробами, які він використовує
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Повертає програму, яку ПЛК виконує в симуляції (структурований текст), час її циклу, входи та виходи, які вона може називати, і помилки в ній
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Текст, коли змі�
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Текст, поки зміна — чернетка або ще нічого не випущено (заповнювачі дозволені; порожньо: немає)
 Text while a revision is in review or was rejected	Текст, поки зміна на перевірці або була відхилена
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Текст; заповнювачі, як-от {page} або {prop:Name}, підставляються під час відображення
+The ID this computer has in the project, as its entry in the client table holds it	ID цього комп'ютера в проєкті, як його зберігає запис у таблиці клієнтів
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечі кута – один вертикальний і один горизонтальний напрямок, наприклад down left, а не {}
 The cable definition line crosses no wire	Лінія визначення кабелю не перетинає жодного проводу
 The cable definition line has no length	Лінія визначення кабелю не має довжини
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Класи можуть перекриватися (без колізії)
 The configuration (JSON)	Конфігурація (JSON)
 The copies would leave the page	Копії вийшли б за межі сторінки
+The counters this computer kept for the project, by client number	Лічильники, які цей комп'ютер зберіг для проєкту, за номерами клієнтів
 The counting step must be at least 1	Крок лічби має бути щонайменше 1
 The cycle time has to be between 1 and 10000 ms	Час циклу має бути від 1 до 10000 ms
 The devices do not fit onto rail {}	Пристрої не вміщуються на рейці {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
 The format xlsx needs a path	Для формату xlsx потрібен шлях
 The items would leave the page	Елементи вийшли б за межі сторінки
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
 The length must not be negative	Довжина не може бути від'ємною
 The line of a crossing is vertical or horizontal, not {}	Лінія перехрестя – vertical або horizontal, а не {}
 The linked file, relative to the project folder or absolute	Пов’язаний файл, відносно теки проєкту або абсолютний
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Програма �
 The plugin program failed: {}	Помилка програми плагіна: {}
 The program as Structured Text	Програма у вигляді структурованого тексту
 The project has no letter codes: choose a scheme or set the codes of the classes	Проєкт не має літерних кодів: виберіть систему або задайте коди класів
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проєкт бази злиття у вигляді JSON файлу проєкту (немає: нічого спільного не було)
+The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)

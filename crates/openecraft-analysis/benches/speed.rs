@@ -20,10 +20,8 @@ use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
 use openecraft_jobs::Runner;
 use openecraft_session::session::Session;
-use openecraft_core::sample::{bench_project, BENCH_SIZES};
+use openecraft_core::sample::{bench_project, BENCH_SEED, BENCH_SIZES};
 use std::time::Instant;
-
-const SEED: u64 = 2026;
 
 /// `target_ms`: the budget of `docs/architecture.md` (None: the document names none); only
 /// reported, as the editor does not reach it yet. `limit_ms`: what CI enforces for 1,000 and
@@ -129,7 +127,7 @@ fn main() {
     for (size, pages) in sizes {
         // The large project takes minutes per run: one run each, the small ones a median.
         let runs = |n: usize| if pages > 2000 { 1 } else { n };
-        let mut prj = bench_project(pages, SEED);
+        let mut prj = bench_project(pages, BENCH_SEED);
         let json = prj.to_json();
         ok &= report(pages, size, &OPEN, median_ms(runs(3), || drop(Analysis::build(&Project::from_json(&json).expect("project")))));
 
@@ -154,12 +152,7 @@ fn main() {
         // and checks in the frame. The longest frame of either is the time the window is blocked.
         let plugins = Plugins::new(Vec::<String>::new());
         let mut session = Session::new(prj.clone(), None);
-        session.refresh(&plugins, false);
-        while session.opening().is_some() {
-            session.opening_shown();
-            std::thread::sleep(std::time::Duration::from_millis(10));
-            session.refresh(&plugins, false);
-        }
+        session.wait_opened(&plugins);
         ok &= report(pages, size, &SNAPSHOT, median_ms(runs(5), || drop((session.prj.clone(), session.queries().clone(), session.analysis.routing.clone()))));
         ok &= report(pages, size, &EDIT_FRAME_WORKER, longest_frame(&mut session, &plugins, runs(5), true));
         ok &= report(pages, size, &EDIT_FRAME_INLINE, longest_frame(&mut session, &plugins, runs(3), false));

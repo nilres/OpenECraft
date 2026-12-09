@@ -1,4 +1,5 @@
 use super::*;
+use std::collections::BTreeMap;
 use openecraft_core::store::ProjectStore;
 use crate::testing::*;
 use openecraft_core::model::Project;
@@ -160,6 +161,38 @@ fn files_of_a_split_project_are_merged_for_git() {
     let (base, ours, theirs) = (file("base", "10\n"), file("ours", "15\n"), file("theirs", "12\n"));
     run(&mut s, "merge_project_file", json!({ "base": base, "ours": ours, "theirs": theirs, "name": "data/next_id.json" })).unwrap();
     assert_eq!(std::fs::read_to_string(&ours).unwrap(), "15\n");
+}
+
+#[test]
+fn the_merge_driver_refuses_a_client_file_of_two_computers() {
+    let dir = temp_dir("mgmt-merge-client");
+    let mut s = session();
+    let file = |name: &str, text: &str| {
+        let path = dir.join(name);
+        std::fs::write(&path, text).unwrap();
+        path.display().to_string()
+    };
+    let client = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n");
+    let (base, ours, theirs) = (file("base", ""), file("ours", &client("aaaa")), file("theirs", &client("bbbb")));
+    let err = run(&mut s, "merge_project_file", json!({ "base": base, "ours": ours, "theirs": theirs, "name": "data/clients/12.json" })).unwrap_err();
+    assert!(err.contains("resolve_client_clash") && err.contains("12") && err.contains("aaaa") && err.contains("bbbb"), "{err}");
+    assert_eq!(std::fs::read_to_string(&ours).unwrap(), client("aaaa"), "ours stays as it was");
+}
+
+#[test]
+fn only_the_files_the_project_reader_needs_are_read_from_git() {
+    assert_eq!(project_paths("P.oecproj"), ["P.oecproj", "project.json", "pages", "data", "library", "documents", "models"]);
+    assert_eq!(project_paths("plant.oecp"), ["plant.oecp", "pages", "data", "files"]);
+    assert!(reads_content("P.oecproj", "p.OECPROJ") && reads_content("P.oecproj", "pages/1.json"));
+    assert!(!reads_content("P.oecproj", "documents/sheet.pdf") && !reads_content("plant.oecp", "files/ab12.step"));
+}
+
+#[test]
+fn the_manifest_is_found_in_a_revision_whatever_its_case() {
+    let names = ["Plant.oecproj".to_string(), "pages".to_string()];
+    assert_eq!(entry_in(&names, "plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&names, "Plant.oecproj"), "Plant.oecproj");
+    assert_eq!(entry_in(&names, "other.oecproj"), "other.oecproj", "missing: named as asked");
 }
 
 #[test]
@@ -350,4 +383,110 @@ fn an_older_archive_converted_in_place_is_kept_first() {
     assert_eq!(std::fs::read(&other).unwrap(), old);
     assert!(dir.join("other.oec").is_file());
     assert!(!dir.join("other.oecz.format0.bak").exists());
+}
+
+/// The files of a project folder after a merge of `ours` and `theirs` from `base` as git
+/// merges them with the merge driver ([`merge::merge_files`]), and the conflicts, also the
+/// client files the driver refuses ([`merge::client_clash`]).
+fn merged_folder(base: &BTreeMap<String, Vec<u8>>, ours: &BTreeMap<String, Vec<u8>>, theirs: &BTreeMap<String, Vec<u8>>) -> (BTreeMap<String, Vec<u8>>, Vec<String>) {
+    let (out, mut conflicts) = merge::merge_files(base, ours, theirs);
+    conflicts.extend(ours.iter().filter(|(path, o)| theirs.get(*path).is_some_and(|t| merge::client_clash(path, o, t).is_some())).map(|(path, _)| path.clone()));
+    (out, conflicts)
+}
+
+#[test]
+fn a_clash_with_the_other_branch_is_resolved_before_the_merge() {
+    let dir = std::env::temp_dir().join(format!("openecraft-cli-clash-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let sh = |args: &[&str]| git(&dir, args, None).map(|out| String::from_utf8_lossy(&out).trim().to_string());
+    if let Err(e) = sh(&["init", "-q"]) {
+        // CI always has git: there the test must run.
+        assert!(std::env::var_os("CI").is_none(), "git is needed: {e}");
+        eprintln!("skipped: no git on this computer ({e})");
+        return;
+    }
+    for (key, value) in [("user.name", "test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false"), ("core.autocrlf", "false")] {
+        sh(&["config", key, value]).unwrap();
+    }
+    // The project folder in a folder of the repository.
+    let manifest = dir.join("P").join("P.oecproj");
+    ProjectFolderStore::create(&manifest, &openecraft_core::sample::demo_project()).unwrap();
+    let commit = |message: &str| {
+        sh(&["add", "-A"]).unwrap();
+        sh(&["commit", "-q", "-m", message]).unwrap();
+    };
+    commit("base");
+    let main = sh(&["rev-parse", "--abbrev-ref", "HEAD"]).unwrap();
+    let key = layout::project_key(&manifest).unwrap();
+    let (one, two) = (working_copy::Computer::new(|| 1), working_copy::Computer::new(|| 2));
+    // Each side a working copy that took the same number, with a page of its own.
+    let edit_as = |computer: &working_copy::Computer, page: &str| {
+        let mut s = session();
+        s.open(&manifest.display().to_string()).unwrap();
+        s.edit("work", |prj| {
+            prj.work_as(computer, &key, 100);
+            let id = prj.new_id();
+            prj.pages.push(openecraft_core::model::Page::new(id, page, page, openecraft_core::model::PageKind::Schematic));
+        })
+        .unwrap();
+        s.save(None).unwrap();
+        s
+    };
+    sh(&["checkout", "-q", "-b", "theirs"]).unwrap();
+    let theirs_session = edit_as(&two, "T");
+    let number = theirs_session.project().unwrap().client;
+    commit("theirs");
+    sh(&["checkout", "-q", &main]).unwrap();
+    let mut s = edit_as(&one, "O");
+    assert_eq!(s.project().unwrap().client, number, "the same number");
+    commit("ours");
+    let clients = |n: u16| dir.join("P").join("data").join("clients").join(format!("{n}.json"));
+    assert!(clients(number).is_file());
+
+    // A revision is never read as an option of git.
+    for bad in ["--help", "-h", "no-such-branch"] {
+        let err = resolve_clash_with(&mut s, bad, &one).unwrap_err();
+        assert!(err.contains(bad), "{err}");
+    }
+    // A squash merge that stopped on the client file leaves no MERGE_HEAD, only files not merged.
+    let _ = sh(&["merge", "--squash", "theirs"]);
+    assert!(!sh(&["ls-files", "-u"]).unwrap().is_empty(), "the client file is not merged");
+    let err = resolve_clash_with(&mut s, "theirs", &one).unwrap_err();
+    assert!(err.contains("git reset --merge"), "{err}");
+    sh(&["reset", "-q", "--merge"]).unwrap();
+    // A merge under way (stopped or not) is aborted first.
+    let _ = sh(&["merge", "--no-commit", "--no-ff", "theirs"]);
+    assert!(sh(&["rev-parse", "-q", "--verify", "MERGE_HEAD"]).is_ok(), "a merge under way");
+    let err = resolve_clash_with(&mut s, "theirs", &one).unwrap_err();
+    assert!(err.contains("git merge --abort"), "{err}");
+    sh(&["merge", "--abort"]).unwrap();
+    let out = resolve_clash_with(&mut s, "theirs", &one).unwrap();
+    assert_eq!(out["clash"], json!(true), "{out}");
+    let to = out["to"].as_u64().unwrap() as u16;
+    assert_eq!((out["from"].as_array().map(|a| a.iter().filter_map(|n| n.as_u64()).collect::<Vec<_>>()), out["renumbered"].as_u64()), (Some(vec![u64::from(number)]), Some(1)));
+    s.write_back().unwrap();
+    assert!(!clients(number).exists() && clients(to).is_file(), "the client file moved to the new number");
+    commit("renumbered");
+    // Run again: nothing left to resolve.
+    assert_eq!(resolve_clash_with(&mut s, "theirs", &one).unwrap(), json!({ "clash": false }));
+    // Opened under another case of its name (where the file system ignores it): found as git keeps it.
+    let lower = dir.join("P").join("p.oecproj");
+    if lower.is_file() {
+        let mut other = session();
+        other.open(&lower.display().to_string()).unwrap();
+        assert_eq!(resolve_clash_with(&mut other, "theirs", &one).unwrap()["clash"], json!(false));
+    }
+
+    // The merge succeeds: no conflict, both pages, no id twice.
+    let at = |rev: &str| git_files(&dir.join("P"), rev, &[".".to_string()], &|_| true).unwrap();
+    let base = sh(&["merge-base", "HEAD", "theirs"]).unwrap();
+    let (files, conflicts) = merged_folder(&at(&base), &at("HEAD"), &at("theirs"));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = layout::read_files("P.oecproj", &files).unwrap();
+    assert!(["T", "O"].iter().all(|name| merged.pages.iter().any(|p| p.name == *name)));
+    let ids = merged.object_ids();
+    assert_eq!(ids.iter().collect::<std::collections::BTreeSet<_>>().len(), ids.len());
+    drop(theirs_session);
+    let _ = std::fs::remove_dir_all(&dir);
 }

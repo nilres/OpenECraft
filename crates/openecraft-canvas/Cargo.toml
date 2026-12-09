@@ -21,4 +21,11 @@ openecraft-shell = { path = "../openecraft-shell" }
 
 [dev-dependencies]
 openecraft-analysis = { path = "../openecraft-analysis" }
+openecraft-api = { path = "../openecraft-api" }
 openecraft-edz = { path = "../openecraft-edz" }
+openecraft-session = { path = "../openecraft-session" }
+
+# Frame budgets of the page editor (docs/architecture.md, "Benchmarks").
+[[bench]]
+name = "frame"
+harness = false

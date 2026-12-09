@@ -13,7 +13,10 @@
 //! Object ids are not coordinated between branches: two sides that each added an
 //! object may have given it the same id. Within one file this is reported as a
 //! conflict; across files only the project verification finds it
-//! (`crate::verify`, which also repairs it).
+//! (`crate::verify`, which also repairs it). Two working copies that took the same client
+//! number clash in its client file ([`client_clash`]): the local copy is renumbered as a
+//! whole before the merge (`resolve_client_clash` of the command line), which one file
+//! cannot do.
 
 use super::canonical::{written, Node};
 use super::graphics::{self, Graphics};
@@ -138,9 +141,11 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     };
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index: name.ends_with(&format!(".{}", super::INDEX_EXT)), group, at: Vec::new(), conflicts: Vec::new() };
-    // The index of a split project, or `project.json` of a project folder (its page
-    // order is merged as a record: `m.index` stays off for it).
+    let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order: index || name == "project.json", group, at: Vec::new(), conflicts: Vec::new() };
+    // The index of a split project, or `project.json` of a project folder (its pages are
+    // merged as the order of the pages like those of the index, `page_order`; `m.index`
+    // stays off for it).
     if m.index || name == "project.json" {
         // A side written with a layout or file format this version does not know is
         // not merged under the rules of this one. (Only the index names them: the
@@ -209,6 +214,30 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     // side dropped as unused may be named by a page of the other side.
     let merged = if name == "structures.json" { keep_rows(merged, &[&ours, &theirs], base.as_ref()) } else { merged };
     Ok(Merged { content: rewritten(through, typed, merged), conflicts: m.conflicts })
+}
+
+/// The client number whose client file (`data/clients/<n>.json`) names another computer on
+/// each side, with the computer IDs of ours and theirs: two working copies took it before
+/// either pushed (resolved by `resolve_client_clash`, [`crate::working_copy::resolve_here`]).
+pub fn client_clash(path: &str, ours: &[u8], theirs: &[u8]) -> Option<(u16, String, String)> {
+    if !client_file(path) {
+        return None;
+    }
+    let read = |bytes: &[u8]| serde_json::from_slice::<crate::objectid::Client>(bytes).ok();
+    let (ours, theirs) = (read(ours)?, read(theirs)?);
+    (ours.number == theirs.number && !ours.computer.is_empty() && ours.computer != theirs.computer).then_some((ours.number, ours.computer, theirs.computer))
+}
+
+/// Whether `path` (in a project folder or split project) is a client file, `data/clients/<n>.json`.
+pub fn client_file(path: &str) -> bool {
+    let path = path.replace('\\', "/");
+    path.rfind("data/clients/").map(|at| &path[at + "data/clients/".len()..]).is_some_and(|rest| !rest.contains('/') && rest.ends_with(".json"))
+}
+
+/// The error for a client file that git merged as text with both versions left in it: two
+/// working copies took the same number, which taking one version would not resolve.
+pub fn client_conflict(path: &str) -> String {
+    openecraft_i18n::tr_fmt!("{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice", path)
 }
 
 /// A file of a split project (path as in [`merge_file`]) in the form the writer gives it, with
@@ -373,8 +402,11 @@ fn drop_defaults(raw: &mut Node, full: &Node, split: &Node) {
 struct Merge {
     /// The file is the order of the records of a list.
     order: bool,
-    /// The file is the index: its `pages` are the order of the pages.
+    /// The file is the index of a split project.
     index: bool,
+    /// The `pages` of the file are the order of the pages: the index, or `project.json` of a
+    /// project folder.
+    page_order: bool,
     /// The file is a group file: its entries are records ([`group_file`]).
     group: bool,
     /// Path to what is merged.
@@ -417,7 +449,7 @@ impl Merge {
                     Some(Node::List(b)) => b.as_slice(),
                     _ => &[],
                 };
-                let names = self.order || (self.index && self.at == ["pages"]);
+                let names = self.order || (self.page_order && self.at == ["pages"]);
                 match (keyed(base_list, names), keyed(o, names), keyed(t, names)) {
                     (Some(b), Some(o), Some(t)) => Node::List(self.entries(b, o, t, |key| format!("[{key}]"), true).into_iter().map(|(_, node)| node).collect()),
                     _ => {
