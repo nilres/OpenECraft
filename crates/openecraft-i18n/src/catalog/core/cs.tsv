@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Měděná přípo
 Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je příliš silná pro {}
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
 Copper-bonded steel	Poměděná ocel
+Copy ({}) of the archive of {}	Kopie ({}) archivu z {}
+Copy ({}) of the archive of {}: {}	Kopie ({}) archivu z {}: {}
 Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej převeďte
 The project name must not contain these characters: {}	Název projektu nesmí obsahovat tyto znaky: {}
 The project name must not end in a dot or a space	Název projektu nesmí končit tečkou ani mezerou
+The project name must not start with a dot	Název projektu nesmí začínat tečkou
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}

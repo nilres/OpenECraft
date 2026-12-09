@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra di rame {}:
 Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo spessi per {}
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
 Copper-bonded steel	Acciaio ramato
+Copy ({}) of the archive of {}	Copia ({}) dell'archivio del {}
+Copy ({}) of the archive of {}: {}	Copia ({}) dell'archivio del {}: {}
 Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
 The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}
 The project name must not end in a dot or a space	Il nome del progetto non deve terminare con un punto o uno spazio
+The project name must not start with a dot	Il nome del progetto non deve iniziare con un punto
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}

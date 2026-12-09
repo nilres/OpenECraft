@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
 The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
 The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
+The project name must not start with a dot	Projektnamnet får inte börja med en punkt
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}

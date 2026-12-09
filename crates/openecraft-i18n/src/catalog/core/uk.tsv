@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Мідна шин
 Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – надто товста для {}
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
 Copper-bonded steel	Обміднена сталь
+Copy ({}) of the archive of {}	Копія ({}) архіву від {}
+Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Проєкт має застарілий формат файлу {}: спочатку перетворіть його
 The project name must not contain these characters: {}	Назва проєкту не повинна містити ці символи: {}
 The project name must not end in a dot or a space	Назва проєкту не повинна закінчуватися крапкою або пробілом
+The project name must not start with a dot	Назва проєкту не повинна починатися з крапки
 The project was written by a newer version (file layout {})	Проєкт записано новішою версією (структура файлів {})
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}

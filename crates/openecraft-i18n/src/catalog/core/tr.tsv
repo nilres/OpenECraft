@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Bakır bara {}: {
 Copper bar {}: {} mm are too thick for {}	Bakır bara {}: {} mm, {} için çok kalın
 Copper bar {}: {} segments need {} bends	Bakır bara {}: {} segment için {} büküm gerekli
 Copper-bonded steel	Bakır kaplı çelik
+Copy ({}) of the archive of {}	{1} tarihli arşivin kopyası ({0})
+Copy ({}) of the archive of {}: {}	{1} tarihli arşivin kopyası ({0}): {2}
 Core {} occurs more than once on cable {}	{1} kablosunda {0} damarı birden fazla kez var
 Cores used	Kullanılan damarlar
 Cores × cross-section	Damar × kesit
@@ -1938,6 +1940,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Proje eski dosya biçimi {} içinde: önce yükseltin
 The project name must not contain these characters: {}	Proje adı şu karakterleri içeremez: {}
 The project name must not end in a dot or a space	Proje adı nokta veya boşlukla bitemez
+The project name must not start with a dot	Proje adı nokta ile başlayamaz
 The project was written by a newer version (file layout {})	Proje daha yeni bir sürümle yazılmış (dosya düzeni {})
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil

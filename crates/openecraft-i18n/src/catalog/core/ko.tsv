@@ -337,6 +337,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	동바 {}: {} mm�
 Copper bar {}: {} mm are too thick for {}	동바 {}: {} mm는 {}에 비해 너무 두껍습니다
 Copper bar {}: {} segments need {} bends	동바 {}: 구간 {}개에는 굽힘 {}개가 필요합니다
 Copper-bonded steel	동피복강
+Copy ({}) of the archive of {}	{1} 아카이브의 사본({0})
+Copy ({}) of the archive of {}: {}	{1} 아카이브의 사본({0}): {2}
 Core {} occurs more than once on cable {}	케이블 {1}에 심선 {0}이(가) 두 번 이상 있습니다
 Cores used	사용된 심선
 Cores × cross-section	심선 × 단면적
@@ -1869,6 +1871,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	프로젝트가 이전 파일 형식 {}입니다: 먼저 업그레이드하세요
 The project name must not contain these characters: {}	프로젝트 이름에는 다음 문자를 사용할 수 없습니다: {}
 The project name must not end in a dot or a space	프로젝트 이름은 마침표나 공백으로 끝날 수 없습니다
+The project name must not start with a dot	프로젝트 이름은 마침표로 시작할 수 없습니다
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	나란히 연결된 두 개의 자립형 외함에 설치된 펌프장: 부스바 시스템, 레일과 덕트, 도어 장치와 손잡이, 필터 팬, 조명, PE 바, 케이블 글랜드, 케이블 통로, 외함 기후 계산, 덕트 충전율 및 3D 라우팅.

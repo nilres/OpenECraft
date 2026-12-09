@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Koperrail {}: {} 
 Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
+Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
+Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -1940,6 +1942,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
 The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
 The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
+The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}

@@ -3,7 +3,7 @@
 //! settings and master data, one empty page) or its header data with the pages drawn by
 //! hand ([`Scope`]). [`copy`] makes the copy in memory, [`copy_into`] copies a project
 //! file, folder or archive on disk into a folder, also several in a row, [`write_copy`]
-//! writes a copy made in memory there.
+//! writes a copy made in memory there and [`write_at`] at a path the user chose.
 
 use crate::archive;
 use crate::model::{PageKind, Project};
@@ -149,8 +149,11 @@ fn header(prj: &Project) -> Project {
         extra: extra.clone(),
         ..Project::default()
     };
-    // Messages accepted for objects that are not copied.
+    // Messages accepted for objects that are not copied, and the safety functions over
+    // devices that are not copied (the coordination of protective devices is by part
+    // number: master data, kept).
     out.check_settings.accepted.clear();
+    out.electrical.safety.clear();
     unlink(&mut out);
     out.normalize();
     out
@@ -177,53 +180,111 @@ pub fn target(src: &Path, to: &Path, base: &str) -> PathBuf {
     }
 }
 
-/// Copies the project of the file, folder or archive `src` with `scope` into the folder
-/// `to`, stored as the original is ([`write_copy`]). The project is only read: a session
-/// of the process that has it open keeps the files it read ([`projects::peek_path`]).
-pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
-    let (prj, _, _) = projects::peek_path(src)?;
-    write_copy(copy(&prj, scope), src, to, name, &archive_of(src, archive), reports)
+/// The project a copy is made of: where it is stored and, for an archive, its content.
+#[derive(Clone, Copy, Debug)]
+pub struct Original<'a> {
+    pub path: &'a Path,
+    pub archive: Option<&'a [u8]>,
 }
 
-/// How the copy of the project stored at `src` is written if it is an archive: with the
-/// comment and archive date of the original, and its PDF if the original has one and
-/// `archive` a PDF writer (drawn again); an archive without a manifest is dated by
-/// `archive`. Other files: `archive` as it is.
-pub fn archive_of(src: &Path, archive: &archive::ArchiveOptions) -> archive::ArchiveOptions {
-    let mut opts = archive.clone();
-    let is_archive = src.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(archive::ARCHIVE_EXT));
-    let Some(bytes) = is_archive.then(|| std::fs::read(src).ok()).flatten().filter(|b| archive::is_archive(b)) else { return opts };
-    let manifest = archive::manifest(&bytes).unwrap_or_default();
-    opts.comment = manifest.comment;
-    if !manifest.archived.is_empty() {
-        opts.date = manifest.archived;
+/// Copies the project of the file, folder or archive `src` with `scope` into the folder
+/// `to`, stored as the original is ([`write_copy`]). The project is only read: a session
+/// of the process that has it open keeps the files it read ([`projects::peek_path`]). An
+/// archive is read once.
+pub fn copy_into(src: &Path, to: &Path, scope: Scope, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
+    if is_archive_file(src) {
+        let bytes = std::fs::read(src).map_err(|e| tr_fmt!("Cannot read {}: {}", src.display(), openecraft_i18n::io_error(&e)))?;
+        let (prj, _) = archive::read_project(&bytes)?;
+        let original = Original { path: src, archive: archive::is_archive(&bytes).then_some(bytes.as_slice()) };
+        return write_copy(copy(&prj, scope), &original, scope, to, name, archive, reports);
     }
+    let (prj, _, _) = projects::peek_path(src)?;
+    write_copy(copy(&prj, scope), &Original { path: src, archive: None }, scope, to, name, archive, reports)
+}
+
+fn is_archive_file(path: &Path) -> bool {
+    path.extension().and_then(|e| e.to_str()).is_some_and(|e| e.eq_ignore_ascii_case(archive::ARCHIVE_EXT))
+}
+
+/// How the copy (holding `scope`) of the archive `bytes` is written: dated `archive.date`
+/// (the day of the copy), with a comment that says it is a copy of the archive of its
+/// date and keeps the original comment, and with a PDF if the original has one and
+/// `archive` a PDF writer (drawn again). An archive without a manifest: `archive` as it is.
+pub fn archive_of(bytes: &[u8], scope: Scope, archive: &archive::ArchiveOptions) -> archive::ArchiveOptions {
+    let mut opts = archive.clone();
+    let Ok(manifest) = archive::manifest(bytes) else { return opts };
+    opts.comment = match (manifest.archived.is_empty(), manifest.comment.trim().is_empty()) {
+        (true, true) => String::new(),
+        (true, false) => manifest.comment,
+        (false, true) => tr_fmt!("Copy ({}) of the archive of {}", scope.title(), manifest.archived),
+        (false, false) => tr_fmt!("Copy ({}) of the archive of {}: {}", scope.title(), manifest.archived, manifest.comment),
+    };
     if !manifest.files.iter().any(|f| f == archive::PDF_FILE) {
         opts.pdf = None;
     }
     opts
 }
 
-/// Writes `copy`, a copy of the project stored at `src`, into the folder `to`, stored as
-/// the original is ([`target`]). `name` renames the copy and its file (checked with
-/// [`projects::check_name`]); without one it keeps the name of the project and the file
-/// name of the original. An archive is written with `archive`. Nothing is written over
-/// ([`projects::check_free`]). Returns where the copy went.
-pub fn write_copy(mut copy: Project, src: &Path, to: &Path, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
+/// Writes `copy`, a copy holding `scope` of the project `original`, into the folder `to`,
+/// stored as the original is ([`target`]). `name` renames the copy and its file (a
+/// project extension it ends in is left out; checked with [`projects::check_name`]);
+/// without one it keeps the name of the project and the file name of the original.
+/// Nothing is written over ([`write_at`]). Returns where the copy went.
+pub fn write_copy(mut copy: Project, original: &Original, scope: Scope, to: &Path, name: Option<&str>, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
     let base = match name {
         Some(name) => {
+            let name = projects::without_ext(name.trim()).trim_end();
             projects::check_name(name)?;
-            copy.info.name = name.trim().to_string();
-            name.trim().to_string()
+            copy.info.name = name.to_string();
+            name.to_string()
         }
-        None => projects::file_stem(&src.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
+        None => projects::file_stem(&original.path.file_stem().map(|s| s.to_string_lossy().to_string()).unwrap_or_default()),
     };
-    let path = target(src, to, &base);
+    let path = target(original.path, to, &base);
     projects::check_free(&path)?;
-    if let Some(dir) = path.parent() {
+    write_at(&copy, Some(original), scope, &path, archive, reports)
+}
+
+/// Writes `copy`, a copy holding `scope` of the project `original` (none: of a project
+/// without a file), as a new project at `path`, stored as its extension says
+/// ([`projects::write_new`]); a project folder or split project chosen among other files
+/// gets a folder of its own. The copy of a project folder keeps the files beside the
+/// project (`models/`, `library/`; `history/` for the entire project), that of a folder
+/// archive too, and the copy of an archive says so ([`archive_of`]). Nothing is written
+/// over ([`projects::check_free`]). Returns where the copy went.
+pub fn write_at(copy: &Project, original: Option<&Original>, scope: Scope, path: &Path, archive: &archive::ArchiveOptions, reports: &[archive::Report]) -> Result<PathBuf, String> {
+    use crate::store::layout::{self, ProjectFolder};
+    let path = if crate::store::is_split_index(path) {
+        crate::store::split_folder::place(path)
+    } else if layout::is_manifest(path) {
+        layout::place(path)
+    } else {
+        path.to_path_buf()
+    };
+    projects::check_free(&path)?;
+    if let Some(dir) = path.parent().filter(|d| !d.as_os_str().is_empty()) {
         std::fs::create_dir_all(dir).map_err(|e| tr_fmt!("Cannot write {}: {}", dir.display(), openecraft_i18n::io_error(&e)))?;
     }
-    projects::write_new(&path, &copy, archive, reports)?;
+    let history = scope == Scope::Full;
+    let from_archive = original.and_then(|o| o.archive);
+    let opts = from_archive.map_or_else(|| archive.clone(), |bytes| archive_of(bytes, scope, archive));
+    let reports = if opts.pdf.is_some() { reports.to_vec() } else { Vec::new() };
+    let folder_entries = from_archive
+        .filter(|_| is_archive_file(&path))
+        .and_then(|bytes| crate::zip::read_zip(bytes).ok())
+        .filter(|entries| entries.iter().any(|(n, _)| !n.contains('/') && layout::is_manifest(Path::new(n))));
+    if let Some(entries) = folder_entries {
+        // A folder archive stays one, with the files beside the project.
+        let bytes = ProjectFolder::archive_copy(copy, &entries, history, &opts, reports)?;
+        std::fs::write(&path, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
+        return Ok(path);
+    }
+    projects::write_new(&path, copy, &opts, &reports)?;
+    // A project never saved has no folder yet.
+    let from_folder = original.map(|o| o.path).filter(|p| layout::is_manifest(p) && p.is_file());
+    if let (Some(from), true) = (from_folder, layout::is_manifest(&path)) {
+        ProjectFolder::open(from)?.copy_beside_project(&path, history)?;
+    }
     Ok(path)
 }
 

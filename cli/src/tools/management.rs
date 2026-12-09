@@ -268,10 +268,12 @@ fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
         // The open project as it is now, unsaved changes included; an open archive is
         // copied as an archive; without a file it is named after the project.
         let prj = s.project()?;
-        let src = s.path.clone().or_else(|| s.archive.clone()).unwrap_or_else(|| PathBuf::from(format!("{}.{}", projects::file_stem(&prj.info.name), layout::EXT)));
+        let src = s.path.clone().or_else(|| s.archive.clone()).unwrap_or_else(|| PathBuf::from(projects::file_name(&prj.info.name, layout::EXT)));
+        let bytes = s.archive.as_deref().filter(|a| *a == src).and_then(|a| std::fs::read(a).ok()).filter(|b| archive::is_archive(b));
         let copy = project_copy::copy(prj, scope);
         let pages = copy.pages.len();
-        let path = project_copy::write_copy(copy, &src, to, name, &project_copy::archive_of(&src, &opts), &reports)?;
+        let original = project_copy::Original { path: &src, archive: bytes.as_deref() };
+        let path = project_copy::write_copy(copy, &original, scope, to, name, &opts, &reports)?;
         return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": pages }]));
     }
     let mut out = Vec::new();

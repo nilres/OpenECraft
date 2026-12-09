@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	{} rézsín: {} m
 Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: {}
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
+Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
+Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
 The project name must not contain these characters: {}	A projekt neve nem tartalmazhatja ezeket a karaktereket: {}
 The project name must not end in a dot or a space	A projekt neve nem végződhet pontra vagy szóközre
+The project name must not start with a dot	A projekt neve nem kezdődhet ponttal
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}

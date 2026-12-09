@@ -355,6 +355,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
+Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
@@ -1956,6 +1958,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
 The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
 The project name must not end in a dot or a space	Nazwa projektu nie może kończyć się kropką ani spacją
+The project name must not start with a dot	Nazwa projektu nie może zaczynać się od kropki
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}

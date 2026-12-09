@@ -409,7 +409,7 @@ fn projects_are_copied_by_scope_into_a_folder() {
 }
 
 #[test]
-fn the_copy_of_the_open_archive_keeps_its_comment_and_date() {
+fn the_copy_of_the_open_archive_is_an_archive_saying_whose_copy_it_is() {
     let dir = temp_dir("mgmt-copy-archive");
     let file = dir.join("plant.oecz");
     let opts = ArchiveOptions { comment: "As built".into(), date: "2026-03-01".into(), ..Default::default() };
@@ -419,5 +419,38 @@ fn the_copy_of_the_open_archive_keeps_its_comment_and_date() {
     let out = run(&mut s, "copy_project", json!({ "folder": dir.join("copies").display().to_string() })).unwrap();
     let copy = std::fs::read(out[0]["file"].as_str().unwrap()).unwrap();
     let manifest = archive::manifest(&copy).unwrap();
-    assert_eq!((manifest.comment.as_str(), manifest.archived.as_str()), ("As built", "2026-03-01"));
+    assert_eq!((manifest.comment.as_str(), manifest.archived.clone()), ("Copy (Entire project) of the archive of 2026-03-01: As built", today()));
+}
+
+#[test]
+fn a_name_with_dots_or_a_separator_names_a_file_the_files_list_can_give() {
+    let dir = temp_dir("mgmt-copy-names");
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Line A; B", "creator": "", "date": "", "path": dir.join("Line 4.2").display().to_string(), "discard": true })).unwrap();
+    // A path with a dot in its name is still a project folder.
+    let manifest = dir.join("Line 4.2.oecproj");
+    assert!(openecraft_core::store::layout::is_manifest(&manifest) && manifest.exists(), "{:?}", std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).collect::<Vec<_>>());
+    let to = dir.join("copies");
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string(), "name": "Line C.oec" })).unwrap();
+    let file = out[0]["file"].as_str().unwrap().to_string();
+    assert!(file.ends_with("Line C.oecproj") && !file.contains(".oec."), "{file}");
+    // A copy named after the project has no ';' that would split the list of files.
+    run(&mut s, "new_project", json!({ "name": "Line A; B", "discard": true })).unwrap();
+    let out = run(&mut s, "copy_project", json!({ "folder": to.display().to_string() })).unwrap();
+    let file = out[0]["file"].as_str().unwrap().to_string();
+    assert!(file.ends_with("Line A_ B.oecproj"), "{file}");
+    let again = run(&mut s, "copy_project", json!({ "folder": dir.join("again").display().to_string(), "files": file })).unwrap();
+    assert!(again[0]["error"].is_null(), "{again}");
+}
+
+#[test]
+fn empty_creator_and_date_keep_those_of_the_template() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "template": "Machine", "discard": true })).unwrap();
+    let creator = s.project().unwrap().info.creator.clone();
+    run(&mut s, "new_project", json!({ "template": "Machine", "creator": " ", "date": "", "discard": true })).unwrap();
+    assert_eq!(s.project().unwrap().info.creator, creator);
+    run(&mut s, "set_project_info", json!({ "date": "2026-01-02" })).unwrap();
+    run(&mut s, "new_project", json!({ "creator": "NS", "date": "2026-12-08", "discard": true })).unwrap();
+    assert_eq!((s.project().unwrap().info.creator.as_str(), s.project().unwrap().info.date.as_str()), ("NS", "2026-12-08"));
 }

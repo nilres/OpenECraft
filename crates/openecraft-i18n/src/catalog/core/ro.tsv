@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Bara de cupru {}:
 Copper bar {}: {} mm are too thick for {}	Bara de cupru {}: {} mm este prea gros pentru {}
 Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită {} îndoiri
 Copper-bonded steel	Oțel cuprat
+Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
+Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
@@ -1939,6 +1941,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
 The project name must not contain these characters: {}	Numele proiectului nu trebuie să conțină aceste caractere: {}
 The project name must not end in a dot or a space	Numele proiectului nu trebuie să se termine cu punct sau spațiu
+The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}

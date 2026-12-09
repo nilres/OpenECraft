@@ -125,15 +125,82 @@ fn a_copy_that_leaves_pages_out_of_a_subproject_cannot_be_inserted() {
 }
 
 #[test]
-fn the_copy_of_an_archive_keeps_its_comment_and_date() {
+fn the_copy_of_an_archive_is_dated_today_and_says_whose_copy_it_is() {
     let dir = temp_dir("archive");
     let file = dir.join("plant.oecz");
     let original = archive::ArchiveOptions { comment: "As built".into(), date: "2026-03-01".into(), ..Default::default() };
     std::fs::write(&file, archive::archive_with(&project(), &original, Vec::new())).unwrap();
     let copied = copy_into(&file, &dir.join("copies"), Scope::WithoutReports, None, &opts(), &[]).unwrap();
     let manifest = archive::manifest(&std::fs::read(&copied).unwrap()).unwrap();
-    assert_eq!((manifest.comment.as_str(), manifest.archived.as_str()), ("As built", "2026-03-01"));
+    assert_eq!(manifest.archived, "2026-12-08");
+    assert_eq!(manifest.comment, "Copy (Entire project without reports) of the archive of 2026-03-01: As built");
+    // Without a comment the copy still says what it is.
+    let bare = archive::ArchiveOptions { date: "2026-03-01".into(), ..Default::default() };
+    let opts = archive_of(&archive::archive_with(&project(), &bare, Vec::new()), Scope::HeaderOnly, &opts());
+    assert_eq!((opts.comment.as_str(), opts.date.as_str()), ("Copy (Header data only) of the archive of 2026-03-01", "2026-12-08"));
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_name_given_with_a_project_extension_has_it_once() {
+    let dir = temp_dir("name-ext");
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, project().to_json()).unwrap();
+    let copied = copy_into(&file, &dir.join("copies"), Scope::Full, Some("Line C.oec"), &opts(), &[]).unwrap();
+    assert_eq!(copied, dir.join("copies").join("Line C.oec"));
+    assert_eq!(projects::read_path(&copied).unwrap().0.info.name, "Line C");
+    let manifest = dir.join("Folder").join("Folder.oecproj");
+    crate::store::ProjectFolderStore::create(&manifest, &project()).unwrap();
+    let folder = copy_into(&manifest, &dir.join("copies"), Scope::Full, Some("Line D.OECPROJ"), &opts(), &[]).unwrap();
+    assert_eq!(folder, dir.join("copies").join("Line D").join("Line D.oecproj"));
+    // A name of a hidden file is refused.
+    assert!(copy_into(&file, &dir.join("copies"), Scope::Full, Some(".Plant"), &opts(), &[]).unwrap_err().contains("dot"));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn the_copy_of_a_project_folder_keeps_its_models_and_the_entire_one_its_history() {
+    let dir = temp_dir("beside");
+    let manifest = dir.join("Plant").join("Plant.oecproj");
+    crate::store::ProjectFolderStore::create(&manifest, &project()).unwrap();
+    let plant = dir.join("Plant");
+    std::fs::create_dir_all(plant.join("models")).unwrap();
+    std::fs::create_dir_all(plant.join("history")).unwrap();
+    std::fs::write(plant.join("models").join("part.stl"), "solid part").unwrap();
+    std::fs::write(plant.join("history").join("log.jsonl"), "{}").unwrap();
+    let to = dir.join("copies");
+    let full = copy_into(&manifest, &to, Scope::Full, Some("Full"), &opts(), &[]).unwrap();
+    let full = full.parent().unwrap();
+    assert_eq!(std::fs::read_to_string(full.join("models").join("part.stl")).unwrap(), "solid part");
+    assert!(full.join("history").join("log.jsonl").is_file());
+    let header = copy_into(&manifest, &to, Scope::HeaderOnly, Some("Header"), &opts(), &[]).unwrap();
+    let header = header.parent().unwrap();
+    assert!(header.join("models").join("part.stl").is_file() && !header.join("history").exists());
+
+    // A folder archive stays one and keeps them too, under a project ID of its own.
+    let folder = crate::store::layout::ProjectFolder::open(&manifest).unwrap();
+    let packed = dir.join("plant.oecz");
+    std::fs::write(&packed, folder.archive_with(&project(), &opts(), Vec::new()).unwrap()).unwrap();
+    let copied = copy_into(&packed, &to, Scope::Full, Some("Packed"), &opts(), &[]).unwrap();
+    let entries = crate::zip::read_zip(&std::fs::read(&copied).unwrap()).unwrap();
+    let names: Vec<&str> = entries.iter().map(|(n, _)| n.as_str()).collect();
+    assert!(names.contains(&"models/part.stl") && names.contains(&"history/log.jsonl") && names.contains(&"Packed.oecproj"), "{names:?}");
+    let id = |bytes: &[u8]| serde_json::from_slice::<serde_json::Value>(bytes).unwrap()["id"].clone();
+    let copy_manifest = &entries.iter().find(|(n, _)| n == "Packed.oecproj").unwrap().1;
+    assert_ne!(id(copy_manifest), id(&std::fs::read(&manifest).unwrap()));
+    assert_eq!(projects::read_path(&copied).unwrap().0.info.name, "Packed");
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_copy_of_the_header_data_keeps_no_safety_function_over_devices_left_out() {
+    let mut prj = project();
+    prj.electrical.safety.push(crate::model::safety::SafetyFunction { name: "SF1".into(), ..Default::default() });
+    prj.electrical.coordination.push(crate::model::electrical::Coordination { upstream: "PART-1".into(), downstream: "PART-2".into(), ..Default::default() });
+    let header = copy(&prj, Scope::HeaderOnly);
+    assert!(header.electrical.safety.is_empty());
+    assert_eq!(header.electrical.coordination, prj.electrical.coordination, "by part number: master data");
+    assert_eq!(copy(&prj, Scope::InteractivePages).electrical.safety, prj.electrical.safety);
 }
 
 #[test]
@@ -143,15 +210,16 @@ fn a_copy_made_in_memory_is_written_beside_the_others_without_writing_over_one()
     prj.info.name = "Line 1/2".into();
     // Without a name the file is named after the original; its name may hold any character.
     let src = dir.join(format!("{}.oecproj", projects::file_stem(&prj.info.name)));
-    let first = write_copy(copy(&prj, Scope::InteractivePages), &src, &dir, None, &opts(), &[]).unwrap();
+    let original = Original { path: &src, archive: None };
+    let first = write_copy(copy(&prj, Scope::InteractivePages), &original, Scope::InteractivePages, &dir, None, &opts(), &[]).unwrap();
     assert_eq!(first, dir.join("Line 1_2").join("Line 1_2.oecproj"));
     assert_eq!(projects::read_path(&first).unwrap().0.info.name, "Line 1/2");
     // A folder holding files already is not written into, though no copy is in it.
     std::fs::create_dir_all(dir.join("Line 3")).unwrap();
     std::fs::write(dir.join("Line 3").join("notes.txt"), "x").unwrap();
-    let err = write_copy(copy(&prj, Scope::Full), &src, &dir, Some("Line 3"), &opts(), &[]).unwrap_err();
+    let err = write_copy(copy(&prj, Scope::Full), &original, Scope::Full, &dir, Some("Line 3"), &opts(), &[]).unwrap_err();
     assert!(err.contains("Line 3"), "{err}");
-    assert!(write_copy(copy(&prj, Scope::Full), &src, &dir, Some("Line 1/3"), &opts(), &[]).unwrap_err().contains('/'));
+    assert!(write_copy(copy(&prj, Scope::Full), &original, Scope::Full, &dir, Some("Line 1/3"), &opts(), &[]).unwrap_err().contains('/'));
     let _ = std::fs::remove_dir_all(&dir);
 }
 

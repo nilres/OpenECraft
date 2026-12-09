@@ -349,6 +349,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kuparikisko {}: {
 Copper bar {}: {} mm are too thick for {}	Kuparikisko {}: {} mm on liian paksu koneelle {}
 Copper bar {}: {} segments need {} bends	Kuparikisko {}: {} osuutta tarvitsee {} taivutusta
 Copper-bonded steel	Kuparipinnoitettu teräs
+Copy ({}) of the archive of {}	Kopio ({}) arkistosta {}
+Copy ({}) of the archive of {}: {}	Kopio ({}) arkistosta {}: {}
 Core {} occurs more than once on cable {}	Johdin {0} esiintyy kaapelissa {1} useammin kuin kerran
 Cores used	Käytetyt johtimet
 Cores × cross-section	Johtimet × poikkipinta
@@ -1941,6 +1943,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	Projekti on vanhemmassa tiedostomuodossa {}: päivitä se ensin
 The project name must not contain these characters: {}	Projektin nimessä ei saa olla näitä merkkejä: {}
 The project name must not end in a dot or a space	Projektin nimi ei saa päättyä pisteeseen eikä välilyöntiin
+The project name must not start with a dot	Projektin nimi ei saa alkaa pisteellä
 The project was written by a newer version (file layout {})	Projektin on kirjoittanut uudempi versio (tiedostorakenne {})
 The property needs a name	Ominaisuus tarvitsee nimen
 The protective measure is SELV, PELV, electrical separation or none, not {}	Suojaus on SELV, PELV, sähköinen erotus tai ei mitään, ei {}

@@ -337,6 +337,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	銅バー {}: {} 
 Copper bar {}: {} mm are too thick for {}	銅バー {}: {} mm は {} には厚すぎます
 Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所の曲げが必要です
 Copper-bonded steel	銅覆鋼
+Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
+Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
@@ -1889,6 +1891,7 @@ The project is in file format {}, written by a newer version of OpenECraft; this
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
 The project name must not contain these characters: {}	プロジェクト名に次の文字は使用できません: {}
 The project name must not end in a dot or a space	プロジェクト名の末尾をピリオドまたはスペースにすることはできません
+The project name must not start with a dot	プロジェクト名をピリオドで始めることはできません
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
