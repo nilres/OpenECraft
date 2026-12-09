@@ -26,6 +26,16 @@ fn a_closed_project_is_stored_with_the_shell() {
 }
 
 #[test]
+fn the_last_page_is_stored_with_the_shell() {
+    let shell = ShellState { last_page: 42, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.last_page, 42);
+    let old: ShellState = serde_json::from_str(r#"{"startup": "ReopenLast", "startup_migrated": true}"#).unwrap();
+    assert_eq!(old.last_page, 0, "stores written before name no page: the project opens as before");
+    assert_eq!(old.startup, crate::startup::Startup::ReopenLast);
+}
+
+#[test]
 fn the_unsaved_state_is_stored_with_the_shell() {
     let shell = ShellState { dirty: true, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
@@ -464,14 +474,4 @@ fn a_project_file_that_cannot_be_read_is_told() {
     let missing = std::env::temp_dir().join(format!("openecraft-app-{}-missing.oec", std::process::id()));
     app.request_replace(&ctx, Replace::Path(missing.display().to_string()));
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
-}
-
-#[test]
-fn the_last_page_is_stored_with_the_shell() {
-    let shell = ShellState { last_page: 42, ..Default::default() };
-    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
-    assert_eq!(stored.last_page, 42);
-    let old: ShellState = serde_json::from_str(r#"{"startup": "ReopenLast", "startup_migrated": true}"#).unwrap();
-    assert_eq!(old.last_page, 0, "stores written before name no page: the project opens as before");
-    assert_eq!(old.startup, crate::startup::Startup::ReopenLast);
 }
