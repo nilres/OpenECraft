@@ -127,7 +127,8 @@ fn set_title(set: &str) -> String {
 /// The symbols the search finds: first a node per user library (its symbols have no item
 /// number yet), then the built-in symbols as the tree of their numbers (trade, area, category),
 /// below a node per symbol set when more than one set has symbols to show. A search finds a
-/// symbol by its texts and by the start of its number (`1.10.20`).
+/// symbol by its texts, the titles of the nodes it lies in (trade, area, category, symbol set)
+/// and the start of its number (`1.10.20`).
 pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<CatalogNode> {
     use openecraft_core::item_schemes::{self, symbol_set, tree};
     use openecraft_core::symbols::{self, Category};
@@ -153,17 +154,22 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     let mut sets: Vec<(&str, Vec<(ItemNumber, Entry)>)> = Vec::new();
     for d in symbols::library() {
         let Some(number) = item_schemes::symbol_number(d.key) else { continue };
-        if searching && !center.matches(&[d.name, tr(d.name), d.letter, d.category.title()]) && !center.matches_number(number) {
-            continue;
-        }
         let set = symbol_set(d.category);
+        if searching && !center.matches_number(number) {
+            let set_title = set_title(set);
+            let mut texts = vec![d.name, tr(d.name), d.letter, set_title.as_str()];
+            texts.extend(scheme.titles(number));
+            if !center.matches(&texts) {
+                continue;
+            }
+        }
         let item = (number.clone(), Entry::Symbol(d.key.to_string()));
         match sets.iter_mut().find(|(s, _)| *s == set) {
             Some((_, list)) => list.push(item),
             None => sets.push((set, vec![item])),
         }
     }
-    sets.sort_by_key(|(set, _)| SETS.iter().position(|s| s == set));
+    sets.sort_by_key(|(set, _)| item_schemes::SYMBOL_SETS.iter().position(|s| s == set));
     if let [(_, items)] = sets.as_mut_slice() {
         let root = CatalogNode::numbered(tree(scheme, std::mem::take(items)));
         out.extend(root.children);
@@ -178,9 +184,6 @@ pub fn symbol_tree(prj: &Project, db: &PartsDb, center: &InsertCenter) -> Vec<Ca
     }
     out
 }
-
-/// The symbol sets in the order of their nodes; all but the first start closed.
-const SETS: [&str; 7] = ["iec", "single_line", "nfpa", "gb", "gost", "jis", "user"];
 
 /// The macros of a library the search finds, as the tree of their category paths
 /// (`openecraft_core::item_numbers::macro_number`); a macro without a name has no number and
@@ -316,10 +319,12 @@ impl InsertCenter {
     }
 
     /// Whether the search is the start of an item number, whole segments (`1.10.20`, not `1.1`).
+    /// Only a search of two segments or more counts: a digit alone (`3`) would find a whole
+    /// trade, so it finds the texts only.
     pub fn matches_number(&self, number: &ItemNumber) -> bool {
         let query = self.query.trim();
         let number = number.to_string();
-        !query.is_empty() && (number == query || number.strip_prefix(query).is_some_and(|rest| rest.starts_with('.')))
+        query.contains('.') && (number == query || number.strip_prefix(query).is_some_and(|rest| rest.starts_with('.')))
     }
 
     /// The favorites, then the recent entries, as entries (unknown keys skipped).

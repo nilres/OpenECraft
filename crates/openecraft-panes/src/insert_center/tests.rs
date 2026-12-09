@@ -54,10 +54,10 @@ fn no_contact_under_electrical_contacts() {
 }
 
 #[test]
-fn search_prunes_and_opens() {
+fn search_prunes_empty_nodes() {
     let center = InsertCenter { query: "RCD".into(), ..Default::default() };
     let nodes = symbol_tree(&Project::default(), &no_parts(), &center);
-    // The editor opens every node while a search runs; the tree only keeps the nodes with matches.
+    // The tree keeps only the nodes with matches (the editor opens them while a search runs).
     fn check(nodes: &[CatalogNode]) {
         for n in nodes {
             assert!(n.count > 0, "{} is empty", n.prefix);
@@ -112,6 +112,33 @@ fn search_finds_the_start_of_a_number() {
     assert!(!found.contains(&Entry::Symbol("coil".into())));
     // Whole segments only: `1.1` is no start of `1.10`.
     assert!(!InsertCenter { query: "1.1".into(), ..Default::default() }.matches_number(&ItemNumber::parse("1.10.20").unwrap()));
+}
+
+/// A digit alone is no number search: `3` would bring the whole trade 3 (process engineering).
+#[test]
+fn a_digit_alone_finds_texts_only() {
+    let center = InsertCenter { query: "3".into(), ..Default::default() };
+    assert!(!center.matches_number(&ItemNumber::parse("3.10.10.10.2.0.1.A").unwrap()));
+    let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
+    assert!(!found.contains(&Entry::Symbol("pid_pump".into())), "3.10.10.10.2.0.1.A, no 3 in its texts");
+    assert!(found.iter().all(|e| match e {
+        Entry::Symbol(k) => openecraft_core::item_schemes::symbol_number(k).is_none_or(|n| !n.to_string().starts_with("3.") || k.contains('3')),
+        _ => true,
+    }));
+}
+
+/// The titles shown in the tree find their symbols: a category, an area, a trade, a set.
+#[test]
+fn searching_a_node_title_lists_its_symbols() {
+    let tr = openecraft_i18n::tr;
+    for (title, key) in [(tr("Signal devices"), "lamp"), (tr("Coils and contacts"), "no"), (tr("Process engineering"), "pid_pump")] {
+        let center = InsertCenter { query: title.into(), ..Default::default() };
+        let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
+        assert!(found.contains(&Entry::Symbol(key.into())), "{title}: {key}");
+    }
+    let center = InsertCenter { query: openecraft_core::symbols::Category::Nfpa.title().into(), ..Default::default() };
+    let found: Vec<Entry> = symbol_tree(&Project::default(), &no_parts(), &center).iter().flat_map(entries).collect();
+    assert!(found.contains(&Entry::Symbol("nfpa_no".into())));
 }
 
 /// The single-line symbols of overview pages have a node of their own, closed at first.
