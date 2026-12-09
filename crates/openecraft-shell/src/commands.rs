@@ -484,7 +484,7 @@ pub struct Def {
     /// The page editor handles the keys itself (rotate the symbol being placed, …).
     pub canvas_keys: bool,
     /// Its keys never act while a text field has the keyboard: they move the cursor
-    /// there (Alt+Left: a word to the left).
+    /// there (Alt+Left: a word to the left, Ctrl+Delete: the next word).
     pub not_typing: bool,
 }
 
@@ -613,6 +613,7 @@ pub static ALL: &[Def] = &[
     d(C::Delete, "delete", tr_const!("Delete"), I::Delete).keys("Delete|Backspace").canvas(),
     d(C::DeleteCompletely, "delete_completely", tr_const!("Delete completely"), I::Delete)
         .keys("Ctrl+Delete")
+        .not_typing()
         .tip(tr_const!("Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone")),
     d(C::Rotate, "rotate", tr_const!("Rotate"), I::Rotate).keys("R").canvas().tip(tr_const!("Rotate (selection or symbol being placed)")),
     d(C::Mirror, "mirror", tr_const!("Mirror"), I::Mirror).keys("M").canvas().tip(tr_const!("Mirror (selection or symbol being placed)")),

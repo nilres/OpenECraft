@@ -153,12 +153,11 @@ fn app_with_a_view_left() -> (App, egui::Context) {
     (app, ctx)
 }
 
-#[test]
-fn view_back_leaves_alt_left_to_a_text_field_with_the_keyboard() {
+/// A key pressed while the text field `hello world` has the keyboard with its cursor at
+/// `at`: the text and the cursor after it.
+fn typed_key(app: &mut App, ctx: &egui::Context, key: egui::Key, modifiers: egui::Modifiers, at: usize) -> (String, usize) {
     use egui::text::{CCursor, CCursorRange, CharIndex};
     use egui::text_edit::TextEditState;
-    let (mut app, ctx) = app_with_a_view_left();
-    let zoom = app.editor.zoom;
     let id = egui::Id::unique("typed");
     let mut text = String::from("hello world");
     let screen = Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0)));
@@ -167,21 +166,43 @@ fn view_back_leaves_alt_left_to_a_text_field_with_the_keyboard() {
     })
     .textures_delta
     .clear();
-    let mut state = TextEditState::load(&ctx, id).unwrap_or_default();
-    state.cursor.set_char_range(Some(CCursorRange::one(CCursor::new(CharIndex(11)))));
-    state.store(&ctx, id);
-    let alt_left = egui::Event::Key { key: egui::Key::ArrowLeft, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::ALT };
-    let input = egui::RawInput { screen_rect: screen, events: vec![egui::Event::ModifiersChanged(egui::Modifiers::ALT), alt_left], ..Default::default() };
+    let mut state = TextEditState::load(ctx, id).unwrap_or_default();
+    state.cursor.set_char_range(Some(CCursorRange::one(CCursor::new(CharIndex(at)))));
+    state.store(ctx, id);
+    let event = egui::Event::Key { key, physical_key: None, pressed: true, repeat: false, modifiers };
+    let input = egui::RawInput { screen_rect: screen, events: vec![egui::Event::ModifiersChanged(modifiers), event], ..Default::default() };
     ctx.run_ui(input, |ui| {
         app.command_keys(ui.ctx());
         ui.add(egui::TextEdit::singleline(&mut text).id(id));
     })
     .textures_delta
     .clear();
-    let cursor = TextEditState::load(&ctx, id).and_then(|s| s.cursor.char_range()).expect("cursor");
-    assert_eq!(cursor.primary.index, CharIndex(6), "a word to the left");
+    let cursor = TextEditState::load(ctx, id).and_then(|s| s.cursor.char_range()).expect("cursor");
+    (text, cursor.primary.index.0)
+}
+
+#[test]
+fn view_back_leaves_alt_left_to_a_text_field_with_the_keyboard() {
+    let (mut app, ctx) = app_with_a_view_left();
+    let zoom = app.editor.zoom;
+    let (_, cursor) = typed_key(&mut app, &ctx, egui::Key::ArrowLeft, egui::Modifiers::ALT, 11);
+    assert_eq!(cursor, 6, "a word to the left");
     assert_eq!(app.editor.zoom, zoom);
     assert!(!app.editor.can_step_view(&app.session.prj, true), "no step was made");
+}
+
+#[test]
+fn delete_completely_leaves_ctrl_delete_to_a_text_field_with_the_keyboard() {
+    let (mut app, ctx) = app_with_a_view_left();
+    let id = app.session.prj.pages.iter().flat_map(|p| &p.symbols).map(|s| s.id).next().expect("a symbol");
+    let page = app.session.prj.pages.iter().position(|p| p.symbols.iter().any(|s| s.id == id)).unwrap();
+    app.session.page = page;
+    app.editor.selection = std::collections::BTreeSet::from([id]);
+    assert!(app.cmd_enabled(Cmd::DeleteCompletely));
+    let ctrl = egui::Modifiers { ctrl: true, command: true, ..Default::default() };
+    let (text, _) = typed_key(&mut app, &ctx, egui::Key::Delete, ctrl, 0);
+    assert!(!text.starts_with("hello"), "the next word went: {text:?}");
+    assert!(app.session.prj.pages[page].symbols.iter().any(|s| s.id == id), "the device stays");
 }
 
 #[test]
@@ -193,4 +214,41 @@ fn view_back_waits_while_the_panel_layout_is_worked_in() {
     app.run(&ctx, Cmd::ViewBack);
     assert_eq!((app.active_doc, app.workspace, app.session.page), (Pane::LayoutView, workspace, 0));
     assert!(!app.editor.can_step_view(&app.session.prj, true), "no step was made");
+}
+
+#[test]
+fn view_back_acts_on_the_page_pane_a_frozen_page_sent_a_cross_reference_to() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    app.active_doc = Pane::Page;
+    app.session.page = 0;
+    app.editor.fit_pending = false;
+    app.editor.track_view(&app.session.prj, 0, 0.0);
+    assert!(!app.cmd_enabled(Cmd::ViewBack));
+    app.run(&ctx, Cmd::FreezePage);
+    let id = |app: &App, page: usize| app.session.prj.pages[page].id;
+    // Drawn as a frame of the second page would be.
+    let draw = |app: &mut App, i: usize, t: f64| {
+        let slot = app.views.slots.iter_mut().find(|s| s.view == 1).expect("second page");
+        slot.editor.fit_pending = false;
+        slot.editor.track_view(&app.session.prj, i, t);
+    };
+    app.goto(1, 0);
+    draw(&mut app, 1, 3.0);
+    app.goto(2, 0);
+    draw(&mut app, 2, 4.0);
+    assert_eq!(app.session.page, 0, "the frozen page stays");
+    // View back undoes the jump in the second page, not in the frozen one.
+    assert!(app.cmd_enabled(Cmd::ViewBack));
+    app.run(&ctx, Cmd::ViewBack);
+    assert_eq!(app.session.page, 0);
+    assert_eq!(app.views_to_store().into_iter().find(|s| s.0 == 1).map(|s| s.1), Some(id(&app, 1)));
+    draw(&mut app, 1, 5.0);
+    assert!(app.cmd_enabled(Cmd::ViewForward));
+    // Working in another page pane ends it: the frozen page has no view to go back to.
+    assert_eq!(app.enter_page_view(Pane::PageView(1), true), None);
+    assert_eq!(app.enter_page_view(Pane::Page, true), None);
+    assert_eq!(app.views.state.focus, 0);
+    assert!(!app.cmd_enabled(Cmd::ViewBack) && !app.cmd_enabled(Cmd::ViewForward));
 }

@@ -6,7 +6,7 @@
 //! mouse gestures and colours come from `openecraft-shell`. [`jobs`] runs work that
 //! would hold up the window on another thread. [`handles`] draws and picks the grips and
 //! the turning handle of a selected item in the flat views. [`view_history`] keeps the
-//! views of the page editor for View › Back and Forward.
+//! views of the page editor for View › History › View back and View forward.
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 

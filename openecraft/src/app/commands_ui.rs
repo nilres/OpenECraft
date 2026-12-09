@@ -35,7 +35,7 @@ impl App {
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
             // The views of the page editor, while it is the document worked in.
-            Cmd::ViewBack | Cmd::ViewForward => self.active_doc.is_page() && self.editor.can_step_view(&self.session.prj, cmd == Cmd::ViewForward),
+            Cmd::ViewBack | Cmd::ViewForward => self.active_doc.is_page() && self.can_step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => page > 0,
             Cmd::NextPage => page + 1 < pages,
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
@@ -537,11 +537,7 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
-            Cmd::ViewBack | Cmd::ViewForward => {
-                if let Some(to) = self.editor.step_view(&self.session.prj, cmd == Cmd::ViewForward).filter(|to| *to != page) {
-                    self.turn_page(to, 0);
-                }
-            }
+            Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => self.turn_page(page - 1, 0),
             Cmd::NextPage => self.turn_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
