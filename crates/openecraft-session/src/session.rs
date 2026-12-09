@@ -17,6 +17,7 @@ use crate::copies::{self, CopyNotice};
 use std::collections::{BTreeSet, HashMap, HashSet};
 use crate::shape;
 use openecraft_jobs::{Ctx, Outcome, Runner, Slots};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// The open project: readable through `Deref`, writable only through [`Prj::legacy_mut`]
@@ -180,6 +181,18 @@ pub struct Session {
     /// The history revision and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// Without threads the front end has the checks run in a worker
+    /// ([`Session::check_elsewhere`]); false once the worker refused a job of this project.
+    checks_elsewhere: bool,
+    /// What the front end asked for last with [`Session::check_elsewhere`].
+    checks_offered: bool,
+    /// The worker refused a job of this project (it has other checks): its checks run here.
+    checks_refused: bool,
+    /// The history revision and language whose checks are to be sent to the worker
+    /// ([`Session::check_request`]).
+    checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
+    /// The job of the worker checking: its number, the history revision and the language.
+    checks_asked: Option<(u64, u64, openecraft_i18n::Lang)>,
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
@@ -192,6 +205,9 @@ pub struct Session {
 struct Opening {
     rev: u64,
     lang: openecraft_i18n::Lang,
+    /// Built without the checks: the worker of the front end runs them
+    /// ([`Session::check_elsewhere`]).
+    checks_elsewhere: bool,
     /// Where the build is and, once it is done, its result.
     shared: Arc<Mutex<Built>>,
 }
@@ -329,6 +345,11 @@ impl Session {
             route_here: false,
             elsewhere: false,
             asked: None,
+            checks_elsewhere: false,
+            checks_offered: false,
+            checks_refused: false,
+            checks_wanted: None,
+            checks_asked: None,
             structure_kept: Vec::new(),
             probe: Default::default(),
         }
@@ -358,6 +379,11 @@ impl Session {
         self.cache_rev = None;
         self.opening = None;
         self.checking.cancel(&());
+        self.checks_wanted = None;
+        self.checks_asked = None;
+        // A refusal of the worker was of the project before.
+        self.checks_refused = false;
+        self.checks_elsewhere = self.checks_offered;
         self.rebuilding.cancel(&());
         self.rebuilding_for = None;
         self.build_here = false;
@@ -1000,6 +1026,16 @@ impl Session {
         }
         let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| self.earlier_routing(false));
         match runner {
+            // The worker of the front end checks the project as it is now; the issues of before stay until then,
+            // those that point at a place only while the places of the project are the same.
+            None if self.checks_elsewhere => {
+                let shape = self.shown_shape;
+                let issues = std::mem::take(&mut self.analysis.issues);
+                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {});
+                self.analysis.issues = issues;
+                self.drop_misplaced(shape);
+                self.checks_wanted = Some((self.history.rev, lang));
+            }
             None => self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {}),
             Some(runner) => {
                 let issues = std::mem::take(&mut self.analysis.issues);
@@ -1183,7 +1219,131 @@ impl Session {
     /// The checks of the analysis shown are running beside the window: its issues are
     /// those of an earlier state until they end.
     pub fn checking(&self) -> bool {
-        !self.checking.is_empty() || !self.rebuilding.is_empty()
+        !self.checking.is_empty() || !self.rebuilding.is_empty() || self.checks_in_worker()
+    }
+
+    /// Without threads (the browser) the front end runs the checks in a worker, where they
+    /// do not stop the window and are cancelled by stopping it: after an edit the analysis
+    /// is built here without them, the issues before stay, and the front end sends
+    /// [`Session::check_request`] to the worker and hands its answer to
+    /// [`Session::checks_found`]. Switched off (the worker failed), a job not answered yet
+    /// runs here. Ignored after a job failed in the worker.
+    pub fn check_elsewhere(&mut self, on: bool) {
+        self.checks_offered = on;
+        let on = on && !self.checks_refused;
+        if self.checks_elsewhere == on {
+            return;
+        }
+        self.checks_elsewhere = on;
+        if !on && (self.checks_wanted.take().is_some() | self.checks_asked.take().is_some()) {
+            self.invalidate();
+        }
+    }
+
+    /// The checks of the analysis shown are to run in the worker or run there
+    /// ([`Session::check_elsewhere`]): they are cancelled by stopping it.
+    pub fn checks_in_worker(&self) -> bool {
+        self.checks_wanted.is_some() || self.checks_asked.is_some()
+    }
+
+    /// The checks of the analysis shown are to run in the worker: the number of the job
+    /// and its input ([`crate::worker::check_input`]) to send there, for the plugins and the
+    /// language of now. A job sent before is of an earlier state: its answer is ignored.
+    /// While the 3D routing is searched elsewhere the checks wait for the analysis built
+    /// with it ([`Session::routing_found`]), so that the worker does not search it too.
+    pub fn check_request(&mut self, plugins: &Plugins) -> Option<(u64, String)> {
+        let (rev, lang) = self.checks_wanted?;
+        if !self.checks_elsewhere || self.awaiting || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
+            return None;
+        }
+        self.checks_wanted = None;
+        if rev != self.history.rev || rev != self.analysis_rev || lang != self.analysis_lang || lang != openecraft_i18n::lang() {
+            return None;
+        }
+        let Ok(input) = crate::worker::check_input(&self.prj, plugins, &self.cache, lang) else {
+            self.check_here(plugins);
+            return None;
+        };
+        static JOBS: AtomicU64 = AtomicU64::new(0);
+        let job = JOBS.fetch_add(1, Ordering::Relaxed) + 1;
+        self.checks_asked = Some((job, rev, lang));
+        Some((job, input))
+    }
+
+    /// The number of the job checking in the worker ([`Session::check_request`]).
+    pub fn checks_asked(&self) -> Option<u64> {
+        self.checks_asked.map(|(job, _, _)| job)
+    }
+
+    /// The answer of the worker to job `job` ([`Session::check_request`]): the issues it
+    /// found ([`crate::worker::read_issues`]) replace those shown when they are of the analysis
+    /// shown. A job that failed there runs here; one the worker refused
+    /// ([`crate::worker::refused`]) too, and so do the checks of this project from then on.
+    pub fn checks_found(&mut self, job: u64, answer: Result<String, String>, plugins: &Plugins) {
+        let Some((asked, rev, lang)) = self.checks_asked else { return };
+        if asked != job {
+            return;
+        }
+        self.checks_asked = None;
+        let shown = rev == self.analysis_rev && lang == self.analysis_lang;
+        match answer.and_then(|text| crate::worker::read_issues(&text)) {
+            Ok(mut issues) if shown => {
+                issues.sort_by_key(|i| i.severity);
+                self.analysis.issues = issues;
+            }
+            Ok(_) => self.drop_misplaced(self.shown_shape),
+            Err(error) => {
+                let now = (self.analysis_rev, self.analysis_lang);
+                let wanted_now = self.checks_wanted == Some(now);
+                if crate::worker::refused(&error) {
+                    self.checks_refused = true;
+                    self.checks_elsewhere = false;
+                    self.checks_wanted = None;
+                } else if wanted_now {
+                    // The analysis shown was built again since: the worker checks it.
+                    return;
+                }
+                if (shown || wanted_now) && self.analysis_current() {
+                    self.checks_wanted = None;
+                    self.check_here(plugins);
+                }
+            }
+        }
+    }
+
+    /// The worker lost the job checking (it was stopped or started again): it is sent
+    /// again if it is still of the analysis shown.
+    pub fn checks_lost(&mut self) {
+        if let Some((_, rev, lang)) = self.checks_asked.take() {
+            if rev == self.analysis_rev && lang == self.analysis_lang {
+                self.checks_wanted = Some((rev, lang));
+            }
+        }
+    }
+
+    /// Cancels the checks in the worker ([`Session::checks_in_worker`]; the front end stops
+    /// it): the issues shown stay those of an earlier state until the next change checks
+    /// the project again.
+    pub fn cancel_checks(&mut self) {
+        self.checks_wanted = None;
+        self.checks_asked = None;
+        self.drop_misplaced(self.shown_shape);
+    }
+
+    /// Drops the issues that point at a place when they were found in a project of another
+    /// shape than now (`shape`, [`shape::of`]): pages, devices or wires were added, deleted or
+    /// reordered since, so their places may hold other objects.
+    fn drop_misplaced(&mut self, shape: Option<u64>) {
+        if shape != Some(shape::of(&self.prj)) {
+            self.analysis.issues.retain(|i| i.target.is_none());
+        }
+    }
+
+    /// Runs the checks of the analysis shown here.
+    fn check_here(&mut self, plugins: &Plugins) {
+        let mut issues = plugins.check_in(self.cache.checks_mut(), &self.prj, &self.analysis);
+        issues.sort_by_key(|i| i.severity);
+        self.analysis.issues = issues;
     }
 
     /// Starts the checks of the analysis just built on `snapshot` (the project, the queries and the routing
@@ -1229,11 +1389,7 @@ impl Session {
                 Outcome::Cancelled => {}
                 // Run here, where a failure shows.
                 // Only for the state shown; otherwise the next job does it.
-                Outcome::Failed(_) if self.analysis_rev == self.history.rev && self.analysis_lang == openecraft_i18n::lang() => {
-                    let mut issues = plugins.check_in(self.cache.checks_mut(), &self.prj, &self.analysis);
-                    issues.sort_by_key(|i| i.severity);
-                    self.analysis.issues = issues;
-                }
+                Outcome::Failed(_) if self.analysis_rev == self.history.rev && self.analysis_lang == openecraft_i18n::lang() => self.check_here(plugins),
                 Outcome::Failed(_) => {}
             }
         }
@@ -1292,6 +1448,9 @@ impl Session {
     /// threads) has the next `refresh` build it once the loading screen was shown
     /// ([`Session::opening_shown`]).
     fn open_in_background(&mut self, checks: Vec<Check>, reports: Vec<Report>) {
+        // Without threads the build waits for the loading screen; the worker of the front end runs the checks.
+        let checks_elsewhere = self.checks_elsewhere && !self.threaded;
+        let checks = if checks_elsewhere { Vec::new() } else { checks };
         let shared = Arc::new(Mutex::new(Built { progress: STARTED, result: None }));
         let (rev, lang) = (self.history.rev, openecraft_i18n::lang());
         let prj = self.prj.clone();
@@ -1325,7 +1484,7 @@ impl Session {
             self.waiting = Some(Box::new(job));
             self.shown = false;
         }
-        self.opening = Some(Opening { rev, lang, shared });
+        self.opening = Some(Opening { rev, lang, checks_elsewhere, shared });
     }
 
     /// Takes the analysis built in the background once it is ready (or builds it,
@@ -1339,7 +1498,7 @@ impl Session {
         }
         let Some(o) = &self.opening else { return };
         let Some(result) = o.shared.lock().ok().and_then(|mut b| b.result.take()) else { return };
-        let (rev, lang) = (o.rev, o.lang);
+        let (rev, lang, checks_elsewhere) = (o.rev, o.lang, o.checks_elsewhere);
         self.opening = None;
         match result {
             Ok((analysis, cache)) => {
@@ -1352,6 +1511,12 @@ impl Session {
                     self.analysis_lang = lang;
                     self.shown_shape = Some(shape::of(&self.prj));
                     self.replaced = false;
+                    if checks_elsewhere && self.checks_elsewhere {
+                        self.checks_wanted = Some((rev, lang));
+                    } else if checks_elsewhere {
+                        // The worker stopped meanwhile: the next build checks here.
+                        self.invalidate();
+                    }
                 } else {
                     // Of another state or language: its routing is searched anew.
                     self.searched = false;

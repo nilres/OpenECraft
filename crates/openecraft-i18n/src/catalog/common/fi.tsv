@@ -78,6 +78,7 @@ Channel	Kanava
 Characteristic	Ominaiskäyrä
 Check settings	Tarkistusasetukset
 Check {} failed: {}	Tarkistus {} epäonnistui: {}
+Checking the project	Projektia tarkistetaan
 Checks	Tarkistukset
 Circuit	Virtapiiri
 Circuit breaker	Johdonsuojakatkaisija

@@ -358,6 +358,7 @@ Chats	Чати
 Check	Перевірка
 Check ({} errors)	Перевірка (помилок: {})
 Check all	Позначити все
+Check cancelled: the results shown are those of an earlier state	Перевірку скасовано: показано результати для попереднього стану
 Check for updates	Перевірити оновлення
 Check in project as new version of {}	Повернути проєкт як нову версію {}
 Check in to Vault	Помістити у Vault
@@ -2447,6 +2448,7 @@ Still reported	Досі повідомляється
 Stock length	Складська довжина
 Stop placing for this device	Припинити розміщення для цього пристрою
 Stop request	Зупинити запит
+Stop the check at once; the results shown stay those of an earlier state until the next change	Негайно зупинити перевірку; до наступної зміни показуються результати для попереднього стану
 Stopped after {} requests to the model. Send a message to go on.	Зупинено після запитів до моделі: {}. Надішліть повідомлення, щоб продовжити.
 Stratification (factor c)	Розшарування (коефіцієнт c)
 Strings	Ланцюжки
@@ -2631,6 +2633,8 @@ The project data is locked by {}: the properties cannot be changed now.	Дані
 The project database needs the desktop version: the browser cannot search folders.	Для бази даних проєктів потрібна настільна версія: браузер не може шукати в папках.
 The project folder has a new project ID	Папка проєкту має новий ID проєкту
 The project has no reference drawings	У проєкті немає опорних креслень
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Проєкт аналізується й перевіряється у фоновому режимі; до завершення показано результати для попереднього стану. Після додавання або видалення сторінок, пристроїв чи проводів види, яким потрібен аналіз, залишаються порожніми до його завершення.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Проєкт перевіряється у воркері поруч зі сторінкою; до завершення показано результати для попереднього стану.
 The project server does not answer: changes are not saved on it until the connection is back	Сервер проєктів не відповідає: зміни не зберігаються на ньому, доки з'єднання не відновиться
 The project server has confirmed no save of this session yet	Сервер проєктів ще не підтвердив жодного збереження в цьому сеансі
 The project server {} could not open {}.	Сервер проєктів {} не зміг відкрити {}.

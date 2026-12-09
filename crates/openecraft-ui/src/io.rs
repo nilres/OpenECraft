@@ -1378,7 +1378,7 @@ impl RoutingWorker {
 
 #[cfg(target_arch = "wasm32")]
 mod web_worker {
-    use super::Routed;
+    use super::{Jobs, Routed};
     use std::sync::{Arc, Mutex};
     use wasm_bindgen::{closure::Closure, JsCast, JsValue};
 
@@ -1444,7 +1444,66 @@ mod web_worker {
         Some(Handle { worker, _message: message, _error: error })
     }
 
+    /// A worker for the jobs of a `JobWorker`: the module of the page, then the jobs; each
+    /// answer is kept in `jobs` by its number.
+    pub fn start_jobs(ctx: &egui::Context, jobs: Arc<Mutex<Jobs>>) -> Option<Handle> {
+        let (module, wasm) = module()?;
+        let options = web_sys::WorkerOptions::new();
+        options.set_type(web_sys::WorkerType::Module);
+        let worker = web_sys::Worker::new_with_options("worker.js", &options).ok()?;
+        let fail = {
+            let (jobs, ctx) = (Arc::clone(&jobs), ctx.clone());
+            move || {
+                if let Ok(mut j) = jobs.lock() {
+                    j.failed = true;
+                }
+                ctx.request_repaint();
+            }
+        };
+        let message = {
+            let (ctx, fail) = (ctx.clone(), fail.clone());
+            Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
+                let data = event.data();
+                let get = |key: &str| js_sys::Reflect::get(&data, &JsValue::from_str(key)).unwrap_or(JsValue::UNDEFINED);
+                if get("failed").is_truthy() {
+                    fail();
+                    return;
+                }
+                let Some(job) = get("job").as_f64().map(|j| j as u64) else { return };
+                let answer = match get("output").as_string() {
+                    Some(output) => Ok(output),
+                    None => Err(get("error").as_string().unwrap_or_default()),
+                };
+                if let Ok(mut j) = jobs.lock() {
+                    j.restart |= answer.is_err();
+                    // An answer to a job of a worker stopped since is not kept.
+                    if j.sent.remove(&job) {
+                        j.answers.insert(job, answer);
+                    }
+                }
+                ctx.request_repaint();
+            })
+        };
+        let error = Closure::<dyn FnMut(web_sys::Event)>::new(move |_: web_sys::Event| fail());
+        worker.set_onmessage(Some(message.as_ref().unchecked_ref()));
+        worker.set_onerror(Some(error.as_ref().unchecked_ref()));
+        let init = js_sys::Object::new();
+        set(&init, "module", &JsValue::from_str(&module)).ok()?;
+        set(&init, "wasm", &JsValue::from_str(&wasm)).ok()?;
+        worker.post_message(&init).ok()?;
+        Some(Handle { worker, _message: message, _error: error })
+    }
+
     impl Handle {
+        pub fn run(&self, job: u64, kind: &str, lang: &str, input: &str) -> Result<(), JsValue> {
+            let message = js_sys::Object::new();
+            set(&message, "job", &JsValue::from_f64(job as f64))?;
+            set(&message, "kind", &JsValue::from_str(kind))?;
+            set(&message, "lang", &JsValue::from_str(lang))?;
+            set(&message, "input", &JsValue::from_str(input))?;
+            self.worker.post_message(&message)
+        }
+
         pub fn search(&self, search: u64, project: &str, lang: &str, example: Option<&str>) -> Result<(), JsValue> {
             let job = js_sys::Object::new();
             set(&job, "search", &JsValue::from_f64(search as f64))?;
@@ -1457,8 +1516,121 @@ mod web_worker {
 
     impl Drop for Handle {
         fn drop(&mut self) {
+            // A message on its way finds no handler that is gone.
+            self.worker.set_onmessage(None);
+            self.worker.set_onerror(None);
             self.worker.terminate();
         }
+    }
+}
+
+/// The answer of a job of a [`JobWorker`]: its output, or why it failed.
+pub type Answer = Result<String, String>;
+
+/// What a [`JobWorker`] was sent and what came back, shared with the handlers of its messages.
+#[derive(Default)]
+struct Jobs {
+    /// Jobs sent and not answered yet.
+    sent: std::collections::BTreeSet<u64>,
+    answers: std::collections::HashMap<u64, Answer>,
+    failed: bool,
+    /// A job failed there: the module may be broken (a panic stops it), so the next job
+    /// starts a new worker.
+    restart: bool,
+}
+
+/// A worker of the web page with a second instance of the module (`worker.js` beside the
+/// page) that runs jobs of a named kind on a text input (`openecraft_session::worker`):
+/// the checks of the project, which would stop the page, as a page has one thread. It
+/// runs one job at a time; [`JobWorker::cancel`] stops it at once and the next job starts
+/// a new one. None on the desktop, which has threads, and in a browser without module
+/// workers.
+pub struct JobWorker {
+    jobs: Arc<Mutex<Jobs>>,
+    #[cfg(target_arch = "wasm32")]
+    ctx: egui::Context,
+    #[cfg(target_arch = "wasm32")]
+    web: Option<web_worker::Handle>,
+}
+
+impl JobWorker {
+    /// Starts the worker with the module of the page; a repaint follows each answer.
+    pub fn start(ctx: &egui::Context) -> Option<JobWorker> {
+        #[cfg(not(target_arch = "wasm32"))]
+        {
+            let _ = ctx;
+            None
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            let jobs = Arc::new(Mutex::new(Jobs::default()));
+            let web = web_worker::start_jobs(ctx, Arc::clone(&jobs))?;
+            Some(JobWorker { jobs, ctx: ctx.clone(), web: Some(web) })
+        }
+    }
+
+    /// Sends job number `job` of kind `kind` with its input; `lang`: the code of the
+    /// language of its texts, whose catalog the worker fetches if its module lacks it. A
+    /// job still running is of an earlier state: the worker is stopped and a new one runs
+    /// this job; so it does after a job failed there.
+    pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str) {
+        let busy = self.jobs.lock().map_or(true, |j| !j.sent.is_empty() || j.restart);
+        if busy {
+            self.cancel();
+        }
+        if let Ok(mut j) = self.jobs.lock() {
+            j.sent.insert(job);
+        }
+        #[cfg(not(target_arch = "wasm32"))]
+        let _ = (kind, lang, input);
+        #[cfg(target_arch = "wasm32")]
+        {
+            if self.web.is_none() {
+                self.web = web_worker::start_jobs(&self.ctx, Arc::clone(&self.jobs));
+            }
+            let sent = self.web.as_ref().is_some_and(|web| web.run(job, kind, lang, input).is_ok());
+            if !sent {
+                if let Ok(mut j) = self.jobs.lock() {
+                    j.failed = true;
+                }
+            }
+        }
+    }
+
+    /// The answer to job `job` once it is there; once.
+    pub fn take(&self, job: u64) -> Option<Answer> {
+        self.jobs.lock().ok()?.answers.remove(&job)
+    }
+
+    /// Job `job` was sent and is running or answered: not lost to a [`JobWorker::cancel`].
+    pub fn knows(&self, job: u64) -> bool {
+        self.jobs.lock().is_ok_and(|j| j.sent.contains(&job) || j.answers.contains_key(&job))
+    }
+
+    /// Drops the answers to the other jobs than `job` (of an earlier state).
+    pub fn keep_only(&self, job: Option<u64>) {
+        if let Ok(mut j) = self.jobs.lock() {
+            j.answers.retain(|k, _| Some(*k) == job);
+        }
+    }
+
+    /// Stops the worker at once with the job it runs; the next job starts a new one.
+    pub fn cancel(&mut self) {
+        if let Ok(mut j) = self.jobs.lock() {
+            j.sent.clear();
+            j.answers.clear();
+            j.restart = false;
+        }
+        #[cfg(target_arch = "wasm32")]
+        {
+            // Dropping the handle terminates the worker.
+            self.web = None;
+        }
+    }
+
+    /// The worker could not start or stopped: nothing more runs there.
+    pub fn failed(&self) -> bool {
+        self.jobs.lock().map_or(true, |j| j.failed)
     }
 }
 

@@ -353,6 +353,7 @@ Chats	チャット
 Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
 Check all	すべて選択
+Check cancelled: the results shown are those of an earlier state	チェックを取り消しました：表示中の結果は以前の状態のものです
 Check for updates	更新を確認
 Check in project as new version of {}	プロジェクトを {} の新しいバージョンとしてチェックイン
 Check in to Vault	Vault にチェックイン
@@ -2406,6 +2407,7 @@ Still reported	引き続き報告されています
 Stock length	定尺長
 Stop placing for this device	このデバイスの配置を終了
 Stop request	リクエストを停止
+Stop the check at once; the results shown stay those of an earlier state until the next change	チェックをすぐに停止します。次の変更まで、表示中の結果は以前の状態のものです
 Stopped after {} requests to the model. Send a message to go on.	モデルへの {} 回のリクエスト後に停止しました。続けるにはメッセージを送信してください。
 Stratification (factor c)	温度成層 (係数 c)
 Strings	ストリング
@@ -2588,6 +2590,8 @@ The project data is locked by {}: the properties cannot be changed now.	プロ�
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
 The project has no reference drawings	プロジェクトに参照図面はありません
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。

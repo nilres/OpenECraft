@@ -358,6 +358,7 @@ Chats	Chat
 Check	Verifica
 Check ({} errors)	Verifica ({} errori)
 Check all	Seleziona tutto
+Check cancelled: the results shown are those of an earlier state	Verifica annullata: i risultati mostrati sono quelli di uno stato precedente
 Check for updates	Cerca aggiornamenti
 Check in project as new version of {}	Esegui il check-in del progetto come nuova versione di {}
 Check in to Vault	Archivia in Vault
@@ -2448,6 +2449,7 @@ Still reported	Ancora segnalato
 Stock length	Lunghezza di magazzino
 Stop placing for this device	Termina il posizionamento per questo dispositivo
 Stop request	Interrompi richiesta
+Stop the check at once; the results shown stay those of an earlier state until the next change	Interrompi subito la verifica; i risultati mostrati restano quelli di uno stato precedente fino alla prossima modifica
 Stopped after {} requests to the model. Send a message to go on.	Interrotto dopo {} richieste al modello. Invia un messaggio per continuare.
 Stratification (factor c)	Stratificazione (fattore c)
 Strings	Stringhe
@@ -2632,6 +2634,8 @@ The project data is locked by {}: the properties cannot be changed now.	I dati d
 The project database needs the desktop version: the browser cannot search folders.	Il database dei progetti richiede la versione desktop: il browser non può cercare nelle cartelle.
 The project folder has a new project ID	La cartella di progetto ha un nuovo ID progetto
 The project has no reference drawings	Il progetto non ha disegni di riferimento
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Il progetto viene analizzato e verificato in background; i risultati mostrati sono quelli di uno stato precedente finché non termina. Dopo che pagine, dispositivi o fili sono stati aggiunti o eliminati, le viste che richiedono l'analisi restano vuote finché non è completata.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Il progetto viene verificato in un worker accanto alla pagina; i risultati mostrati sono quelli di uno stato precedente finché non termina.
 The project server does not answer: changes are not saved on it until the connection is back	Il server dei progetti non risponde: le modifiche non vengono salvate lì finché la connessione non torna
 The project server has confirmed no save of this session yet	Il server di progetto non ha ancora confermato alcun salvataggio di questa sessione
 The project server {} could not open {}.	Il server dei progetti {} non ha potuto aprire {}.

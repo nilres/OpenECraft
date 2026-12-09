@@ -3,7 +3,9 @@
 // stop the page (a page has one thread). The editor (openecraft_ui::io::RoutingWorker)
 // sends the module once, then projects, and takes the routing of each back. An
 // unchanged example takes its routing from the build of the page (routing/) if it
-// fits the wiring of the project.
+// fits the wiring of the project. Another worker of the same file runs jobs of a
+// named kind (openecraft_ui::io::JobWorker, openecraft_session::worker): the checks of
+// the project; the editor stops it to cancel one.
 "use strict";
 
 let loading = null;
@@ -46,6 +48,16 @@ onmessage = async event => {
     if (job.module) {
         loading = start(job);
         loading.catch(() => postMessage({ failed: true }));
+        return;
+    }
+    if (job.kind) {
+        try {
+            const api = await loading;
+            await language(api, job.lang);
+            postMessage({ job: job.job, output: api.run_job(job.kind, job.input) });
+        } catch (error) {
+            postMessage({ job: job.job, error: String(error) });
+        }
         return;
     }
     let routing = "";

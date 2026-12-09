@@ -358,6 +358,7 @@ Chats	Chats
 Check	Kontrol
 Check ({} errors)	Kontrol ({} fejl)
 Check all	Markér alle
+Check cancelled: the results shown are those of an earlier state	Kontrollen blev annulleret: de viste resultater er fra en tidligere tilstand
 Check for updates	Søg efter opdateringer
 Check in project as new version of {}	Tjek projektet ind som ny version af {}
 Check in to Vault	Tjek ind i Vault
@@ -2448,6 +2449,7 @@ Still reported	Rapporteres stadig
 Stock length	Lagerlængde
 Stop placing for this device	Stop placering for denne enhed
 Stop request	Stop anmodning
+Stop the check at once; the results shown stay those of an earlier state until the next change	Stop kontrollen med det samme; de viste resultater er fra en tidligere tilstand indtil næste ændring
 Stopped after {} requests to the model. Send a message to go on.	Stoppet efter {} anmodninger til modellen. Send en besked for at fortsætte.
 Stratification (factor c)	Lagdeling (faktor c)
 Strings	Strenge
@@ -2632,6 +2634,8 @@ The project data is locked by {}: the properties cannot be changed now.	Projektd
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kræver desktopversionen: browseren kan ikke gennemsøge mapper.
 The project folder has a new project ID	Projektmappen har et nyt projekt-ID
 The project has no reference drawings	Projektet har ingen referencetegninger
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseres og kontrolleres i baggrunden; de viste resultater er fra en tidligere tilstand, indtil det er færdigt. Efter at sider, enheder eller ledninger er tilføjet eller slettet, forbliver de visninger, der har brug for analysen, tomme, indtil den er færdig.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Projektet kontrolleres i en worker ved siden af siden; de viste resultater er fra en tidligere tilstand, indtil den er færdig.
 The project server does not answer: changes are not saved on it until the connection is back	Projektserveren svarer ikke: ændringer gemmes ikke der, før forbindelsen er tilbage
 The project server has confirmed no save of this session yet	Projektserveren har endnu ikke bekræftet nogen lagring i denne session
 The project server {} could not open {}.	Projektserveren {} kunne ikke åbne {}.

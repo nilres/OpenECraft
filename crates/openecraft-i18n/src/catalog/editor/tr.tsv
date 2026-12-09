@@ -358,6 +358,7 @@ Chats	Sohbetler
 Check	Kontrol
 Check ({} errors)	Kontrol ({} hata)
 Check all	Tümünü işaretle
+Check cancelled: the results shown are those of an earlier state	Denetim iptal edildi: gösterilen sonuçlar önceki bir duruma ait
 Check for updates	Güncellemeleri denetle
 Check in project as new version of {}	Projeyi {} öğesinin yeni sürümü olarak iade et
 Check in to Vault	Vault'a teslim et
@@ -2448,6 +2449,7 @@ Still reported	Hâlâ bildiriliyor
 Stock length	Stok uzunluğu
 Stop placing for this device	Bu cihaz için yerleştirmeyi bitir
 Stop request	İsteği durdur
+Stop the check at once; the results shown stay those of an earlier state until the next change	Denetimi hemen durdur; gösterilen sonuçlar bir sonraki değişikliğe kadar önceki bir duruma ait kalır
 Stopped after {} requests to the model. Send a message to go on.	Modele yapılan {} istekten sonra durduruldu. Devam etmek için bir mesaj gönderin.
 Stratification (factor c)	Tabakalaşma (c faktörü)
 Strings	Diziler
@@ -2632,6 +2634,8 @@ The project data is locked by {}: the properties cannot be changed now.	Proje ve
 The project database needs the desktop version: the browser cannot search folders.	Proje veritabanı için masaüstü sürümü gerekir: tarayıcı klasörlerde arama yapamaz.
 The project folder has a new project ID	Proje klasörünün yeni bir proje kimliği var
 The project has no reference drawings	Projede referans çizimi yok
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Proje arka planda analiz edilip denetleniyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait. Sayfalar, cihazlar veya teller eklendikten ya da silindikten sonra analize ihtiyaç duyan görünümler bu bitene kadar boş kalır.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Proje sayfanın yanındaki bir worker içinde denetleniyor; bu bitene kadar gösterilen sonuçlar önceki bir duruma ait.
 The project server does not answer: changes are not saved on it until the connection is back	Proje sunucusu yanıt vermiyor: bağlantı geri gelene kadar değişiklikler orada kaydedilmez
 The project server has confirmed no save of this session yet	Proje sunucusu bu oturumun henüz hiçbir kaydını onaylamadı
 The project server {} could not open {}.	Proje sunucusu {} şunu açamadı: {}.

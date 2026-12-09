@@ -358,6 +358,7 @@ Chats	Chaty
 Check	Kontrola
 Check ({} errors)	Kontrola (chyby: {})
 Check all	Zaškrtnout vše
+Check cancelled: the results shown are those of an earlier state	Kontrola zrušena: zobrazené výsledky odpovídají dřívějšímu stavu
 Check for updates	Zkontrolovat aktualizace
 Check in project as new version of {}	Vrátit projekt se změnami jako novou verzi {}
 Check in to Vault	Vrátit do Vaultu
@@ -2448,6 +2449,7 @@ Still reported	Stále se hlásí
 Stock length	Skladová délka
 Stop placing for this device	Ukončit umísťování pro tento přístroj
 Stop request	Zastavit požadavek
+Stop the check at once; the results shown stay those of an earlier state until the next change	Okamžitě zastavit kontrolu; zobrazené výsledky odpovídají dřívějšímu stavu až do další změny
 Stopped after {} requests to the model. Send a message to go on.	Zastaveno po požadavcích na model: {}. Pokračujte odesláním zprávy.
 Stratification (factor c)	Teplotní vrstvení (součinitel c)
 Strings	Stringy
@@ -2632,6 +2634,8 @@ The project data is locked by {}: the properties cannot be changed now.	Data pro
 The project database needs the desktop version: the browser cannot search folders.	Databáze projektů vyžaduje desktopovou verzi: prohlížeč nemůže prohledávat složky.
 The project folder has a new project ID	Složka projektu má nové ID projektu
 The project has no reference drawings	Projekt nemá žádné referenční výkresy
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projekt se analyzuje a kontroluje na pozadí; do té doby zobrazené výsledky odpovídají dřívějšímu stavu. Po přidání nebo odstranění stránek, zařízení nebo vodičů zůstanou pohledy, které analýzu potřebují, prázdné, dokud neskončí.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Projekt se kontroluje ve workeru vedle stránky; do jeho dokončení zobrazené výsledky odpovídají dřívějšímu stavu.
 The project server does not answer: changes are not saved on it until the connection is back	Server projektů neodpovídá: změny se na něj neukládají, dokud se spojení neobnoví
 The project server has confirmed no save of this session yet	Projektový server zatím nepotvrdil žádné uložení této relace
 The project server {} could not open {}.	Server projektů {} nemohl otevřít {}.

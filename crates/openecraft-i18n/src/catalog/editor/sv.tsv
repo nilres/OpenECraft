@@ -358,6 +358,7 @@ Chats	Chattar
 Check	Kontroll
 Check ({} errors)	Kontroll ({} fel)
 Check all	Markera alla
+Check cancelled: the results shown are those of an earlier state	Kontrollen avbröts: resultaten som visas gäller ett tidigare tillstånd
 Check for updates	Sök efter uppdateringar
 Check in project as new version of {}	Checka in projektet som ny version av {}
 Check in to Vault	Checka in i Vault
@@ -2448,6 +2449,7 @@ Still reported	Rapporteras fortfarande
 Stock length	Lagerlängd
 Stop placing for this device	Sluta placera för den här apparaten
 Stop request	Stoppa förfrågan
+Stop the check at once; the results shown stay those of an earlier state until the next change	Stoppa kontrollen direkt; resultaten som visas gäller ett tidigare tillstånd fram till nästa ändring
 Stopped after {} requests to the model. Send a message to go on.	Stoppade efter {} förfrågningar till modellen. Skicka ett meddelande för att fortsätta.
 Stratification (factor c)	Skiktning (faktor c)
 Strings	Strängar
@@ -2632,6 +2634,8 @@ The project data is locked by {}: the properties cannot be changed now.	Projektd
 The project database needs the desktop version: the browser cannot search folders.	Projektdatabasen kräver skrivbordsversionen: webbläsaren kan inte söka i mappar.
 The project folder has a new project ID	Projektmappen har ett nytt projekt-ID
 The project has no reference drawings	Projektet har inga referensritningar
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	Projektet analyseras och kontrolleras i bakgrunden; resultaten som visas gäller ett tidigare tillstånd tills det är klart. Efter att sidor, enheter eller ledare har lagts till eller tagits bort förblir vyerna som behöver analysen tomma tills den är klar.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	Projektet kontrolleras i en worker bredvid sidan; resultaten som visas gäller ett tidigare tillstånd tills den är klar.
 The project server does not answer: changes are not saved on it until the connection is back	Projektservern svarar inte: ändringar sparas inte där förrän anslutningen är tillbaka
 The project server has confirmed no save of this session yet	Projektservern har ännu inte bekräftat någon sparning i den här sessionen
 The project server {} could not open {}.	Projektservern {} kunde inte öppna {}.

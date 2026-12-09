@@ -75,6 +75,7 @@ Channel	チャンネル
 Characteristic	特性
 Check settings	チェックの設定
 Check {} failed: {}	チェック {} が失敗しました: {}
+Checking the project	プロジェクトをチェック中
 Checks	チェック
 Circuit	回路
 Circuit breaker	遮断器

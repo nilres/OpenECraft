@@ -232,6 +232,9 @@ pub struct App {
     /// (none on the desktop, which has threads), and the number of the last search.
     routing_worker: Option<openecraft_ui::io::RoutingWorker>,
     routing_search: u64,
+    /// The worker of the web page that runs the checks of the project (none on the
+    /// desktop, which runs them on its threads, and once it failed).
+    job_worker: Option<openecraft_ui::io::JobWorker>,
     /// The docked panes are being drawn (their tree is taken out of `dock`): commands
     /// and device jumps wait in `deferred` until it is back.
     in_dock: bool,
@@ -505,8 +508,7 @@ impl App {
         let docks: HashMap<Workspace, egui_tiles::Tree<Pane>> =
             shell.docks.iter().filter_map(|(k, json)| Some((Workspace::from_key(k)?, crate::dock::from_json(json)?))).filter(|(w, _)| *w != workspace).collect();
         // The tools of the AI assistant beside the commands keep their names.
-        let mut plugins = openecraft_api::Plugins::new(openecraft_api::output::TOOLS.iter().map(|t| t.name));
-        plugins.today = Some(openecraft_ui::io::today);
+        let mut plugins = openecraft_session::worker::plugins(Some(openecraft_ui::io::today));
         plugins.load_env();
         for folder in &plugin_folders {
             plugins.load_dir(std::path::Path::new(folder));
@@ -593,6 +595,7 @@ impl App {
             example: None,
             routing_worker: openecraft_ui::io::RoutingWorker::start(&cc.egui_ctx),
             routing_search: 0,
+            job_worker: openecraft_ui::io::JobWorker::start(&cc.egui_ctx),
             in_dock: false,
             windows_busy: false,
             ribbon_window: false,
@@ -1063,6 +1066,40 @@ impl App {
         }
     }
 
+    /// In the browser the checks of the project run in the worker of the page
+    /// ([`openecraft_ui::io::JobWorker`]), so that the page goes on while they run and
+    /// Cancel stops them at once; without a worker (or once it failed) and where the
+    /// checks run on threads they run as before.
+    fn check_elsewhere(&mut self) {
+        let Some(worker) = &mut self.job_worker else { return };
+        if worker.failed() || self.session.has_runner() {
+            self.session.check_elsewhere(false);
+            self.job_worker = None;
+            return;
+        }
+        self.session.check_elsewhere(true);
+        if let Some(job) = self.session.checks_asked() {
+            match worker.take(job) {
+                Some(answer) => self.session.checks_found(job, answer, &self.plugins),
+                None if !worker.knows(job) => self.session.checks_lost(),
+                None => {}
+            }
+        }
+        worker.keep_only(self.session.checks_asked());
+        if let Some((job, input)) = self.session.check_request(&self.plugins) {
+            worker.run(job, openecraft_session::worker::CHECK, openecraft_i18n::lang().code(), &input);
+        }
+    }
+
+    /// Cancels the checks running in the worker of the page: it is stopped at once.
+    pub(super) fn cancel_checks(&mut self, ctx: &egui::Context) {
+        self.session.cancel_checks();
+        if let Some(worker) = &mut self.job_worker {
+            worker.cancel();
+        }
+        self.notify_warning(ctx, tr("Check cancelled: the results shown are those of an earlier state"));
+    }
+
     /// In the browser the 3D routing of a project being opened, edited or shown in
     /// another language is searched by the worker of the page, so that the page goes
     /// on while it is searched; without a worker (or once it failed) the analysis
@@ -1510,6 +1547,7 @@ impl eframe::App for App {
         let editing = self.input_busy(&ctx) || windows_were_busy;
         self.route_elsewhere();
         self.checks_beside(&ctx);
+        self.check_elsewhere();
         self.session.refresh(&self.plugins, editing);
         self.simulation_frame(&ctx);
         // The routes searched in the background show as soon as they are ready.

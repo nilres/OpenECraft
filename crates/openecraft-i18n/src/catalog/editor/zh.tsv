@@ -353,6 +353,7 @@ Chats	对话
 Check	检查
 Check ({} errors)	检查（{} 个错误）
 Check all	全部勾选
+Check cancelled: the results shown are those of an earlier state	检查已取消：显示的结果属于较早的状态
 Check for updates	检查更新
 Check in project as new version of {}	将项目签入为 {} 的新版本
 Check in to Vault	签入到 Vault
@@ -2406,6 +2407,7 @@ Still reported	仍在报告
 Stock length	库存长度
 Stop placing for this device	停止为此设备放置
 Stop request	停止请求
+Stop the check at once; the results shown stay those of an earlier state until the next change	立即停止检查；在下次更改之前，显示的结果仍属于较早的状态
 Stopped after {} requests to the model. Send a message to go on.	向模型发出 {} 个请求后已停止。发送消息以继续。
 Stratification (factor c)	温度分层（系数 c）
 Strings	组串
@@ -2588,6 +2590,8 @@ The project data is locked by {}: the properties cannot be changed now.	项目�
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
 The project has no reference drawings	项目没有参考图纸
+The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	项目在后台进行分析和检查；在完成之前，显示的结果属于较早的状态。添加或删除页面、设备或导线后，需要分析的视图在分析完成之前保持为空。
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.	项目在页面旁的 worker 中检查；在完成之前，显示的结果属于较早的状态。
 The project server does not answer: changes are not saved on it until the connection is back	项目服务器无响应：在连接恢复之前，更改不会保存到服务器上
 The project server has confirmed no save of this session yet	项目服务器尚未确认本次会话的任何保存
 The project server {} could not open {}.	项目服务器 {} 无法打开 {}。

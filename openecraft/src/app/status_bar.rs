@@ -159,8 +159,16 @@ impl App {
                     ui.separator();
                 }
                 if self.session.checking() {
-                    ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done."));
+                    let why = if self.session.checks_in_worker() {
+                        tr("The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.")
+                    } else {
+                        tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.")
+                    };
+                    ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(why);
                     ui.add(egui::Spinner::new().size(12.0));
+                    if self.session.checks_in_worker() && ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stop the check at once; the results shown stay those of an earlier state until the next change")).clicked() {
+                        self.cancel_checks(&ctx);
+                    }
                     ui.separator();
                 }
                 if self.session.routing() {
