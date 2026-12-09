@@ -1839,6 +1839,7 @@ Name, if it is not in the list	Name, falls nicht in der Liste	Nom, s'il n'est pa
 Name, parameters, formulas and page conditions of the project as a template	Name, Parameter, Formeln und Seitenbedingungen des Projekts als Vorlage	Nom, paramètres, formules et conditions de page du projet en tant que modèle	Nombre, parámetros, fórmulas y condiciones de página del proyecto como plantilla
 Name; Data Type; Logical Address; Comment – for PLC programming tools	Name; Datentyp; Logische Adresse; Kommentar – für SPS-Programmierwerkzeuge	Nom ; Type de données ; Adresse logique ; Commentaire – pour les outils de programmation API	Nombre; Tipo de datos; Dirección lógica; Comentario – para herramientas de programación PLC
 Named copy of this form, for report blocks	Benannte Kopie dieses Formulars, für Auswertungsblöcke	Copie nommée de ce formulaire, pour les blocs de rapports	Copia con nombre de este formulario, para bloques de informes
+Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
 Navigators	Navigatoren	Navigateurs	Navegadores
 Network system	Netzform	Schéma de liaison à la terre	Esquema de conexión a tierra
 Neutral exchange file…	Neutrale Austauschdatei…	Fichier d'échange neutre…	Archivo de intercambio neutro…

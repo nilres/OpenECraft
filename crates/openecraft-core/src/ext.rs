@@ -9,6 +9,7 @@ pub use crate::model::structure::LetterScheme;
 use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
+use crate::charset::{Changed, Charset};
 use crate::issue::Issue;
 use crate::report_queries::{Area, Reader};
 use crate::simulation::Model;
@@ -27,7 +28,7 @@ pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send 
 pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
 /// What a report reads that is neither the project nor its analysis: a number that is another when it changed.
 pub type StampFn = dyn Fn() -> u64 + Send + Sync;
-pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
+pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 /// What a check of [`Check::declared`] reads of the project, compared by value.
 pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
@@ -66,6 +67,31 @@ impl Export {
             Export::Text(t) => Some(t),
             Export::Binary(_) => None,
         }
+    }
+}
+
+/// What an exporter produced with the names it had to change for its target
+/// ([`Exporter::accepts`]): the front ends show them, so no name is changed silently.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Exported {
+    pub content: Export,
+    pub changed: Vec<Changed>,
+}
+
+impl From<Export> for Exported {
+    fn from(content: Export) -> Exported {
+        Exported { content, changed: Vec::new() }
+    }
+}
+
+impl Exported {
+    pub fn into_bytes(self) -> Vec<u8> {
+        self.content.into_bytes()
+    }
+
+    /// The content of a text export; `None` for a binary one.
+    pub fn text(self) -> Option<String> {
+        self.content.text()
     }
 }
 
@@ -272,6 +298,10 @@ pub struct Exporter {
     /// The export is binary (it can only be written to a file).
     pub binary: bool,
     pub params: Vec<Param>,
+    /// The characters the target accepts in the names the export writes (PLC tags,
+    /// block names); `None` if it takes every name as it is. The export maps the rest
+    /// and lists every name it changed ([`Exported::changed`]).
+    pub accepts: Option<Charset>,
     pub run: Arc<ExportFn>,
 }
 
@@ -433,16 +463,25 @@ impl Registry {
     }
 
     /// An export with parameters, binary if `binary`.
-    pub fn exporter_with(
+    pub fn exporter_with<R: Into<Exported>>(
         &mut self,
         name: impl Into<String>,
         title: impl Into<Text>,
         extension: impl Into<String>,
         binary: bool,
         params: Vec<Param>,
-        run: impl Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync + 'static,
+        run: impl Fn(&Project, &Analysis, &Args) -> Result<R, String> + Send + Sync + 'static,
     ) -> &mut Self {
-        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, run: Arc::new(run) });
+        let run = move |prj: &Project, an: &Analysis, args: &Args| run(prj, an, args).map(Into::into);
+        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, run: Arc::new(run) });
+        self
+    }
+
+    /// Declares the characters the target of the exporter added last accepts in names.
+    pub fn accepts(&mut self, charset: Charset) -> &mut Self {
+        if let Some(e) = self.exporters.last_mut() {
+            e.accepts = Some(charset);
+        }
         self
     }
 

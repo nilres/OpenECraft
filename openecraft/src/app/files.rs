@@ -538,8 +538,19 @@ impl App {
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| o.into_bytes()) }
+            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)) }
         }));
+    }
+
+    /// Says which names an export had to change for its target, after the message of the
+    /// saved file; the names are listed on hover.
+    pub(super) fn notify_changed_names(&mut self, ctx: &egui::Context, changed: &[openecraft_api::Changed]) {
+        if changed.is_empty() {
+            return;
+        }
+        let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
+        let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
+        self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
     }
 
     /// File name and content of an export, made at once; exporters that take a page get
@@ -574,7 +585,10 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok(out) }) => self.export_bytes(ctx, name, (&title, &extension), &out),
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)) }) => {
+                    self.export_bytes(ctx, name, (&title, &extension), &out);
+                    self.notify_changed_names(ctx, &changed);
+                }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => {
                     let msg = match model.and_then(|m| self.parts_ui.assign_model(&name, m, &mut self.parts_db, self.session.prj.legacy_mut())) {

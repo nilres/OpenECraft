@@ -152,7 +152,8 @@ Layers, bottom up (a module may use its own layer and the layers below):
 
 1. Foundations without dependencies (the crate `openecraft-base`, which `openecraft-core` re-exports module by module, so the paths stay `openecraft_core::geom`; the compiler keeps it free of core): `geom`, `xml`, `zip`, `sexpr` (S-expressions of KiCad's files), `xlsx` (Excel workbooks), `qr`
    (QR codes), `units` (physical units: conversion, parsing, formatting), `uuid` (UUIDv7, the hidden IDs of library items), `raster` (grey images, PNG, morphology), `wallscan` (walls, doors,
-   windows and rooms found in a floor plan on paper; uses `raster`),
+   windows and rooms found in a floor plan on paper; uses `raster`), `charset` (the characters an export target accepts in
+   names, the mapping into them and the list of changed names, roadmap 4.16),
    `fsys` (the file system layer, roadmap 3.30: `FileSystem` with read, write, create
    exclusively, rename, list, flush, an operating system lock (`hold`) and `Lock`; `Native` for the desktop, `MemoryFs` in memory,
    `mirror::MirrorFs` for the browser (files in memory, their changes logged in order for the worker that writes them to OPFS);
