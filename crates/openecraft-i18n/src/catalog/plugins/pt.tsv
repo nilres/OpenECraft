@@ -371,6 +371,7 @@ Give either a page or a building and a level	Informe uma página ou um edifício
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá a um edifício um SPDA ou altera-o: a sua classe, o número de descidas e a peça dos condutores; condutores de captação nas cumeeiras e espigões (uma malha em telhados planos), descidas com conexões de medição até os eletrodos de aterramento; ou remove-o
 Greatest distance of the conductor holders, mm (default 1000)	Maior distância dos suportes de condutor, mm (padrão 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Maior distância dos ganchos de telhado ao longo de um trilho (no solo: das estacas ao longo de uma mesa) em mm
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Tamanho da grade da página em mm (0,25 a 100), ao qual o editor se ajusta nela; 0: nenhum próprio, vale o tamanho de grade do usuário
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Agrupa itens em um conjunto que é selecionado e movido junto; sem nome, os itens saem de seus conjuntos
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Entrega os programas de um gabinete à produção como ordem: manifesto e programas de todas as suas faces e barras de cobre
 Has a divider between power and signal cables	Tem um separador entre cabos de potência e de sinal
@@ -1342,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	z do pé da haste
 {} is not a message fingerprint as shown by check (code:hash:item)	{} não é uma impressão digital de mensagem como a mostrada por check (code:hash:item)
 {} is not in that section	{} não está nessa seção
 {} is the source language	{} é o idioma de origem
+{} must be 0 or between {} and {}	{} deve ser 0 ou estar entre {} e {}
 {} must be at least {}	{} deve ser pelo menos {}
 {} must be between {} and {}	{} deve estar entre {} e {}
 {} names several reference drawings; give its id	{} nomeia vários desenhos de referência; informe o seu id

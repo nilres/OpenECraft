@@ -936,6 +936,10 @@ pub struct Page {
     /// sizes of shapes are shown in it, new dimensions measure in it.
     #[serde(skip_serializing_if = "is_unit")]
     pub scale: f32,
+    /// Grid size of the page in mm (EPLAN's page property): the editor snaps to it on this
+    /// page; 0 = none of its own, the user's grid size applies.
+    #[serde(skip_serializing_if = "is_zero_f32")]
+    pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
     pub document: Option<document::Document>,
@@ -1360,6 +1364,14 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
+    /// The grid sizes a page can keep, in mm.
+    pub const GRIDS: std::ops::RangeInclusive<f32> = 0.25..=100.0;
+
+    /// The grid size the page keeps (`grid`); none when the user's applies.
+    pub fn own_grid(&self) -> Option<f32> {
+        Some(self.grid).filter(|g| g.is_finite() && *g > 0.0)
+    }
+
     pub fn new(id: u64, name: &str, description: &str, kind: PageKind) -> Page {
         Page {
             id,
@@ -1379,6 +1391,7 @@ impl Page {
             title_block: String::new(),
             frame: String::new(),
             scale: 1.0,
+            grid: 0.0,
             document: None,
             kind,
             plan: PlanView::default(),

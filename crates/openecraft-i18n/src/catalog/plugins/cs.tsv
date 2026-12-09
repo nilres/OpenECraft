@@ -371,6 +371,7 @@ Give either a page or a building and a level	Zadejte buď stránku, nebo budovu 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dá budově ochranu před bleskem nebo ji změní: třídu, počet svodů a díl vodičů; jímací vedení na hřebenech a nárožích (mřížová soustava na plochých střechách), svody se zkušebními svorkami k zemničům; nebo ji odstraní
 Greatest distance of the conductor holders, mm (default 1000)	Největší vzdálenost podpěr vedení, mm (výchozí 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Největší vzdálenost střešních háků podél lišty (pozemní pole: sloupků podél stolu) v mm
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Velikost mřížky stránky v mm (0,25 až 100), ke které editor na ní přichytává; 0: žádná vlastní, platí velikost mřížky uživatele
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Seskupí prvky do sestavy, která se vybírá a přesouvá společně; bez názvu prvky opustí své sestavy
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Předá programy skříně do výroby jako zakázku: manifest a programy všech jejích ploch a měděných přípojnic
 Has a divider between power and signal cables	Má přepážku mezi silovými a signálními kabely
@@ -1342,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	z paty tyče v p�
 {} is not a message fingerprint as shown by check (code:hash:item)	{} není otisk hlášení, jak jej zobrazuje check (code:hash:item)
 {} is not in that section	{} není v tomto oddílu
 {} is the source language	{} je zdrojový jazyk
+{} must be 0 or between {} and {}	{} musí být 0 nebo mezi {} a {}
 {} must be at least {}	{} musí být alespoň {}
 {} must be between {} and {}	{} musí být mezi {} a {}
 {} names several reference drawings; give its id	{} označuje několik referenčních výkresů; zadejte jeho id

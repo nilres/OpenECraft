@@ -17,6 +17,7 @@
 (standard columns)	（标准列）
 (top level)	（顶层）
 (whole project)	（整个项目）
+(your grid size)	（您的栅格大小）
 * (all)	*（全部）
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = 单个值；否则为值 [1] … [n]
@@ -1193,6 +1194,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	接
 K, Q, MM …	K、Q、MM …
 Keep	保留
 Keep connections	保持连接
+Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
@@ -2565,6 +2567,7 @@ The open project already has your version	打开的项目已包含你的版本
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	打开的项目有尚未保存到项目服务器的更改。系统会询问是否先保存；只有已保存的更改才包含在副本中。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	打开的项目是此项目的本地恢复副本。其更改不在项目服务器上，也不包含在副本中。
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	打开的项目是本地恢复副本。其更改未保存在项目服务器上；在打开共享项目之前，由您决定将其保存到本地还是放弃。
+The page keeps this grid size; the other pages use yours	此页保留该栅格大小；其他页使用您的栅格大小
 The page name gets the section number	页名称获得分节号
 The page shown goes along with the request	显示的页随请求一起发送
 The page type, plot frame, title block, structure, description and the whole content are saved.	将保存页类型、图框、标题栏、结构、描述和全部内容。

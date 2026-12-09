@@ -371,6 +371,7 @@ Give either a page or a building and a level	Anna joko sivu tai rakennus ja kerr
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Antaa rakennukselle ukkossuojauksen tai muuttaa sitä: luokka, alastulojohtimien määrä ja johtimien osa; sieppausjohtimet harjoilla ja taitteilla (silmukka tasakatoilla), alastulojohtimet mittausliitoksin maadoituselektrodeille; tai poistaa sen
 Greatest distance of the conductor holders, mm (default 1000)	Johdinpidikkeiden suurin väli, mm (oletus 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Kattokoukkujen suurin väli kiskoa pitkin (maa-asennus: paalujen pöytää pitkin) mm
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Sivun ruudukon koko millimetreinä (0,25–100), johon editori kohdistaa sivulla; 0: ei omaa, käyttäjän ruudukon koko on voimassa
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Ryhmittää kohteet kokoonpanoksi, joka valitaan ja siirretään yhdessä; ilman nimeä kohteet poistuvat kokoonpanoistaan
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Luovuttaa kotelon ohjelmat tuotantoon työnä: kaikkien sen pintojen ja kuparikiskojen manifesti ja ohjelmat
 Has a divider between power and signal cables	Teho- ja signaalikaapelien välissä on erotin
@@ -1342,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	Tangon jalan z ra
 {} is not a message fingerprint as shown by check (code:hash:item)	{} ei ole check-komennon näyttämä ilmoituksen sormenjälki (code:hash:item)
 {} is not in that section	{} ei ole siinä osiossa
 {} is the source language	{} on lähdekieli
+{} must be 0 or between {} and {}	{} on oltava 0 tai välillä {} ja {}
 {} must be at least {}	{} on oltava vähintään {}
 {} must be between {} and {}	{} on oltava välillä {} ja {}
 {} names several reference drawings; give its id	{} nimeää useita viitepiirustuksia; anna sen id

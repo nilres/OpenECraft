@@ -371,6 +371,7 @@ Give either a page or a building and a level	Ange antingen en sida eller en bygg
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Ger en byggnad ett åskskydd eller ändrar det: klass, antal nedledare och ledarnas artikel; uppfångningsledare på nockar och valmar (en maska på platta tak), nedledare med provklämmor till jordtagen; eller tar bort det
 Greatest distance of the conductor holders, mm (default 1000)	Största avstånd mellan ledarhållarna, mm (standard 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Största avstånd mellan takkrokarna längs en skena (markmonterat: mellan stolparna längs ett bord) i mm
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Sidans rutnätsstorlek i mm (0,25 till 100), som redigeraren fäster mot på sidan; 0: ingen egen, användarens rutnätsstorlek gäller
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupperar objekt till en byggrupp som markeras och flyttas tillsammans; utan namn lämnar objekten sina byggrupper
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Lämnar över programmen för en kapsling till produktionen som en order: manifest och program för alla dess ytor och kopparskenor
 Has a divider between power and signal cables	Har en skiljevägg mellan kraft- och signalkablar
@@ -1342,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	z för stavens fo
 {} is not a message fingerprint as shown by check (code:hash:item)	{} är inget meddelandefingeravtryck som check visar (code:hash:item)
 {} is not in that section	{} ligger inte i det avsnittet
 {} is the source language	{} är källspråket
+{} must be 0 or between {} and {}	{} måste vara 0 eller ligga mellan {} och {}
 {} must be at least {}	{} måste vara minst {}
 {} must be between {} and {}	{} måste ligga mellan {} och {}
 {} names several reference drawings; give its id	{} anger flera referensritningar; ange dess id

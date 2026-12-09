@@ -17,6 +17,7 @@
 (standard columns)	(szabványos oszlopok)
 (top level)	(legfelső szint)
 (whole project)	(teljes projekt)
+(your grid size)	(az Ön rácsmérete)
 * (all)	* (mind)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = egyetlen érték; egyébként [1] … [n] értékek
@@ -1210,6 +1211,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kö
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
 Keep connections	Kapcsolatok megtartása
+Keep on this page	Megtartás ezen a lapon
 Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előző oldalnál maradnak
 Keep the degree of protection	A védettségi fokozat megtartása
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	A kulcs megőrzése a rendszer hitelesítőadat-tárolójában; különben a szerkesztő bezárásáig érvényes
@@ -2608,6 +2610,7 @@ The open project already has your version	A megnyitott projekt már az Ön vált
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	A megnyitott projektben olyan módosítások vannak, amelyek még nincsenek mentve a projektszerverre. A program megkérdezi, hogy előbb mentse-e őket; csak a mentett módosítások részei a másolatnak.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	A megnyitott projekt ennek a projektnek a helyi helyreállítási másolata. Módosításai nincsenek a projektszerveren, és nem részei a másolatnak.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	A megnyitott projekt helyi helyreállítási másolat. A módosításai nincsenek mentve a projektkiszolgálón; mielőtt a megosztott projekt megnyílik, eldöntheti, hogy helyben menti vagy elveti őket.
+The page keeps this grid size; the other pages use yours	A lap megtartja ezt a rácsméretet; a többi lap az Önét használja
 The page name gets the section number	Az oldal neve megkapja a szakasz számát
 The page shown goes along with the request	A megjelenített oldal a kéréssel együtt megy
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.

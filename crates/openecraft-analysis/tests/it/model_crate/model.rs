@@ -157,3 +157,19 @@ fn move_before_by_finds_both_items_or_says_which_is_missing() {
     assert_eq!(move_before_by(&mut v, "a", Some("y"), at), Err("y".to_string()));
     assert_eq!(v, ["c", "a", "b"]);
 }
+
+/// F02.6: a page of a file written before pages kept a grid size has none of its own, and a
+/// page without one is written as before.
+#[test]
+fn a_page_without_a_stored_grid_size_loads_and_saves_as_before() {
+    let old: Page = serde_json::from_str(r#"{"id": 7, "name": "3", "scale": 2.0}"#).unwrap();
+    assert_eq!((old.grid, old.own_grid(), old.scale), (0.0, None, 2.0));
+    assert!(!serde_json::to_string(&old).unwrap().contains("grid"));
+    let mut pg = old.clone();
+    pg.grid = 8.0;
+    let text = serde_json::to_string(&pg).unwrap();
+    assert!(text.contains(r#""grid":8.0"#), "{text}");
+    let back: Page = serde_json::from_str(&text).unwrap();
+    assert_eq!(back.own_grid(), Some(8.0));
+    assert_eq!(back, pg);
+}

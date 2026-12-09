@@ -21,6 +21,7 @@
 (top level)	(oberste Ebene)	(niveau supérieur)	(nivel superior)
 (unit of the property)	(Einheit der Eigenschaft)	(unité de la propriété)	(unidad de la propiedad)
 (whole project)	(ganzes Projekt)	(projet entier)	(proyecto completo)
+(your grid size)	(Ihre Rastergröße)	(votre taille de grille)	(su tamaño de rejilla)
 * (all)	* (alle)	* (tous)	* (todos)
 +CAB1 / -M1	+CAB1 / -M1	+CAB1 / -M1	+CAB1 / -M1
 0 = 1 s	0 = 1 s	0 = 1 s	0 = 1 s
@@ -1513,6 +1514,7 @@ KBL usage	KBL-Verwendung	Usage KBL	Uso KBL
 Keep	Behalten	Conserver	Conservar
 Keep connections	Verbindungen halten	Conserver les connexions	Mantener conexiones
 Keep me signed in	Angemeldet bleiben	Rester connecté	Mantener la sesión iniciada
+Keep on this page	Auf dieser Seite behalten	Conserver sur cette page	Mantener en esta página
 Keep sub-pages (3.a, 3.1) with the page before	Unterseiten (3.a, 3.1) bei der vorherigen Seite lassen	Garder les sous-pages (3.a, 3.1) avec la page précédente	Mantener las subpáginas (3.a, 3.1) con la página anterior
 Keep the degree of protection	Schutzart erhalten	Conserver l'indice de protection	Mantener el grado de protección
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Schlüssel in der Anmeldeinformationsverwaltung des Systems behalten; sonst gilt er, bis der Editor schließt	Conserver la clé dans le gestionnaire d'identifiants du système ; sinon elle est valable jusqu'à la fermeture de l'éditeur	Conservar la clave en el almacén de credenciales del sistema; si no, dura hasta que se cierre el editor
@@ -3187,6 +3189,7 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Das geöffnete Projekt ist eine lokale Wiederherstellungskopie. Seine Änderungen sind nicht auf dem Projektserver gespeichert; bevor das gemeinsame Projekt öffnet, entscheiden Sie, ob Sie sie lokal speichern oder verwerfen.	Le projet ouvert est une copie de récupération locale. Ses modifications ne sont pas enregistrées sur le serveur de projets ; avant l'ouverture du projet partagé, vous décidez de les enregistrer en local ou de les abandonner.	El proyecto abierto es una copia de recuperación local. Sus cambios no están guardados en el servidor de proyectos; antes de abrir el proyecto compartido, usted decide si guardarlos localmente o descartarlos.
 The page is centred on the rooms ticked; what does not fit is cut off at the edge. None ticked: the whole level.	Die Seite wird auf die angehakten Räume ausgerichtet; was nicht passt, wird am Rand abgeschnitten. Keiner angehakt: die ganze Ebene.	La page est centrée sur les pièces cochées ; ce qui ne tient pas est coupé au bord. Aucune cochée : tout le niveau.	La página se centra en las salas marcadas; lo que no cabe se corta en el borde. Ninguna marcada: todo el nivel.
 The page is read only	Die Seite ist schreibgeschützt	La page est en lecture seule	La página es de solo lectura
+The page keeps this grid size; the other pages use yours	Die Seite behält diese Rastergröße; die anderen Seiten verwenden Ihre	La page conserve cette taille de grille ; les autres pages utilisent la vôtre	La página conserva este tamaño de rejilla; las demás páginas usan el suyo
 The page name gets the section number	Der Seitenname erhält die Abschnittsnummer	Le nom de la page reçoit le numéro de la section	El nombre de la página recibe el número de la sección
 The page shown goes along with the request	Die angezeigte Seite geht mit der Anfrage mit	La page affichée accompagne la requête	La página mostrada acompaña a la solicitud
 The page type, plot frame, title block, structure, description and the whole content are saved.	Seitentyp, Plotrahmen, Schriftfeld, Struktur, Beschreibung und der ganze Inhalt werden gespeichert.	Le type de page, le cadre, le cartouche, la structure, la description et tout le contenu sont enregistrés.	Se guardan el tipo de página, el marco, el cajetín, la estructura, la descripción y todo el contenido.

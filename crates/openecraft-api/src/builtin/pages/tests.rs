@@ -41,6 +41,29 @@ fn set_page_changes_its_fields_as_property_ops() {
     assert_eq!(pg.designation.get("document").map(String::as_str), Some("EFS"));
 }
 
+/// F02.6: the grid size a page keeps is a property op of its own, undone exactly; 0 takes it
+/// away again and a size out of range is refused.
+#[test]
+fn set_page_stores_and_clears_the_grid_size_of_the_page() {
+    let (p, prj) = setup();
+    let page = prj.pages[0].id;
+    let name = prj.pages[0].name.clone();
+    assert_eq!(prj.pages[0].own_grid(), None);
+    let after = step(&p, &prj, "set_page", json!({ "page": name, "grid": 8.0 }), true, &[page]);
+    assert_eq!(after.pages[0].own_grid(), Some(8.0));
+    assert_eq!(page_json(&after.pages[0])["grid"], json!(8.0));
+    let cleared = step(&p, &after, "set_page", json!({ "page": name, "grid": 0 }), true, &[page]);
+    assert_eq!(cleared.pages[0].own_grid(), None);
+    assert!(page_json(&cleared.pages[0]).get("grid").is_none());
+    for bad in [0.1, 200.0, -4.0] {
+        let mut work = prj.clone();
+        let mut h = History::new(&work);
+        let args = json!({ "page": name, "grid": bad });
+        assert!(p.run_txn(p.command("set_page").unwrap(), &mut h, &mut work, EngineOrigin::Cli, false, args.as_object().unwrap()).is_err(), "{bad}");
+        assert_eq!(work, prj);
+    }
+}
+
 #[test]
 fn set_page_moves_the_page_into_a_section_and_before_another() {
     let (p, mut prj) = setup();

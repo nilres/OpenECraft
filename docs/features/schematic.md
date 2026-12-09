@@ -272,7 +272,7 @@ disconnect one end, select the wire and drag the square handle at that end: only
 end moves, it connects to what it is dropped on and the wire stays square. Commands:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View);
+Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View), which a page keeps as its own with *Keep on this page* (`set_page --grid`);
 connection points and wire ends off that grid (imported drawings, device boxes of any
 size) add invisible grid lines through them, so the pointer snaps to them where they
 are nearer than the grid, wires can start at such points and things can be connected

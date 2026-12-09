@@ -34,6 +34,7 @@ fn every_page_field_has_a_side() {
         title_block: "engineering",
         frame: "engineering",
         scale: "engineering",
+        grid: "engineering",
         document: "graphics",
         kind: "engineering",
         plan: "engineering",

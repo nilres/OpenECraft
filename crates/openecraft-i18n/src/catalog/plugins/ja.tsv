@@ -368,6 +368,7 @@ Give either a page or a building and a level	ページ、または建物とレ�
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	建物に雷保護システムを設定または変更します。クラス、引下げ導線の数、導体の部品。棟と隅棟の受雷導体 (陸屋根では網目)、接地極までの試験用接続端子付き引下げ導線。削除もできます
 Greatest distance of the conductor holders, mm (default 1000)	導体支持金具の最大間隔、mm (既定 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	レールに沿った屋根フックの最大間隔 (野立て：架台に沿った杭の最大間隔) (mm)
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	ページのグリッドサイズ（mm、0.25～100）。エディターはこのページでこれにスナップします。0：独自のものなし、ユーザーのグリッドサイズを適用
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	アイテムをアセンブリにグループ化し、まとめて選択、移動できるようにします。名前を指定しない場合、アイテムはアセンブリから外れます
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	エンクロージャーのプログラムをジョブとして製造に引き渡します: すべての面と銅バーのマニフェストとプログラム
 Has a divider between power and signal cables	動力ケーブルと信号ケーブルの間にセパレーターあり
@@ -1334,6 +1335,7 @@ z of the foot of the rod in the floor plan of the building, mm	建物の平面�
 {} is not a message fingerprint as shown by check (code:hash:item)	{} は check が表示するメッセージのフィンガープリントではありません (code:hash:item)
 {} is not in that section	{} はそのセクションにありません
 {} is the source language	{} はソース言語です
+{} must be 0 or between {} and {}	{} は 0 か、{} から {} の範囲である必要があります
 {} must be at least {}	{} は {} 以上である必要があります
 {} must be between {} and {}	{} は {} から {} の範囲である必要があります
 {} names several reference drawings; give its id	{} は複数の参照図面を指しています。ID を指定してください

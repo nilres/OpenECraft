@@ -17,6 +17,7 @@
 (standard columns)	(standardní sloupce)
 (top level)	(nejvyšší úroveň)
 (whole project)	(celý projekt)
+(your grid size)	(vaše velikost mřížky)
 * (all)	* (vše)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = jediná hodnota; jinak hodnoty [1] … [n]
@@ -1210,6 +1211,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Odb
 K, Q, MM …	K, Q, MM …
 Keep	Ponechat
 Keep connections	Zachovat propojení
+Keep on this page	Ponechat na této stránce
 Keep sub-pages (3.a, 3.1) with the page before	Ponechat podstránky (3.a, 3.1) u předchozí stránky
 Keep the degree of protection	Zachovat stupeň krytí
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Uchovat klíč ve správci pověření systému; jinak platí do zavření editoru
@@ -2608,6 +2610,7 @@ The open project already has your version	Otevřený projekt již obsahuje vaši
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Otevřený projekt má změny, které ještě nejsou uloženy na projektovém serveru. Budete dotázáni, zda je nejprve uložit; do kopie patří jen uložené změny.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otevřený projekt je místní obnovovací kopie tohoto projektu. Jeho změny nejsou na projektovém serveru a nepatří do kopie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Otevřený projekt je místní obnovovací kopie. Jeho změny nejsou uloženy na serveru projektů; než se sdílený projekt otevře, rozhodnete, zda je uložit místně, nebo zahodit.
+The page keeps this grid size; the other pages use yours	Stránka si ponechá tuto velikost mřížky; ostatní stránky používají vaši
 The page name gets the section number	Název stránky dostane číslo oddílu
 The page shown goes along with the request	Zobrazená stránka se odešle s požadavkem
 The page type, plot frame, title block, structure, description and the whole content are saved.	Uloží se typ stránky, rámeček výkresu, rohové razítko, struktura, popis a celý obsah.

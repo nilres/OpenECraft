@@ -254,6 +254,7 @@ pub enum PropRef {
     PageTitleBlock,
     PageFrame,
     PageScale,
+    PageGrid,
     PagePlan,
     PageModel,
     SymbolTag,
@@ -283,7 +284,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 15] = [
+    pub const PAGE: [PropRef; 16] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -297,6 +298,7 @@ impl PropRef {
         PropRef::PageTitleBlock,
         PropRef::PageFrame,
         PropRef::PageScale,
+        PropRef::PageGrid,
         PropRef::PagePlan,
         PropRef::PageModel,
     ];
@@ -321,6 +323,7 @@ impl PropRef {
             PropRef::PageTitleBlock => Value::Text(pg.title_block.clone()),
             PropRef::PageFrame => Value::Text(pg.frame.clone()),
             PropRef::PageScale => Value::Num(pg.scale),
+            PropRef::PageGrid => Value::Num(pg.grid),
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
             _ => unreachable!("{self:?} is no page field"),
@@ -360,6 +363,7 @@ impl PropRef {
             (PropRef::PageTitleBlock, Value::Text(t)) => pg.title_block = t.clone(),
             (PropRef::PageFrame, Value::Text(t)) => pg.frame = t.clone(),
             (PropRef::PageScale, Value::Num(x)) => pg.scale = *x,
+            (PropRef::PageGrid, Value::Num(x)) => pg.grid = *x,
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
             _ => return Err(wrong()),

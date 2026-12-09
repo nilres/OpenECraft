@@ -371,6 +371,7 @@ Give either a page or a building and a level	Indicați o pagină sau o clădire 
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dă unei clădiri o protecție contra trăsnetului sau o modifică: clasa, numărul conductoarelor de coborâre și articolul conductoarelor; conductoare de captare pe coame și muchii (o rețea pe acoperișurile plate), conductoare de coborâre cu piese de separație până la prizele de pământ; sau o elimină
 Greatest distance of the conductor holders, mm (default 1000)	Distanța maximă a suporturilor de conductor, mm (implicit 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Cea mai mare distanță a cârligelor de acoperiș de-a lungul unei șine (la sol: a stâlpilor de-a lungul unei mese) în mm
+Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Dimensiunea grilei paginii în mm (între 0,25 și 100), la care editorul se aliniază pe ea; 0: niciuna proprie, se aplică dimensiunea grilei utilizatorului
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Grupează elemente într-un ansamblu care se selectează și se mută împreună; fără nume, elementele își părăsesc ansamblurile
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Predă programele unei carcase către producție ca o comandă de lucru: manifestul și programele tuturor fețelor și barelor de cupru
 Has a divider between power and signal cables	Are un separator între cablurile de putere și cele de semnal
@@ -1342,6 +1343,7 @@ z of the foot of the rod in the floor plan of the building, mm	z al bazei tijei 
 {} is not a message fingerprint as shown by check (code:hash:item)	{} nu este o amprentă de mesaj așa cum o afișează check (code:hash:item)
 {} is not in that section	{} nu se află în acea secțiune
 {} is the source language	{} este limba sursă
+{} must be 0 or between {} and {}	{} trebuie să fie 0 sau între {} și {}
 {} must be at least {}	{} trebuie să fie cel puțin {}
 {} must be between {} and {}	{} trebuie să fie între {} și {}
 {} names several reference drawings; give its id	{} denumește mai multe desene de referință; indicați id-ul său

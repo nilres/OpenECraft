@@ -636,6 +636,8 @@ pub struct Editor {
     pub full_crosshair: bool,
     /// Snap and drawing grid in mm (EPLAN grid sizes; connection points are on 4 mm).
     pub grid: f32,
+    /// The user's grid size while the page shown keeps one of its own (`page_grid`).
+    pub user_grid: Option<f32>,
     /// A point typed into the coordinate field: used like a click of the current tool.
     pub typed: Option<P>,
     /// Last point clicked or typed (relative coordinates `@dx dy`).
@@ -788,6 +790,7 @@ impl Default for Editor {
             show_grid: true,
             full_crosshair: false,
             grid: GRID,
+            user_grid: None,
             typed: None,
             last_point: None,
             show_pins: false,
@@ -1204,7 +1207,7 @@ impl Editor {
         self.gestures = from.gestures.clone();
         self.show_grid = from.show_grid;
         self.full_crosshair = from.full_crosshair;
-        self.grid = from.grid;
+        (self.grid, self.user_grid) = (from.user_grid(), None);
         self.show_pins = from.show_pins;
         self.snap_kinds = from.snap_kinds;
         self.autoconnect = from.autoconnect;
@@ -1512,6 +1515,7 @@ impl Editor {
             self.fit_pending = true;
         }
         self.frame = frame;
+        self.follow_page_grid(prj.pages.get(page_i).and_then(openecraft_core::model::Page::own_grid));
         // Wait for a sensible canvas size (the first web frame can be tiny).
         if self.fit_pending && rect.width() > 200.0 && rect.height() > 150.0 {
             self.fit(rect.size());

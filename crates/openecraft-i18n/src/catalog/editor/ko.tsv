@@ -17,6 +17,7 @@
 (standard columns)	(표준 열)
 (top level)	(최상위)
 (whole project)	(전체 프로젝트)
+(your grid size)	(사용자 그리드 크기)
 * (all)	*(모두)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = 단일 값, 그렇지 않으면 값 [1] … [n]
@@ -1190,6 +1191,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	정
 K, Q, MM …	K, Q, MM …
 Keep	유지
 Keep connections	연결 유지
+Keep on this page	이 페이지에 유지
 Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이전 페이지와 함께 유지
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
@@ -2562,6 +2564,7 @@ The open project already has your version	열린 프로젝트에 이미 내 버�
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	열린 프로젝트에 아직 프로젝트 서버에 저장되지 않은 변경 내용이 있습니다. 먼저 저장할지 묻습니다. 저장된 변경 내용만 사본에 포함됩니다.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	열린 프로젝트는 이 프로젝트의 로컬 복구 사본입니다. 그 변경 내용은 프로젝트 서버에 없으며 사본에 포함되지 않습니다.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	열린 프로젝트는 로컬 복구 사본입니다. 변경 사항은 프로젝트 서버에 저장되지 않았습니다. 공유 프로젝트를 열기 전에 로컬에 저장할지 버릴지 결정합니다.
+The page keeps this grid size; the other pages use yours	이 페이지는 이 그리드 크기를 유지하고, 다른 페이지는 사용자의 크기를 사용합니다
 The page name gets the section number	페이지 이름에 구역 번호가 붙습니다
 The page shown goes along with the request	표시된 페이지를 요청과 함께 보냅니다
 The page type, plot frame, title block, structure, description and the whole content are saved.	페이지 유형, 플롯 프레임, 표제란, 구조, 설명 및 전체 내용이 저장됩니다.

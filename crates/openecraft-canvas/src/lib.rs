@@ -12,6 +12,7 @@
 pub mod editor;
 pub mod handles;
 pub mod jobs;
+pub mod page_grid;
 pub mod panel_ui;
 pub mod simulation;
 

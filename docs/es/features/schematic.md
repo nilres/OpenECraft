@@ -309,7 +309,7 @@ el hilo y arrastre el tirador cuadrado de ese extremo: solo se mueve ese extremo
 conecta a aquello sobre lo que se suelta y el hilo sigue ortogonal. Comandos:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
+Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver), que una página conserva como propio con *Mantener en esta página* (`set_page --grid`);
 los puntos de conexión y los extremos de hilo fuera de esa rejilla (dibujos importados,
 cajas de dispositivo de cualquier tamaño) añaden líneas de rejilla invisibles que pasan
 por ellos, de modo que el puntero se ajusta a ellos donde están más cerca que la

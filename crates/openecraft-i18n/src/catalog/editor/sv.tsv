@@ -17,6 +17,7 @@
 (standard columns)	(standardkolumner)
 (top level)	(översta nivån)
 (whole project)	(hela projektet)
+(your grid size)	(din rutnätsstorlek)
 * (all)	* (alla)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = ett enda värde; annars värden [1] … [n]
@@ -1210,6 +1211,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kop
 K, Q, MM …	K, Q, MM …
 Keep	Behåll
 Keep connections	Behåll anslutningar
+Keep on this page	Behåll på den här sidan
 Keep sub-pages (3.a, 3.1) with the page before	Behåll undersidor (3.a, 3.1) med föregående sida
 Keep the degree of protection	Behåll kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Behåll nyckeln i systemets autentiseringsarkiv; annars gäller den tills redigeraren stängs
@@ -2608,6 +2610,7 @@ The open project already has your version	Det öppna projektet har redan din ver
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det öppna projektet har ändringar som ännu inte är sparade på projektservern. Du får frågan om de ska sparas först; endast sparade ändringar ingår i kopian.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det öppna projektet är en lokal återställningskopia av det här projektet. Dess ändringar finns inte på projektservern och ingår inte i kopian.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det öppna projektet är en lokal återställningskopia. Dess ändringar är inte sparade på projektservern; innan det delade projektet öppnas bestämmer du om de ska sparas lokalt eller förkastas.
+The page keeps this grid size; the other pages use yours	Sidan behåller den här rutnätsstorleken; de andra sidorna använder din
 The page name gets the section number	Sidnamnet får avsnittsnumret
 The page shown goes along with the request	Den visade sidan följer med förfrågan
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidtyp, ritningsram, namnruta, struktur, beskrivning och hela innehållet sparas.

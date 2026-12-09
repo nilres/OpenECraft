@@ -584,6 +584,16 @@ impl App {
                         ui.add(egui::DragValue::new(&mut pg.scale).range(0.001..=100_000.0).clamp_existing_to_range(false).speed(0.5).prefix("1 : "))
                             .on_hover_text(tr("Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it"));
                     });
+                    ui.horizontal(|ui| {
+                        ui.label(tr("Grid"));
+                        let shown = |g: f32| if g > 0.0 { format!("{g} mm") } else { tr("(your grid size)").to_string() };
+                        egui::ComboBox::from_id_salt("pggrid").selected_text(shown(pg.grid)).show_ui(ui, |ui| {
+                            ui.selectable_value(&mut pg.grid, 0.0, shown(0.0));
+                            for g in super::arrange_ui::GRIDS {
+                                ui.selectable_value(&mut pg.grid, g, shown(g));
+                            }
+                        }).response.on_hover_text(tr("The page keeps this grid size; the other pages use yours"));
+                    });
                 }
                 if let PageKind::InstallationPlan(level) = pg.kind {
                     plan_page_options(ui, pg, &prj.layout, level);

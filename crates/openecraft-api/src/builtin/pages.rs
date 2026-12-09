@@ -113,6 +113,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); empty = the project default")),
             optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
             optional("scale", Kind::Num, tr_const!("Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)")),
+            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies")),
             optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page; the devices on the page move along")),
             optional("function", Kind::Str, tr_const!("Function aspect (=) of the page; the devices on the page move along")),
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),
@@ -545,6 +546,12 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     if let Some(s) = num_in(a, "scale", 0.001, 100_000.0)? {
         ctx.set(id, PropRef::PageScale, Prop::Num(s))?;
+    }
+    if let Some(g) = num_in(a, "grid", 0.0, *Page::GRIDS.end())? {
+        if g != 0.0 && !Page::GRIDS.contains(&g) {
+            return Err(tr_fmt!("{} must be 0 or between {} and {}", "grid", Page::GRIDS.start(), Page::GRIDS.end()));
+        }
+        ctx.set(id, PropRef::PageGrid, Prop::Num(g))?;
     }
     if let Some(plan) = plan_of(ctx.project(), i, a)? {
         ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;
