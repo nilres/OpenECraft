@@ -416,7 +416,10 @@ No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
 No station {}	Geen station {}
 No such PV array	Geen dergelijk PV-veld
+No such building	Geen dergelijk gebouw
+No such level	Geen dergelijke verdieping
 No such page	Deze pagina bestaat niet
+No such roof	Geen dergelijk dak
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
@@ -739,6 +742,7 @@ The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
+The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
 The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
@@ -850,6 +854,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
+{} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} is not defined	{} is niet gedefinieerd
 {} mm	{} mm

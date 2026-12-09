@@ -484,7 +484,7 @@ impl App {
                 }
                 Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
-                    let msg = self.buildings_ui.floor.read(self.session.prj.legacy_mut(), level, name, sheets);
+                    let msg = self.buildings_ui.floor.read(&mut self.session, &self.plugins, level, name, sheets);
                     self.notify(ctx, msg);
                 }
                 Ok(Done::FloorPlan { sheets: Err(e), .. }) => self.notify_error(ctx, tr_fmt!("Floor plan import failed: {}", e)),

@@ -46,6 +46,7 @@ Brake	ブレーキ
 Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
+Buildings	建物
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
 Busbar	ブスバー
@@ -410,7 +411,10 @@ No scenario named {}	{} という名前のシナリオはありません
 No segment {}	セグメント {} がありません
 No station {}	ステーション {} はありません
 No such PV array	そのPVアレイはありません
+No such building	その建物はありません
+No such level	その階はありません
 No such page	該当するページはありません
+No such roof	その屋根はありません
 No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
@@ -732,6 +736,7 @@ The identifier must not be empty	識別子は空にできません
 The long side of the modules along the rows	モジュールの長辺を列に沿わせる
 The macro needs a name	マクロには名前が必要です
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	全幅と全高を寸法表示（上面図では奥行き。等角図では表示しません）
+The plugin Project management is switched off	プラグイン プロジェクト管理はオフです
 The plugin Sheets is switched off	プラグイン シートはオフです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません

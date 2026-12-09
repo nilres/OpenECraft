@@ -83,3 +83,15 @@ fn the_editor_host_tells_and_shows_what_the_user_looks_at() {
     assert!(host.call("show_items", &args(json!({ "page": "nope" }))).is_err());
     assert!(host.instructions().contains("get_selection"));
 }
+
+#[test]
+fn a_project_of_its_own_keeps_nothing_of_a_failing_change() {
+    let mut prj = demo_project();
+    let before = prj.clone();
+    let failed = Workspace::change(&mut prj, "add_page", &mut |p| {
+        p.pages.clear();
+        Err("refused".into())
+    });
+    assert_eq!(failed, Err("refused".to_string()));
+    assert_eq!(prj, before);
+}

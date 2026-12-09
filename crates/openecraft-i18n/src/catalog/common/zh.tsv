@@ -46,6 +46,7 @@ Brake	制动器
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
+Buildings	建筑
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
 Busbar	母线
@@ -410,7 +411,10 @@ No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
 No station {}	没有站 {}
 No such PV array	没有此光伏阵列
+No such building	没有此建筑
+No such level	没有此楼层
 No such page	该页不存在
+No such roof	没有此屋顶
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
@@ -732,6 +736,7 @@ The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The plugin Project management is switched off	项目管理插件已关闭
 The plugin Sheets is switched off	插件图纸已关闭
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路

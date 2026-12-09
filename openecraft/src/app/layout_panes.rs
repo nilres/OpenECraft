@@ -19,7 +19,20 @@ impl App {
     }
 
     pub(super) fn layout_spaces_pane(&mut self, ui: &mut egui::Ui) {
+        use super::buildings_ui::{buildings_on, buildings_step, Step};
+        self.panel_ui.buildings_off = !buildings_on(&self.plugins);
         self.panel_ui.navigator(ui, self.session.prj.legacy_mut(), &self.parts_db);
+        // New building runs the command of the buildings plugin, as in the Buildings pane.
+        if std::mem::take(&mut self.panel_ui.new_building) {
+            match buildings_step(&mut self.session, &self.plugins, Step::AddBuilding) {
+                Ok(done) => {
+                    if let Some(bi) = done.added.and_then(|id| self.session.prj.layout.buildings.iter().position(|b| b.id == id)) {
+                        self.panel_ui.building_added(&self.session.prj, bi);
+                    }
+                }
+                Err(e) => self.panel_ui.status = e,
+            }
+        }
     }
 
     pub(super) fn layout_properties_pane(&mut self, ui: &mut egui::Ui) {
