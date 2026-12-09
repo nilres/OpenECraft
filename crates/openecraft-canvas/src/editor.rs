@@ -770,11 +770,24 @@ fn holds_drawn_copy(page: &Page, clip: &Clip) -> bool {
         || clip.images.iter().any(|c| g.images().iter().any(|i| (i.a, i.b) == (c.a, c.b)))
 }
 
-/// [`ops::item_bounds`] for drawing: none while the drawn fields of the page are not loaded,
-/// so that a paint never waits on the disk (the front end repaints once they are).
+/// [`ops::item_bounds`] for drawing: a shape, dimension or image only once the drawn fields
+/// of the page are loaded, so that a paint never waits on the disk (the front end repaints
+/// once they are); the other items as always.
 fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
-    page.graphics_ready()?;
-    ops::item_bounds(symbols, page, id)
+    let drawn_kind = !(page.symbols.iter().any(|s| s.id == id)
+        || page.wires.iter().any(|w| w.id == id)
+        || page.texts.iter().any(|t| t.id == id)
+        || page.junctions.iter().any(|j| j.id == id)
+        || page.conn_defs.iter().any(|c| c.id == id)
+        || page.structure_boxes.iter().any(|b| b.id == id)
+        || page.cable_defs.iter().any(|c| c.id == id));
+    if !drawn_kind {
+        return ops::item_bounds(symbols, page, id);
+    }
+    let g = page.graphics_ready()?;
+    g.shapes().iter().find(|s| s.id == id).map(graphics::shape_bounds)
+        .or_else(|| g.dimensions().iter().find(|d| d.id == id).map(graphics::dim_bounds))
+        .or_else(|| g.images().iter().find(|i| i.id == id).map(graphics::image_bounds))
 }
 
 /// The extent of `clip` with the graphics of its symbols, not only their insertion
@@ -1317,8 +1330,21 @@ impl Editor {
 
     /// Hit test: returns the id of the item under `q` (world), preferring texts and
     /// electrical symbols. Decorative symbols stay behind wires and their
-    /// definitions. Items on hidden or locked layers are skipped.
+    /// definitions. Items on hidden or locked layers are skipped. For the pointer of a
+    /// frame (hover, status line): shapes, dimensions and images are hit once their fields
+    /// are loaded, so that it never waits on the disk.
     pub fn hit(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
+        self.hit_with(prj, page_i, q, prj.pages[page_i].graphics_ready())
+    }
+
+    /// [`Self::hit`] for a user action (click, drag start, simulation click): shapes,
+    /// dimensions and images are always hit (their fields load).
+    pub fn hit_for_action(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
+        self.hit_with(prj, page_i, q, Some(prj.pages[page_i].graphics()))
+    }
+
+    /// [`Self::hit`] with the drawn fields `drawn` of the page (none: no drawn item is hit).
+    fn hit_with(&self, prj: &Project, page_i: usize, q: P, drawn: Option<PageGraphics<'_>>) -> Option<u64> {
         let page = &prj.pages[page_i];
         let tol = (8.0 / self.zoom).max(0.4);
         let usable = |layer: &str| graphics::shown(prj, layer, false) && !graphics::locked(prj, layer);
@@ -1372,8 +1398,6 @@ impl Editor {
         if let Some((_, id)) = graphic {
             return Some(id);
         }
-        // Drawn items are hit once their fields are loaded: hit tests never wait on the disk.
-        let drawn = page.graphics_ready();
         if let Some(d) = drawn.and_then(|g| near.of(Kind::Dimension).iter().map(|i| &g.dimensions()[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol))) {
             return Some(d.id);
         }
@@ -1631,7 +1655,7 @@ impl Editor {
         // Right click selects what is under the cursor; the app shows the context menu.
         if self.tool == Tool::Select {
             if resp.secondary_clicked() {
-                if let Some(id) = world.and_then(|w| self.hit(prj, page_i, w)) {
+                if let Some(id) = world.and_then(|w| self.hit_for_action(prj, page_i, w)) {
                     if !self.selection.contains(&id) {
                         self.selection = BTreeSet::from([id]);
                     }
@@ -2725,7 +2749,7 @@ impl Editor {
             // The texts of a single selected symbol are placed on their own; with several
             // selected, dragging a text moves them all.
             let group = handle.filter(|_| self.selection.len() > 1).map(PropHandle::id);
-            let hit = self.hit(prj, page_i, ow).or(group).filter(|_| editable);
+            let hit = self.hit_for_action(prj, page_i, ow).or(group).filter(|_| editable);
             if let Some((turning, pivot)) = turn {
                 self.drag = Drag::Turn { turning, start: direction(pivot, ow), deg: 0.0 };
             } else if let Some(grab) = grip {
@@ -2849,7 +2873,7 @@ impl Editor {
         }
         if resp.clicked_by(PointerButton::Primary) {
             if let Some(w) = world {
-                let hit = self.hit(prj, page_i, w);
+                let hit = self.hit_for_action(prj, page_i, w);
                 if let (true, Some(link)) = (self.gestures.held(Role::OpenLink, mods), hit.and_then(|id| prj.pages[page_i].texts.iter().find(|t| t.id == id)).map(|t| t.link.trim().to_string()).filter(|l| !l.is_empty())) {
                     if openecraft_parts::api::is_web_link(&link) {
                         out.open_url = Some(link);
@@ -3020,7 +3044,7 @@ impl Editor {
 
     /// A click of the select tool at `q`: selects the item there (Shift toggles it).
     fn select_at(&mut self, prj: &Project, page_i: usize, q: P, shift: bool) -> Option<u64> {
-        let hit = self.hit(prj, page_i, q);
+        let hit = self.hit_for_action(prj, page_i, q);
         match hit {
             Some(id) => {
                 if shift {

@@ -2093,19 +2093,29 @@ fn drawn_items_are_hit_framed_and_found_in_a_clip_through_the_graphics_accessors
     pg.graphics_mut().dimensions_mut().push(Dimension { id: 2, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
     pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
     pg.texts.push(TextItem { id: 4, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.symbols.push(coil(5, p(250., 100.), "-K1"));
     let ed = Editor { zoom: 8., ..Default::default() };
-    assert_eq!(ed.hit(&prj, 0, p(10., 15.)), Some(1), "shape outline");
     let line = graphics::dim_geom(&prj.pages[0].graphics().dimensions()[0]).line;
-    assert_eq!(ed.hit(&prj, 0, (line.0 + line.1) * 0.5), Some(2), "dimension line");
-    assert_eq!(ed.hit(&prj, 0, p(120., 115.)), Some(3), "image");
+    for (at, id, what) in [(p(10., 15.), 1, "shape outline"), ((line.0 + line.1) * 0.5, 2, "dimension line"), (p(120., 115.), 3, "image"), (p(250., 100.), 5, "symbol")] {
+        assert_eq!(ed.hit(&prj, 0, at), Some(id), "hover hit: {what}");
+        assert_eq!(ed.hit_for_action(&prj, 0, at), Some(id), "action hit: {what}");
+    }
     let symbols = prj.symbol_table();
     let page = &prj.pages[0];
-    for id in 1..=4 {
-        assert_eq!(ready_bounds(&symbols, page, id), ops::item_bounds(&symbols, page, id), "item {id}");
+    assert_eq!(ready_bounds(&symbols, page, 1), Some(R::from_points(p(10., 10.), p(30., 20.))), "frame of the shape");
+    let dim = ready_bounds(&symbols, page, 2).expect("frame of the dimension");
+    for q in [p(10., 60.), p(50., 60.), line.0, line.1] {
+        assert!(dim.expand(0.001).contains(q), "the frame of the dimension holds its ends and its line");
     }
+    assert_eq!(ready_bounds(&symbols, page, 3), Some(R::from_points(p(100., 100.), p(140., 130.))), "frame of the image");
+    for id in [4, 5] {
+        assert!(ready_bounds(&symbols, page, id).is_some(), "item {id} is framed");
+        assert_eq!(ready_bounds(&symbols, page, id), ops::item_bounds(&symbols, page, id), "item {id} is framed as ops frames it");
+    }
+    assert_eq!(ready_bounds(&symbols, page, 99), None, "no item, no frame");
     let drawn = ops::copy(page, &BTreeSet::from([1, 3]));
-    assert!(holds_copy(page, &drawn) && holds_drawn_copy(page, &drawn));
+    assert!(holds_copy(page, &drawn) && holds_drawn_copy(page, &drawn), "a clip of drawn items on the page holds a drawn copy");
     let text = ops::copy(page, &BTreeSet::from([4]));
     assert!(holds_copy(page, &text), "the text is on the page");
-    assert!(!holds_drawn_copy(page, &text), "a clip without drawn items never reads the drawn fields");
+    assert!(!holds_drawn_copy(page, &text), "a clip without drawn items holds no drawn copy");
 }
