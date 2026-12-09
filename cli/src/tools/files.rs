@@ -10,7 +10,7 @@ use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
 use openecraft_core::storage::{self, file_check, library, merge};
-use openecraft_core::store::{is_split_index, layout, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{is_split_index, layout, split_files, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -106,7 +106,7 @@ impl OnDisk {
         }
         let name = self.name_of(file);
         let hidden = name.split('/').any(|part| part.starts_with('.'));
-        name == self.index || !hidden && name.ends_with(".json") && (name.starts_with("pages/") || name.starts_with("data/") || library::is_file(&name))
+        name == self.index || !hidden && file_check::checked(&name)
     }
 
     /// The JSON files of the project: the index, the pages, the data and the library.
@@ -219,38 +219,35 @@ fn fmt(s: &mut Session, a: &Args) -> Result<Value, String> {
 /// line: the lines as text, then the findings as JSON on the last line.
 fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
     let on = OnDisk::named(Path::new(a.req("path")))?;
-    let mut files = storage::Files::new();
-    for file in on.files() {
-        let name = on.name_of(&file);
-        files.insert(if name == on.index { storage::INDEX.to_string() } else { name }, read(&file)?);
-    }
+    // The files the reader of the project reads, links and hidden files included.
+    let manifest = if layout::is_manifest(&on.opener) { Some(read(&on.opener)?) } else { None };
+    let files = if manifest.is_some() { layout::files_of(&on.opener)? } else { split_files(&on.opener)? };
     // The manifest and the index first: one that does not parse is named with its line, before
     // the check of the version reads them.
-    let manifest = if layout::is_manifest(&on.opener) { Some(read(&on.opener)?) } else { None };
     let mut found: Vec<file_check::Finding> = manifest.and_then(|bytes| file_check::parse_problem(&on.name_of(&on.opener), &bytes)).into_iter().collect();
     let heads = found.is_empty() && files.get(storage::INDEX).is_none_or(|index| file_check::parse_problem(storage::INDEX, index).is_none());
-    if heads {
-        // The files of an older layout are named and grouped otherwise.
-        if !on.is_current()? {
-            return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
-        }
+    // Of a layout not known or older (its files are named and grouped otherwise): only the files
+    // that do not parse.
+    let parse_only = |files: &storage::Files| file_check::check(files, || None).into_iter().filter(|f| f.problem == file_check::Problem::Parse);
+    if heads && on.is_current()? {
         found.extend(file_check::check(&files, || Some(on.open())));
     } else {
-        // Of a layout not known: only the files that do not parse.
-        found.extend(file_check::check(&files, || None).into_iter().filter(|f| f.problem == file_check::Problem::Parse));
+        found.extend(parse_only(&files));
         found.sort();
+        if heads && found.is_empty() {
+            return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
+        }
     }
     if found.is_empty() {
         return Ok(json!({ "files": files.len(), "findings": [] }));
     }
-    let shown = |file: &str| if file == storage::INDEX { on.index.clone() } else { file.to_string() };
+    let shown = |file: &str| if file == storage::INDEX { on.index.clone() } else { file_check::one_line(file) };
     let lines: Vec<String> = found.iter().map(|f| format!("{}:{}: {} ({})", shown(&f.file), f.line, f.message, f.problem.name())).collect();
-    let records: Vec<Value> = found.iter().map(|f| json!({ "file": shown(&f.file), "line": f.line, "problem": f.problem.name(), "message": f.message })).collect();
-    let text = tr_fmt!("Problems in the files of the project ({}):
-{}", found.len(), lines.join("
-"));
-    Err(format!("{text}
-{}", json!({ "files": files.len(), "findings": records })))
+    // The JSON keeps the names as they are; the lines of text escape their control characters.
+    let named = |file: &str| if file == storage::INDEX { on.index.clone() } else { file.to_string() };
+    let records: Vec<Value> = found.iter().map(|f| json!({ "file": named(&f.file), "line": f.line, "problem": f.problem.name(), "message": f.message })).collect();
+    let text = tr_fmt!("Problems in the files of the project ({}):\n{}", found.len(), lines.join("\n"));
+    Err(format!("{text}\n{}", json!({ "files": files.len(), "findings": records })))
 }
 
 /// The name of every object of the project by its id.

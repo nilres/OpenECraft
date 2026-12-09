@@ -469,13 +469,10 @@ impl ProjectFolder {
         let recorded = integrity::read_hashes(fs, dir);
         read_rows(fs, dir, recorded.as_ref(), &mut files, &mut seen)?;
         let mut items = Files::new();
-        for (path, stat) in walk_listed(fs, &dir.join(LIBRARY)) {
-            let rel = rel_path(dir, &path);
-            if library::is_file(&rel) {
-                let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
-                seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
-                items.insert(rel, content);
-            }
+        for (path, stat, rel) in library_items(fs, dir) {
+            let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
+            seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded.as_ref());
+            items.insert(rel, content);
         }
         // Files this app did not write as they are now (all of them without a record): a
         // merge may have left both versions in one, a disk or a copy may have damaged it.
@@ -963,19 +960,52 @@ fn volatile(rel: &str) -> bool {
 /// A read writes nothing into the folder, so the stamps have no time: they are hashed at
 /// the next check (`storage::stamps::now`).
 fn read_rows(fs: &dyn FileSystem, dir: &Path, recorded: Option<&Folded>, files: &mut Files, seen: &mut Seen) -> Result<(), String> {
-    let index = dir.join(INDEX_FILE);
-    let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
-    let mut rows = vec![(index, stat)];
-    for top in ["pages", "data"] {
-        rows.extend(walk_listed(fs, &dir.join(top)));
-    }
-    for (path, stat) in rows {
+    for (path, stat) in rows(fs, dir)? {
         let rel = rel_path(dir, &path);
         let content = fs.read(&path).map_err(|e| cannot_read(&path, &e))?;
         seen.insert(rel.clone(), stamps::stamp(fs, &path, &stat, stamps::hash(&content), None), &content, recorded);
         files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, content);
     }
     Ok(())
+}
+
+/// The split files of the rows the reader takes: `project.json`, `pages/` and `data/`.
+fn rows(fs: &dyn FileSystem, dir: &Path) -> Result<Vec<(PathBuf, Stat)>, String> {
+    let index = dir.join(INDEX_FILE);
+    let stat = fs.stat(&index).map_err(|e| cannot_read(&index, &e))?;
+    let mut rows = vec![(index, stat)];
+    for top in ["pages", "data"] {
+        rows.extend(walk_listed(fs, &dir.join(top)));
+    }
+    Ok(rows)
+}
+
+/// The item files of the library the reader takes, with their paths in the folder.
+fn library_items(fs: &dyn FileSystem, dir: &Path) -> Vec<(PathBuf, Stat, String)> {
+    walk_listed(fs, &dir.join(LIBRARY))
+        .into_iter()
+        .filter_map(|(path, stat)| {
+            let rel = rel_path(dir, &path);
+            library::is_file(&rel).then_some((path, stat, rel))
+        })
+        .collect()
+}
+
+/// The files of the project folder of `manifest` as its reader lists them (the index as
+/// [`storage::INDEX`], the pages, the data and the items of the library), read without the
+/// checks of the reader: for tools that check the files themselves.
+pub fn files_of(manifest: &Path) -> Result<Files, String> {
+    let fs = fsys::native();
+    let dir = folder_of(manifest);
+    let mut files = Files::new();
+    for (path, _) in rows(&*fs, dir)? {
+        let rel = rel_path(dir, &path);
+        files.insert(if rel == INDEX_FILE { storage::INDEX.to_string() } else { rel }, fs.read(&path).map_err(|e| cannot_read(&path, &e))?);
+    }
+    for (path, _, rel) in library_items(&*fs, dir) {
+        files.insert(rel, fs.read(&path).map_err(|e| cannot_read(&path, &e))?);
+    }
+    Ok(files)
 }
 
 /// Version of the folder format. 1 was the split layout 1 without library files; 2 the

@@ -315,6 +315,21 @@ pub(crate) fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String
     Ok(files)
 }
 
+/// The files of the project of `index` as [`read`] lists them, read without finishing a save
+/// that was stopped: for tools that check the files themselves.
+pub fn files_of(index: &Path) -> Result<Files, String> {
+    let fs = &fsys::Native;
+    let (listed, _) = list(fs, index)?;
+    let mut files = Files::new();
+    for file in listed {
+        files.insert(file.name, read_file(fs, &file.path)?);
+    }
+    if !files.contains_key(INDEX) {
+        read_file(fs, index)?;
+    }
+    Ok(files)
+}
+
 /// The files of the project folder as they are now.
 pub fn track(index: &Path) -> Result<Tracked, String> {
     track_in(&fsys::Native, index)

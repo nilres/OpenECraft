@@ -465,3 +465,31 @@ fn check_files_refuses_a_project_of_an_older_version() {
     let err = run(&mut session(), "check_files", json!({ "path": dir.to_str().unwrap() })).unwrap_err();
     assert!(err.contains("older version") && err.contains("check its files"), "{err}");
 }
+
+#[test]
+fn check_files_names_a_file_that_does_not_parse_in_a_project_of_an_older_version() {
+    let dir = demo_as("files-check-older-parse", "demo.oecp");
+    let index = dir.join("demo.oecp");
+    let mut v: Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
+    v["layout"] = (storage::LAYOUT - 1).into();
+    std::fs::write(&index, serde_json::to_vec(&v).unwrap()).unwrap();
+    std::fs::write(dir.join("pages").join("3.json"), b"{\n  \"id\": 3,\n").unwrap();
+    let err = run(&mut session(), "check_files", json!({ "path": dir.to_str().unwrap() })).unwrap_err();
+    let found = findings(&err);
+    assert_eq!(found.len(), 1, "{err}");
+    assert!(found[0]["file"] == "pages/3.json" && found[0]["problem"] == "parse", "{err}");
+}
+
+#[test]
+fn check_files_reads_the_hidden_files_the_reader_of_the_project_reads() {
+    let mut s = session();
+    for (name, file) in [("files-check-hidden-folder", "demo.oecproj"), ("files-check-hidden-split", "demo.oecp")] {
+        let dir = demo_as(name, file);
+        let path = dir.to_str().unwrap();
+        // The reader joins every file of the folder of the devices, a hidden one too.
+        std::fs::write(dir.join("data").join("devices").join(".hidden.json"), b"{ \"a\": ").unwrap();
+        assert!(OnDisk::named(&dir).unwrap().open().is_err(), "{name}");
+        let err = run(&mut s, "check_files", json!({ "path": path })).unwrap_err();
+        assert!(findings(&err).iter().any(|f| f["file"] == "data/devices/.hidden.json" && f["problem"] == "parse"), "{err}");
+    }
+}

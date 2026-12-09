@@ -112,9 +112,10 @@ struct Reader<'a> {
 }
 
 impl Reader<'_> {
-    fn read(text: &[u8]) -> Option<Node> {
+    /// The tree of a text, or the line where the reader stopped.
+    fn read(text: &[u8]) -> Result<Node, usize> {
         let mut r = Reader { text, at: 0, line: 1 };
-        r.value()
+        r.value().ok_or(r.line)
     }
 
     fn space(&mut self) {
@@ -213,7 +214,7 @@ fn id_of(number: &str) -> Option<u64> {
 }
 
 /// Whether a file is read by the check: the JSON files of the project, not its embedded files.
-fn checked(name: &str) -> bool {
+pub fn checked(name: &str) -> bool {
     name == INDEX || name.ends_with(".json") && (name.starts_with("pages/") || name.starts_with("data/") || library::is_file(name))
 }
 
@@ -229,13 +230,19 @@ pub fn parse_problem(name: &str, content: &[u8]) -> Option<Finding> {
     if let Some(line) = conflict_line(content) {
         return Some(Finding { file: name.to_string(), line, problem: Problem::Parse, message: tr("Holds both sides of a merge conflict of git").to_string() });
     }
-    let e = serde_json::from_slice::<serde::de::IgnoredAny>(content).err()?;
+    // Not UTF-8 (a file saved in a code page): at the line of the first byte that is not.
+    if let Err(e) = std::str::from_utf8(content) {
+        let line = content[..e.valid_up_to()].iter().filter(|b| **b == b'\n').count() + 1;
+        return Some(Finding { file: name.to_string(), line, problem: Problem::Parse, message: tr_fmt!("Does not parse as JSON: {}", e) });
+    }
+    // Into values, which checks the escapes of the texts too (a lone `\ud800`).
+    let e = serde_json::from_slice::<serde_json::Value>(content).err()?;
     Some(Finding { file: name.to_string(), line: e.line().max(1), problem: Problem::Parse, message: tr_fmt!("Does not parse as JSON: {}", one_line(&e.to_string())) })
 }
 
 /// A text of a file or an error on one line, its control characters escaped: a finding stays
 /// one line of `file:line: message (kind)`.
-fn one_line(text: &str) -> String {
+pub fn one_line(text: &str) -> String {
     text.chars().flat_map(|c| if c.is_control() { c.escape_default().collect::<Vec<_>>() } else { vec![c] }).collect()
 }
 
@@ -269,19 +276,32 @@ pub fn check(files: &Files, open: impl FnOnce() -> Option<Result<Project, String
             continue;
         }
         // The library items have IDs of their own (UUIDs): only parsed.
-        if !library::is_file(name) {
-            trees.extend(Reader::read(content).map(|tree| (name.as_str(), tree)));
+        if library::is_file(name) {
+            continue;
+        }
+        match Reader::read(content) {
+            Ok(tree) => {
+                trees.insert(name.as_str(), tree);
+            }
+            Err(line) => {
+                out.push(Finding { file: name.clone(), line, problem: Problem::Parse, message: tr("Cannot be read at this line").to_string() });
+                failed.insert(name.as_str());
+            }
         }
     }
     let mut check = Check { files, trees: &trees, failed: &failed, out };
+    check.keys();
     check.places();
     check.ids();
     check.references();
     if failed.is_empty() {
         match open() {
             Some(Ok(prj)) => check.duplicates(&prj),
-            Some(Err(e)) => check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", without_position(&e))),
-            None => {}
+            // A problem named already keeps the project from opening as well: not named twice.
+            Some(Err(e)) if !check.out.iter().any(|f| matches!(f.problem, Problem::Parse | Problem::MalformedId | Problem::MissingObject | Problem::DuplicateId)) => {
+                check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", without_position(&e)))
+            }
+            _ => {}
         }
     }
     let mut out = check.out;
@@ -305,20 +325,34 @@ impl Check<'_> {
 
     /// An ID written as something else than a number (a text, `true`).
     fn malformed(&mut self, name: &str, node: &Node) {
-        let shown = match &node.value {
-            Value::String(text) => quoted(text),
-            Value::Number(number) => number.clone(),
-            Value::Null => "null".into(),
-            Value::Object(_) => "{}".into(),
-            Value::Array(_) => "[]".into(),
-            Value::Bool(value) => value.to_string(),
-        };
-        self.push(name, node.line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", shown));
+        self.push(name, node.line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", malformed_text(node)));
+    }
+
+    /// Keys written twice in an object: the reader of the project keeps one of them (a record of
+    /// a map or a group file, a `duplicate_id`) or refuses the file (`parse`).
+    fn keys(&mut self) {
+        let mut found = Vec::new();
+        for (&name, tree) in self.trees {
+            let records = name.strip_prefix("data/").and_then(|rest| RULES.iter().find(|(field, _)| rest.strip_prefix(field).is_some_and(|end| end.starts_with('/')))).is_some_and(|(_, rule)| matches!(rule, Rule::Map | Rule::Group));
+            tree.walk(&mut |node| {
+                let mut seen = BTreeSet::new();
+                for (key, line, _) in node.members() {
+                    if !seen.insert(key.as_str()) {
+                        let problem = if records && std::ptr::eq(node, tree) { Problem::DuplicateId } else { Problem::Parse };
+                        found.push((name, *line, problem, quoted(key)));
+                    }
+                }
+            });
+        }
+        for (name, line, problem, key) in found {
+            self.push(name, line, problem, tr_fmt!("The key {} is written more than once", key));
+        }
     }
 
     /// Records in the file their key or ID names.
     fn places(&mut self) {
         for (&name, tree) in self.trees {
+            self.item_ids(name, tree);
             if let Some(stem) = page_stem(name) {
                 self.page(name, stem, tree);
                 continue;
@@ -380,19 +414,31 @@ impl Check<'_> {
             self.push(name, tree.line, Problem::MalformedId, tr("The page has no ID").to_string());
             return;
         };
-        for key in PAGE_ITEMS {
-            for id in tree.get(key).map(items).unwrap_or_default().iter().filter_map(|item| item.get("id")) {
-                if number(id).is_none() {
-                    self.malformed(name, id);
-                }
-            }
-        }
         if number(node).is_none() {
             self.malformed(name, node);
         }
         let Some(id) = number(node).and_then(id_of) else { return };
         if stem != id.to_string() {
             self.push(name, node.line, Problem::WrongFile, tr_fmt!("The page {} belongs in {}", id, quoted(&format!("{PAGES}/{id}.json"))));
+        }
+    }
+
+    /// The IDs of the items of a page and its graphics file, and of the enclosures, panel items
+    /// and building levels of the panel layout, written as something else than a number.
+    fn item_ids(&mut self, name: &str, tree: &Node) {
+        let mut bad = Vec::new();
+        {
+            let mut take = |node: &Node| bad.extend(node.get("id").filter(|id| number(id).is_none()).map(|id| (id.line, malformed_text(id))));
+            if page_stem(name).is_some() || graphics_file(name) {
+                PAGE_ITEMS.iter().flat_map(|key| tree.get(key).map(items).unwrap_or_default()).for_each(&mut take);
+            } else if name == LAYOUT_FILE {
+                for path in [&["enclosures"][..], &["enclosures", "items"], &["buildings", "levels"]] {
+                    at_path(tree, path, &mut take);
+                }
+            }
+        }
+        for (line, shown) in bad {
+            self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", shown));
         }
     }
 
@@ -428,9 +474,8 @@ impl Check<'_> {
         let mut clients: BTreeMap<u16, (String, usize, usize)> = BTreeMap::new();
         let mut malformed = Vec::new();
         for (&name, tree) in self.trees.iter().filter(|(name, _)| **name != PROPERTY_DB) {
-            tree.walk(&mut |node| {
-                // An object with nothing but an ID names another one (a structure row of a page).
-                let Some(id) = node.get("id").filter(|_| node.members().len() > 1) else { return };
+            owners(name, tree, &mut |node| {
+                let Some(id) = node.get("id") else { return };
                 let Some(written) = number(id) else { return };
                 match id_of(written) {
                     Some(id) => clients.entry(objectid::client_of(id)).or_insert_with(|| (name.to_string(), node_line(node, "id"), 0)).2 += 1,
@@ -441,11 +486,20 @@ impl Check<'_> {
         for (name, line, written) in malformed {
             self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", written));
         }
-        let without_file = |client: u16| Some(record_path("data/clients", &client.to_string(), false)).filter(|file| client != 0 && !self.files.contains_key(file));
+        // The clients may also be listed whole in `data/clients.json`, which the reader then takes
+        // instead of the folder; one that does not parse names none of them missing.
+        if self.failed.contains(CLIENTS_FILE) {
+            return;
+        }
+        let mut listed = BTreeSet::new();
+        if let Some(tree) = self.trees.get(CLIENTS_FILE) {
+            at_path(tree, &[], &mut |client| listed.extend(client.get("number").and_then(number).and_then(|n| n.parse::<u16>().ok())));
+        }
+        let without_file = |client: u16| Some(record_path("data/clients", &client.to_string(), false)).filter(|file| client != 0 && !listed.contains(&client) && !self.files.contains_key(file));
         let mut found = Vec::new();
         for (&client, (name, line, count)) in &clients {
             if let Some(file) = without_file(client) {
-                found.push((name.clone(), *line, tr_fmt!("An ID of client {}, which has no file {} (IDs of this client in the files: {})", client, quoted(&file), count)));
+                found.push((name.clone(), *line, tr_fmt!("An ID of client {}, which has no file {} ({} IDs of this client in the files)", client, quoted(&file), count)));
             }
         }
         // The client a group file is named after, when no ID of the files is one of it.
@@ -513,11 +567,14 @@ impl Check<'_> {
             }
             // The structure identifiers of pages, report blocks and pre-planning name their rows.
             let Some(rows) = &rows else { continue };
+            // They are the values of the aspects (`function`, `location`, ...), `{"id": <row>}`.
             if page_stem(name).is_some() || name == "data/report_blocks.json" || name == "data/preplanning.json" {
                 tree.walk(&mut |node| {
-                    if let (Some(id), 1) = (node.get("id").and_then(number).and_then(id_of), node.members().len()) {
-                        if id != 0 && !rows.contains(&id) {
-                            missing.push((name, node_line(node, "id"), id, ROW));
+                    for (_, _, value) in node.members().iter().filter(|(key, _, _)| ASPECTS.contains(&key.as_str())) {
+                        if let (Some(id), 1) = (value.get("id").and_then(number).and_then(id_of), value.members().len()) {
+                            if id != 0 && !rows.contains(&id) {
+                                missing.push((name, node_line(value, "id"), id, ROW));
+                            }
                         }
                     }
                 });
@@ -587,8 +644,8 @@ impl Check<'_> {
         }
         let mut places: BTreeMap<u64, Vec<(&str, usize)>> = BTreeMap::new();
         for (&name, tree) in self.trees.iter().filter(|(name, _)| !snapshot(name) && **name != PROPERTY_DB) {
-            tree.walk(&mut |node| {
-                let Some(id) = node.get("id").filter(|_| node.members().len() > 1).and_then(number).and_then(id_of) else { return };
+            owners(name, tree, &mut |node| {
+                let Some(id) = node.get("id").and_then(number).and_then(id_of) else { return };
                 if twice.contains(&id) {
                     places.entry(id).or_default().push((name, node_line(node, "id")));
                 }
@@ -608,6 +665,11 @@ const STRUCTURES: &str = "data/structures.json";
 const LAYOUT_FILE: &str = "data/layout.json";
 /// The properties: their `id`s and those of the bindings of formats are property numbers.
 const PROPERTY_DB: &str = "data/property_db.json";
+/// The clients listed whole, instead of a file each in `data/clients/`.
+const CLIENTS_FILE: &str = "data/clients.json";
+/// The members of a page, a structure box, a report block or a pre-planning segment that name a
+/// structure identifier row.
+const ASPECTS: [&str; 6] = ["assignment", "function", "installation", "location", "other", "product"];
 /// The lists of a page whose items have IDs that are numbers.
 const PAGE_ITEMS: [&str; 7] = ["symbols", "wires", "texts", "shapes", "dimensions", "images", "ref_drawings"];
 // What a reference names that the files lack.
@@ -616,6 +678,41 @@ const ENCLOSURE: &str = tr_const!("Names enclosure {}, which the files do not ha
 const ITEM: &str = tr_const!("Names panel item {}, which the files do not have");
 const LEVEL: &str = tr_const!("Names building level {}, which the files do not have");
 const ROW: &str = tr_const!("Names structure identifier row {}, which the files do not have");
+
+/// A value written where an ID belongs, as a finding shows it.
+fn malformed_text(node: &Node) -> String {
+    match &node.value {
+        Value::String(text) => quoted(text),
+        Value::Number(number) => number.clone(),
+        Value::Null => "null".into(),
+        Value::Object(_) => "{}".into(),
+        Value::Array(_) => "[]".into(),
+        Value::Bool(value) => value.to_string(),
+    }
+}
+
+/// The graphics file of a page (`pages/12.graphics.json`).
+fn graphics_file(name: &str) -> bool {
+    name.starts_with("pages/") && name.ends_with(graphics::EXT)
+}
+
+/// The objects of a file with an ID of their own: those with `id` and more members (an object
+/// with nothing but an ID names another one, a structure row), and every item of the lists of
+/// a page, which leaves out what is at its default (a text at the origin without text).
+fn owners<'a>(name: &str, tree: &'a Node, f: &mut impl FnMut(&'a Node)) {
+    tree.walk(&mut |node| {
+        if node.get("id").is_some() && node.members().len() > 1 {
+            f(node);
+        }
+    });
+    if page_stem(name).is_some() || graphics_file(name) {
+        for item in PAGE_ITEMS.iter().flat_map(|key| tree.get(key).map(items).unwrap_or_default()) {
+            if item.get("id").is_some() && item.members().len() == 1 {
+                f(item);
+            }
+        }
+    }
+}
 
 /// The stem of a page file (`pages/12.json`: `12`); none for another file.
 fn page_stem(name: &str) -> Option<&str> {

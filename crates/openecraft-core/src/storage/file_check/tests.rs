@@ -265,7 +265,7 @@ fn ids_of_a_client_without_its_file_are_named() {
     write(&mut files, "data/cables/order.json", &json!([id_key(id)]));
     let found = run(&files);
     assert_eq!(of(&found, Problem::ClientWithoutFile), vec![format!("{own}:{}", line_of(&files, &own, "\"id\":"))], "{found:?}");
-    assert!(found.iter().any(|f| f.problem == Problem::ClientWithoutFile && f.message.contains("client 3") && f.message.contains(": 1)")), "{found:?}");
+    assert!(found.iter().any(|f| f.problem == Problem::ClientWithoutFile && f.message.contains("client 3") && f.message.contains("(1 ")), "{found:?}");
     // With its file the client is known.
     write(&mut files, "data/clients/3.json", &json!({ "number": 3, "name": "working copy" }));
     assert_eq!(of(&run(&files), Problem::ClientWithoutFile), Vec::<String>::new());
@@ -340,4 +340,98 @@ fn the_reader_keeps_the_lines_of_keys_and_values() {
     assert_eq!(list[0].get("x").and_then(Node::text), Some("q\"}"));
     assert_eq!(numbers(list[0].get("id").unwrap()), vec![(3, 7)]);
     assert_eq!(node_line(&tree, "c"), 6);
+}
+
+#[test]
+fn a_file_that_is_no_utf_8_or_holds_a_lone_surrogate_is_named_and_not_followed() {
+    for (bad, what) in [(b"S\xfcd".as_slice(), "a byte of a code page"), (b"\\ud800".as_slice(), "a lone surrogate")] {
+        let mut files = demo();
+        let text = files[STRUCTURES].clone();
+        // Into the first text of the file.
+        let at = text.windows(4).position(|w| w == b"\": \"").unwrap_or_else(|| panic!("{what}")) + 4;
+        files.insert(STRUCTURES.into(), [&text[..at], bad, &text[at..]].concat());
+        let line = text[..at].iter().filter(|b| **b == b'\n').count() + 1;
+        let found = run(&files);
+        assert_eq!(found.iter().map(|f| (f.file.as_str(), f.line, f.problem)).collect::<Vec<_>>(), vec![(STRUCTURES, line, Problem::Parse)], "{what}: {found:?}");
+    }
+}
+
+#[test]
+fn a_problem_named_already_is_not_named_again_as_a_project_that_does_not_open() {
+    let mut files = demo();
+    let mut index = read(&files, INDEX);
+    index["pages"].as_array_mut().unwrap().push(json!("9301"));
+    write(&mut files, INDEX, &index);
+    let found = run(&files);
+    assert_eq!(found.iter().map(|f| (f.file.as_str(), f.problem)).collect::<Vec<_>>(), vec![(INDEX, Problem::MissingObject)], "{found:?}");
+}
+
+#[test]
+fn clients_listed_whole_have_their_file() {
+    let mut files = demo();
+    let path = file_with(&files, "data/cables/0.");
+    let group = read(&files, &path);
+    let id = objectid::make(3, 5);
+    let mut moved = group.as_object().unwrap().values().next().unwrap().clone();
+    moved["id"] = json!(id);
+    let own = group_path("data/cables", id);
+    write(&mut files, &own, &json!({ id_key(id): moved }));
+    files.remove(&path);
+    write(&mut files, "data/cables/order.json", &json!([id_key(id)]));
+    assert_eq!(of(&run(&files), Problem::ClientWithoutFile).len(), 1);
+    let client = read(&files, "data/clients/0.json");
+    write(&mut files, "data/clients.json", &json!([client, { "number": 3, "name": "working copy" }]));
+    assert_eq!(of(&run(&files), Problem::ClientWithoutFile), Vec::<String>::new());
+}
+
+#[test]
+fn a_key_written_twice_is_named_at_its_second_place() {
+    let mut files = demo();
+    let device = file_with(&files, "data/devices/");
+    let text = String::from_utf8(files[&device].clone()).unwrap();
+    let first = text.lines().nth(1).unwrap().trim().split('"').nth(1).unwrap().to_string();
+    files.insert(device.clone(), format!("{{\n  {}: {{}},\n{}", serde_json::to_string(&first).unwrap(), &text[2..]).into_bytes());
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::DuplicateId), vec![format!("{device}:3")], "{found:?}");
+    assert!(found.iter().any(|f| f.message.contains(&serde_json::to_string(&first).unwrap())), "{found:?}");
+    // Elsewhere the reader refuses the file.
+    let mut files = demo();
+    let page = first_page(&files);
+    let text = String::from_utf8(files[&page].clone()).unwrap();
+    files.insert(page.clone(), text.replacen("{\n", "{\n  \"zz\": 1,\n  \"zz\": 2,\n", 1).into_bytes());
+    assert_eq!(of(&run(&files), Problem::Parse), vec![format!("{page}:3")]);
+}
+
+#[test]
+fn ids_of_a_graphics_file_and_the_panel_layout_written_as_texts_are_named() {
+    let mut files = demo();
+    let page = first_page(&files);
+    let graphics = format!("pages/{}{}", page_stem(&page).unwrap(), graphics::EXT);
+    files.insert(graphics.clone(), b"{\n  \"shapes\": [\n    {\n      \"id\": \"5\",\n      \"kind\": \"Line\"\n    }\n  ]\n}\n".to_vec());
+    let mut layout = read(&files, LAYOUT_FILE);
+    layout["enclosures"][0]["id"] = json!("6");
+    write(&mut files, LAYOUT_FILE, &layout);
+    let found = run(&files);
+    let expected = vec![format!("{graphics}:4"), format!("{LAYOUT_FILE}:{}", line_of(&files, LAYOUT_FILE, "\"id\": \"6\""))];
+    assert_eq!(sorted(of(&found, Problem::MalformedId)), sorted(expected), "{found:?}");
+}
+
+#[test]
+fn an_item_of_a_page_at_its_defaults_is_no_reference_to_a_row() {
+    let mut files = demo();
+    let page = drawn_pages(&files)[0].clone();
+    let mut pg = read(&files, &page);
+    let id = objectid::make(0, 99_998);
+    pg["texts"] = json!([{ "id": id }]);
+    write(&mut files, &page, &pg);
+    let found = run(&files);
+    assert_eq!(of(&found, Problem::MissingObject), Vec::<String>::new(), "{found:?}");
+    // Its ID is one of the page: used twice, it is named at its line.
+    let other = drawn_pages(&files)[1].clone();
+    let mut pg = read(&files, &other);
+    pg["texts"] = json!([{ "id": id }]);
+    write(&mut files, &other, &pg);
+    let found = run(&files);
+    let line = |page: &str| format!("{page}:{}", line_of(&files, page, &format!("\"id\": {id}")));
+    assert_eq!(sorted(of(&found, Problem::DuplicateId)), sorted(vec![line(&page), line(&other)]), "{found:?}");
 }
