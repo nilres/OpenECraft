@@ -61,7 +61,10 @@ tested.
 - National and NFPA symbols share the IEC number and are told apart by their set until the standards of 3.6
   resolve a number.
 - The tree is three levels deep (trade › area › category); deeper segments only sort the entries.
-- No new `Registry` extension point yet: schemes are library data, plugins get them in slice 2.
+- No `Registry` extension point for numbering schemes yet (they are library data; plugins get them in slice 2); the
+  only API addition is `Command::needs_project` / `Registry::without_project` with `needs_project` in the external
+  protocol, default true, allowed only for commands with the effect `read` (`Plugins::add` refuses others), consumed
+  by the editor (File › Start), the command line and the MCP server.
 - `fn.installation_device` (`1.180.10.100`) is the filing place of the installation symbols no specific definition
   stands for (junction and connection boxes, thermostat, bell, smoke detector, …), so that they lie in the installation
   category instead of *General*. `functions::default_for_symbol` still gives these symbols, and the other symbols of

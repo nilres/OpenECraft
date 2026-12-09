@@ -289,9 +289,11 @@ en crée un qui ne se relance que si ces zones changent. Le titre d'un outil est
 en mots (`set_spares` : *Set spares*).
 
 `needs_project` d'une commande vaut `false` pour une commande qui ne lit aucun projet, seulement
-ses propres données (la bibliothèque livrée, comme `library_items`) : la ligne de commande et
-le serveur MCP l'exécutent avant qu'un projet soit ouvert, sur un projet vide ; la valeur par
-défaut est `true`. Un plugin en Rust le dit avec `.without_project()` après `reg.command(…)`.
+ses propres données (la bibliothèque livrée, comme `library_items`) : l'éditeur (Fichier › Départ),
+la ligne de commande et le serveur MCP l'exécutent avant qu'un projet soit ouvert, sur un projet vide
+ensuite abandonné ; la valeur par défaut est `true`. Seule une commande à l'effet `read` peut le
+dire : un plugin qui le déclare pour une autre commande est refusé au chargement, afin qu'aucune
+modification ne se perde sans un mot. Un plugin en Rust le dit avec `.without_project()` après `reg.command(…)` et `.effect(Effect::Read)`.
 
 Chaque commande intégrée d'effet `change` prend le paramètre `start_revision` (`openecraft_api::START_REVISION`, dans la
 description de la commande) : lorsque la modification changerait des pages libérées, l'hôte démarre la révision suivante

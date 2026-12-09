@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Güzergâhların anahtarlar
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	KiCad kartı (.kicad_pcb dosyasının içeriği): dış hattı parçanın boyutunu verir
 KiCad netlist of the board: the content of its .net export	Kartın KiCad net listesi (.net dosyasının içeriği)
 KiCad symbol library: the content of a .kicad_sym	KiCad sembol kütüphanesi (.kicad_sym dosyasının içeriği)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes tarafından adlandırıldığı şekliyle kütüphane öğesi türü, ör. symbol, function_definition, part, plot_frame (bir makro kütüphanesi dosyasındaki makroların numaraları: list_macros)
 Kind: machining, punching or busbar	Tür: machining, punching veya busbar
 Known length of the cable in m (taken instead of the 3D route)	Kablonun m cinsinden bilinen uzunluğu (3D güzergah yerine kullanılır)
 Label shown when the value is asked for	Değer sorulduğunda gösterilen yazı
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Kütüphane öğelerinin numaralandırma şemalarını listeler: tür, segmentler ve ağacın düzeyleri
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler
 Lists the placement schemes with their properties and the number of symbols using them	Yerleştirme şemalarını özellikleri ve bunları kullanan sembol sayısıyla birlikte listeler
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Raporlar�
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Pano yerleşiminin yönlendirilmiş tellerini uç işlemi, durum ve ilerleme ile bir kablolama kontrol listesi olarak listeler
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Segmentleri ağaç sırasına göre yapı, planlanan güç ve planlanmış cihazlarla birlikte şemadaki durumlarıyla listeler
 Lists the settings with their value and the level it comes from	Ayarları değerleri ve değerin geldiği düzeyle listeler
+Lists the shipped library items of a kind with their item numbers, in number order	Bir türün birlikte gelen kütüphane öğelerini öğe numaralarıyla numara sırasına göre listeler
 Lists the simulation scenarios of the project with their steps	Projenin simülasyon senaryolarını adımlarıyla birlikte listeler
 Lists the source and target languages of the project texts with the number of untranslated lines	Proje metinlerinin kaynak ve hedef dillerini çevrilmemiş satır sayısıyla listeler
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Yapı yönetimini listeler: sayfaların yönleri, tanımlı ve kullanılan tanımlayıcılar, çalışma alanları
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	İndeksli değer sayısı (0 = tek
 Number of rows	Satır sayısı
 Number of the control point along the route, from 1	Güzergâh boyunca ara noktanın numarası, 1'den başlar
 Number of the control point along the route, from 1 (all if missing)	Güzergâh boyunca ara noktanın numarası, 1'den başlar (yoksa tümü)
+Numbering schemes of the library items and the shipped items in number order	Kütüphane öğelerinin numaralandırma şemaları ve numara sırasına göre birlikte gelen öğeler
 Numbers the pages with a start value and step; released pages keep their name	Sayfaları başlangıç değeri ve adımla numaralandırır; yayımlanmış sayfalar adlarını korur
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Bir şeridin klemenslerini şerit sırasına göre 1 … n olarak numaralandırır; PE gibi sayısal olmayan tanımlar kalır
 Numbers the wires by the numbering scheme of the project	Telleri projenin numaralandırma şemasına göre numaralandırır
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Yalnızca bu dile çevirisi 
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
+Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Yalnızca bu düzeyden gelen ayarlar: default, company, workstation, user veya project
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Fiş etiketi, ör. -X10
 Plugin id '{}' is not snake_case	'{}' eklenti kimliği snake_case değil
 Plugin {} is loaded twice	{} eklentisi iki kez yüklendi
 Plugin {} needs a newer OpenECraft (API {})	{} eklentisi daha yeni bir OpenECraft gerektiriyor (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Eklenti {}: {} komutu proje gerektirmiyor ancak onu değiştirebilir; proje olmadan yalnızca etkisi read olan bir komut çalışabilir
 Plugin {}: the name '{}' is invalid or already taken	{} eklentisi: '{}' adı geçersiz veya zaten kullanılıyor
 Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri

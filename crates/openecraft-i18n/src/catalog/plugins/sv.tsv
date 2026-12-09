@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Nycklar för dragningarna, 
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	KiCad-kretskort (innehållet i .kicad_pcb-filen): dess kontur ger artikelns storlek
 KiCad netlist of the board: the content of its .net export	Kretskortets KiCad-nätlista (innehållet i .net-filen)
 KiCad symbol library: the content of a .kicad_sym	KiCad-symbolbibliotek (innehållet i .kicad_sym-filen)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Typ av biblioteksobjekt som list_numbering_schemes kallar den, t.ex. symbol, function_definition, part, plot_frame (numren på makrona i en makrobiblioteksfil: list_macros)
 Kind: machining, punching or busbar	Typ: machining, punching eller busbar
 Known length of the cable in m (taken instead of the 3D route)	Känd längd på kabeln i m (används i stället för 3D-dragningen)
 Label shown when the value is asked for	Etikett som visas när värdet efterfrågas
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listar märkningsschemana för märkningsprogram (inbyggda och projektets) och det valda
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listar bokstavskodsklasserna med symbolernas bokstäver och deras kod i projektets schema
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listar skåpens monteringsplan med deras ytor, plåtar och distanser
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Listar numreringsschemana för biblioteksobjekten: typ, segment och trädets nivåer
 Lists the page templates (built-in and the project's own)	Listar sidmallarna (inbyggda och projektets egna)
 Lists the pages of the project	Listar projektets sidor
 Lists the placement schemes with their properties and the number of symbols using them	Listar placeringsschemana med deras egenskaper och antalet symboler som använder dem
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Listar ra
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Listar skåplayoutens dragna ledningar som en inkopplingschecklista med ändbehandling, status och förlopp
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Listar segmenten i trädordning med struktur, planerad effekt och de planerade apparaterna med deras status i kretsschemat
 Lists the settings with their value and the level it comes from	Listar inställningarna med deras värde och nivån det kommer från
+Lists the shipped library items of a kind with their item numbers, in number order	Listar de medföljande biblioteksobjekten av en typ med deras objektnummer, i nummerordning
 Lists the simulation scenarios of the project with their steps	Listar projektets simuleringsscenarier med deras steg
 Lists the source and target languages of the project texts with the number of untranslated lines	Listar käll- och målspråken för projekttexterna med antalet oöversatta rader
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Listar strukturhanteringen: sidornas aspekter, definierade och använda beteckningar, arbetsområden
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	Antal indexerade värden (0 = ett 
 Number of rows	Antal rader
 Number of the control point along the route, from 1	Stödpunktens nummer längs dragningen, från 1
 Number of the control point along the route, from 1 (all if missing)	Stödpunktens nummer längs dragningen, från 1 (alla om det saknas)
+Numbering schemes of the library items and the shipped items in number order	Numreringsscheman för biblioteksobjekten och de medföljande objekten i nummerordning
 Numbers the pages with a start value and step; released pages keep their name	Numrerar sidorna med ett startvärde och ett steg; frisläppta sidor behåller sitt namn
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numrerar plintarna i en plintrad 1 … n i plintradsordning; icke-numeriska beteckningar som PE behålls
 Numbers the wires by the numbering scheme of the project	Numrerar ledningarna enligt projektets numreringsschema
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Endast rader utan översätt
 Only list the new tags, change nothing	Lista endast de nya beteckningarna, ändra ingenting
 Only shows the package, no job is recorded	Visar bara paketet, ingen order registreras
 Only shows what would change	Visar bara vad som skulle ändras
+Only the items whose number starts with these segments, e.g. 1.10	Bara objekten vars nummer börjar med dessa segment, t.ex. 1.10
 Only the pages of this work area (list_structure)	Endast sidorna i det här arbetsområdet (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Bara inställningarna som kommer från denna nivå: default, company, workstation, user eller project
 Only these identifying letters (separated by commas, e.g. K,Q)	Endast de här kodbokstäverna (åtskilda med kommatecken, t.ex. K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Kontaktdonsbeteckning, t.ex. -X10
 Plugin id '{}' is not snake_case	Plugin-ID '{}' är inte snake_case
 Plugin {} is loaded twice	Plugin {} är inläst två gånger
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} kräver en nyare OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Insticksprogram {}: kommandot {} behöver inget projekt men kan ändra det; bara ett kommando med effekten read kan köras utan projekt
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: namnet '{}' är ogiltigt eller används redan
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Kontaktdon och deras stift

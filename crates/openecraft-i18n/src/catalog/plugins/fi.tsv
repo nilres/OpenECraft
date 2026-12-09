@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Reittien avaimet pilkuin er
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	KiCad-piirilevy (.kicad_pcb-tiedoston sisältö): sen ääriviiva antaa osan koon
 KiCad netlist of the board: the content of its .net export	Piirilevyn KiCad-netlista (.net-tiedoston sisältö)
 KiCad symbol library: the content of a .kicad_sym	KiCad-symbolikirjasto (.kicad_sym-tiedoston sisältö)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Kirjaston nimikkeen laji siten kuin list_numbering_schemes sen nimeää, esim. symbol, function_definition, part, plot_frame (makrokirjastotiedoston makrojen numerot: list_macros)
 Kind: machining, punching or busbar	Laji: machining, punching tai busbar
 Known length of the cable in m (taken instead of the 3D route)	Kaapelin tunnettu pituus metreinä m (käytetään 3D-reitin sijaan)
 Label shown when the value is asked for	Merkintä, joka näytetään arvoa kysyttäessä
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Luettelee merkintäohjelmien merkintäskeemat (sisäiset ja projektin) ja valitun skeeman
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Luettelee kirjaintunnusten luokat, niiden symbolien kirjaimet ja niiden tunnuksen projektin skeemassa
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Luettelee kaappien asennustasot pintoineen, levyineen ja välitappeineen
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Luettelee kirjaston nimikkeiden numerointikaaviot: laji, segmentit ja puun tasot
 Lists the page templates (built-in and the project's own)	Luettelee sivumallit (sisäiset ja projektin omat)
 Lists the pages of the project	Luettelee projektin sivut
 Lists the placement schemes with their properties and the number of symbols using them	Luettelee sijoitteluskeemat ominaisuuksineen sekä niitä käyttävien symbolien määrän
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Luettelee
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Luettelee kaappiasennuksen reititetyt johdot johdotuksen tarkistuslistana pään käsittelyineen, tiloineen ja edistymisineen
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Luettelee segmentit puujärjestyksessä rakenteen, suunnitellun tehon ja suunniteltujen laitteiden kanssa sekä niiden tilan piirikaaviossa
 Lists the settings with their value and the level it comes from	Luettelee asetukset arvoineen ja tason, josta arvo tulee
+Lists the shipped library items of a kind with their item numbers, in number order	Luettelee yhden lajin toimitetut kirjaston nimikkeet nimikenumeroineen numerojärjestyksessä
 Lists the simulation scenarios of the project with their steps	Luettelee projektin simulaatioskenaariot askelineen
 Lists the source and target languages of the project texts with the number of untranslated lines	Luettelee projektin tekstien lähde- ja kohdekielet sekä kääntämättömien rivien määrän
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Luettelee rakennetunnusten hallinnan: sivujen aspektit, määritetyt ja käytetyt tunnukset, työalueet
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	Indeksoitujen arvojen määrä (0 
 Number of rows	Rivien määrä
 Number of the control point along the route, from 1	Ohjauspisteen numero reitin varrella, alkaen 1:stä
 Number of the control point along the route, from 1 (all if missing)	Ohjauspisteen numero reitin varrella, alkaen 1:stä (kaikki, jos puuttuu)
+Numbering schemes of the library items and the shipped items in number order	Kirjaston nimikkeiden numerointikaaviot ja toimitetut nimikkeet numerojärjestyksessä
 Numbers the pages with a start value and step; released pages keep their name	Numeroi sivut alkuarvolla ja askeleella; vapautetut sivut säilyttävät nimensä
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numeroi riman riviliittimet 1 … n riman järjestyksessä; muut kuin numeeriset nimitykset, kuten PE, säilyvät
 Numbers the wires by the numbering scheme of the project	Numeroi johdot projektin numerointimallin mukaan
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Vain rivit, joilla ei ole k�
 Only list the new tags, change nothing	Luettele vain uudet tunnukset, älä muuta mitään
 Only shows the package, no job is recorded	Näyttää vain paketin, työtä ei kirjata
 Only shows what would change	Näyttää vain, mikä muuttuisi
+Only the items whose number starts with these segments, e.g. 1.10	Vain nimikkeet, joiden numero alkaa näillä segmenteillä, esim. 1.10
 Only the pages of this work area (list_structure)	Vain tämän työalueen sivut (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Vain tältä tasolta tulevat asetukset: default, company, workstation, user tai project
 Only these identifying letters (separated by commas, e.g. K,Q)	Vain nämä tunnuskirjaimet (pilkuilla erotettuina, esim. K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Pistoliittimen tunnus, esim. -X10
 Plugin id '{}' is not snake_case	Laajennuksen ID '{}' ei ole snake_case-muotoinen
 Plugin {} is loaded twice	Laajennus {} on ladattu kahdesti
 Plugin {} needs a newer OpenECraft (API {})	Laajennus {} vaatii uudemman OpenECraftin (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Laajennus {}: komento {} ei tarvitse projektia mutta voi muuttaa sitä; vain komento, jonka vaikutus on read, voi toimia ilman projektia
 Plugin {}: the name '{}' is invalid or already taken	Laajennus {}: nimi '{}' on virheellinen tai jo käytössä
 Plugin {}: {}	Laajennus {}: {}
 Plugs and their pins	Pistoliittimet ja niiden nastat

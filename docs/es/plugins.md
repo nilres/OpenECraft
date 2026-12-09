@@ -287,9 +287,11 @@ ejecuta de nuevo cuando cambian esas áreas. El título de una herramienta es su
 (`set_spares`: *Set spares*).
 
 `needs_project` de un comando es `false` para uno que no lee ningún proyecto, solo datos propios
-(la biblioteca suministrada, como `library_items`): la línea de comandos y el servidor MCP lo
-ejecutan antes de que haya un proyecto abierto, sobre un proyecto vacío; el valor por defecto
-es `true`. Un plugin en Rust lo dice con `.without_project()` después de `reg.command(…)`.
+(la biblioteca suministrada, como `library_items`): el editor (Archivo › Inicio), la línea de comandos y
+el servidor MCP lo ejecutan antes de que haya un proyecto abierto, sobre un proyecto vacío que luego
+se descarta; el valor por defecto es `true`. Solo un comando con el efecto `read` puede decirlo: un
+plugin que lo declara para otro comando se rechaza al cargarlo, para que ningún cambio se pierda sin
+aviso. Un plugin en Rust lo dice con `.without_project()` después de `reg.command(…)` y `.effect(Effect::Read)`.
 
 Cada comando integrado con el efecto `change` toma el parámetro `start_revision` (`openecraft_api::START_REVISION`, en la
 descripción del comando): cuando el cambio editaría páginas liberadas, el host inicia la revisión siguiente justo para

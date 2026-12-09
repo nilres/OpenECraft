@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Ключі трас чер�
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Плата KiCad (вміст файлу .kicad_pcb): її контур визначає розмір виробу
 KiCad netlist of the board: the content of its .net export	Список з’єднань KiCad плати (вміст файлу .net)
 KiCad symbol library: the content of a .kicad_sym	Бібліотека символів KiCad (вміст файлу .kicad_sym)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Вид елемента бібліотеки, як його називає list_numbering_schemes, напр. symbol, function_definition, part, plot_frame (номери макросів файлу бібліотеки макросів: list_macros)
 Kind: machining, punching or busbar	Тип: machining, punching або busbar
 Known length of the cable in m (taken instead of the 3D route)	Відома довжина кабелю в m (береться замість 3D-траси)
 Label shown when the value is asked for	Мітка, що показується під час запиту значення
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Перелічує схеми маркування для програм маркування (вбудовані та проєкту) і вибрану схему
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Виводить класи літерних кодів з літерами їхніх символів і їхнім кодом у системі проєкту
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перелічує монтажні площини шаф з їхніми поверхнями, листами та стійками
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Перелічує схеми нумерації елементів бібліотеки: вид, сегменти й рівні дерева
 Lists the page templates (built-in and the project's own)	Перелічує шаблони сторінок (вбудовані та власні шаблони проєкту)
 Lists the pages of the project	Перелічує сторінки проєкту
 Lists the placement schemes with their properties and the number of symbols using them	Перелічує схеми розміщення з їхніми властивостями та кількістю символів, що їх використовують
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Пере�
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Перелічує прокладені проводи компонування шафи як контрольний список монтажу з обробкою кінців, станом і ходом виконання
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Перелічує сегменти в порядку дерева зі структурою, запланованою потужністю та запланованими пристроями з їхнім станом на схемі
 Lists the settings with their value and the level it comes from	Перелічує налаштування з їхнім значенням і рівнем, з якого воно походить
+Lists the shipped library items of a kind with their item numbers, in number order	Перелічує постачені елементи бібліотеки одного виду з їхніми номерами елементів у порядку номерів
 Lists the simulation scenarios of the project with their steps	Перелічує сценарії симуляції проєкту з їхніми кроками
 Lists the source and target languages of the project texts with the number of untranslated lines	Перелічує мову оригіналу та цільові мови текстів проєкту з кількістю неперекладених рядків
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Показує керування структурою: аспекти сторінок, визначені та використані позначення, робочі області
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	Кількість індексо�
 Number of rows	Кількість рядків
 Number of the control point along the route, from 1	Номер опорної точки вздовж траси, починаючи з 1
 Number of the control point along the route, from 1 (all if missing)	Номер опорної точки вздовж траси, починаючи з 1 (усі, якщо не вказано)
+Numbering schemes of the library items and the shipped items in number order	Схеми нумерації елементів бібліотеки й постачені елементи в порядку номерів
 Numbers the pages with a start value and step; released pages keep their name	Нумерує сторінки з початковим значенням і кроком; затверджені сторінки зберігають назву
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Нумерує клеми колодки 1 … n у порядку колодки; нечислові позначення, як-от PE, зберігаються
 Numbers the wires by the numbering scheme of the project	Нумерує проводи за схемою нумерації проєкту
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Лише рядки без �
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
+Only the items whose number starts with these segments, e.g. 1.10	Лише елементи, номер яких починається з цих сегментів, напр. 1.10
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Лише налаштування цього рівня: default, company, workstation, user або project
 Only these identifying letters (separated by commas, e.g. K,Q)	Лише ці літерні коди (через кому, напр. K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Позначення штекера, напр. -X10
 Plugin id '{}' is not snake_case	Ідентифікатор плагіна '{}' не у форматі snake_case
 Plugin {} is loaded twice	Плагін {} завантажено двічі
 Plugin {} needs a newer OpenECraft (API {})	Плагіну {} потрібна новіша версія OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Плагін {}: команді {} не потрібен проєкт, але вона може його змінити; без проєкту може виконуватися лише команда з ефектом read
 Plugin {}: the name '{}' is invalid or already taken	Плагін {}: назва '{}' недійсна або вже зайнята
 Plugin {}: {}	Плагін {}: {}
 Plugs and their pins	Штекери та їхні контакти

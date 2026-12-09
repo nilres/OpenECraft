@@ -287,9 +287,11 @@ läuft, wenn sich diese Bereiche ändern. Der Titel eines Werkzeugs ist sein Nam
 in Wörtern (`set_spares`: *Set spares*).
 
 `needs_project` eines Befehls ist `false` für einen, der kein Projekt liest, nur eigene Daten
-(die mitgelieferte Bibliothek, wie `library_items`): Kommandozeile und MCP-Server führen ihn
-aus, bevor ein Projekt geöffnet ist, auf einem leeren Projekt; der Standard ist `true`. Ein
-Plugin in Rust sagt es mit `.without_project()` nach `reg.command(…)`.
+(die mitgelieferte Bibliothek, wie `library_items`): Editor (Datei › Start), Kommandozeile und
+MCP-Server führen ihn aus, bevor ein Projekt geöffnet ist, auf einem leeren Projekt, das danach
+verworfen wird; der Standard ist `true`. Nur ein Befehl mit der Wirkung `read` darf das sagen: ein
+Plugin, das es für einen anderen Befehl angibt, wird beim Laden abgelehnt, damit keine Änderung
+wortlos verloren geht. Ein Plugin in Rust sagt es mit `.without_project()` nach `reg.command(…)` und `.effect(Effect::Read)`.
 
 Jeder eingebaute Befehl mit der Wirkung `change` hat den Parameter `start_revision` (`openecraft_api::START_REVISION`, in der
 Beschreibung des Befehls): Würde die Änderung freigegebene Seiten bearbeiten, startet der Host die nächste Revision genau

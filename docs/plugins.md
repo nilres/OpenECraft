@@ -291,9 +291,11 @@ runs again only when its slice of the project (what `read` returns) changes; `.c
 after `reg.check(…)` makes one that runs again only when those areas change. The title of a tool is its name as words (`set_spares`: *Set spares*).
 
 `needs_project` of a command is `false` for one that reads no project, only data of its own
-(the shipped library, as `library_items` does): the command line and the MCP server run it
-before a project is open, on an empty project; the default is `true`. A plugin in Rust says
-it with `.without_project()` after `reg.command(…)`.
+(the shipped library, as `library_items` does): the editor (File › Start), the command line and
+the MCP server run it before a project is open, on an empty project that is then thrown away;
+the default is `true`. Only a command with the effect `read` may say so: a plugin that declares
+it for another command is refused when it is loaded, so that no change is lost without a word.
+A plugin in Rust says it with `.without_project()` after `reg.command(…)` and `.effect(Effect::Read)`.
 
 Every built-in command with the effect `change` takes the parameter `start_revision` (`openecraft_api::START_REVISION`, in the
 description of the command): when the change would edit released pages, the host starts the next revision for exactly

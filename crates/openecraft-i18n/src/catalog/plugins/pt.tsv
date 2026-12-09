@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Chaves das rotas, separadas
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Placa do KiCad (conteúdo do arquivo .kicad_pcb): seu contorno define o tamanho da peça
 KiCad netlist of the board: the content of its .net export	Netlist do KiCad da placa (conteúdo do arquivo .net)
 KiCad symbol library: the content of a .kicad_sym	Biblioteca de símbolos do KiCad (conteúdo do arquivo .kicad_sym)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Tipo de item de biblioteca como list_numbering_schemes o chama, ex.: symbol, function_definition, part, plot_frame (os números das macros de um arquivo de biblioteca de macros: list_macros)
 Kind: machining, punching or busbar	Tipo: machining, punching ou busbar
 Known length of the cable in m (taken instead of the 3D route)	Comprimento conhecido do cabo em m (usado em vez da rota 3D)
 Label shown when the value is asked for	Rótulo exibido quando o valor é solicitado
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Lista os esquemas de etiquetagem para programas de marcação (integrados e do projeto) e o selecionado
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Lista as classes do código de letras com as letras dos seus símbolos e o seu código no esquema do projeto
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Lista os planos de montagem dos armários com suas faces, chapas e espaçadores
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Lista os esquemas de numeração dos itens de biblioteca: tipo, segmentos e os níveis da árvore
 Lists the page templates (built-in and the project's own)	Lista os modelos de página (integrados e os próprios do projeto)
 Lists the pages of the project	Lista as páginas do projeto
 Lists the placement schemes with their properties and the number of symbols using them	Lista os esquemas de posicionamento com suas propriedades e o número de símbolos que os utilizam
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Lista os 
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Lista os fios roteados do layout do painel como lista de verificação de fiação com tratamento da extremidade, estado e progresso
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Lista os segmentos em ordem de árvore com estrutura, potência planejada e os dispositivos planejados com seu estado no esquema elétrico
 Lists the settings with their value and the level it comes from	Lista as configurações com seu valor e o nível de onde ele vem
+Lists the shipped library items of a kind with their item numbers, in number order	Lista os itens de biblioteca fornecidos de um tipo com seus números de item, em ordem de número
 Lists the simulation scenarios of the project with their steps	Lista os cenários de simulação do projeto com seus passos
 Lists the source and target languages of the project texts with the number of untranslated lines	Lista os idiomas de origem e de destino dos textos do projeto com o número de linhas não traduzidas
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Lista o gerenciamento de estruturas: aspectos das páginas, identificadores definidos e usados, áreas de trabalho
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	Número de valores indexados (0 = 
 Number of rows	Número de linhas
 Number of the control point along the route, from 1	Número do ponto de passagem ao longo da rota, a partir de 1
 Number of the control point along the route, from 1 (all if missing)	Número do ponto de passagem ao longo da rota, a partir de 1 (todos se omitido)
+Numbering schemes of the library items and the shipped items in number order	Esquemas de numeração dos itens de biblioteca e os itens fornecidos em ordem de número
 Numbers the pages with a start value and step; released pages keep their name	Numera as páginas com um valor inicial e um passo; páginas liberadas mantêm seu nome
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Numera os bornes de uma régua de 1 … n na ordem da régua; designações não numéricas, como PE, permanecem
 Numbers the wires by the numbering scheme of the project	Numera os fios conforme o esquema de numeração do projeto
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Apenas linhas sem tradução
 Only list the new tags, change nothing	Somente listar os novos identificadores, não alterar nada
 Only shows the package, no job is recorded	Somente mostra o pacote, nenhuma ordem é registrada
 Only shows what would change	Somente mostra o que mudaria
+Only the items whose number starts with these segments, e.g. 1.10	Somente os itens cujo número começa com estes segmentos, ex.: 1.10
 Only the pages of this work area (list_structure)	Apenas as páginas desta área de trabalho (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Só as configurações que vêm deste nível: default, company, workstation, user ou project
 Only these identifying letters (separated by commas, e.g. K,Q)	Somente estas letras de identificação (separadas por vírgulas, por exemplo, K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Identificador do plugue, por exemplo, -X10
 Plugin id '{}' is not snake_case	O ID de plug-in '{}' não está em snake_case
 Plugin {} is loaded twice	O plug-in {} foi carregado duas vezes
 Plugin {} needs a newer OpenECraft (API {})	O plug-in {} precisa de um OpenECraft mais recente (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: o comando {} não precisa de projeto, mas pode alterá-lo; apenas um comando com o efeito read pode ser executado sem projeto
 Plugin {}: the name '{}' is invalid or already taken	Plug-in {}: o nome '{}' é inválido ou já está em uso
 Plugin {}: {}	Plug-in {}: {}
 Plugs and their pins	Plugues e seus pinos

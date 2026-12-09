@@ -443,6 +443,7 @@ Keys of the routes, comma separated (all if missing)	Klíče tras oddělené č�
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Deska KiCad (obsah souboru .kicad_pcb): její obrys určuje velikost artiklu
 KiCad netlist of the board: the content of its .net export	Seznam sítí KiCad desky (obsah souboru .net)
 KiCad symbol library: the content of a .kicad_sym	Knihovna symbolů KiCad (obsah souboru .kicad_sym)
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Druh položky knihovny, jak jej uvádí list_numbering_schemes, např. symbol, function_definition, part, plot_frame (čísla maker souboru knihovny maker: list_macros)
 Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
 Label shown when the value is asked for	Popisek zobrazený při dotazu na hodnotu
@@ -509,6 +510,7 @@ Lists the items of the panel layout in mounting order with place, size, part and
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Vypíše třídy písmenných kódů s písmeny jejich symbolů a jejich kódem v systému projektu
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Vypíše schémata číslování položek knihovny: druh, segmenty a úrovně stromu
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the pages of the project	Vypíše stránky projektu
 Lists the placement schemes with their properties and the number of symbols using them	Vypíše schémata umístění s jejich vlastnostmi a počtem symbolů, které je používají
@@ -526,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	Vypíše 
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Vypíše vedené vodiče rozvržení rozváděče jako kontrolní seznam zapojení s úpravou konců, stavem a postupem
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Vypíše segmenty ve stromovém pořadí se strukturou, plánovaným výkonem a plánovanými přístroji s jejich stavem ve schématu
 Lists the settings with their value and the level it comes from	Vypíše nastavení s jejich hodnotou a úrovní, ze které pochází
+Lists the shipped library items of a kind with their item numbers, in number order	Vypíše dodávané položky knihovny jednoho druhu s jejich čísly položek, v pořadí čísel
 Lists the simulation scenarios of the project with their steps	Vypíše scénáře simulace projektu s jejich kroky
 Lists the source and target languages of the project texts with the number of untranslated lines	Vypíše zdrojový a cílové jazyky textů projektu s počtem nepřeložených řádků
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Vypíše správu struktury: aspekty stránek, definované a použité identifikátory, pracovní oblasti
@@ -696,6 +699,7 @@ Number of indexed values (0 = a single value)	Počet indexovaných hodnot (0 = j
 Number of rows	Počet řádků
 Number of the control point along the route, from 1	Číslo průchozího bodu podél trasy, od 1
 Number of the control point along the route, from 1 (all if missing)	Číslo průchozího bodu podél trasy, od 1 (všechny, pokud chybí)
+Numbering schemes of the library items and the shipped items in number order	Schémata číslování položek knihovny a dodávané položky v pořadí čísel
 Numbers the pages with a start value and step; released pages keep their name	Očísluje stránky s počáteční hodnotou a krokem; uvolněné stránky si ponechají název
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Očísluje svorky svorkovnice 1 … n v pořadí svorkovnice; nečíselná označení jako PE zůstanou
 Numbers the wires by the numbering scheme of the project	Očísluje vodiče podle schématu číslování projektu
@@ -714,6 +718,7 @@ Only lines without a translation into this language	Jen řádky bez překladu do
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
+Only the items whose number starts with these segments, e.g. 1.10	Jen položky, jejichž číslo začíná těmito segmenty, např. 1.10
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
@@ -817,6 +822,7 @@ Plug tag, e.g. -X10	Označení konektoru, např. -X10
 Plugin id '{}' is not snake_case	ID pluginu '{}' není snake_case
 Plugin {} is loaded twice	Plugin {} je načten dvakrát
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} vyžaduje novější OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: příkaz {} nepotřebuje projekt, ale může ho změnit; bez projektu může běžet jen příkaz s účinkem read
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: název '{}' je neplatný nebo již použitý
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Konektory a jejich kolíky

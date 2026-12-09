@@ -190,7 +190,7 @@ the entries), the macros by their category paths.
 - **Macros are numbered by their name path:** the levels of the category, separated by ` / ` with blanks (a slash
   without blanks, `I/O modules`, stays part of the level), then the name as one segment, dots and all, such as
   `Motors.Star-delta.Fan` for the macro `Fan` of the category `Motors / Star-delta`; the last segment of a macro number
-  is always the whole name, so the number of `Fan 1.5 kW` shows a dot that is no level. The name is the macro's key
+  is always the whole name, so the number of `Fan 1.5 kW` shows a dot that is no level. The name, blanks and all, is the macro's key
   in its library, so no two macros have the same number; printed, a name with dots can read like a deeper path
   (`A` › `B.C` and `A` › `B` › `C` both print `A.B.C`), so the Insert center shows the number in its node and
   `list_macros` gives the name beside it. No macro of the macro library is shipped; the 3D macros of the panel layout
@@ -206,5 +206,7 @@ the entries), the macros by their category paths.
 - **Command line and MCP:** `list_numbering_schemes` and `library_items` of the plugin `numbering`, which need no open
   project; the prefix of `library_items` is compared as text at a dot, so a printed part number or the start of one
   finds the part, and a symbol record names its set. `list_macros` gives the numbers of a macro library file.
-- **Search:** the Insert center finds an entry by its texts, the titles of the nodes it lies in and, for a search of
-  two segments or more (`1.10`), by the start of its number; a digit alone would find a whole trade.
+- **Search:** the Insert center finds an entry by its texts, the titles of the nodes it lies in (and a symbol by the title
+  of its symbol category) and, word by word, by its number: a word with a dot is the start of the number in whole
+  segments (`1.10`, any case) or a pattern with `*` / `?`, so `1.10.20 nc` finds the NC contacts; a digit alone would
+  find a whole trade.
