@@ -1847,6 +1847,8 @@ The library holds {} macros; name one	라이브러리에 매크로가 {}개 있�
 The loop does not end within a cycle	루프가 한 사이클 안에 끝나지 않습니다
 The macro box has no items left	매크로 박스에 남은 항목이 없습니다
 The next free id is already in use	다음 사용 가능한 ID가 이미 사용 중입니다
+The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
+The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
 The page needs a number	페이지에는 번호가 필요합니다
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{}의 페이지가 가득 찼습니다: 3로 회로의 다음 스위치는 같은 페이지에 그려야 합니다

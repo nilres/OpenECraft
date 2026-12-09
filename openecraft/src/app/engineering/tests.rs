@@ -50,3 +50,26 @@ fn a_designation_typed_in_the_strip_window_refits_a_placed_strip() {
     let w = prj.layout.enclosures[ei].item(item).unwrap().w;
     assert!((w - after).abs() < 0.01, "placed {w}, blocks {after}");
 }
+
+#[test]
+fn the_values_typed_in_the_macro_list_survive_the_question_about_the_definitions() {
+    use openecraft_core::properties::{AcceptProperties, PropDef};
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.accept_properties_from_macros = AcceptProperties::Ask;
+    app.replace_project(prj, None);
+    let mut m = macros::from_page(&app.session.prj.pages[2], "Control");
+    m.page_description = "Control {NAME}".into();
+    m.properties.push(PropDef { key: "user.colour_code".into(), name: "Colour code".into(), ..Default::default() });
+    app.macro_lib.macros.push(m);
+    app.eng.macro_values.insert("NAME".into(), "pump".into());
+    let rev = app.session.history.rev;
+    app.insert_listed_macro(&ctx, 0);
+    assert_eq!(app.session.history.rev, rev, "asking changes nothing");
+    assert_eq!(app.eng.macro_values.get("NAME").map(String::as_str), Some("pump"));
+    let (m, _) = app.eng.accepting.take().expect("the question");
+    app.insert_macro_now(&ctx, m, true);
+    assert_eq!(app.session.history.rev, rev + 1, "definitions and page are one step");
+    assert_eq!(app.session.prj.pages[app.session.page].description, "Control pump");
+}

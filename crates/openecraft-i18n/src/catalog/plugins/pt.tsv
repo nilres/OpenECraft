@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Os pontos de i
 Invalid answer of the plugin: {}	Resposta inválida do plug-in: {}
 Invalid segment name: {}	Nome de segmento inválido: {}
 Invalid title block elements: {}	Elementos de selo inválidos: {}
+Invalid value for {}: {}	Valor inválido para {}: {}
 It goes back by itself while nothing moves it forward	Ele retorna sozinho enquanto nada o move para a frente
 Item id	ID do item
 Item id of the frame	Id do item do quadro
@@ -912,6 +913,7 @@ Report blocks and report schemes	Blocos de relatório e esquemas de relatório
 Report name as shown by list_reports	Nome do relatório conforme mostrado por list_reports
 Report scheme: its filter, sort order and columns	Esquema de relatório: seu filtro, ordem de classificação e colunas
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserva espaço sobre a placa de montagem: mantido livre de rotas ou apenas para uma classe
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Resolve uma colisão de números de cliente antes de uma mesclagem: se o outro lado também pegou o número de cliente desta cópia de trabalho, esta cópia pega um novo número e renumera seus objetos e propriedades personalizadas que a base de mesclagem não tem, com todas as referências a eles; o número abandonado é anotado neste computador, para que os programas que ainda trabalham com ele parem de salvar (não para projetos divididos); o resultado lista os IDs alterados (resolve_client_clash da linha de comando lê os dois lados do git)
 Rest (mm)	Sobra (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Retorna uma macro nativa feita de itens de uma página (macro de janela) ou da página inteira (macro de página), com as definições de símbolos, dispositivos, cabos e peças que ela usa
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Retorna o programa que o CLP executa na simulação (texto estruturado), seu tempo de ciclo, as entradas e saídas que ele pode nomear e o que há de errado nele
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Texto quando a revisão est�
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Texto enquanto uma revisão é rascunho ou nada foi liberado ainda (marcadores permitidos; vazio: nenhum)
 Text while a revision is in review or was rejected	Texto enquanto uma revisão está em revisão ou foi rejeitada
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Texto; espaços reservados como {page} ou {prop:Name} são preenchidos ao desenhar
+The ID this computer has in the project, as its entry in the client table holds it	O ID que este computador tem no projeto, como sua entrada na tabela de clientes o guarda
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Os braços de um canto são uma direção vertical e uma horizontal, p. ex. down left, não {}
 The cable definition line crosses no wire	A linha de definição de cabo não cruza nenhum fio
 The cable definition line has no length	A linha de definição de cabo não tem comprimento
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	As classes podem se sobrepor (sem colisão)
 The configuration (JSON)	A configuração (JSON)
 The copies would leave the page	As cópias sairiam da página
+The counters this computer kept for the project, by client number	Os contadores que este computador guardou para o projeto, por número de cliente
 The counting step must be at least 1	O passo de contagem deve ser pelo menos 1
 The cycle time has to be between 1 and 10000 ms	O tempo de ciclo deve estar entre 1 e 10000 ms
 The devices do not fit onto rail {}	Os dispositivos não cabem no trilho {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	O primeiro número de página não pode ser negativo
 The format xlsx needs a path	O formato xlsx precisa de um caminho
 The items would leave the page	Os itens sairiam da página
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	A chave do projeto no registro deste computador, sob a qual os números abandonados são anotados (padrão: o projeto ao qual o ID do computador pertence)
 The length must not be negative	O comprimento não pode ser negativo
 The line of a crossing is vertical or horizontal, not {}	A linha de um cruzamento é vertical ou horizontal, não {}
 The linked file, relative to the project folder or absolute	O arquivo vinculado, relativo à pasta do projeto ou absoluto
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	O programa do plug
 The plugin program failed: {}	O programa do plug-in falhou: {}
 The program as Structured Text	O programa como texto estruturado
 The project has no letter codes: choose a scheme or set the codes of the classes	O projeto não tem códigos de letras: escolha um esquema ou defina os códigos das classes
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	O projeto da base de mesclagem, como o JSON de um arquivo de projeto (nenhum: nada foi compartilhado)
+The project of the other side, as the JSON of a project file	O projeto do outro lado, como o JSON de um arquivo de projeto
 The reference drawing {} has no layer {}	O desenho de referência {} não tem a camada {}
 The rotation must be 0, 90, 180 or 270	A rotação deve ser 0, 90, 180 ou 270
 The straight line of a crossing: vertical or horizontal (default vertical)	A linha reta de um cruzamento: vertical ou horizontal (padrão vertical)

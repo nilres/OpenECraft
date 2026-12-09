@@ -111,8 +111,8 @@ Programms fort.
   Exporte: die Werkzeuge des MCP-Servers.
 - Eine Änderung wartet auf Sie: *Erlauben*, *In diesem Chat erlauben*, *Immer erlauben*
   oder *Überspringen*. Was nur liest, läuft sofort.
-- Jede Anfrage ist ein Rückgängig-Schritt; *Wiederherstellen* an einer Anfrage kehrt zum
-  Stand davor zurück, mit Projekt und Chat.
+- Jede Änderung des Assistenten ist ein eigener Rückgängig-Schritt; *Wiederherstellen*
+  an einer Anfrage kehrt zum Stand davor zurück, mit Projekt und Chat.
 - Die Schaltflächen über der Eingabe wählen, was mit einer Anfrage mitgeht: die
   angezeigte Seite, die Auswahl und die Meldungen der Prüfung. `#` nennt eine Seite oder
   ein Gerät, `/` startet einen Prompt der Plugins

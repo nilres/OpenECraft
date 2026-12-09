@@ -1,5 +1,7 @@
 # English<TAB>Dansk – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(kun MCP-server)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-fletning, en revert eller endnu ikke flettede filer er i gang: fortryd det først (git reset --merge eller git revert --abort), og kør derefter resolve_client_clash
 A template needs a name	En skabelon skal have et navn
 Access token for changes	Adgangstoken til ændringer
 Access token of a Vault session or an Autodesk account instead of user and password	Adgangstoken for en Vault-session eller en Autodesk-konto i stedet for bruger og adgangskode
@@ -21,18 +23,21 @@ Archive file (.oecz)	Arkivfil (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tildeler en artikel til en enhed (fra projektet, det indbyggede katalog eller artikelserveren)
 Author of comments without one (default: the user name)	Forfatter til kommentarer uden forfatter (standard: brugernavnet)
 AutomationML file	AutomationML-fil
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Før en fletning af en projektmappe eller et opdelt projekt i git, efter git fetch eller efter en pull, der stoppede ved klientfilen og blev afbrudt: hvis den anden side også tog denne arbejdskopis klientnummer (to kopier, der tog det, før nogen pushede), tager kopien et nyt nummer og omnummererer sine ikke-pushede objekter (som fletningsbasen med den angivne revision ikke har: objekter, der kun er pushet til en anden gren, omnummereres også), med alle referencer til dem; commit de ændrede filer, og flet derefter (git pull --no-rebase: en rebase afspiller commits fra før omnummereringen igen)
 CSV content instead of a file	CSV-indhold i stedet for en fil
 CSV file	CSV-fil
 CSV or Excel file	CSV- eller Excel-fil
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- eller JSON-fil, KiCad-netliste (.net) eller FreeCAD-dokument (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- eller EDZ-fil
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- eller ZIP-fil
+Cannot run git: {}	Kan ikke køre git: {}
 Catalog data; without id it is derived from the name	Katalogdata; uden id dannes det ud fra navnet
 Changes project properties	Ændrer projektegenskaber
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Ændrer projektegenskaber i mange projektfiler på én gang (felterne name, description, company, creator, date, revision eller projektegenskaber)
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
 Check scheme file (JSON)	Kontrolskemafil (JSON)
 Check-in comment	Kommentar til indtjekning
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Klientnummer {} blev taget af to arbejdskopier, på computerne {} og {}: afbryd fletningen, kør resolve_client_clash i en kopi af en af de to grene og commit, flet derefter igen (en fletning, ikke en rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står kun foran en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolonnetilknytning {feltkode: kolonnenavn} (føjes til profilens)
 Comment stored in the archive	Kommentar, der gemmes i arkivet
@@ -95,6 +100,7 @@ Further parameters of the export as name=value, separated by commas	Yderligere p
 GSDML or ESI file	GSDML- eller ESI-fil
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genererer en diagramside pr. planlagt enhed, der har en sidemakro og endnu ikke er i diagrammet
 Generates the pages of the report blocks again (replacing the pages they generated before)	Genererer siderne for rapportblokkene igen (erstatter de sider, de tidligere har genereret)
+Git revision of the other side (default: the upstream branch of the current one)	Git-revision for den anden side (standard: upstream-grenen for den aktuelle)
 Give a device tag	Angiv en enhedsmærkning
 Give either template or path	Angiv enten template eller path
 Give the project (path) or its files (files)	Angiv projektet (path) eller dets filer (files)
@@ -163,6 +169,7 @@ No profile named {}	Ingen profil med navnet {}
 No role {} defined	Ingen rolle {} defineret
 No simulation is running: simulation_step starts one	Ingen simulering kører: simulation_step starter en
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Ingen skabelonmappe: angiv --templates <mappe> eller sæt OPENECRAFT_TEMPLATES
+Not a git revision: {}	Ikke en git-revision: {}
 Not a valid catalog: {}	Ikke et gyldigt katalog: {}
 Not a valid part: {}	Ikke en gyldig artikel: {}
 Not connected to a vault: use vault_connect first	Ikke forbundet til en vault: brug først vault_connect
@@ -290,11 +297,15 @@ The catalog needs a name	Kataloget skal have et navn
 The open project has unsaved changes: save it first or pass discard	Det åbne projekt har ikke-gemte ændringer: Gem det først, eller angiv discard
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The parts server has no form library yet	Komponentserveren har endnu intet formularbibliotek
+The plugin Project management is switched off	Plugin'et Projektstyring er slået fra
 The project has no file yet: pass a path	Projektet har endnu ingen fil: Angiv en sti
 The project has no title blocks, report schemes or plot frames of its own	Projektet har ingen egne tegningshoveder, rapportskemaer eller tegningsrammer
+The project is not a project folder or split project	Projektet er hverken en projektmappe eller et opdelt projekt
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depotet er overfladisk, så de pushede objekter kan ikke afgøres: hent først dets historik (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Tilstanden for den kørende simulering: enheder med spænding, strøm og effekt, potentialer og de hidtidige tilstandsskift
 The value; empty removes the value of the level	Værdien; tom fjerner niveauets værdi
 This command needs a project: --project <file>	Denne kommando kræver et projekt: --project <fil>
+This computer keeps no record of its working copies	Denne computer fører intet register over sine arbejdskopier
 Title block of the project (list_title_blocks)	Tegningshoved i projektet (list_title_blocks)
 Top edge in mm from the top of the title block area	Øverste kant i mm fra tegningshovedets top
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Afkorter historikken for alle artikler på artikelserveren, fjerner filer, som ikke længere bruges, og komprimerer databasen (kun administratorer)
@@ -333,6 +344,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (standard) eller eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad eller freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad eller exchange
+git {} failed: {}	git {} mislykkedes: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach kræver editorens adresse og token (AI-assistentens indstillinger): --attach <url> --token <token> eller OPENECRAFT_EDITOR_URL og OPENECRAFT_EDITOR_TOKEN
 on page {}	på side {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nVideresender meddelelserne til MCP-serveren i den kørende editor (adresse og token i dens AI-assistents indstillinger, også OPENECRAFT_EDITOR_URL og OPENECRAFT_EDITOR_TOKEN): agenten arbejder på projektet, der er åbent i editoren.\n

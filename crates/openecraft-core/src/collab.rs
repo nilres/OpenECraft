@@ -1026,7 +1026,8 @@ fn with_data(out: &mut Project, src: &Project) {
 }
 
 /// Project-wide data equal (all but page contents, review and `next_id`; the page
-/// list counts). The review needs no lock, its records are merged one by one.
+/// list counts); a cable length or a frame measure that is not a number equals itself.
+/// The review needs no lock, its records are merged one by one.
 fn same_data(a: &Project, b: &Project) -> bool {
     let Project {
         info,
@@ -1099,7 +1100,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *import_sources == b.import_sources
         && *devices == b.devices
         && *layout == b.layout
-        && *cables == b.cables
+        && crate::model::Cable::same_list(cables, &b.cables)
         && *wire_numbering == b.wire_numbering
         && *potentials == b.potentials
         && *wire_defaults == b.wire_defaults
@@ -1112,7 +1113,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *revisions == b.revisions
         && *harnesses == b.harnesses
         && *symbols == b.symbols
-        && *forms == b.forms
+        && forms.same(&b.forms)
         && *report_blocks == b.report_blocks
         && *configuration == b.configuration
         && *template == b.template
