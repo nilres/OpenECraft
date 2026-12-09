@@ -110,3 +110,10 @@ fn comment_lines_before_the_header_are_skipped() {
     assert_eq!(read.len(), 1);
     assert_eq!((read[0].number.as_str(), read[0].description.as_str()), ("A-1", "Relay"));
 }
+
+#[test]
+fn numbers_that_are_not_finite_are_read_as_zero() {
+    let parts = from_csv("Part number;Price;Width;Height;Depth;Weight\nP1;nan;inf;-inf;NaN;12,5\n").unwrap();
+    let p = &parts[0];
+    assert_eq!((p.price, p.width, p.height, p.depth, p.weight), (0.0, 0.0, 0.0, 0.0, 12.5));
+}

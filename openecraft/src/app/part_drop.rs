@@ -75,7 +75,7 @@ impl App {
         };
         let out = self.editor.place_part_at(self.session.prj.legacy_mut(), page_i, symbol, pins, number, at);
         let Some(id) = out.placed else { return };
-        self.placed(page_i, id, number);
+        self.placed(ctx, page_i, id, number);
         let tag = self.session.prj.pages[page_i].symbols.iter().find(|s| s.id == id).map(|s| s.tag.clone()).unwrap_or_default();
         let msg = if imported { tr_fmt!("{} imported into the parts database and placed as {}", number, tag) } else { tr_fmt!("{} placed as {}", number, tag) };
         self.notify_ok(ctx, msg);

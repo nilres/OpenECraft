@@ -54,3 +54,30 @@ pub fn pane_icon(pane: Pane) -> Icon {
 }
 
 
+
+/// Changes the project by `f` on a copy of it as written so far and applies what changed as open ops
+/// (`engine::diff`): they join the edit still open, the symbol the page editor has just placed, in its undo
+/// step at the next commit. When the ops do not fit nothing changes and the error is given.
+fn follow_placing(session: &mut Session, f: impl FnOnce(&mut Project)) -> Result<(), String> {
+    let mut next = (*session.prj).clone();
+    f(&mut next);
+    next.follow_library_ids(&session.prj);
+    let ops = openecraft_core::engine::diff(&session.prj, &next);
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
+/// A symbol was placed with a part chosen in the Insert center: the part goes to its device, in the undo
+/// step of the placing.
+pub fn assign_placed_part(session: &mut Session, db: &openecraft_core::parts::PartsDb, page: usize, id: u64, number: &str) -> Result<(), String> {
+    follow_placing(session, |prj| _ = openecraft_core::parts::assign_placed_function_part(prj, db, page, id, number))
+}
+
+/// A PLC channel was placed from the symbol library: its card gets the one catalog part that owns its
+/// channels, in the undo step of the placing.
+pub fn link_placed_channel(session: &mut Session, db: &openecraft_core::parts::PartsDb, page: usize, id: u64) -> Result<(), String> {
+    let Some(tag) = session.prj.pages.get(page).and_then(|p| p.symbols.iter().find(|s| s.id == id && s.sym.starts_with("user:ema:"))).map(|s| s.tag.clone()) else { return Ok(()) };
+    follow_placing(session, |prj| openecraft_core::parts::link_unassigned_plc_parts(prj, db, Some(&tag)))
+}

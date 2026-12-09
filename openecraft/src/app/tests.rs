@@ -465,3 +465,88 @@ fn a_project_file_that_cannot_be_read_is_told() {
     app.request_replace(&ctx, Replace::Path(missing.display().to_string()));
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
 }
+
+/// An app whose project has the PLC channel symbol of card `-A3` and the parts database the card
+/// `BEC.EL3174` owning it and the relay `REL.1`; gives the channel and a relay to place.
+fn placing_app() -> (App, SymbolInst, SymbolInst) {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    let mut prj = Project::new_default();
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    let mut card = openecraft_core::parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let relay = openecraft_core::parts::Part { number: "REL.1".into(), ..Default::default() };
+    app.parts_db = PartsDb { parts: vec![card, relay] };
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let id = app.session.prj.next_id + 100;
+    let channel = SymbolInst { id, sym: key, tag: "-A3".into(), ..Default::default() };
+    let relay = SymbolInst { id: id + 1, sym: "relay_coil".into(), tag: "-K1".into(), ..Default::default() };
+    (app, channel, relay)
+}
+
+#[test]
+fn placing_a_plc_channel_links_its_card_in_the_undo_step_of_the_placing() {
+    let (mut app, channel, _) = placing_app();
+    let before = (*app.session.prj).clone();
+    // The page editor's write of the frame, not committed yet.
+    app.session.prj.legacy_mut().pages[0].symbols.push(channel.clone());
+    dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
+    assert!(app.session.commit(true));
+    assert_eq!(app.session.prj.devices["-A3"].parts[0].number, "BEC.EL3174");
+    app.session.undo();
+    assert!(app.session.prj == before, "one undo takes back the symbol and the link");
+}
+
+#[test]
+fn placing_with_a_part_assigns_it_in_the_undo_step_of_the_placing() {
+    let (mut app, _, relay) = placing_app();
+    let before = (*app.session.prj).clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
+    assert!(app.session.commit(true));
+    let placed = app.session.prj.pages[0].symbols.iter().find(|s| s.id == relay.id).unwrap();
+    assert_eq!(placed.values.get("function.part_number").map(String::as_str), Some("REL.1"));
+    assert_eq!(app.session.prj.devices["-K1"].parts[0].number, "REL.1");
+    app.session.undo();
+    assert!(app.session.prj == before, "one undo takes back the symbol and the part");
+}
+
+#[test]
+fn a_refused_follow_up_of_a_placing_changes_nothing() {
+    let (mut app, channel, relay) = placing_app();
+    let before = (*app.session.prj).clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    let placed = (*app.session.prj).clone();
+    // A stale symbol or page, a channel not placed: no ops, the placing stays as it was.
+    app.placed(&egui::Context::default(), 0, relay.id + 50, "REL.1");
+    app.placed(&egui::Context::default(), 7, relay.id, "REL.1");
+    dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
+    assert!(!app.session.has_open_ops());
+    assert!(app.session.prj == placed);
+    assert!(app.session.commit(true));
+    assert!(app.session.prj.pages[0].symbols.iter().any(|s| s.id == relay.id));
+    app.session.undo();
+    assert!(app.session.prj == before);
+}
+
+#[test]
+fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
+    let (mut app, _, relay) = placing_app();
+    // A part of no finite price (an import before numbers were checked): the parts differ from themselves, so no op fits and
+    // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
+    let mut prj = (*app.session.prj).clone();
+    prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
+    app.session = crate::session::Session::new(prj, None);
+    let symbols = app.session.prj.pages[0].symbols.clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
+    assert!(!app.session.has_open_ops());
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error), "the user is told");
+    let placed = app.session.prj.pages[0].symbols.iter().find(|s| s.id == relay.id).expect("still placed");
+    assert!(!placed.values.contains_key("function.part_number"));
+    assert_eq!(app.session.prj.pages[0].symbols.len(), symbols.len() + 1);
+    assert!(!app.session.prj.devices.get("-K1").is_some_and(|d| !d.parts.is_empty()));
+}
