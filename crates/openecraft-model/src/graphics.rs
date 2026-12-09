@@ -276,20 +276,29 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
             v.pop();
             (v, true)
         }
-        ShapeKind::Arc => {
-            let r = a.dist(b);
-            let start = (-(b.y - a.y)).atan2(b.x - a.x).to_degrees();
-            let steps = ((s.sweep.abs() / 5.0).ceil() as usize).max(2);
-            (ellipse_pts(a, r, r, start, s.sweep, steps), false)
+        ShapeKind::Arc => (arc_pts(s), false),
+        ShapeKind::Sector => {
+            let mut v = vec![a];
+            v.extend(arc_pts(s));
+            (v, true)
         }
         ShapeKind::Polyline => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
     }
 }
 
+/// Points along the arc of an arc or a sector.
+fn arc_pts(s: &Shape) -> Vec<P> {
+    let (a, b) = (s.a, s.b);
+    let r = a.dist(b);
+    let start = (-(b.y - a.y)).atan2(b.x - a.x).to_degrees();
+    let steps = ((s.sweep.abs() / 5.0).ceil() as usize).max(2);
+    ellipse_pts(a, r, r, start, s.sweep, steps)
+}
+
 /// Shapes that enclose an area (can be filled).
 pub fn closed(kind: ShapeKind) -> bool {
-    matches!(kind, ShapeKind::Rect | ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Polygon)
+    matches!(kind, ShapeKind::Rect | ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Polygon | ShapeKind::Sector)
 }
 
 pub fn shape_bounds(s: &Shape) -> R {

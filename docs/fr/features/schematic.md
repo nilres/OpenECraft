@@ -343,7 +343,8 @@ MCP : `add_text`, `update_text`.
 
 ## Graphiques de schéma
 
-Lignes, rectangles, cercles, ellipses, arcs, polylignes et
+Lignes, rectangles, cercles, ellipses, arcs, secteurs (*Insertion › Graphiques › Secteur* :
+centre, point de départ et point d'arrivée, fermé par les deux rayons), polylignes et
 polygones (épaisseur, couleur, pointillé, rempli), cotations (alignées / horizontales /
 verticales, échelle, unité), images PNG / JPEG (aussi dans l'export PDF et SVG).
 **Calques** (navigateur › Calques) : visible, verrouillé, imprimé, couleur, type de trait, épaisseur, hauteur de texte,
@@ -358,14 +359,14 @@ Un élément sélectionné montre des **poignées** qui changent sa taille ou sa
 les fait glisser, sur la grille : les coins et milieux des bords des rectangles, ellipses,
 cadres de structure et boîtes d'appareil, les coins des images (le rapport d'aspect est
 conservé), les extrémités et sommets des lignes, polylignes, polygones et cotations,
-quatre points d'un cercle pour son rayon et les deux extrémités d'un arc. Une **poignée
+quatre points d'un cercle pour son rayon et les deux extrémités d'un arc ou d'un secteur. Une **poignée
 de rotation** ronde au-dessus d'une forme, d'une image ou d'un texte sélectionné le fait
 pivoter autour de son milieu, par pas de 15° (1° avec Alt enfoncé), l'angle s'affichant
 à côté du pointeur ; les rectangles, ellipses et images gardent l'angle (*Rotation* dans
 leurs propriétés) et leurs poignées le suivent, les autres formes font pivoter leurs
 points. Les propriétés
 d'une forme montrent sa taille : la largeur et la hauteur des rectangles et des ellipses,
-la longueur des lignes et le rayon des cercles se saisissent, la taille et la longueur du
+la longueur des lignes et le rayon des cercles, arcs et secteurs se saisissent, la taille et la longueur du
 contour des autres sont affichées. L'**échelle** d'une page (propriétés de la page,
 `set_page scale`, 1 : 50 vaut 50) est la longueur réelle par millimètre sur la page : les
 tailles des formes y sont affichées et les nouvelles cotations y mesurent, pour des plans

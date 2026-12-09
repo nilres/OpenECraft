@@ -1817,6 +1817,7 @@ Pause	Paus
 Peak power	Toppeffekt
 Pick a part in the list.	Välj en artikel i listan.
 Picture of	Bild av
+Pie of a circle: centre, start point and end point	Cirkelsektor: mittpunkt, startpunkt och slutpunkt
 Pin-out	Stiftbeläggning
 Pipe run	Rörgata
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rörgata på en vägg, i taket eller på golvet i rummet, längs vilken slangar, rör och rörledningar dras: klicka på hörnen, dubbelklicka eller tryck på Enter för att avsluta
@@ -2265,6 +2266,7 @@ Section properties	Avsnittsegenskaper
 Section properties…	Avsnittsegenskaper…
 Section {} is now section {}	Avsnitt {} är nu avsnitt {}
 Section, exploded view and dimensions below belong to view 1.	Snitt, sprängvy och måtten nedan hör till vy 1.
+Sector	Cirkelsektor
 See-through PV modules	Genomskinliga solcellsmoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Sett mot anslutningssidorna; färgerna är ledarnas och kabelledarnas vid stiften.
 Segment {}	Segment {}

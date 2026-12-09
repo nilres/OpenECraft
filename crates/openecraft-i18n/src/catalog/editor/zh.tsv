@@ -1788,6 +1788,7 @@ Pause	挂起
 Peak power	峰值功率
 Pick a part in the list.	请在列表中选择部件。
 Picture of	图片来源
+Pie of a circle: centre, start point and end point	扇形：圆心、起点和终点
 Pin-out	引脚分配
 Pipe run	管道走线
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	房间墙面、顶部或地面上的管道走线，软管、管子和管道沿其布线：单击各个角点，双击或按 Enter 完成
@@ -2228,6 +2229,7 @@ Section properties	分节属性
 Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
 Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
+Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}

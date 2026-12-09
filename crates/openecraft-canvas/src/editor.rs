@@ -42,6 +42,7 @@ pub enum Tool {
     Circle,
     Ellipse,
     Arc,
+    Sector,
     Polyline,
     Polygon,
     Dimension(DimKind),
@@ -73,7 +74,7 @@ impl Tool {
     fn points(&self) -> Option<usize> {
         match self {
             Tool::Line | Tool::Rect | Tool::Circle | Tool::Ellipse | Tool::CableDef | Tool::DeviceBox | Tool::StructureBox => Some(2),
-            Tool::Arc | Tool::Dimension(_) => Some(3),
+            Tool::Arc | Tool::Sector | Tool::Dimension(_) => Some(3),
             _ => None,
         }
     }
@@ -85,6 +86,7 @@ impl Tool {
             Tool::Circle => ShapeKind::Circle,
             Tool::Ellipse => ShapeKind::Ellipse,
             Tool::Arc => ShapeKind::Arc,
+            Tool::Sector => ShapeKind::Sector,
             Tool::Polyline => ShapeKind::Polyline,
             Tool::Polygon => ShapeKind::Polygon,
             _ => return None,
@@ -1003,6 +1005,7 @@ impl Editor {
             Tool::Line | Tool::Rect | Tool::Ellipse | Tool::Markup(MarkupKind::Line | MarkupKind::Rect | MarkupKind::Cloud, _) => tr("Click start point, click end point · Esc or right click to finish").to_string(),
             Tool::Circle => tr("Click the centre, then a point of the circle · Esc or right click to finish").to_string(),
             Tool::Arc => tr("Click the centre, the start point and the end point (counter-clockwise) · Esc or right click to finish").to_string(),
+            Tool::Sector => tr("Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish").to_string(),
             Tool::Polyline | Tool::Polygon => tr_fmt!("Click the corner points · double click, {} or right click ends the shape · Esc to finish", self.key(finish)),
             Tool::Dimension(_) => tr("Click the two points to measure, then the position of the dimension line · Esc or right click to finish").to_string(),
             Tool::ConnDef => tr("Click on a wire: the point defines number, colour, cross-section and cable core of the connection · Esc or right click to finish").to_string(),
@@ -1939,9 +1942,9 @@ impl Editor {
                     render::draw_structure_box(g, &StructureBox { a: r.min, b: r.max, ..Default::default() }, Ink::Ghost);
                 }
             }
-            Tool::Arc => match self.pts.as_slice() {
+            Tool::Arc | Tool::Sector => match self.pts.as_slice() {
                 [c] => g.line(*c, sn, render::SYMBOL_W, Ink::Ghost, true),
-                [c, s] => ghost_shape(g, ShapeKind::Arc, *c, *s, Vec::new(), sweep(*c, *s, sn)),
+                [c, s] => ghost_shape(g, self.tool.shape_kind().unwrap_or_default(), *c, *s, Vec::new(), sweep(*c, *s, sn)),
                 _ => {}
             },
             Tool::Polyline | Tool::Polygon => {
@@ -2317,8 +2320,9 @@ impl Editor {
             tool => {
                 let Some(kind) = tool.shape_kind() else { return };
                 let (a, b) = (pts[0], pts[1]);
-                let sweep_deg = if kind == ShapeKind::Arc { sweep(a, b, pts[2]) } else { 0.0 };
-                if a.same(b) || (kind == ShapeKind::Arc && sweep_deg == 0.0) {
+                let swept = matches!(kind, ShapeKind::Arc | ShapeKind::Sector);
+                let sweep_deg = if swept { sweep(a, b, pts[2]) } else { 0.0 };
+                if a.same(b) || (swept && sweep_deg == 0.0) {
                     return;
                 }
                 let id = prj.new_id();
@@ -2673,7 +2677,7 @@ impl Editor {
             tool => {
                 let Some(needed) = tool.points() else { return };
                 if let Some(sn) = click {
-                    if self.pts.last().is_some_and(|l| l.same(sn)) && tool != Tool::Arc {
+                    if self.pts.last().is_some_and(|l| l.same(sn)) && !matches!(tool, Tool::Arc | Tool::Sector) {
                         return;
                     }
                     self.pts.push(sn);

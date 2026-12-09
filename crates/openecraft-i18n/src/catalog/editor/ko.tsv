@@ -1785,6 +1785,7 @@ Pause	일시 정지
 Peak power	피크 전력
 Pick a part in the list.	목록에서 부품을 선택하세요.
 Picture of	이미지 출처
+Pie of a circle: centre, start point and end point	부채꼴: 중심, 시작점, 끝점
 Pin-out	핀 배치
 Pipe run	배관 경로
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	방의 벽, 천장 또는 바닥에 있는 배관 경로로, 호스, 튜브, 배관이 이를 따라 배선됩니다: 모서리를 클릭하고 두 번 클릭하거나 Enter로 완료
@@ -2225,6 +2226,7 @@ Section properties	구역 속성
 Section properties…	구역 속성…
 Section {} is now section {}	구역 {}은(는) 이제 구역 {}입니다
 Section, exploded view and dimensions below belong to view 1.	아래의 단면, 분해도 및 치수는 뷰 1에 속합니다.
+Sector	부채꼴
 See-through PV modules	태양광 모듈 투명하게
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	결합면에서 본 모습입니다. 색상은 핀에 연결된 전선과 케이블 심선의 색상입니다.
 Segment {}	세그먼트 {}

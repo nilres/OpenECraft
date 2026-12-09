@@ -564,6 +564,21 @@ fn polygon_ends_with_enter() {
 }
 
 #[test]
+fn the_sector_tool_draws_a_pie_from_its_centre_start_and_end() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Sector);
+    for q in [p(60.0, 60.0), p(80.0, 60.0), p(60.0, 40.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    let s = &prj.pages[0].shapes[0];
+    assert_eq!((s.kind, s.a, s.b), (ShapeKind::Sector, p(60.0, 60.0), p(80.0, 60.0)));
+    assert!((s.sweep - 90.0).abs() < 0.01, "{}", s.sweep);
+}
+
+#[test]
 fn tag_block_is_dragged_into_place() {
     let mut prj = Project::default();
     prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "coil".into(), pos: p(100.0, 100.0), tag: "-K1".into(), pins: vec!["A1".into(), "A2".into()], ..Default::default() });

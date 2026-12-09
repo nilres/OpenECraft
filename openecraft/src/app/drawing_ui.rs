@@ -156,7 +156,7 @@ impl App {
                     ui.checkbox(&mut s.fill, "");
                     ui.end_row();
                 }
-                if s.kind == ShapeKind::Arc {
+                if matches!(s.kind, ShapeKind::Arc | ShapeKind::Sector) {
                     ui.label(tr("Angle"));
                     ui.add(egui::DragValue::new(&mut s.sweep).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
                     ui.end_row();
