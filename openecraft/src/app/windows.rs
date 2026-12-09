@@ -209,13 +209,12 @@ impl App {
 
     /// Asks before a page with contents is deleted.
     fn delete_page_window(&mut self, ctx: &egui::Context) {
-        let Some(id) = self.confirm_delete_page else { return };
+        let Some((id, items)) = self.confirm_delete_page else { return };
         let Some(page) = self.session.prj.pages.iter().position(|p| p.id == id) else {
             self.confirm_delete_page = None;
             return;
         };
         let name = self.session.prj.pages[page].name.clone();
-        let items = self.session.page_items(page);
         let mut answer = None;
         egui::Modal::new(egui::Id::unique("confirm_delete_page")).show(ctx, |ui| {
             ui.set_width(380.0);

@@ -401,8 +401,10 @@ impl App {
             Cmd::MovePageUp => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page - 1),
             Cmd::MovePageDown => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page + 1),
             // A page with contents is deleted after the confirmation (`delete_page_window`).
-            Cmd::DeletePage if self.session.page_items(page) > 0 => self.confirm_delete_page = Some(self.session.prj.pages[page].id),
-            Cmd::DeletePage => self.delete_page(ctx, page),
+            Cmd::DeletePage => match self.session.page_items(page) {
+                0 => self.delete_page(ctx, page),
+                items => self.confirm_delete_page = Some((self.session.prj.pages[page].id, items)),
+            },
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),

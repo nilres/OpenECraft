@@ -213,8 +213,8 @@ pub struct App {
     /// panes until a project is opened or started.
     closed: bool,
     shutdown: Option<crate::shutdown::Shutdown>,
-    /// Page (id) whose deletion waits for the confirmation.
-    confirm_delete_page: Option<u64>,
+    /// Page (id) whose deletion waits for the confirmation, with its items counted when the command ran.
+    confirm_delete_page: Option<(u64, usize)>,
     /// The index of a split project picked in the browser: its folder is asked for.
     pick_folder: Option<(String, Option<openecraft_ui::io::Handle>)>,
     /// The file or folder the browser opened the project from: Save writes there.

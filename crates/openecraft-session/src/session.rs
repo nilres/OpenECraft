@@ -1448,8 +1448,8 @@ impl Session {
     }
 
     /// What deleting page `page` loses: its items (a document page counts its file);
-    /// an empty page is deleted without asking. For the delete command: it takes the drawn
-    /// fields of the page, so the confirmation that asks it again finds them loaded.
+    /// an empty page is deleted without asking. For the delete command, which keeps the count
+    /// for its confirmation: it takes the drawn fields of the page.
     pub fn page_items(&self, page: usize) -> usize {
         let Some(p) = self.prj.pages.get(page) else { return 0 };
         let g = p.graphics();
