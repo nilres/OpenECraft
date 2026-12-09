@@ -559,6 +559,11 @@ End sleeve	Наконечник-гильза
 End treatment	Обработка концов
 Energy	Энергия
 Energy limitation class	Класс ограничения энергии
+Energy meter	Счётчик электроэнергии
+Energy meter (single-line)	Счётчик электроэнергии (однолинейный)
+Energy meter 3-phase	Счётчик электроэнергии трёхфазный
+Energy meter 3-phase, transformer-operated	Счётчик электроэнергии трёхфазный, трансформаторного включения
+Energy meter, transformer-operated	Счётчик электроэнергии, трансформаторного включения
 Engineered	Спроектирован
 Engineering unit	Единица измерения
 Environment	Окружающая среда
@@ -1944,6 +1949,7 @@ The row lies on a released page	Строка находится на выпущ�
 The separator of join stays its first argument	Разделитель join остаётся его первым аргументом
 The slanted walls of {} rooms: they got corners at right angles	Наклонные стены помещений (количество: {}): они получили прямые углы
 The subproject needs a name	Для подпроекта требуется имя
+The symbol has no connection point {}	У символа нет точки подключения {}
 The symbol has no connection points.	У символа нет точек подключения.
 The symbol has no name.	У символа нет имени.
 The workbook has no sheet	В книге нет листа
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	В середине ряда, нас�
 Word document	Документ Word
 Working line	Рабочая линия
 Workstation	Рабочая станция
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Записывайте каждую пару точек подключения, через которые проходит ток, как 1:2, пары через пробел
 Wrong number of values for {}	Неверное количество значений для {}
 XLPE / EPR (90 °C)	СПЭ / EPR (90 °C)
 Year of construction	Год выпуска

@@ -559,6 +559,11 @@ End sleeve	Кінцева втулка
 End treatment	Обробка кінців
 Energy	Енергія
 Energy limitation class	Клас обмеження енергії
+Energy meter	Лічильник електроенергії
+Energy meter (single-line)	Лічильник електроенергії (однолінійний)
+Energy meter 3-phase	Лічильник електроенергії трифазний
+Energy meter 3-phase, transformer-operated	Лічильник електроенергії трифазний, трансформаторного ввімкнення
+Energy meter, transformer-operated	Лічильник електроенергії, трансформаторного ввімкнення
 Engineered	Спроєктовано
 Engineering unit	Фізична одиниця
 Environment	Навколишнє середовище
@@ -1944,6 +1949,7 @@ The row lies on a released page	Рядок лежить на затвердже�
 The separator of join stays its first argument	Роздільник join залишається його першим аргументом
 The slanted walls of {} rooms: they got corners at right angles	Похилі стіни приміщень (кількість: {}): вони отримали прямі кути
 The subproject needs a name	Підпроєкту потрібна назва
+The symbol has no connection point {}	Символ не має точки підключення {}
 The symbol has no connection points.	Символ не має точок підключення.
 The symbol has no name.	Символ не має назви.
 The workbook has no sheet	Книга не містить аркушів
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	Усередині ряду, наст
 Word document	Документ Word
 Working line	Робоча лінія
 Workstation	Робоча станція
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Записуйте кожну пару точок підключення, через які проходить струм, як 1:2, пари через пробіл
 Wrong number of values for {}	Неправильна кількість значень для {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Рік виготовлення

@@ -205,6 +205,15 @@ fn function_definitions_are_defined_and_assigned() {
     assert_eq!(d["letter"], "M");
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "scheme": "Nope" })).is_err());
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "defaults": { "device.ip": "IP99" } })).is_err());
+    let m = run(&mut s, "define_function", json!({ "key": "user.meter", "from": "fn.energy_meter", "through": "1:2, 3:4;N:N'" })).unwrap();
+    assert_eq!(m["through"], "1:2 3:4 N:N'");
+    assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "through": "1:2:3" })).is_err());
+    // Another symbol without pairs passed: those of its built-in definition, inherited.
+    let sl = run(&mut s, "define_function", json!({ "key": "user.sl", "from": "fn.energy_meter", "symbol": "sl_meter" })).unwrap();
+    assert_eq!(sl["through_inherited"], true, "{sl}");
+    let ct = run(&mut s, "define_function", json!({ "key": "user.ct", "from": "fn.energy_meter", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(true)), "{ct}");
+    assert!(run(&mut s, "define_function", json!({ "key": "user.ct", "through": "1:2" })).is_err(), "kwh3_ct has no 1 and 2");
 
     let a = run(&mut s, "assign_function_definition", json!({ "id": id, "function": "user.pump_motor" })).unwrap();
     assert_eq!((a["function"].as_str(), a["scheme"].as_str()), (Some("user.pump_motor"), Some("Motor data")));
@@ -599,7 +608,7 @@ fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
         assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
     }
     let before = s.project().unwrap().clone();
-    // The error names the range of an offset, not the lower end of the f32 range.
+    // A value no f32 holds is refused as too large, not reported as the lower end of the f32 range.
     let err = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).unwrap_err();
     assert!(err.contains("dx: 1e+39 is too large"), "{err}");
     assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());

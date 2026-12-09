@@ -85,3 +85,44 @@ fn rings_and_parts_with_two_unknowns_are_left_out() {
     let mut feed = vec![None, amps(1.0), None, amps(2.0), amps(-2.0)];
     assert_eq!(solve(5, &[(0, 1), (1, 2), (3, 4)], &mut feed), vec![None, None, amps(2.0)]);
 }
+
+/// +24V → direct energy meter -P0 (1 → 2) → lamp -P1 → 0V; the meter's definition `function`.
+fn behind_a_meter(function: Option<&str>) -> (Kit, [u64; 3]) {
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 140.0, "", "");
+    let p0 = k.sym("kwh3", 60.0, 40.0, "-P0", "");
+    let p1 = lamp(&mut k, "-P1", 60.0);
+    let wires = [k.wire((plus, ""), (p0, "1")), k.wire((p0, "2"), (p1, "X1")), k.wire((p1, "X2"), (minus, ""))];
+    if let Some(f) = function {
+        k.prj.pages[0].symbols.iter_mut().find(|s| s.id == p0).unwrap().function_def = f.into();
+    }
+    (k, wires)
+}
+
+#[test]
+fn the_current_passes_a_direct_energy_meter() {
+    let (k, wires) = behind_a_meter(None);
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}
+
+/// A definition derived from the meter before it declared its pairs (#644).
+#[test]
+fn the_current_passes_a_meter_of_an_older_derived_definition() {
+    let (mut k, wires) = behind_a_meter(Some("user.meter"));
+    let base = crate::functions::builtin_def("fn.energy_meter").unwrap().clone();
+    crate::functions::define(&mut k.prj, crate::functions::FunctionDef { key: "user.meter".into(), through: None, builtin: false, ..base }).unwrap();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}
+
+/// Renamed designations of the meter: the pairs still name its connection points.
+#[test]
+fn the_current_passes_a_meter_with_renamed_designations() {
+    let (mut k, wires) = behind_a_meter(None);
+    let s = k.prj.pages[0].symbols.iter_mut().find(|s| s.sym == "kwh3").unwrap();
+    s.pins = s.pins.iter().map(|d| format!("X{d}")).collect();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}

@@ -192,6 +192,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("symbol", Kind::Str, tr_const!("Default symbol key")),
             optional("pins", Kind::Str, tr_const!("Connection point designations separated by commas or blanks")),
             optional("scheme", Kind::Str, tr_const!("Placement scheme")),
+            optional("through", Kind::Str, tr_const!("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none")),
             optional("defaults", Kind::Object, tr_const!("Default property values")),
             optional("description", Kind::Str, tr_const!("Description")),
         ],
@@ -578,6 +579,8 @@ fn function_json(d: &FunctionDef, used: usize) -> Value {
         "symbol": d.symbol,
         "pins": d.pins,
         "scheme": d.scheme,
+        "through": d.through_effective().0,
+        "through_inherited": d.through_effective().1,
         "defaults": d.defaults,
         "builtin": d.builtin,
         "used": used,
@@ -599,6 +602,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(from) => functions::get(prj, from).cloned().ok_or_else(|| tr_fmt!("Unknown function definition: {}", from))?,
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
+    let base_symbol = base.symbol.clone();
     let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base };
     if let Some(v) = a.str("name") {
         d.name = v.into();
@@ -617,6 +621,16 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("Unknown scheme: {}", v));
         }
         d.scheme = v.into();
+    }
+    match a.str("through") {
+        Some(v) => d.through = Some(v.into()),
+        // Inherited pairs that no longer fit the symbol: those of its built-in definition.
+        None => {
+            let stale = d.through.as_ref().is_some_and(|t| functions::check_through(t, &functions::through_points(prj, &d)).is_err());
+            if stale || d.symbol != base_symbol {
+                d.through = None;
+            }
+        }
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();

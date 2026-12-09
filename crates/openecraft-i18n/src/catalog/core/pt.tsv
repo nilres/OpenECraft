@@ -559,6 +559,11 @@ End sleeve	Terminal tubular
 End treatment	Tratamento da extremidade
 Energy	Energia
 Energy limitation class	Classe de limitação de energia
+Energy meter	Medidor de energia
+Energy meter (single-line)	Medidor de energia (unifilar)
+Energy meter 3-phase	Medidor de energia trifásico
+Energy meter 3-phase, transformer-operated	Medidor de energia trifásico, com transformadores
+Energy meter, transformer-operated	Medidor de energia, com transformadores
 Engineered	Projetado
 Engineering unit	Unidade de engenharia
 Environment	Ambiente
@@ -1944,6 +1949,7 @@ The row lies on a released page	A linha está em uma página liberada
 The separator of join stays its first argument	O separador de join continua sendo seu primeiro argumento
 The slanted walls of {} rooms: they got corners at right angles	As paredes oblíquas de {} salas: receberam cantos em ângulo reto
 The subproject needs a name	O subprojeto precisa de um nome
+The symbol has no connection point {}	O símbolo não tem o ponto de conexão {}
 The symbol has no connection points.	O símbolo não tem pontos de conexão.
 The symbol has no name.	O símbolo não tem nome.
 The workbook has no sheet	A pasta de trabalho não tem planilha
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	Dentro de uma fileira, montado na par
 Word document	Documento do Word
 Working line	Linha de trabalho
 Workstation	Estação de trabalho
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Escreva cada par de pontos de conexão pelos quais a corrente passa como 1:2, os pares separados por espaços
 Wrong number of values for {}	Número incorreto de valores para {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Ano de fabricação

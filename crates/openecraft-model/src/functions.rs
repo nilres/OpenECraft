@@ -97,6 +97,28 @@ impl FunctionDef {
     pub fn pin_list(&self) -> Vec<String> {
         self.pins.split_whitespace().map(String::from).collect()
     }
+
+    /// The pairs of connection points the current passes through ([`FunctionDef::through`])
+    /// on the placed symbol `symbol`: its own, else, for a definition stored before it
+    /// declared them, those of the built-in definition of the symbol.
+    pub fn through_pairs<'a>(&'a self, symbol: &str) -> impl Iterator<Item = (&'a str, &'a str)> {
+        let text = match &self.through {
+            Some(own) => own.as_str(),
+            None if self.builtin => "",
+            None => builtin_through(symbol),
+        };
+        through_tokens(text).filter_map(|p| p.split_once(':')).filter(|(a, b)| !a.is_empty() && !b.is_empty())
+    }
+
+    /// The pairs that apply to the definition's own symbol and whether they are inherited
+    /// from its built-in definition (a definition stored before it declared them).
+    pub fn through_effective(&self) -> (&str, bool) {
+        match &self.through {
+            Some(own) => (own, false),
+            None if self.builtin => ("", false),
+            None => (builtin_through(&self.symbol), true),
+        }
+    }
 }
 
 type Row = (&'static str, &'static str, FnCategory, FnKind, &'static str, &'static [&'static str]);
@@ -161,7 +183,8 @@ const ROWS: &[Row] = {
         ("fn.horn", tr_const!("Horn / buzzer"), C::Signal, K::Signal, "P", &["horn"]),
         ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter"]),
         ("fn.ct", tr_const!("Current transformer"), C::Measuring, K::CurrentTransformer, "T", &["ct"]),
-        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "kwh3_ct", "sl_meter"]),
+        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "sl_meter"]),
+        ("fn.energy_meter_ct", tr_const!("Energy meter, transformer-operated"), C::Measuring, K::Meter, "P", &["kwh3_ct"]),
         ("fn.psu", tr_const!("Power supply"), C::PowerSupply, K::PowerSupply, "T", &["psu"]),
         ("fn.transformer", tr_const!("Transformer"), C::PowerSupply, K::Transformer, "T", &["trafo", "sl_trafo"]),
         ("fn.battery", tr_const!("Battery"), C::PowerSupply, K::Battery, "G", &["battery", "sl_battery"]),
@@ -220,6 +243,51 @@ const ROWS: &[Row] = {
     ]
 };
 
+/// Pairs of connection points the current passes through ([`FunctionDef::through`]) of
+/// built-in definitions: a direct energy meter carries the current of its conductors, a
+/// transformer-rated one only takes the secondary currents of its transformers.
+const THROUGH: &[(&str, &str)] = &[("fn.energy_meter", "1:2 3:4 5:6 N:N'")];
+
+/// The pairs of the built-in definition of a symbol.
+fn builtin_through(symbol: &str) -> &'static str {
+    ROWS.iter().find(|r| r.5.contains(&symbol)).and_then(|r| THROUGH.iter().find(|t| t.0 == r.0)).map_or("", |t| t.1)
+}
+
+fn through_tokens(text: &str) -> impl Iterator<Item = &str> {
+    text.split(|c: char| c.is_whitespace() || c == ',' || c == ';').filter(|t| !t.is_empty())
+}
+
+/// The connection points the pairs of a definition may name: its own designations, else
+/// those of its symbol; empty without either (any).
+pub fn through_points(prj: &Project, d: &FunctionDef) -> Vec<String> {
+    if !d.pins.trim().is_empty() {
+        return d.pin_list();
+    }
+    let Some(sym) = (!d.symbol.is_empty()).then(|| prj.symbol(&d.symbol)).flatten() else { return Vec::new() };
+    sym.pins.iter().map(|p| p.label.to_string()).collect()
+}
+
+/// Pairs of connection points the current passes through as written by the user (`1:2 3:4`,
+/// separated by blanks, commas or semicolons) in the stored form `1:2 3:4`; refused: a
+/// pair that is not two designations joined by one `:`, a connection point not among
+/// `points` (any when empty).
+pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
+    let mut out = Vec::new();
+    for t in through_tokens(text) {
+        let mut sides = t.split(':');
+        match (sides.next(), sides.next(), sides.next()) {
+            (Some(a), Some(b), None) if !a.is_empty() && !b.is_empty() => {
+                if let Some(p) = [a, b].into_iter().find(|p| !points.is_empty() && !points.iter().any(|q| q == p)) {
+                    return Err(tr_fmt!("The symbol has no connection point {}", p));
+                }
+                out.push(t);
+            }
+            _ => return Err(tr("Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks").into()),
+        }
+    }
+    Ok(out.join(" "))
+}
+
 /// The built-in function definitions.
 pub fn builtin() -> &'static [FunctionDef] {
     static DEFS: OnceLock<Vec<FunctionDef>> = OnceLock::new();
@@ -232,6 +300,7 @@ pub fn builtin() -> &'static [FunctionDef] {
                 kind,
                 letter: letter.into(),
                 symbol: syms.first().map(|s| s.to_string()).unwrap_or_default(),
+                through: Some(THROUGH.iter().find(|t| t.0 == key).map(|t| t.1.to_string()).unwrap_or_default()),
                 builtin: true,
                 ..Default::default()
             })
@@ -301,7 +370,7 @@ pub fn fitting<'a>(prj: &'a Project, s: &SymbolInst) -> Vec<&'a FunctionDef> {
 }
 
 /// Adds or replaces a project definition.
-pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
+pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if d.key.trim().is_empty() || d.name.trim().is_empty() {
         return Err(tr("The function definition needs a key and a name").into());
     }
@@ -310,6 +379,9 @@ pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
     }
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
+    }
+    if let Some(t) = &d.through {
+        d.through = Some(check_through(t, &through_points(prj, &d))?);
     }
     for k in d.defaults.keys() {
         let Some(pd) = crate::properties::valid_key(prj, k) else {

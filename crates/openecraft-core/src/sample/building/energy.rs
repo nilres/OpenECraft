@@ -96,15 +96,17 @@ pub(super) fn dc(prj: &mut Project, section: u64) {
     g.text(40.0, 224.0, "Battery bank 4 x 4.8 kWh on Lynx distributor -F1 (minus on its negative busbar N1 - N4); SmartShunt -P1 in the negative of the batteries", 2.5);
 }
 
-/// The three MultiPlus-II on the AC input of the battery storage, one per phase.
+/// The three MultiPlus-II on the AC input of the battery storage, one per phase, behind
+/// the fuses of the fuse switch disconnector -Q1.
 pub(super) fn ac_input(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "2", "Inverter / chargers AC input", PageKind::Schematic, "ESS", "ACD");
     let mut g = Pg { prj, page };
-    super::power::incoming(&mut g, "-X0", "W12", "disc3", "-Q1", "Main switch");
+    super::power::incoming(&mut g, "-X0", "W12", "fuse_swdisc3", "-Q1", "Main switch
+NH00 3 x 50 A");
     g.link(400.0, 112.0, "ACD-PE");
     for (k, (x, rail)) in [(140.0, 80.0), (220.0, 88.0), (300.0, 96.0)].into_iter().enumerate() {
         let n = k + 1;
-        g.sym("cb1", x, 128.0, 0, &format!("-F{n}"), "", "C50").w(x, rail, x, 124.0).w(x, 132.0, x, 156.0);
+        g.w(x, rail, x, 156.0);
         g.w(x + 8.0, 104.0, x + 8.0, 156.0).w(x + 16.0, 112.0, x + 16.0, 156.0);
         g.sym("inverter_charger", x, 160.0, 0, &format!("+TR-T{n}"), "", &format!("MultiPlus-II {n}\nL{n}"));
         g.w(x, 176.0, x, 200.0).link(x, 200.0, &format!("MP{n}-L"));

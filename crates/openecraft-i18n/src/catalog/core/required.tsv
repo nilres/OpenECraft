@@ -674,6 +674,7 @@ Energy meter	Energiezähler	Compteur d'énergie	Contador de energía
 Energy meter (single-line)	Energiezähler (einpolig)	Compteur d'énergie (unifilaire)	Contador de energía (unifilar)
 Energy meter 3-phase	Energiezähler 3-phasig	Compteur d'énergie triphasé	Contador de energía trifásico
 Energy meter 3-phase, transformer-operated	Energiezähler 3-phasig, Wandlermessung	Compteur d'énergie triphasé, sur transformateurs	Contador de energía trifásico, con transformadores
+Energy meter, transformer-operated	Energiezähler, Wandlermessung	Compteur d'énergie sur transformateurs	Contador de energía con transformadores
 Engineered	Projektiert	Étudiée	Diseñado
 Engineering unit	Physikalische Einheit	Unité physique	Unidad física
 Environment	Umgebung	Environnement	Entorno
@@ -2349,6 +2350,7 @@ The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, d
 The supply of {} A needs transformer-rated metering above {} A ({})	Die Einspeisung von {} A braucht über {} A eine Wandlermessung ({})	L'alimentation de {} A exige un comptage sur transformateurs au-delà de {} A ({})	La alimentación de {} A requiere medida indirecta por encima de {} A ({})
 The surge arrester of the main supply is not of type 1 ({})	Der Überspannungsableiter der Hauptstromversorgung ist nicht vom Typ 1 ({})	Le parafoudre de l'alimentation principale n'est pas de type 1 ({})	El descargador de sobretensiones de la alimentación principal no es de tipo 1 ({})
 The symbol definitions of the export could not be read, so devices are not drawn: {}	Die Symboldefinitionen des Exports konnten nicht gelesen werden, daher werden Geräte nicht gezeichnet: {}	Les définitions de symboles de l'export n'ont pas pu être lues, les appareils ne sont donc pas dessinés : {}	No se pudieron leer las definiciones de símbolos de la exportación, por lo que no se dibujan los aparatos: {}
+The symbol has no connection point {}	Das Symbol hat keinen Anschlusspunkt {}	Le symbole n'a pas de point de connexion {}	El símbolo no tiene el punto de conexión {}
 The symbol has no connection points.	Das Symbol hat keine Anschlusspunkte.	Le symbole n'a aucun point de connexion.	El símbolo no tiene puntos de conexión.
 The symbol has no name.	Das Symbol hat keinen Namen.	Le symbole n'a pas de nom.	El símbolo no tiene nombre.
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
@@ -2608,6 +2610,7 @@ Without a bit width the start bit is one of the bits of a byte, 0 to 7, not {}	O
 Word document	Word-Dokument	Document Word	Documento de Word
 Working line	Arbeitsleitung	Conduite de travail	Línea de trabajo
 Workstation	Arbeitsplatz	Poste de travail	Puesto de trabajo
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Jedes Paar von Anschlusspunkten, durch die der Strom fließt, als 1:2 schreiben, die Paare durch Leerzeichen getrennt	Écrivez chaque paire de points de connexion que le courant traverse sous la forme 1:2, les paires séparées par des espaces	Escriba cada par de puntos de conexión por los que pasa la corriente como 1:2, los pares separados por espacios
 Wrong number of values for {}	Falsche Anzahl Werte für {}	Mauvais nombre de valeurs pour {}	Número de valores incorrecto para {}
 X (mm)	X (mm)	X (mm)	X (mm)
 XLPE / EPR (90 °C)	VPE / EPR (90 °C)	PR / EPR (90 °C)	XLPE / EPR (90 °C)

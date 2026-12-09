@@ -559,6 +559,11 @@ End sleeve	Manșon de capăt
 End treatment	Tratarea capetelor
 Energy	Energie
 Energy limitation class	Clasă de limitare a energiei
+Energy meter	Contor de energie
+Energy meter (single-line)	Contor de energie (monofilar)
+Energy meter 3-phase	Contor de energie trifazat
+Energy meter 3-phase, transformer-operated	Contor de energie trifazat, prin transformatoare
+Energy meter, transformer-operated	Contor de energie, prin transformatoare
 Engineered	Proiectat
 Engineering unit	Unitate fizică
 Environment	Mediu
@@ -1944,6 +1949,7 @@ The row lies on a released page	Rândul se află pe o pagină aprobată
 The separator of join stays its first argument	Separatorul lui join rămâne primul său argument
 The slanted walls of {} rooms: they got corners at right angles	Pereții oblici ai {} încăperi: au primit colțuri în unghi drept
 The subproject needs a name	Subproiectul necesită un nume
+The symbol has no connection point {}	Simbolul nu are punctul de conectare {}
 The symbol has no connection points.	Simbolul nu are puncte de conexiune.
 The symbol has no name.	Simbolul nu are nume.
 The workbook has no sheet	Registrul de lucru nu are nicio foaie
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	În interiorul unui rând, montat pe 
 Word document	Document Word
 Working line	Conductă de lucru
 Workstation	Stație de lucru
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Scrieți fiecare pereche de puncte de conexiune prin care trece curentul ca 1:2, perechile separate prin spații
 Wrong number of values for {}	Număr greșit de valori pentru {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	An de fabricație

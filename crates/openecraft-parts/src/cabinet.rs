@@ -119,6 +119,54 @@ pub fn number(text: &str) -> Option<f32> {
     num.replace(',', ".").parse().ok()
 }
 
+/// A current in kA: the first number followed by `kA` (`EN 60898-1: 6 kA` → 6), else the
+/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the first
+/// number, in A above 1000.
+pub fn kilo_amps(text: &str) -> Option<f32> {
+    let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
+    // Where the numbers start.
+    let starts: Vec<usize> = text.char_indices().filter(|&(i, c)| c.is_ascii_digit() && !text[..i].ends_with(|p: char| p.is_ascii_digit() || p == '.' || p == ',')).map(|(i, _)| i).collect();
+    let run = |i: usize, more: &[char]| -> &str {
+        let t = &text[i..];
+        let end = t.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',' || more.contains(&c))).unwrap_or(t.len());
+        t[..end].trim_end_matches([' ', '\'', '.', ','])
+    };
+    let unit = |i: usize, t: &str| text[i + t.len()..].trim_start().to_string();
+    for &i in &starts {
+        let t = run(i, &[]);
+        let u = unit(i, t);
+        if u.starts_with(['k', 'K']) && u[1..].starts_with('A') {
+            return decimal(t);
+        }
+    }
+    for &i in &starts {
+        let t = run(i, &[' ', '\'']);
+        if !unit(i, t).starts_with('A') {
+            continue;
+        }
+        // Groups of three digits after the first: thousands.
+        let groups: Vec<&str> = t.split([' ', '\'', ',', '.']).collect();
+        let thousands = groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3);
+        let amps = if thousands {
+            groups.concat().parse::<f32>().ok()
+        } else if t.contains([' ', '\'']) {
+            None
+        } else {
+            decimal(t)
+        };
+        if let Some(a) = amps {
+            return Some(a / 1000.0);
+        }
+    }
+    let n = decimal(run(*starts.first()?, &[]))?;
+    Some(if n > 1000.0 { n / 1000.0 } else { n })
+}
+
+/// The breaking capacity a part states, kA (`Breaking capacity`, `Icu`, `Icn`).
+pub fn breaking_capacity(p: &Part) -> Option<f32> {
+    ["Breaking capacity", "Icu", "Icn"].iter().find_map(|k| p.tech_value(k)).and_then(kilo_amps)
+}
+
 fn count(p: &Part, key: &str) -> u32 {
     crate::count_value(p, key).unwrap_or(0)
 }
@@ -247,11 +295,13 @@ pub struct Need {
     pub kind: char,
     /// A surge arrester of type 1 (lightning current) is needed.
     pub lightning: bool,
+    /// Short-circuit current a circuit breaker has to break, kA; 0: any.
+    pub ik: f32,
 }
 
 impl Need {
     pub fn new(role: Role, poles: u32, current: f32) -> Need {
-        Need { role, poles, current, characteristics: Vec::new(), residual: 30.0, kind: 'A', lightning: false }
+        Need { role, poles, current, characteristics: Vec::new(), residual: 30.0, kind: 'A', lightning: false, ik: 0.0 }
     }
 
     pub fn characteristics(mut self, c: &str) -> Need {
@@ -308,6 +358,11 @@ pub fn fills(p: &Part, need: &Need) -> Option<u32> {
         Role::Breaker => {
             let breaker = kinds(p, &[FnKind::Breaker1, FnKind::Breaker2, FnKind::Breaker3, FnKind::Breaker4]) > 0;
             if !breaker || is_selective(p) || !on_rail || poles(p) != need.poles || !close(current(p), need.current) {
+                return None;
+            }
+            // A stated breaking capacity below the short-circuit current; none stated: not checked.
+            let breaking = breaking_capacity(p);
+            if breaking.is_some_and(|b| b + 1e-3 < need.ik) {
                 return None;
             }
             match (characteristic(p), need.characteristics.is_empty()) {

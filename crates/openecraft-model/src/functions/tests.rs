@@ -94,3 +94,82 @@ fn a_function_default_at_a_level_the_property_does_not_allow_is_refused() {
     crate::properties::merge_library(&mut prj, lib);
     assert!(prj.property_db.functions[0].defaults.is_empty());
 }
+
+#[test]
+fn a_direct_energy_meter_declares_the_pairs_the_current_passes_a_transformer_operated_one_none() {
+    let prj = Project::default();
+    let direct = default_for_symbol(&prj, "kwh3");
+    assert_eq!(direct.key, "fn.energy_meter");
+    let pairs: Vec<(&str, &str)> = direct.through_pairs("kwh3").collect();
+    assert_eq!(pairs, [("1", "2"), ("3", "4"), ("5", "6"), ("N", "N'")]);
+    let pins: Vec<&str> = crate::symbols::builtin("kwh3").unwrap().pins.iter().map(|p| p.label).collect();
+    assert!(pairs.iter().all(|(a, b)| pins.contains(a) && pins.contains(b)), "{pins:?}");
+    let ct = default_for_symbol(&prj, "kwh3_ct");
+    assert_eq!((ct.key.as_str(), ct.kind, ct.through_effective().0), ("fn.energy_meter_ct", FnKind::Meter, ""));
+    assert!(builtin().iter().filter(|d| d.key != "fn.energy_meter").all(|d| d.through_effective().0.is_empty()));
+}
+
+#[test]
+fn definitions_stored_before_the_pairs_load_without_them() {
+    // A project definition of an older file: no `through`.
+    let old = r#"{"key":"user.meter","name":"Meter","category":"Measuring","kind":"Meter","letter":"P","symbol":"kwh3"}"#;
+    let d: FunctionDef = serde_json::from_str(old).unwrap();
+    assert_eq!((d.key.as_str(), d.through.as_deref()), ("user.meter", None));
+    assert!(!serde_json::to_string(&d).unwrap().contains("through"), "an empty value is not written");
+    // A project of an older file: the built-in definitions are not stored, a meter gets the pairs.
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: "kwh3".into(), tag: "-P1".into(), ..Default::default() });
+    let text = serde_json::to_string(&prj).unwrap();
+    assert!(!text.contains("through"));
+    let loaded: Project = serde_json::from_str(&text).unwrap();
+    assert_eq!(of_symbol(&loaded, &loaded.pages[0].symbols[0]).unwrap().through_effective().0, "1:2 3:4 5:6 N:N'");
+    // A definition derived from the meter before the pairs: on a kwh3 those of the built-in one.
+    let pairs: Vec<(&str, &str)> = d.through_pairs("kwh3").collect();
+    assert_eq!(pairs, [("1", "2"), ("3", "4"), ("5", "6"), ("N", "N'")]);
+    assert_eq!(d.through_pairs("kwh3_ct").count(), 0);
+    // Cleared: none. A built-in definition never takes the pairs of the symbol.
+    assert_eq!(FunctionDef { through: Some(String::new()), ..d.clone() }.through_pairs("kwh3").count(), 0);
+    assert_eq!(builtin_def("fn.energy_meter_ct").unwrap().through_pairs("kwh3").count(), 0);
+}
+
+#[test]
+fn pairs_that_are_not_written_as_two_designations_are_refused() {
+    let mut prj = Project::default();
+    let d = derive(&prj, builtin_def("fn.energy_meter").unwrap());
+    for bad in ["1-2", "1:2 3", ":2", "1:", "1:2:3", "1:2, 3"] {
+        assert!(define(&mut prj, FunctionDef { through: Some(bad.into()), ..d.clone() }).is_err(), "{bad}");
+    }
+    // Connection points the symbol does not have.
+    let unknown = define(&mut prj, FunctionDef { through: Some("1:2 7:8".into()), ..d.clone() }).unwrap_err();
+    assert!(unknown.contains('7'), "{unknown}");
+    define(&mut prj, FunctionDef { through: Some(" 1:2,N:N' ; 3:4 ".into()), ..d.clone() }).unwrap();
+    assert_eq!(get(&prj, &d.key).unwrap().through_effective().0, "1:2 N:N' 3:4");
+    define(&mut prj, FunctionDef { through: Some(String::new()), ..d.clone() }).unwrap();
+    assert_eq!(get(&prj, &d.key).unwrap().through.as_deref(), Some(""));
+}
+
+#[test]
+fn pairs_are_read_split_by_blanks_commas_and_semicolons() {
+    assert_eq!(check_through("1:2, 3:4;5:6  N:N'", &[]).as_deref(), Ok("1:2 3:4 5:6 N:N'"));
+    assert_eq!(check_through("  ", &[]).as_deref(), Ok(""));
+    for bad in ["1:2:3", "1", "1:", ":2", "1:2 x"] {
+        assert!(check_through(bad, &[]).is_err(), "{bad}");
+    }
+    // A definition with designations of its own: the pairs name those.
+    let prj = Project::default();
+    let own = FunctionDef { pins: "L1 L1' N N'".into(), ..derive(&prj, builtin_def("fn.energy_meter").unwrap()) };
+    assert_eq!(through_points(&prj, &own), ["L1", "L1'", "N", "N'"]);
+    assert!(check_through("L1:L1' N:N'", &through_points(&prj, &own)).is_ok() && check_through("1:2", &through_points(&prj, &own)).is_err());
+}
+
+#[test]
+fn imported_pairs_are_normalised_and_invalid_ones_dropped() {
+    let mut prj = Project::default();
+    let d = derive(&prj, builtin_def("fn.energy_meter").unwrap());
+    let mut lib = crate::properties::Library::default();
+    lib.functions.push(FunctionDef { through: Some("1:2,N:N'".into()), ..d.clone() });
+    lib.functions.push(FunctionDef { key: "user.bad".into(), through: Some("1:9".into()), ..d.clone() });
+    crate::properties::merge_library(&mut prj, lib);
+    assert_eq!(get(&prj, &d.key).unwrap().through.as_deref(), Some("1:2 N:N'"));
+    assert_eq!(get(&prj, "user.bad").unwrap().through, None);
+}

@@ -559,6 +559,11 @@ End sleeve	Dutinka
 End treatment	Úprava konců
 Energy	Energie
 Energy limitation class	Třída omezení energie
+Energy meter	Elektroměr
+Energy meter (single-line)	Elektroměr (jednopólové zobrazení)
+Energy meter 3-phase	Elektroměr 3fázový
+Energy meter 3-phase, transformer-operated	Elektroměr 3fázový, nepřímé měření
+Energy meter, transformer-operated	Elektroměr, nepřímé měření
 Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
 Environment	Prostředí
@@ -1944,6 +1949,7 @@ The row lies on a released page	Řádek leží na uvolněné stránce
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
+The symbol has no connection point {}	Symbol nemá přípojný bod {}
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
 The symbol has no name.	Symbol nemá název.
 The workbook has no sheet	Sešit nemá žádný list
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	Uvnitř řady, montáž na stěnu, za
 Word document	Dokument Word
 Working line	Pracovní vedení
 Workstation	Pracovní stanice
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Každý pár přípojných bodů, kterými prochází proud, zapište jako 1:2, páry oddělte mezerami
 Wrong number of values for {}	Nesprávný počet hodnot pro {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok výroby

@@ -78,6 +78,18 @@ fn the_best_part_of_a_manufacturer_fills_a_role() {
     let b16 = Need::new(Role::Breaker, 1, 16.0).characteristics("BC");
     assert_eq!(best(&parts, "Hager", &b16).unwrap().number, "HAG.MBN116");
     assert_eq!(best(&parts, "ABB", &b16).unwrap().number, "ABB.2CDS251001R0165");
+    // At 10 kA only the parts stating a breaking capacity of 10 kA or more.
+    let b16_10ka = Need { ik: 10.0, ..b16.clone() };
+    assert_eq!(best(&parts, "Hager", &b16_10ka).unwrap().number, "HAG.NBN116");
+    assert!(best(&parts, "ABB", &b16_10ka).is_none());
+    // A breaking capacity given in A.
+    let mut in_amps = best(&parts, "Hager", &b16).unwrap().clone();
+    in_amps.tech_data = in_amps.tech_data.replace("Breaking capacity: 6 kA", "Breaking capacity: 6000 A");
+    assert!(in_amps.tech_data.contains("6000 A"), "{}", in_amps.tech_data);
+    assert!(fills(&in_amps, &b16_10ka).is_none() && fills(&in_amps, &b16).is_some());
+    for (text, ka) in [("10 kA", 10.0), ("6 kA", 6.0), ("4.5 kA", 4.5), ("EN 60898-1: 6 kA", 6.0), ("230/400 V 10 kA", 10.0), ("6000 A", 6.0), ("6,000 A", 6.0), ("10.000 A", 10.0), ("4 500 A", 4.5), ("6'000 A", 6.0), ("6000", 6.0), ("6", 6.0)] {
+        assert_eq!(kilo_amps(text), Some(ka), "{text}");
+    }
     // ABB has no B10: its C10 takes the place.
     let b10 = Need::new(Role::Breaker, 1, 10.0).characteristics("BC");
     assert_eq!(characteristic(best(&parts, "ABB", &b10).unwrap()), Some('C'));

@@ -468,6 +468,11 @@ pub fn function_details(ui: &mut egui::Ui, prj: &mut Project, st: &mut Propertie
             ui.label(tr("Symbol"));
             ui.label(prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or(""));
             ui.end_row();
+            if !d.through_effective().0.is_empty() {
+                ui.label(tr("Current passes through"));
+                through_label(ui, &d);
+                ui.end_row();
+            }
         });
         ui.label(RichText::new(tr("Property groups")).strong());
         ui.label(d.category.groups().iter().map(|g| g.title()).collect::<Vec<_>>().join(", "));
@@ -484,6 +489,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &mut Project, st: &mut Propertie
     let pdefs: Vec<(String, Option<PropDef>)> = d.defaults.keys().map(|k| (k.clone(), properties::valid_key(prj, k).cloned())).collect();
     let classes = [ObjectClass::Device, ObjectClass::Function, ObjectClass::Terminal, ObjectClass::PlcPoint];
     let symbol_name = prj.property_db.functions.iter().find(|x| x.key == d.key).and_then(|x| prj.symbol(&x.symbol)).map(|s| tr(s.name)).unwrap_or("");
+    let points = prj.property_db.functions.iter().find(|x| x.key == d.key).map(|x| functions::through_points(prj, x)).unwrap_or_default();
     let Some(def) = prj.property_db.functions.iter_mut().find(|x| x.key == d.key) else { return };
     egui::Grid::new("fn_edit").num_columns(2).show(ui, |ui| {
         ui.label(tr("Name"));
@@ -515,6 +521,9 @@ pub fn function_details(ui: &mut egui::Ui, prj: &mut Project, st: &mut Propertie
         ui.end_row();
         ui.label(tr("Connection points"));
         ui.text_edit_singleline(&mut def.pins).on_hover_text(tr("Designations separated by blanks; empty: those of the symbol"));
+        ui.end_row();
+        ui.label(tr("Current passes through"));
+        through_field(ui, def, &points);
         ui.end_row();
         ui.label(tr("Placement scheme"));
         let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
@@ -1016,4 +1025,40 @@ pub fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id: u64) 
     if let Some(k) = chosen {
         let _ = functions::assign(prj, symbol_id, &k);
     }
+}
+
+
+/// The field of the pairs a definition's current passes through.
+fn through_field(ui: &mut egui::Ui, def: &mut FunctionDef, points: &[String]) {
+    // The typed text stays in the pane while it is not valid; the definition keeps its
+    // pairs until then. Stored once edited, empty included: none.
+    let id = ui.make_persistent_id(("fn_through", def.key.as_str()));
+    let mut text = ui.data(|m| m.get_temp::<String>(id)).unwrap_or_else(|| def.through_effective().0.to_string());
+    let r = ui.text_edit_singleline(&mut text).on_hover_text(tr("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none"));
+    let checked = functions::check_through(&text, points);
+    if let Ok(norm) = &checked {
+        if r.changed() || (r.lost_focus() && def.through.is_some()) {
+            def.through = Some(norm.clone());
+        }
+    }
+    if r.has_focus() || checked.is_err() {
+        ui.data_mut(|m| m.insert_temp(id, text));
+    } else {
+        ui.data_mut(|m| m.remove::<String>(id));
+    }
+    if checked.is_err() {
+        r.on_hover_text(tr("Invalid value"));
+    }
+}
+
+/// The pairs a definition's current passes through, marked where inherited from the
+/// built-in definition of its symbol.
+fn through_label(ui: &mut egui::Ui, d: &FunctionDef) {
+    let (text, inherited) = d.through_effective();
+    ui.horizontal(|ui| {
+        ui.label(text);
+        if inherited {
+            ui.weak(tr("inherited"));
+        }
+    });
 }

@@ -559,6 +559,11 @@ End sleeve	Adereindhuls
 End treatment	Eindbehandeling
 Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
+Energy meter	Energiemeter
+Energy meter (single-line)	Energiemeter (eenlijns)
+Energy meter 3-phase	Energiemeter 3-fase
+Energy meter 3-phase, transformer-operated	Energiemeter 3-fase, met stroomtransformatoren
+Energy meter, transformer-operated	Energiemeter, met stroomtransformatoren
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
 Environment	Omgeving
@@ -1945,6 +1950,7 @@ The row lies on a released page	De rij ligt op een vrijgegeven pagina
 The separator of join stays its first argument	Het scheidingsteken van join blijft zijn eerste argument
 The slanted walls of {} rooms: they got corners at right angles	De schuine wanden van {} ruimtes: ze hebben rechte hoeken gekregen
 The subproject needs a name	Het deelproject heeft een naam nodig
+The symbol has no connection point {}	Het symbool heeft geen aansluitpunt {}
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
 The symbol has no name.	Het symbool heeft geen naam.
 The workbook has no sheet	De werkmap heeft geen werkblad
@@ -2163,6 +2169,7 @@ Within a suite, wall mounted, roof covered	Binnen een rij, wandmontage, dak afge
 Word document	Word-document
 Working line	Werkleiding
 Workstation	Werkplek
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Schrijf elk paar aansluitpunten waar de stroom doorheen loopt als 1:2, de paren gescheiden door spaties
 Wrong number of values for {}	Verkeerd aantal waarden voor {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Bouwjaar

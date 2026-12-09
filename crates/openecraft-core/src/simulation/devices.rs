@@ -307,6 +307,12 @@ pub fn semiconductors(_: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Sh
     }
 }
 
+/// Links between the pairs of connection points the function definition of the symbol
+/// declares the current passes through (a direct energy meter).
+fn declared_links(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Vec<Path> {
+    (0..def.pins.len()).filter_map(|a| crate::sizing::declared_partner(prj, s, a).filter(|&b| a < b).map(|b| Path::Link { a, b })).collect()
+}
+
 /// Devices the current only passes: frequency converters and soft starters in their
 /// main circuit, current transformers and meters.
 pub fn passing(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
@@ -316,7 +322,7 @@ pub fn passing(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> 
         K::FrequencyConverter | K::SoftStarter => Shape::new(kind, links(def), Drive::None),
         K::CurrentTransformer if def.pins.len() >= 2 => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
         K::Meter if s.sym.starts_with("ammeter") => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
-        K::Meter if s.sym == "kwh3" => Shape::new(kind, links(def), Drive::None),
+        K::Meter => Shape::new(kind, declared_links(prj, s, def), Drive::None),
         _ => return None,
     }
     .usable()

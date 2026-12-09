@@ -30,6 +30,12 @@ pub struct FunctionDef {
     /// Placement scheme applied when the definition is assigned.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub scheme: String,
+    /// Pairs of connection points the current passes through, separated by blanks, the
+    /// two designations of a pair joined by `:` (a direct energy meter: `1:2 3:4 5:6 N:N'`);
+    /// the trace of the electrical calculations follows them. Empty: none; `None`: a
+    /// definition stored before the field, which takes those of its symbol's built-in one.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub through: Option<String>,
     #[serde(skip)]
     pub builtin: bool,
 }

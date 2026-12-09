@@ -559,6 +559,11 @@ End sleeve	Kábelvéghüvely
 End treatment	Végkezelés
 Energy	Energia
 Energy limitation class	Energiakorlátozási osztály
+Energy meter	Villamosenergia-fogyasztásmérő
+Energy meter (single-line)	Fogyasztásmérő (egyvonalas)
+Energy meter 3-phase	Fogyasztásmérő, háromfázisú
+Energy meter 3-phase, transformer-operated	Fogyasztásmérő, háromfázisú, áramváltós
+Energy meter, transformer-operated	Fogyasztásmérő, áramváltós
 Engineered	Megtervezve
 Engineering unit	Fizikai egység
 Environment	Környezet
@@ -1944,6 +1949,7 @@ The row lies on a released page	A sor kiadott oldalon van
 The separator of join stays its first argument	A join elválasztója az első argumentuma marad
 The slanted walls of {} rooms: they got corners at right angles	{} helyiség ferde falai: derékszögű sarkokat kaptak
 The subproject needs a name	Az alprojekthez név szükséges
+The symbol has no connection point {}	A szimbólumnak nincs {} csatlakozási pontja
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
 The symbol has no name.	A szimbólumnak nincs neve.
 The workbook has no sheet	A munkafüzetben nincs munkalap
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	Sor belsejében, falra szerelt, tető
 Word document	Word-dokumentum
 Working line	Munkavezeték
 Workstation	Munkaállomás
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Az áram által átjárt csatlakozási pontok minden párját 1:2 alakban írja, a párokat szóközzel elválasztva
 Wrong number of values for {}	Hibás az értékek száma ennél: {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Gyártási év

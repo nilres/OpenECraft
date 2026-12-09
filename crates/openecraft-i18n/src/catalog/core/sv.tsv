@@ -559,6 +559,11 @@ End sleeve	Ändhylsa
 End treatment	Ändbehandling
 Energy	Energi
 Energy limitation class	Energibegränsningsklass
+Energy meter	Elmätare
+Energy meter (single-line)	Elmätare (enlinje)
+Energy meter 3-phase	Elmätare 3-fas
+Energy meter 3-phase, transformer-operated	Elmätare 3-fas, transformatormätning
+Energy meter, transformer-operated	Elmätare, transformatormätning
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
 Environment	Miljö
@@ -1944,6 +1949,7 @@ The row lies on a released page	Raden ligger på en frisläppt sida
 The separator of join stays its first argument	Avgränsaren för join förblir dess första argument
 The slanted walls of {} rooms: they got corners at right angles	De sneda väggarna i {} rum: de har fått räta hörn
 The subproject needs a name	Delprojektet behöver ett namn
+The symbol has no connection point {}	Symbolen har ingen anslutningspunkt {}
 The symbol has no connection points.	Symbolen har inga anslutningspunkter.
 The symbol has no name.	Symbolen har inget namn.
 The workbook has no sheet	Arbetsboken har inget kalkylblad
@@ -2162,6 +2168,7 @@ Within a suite, wall mounted, roof covered	Inom en skåprad, väggmonterad, täc
 Word document	Word-dokument
 Working line	Arbetsledning
 Workstation	Arbetsstation
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Skriv varje par av anslutningspunkter som strömmen går igenom som 1:2, paren åtskilda med blanksteg
 Wrong number of values for {}	Fel antal värden för {}
 XLPE / EPR (90 °C)	PEX / EPR (90 °C)
 Year of construction	Tillverkningsår

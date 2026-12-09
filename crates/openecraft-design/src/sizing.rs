@@ -188,6 +188,40 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
     (pin < 2 && s.pins.len() >= 2 && kind_of_symbol(&s.sym) == Some(FnKind::CurrentTransformer)).then(|| 1 - pin)
 }
 
+/// The other connection point of a pair the current passes through as the function
+/// definition of the symbol declares them ([`crate::functions::FunctionDef::through`]:
+/// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair names connection points by the
+/// designations of the definition, else by the labels of the symbol; the placed symbol's
+/// own designations do not matter.
+pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    let d = crate::functions::of_symbol(prj, s)?;
+    let def = prj.symbol(&s.sym)?;
+    let own = d.pin_list();
+    let index = |name: &str| own.iter().position(|p| p == name).or_else(|| def.pins.iter().position(|p| p.label == name));
+    d.through_pairs(&s.sym).find_map(|(a, b)| {
+        let (a, b) = (index(a)?, index(b)?);
+        if a == pin {
+            Some(b)
+        } else if b == pin {
+            Some(a)
+        } else {
+            None
+        }
+    })
+}
+
+/// The conductor passes through from `pin` to this one, whatever the kind of the device:
+/// the other end of the primary of a current transformer, a pair declared by the
+/// function definition ([`declared_partner`]).
+pub fn conductor_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    primary_partner(s, pin).or_else(|| declared_partner(prj, s, pin))
+}
+
+/// [`partner_pin`] with the pairs declared by the function definition first.
+pub fn through_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
+    conductor_partner(prj, s, pin).or_else(|| partner_pin(s, pin))
+}
+
 /// Pin of the other side of a pass-through or protective device (1 ↔ 2, 3 ↔ 4 …),
 /// the other end of the primary of a current transformer.
 pub fn partner_pin(s: &SymbolInst, pin: usize) -> Option<usize> {
@@ -212,10 +246,10 @@ pub fn fed_at_even(prj: &Project, nl: &Netlist) -> BTreeSet<u64> {
     while let Some(n) = queue.pop_front() {
         for p in &nl.nets[n].pins {
             let s = &prj.pages[p.page].symbols[p.sym];
-            if !passes_current(prj, s) && !is_protective(&s.sym) && primary_partner(s, p.pin).is_none() {
+            if !passes_current(prj, s) && !is_protective(&s.sym) && conductor_partner(prj, s, p.pin).is_none() {
                 continue;
             }
-            let Some(j) = partner_pin(s, p.pin) else { continue };
+            let Some(j) = through_partner(prj, s, p.pin) else { continue };
             if let Some(d) = designation_number(s, p.pin) {
                 if entered.insert(s.id) && d % 2 == 0 {
                     out.insert(s.id);
@@ -254,7 +288,7 @@ pub fn protected_nets(prj: &Project, nl: &Netlist, page: usize, sym: usize, turn
             if other.id == s.id {
                 continue;
             }
-            if let Some(&m) = primary_partner(other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
+            if let Some(&m) = conductor_partner(prj, other, p.pin).and_then(|j| nl.pin_net.get(&(other.id, j))) {
                 todo.push(m);
                 continue;
             }
@@ -305,7 +339,7 @@ fn protected_at_end(prj: &Project, net: &crate::netlist::Net, tag: &str, turned:
         if is_protective(&s.sym) && !isolates_only(prj, &s.tag) && !s.tag.is_empty() {
             let r = rated_current(prj, &s.tag, Some(&s.sym))?;
             rated = Some(rated.map_or(r, |x| x.max(r)));
-        } else if passes_current(prj, s) && !is_protective(&s.sym) {
+        } else if (passes_current(prj, s) || declared_partner(prj, s, p.pin).is_some()) && !is_protective(&s.sym) {
             return None;
         }
     }

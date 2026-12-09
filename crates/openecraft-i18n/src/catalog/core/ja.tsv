@@ -547,6 +547,11 @@ End sleeve	棒端子
 End treatment	端末処理
 Energy	エネルギー
 Energy limitation class	エネルギー制限クラス
+Energy meter	電力量計
+Energy meter (single-line)	電力量計 (単線)
+Energy meter 3-phase	三相電力量計
+Energy meter 3-phase, transformer-operated	三相電力量計、変流器形
+Energy meter, transformer-operated	電力量計、変流器形
 Engineered	設計済み
 Engineering unit	工学単位
 Environment	環境
@@ -1893,6 +1898,7 @@ The row lies on a released page	この行はリリース済みのページ上に
 The separator of join stays its first argument	join の区切り文字は最初の引数のままです
 The slanted walls of {} rooms: they got corners at right angles	{} 部屋の斜めの壁: 直角の角になりました
 The subproject needs a name	サブプロジェクトには名前が必要です
+The symbol has no connection point {}	シンボルに接続点 {} がありません
 The symbol has no connection points.	シンボルに接続ポイントがありません。
 The symbol has no name.	シンボルに名前がありません。
 The workbook has no sheet	ブックにシートがありません
@@ -2111,6 +2117,7 @@ Within a suite, wall mounted, roof covered	列盤の中間、壁掛け型、天�
 Word document	Word 文書
 Working line	作動ライン
 Workstation	ワークステーション
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	電流が通過する接続ポイントの各ペアは 1:2 の形式で、ペアはスペースで区切って入力してください
 Wrong number of values for {}	{} の値の数が正しくありません
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	製造年

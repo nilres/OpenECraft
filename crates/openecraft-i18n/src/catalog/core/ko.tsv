@@ -543,6 +543,11 @@ End sleeve	엔드 슬리브
 End treatment	끝단 처리
 Energy	에너지
 Energy limitation class	에너지 제한 등급
+Energy meter	전력량계
+Energy meter (single-line)	전력량계(단선)
+Energy meter 3-phase	3상 전력량계
+Energy meter 3-phase, transformer-operated	3상 전력량계, 변류기형
+Energy meter, transformer-operated	전력량계, 변류기형
 Engineered	설계 완료
 Engineering unit	공학 단위
 Environment	환경
@@ -1873,6 +1878,7 @@ The row lies on a released page	행이 릴리스된 페이지에 있습니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
+The symbol has no connection point {}	심볼에 접속점 {}이(가) 없습니다
 The symbol has no connection points.	심볼에 연결 지점이 없습니다.
 The symbol has no name.	심볼에 이름이 없습니다.
 The workbook has no sheet	통합 문서에 시트가 없습니다
@@ -2091,6 +2097,7 @@ Within a suite, wall mounted, roof covered	열 중간, 벽면 장착, 지붕 덮
 Word document	Word 문서
 Working line	작동 라인
 Workstation	워크스테이션
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	전류가 통과하는 연결 지점 쌍은 각각 1:2 형식으로, 쌍은 공백으로 구분해 입력하십시오
 Wrong number of values for {}	{}의 값 개수가 잘못되었습니다
 XLPE / EPR (90 °C)	XLPE / EPR(90 °C)
 Year of construction	제작 연도

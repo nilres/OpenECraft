@@ -566,6 +566,11 @@ End sleeve	Tulejka zakończeniowa
 End treatment	Obróbka końców
 Energy	Energia
 Energy limitation class	Klasa ograniczenia energii
+Energy meter	Licznik energii
+Energy meter (single-line)	Licznik energii (jednokreskowy)
+Energy meter 3-phase	Licznik energii 3-fazowy
+Energy meter 3-phase, transformer-operated	Licznik energii 3-fazowy, półpośredni
+Energy meter, transformer-operated	Licznik energii, półpośredni
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
 Environment	Środowisko
@@ -1961,6 +1966,7 @@ The row lies on a released page	Wiersz znajduje się na wydanej stronie
 The separator of join stays its first argument	Separator funkcji join pozostaje jej pierwszym argumentem
 The slanted walls of {} rooms: they got corners at right angles	Ukośne ściany pomieszczeń (liczba: {}): otrzymały narożniki pod kątem prostym
 The subproject needs a name	Podprojekt wymaga nazwy
+The symbol has no connection point {}	Symbol nie ma punktu przyłączeniowego {}
 The symbol has no connection points.	Symbol nie ma punktów połączeń.
 The symbol has no name.	Symbol nie ma nazwy.
 The workbook has no sheet	Skoroszyt nie ma arkusza
@@ -2180,6 +2186,7 @@ Within a suite, wall mounted, roof covered	Wewnątrz szeregu, montaż naścienny
 Word document	Dokument programu Word
 Working line	Przewód roboczy
 Workstation	Stanowisko
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	Każdą parę punktów połączeń, przez które przepływa prąd, zapisz jako 1:2, pary rozdzielone spacjami
 Wrong number of values for {}	Nieprawidłowa liczba wartości dla {}
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	Rok produkcji

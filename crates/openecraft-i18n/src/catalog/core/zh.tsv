@@ -542,6 +542,11 @@ End sleeve	冷压端子
 End treatment	线端处理
 Energy	能量
 Energy limitation class	能量限制等级
+Energy meter	电能表
+Energy meter (single-line)	电能表（单线）
+Energy meter 3-phase	三相电能表
+Energy meter 3-phase, transformer-operated	三相电能表，经互感器接入
+Energy meter, transformer-operated	电能表，经互感器接入
 Engineered	已设计
 Engineering unit	工程单位
 Environment	环境
@@ -1867,6 +1872,7 @@ The row lies on a released page	该行位于已发布页上
 The separator of join stays its first argument	join 的分隔符仍是其第一个参数
 The slanted walls of {} rooms: they got corners at right angles	{} 个房间的斜墙：已改为直角
 The subproject needs a name	子项目需要名称
+The symbol has no connection point {}	符号没有连接点 {}
 The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
 The workbook has no sheet	工作簿中没有工作表
@@ -2082,6 +2088,7 @@ Within a suite, wall mounted, roof covered	柜列中间，壁挂式，顶部遮�
 Word document	Word 文档
 Working line	工作管路
 Workstation	工作站
+Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks	请将电流通过的每对连接点写成 1:2，各对之间以空格分隔
 Wrong number of values for {}	{} 的值数量错误
 XLPE / EPR (90 °C)	XLPE / EPR (90 °C)
 Year of construction	制造年份
