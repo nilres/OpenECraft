@@ -1070,3 +1070,12 @@ fn old_part_files_of_layout_5_are_converted_on_load() {
     assert!(store.read_file(&format!("data/parts/{}.json", part_file::stem(part))).unwrap().is_some());
     assert!(store.load().unwrap().project == prj);
 }
+
+#[test]
+fn a_client_file_with_conflict_markers_names_the_clash_command() {
+    let mut files = split(&crate::sample::demo_project()).unwrap();
+    let client = files.keys().find(|f| f.starts_with("data/clients/")).unwrap().clone();
+    files.insert(client.clone(), b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n".to_vec());
+    let err = join(&files).unwrap_err();
+    assert!(err.contains(&client) && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
+}

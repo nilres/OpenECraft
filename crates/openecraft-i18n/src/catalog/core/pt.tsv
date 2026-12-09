@@ -264,6 +264,8 @@ Circuit diagrams	Esquemas elétricos
 Circuits, protective devices, switches and terminals labelled	Circuitos, dispositivos de proteção, interruptores e bornes identificados
 Circular milling	Fresamento circular
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Classes da edição de 2019 segundo a função inerente: -KF1 relé, -QA1 contator, -SJ1 botão
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	O número de cliente {} está registrado para o computador {} deste lado e para o computador {} do outro: uma cópia de um desses dois ramos deve executar resolve_client_clash antes da mesclagem
+Client number {} of this working copy was given up when a clash was resolved: open the project again	O número de cliente {} desta cópia de trabalho foi abandonado ao resolver uma colisão: abra o projeto novamente
 Clip / snap-on	Clipe / encaixe
 Clockwise	Sentido horário
 Cloud	Nuvem
@@ -1114,6 +1116,7 @@ Neutral and protective conductors identified	Condutores neutro e de proteção i
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Os condutores neutros devem ser azul-claro (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Novo item próprio da inspeção visual
 Nibbling	Roedura
+No client number is left for this working copy	Não resta nenhum número de cliente para esta cópia de trabalho
 No connection {}	Nenhuma conexão {}
 No core {} on cable {}	Nenhuma veia {} no cabo {}
 No devices to add to the single-line diagram	Nenhum dispositivo a adicionar ao diagrama unifilar
@@ -1794,6 +1797,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
 Subproject {} is being edited outside (since {})	O subprojeto {} está sendo editado externamente (desde {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	O subprojeto {} está extraído com IDs do número de cliente em colisão: insira-o primeiro e depois resolva a colisão
 Subproject {} was not taken out of this project	O subprojeto {} não foi retirado deste projeto
 Subproject {}: {} of its pages no longer exist	Subprojeto {}: {} de suas páginas não existem mais
 Substation 1	Subestação 1
@@ -1889,6 +1893,7 @@ The cable of {} needs at least {} cores	O cabo de {} precisa de pelo menos {} ve
 The change would change what {} stands for in another element	A alteração mudaria o que {} representa em outro elemento
 The codes set class by class for this project; a project template passes them on	Os códigos definidos classe a classe para este projeto; um modelo de projeto os transmite
 The comment does not end	O comentário não termina
+The computer ID does not belong to project {}	O ID do computador não pertence ao projeto {}
 The configuration is not a JSON object	A configuração não é um objeto JSON
 The connection point at {} has no name.	O ponto de conexão em {} não tem nome.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	O transportador após a primeira liberação: uma revisão liberada e bloqueada, alterações marcadas desde então, comentários de análise com marcações em vermelho, uma solicitação de alteração, a revisão B no fluxo de aprovação e uma linha de base para comparar.
@@ -1920,6 +1925,8 @@ The macro box has no items left	A caixa de macro não tem mais itens
 The netlist has no component {} with connected pins	A netlist não tem nenhum componente {} com pinos conectados
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	A netlist não tem conectores (referências J, P, X, CN, TB): indique os componentes cujos pinos são as conexões da placa
 The next free id is already in use	O próximo ID livre já está em uso
+The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
+The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
@@ -1968,6 +1975,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termômetro / pirômetro
+This computer has no ID in the project	Este computador não tem ID no projeto
+This computer is registered in the client table of neither side	Este computador não está registrado na tabela de clientes de nenhum dos lados
 This format needs a page	Este formato requer uma página
 This is subproject {} of {}	Este é o subprojeto {} de {}
 This project is not a subproject	Este projeto não é um subprojeto
@@ -2305,6 +2314,7 @@ yellow	amarelo
 {} has no input {}	{} não tem nenhuma entrada {}
 {} has nothing to manufacture	{} não tem nada a fabricar
 {} has three phases: it needs a three-phase protective device	{} tem três fases: precisa de um dispositivo de proteção trifásico
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} contém um conflito de mesclagem do git: duas cópias de trabalho pegaram o mesmo número de cliente. Cancele a mesclagem (git merge --abort), execute resolve_client_clash numa cópia de um dos dois ramos, faça commit e mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase); configure o driver de mesclagem; ficar com uma versão manteria IDs usados duas vezes
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} contém um conflito de mesclagem do git não resolvido: o arquivo foi mesclado como texto. Use uma versão do arquivo (git checkout --ours ou --theirs) e depois configure o driver de mesclagem para projetos divididos (merge_project_file) antes de mesclar novamente
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} contém os dois lados de um conflito de mesclagem: resolva o conflito no git e abra o projeto novamente
 {} is a built-in function definition	{} é uma definição de função integrada

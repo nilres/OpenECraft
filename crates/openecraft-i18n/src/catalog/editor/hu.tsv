@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Egy oldal minden olyan szinthez, amelynek még nincs
 A picture kept in the form, e.g. the company logo	Az űrlapban tárolt kép, pl. a cég logója
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	A profil a semleges mezőket egy adott rendszer oszlopneveihez rendeli (pl. MATNR az ERP-számhoz SAP-ban). Hozzárendelés nélkül a szokásos angol és német nevek felismerésre kerülnek.
+A profile needs a name that no other profile has	A profilnak olyan névre van szüksége, amilyen más profilnak nincs
 A project definition based on this one, with its own defaults and scheme	Erre épülő projektdefiníció saját alapértékekkel és sémával
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Ehelyett a fájlkezelőből megnyitott projektfájl nyílik meg. Az utolsó munkamenet nem mentett módosításait soha nem veti el kérdés nélkül.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	A projektmappa egy fájlokat tartalmazó mappa: a böngésző nem tudja megnyitni. Először alakítsa projektfájllá (.oec).
@@ -853,11 +854,11 @@ Enter a user name: other users see it on your locks.	Adjon meg egy felhasználó
 Entry	Bejegyzés
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Becsült léghőmérséklet a szerelőlap előtt (a készülékek veszteségi teljesítménye, klíma)
+Every change of the assistant is an undo step of its own	Az asszisztens minden módosítása külön visszavonási lépés
 Every command of the editor and of the plugins by name	A szerkesztő és a bővítmények minden parancsa név szerint
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Minden összeköttetés egyetlen számot kap az összes vezetékére; egy sorkapocs két oldala külön összeköttetés.
 Every item of the scope that meets the conditions must meet the requirement.	A hatókör minden olyan elemének, amely megfelel a feltételeknek, teljesítenie kell a követelményt.
 Every project without a value of its own takes this one	Minden saját érték nélküli projekt ezt veszi át
-Every request of the assistant is one undo step	Az asszisztens minden kérése egy visszavonási lépés
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Minden eszköz egy panel: húzza a lapját az oldal mellé, a navigátorokhoz vagy ki ablakként.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Két csatlakozási pont között minden vezeték saját számot kap, pl. előre levágott vezetékekhez: az A-tól B-n át C-ig hurkolt összeköttetés kettőt kap.
 Everything	Minden
@@ -2561,6 +2562,7 @@ The changes are written in English.	A változások angolul vannak leírva.
 The check warns about cable ducts filled above this level	Az ellenőrzés figyelmeztet az e szint fölött telített kábelcsatornákra
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
+The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
 The current page belongs to option {}.	Az aktuális oldal a(z) {} opcióhoz tartozik.
@@ -2596,6 +2598,7 @@ The logo is fitted into this area keeping its aspect ratio	A logó a méretarán
 The logo of the project properties, e.g. the customer's	A projekt tulajdonságaiban megadott logó, pl. az ügyfélé
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	A gyártói katalógusok logói az alkatrész-kiszolgálón, egy alkatrész részletei mellett
 The macro library has no page macros (Macros › Save page as macro…).	A makrókönyvtárban nincsenek oldalmakrók (Makrók › Oldal mentése makróként…).
+The macro {} is not a page macro	A(z) {} makró nem oldalmakró
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	A nézet közepe az oldalon mm-ben a rajzterület bal felső sarkától; különben a többi nézet mellett
 The model declined the request.	A modell elutasította a kérést.
@@ -2619,15 +2622,18 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
+The plugin of integration is switched off	Az integráció bővítménye ki van kapcsolva
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
+The profile is not there any more	A profil már nem létezik
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	A program, amelyet a PLC a szimulációban futtat (strukturált szöveg), valamint a PLC bemenetei, kimenetei és változói megfigyeléshez és kézi beállításhoz
 The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
+The project could not be restored to before this request: {}	A projektet nem sikerült visszaállítani a kérés előtti állapotra: {}
 The project data is locked by {}: the properties cannot be changed now.	A projektadatokat {} zárolta: a tulajdonságok most nem módosíthatók.
 The project database needs the desktop version: the browser cannot search folders.	A projektadatbázishoz az asztali verzió szükséges: a böngésző nem tud mappákban keresni.
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott

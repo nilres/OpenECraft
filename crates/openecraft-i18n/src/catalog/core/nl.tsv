@@ -264,6 +264,8 @@ Circuit diagrams	Stroomschema's
 Circuits, protective devices, switches and terminals labelled	Stroomkringen, beveiligingen, schakelaars en klemmen gemarkeerd
 Circular milling	Circulair frezen
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klassen van de uitgave van 2019 naar de inherente functie: -KF1 relais, -QA1 magneetschakelaar, -SJ1 drukknop
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Clientnummer {} staat aan deze kant op naam van computer {} en aan de andere kant op naam van computer {}: een kopie van een van die twee branches moet resolve_client_clash uitvoeren vóór de merge
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Clientnummer {} van deze werkkopie is opgegeven bij het oplossen van een conflict: open het project opnieuw
 Clip / snap-on	Klem / klik
 Clockwise	Rechtsom
 Cloud	Wolk
@@ -1113,6 +1115,7 @@ Neutral and protective conductors identified	Nul- en beschermingsleidingen gemar
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutrale geleiders moeten lichtblauw zijn (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nieuw eigen punt van de visuele inspectie
 Nibbling	Nibbelen
+No client number is left for this working copy	Er is geen clientnummer meer vrij voor deze werkkopie
 No connection {}	Geen verbinding {}
 No core {} on cable {}	Geen ader {} op kabel {}
 No devices to add to the single-line diagram	Geen apparaten om aan het eenlijnschema toe te voegen
@@ -1795,6 +1798,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
 Subproject {} is being edited outside (since {})	Deelproject {} wordt extern bewerkt (sinds {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Deelproject {} is uitgenomen met ID's van het conflicterende clientnummer: voeg het eerst weer in en los dan het conflict op
 Subproject {} was not taken out of this project	Deelproject {} is niet uit dit project afgesplitst
 Subproject {}: {} of its pages no longer exist	Deelproject {}: {} van de pagina's bestaan niet meer
 Substation 1	Onderstation 1
@@ -1890,6 +1894,7 @@ The cable of {} needs at least {} cores	De kabel van {} heeft minstens {} aders 
 The change would change what {} stands for in another element	De wijziging zou veranderen waar {} in een ander element voor staat
 The codes set class by class for this project; a project template passes them on	De codes die klasse voor klasse voor dit project zijn ingesteld; een projectsjabloon geeft ze door
 The comment does not end	Het commentaar wordt niet afgesloten
+The computer ID does not belong to project {}	De computer-ID hoort niet bij project {}
 The configuration is not a JSON object	De configuratie is geen JSON-object
 The connection point at {} has no name.	Het aansluitpunt op {} heeft geen naam.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	De transportband na de eerste vrijgave: een vrijgegeven en vergrendelde revisie, sindsdien gemarkeerde wijzigingen, reviewopmerkingen met redlining, een wijzigingsverzoek, revisie B in de goedkeuringsworkflow en een baseline om mee te vergelijken.
@@ -1921,6 +1926,8 @@ The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	De netlijst heeft geen connectoren (referenties J, P, X, CN, TB): geef de componenten op waarvan de pennen de aansluitingen van de printplaat zijn
 The next free id is already in use	De volgende vrije ID is al in gebruik
+The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
+The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
@@ -1969,6 +1976,8 @@ Thermistor (PTC)	Thermistor (PTC)
 Thermistor NTC	Thermistor NTC
 Thermistor PTC	Thermistor PTC
 Thermometer / pyrometer	Thermometer / pyrometer
+This computer has no ID in the project	Deze computer heeft geen ID in het project
+This computer is registered in the client table of neither side	Deze computer staat in de clienttabel van geen van beide kanten
 This format needs a page	Deze indeling heeft een pagina nodig
 This is subproject {} of {}	Dit is deelproject {} van {}
 This project is not a subproject	Dit project is geen deelproject
@@ -2306,6 +2315,7 @@ yellow	geel
 {} has no input {}	{} heeft geen ingang {}
 {} has nothing to manufacture	{} heeft niets te produceren
 {} has three phases: it needs a three-phase protective device	{} heeft drie fasen: er is een driepolig beveiligingsapparaat nodig
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} bevat een mergeconflict van git: twee werkkopieën namen hetzelfde clientnummer. Breek de merge af (git merge --abort), voer resolve_client_clash uit in een kopie van een van beide branches, commit en merge opnieuw (een merge, geen rebase: git pull --no-rebase); stel de mergedriver in; één versie kiezen houdt dubbel gebruikte ID's
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} bevat een onopgelost merge-conflict van git: het bestand is als tekst samengevoegd. Neem één versie van het bestand (git checkout --ours of --theirs) en stel daarna het merge-stuurprogramma voor gesplitste projecten in (merge_project_file) voordat u opnieuw samenvoegt
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} bevat beide kanten van een mergeconflict: los het conflict op in git en open het project daarna opnieuw
 {} is a built-in function definition	{} is een ingebouwde functiedefinitie
