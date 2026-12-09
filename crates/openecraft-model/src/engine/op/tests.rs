@@ -136,6 +136,27 @@ fn a_layout_with_a_room_that_is_not_a_number_wide_is_no_change() {
 }
 
 #[test]
+fn a_layout_compares_the_pictures_of_its_floor_plans_and_every_field_beside_a_value_that_is_not_a_number() {
+    use crate::model::panel::{Building, FloorPlan, Level, Roof};
+    let plan = |bytes: &[u8]| FloorPlan { image: crate::document::Document::new("plan.png", bytes), ..Default::default() };
+    let mut a = Project::default();
+    a.layout.buildings.push(Building { id: 1, levels: vec![Level { id: 2, plan: Some(plan(b"one")), ..Default::default() }], roofs: vec![Roof { id: 3, pitch: f32::NAN, ..Default::default() }], ..Default::default() });
+    let b = a.clone();
+    assert!(b.layout.same(&a.layout));
+    // Another picture under the level is a change, the pitch that is not a number beside it.
+    let mut c = a.clone();
+    c.layout.buildings[0].levels[0].plan = Some(plan(b"two"));
+    assert!(!c.layout.same(&a.layout));
+    // So is a change of a field of the layout beside the buildings.
+    let mut d = a.clone();
+    d.layout.installation_pages.push(7);
+    assert!(!d.layout.same(&a.layout));
+    let mut e = a.clone();
+    e.layout.enclosures.push(crate::model::panel::Enclosure::default());
+    assert!(!e.layout.same(&a.layout));
+}
+
+#[test]
 fn plot_frames_with_a_measure_that_is_not_a_number_are_no_change() {
     let mut a = Project::default();
     a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), margin: f32::NAN, ..Default::default() });
