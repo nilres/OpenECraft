@@ -385,8 +385,7 @@ impl App {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
-        let name: String = st.sub_name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-        match self.io.save_as(&format!("{name}.{}", crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
+        match self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
             Ok(Some(path)) => {
                 *self.session.prj.legacy_mut() = edited;
                 self.projects_ui.sub_pages.clear();

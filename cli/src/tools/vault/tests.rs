@@ -104,6 +104,20 @@ fn exports_and_files_are_added() {
 }
 
 #[test]
+fn files_put_into_the_vault_are_named_after_the_project_as_the_editor_names_them() {
+    let vault = FakeVault::default();
+    let mut s = connected(&vault);
+    run(&mut s, "new_project", json!({ "name": "Plant 1.2", "demo": true })).unwrap();
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "format": "wire_list" })).unwrap();
+    assert_eq!(up["name"], openecraft_core::projects::file_name("Plant 1.2", "csv"));
+    assert_eq!(up["name"], "Plant 1.2.csv");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "connector": "pdm" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2_pdm.json");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2.oec");
+}
+
+#[test]
 fn item_links_are_taken_over_from_vault_items() {
     let vault = FakeVault::default();
     let mut s = connected(&vault);

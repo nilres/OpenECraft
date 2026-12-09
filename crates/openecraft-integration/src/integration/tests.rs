@@ -219,3 +219,10 @@ fn integration_data_survives_saving() {
     assert_eq!(back.integration, prj.integration);
     assert!(Project::default().integration.is_empty());
 }
+
+#[test]
+fn a_connector_names_its_file_after_the_project_with_its_dots() {
+    let erp = CONNECTORS.iter().find(|c| c.id == "erp").unwrap();
+    assert_eq!(erp.file_name("Plant 1.2"), "Plant 1.2_erp.csv");
+    assert_eq!(erp.file_name("Line: A"), "Line_ A_erp.csv");
+}

@@ -228,9 +228,49 @@ pub fn forbidden_chars(name: &str) -> Vec<char> {
     found
 }
 
+/// The file `<stem>.<ext>` named after the project `name` ([`file_stem`]): the name of
+/// every file or folder made from a project name, also beside the project (exports, the
+/// vault, subprojects).
+pub fn file_name(name: &str, ext: &str) -> String {
+    format!("{}.{ext}", file_stem(name))
+}
+
+/// The extension of a project file, archive, split project or folder ([`EXTENSIONS`],
+/// any case) `name` ends in.
+fn project_ext(name: &str) -> Option<&'static str> {
+    EXTENSIONS.into_iter().find(|ext| ends_with_ext(name, ext))
+}
+
+/// Whether `name` is longer than `.<ext>` and ends in it, in any case.
+fn ends_with_ext(name: &str, ext: &str) -> bool {
+    let at = name.len().wrapping_sub(ext.len() + 1);
+    name.len() > ext.len() + 1 && name.is_char_boundary(at) && name[at..].eq_ignore_ascii_case(&format!(".{ext}"))
+}
+
+/// `path` with `.<ext>` added unless it ends in `.<ext>` or another project extension
+/// (any case): the save dialogs of Linux leave out the one of the filter, and a dot in a
+/// name (`Line 4.2`) is no extension.
+pub fn with_ext(path: &str, ext: &str) -> String {
+    if project_ext(path).is_some() || ends_with_ext(path, ext) {
+        path.to_string()
+    } else {
+        format!("{path}.{ext}")
+    }
+}
+
+/// `name` without the project extension it ends in, if any (`Line C.oec` is the name
+/// `Line C`).
+pub fn without_ext(name: &str) -> &str {
+    match project_ext(name) {
+        Some(ext) => &name[..name.len() - ext.len() - 1],
+        None => name,
+    }
+}
+
 /// Whether `name` may name the file or folder of a project: not empty,
-/// none of the [`forbidden_chars`] (the error lists them), not ending in a dot or a space
-/// and no name the file systems keep for devices.
+/// none of the [`forbidden_chars`] (the error lists them), not starting with a dot (a
+/// hidden file), not ending in a dot or a space and no name the file systems keep for
+/// devices.
 pub fn check_name(name: &str) -> Result<(), String> {
     if name.trim().is_empty() {
         return Err(tr("The project name is empty").into());
@@ -239,6 +279,9 @@ pub fn check_name(name: &str) -> Result<(), String> {
     if !found.is_empty() {
         let list: Vec<String> = found.iter().map(|c| if c.is_control() { c.escape_unicode().to_string() } else { c.to_string() }).collect();
         return Err(tr_fmt!("The project name must not contain these characters: {}", list.join(" ")));
+    }
+    if name.trim_start().starts_with('.') {
+        return Err(tr("The project name must not start with a dot").into());
     }
     if name.ends_with(['.', ' ']) {
         return Err(tr("The project name must not end in a dot or a space").into());

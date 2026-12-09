@@ -858,6 +858,34 @@ impl ProjectFolder {
         Ok(zip.finish())
     }
 
+    /// Copies the files of this folder that are not the project ([`is_beside_project`]:
+    /// `models/`, the `library/` files that are no records and, with `history`,
+    /// `history/`) into the folder of the manifest `to`: a copy of the project keeps them.
+    pub fn copy_beside_project(&self, to: &Path, history: bool) -> Result<(), String> {
+        let fs = &*self.fs;
+        for top in [MODELS, LIBRARY, "history"] {
+            for path in walk(fs, &self.dir().join(top)) {
+                let rel = rel_path(self.dir(), &path);
+                if is_beside_project(&rel, history) {
+                    write_atomic(fs, &folder_of(to).join(&rel), &fs.read(&path).map_err(|e| cannot_read(&path, &e))?)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The archive of a new project folder (a project ID of its own) holding `prj` and,
+    /// of the `entries` of the archive of another project folder, the files that are not
+    /// the project ([`is_beside_project`]): the copy of a folder archive. Built in memory.
+    pub fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
+        let fs: Fs = std::sync::Arc::new(fsys::MemoryFs::new());
+        let folder = ProjectFolder::create_in(&fs, Path::new("/copy"), prj)?;
+        for (rel, content) in entries.iter().filter(|(rel, _)| is_beside_project(rel, history)) {
+            write_atomic(&*fs, &folder.dir().join(rel), content)?;
+        }
+        folder.archive_with(prj, opts, reports)
+    }
+
     /// Unpacks an archive of a project folder into the new or empty folder `dir` (every
     /// file through a temporary file and a rename) and opens it. The project is read
     /// before anything is written, so a damaged archive leaves the folder as it was.
@@ -949,6 +977,14 @@ fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
 fn in_folder(name: &str) -> bool {
     let top = ["pages/", "data/", "documents/", "models/", "library/", "history/"].iter().any(|t| name.starts_with(t));
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
+}
+
+/// A file of a project folder (path in the folder) that a copy of the project takes beside
+/// the project itself: below `models/`, below `library/` if no record and, with
+/// `history`, below `history/`.
+fn is_beside_project(rel: &str, history: bool) -> bool {
+    let below = |top: &str| rel.strip_prefix(top).is_some_and(|r| r.starts_with('/') && r.len() > 1);
+    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
 }
 
 /// Files that are no part of a project: locks, files of a save in progress, journals and
@@ -1207,8 +1243,9 @@ fn cannot_write(path: &Path, e: &std::io::Error) -> String {
 }
 
 /// Characters a project name must not hold where a file or folder is named after it: the
-/// file systems refuse them.
-pub const FORBIDDEN: &str = "\\/:*?\"<>|";
+/// file systems refuse them, and `;` separates the files of a list on the command line
+/// (`copy_project --files`).
+pub const FORBIDDEN: &str = "\\/:*?\"<>|;";
 
 /// Names the file systems keep for devices (Windows): no project file can be named so.
 const RESERVED: [&str; 32] = [
@@ -1225,10 +1262,10 @@ pub(crate) fn is_reserved(stem: &str) -> bool {
 /// A file name made from the project name `name` (a display name may hold any
 /// character), the one rule for every file or folder named after a project: the
 /// characters [`FORBIDDEN`] and control characters become `_`, no dot or space at the
-/// end, no device name.
+/// start or the end (a file starting with a dot is hidden), no device name.
 pub fn file_stem(name: &str) -> String {
     let stem: String = name.chars().map(|c| if c.is_control() || FORBIDDEN.contains(c) { '_' } else { c }).collect();
-    let stem = stem.trim().trim_end_matches(['.', ' ']);
+    let stem = stem.trim_matches(|c: char| c == '.' || c.is_whitespace());
     let stem = if stem.is_empty() { "project".to_string() } else { stem.to_string() };
     if is_reserved(stem.split('.').next().unwrap_or_default().trim()) {
         format!("_{stem}")

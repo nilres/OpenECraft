@@ -102,6 +102,15 @@ pub struct Connector {
     pub read: Option<Reader>,
 }
 
+impl Connector {
+    /// The file of this connector's export of the project `project`: named after the
+    /// project ([`openecraft_core::projects::file_stem`]) and the connector, the same in
+    /// the editor and on the command line.
+    pub fn file_name(&self, project: &str) -> String {
+        format!("{}_{}.{}", openecraft_core::projects::file_stem(project), self.id, self.extension)
+    }
+}
+
 /// Reads a file of another system into records (see [`Connector::read`]).
 pub type Reader = fn(&[u8]) -> Option<Result<String, String>>;
 

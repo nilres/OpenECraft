@@ -141,6 +141,9 @@ fn names_with_forbidden_characters_are_refused_with_a_list() {
     assert!(check_name("tab\there").unwrap_err().contains("\\u{9}"));
     assert!(check_name("  ").is_err());
     assert!(check_name("Plant.").is_err() && check_name("Plant ").is_err());
+    // A file starting with a dot is hidden; ';' separates the files of a list.
+    assert!(check_name(".Plant").unwrap_err().contains("dot") && check_name(" .Plant").is_err());
+    assert!(check_name("Line A; B").unwrap_err().ends_with(';'));
     assert!(check_name("nul").is_err() && check_name("COM1.old").is_err() && check_name("Console").is_ok());
     for reserved in ["COM0", "lpt0", "COM\u{b9}", "LPT\u{b3}.oec", "CONIN$", "conout$"] {
         assert!(check_name(reserved).is_err(), "{reserved}");
@@ -154,9 +157,24 @@ fn a_file_name_is_made_from_any_project_name() {
     assert_eq!(file_stem("Linie 4 (neu)"), "Linie 4 (neu)");
     assert_eq!(file_stem("  "), "project");
     assert_eq!(file_stem("nul"), "_nul");
-    for name in ["Line 1/2", "a\tb?", "CON.x", "...", "COM\u{b9}"] {
+    assert_eq!(file_stem(".Plant"), "Plant");
+    assert_eq!(file_stem(" . Plant 1.2 ."), "Plant 1.2");
+    assert_eq!(file_stem("Line A; B"), "Line A_ B");
+    assert_eq!(file_name("Plant 1.2", "xml"), "Plant 1.2.xml");
+    for name in ["Line 1/2", "a\tb?", "CON.x", "...", "COM\u{b9}", ".Plant", "x;y"] {
         assert!(check_name(&file_stem(name)).is_ok(), "{name}");
     }
+}
+
+#[test]
+fn a_project_extension_is_added_once_and_a_dot_in_a_name_is_none() {
+    assert_eq!(with_ext("out/Line 4.2", "oec"), "out/Line 4.2.oec");
+    assert_eq!(with_ext("out/Plant.OECPROJ", "oec"), "out/Plant.OECPROJ");
+    assert_eq!(with_ext("out/Plant.oecz", "oecz"), "out/Plant.oecz");
+    assert_eq!(without_ext("Line C.oec"), "Line C");
+    assert_eq!(without_ext("Line C.OecProj"), "Line C");
+    assert_eq!(without_ext("Line 4.2"), "Line 4.2");
+    assert_eq!(without_ext(".oec"), ".oec");
 }
 
 #[test]
