@@ -82,6 +82,7 @@ Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Ett ID för klient {}, som saknar filen {} (ID:n för denna klient i filerna: {})
 An address expected instead of {}	En adress förväntas i stället för {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
@@ -1106,7 +1107,7 @@ NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
 Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
-Names enclosure {}, which the files do not have	Nämner skåpet {}, som filerna inte har
+Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
 Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
 Names section {}, which the files do not have	Nämner avsnittet {}, som filerna inte har
 Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	Referensritningens inbädd
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
+The file is named after client {}, which has no file {}	Filen är namngiven efter klient {}, som saknar filen {}
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp
@@ -2352,7 +2354,6 @@ yellow	gul
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
-{} objects have IDs of client {}, which has no file {}	{} objekt har ID för klient {}, som saknar filen {}
 {} objects of a kind that is not known	{} objekt av okänt slag
 {} of {} passed	{} av {} godkända
 {} of {} sheets do not fit the drawing area of their page	{} av {} blad får inte plats i sin sidas ritområde

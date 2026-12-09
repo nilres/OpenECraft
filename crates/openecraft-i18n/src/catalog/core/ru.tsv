@@ -82,6 +82,7 @@ Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID клиента {}, у которого нет файла {} (ID этого клиента в файлах: {})
 An address expected instead of {}	Вместо {} ожидается адрес
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An option cannot hide all pages	Опция не может скрыть все листы
@@ -1106,7 +1107,7 @@ NO contact, on-delay TLR (JIS)	Замыкающий контакт с задер
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
 Names building level {}, which the files do not have	Ссылается на этаж {}, которого нет в файлах
-Names enclosure {}, which the files do not have	Ссылается на шкаф {}, которого нет в файлах
+Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
 Names panel item {}, which the files do not have	Ссылается на элемент шкафа {}, которого нет в файлах
 Names section {}, which the files do not have	Ссылается на раздел {}, которого нет в файлах
 Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	Встроенная ко�
 The embedded document {} is damaged	Встроенный документ {} повреждён
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
+The file is named after client {}, which has no file {}	Файл назван по клиенту {}, у которого нет файла {}
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
@@ -2352,7 +2354,6 @@ yellow	жёлтый
 {} lies outside page {}	{} находится за пределами страницы {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	Отметок монтажа, относящихся к элементам, которых больше нет: {}
-{} objects have IDs of client {}, which has no file {}	У {} объектов ID клиента {}, у которого нет файла {}
 {} objects of a kind that is not known	Объекты неизвестного вида: {}
 {} of {} passed	Пройдено {} из {}
 {} of {} sheets do not fit the drawing area of their page	Листов, не помещающихся в область чертежа своего листа: {} из {}

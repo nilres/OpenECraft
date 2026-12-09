@@ -76,6 +76,7 @@ Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
 Ampere-hour meter	安时计
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
 An address expected instead of {}	此处应为地址，而不是 {}
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An option cannot hide all pages	选项不能隐藏所有页
@@ -1059,7 +1060,7 @@ Nailboard {}	钉板图 {}
 Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
 Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
 Names panel item {}, which the files do not have	引用了文件中不存在的机柜部件 {}
-Names section {}, which the files do not have	引用了文件中不存在的分区 {}
+Names section {}, which the files do not have	引用了文件中不存在的分节 {}
 Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
 Names {}, which the files do not have	引用了文件中不存在的 {}
 Network (m)	网络 (m)
@@ -1835,6 +1836,7 @@ The embedded copy of the reference drawing is damaged	参考图纸的嵌入副�
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
+The file is named after client {}, which has no file {}	文件以客户端 {} 命名，但该客户端没有文件 {}
 The first column must be Key	第一列必须是 Key
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
@@ -2269,7 +2271,6 @@ yellow	黄色
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
-{} objects have IDs of client {}, which has no file {}	{} 个对象使用客户端 {} 的 ID，但该客户端没有文件 {}
 {} objects of a kind that is not known	{} 个未知类型的对象
 {} of {} passed	{} / {} 通过
 {} of {} sheets do not fit the drawing area of their page	{} / {} 页的图超出页的绘图区域

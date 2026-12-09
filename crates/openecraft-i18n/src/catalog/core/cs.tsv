@@ -82,6 +82,7 @@ Ammeter	Ampérmetr
 Ammeter, reactive current	Ampérmetr, jalový proud
 Ampere	Ampér
 Ampere-hour meter	Elektroměr ampérhodin
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID klienta {}, který nemá soubor {} (ID tohoto klienta v souborech: {})
 An address expected instead of {}	Místo {} se očekává adresa
 An enclosure or panel item shows a tag other than the name of its device	Skříň nebo prvek rozváděče zobrazuje jiné označení než název svého přístroje
 An option cannot hide all pages	Volba nemůže skrýt všechny stránky
@@ -1106,7 +1107,7 @@ NO contact, on-delay TLR (JIS)	Spínací kontakt, zpožděný přítah TLR (JIS)
 NO contact, timed closing (NFPA)	Spínací kontakt, zpožděné sepnutí (NFPA)
 Nailboard {}	Formovací deska {}
 Names building level {}, which the files do not have	Odkazuje na podlaží {}, které soubory nemají
-Names enclosure {}, which the files do not have	Odkazuje na rozvaděč {}, který soubory nemají
+Names enclosure {}, which the files do not have	Odkazuje na skříň {}, kterou soubory nemají
 Names panel item {}, which the files do not have	Odkazuje na prvek rozvaděče {}, který soubory nemají
 Names section {}, which the files do not have	Odkazuje na oddíl {}, který soubory nemají
 Names structure identifier row {}, which the files do not have	Odkazuje na řádek {} označení struktury, který soubory nemají
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	Vložená kopie referenčn
 The embedded document {} is damaged	Vložený dokument {} je poškozen
 The file is damaged or not a project of Elektroplanung	Soubor je poškozený nebo to není projekt programu Elektroplanung
 The file is empty	Soubor je prázdný
+The file is named after client {}, which has no file {}	Soubor je pojmenován po klientovi {}, který nemá soubor {}
 The first column must be Key	První sloupec musí být Key
 The first value of a variable has to be a constant	Počáteční hodnota proměnné musí být konstanta
 The folder {} already holds the project {}: a split project needs a folder of its own	Složka {} již obsahuje projekt {}: rozdělený projekt potřebuje vlastní složku
@@ -1931,7 +1933,7 @@ The page needs a number	Stránka potřebuje číslo
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Stránka {} je plná: další přepínač jeho střídavého zapojení musí být nakreslen na stejné stránce
 The page {} belongs in {}	Stránka {} patří do {}
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
-The part {} belongs in {}	Díl {} patří do {}
+The part {} belongs in {}	Artikl {} patří do {}
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
@@ -2352,7 +2354,6 @@ yellow	žlutá
 {} lies outside page {}	{} leží mimo stránku {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují
-{} objects have IDs of client {}, which has no file {}	{} objektů má ID klienta {}, který nemá soubor {}
 {} objects of a kind that is not known	Objekty neznámého druhu: {}
 {} of {} passed	{} z {} vyhovuje
 {} of {} sheets do not fit the drawing area of their page	Listy, které se nevejdou do kreslicí plochy své stránky: {} z {}

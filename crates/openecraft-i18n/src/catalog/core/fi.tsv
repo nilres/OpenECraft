@@ -82,6 +82,7 @@ Ammeter	Virtamittari
 Ammeter, reactive current	Virtamittari, loisvirta
 Ampere	Ampeeri
 Ampere-hour meter	Ampeerituntimittari
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Asiakkaan {} tunnus, jolla ei ole tiedostoa {} (tämän asiakkaan tunnuksia tiedostoissa: {})
 An address expected instead of {}	Odotetaan osoitetta eikä {}
 An enclosure or panel item shows a tag other than the name of its device	Kotelo tai asennusosa näyttää muun tunnuksen kuin laitteensa nimen
 An option cannot hide all pages	Vaihtoehto ei voi piilottaa kaikkia sivuja
@@ -1106,7 +1107,7 @@ NO contact, on-delay TLR (JIS)	Sulkeutuva kosketin, vetoviive TLR (JIS)
 NO contact, timed closing (NFPA)	Sulkeutuva kosketin, hidastettu sulkeutuminen (NFPA)
 Nailboard {}	Naulalauta {}
 Names building level {}, which the files do not have	Viittaa kerrokseen {}, jota tiedostoissa ei ole
-Names enclosure {}, which the files do not have	Viittaa kaappiin {}, jota tiedostoissa ei ole
+Names enclosure {}, which the files do not have	Viittaa koteloon {}, jota tiedostoissa ei ole
 Names panel item {}, which the files do not have	Viittaa kaapin osaan {}, jota tiedostoissa ei ole
 Names section {}, which the files do not have	Viittaa osioon {}, jota tiedostoissa ei ole
 Names structure identifier row {}, which the files do not have	Viittaa rakennetunnusten riviin {}, jota tiedostoissa ei ole
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	Viitepiirustuksen upotettu
 The embedded document {} is damaged	Upotettu dokumentti {} on vahingoittunut
 The file is damaged or not a project of Elektroplanung	Tiedosto on vioittunut tai se ei ole Elektroplanung-projekti
 The file is empty	Tiedosto on tyhjä
+The file is named after client {}, which has no file {}	Tiedosto on nimetty asiakkaan {} mukaan, jolla ei ole tiedostoa {}
 The first column must be Key	Ensimmäisen sarakkeen on oltava Key
 The first value of a variable has to be a constant	Muuttujan alkuarvon on oltava vakio
 The folder holds no split project (.oecp file).	Kansiossa ei ole jaettua projektia (.oecp-tiedostoa).
@@ -2354,7 +2356,6 @@ yellow	keltainen
 {} lies outside page {}	{} on sivun {} ulkopuolella
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} asennusmerkintää kuuluu kohteisiin, joita ei enää ole
-{} objects have IDs of client {}, which has no file {}	{} objektilla on asiakkaan {} tunnus, eikä asiakkaalla ole tiedostoa {}
 {} objects of a kind that is not known	{} tuntemattoman lajin objektia
 {} of {} passed	{}/{} hyväksytty
 {} of {} sheets do not fit the drawing area of their page	{}/{} lehteä ei mahdu sivunsa piirustusalueelle

@@ -82,6 +82,7 @@ Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Um ID do cliente {}, que não tem o arquivo {} (IDs deste cliente nos arquivos: {})
 An address expected instead of {}	Um endereço é esperado em vez de {}
 An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	A cópia incorporada do de
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
+The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
 The first column must be Key	A primeira coluna deve ser Key
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
@@ -2352,7 +2354,6 @@ yellow	amarelo
 {} lies outside page {}	{} está fora da página {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais
-{} objects have IDs of client {}, which has no file {}	{} objetos têm IDs do cliente {}, que não tem arquivo {}
 {} objects of a kind that is not known	{} objetos de um tipo desconhecido
 {} of {} passed	{} de {} aprovados
 {} of {} sheets do not fit the drawing area of their page	{} de {} folhas não cabem na área de desenho da sua página

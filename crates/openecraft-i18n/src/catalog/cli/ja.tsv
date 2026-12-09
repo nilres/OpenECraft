@@ -32,7 +32,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
-Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any	プロジェクトフォルダーまたは分割プロジェクトのファイルを検査し、各問題をファイルと行とともに示します: 有効な JSON でないファイル、不正な ID や二重に使われた ID、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗します
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
@@ -346,5 +346,5 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
 {} on page {}	ページ {1} 上の {0}
-{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルを検査してください
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

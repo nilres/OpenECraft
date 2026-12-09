@@ -82,6 +82,7 @@ Ammeter	Amperomierz
 Ammeter, reactive current	Amperomierz, prąd bierny
 Ampere	Amper
 Ampere-hour meter	Licznik amperogodzin
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	ID klienta {}, który nie ma pliku {} (ID tego klienta w plikach: {})
 An address expected instead of {}	Oczekiwano adresu zamiast {}
 An enclosure or panel item shows a tag other than the name of its device	Obudowa lub element zabudowy pokazuje oznaczenie inne niż nazwa jego urządzenia
 An option cannot hide all pages	Opcja nie może ukryć wszystkich stron
@@ -1116,7 +1117,7 @@ NO contact, on-delay TLR (JIS)	Styk zwierny, opóźnione zadziałanie TLR (JIS)
 NO contact, timed closing (NFPA)	Styk zwierny, zamykanie z opóźnieniem (NFPA)
 Nailboard {}	Deska montażowa {}
 Names building level {}, which the files do not have	Wskazuje kondygnację {}, której nie ma w plikach
-Names enclosure {}, which the files do not have	Wskazuje szafę {}, której nie ma w plikach
+Names enclosure {}, which the files do not have	Wskazuje obudowę {}, której nie ma w plikach
 Names panel item {}, which the files do not have	Wskazuje element szafy {}, którego nie ma w plikach
 Names section {}, which the files do not have	Wskazuje sekcję {}, której nie ma w plikach
 Names structure identifier row {}, which the files do not have	Wskazuje wiersz {} oznaczeń struktury, którego nie ma w plikach
@@ -1922,6 +1923,7 @@ The embedded copy of the reference drawing is damaged	Osadzona kopia rysunku ref
 The embedded document {} is damaged	Osadzony dokument {} jest uszkodzony
 The file is damaged or not a project of Elektroplanung	Plik jest uszkodzony lub nie jest projektem programu Elektroplanung
 The file is empty	Plik jest pusty
+The file is named after client {}, which has no file {}	Plik nosi nazwę klienta {}, który nie ma pliku {}
 The first column must be Key	Pierwsza kolumna musi być Key
 The first value of a variable has to be a constant	Wartość początkowa zmiennej musi być stałą
 The folder {} already holds the project {}: a split project needs a folder of its own	Folder {} zawiera już projekt {}: projekt podzielony wymaga własnego folderu
@@ -1948,7 +1950,7 @@ The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie
 The page {} belongs in {}	Strona {} należy do {}
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
-The part {} belongs in {}	Część {} należy do {}
+The part {} belongs in {}	Artykuł {} należy do {}
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
@@ -2370,7 +2372,6 @@ yellow	żółty
 {} lies outside page {}	{} leży poza stroną {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	Znaczniki montażu należące do elementów, które już nie istnieją: {}
-{} objects have IDs of client {}, which has no file {}	{} obiektów ma ID klienta {}, który nie ma pliku {}
 {} objects of a kind that is not known	Obiekty nieznanego rodzaju: {}
 {} of {} passed	{} z {} pozytywnie
 {} of {} sheets do not fit the drawing area of their page	Arkusze, które nie mieszczą się w obszarze rysunku swojej strony: {} z {}

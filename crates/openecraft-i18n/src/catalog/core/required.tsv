@@ -115,6 +115,7 @@ Ammeter	Strommesser	Ampèremètre	Amperímetro
 Ammeter, reactive current	Strommesser, Blindstrom	Ampèremètre, courant réactif	Amperímetro, corriente reactiva
 Ampere	Ampere	Ampère	Amperio
 Ampere-hour meter	Amperestundenzähler	Compteur d'ampères-heures	Contador de amperios-hora
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Eine ID des Clients {}, der keine Datei {} hat (IDs dieses Clients in den Dateien: {})	Un ID du client {}, qui n'a pas de fichier {} (ID de ce client dans les fichiers : {})	Un ID del cliente {}, que no tiene archivo {} (ID de este cliente en los archivos: {})
 An address expected instead of {}	Statt {} wird eine Adresse erwartet	Une adresse est attendue à la place de {}	Se espera una dirección en lugar de {}
 An enclosure or panel item shows a tag other than the name of its device	Ein Gehäuse oder Aufbauelement zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Une enveloppe ou un élément d'implantation affiche un repère autre que le nom de son appareil	Una envolvente o un elemento de montaje muestra una designación distinta del nombre de su aparato
 An image of the PDF file cannot be read: {}	Ein Bild der PDF-Datei kann nicht gelesen werden: {}	Une image du fichier PDF ne peut pas être lue : {}	No se puede leer una imagen del archivo PDF: {}
@@ -1315,8 +1316,8 @@ NO contact, on-delay TLR (JIS)	Schließer, einschaltverzögert TLR (JIS)	Contact
 NO contact, timed closing (NFPA)	Schließer, verzögert schließend (NFPA)	Contact NO, fermeture temporisée (NFPA)	Contacto NA, cierre temporizado (NFPA)
 Nailboard {}	Nagelbrett {}	Plan de clouage {}	Plano de clavos {}
 Name already used	Name bereits vergeben	Nom déjà utilisé	Nombre ya utilizado
-Names building level {}, which the files do not have	Nennt das Geschoss {}, das die Dateien nicht haben	Nomme le niveau {}, que les fichiers n'ont pas	Nombra la planta {}, que los archivos no tienen
-Names enclosure {}, which the files do not have	Nennt den Schaltschrank {}, den die Dateien nicht haben	Nomme l'armoire {}, que les fichiers n'ont pas	Nombra el armario {}, que los archivos no tienen
+Names building level {}, which the files do not have	Nennt die Gebäudeebene {}, die die Dateien nicht haben	Nomme le niveau du bâtiment {}, que les fichiers n'ont pas	Nombra el nivel del edificio {}, que los archivos no tienen
+Names enclosure {}, which the files do not have	Nennt das Gehäuse {}, das die Dateien nicht haben	Nomme l'enveloppe {}, que les fichiers n'ont pas	Nombra la envolvente {}, que los archivos no tienen
 Names panel item {}, which the files do not have	Nennt das Aufbauteil {}, das die Dateien nicht haben	Nomme l'élément d'armoire {}, que les fichiers n'ont pas	Nombra el elemento de armario {}, que los archivos no tienen
 Names section {}, which the files do not have	Nennt den Abschnitt {}, den die Dateien nicht haben	Nomme la section {}, que les fichiers n'ont pas	Nombra la sección {}, que los archivos no tienen
 Names structure identifier row {}, which the files do not have	Nennt die Zeile {} der Strukturkennzeichen, die die Dateien nicht haben	Nomme la ligne {} des identifiants de structure, que les fichiers n'ont pas	Nombra la fila {} de los identificadores de estructura, que los archivos no tienen
@@ -2269,6 +2270,7 @@ The export holds no schematic pages	Der Export enthält keine Stromlaufplanseite
 The file is damaged or not a project of Elektroplanung	Die Datei ist beschädigt oder kein Projekt von Elektroplanung	Le fichier est endommagé ou n'est pas un projet d'Elektroplanung	El archivo está dañado o no es un proyecto de Elektroplanung
 The file is empty	Die Datei ist leer	Le fichier est vide	El archivo está vacío
 The file is from an earlier extraction of subproject {}	Die Datei stammt aus einer früheren Auslagerung von Teilprojekt {}	Le fichier provient d'une extraction antérieure du sous-projet {}	El archivo procede de una extracción anterior del subproyecto {}
+The file is named after client {}, which has no file {}	Die Datei ist nach dem Client {} benannt, der keine Datei {} hat	Le fichier porte le nom du client {}, qui n'a pas de fichier {}	El archivo lleva el nombre del cliente {}, que no tiene archivo {}
 The fill {} must be one character	Das Füllzeichen {} muss ein einzelnes Zeichen sein	Le remplissage {} doit être un seul caractère	El relleno {} debe ser un solo carácter
 The first column must be Key	Die erste Spalte muss Key sein	La première colonne doit être Key	La primera columna debe ser Key
 The first value of a variable has to be a constant	Der Anfangswert einer Variablen muss eine Konstante sein	La valeur initiale d'une variable doit être une constante	El valor inicial de una variable tiene que ser una constante
@@ -2878,7 +2880,6 @@ yellow	gelb	jaune	amarillo
 {} must be at least 1	{} muss mindestens 1 sein	{} doit être au moins 1	{} debe ser al menos 1
 {} needs a set of objects	{} braucht eine Menge von Objekten	{} requiert un ensemble d'objets	{} necesita un conjunto de objetos
 {} needs a set or a list	{} braucht eine Menge oder eine Liste	{} requiert un ensemble ou une liste	{} necesita un conjunto o una lista
-{} objects have IDs of client {}, which has no file {}	{} Objekte haben IDs des Clients {}, der keine Datei {} hat	{} objets ont des ID du client {}, qui n'a pas de fichier {}	{} objetos tienen ID del cliente {}, que no tiene archivo {}
 {} objects of a kind that is not known	{} Objekte einer unbekannten Art	{} objets d'un type inconnu	{} objetos de un tipo desconocido
 {} of {} passed	{} von {} bestanden	{} sur {} conformes	{} de {} aprobados
 {} of {} sheets do not fit the drawing area of their page	{} von {} Blättern passen nicht in die Zeichenfläche ihrer Seite	{} feuilles sur {} ne tiennent pas dans la zone de dessin de leur page	{} de {} hojas no caben en el área de dibujo de su página

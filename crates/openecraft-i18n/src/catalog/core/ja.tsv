@@ -77,6 +77,7 @@ Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	クライアント {} の ID ですが、ファイル {} がありません (ファイル内のこのクライアントの ID: {})
 An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
@@ -1079,7 +1080,7 @@ NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
 Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
-Names enclosure {}, which the files do not have	ファイルにない盤 {} を参照しています
+Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
 Names panel item {}, which the files do not have	ファイルにない盤内部品 {} を参照しています
 Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
 Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
@@ -1861,6 +1862,7 @@ The embedded copy of the reference drawing is damaged	参照図面の埋め込�
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
+The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
@@ -2298,7 +2300,6 @@ yellow	黄
 {} lies outside page {}	{} はページ {} の外にあります
 {} min {} s	{} 分 {} 秒
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
-{} objects have IDs of client {}, which has no file {}	{} 個のオブジェクトがクライアント {} の ID を持ちますが、ファイル {} がありません
 {} objects of a kind that is not known	不明な種類のオブジェクト {} 個
 {} of {} passed	{} / {} 合格
 {} of {} sheets do not fit the drawing area of their page	{} / {} 枚のシートがページの作図領域に収まりません

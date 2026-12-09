@@ -82,6 +82,7 @@ Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Un ID al clientului {}, care nu are fișierul {} (ID-uri ale acestui client în fișiere: {})
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
@@ -1106,7 +1107,7 @@ NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
 Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
-Names enclosure {}, which the files do not have	Numește dulapul {}, pe care fișierele nu îl au
+Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
 Names panel item {}, which the files do not have	Numește elementul de dulap {}, pe care fișierele nu îl au
 Names section {}, which the files do not have	Numește secțiunea {}, pe care fișierele nu o au
 Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	Copia încorporată a dese
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
+The file is named after client {}, which has no file {}	Fișierul poartă numele clientului {}, care nu are fișierul {}
 The first column must be Key	Prima coloană trebuie să fie Key
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
@@ -1931,7 +1933,7 @@ The page needs a number	Pagina necesită un număr
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Pagina lui {} este plină: următorul întrerupător al circuitului său cap-scară trebuie desenat pe aceeași pagină
 The page {} belongs in {}	Pagina {} aparține în {}
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
-The part {} belongs in {}	Piesa {} aparține în {}
+The part {} belongs in {}	Articolul {} aparține în {}
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
@@ -2352,7 +2354,6 @@ yellow	galben
 {} lies outside page {}	{} se află în afara paginii {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcaje de montaj aparțin unor elemente care nu mai există
-{} objects have IDs of client {}, which has no file {}	{} obiecte au ID-uri ale clientului {}, care nu are fișierul {}
 {} objects of a kind that is not known	{} obiecte de un tip necunoscut
 {} of {} passed	{} din {} admise
 {} of {} sheets do not fit the drawing area of their page	{} din {} foi nu încap în zona de desen a paginii lor

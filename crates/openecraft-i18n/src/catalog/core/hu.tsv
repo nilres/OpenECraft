@@ -82,6 +82,7 @@ Ammeter	Árammérő
 Ammeter, reactive current	Árammérő, meddő áram
 Ampere	Amper
 Ampere-hour meter	Amperóra-számláló
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	A(z) {} kliens azonosítója, amelynek nincs {} fájlja (a kliens azonosítói a fájlokban: {})
 An address expected instead of {}	{} helyett cím várható
 An enclosure or panel item shows a tag other than the name of its device	Egy szekrény vagy elrendezési elem a készüléke nevétől eltérő azonosítót mutat
 An option cannot hide all pages	Egy opció nem rejtheti el az összes oldalt
@@ -1905,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	A referenciarajz beágyazo
 The embedded document {} is damaged	A(z) {} beágyazott dokumentum sérült
 The file is damaged or not a project of Elektroplanung	A fájl sérült, vagy nem Elektroplanung-projekt
 The file is empty	A fájl üres
+The file is named after client {}, which has no file {}	A fájl a(z) {} kliensről kapta a nevét, amelynek nincs {} fájlja
 The first column must be Key	Az első oszlopnak Key-nek kell lennie
 The first value of a variable has to be a constant	A változó kezdőértékének konstansnak kell lennie
 The folder {} already holds the project {}: a split project needs a folder of its own	A(z) {} mappa már tartalmazza a(z) {} projektet: a felosztott projektnek saját mappa kell
@@ -2352,7 +2354,6 @@ yellow	sárga
 {} lies outside page {}	{} a(z) {} oldalon kívül esik
 {} min {} s	{} perc {} mp
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik
-{} objects have IDs of client {}, which has no file {}	{} objektum a(z) {} kliens azonosítóját viseli, amelynek nincs {} fájlja
 {} objects of a kind that is not known	{} ismeretlen fajtájú objektum
 {} of {} passed	{} / {} megfelelt
 {} of {} sheets do not fit the drawing area of their page	{} / {} lap nem fér el az oldala rajzterületén

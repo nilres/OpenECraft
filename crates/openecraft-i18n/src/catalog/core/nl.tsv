@@ -82,6 +82,7 @@ Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
+An ID of client {}, which has no file {} (IDs of this client in the files: {})	Een ID van client {}, die geen bestand {} heeft (ID's van deze client in de bestanden: {})
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
@@ -1105,7 +1106,7 @@ NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
 Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
-Names enclosure {}, which the files do not have	Noemt kast {}, die de bestanden niet hebben
+Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
 Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
 Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
 Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
@@ -1906,6 +1907,7 @@ The embedded copy of the reference drawing is damaged	De ingesloten kopie van de
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
+The file is named after client {}, which has no file {}	Het bestand is genoemd naar client {}, die geen bestand {} heeft
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
@@ -2353,7 +2355,6 @@ yellow	geel
 {} lies outside page {}	{} ligt buiten pagina {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} montagemarkeringen horen bij elementen die niet meer bestaan
-{} objects have IDs of client {}, which has no file {}	{} objecten hebben ID's van client {}, die geen bestand {} heeft
 {} objects of a kind that is not known	{} objecten van een onbekende soort
 {} of {} passed	{} van {} goedgekeurd
 {} of {} sheets do not fit the drawing area of their page	{} van {} bladen passen niet in het tekengebied van hun pagina
