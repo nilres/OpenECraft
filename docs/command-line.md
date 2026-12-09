@@ -58,12 +58,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
 - **Settings of the user**: `project.identity` is the name written as creator of a new
-  project, as author of a new revision and of comments in place of the name of the
-  account; `project.undo_steps` the undo steps kept (200 without a value, 1 to 10,000)
-  and `project.recent_projects` the entries of the list of recent projects (12 without a
-  value, 0 to 100). They are settings of the levels below: `set_setting_level --level
-  user --key identity --value "J. Doe"` keeps one for every project, and *Settings ›
-  General* of the editor writes the same file.
+  project, as author of a new revision and, while no project server user is signed in,
+  of comments, markups and approvals, in place of the account name or the project's
+  creator (a signed-in project server user always signs with the name the server
+  knows); `project.undo_steps` the undo steps kept (200 without a value, 1 to 10,000,
+  also per project) and `project.recent_projects` the entries of the list of recent
+  projects (12 without a value, 0 to 100). Values outside the range are refused. They
+  are settings of the levels below: `set_setting_level --level user --key identity
+  --value "J. Doe"` keeps one for every project, and *Settings › General* of the editor
+  writes the same file. `project.identity` and `project.recent_projects` are settings of
+  this computer: only the user, workstation and company levels count, and `set_setting`
+  refuses them for the project.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),
@@ -73,9 +78,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   writes a file of this computer: `settings/user.json` in the data folder of the user,
   `settings/workstation.json` in its local data folder, and for the company the file
   `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
-  start, the project never stores them. The first setting is `project.warn_moved`
-  (a warning per line instead of reconnecting moved devices); the others of the
-  settings dialog follow. In the browser only the program default and the project count.
+  start, the project never stores them. The settings are `project.warn_moved`
+  (a warning per line instead of reconnecting moved devices) and the settings of the
+  user above; further ones of the settings dialog follow. In the browser only the program default and the project count.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
   folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as

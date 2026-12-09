@@ -1216,7 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Deze route behouden bij het herberekenen, zolang dat nog mogelijk is
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Houdt de pagina waar ze is: kruisverwijzingen en sprongen vanuit de navigators openen hun doel in een tweede pagina
 Kept changes	Bewaarde wijzigingen
-Kept in the settings file of the user: every project without a value of its own takes them.	Bewaard in het instellingenbestand van de gebruiker: elk project zonder eigen waarde neemt ze over.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Bewaard in het instellingenbestand van de gebruiker. Een project kan een eigen aantal stappen ongedaan maken instellen; de naam en de recente projecten zijn instellingen van deze computer.
 Key tips of the ribbon	Toegangstoetsen van het lint
 Key: {}	Sleutel: {}
 Keyboard shortcuts	Sneltoetsen
@@ -2836,6 +2836,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Waar in de 3D-weergave op het dak is geklikt
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Waar de structuur van het apparaat vandaan komt: aspecten die gelijk zijn aan de structuur rond het symbool zijn geërfd en volgen wanneer het in of uit een structuurkader wordt verplaatst; andere aspecten zijn van het apparaat zelf en blijven.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Waar de draad begint en eindigt: een aansluitpunt uit de artikelgegevens, een aansluitpunt gegenereerd uit de functiesjabloon, of het midden van het apparaat als geen aansluitpunt overeenkomt
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Zolang een gebruiker van de projectserver is aangemeld, ondertekent die naam opmerkingen, markeringen en goedkeuringen. Anders wordt de naam hierboven geschreven; zonder naam de naam van het account of de maker van het project.
 Who created the project on the project server and when; not the drawing author below	Wie het project op de projectserver heeft aangemaakt en wanneer; niet de auteur van de tekening hieronder
 Whole building	Heel gebouw
 Whole line-up	Hele rij
@@ -2884,7 +2885,6 @@ With its middle where the roof was clicked in the 3D view	Met het midden waar in
 With the current pages; the approvals so far become void	Met de huidige pagina's; de goedkeuringen tot nu toe vervallen
 With values only	Alleen met waarden
 Withdraw	Intrekken
-Without a name the name of the account is written. A project may set its own values in its properties.	Zonder naam wordt de naam van het account geschreven. Een project kan in zijn eigenschappen eigen waarden instellen.
 Without a reference point the plant is measured from its origin, north towards the rear.	Zonder referentiepunt wordt de installatie vanuit haar oorsprong gemeten, noorden naar achteren.
 Without approvers a new revision is released directly.	Zonder goedkeurders wordt een nieuwe revisie direct vrijgegeven.
 Without bus system	Zonder bussysteem

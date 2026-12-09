@@ -1216,7 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Păstrarea acestui traseu la recalculare, atât timp cât este încă posibil
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Păstrează pagina pe loc: referințele încrucișate și salturile din navigatoare își deschid ținta într-o a doua pagină
 Kept changes	Modificări păstrate
-Kept in the settings file of the user: every project without a value of its own takes them.	Păstrate în fișierul de setări al utilizatorului: orice proiect fără valoare proprie le preia.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Păstrate în fișierul de setări al utilizatorului. Un proiect își poate stabili propriul număr de pași de anulare; numele și proiectele recente sunt setări ale acestui calculator.
 Key tips of the ribbon	Tastele de acces ale panglicii
 Key: {}	Cheie: {}
 Keyboard shortcuts	Comenzi rapide de la tastatură
@@ -2835,6 +2835,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în vederea 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Cât timp un utilizator al serverului de proiecte este conectat, acel nume semnează comentariile, marcajele și aprobările. Altfel se scrie numele de mai sus; fără el, numele contului sau autorul proiectului.
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Whole building	Întreaga clădire
 Whole line-up	Tot rândul
@@ -2883,7 +2884,6 @@ With its middle where the roof was clicked in the 3D view	Cu mijlocul unde s-a d
 With the current pages; the approvals so far become void	Cu paginile curente; avizele de până acum devin nule
 With values only	Numai cu valori
 Withdraw	Retragere
-Without a name the name of the account is written. A project may set its own values in its properties.	Fără nume se scrie numele contului. Un proiect își poate stabili propriile valori în proprietățile sale.
 Without a reference point the plant is measured from its origin, north towards the rear.	Fără punct de referință, instalația se măsoară din origine, nordul spre spate.
 Without approvers a new revision is released directly.	Fără avizatori, o revizie nouă este aprobată direct.
 Without bus system	Fără sistem de magistrală

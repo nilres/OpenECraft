@@ -1670,6 +1670,7 @@ Service unit (filter, regulator, lubricator)	Şartlandırıcı (filtre, regülat
 Setpoint	Ayar değeri
 Setting range	Ayar aralığı
 Setting range of the motor protection switch	Motor koruma şalterinin ayar aralığı
+Setting {} takes a text or a number: its value is left out	{} ayarı bir metin veya sayı alır: değeri atlanır
 Sheath colour	Kılıf rengi
 Sheath material	Kılıf malzemesi
 Shed roof	Tek eğimli çatı
@@ -2306,6 +2307,7 @@ yellow	sarı
 {} is a built-in property	{} yerleşik bir özelliktir
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} bu bilgisayarın bir ayarıdır: ayarlar penceresinde veya set_setting_level ile belirleyin
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
@@ -2353,6 +2355,7 @@ yellow	sarı
 {} single part assignments converted to part lists	{} tekil parça ataması parça listelerine dönüştürüldü
 {} stands outside the plot boundary	{} arsa sınırının dışında
 {} symbols, {} wires, {} texts / graphics	{} sembol, {} tel, {} metin / grafik
+{} takes a whole number from {} to {}	{}, {} ile {} arasında bir tam sayı alır
 {} takes {} values	{}, {} değer alır
 {} texts are not translated into {}	{} metin {} diline çevrilmedi
 {} unused device data records removed	Kullanılmayan {} cihaz veri kaydı kaldırıldı

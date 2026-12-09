@@ -76,8 +76,13 @@ pub struct SettingsUi {
     pub recording: Option<(MouseAction, bool)>,
     /// Why the gesture recorded last was not taken.
     pub refused: bool,
-    /// The override identity being typed, kept when the field loses the focus.
+    /// The override identity being typed, written when the field loses the focus, the
+    /// page is left or the dialog closes.
     pub identity: Option<String>,
+    /// A number of the General page being dragged, written when the drag ends.
+    pub counting: Option<(&'static str, usize)>,
+    /// Writes a setting to the user's settings file (tests put their own in place).
+    pub writer: fn(&str, &str) -> Result<(), String>,
 }
 
 /// The parts of the keys and gestures.
@@ -117,6 +122,8 @@ impl Default for SettingsUi {
             recording: None,
             refused: false,
             identity: None,
+            counting: None,
+            writer: crate::io::set_user_setting,
         }
     }
 }

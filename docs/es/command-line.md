@@ -59,12 +59,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
 - **Ajustes del usuario**: `project.identity` es el nombre escrito como creador de un
-  proyecto nuevo, como autor de una revisión nueva y de los comentarios en lugar del
-  nombre de la cuenta; `project.undo_steps` los pasos de deshacer que se guardan (200
-  sin valor, de 1 a 10.000) y `project.recent_projects` las entradas de la lista de
-  proyectos recientes (12 sin valor, de 0 a 100). Son ajustes de los niveles de abajo:
-  `set_setting_level --level user --key identity --value "J. Doe"` guarda uno para cada
-  proyecto, y *Ajustes › General* del editor escribe el mismo archivo.
+  proyecto nuevo, como autor de una revisión nueva y, mientras ningún usuario del
+  servidor de proyectos tenga la sesión iniciada, de los comentarios, marcas y
+  aprobaciones, en lugar del nombre de la cuenta o del creador del proyecto (un usuario
+  con la sesión iniciada en el servidor de proyectos firma siempre con el nombre que el
+  servidor conoce); `project.undo_steps` los pasos de deshacer que se guardan (200 sin
+  valor, de 1 a 10.000, también por proyecto) y `project.recent_projects` las entradas
+  de la lista de proyectos recientes (12 sin valor, de 0 a 100). Los valores fuera del
+  rango se rechazan. Son ajustes de los niveles de abajo: `set_setting_level --level
+  user --key identity --value "J. Doe"` guarda uno para cada proyecto, y *Ajustes ›
+  General* del editor escribe el mismo archivo. `project.identity` y
+  `project.recent_projects` son ajustes de este equipo: solo cuentan los niveles usuario,
+  puesto de trabajo y empresa, y `set_setting` los rechaza para el proyecto.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que
@@ -75,9 +81,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` en la carpeta de datos del usuario, `settings/workstation.json` en su
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
-  proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
-  ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  proyecto nunca los guarda. Los ajustes son `project.warn_moved` (un aviso
+  por línea en lugar de reconectar los dispositivos movidos) y los ajustes del usuario de
+  arriba; otros del cuadro de ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),

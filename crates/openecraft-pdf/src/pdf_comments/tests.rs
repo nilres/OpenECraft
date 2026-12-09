@@ -67,6 +67,15 @@ fn imports_comments_replies_and_shapes_once() {
 }
 
 #[test]
+fn comments_without_an_author_are_found_again_under_another_default_name() {
+    let mut prj = demo_project();
+    let bytes = pdf(&commented());
+    import(&mut prj, &bytes, "jdoe", "2026-10-25").unwrap();
+    let again = import(&mut prj, &bytes, "J. Doe", "2026-10-26").unwrap();
+    assert_eq!(again, Imported { comments: 0, replies: 0, markups: 0, skipped: 4, outside: 0 });
+}
+
+#[test]
 fn comments_on_pages_the_project_does_not_have_are_counted() {
     let mut prj = demo_project();
     prj.pages.clear();

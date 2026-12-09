@@ -1670,6 +1670,7 @@ Service unit (filter, regulator, lubricator)	Huoltoyksikkö (suodatin, säädin,
 Setpoint	Asetusarvo
 Setting range	Asettelualue
 Setting range of the motor protection switch	Moottorinsuojakytkimen asettelualue
+Setting {} takes a text or a number: its value is left out	Asetus {} ottaa tekstin tai luvun: sen arvo jätetään pois
 Sheath colour	Vaipan väri
 Sheath material	Vaipan materiaali
 Shed roof	Pulpettikatto
@@ -2309,6 +2310,7 @@ yellow	keltainen
 {} is a built-in property	{} on sisäinen ominaisuus
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} on tämän tietokoneen asetus: aseta se asetusikkunassa tai komennolla set_setting_level
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}
@@ -2356,6 +2358,7 @@ yellow	keltainen
 {} single part assignments converted to part lists	{} yksittäistä osan määritystä muunnettiin osaluetteloiksi
 {} stands outside the plot boundary	{} on tontin rajan ulkopuolella
 {} symbols, {} wires, {} texts / graphics	{} symbolia, {} johtoa, {} tekstiä / grafiikkaa
+{} takes a whole number from {} to {}	{} ottaa kokonaisluvun väliltä {}–{}
 {} takes {} values	{} ottaa {} arvoa
 {} texts are not translated into {}	{} tekstiä ei ole käännetty kielelle {}
 {} unused device data records removed	{} käyttämätöntä laitetietuetta poistettiin

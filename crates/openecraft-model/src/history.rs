@@ -44,7 +44,7 @@ pub struct History {
 impl History {
     pub fn new(prj: &Project) -> History {
         History {
-            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS),
+            engine: Engine::new(prj.clone()).with_limit(MAX_STEPS + 1),
             undo: Vec::new(),
             redo: Vec::new(),
             state: 1,
@@ -66,17 +66,28 @@ impl History {
         self.limit
     }
 
-    /// Changes the most undo steps kept (the front ends give `settings::undo_steps`);
-    /// steps beyond it are dropped now, the oldest first.
+    /// Changes the most undo (and redo) steps kept (the front ends give
+    /// `settings::undo_steps`); steps beyond it are dropped now, those furthest from the
+    /// current state first.
     pub fn set_limit(&mut self, steps: usize) {
         let steps = steps.max(1);
         if steps == self.limit {
             return;
         }
         self.limit = steps;
-        self.engine.set_limit(steps);
-        let over = self.undo.len().saturating_sub(steps);
-        self.undo.drain(..over);
+        // One step more in the engine: a change that joins the last step (a group, an
+        // amend) must find it there, also at a limit of one.
+        self.engine.set_limit(steps + 1);
+        self.cap();
+    }
+
+    /// Keeps the steps within the limit, in the engine and in the states around them.
+    fn cap(&mut self) {
+        for ids in [&mut self.undo, &mut self.redo] {
+            let over = ids.len().saturating_sub(self.limit);
+            ids.drain(..over);
+        }
+        self.engine.trim(self.client, self.limit);
     }
 
     /// Call once per frame. `can_commit` is false while the user is still dragging
@@ -135,6 +146,7 @@ impl History {
         if self.group == Some(true) {
             // A later change of the group: its undo step stays the one before the group.
             self.engine.join_last(self.client);
+            self.cap();
             self.state = self.new_state();
             self.redo.clear();
             self.rev += 1;
@@ -146,10 +158,8 @@ impl History {
         }
         let state = self.new_state();
         self.undo.push(std::mem::replace(&mut self.state, state));
-        if self.undo.len() > self.limit {
-            self.undo.remove(0);
-        }
         self.redo.clear();
+        self.cap();
         self.rev += 1;
         self.record();
         true
@@ -231,6 +241,7 @@ impl History {
             return;
         }
         self.engine.join_last(self.client);
+        self.cap();
         self.state = self.new_state();
         self.redo.clear();
         self.rev += 1;
@@ -300,6 +311,7 @@ impl History {
             if let Some(id) = self.undo.pop() {
                 self.redo.push(std::mem::replace(&mut self.state, id));
             }
+            self.cap();
             self.restore(prj);
         }
     }
@@ -312,6 +324,7 @@ impl History {
             if let Some(id) = self.redo.pop() {
                 self.undo.push(std::mem::replace(&mut self.state, id));
             }
+            self.cap();
             self.restore(prj);
         }
     }

@@ -1670,6 +1670,7 @@ Service unit (filter, regulator, lubricator)	Unitate de preparare a aerului (fil
 Setpoint	Valoare prescrisă
 Setting range	Domeniu de reglaj
 Setting range of the motor protection switch	Domeniul de reglaj al întrerupătorului de protecție a motorului
+Setting {} takes a text or a number: its value is left out	Setarea {} acceptă un text sau un număr: valoarea ei este omisă
 Sheath colour	Culoarea mantalei
 Sheath material	Materialul mantalei
 Shed roof	Acoperiș într-o apă
@@ -2307,6 +2308,7 @@ yellow	galben
 {} is a built-in property	{} este o proprietate integrată
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} este o setare a acestui calculator: setați-o în fereastra de setări sau cu set_setting_level
 {} is above the last step	{} este peste ultima treaptă
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
@@ -2354,6 +2356,7 @@ yellow	galben
 {} single part assignments converted to part lists	{} atribuiri de articole individuale convertite în liste de articole
 {} stands outside the plot boundary	{} se află în afara limitei terenului
 {} symbols, {} wires, {} texts / graphics	{} simboluri, {} conductoare, {} texte / grafice
+{} takes a whole number from {} to {}	{} acceptă un număr întreg de la {} la {}
 {} takes {} values	{} acceptă {} valori
 {} texts are not translated into {}	{} texte nu sunt traduse în {}
 {} unused device data records removed	{} înregistrări neutilizate de date de dispozitiv eliminate

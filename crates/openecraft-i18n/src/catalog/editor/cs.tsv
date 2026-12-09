@@ -1216,7 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Při přepočtu zachovat tuto trasu, dokud je to možné
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Ponechá stránku na místě: křížové odkazy a skoky z navigátorů otevírají cíl na druhé stránce
 Kept changes	Uchované změny
-Kept in the settings file of the user: every project without a value of its own takes them.	Uloženo v souboru nastavení uživatele: každý projekt bez vlastní hodnoty je převezme.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Uloženo v souboru nastavení uživatele. Projekt může nastavit vlastní počet kroků zpět; jméno a poslední projekty jsou nastavení tohoto počítače.
 Key tips of the ribbon	Přístupové klávesy pásu karet
 Key: {}	Klíč: {}
 Keyboard shortcuts	Klávesové zkratky
@@ -2836,6 +2836,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Kde se ve 3D pohledu kliklo na střechu
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Odkud pochází struktura přístroje: aspekty shodné se strukturou kolem symbolu jsou zděděné a mění se, když se přesune do rámečku struktury nebo z něj; ostatní aspekty patří přístroji a zůstávají.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Kde vodič začíná a končí: přípojný bod z dat artiklu, bod vygenerovaný ze šablony funkce, nebo střed přístroje, pokud žádný přípojný bod neodpovídá
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Dokud je přihlášen uživatel serveru projektů, podepisuje toto jméno komentáře, značky a schválení. Jinak se zapíše jméno výše; bez něj jméno účtu nebo autor projektu.
 Who created the project on the project server and when; not the drawing author below	Kdo a kdy vytvořil projekt na projektovém serveru; nejde o autora výkresu níže
 Whole building	Celá budova
 Whole line-up	Celá řada
@@ -2884,7 +2885,6 @@ With its middle where the roof was clicked in the 3D view	Se středem tam, kde s
 With the current pages; the approvals so far become void	S aktuálními stránkami; dosavadní schválení pozbudou platnosti
 With values only	Pouze s hodnotami
 Withdraw	Stáhnout zpět
-Without a name the name of the account is written. A project may set its own values in its properties.	Bez jména se zapíše jméno účtu. Projekt může nastavit vlastní hodnoty ve svých vlastnostech.
 Without a reference point the plant is measured from its origin, north towards the rear.	Bez referenčního bodu se zařízení měří od počátku, sever směrem dozadu.
 Without approvers a new revision is released directly.	Bez schvalovatelů se nová revize uvolní přímo.
 Without bus system	Bez sběrnicového systému

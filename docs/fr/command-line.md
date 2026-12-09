@@ -59,12 +59,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
 - **Réglages de l'utilisateur** : `project.identity` est le nom inscrit comme créateur
-  d'un nouveau projet, comme auteur d'une nouvelle révision et des commentaires à la
-  place du nom du compte ; `project.undo_steps` le nombre d'étapes d'annulation gardées
-  (200 sans valeur, de 1 à 10 000) et `project.recent_projects` les entrées de la liste
-  des projets récents (12 sans valeur, de 0 à 100). Ce sont des réglages des niveaux
-  ci-dessous : `set_setting_level --level user --key identity --value "J. Doe"` en garde
-  un pour chaque projet, et *Paramètres › Général* de l'éditeur écrit le même fichier.
+  d'un nouveau projet, comme auteur d'une nouvelle révision et, tant qu'aucun utilisateur
+  du serveur de projets n'est connecté, des commentaires, annotations et approbations, à
+  la place du nom du compte ou du créateur du projet (un utilisateur connecté au serveur
+  de projets signe toujours du nom que le serveur connaît) ; `project.undo_steps` le
+  nombre d'étapes d'annulation gardées (200 sans valeur, de 1 à 10 000, aussi par projet)
+  et `project.recent_projects` les entrées de la liste des projets récents (12 sans
+  valeur, de 0 à 100). Les valeurs hors de la plage sont refusées. Ce sont des réglages
+  des niveaux ci-dessous : `set_setting_level --level user --key identity --value "J.
+  Doe"` en garde un pour chaque projet, et *Paramètres › Général* de l'éditeur écrit le
+  même fichier. `project.identity` et `project.recent_projects` sont des réglages de cet
+  ordinateur : seuls les niveaux utilisateur, poste de travail et entreprise comptent, et
+  `set_setting` les refuse pour le projet.
 - **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
   de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
   précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont
@@ -75,9 +81,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/user.json` dans le dossier de données de l'utilisateur,
   `settings/workstation.json` dans son dossier de données local, et pour la société le
   fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
-  lisent au démarrage, le projet ne les enregistre jamais. Le premier réglage est
+  lisent au démarrage, le projet ne les enregistre jamais. Les réglages sont
   `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
-  déplacés) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  déplacés) et les réglages de l'utilisateur ci-dessus ; d'autres de la boîte de dialogue
+  des paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
   le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`

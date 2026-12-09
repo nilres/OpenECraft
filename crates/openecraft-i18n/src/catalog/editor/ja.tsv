@@ -1198,7 +1198,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	再計算時も、可能な限りこのルートを維持します
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	ページをその場に保ちます：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Kept changes	保管された変更
-Kept in the settings file of the user: every project without a value of its own takes them.	ユーザーの設定ファイルに保存されます：自分の値がないプロジェクトはすべてこれを使います。
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	ユーザーの設定ファイルに保存されます。プロジェクトは独自の元に戻す手順の数を設定できます。名前と最近のプロジェクトはこのコンピューターの設定です。
 Key tips of the ribbon	リボンのアクセスキー
 Key: {}	キー: {}
 Keyboard shortcuts	キーボードショートカット
@@ -2790,6 +2790,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D ビューで屋根をクリックした位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	デバイスの構造の由来: シンボル周囲の構造と等しいアスペクトは継承され、構造ボックスへの出し入れに追従します。その他のアスペクトはデバイス固有のもので、変わりません。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	電線の始点と終点: 部品データの接続ポイント、機能テンプレートから生成された接続ポイント、または一致する接続ポイントがない場合はデバイスの中心
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	プロジェクトサーバーのユーザーがサインインしている間は、その名前がコメント、マークアップ、承認に署名します。それ以外は上の名前が書き込まれます。名前がない場合はアカウントの名前またはプロジェクトの作成者です。
 Who created the project on the project server and when; not the drawing author below	プロジェクトサーバーでプロジェクトを作成したユーザーと日時。下の図面作成者ではありません
 Whole building	建物全体
 Whole line-up	列全体
@@ -2838,7 +2839,6 @@ With its middle where the roof was clicked in the 3D view	中心を 3D ビュー
 With the current pages; the approvals so far become void	現在のページで再提出します。これまでの承認は無効になります
 With values only	値があるもののみ
 Withdraw	取り下げ
-Without a name the name of the account is written. A project may set its own values in its properties.	名前がない場合はアカウントの名前が書き込まれます。プロジェクトはプロパティで独自の値を設定できます。
 Without a reference point the plant is measured from its origin, north towards the rear.	基準点がない場合、設備は原点から測定され、北は後方です。
 Without approvers a new revision is released directly.	承認者がいない場合、新しいリビジョンは直接リリースされます。
 Without bus system	バスシステムなし

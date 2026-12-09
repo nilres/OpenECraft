@@ -1196,7 +1196,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	다시 계산할 때 가능한 한 이 경로를 유지
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	페이지를 그대로 유지합니다: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Kept changes	보관된 변경 내용
-Kept in the settings file of the user: every project without a value of its own takes them.	사용자의 설정 파일에 저장됩니다: 자체 값이 없는 모든 프로젝트가 이를 사용합니다.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	사용자의 설정 파일에 저장됩니다. 프로젝트는 자체 실행 취소 단계 수를 설정할 수 있습니다. 이름과 최근 프로젝트는 이 컴퓨터의 설정입니다.
 Key tips of the ribbon	리본의 액세스 키
 Key: {}	키: {}
 Keyboard shortcuts	바로 가기 키
@@ -2786,6 +2786,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	프로젝트 서버 사용자가 로그인해 있는 동안에는 그 이름이 댓글, 표시 및 승인에 서명합니다. 그렇지 않으면 위의 이름이 기록되고, 이름이 없으면 계정의 이름 또는 프로젝트의 작성자가 기록됩니다.
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
 Whole line-up	전체 열
@@ -2834,7 +2835,6 @@ With its middle where the roof was clicked in the 3D view	3D 보기에서 지붕
 With the current pages; the approvals so far become void	현재 페이지로 제출합니다. 지금까지의 승인은 무효가 됩니다
 With values only	값이 있는 항목만
 Withdraw	철회
-Without a name the name of the account is written. A project may set its own values in its properties.	이름이 없으면 계정의 이름이 기록됩니다. 프로젝트는 속성에서 자체 값을 설정할 수 있습니다.
 Without a reference point the plant is measured from its origin, north towards the rear.	기준점이 없으면 설비는 원점에서 측정되며 북쪽은 뒤쪽입니다.
 Without approvers a new revision is released directly.	승인자가 없으면 새 개정이 바로 릴리스됩니다.
 Without bus system	버스 시스템 없음

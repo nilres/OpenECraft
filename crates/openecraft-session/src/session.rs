@@ -352,7 +352,7 @@ impl Session {
         self.page = first_schematic(&self.prj);
         // A new revision, so that the analysis and the index are built again.
         self.history.replace(&self.prj, "replace_project");
-        self.history.set_limit(openecraft_core::settings::undo_steps(&self.prj));
+        self.follow_undo_steps();
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.mark_saved();
@@ -654,7 +654,7 @@ impl Session {
     pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
         self.edit(origin, command, |prj| {
             let before = prj.clone();
-            let author = openecraft_core::settings::identity_or(prj, &prj.info.creator);
+            let author = openecraft_core::settings::identity_or(&prj.info.creator);
             let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
             if result.is_err() {
                 *prj = before;
@@ -829,8 +829,18 @@ impl Session {
         };
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
+        if changed {
+            self.follow_undo_steps();
+        }
         self.flush_store();
         changed
+    }
+
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
+    /// any level): after a change of the project, an undo or redo, and when the settings
+    /// of this computer changed. Cheap while the number stays the same.
+    pub fn follow_undo_steps(&mut self) {
+        self.history.set_limit(openecraft_core::settings::undo_steps(&self.prj));
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
@@ -1429,11 +1439,13 @@ impl Session {
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
         self.history.undo(&mut self.prj.project);
+        self.follow_undo_steps();
     }
 
     pub fn redo(&mut self) {
         self.open.clear();
         self.history.redo(&mut self.prj.project);
+        self.follow_undo_steps();
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated

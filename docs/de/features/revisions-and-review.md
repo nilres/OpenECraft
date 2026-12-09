@@ -60,6 +60,11 @@ Kommentarebene importiert (*Kommentare › PDF-Kommentare importieren…*, Befeh
 `import_pdf_comments`); Rechtecke und Linien werden zusätzlich zu Redline-Markierungen,
 bereits importierte Kommentare werden übersprungen.
 
+Der Name an Kommentaren, Antworten, Markierungen und Freigaben ist der angemeldete
+Benutzer des Projektservers; ohne ihn der Name aus *Einstellungen › Allgemein* (der auch
+Autor einer neuen Revision und Ersteller eines neuen Projekts ist), sonst der Name des
+Kontos oder der Ersteller des Projekts.
+
 ## Änderungsanträge
 
 Anträge von innerhalb oder außerhalb des Projekts (Nummer, Titel,

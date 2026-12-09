@@ -561,7 +561,7 @@ Energy	Энергия
 Energy limitation class	Класс ограничения энергии
 Engineered	Спроектирован
 Engineering unit	Единица измерения
-Entries in the list of recent projects	Записи в списке недавних проектов
+Entries in the list of recent projects	Записи в списке последних проектов
 Environment	Окружающая среда
 Equipment accessible for operation, inspection and maintenance	Оборудование доступно для управления, проверки и обслуживания
 Equipment and protective measures suit the external influences	Оборудование и меры защиты соответствуют внешним воздействиям
@@ -1670,6 +1670,7 @@ Service unit (filter, regulator, lubricator)	Блок подготовки во�
 Setpoint	Уставка
 Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
+Setting {} takes a text or a number: its value is left out	Настройка {} принимает текст или число: её значение пропускается
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -2307,6 +2308,7 @@ yellow	жёлтый
 {} is a built-in property	{} – встроенное свойство
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} является настройкой этого компьютера: задайте её в окне настроек или командой set_setting_level
 {} is above the last step	{} выше последней ступени
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку
 {} is damaged: {}	{} повреждён: {}
@@ -2354,6 +2356,7 @@ yellow	жёлтый
 {} single part assignments converted to part lists	Отдельных назначений изделий преобразовано в списки изделий: {}
 {} stands outside the plot boundary	{} находится за границей участка
 {} symbols, {} wires, {} texts / graphics	Символов: {}, проводов: {}, текстов / графики: {}
+{} takes a whole number from {} to {}	{} принимает целое число от {} до {}
 {} takes {} values	{} принимает значений: {}
 {} texts are not translated into {}	Текстов, не переведённых на {1}: {0}
 {} unused device data records removed	Удалено неиспользуемых записей данных устройств: {}

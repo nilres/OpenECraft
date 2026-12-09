@@ -19,7 +19,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Hyväksyy osapalvelimelle rekisteröityneen käyttäjän, jotta hän voi kirjautua (vain järjestelmänvalvojat)
 Archive file (.oecz)	Arkistotiedosto (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Määrittää osan laitteelle (projektista, sisäisestä luettelosta tai osapalvelimelta)
-Author of comments without one (default: the user name)	Niiden kommenttien tekijä, joilta tekijä puuttuu (oletus: käyttäjänimi)
+Author of comments without one (default: the identity of the settings, else the user name)	Kommenttien tekijä, kun sitä ei ole (oletus: asetusten identiteetti, muuten käyttäjänimi)
 AutomationML file	AutomationML-tiedosto
 CSV content instead of a file	CSV-sisältö tiedoston sijaan
 CSV file	CSV-tiedosto

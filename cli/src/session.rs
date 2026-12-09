@@ -145,6 +145,7 @@ impl Session {
             h.track_as(prj, true, command);
             h.origin = before;
         }
+        self.follow_undo_steps();
         Ok(r)
     }
 
@@ -458,6 +459,7 @@ impl Session {
         let sync_ids = self.path.as_deref().is_some_and(layout::is_manifest);
         let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
         let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
+        self.follow_undo_steps();
         Ok(value)
     }
 
@@ -498,7 +500,16 @@ impl Session {
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
             h.track(prj, true);
         }
+        self.follow_undo_steps();
         self.write_folder();
+    }
+
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
+    /// any level): after a change, an undo or redo, and a write of a settings file.
+    pub fn follow_undo_steps(&mut self) {
+        if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
+            h.set_limit(openecraft_core::settings::undo_steps(prj));
+        }
     }
 
     pub fn can_undo(&self) -> bool {
@@ -514,6 +525,7 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
         h.undo(prj);
+        self.follow_undo_steps();
         self.write_folder();
         Ok(can)
     }
@@ -522,6 +534,7 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_redo();
         h.redo(prj);
+        self.follow_undo_steps();
         self.write_folder();
         Ok(can)
     }

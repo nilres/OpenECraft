@@ -1216,7 +1216,7 @@ Keep the key in the credential store of the system; otherwise it lasts until the
 Keep this route when recalculating, as long as it is still possible	Behåll den här dragningen vid omberäkning, så länge den fortfarande är möjlig
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Håller sidan kvar: korsreferenser och hopp från navigatorerna öppnar sitt mål på en andra sida
 Kept changes	Sparade ändringar
-Kept in the settings file of the user: every project without a value of its own takes them.	Sparas i användarens inställningsfil: varje projekt utan eget värde tar dem.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Sparas i användarens inställningsfil. Ett projekt kan ange ett eget antal ångra-steg; namnet och de senaste projekten är inställningar för den här datorn.
 Key tips of the ribbon	Menyfliksområdets snabbtangenter
 Key: {}	Nyckel: {}
 Keyboard shortcuts	Kortkommandon
@@ -2836,6 +2836,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Där taket klickades i 3D-vyn
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Varifrån apparatens struktur kommer: aspekter som är lika med strukturen runt symbolen ärvs och följer med när den flyttas in i eller ut ur en strukturruta; andra aspekter är apparatens egna och står kvar.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Var ledningen börjar och slutar: en anslutningspunkt från artikeldata, en som genererats från funktionsmallen eller apparatens mitt om ingen anslutningspunkt matchar
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Medan en användare av projektservern är inloggad signerar det namnet kommentarer, markeringar och godkännanden. Annars skrivs namnet ovan; utan det kontots namn eller projektets skapare.
 Who created the project on the project server and when; not the drawing author below	Vem som skapade projektet på projektservern och när; inte ritningens författare nedan
 Whole building	Hela byggnaden
 Whole line-up	Hela raden
@@ -2884,7 +2885,6 @@ With its middle where the roof was clicked in the 3D view	Med mitten där taket 
 With the current pages; the approvals so far become void	Med de aktuella sidorna; de hittillsvarande godkännandena blir ogiltiga
 With values only	Endast med värden
 Withdraw	Dra tillbaka
-Without a name the name of the account is written. A project may set its own values in its properties.	Utan namn skrivs kontots namn. Ett projekt kan ange egna värden i sina egenskaper.
 Without a reference point the plant is measured from its origin, north towards the rear.	Utan referenspunkt mäts anläggningen från sitt origo, norr bakåt.
 Without approvers a new revision is released directly.	Utan godkännare frisläpps en ny revision direkt.
 Without bus system	Utan bussystem

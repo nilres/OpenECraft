@@ -1229,7 +1229,7 @@ Keep this route when recalculating, as long as it is still possible	Säilytä t�
 Keep working on a local copy	Jatka työtä paikallisella kopiolla
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Pitää sivun paikallaan: ristiviittaukset ja hypyt navigaattoreista avaavat kohteensa toisella sivulla
 Kept changes	Säilytetyt muutokset
-Kept in the settings file of the user: every project without a value of its own takes them.	Tallennetaan käyttäjän asetustiedostoon: jokainen projekti ilman omaa arvoa käyttää niitä.
+Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer.	Tallennetaan käyttäjän asetustiedostoon. Projekti voi asettaa oman kumoamisvaiheiden määränsä; nimi ja viimeisimmät projektit ovat tämän tietokoneen asetuksia.
 Key tips of the ribbon	Valintanauhan pikanäppäimet
 Key: {}	Avain: {}
 Keyboard shortcuts	Pikanäppäimet
@@ -2878,6 +2878,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Kohta, jossa kattoa napsautettiin 3D-näkymässä
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Mistä laitteen rakenne tulee: symbolia ympäröivää rakennetta vastaavat aspektit peritään ja ne muuttuvat, kun symboli siirretään rakennelaatikkoon tai siitä pois; muut aspektit ovat laitteen omia ja säilyvät.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Mistä johto alkaa ja mihin se päättyy: liitäntäpiste osan tiedoista, toimintomallista luotu liitäntäpiste tai laitteen keskikohta, jos mikään liitäntäpiste ei vastaa
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Kun projektipalvelimen käyttäjä on kirjautunut, se nimi allekirjoittaa kommentit, merkinnät ja hyväksynnät. Muuten kirjoitetaan yllä oleva nimi; ilman sitä tilin nimi tai projektin luoja.
 Who created the project on the project server and when; not the drawing author below	Kuka loi projektin projektipalvelimelle ja milloin; ei alla oleva piirustuksen tekijä
 Whole building	Koko rakennus
 Whole line-up	Koko rivi
@@ -2926,7 +2927,6 @@ With its middle where the roof was clicked in the 3D view	Keskikohta siinä, mis
 With the current pages; the approvals so far become void	Nykyisillä sivuilla; tähänastiset hyväksynnät mitätöityvät
 With values only	Vain arvolliset
 Withdraw	Peru
-Without a name the name of the account is written. A project may set its own values in its properties.	Ilman nimeä kirjoitetaan tilin nimi. Projekti voi asettaa omat arvonsa ominaisuuksissaan.
 Without a reference point the plant is measured from its origin, north towards the rear.	Ilman vertailupistettä laitos mitataan origostaan, pohjoinen taaksepäin.
 Without approvers a new revision is released directly.	Ilman hyväksyjiä uusi revisio vapautetaan suoraan.
 Without bus system	Ilman väyläjärjestelmää

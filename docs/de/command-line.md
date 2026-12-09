@@ -61,13 +61,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_template_parameter`, `set_template_formula` und `set_page --condition` ändern sie
   ([Projektvorlagen](features/schematic.md#projektvorlagen)).
 - **Einstellungen des Benutzers**: `project.identity` ist der Name, der statt des Namens
-  des Kontos als Ersteller eines neuen Projekts, als Autor einer neuen Revision und von
-  Kommentaren geschrieben wird; `project.undo_steps` die gehaltenen Rückgängig-Schritte
-  (200 ohne Wert, 1 bis 10.000) und `project.recent_projects` die Einträge der Liste der
-  zuletzt geöffneten Projekte (12 ohne Wert, 0 bis 100). Es sind Einstellungen der
-  Ebenen unten: `set_setting_level --level user --key identity --value "J. Doe"` hält
-  einen Wert für jedes Projekt, und *Einstellungen › Allgemein* des Editors schreibt
-  dieselbe Datei.
+  des Kontos oder des Erstellers des Projekts als Ersteller eines neuen Projekts, als
+  Autor einer neuen Revision und, solange kein Benutzer des Projektservers angemeldet
+  ist, von Kommentaren, Markierungen und Freigaben geschrieben wird (ein angemeldeter
+  Benutzer des Projektservers zeichnet immer mit dem Namen, den der Server kennt);
+  `project.undo_steps` die gehaltenen Rückgängig-Schritte (200 ohne Wert, 1 bis 10.000,
+  auch je Projekt) und `project.recent_projects` die Einträge der Liste der zuletzt
+  verwendeten Projekte (12 ohne Wert, 0 bis 100). Werte außerhalb des Bereichs werden
+  abgelehnt. Es sind Einstellungen der Ebenen unten: `set_setting_level --level user
+  --key identity --value "J. Doe"` hält einen Wert für jedes Projekt, und *Einstellungen
+  › Allgemein* des Editors schreibt dieselbe Datei. `project.identity` und
+  `project.recent_projects` sind Einstellungen dieses Computers: nur die Ebenen Benutzer,
+  Arbeitsplatz und Firma zählen, und `set_setting` lehnt sie für das Projekt ab.
 - **Einstellungsebenen**: Eine Einstellung ergibt sich aus der Programmvorgabe, der Firma,
   dem Arbeitsplatz, dem Benutzer und dem Projekt; die genaueste Ebene gewinnt.
   `list_settings` listet die Einstellungen mit ihrem Wert und der Ebene, aus der er stammt
@@ -77,9 +82,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   --level user|workstation|company` schreibt eine Datei dieses Computers:
   `settings/user.json` im Datenordner des Benutzers, `settings/workstation.json` in seinem
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
-  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
-  Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
+  Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die
+  Einstellungen sind `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
+  neu zu verbinden) und die Einstellungen des Benutzers oben; weitere des
+  Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner

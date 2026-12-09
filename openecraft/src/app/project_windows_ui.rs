@@ -131,7 +131,7 @@ impl App {
         if open {
             self.io.open(ctx, Purpose::ProjectInWindow);
         } else {
-            self.open_project_window(Project::new_default(), None);
+            self.open_project_window(super::signed(Project::new_default()), None);
         }
     }
 

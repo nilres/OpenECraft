@@ -19,7 +19,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Godkender en bruger, der har registreret sig på artikelserveren, så vedkommende kan logge på (kun administratorer)
 Archive file (.oecz)	Arkivfil (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Tildeler en artikel til en enhed (fra projektet, det indbyggede katalog eller artikelserveren)
-Author of comments without one (default: the user name)	Forfatter til kommentarer uden forfatter (standard: brugernavnet)
+Author of comments without one (default: the identity of the settings, else the user name)	Forfatter til kommentarer uden forfatter (standard: identiteten i indstillingerne, ellers brugernavnet)
 AutomationML file	AutomationML-fil
 CSV content instead of a file	CSV-indhold i stedet for en fil
 CSV file	CSV-fil

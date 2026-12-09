@@ -999,8 +999,7 @@ impl App {
     fn new_project(&self) -> Project {
         let mut prj = Project::new_default();
         prj.xref.page = self.shell.xref_page;
-        openecraft_core::settings::sign_new(&mut prj);
-        prj
+        signed(prj)
     }
 
     /// The page of the File tab shown: the one chosen, File › Start while no project is
@@ -1715,6 +1714,13 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
         return Ok(None);
     }
     archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
+}
+
+/// A project the editor makes (new, from the wizard, from a template, in a new window)
+/// with the override identity as its creator while it names none.
+fn signed(mut prj: Project) -> Project {
+    openecraft_core::settings::sign_new(&mut prj);
+    prj
 }
 
 #[cfg(test)]

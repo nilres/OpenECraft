@@ -589,7 +589,7 @@ impl App {
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
                 Ok((t, _, _)) => {
                     let prj = openecraft_core::project_templates::from_template(&t, tr("New project"), &openecraft_ui::io::today());
-                    self.replace_project(prj, None);
+                    self.replace_project(super::signed(prj), None);
                 }
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} is not an OpenECraft project template.", io::short_name(&loaded.name)), e),
             },

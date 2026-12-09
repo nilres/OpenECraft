@@ -19,7 +19,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Zatwierdza użytkownika zarejestrowanego na serwerze artykułów, aby mógł się zalogować (tylko administratorzy)
 Archive file (.oecz)	Plik archiwum (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Przypisuje artykuł do urządzenia (z projektu, wbudowanego katalogu lub serwera artykułów)
-Author of comments without one (default: the user name)	Autor komentarzy bez autora (domyślnie: nazwa użytkownika)
+Author of comments without one (default: the identity of the settings, else the user name)	Autor komentarzy bez autora (domyślnie: tożsamość z ustawień, w przeciwnym razie nazwa użytkownika)
 AutomationML file	Plik AutomationML
 CSV content instead of a file	Zawartość CSV zamiast pliku
 CSV file	Plik CSV

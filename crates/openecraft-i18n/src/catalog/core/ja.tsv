@@ -1632,6 +1632,7 @@ Service unit (filter, regulator, lubricator)	FRL ユニット (フィルター�
 Setpoint	設定値
 Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
+Setting {} takes a text or a number: its value is left out	設定 {} はテキストまたは数値を取ります：値は省略されます
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -2253,6 +2254,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
@@ -2300,6 +2302,7 @@ yellow	黄
 {} single part assignments converted to part lists	単一の部品割り当て {} 件を部品リストに変換しました
 {} stands outside the plot boundary	{} が敷地境界の外にあります
 {} symbols, {} wires, {} texts / graphics	シンボル {} 個、電線 {} 本、テキスト / 図形 {} 個
+{} takes a whole number from {} to {}	{} は {} から {} までの整数を取ります
 {} takes {} values	{} は {} 個の値を取ります
 {} texts are not translated into {}	{} 件のテキストが {} に翻訳されていません
 {} unused device data records removed	未使用のデバイスデータレコード {} 件を削除しました

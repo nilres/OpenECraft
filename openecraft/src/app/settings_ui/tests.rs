@@ -57,16 +57,29 @@ fn the_project_settings_wait_for_a_project() {
     assert_eq!(app.settings.node, Node::Appearance);
 }
 
+thread_local! {
+    /// What the settings dialog wrote to the user's file in a test.
+    static WRITTEN: std::cell::RefCell<Vec<(String, String)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+fn record_setting(key: &str, value: &str) -> Result<(), String> {
+    WRITTEN.with(|w| w.borrow_mut().push((key.to_string(), value.to_string())));
+    Ok(())
+}
+
+fn user_levels(pairs: &[(&str, &str)]) -> openecraft_core::settings::Levels {
+    openecraft_core::settings::Levels { user: pairs.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() }
+}
+
 #[test]
 fn the_general_settings_of_the_user_change_the_editor() {
-    use openecraft_core::settings::{with_levels, Levels, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
-    let user = [(IDENTITY, "J. Doe"), (UNDO_STEPS, "2"), (RECENT_PROJECTS, "3")].into_iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+    use openecraft_core::settings::{with_levels, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
     let ctx = Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
     app.remote.user = "account".into();
     assert_eq!(app.user_name(), "account");
     assert_eq!(app.new_project().info.creator, "");
-    with_levels(Levels { user, ..Default::default() }, || {
+    with_levels(user_levels(&[(IDENTITY, "J. Doe"), (UNDO_STEPS, "2"), (RECENT_PROJECTS, "3")]), || {
         assert_eq!(app.user_name(), "J. Doe");
         assert_eq!(app.new_project().info.creator, "J. Doe");
         for n in 0..5 {
@@ -79,6 +92,61 @@ fn the_general_settings_of_the_user_change_the_editor() {
         ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
         assert_eq!(app.settings.node, Node::General);
     });
+}
+
+#[test]
+fn a_signed_in_project_server_user_signs_whatever_the_identity() {
+    use openecraft_core::settings::{with_levels, IDENTITY};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.remote.user = "bob".into();
+    app.remote.sign_in.signed_in = true;
+    with_levels(user_levels(&[(IDENTITY, "Alice")]), || assert_eq!(app.user_name(), "bob"));
+    app.remote.sign_in.signed_in = false;
+    app.remote.identity = Some("bob@example.com".into());
+    with_levels(user_levels(&[(IDENTITY, "Alice")]), || assert_eq!(app.user_name(), "bob"));
+}
+
+#[test]
+fn projects_of_a_new_window_get_the_identity_as_creator() {
+    use openecraft_core::settings::{with_levels, IDENTITY};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    with_levels(user_levels(&[(IDENTITY, "J. Doe")]), || {
+        assert_eq!(signed(openecraft_core::model::Project::new_default()).info.creator, "J. Doe");
+        app.project_in_new_window(&ctx, false);
+        assert_eq!(app.session.prj.info.creator, "J. Doe");
+    });
+}
+
+#[test]
+fn a_name_typed_on_the_general_page_is_written_when_the_page_is_left_or_the_dialog_closes() {
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.settings.writer = record_setting;
+    app.settings.open_at(Node::General);
+    app.settings.identity = Some(" J. Doe ".into());
+    app.settings.node = Node::Appearance;
+    ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    assert_eq!(app.settings.identity, None);
+    app.settings.node = Node::General;
+    app.settings.identity = Some("Someone".into());
+    app.settings.open = false;
+    ctx.run_ui(RawInput::default(), |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+    let written = WRITTEN.with(|w| w.borrow().clone());
+    assert_eq!(written, [("project.identity".to_string(), "J. Doe".to_string()), ("project.identity".to_string(), "Someone".to_string())]);
+}
+
+#[test]
+fn a_changed_undo_step_count_reaches_every_open_project() {
+    use openecraft_core::settings::{with_levels, UNDO_STEPS};
+    let ctx = Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.project_in_new_window(&ctx, false);
+    assert!(!app.parked.is_empty());
+    with_levels(user_levels(&[(UNDO_STEPS, "4")]), || app.user_settings_changed());
+    assert_eq!(app.session.history.limit(), 4);
+    assert!(app.parked.iter().all(|p| p.session.history.limit() == 4));
 }
 
 #[test]

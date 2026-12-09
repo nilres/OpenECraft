@@ -60,6 +60,11 @@ dans le calque de revue (*Révision › Importer des commentaires PDF…*, comma
 `import_pdf_comments`) ; les rectangles et les lignes deviennent aussi des annotations
 redline, les commentaires déjà importés sont ignorés.
 
+Le nom des commentaires, réponses, annotations et approbations est l'utilisateur
+connecté au serveur de projets ; sans lui, le nom de *Paramètres › Général* (qui est
+aussi l'auteur d'une nouvelle révision et le créateur d'un nouveau projet), sinon le nom
+du compte ou le créateur du projet.
+
 ## Demandes de modification
 
 Des demandes venant de l'intérieur ou de l'extérieur du projet (numéro, titre,

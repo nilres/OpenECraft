@@ -2259,3 +2259,17 @@ fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_
     assert_eq!(s.history.rev, rev);
     assert!(!s.dirty());
 }
+
+#[test]
+fn the_undo_steps_follow_the_setting_after_a_change() {
+    use openecraft_core::settings::{self, UNDO_STEPS};
+    let mut s = Session::new(openecraft_core::model::Project::default(), None);
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS);
+    s.edit(openecraft_core::engine::Origin::Editor, "set_setting", |prj| settings::set(prj, UNDO_STEPS, "3").unwrap());
+    assert_eq!(s.history.limit(), 3);
+    s.undo();
+    assert_eq!(s.history.limit(), openecraft_core::history::MAX_STEPS, "undo takes the value back");
+    let levels = settings::Levels { user: [(UNDO_STEPS.to_string(), "6".to_string())].into_iter().collect(), ..Default::default() };
+    settings::with_levels(levels, || s.follow_undo_steps());
+    assert_eq!(s.history.limit(), 6);
+}

@@ -52,6 +52,11 @@ text boxes, highlights, shapes, replies) are imported into the review layer
 (*Review › Import PDF comments…*, command `import_pdf_comments`); rectangles and
 lines also become redline markup, comments imported before are skipped.
 
+The name on comments, replies, markups and approvals is the signed-in project server
+user; without one it is the name of *Settings › General* (which is also the author of a
+new revision and the creator of a new project), else the account name or the project's
+creator.
+
 ## Change requests
 
 Requests from inside or outside the project (number, title,

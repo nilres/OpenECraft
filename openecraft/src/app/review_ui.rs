@@ -9,14 +9,18 @@ use openecraft_i18n::{tr, tr_fmt};
 pub(crate) use openecraft_panes::app::review_ui::*;
 
 impl App {
-    /// Name for comments, markup and approvals: the override identity of the settings,
-    /// otherwise the project server user, otherwise the project's creator.
+    /// Name for comments, markup and approvals: the project server user while one is
+    /// signed in (that name is checked for approvals); otherwise the override identity of
+    /// the settings, else the user name of the account, else the project's creator.
     pub(super) fn user_name(&self) -> String {
         let user = match self.remote.user.trim() {
-            "" => self.session.prj.info.creator.as_str(),
+            "" => self.session.prj.info.creator.trim(),
             user => user,
         };
-        openecraft_core::settings::identity_or(&self.session.prj, user)
+        if self.remote.sign_in.signed_in || self.remote.identity.is_some() {
+            return user.to_string();
+        }
+        openecraft_core::settings::identity_or(user)
     }
 
     pub(super) fn today(&self) -> String {

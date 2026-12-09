@@ -57,6 +57,11 @@ comentarios (*Comentarios › Importar comentarios PDF…*, comando `import_pdf_
 los rectángulos y las líneas se convierten además en marcado redline, y los comentarios
 importados anteriormente se omiten.
 
+El nombre de los comentarios, respuestas, marcas y aprobaciones es el usuario con la
+sesión iniciada en el servidor de proyectos; sin él, el nombre de *Ajustes › General*
+(que también es el autor de una revisión nueva y el creador de un proyecto nuevo), si no,
+el nombre de la cuenta o el creador del proyecto.
+
 ## Solicitudes de cambio
 
 Solicitudes procedentes de dentro o de fuera del proyecto (número, título,

@@ -88,7 +88,9 @@ pub fn apply(prj: &mut Project, json: &str) -> Result<Vec<&'static str>, String>
     let mut settings = Vec::new();
     for (key, v) in file_settings.clone().unwrap_or_default() {
         if let Some(d) = crate::settings::def(&key) {
-            settings.push((d.key.as_str(), d.check(&crate::settings::value_text(v))?));
+            let text = crate::settings::value_text(v);
+            crate::settings::check_project(&d.key, &text)?;
+            settings.push((d.key.as_str(), d.check(&text)?));
         }
     }
     let mut taken = Vec::new();

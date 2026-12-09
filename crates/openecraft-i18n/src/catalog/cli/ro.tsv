@@ -19,7 +19,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	Aprobă un utilizator înregistrat pe serverul de articole, ca să se poată conecta (doar administratori)
 Archive file (.oecz)	Fișier arhivă (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribuie un articol unui dispozitiv (din proiect, din catalogul integrat sau de pe serverul de articole)
-Author of comments without one (default: the user name)	Autorul comentariilor fără autor (implicit: numele de utilizator)
+Author of comments without one (default: the identity of the settings, else the user name)	Autorul comentariilor fără autor (implicit: identitatea din setări, altfel numele de utilizator)
 AutomationML file	Fișier AutomationML
 CSV content instead of a file	Conținut CSV în locul unui fișier
 CSV file	Fișier CSV

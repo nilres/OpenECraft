@@ -100,7 +100,16 @@ pub fn parse(text: &str) -> Result<(Values, Vec<String>), String> {
             notes.push(tr_fmt!("Setting {} is given twice: its full key counts", d.key));
             continue;
         }
-        if let Err(e) = set_in(&mut values, key, &value_text(v.clone())) {
+        let text = match v {
+            // JSON null: no value.
+            serde_json::Value::Null => continue,
+            serde_json::Value::Array(_) | serde_json::Value::Object(_) => {
+                notes.push(tr_fmt!("Setting {} takes a text or a number: its value is left out", key));
+                continue;
+            }
+            other => value_text(other.clone()),
+        };
+        if let Err(e) = set_in(&mut values, key, &text) {
             notes.push(e);
         }
     }
@@ -120,6 +129,7 @@ pub fn value_text(v: serde_json::Value) -> String {
 pub fn set_in(values: &mut Values, key: &str, value: &str) -> Result<&'static str, String> {
     let d = def(key).ok_or_else(|| tr_fmt!("Unknown setting: {}", key))?;
     let v = d.check(value)?;
+    check_range(&d.key, &v)?;
     if v.is_empty() {
         values.remove(&d.key);
     } else {
@@ -215,57 +225,97 @@ pub fn get_bool(prj: &Project, key: &str) -> bool {
     resolve(prj, key).0 == "true"
 }
 
-/// The name written as creator of a new project, as author of a revision and of comments,
-/// in place of the name of the account (roadmap F27B.9, override identity); none: the
-/// account's name.
+/// The name written as creator of a new project, as author of a new revision and of
+/// comments, markups and approvals while no project server user is signed in, in place of
+/// the account name or the project's creator (roadmap F27B.9, override identity). A setting
+/// of this computer ([`machine_only`]).
 pub const IDENTITY: &str = "project.identity";
 
 /// The undo steps kept (roadmap F27B.9); none: [`crate::history::MAX_STEPS`].
 pub const UNDO_STEPS: &str = "project.undo_steps";
 
 /// The entries of the editor's list of recent projects (roadmap F27B.9); none:
-/// [`RECENT_PROJECTS_DEFAULT`].
+/// [`RECENT_PROJECTS_DEFAULT`]. A setting of this computer ([`machine_only`]).
 pub const RECENT_PROJECTS: &str = "project.recent_projects";
 
 /// The entries of the list of recent projects without a setting.
 pub const RECENT_PROJECTS_DEFAULT: usize = 12;
 
-/// The most undo steps and entries of the list of recent projects a setting may ask for.
-const MOST_UNDO_STEPS: usize = 10_000;
-const MOST_RECENT_PROJECTS: usize = 100;
+/// The undo steps and the entries of the list of recent projects a setting may ask for.
+const UNDO_STEPS_RANGE: (i64, i64) = (1, 10_000);
+const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 
-/// The name written as creator and editor: the override identity ([`IDENTITY`]) when one
-/// is set, else `account`.
-pub fn identity_or(prj: &Project, account: &str) -> String {
-    match resolve(prj, IDENTITY).0.trim() {
-        "" => account.trim().to_string(),
-        name => name.to_string(),
+/// A setting of this computer alone: the project level neither takes nor gives a value
+/// ([`IDENTITY`]: a project file must not sign for its users; [`RECENT_PROJECTS`]: asked
+/// before a project is open).
+pub fn machine_only(key: &str) -> bool {
+    matches!(key, IDENTITY | RECENT_PROJECTS)
+}
+
+/// Refuses a value of a setting of this computer for the project (`key` the full key; ""
+/// removes nothing and passes). Every path that writes project settings asks it before it
+/// writes anything.
+pub fn check_project(key: &str, value: &str) -> Result<(), String> {
+    if machine_only(key) && !value.trim().is_empty() {
+        return Err(tr_fmt!("{} is a setting of this computer: set it in the settings dialog or with set_setting_level", key));
     }
+    Ok(())
+}
+
+/// The whole numbers a setting takes, for those that have a range.
+fn range(key: &str) -> Option<(i64, i64)> {
+    match key {
+        UNDO_STEPS => Some(UNDO_STEPS_RANGE),
+        RECENT_PROJECTS => Some(RECENT_PROJECTS_RANGE),
+        _ => None,
+    }
+}
+
+/// Refuses a value outside the range of a setting (`key` the full key, `value` checked by
+/// its type; "" passes).
+pub fn check_range(key: &str, value: &str) -> Result<(), String> {
+    let (Some((least, most)), Ok(n)) = (range(key), value.trim().parse::<i64>()) else { return Ok(()) };
+    if n < least || n > most {
+        return Err(tr_fmt!("{} takes a whole number from {} to {}", key, least, most));
+    }
+    Ok(())
+}
+
+/// The override identity ([`IDENTITY`]) of this computer, if one is set.
+pub fn identity() -> Option<String> {
+    outer(IDENTITY).map(|(v, _)| v.trim().to_string()).filter(|v| !v.is_empty())
+}
+
+/// The name written as creator and editor: the override identity when one is set, else
+/// `fallback` (the account name or the project's creator).
+pub fn identity_or(fallback: &str) -> String {
+    identity().unwrap_or_else(|| fallback.trim().to_string())
 }
 
 /// Names the override identity as creator of a new project that names none.
 pub fn sign_new(prj: &mut Project) {
     if prj.info.creator.trim().is_empty() {
-        prj.info.creator = identity_or(prj, "");
+        prj.info.creator = identity_or("");
     }
 }
 
 /// The undo steps kept for the project ([`UNDO_STEPS`]), at least one.
 pub fn undo_steps(prj: &Project) -> usize {
-    count(&resolve(prj, UNDO_STEPS).0, crate::history::MAX_STEPS, 1, MOST_UNDO_STEPS)
+    count(&resolve(prj, UNDO_STEPS).0, crate::history::MAX_STEPS, UNDO_STEPS_RANGE)
 }
 
 /// The entries of the list of recent projects ([`RECENT_PROJECTS`]). Asked without a
 /// project: only the levels of this computer count.
 pub fn recent_projects() -> usize {
     let value = outer(RECENT_PROJECTS).map(|(v, _)| v).unwrap_or_default();
-    count(&value, RECENT_PROJECTS_DEFAULT, 0, MOST_RECENT_PROJECTS)
+    count(&value, RECENT_PROJECTS_DEFAULT, RECENT_PROJECTS_RANGE)
 }
 
-/// A whole number of a setting kept within `least..=most`; no value: `default`.
-fn count(value: &str, default: usize, least: usize, most: usize) -> usize {
+/// A whole number of a setting kept within its range (a value stored before the range was
+/// checked, or by hand); no value: `default`.
+fn count(value: &str, default: usize, (least, most): (i64, i64)) -> usize {
     match value.trim().parse::<i64>() {
-        Ok(n) => (n.max(0) as usize).clamp(least, most),
+        Ok(n) => usize::try_from(n.clamp(least, most)).unwrap_or(default),
         Err(_) => default,
     }
 }
@@ -307,6 +357,9 @@ pub fn project_values(prj: &Project) -> Values {
 /// The project's own value of a setting (the project level), else that of the field of
 /// older versions.
 pub fn project_value(prj: &Project, key: &str) -> Option<String> {
+    if machine_only(key) {
+        return None;
+    }
     properties::stored(prj, &Object::Project, key).map(|v| v.into_owned()).or_else(|| legacy(prj, key))
 }
 

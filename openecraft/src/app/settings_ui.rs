@@ -12,7 +12,11 @@ impl App {
         if !self.settings.open {
             self.recording = None;
             self.settings.recording = None;
+            self.flush_general(ctx);
             return;
+        }
+        if self.settings.node != Node::General {
+            self.flush_general(ctx);
         }
         // One size for every node: the close button stays where it is.
         let screen = ctx.content_rect();
@@ -699,17 +703,17 @@ impl App {
     fn general_settings(&mut self, ui: &mut egui::Ui) {
         use openecraft_core::settings::{self, SettingLevel, IDENTITY, RECENT_PROJECTS, UNDO_STEPS};
         let can = openecraft_ui::io::has_file_system();
-        ui.weak(tr("Kept in the settings file of the user: every project without a value of its own takes them."));
+        ui.weak(tr("Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer."));
         if !can {
             ui.weak(tr("The browser keeps no settings file: these settings come from the project or the program default."));
         }
         ui.add_space(4.0);
         let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
+        let outer_level = |key: &str| settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l);
         let mut write: Option<(&str, String)> = None;
         egui::Grid::new("general_settings").num_columns(4).spacing([12.0, 6.0]).show(ui, |ui| {
-            let (value, level) = settings::resolve(&self.session.prj, IDENTITY);
             ui.label(name(IDENTITY));
-            let mut text = self.settings.identity.clone().unwrap_or(value);
+            let mut text = self.settings.identity.clone().unwrap_or_else(|| settings::identity().unwrap_or_default());
             let r = ui.add_enabled(can, egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(self.remote.user.clone()));
             if r.changed() {
                 self.settings.identity = Some(text);
@@ -719,16 +723,34 @@ impl App {
                     write = Some((IDENTITY, t.trim().to_string()));
                 }
             }
+            let level = outer_level(IDENTITY);
             ui.weak(origin_text(level));
             if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
+                self.settings.identity = None;
                 write = Some((IDENTITY, String::new()));
             }
             ui.end_row();
-            for (key, mut n, range) in [(UNDO_STEPS, settings::undo_steps(&self.session.prj), 1..=10_000), (RECENT_PROJECTS, settings::recent_projects(), 0..=100)] {
-                let level = if key == RECENT_PROJECTS { settings::outer(key).map_or(SettingLevel::Default, |(_, l)| l) } else { settings::resolve(&self.session.prj, key).1 };
+            for (key, value, level, range) in [
+                (UNDO_STEPS, settings::undo_steps(&self.session.prj), settings::resolve(&self.session.prj, UNDO_STEPS).1, 1..=10_000),
+                (RECENT_PROJECTS, settings::recent_projects(), outer_level(RECENT_PROJECTS), 0..=100),
+            ] {
                 ui.label(name(key));
-                if ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false)).changed() {
-                    write = Some((key, n.to_string()));
+                // Typing and dragging change the value shown alone; it is applied when the
+                // editing ends, so that no value passed on the way drops undo steps.
+                let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
+                let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false).update_while_editing(false));
+                if r.changed() {
+                    if r.dragged() {
+                        self.settings.counting = Some((key, n));
+                    } else {
+                        self.settings.counting = None;
+                        write = Some((key, n.to_string()));
+                    }
+                }
+                if r.drag_stopped() {
+                    if let Some((k, n)) = self.settings.counting.take() {
+                        write = Some((k, n.to_string()));
+                    }
                 }
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
@@ -738,20 +760,38 @@ impl App {
             }
         });
         ui.add_space(4.0);
-        ui.weak(tr("Without a name the name of the account is written. A project may set its own values in its properties."));
+        ui.weak(tr("While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator."));
         if let Some((key, value)) = write {
-            match crate::io::set_user_setting(key, &value) {
-                Ok(()) => self.user_settings_changed(),
-                Err(e) => self.notify_error(ui.ctx(), e),
-            }
+            self.write_user_setting(ui.ctx(), key, &value);
         }
     }
 
-    /// The user's settings for every project changed: the undo steps and the recent
-    /// projects take the new values at once.
+    /// Writes a setting of the user's file and applies it at once.
+    fn write_user_setting(&mut self, ctx: &egui::Context, key: &str, value: &str) {
+        match (self.settings.writer)(key, value) {
+            Ok(()) => self.user_settings_changed(),
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// A name typed on the General page and not written yet is written when the page is
+    /// left or the dialog closes.
+    fn flush_general(&mut self, ctx: &egui::Context) {
+        if let Some(t) = self.settings.identity.take() {
+            self.write_user_setting(ctx, openecraft_core::settings::IDENTITY, t.trim());
+        }
+        if let Some((key, n)) = self.settings.counting.take() {
+            self.write_user_setting(ctx, key, &n.to_string());
+        }
+    }
+
+    /// The settings of this computer changed: the undo steps of every open project and
+    /// the recent projects take the new values at once.
     pub(super) fn user_settings_changed(&mut self) {
-        let steps = openecraft_core::settings::undo_steps(&self.session.prj);
-        self.session.history.set_limit(steps);
+        self.session.follow_undo_steps();
+        for p in &mut self.parked {
+            p.session.follow_undo_steps();
+        }
         self.recent.truncate(openecraft_core::settings::recent_projects());
     }
 }

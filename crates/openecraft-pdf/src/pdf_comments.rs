@@ -555,7 +555,10 @@ pub struct Imported {
 }
 
 /// Imports the comments of a PDF export of the project into the review layer.
-/// `author` / `date` are used where the PDF has none.
+/// `author` / `date` are used where the PDF has none. A comment or reply imported before is
+/// found again by its page, text and place, and by its author where the PDF names one: the
+/// name used where it names none may differ between imports (the override identity, the
+/// account).
 pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result<Imported, String> {
     let annots = read(pdf)?;
     let mut res = Imported::default();
@@ -570,7 +573,7 @@ pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result
         let who = if a.author.is_empty() { author } else { &a.author };
         let when = if a.date.is_empty() { date } else { &a.date };
         let text = if a.text.is_empty() { a.kind.clone() } else { a.text.clone() };
-        let known = prj.review.live_comments().find(|c| c.page == page && c.text == text && c.author == who && dist(c.pos, pos) < 1.0).map(|c| c.id);
+        let known = prj.review.live_comments().find(|c| c.page == page && c.text == text && (a.author.is_empty() || c.author == who) && dist(c.pos, pos) < 1.0).map(|c| c.id);
         if let Some(id) = known {
             comment_of.insert(a.id, id);
             res.skipped += 1;
@@ -604,7 +607,7 @@ pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result
         let who = if a.author.is_empty() { author.to_string() } else { a.author.clone() };
         let when = if a.date.is_empty() { date.to_string() } else { a.date.clone() };
         let Some(c) = prj.review.comment_mut(id) else { continue };
-        if a.text.is_empty() || c.replies.iter().any(|r| r.text == a.text && r.author == who) {
+        if a.text.is_empty() || c.replies.iter().any(|r| r.text == a.text && (a.author.is_empty() || r.author == who)) {
             continue;
         }
         c.replies.push(Reply { author: who, date: when, text: a.text.clone() });

@@ -71,7 +71,7 @@ impl App {
 
     fn start_from_template(&mut self, ctx: &egui::Context, t: &Project, values: &BTreeMap<String, String>, name: &str) {
         match templates::instantiate(t, name, &openecraft_ui::io::today(), values) {
-            Ok(prj) => self.request_replace(ctx, Replace::Project(Box::new(prj), None)),
+            Ok(prj) => self.request_replace(ctx, Replace::Project(Box::new(super::signed(prj)), None)),
             Err(e) => self.notify_error(ctx, e),
         }
     }
