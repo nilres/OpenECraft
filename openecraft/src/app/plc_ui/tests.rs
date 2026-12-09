@@ -242,3 +242,27 @@ fn a_card_setting_that_readdresses_nothing_changes_only_the_cards() {
     app.session.undo();
     assert_eq!(project(&app.session), before);
 }
+
+#[test]
+fn a_card_put_into_a_rockwell_station_with_a_new_slot_is_readdressed_as_set_card_does() {
+    let (ctx, mut app, card) = with_cards();
+    app.session.commit(true);
+    // A second station with Rockwell addresses, as a step of its own.
+    let mut hw = app.session.prj.plc.clone();
+    let mut station = hw.stations[0].clone();
+    station.name = "RW".into();
+    station.tag.clear();
+    station.scheme = Scheme::Rockwell;
+    hw.stations.push(station);
+    app.plc_open_edit(hw);
+    app.session.commit(true);
+    let mut data = app.session.prj.plc_cards[&card].clone();
+    data.station = "RW".into();
+    data.slot = "7".into();
+    let mut expected = project(&app.session);
+    openecraft_core::plc::set_card(&mut expected, &card, data.clone());
+    app.plc_action(&ctx, Action::Card(card.clone(), data));
+    app.session.commit(true);
+    assert_eq!(app.session.prj.plc_cards, expected.plc_cards);
+    assert_eq!(app.session.prj.pages, expected.pages);
+}

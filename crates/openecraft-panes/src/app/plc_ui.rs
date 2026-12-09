@@ -68,7 +68,9 @@ pub fn plc_op(before: &Hardware, after: Hardware) -> TypedOp {
 pub fn open_card(session: &mut Session, card: &str, data: PlcCard) -> Result<(), String> {
     let prj: &Project = &session.prj;
     let old = prj.plc_cards.get(card).cloned().unwrap_or_default();
-    let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (openecraft_core::plc_hw::scheme_of(prj, card) == Scheme::Rockwell && old.slot != data.slot);
+    // The scheme of the station the card is in afterwards, as `plc::set_card` asks it.
+    let rockwell = prj.plc.station(&data.station).is_some_and(|s| s.scheme == Scheme::Rockwell);
+    let moved = (old.start_byte, old.output_byte) != (data.start_byte, data.output_byte) || (rockwell && old.slot != data.slot);
     if !moved {
         // Nothing is readdressed: only the card settings change, made from the project's own field.
         let mut cards = prj.plc_cards.clone();
