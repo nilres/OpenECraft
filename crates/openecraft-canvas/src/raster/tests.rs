@@ -223,12 +223,14 @@ fn fixture() -> Project {
         pg.wires.push(Wire { id: 20 + i as u64, a, b, ..Default::default() });
     }
     let shape = |id, kind, a, b, pts: Vec<P>| Shape { id, kind, a, b, pts, ..Default::default() };
-    pg.shapes.push(Shape { dashed: true, width: 0.5, ..shape(30, ShapeKind::Line, p(20.0, 150.0), p(200.0, 170.0), vec![]) });
-    pg.shapes.push(Shape { color: Some([0, 0, 0]), width: 0.7, ..shape(31, ShapeKind::Line, p(20.0, 160.0), p(200.0, 180.0), vec![]) });
-    pg.shapes.push(Shape { fill: true, color: Some([30, 140, 220]), ..shape(32, ShapeKind::Polygon, P::default(), P::default(), vec![p(220.0, 150.0), p(280.0, 150.0), p(250.0, 170.0), p(280.0, 200.0), p(220.0, 200.0)]) });
-    pg.shapes.push(shape(33, ShapeKind::Circle, p(320.0, 170.0), p(335.0, 170.0), vec![]));
-    pg.shapes.push(Shape { sweep: 120.0, ..shape(34, ShapeKind::Arc, p(360.0, 170.0), p(375.0, 170.0), vec![]) });
-    pg.shapes.push(shape(35, ShapeKind::Polyline, P::default(), P::default(), vec![p(20.0, 200.0), p(60.0, 220.0), p(40.0, 200.0), p(80.0, 230.0)]));
+    pg.graphics_mut().shapes_mut().extend([
+        Shape { dashed: true, width: 0.5, ..shape(30, ShapeKind::Line, p(20.0, 150.0), p(200.0, 170.0), vec![]) },
+        Shape { color: Some([0, 0, 0]), width: 0.7, ..shape(31, ShapeKind::Line, p(20.0, 160.0), p(200.0, 180.0), vec![]) },
+        Shape { fill: true, color: Some([30, 140, 220]), ..shape(32, ShapeKind::Polygon, P::default(), P::default(), vec![p(220.0, 150.0), p(280.0, 150.0), p(250.0, 170.0), p(280.0, 200.0), p(220.0, 200.0)]) },
+        shape(33, ShapeKind::Circle, p(320.0, 170.0), p(335.0, 170.0), vec![]),
+        Shape { sweep: 120.0, ..shape(34, ShapeKind::Arc, p(360.0, 170.0), p(375.0, 170.0), vec![]) },
+        shape(35, ShapeKind::Polyline, P::default(), P::default(), vec![p(20.0, 200.0), p(60.0, 220.0), p(40.0, 200.0), p(80.0, 230.0)]),
+    ]);
     let text = |id, x, y, s: &str| TextItem { id, pos: p(x, y), text: s.into(), size: 4.0, ..Default::default() };
     pg.texts.push(TextItem { bold: true, ..text(40, 200.0, 60.0, "Bold text") });
     pg.texts.push(TextItem { italic: true, underline: true, ..text(41, 200.0, 70.0, "Italic underlined") });
@@ -240,7 +242,7 @@ fn fixture() -> Project {
                0\nCIRCLE\n8\nWALLS\n10\n50\n20\n30\n40\n10\n0\nENDSEC\n0\nEOF\n";
     let mut r = RefDrawing { id: 50, name: "Plan".into(), at: p(300.0, 260.0), fade: 0, ..Default::default() };
     openecraft_core::ref_drawing::load(&mut r, "plan.dxf", dxf).expect("drawing");
-    pg.ref_drawings.push(r);
+    pg.graphics_mut().ref_drawings_mut().push(r);
     prj.fix_next_id();
     prj
 }

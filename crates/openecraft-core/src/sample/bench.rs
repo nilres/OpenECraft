@@ -147,7 +147,7 @@ pub fn big_page_project(seed: u64) -> Project {
     let dxf: Vec<&str> = dxf.iter().flat_map(|pair| pair.splitn(2, ' ')).collect();
     let mut r = RefDrawing { id: prj.new_id(), name: "Floor plan".into(), at: p(20.0, 810.0), fade: 60, ..Default::default() };
     crate::ref_drawing::load(&mut r, "floor plan.dxf", &dxf.join("\n")).expect("the generated drawing reads");
-    prj.pages[page].ref_drawings.push(r);
+    prj.pages[page].graphics_mut().ref_drawings_mut().push(r);
     prj
 }
 
