@@ -164,6 +164,9 @@ impl App {
         if let Some(error) = &installation.error {
             ui.colored_label(crate::style::warning(), tr_fmt!("The installation file {} could not be read and switches nothing", file)).on_hover_text(error.as_str());
         }
+        if !installation.unknown.is_empty() {
+            ui.colored_label(crate::style::warning(), tr_fmt!("The installation file {} has settings OpenECraft does not know: {}", file, installation.unknown.join(", ")));
+        }
         ui.label(match (at_start, self.updater.install()) {
             (None, _) => tr("OpenECraft does not look for new releases on its own; Check for updates looks when you ask."),
             (_, Install::Other) => tr("This installation is updated by its package manager or by hand: OpenECraft only tells of a new release."),

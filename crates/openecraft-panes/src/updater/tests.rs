@@ -321,16 +321,16 @@ fn the_setup_runs_silently_and_keeps_its_log() {
 
 #[test]
 fn the_installation_file_switches_the_check_at_start() {
-    assert_eq!(parse_installation(r#"{"update_check": false}"#), Ok(Some(false)));
-    assert_eq!(parse_installation("\u{feff}{\"update_check\": \"on\", \"later\": 1}"), Ok(Some(true)));
+    assert_eq!(parse_installation(r#"{"update_check": false}"#), Ok((Some(false), vec![])));
+    assert_eq!(parse_installation("\u{feff}{\"update_check\": \"on\", \"later\": 1}"), Ok((Some(true), vec!["later".to_string()])));
     // The spellings of the settings levels, in any case, and numbers.
     for off in [r#""Off""#, r#""FALSE""#, "0", r#""no""#, r#""0""#] {
-        assert_eq!(parse_installation(&format!(r#"{{"update_check": {off}}}"#)), Ok(Some(false)), "{off}");
+        assert_eq!(parse_installation(&format!(r#"{{"update_check": {off}}}"#)), Ok((Some(false), vec![])), "{off}");
     }
     for on in [r#""Yes""#, "1", r#""TRUE""#, "true"] {
-        assert_eq!(parse_installation(&format!(r#"{{"update_check": {on}}}"#)), Ok(Some(true)), "{on}");
+        assert_eq!(parse_installation(&format!(r#"{{"update_check": {on}}}"#)), Ok((Some(true), vec![])), "{on}");
     }
-    assert_eq!(parse_installation(r#"{"other": true}"#), Ok(None));
+    assert_eq!(parse_installation(r#"{"other": true}"#), Ok((None, vec!["other".to_string()])));
     assert!(parse_installation(r#"{"update_check": 3}"#).is_err());
     assert!(parse_installation(r#"{"update_check": "maybe"}"#).is_err());
     assert!(parse_installation("update_check = false").is_err());
@@ -352,21 +352,60 @@ fn the_installation_file_switches_the_check_at_start() {
 fn the_installation_file_is_read_beside_the_program() {
     let dir = temp("installation");
     let exe = dir.join("openecraft.exe");
-    let files = install_files("windows", &exe);
+    let files = install_files("windows", &exe, None);
     assert_eq!(files, vec![dir.join(INSTALL_FILE)]);
-    assert_eq!(install_files("linux", &exe).last(), Some(&Path::new("/etc/openecraft").join(INSTALL_FILE)));
+    assert_eq!(install_files("linux", &exe, None).last(), Some(&Path::new("/etc/openecraft").join(INSTALL_FILE)));
     // On macOS a folder outside the signed bundle comes first.
-    assert_eq!(install_files("macos", &exe)[0], Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
+    assert_eq!(install_files("macos", &exe, None)[0], Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
     // None there: the policy decides.
     assert_eq!(Installation::read(&files), Installation::default());
     std::fs::write(dir.join(INSTALL_FILE), r#"{"update_check": false}"#).unwrap();
     let missing = dir.join("missing.json");
     let read = Installation::read(&[missing.clone(), dir.join(INSTALL_FILE)]);
-    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)), error: None });
+    assert_eq!(read, Installation { update_check: Some(false), file: Some(dir.join(INSTALL_FILE)), error: None, unknown: vec![] });
     // A file that is there but cannot be read switches nothing, stops the search and is told.
     let broken = dir.join("broken.json");
     std::fs::write(&broken, "not json").unwrap();
     let read = Installation::read(&[broken.clone(), dir.join(INSTALL_FILE)]);
     assert_eq!((read.update_check, read.file), (None, Some(broken)));
     assert!(read.error.is_some_and(|e| e.contains("not a settings file")));
+}
+
+#[test]
+fn an_appimage_reads_the_installation_file_beside_the_appimage() {
+    let mount = Path::new("/tmp/.mount_abc123/usr/bin/openecraft");
+    let appimage = Path::new("/opt/apps/OpenECraft.AppImage");
+    let files = install_files("linux", mount, Some(appimage));
+    assert_eq!(files, vec![Path::new("/opt/apps").join(INSTALL_FILE), Path::new("/etc/openecraft").join(INSTALL_FILE)]);
+    // Elsewhere `$APPIMAGE` means nothing.
+    assert_eq!(install_files("windows", Path::new("/x/openecraft.exe"), Some(appimage)), vec![Path::new("/x").join(INSTALL_FILE)]);
+}
+
+#[test]
+fn an_installation_file_in_utf16_is_read() {
+    let text = "{\"update_check\": false}";
+    let le: Vec<u8> = [0xff, 0xfe].into_iter().chain(text.encode_utf16().flat_map(u16::to_le_bytes)).collect();
+    let be: Vec<u8> = [0xfe, 0xff].into_iter().chain(text.encode_utf16().flat_map(u16::to_be_bytes)).collect();
+    let utf8: Vec<u8> = [0xef, 0xbb, 0xbf].into_iter().chain(text.bytes()).collect();
+    for bytes in [le.clone(), be, utf8, text.as_bytes().to_vec()] {
+        assert_eq!(decode_text(&bytes).and_then(|t| parse_installation(&t)), Ok((Some(false), vec![])));
+    }
+    // As Windows PowerShell 5.1 writes it.
+    let dir = temp("installation-utf16");
+    let file = dir.join(INSTALL_FILE);
+    std::fs::write(&file, le).unwrap();
+    assert_eq!(Installation::read(std::slice::from_ref(&file)).update_check, Some(false));
+    assert!(decode_text(&[0x80, 0x81]).is_err());
+}
+
+#[test]
+fn unknown_keys_of_the_installation_file_are_told() {
+    let dir = temp("installation-keys");
+    let file = dir.join(INSTALL_FILE);
+    for text in [r#"{"updateCheck": false}"#, r#"{"Update_Check": false}"#] {
+        std::fs::write(&file, text).unwrap();
+        let read = Installation::read(std::slice::from_ref(&file));
+        assert_eq!(read.update_check, None, "{text}");
+        assert_eq!(read.unknown.len(), 1, "{text}");
+    }
 }

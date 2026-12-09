@@ -195,10 +195,13 @@ As a container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKE
   a server project; desktop only). The choice is also the setting
   `project.reopen_last_project`: the user's value counts first, then the choice made
   here, then the workstation and the company, which count only while the user never
-  chose; the level it comes from is shown under the choice. When the file or folder of
-  the last project is gone, a warning tells so and the editor starts without a project;
-  its unsaved changes stay open, and Save asks where to keep them. A file that cannot be
-  reached (an offline network drive) is not taken for gone. If the server cannot open
+  chose here (any click on a choice counts; settings of earlier versions count a choice
+  other than the start page); the level whose value decides is shown under the choice it
+  makes. When the file or folder of the last project is gone, a warning tells so and the
+  editor starts without a project (also when it starts with another file or a link); its
+  unsaved changes stay open, and Save asks where to keep them. Only a file missing from a
+  folder that is there counts as gone: a drive, share or mount point that is not there
+  (an unplugged stick, an offline network drive) keeps the project. If the server cannot open
   the project, a dialog offers to retry, to
   sign in, to choose another project or to go on with the local copy; unsaved changes
   of the copy are saved or discarded first, never overwritten silently.

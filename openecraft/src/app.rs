@@ -375,7 +375,7 @@ pub struct App {
     /// The id of the page of the last session to show in the project reopened at the start
     /// (0: none), kept while that project is still being opened (a server project, a format
     /// upgrade); dropped when nothing of the start is pending any more.
-    pending_page: u64,
+    pending_page: Option<crate::startup::PendingPage>,
 }
 
 impl App {
@@ -685,7 +685,7 @@ impl App {
             pending_enclosure: None,
             updater: crate::updater::Updater::default(),
             whats_new,
-            pending_page: 0,
+            pending_page: None,
             dark: cc.egui_ctx.theme() == egui::Theme::Dark,
         };
         app.panel_ui.prefs_3d = app.shell.view_3d;
@@ -793,33 +793,51 @@ impl App {
         }
         // Changes discarded when the app was closed are not unsaved work to keep.
         let discarded = std::mem::take(&mut self.shell.discarded);
-        match (file, self.link.take()) {
-            (Some(path), _) => self.open_at_start(crate::startup::Target::File(path)),
-            (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
-            (None, None) => self.apply_startup(discarded),
-        }
+        self.open_first(file, discarded);
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
         self
     }
 
-    fn apply_startup(&mut self, discarded: bool) {
-        use crate::startup::{Action, Reopen, Startup};
+    /// What the start opens: the file of the command line, the project of a link, else what
+    /// Settings › On startup chose.
+    fn open_first(&mut self, file: Option<String>, discarded: bool) {
         let unsaved = self.session.dirty() && !discarded;
-        // The user's value, the user's choice in Settings, then the workstation and the company.
-        let startup = crate::startup::effective(&self.shell.startup, &Reopen::installed());
-        if startup == Startup::ReopenLast && crate::startup::reopen_page_setting() {
-            self.pending_page = self.shell.last_page;
+        // A restored project whose file is gone is told and let go of whichever way the
+        // start goes on, so that nothing is saved to where it was.
+        let gone = self.tell_gone(unsaved);
+        match (file, self.link.take()) {
+            (Some(path), _) => self.open_at_start(crate::startup::Target::File(path)),
+            (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
+            (None, None) => self.apply_startup(unsaved, gone),
         }
+    }
+
+    fn apply_startup(&mut self, unsaved: bool, gone: bool) {
+        use crate::startup::{Action, PendingPage, Reopen, Startup, Target};
+        // The user's value, the user's choice in Settings, then the workstation and the company.
+        let startup = crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &Reopen::installed());
         let action = crate::startup::plan(&startup, self.session.file_name.as_deref(), self.recovery.as_ref());
-        // The restored copy stays open (kept, or unsaved behind File › Start): its file is checked.
-        let stays = matches!(action, Action::Keep) || (unsaved && matches!(action, Action::ShowStart | Action::ShowServer));
-        if stays && self.tell_gone(unsaved) && !unsaved {
-            self.pending_page = 0;
+        // A restored copy that is gone without unsaved changes was closed (`tell_gone`):
+        // there is nothing to keep or to show behind File › Start.
+        if gone && !unsaved && matches!(action, Action::Keep | Action::ShowStart) {
             return;
         }
+        // The page of the last session belongs to the project reopened now and to no other.
+        if startup == Startup::ReopenLast && crate::startup::reopen_page_setting() && self.shell.last_page != 0 {
+            let of = match &action {
+                Action::Open(target) => target.clone(),
+                _ => Target::File(self.session.file_name.clone().unwrap_or_default()),
+            };
+            self.pending_page = Some(PendingPage { of, page: self.shell.last_page });
+        }
         match action {
-            Action::Keep => self.apply_pending_page(),
+            // The restored copy is open: its page is shown now (and again after an upgrade).
+            Action::Keep => {
+                if let Some(page) = self.pending_page.as_ref().map(|p| p.page) {
+                    self.show_last_page(page);
+                }
+            }
             Action::ShowStart => {
                 // Unsaved work of the last session stays open behind File › Start;
                 // otherwise no project is open until one is chosen there.
@@ -843,10 +861,13 @@ impl App {
     }
 
     /// Tells that the file, folder or split project of the restored project is gone (only a
-    /// definite "not there", `startup::gone`): without unsaved changes the editor starts
-    /// without a project, unsaved changes stay open detached from it (Save asks where to).
+    /// definite "not there" in a folder that is there, `startup::gone`): without unsaved
+    /// changes the editor starts without a project, unsaved changes stay open detached from
+    /// it (Save asks where to).
     fn tell_gone(&mut self, unsaved: bool) -> bool {
-        let Some(path) = crate::startup::gone(self.session.file_name.as_deref(), file_there).map(str::to_string) else { return false };
+        let Some(path) = crate::startup::gone(self.session.file_name.as_deref(), file_exists).map(str::to_string) else { return false };
+        // A question about upgrading the file that is gone has nothing to write over.
+        self.upgrade.cancel();
         let text = if unsaved {
             self.detach();
             tr_fmt!("{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.", io::short_name(&path))
@@ -858,11 +879,17 @@ impl App {
         true
     }
 
-    /// Shows the page of the last session (`pending_page`) in the project reopened at the
-    /// start, once it is open. Not `goto_page`: the start keeps the workspace it chose (`--wiring`).
-    fn apply_pending_page(&mut self) {
-        if let Some(page) = crate::startup::last_page(&self.session.prj, self.pending_page, self.pending_page != 0) {
-            self.session.page = page;
+    /// The page of the last session waiting for the project `opened` (`pending_page`),
+    /// taken; for any other project it is dropped.
+    fn take_pending_page(&mut self, opened: &crate::startup::Target) -> Option<u64> {
+        crate::startup::PendingPage::take_for(&mut self.pending_page, opened)
+    }
+
+    /// Shows the page with the id `page` of the open project, when it has one. Not
+    /// `goto_page`: the start keeps the workspace it chose (`--wiring`).
+    fn show_last_page(&mut self, page: u64) {
+        if let Some(i) = crate::startup::last_page(&self.session.prj, page, true) {
+            self.session.page = i;
         }
     }
 
@@ -1071,6 +1098,8 @@ impl App {
         // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {
             self.recovery = None;
+            // The page of the last session waits for its project alone: another one came.
+            self.pending_page = None;
             self.remote.close();
             // Another project must not be checked in as a version of the vault's file.
             self.vault.origin = None;
@@ -1508,8 +1537,8 @@ impl eframe::App for App {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
-        if self.pending_page != 0 && self.reconnect.is_none() && self.upgrade.pending().is_none() {
-            self.pending_page = 0;
+        if self.pending_page.is_some() && self.reconnect.is_none() && self.upgrade.pending().is_none() {
+            self.pending_page = None;
         }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
@@ -1748,21 +1777,24 @@ impl eframe::App for App {
     }
 }
 
-/// The conversion of the project `path` restored at the start when it is of an older
-/// format, read on the desktop, with the bytes of a project file; none for an archive,
-/// which is never written over, for a project folder (read again at the start) and for
-/// a file that is not there. An error when it cannot be read.
-/// Whether the file or folder `path` is there; `None` when that cannot be told (the
-/// browser, an offline network drive, a folder without rights).
-fn file_there(path: &str) -> Option<bool> {
-    openecraft_ui::io::has_file_system().then(|| std::path::Path::new(path).try_exists().ok()).flatten()
+/// Asks the file system whether `path` is there (`Path::try_exists`); the browser has none
+/// to ask and never tells "not there".
+fn file_exists(path: &std::path::Path) -> std::io::Result<bool> {
+    match openecraft_ui::io::has_file_system() {
+        true => path.try_exists(),
+        false => Err(std::io::ErrorKind::Unsupported.into()),
+    }
 }
 
 /// The restored project's file is definitely gone (`startup::gone`): the start tells it.
 fn is_gone(path: &str) -> bool {
-    crate::startup::gone(Some(path), file_there).is_some()
+    crate::startup::gone(Some(path), file_exists).is_some()
 }
 
+/// The conversion of the project `path` restored at the start when it is of an older
+/// format, read on the desktop, with the bytes of a project file; none for an archive,
+/// which is never written over, for a project folder (read again at the start) and for
+/// a file that is not there. An error when it cannot be read.
 fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion, Vec<u8>)>, String> {
     use openecraft_core::archive;
     let p = std::path::Path::new(path);

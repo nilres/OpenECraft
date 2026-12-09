@@ -2231,7 +2231,7 @@ yellow	노랑
 {} is a built-in property	{}은(는) 기본 제공 속성입니다
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
-{} is a setting of this computer: set it with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. set_setting_level로 설정하십시오
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}

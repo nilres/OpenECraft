@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima 
 The horizontal wire	Il filo orizzontale
 The input reads its connection again, the output follows the program	L'ingresso legge di nuovo il suo collegamento, l'uscita segue il programma
 The installation file {} could not be read and switches nothing	Il file di installazione {} non è stato letto e non cambia nulla
+The installation file {} has settings OpenECraft does not know: {}	Il file di installazione {} contiene impostazioni che OpenECraft non conosce: {}
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
 The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
 The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.

@@ -1323,8 +1323,8 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
         }
         return Err(tr_fmt!("{} cannot be changed for a single object", d.title()));
     }
-    if d.setting && crate::settings::machine_only(&d.key) && !value.trim().is_empty() {
-        return Err(tr_fmt!("{} is a setting of this computer: set it with set_setting_level", d.key));
+    if d.setting {
+        crate::settings::check_project(&d.key, value)?;
     }
     let v = check(&d, value)?;
     if let Object::Function(id)=obj {
@@ -1498,7 +1498,8 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     let groups = function_def(prj, obj).map(|f| f.category.groups());
     let channels=if let Object::Function(id)=obj {find_symbol(prj,*id).and_then(|(_,s)|prj.symbol(&s.sym)).map(|d|d.plc_channels.len()).unwrap_or(0)} else {0};
     let mut out = Vec::new();
-    for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c))) {
+    // A setting of this computer is no property of the project to show or pick.
+    for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c)) && !(d.setting && crate::settings::machine_only(&d.key))) {
         if relevant && !d.group.is_common() && !(channels>0 && d.group==Group::Plc) && groups.is_some_and(|g| !g.contains(&d.group)) {
             continue;
         }

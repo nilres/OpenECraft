@@ -151,15 +151,16 @@ wieder angeboten. Die Umgebungsvariable `OPENECRAFT_NO_UPDATE_CHECK` (beliebiger
 schaltet die Prüfung beim Start für alle Benutzer eines Rechners ab. Eine Datei
 `installation.json` entscheidet sie für alle Benutzer der Installation: unter macOS in
 `/Library/Application Support/OpenECraft` (eine Datei im signierten App-Bundle würde es
-beschädigen und mit dem nächsten Update verschwinden), sonst neben dem Programm, unter
-Linux auch in `/etc/openecraft`; die erste gefundene Datei zählt.
+beschädigen und mit dem nächsten Update verschwinden), sonst neben dem Programm (bei einem AppImage neben der
+`.AppImage`-Datei), unter Linux auch in `/etc/openecraft`; die erste gefundene Datei zählt.
 `{"update_check": false}` schaltet die Prüfung beim Start ab, `{"update_check": true}`
 sucht bei jedem Start, auch mit *Nicht nach Updates suchen*, das dann wie *Neue
-Versionen melden, erst auf meinen Wunsch installieren* wirkt. Der Wert wird wie bei den
-Ja/Nein-Einstellungen gelesen (`true`, `yes`, `1`, `on` oder `false`, `no`, `0`, `off`,
-in beliebiger Schreibung). `OPENECRAFT_NO_UPDATE_CHECK` hat Vorrang vor der Datei.
+Versionen melden, erst auf meinen Wunsch installieren* wirkt. Der Wert ist `true`, `yes`, `1`, `on`, `x` oder
+`false`, `no`, `0`, `off`, in beliebiger Schreibung; die Datei ist UTF-8 oder UTF-16 mit
+Byte-Order-Mark (wie Windows PowerShell 5.1 sie schreibt). `OPENECRAFT_NO_UPDATE_CHECK` hat Vorrang vor der Datei.
 *Einstellungen › Updates* nennt die Datei, die entscheidet; eine Datei, die nicht gelesen
-werden kann, schaltet nichts und wird dort angezeigt. Flatpak und Snap sehen keinen der
+werden kann, schaltet nichts und wird dort angezeigt, ebenso Schlüssel, die OpenECraft
+nicht kennt (ein falsch geschriebenes `update_check`). Flatpak und Snap sehen keinen der
 beiden Orte: dort zählen nur die Variable und die Einstellung. Die Web-Version hat kein
 eigenes Update.
 

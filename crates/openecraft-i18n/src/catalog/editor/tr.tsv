@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The horizontal wire	Yatay tel
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
 The installation file {} could not be read and switches nothing	Kurulum dosyası {} okunamadı ve hiçbir şeyi değiştirmiyor
+The installation file {} has settings OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı ayarlar içeriyor: {}
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The items selected on the page go along with the request	Sayfada seçili öğeler istekle birlikte gönderilir
 The key {} cannot be written in a format.	{} anahtarı bir biçimde yazılamaz.

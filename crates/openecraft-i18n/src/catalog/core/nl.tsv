@@ -2306,7 +2306,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
-{} is a setting of this computer: set it with set_setting_level	{} is een instelling van deze computer: stel deze in met set_setting_level
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}

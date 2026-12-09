@@ -178,9 +178,13 @@ impl App {
                 if let Some(note) = note.or(up.note) {
                     self.notify_ok(ctx, note);
                 }
+                // A project reopened at the start shows its last page after the upgrade too;
+                // another project opened meanwhile does not.
+                let page = self.take_pending_page(&crate::startup::Target::File(up.name.clone()));
                 (up.open)(self, ctx);
-                // A project reopened at the start shows its last page after the upgrade too.
-                self.apply_pending_page();
+                if let Some(page) = page {
+                    self.show_last_page(page);
+                }
             }
             Err(e) => self.not_kept(ctx, up, e),
         }

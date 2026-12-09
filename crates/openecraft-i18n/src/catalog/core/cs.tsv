@@ -2305,7 +2305,7 @@ yellow	žlutá
 {} is a built-in property	{} je vestavěná vlastnost
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
-{} is a setting of this computer: set it with set_setting_level	{} je nastavení tohoto počítače: nastavte ho pomocí set_setting_level
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v Nastavení › Při spuštění nebo pomocí set_setting_level
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}

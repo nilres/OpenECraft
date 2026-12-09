@@ -2614,6 +2614,7 @@ The format is empty: add its first part.	Muoto on tyhjä: lisää sen ensimmäin
 The horizontal wire	Vaakasuora johdin
 The input reads its connection again, the output follows the program	Tulo lukee jälleen liitäntäänsä, lähtö seuraa ohjelmaa
 The installation file {} could not be read and switches nothing	Asennustiedostoa {} ei voitu lukea, eikä se muuta mitään
+The installation file {} has settings OpenECraft does not know: {}	Asennustiedostossa {} on asetuksia, joita OpenECraft ei tunne: {}
 The items are selected and moved together	Kohteet valitaan ja siirretään yhdessä
 The items selected on the page go along with the request	Sivulla valitut kohteet lähetetään pyynnön mukana
 The key {} cannot be written in a format.	Avainta {} ei voi kirjoittaa muotoon.

@@ -2538,6 +2538,7 @@ The format is empty: add its first part.	형식이 비어 있습니다. 첫 부�
 The horizontal wire	가로 전선
 The input reads its connection again, the output follows the program	입력은 다시 연결에서 값을 읽고 출력은 프로그램을 따릅니다
 The installation file {} could not be read and switches nothing	설치 파일 {}을(를) 읽을 수 없어 아무것도 바뀌지 않습니다
+The installation file {} has settings OpenECraft does not know: {}	설치 파일 {}에 OpenECraft가 모르는 설정이 있습니다: {}
 The items are selected and moved together	항목이 함께 선택되고 이동됩니다
 The items selected on the page go along with the request	페이지에서 선택한 항목을 요청과 함께 보냅니다
 The key {} cannot be written in a format.	키 {}은(는) 형식에 쓸 수 없습니다.

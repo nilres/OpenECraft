@@ -298,6 +298,25 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
+    // Every property is checked before anything is written, so a refused one changes nothing.
+    let mut values = Vec::new();
+    if let Some(Value::Object(props)) = a.value("properties") {
+        for (k, v) in props {
+            let text = match v {
+                Value::String(s) => s.clone(),
+                Value::Number(n) => n.to_string(),
+                Value::Bool(b) => b.to_string(),
+                Value::Null => String::new(),
+                _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
+            };
+            // A setting is checked as `set_setting` checks it, before a property is written.
+            if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
+                openecraft_core::settings::check_project(&d.key, &text)?;
+                d.check(&text)?;
+            }
+            values.push((k.clone(), text));
+        }
+    }
     let prj = s.legacy_mut()?;
     let info = &mut prj.info;
     for (name, field) in [
@@ -312,33 +331,16 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
             *field = v.into();
         }
     }
-    if let Some(Value::Object(props)) = a.value("properties") {
-        let mut values = Vec::new();
-        for (k, v) in props {
-            let text = match v {
-                Value::String(s) => s.clone(),
-                Value::Number(n) => n.to_string(),
-                Value::Bool(b) => b.to_string(),
-                Value::Null => String::new(),
-                _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
-            };
-            // A setting is checked as `set_setting` checks it, before a property is written.
-            if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
-                d.check(&text)?;
-            }
-            values.push((k.clone(), text));
+    for (k, v) in values {
+        if openecraft_core::settings::defs().any(|d| d.key == k) {
+            openecraft_core::settings::set(prj, &k, &v)?;
+            continue;
         }
-        for (k, v) in values {
-            if openecraft_core::settings::defs().any(|d| d.key == k) {
-                openecraft_core::settings::set(prj, &k, &v)?;
-                continue;
-            }
-            let info = &mut prj.info;
-            match v.trim() {
-                "" => info.properties.remove(&k),
-                _ => info.properties.insert(k, v),
-            };
-        }
+        let info = &mut prj.info;
+        match v.trim() {
+            "" => info.properties.remove(&k),
+            _ => info.properties.insert(k, v),
+        };
     }
     match a.str("logo") {
         Some("") => s.legacy_mut()?.info.logo = None,

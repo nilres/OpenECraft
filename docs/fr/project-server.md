@@ -218,14 +218,17 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
   (un projet du serveur est rouvert sur le serveur), la liste des projets du serveur ou un
   fichier ou un projet du serveur choisi. Sous *Rouvrir le dernier projet*, *Afficher la
   page affichée en dernier dans le projet rouvert* ouvre la page affichée à la fermeture
-  de l'éditeur (fichier local, dossier ou projet du serveur ; poste de travail
-  seulement). Le choix est aussi le paramètre `project.reopen_last_project` : la valeur
+  de l'éditeur (fichier local, dossier ou projet du serveur ; version de bureau seulement). Le choix est aussi le paramètre `project.reopen_last_project` : la valeur
   de l'utilisateur compte d'abord, puis le choix fait ici, puis le poste et l'entreprise,
-  qui ne comptent que tant que l'utilisateur n'a jamais choisi ; le niveau d'où il vient
-  est indiqué sous le choix. Quand le fichier ou le dossier du dernier projet a disparu,
-  un avertissement le signale et l'éditeur démarre sans projet ; ses modifications non
-  enregistrées restent ouvertes et Enregistrer demande où les garder. Un fichier
-  inaccessible (un lecteur réseau hors ligne) n'est pas tenu pour disparu. Si le serveur
+  qui ne comptent que tant que l'utilisateur n'a jamais choisi ici (tout clic sur un choix
+  compte ; les paramètres des versions antérieures comptent un choix autre que la page de
+  démarrage) ; le niveau dont la valeur décide est indiqué sous le choix qu'il fait. Quand
+  le fichier ou le dossier du dernier projet a disparu, un avertissement le signale et
+  l'éditeur démarre sans projet (aussi quand il démarre avec un autre fichier ou un lien) ;
+  ses modifications non enregistrées restent ouvertes et Enregistrer demande où les
+  garder. Seul un fichier absent d'un dossier présent est tenu pour disparu : un lecteur,
+  un partage ou un point de montage absent (une clé débranchée, un lecteur réseau hors
+  ligne) garde le projet. Si le serveur
   ne peut pas ouvrir le projet, une
   boîte de dialogue propose de réessayer, de se connecter, de choisir un autre projet ou de
   continuer avec la copie locale ; les modifications non enregistrées de la copie sont

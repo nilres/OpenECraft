@@ -7,6 +7,7 @@ use openecraft_core::model::Project;
 use openecraft_core::settings::{self, SettingLevel};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde::{Deserialize, Serialize};
+use std::path::Path;
 
 /// A project on a project server.
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
@@ -128,25 +129,28 @@ impl Reopen {
     }
 
     /// The value that decides and its level; `None`: the stored choice of Settings › On
-    /// startup decides. The user's value wins; a choice the user made in Settings (anything
-    /// but the default) wins over the workstation and the company, whose value counts only
-    /// while the user never chose.
-    pub fn deciding(&self, stored: &Startup) -> Option<(bool, SettingLevel)> {
-        self.user.map(|on| (on, SettingLevel::User)).or(self.machine.filter(|_| *stored == Startup::default()))
+    /// startup decides. The user's value wins; a choice the user made in Settings wins over
+    /// the workstation and the company, whose value counts only while the user never chose.
+    /// `chosen` is the flag Settings › On startup sets (`ShellState::startup_chosen`); stores
+    /// of earlier versions have none, there any choice but the default counts as made.
+    pub fn deciding(&self, stored: &Startup, chosen: bool) -> Option<(bool, SettingLevel)> {
+        let never_chose = !chosen && *stored == Startup::default();
+        self.user.map(|on| (on, SettingLevel::User)).or(self.machine.filter(|_| never_chose))
     }
 
     /// The value of the user level to write when Settings › On startup changes the stored
-    /// choice from `before` to `after`: `None` when whether the last project is reopened does
-    /// not change, `""` (remove the user's value) when the other levels and the stored choice
-    /// already give the result, else `"true"` / `"false"`.
-    pub fn user_value(&self, before: &Startup, after: &Startup) -> Option<&'static str> {
-        let reopens = |stored: &Startup, r: &Reopen| effective(stored, r) == Startup::ReopenLast;
+    /// choice from `before` (with the flag `chosen` before) to `after`, a choice made now:
+    /// `None` when whether the last project is reopened does not change or nothing needs
+    /// writing, `""` (remove the user's value) when the choice alone gives the result, else
+    /// `"true"` / `"false"`.
+    pub fn user_value(&self, before: &Startup, chosen: bool, after: &Startup) -> Option<&'static str> {
+        let reopens = |stored: &Startup, chosen: bool, r: &Reopen| effective(stored, chosen, r) == Startup::ReopenLast;
         let wanted = after.mode() == Mode::ReopenLast;
-        if reopens(before, self) == wanted && reopens(after, self) == wanted {
+        if reopens(before, chosen, self) == wanted && reopens(after, true, self) == wanted {
             return None;
         }
         let without = Reopen { user: None, ..*self };
-        if reopens(after, &without) == wanted {
+        if reopens(after, true, &without) == wanted {
             return self.user.is_some().then_some("");
         }
         Some(if wanted { "true" } else { "false" })
@@ -161,8 +165,8 @@ pub fn reopen_page_setting() -> bool {
 
 /// What the start does ([`Reopen::deciding`]): on, the last project is reopened; off, a
 /// stored *Reopen last project* shows the start page instead and the other choices stay.
-pub fn effective(stored: &Startup, reopen: &Reopen) -> Startup {
-    match reopen.deciding(stored).map(|(on, _)| on) {
+pub fn effective(stored: &Startup, chosen: bool, reopen: &Reopen) -> Startup {
+    match reopen.deciding(stored, chosen).map(|(on, _)| on) {
         Some(true) => Startup::ReopenLast,
         Some(false) if *stored == Startup::ReopenLast => Startup::ProjectManager,
         _ => stored.clone(),
@@ -179,12 +183,54 @@ pub fn last_page(prj: &Project, last: u64, reopen_page: bool) -> Option<usize> {
 }
 
 /// The file of the restored project when it is gone: the start does not show the copy of
-/// a file that was moved or deleted. `there` tells whether a path is there, `None` when it
-/// cannot tell (an offline network drive, no right to the folder): only a definite "not
-/// there" counts. A relative path (of a program before paths were kept absolute) depends
-/// on the folder the editor started in and is not judged.
-pub fn gone(file: Option<&str>, there: impl Fn(&str) -> Option<bool>) -> Option<&str> {
-    file.filter(|f| std::path::Path::new(f).is_absolute() && there(f) == Some(false))
+/// a file that was moved or deleted. `exists` asks the file system (`Path::try_exists`).
+/// Only a file that is not there in a folder that is counts (for the manifest of a project
+/// folder or the index of a split project, also the project's folder that is not there in
+/// a folder that is): a missing drive, share or mount point (the system answers "not
+/// found" for those too) and any error leave the project as it is. A relative path (of a
+/// program before paths were kept absolute) depends on the folder the editor started in
+/// and is not judged.
+pub fn gone(file: Option<&str>, exists: impl Fn(&Path) -> std::io::Result<bool>) -> Option<&str> {
+    file.filter(|f| {
+        let path = Path::new(f);
+        if !path.is_absolute() {
+            return false;
+        }
+        let in_folder = openecraft_core::store::layout::is_manifest(path) || openecraft_core::store::is_split_index(path);
+        // The missing path and the folders above it up to the first one that is there.
+        let mut missing = 0;
+        for p in path.ancestors() {
+            match exists(p) {
+                Ok(true) => break,
+                Ok(false) if p.parent().is_some() => missing += 1,
+                // A root that is not there (a drive, a share) or an error: not told.
+                _ => return false,
+            }
+        }
+        missing == 1 || (in_folder && missing == 2)
+    })
+}
+
+/// The page of the last session waiting for the project reopened at the start to open
+/// (a server project, a format upgrade): it belongs to that project alone.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PendingPage {
+    /// The restored file (`""` for a project without one) or the server project.
+    pub of: Target,
+    pub page: u64,
+}
+
+impl PendingPage {
+    /// The page for the project `opened`, taken; when another project opens it is dropped.
+    /// A server project is known by its name.
+    pub fn take_for(pending: &mut Option<PendingPage>, opened: &Target) -> Option<u64> {
+        let same = |of: &Target| match (of, opened) {
+            (Target::File(a), Target::File(b)) => a == b,
+            (Target::Server(a), Target::Server(b)) => a.name == b.name,
+            _ => false,
+        };
+        pending.take().filter(|p| same(&p.of)).map(|p| p.page)
+    }
 }
 
 /// Where the open project comes from and where Save puts it.

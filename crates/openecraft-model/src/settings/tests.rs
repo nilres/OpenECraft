@@ -138,8 +138,12 @@ fn the_start_settings_are_refused_at_the_project_level() {
     let mut prj = Project::default();
     for key in [REOPEN_PROJECT, "reopen_last_page"] {
         let e = set(&mut prj, key, "true").unwrap_err();
-        assert!(e.contains("set_setting_level"), "{e}");
+        assert!(e.contains("set_setting_level") && e.contains("On startup"), "{e}");
     }
+    // The Properties pane, key pickers and placeholders do not offer them for the project.
+    let keys = crate::properties::keys_of(&prj, &Object::Project, false, false);
+    assert!(!keys.iter().any(|(k, _)| machine_only(k)), "machine-only keys listed");
+    assert!(keys.iter().any(|(k, _)| k == WARN_MOVED), "the other settings stay");
     // Removing is no value either way; the project lists none of them.
     assert!(reset(&mut prj, REOPEN_PROJECT).is_ok());
     assert!(!project_values(&prj).contains_key(REOPEN_PROJECT));

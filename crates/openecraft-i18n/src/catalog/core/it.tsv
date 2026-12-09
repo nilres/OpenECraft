@@ -2305,7 +2305,7 @@ yellow	giallo
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
-{} is a setting of this computer: set it with set_setting_level	{} è un'impostazione di questo computer: impostala con set_setting_level
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} è un'impostazione di questo computer: impostala in Impostazioni › All'avvio o con set_setting_level
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}

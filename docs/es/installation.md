@@ -150,14 +150,17 @@ ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPD
 equipo. Un archivo `installation.json` la decide para todos los usuarios de la instalación: en
 macOS en `/Library/Application Support/OpenECraft` (un archivo dentro del paquete de la
 aplicación firmado lo rompería y desaparecería con la siguiente actualización), en los
-demás junto al programa, en Linux también en `/etc/openecraft`; cuenta el primer archivo
+demás junto al programa (en una AppImage, junto al archivo `.AppImage`), en Linux también
+en `/etc/openecraft`; cuenta el primer archivo
 encontrado. `{"update_check": false}` desactiva la comprobación al inicio,
 `{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*,
 que entonces actúa como *Avisarme de las nuevas versiones e instalarlas cuando yo lo
-diga*. El valor se lee como el de los ajustes de sí/no (`true`, `yes`, `1`, `on` o
-`false`, `no`, `0`, `off`, en mayúsculas o minúsculas). `OPENECRAFT_NO_UPDATE_CHECK`
+diga*. El valor es `true`, `yes`, `1`, `on`, `x` o `false`, `no`, `0`,
+`off`, en mayúsculas o minúsculas; el archivo está en UTF-8, o en UTF-16 con marca de orden
+de bytes (como lo escribe Windows PowerShell 5.1). `OPENECRAFT_NO_UPDATE_CHECK`
 prevalece sobre el archivo. *Ajustes › Actualizaciones* nombra el archivo que decide; un
-archivo que no se puede leer no cambia nada y se muestra allí. El Flatpak y el Snap no
+archivo que no se puede leer no cambia nada y se muestra allí, igual que las claves que
+OpenECraft no conoce (un `update_check` mal escrito). El Flatpak y el Snap no
 ven ninguno de esos lugares: allí solo cuentan la variable y el ajuste. La versión web no
 tiene actualización propia.
 

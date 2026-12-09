@@ -73,7 +73,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   déplacés) ; `project.reopen_last_project` et `project.reopen_last_page` font rouvrir
   à l'éditeur le projet de la dernière session au démarrage, sur la dernière page
   affichée (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
-  encore ouvert, et `set_setting` les refuse) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  encore ouvert, et `set_setting` les refuse) ; d'autres de la boîte de dialogue des
+  paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
   le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`

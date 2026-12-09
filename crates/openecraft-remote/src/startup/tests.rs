@@ -86,20 +86,32 @@ fn reopen(user: Option<bool>, machine: Option<bool>) -> Reopen {
 fn the_user_value_wins_then_the_users_choice_then_the_company() {
     let file = Startup::Project(Target::File("a.oec".into()));
     // The user's value wins over everything.
-    assert_eq!(effective(&file, &reopen(Some(true), Some(false))), Startup::ReopenLast);
-    assert_eq!(effective(&Startup::ReopenLast, &reopen(Some(false), Some(true))), Startup::ProjectManager);
+    assert_eq!(effective(&file, false, &reopen(Some(true), Some(false))), Startup::ReopenLast);
+    assert_eq!(effective(&Startup::ReopenLast, false, &reopen(Some(false), Some(true))), Startup::ProjectManager);
     // A choice the user made in Settings wins over the company.
-    assert_eq!(effective(&file, &reopen(None, Some(true))), file);
-    assert_eq!(effective(&Startup::ReopenLast, &reopen(None, Some(false))), Startup::ReopenLast);
-    assert_eq!(effective(&Startup::ProjectServer, &reopen(None, Some(true))), Startup::ProjectServer);
+    assert_eq!(effective(&file, false, &reopen(None, Some(true))), file);
+    assert_eq!(effective(&Startup::ReopenLast, false, &reopen(None, Some(false))), Startup::ReopenLast);
+    assert_eq!(effective(&Startup::ProjectServer, false, &reopen(None, Some(true))), Startup::ProjectServer);
     // The company decides only while the user never chose.
-    assert_eq!(effective(&Startup::ProjectManager, &reopen(None, Some(true))), Startup::ReopenLast);
-    assert_eq!(reopen(None, Some(true)).deciding(&Startup::ProjectManager), Some((true, SettingLevel::Company)));
-    assert_eq!(reopen(None, Some(true)).deciding(&file), None);
+    assert_eq!(effective(&Startup::ProjectManager, false, &reopen(None, Some(true))), Startup::ReopenLast);
+    assert_eq!(reopen(None, Some(true)).deciding(&Startup::ProjectManager, false), Some((true, SettingLevel::Company)));
+    assert_eq!(reopen(None, Some(true)).deciding(&file, false), None);
     // Without a value at any level the stored choice of earlier versions counts.
     for stored in [Startup::ReopenLast, Startup::ProjectServer, file.clone(), Startup::ProjectManager] {
-        assert_eq!(effective(&stored, &Reopen::default()), stored);
+        assert_eq!(effective(&stored, false, &Reopen::default()), stored);
     }
+}
+
+#[test]
+fn a_start_page_the_user_chose_wins_over_the_company() {
+    let company = reopen(None, Some(true));
+    // Never chosen (the default, no flag): the company reopens.
+    assert_eq!(effective(&Startup::ProjectManager, false, &company), Startup::ReopenLast);
+    // Chosen in Settings: the start page stays, the company does not decide.
+    assert_eq!(effective(&Startup::ProjectManager, true, &company), Startup::ProjectManager);
+    assert_eq!(company.deciding(&Startup::ProjectManager, true), None);
+    // The user's own value still wins over the choice.
+    assert_eq!(effective(&Startup::ProjectManager, true, &reopen(Some(true), None)), Startup::ReopenLast);
 }
 
 #[test]
@@ -107,17 +119,17 @@ fn settings_write_the_user_level_only_when_the_reopen_choice_changes() {
     let file = Startup::Project(Target::File("a.oec".into()));
     let none = Reopen::default();
     // A click on the choice already made, or between choices that do not reopen: nothing.
-    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ProjectManager), None);
-    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ProjectServer), None);
-    assert_eq!(none.user_value(&Startup::ReopenLast, &Startup::ReopenLast), None);
+    assert_eq!(none.user_value(&Startup::ProjectManager, false, &Startup::ProjectManager), None);
+    assert_eq!(none.user_value(&Startup::ProjectManager, false, &Startup::ProjectServer), None);
+    assert_eq!(none.user_value(&Startup::ReopenLast, false, &Startup::ReopenLast), None);
     // The stored choice already gives it: nothing to write either.
-    assert_eq!(none.user_value(&Startup::ProjectManager, &Startup::ReopenLast), None);
+    assert_eq!(none.user_value(&Startup::ProjectManager, false, &Startup::ReopenLast), None);
     // A user value that would contradict the new choice is removed.
-    assert_eq!(reopen(Some(false), None).user_value(&file, &Startup::ReopenLast), Some(""));
-    // The start page while the company reopens: only a value of the user holds it.
-    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ReopenLast, &Startup::ProjectManager), Some("false"));
+    assert_eq!(reopen(Some(false), None).user_value(&file, false, &Startup::ReopenLast), Some(""));
+    // The start page chosen while the company reopens: the choice holds it, nothing to write.
+    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ReopenLast, false, &Startup::ProjectManager), None);
     // The company reopens and the user never chose: choosing reopen writes nothing.
-    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ProjectManager, &Startup::ReopenLast), None);
+    assert_eq!(reopen(None, Some(true)).user_value(&Startup::ProjectManager, false, &Startup::ReopenLast), None);
 }
 
 #[test]
@@ -150,14 +162,66 @@ fn the_last_page_is_found_by_its_id() {
 }
 
 #[test]
-fn only_a_file_that_is_definitely_not_there_is_gone() {
+fn only_a_file_that_is_not_there_in_a_folder_that_is_counts_as_gone() {
+    use std::io::{Error, ErrorKind};
     let file = if cfg!(windows) { r"C:\work\b.oec" } else { "/work/b.oec" };
-    assert_eq!(gone(Some(file), |_| Some(false)), Some(file));
-    assert_eq!(gone(Some(file), |_| Some(true)), None);
-    // An I/O error (an offline network drive, a folder without rights) keeps the project.
-    assert_eq!(gone(Some(file), |_| None), None);
+    let folder = Path::new(file).parent().unwrap().to_path_buf();
+    // The folder is there, the file is not: gone.
+    assert_eq!(gone(Some(file), |p| Ok(p == folder)), Some(file));
+    assert_eq!(gone(Some(file), |_| Ok(true)), None);
+    // The folder is not there either (an unplugged drive, an unmounted share): not judged.
+    assert_eq!(gone(Some(file), |_| Ok(false)), None);
+    // An I/O error (no right to the folder) keeps the project.
+    assert_eq!(gone(Some(file), |p| if p == folder { Err(Error::from(ErrorKind::PermissionDenied)) } else { Ok(false) }), None);
     // A relative path depends on the folder the editor started in: not judged.
-    assert_eq!(gone(Some("b.oec"), |_| Some(false)), None);
+    assert_eq!(gone(Some("b.oec"), |p| Ok(p == Path::new(""))), None);
     // A new project has no file to miss.
-    assert_eq!(gone(None, |_| Some(false)), None);
+    assert_eq!(gone(None, |_| Ok(false)), None);
+}
+
+#[test]
+fn a_missing_drive_or_root_is_not_taken_for_gone() {
+    // A root folder that is not there, as an unmounted share: the system says "not found".
+    let root = if cfg!(windows) {
+        // A drive letter no volume has.
+        let free = ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| Path::new(d).try_exists().is_ok_and(|t| !t));
+        free.map(|d| format!(r"{d}plans\plant.oec"))
+    } else {
+        Some("/openecraft-no-such-mount/plans/plant.oec".to_string())
+    };
+    if let Some(path) = root {
+        assert_eq!(gone(Some(&path), |p| p.try_exists()), None, "{path}");
+    }
+    // In a folder that is there, a file that is not is gone.
+    let dir = std::env::temp_dir();
+    let missing = dir.join(format!("openecraft-gone-{}.oec", std::process::id())).display().to_string();
+    assert_eq!(gone(Some(&missing), |p| p.try_exists()), Some(missing.as_str()));
+}
+
+#[test]
+fn the_pending_page_belongs_to_its_project() {
+    let server = |name: &str| Target::Server(ServerProject { url: String::new(), name: name.into() });
+    let mut pending = Some(PendingPage { of: Target::File("a.oec".into()), page: 12 });
+    // Another project opens: the page is dropped, not shown there.
+    assert_eq!(PendingPage::take_for(&mut pending, &Target::File("b.oec".into())), None);
+    assert_eq!(pending, None);
+    let mut pending = Some(PendingPage { of: Target::File("a.oec".into()), page: 12 });
+    assert_eq!(PendingPage::take_for(&mut pending, &Target::File("a.oec".into())), Some(12));
+    // A server project is known by its name, whatever the address looks like.
+    let mut pending = Some(PendingPage { of: Target::Server(plant()), page: 7 });
+    assert_eq!(PendingPage::take_for(&mut pending, &server("other")), None);
+    let mut pending = Some(PendingPage { of: Target::Server(plant()), page: 7 });
+    assert_eq!(PendingPage::take_for(&mut pending, &server("plant")), Some(7));
+    assert_eq!(PendingPage::take_for(&mut pending, &server("plant")), None, "taken once");
+}
+
+#[test]
+fn a_project_folder_that_is_gone_is_told_by_its_manifest() {
+    let base = if cfg!(windows) { r"C:\work" } else { "/work" };
+    let manifest = Path::new(base).join("Plant.oecproj").join("Plant.oecproj").display().to_string();
+    // The folder of the project is not there, the folder it was in is.
+    assert_eq!(gone(Some(&manifest), |p| Ok(p == Path::new(base) || p.parent().is_none())), Some(manifest.as_str()));
+    // A plain file two folders down is not judged so far up.
+    let file = Path::new(base).join("sub").join("b.oec").display().to_string();
+    assert_eq!(gone(Some(&file), |p| Ok(p == Path::new(base) || p.parent().is_none())), None);
 }

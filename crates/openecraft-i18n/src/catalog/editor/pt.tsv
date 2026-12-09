@@ -2584,6 +2584,7 @@ The format is empty: add its first part.	O formato está vazio: adicione a prime
 The horizontal wire	O fio horizontal
 The input reads its connection again, the output follows the program	A entrada volta a ler sua conexão, a saída segue o programa
 The installation file {} could not be read and switches nothing	O arquivo de instalação {} não pôde ser lido e não altera nada
+The installation file {} has settings OpenECraft does not know: {}	O arquivo de instalação {} tem configurações que o OpenECraft não conhece: {}
 The items are selected and moved together	Os itens são selecionados e movidos juntos
 The items selected on the page go along with the request	Os itens selecionados na página acompanham a solicitação
 The key {} cannot be written in a format.	A chave {} não pode ser escrita em um formato.

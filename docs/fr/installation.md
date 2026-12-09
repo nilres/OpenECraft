@@ -152,14 +152,17 @@ quelconque) désactive la recherche au démarrage pour tous les utilisateurs d'u
 ordinateur. Un fichier `installation.json` en décide pour tous les utilisateurs de l'installation :
 sous macOS dans `/Library/Application Support/OpenECraft` (un fichier dans le paquet
 d'application signé le briserait et disparaîtrait à la mise à jour suivante), ailleurs à
-côté du programme, sous Linux aussi dans `/etc/openecraft` ; le premier fichier trouvé
+côté du programme (pour une AppImage, à côté du fichier `.AppImage`), sous Linux aussi dans
+`/etc/openecraft` ; le premier fichier trouvé
 compte. `{"update_check": false}` désactive la recherche au démarrage,
 `{"update_check": true}` cherche à chaque démarrage, même avec *Ne pas rechercher de
 mises à jour*, qui agit alors comme *Me signaler les nouvelles versions, les installer
-quand je le décide*. La valeur se lit comme celle des paramètres oui/non (`true`, `yes`,
-`1`, `on` ou `false`, `no`, `0`, `off`, en majuscules ou minuscules).
+quand je le décide*. La valeur est `true`, `yes`, `1`, `on`, `x` ou `false`, `no`, `0`,
+`off`, en majuscules ou minuscules ; le fichier est en UTF-8, ou en UTF-16 avec une marque
+d'ordre des octets (comme l'écrit Windows PowerShell 5.1).
 `OPENECRAFT_NO_UPDATE_CHECK` l'emporte sur le fichier. *Paramètres › Mises à jour* nomme le
-fichier qui décide ; un fichier illisible ne change rien et y est signalé. Le Flatpak et
+fichier qui décide ; un fichier illisible ne change rien et y est signalé, de même que
+les clés qu'OpenECraft ne connaît pas (un `update_check` mal écrit). Le Flatpak et
 le Snap ne voient aucun de ces emplacements : seuls la variable et le réglage y comptent.
 La version web n'a pas de mise à jour propre.
 

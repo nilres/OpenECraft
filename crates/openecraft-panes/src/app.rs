@@ -188,6 +188,10 @@ pub struct ShellState {
     pub startup: crate::startup::Startup,
     /// Reopen last project, the default of earlier versions, became File › Start.
     pub startup_migrated: bool,
+    /// The user picked a choice of Settings › On startup: it wins over a workstation or
+    /// company value of `project.reopen_last_project`, also the start page. Stores of
+    /// earlier versions have none; there a choice other than the start page counts as made.
+    pub startup_chosen: bool,
     /// The version that was started last (What's new shows what came since).
     pub seen_version: String,
     /// Automatic saving of shared projects to the project server.
@@ -233,6 +237,7 @@ impl Default for ShellState {
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
             startup_migrated: false,
+            startup_chosen: false,
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
         }

@@ -29,6 +29,16 @@ pub fn machine_only(key: &str) -> bool {
     matches!(key, REOPEN_PROJECT | REOPEN_PAGE)
 }
 
+/// Refuses a value of a setting of this computer for the project (`key` the full key; ""
+/// removes nothing and passes). Every path that writes project settings asks it before it
+/// writes anything.
+pub fn check_project(key: &str, value: &str) -> Result<(), String> {
+    if machine_only(key) && !value.trim().is_empty() {
+        return Err(tr_fmt!("{} is a setting of this computer: set it in Settings › On startup or with set_setting_level", key));
+    }
+    Ok(())
+}
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 

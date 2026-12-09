@@ -136,7 +136,11 @@ impl App {
         // The user's value, the user's choice here, then the workstation and the company
         // (roadmap F01.1, `startup::Reopen`).
         let reopen = crate::startup::Reopen::installed();
-        let mode = crate::startup::effective(&self.shell.startup, &reopen).mode();
+        let mode = crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &reopen).mode();
+        // The level whose value decides is shown under the choice it makes: reopening, or the
+        // start page in place of a stored *Reopen last project*.
+        let deciding = reopen.deciding(&self.shell.startup, self.shell.startup_chosen);
+        let switched_off = deciding.filter(|(on, _)| !on && self.shell.startup.mode() == Mode::ReopenLast).map(|(_, level)| level);
         let files = openecraft_ui::io::has_file_system();
         for (m, title, tip) in MODES {
             if ui.radio(mode == m, tr(title)).clicked() {
@@ -146,10 +150,12 @@ impl App {
                     (None, Some(f)) if local => Target::File(f.clone()),
                     _ => Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() }),
                 };
-                let before = self.shell.startup.clone();
+                let (before, chosen) = (self.shell.startup.clone(), self.shell.startup_chosen);
                 self.shell.startup.set_mode(m, target);
+                // A choice made here wins over the workstation and the company from now on.
+                self.shell.startup_chosen = true;
                 // The user level is written only when whether the last project reopens changes.
-                if let Some(value) = reopen.user_value(&before, &self.shell.startup).filter(|_| files) {
+                if let Some(value) = reopen.user_value(&before, chosen, &self.shell.startup).filter(|_| files) {
                     if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, value) {
                         self.notify_error(ui.ctx(), e);
                     }
@@ -158,12 +164,16 @@ impl App {
             ui.indent(("startup_tip", title), |ui| {
                 ui.weak(tr(tip));
                 if m == Mode::ReopenLast && mode == m {
-                    self.reopen_page_row(ui, reopen.deciding(&self.shell.startup).map(|(_, level)| level), files);
+                    self.reopen_page_row(ui, deciding.map(|(_, level)| level), files);
+                } else if mode == m {
+                    if let Some(level) = switched_off {
+                        ui.weak(origin_text(level));
+                    }
                 }
             });
         }
         // The controls of a specific project only while that is what the start does.
-        if crate::startup::effective(&self.shell.startup, &crate::startup::Reopen::installed()).mode() != Mode::Project {
+        if crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &crate::startup::Reopen::installed()).mode() != Mode::Project {
             return;
         }
         let Startup::Project(target) = &mut self.shell.startup else { return };

@@ -211,11 +211,14 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
   servidor; solo en el escritorio). La elección es también el ajuste
   `project.reopen_last_project`: cuenta primero el valor del usuario, luego la elección
   hecha aquí, luego el puesto y la empresa, que solo cuentan mientras el usuario no ha
-  elegido nunca; el nivel del que viene se indica bajo la elección. Cuando el archivo o
-  la carpeta del último proyecto ya no existe, un aviso lo indica y el editor se inicia
-  sin proyecto; sus cambios sin guardar siguen abiertos y Guardar pregunta dónde
-  guardarlos. Un archivo inaccesible (una unidad de red sin conexión) no se toma por
-  desaparecido. Si el servidor no puede abrir el
+  elegido nunca aquí (cualquier clic en una elección cuenta; los ajustes de versiones
+  anteriores cuentan una elección distinta de la página de inicio); el nivel cuyo valor
+  decide se indica bajo la elección que hace. Cuando el archivo o la carpeta del último
+  proyecto ya no existe, un aviso lo indica y el editor se inicia sin proyecto (también
+  cuando se inicia con otro archivo o un enlace); sus cambios sin guardar siguen abiertos
+  y Guardar pregunta dónde guardarlos. Solo un archivo que falta en una carpeta existente
+  se toma por desaparecido: una unidad, un recurso compartido o un punto de montaje que no
+  está (una memoria desconectada, una unidad de red sin conexión) conserva el proyecto. Si el servidor no puede abrir el
   proyecto, un diálogo ofrece reintentar, iniciar sesión, elegir otro proyecto o seguir con
   la copia local; los cambios sin guardar de la copia se guardan o se descartan primero,
   nunca se sobrescriben en silencio.

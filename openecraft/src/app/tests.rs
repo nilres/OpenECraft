@@ -36,8 +36,13 @@ fn the_last_page_is_stored_with_the_shell() {
 }
 
 /// The editor at its start with the demo project restored from `file`, the last session
-/// ended on its last page; `apply_startup` runs with the user level `user`.
+/// ended on its last page; the start runs with the user level `user`.
 fn started(file: Option<String>, unsaved: bool, user: &[(&str, &str)]) -> App {
+    started_with(file, unsaved, user, None)
+}
+
+/// As [`started`], the editor started with the file `arg` of the command line.
+fn started_with(file: Option<String>, unsaved: bool, user: &[(&str, &str)], arg: Option<String>) -> App {
     use openecraft_core::settings;
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
@@ -49,7 +54,7 @@ fn started(file: Option<String>, unsaved: bool, user: &[(&str, &str)]) -> App {
     app.shell.startup = crate::startup::Startup::ReopenLast;
     app.shell.last_page = app.session.prj.pages.last().unwrap().id;
     let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
-    settings::with_levels(levels, || app.apply_startup(false));
+    settings::with_levels(levels, || app.open_first(arg, false));
     app
 }
 
@@ -72,6 +77,49 @@ fn the_reopened_project_shows_the_page_of_the_last_session_with_the_setting_on()
     let off = started(Some(file), false, &[]);
     assert_ne!(off.session.page, off.session.prj.pages.len() - 1, "without the setting the project opens as before");
     assert!(!off.closed);
+}
+
+#[test]
+fn the_page_of_the_last_session_is_not_shown_in_another_project() {
+    use crate::startup::Target;
+    let dir = start_dir("other");
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "kept").unwrap();
+    let file = file.display().to_string();
+    let mut app = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    // It waits for the project of the last session (an upgrade, say) and no other.
+    assert_eq!(app.pending_page.as_ref().map(|p| &p.of), Some(&Target::File(file.clone())));
+    assert_eq!(app.take_pending_page(&Target::File(dir.join("other.oec").display().to_string())), None);
+    assert!(app.pending_page.is_none(), "another project opened: dropped");
+    // Any other project that replaces it drops it too.
+    let mut app = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    assert!(app.pending_page.is_none());
+}
+
+#[test]
+fn a_gone_project_folder_is_let_go_whichever_way_the_editor_starts() {
+    let dir = start_dir("folder");
+    let manifest = dir.join("Plant.oecproj").join("Plant.oecproj").display().to_string();
+    assert!(is_gone(&manifest), "the folder of the project is not there, the one it was in is");
+    // Started with another file: the unsaved changes are detached, so Save does not make the folder again.
+    let other = dir.join("broken.oec").display().to_string();
+    let app = started_with(Some(manifest.clone()), true, &[], Some(other));
+    assert!(app.session.file_name.is_none() && app.session.dirty());
+    assert!(app.messages.iter().any(|m| m.text.contains("unsaved changes stay open")));
+}
+
+#[test]
+fn a_project_on_a_missing_drive_or_root_is_kept() {
+    let path = if cfg!(windows) {
+        ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| std::path::Path::new(d).try_exists().is_ok_and(|t| !t)).map(|d| format!(r"{d}plans\plant.oec"))
+    } else {
+        Some("/openecraft-no-such-mount/plans/plant.oec".to_string())
+    };
+    let Some(path) = path else { return };
+    assert!(!is_gone(&path), "{path}");
+    let app = started(Some(path.clone()), false, &[]);
+    assert!(!app.closed && app.session.file_name.as_deref() == Some(path.as_str()));
 }
 
 #[test]

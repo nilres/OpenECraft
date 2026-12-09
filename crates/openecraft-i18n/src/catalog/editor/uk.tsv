@@ -2583,6 +2583,7 @@ The format is empty: add its first part.	Формат порожній: дода
 The horizontal wire	Горизонтальний провід
 The input reads its connection again, the output follows the program	Вхід знову зчитує своє підключення, вихід керується програмою
 The installation file {} could not be read and switches nothing	Не вдалося прочитати файл інсталяції {}, він нічого не перемикає
+The installation file {} has settings OpenECraft does not know: {}	Файл інсталяції {} містить параметри, яких OpenECraft не знає: {}
 The items are selected and moved together	Елементи вибираються й переміщуються разом
 The items selected on the page go along with the request	Виділені на сторінці елементи додаються до запиту
 The key {} cannot be written in a format.	Ключ {} не можна записати у форматі.
