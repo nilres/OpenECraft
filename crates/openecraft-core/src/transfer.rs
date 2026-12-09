@@ -124,11 +124,11 @@ fn copy_title_block(from: &Project, to: &mut Project, name: &str, copied: &mut C
 }
 
 /// Copies the plot frame, title block and report scheme a page names when `to` has
-/// none of that name; with the name of its own `to` draws the page in its own. A report
-/// scheme is one of the page's report kind.
+/// none of that name; with the name of its own `to` draws the page in its own. The frame
+/// is the one `from`'s standards find. A report scheme is one of the page's report kind.
 fn copy_page_forms(from: &Project, to: &mut Project, page: &Page, copied: &mut Copied) {
     if !page.frame.is_empty() && !crate::frame::names(to).contains(&page.frame) {
-        if let Some(frame) = from.forms.frames.iter().find(|f| f.name == page.frame) {
+        if let Some(frame) = from.library_plot_frame(&page.frame) {
             to.forms.frames.push(frame.clone());
             copied.frames.push(frame.name.clone());
             copy_title_block(from, to, &frame.title_block, copied);

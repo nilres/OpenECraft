@@ -111,6 +111,20 @@ fn definitions_the_target_lacks_come_with_the_page() {
 }
 
 #[test]
+fn a_frame_a_standard_of_the_source_holds_comes_with_the_page() {
+    let (mut src, page) = source();
+    let i = src.pages.iter().position(|pg| pg.id == page).unwrap();
+    src.pages[i].frame = "Client frame".into();
+    let frame = PlotFrame { name: "Client frame".into(), columns: 6, ..Default::default() };
+    src.standards.libraries.insert("acme".into(), crate::model::standards::Library { plot_frame: vec![frame], ..Default::default() });
+    src.standards.order = vec!["acme".into()];
+    let mut to = target();
+    let r = copy_pages(&src, &[page], &mut to, 1).unwrap();
+    assert_eq!(r.frames, vec!["Client frame".to_string()]);
+    assert_eq!(crate::frame::find(&to, "Client frame").columns, 6);
+}
+
+#[test]
 fn a_part_of_the_target_stays_the_targets() {
     let (src, page) = source();
     let mut to = target();
