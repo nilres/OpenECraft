@@ -1,6 +1,6 @@
 use super::*;
 use crate::insert_center::Entry;
-use openecraft_core::macros::MacroKind;
+use std::collections::BTreeMap;
 pub(crate) use openecraft_panes::app::insert_center_ui::*;
 
 impl App {
@@ -168,12 +168,12 @@ impl App {
                 });
         });
         match pick {
-            Some(Pick::Insert(e)) => self.insert_entry(e),
+            Some(Pick::Insert(e)) => self.insert_entry(ui.ctx(), e),
             Some(Pick::Favorite(e)) => self.insert_center.toggle_favorite(&e),
             Some(Pick::MoveFavorite(key, before)) => {
                 self.insert_center.move_favorite(&key, before.as_deref());
             }
-            Some(Pick::Variant(number,key)) => self.arm_part(&number,Some(&key)),
+            Some(Pick::Variant(number,key)) => self.arm_part(ui.ctx(), &number, Some(&key)),
             Some(Pick::Unplaced(u)) => {
                 self.set_tool(Tool::Place(u.symbol));
                 self.editor.place_tag = Some(u.tag.clone());
@@ -317,7 +317,7 @@ impl App {
     }
 
     /// Starts placing an entry.
-    fn insert_entry(&mut self, e: Entry) {
+    fn insert_entry(&mut self, ctx: &egui::Context, e: Entry) {
         match &e {
             Entry::Symbol(k) => {
                 let Some(key) = self.session.prj.next_picker_symbol(k) else { return };
@@ -329,17 +329,20 @@ impl App {
             Entry::Macro(n) => {
                 let Some(m) = self.macro_lib.get(n).cloned() else { return };
                 let values = Default::default();
-                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| openecraft_core::macros::import_properties(prj, &m, true));
-                if !missing.is_empty() {
+                let page = self.session.page;
+                match insert_center_step(&mut self.session, Step::Macro(page, m.clone(), BTreeMap::clone(&values))) {
+                    Err(e) => {
+                        self.notify_warning(ctx, e);
+                        return;
+                    }
                     // The dialog asks, then inserts the macro like the macro list does.
-                    self.ask_macro_properties(m, missing);
-                } else if m.kind == MacroKind::Page {
-                    let at = openecraft_core::macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &values);
-                    self.goto_page(at, 0);
-                } else {
-                    self.set_tool(Tool::Insert);
-                    self.editor.insert = Some(m.resolve(&values));
-                    self.editor.insert_macro = Some((m, values));
+                    Ok(Done::Missing(missing)) => self.ask_macro_properties(m, missing),
+                    Ok(Done::Page(at)) => self.goto_page(at, 0),
+                    Ok(_) => {
+                        self.set_tool(Tool::Insert);
+                        self.editor.insert = Some(m.resolve(&values));
+                        self.editor.insert_macro = Some((m, values));
+                    }
                 }
             }
             Entry::Part(n) => {
@@ -347,33 +350,54 @@ impl App {
                 if p.has_eplan_representations() {
                     self.insert_center.variant_part = Some(n.clone());
                     // The representation previews use the selected article's definitions.
-                    for data in &p.eplan_variants {
-                        if data["symbol"]["key"].as_str().is_some_and(|key| self.session.prj.symbol(key).is_some()) {
-                            continue;
-                        }
-                        if let Ok(v) = serde::Deserialize::deserialize(data.as_ref()) {
-                            openecraft_core::symlib::ema::install(&mut self.session.prj.legacy_mut().symbols, &[v]);
+                    let variants: Vec<_> = p
+                        .eplan_variants
+                        .iter()
+                        .filter(|data| !data["symbol"]["key"].as_str().is_some_and(|key| self.session.prj.symbol(key).is_some()))
+                        .filter_map(|data| serde::Deserialize::deserialize(data.as_ref()).ok())
+                        .collect();
+                    if !variants.is_empty() {
+                        if let Err(e) = insert_center_step(&mut self.session, Step::Install(variants)) {
+                            self.notify_warning(ctx, e);
+                            return;
                         }
                     }
                 }
-                self.arm_part(n, None);
+                self.arm_part(ctx, n, None);
             }
         }
         self.insert_center.used(&e);
     }
 
-    pub(super) fn arm_part(&mut self, number: &str, key: Option<&str>) {
+    pub(super) fn arm_part(&mut self, ctx: &egui::Context, number: &str, key: Option<&str>) {
         let Some(p) = parts::lookup(&self.session.prj, Some(&self.parts_db), number).cloned() else { return };
         let window = p.eplan_variants.iter().find(|v| key.is_some() && v["symbol"]["key"].as_str() == key).and_then(|v| openecraft_core::macros::eplan_window_of(v.as_ref()));
         if let Some((variant, m)) = window {
-            openecraft_core::symlib::ema::install(&mut self.session.prj.legacy_mut().symbols, &[variant]);
+            // The device symbols too, and an older unedited definition is refreshed, as `install` does.
+            if openecraft_core::symlib::ema::install_changes(&self.session.prj.symbols, std::slice::from_ref(&variant)) {
+                if let Err(e) = insert_center_step(&mut self.session, Step::Install(vec![variant])) {
+                    self.notify_warning(ctx, e);
+                    return;
+                }
+            }
             let values = Default::default();
             self.set_tool(Tool::Insert);
             self.editor.insert = Some(m.resolve(&values));
             self.editor.insert_macro = Some((m, values));
             return;
         }
-        let choice = openecraft_core::symlib::ema::part_symbol(self.session.prj.legacy_mut(), &p, key);
+        // Only a definition to put in is a step; the project is not copied for a symbol it has.
+        let choice = match openecraft_core::symlib::ema::part_symbol_ready(&self.session.prj, &p, key) {
+            openecraft_core::symlib::ema::Ready::Symbol(choice) => choice,
+            openecraft_core::symlib::ema::Ready::NeedsInstall => match insert_center_step(&mut self.session, Step::PartSymbol(Box::new(p.clone()), key.map(str::to_owned))) {
+                Ok(Done::Symbol(choice)) => choice,
+                Ok(_) => None,
+                Err(e) => {
+                    self.notify_warning(ctx, e);
+                    return;
+                }
+            },
+        };
         let Some((sym, pins)) = choice.or_else(|| if key.is_none() { openecraft_core::unplaced::part_symbol(&p) } else { None }) else { return };
         self.set_tool(Tool::Place(sym));
         self.editor.place_tag = None;

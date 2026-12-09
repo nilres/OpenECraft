@@ -428,6 +428,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punctele de î
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
+Invalid value for {}: {}	Valoare nevalidă pentru {}: {}
 It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
 Item id	ID element
 Item id of the frame	Id-ul elementului cadrului
@@ -479,6 +480,7 @@ Length of a shield pigtail in mm	Lungimea unui pigtail de ecran în mm
 Letter-code class (list_letter_codes), e.g. relay	Clasa codului de litere (list_letter_codes), de ex. relay
 Library id or customer rule set name to no longer verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care nu se mai verifică
 Library id or customer rule set name to verify against	ID-ul bibliotecii sau numele setului de reguli al clientului față de care se verifică
+Library items	Elemente de bibliotecă
 Library the symbols are listed under (default: KiCad)	Biblioteca sub care sunt listate simbolurile (implicit: KiCad)
 Line in the source language	Rând în limba sursă
 Line-to-line voltage in V	Tensiunea între faze în V
@@ -512,6 +514,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Listează elementele amplasării în tablou în ordinea de montaj, cu locul, dimensiunea, articolul și stadiul montajului
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Listează schemele de marcare pentru programele de marcare (integrate și ale proiectului) și pe cea selectată
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Listează clasele codurilor de litere cu literele simbolurilor lor și codul lor în schema proiectului
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Listează elementele de bibliotecă ale proiectului cu tip, cheie, ID și hash de conținut; hash-ul se schimbă la fiecare modificare a elementului, inclusiv la redenumire, acolo unde elementul își conține numele
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Listează planurile de montaj ale dulapurilor cu fețele, tablele și distanțierele lor
 Lists the page templates (built-in and the project's own)	Listează șabloanele de pagină (cele integrate și cele proprii ale proiectului)
 Lists the pages of the project	Listează paginile proiectului
@@ -722,6 +725,7 @@ Only lines without a translation into this language	Doar rândurile fără tradu
 Only list the new tags, change nothing	Numai listează noii identificatori, nu modifică nimic
 Only shows the package, no job is recorded	Afișează numai pachetul, nu se înregistrează nicio comandă de lucru
 Only shows what would change	Afișează numai ce s-ar modifica
+Only the items of this kind, e.g. part, symbol or title_block	Doar elementele de acest tip, de ex. part, symbol sau title_block
 Only the pages of this work area (list_structure)	Doar paginile acestei zone de lucru (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Doar setările care provin de la acest nivel: default, company, workstation, user sau project
 Only these identifying letters (separated by commas, e.g. K,Q)	Numai aceste litere de identificare (separate prin virgule, de ex. K,Q)
@@ -923,6 +927,7 @@ Report blocks and report schemes	Blocuri de raport și scheme de raport
 Report name as shown by list_reports	Numele raportului, așa cum este afișat de list_reports
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervă spațiu deasupra plăcii de montaj: păstrat liber de trasee sau doar pentru o clasă
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Rezolvă un conflict de numere de client înainte de o îmbinare: dacă cealaltă parte a luat și ea numărul de client al acestei copii de lucru, copia ia un număr nou și renumerotează obiectele și proprietățile personalizate pe care baza de îmbinare nu le are, cu toate referințele la ele; numărul abandonat este notat pe acest calculator, astfel încât programele care încă lucrează cu el să nu mai salveze (nu pentru proiectele divizate); rezultatul listează ID-urile modificate (resolve_client_clash din linia de comandă citește ambele părți din git)
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnează un macro nativ format din elemente ale unei pagini (macro de fereastră) sau din întreaga pagină (macro de pagină), cu definițiile de simboluri, dispozitivele, cablurile și articolele pe care le folosește
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnează programul pe care PLC-ul îl rulează în simulare (Text structurat), timpul său de ciclu, intrările și ieșirile pe care le poate numi și ce este greșit în el
@@ -1107,6 +1112,7 @@ Text when the revision is approved but not released	Text când revizia este apro
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text cât timp o revizie este ciornă sau nimic nu este încă eliberat (substituenți permiși; gol: niciunul)
 Text while a revision is in review or was rejected	Text cât timp o revizie este în verificare sau a fost respinsă
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; substituenții precum {page} sau {prop:Name} sunt completați la desenare
+The ID this computer has in the project, as its entry in the client table holds it	ID-ul acestui calculator în proiect, așa cum îl conține intrarea sa din tabelul de clienți
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Brațele unui colț sunt o direcție verticală și una orizontală, de ex. down left, nu {}
 The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
 The cable definition line has no length	Linia de definire a cablului nu are lungime
@@ -1115,6 +1121,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziune)
 The configuration (JSON)	Configurația (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
+The counters this computer kept for the project, by client number	Contoarele păstrate de acest calculator pentru proiect, după numărul de client
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
 The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
@@ -1126,7 +1133,9 @@ The first page number must not be negative	Primul număr de pagină nu trebuie s
 The format xlsx needs a path	Formatul xlsx necesită o cale
 The items of General are the project's own: edit them where they are	Elementele din General sunt ale proiectului: editați-le acolo unde sunt
 The items would leave the page	Elementele ar ieși din pagină
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
 The length must not be negative	Lungimea nu trebuie să fie negativă
+The library items of the project with their IDs and content hashes	Elementele de bibliotecă ale proiectului cu ID-urile și hash-urile de conținut
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
 The message text, kept for the list of accepted messages	Textul mesajului, păstrat pentru lista mesajelor acceptate
@@ -1142,6 +1151,8 @@ The plugin program did not answer within {} s and was stopped	Programul pluginul
 The plugin program failed: {}	Programul pluginului a eșuat: {}
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
+The project of the other side, as the JSON of a project file	Proiectul celeilalte părți, ca JSON al unui fișier de proiect
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The standard to copy it from (default: the one it resolves from)	Standardul din care se copiază (implicit: cel din care este rezolvat)
@@ -1210,6 +1221,7 @@ Unknown jump style: {}	Stil de salt necunoscut: {}
 Unknown jumper kind: {}	Tip de punte necunoscut: {}
 Unknown jumping wire: {}	Fir care sare necunoscut: {}
 Unknown kind of library item: {} (one of {})	Tip necunoscut de element de bibliotecă: {} (unul dintre {})
+Unknown kind of library item: {} (kinds: {})	Tip de element de bibliotecă necunoscut: {} (tipuri: {})
 Unknown kind of mounting plane: {}	Tip necunoscut de plan de montaj: {}
 Unknown kind: {}	Tip necunoscut: {}
 Unknown labels: {}	Etichete necunoscute: {}

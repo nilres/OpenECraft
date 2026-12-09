@@ -81,6 +81,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	O pagină pentru fiecare nivel care nu are încă una
 A picture kept in the form, e.g. the company logo	O imagine păstrată în formular, de ex. sigla firmei
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Un profil mapează câmpurile neutre la numele de coloane ale unui anumit sistem (de ex. MATNR pentru numărul ERP în SAP). Fără mapare, sunt recunoscute numele uzuale în engleză și germană.
+A profile needs a name that no other profile has	Un profil are nevoie de un nume pe care nu îl are niciun alt profil
 A project definition based on this one, with its own defaults and scheme	O definiție de proiect bazată pe aceasta, cu propriile valori implicite și schemă
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	În schimb se deschide un fișier de proiect deschis din managerul de fișiere. Modificările nesalvate ale ultimei sesiuni nu sunt niciodată renunțate fără întrebare.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Un dosar de proiect este un dosar de fișiere: browserul nu îl poate deschide. Convertiți-l mai întâi într-un fișier de proiect (.oec).
@@ -296,6 +297,7 @@ Boxes	Doze
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacitatea de rupere față de curentul de scurtcircuit la fiecare dispozitiv de protecție al rețelei, deconectarea la cel mai mic curent de defect la capătul circuitului său, rezistența la scurtcircuit a cablurilor și selectivitatea față de dispozitivul din amonte.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Punte: patru fire; conexiunea intră pe o latură și merge spre celelalte trei, întâi spre latura opusă
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Aduce ferestrele panourilor pe monitorul ferestrei principale (după deconectarea unui monitor)
+Build {}	Compilare {}
 Building {} added with a level at ground level	Clădirea {} adăugată cu un nivel la nivelul solului
 Building {} at x {} m, z {} m	Clădirea {} la x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Clădirea {} la x {} m, z {} m, rotită cu {}°
@@ -852,11 +854,11 @@ Enter a user name: other users see it on your locks.	Introduceți un nume de uti
 Entry	Intrare
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura estimată a aerului în fața plăcii de montaj (puterea disipată a dispozitivelor, climat)
+Every change of the assistant is an undo step of its own	Fiecare modificare a asistentului este un pas de anulare separat
 Every command of the editor and of the plugins by name	Orice comandă a editorului și a pluginurilor, după nume
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Fiecare conexiune primește un singur număr pentru toate conductoarele sale; cele două părți ale unei borne sunt conexiuni separate.
 Every item of the scope that meets the conditions must meet the requirement.	Fiecare element din domeniu care îndeplinește condițiile trebuie să îndeplinească cerința.
 Every project without a value of its own takes this one	Fiecare proiect fără valoare proprie o preia pe aceasta
-Every request of the assistant is one undo step	Fiecare cerere a asistentului este un pas de anulare
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Fiecare instrument este un panou: trageți fila lui lângă pagină, la navigatoare sau afară ca fereastră.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Fiecare conductor dintre două puncte de conexiune primește propriul număr, de ex. pentru conductoare pretăiate: o conexiune de la A prin B la C primește două.
 Everything	Tot
@@ -1996,7 +1998,6 @@ Reference drawing {} placed: {} drawing elements	Desen de referință {} plasat:
 Reference drawing {} placed: {} drawing elements (not shown: {})	Desen de referință {} plasat: {} elemente de desen (neafișate: {})
 Reference drawing {} read again: {} drawing elements	Desen de referință {} citit din nou: {} elemente de desen
 Reference drawing {} read again: {} drawing elements (not shown: {})	Desen de referință {} citit din nou: {} elemente de desen (neafișate: {})
-Reference drawings	Desene de referință
 Reference drawing…	Desen de referință…
 Reference point	Punct de referință
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Punct de referință plasat la x {} m, z {} m; introduceți coordonatele lui în panoul Clădiri
@@ -2562,6 +2563,7 @@ The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
+The comment or markup is no longer in the project	Comentariul sau marcajul nu mai este în proiect
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The crossed wires get free cores of the cable in order	Conductoarele intersectate primesc pe rând fire libere ale cablului
 The current page belongs to option {}.	Pagina curentă aparține opțiunii {}.
@@ -2597,6 +2599,7 @@ The logo is fitted into this area keeping its aspect ratio	Sigla este încadrat�
 The logo of the project properties, e.g. the customer's	Sigla din proprietățile proiectului, de ex. cea a clientului
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Logourile cataloagelor producătorilor de pe serverul de articole, lângă detaliile unui articol
 The macro library has no page macros (Macros › Save page as macro…).	Biblioteca de macro-uri nu are macro-uri de pagină (Macro-uri › Salvare pagină ca macro…).
+The macro {} is not a page macro	Macro-ul {} nu este un macro de pagină
 The messages of the project check go along with the request	Mesajele verificării proiectului însoțesc cererea
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	Mijlocul vederii pe pagină în mm din colțul stânga sus al zonei de desen; altfel lângă celelalte vederi
 The model declined the request.	Modelul a refuzat cererea.
@@ -2620,15 +2623,20 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Capacul din plastic al panoului; fără el se văd rama, șinele și cablajul din spatele lui
 The plastic covers of all panels of the field grid of this enclosure	Capacele din plastic ale tuturor câmpurilor grilei acestei carcase
 The plastic covers of all panels of the field grids of every enclosure	Capacele din plastic ale tuturor câmpurilor grilelor fiecărei carcase
+The plugin Project management is switched off	Pluginul Gestionarea proiectelor este dezactivat
+The plugin Buildings is switched off	Pluginul Clădiri este dezactivat
+The plugin of integration is switched off	Pluginul integrării este dezactivat
 The plugin of process engineering is switched off	Pluginul ingineriei de proces este dezactivat
 The plugin of the simulation is switched off	Pluginul simulării este dezactivat
 The plugin of wiring is switched off	Pluginul cablării este dezactivat
 The point's coordinates in the coordinate reference system	Coordonatele punctului în sistemul de coordonate de referință
 The post; its accessories are the table beams, rails and clamps	Stâlpul; accesoriile lui sunt grinzile mesei, șinele și clemele
 The pre-planning plugin is switched off	Pluginul de preplanificare este dezactivat
+The profile is not there any more	Profilul nu mai există
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	Programul pe care PLC-ul îl rulează în simulare (Text structurat) și intrările, ieșirile și variabilele lui, de urmărit și de setat manual
 The project changed since the search.	Proiectul s-a modificat de la căutare.
 The project check	Verificarea proiectului
+The project could not be restored to before this request: {}	Proiectul nu a putut fi restaurat la starea dinaintea acestei cereri: {}
 The project data is locked by {}: the properties cannot be changed now.	Datele proiectului sunt blocate de {}: proprietățile nu pot fi modificate acum.
 The project database needs the desktop version: the browser cannot search folders.	Baza de date de proiecte necesită versiunea desktop: browserul nu poate căuta în foldere.
 The project folder has a new project ID	Dosarul de proiect are un ID de proiect nou

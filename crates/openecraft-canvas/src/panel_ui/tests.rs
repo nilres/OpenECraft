@@ -155,8 +155,12 @@ fn buildings_get_new_levels_and_the_site_new_buildings_from_their_menus() {
     ui.nav_action(&mut prj, NavAction::NewLevel(0, true));
     let b = &prj.layout.buildings[0];
     assert_eq!((b.levels.len(), b.levels[0].elevation), (4, -bld::LEVEL_HEIGHT), "a basement");
+    // The application adds the building with the command of the buildings plugin.
     ui.nav_action(&mut prj, NavAction::NewBuilding);
-    assert_eq!(prj.layout.buildings.iter().map(|b| b.name.as_str()).collect::<Vec<_>>(), vec!["+B1", "+B2"]);
+    assert!(ui.new_building);
+    assert_eq!(prj.layout.buildings.len(), 1);
+    let bi = bld::add_building(&mut prj, "+B2").unwrap();
+    ui.building_added(&prj, bi);
     assert_eq!((ui.site, ui.site_plan.building), (true, Some(1)));
 }
 

@@ -428,6 +428,7 @@ Interruption points refer to: all (default), star, pairs or chain	Точки р�
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
+Invalid value for {}: {}	Недопустимое значение для {}: {}
 It goes back by itself while nothing moves it forward	Оно возвращается само, пока ничто не двигает его вперёд
 Item id	ID элемента
 Item id of the frame	Идентификатор элемента рамки
@@ -479,6 +480,7 @@ Length of a shield pigtail in mm	Длина косички экрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
 Library id or customer rule set name to no longer verify against	ID библиотеки или имя набора правил заказчика, по которому больше не выполняется проверка
 Library id or customer rule set name to verify against	ID библиотеки или имя набора правил заказчика, по которому выполняется проверка
+Library items	Элементы библиотеки
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)
 Line in the source language	Строка на исходном языке
 Line-to-line voltage in V	Линейное напряжение в V
@@ -512,6 +514,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the pages of the project	Выводит список листов проекта
@@ -722,6 +725,7 @@ Only lines without a translation into this language	Только строки б
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
+Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
@@ -923,6 +927,7 @@ Report blocks and report schemes	Блоки отчётов и схемы отч�
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервирует пространство над монтажной панелью: свободное от трасс или только для одного класса
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Разрешает конфликт номеров клиентов перед слиянием: если другая сторона тоже взяла номер клиента этой рабочей копии, эта копия берёт новый номер и перенумеровывает свои объекты и пользовательские свойства, которых нет в базе слияния, со всеми ссылками на них; отданный номер отмечается на этом компьютере, чтобы программы, ещё работающие с ним, перестали сохранять (не для разделённых проектов); результат перечисляет изменённые ID (resolve_client_clash командной строки читает обе стороны из git)
 Rest (mm)	Остаток (мм)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа (макрос окна) или из всего листа (макрос листа) с используемыми им определениями символов, устройствами, кабелями и изделиями
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Возвращает программу, которую ПЛК выполняет в симуляции (структурированный текст), время её цикла, входы и выходы, которые она может называть, и ошибки в ней
@@ -1107,6 +1112,7 @@ Text when the revision is approved but not released	Текст, когда из�
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Текст, пока изменение — черновик или ещё ничего не выпущено (заполнители разрешены; пусто: нет)
 Text while a revision is in review or was rejected	Текст, пока изменение на проверке или было отклонено
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Текст; заполнители, например {page} или {prop:Name}, подставляются при отрисовке
+The ID this computer has in the project, as its entry in the client table holds it	ID этого компьютера в проекте, как его хранит запись в таблице клиентов
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечи угла – одно вертикальное и одно горизонтальное направление, например down left, а не {}
 The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода
 The cable definition line has no length	Линия определения кабеля не имеет длины
@@ -1115,6 +1121,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
 The configuration (JSON)	Конфигурация (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа
+The counters this computer kept for the project, by client number	Счётчики, которые этот компьютер сохранил для проекта, по номерам клиентов
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
@@ -1126,7 +1133,9 @@ The first page number must not be negative	Первый номер листа н
 The format xlsx needs a path	Для формата xlsx требуется путь
 The items of General are the project's own: edit them where they are	Элементы General принадлежат самому проекту: редактируйте их там, где они находятся
 The items would leave the page	Элементы вышли бы за пределы листа
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проекта в записи этого компьютера, под которым отмечаются отданные номера (по умолчанию: проект, которому принадлежит ID компьютера)
 The length must not be negative	Длина не может быть отрицательной
+The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The message text, kept for the list of accepted messages	Текст сообщения, сохраняемый для списка принятых сообщений
@@ -1142,6 +1151,8 @@ The plugin program did not answer within {} s and was stopped	Программа
 The plugin program failed: {}	Сбой программы плагина: {}
 The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)
+The project of the other side, as the JSON of a project file	Проект другой стороны в виде JSON файла проекта
 The reference drawing {} has no layer {}	У опорного чертежа {} нет слоя {}
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
 The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
@@ -1210,6 +1221,7 @@ Unknown jump style: {}	Неизвестный стиль перескока: {}
 Unknown jumper kind: {}	Неизвестный вид перемычки: {}
 Unknown jumping wire: {}	Неизвестный перескакивающий провод: {}
 Unknown kind of library item: {} (one of {})	Неизвестный вид элемента библиотеки: {} (один из {})
+Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown kind of mounting plane: {}	Неизвестный вид монтажной плоскости: {}
 Unknown kind: {}	Неизвестный вид: {}
 Unknown labels: {}	Неизвестные подписи: {}

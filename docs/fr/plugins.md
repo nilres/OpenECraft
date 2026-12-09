@@ -64,7 +64,7 @@ plugin par domaine de commandes de projet (pages, feuilles, dessin, boîtes d'ap
 appareils, connecteurs, automates, potentiels, génie des procédés, schémas unifilaires,
 tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
-structure, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
+éléments de bibliothèque, structure, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
 liste ses commandes dans une table `COMMANDS` de `Spec` (`builtin/<area>.rs`) ; la ligne de
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les contrôles de projet eux-mêmes sont des entrées de registre de
@@ -925,3 +925,46 @@ Chaque résultat a `object` (comme `get_properties` le lit), `title` et `value`.
 Les hôtes qui annoncent `library_standards` conservent `standards` dans le projet : `order` (les normes placées avant General, la première qui a une clé l'emporte), `kinds` (des listes propres à un type), `pins` (par type et clé, la norme à laquelle un élément reste attaché) et `libraries` (par norme, ses `plot_frame`, `macro`, `page_template` et `plot_style_table`). Un cadre, une macro 3D, un modèle de page ou la table de styles de tracé est cherché par sa clé dans les normes de la liste jusqu'à General, les éléments propres du projet. Un projet dont les normes contiennent des éléments est écrit au format de fichier 9, un projet sans au format 8. Un plugin qui répond avec un projet conserve `standards` tel qu'il l'a reçu ; les champs et types que l'hôte ne connaît pas sont conservés aussi.
 
 Le plugin intégré `standards` a les commandes `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (un `standard` vide retire l'épinglage ; refusé s'il n'y en a pas) et `resolve_library_item` (`kind`, `key`). `set_standards` et `remove_library_item` sont refusées, en nommant les pages, quand un cadre utilisé par les pages ne serait plus trouvé. La modification ou la suppression d'un élément masqué par une norme est refusée par `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` et `import_plot_styles` ; `list_page_templates` donne `standard` (la norme d'où vient un modèle) et ne compte un modèle comme `builtin` que tant qu'aucune norme ne l'a ; `parts_company_forms` laisse de côté les cadres masqués par une norme et les cite dans `shadowed`. Le contrôle `standards` liste les cadres des pages pris dans une norme plus bas dans la liste que la première qui a leur type. Les noms de normes sont mis en minuscules et ne contiennent que des lettres, des chiffres, `_`, `-` et `.` ; les noms d'un fichier de projet sont normalisés de même à la lecture (`general` est General : ses éléments dans `libraries` sont écartés). `copy_library_item` ne copie que dans une norme de la liste du type. Un projet partagé ne passe au format 9 sur le serveur de projets que tant qu'aucune autre session ne l'a ouvert (l'enregistrement est refusé jusqu'à ce qu'elles ferment), car les sessions de versions plus anciennes ne remarqueraient pas le changement. Les ajouts sont rétrocompatibles ; `API_VERSION` ne change pas.
+
+### Empreintes des éléments de bibliothèque
+
+`list_library_items` (plugin `library`, en lecture seule) liste les éléments de bibliothèque
+du projet (articles, symboles, cartouches, cadres, macros, schémas de rapports et les autres
+types qu'un dossier de projet écrit comme fichiers de `library/`), chacun avec `kind`, `key`,
+`id` et `hash`. `kind` ne liste que les éléments d'un type : `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary` ; un autre
+nom est une erreur qui les énumère.
+
+L'empreinte est le hachage BLAKE3, en 64 chiffres hexadécimaux, du contenu de l'élément sous
+une forme normale : l'`item` de son fichier en JSON sans blancs, les clés de chaque objet
+triées selon leurs octets UTF-8. Dans les chaînes, seuls `"` et `\` sont échappés (`\"`,
+`\\`) ainsi que les caractères de contrôle U+0000 à U+001F, en `\b`, `\f`, `\n`, `\r`,
+`\t` ou sinon `\u00xx` avec des chiffres hexadécimaux minuscules ; tout autre caractère reste
+en UTF-8. Un entier de 64 bits (un nombre écrit sans `.` ni exposant, de -2^63 à 2^64-1) est
+écrit exactement avec ses chiffres, aussi au-delà de 2^53. Un flottant entier de valeur
+absolue inférieure à 2^53 est écrit comme un entier (`60.0` comme `60`), sauf -0.0, qui garde
+son signe et s'écrit `-0.0`. Tout autre flottant est écrit sous la forme la plus courte qui se
+relit comme la même valeur, comme l'écrit serde_json 1.0.154 (avec zmij) : avec un point
+décimal quand son premier chiffre est entre 10^-5 et 10^15 (`0.00001`, `123.456`), sinon avec
+un exposant qui a son signe et pas de zéros en tête (`1e-7`, `1e+21`, `1.5e+300`).
+
+L'identifiant, la clé et le nom de l'enveloppe ne sont pas hachés. Là où l'élément contient
+son nom (`key` d'un symbole, `number` d'un article, `name` d'un cartouche), un renommage
+change ce champ et donc l'empreinte ; le formulaire d'un type de rapport (`report_form`) ne
+contient pas le rapport auquel il sert, son renommage garde donc l'empreinte. L'identifiant
+dit que deux éléments sont le même. L'empreinte est celle de l'élément dans son fichier, et
+une sauvegarde qui ne change rien la garde.
+
+Une entrée n'est pas listée quand sa clé est vide, quand une autre entrée de son type a la
+même clé ou quand sa clé donne le nom de fichier d'une autre entrée ; chacune de ces entrées
+figure sous `skipped` avec `kind`, `key` et `reason` (`empty_key`, `repeated_key`,
+`same_file`), une clé répétée donne donc une entrée pour chaque entrée qui la partage. Une clé
+répétée ou un nom de fichier partagé garde tout le type dans son fichier de données au lieu
+d'un fichier par élément, de même qu'une clé vide pour les types gardés dans un fichier de
+données ; les articles et les symboles écrivent une entrée à clé vide dans un fichier propre.
+Les autres entrées d'un type gardé dans son fichier de données sont quand même listées, avec
+l'empreinte qu'aurait leur propre fichier. L'ajout est rétrocompatible ; `API_VERSION` ne
+change pas.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```

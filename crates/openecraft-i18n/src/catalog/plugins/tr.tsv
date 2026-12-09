@@ -428,6 +428,7 @@ Interruption points refer to: all (default), star, pairs or chain	Kesme noktalar
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
+Invalid value for {}: {}	{} için geçersiz değer: {}
 It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
@@ -479,6 +480,7 @@ Length of a shield pigtail in mm	mm cinsinden ekran pigtail uzunluğu
 Letter-code class (list_letter_codes), e.g. relay	Harf kodu sınıfı (list_letter_codes), ör. relay
 Library id or customer rule set name to no longer verify against	Artık doğrulama yapılmayacak kütüphane kimliği veya müşteri kural seti adı
 Library id or customer rule set name to verify against	Doğrulama yapılacak kütüphane kimliği veya müşteri kural seti adı
+Library items	Kütüphane öğeleri
 Library the symbols are listed under (default: KiCad)	Sembollerin altında listelendiği kütüphane (varsayılan: KiCad)
 Line in the source language	Kaynak dildeki satır
 Line-to-line voltage in V	V cinsinden fazlar arası gerilim
@@ -512,6 +514,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Pano yerleşimindeki öğeleri montaj sırasına göre yer, boyut, parça ve montaj durumuyla birlikte listeler
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Etiketleme programları için etiketleme şemalarını (yerleşik ve projeye ait) ve seçili olanı listeler
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Projenin kütüphane öğelerini tür, anahtar, kimlik ve içerik özetiyle listeler; özet, öğe kendi adını içeriyorsa yeniden adlandırma dahil öğenin her değişikliğinde değişir
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler
@@ -722,6 +725,7 @@ Only lines without a translation into this language	Yalnızca bu dile çevirisi 
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
+Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Yalnızca bu düzeyden gelen ayarlar: default, company, workstation, user veya project
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
@@ -923,6 +927,7 @@ Report blocks and report schemes	Rapor blokları ve rapor düzenleri
 Report name as shown by list_reports	list_reports tarafından gösterilen rapor adı
 Report scheme: its filter, sort order and columns	Rapor düzeni: filtresi, sıralaması ve sütunları
 Reserves space over the mounting plate: kept free of routes, or for one class only	Montaj plakasının üzerinde alan ayırır: güzergâhlardan boş tutulur veya yalnızca bir sınıf için
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Bir birleştirmeden önce istemci numarası çakışmasını çözer: diğer taraf da bu çalışma kopyasının istemci numarasını aldıysa, bu kopya yeni bir numara alır ve birleştirme tabanında olmayan nesnelerini ve özel özelliklerini, onlara yapılan tüm başvurularla birlikte yeniden numaralandırır; bırakılan numara bu bilgisayara kaydedilir, böylece onunla çalışmaya devam eden programlar kaydetmeyi bırakır (bölünmüş projeler için değil); sonuç değişen kimlikleri listeler (komut satırının resolve_client_clash komutu iki tarafı git'ten okur)
 Rest (mm)	Kalan (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Bir sayfanın öğelerinden (pencere makrosu) veya sayfanın tamamından (sayfa makrosu) oluşan yerel bir makroyu, kullandığı sembol tanımları, cihazlar, kablolar ve parçalarla birlikte döndürür
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	PLC'nin simülasyonda çalıştırdığı programı (Yapılandırılmış Metin), çevrim süresini, adlandırabileceği giriş ve çıkışları ve programdaki hataları döndürür
@@ -1107,6 +1112,7 @@ Text when the revision is approved but not released	Revizyon onaylandığında a
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Bir revizyon taslakken veya henüz hiçbir şey yayımlanmamışken metin (yer tutuculara izin verilir; boş: yok)
 Text while a revision is in review or was rejected	Bir revizyon incelemedeyken veya reddedildiyse metin
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Metin; {page} veya {prop:Name} gibi yer tutucular çizilirken doldurulur
+The ID this computer has in the project, as its entry in the client table holds it	Bu bilgisayarın projedeki kimliği, istemci tablosundaki kaydında olduğu gibi
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Bir köşenin kolları bir dikey ve bir yatay yöndür, örn. down left, {} değil
 The cable definition line crosses no wire	Kablo tanımlama çizgisi hiçbir teli kesmiyor
 The cable definition line has no length	Kablo tanımlama çizgisinin uzunluğu yok
@@ -1115,6 +1121,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Sınıflar üst üste binebilir (çakışma yok)
 The configuration (JSON)	Yapılandırma (JSON)
 The copies would leave the page	Kopyalar sayfanın dışına çıkar
+The counters this computer kept for the project, by client number	Bu bilgisayarın proje için tuttuğu sayaçlar, istemci numarasına göre
 The counting step must be at least 1	Sayma adımı en az 1 olmalıdır
 The cycle time has to be between 1 and 10000 ms	Çevrim süresi 1 ile 10000 ms arasında olmalıdır
 The devices do not fit onto rail {}	Cihazlar {} rayına sığmıyor
@@ -1126,7 +1133,9 @@ The first page number must not be negative	İlk sayfa numarası negatif olamaz
 The format xlsx needs a path	xlsx formatı için bir yol gerekli
 The items of General are the project's own: edit them where they are	General öğeleri projenin kendisine aittir: onları bulundukları yerde düzenleyin
 The items would leave the page	Öğeler sayfanın dışına çıkar
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Bırakılan numaraların kaydedildiği, bu bilgisayarın kaydındaki proje anahtarı (varsayılan: bilgisayar kimliğinin ait olduğu proje)
 The length must not be negative	Uzunluk negatif olamaz
+The library items of the project with their IDs and content hashes	Projenin kütüphane öğeleri, kimlikleri ve içerik özetleriyle
 The line of a crossing is vertical or horizontal, not {}	Bir kesişmenin çizgisi vertical veya horizontal olur, {} değil
 The linked file, relative to the project folder or absolute	İlişkilendirilmiş dosya, proje klasörüne göre göreli veya mutlak
 The message text, kept for the list of accepted messages	Kabul edilen mesajlar listesi için saklanan mesaj metni
@@ -1142,6 +1151,8 @@ The plugin program did not answer within {} s and was stopped	Eklenti programı 
 The plugin program failed: {}	Eklenti programı başarısız oldu: {}
 The program as Structured Text	Yapılandırılmış Metin olarak program
 The project has no letter codes: choose a scheme or set the codes of the classes	Projenin harf kodları yok: bir düzen seçin veya sınıfların kodlarını belirleyin
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
+The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The standard to copy it from (default: the one it resolves from)	Kopyalanacağı standart (varsayılan: çözüldüğü standart)
@@ -1210,6 +1221,7 @@ Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
 Unknown kind of library item: {} (one of {})	Bilinmeyen kütüphane öğesi türü: {} ({} içinden biri)
+Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
 Unknown kind: {}	Bilinmeyen tür: {}
 Unknown labels: {}	Bilinmeyen yazı türü: {}

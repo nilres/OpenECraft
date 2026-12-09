@@ -936,6 +936,27 @@ fn a_folder_too_large_to_read_back_gets_no_backup() {
 }
 
 #[test]
+fn the_open_cache_is_in_no_backup_or_archive() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/cache-backup/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = with_document();
+    let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+    let ctx = Context::new(b"secret", "build");
+    folder.cache = CacheFor::Given(ctx.clone());
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert!(fs.is_file(&dir.join(ctx.file())));
+    let _ = fs.remove_file(&dir.join(integrity::BACKUP));
+    let backup = folder.backup_archive("2026-12-01", String::new(), zip::MAX_UNPACKED).unwrap();
+    let archive = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    for bytes in [backup, archive] {
+        let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+        assert!(names.iter().any(|n| n.starts_with("pages/")) && !names.iter().any(|n| n.contains(".cache")), "{names:?}");
+    }
+}
+
+#[test]
 fn the_backup_holds_only_the_files_of_the_project() {
     let base = temp_dir("backup-files");
     let dir = base.join("plant");
@@ -1084,6 +1105,8 @@ fn the_lines_added_to_an_older_gitignore_are_those_of_the_backup_and_the_record(
     assert!(OWN_FILES.contains(&format!("/{NON_PROJECT_FILE}").as_str()));
     let journal = integrity::HASHES.split('/').next().unwrap();
     assert!(NON_PROJECT_DIRS.contains(&journal) && OWN_FILES.contains(&format!("/{journal}/").as_str()));
+    // The caches (`.cache/parts-index.json`) ignore themselves: a tracked `.gitignore` is not changed for them.
+    assert!(NON_PROJECT_DIRS.contains(&CACHE) && lines.contains(&format!("/{CACHE}/").as_str()) && !OWN_FILES.contains(&format!("/{CACHE}/").as_str()));
 }
 
 /// The folder of the library files of the parts.
@@ -2259,4 +2282,71 @@ fn an_archive_of_a_folder_with_the_further_kinds_needs_archive_version_5() {
     }
     assert!(archive::restore(&bytes).unwrap().0 == prj);
     let _ = std::fs::remove_dir_all(&base);
+}
+
+/// The hash of the `item` of every library file of the folder at `dir`, by kind and key.
+fn item_hashes(fs: &Fs, files: &[PathBuf], dir: &Path) -> BTreeMap<(String, String), (String, String)> {
+    let mut out = BTreeMap::new();
+    for path in files {
+        let rel = rel_path(dir, path);
+        if !library::is_file(&rel) || rel.ends_with(".order.json") {
+            continue;
+        }
+        let file: serde_json::Value = serde_json::from_slice(&fs.read(path).unwrap()).unwrap();
+        let key = (file["kind"].as_str().unwrap().to_string(), file["key"].as_str().unwrap().to_string());
+        out.insert(key, (file["id"].as_str().unwrap().to_string(), library::item_hash(&file["item"])));
+    }
+    out
+}
+
+#[test]
+fn the_hash_of_every_item_of_every_example_is_that_of_the_item_of_its_file_and_a_repeated_save_keeps_it() {
+    for example in crate::sample::EXAMPLES {
+        let memory = fsys::MemoryFs::shared();
+        let mem: Fs = memory.clone();
+        let dir = PathBuf::from(format!("/mem/hashes/{}", example.key));
+        let prj = (example.build)();
+        let folder = ProjectFolder::create_in(&mem, &dir, &prj).unwrap();
+        let loaded = folder.load().unwrap().project;
+        let written = item_hashes(&mem, &memory.files(), &dir);
+        let all = library::items(&loaded).unwrap();
+        assert!(all.skipped.is_empty(), "{}: {:?}", example.key, all.skipped);
+        let listed: BTreeMap<(String, String), (String, String)> = all.items.into_iter().map(|i| ((i.kind, i.key), (i.id, i.hash))).collect();
+        assert!(!listed.is_empty(), "{}", example.key);
+        assert_eq!(listed, written, "{}", example.key);
+        // Saved again, no file and no hash changes.
+        assert_eq!(folder.save(&loaded).unwrap().changed, 0, "{}", example.key);
+        assert_eq!(item_hashes(&mem, &memory.files(), &dir), written, "{}", example.key);
+        let again = folder.load().unwrap().project;
+        assert_eq!(library::items(&again).unwrap(), library::items(&loaded).unwrap(), "{}", example.key);
+    }
+}
+
+#[test]
+fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
+    let dir = temp_dir("read-files");
+    let prj = with_document();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let mut files = BTreeMap::new();
+    for path in walk(&*folder.fs, &dir) {
+        files.insert(rel_path(&dir, &path), std::fs::read(&path).unwrap());
+    }
+    let manifest = files.keys().find(|rel| rel.ends_with(".oecproj")).unwrap().clone();
+    let read = read_files(&manifest, &files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
+    assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
+    // The manifest named as the session has it, whatever its case.
+    let upper = manifest.replace(".oecproj", ".OECPROJ");
+    let content = files.remove(&manifest).unwrap();
+    assert!(read_files(&manifest, &files).unwrap_err().contains(&manifest), "no manifest");
+    files.insert(upper.clone(), content);
+    assert_eq!(read_files(&upper, &files).unwrap().pages.len(), prj.pages.len());
+    // A split project, by its index.
+    let index = dir.join("split").join("plant.oecp");
+    split_folder::save(&index, &prj).unwrap();
+    let root = index.parent().unwrap();
+    let files: BTreeMap<String, Vec<u8>> = walk(&*fsys::native(), root).into_iter().map(|path| (rel_path(root, &path), std::fs::read(&path).unwrap())).collect();
+    let read = read_files("plant.oecp", &files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -58,7 +58,7 @@ and exports of `openecraft-core`, project statistics, panel layout checks, panel
 manufacturing, part lifecycle, and one plugin per area of project commands (pages,
 sheets, drawing, device boxes, devices, plugs, PLC, potentials, process engineering, single-line
 diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, 19-inch racks, routing, field
-wiring, wiring, harnesses, integration, languages, structure, properties, configurator, report
+wiring, wiring, harnesses, integration, languages, library items, structure, properties, configurator, report
 blocks, project management). An area lists its commands in a `COMMANDS` table of
 `Spec`s (`builtin/<area>.rs`); the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The project checks themselves are registry
@@ -851,3 +851,42 @@ Each result has `object` (as `get_properties` reads it), `title` and `value`. `d
 Hosts advertising `library_standards` keep `standards` in the project: `order` (the standards in front of General, the first that has a key wins), `kinds` (lists of single kinds), `pins` (by kind and key, the standard an item stays with) and `libraries` (by standard, its `plot_frame`, `macro`, `page_template` and `plot_style_table`). A plot frame, 3D macro, page template or the plot style table is looked up by its key in the standards of the list down to General, the project's own items. A project whose standards hold items is written in file format 9, one without in format 8. A plugin that answers with a project keeps `standards` as it got it; fields and kinds the host does not know are kept too.
 
 The built-in plugin `standards` has the commands `list_standards`, `set_standards` (`order`, `kind`), `copy_library_item`, `remove_library_item`, `pin_library_item` (an empty `standard` takes the pin back; refused when there is none) and `resolve_library_item` (`kind`, `key`). `set_standards` and `remove_library_item` are refused, naming the pages, when a plot frame the pages use would no longer be found. Editing or deleting an item a standard shadows is refused by `set_frame`, `delete_frame`, `save_page_template`, `delete_page_template`, `save_panel_macro` and `import_plot_styles`; `list_page_templates` gives `standard` (the standard a template comes from) and counts a template as `builtin` only while no standard has it; `parts_company_forms` leaves out the plot frames a standard shadows and lists them in `shadowed`. The check `standards` lists the plot frames of the pages taken from a standard further down the list than the first that has their kind. Names of standards are lower-cased and hold letters, digits, `_`, `-` and `.` only; names in a project file are normalised the same way when it is read (`general` is General: its items in `libraries` are left out). `copy_library_item` copies only into a standard of the kind's list. A shared project goes to format 9 on the project server only while no other session has it open (the save is refused until they close), since sessions of older builds would not notice the change. The additions are backwards compatible; `API_VERSION` is unchanged.
+
+### Library item hashes
+
+`list_library_items` (plugin `library`, read only) lists the library items of the project
+(parts, symbols, title blocks, plot frames, macros, report schemes and the other kinds a
+project folder writes as files of `library/`), each with `kind`, `key`, `id` and `hash`.
+`kind` lists the items of one kind only: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; another name is an error that
+lists these.
+
+The hash is the BLAKE3 hash, in 64 hex digits, of the item's content in a normal form: the
+`item` of its file as JSON without blanks, the keys of every object sorted by their UTF-8
+bytes. In strings only `"` and `\` are escaped (`\"`, `\\`) and the control characters,
+U+0000 to U+001F, as `\b`, `\f`, `\n`, `\r`, `\t` or else `\u00xx` with lower-case hex
+digits; every other character stays UTF-8. An integer of 64 bits (a number written without
+`.` and exponent, from -2^63 to 2^64-1) is written exactly as its digits, also above 2^53. A
+whole float within 2^53 is written as an integer (`60.0` as `60`), except -0.0, which keeps
+its sign and is written `-0.0`. Every other float is written in the shortest form that reads
+back as the same value, as serde_json 1.0.154 writes it (with zmij): with a decimal point when
+its leading digit is from 10^-5 to 10^15 (`0.00001`, `123.456`), otherwise with an exponent
+that has its sign and no leading zeros (`1e-7`, `1e+21`, `1.5e+300`).
+
+The ID, the key and the name of the envelope are not hashed. Where the item holds its name
+(`key` of a symbol, `number` of a part, `name` of a title block), a rename changes that field
+and so the hash; the form of a report kind (`report_form`) does not hold the report it is for,
+so renaming it keeps the hash. The ID says that two items are the same. The hash equals that
+of the item in its file, and a save that changes nothing keeps it.
+
+An entry is not listed when its key is empty, when another entry of its kind has the same key,
+or when its key gives the file name of another entry; each such entry is named under `skipped`
+with `kind`, `key` and `reason` (`empty_key`, `repeated_key`, `same_file`), so a repeated key
+gives one entry for every entry that shares it. A repeated key or a shared file name keeps the
+whole kind in its data file instead of one file per item, and so does an empty key in the
+kinds kept in one data file; parts and symbols write an entry with an empty key to a file of
+its own. The other entries of a kind kept in its data file are still listed, with the hash
+their own file would have. The addition is backwards compatible; `API_VERSION` is unchanged.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```

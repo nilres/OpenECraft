@@ -415,7 +415,10 @@ No scenario named {}	Niciun scenariu cu numele {}
 No segment {}	Nu există segmentul {}
 No station {}	Nicio stație {}
 No such PV array	Nu există un astfel de câmp fotovoltaic
+No such building	Nu există o astfel de clădire
+No such level	Nu există un astfel de nivel
 No such page	Pagina nu există
+No such roof	Nu există un astfel de acoperiș
 No such section	Secțiunea nu există
 No symbol with id {}	Niciun simbol cu ID-ul {}
 No terminal {} on strip {}	Nu există borna {} pe șirul {}
@@ -583,6 +586,7 @@ Reason for the test	Motivul verificării
 Rectangle	Dreptunghi
 Rectangular	Dreptunghiular
 Redo	Refacere
+Reference drawings	Desene de referință
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referințe (J1) sau prefixe de referință (J) ale componentelor ai căror pini devin puncte de conexiune, separate prin virgule (implicit: conectorii)
 Refresh	Reîmprospătare
 Register entry	Înregistrare în registru
@@ -851,6 +855,7 @@ yes	da
 {} does not stand on the floor: choose a part marked for floor mounting	{} nu stă pe pardoseală: alegeți un articol marcat pentru montaj pe pardoseală
 {} exists already	{} există deja
 {} exists already: pass overwrite to replace it	{} există deja: indicați overwrite pentru a-l înlocui
+{} is missing at this revision	{} lipsește din această revizie
 {} is not a PNG or JPEG image	{} nu este o imagine PNG sau JPEG
 {} is not defined	{} nu este definit
 {} mm	{} mm

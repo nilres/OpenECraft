@@ -1257,6 +1257,7 @@ Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
+Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1844,11 +1845,14 @@ The library holds {} macros; name one	库中有 {} 个宏；请指定一个
 The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
+The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
+The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	页模板 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
+The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点

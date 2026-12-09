@@ -984,3 +984,29 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     let (files, _) = merge_files(&split(&plain).unwrap(), &split(&renamed).unwrap(), &split(&plain).unwrap());
     assert_eq!(crate::storage::index_format(&files[INDEX]), Some(FORMAT));
 }
+
+#[test]
+fn the_client_file_of_two_copies_with_one_number_is_a_clash() {
+    let file = |computer: &str| format!("{{\n  \"number\": 12,\n  \"name\": \"working copy\",\n  \"computer\": \"{computer}\"\n}}\n").into_bytes();
+    assert_eq!(client_clash("data/clients/12.json", &file("aa"), &file("bb")), Some((12, "aa".into(), "bb".into())));
+    assert_eq!(client_clash("P/data/clients/12.json", &file("aa"), &file("aa")), None, "the same copy");
+    assert_eq!(client_clash("data/12.json", &file("aa"), &file("bb")), None, "no client file");
+    assert_eq!(client_clash("data/clients/12.json", &file(""), &file("bb")), None, "no computer of ours");
+}
+
+#[test]
+fn pages_added_on_two_branches_merge_in_the_page_order_of_a_project_folder() {
+    let base = demo_project();
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    let id = ours.new_id();
+    ours.pages.push(Page::new(id, "90", "Ours", crate::model::PageKind::Schematic));
+    theirs.next_id += 100;
+    let id = theirs.new_id();
+    theirs.pages.push(Page::new(id, "91", "Theirs", crate::model::PageKind::Schematic));
+    // `project.json` names the pages as the index of a split project does.
+    let index = |prj: &Project| split(prj).unwrap().into_iter().find(|(path, _)| path.ends_with(&format!(".{}", crate::storage::INDEX_EXT))).unwrap().1;
+    let merged = merge_file("project.json", &index(&base), &index(&ours), &index(&theirs)).unwrap();
+    assert!(merged.conflicts.is_empty(), "{:?}", merged.conflicts);
+    let text = String::from_utf8(merged.content).unwrap();
+    assert!(text.contains(&format!("\"{}\"", ours.pages.last().unwrap().id)) && text.contains(&format!("\"{}\"", theirs.pages.last().unwrap().id)), "{text}");
+}

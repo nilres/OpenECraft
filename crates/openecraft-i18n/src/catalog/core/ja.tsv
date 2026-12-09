@@ -1279,6 +1279,7 @@ Part description	部品の説明
 Part differs	部品が異なります
 Part note	部品の備考
 Part numbers	部品番号
+Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
 Partition {}	仕切り板 {}
@@ -1870,11 +1871,14 @@ The library holds {} macros; name one	ライブラリには {} 個のマクロ�
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
+The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
+The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ページテンプレート {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
+The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です

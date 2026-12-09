@@ -5,18 +5,30 @@
 //! installation of a level. Each tab shows the site plan of all of them ([`openecraft_core::panel::plot`], [`openecraft_core::panel::buildings`],
 //! [`openecraft_core::panel::stairs`], [`openecraft_core::panel::roofs`],
 //! [`openecraft_core::panel::solar`]).
+//!
+//! Drawing writes nothing: what is typed or dragged is an edit that stays open until the
+//! gesture ends ([`open_site`]), and every click is a [`Step`] run after drawing as one
+//! undo step ([`buildings_step`]).
 
 use openecraft_core::panel::solar::PvMountingExt;
 use openecraft_core::panel::EnclosureExt;
+use super::{edit_copy, plugins_ui};
 use crate::panel_ui::SiteTool;
+use crate::session::Session;
 use egui::RichText;
+use openecraft_api::Plugins;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::installation as inst;
 use openecraft_core::model::{PageKind, Project};
 use openecraft_core::parts::vec3;
 use openecraft_core::panel::solar::strings;
-use openecraft_core::panel::{self, buildings as bld, earthing, lightning, plot, roofs, solar, stairs, ElectrodeKind, GeoReference, LinkKind, Opening, PvMounting, RoofShape, StairKind, Turn};
+use openecraft_core::panel::{self, buildings as bld, earthing, floorplan, lightning, plot, roofs, solar, stairs, ElectrodeKind, FloorPlan, GeoReference, Layout, LinkKind, Opening, PvMounting, RoofShape, StairKind, Turn};
+use openecraft_core::wallscan::Scan;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::icons::{self, Icon};
+use serde_json::json;
 use std::collections::HashMap;
+use std::fmt::Debug;
 
 /// The tabs of the Buildings pane.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
@@ -77,6 +89,662 @@ pub struct BuildingsUi {
     pub floor: super::floor_plan_ui::FloorPlanUi,
     /// The installation of the level shown.
     pub inst: super::installation_ui::InstallationUi,
+}
+
+/// An entry of a list of the layout that was clicked: its row, and its id for when the
+/// rows moved since.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct At {
+    pub row: usize,
+    pub id: u64,
+}
+
+impl At {
+    pub fn new(row: usize, id: u64) -> At {
+        At { row, id }
+    }
+
+    /// Its row in `list`: the row clicked while it holds the entry of the id, otherwise
+    /// the first entry of the id.
+    pub fn find<T>(self, list: &[T], id: impl Fn(&T) -> u64) -> Option<usize> {
+        list.get(self.row).is_some_and(|x| id(x) == self.id).then_some(self.row).or_else(|| list.iter().position(|x| id(x) == self.id))
+    }
+}
+
+/// A roof: its building and itself.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct RoofAt {
+    pub building: At,
+    pub roof: At,
+}
+
+/// A PV array: its roof (`None`: freestanding on the plot) and itself.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ArrayAt {
+    pub roof: Option<RoofAt>,
+    pub array: At,
+}
+
+impl ArrayAt {
+    /// The array at `at` in `layout`.
+    pub fn of(layout: &Layout, at: solar::ArrayRef) -> Option<ArrayAt> {
+        let a = solar::array(layout, at)?;
+        let roof = at.roof.map(|(bi, k)| {
+            let b = &layout.buildings[bi];
+            RoofAt { building: At::new(bi, b.id), roof: At::new(k, b.roofs[k].id) }
+        });
+        Some(ArrayAt { roof, array: At::new(at.index, a.id) })
+    }
+}
+
+fn building_of(layout: &Layout, at: At) -> Result<usize, String> {
+    at.find(&layout.buildings, |b| b.id).ok_or_else(|| tr("No such building").to_string())
+}
+
+fn roof_of(layout: &Layout, at: RoofAt) -> Result<(usize, usize), String> {
+    let bi = building_of(layout, at.building)?;
+    let k = at.roof.find(&layout.buildings[bi].roofs, |r| r.id).ok_or_else(|| tr("No such roof").to_string())?;
+    Ok((bi, k))
+}
+
+fn array_of(layout: &Layout, at: ArrayAt) -> Result<solar::ArrayRef, String> {
+    let roof = at.roof.map(|r| roof_of(layout, r)).transpose()?;
+    let index = solar::arrays_at(layout, roof).and_then(|list| at.array.find(list, |a| a.id)).ok_or_else(|| tr("No such PV array").to_string())?;
+    Ok(solar::ArrayRef { roof, index })
+}
+
+/// Removes the entry `at` from `list` when it is still there.
+fn remove_at<T>(list: &mut Vec<T>, at: At, id: impl Fn(&T) -> u64) {
+    if let Some(k) = at.find(list, id) {
+        list.remove(k);
+    }
+}
+
+/// Where a device of the schematic is placed: on the item placed without a device tag
+/// (its id), or in a room at a point of the plant, with the part for a device without one.
+#[derive(Clone, Debug)]
+pub enum Target {
+    Item(u64),
+    Room { room: At, part: String, at: [f32; 2] },
+}
+
+/// A click of the Buildings pane, or of the properties of a PV array, a roof or an earth
+/// electrode, that changes the project: run by [`buildings_step`] as one undo step named
+/// by [`Step::command`]. A new building runs the command `add_building` of the buildings
+/// plugin and is refused while it is switched off; every other click addresses its entry
+/// by row and id, which the commands, naming buildings, levels and roofs, cannot, and is a
+/// step of the pane.
+#[derive(Clone, Debug)]
+pub enum Step {
+    /// A new building with the first free name.
+    AddBuilding,
+    RemoveBuilding(At),
+    /// A level on top of the building, or (`basement`) below its lowest one.
+    AddLevel { building: At, basement: bool },
+    /// Removes the level of the id from the building.
+    RemoveLevel(At, u64),
+    /// A new room on the level of the id.
+    AddRoom(u64),
+    /// Puts the room on the level of the id.
+    PutRoom(At, u64),
+    /// Takes the room out of its building.
+    TakeOutRoom(At),
+    AddShaft(At),
+    RemoveShaft(At, At),
+    AddStair(At, StairKind),
+    RemoveStair(At, At),
+    AddRoof(At, RoofShape),
+    RemoveRoof(RoofAt),
+    /// A roof window where the roof was clicked in the 3D view (the building's floor
+    /// plan), otherwise where it goes by default.
+    AddRoofWindow(RoofAt, Option<[f32; 2]>),
+    RemoveRoofWindow(RoofAt, At),
+    /// A PV array on the roof (`None`: freestanding on the plot), where clicked or where
+    /// it goes by default.
+    AddPvArray(Option<RoofAt>, Option<[f32; 2]>),
+    RemovePvArray(ArrayAt),
+    AddPvString(ArrayAt),
+    RemovePvString(ArrayAt, At),
+    AddElectrode(At, ElectrodeKind),
+    RemoveElectrode(At, At),
+    /// Gives the building a lightning protection system (`true`) or takes it away.
+    Lightning(At, bool),
+    AddAirRod(At),
+    RemoveAirRod(At, At),
+    RemoveBoundary,
+    /// A reference point at the origin of the plant (`true`), or none.
+    Reference(bool),
+    AddLink { from: u64, to: u64, kind: LinkKind },
+    RemoveLink(At),
+    /// A page with the installation plan of the level of the id.
+    InstallationPage(u64),
+    /// Puts the floor plan under the level of the id (`None`: removes it), as the step
+    /// `command` (put, turned, its area or scale).
+    FloorPlan { level: u64, plan: Option<Box<FloorPlan>>, command: &'static str },
+    /// Makes rooms on the level of what was found in its floor plan.
+    MakeRooms { level: u64, plan: Box<FloorPlan>, scan: Box<Scan> },
+    /// Writes the lengths of the cables of the circuits into the cable list.
+    WriteCableLengths(Vec<inst::Circuit>),
+    /// Places device `tag` of the circuit.
+    PlaceDevice { circuit: Box<inst::Circuit>, tag: String, at: Target },
+    /// Puts the part into the room at the point of the plant: into the schematic behind
+    /// the protective device `breaker` with a cable from the device `from` (`None`: the
+    /// one before it), or (`breaker` `None`) into the room only.
+    PutIn { part: String, room: At, at: [f32; 2], breaker: Option<String>, from: Option<String> },
+}
+
+impl Step {
+    /// The name of its undo step.
+    pub fn command(&self) -> &'static str {
+        match self {
+            Step::AddBuilding => "add_building",
+            Step::RemoveBuilding(_) => "remove_building",
+            Step::AddLevel { basement: false, .. } => "add_level",
+            Step::AddLevel { basement: true, .. } => "add_basement",
+            Step::RemoveLevel(..) => "remove_level",
+            Step::AddRoom(_) => "add_room",
+            Step::PutRoom(..) => "place_on_level",
+            Step::TakeOutRoom(_) => "take_room_off_level",
+            Step::AddShaft(_) => "add_shaft",
+            Step::RemoveShaft(..) => "remove_shaft",
+            Step::AddStair(..) => "add_stair",
+            Step::RemoveStair(..) => "remove_stair",
+            Step::AddRoof(..) => "add_roof",
+            Step::RemoveRoof(_) => "remove_roof",
+            Step::AddRoofWindow(..) => "add_roof_window",
+            Step::RemoveRoofWindow(..) => "remove_roof_window",
+            Step::AddPvArray(..) => "add_pv_array",
+            Step::RemovePvArray(_) => "remove_pv_array",
+            Step::AddPvString(_) => "add_pv_string",
+            Step::RemovePvString(..) => "remove_pv_string",
+            Step::AddElectrode(..) => "add_earth_electrode",
+            Step::RemoveElectrode(..) => "remove_earth_electrode",
+            Step::Lightning(..) => "set_lightning_protection",
+            Step::AddAirRod(_) => "add_air_rod",
+            Step::RemoveAirRod(..) => "remove_air_rod",
+            Step::RemoveBoundary => "remove_plot_boundary",
+            Step::Reference(true) => "add_reference_point",
+            Step::Reference(false) => "remove_reference_point",
+            Step::AddLink { .. } => "add_site_link",
+            Step::RemoveLink(_) => "remove_site_link",
+            Step::InstallationPage(_) => "add_installation_page",
+            Step::FloorPlan { command, .. } => command,
+            Step::MakeRooms { .. } => "trace_floor_plan",
+            Step::WriteCableLengths(_) => "write_cable_lengths",
+            Step::PlaceDevice { .. } => "place_installation_device",
+            Step::PutIn { .. } => "put_in_installation",
+        }
+    }
+}
+
+/// What a step did: the id of the entry it added, and the message to show.
+#[derive(Debug, Default, PartialEq)]
+pub struct Done {
+    pub added: Option<u64>,
+    pub note: String,
+}
+
+/// Why the buildings cannot be changed.
+pub fn plugin_off() -> &'static str {
+    tr("The plugin Buildings is switched off")
+}
+
+/// Whether the buildings plugin is switched on: what the pane changes besides the
+/// installation is what its commands do.
+pub fn buildings_on(plugins: &Plugins) -> bool {
+    plugins.command("add_building").is_some()
+}
+
+/// Runs the click `step` as one undo step, an edit still open committed first. A step
+/// that cannot be made gives the reason and changes nothing.
+#[allow(clippy::too_many_lines)]
+pub fn buildings_step(session: &mut Session, plugins: &Plugins, step: Step) -> Result<Done, String> {
+    let mut done = Done::default();
+    let command = step.command();
+    let installation = matches!(step, Step::InstallationPage(_) | Step::WriteCableLengths(_) | Step::PlaceDevice { .. } | Step::PutIn { .. });
+    if !installation && !buildings_on(plugins) {
+        return Err(plugin_off().to_string());
+    }
+    match step {
+        Step::AddBuilding => {
+            if session.has_open_ops() {
+                session.commit(true);
+            }
+            let name = bld::free_building_name(&session.prj.layout);
+            plugins_ui::run_named(session, plugins, command, json!({ "name": name }))?;
+            done.added = session.prj.layout.buildings.iter().find(|b| b.name == name).map(|b| b.id);
+        }
+        Step::RemoveBuilding(b) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            bld::remove_building(prj, bi);
+            Ok(())
+        })?,
+        Step::AddLevel { building, basement } => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, building)?;
+            let elevation = basement.then(|| prj.layout.buildings[bi].levels.first().map_or(0.0, |l| l.elevation) - bld::LEVEL_HEIGHT);
+            done.added = Some(bld::add_level(prj, bi, None, elevation, None)?);
+            Ok(())
+        })?,
+        Step::RemoveLevel(b, id) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            bld::remove_level(prj, bi, id)
+        })?,
+        Step::AddRoom(level) => edit_copy(session, command, |prj| {
+            let name = panel::free_name(&prj.layout, "+ROOM");
+            let ri = bld::add_room(prj, &name, Some(level))?;
+            done.added = Some(prj.layout.enclosures[ri].id);
+            Ok(())
+        })?,
+        Step::PutRoom(room, level) => edit_copy(session, command, |prj| match room.find(&prj.layout.enclosures, |e| e.id) {
+            Some(ri) => bld::set_room_level(prj, ri, Some(level), None),
+            None => Ok(()),
+        })?,
+        Step::TakeOutRoom(room) => edit_copy(session, command, |prj| match room.find(&prj.layout.enclosures, |e| e.id) {
+            Some(ri) => bld::set_room_level(prj, ri, None, None),
+            None => Ok(()),
+        })?,
+        Step::AddShaft(b) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            let levels = &prj.layout.buildings[bi].levels;
+            let (lo, hi) = (levels.first().map_or(0, |l| l.id), levels.last().map_or(0, |l| l.id));
+            done.added = Some(bld::add_shaft(prj, bi, None, 0.0, 0.0, bld::SHAFT_SIZE, bld::SHAFT_SIZE, lo, hi)?);
+            Ok(())
+        })?,
+        Step::RemoveShaft(b, s) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            remove_at(&mut prj.layout.buildings[bi].shafts, s, |s| s.id);
+            Ok(())
+        })?,
+        Step::AddStair(b, kind) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            let bottom = prj.layout.buildings[bi].levels.first().map_or(0, |l| l.id);
+            done.added = Some(stairs::add_stair(prj, bi, kind, 0.0, 0.0, bottom, None)?);
+            Ok(())
+        })?,
+        Step::RemoveStair(b, s) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            remove_at(&mut prj.layout.buildings[bi].stairs, s, |s| s.id);
+            Ok(())
+        })?,
+        Step::AddRoof(b, shape) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            done.added = Some(roofs::add_roof(prj, bi, shape)?);
+            Ok(())
+        })?,
+        Step::RemoveRoof(r) => edit_copy(session, command, |prj| {
+            let (bi, k) = roof_of(&prj.layout, r)?;
+            prj.layout.buildings[bi].roofs.remove(k);
+            Ok(())
+        })?,
+        Step::AddRoofWindow(r, at) => edit_copy(session, command, |prj| {
+            let (bi, k) = roof_of(&prj.layout, r)?;
+            done.added = Some(roofs::add_window(prj, bi, k, at)?);
+            Ok(())
+        })?,
+        Step::RemoveRoofWindow(r, w) => edit_copy(session, command, |prj| {
+            let (bi, k) = roof_of(&prj.layout, r)?;
+            remove_at(&mut prj.layout.buildings[bi].roofs[k].windows, w, |w| w.id);
+            Ok(())
+        })?,
+        Step::AddPvArray(roof, at) => edit_copy(session, command, |prj| {
+            done.added = Some(match roof {
+                Some(r) => {
+                    let (bi, k) = roof_of(&prj.layout, r)?;
+                    solar::add_array(prj, bi, k, at)?
+                }
+                None => solar::add_ground_array(prj, at)?,
+            });
+            Ok(())
+        })?,
+        Step::RemovePvArray(a) => edit_copy(session, command, |prj| {
+            let at = array_of(&prj.layout, a)?;
+            if let Some(list) = solar::arrays_at_mut(&mut prj.layout, at.roof) {
+                list.remove(at.index);
+            }
+            Ok(())
+        })?,
+        Step::AddPvString(a) => edit_copy(session, command, |prj| {
+            let at = array_of(&prj.layout, a)?;
+            done.added = Some(strings::add_string(prj, at)?);
+            Ok(())
+        })?,
+        Step::RemovePvString(a, s) => edit_copy(session, command, |prj| {
+            let at = array_of(&prj.layout, a)?;
+            if let Some(array) = solar::array_mut(&mut prj.layout, at) {
+                remove_at(&mut array.strings, s, |s| s.id);
+            }
+            Ok(())
+        })?,
+        Step::AddElectrode(b, kind) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            done.added = Some(earthing::add_electrode(prj, bi, kind, None)?);
+            Ok(())
+        })?,
+        Step::RemoveElectrode(b, e) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            remove_at(&mut prj.layout.buildings[bi].electrodes, e, |e| e.id);
+            Ok(())
+        })?,
+        Step::Lightning(b, on) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            let lp = &mut prj.layout.buildings[bi].lightning;
+            if lp.is_some() != on {
+                *lp = on.then(panel::Lightning::default);
+            }
+            Ok(())
+        })?,
+        Step::AddAirRod(b) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            done.added = Some(lightning::add_rod(prj, bi, None)?);
+            Ok(())
+        })?,
+        Step::RemoveAirRod(b, r) => edit_copy(session, command, |prj| {
+            let bi = building_of(&prj.layout, b)?;
+            if let Some(lp) = prj.layout.buildings[bi].lightning.as_mut() {
+                remove_at(&mut lp.rods, r, |r| r.id);
+            }
+            Ok(())
+        })?,
+        Step::RemoveBoundary => edit_copy(session, command, |prj| {
+            prj.layout.plot.outline.clear();
+            Ok(())
+        })?,
+        Step::Reference(on) => edit_copy(session, command, |prj| {
+            let r = &mut prj.layout.plot.reference;
+            if r.is_some() != on {
+                *r = on.then(GeoReference::default);
+            }
+            Ok(())
+        })?,
+        Step::AddLink { from, to, kind } => edit_copy(session, command, |prj| {
+            done.added = Some(bld::add_site_link(prj, from, to, kind, Vec::new(), None)?);
+            Ok(())
+        })?,
+        Step::RemoveLink(l) => edit_copy(session, command, |prj| {
+            remove_at(&mut prj.layout.site_links, l, |l| l.id);
+            Ok(())
+        })?,
+        Step::InstallationPage(level) => edit_copy(session, command, |prj| {
+            let i = openecraft_core::ops::add_page(prj, PageKind::InstallationPlan(level), prj.pages.len());
+            done.added = Some(prj.pages[i].id);
+            done.note = tr_fmt!("Page {} added", prj.pages[i].name);
+            Ok(())
+        })?,
+        Step::FloorPlan { level, plan, command } => edit_copy(session, command, |prj| {
+            if let Some(p) = &plan {
+                if command == "put_floor_plan" {
+                    done.note = tr_fmt!("Floor plan {} put under level {}", p.image.name, super::floor_plan_ui::level_name(prj, level));
+                }
+            }
+            floorplan::set_plan(prj, level, plan.map(|p| *p))
+        })?,
+        Step::MakeRooms { level, plan, scan } => edit_copy(session, command, |prj| {
+            let t = floorplan::trace_scan(prj, level, &plan, &scan)?;
+            done.note = tr_fmt!("{} rooms made with {} doors and {} windows", t.rooms.len(), t.doors, t.windows);
+            if !t.skipped.is_empty() {
+                done.note = format!("{} ({})", done.note, tr_fmt!("{} rooms not made: {}", t.skipped.len(), t.skipped.join("; ")));
+            }
+            Ok(())
+        })?,
+        Step::WriteCableLengths(circuits) => edit_copy(session, command, |prj| {
+            done.note = tr_fmt!("{} cables written", inst::write_cables(prj, &circuits));
+            Ok(())
+        })?,
+        Step::PlaceDevice { circuit, tag, at } => edit_copy(session, command, |prj| match at {
+            Target::Item(item) => inst::link_device(prj, &circuit, &tag, item),
+            Target::Room { room, part, at } => {
+                let ri = room.find(&prj.layout.enclosures, |e| e.id).ok_or_else(|| tr("Click in a room").to_string())?;
+                inst::place_device(prj, &circuit, &tag, ri, &part, at).map(|_| ())
+            }
+        })?,
+        Step::PutIn { part, room, at, breaker, from } => edit_copy(session, command, |prj| {
+            let ri = room.find(&prj.layout.enclosures, |e| e.id).ok_or_else(|| tr("Click in a room").to_string())?;
+            done.note = match breaker {
+                Some(breaker) => {
+                    let opts = inst::Options { from, ..Default::default() };
+                    tr_fmt!("{} is in the schematic", inst::add_device(prj, &breaker, &part, ri, at, &opts)?)
+                }
+                None => {
+                    inst::place(prj, ri, &part, at)?;
+                    tr("Placed").to_string()
+                }
+            };
+            Ok(())
+        })?,
+    }
+    Ok(done)
+}
+
+/// Runs the click `step` of the pane and shows what it did: in the status of the pane,
+/// of the floor plans or of the installation. A step refused leaves the pane as it was
+/// and shows why.
+pub fn run_step(session: &mut Session, plugins: &Plugins, st: &mut BuildingsUi, step: Step) {
+    let command = step.command();
+    let floor = match &step {
+        Step::FloorPlan { level, .. } | Step::MakeRooms { level, .. } => Some(*level),
+        _ => None,
+    };
+    let installation = matches!(step, Step::WriteCableLengths(_) | Step::PlaceDevice { .. } | Step::PutIn { .. });
+    let placed = match &step {
+        Step::PlaceDevice { circuit, tag, .. } => Some((circuit.clone(), tag.clone())),
+        _ => None,
+    };
+    let removed = match &step {
+        Step::RemoveBuilding(b) => Some(b.row),
+        _ => None,
+    };
+    let result = buildings_step(session, plugins, step);
+    if let Some(level) = floor {
+        st.floor.done(command, level, result.map(|d| d.note));
+        return;
+    }
+    if installation {
+        match (result, placed) {
+            (Ok(_), Some((circuit, tag))) => st.inst.placed(&circuit, &tag),
+            (Ok(d), None) => st.inst.status = d.note,
+            (Err(e), _) => st.inst.status = e,
+        }
+        return;
+    }
+    match result {
+        Ok(d) => {
+            st.status = d.note;
+            if command == "add_building" {
+                if let Some(bi) = d.added.and_then(|id| session.prj.layout.buildings.iter().position(|b| b.id == id)) {
+                    st.sel = bi;
+                }
+            }
+            if let Some(row) = removed {
+                st.sel = row.saturating_sub(1);
+            }
+        }
+        Err(e) => st.status = e,
+    }
+}
+
+/// What typing or dragging changed that a function of the buildings checks.
+#[derive(Clone, Debug)]
+pub enum Change {
+    /// The elevation or height of the level of the id of the building.
+    Level { building: At, id: u64, elevation: Option<f32>, height: Option<f32> },
+    /// The settings of the floor plan under the level of the id.
+    Plan(u64, Box<FloorPlan>),
+}
+
+/// Whether `a` and `b` hold the same values, a value that is not a number too (`==`
+/// never finds it equal to itself): their `Debug` text gives every float back as it is.
+pub fn same<T: PartialEq + Debug>(a: &T, b: &T) -> bool {
+    a == b || format!("{a:?}") == format!("{b:?}")
+}
+
+/// `row` checked by `check` when it was changed from `was`: a row drawn as it is stays
+/// as it is, so that a value a check would change makes no edit by itself.
+pub fn checked_if_changed<T: Clone + PartialEq + Debug>(row: &mut T, was: &T, check: impl FnOnce(T) -> T) {
+    if !same(row, was) {
+        *row = check(row.clone());
+    }
+}
+
+/// The plot, the buildings, the links between them and the PV design of `layout`: what
+/// the pane edits in place, in a layout of their own.
+pub fn site_of(layout: &Layout) -> Layout {
+    Layout { plot: layout.plot.clone(), buildings: layout.buildings.clone(), site_links: layout.site_links.clone(), pv_design: layout.pv_design, ..Layout::default() }
+}
+
+fn same_site(a: &Layout, b: &Layout) -> bool {
+    (a.plot == b.plot && a.buildings == b.buildings && a.site_links == b.site_links && a.pv_design == b.pv_design) || site_of(a).same(&site_of(b))
+}
+
+fn put_site(layout: &mut Layout, site: Layout) {
+    layout.plot = site.plot;
+    layout.buildings = site.buildings;
+    layout.site_links = site.site_links;
+    layout.pv_design = site.pv_design;
+}
+
+/// The plot, buildings, links and PV design of `site` (the project's, edited) and the
+/// `changes` instead of the project's, as an edit that stays open while the user types or
+/// drags: one undo step at the commit after the gesture. A change refused gives the reason
+/// and changes nothing.
+pub fn open_site(session: &mut Session, site: Layout, changes: Vec<Change>) -> Result<(), String> {
+    let prj: &Project = &session.prj;
+    let edited = !same_site(&site, &prj.layout);
+    if !edited && changes.is_empty() {
+        return Ok(());
+    }
+    // The changes touch the layout only: a project of the layout alone takes them.
+    let mut next = Project { layout: prj.layout.clone(), ..Project::default() };
+    if edited {
+        put_site(&mut next.layout, site);
+    }
+    for c in changes {
+        match c {
+            Change::Level { building, id, elevation, height } => {
+                let bi = building_of(&next.layout, building)?;
+                bld::set_level(&mut next, bi, id, None, elevation, height)?;
+            }
+            Change::Plan(level, plan) => floorplan::set_plan(&mut next, level, Some(*plan))?,
+        }
+    }
+    if next.layout.same(&prj.layout) {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::layout(prj.layout.clone()), FieldValue::layout(next.layout));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// The plot, buildings, links and PV design of the project changed by `edit`, as an edit
+/// that stays open (the properties of a PV array, a roof or an earth electrode).
+pub fn open_edit(session: &mut Session, edit: impl FnOnce(&mut Layout)) -> Result<(), String> {
+    let mut site = site_of(&session.prj.layout);
+    edit(&mut site);
+    open_site(session, site, Vec::new())
+}
+
+/// What the pane asks of the editor after drawing.
+#[derive(Default)]
+pub struct BuildingsOut {
+    /// The tool of the site plan to choose.
+    pub site_tool: Option<SiteTool>,
+    /// The level a floor plan file is to be opened for.
+    pub open_plan: Option<u64>,
+    pub ref_action: Option<super::ref_drawings_ui::RefAction>,
+}
+
+/// Draws the pane on a copy of what it edits, then makes what was typed or dragged an
+/// open edit and runs the clicks, one undo step each.
+#[allow(clippy::too_many_lines)]
+pub fn buildings_pane(session: &mut Session, plugins: &Plugins, st: &mut BuildingsUi, ui: &mut egui::Ui, folder: Option<&std::path::Path>) -> BuildingsOut {
+    let mut out = BuildingsOut::default();
+    let mut steps = Vec::new();
+    let mut changes = Vec::new();
+    let (prj, an): (&Project, _) = (&session.prj, &session.analysis);
+    let mut site = site_of(&prj.layout);
+    let on = buildings_on(plugins);
+    ui.horizontal_wrapped(|ui| {
+        let add = ui.add_enabled_ui(on, |ui| icons::text_button(ui, Icon::Plus, tr("New building"))).inner;
+        if add.on_hover_text(tr("A building with one level at ground level, beside what stands in the plant")).on_disabled_hover_text(plugin_off()).clicked() {
+            steps.push(Step::AddBuilding);
+        }
+        ui.weak(tr("Rooms stand on the levels of a building; shafts join rooms on different levels, links join the building entries of different buildings."));
+    });
+    if !on {
+        ui.colored_label(crate::style::warning(), plugin_off());
+    }
+    if !st.status.is_empty() {
+        ui.colored_label(crate::style::warning(), st.status.as_str());
+    }
+    let problems = bld::problems(prj);
+    if !problems.is_empty() {
+        egui::CollapsingHeader::new(RichText::new(tr_fmt!("{} problems", problems.len())).color(crate::style::warning())).id_salt("bldproblems").show(ui, |ui| {
+            for p in &problems {
+                ui.label(p.message());
+            }
+        });
+    }
+    ui.horizontal_wrapped(|ui| {
+        for tab in Tab::ALL {
+            ui.selectable_value(&mut st.tab, tab, tab.title()).on_hover_text(tab.tip());
+        }
+    });
+    ui.separator();
+    egui::ScrollArea::vertical().id_salt(("bldscroll", st.tab as u8)).auto_shrink([false, false]).show(ui, |ui| {
+        // With the plugin switched off the buildings are shown, not changed; the installation stays.
+        ui.add_enabled_ui(on || st.tab == Tab::Installation, |ui| {
+            if st.tab == Tab::Site {
+                out.site_tool = plot_section(ui, prj, &mut site, &mut steps).or(ground_section(ui, prj, &mut site, &mut steps));
+                ui.separator();
+                if !prj.layout.buildings.is_empty() {
+                    links_section(ui, prj, &mut site, st, &mut steps);
+                    ui.separator();
+                }
+            }
+            if prj.layout.buildings.is_empty() {
+                ui.weak(tr("No building yet: create one with New building, then put rooms on its levels."));
+                return;
+            }
+            st.sel = st.sel.min(prj.layout.buildings.len() - 1);
+            if st.tab != Tab::Site {
+                ui.horizontal_wrapped(|ui| {
+                    for (bi, b) in prj.layout.buildings.iter().enumerate() {
+                        if ui.selectable_label(st.sel == bi, b.name.as_str()).clicked() {
+                            st.sel = bi;
+                            st.level = 0;
+                        }
+                    }
+                });
+                ui.separator();
+            }
+            let b = At::new(st.sel, prj.layout.buildings[st.sel].id);
+            match st.tab {
+                Tab::Site | Tab::FloorPlan | Tab::Installation => {}
+                Tab::Building => {
+                    building_section(ui, &mut site, b, &mut steps);
+                    ui.separator();
+                    levels_section(ui, prj, &mut site, b, &mut steps, &mut changes);
+                    ui.separator();
+                    shafts_section(ui, prj, &mut site, b, &mut steps);
+                    ui.separator();
+                    stairs_section(ui, prj, &mut site, st, b, &mut steps);
+                }
+                Tab::Roofs => roofs_section(ui, prj, &mut site, st, b, &mut steps),
+                Tab::Earthing => earthing_section(ui, prj, &mut site, b, &mut steps),
+            }
+            ui.separator();
+            out.open_plan = site_plan_section(ui, prj, st, an, folder, &mut out.ref_action, &mut steps, &mut changes);
+        });
+    });
+    // Without input nothing was typed or dragged: the copy drawn is not compared.
+    if ui.input(|i| !i.events.is_empty()) || !changes.is_empty() {
+        if let Err(e) = open_site(session, site, changes) {
+            st.status = e;
+        }
+    }
+    for step in steps {
+        run_step(session, plugins, st, step);
+    }
+    out
 }
 
 /// A part to choose: its number, description and size (width, height, depth).
@@ -146,9 +814,39 @@ impl PvView {
     }
 }
 
+/// What was asked of a PV array in its editor: to remove it, to add a string, to remove
+/// one of its strings.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct ArrayAsks {
+    pub remove: bool,
+    pub add_string: bool,
+    pub remove_string: Option<At>,
+}
+
+impl ArrayAsks {
+    fn any(&self) -> bool {
+        self.remove || self.add_string || self.remove_string.is_some()
+    }
+
+    /// The steps of what was asked of the array `at`.
+    pub fn steps(self, at: ArrayAt) -> Vec<Step> {
+        let mut out = Vec::new();
+        if self.remove {
+            out.push(Step::RemovePvArray(at));
+        }
+        if self.add_string {
+            out.push(Step::AddPvString(at));
+        }
+        if let Some(s) = self.remove_string {
+            out.push(Step::RemovePvString(at, s));
+        }
+        out
+    }
+}
+
 /// The strings of a PV array: modules in series and in parallel, inverter and tracker,
-/// their values; whether a string is to be added.
-pub fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String], values: &[String]) -> bool {
+/// their values; whether a string is to be added and the string to delete.
+pub fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String], values: &[String]) -> (bool, Option<At>) {
     let mut add = false;
     ui.horizontal_wrapped(|ui| {
         ui.add_space(28.0);
@@ -160,6 +858,7 @@ pub fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String
     let mut gone = None;
     let id = a.id;
     for (s_k, s) in a.strings.iter_mut().enumerate() {
+        let was = s.clone();
         ui.horizontal_wrapped(|ui| {
             ui.add_space(42.0);
             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(30.0));
@@ -177,45 +876,35 @@ pub fn pv_strings(ui: &mut egui::Ui, a: &mut panel::PvArray, inverters: &[String
             ui.add(egui::DragValue::new(&mut s.mppt).range(1..=64).clamp_existing_to_range(false).prefix("MPPT ")).on_hover_text(tr("Its MPP tracker (input), from 1"));
             ui.label(values.get(s_k).map_or("", String::as_str)).on_hover_text(tr("Highest voltage (open circuit at the lowest temperature), mean and lowest voltage (at maximum power at the mean and the highest temperature), current at maximum power, peak power"));
             if icons::button(ui, Icon::Delete, tr("Delete string")).clicked() {
-                gone = Some(s_k);
+                gone = Some(At::new(s_k, s.id));
             }
         });
-        *s = strings::checked_string(s.clone());
+        checked_if_changed(s, &was, strings::checked_string);
     }
-    if let Some(s_k) = gone {
-        a.strings.remove(s_k);
-    }
-    add
+    (add, gone)
 }
 
 /// The PV arrays of a roof or (`freestanding`) of the plot: place, modules, mounting,
-/// mounting system and strings of each; the array to add a string to when asked.
-pub fn pv_arrays(ui: &mut egui::Ui, arrays: &mut Vec<panel::PvArray>, freestanding: bool, view: &PvView) -> Option<usize> {
-    let mut gone = None;
-    let mut add_string = None;
+/// mounting system and strings of each; what was asked of each array (its row and id).
+pub fn pv_arrays(ui: &mut egui::Ui, arrays: &mut [panel::PvArray], freestanding: bool, view: &PvView) -> Vec<(At, ArrayAsks)> {
+    let mut out = Vec::new();
     for (a_k, a) in arrays.iter_mut().enumerate() {
-        let (delete, add) = pv_array(ui, a, freestanding, view);
-        if delete {
-            gone = Some(a_k);
-        }
-        if add {
-            add_string = Some(a_k);
+        let asks = pv_array(ui, a, freestanding, view);
+        if asks.any() {
+            out.push((At::new(a_k, a.id), asks));
         }
     }
-    if let Some(a_k) = gone {
-        arrays.remove(a_k);
-    }
-    add_string
+    out
 }
 
 /// A PV array on a roof or (`freestanding`) on the plot: place, modules, mounting,
-/// mounting system, earthing and strings; whether it is to be deleted and whether a
-/// string is to be added.
+/// mounting system, earthing and strings; what was asked of it.
 #[allow(clippy::too_many_lines)]
-pub fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, view: &PvView) -> (bool, bool) {
+pub fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, view: &PvView) -> ArrayAsks {
+    let was = a.clone();
     let id = a.id;
     let (modules, systems) = (&view.modules, &view.systems);
-    let mut gone = false;
+    let mut asks = ArrayAsks::default();
     ui.horizontal_wrapped(|ui| {
         ui.add_space(14.0);
         ui.add(egui::TextEdit::singleline(&mut a.name).desired_width(40.0));
@@ -245,7 +934,7 @@ pub fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, v
         .on_hover_text(tr("Module part; its size comes from the part"));
         ui.label(view.powers.get(&id).map_or("", String::as_str));
         if icons::button(ui, Icon::Delete, tr("Delete PV array")).clicked() {
-            gone = true;
+            asks.remove = true;
         }
     });
     let ground = a.mounting == PvMounting::Ground;
@@ -327,52 +1016,49 @@ pub fn pv_array(ui: &mut egui::Ui, a: &mut panel::PvArray, freestanding: bool, v
         .on_hover_text(tr("Generator junction box (device) the strings run to, from there a DC main cable to each inverter; empty: none"));
     });
     let values = view.strings.get(&id).map_or(&[][..], Vec::as_slice);
-    let add = pv_strings(ui, a, &view.inverters, values);
-    *a = solar::checked_array(a.clone());
-    (gone, add)
+    (asks.add_string, asks.remove_string) = pv_strings(ui, a, &view.inverters, values);
+    checked_if_changed(a, &was, solar::checked_array);
+    asks
 }
 
 /// The cell temperatures the strings of all PV arrays are designed for.
-pub fn pv_design_row(ui: &mut egui::Ui, prj: &mut Project) {
-    let d = &mut prj.layout.pv_design;
+pub fn pv_design_row(ui: &mut egui::Ui, d: &mut panel::PvDesign) {
+    let was = *d;
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(tr("Cell temperatures of the strings")).weak());
         ui.add(egui::DragValue::new(&mut d.t_min).speed(0.5).range(-60.0..=40.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Lowest: the highest open-circuit voltage"));
         ui.add(egui::DragValue::new(&mut d.t_mean).speed(0.5).range(-40.0..=70.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Mean: typical operation"));
         ui.add(egui::DragValue::new(&mut d.t_max).speed(0.5).range(0.0..=110.0).clamp_existing_to_range(false).suffix(" °C")).on_hover_text(tr("Highest: the lowest voltage"));
     });
-    d.t_mean = d.t_mean.clamp(d.t_min, d.t_max.max(d.t_min));
+    if !same(d, &was) {
+        d.t_mean = d.t_mean.clamp(d.t_min, d.t_max.max(d.t_min));
+    }
 }
 
 /// The freestanding PV arrays on the plot (rows of tables on posts), each with its
 /// strings; the tool of the site plan to choose.
-pub fn ground_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
+pub fn ground_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, steps: &mut Vec<Step>) -> Option<SiteTool> {
     let mut tool = None;
     let view = PvView::of(prj);
     egui::CollapsingHeader::new(RichText::new(tr("Freestanding PV arrays")).strong()).id_salt("bldgroundpv").default_open(true).show(ui, |ui| {
-        let mut add = false;
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("PV array")).on_hover_text(tr("Rows of tilted tables on posts in front of what stands in the plant, facing the front; move it to its place")).clicked() {
-                add = true;
+                steps.push(Step::AddPvArray(None, None));
             }
             if icons::text_button(ui, Icon::Pin, tr("Place in the site plan")).on_hover_text(tr("Click where the middle of a freestanding PV array goes in the site plan")).clicked() {
                 tool = Some(SiteTool::PvArray);
             }
         });
-        if prj.layout.plot.solar.is_empty() {
+        if site.plot.solar.is_empty() {
             ui.weak(tr("No freestanding PV array yet: rows of tilted tables on rammed posts on the plot."));
         }
-        let string = pv_arrays(ui, &mut prj.layout.plot.solar, true, &view);
-        if add {
-            let _ = solar::add_ground_array(prj, None);
-        }
-        if let Some(index) = string {
-            let _ = strings::add_string(prj, solar::ArrayRef { roof: None, index });
+        for (array, asks) in pv_arrays(ui, &mut site.plot.solar, true, &view) {
+            steps.extend(asks.steps(ArrayAt { roof: None, array }));
         }
         // The temperatures here unless the roofs show them.
         let on_roofs = prj.layout.buildings.iter().flat_map(|b| &b.roofs).any(|r| !r.solar.is_empty());
         if !on_roofs && !prj.layout.plot.solar.is_empty() {
-            pv_design_row(ui, prj);
+            pv_design_row(ui, &mut site.pv_design);
         }
     });
     tool
@@ -382,24 +1068,25 @@ pub fn ground_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> 
 /// rods) and its lightning protection system with its class, down conductors and
 /// air-termination rods.
 #[allow(clippy::too_many_lines)]
-pub fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
+pub fn earthing_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, b: At, steps: &mut Vec<Step>) {
+    let bi = b.row;
     let poses = panel::site_poses(prj);
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(tr("Earthing and lightning protection")).strong());
         for kind in ElectrodeKind::ALL {
             if icons::text_button(ui, Icon::Plus, tr(kind.title())).clicked() {
-                let _ = earthing::add_electrode(prj, bi, kind, None);
+                steps.push(Step::AddElectrode(b, kind));
             }
         }
     });
     let busbars = solar::cabling::earthing_busbars(prj);
     let lengths: Vec<f32> = prj.layout.buildings[bi].electrodes.iter().map(|e| earthing::length(&earthing::paths(prj, &poses, bi, e))).collect();
-    let b = &mut prj.layout.buildings[bi];
-    if b.electrodes.is_empty() {
+    let bd = &mut site.buildings[bi];
+    if bd.electrodes.is_empty() {
         ui.weak(tr("No earth electrode yet: a foundation earth electrode in the foundation slab, a ring earth electrode round the walls or earth rods."));
     }
-    let mut remove = None;
-    for (k, e) in b.electrodes.iter_mut().enumerate() {
+    for (k, e) in bd.electrodes.iter_mut().enumerate() {
+        let was = e.clone();
         ui.horizontal_wrapped(|ui| {
             ui.add_space(14.0);
             ui.add(egui::TextEdit::singleline(&mut e.name).desired_width(30.0));
@@ -433,21 +1120,19 @@ pub fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
             .response
             .on_hover_text(tr("Main earthing busbar (device) it is connected to; empty: none"));
             if icons::button(ui, Icon::Delete, tr("Delete earth electrode")).clicked() {
-                remove = Some(k);
+                steps.push(Step::RemoveElectrode(b, At::new(k, e.id)));
             }
         });
-        *e = earthing::checked(e.clone());
-    }
-    if let Some(k) = remove {
-        b.electrodes.remove(k);
+        checked_if_changed(e, &was, earthing::checked);
     }
     // The lightning protection system.
-    let mut on = b.lightning.is_some();
+    let was = bd.lightning.clone();
+    let mut on = bd.lightning.is_some();
     ui.horizontal_wrapped(|ui| {
         if ui.checkbox(&mut on, tr("Lightning protection")).on_hover_text(tr("Air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors along the outer walls with test joints, ending on the earth electrodes")).changed() {
-            b.lightning = on.then(panel::Lightning::default);
+            steps.push(Step::Lightning(b, on));
         }
-        let Some(lp) = b.lightning.as_mut() else { return };
+        let Some(lp) = bd.lightning.as_mut() else { return };
         egui::ComboBox::from_id_salt(("bldlpsclass", bi)).selected_text(tr_fmt!("Class {}", lightning::class_name(lp.class))).show_ui(ui, |ui| {
             for c in 1..=4u8 {
                 ui.selectable_value(&mut lp.class, c, tr_fmt!("Class {}", lightning::class_name(c)));
@@ -458,14 +1143,10 @@ pub fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
         ui.label(tr("Down conductors"));
         ui.add(egui::DragValue::new(&mut lp.down_conductors).range(0..=200).clamp_existing_to_range(false)).on_hover_text(tr("Number of down conductors (0: as many as the class needs for the walls)"));
         if icons::text_button(ui, Icon::Plus, tr("Air-termination rod")).on_hover_text(tr("On the roof, joined to the air-termination conductors; move it to its place")).clicked() {
-            let middle = b.roofs.first().map_or([0.0, 0.0], |r| [r.x + r.width / 2.0, r.z + r.depth / 2.0]);
-            let id = lp.rods.iter().map(|r| r.id).max().unwrap_or_default() + 1;
-            let name = (1..).map(|k| format!("F{k}")).find(|c| !lp.rods.iter().any(|r| &r.name == c)).unwrap_or_default();
-            lp.rods.push(panel::AirRod { id, name, x: middle[0], z: middle[1], ..Default::default() });
+            steps.push(Step::AddAirRod(b));
         }
     });
-    let Some(lp) = b.lightning.as_mut() else { return };
-    let mut gone = None;
+    let (Some(lp), Some(was)) = (bd.lightning.as_mut(), was) else { return };
     for (k, r) in lp.rods.iter_mut().enumerate() {
         ui.horizontal_wrapped(|ui| {
             ui.add_space(14.0);
@@ -474,14 +1155,11 @@ pub fn earthing_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
             ui.add(egui::DragValue::new(&mut r.z).speed(10.0).prefix("z ").suffix(" mm"));
             ui.add(egui::DragValue::new(&mut r.height).speed(10.0).range(100.0..=20_000.0).clamp_existing_to_range(false).suffix(" mm")).on_hover_text(tr("Height of the rod above the covering"));
             if icons::button(ui, Icon::Delete, tr("Delete air-termination rod")).clicked() {
-                gone = Some(k);
+                steps.push(Step::RemoveAirRod(b, At::new(k, r.id)));
             }
         });
     }
-    if let Some(k) = gone {
-        lp.rods.remove(k);
-    }
-    *lp = lightning::checked(lp.clone());
+    checked_if_changed(lp, &was, lightning::checked);
     if let Some(g) = lightning::geometry(prj, &poses, bi) {
         let len = (g.length(lightning::LpsKind::AirTermination) + g.length(lightning::LpsKind::Roof) + g.length(lightning::LpsKind::Down)) / 1000.0;
         ui.weak(tr_fmt!("{} down conductors with test joints, {} m of conductors", g.count(lightning::LpsKind::Down), format!("{len:.1}")));
@@ -510,7 +1188,7 @@ pub const CRS_EXAMPLE: &str = "EPSG:25832";
 /// The plot: its name, its boundary (drawn in the site plan) and the reference point
 /// with its coordinates; gives the tool of the site plan to choose.
 #[allow(clippy::too_many_lines)]
-pub fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
+pub fn plot_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, steps: &mut Vec<Step>) -> Option<SiteTool> {
     let mut tool = None;
     let outside: Vec<String> = plot::outside(prj)
         .into_iter()
@@ -520,7 +1198,7 @@ pub fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
             plot::Standing::PvArray(k) => prj.layout.plot.solar[k].name.clone(),
         })
         .collect();
-    let p = &mut prj.layout.plot;
+    let p = &mut site.plot;
     egui::CollapsingHeader::new(RichText::new(tr("Plot")).strong()).id_salt("bldplot").default_open(true).show(ui, |ui| {
         egui::Grid::new("bldplotgrid").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
             ui.label(tr("Name"));
@@ -537,7 +1215,7 @@ pub fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
                     tool = Some(SiteTool::Boundary);
                 }
                 if !p.outline.is_empty() && icons::button(ui, Icon::Delete, tr("Remove the boundary")).clicked() {
-                    p.outline.clear();
+                    steps.push(Step::RemoveBoundary);
                 }
             });
             ui.end_row();
@@ -552,10 +1230,10 @@ pub fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
             }
             if p.reference.is_none() {
                 if icons::text_button(ui, Icon::Plus, tr("At the origin")).on_hover_text(tr("A reference point at the origin of the plant")).clicked() {
-                    p.reference = Some(GeoReference::default());
+                    steps.push(Step::Reference(true));
                 }
             } else if icons::button(ui, Icon::Delete, tr("Remove the reference point")).clicked() {
-                p.reference = None;
+                steps.push(Step::Reference(false));
             }
         });
         let Some(r) = &mut p.reference else {
@@ -615,32 +1293,26 @@ pub fn plot_section(ui: &mut egui::Ui, prj: &mut Project) -> Option<SiteTool> {
     tool
 }
 
-pub fn building_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi: usize) {
-    let mut remove = false;
+pub fn building_section(ui: &mut egui::Ui, site: &mut Layout, b: At, steps: &mut Vec<Step>) {
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Building")).strong());
         if icons::button(ui, Icon::Delete, tr("Delete building; its rooms stay where they stand")).clicked() {
-            remove = true;
+            steps.push(Step::RemoveBuilding(b));
         }
     });
-    if remove {
-        bld::remove_building(prj, bi);
-        st.sel = bi.saturating_sub(1);
-        return;
-    }
-    let b = &mut prj.layout.buildings[bi];
+    let bd = &mut site.buildings[b.row];
     egui::Grid::new("bldprops").num_columns(2).spacing([10.0, 5.0]).show(ui, |ui| {
         ui.label(tr("Location"));
-        ui.text_edit_singleline(&mut b.name);
+        ui.text_edit_singleline(&mut bd.name);
         ui.end_row();
         ui.label(tr("Description"));
-        ui.text_edit_singleline(&mut b.description);
+        ui.text_edit_singleline(&mut bd.description);
         ui.end_row();
         ui.label(tr("Place in the plant"));
         ui.horizontal(|ui| {
-            ui.add(egui::DragValue::new(&mut b.site.x).speed(50.0).prefix("x ").suffix(" mm"));
-            ui.add(egui::DragValue::new(&mut b.site.z).speed(50.0).prefix("z ").suffix(" mm"));
-            ui.add(egui::DragValue::new(&mut b.site.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
+            ui.add(egui::DragValue::new(&mut bd.site.x).speed(50.0).prefix("x ").suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut bd.site.z).speed(50.0).prefix("z ").suffix(" mm"));
+            ui.add(egui::DragValue::new(&mut bd.site.angle).speed(1.0).range(-360.0..=360.0).clamp_existing_to_range(false).suffix(" °"));
         })
         .response
         .on_hover_text(tr("Origin of the building's floor plan in the plant; its rooms move with it"));
@@ -648,29 +1320,20 @@ pub fn building_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut Buildings
     });
 }
 
-#[allow(clippy::too_many_lines)]
-pub fn levels_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi: usize) {
+pub fn levels_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, b: At, steps: &mut Vec<Step>, changes: &mut Vec<Change>) {
+    let bi = b.row;
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Levels")).strong());
         if icons::text_button(ui, Icon::Plus, tr("Level on top")).clicked() {
-            if let Err(e) = bld::add_level(prj, bi, None, None, None) {
-                st.status = e;
-            }
+            steps.push(Step::AddLevel { building: b, basement: false });
         }
         if icons::text_button(ui, Icon::Plus, tr("Basement")).on_hover_text(tr("A level below the lowest one")).clicked() {
-            let low = prj.layout.buildings[bi].levels.first().map_or(0.0, |l| l.elevation);
-            if let Err(e) = bld::add_level(prj, bi, None, Some(low - bld::LEVEL_HEIGHT), None) {
-                st.status = e;
-            }
+            steps.push(Step::AddLevel { building: b, basement: true });
         }
     });
-    let free_rooms: Vec<(usize, String)> = panel::rooms(&prj.layout).into_iter().filter(|&r| prj.layout.enclosures[r].level == 0).map(|r| (r, prj.layout.enclosures[r].name.clone())).collect();
-    let mut change: Option<(u64, Option<f32>, Option<f32>)> = None;
-    let mut remove = None;
-    let mut new_room = None;
-    let mut put: Option<(usize, u64)> = None;
-    let mut take_out = None;
-    let levels = prj.layout.buildings[bi].levels.clone();
+    let room = |r: usize| At::new(r, prj.layout.enclosures[r].id);
+    let free_rooms: Vec<(At, String)> = panel::rooms(&prj.layout).into_iter().filter(|&r| prj.layout.enclosures[r].level == 0).map(|r| (room(r), prj.layout.enclosures[r].name.clone())).collect();
+    let levels = &prj.layout.buildings[bi].levels;
     egui::Grid::new("bldlevels").num_columns(5).striped(true).spacing([10.0, 4.0]).show(ui, |ui| {
         ui.label(RichText::new(tr("Name")).weak());
         ui.label(RichText::new(tr("Floor above ground")).weak());
@@ -680,89 +1343,68 @@ pub fn levels_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi
         ui.end_row();
         for (k, l) in levels.iter().enumerate().rev() {
             // The name is edited in place (designations, not checked while typing).
-            ui.add(egui::TextEdit::singleline(&mut prj.layout.buildings[bi].levels[k].name).desired_width(60.0));
+            ui.add(egui::TextEdit::singleline(&mut site.buildings[bi].levels[k].name).desired_width(60.0));
             let mut elevation = l.elevation;
             if ui.add(egui::DragValue::new(&mut elevation).speed(50.0).suffix(" mm")).changed() {
-                change = Some((l.id, Some(elevation), None));
+                changes.push(Change::Level { building: b, id: l.id, elevation: Some(elevation), height: None });
             }
             let mut height = l.height;
             if ui.add(egui::DragValue::new(&mut height).speed(50.0).range(1000.0..=50_000.0).clamp_existing_to_range(false).suffix(" mm")).changed() {
-                change = Some((l.id, None, Some(height)));
+                changes.push(Change::Level { building: b, id: l.id, elevation: None, height: Some(height) });
             }
             ui.horizontal(|ui| {
                 for r in bld::rooms_on(&prj.layout, l.id) {
                     ui.label(prj.layout.enclosures[r].name.as_str());
                     if icons::button(ui, Icon::Close, tr("Take the room out of the building; it stays where it stands")).clicked() {
-                        take_out = Some(r);
+                        steps.push(Step::TakeOutRoom(room(r)));
                     }
                 }
                 if icons::button(ui, Icon::Wall, tr("New room on this level")).clicked() {
-                    new_room = Some(l.id);
+                    steps.push(Step::AddRoom(l.id));
                 }
                 if !free_rooms.is_empty() {
                     egui::ComboBox::from_id_salt(("bldput", l.id)).selected_text(tr("Put a room here")).width(140.0).show_ui(ui, |ui| {
                         for (r, n) in &free_rooms {
                             if ui.selectable_label(false, n.as_str()).clicked() {
-                                put = Some((*r, l.id));
+                                steps.push(Step::PutRoom(*r, l.id));
                             }
                         }
                     });
                 }
             });
             if icons::button(ui, Icon::Delete, tr("Delete level; its rooms stay where they stand")).clicked() {
-                remove = Some(l.id);
+                steps.push(Step::RemoveLevel(b, l.id));
             }
             ui.end_row();
         }
     });
-    let result = if let Some((id, elevation, height)) = change {
-        bld::set_level(prj, bi, id, None, elevation, height)
-    } else if let Some(id) = remove {
-        bld::remove_level(prj, bi, id)
-    } else if let Some(level) = new_room {
-        let name = panel::free_name(&prj.layout, "+ROOM");
-        bld::add_room(prj, &name, Some(level)).map(|_| ())
-    } else if let Some((r, level)) = put {
-        bld::set_room_level(prj, r, Some(level), None)
-    } else if let Some(r) = take_out {
-        bld::set_room_level(prj, r, None, None)
-    } else {
-        Ok(())
-    };
-    match result {
-        Ok(()) if change.is_some() || remove.is_some() || new_room.is_some() || put.is_some() || take_out.is_some() => st.status.clear(),
-        Ok(()) => {}
-        Err(e) => st.status = e,
-    }
     ui.weak(tr("A room on a level stands at its place in the building's floor plan (Layout space › room properties); without one next to the other rooms of the level."));
 }
 
-pub fn shafts_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
+pub fn shafts_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, b: At, steps: &mut Vec<Step>) {
+    let bi = b.row;
     let poses = panel::site_poses(prj);
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Shafts")).strong());
         if icons::text_button(ui, Icon::Plus, tr("New shaft")).on_hover_text(tr("Through all levels; move it to its place in the building's floor plan")).clicked() {
-            let b = &prj.layout.buildings[bi];
-            let (lo, hi) = (b.levels.first().map_or(0, |l| l.id), b.levels.last().map_or(0, |l| l.id));
-            let _ = bld::add_shaft(prj, bi, None, 0.0, 0.0, bld::SHAFT_SIZE, bld::SHAFT_SIZE, lo, hi);
+            steps.push(Step::AddShaft(b));
         }
     });
-    let b = &prj.layout.buildings[bi];
-    if b.shafts.is_empty() {
+    let was = &prj.layout.buildings[bi];
+    if was.shafts.is_empty() {
         ui.weak(tr("No shaft yet: cables, tubes and pipes run through shafts from level to level."));
         return;
     }
-    let joins: Vec<String> = b.shafts.iter().map(|s| bld::shaft_rooms(prj, &poses, bi, s).into_iter().map(|r| prj.layout.enclosures[r].name.clone()).collect::<Vec<_>>().join(", ")).collect();
-    let levels: Vec<(u64, String)> = b.levels.iter().map(|l| (l.id, l.name.clone())).collect();
+    let joins: Vec<String> = was.shafts.iter().map(|s| bld::shaft_rooms(prj, &poses, bi, s).into_iter().map(|r| prj.layout.enclosures[r].name.clone()).collect::<Vec<_>>().join(", ")).collect();
+    let levels: Vec<(u64, String)> = was.levels.iter().map(|l| (l.id, l.name.clone())).collect();
     let level_name = |id: u64| levels.iter().find(|l| l.0 == id).map_or_else(String::new, |l| l.1.clone());
-    let mut remove = None;
-    let b = &mut prj.layout.buildings[bi];
+    let bd = &mut site.buildings[bi];
     egui::Grid::new("bldshafts").num_columns(6).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
         for t in [tr("Name"), tr("Place"), tr("Size"), tr("Levels"), tr("Joins"), ""] {
             ui.label(RichText::new(t).weak());
         }
         ui.end_row();
-        for (k, s) in b.shafts.iter_mut().enumerate() {
+        for (k, s) in bd.shafts.iter_mut().enumerate() {
             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(50.0));
             ui.horizontal(|ui| {
                 ui.add(egui::DragValue::new(&mut s.x).speed(10.0).prefix("x ").suffix(" mm"));
@@ -787,19 +1429,17 @@ pub fn shafts_section(ui: &mut egui::Ui, prj: &mut Project, bi: usize) {
                 ui.label(joins[k].as_str());
             }
             if icons::button(ui, Icon::Delete, tr("Delete shaft")).clicked() {
-                remove = Some(k);
+                steps.push(Step::RemoveShaft(b, At::new(k, s.id)));
             }
             ui.end_row();
         }
     });
-    if let Some(k) = remove {
-        b.shafts.remove(k);
-    }
-    // Levels chosen from the top down are turned round.
-    let shafts: Vec<_> = b.shafts.clone();
-    for (k, s) in shafts.into_iter().enumerate() {
-        if let Ok(s) = bld::checked_shaft(b, s) {
-            b.shafts[k] = s;
+    // Levels chosen from the top down are turned round, in a shaft changed.
+    for k in 0..bd.shafts.len() {
+        if !same(&bd.shafts[k], &was.shafts[k]) {
+            if let Ok(s) = bld::checked_shaft(bd, bd.shafts[k].clone()) {
+                bd.shafts[k] = s;
+            }
         }
     }
 }
@@ -814,7 +1454,8 @@ pub fn level_combo(ui: &mut egui::Ui, id_source: impl std::hash::Hash + std::fmt
     });
 }
 
-pub fn stairs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi: usize) {
+pub fn stairs_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, st: &mut BuildingsUi, b: At, steps: &mut Vec<Step>) {
+    let bi = b.row;
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Stairs")).strong());
         egui::ComboBox::from_id_salt("bldstairkind").selected_text(tr(st.stair_kind.title())).show_ui(ui, |ui| {
@@ -823,28 +1464,23 @@ pub fn stairs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi
             }
         });
         if icons::text_button(ui, Icon::Plus, tr("New stair")).on_hover_text(tr("From the lowest level up to the next one; move it to its place in the building's floor plan")).clicked() {
-            let bottom = prj.layout.buildings[bi].levels.first().map_or(0, |l| l.id);
-            match stairs::add_stair(prj, bi, st.stair_kind, 0.0, 0.0, bottom, None) {
-                Ok(_) => st.status.clear(),
-                Err(e) => st.status = e,
-            }
+            steps.push(Step::AddStair(b, st.stair_kind));
         }
     });
-    let b = &prj.layout.buildings[bi];
-    if b.stairs.is_empty() {
+    let was = &prj.layout.buildings[bi];
+    if was.stairs.is_empty() {
         ui.weak(tr("No stair yet: stairs lead from the floor of one level up to the floor of another."));
         return;
     }
-    let levels: Vec<(u64, String)> = b.levels.iter().map(|l| (l.id, l.name.clone())).collect();
-    let steps: Vec<String> = b.stairs.iter().map(|s| stairs::geometry(b, s).map_or_else(|| tr("no valid levels").to_string(), |g| tr_fmt!("{} × {} mm", g.risers, format!("{:.0}", g.rise)))).collect();
-    let mut remove = None;
-    let b = &mut prj.layout.buildings[bi];
+    let levels: Vec<(u64, String)> = was.levels.iter().map(|l| (l.id, l.name.clone())).collect();
+    let risers: Vec<String> = was.stairs.iter().map(|s| stairs::geometry(was, s).map_or_else(|| tr("no valid levels").to_string(), |g| tr_fmt!("{} × {} mm", g.risers, format!("{:.0}", g.rise)))).collect();
+    let bd = &mut site.buildings[bi];
     egui::Grid::new("bldstairs").num_columns(7).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
         for t in [tr("Name"), tr("Kind"), tr("Foot"), tr("Width / going"), tr("Levels"), tr("Risers"), ""] {
             ui.label(RichText::new(t).weak());
         }
         ui.end_row();
-        for (k, s) in b.stairs.iter_mut().enumerate() {
+        for (k, s) in bd.stairs.iter_mut().enumerate() {
             ui.add(egui::TextEdit::singleline(&mut s.name).desired_width(40.0));
             ui.horizontal(|ui| {
                 egui::ComboBox::from_id_salt(("bldstair", k)).selected_text(tr(s.kind.title())).width(120.0).show_ui(ui, |ui| {
@@ -875,19 +1511,17 @@ pub fn stairs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi
                 level_combo(ui, ("bldstairbot", k), &levels, &mut s.bottom);
                 level_combo(ui, ("bldstairtop", k), &levels, &mut s.top);
             });
-            ui.label(steps[k].as_str());
+            ui.label(risers[k].as_str());
             if icons::button(ui, Icon::Delete, tr("Delete stair")).clicked() {
-                remove = Some(k);
+                steps.push(Step::RemoveStair(b, At::new(k, s.id)));
             }
             ui.end_row();
         }
     });
-    if let Some(k) = remove {
-        b.stairs.remove(k);
-    }
 }
 
-pub fn roofs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, bi: usize) {
+pub fn roofs_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, st: &mut BuildingsUi, b: At, steps: &mut Vec<Step>) {
+    let bi = b.row;
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Roofs")).strong());
         egui::ComboBox::from_id_salt("bldroofshape").selected_text(tr(st.roof_shape.title())).show_ui(ui, |ui| {
@@ -896,10 +1530,7 @@ pub fn roofs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi,
             }
         });
         if icons::text_button(ui, Icon::Plus, tr("New roof")).on_hover_text(tr("Over the rooms of the building with its eaves on top of the highest level")).clicked() {
-            match roofs::add_roof(prj, bi, st.roof_shape) {
-                Ok(_) => st.status.clear(),
-                Err(e) => st.status = e,
-            }
+            steps.push(Step::AddRoof(b, st.roof_shape));
         }
     });
     if prj.layout.buildings[bi].roofs.is_empty() {
@@ -918,18 +1549,14 @@ pub fn roofs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi,
         })
         .collect();
     let view = PvView::of(prj);
-    let mut asked: Vec<(usize, RoofAsks)> = Vec::new();
-    for (k, r) in prj.layout.buildings[bi].roofs.iter_mut().enumerate() {
+    for (k, r) in site.buildings[bi].roofs.iter_mut().enumerate() {
+        let was = r.clone();
         let asks = ui.group(|ui| roof_editor(ui, r, k, &view, false)).inner;
-        *r = roofs::checked_roof(r.clone());
-        asked.push((k, asks));
-    }
-    // Back to front, so that removing a roof leaves the indices of the others.
-    for (k, asks) in asked.into_iter().rev() {
-        apply_roof_asks(prj, bi, k, &asks, None);
+        checked_if_changed(r, &was, roofs::checked_roof);
+        steps.extend(asks.steps(RoofAt { building: b, roof: At::new(k, r.id) }, None));
     }
     if prj.layout.buildings.iter().flat_map(|b| &b.roofs).any(|r| !r.solar.is_empty()) {
-        pv_design_row(ui, prj);
+        pv_design_row(ui, &mut site.pv_design);
     }
     if !sloped.is_empty() {
         ui.label(RichText::new(tr("Rooms under sloped ceilings (lowest – highest ceiling)")).weak());
@@ -940,30 +1567,38 @@ pub fn roofs_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi,
 }
 
 /// What was asked of a roof in its editor: to remove it, to add a roof window or a PV
-/// array, to add a string to one of its arrays (its index).
-#[derive(Default)]
+/// array, to remove one of its windows, and what was asked of its arrays.
+#[derive(Debug, Default)]
 pub struct RoofAsks {
     pub remove: bool,
     pub window: bool,
     pub pv: bool,
-    pub string: Option<usize>,
+    pub remove_window: Option<At>,
+    pub arrays: Vec<(At, ArrayAsks)>,
 }
 
-/// Does what was asked of roof `k` of building `bi`; `at`: where a new roof window or PV
-/// array goes (the building's floor plan), otherwise where they go by default. The id of
-/// a new PV array.
-pub fn apply_roof_asks(prj: &mut Project, bi: usize, k: usize, asks: &RoofAsks, at: Option<[f32; 2]>) -> Option<u64> {
-    if asks.remove {
-        prj.layout.buildings[bi].roofs.remove(k);
-        return None;
+impl RoofAsks {
+    /// The steps of what was asked of the roof `roof`; `at`: where a new roof window or
+    /// PV array goes (the building's floor plan), otherwise where they go by default.
+    pub fn steps(self, roof: RoofAt, at: Option<[f32; 2]>) -> Vec<Step> {
+        if self.remove {
+            return vec![Step::RemoveRoof(roof)];
+        }
+        let mut out = Vec::new();
+        if self.window {
+            out.push(Step::AddRoofWindow(roof, at));
+        }
+        if let Some(w) = self.remove_window {
+            out.push(Step::RemoveRoofWindow(roof, w));
+        }
+        for (array, asks) in self.arrays {
+            out.extend(asks.steps(ArrayAt { roof: Some(roof), array }));
+        }
+        if self.pv {
+            out.push(Step::AddPvArray(Some(roof), at));
+        }
+        out
     }
-    if asks.window {
-        let _ = roofs::add_window(prj, bi, k, at);
-    }
-    if let Some(index) = asks.string {
-        let _ = strings::add_string(prj, solar::ArrayRef { roof: Some((bi, k)), index });
-    }
-    if asks.pv { solar::add_array(prj, bi, k, at).ok() } else { None }
 }
 
 /// A roof: its name, shape, the rectangle it covers, eaves, pitch, overhang and
@@ -1021,7 +1656,6 @@ pub fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvVi
             asks.window = true;
         }
     });
-    let mut gone = None;
     for (w_k, w) in r.windows.iter_mut().enumerate() {
         ui.horizontal(|ui| {
             ui.add_space(14.0);
@@ -1031,12 +1665,9 @@ pub fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvVi
             ui.add(egui::DragValue::new(&mut w.length).speed(5.0).range(200.0..=5000.0).clamp_existing_to_range(false).prefix("l ").suffix(" mm"))
                 .on_hover_text(tr("Width along the eaves and length up the slope"));
             if icons::button(ui, Icon::Delete, tr("Delete roof window")).clicked() {
-                gone = Some(w_k);
+                asks.remove_window = Some(At::new(w_k, w.id));
             }
         });
-    }
-    if let Some(w_k) = gone {
-        r.windows.remove(w_k);
     }
     ui.horizontal_wrapped(|ui| {
         ui.label(RichText::new(tr("PV arrays")).weak());
@@ -1044,23 +1675,22 @@ pub fn roof_editor(ui: &mut egui::Ui, r: &mut panel::Roof, k: usize, view: &PvVi
             asks.pv = true;
         }
     });
-    asks.string = pv_arrays(ui, &mut r.solar, false, view);
+    asks.arrays = pv_arrays(ui, &mut r.solar, false, view);
     asks
 }
 
-pub fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi) {
+pub fn links_section(ui: &mut egui::Ui, prj: &Project, site: &mut Layout, st: &mut BuildingsUi, steps: &mut Vec<Step>) {
     ui.label(RichText::new(tr("Links between buildings")).strong());
     let choices = entry_choices(prj);
     let poses = panel::site_poses(prj);
     let lengths: Vec<Option<f32>> = prj.layout.site_links.iter().map(|l| bld::site_link_length(prj, &poses, l)).collect();
-    let mut remove = None;
-    if !prj.layout.site_links.is_empty() {
+    if !site.site_links.is_empty() {
         egui::Grid::new("bldlinks").num_columns(6).striped(true).spacing([8.0, 4.0]).show(ui, |ui| {
             for t in [tr("Name"), tr("Kind"), tr("From"), tr("To"), tr("Length"), ""] {
                 ui.label(RichText::new(t).weak());
             }
             ui.end_row();
-            for (k, l) in prj.layout.site_links.iter_mut().enumerate() {
+            for (k, l) in site.site_links.iter_mut().enumerate() {
                 ui.add(egui::TextEdit::singleline(&mut l.name).desired_width(50.0));
                 egui::ComboBox::from_id_salt(("bldlinkkind", k)).selected_text(l.kind.title()).show_ui(ui, |ui| {
                     for kind in LinkKind::ALL {
@@ -1081,14 +1711,11 @@ pub fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi)
                     }
                 });
                 if icons::button(ui, Icon::Delete, tr("Delete link")).clicked() {
-                    remove = Some(k);
+                    steps.push(Step::RemoveLink(At::new(k, l.id)));
                 }
                 ui.end_row();
             }
         });
-    }
-    if let Some(k) = remove {
-        prj.layout.site_links.remove(k);
     }
     if choices.len() < 2 {
         ui.weak(tr("A link joins two building entries: add building entries to the outer walls of rooms in different buildings (Layout space › Building entry)."));
@@ -1108,10 +1735,7 @@ pub fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi)
             }
         });
         if icons::text_button(ui, Icon::Plus, tr("Link")).on_hover_text(tr("Cables, tubes and pipes are routed through it from one building to the other")).clicked() {
-            match bld::add_site_link(prj, st.link.0, st.link.1, st.kind, Vec::new(), None) {
-                Ok(_) => st.status.clear(),
-                Err(e) => st.status = e,
-            }
+            steps.push(Step::AddLink { from: st.link.0, to: st.link.1, kind: st.kind });
         }
     });
 }
@@ -1122,14 +1746,14 @@ pub fn links_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi)
 /// shown and its installation. The tab of the floor plans on paper and of the
 /// installation show their settings above it, for a level (the first one when all were
 /// shown); gives the level a floor plan file is to be opened for.
-pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut BuildingsUi, an: &openecraft_core::analysis::Analysis, folder: Option<&std::path::Path>, ref_action: &mut Option<super::ref_drawings_ui::RefAction>) -> Option<u64> {
+#[allow(clippy::too_many_arguments)]
+pub fn site_plan_section(ui: &mut egui::Ui, prj: &Project, st: &mut BuildingsUi, an: &openecraft_core::analysis::Analysis, folder: Option<&std::path::Path>, ref_action: &mut Option<super::ref_drawings_ui::RefAction>, steps: &mut Vec<Step>, changes: &mut Vec<Change>) -> Option<u64> {
     let layout = &prj.layout;
     let b = layout.buildings.get(st.sel)?;
     let one_level = matches!(st.tab, Tab::FloorPlan | Tab::Installation);
     if one_level && !b.levels.iter().any(|l| l.id == st.level) {
         st.level = b.levels.first().map_or(0, |l| l.id);
     }
-    let mut new_page = false;
     ui.horizontal(|ui| {
         ui.label(RichText::new(tr("Site plan")).strong());
         let shown = b.levels.iter().find(|l| l.id == st.level).map_or_else(|| tr("All levels").to_string(), |l| l.name.clone());
@@ -1141,18 +1765,15 @@ pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut Building
                 ui.selectable_value(&mut st.level, l.id, l.name.as_str());
             }
         });
-        new_page = st.tab == Tab::Installation && st.level != 0 && ui.button(tr("New installation plan page")).on_hover_text(tr("A page with the installation plan of this level for printing and the PDF export")).clicked();
+        if st.tab == Tab::Installation && st.level != 0 && ui.button(tr("New installation plan page")).on_hover_text(tr("A page with the installation plan of this level for printing and the PDF export")).clicked() {
+            steps.push(Step::InstallationPage(st.level));
+        }
     });
-    if new_page {
-        let at = prj.pages.len();
-        let i = openecraft_core::ops::add_page(prj, PageKind::InstallationPlan(st.level), at);
-        st.status = tr_fmt!("Page {} added", prj.pages[i].name);
-    }
 
     let mut open = None;
     match st.tab {
         Tab::FloorPlan if st.level != 0 => {
-            if st.floor.section(ui, prj, st.level) {
+            if st.floor.section(ui, prj, st.level, steps, changes) {
                 open = Some(st.level);
             }
             ui.separator();
@@ -1160,7 +1781,7 @@ pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut Building
             ui.separator();
         }
         Tab::Installation if st.level != 0 => {
-            st.inst.section(ui, prj, an);
+            st.inst.section(ui, prj, an, steps);
             ui.separator();
         }
         _ => {}
@@ -1173,14 +1794,15 @@ pub fn site_plan_section(ui: &mut egui::Ui, prj: &mut Project, st: &mut Building
     let (resp, size) = st.floor.site_plan(ui, prj, st.sel, st.level, installing);
     if st.level != 0 {
         if installing {
-            st.inst.overlay(ui, prj, &resp, size, st.sel, st.level);
+            st.inst.overlay(ui, prj, &resp, size, st.sel, st.level, steps);
         } else {
             st.inst.paint(ui, prj, an, size, st.sel, st.level);
         }
     }
-    st.floor.take_area(prj, st.level);
+    st.floor.take_area(prj, st.level, steps);
     open
 }
+
 
 /// Metres with one decimal.
 pub fn metres(mm: f32) -> String {
