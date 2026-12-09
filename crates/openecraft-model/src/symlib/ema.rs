@@ -1034,12 +1034,7 @@ pub fn install(symbols: &mut Vec<UserSymbol>, variants: &[Variant]) -> usize {
             continue;
         }
         if let Some(old) = symbols.iter_mut().find(|s| s.key == symbol.key) {
-            if old.ema_revision != symbol.ema_revision
-                && unedited(old)
-                && old.pins == symbol.pins
-                && old.bridges == symbol.bridges
-                && compatible_function(old, symbol)
-            {
+            if refreshes(old, symbol) {
                 *old = symbol.clone();
             }
             continue;
@@ -1048,6 +1043,21 @@ pub fn install(symbols: &mut Vec<UserSymbol>, variants: &[Variant]) -> usize {
         added += 1;
     }
     added
+}
+
+/// Whether [`install`] would change `symbols`: a definition of the variants is missing, or an unedited one is older and
+/// would be refreshed. Reads only.
+pub fn install_changes(symbols: &[UserSymbol], variants: &[Variant]) -> bool {
+    variants
+        .iter()
+        .flat_map(Variant::definitions)
+        .filter(|symbol| !(symbol.prims.is_empty() && symbol.pins.is_empty()))
+        .any(|symbol| symbols.iter().find(|s| s.key == symbol.key).is_none_or(|old| refreshes(old, symbol)))
+}
+
+/// Whether [`install`] replaces the definition `old` by `new`: unedited, older, and every electrical endpoint preserved.
+fn refreshes(old: &UserSymbol, new: &UserSymbol) -> bool {
+    old.ema_revision != new.ema_revision && unedited(old) && old.pins == new.pins && old.bridges == new.bridges && compatible_function(old, new)
 }
 
 /// Explicit reimport can add newly understood pins to an unedited definition.
