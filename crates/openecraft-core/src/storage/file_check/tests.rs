@@ -52,6 +52,12 @@ fn first_page(files: &Files) -> String {
     files.keys().find(|name| page_stem(name).is_some()).unwrap().clone()
 }
 
+/// The page files with symbols and wires.
+fn drawn_pages(files: &Files) -> Vec<String> {
+    let drawn = |name: &&String| page_stem(name).is_some() && ["symbols", "wires"].iter().all(|key| read(files, name)[key].as_array().is_some_and(|list| !list.is_empty()));
+    files.keys().filter(drawn).cloned().collect()
+}
+
 #[test]
 fn the_demo_and_the_examples_have_no_findings() {
     let mut projects = vec![("demo".to_string(), demo_project())];
@@ -104,7 +110,7 @@ fn malformed_ids_are_named() {
     record["id"] = json!(parse_id_key(hkey).unwrap() + 1);
     write(&mut files, &harnesses, &group);
     // An ID written as a fraction and one below zero.
-    let page = first_page(&files);
+    let page = drawn_pages(&files)[0].clone();
     let mut pg = read(&files, &page);
     pg["symbols"][0]["id"] = json!(2.5);
     pg["wires"][0]["id"] = json!(-4);
@@ -122,7 +128,7 @@ fn malformed_ids_are_named() {
 #[test]
 fn an_id_used_twice_is_named_at_each_place() {
     let mut files = demo();
-    let pages: Vec<String> = files.keys().filter(|name| page_stem(name).is_some()).take(2).cloned().collect();
+    let pages = drawn_pages(&files);
     let (mut a, b) = (read(&files, &pages[0]), read(&files, &pages[1]));
     let id = b["symbols"][0]["id"].as_u64().unwrap();
     a["symbols"][0]["id"] = json!(id);

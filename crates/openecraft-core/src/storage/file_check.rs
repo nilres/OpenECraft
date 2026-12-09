@@ -444,7 +444,7 @@ impl Check<'_> {
             if page_stem(name).is_some() || name == "data/report_blocks.json" || name == "data/preplanning.json" {
                 tree.walk(&mut |node| {
                     if let (Some(id), 1) = (node.get("id").and_then(number).and_then(id_of), node.members().len()) {
-                        if !rows.contains(&id) {
+                        if id != 0 && !rows.contains(&id) {
                             missing.push((name, node_line(node, "id"), id, ROW));
                         }
                     }
