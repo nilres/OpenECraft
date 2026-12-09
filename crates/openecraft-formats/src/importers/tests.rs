@@ -208,6 +208,36 @@ fn what_is_not_imported_is_said() {
 }
 
 #[test]
+fn the_parts_of_the_export_are_imported() {
+    let text = EXPORT.replace(
+        "</EplanPxfRoot>",
+        "<O117 A1=\"117/901\"><P11 P22001=\"ACME.RELAY-1\" P22002=\"RELAY\" P22007=\"ACME\"/><S99x5 A3=\"0\"/></O117>\n\
+         <O117 A1=\"117/902\"><P11 P22001=\"ACME.KONTAKTOR-1\" P22003=\"K-24\" P22007=\"ACME\"/></O117>\n\
+         </EplanPxfRoot>",
+    );
+    let imported = import_export(&text).unwrap();
+    let parts = &imported.project.parts;
+    assert_eq!(parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["ACME.RELAY-1", "ACME.KONTAKTOR-1"]);
+    assert!(parts.iter().all(|p| p.manufacturer == "ACME" && p.functions.is_empty()));
+    assert!(imported.left_out.iter().any(|s| s.starts_with("2 parts of the project")), "{:?}", imported.left_out);
+}
+
+#[test]
+fn the_devices_are_linked_to_the_parts_their_functions_name() {
+    let text = EXPORT
+        .replace(r#"<P150 P20013="H" P20014="2"/>"#, r#"<P11 P20100_1="ACME.RELAY-1" P20101_1="2" P20100_2="ACME.KONTAKTOR-1"/><P150 P20013="H" P20014="2"/>"#)
+        .replace(r#"<P150 P20013="H" P20014="5"/>"#, r#"<P11 P20100_1="ACME.RELAY-1"/><P150 P20013="H" P20014="5"/>"#);
+    let imported = import_export(&text).unwrap();
+    let parts = |tag: &str| {
+        imported.project.devices.get(tag).map(|d| d.parts.iter().map(|p| (p.number.as_str(), p.count)).collect::<Vec<_>>())
+    };
+    assert_eq!(parts("-H2").unwrap(), [("ACME.RELAY-1", 2), ("ACME.KONTAKTOR-1", 1)]);
+    assert_eq!(parts("-H5").unwrap(), [("ACME.RELAY-1", 1)]);
+    assert!(parts("-H1").unwrap_or_default().is_empty());
+    assert!(imported.left_out.iter().any(|s| s == "2 devices were linked to their parts"), "{:?}", imported.left_out);
+}
+
+#[test]
 fn a_page_that_parses_but_cannot_be_drawn_is_left_out() {
     let (open, close) = ("<O37>".repeat(200), "</O37>".repeat(200));
     let deep = format!(r#"<O4 A1="4/9" A47="1" A1101="1 1:9"><P11/>{open}{close}</O4>"#);
