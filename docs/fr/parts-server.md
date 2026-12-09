@@ -148,6 +148,14 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   *Administration › Vue d'ensemble* (`"dashboard": false` dans les paramètres d'accès,
   `PUT /api/v1/dashboard/settings`) ; l'option de démarrage `--dashboard true|false`,
   `OPENECRAFT_DASHBOARD` ou `dashboard` dans le fichier de configuration le fixent.
+- Index de recherche : les recherches, les listes, le tableau de bord et les accessoires
+  d'un article sont servis à partir des articles réduits à ce qu'une recherche lit,
+  gardés en mémoire (environ 1,5 à 2 ko par article : quelque 0,5 à 0,7 Go pour
+  350 000 articles, quelques Mo pour les catalogues fournis) et construits au démarrage.
+  Sur une machine avec peu de mémoire, l'option de démarrage `--search-index false`,
+  `OPENECRAFT_SEARCH_INDEX` ou `search_index` dans le fichier de configuration le
+  construit pour chaque requête de ce type puis le libère : peu de mémoire au repos,
+  mais chaque recherche lit tous les articles.
 - Les exports portent la version du serveur, afin qu'une version ultérieure puisse les
   convertir à leur import : `GET /export.json` est un objet avec `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) et `parts`

@@ -136,6 +136,13 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   (`"dashboard": false` in the access settings, `PUT /api/v1/dashboard/settings`); the
   start option `--dashboard true|false`, `OPENECRAFT_DASHBOARD` or `dashboard` in the
   configuration file fix it.
+- Search index: searches, lists, the dashboard and the accessories of a part are
+  answered from the parts reduced to what a search reads, kept in memory (about 1.5 to
+  2 kB a part: some 0.5 to 0.7 GB for 350,000 parts, a few MB for the bundled
+  catalogs) and built at startup. On a host with little memory the start option
+  `--search-index false`, `OPENECRAFT_SEARCH_INDEX` or `search_index` in the
+  configuration file builds it for each such request and drops it afterwards: little
+  memory at rest, but every search reads all parts.
 - Exports carry the version of the server, so that a later version can convert them
   when they are imported: `GET /export.json` is an object with `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) and `parts`

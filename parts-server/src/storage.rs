@@ -219,6 +219,8 @@ pub struct Store {
     retention: HistoryRetention,
     /// What searches filter, sort and count, kept in memory ([`SlimIndex`]).
     slim: std::sync::Mutex<Option<SlimIndex>>,
+    /// Whether the search index stays in memory between requests ([`Store::set_search_index`]).
+    keep_index: bool,
 }
 
 /// The parts reduced to the fields a search reads (see [`slim`]), so that a search or
@@ -339,7 +341,7 @@ impl Store {
 
     /// Opens a backend; seeds it with `seed` if it is new.
     pub fn with_backend(backend: Box<dyn Backend>, seed: Vec<Part>) -> io::Result<Store> {
-        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default() };
+        let mut store = Store { revision: backend.revision(), accounts: backend.accounts()?, backend, retention: HistoryRetention::default(), slim: Default::default(), keep_index: true };
         if store.revision == 0 {
             let time = now();
             let parts = seed.into_iter().map(|p| Part { revision: 1, modified: time, ..p }).collect();
@@ -370,6 +372,16 @@ impl Store {
 
     /// Sets the history kept per part for the next changes ([`Store::trim_history`]
     /// applies it to the history there is).
+    /// Keeps the search index in memory between requests (`true`, the default) or builds
+    /// it for each search, list, dashboard and accessory lookup and drops it afterwards
+    /// (`false`): little memory at rest, but every such request reads all parts.
+    pub fn set_search_index(&mut self, keep: bool) {
+        self.keep_index = keep;
+        if !keep {
+            *self.slim.lock().unwrap_or_else(|e| e.into_inner()) = None;
+        }
+    }
+
     pub fn set_retention(&mut self, retention: HistoryRetention) {
         self.retention = HistoryRetention { keep: retention.keep.max(1), ..retention };
     }
@@ -492,14 +504,22 @@ impl Store {
 
     /// Calls `f` with the search index, built first if needed.
     fn with_index<R>(&self, f: impl FnOnce(&SlimIndex) -> R) -> io::Result<R> {
+        if !self.keep_index {
+            return Ok(f(&self.build_index()?));
+        }
         let mut slot = self.slim.lock().unwrap_or_else(|e| e.into_inner());
         if slot.as_ref().is_none_or(|s| s.revision != self.revision) {
             *slot = None;
-            let mut index = SlimIndex { revision: self.revision, ..Default::default() };
-            self.backend.each_brief(&mut |p, models| index.put(slim(&p), extra(&p, models)))?;
-            *slot = Some(index);
+            *slot = Some(self.build_index()?);
         }
         Ok(f(slot.get_or_insert_with(Default::default)))
+    }
+
+    /// The search index of the stored parts, read from the database.
+    fn build_index(&self) -> io::Result<SlimIndex> {
+        let mut index = SlimIndex { revision: self.revision, ..Default::default() };
+        self.backend.each_brief(&mut |p, models| index.put(slim(&p), extra(&p, models)))?;
+        Ok(index)
     }
 
     /// The stored parts of a page of the search index, in its order.

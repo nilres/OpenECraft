@@ -567,7 +567,9 @@ fn the_search_index_answers_like_the_whole_parts() {
             PartQuery { numbers: vec!["B-9".into(), "nope".into()], ..Default::default() },
         ]
     };
-    for mut store in stores() {
+    // Kept in memory (the default) and built for each request (`search_index = false`).
+    for (mut store, keep) in stores().into_iter().map(|s| (s, true)).chain(stores().into_iter().map(|s| (s, false))) {
+        store.set_search_index(keep);
         let check = |store: &Store| {
             let all = store.all_parts().unwrap();
             for q in queries(store.revision) {
@@ -589,7 +591,8 @@ fn the_search_index_answers_like_the_whole_parts() {
 /// stay current when a part's lists change.
 #[test]
 fn accessories_from_the_index_match_the_whole_parts() {
-    for mut store in stores() {
+    for (mut store, keep) in stores().into_iter().map(|s| (s, true)).chain(stores().into_iter().map(|s| (s, false))) {
+        store.set_search_index(keep);
         store
             .put_parts(
                 "test",
