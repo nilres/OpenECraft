@@ -510,6 +510,12 @@ pub fn print_html(html: &str) -> Result<(), String> {
     }
 }
 
+/// Whether the system lays its screens out in points (macOS), not in physical pixels
+/// (Windows, X11): the space the windows of the app are compared in.
+pub fn screens_in_points() -> bool {
+    cfg!(target_os = "macos")
+}
+
 /// The command that opens a file with the default application of the system: the
 /// browser for the print document, whose script opens the system print dialog.
 #[cfg(not(target_arch = "wasm32"))]

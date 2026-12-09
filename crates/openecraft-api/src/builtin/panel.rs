@@ -1192,8 +1192,7 @@ fn save_panel_macro(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let name = a.req("name").trim().to_string();
         let m = panel::macro_from_items(&prj.layout.enclosures[ei], &a.ids("ids"), &name).ok_or_else(|| tr_fmt!("No items to save in {}", name))?;
         let n = m.items.len();
-        prj.layout.macros.retain(|x| x.name != name);
-        prj.layout.macros.push(m);
+        panel::save_macro(prj, m)?;
         Ok(json!({ "name": name, "items": n }))
     })
 }

@@ -220,8 +220,8 @@ pub fn options(ui: &mut egui::Ui, part: &mut ReportPart, info: &ReportInfo) -> O
 }
 
 /// The switch of device `tag` for the distribution board overview: shown as its part
-/// says, always or never.
-pub fn board_overview_row(ui: &mut egui::Ui, prj: &mut Project, tag: &str) {
+/// says, always or never. Gives the value picked (empty: automatic).
+pub fn board_overview_row(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Option<String> {
     use openecraft_core::properties::{self, Object};
     let obj = Object::Device(tag.to_string());
     let current = properties::stored(prj, &obj, "device.board_overview").as_deref().unwrap_or("").to_string();
@@ -240,10 +240,9 @@ pub fn board_overview_row(ui: &mut egui::Ui, prj: &mut Project, tag: &str) {
         })
         .response
         .on_hover_text(tr("Automatic: as the part says – its tech data \"Distribution board overview: Show\" or \"Hide\", else its functions (protective, residual current, surge protective and arc fault detection devices, switches on the mains of a board)"));
-        if chosen != current {
-            let _ = properties::set(prj, &obj, "device.board_overview", &chosen);
-        }
-    });
+        (chosen != current).then_some(chosen)
+    })
+    .inner
 }
 
 /// After the page properties of report page `pi`: `action` makes it continue on

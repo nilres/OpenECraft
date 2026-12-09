@@ -5,6 +5,7 @@
 //! states. `Ctx` is what a command works on: its methods make typed ops.
 
 pub mod ctx;
+pub mod journal;
 pub mod log;
 pub mod object;
 pub mod op;
@@ -18,7 +19,7 @@ use crate::model::Project;
 
 pub use ctx::{diff, diff_pages, project_ops, Ctx};
 pub use tables::table_ops;
-pub use object::{copy_objects, find, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
+pub use object::{copy_objects, find, id_count, page_ops, page_props, ObjectKind, Object, Place, PropRef, TypedOp, Value, PROJECT};
 pub use log::{Entry, Kind, Log};
 pub use op::{Change, EngineError, FieldValue, Op, Patch};
 pub use txn::{ClientId, Origin, Txn};
@@ -138,7 +139,7 @@ impl Engine {
     }
 
     /// Joins the newest undo step of `client` into the one before it, so that undo takes
-    /// both back at once (a group of changes, `History::begin_group`).
+    /// both back at once (a change that follows from the last one, `History::amend`).
     pub fn join_last(&mut self, client: ClientId) {
         if let Some(stack) = self.undo.get_mut(&client).filter(|s| s.len() > 1) {
             let last = stack.pop().expect("two steps");
@@ -188,9 +189,10 @@ impl Engine {
 
     /// Changes the project by `f` and rewrites the steps of `client` the same way, so that
     /// undo and redo keep what `f` did (changes of other users of a shared project). The
-    /// other clients' steps are dropped: they cannot be undone across it. Logged as one
-    /// `Op::Rebase`.
-    pub fn rebase(&mut self, client: ClientId, origin: Origin, time_ms: u64, f: impl Fn(&Project) -> Project) {
+    /// other clients' steps are dropped: they cannot be undone across it, and so are the steps
+    /// `f` leaves without a change (an edit the server refused). Logged as one `Op::Rebase`.
+    /// Gives which undo and which redo steps of `client` stay, in the order of the stacks.
+    pub fn rebase(&mut self, client: ClientId, origin: Origin, time_ms: u64, f: impl Fn(&Project) -> Project) -> (Vec<bool>, Vec<bool>) {
         // The states before each undo step and after each redo step, newest first.
         let mut backwards = vec![self.prj.clone()];
         for t in self.undo.get(&client).into_iter().flatten().rev() {
@@ -219,10 +221,18 @@ impl Engine {
         steps(self.redo.get_mut(&client), &forwards, false);
         self.undo.retain(|c, _| *c == client);
         self.redo.retain(|c, _| *c == client);
+        let kept = |txns: Option<&mut Vec<Txn>>| {
+            let Some(txns) = txns else { return Vec::new() };
+            let stay: Vec<bool> = txns.iter().map(|t| !t.ops.is_empty()).collect();
+            txns.retain(|t| !t.ops.is_empty());
+            stay
+        };
+        let stays = (kept(self.undo.get_mut(&client)), kept(self.redo.get_mut(&client)));
         let after = backwards[0].clone();
         let patch = Patch::between(&self.prj, &after).unwrap_or_default();
         self.prj = after;
         self.log.push(Kind::Do, Txn::new(client, origin, "rebase", time_ms, vec![Op::Rebase(Box::new(patch))]));
+        stays
     }
 
     /// Replaces the project. No step can be undone across it: the stacks and the log start

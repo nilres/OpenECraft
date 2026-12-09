@@ -183,6 +183,7 @@ Download	Скачать
 Download the report as an Excel workbook	Скачать протокол как книгу Excel
 Downloading {}…	Скачивание {}…
 Drag to turn the model	Перетащите, чтобы повернуть модель
+Drawing	Чертёж
 Drawings	Чертежи
 EMC clearance	Зазор ЭМС
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal и другие названия являются товарными знаками их владельцев. OpenECraft — независимый проект.
@@ -395,12 +396,14 @@ No circuits found	Цепи не найдены
 No connection point {}	Нет точки подключения {}
 No device {}	Нет устройства {}
 No enclosure {}	Нет корпуса {}
+No fixing {}	Нет крепления {}
 No item with id {}	Нет элемента с ID {}
 No items to save in {}	Нет элементов для сохранения в {}
 No labeling scheme named {}	Нет схемы маркировки с именем {}
 No machine {}	Нет станка {}
 No macro named {}	Нет макроса с именем {}
 No page named {}	Нет листа с именем {}
+No page with id {}	Нет листа с идентификатором {}
 No page {}	Нет листа {}
 No part {}	Нет изделия {}
 No part {} in the project	Нет изделия {} в проекте
@@ -408,19 +411,25 @@ No parts found	Изделия не найдены
 No planned device {}	Нет запланированного устройства {}
 No plug {}	Нет штекера {}
 No project is open: use open_project or new_project first	Проект не открыт: сначала используйте open_project или new_project
+No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No report block {}	Нет блока отчёта {}
+No rule {}	Нет правила {}
 No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
 No station {}	Нет станции {}
 No such PV array	Нет такого фотоэлектрического поля
+No such building	Нет такого здания
+No such level	Нет такого уровня
 No such page	Такого листа нет
+No such roof	Нет такой крыши
 No such section	Нет такого раздела
 No symbol with id {}	Нет символа с ID {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
 No user defined property {}	Нет пользовательского свойства {}
+No wire with id {}	Нет провода с ID {}
 Nominal size	Условный проход
 None	Нет
 Not OK	Не OK
@@ -474,6 +483,7 @@ Packaging quantity	Количество в упаковке
 Page	Лист
 Page description	Описание листа
 Page name as shown by list_pages	Имя листа, как его показывает list_pages
+Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
 Page names, separated by ','	Имена листов через ','
 Page properties	Свойства листа
 Page templates	Шаблоны листов
@@ -583,6 +593,7 @@ Reason for the test	Причина испытания
 Rectangle	Прямоугольник
 Rectangular	Прямоугольный
 Redo	Повторить
+Reference drawings	Опорные чертежи
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Обозначения (J1) или префиксы обозначений (J) компонентов, контакты которых становятся точками подключения, через запятую (по умолчанию: разъёмы)
 Refresh	Обновить
 Register entry	Запись в реестре
@@ -689,6 +700,7 @@ Sort by	Сортировать по
 Source	Источник
 Stand-offs	Дистанционные стойки
 Standard	Стандарт
+Standards	Стандарты
 Start	Начало
 Start page	Начальная страница
 Started	Начато
@@ -774,6 +786,7 @@ Unknown field: {}	Неизвестное поле: {}
 Unknown format: {}	Неизвестный формат: {}
 Unknown function definition: {}	Неизвестное определение функции: {}
 Unknown language: {}	Неизвестный язык: {}
+Unknown node: {}	Неизвестный узел: {}
 Unknown option {}	Неизвестный параметр {}
 Unknown parameter: {}	Неизвестный параметр: {}
 Unknown part: {}	Неизвестное изделие: {}
@@ -782,6 +795,7 @@ Unknown report scheme: {}	Неизвестная схема отчёта: {}
 Unknown report: {}	Неизвестный отчёт: {}
 Unknown scheme: {}	Неизвестная схема: {}
 Unknown segment	Неизвестный сегмент
+Unknown segment: {}	Неизвестный участок: {}
 Unknown setting: {}	Неизвестная настройка: {}
 Unknown symbol {}	Неизвестный символ {}
 Unknown symbol: {}	Неизвестный символ: {}
@@ -850,6 +864,7 @@ yes	да
 {} does not stand on the floor: choose a part marked for floor mounting	{} не устанавливается на пол: выберите изделие с отметкой напольного монтажа
 {} exists already	{} уже существует
 {} exists already: pass overwrite to replace it	{} уже существует: укажите overwrite, чтобы заменить
+{} is missing at this revision	{} отсутствует в этой ревизии
 {} is not a PNG or JPEG image	{} не является изображением PNG или JPEG
 {} is not defined	{} не определён
 {} mm	{} мм

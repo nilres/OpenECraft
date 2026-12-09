@@ -84,8 +84,7 @@ fn a_price_that_is_not_a_number_is_reported_not_stored() {
         let mut cells: Vec<String> = lines[1].split(';').map(String::from).collect();
         cells[col] = bad.into();
         lines[1] = cells.join(";");
-        std::fs::write(&file, lines.join("
-")).unwrap();
+        std::fs::write(&file, lines.join("\n")).unwrap();
         let (before, steps) = (s.project().unwrap().clone(), s.steps());
         let r = run(&mut s, "table_import", json!({ "table": "parts", "path": file.to_str().unwrap() })).unwrap();
         assert_eq!(r["changed"], 0, "{bad}");

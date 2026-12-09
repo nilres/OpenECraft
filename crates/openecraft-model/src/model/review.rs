@@ -166,7 +166,41 @@ pub enum RequestStatus {
     Closed,
 }
 
+/// Whether two positions are the same, a coordinate that is not a number too (`==` never finds it equal to itself).
+fn same_point(a: P, b: P) -> bool {
+    let same = |a: f32, b: f32| a == b || (a.is_nan() && b.is_nan());
+    same(a.x, b.x) && same(a.y, b.y)
+}
+
+fn same_list<T>(a: &[T], b: &[T], same: impl Fn(&T, &T) -> bool) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| same(a, b))
+}
+
+impl Comment {
+    /// Whether the comments are the same, a position that is not a number too.
+    pub fn same(&self, other: &Comment) -> bool {
+        same_point(self.pos, other.pos) && Comment { pos: P::default(), ..self.clone() } == Comment { pos: P::default(), ..other.clone() }
+    }
+}
+
+impl Markup {
+    /// Whether the markups are the same, a position that is not a number too.
+    pub fn same(&self, other: &Markup) -> bool {
+        same_point(self.a, other.a) && same_point(self.b, other.b) && Markup { a: P::default(), b: P::default(), ..self.clone() } == Markup { a: P::default(), b: P::default(), ..other.clone() }
+    }
+}
+
 impl Review {
+    /// Whether `self` and `other` hold the same review, a position that is not a number too (`==` never finds such a
+    /// review equal to itself; the PDF import and old files can hold one).
+    pub fn same(&self, other: &Review) -> bool {
+        self == other
+            || (self.approvals == other.approvals
+                && self.requests == other.requests
+                && same_list(&self.comments, &other.comments, Comment::same)
+                && same_list(&self.markups, &other.markups, Markup::same))
+    }
+
     pub fn is_empty(&self) -> bool {
         self.comments.is_empty() && self.markups.is_empty() && self.approvals.is_empty() && self.requests.is_empty()
     }

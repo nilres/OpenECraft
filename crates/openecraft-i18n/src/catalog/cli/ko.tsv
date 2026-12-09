@@ -40,6 +40,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault(Vault Data API, Vault Professional 2025.2 이상)에 연결합니다. Vault 계정으로 로그인하거나 액세스 토큰을 사용하고 연결을 표시합니다
 Convert the archive with convert_project first	먼저 convert_project로 아카이브를 변환하세요
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	프로젝트를 현재 파일 형식 또는 다른 저장 방식으로 변환합니다: 프로젝트 파일, 분할 프로젝트(버전 관리용 폴더) 또는 아카이브
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	다른 프로젝트 파일의 페이지를 새 ID로 이 프로젝트에 복사하고 이 프로젝트의 표준으로 그립니다. 이름이 같은 심볼, 부품, 플롯 프레임, 표제란, 보고서 스키마, 레이어는 이 프로젝트의 것을 사용하며 없는 것만 복사됩니다. 구조로 선택한 패널 레이아웃 및 건물 페이지는 건너뜁니다
 Creates a new project (optionally the demo project) and saves it if a path is given	새 프로젝트(선택적으로 데모 프로젝트)를 만들고 경로가 지정되면 저장합니다
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	부품 서버에서 카탈로그(ID, 이름, 제조업체, 버전, 설명)를 만들거나 변경합니다
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	보고서 블록(함께 생성되는 보고서 페이지, 예: 단자대별 단자 다이어그램 하나)을 만들거나 변경합니다
@@ -184,6 +185,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	주석이 있는 PDF 파일
 PNG or JPEG file kept in the title block (default: the project logo)	표제란에 저장되는 PNG 또는 JPEG 파일(기본값: 프로젝트 로고)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	프로젝트 로고의 PNG 또는 JPEG 파일(표지, 표제란). 비워 두면 제거됩니다
+Page after which the copies are inserted (default: at the end)	복사본을 삽입할 위치 앞의 페이지(기본값: 끝)
 Page of the export	내보낼 페이지
 Page {} has no embedded document	페이지 {}에 포함된 문서가 없습니다
 Pages whose structure starts with this, e.g. =A1+CAB1	구조가 이 값으로 시작하는 페이지(예: =A1+CAB1)
@@ -202,6 +204,7 @@ Project database file (JSON)	프로젝트 데이터베이스 파일(JSON)
 Project database file (JSON) to update	업데이트할 프로젝트 데이터베이스 파일(JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	프로젝트 파일(.oec), 프로젝트 폴더(.oecproj), 분할 프로젝트의 인덱스(.oecp) 또는 아카이브(.oecz)
 Project file that gets the pages	페이지를 받을 프로젝트 파일
+Project file to copy from	복사할 원본 프로젝트 파일
 Project file to write (default: the file itself; archives: next to it as .oec)	쓸 프로젝트 파일(기본값: 파일 자체, 아카이브의 경우 옆에 .oec로)
 Project files, separated by ';'	프로젝트 파일(';'으로 구분)
 Project folder, its .oecproj file or the index of a split project (.oecp)	프로젝트 폴더, 그 .oecproj 파일 또는 분할 프로젝트의 인덱스(.oecp)
