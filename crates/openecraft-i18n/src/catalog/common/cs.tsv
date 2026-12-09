@@ -69,7 +69,7 @@ Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
-Category, e.g. Motors	Kategorie, např. Motory
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -228,7 +228,6 @@ Floor plan	Půdorys
 Fluid device	Tekutinový přístroj
 Fluid device groups	Skupiny tekutinových přístrojů
 Fluid netlist	Seznam sítí tekutin
-Form	Formulář
 Format	Formát
 Frame	Rámeček
 Frequency	Kmitočet

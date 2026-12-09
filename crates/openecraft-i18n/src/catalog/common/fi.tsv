@@ -69,7 +69,7 @@ Cannot write {}: {}	Ei voi kirjoittaa kohdetta {}: {}
 Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
-Category, e.g. Motors	Luokka, esim. Moottorit
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
 Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
@@ -228,7 +228,6 @@ Floor plan	Pohjapiirros
 Fluid device	Fluidilaite
 Fluid device groups	Fluidilaiteryhmät
 Fluid netlist	Fluidiverkkoluettelo
-Form	Lomake
 Format	Muoto
 Frame	Kehys
 Frequency	Taajuus

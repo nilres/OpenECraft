@@ -69,7 +69,7 @@ Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
-Category, e.g. Motors	Kategoria, np. Silniki
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
@@ -232,7 +232,6 @@ Floor plan	Rzut
 Fluid device	Urządzenie płynowe
 Fluid device groups	Grupy urządzeń płynowych
 Fluid netlist	Lista sieci płynowych
-Form	Formularz
 Format	Format
 Frame	Ramka
 Frequency	Częstotliwość

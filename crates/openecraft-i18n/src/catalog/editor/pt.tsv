@@ -8,6 +8,7 @@
 (empty)	(vazio)
 (included)	(incluído)
 (no cable highlighted)	(nenhum cabo realçado)
+(no category)	(sem categoria)
 (no part)	(sem peça)
 (none)	(nenhum)
 (project default)	(padrão do projeto)
@@ -955,6 +956,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Para a importação no gerenciamento de peças do EPLAN (atributos P_ARTICLE_*, textos em en_US)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formato das referências cruzadas, estrutura da página de destino, pontos de interrupção, espelhos de contatos
 Format…	Formato…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desenho do gabarito de montagem do chicote em escala com comprimentos das derivações e as tabelas de pinos dos conectores

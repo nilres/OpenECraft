@@ -77,7 +77,7 @@ Cannot write {}: {}	{} kann nicht geschrieben werden: {}	Impossible d'écrire {}
 Catalog	Katalog	Catalogue	Catálogo
 Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
-Category, e.g. Motors	Kategorie, z. B. Motoren	Catégorie, p. ex. Moteurs	Categoría, p. ej. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
@@ -247,7 +247,6 @@ Floor plan	Grundriss	Plan	Plano
 Fluid device	Fluidgerät	Appareil fluidique	Dispositivo de fluidos
 Fluid device groups	Fluid-Gerätegruppen	Groupes d'appareils fluidiques	Grupos de dispositivos de fluidos
 Fluid netlist	Fluid-Netzliste	Liste des réseaux fluidiques	Lista de redes de fluidos
-Form	Form	Forme	Forma
 Format	Format	Format	Formato
 Frame	Rahmen	Cadre	Marco
 Frequency	Frequenz	Fréquence	Frecuencia

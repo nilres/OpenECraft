@@ -30,20 +30,25 @@ tested.
    symbol's number; numbers are unique per symbol set; the single-line symbols are a set of their own.
 5. **`openecraft-core::item_numbers`:** `shipped(kind)` for symbols, function
    definitions, parts (EPLAN product groups, then the part number), plot frames (`A3.landscape.1`), report forms
-   (`<report kind>.1`), macros (category path with ` / ` between the levels, then the name as one segment; panel
-   macros `panel.<name>`), properties (dotted name), and `<kind>.<n>` for title blocks, page templates, property
+   (`<report kind>.1`), macros (category path with ` / ` between the levels, then the name as one segment; no macro of
+   the library is shipped, the panel's 3D macros are the kind `panel_macro`, numbered by their name), properties (dotted name), and `<kind>.<n>` for title blocks, page templates, property
    arrangements, letter schemes and numbering schemes. The counts of plot frames and `<kind>.<n>` are frozen in
-   `item_numbers/frozen.tsv` (`UPDATE_GOLDEN=1` only appends new items); `item_numbers/golden.tsv` shows every change
-   of the other derived numbers in review (`UPDATE_GOLDEN=1` rewrites it).
+   `item_numbers/frozen.tsv` (`UPDATE_GOLDEN=1` only appends new items; a new count takes the step of the scheme's last
+   segment). The other derived numbers follow from the key (a property's name, `<report kind>.1`, a panel macro's
+   name) or from a column of a table (function definitions), so the tests check that rule instead of a golden file
+   that every new property would have to regenerate.
 6. **Insert center** (`openecraft-panes::insert_center`, drawn by the editor): user libraries first (their symbols
    without a number), then one node per symbol set whenever more than one set has symbols to show (the standard
    symbols open, the single-line symbols, NFPA and the national sets closed; a search that finds one set shows its
    trades at the top), each by trade › area › category; the item number dim at the right of each row, the path of
-   nodes as its tooltip; macros by their category path, a macro without a name at the top. A search by text or by the
-   start of a number keeps only the nodes with matches, and the editor opens them. The trees are cached until the
+   nodes as its tooltip; macros by their category path, a macro without a name at the top, and the macro library pane by
+   the same tree and search. A search by text (also the titles of the nodes an entry lies in) or by the start of a
+   number of two segments or more keeps only the nodes with matches, and the editor opens them. The trees are cached until the
    library, the search or the language changes. Favorites and recent entries keep their keys (`symbol:<key>`).
-7. **Plugin `numbering`:** `list_numbering_schemes` and `library_items {kind, prefix?}`, both read only (the
-   prefix compared as text at a dot, so part numbers with dots are found). No project feature: the project holds no
+7. **Plugin `numbering`:** `list_numbering_schemes` and `library_items {kind, prefix?}`, both read only and without a
+   project (`Command::needs_project`, `.without_project()`, `needs_project` of the external protocol); the prefix is
+   parsed by the scheme (a part number's rest keeps its dots) and compared as text at a dot; symbols name their set,
+   in the order of the sets. `list_macros` gives the number of each macro of a library file. No project feature: the project holds no
    numbers yet; slice 2 adds one with the stored field.
 
 ### Decisions
@@ -57,6 +62,14 @@ tested.
   resolve a number.
 - The tree is three levels deep (trade › area › category); deeper segments only sort the entries.
 - No new `Registry` extension point yet: schemes are library data, plugins get them in slice 2.
+- `fn.installation_device` (`1.180.10.100`) is the filing place of the installation symbols no specific definition
+  stands for (junction and connection boxes, thermostat, bell, smoke detector, …), so that they lie in the installation
+  category instead of *General*. `functions::default_for_symbol` still gives these symbols, and the other symbols of
+  the example's `FILED`, the definition they had before: listing them in `ROWS` would change the function of symbols
+  already placed in projects, which belongs with the stored numbers of slice 2. Until then the first six segments of
+  such a symbol's number name the definition it is filed under, not the one it is placed with.
+- Known limit: a macro name with dots can print like a deeper category path; the name is the key, so the record stays
+  unique, and lists give the name beside the number.
 
 ## Later slices
 

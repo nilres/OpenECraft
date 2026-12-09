@@ -69,7 +69,7 @@ Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
-Category, e.g. Motors	Categorie, de ex. Motoare
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
@@ -228,7 +228,6 @@ Floor plan	Plan
 Fluid device	Dispozitiv de fluid
 Fluid device groups	Grupuri de dispozitive de fluid
 Fluid netlist	Listă de rețele de fluid
-Form	Formular
 Format	Format
 Frame	Cadru
 Frequency	Frecvență

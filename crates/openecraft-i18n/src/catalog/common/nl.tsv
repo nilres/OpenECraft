@@ -69,7 +69,7 @@ Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
-Category, e.g. Motors	Categorie, bijv. Motoren
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -228,7 +228,6 @@ Floor plan	Plattegrond
 Fluid device	Vloeistoftechnisch apparaat
 Fluid device groups	Vloeistoftechnische apparaatgroepen
 Fluid netlist	Fluïdumnetlijst
-Form	Formulier
 Format	Indeling
 Frame	Kader
 Frequency	Frequentie

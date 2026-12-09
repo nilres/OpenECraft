@@ -1847,6 +1847,7 @@ Remote I/O	Dezentrale Peripherie	E/S déportées	E/S remotas
 Remote I/O {} has no controller	Dezentrale Peripherie {} hat keine Steuerung	Les E/S déportées {} n'ont pas de contrôleur	Las E/S remotas {} no tienen controlador
 Replace needs the text to find	Ersetzen braucht den zu suchenden Text	Remplacer nécessite le texte à rechercher	Reemplazar necesita el texto a buscar
 Replacement part number	Ersatzartikelnummer	Référence de remplacement	Número de artículo de sustitución
+Report form	Berichtsformular	Formulaire de rapport	Formulario de informe
 Report kind	Berichtsart	Type de rapport	Tipo de informe
 Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado

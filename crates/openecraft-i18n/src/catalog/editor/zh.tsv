@@ -8,6 +8,7 @@
 (empty)	（空）
 (included)	（已包含）
 (no cable highlighted)	（未突出显示电缆）
+(no category)	(无类别)
 (no part)	（无部件）
 (none)	（无）
 (project default)	（项目默认值）
@@ -942,6 +943,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
+Form	形式
 Format of cross references, structure of the target page, interruption points, contact images	交叉引用的格式、目标页的结构、中断点、触点映像
 Format…	格式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	按比例绘制的线束钉板图，含分支长度和连接器的插针表

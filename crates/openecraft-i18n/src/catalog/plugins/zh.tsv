@@ -419,14 +419,14 @@ Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
-Invalid item number: {}	无效的项目编号：{}
+Invalid item number: {}	无效的条目编号：{}
 Invalid segment name: {}	无效的规划段名称：{}
 Invalid title block elements: {}	无效的标题栏元素：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
 Item ids	元素 ID
-Item numbers	项目编号
+Item numbers	条目编号
 Jumper number	跳线编号
 Jumper number (terminals with the same number are bridged); 0 removes it	跳线编号（编号相同的端子相互桥接）；0 表示删除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
@@ -1178,7 +1178,7 @@ Unknown insulation: {}	未知绝缘：{}
 Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
-Unknown kind of library item: {}	未知的库项目类型：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
 Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}

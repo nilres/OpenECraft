@@ -1555,6 +1555,7 @@ Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
+Report form	Formulář výkazu
 Report kind	Druh výkazu
 Report pages	Stránky výkazů
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten

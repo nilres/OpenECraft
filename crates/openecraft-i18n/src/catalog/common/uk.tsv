@@ -69,7 +69,7 @@ Cannot write {}: {}	Не вдалося записати {}: {}
 Catalog	Каталог
 Catalog id	Ідентифікатор каталогу
 Category	Категорія
-Category, e.g. Motors	Категорія, напр. Двигуни
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категорія; \" / \" розділяє її рівні, напр. Двигуни / Зірка-трикутник
 Centre point	Центр
 Centred	По центру
 Certificates	Сертифікати
@@ -228,7 +228,6 @@ Floor plan	План приміщення
 Fluid device	Гідропневматичний пристрій
 Fluid device groups	Групи гідропневматичних пристроїв
 Fluid netlist	Список гідропневматичних мереж
-Form	Форма
 Format	Формат
 Frame	Рамка
 Frequency	Частота

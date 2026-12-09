@@ -69,7 +69,7 @@ Cannot write {}: {}	{} kan ikke skrives: {}
 Catalog	Katalog
 Catalog id	Katalog-id
 Category	Kategori
-Category, e.g. Motors	Kategori, f.eks. Motorer
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" adskiller dens niveauer, f.eks. Motorer / Stjerne-trekant
 Centre point	Centrum
 Centred	Centreret
 Certificates	Certifikater
@@ -228,7 +228,6 @@ Floor plan	Plantegning
 Fluid device	Fluidenhed
 Fluid device groups	Fluidenhedsgrupper
 Fluid netlist	Fluidnetliste
-Form	Formular
 Format	Format
 Frame	Ramme
 Frequency	Frekvens

@@ -66,7 +66,7 @@ Cannot write {}: {}	{} に書き込めません: {}
 Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
-Category, e.g. Motors	カテゴリ、例: モーター
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centre point	中心
 Centred	中央
 Certificates	証明書
@@ -223,7 +223,6 @@ Floor plan	平面図
 Fluid device	流体デバイス
 Fluid device groups	流体デバイスグループ
 Fluid netlist	流体ネットリスト
-Form	フォーム
 Format	書式
 Frame	枠
 Frequency	周波数

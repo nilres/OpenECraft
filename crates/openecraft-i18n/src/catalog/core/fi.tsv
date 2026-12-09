@@ -1555,6 +1555,7 @@ Remote I/O	Hajautettu I/O
 Remote I/O {} has no controller	Hajautetulla I/O:lla {} ei ole ohjainta
 Replace needs the text to find	Korvaaminen tarvitsee etsittävän tekstin
 Replacement part number	Korvaavan osan numero
+Report form	Raporttilomake
 Report kind	Raportin laji
 Report pages	Raporttisivut
 Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu

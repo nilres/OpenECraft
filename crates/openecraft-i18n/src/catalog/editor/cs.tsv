@@ -8,6 +8,7 @@
 (empty)	(prázdné)
 (included)	(obsaženo)
 (no cable highlighted)	(žádný kabel není zvýrazněn)
+(no category)	(bez kategorie)
 (no part)	(bez artiklu)
 (none)	(žádný)
 (project default)	(výchozí nastavení projektu)
@@ -955,6 +956,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pro import do správy artiklů EPLAN (atributy P_ARTICLE_*, texty v en_US)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formát křížových odkazů, struktura cílové stránky, body přerušení, zrcadla kontaktů
 Format…	Formát…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Výkres formovací desky kabelového svazku v měřítku s délkami větví a tabulkami kolíků konektorů

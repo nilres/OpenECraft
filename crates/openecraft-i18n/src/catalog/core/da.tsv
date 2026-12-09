@@ -1555,6 +1555,7 @@ Remote I/O	Decentral I/O
 Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
+Report form	Rapportformular
 Report kind	Rapporttype
 Report pages	Rapportsider
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} er ikke tilgængelig: plugin'et, der leverer den, er ikke indlæst

@@ -77,7 +77,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   definición, símbolo y variante en un símbolo, `1.10.20.10.2.0.1.A` para el contacto
   NA). `list_numbering_schemes` lista los esquemas con sus segmentos, `library_items
   --kind symbol --prefix 1.10` los elementos suministrados de un tipo con sus números, en
-  orden de número. Los números se derivan, los archivos del proyecto no cambian.
+  orden de número; un símbolo nombra también su conjunto de símbolos (`set`), ya que sus
+  copias en los otros conjuntos comparten su número. Ambos funcionan sin proyecto.
+  `list_macros` da el número de cada macro de un archivo de biblioteca de macros (los
+  niveles de su categoría y luego su nombre). Los números se derivan, los archivos del
+  proyecto no cambian.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
   `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un

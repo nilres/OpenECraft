@@ -8,6 +8,7 @@
 (empty)	(пусто)
 (included)	(входит в состав)
 (no cable highlighted)	(кабель не выделен)
+(no category)	(без категории)
 (no part)	(без изделия)
 (none)	(нет)
 (project default)	(по умолчанию для проекта)
@@ -954,6 +955,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
+Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перекрёстных ссылок, структура целевого листа, точки разрыва, зеркала контактов
 Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Чертёж плаза жгута в масштабе с длинами ответвлений и таблицами контактов разъёмов

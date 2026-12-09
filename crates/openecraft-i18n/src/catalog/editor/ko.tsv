@@ -8,6 +8,7 @@
 (empty)	(비어 있음)
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
+(no category)	(범주 없음)
 (no part)	(부품 없음)
 (none)	(없음)
 (project default)	(프로젝트 기본값)
@@ -939,6 +940,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
+Form	형식
 Format of cross references, structure of the target page, interruption points, contact images	상호 참조 형식, 대상 페이지의 구조, 중단점, 접점 이미지
 Format…	형식…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	분기 길이와 커넥터의 핀 표가 포함된 하네스의 실척 폼보드 도면

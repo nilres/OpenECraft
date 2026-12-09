@@ -69,7 +69,7 @@ Cannot write {}: {}	Impossibile scrivere {}: {}
 Catalog	Catalogo
 Catalog id	ID catalogo
 Category	Categoria
-Category, e.g. Motors	Categoria, ad es. Motori
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa i suoi livelli, ad es. Motori / Stella-triangolo
 Centre point	Centro
 Centred	Centrato
 Certificates	Certificati
@@ -228,7 +228,6 @@ Floor plan	Pianta
 Fluid device	Dispositivo fluidico
 Fluid device groups	Gruppi di dispositivi fluidici
 Fluid netlist	Netlist fluidica
-Form	Modulo
 Format	Formato
 Frame	Cornice
 Frequency	Frequenza

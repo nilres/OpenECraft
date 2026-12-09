@@ -69,7 +69,7 @@ Cannot write {}: {}	{} yazılamıyor: {}
 Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
-Category, e.g. Motors	Kategori, ör. Motorlar
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" düzeylerini ayırır, ör. Motorlar / Yıldız-üçgen
 Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
@@ -228,7 +228,6 @@ Floor plan	Kat planı
 Fluid device	Akışkan cihazı
 Fluid device groups	Akışkan cihaz grupları
 Fluid netlist	Akışkan ağ listesi
-Form	Form
 Format	Format
 Frame	Çerçeve
 Frequency	Frekans

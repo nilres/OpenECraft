@@ -69,7 +69,7 @@ Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
-Category, e.g. Motors	Categoria, p. ex. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
 Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
@@ -228,7 +228,6 @@ Floor plan	Planta baixa
 Fluid device	Dispositivo de fluido
 Fluid device groups	Grupos de dispositivos de fluido
 Fluid netlist	Lista de redes de fluido
-Form	Formulário
 Format	Formato
 Frame	Moldura
 Frequency	Frequência

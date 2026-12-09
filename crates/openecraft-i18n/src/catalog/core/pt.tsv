@@ -1555,6 +1555,7 @@ Remote I/O	E/S remota
 Remote I/O {} has no controller	A E/S remota {} não tem controlador
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
+Report form	Formulário de relatório
 Report kind	Tipo de relatório
 Report pages	Páginas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado

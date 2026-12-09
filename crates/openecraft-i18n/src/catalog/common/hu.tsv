@@ -69,7 +69,7 @@ Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
-Category, e.g. Motors	Kategória, pl. Motorok
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
@@ -228,7 +228,6 @@ Floor plan	Alaprajz
 Fluid device	Fluidkészülék
 Fluid device groups	Fluid-készülékcsoportok
 Fluid netlist	Fluid-hálózatlista
-Form	Űrlap
 Format	Formátum
 Frame	Keret
 Frequency	Frekvencia
