@@ -10,7 +10,7 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, FORMAT};
+use crate::model::{Project, FORMAT, NEWEST_FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -20,8 +20,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// they are on disk. The newest version this one reads. 3 was the first; 4 has the
 /// library files of the twelve kinds (roadmap 3.4), which the versions before miss; 5 those
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
-/// (folder layout 10), which version 4 would read without them.
-pub const ARCHIVE_VERSION: u32 = 5;
+/// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
+/// (folder layout 11), which version 5 would read without them.
+pub const ARCHIVE_VERSION: u32 = 6;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -138,10 +139,10 @@ fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from
 
 /// D-R5: a project of a newer format is never opened.
 pub fn refuse_newer(format: u32) -> Result<(), String> {
-    if format <= FORMAT {
+    if format <= NEWEST_FORMAT {
         return Ok(());
     }
-    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), FORMAT))
+    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT))
 }
 
 /// D-R5 for a project file that is written over: one another program rewrote in a

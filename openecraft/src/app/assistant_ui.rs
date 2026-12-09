@@ -3,15 +3,45 @@ use crate::assistant::{refuse, External, DEFAULT_PORT};
 use egui::RichText;
 use openecraft_assistant::agent::{self, Allow, Mode};
 use openecraft_assistant::chat::{Block, Role};
-use openecraft_assistant::host::{editor_offer, EditorHost, Host};
+use openecraft_assistant::host::{editor_effect, editor_offer, EditorHost, Host, Workspace};
 use openecraft_assistant::provider::Kind;
 use openecraft_assistant::{context, mcp, program};
-use openecraft_api::Effect;
+use openecraft_api::{Command, Effect, Plugins};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_shell::dock::{Pane, ToolPane};
+use openecraft_core::model::Project;
 use openecraft_ui::icons::{self, Icon};
+use crate::session::Session;
 use serde_json::{Map, Value};
 pub(crate) use openecraft_panes::app::assistant_ui::*;
+
+/// The open project for the tools of the assistant and of agents: a tool that reads writes
+/// nothing, one that changes the project is one undo step named after it and made by an agent
+/// (`Origin::Mcp`), one that fails changes nothing.
+pub(super) struct Tools<'a>(pub &'a mut Session);
+
+impl Workspace for Tools<'_> {
+    fn project(&self) -> &Project {
+        &self.0.prj
+    }
+
+    fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        f(&mut Project::clone(&self.0.prj))
+    }
+
+    fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
+        self.0.run_command(plugins, command, openecraft_core::engine::Origin::Mcp, args)
+    }
+
+    fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        let mut value = Value::Null;
+        super::edit_copy_as(self.0, openecraft_core::engine::Origin::Mcp, name, |prj| {
+            value = f(prj)?;
+            Ok(())
+        })?;
+        Ok(value)
+    }
+}
 
 impl App {
     /// Every frame: the answers of the model, the tool calls, the next request and the
@@ -22,9 +52,10 @@ impl App {
         self.assistant.poll();
         self.assistant.follow_endpoint(ctx);
         let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
-        let a = &mut self.assistant;
+        let (a, page) = (&mut self.assistant, self.session.page);
         let (changed, show) = {
-            let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection.clone());
+            let mut work = Tools(&mut self.session);
+            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection.clone());
             let offer = editor_offer();
             a.agent.advance(&mut host, &offer, &a.settings.approvals);
             if a.agent.busy() && !a.agent.streaming() && a.agent.waiting().is_none() {
@@ -58,7 +89,6 @@ impl App {
         if !busy && self.assistant.running {
             self.assistant.running = false;
             self.session.commit(true);
-            self.session.history.end_group();
             self.assistant.keep_chat();
         }
         self.endpoint_frame(ctx, &selection);
@@ -101,9 +131,8 @@ impl App {
     }
 
     /// What a tool of the editor's MCP offer does: read, or change the project.
-    fn tool_effect(&mut self, tool: &str, args: &serde_json::Map<String, serde_json::Value>) -> Effect {
-        let host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, Vec::new());
-        host.effect(tool, args).unwrap_or(Effect::Read)
+    fn tool_effect(&self, tool: &str, args: &Map<String, Value>) -> Effect {
+        editor_effect(&self.plugins, tool, args).unwrap_or(Effect::Read)
     }
 
     /// The calls of the agent program running a request: changes as those of the
@@ -129,7 +158,9 @@ impl App {
 
     fn answer_external(&mut self, ctx: &egui::Context, inc: openecraft_assistant::endpoint::Incoming, selection: &[u64]) {
         let (reply, changed, show) = {
-            let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection.to_vec());
+            let page = self.session.page;
+            let mut work = Tools(&mut self.session);
+            let mut host = EditorHost::new(&self.plugins, &mut work, page, selection.to_vec());
             let reply = mcp::handle(&mut host, &editor_offer(), &inc.message);
             (reply, host.project.changed, host.show.take())
         };
@@ -158,9 +189,8 @@ impl App {
         if !mentioned.is_empty() {
             ctx_text = format!("{ctx_text}\nMentioned: {}.", mentioned.join(", ")).trim().to_string();
         }
-        // The changes of the request become one undo step; edits before it one of their own.
+        // Edits before the request are an undo step of their own; each change of a tool is one too.
         self.session.commit(true);
-        self.session.history.begin_group();
         self.assistant.running = true;
         let at = self.assistant.agent.messages.len();
         self.assistant.checkpoints.push((at, self.session.prj.clone()));
@@ -219,17 +249,23 @@ impl App {
         }
     }
 
-    /// Goes back to before the request `at`: the project and the chat.
-    fn restore_checkpoint(&mut self, at: usize) {
+    /// Goes back to before the request `at`: the project and the chat. When the project
+    /// cannot be restored, the chat, its checkpoints and a running request stay as they are.
+    pub(super) fn restore_checkpoint(&mut self, at: usize) {
         let Some(pos) = self.assistant.checkpoints.iter().position(|(i, _)| *i == at) else { return };
         let prj = self.assistant.checkpoints[pos].1.clone();
-        let text = self.assistant.agent.messages.get(at).map(|m| m.text()).unwrap_or_default();
+        // The restore is an undo step of its own.
+        if let Err(e) = super::edit_copy(&mut self.session, "restore_checkpoint", |p| {
+            *p = prj;
+            Ok(())
+        }) {
+            self.assistant.agent.notice = Some(tr_fmt!("The project could not be restored to before this request: {}", e));
+            return;
+        }
         self.assistant.stop();
+        let text = self.assistant.agent.messages.get(at).map(|m| m.text()).unwrap_or_default();
         self.assistant.agent.truncate(at);
         self.assistant.checkpoints.truncate(pos);
-        // The restore is an undo step of its own.
-        self.session.history.end_group();
-        self.session.edit(openecraft_core::engine::Origin::Editor, "restore_checkpoint", |p| *p = prj);
         self.assistant.running = false;
         self.find_ui.clear_results();
         self.unplaced_cache = Default::default();
@@ -272,14 +308,18 @@ impl App {
                 ui.label(RichText::new(n).color(crate::style::error()));
             }
         });
+        ui.separator();
+        self.assistant_input(ui);
+        // What was chosen runs once the pane is drawn.
         if let Some(at) = restore {
             self.restore_checkpoint(at);
         }
         if let Some(allow) = decision {
             let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
-            let a = &mut self.assistant;
+            let (a, page) = (&mut self.assistant, self.session.page);
             let (changed, show) = {
-                let mut host = EditorHost::new(&self.plugins, self.session.prj.legacy_mut(), self.session.page, selection);
+                let mut work = Tools(&mut self.session);
+                let mut host = EditorHost::new(&self.plugins, &mut work, page, selection);
                 a.agent.decide(allow, &mut host, &editor_offer(), &mut a.settings.approvals);
                 (host.project.changed, host.show.take())
             };
@@ -291,8 +331,6 @@ impl App {
         if let Some(allow) = asked {
             self.decide_program(&ui.ctx().clone(), allow);
         }
-        ui.separator();
-        self.assistant_input(ui);
     }
 
     fn assistant_header(&mut self, ui: &mut egui::Ui) {
@@ -531,7 +569,7 @@ impl App {
                 send |= ui.add_enabled_ui(!self.assistant.input.trim().is_empty(), |ui| icons::text_button(ui, Icon::Next, tr("Send"))).inner.clicked();
             }
             let undo = self.session.history.undo_steps();
-            ui.weak(tr_fmt!("{} undo steps", undo)).on_hover_text(tr("Every request of the assistant is one undo step"));
+            ui.weak(tr_fmt!("{} undo steps", undo)).on_hover_text(tr("Every change of the assistant is an undo step of its own"));
         });
         if send {
             let text = std::mem::take(&mut self.assistant.input);
@@ -768,3 +806,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

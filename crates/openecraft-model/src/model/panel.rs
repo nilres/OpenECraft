@@ -2378,6 +2378,61 @@ impl StairKind {
 }
 
 impl Layout {
+    /// Whether `self` and `other` hold the same layout, with a value that is not a number too (`==` never finds such
+    /// a layout equal to itself). A field or an entry of a list that is not `==` compares by its `Debug` text, which
+    /// gives every float back as it is, `NaN` too, so that a real change formats only what changed, not the whole
+    /// layout; the files of floor plans and drawings under the levels compare by their content, not as text. Every
+    /// field is named: a new one does not build until it is compared here.
+    pub fn same(&self, other: &Layout) -> bool {
+        fn one<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
+            a == b || format!("{a:?}") == format!("{b:?}")
+        }
+        fn list<T: PartialEq>(a: &[T], b: &[T], same: impl Fn(&T, &T) -> bool) -> bool {
+            a.len() == b.len() && a.iter().zip(b).all(|(x, y)| x == y || same(x, y))
+        }
+        fn files(b: &Building) -> impl Iterator<Item = &super::document::Document> + '_ {
+            b.levels.iter().flat_map(|lv| lv.plan.iter().map(|p| &p.image).chain(lv.ref_drawings.iter().map(|r| &r.file)))
+        }
+        fn text(b: &Building) -> String {
+            let mut b = b.clone();
+            for lv in &mut b.levels {
+                if let Some(p) = &mut lv.plan {
+                    p.image = Default::default();
+                }
+                lv.ref_drawings.iter_mut().for_each(|r| r.file = Default::default());
+            }
+            format!("{b:?}")
+        }
+        fn building(a: &Building, b: &Building) -> bool {
+            files(a).eq(files(b)) && text(a) == text(b)
+        }
+        if self == other {
+            return true;
+        }
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot } = self;
+        list(enclosures, &other.enclosures, one)
+            && one(wire_reserve, &other.wire_reserve)
+            && *ferrules == other.ferrules
+            && *twin_ferrules == other.twin_ferrules
+            && *ferrule_code == other.ferrule_code
+            && list(terminations, &other.terminations, one)
+            && one(duct_fill_limit, &other.duct_fill_limit)
+            && *hardware == other.hardware
+            && *auto_glands == other.auto_glands
+            && list(macros, &other.macros, one)
+            && one(routing, &other.routing)
+            && list(frozen, &other.frozen, one)
+            && list(controls, &other.controls, one)
+            && one(laying, &other.laying)
+            && one(pv_design, &other.pv_design)
+            && one(checks, &other.checks)
+            && one(manufacturing, &other.manufacturing)
+            && list(buildings, &other.buildings, building)
+            && list(site_links, &other.site_links, one)
+            && *installation_pages == other.installation_pages
+            && one(plot, &other.plot)
+    }
+
     pub fn placed_tags(&self) -> HashSet<&str> {
         self.enclosures
             .iter()
