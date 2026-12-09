@@ -21,7 +21,7 @@ fn a_project_from_a_template_takes_the_creator_and_date_chosen_and_the_template_
     let machine = templates::builtin("Machine").unwrap();
     app.ask_start(machine);
     let mut s = app.templates_ui.start.take().expect("the name, creator and date are asked for");
-    assert_eq!(s.date, openecraft_ui::io::today());
+    assert_eq!(s.date, openecraft_ui::io::local_today());
     (s.name, s.creator, s.date) = ("Line 9".into(), "NS".into(), "2026-12-08".into());
     app.start_from_template(&ctx, &s);
     let info = &app.session.prj.info;
@@ -112,4 +112,25 @@ fn a_template_file_is_started_through_the_same_questions() {
     let _ = std::fs::remove_file(&file);
     let s = app.templates_ui.start.take().expect("the name, creator, date and parameters are asked for");
     assert!(s.values.contains_key("MOTOR"));
+}
+
+#[test]
+fn a_template_file_asks_about_unsaved_changes_once() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session.prj.legacy_mut().info.company = "Changed".into();
+    app.session.commit(true);
+    // The file dialog opens without a question ...
+    assert!(!app.replaces(crate::commands::Cmd::NewFromTemplateFile));
+    assert!(app.replaces(crate::commands::Cmd::Open));
+    let file = std::env::temp_dir().join(format!("openecraft-template-once-{}.oec", std::process::id()));
+    std::fs::write(&file, templates::builtin("Machine").unwrap().to_json()).unwrap();
+    app.io.open_path(&file.display().to_string(), crate::io::Purpose::ProjectTemplate).unwrap();
+    app.poll_loaded(&ctx);
+    let _ = std::fs::remove_file(&file);
+    assert!(app.discard.pending().is_none());
+    // ... and Create in the Start dialog asks, once.
+    let s = app.templates_ui.start.take().unwrap();
+    app.start_from_template(&ctx, &s);
+    assert!(app.discard.pending().is_some());
 }

@@ -106,16 +106,21 @@ pub fn read(mut list: Vec<Recent>) -> Vec<Recent> {
 /// its own list.
 pub const KEY: &str = "recent_projects_v2";
 
-/// The list as stored: the one of [`KEY`] (`list`), then the projects an older version
-/// added to its own list (`older`) since; without the first the older one.
+/// The list as stored: the one of [`KEY`] (`list`) with the projects an older version
+/// added to its own list (`older`) since at the top of the unpinned ones, in the order of
+/// the older list (it opened them last), the oldest unpinned ones beyond [`KEPT`] left
+/// out; without the first the older one.
 pub fn load(list: Option<Vec<Recent>>, older: Option<Vec<Recent>>) -> Vec<Recent> {
-    let mut list = list.unwrap_or_default();
-    for r in older.unwrap_or_default() {
-        if !list.iter().any(|l| l.path == r.path) {
-            list.push(r);
-        }
-    }
-    read(list)
+    let mut list = read(list.unwrap_or_default());
+    let added: Vec<Recent> = older.unwrap_or_default().into_iter().filter(|r| !list.iter().any(|l| l.path == r.path)).collect();
+    let at = list.iter().take_while(|r| r.pinned).count();
+    list.splice(at..at, added.into_iter().map(|r| Recent { pinned: false, ..r }));
+    let mut unpinned = 0;
+    list.retain(|r| {
+        unpinned += usize::from(!r.pinned);
+        r.pinned || unpinned <= KEPT
+    });
+    list
 }
 
 /// The paths of the list, for older versions.

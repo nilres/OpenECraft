@@ -268,13 +268,18 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
-            || (cmd == Cmd::OpenExample && self.pending_example.is_some());
-        if replaces {
+        if self.replaces(cmd) {
             self.request_replace(ctx, Replace::Cmd(cmd));
         } else {
             self.exec(ctx, cmd);
         }
+    }
+
+    /// Whether `cmd` replaces the project, so `run` asks about unsaved changes first. A
+    /// template file is asked about when its Start dialog replaces the project
+    /// (`Replace::Template`), once, as a template of the library.
+    pub(super) fn replaces(&self, cmd: Cmd) -> bool {
+        matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject) || (cmd == Cmd::OpenExample && self.pending_example.is_some())
     }
 
     /// Runs a command without asking (`run` asked before one that replaces the project).

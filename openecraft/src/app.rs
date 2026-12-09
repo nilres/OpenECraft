@@ -333,8 +333,6 @@ pub struct App {
     copy_project: Option<(u32, files::CopyProject)>,
     /// Files dropped onto a window of panes, opened after the frame (`App::open_dropped`).
     window_drops: Vec<(u32, Vec<egui::DroppedFileHandle>)>,
-    /// The project a dropped file that is being read replaces (`Replace::Dropped`).
-    drop_into: Option<u32>,
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
@@ -668,7 +666,6 @@ impl App {
             recent,
             copy_project: None,
             window_drops: Vec::new(),
-            drop_into: None,
             settings: Default::default(),
             search: Default::default(),
             insert_center,
@@ -995,10 +992,9 @@ impl App {
                 self.backstage = None;
             }
             Replace::Dropped(project, path, file) => {
-                // The project of the window it was dropped onto, whichever is in front now.
-                self.drop_into = self.session_of(project).is_some().then_some(project);
-                if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::Project) {
-                    self.drop_into = None;
+                // The project of the window it was dropped onto, whichever is in front when
+                // the file has been read.
+                if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::Dropped(project)) {
                     self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
                 self.backstage = None;

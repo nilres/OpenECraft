@@ -66,11 +66,29 @@ fn an_older_version_keeps_its_list_of_paths() {
     // What an older version reads: plain paths.
     let old = serde_json::to_string(&plain_paths(&list)).unwrap();
     assert_eq!(serde_json::from_str::<Vec<String>>(&old).unwrap(), vec!["b.oecproj", "a.oec"]);
-    // The days and pins come back from the new key; what the older version opened since is added.
+    // The days and pins come back from the new key; what the older version opened since
+    // comes first after the pinned ones.
     let older: Vec<Recent> = serde_json::from_str(r#"["c.oec", "a.oec"]"#).unwrap();
     let back = load(Some(list.clone()), Some(older.clone()));
-    assert_eq!(paths(&back), vec!["b.oecproj", "a.oec", "c.oec"]);
-    assert!(back[0].pinned && back[1].date == "2026-12-02");
+    assert_eq!(paths(&back), vec!["b.oecproj", "c.oec", "a.oec"]);
+    assert!(back[0].pinned && back[2].date == "2026-12-02");
     // A list of an older version alone.
     assert_eq!(paths(&load(None, Some(older))), vec!["c.oec", "a.oec"]);
+}
+
+#[test]
+fn a_project_an_older_version_opened_lately_stays_in_a_full_list() {
+    let mut list = Vec::new();
+    for i in 0..KEPT {
+        remember(&mut list, &format!("p{i}.oec"), "2026-12-01");
+    }
+    pin(&mut list, "p0.oec", true);
+    let older: Vec<Recent> = serde_json::from_str(r#"["z.oec", "p11.oec"]"#).unwrap();
+    let back = load(Some(list), Some(older));
+    assert_eq!(paths(&back)[..2], ["p0.oec", "z.oec"]);
+    assert_eq!(back.iter().filter(|r| !r.pinned).count(), KEPT);
+    // The next project opened keeps it too.
+    let mut back = back;
+    remember(&mut back, "new.oec", "2026-12-08");
+    assert!(paths(&back).contains(&"z.oec"), "{:?}", paths(&back));
 }

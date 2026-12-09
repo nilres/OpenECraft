@@ -394,7 +394,7 @@ fn copy_project_names_the_file_after_the_copy_and_holds_what_the_scope_takes() {
     assert_eq!(project, app.current);
     assert_eq!((c.name.as_str(), c.scope), ("Demo conveyor copy", Scope::Full));
     assert!(c.problem().is_none());
-    // Any name will do; the file is named without the characters file systems refuse.
+    // Any name will do; the file gets `_` in place of the characters file systems refuse.
     c.name = "Line <4>: A/B".into();
     assert!(c.problem().is_none());
     assert_eq!(c.file_name("oec"), "Line _4__ A_B.oec");
@@ -479,4 +479,55 @@ fn the_copy_dialog_copies_the_project_it_was_opened_for_and_closes_with_it() {
     app.activate(crate::projects::MAIN);
     app.replace_project(Project::new_default(), None);
     assert!(app.copy_project.is_none());
+}
+
+#[test]
+fn files_named_after_a_project_with_dots_keep_them() {
+    use crate::app::vault_ui::What;
+    let (mut app, _) = app();
+    app.session.prj.legacy_mut().info.name = "Plant 1.2".into();
+    let erp = openecraft_integration::integration::CONNECTORS.iter().position(|c| c.id == "erp").unwrap();
+    assert_eq!(app.vault_name_for(&What::Connector(erp)), "Plant 1.2_erp.csv");
+    assert_eq!(app.vault_name_for(&What::Project), "Plant 1.2.oec");
+    // An export keeps a name ending in what looks like an extension.
+    app.session.prj.legacy_mut().info.name = "Cabinet.x.x".into();
+    let e = app.plugins.exporter("dxf").cloned().unwrap();
+    let (name, _) = app.export_args(&e, None, Map::new(), false);
+    assert_eq!(name, "Cabinet.x.x.dxf");
+}
+
+#[test]
+fn only_the_load_of_a_dropped_file_replaces_the_project_it_was_dropped_onto() {
+    use crate::projects::MAIN;
+    let dir = std::env::temp_dir().join(format!("openecraft-drop-load-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut prj = Project::new_default();
+    let (dropped_file, opened) = (dir.join("dropped.oec"), dir.join("opened.oec"));
+    prj.info.name = "Dropped".into();
+    std::fs::write(&dropped_file, prj.to_json()).unwrap();
+    prj.info.name = "Opened".into();
+    std::fs::write(&opened, prj.to_json()).unwrap();
+
+    let (mut app, ctx) = app();
+    app.own_windows = true;
+    let mut second = Project::new_default();
+    second.info.name = "Second".into();
+    app.open_project_window(second, None);
+    let n = *app.projects.ids().last().unwrap();
+    app.bring_to_front(MAIN);
+    // The file dropped onto the second project's window is read while the main one is in front.
+    app.open_loaded_project(&ctx, &mut load(&dropped_file, Purpose::Dropped(n)), false);
+    assert_eq!((app.current, app.session.prj.info.name.as_str()), (n, "Dropped"));
+    // A file opened afterwards (a drop whose read failed leaves nothing behind) replaces the
+    // project in front.
+    app.bring_to_front(MAIN);
+    app.open_loaded_project(&ctx, &mut load(&opened, Purpose::Project), false);
+    assert_eq!((app.current, app.session.prj.info.name.as_str()), (MAIN, "Opened"));
+    assert_eq!(app.project_label(n), "Dropped");
+    // A project in a new window never takes the project of a drop.
+    let before = app.projects.ids().len();
+    app.open_loaded_project(&ctx, &mut load(&opened, Purpose::ProjectInWindow), true);
+    assert_eq!((app.projects.ids().len(), app.project_label(n).as_str()), (before + 1, "Dropped"));
+    let _ = std::fs::remove_dir_all(&dir);
 }
