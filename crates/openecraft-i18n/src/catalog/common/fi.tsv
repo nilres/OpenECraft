@@ -415,7 +415,10 @@ No scenario named {}	Ei skenaariota nimeltä {}
 No segment {}	Segmenttiä {} ei ole
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
+No such building	Ei tällaista rakennusta
+No such level	Ei tällaista kerrosta
 No such page	Sivua ei ole
+No such roof	Ei tällaista kattoa
 No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
@@ -583,6 +586,7 @@ Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
 Rectangular	Suorakulmainen
 Redo	Tee uudelleen
+Reference drawings	Viitepiirustukset
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Niiden komponenttien viitteet (J1) tai viitteiden etuliitteet (J), joiden nastoista tulee liitäntäpisteitä, pilkuin erotettuina (oletus: liittimet)
 Refresh	Päivitä
 Register entry	Rekisterimerkintä
@@ -689,6 +693,7 @@ Sort by	Lajitteluperuste
 Source	Lähde
 Stand-offs	Välitapit
 Standard	Standardi
+Standards	Standardit
 Start	Aloitus
 Start page	Aloitussivu
 Started	Aloitettu
@@ -851,6 +856,7 @@ yes	kyllä
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
+{} is missing at this revision	{} puuttuu tästä revisiosta
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
 {} is not defined	{} ei ole määritetty
 {} mm	{} mm

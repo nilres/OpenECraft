@@ -271,8 +271,9 @@ fn fill_json(v: &mut serde_json::Value, values: &BTreeMap<String, String>) {
 }
 
 /// What keeps its placeholders: the definition itself, the forms (whose fields are
-/// placeholders too), the configurator and the page templates.
-const UNFILLED: [&str; 4] = ["template", "forms", "configuration", "page_templates"];
+/// placeholders too), the configurator, the page templates and the standards (their frames
+/// and page templates are forms too).
+const UNFILLED: [&str; 5] = ["template", "forms", "configuration", "page_templates", "standards"];
 
 /// A new project from a template (see [`from_template`]) with the values of its
 /// parameters (`given`, the others at their default): the pages whose condition does

@@ -156,6 +156,11 @@ impl Sessions {
         out
     }
 
+    /// How many sessions other than `session` have `project` open.
+    pub fn others(&self, project: &str, session: &str) -> usize {
+        self.sessions.iter().filter(|(id, e)| e.project == project && id.as_str() != session).count()
+    }
+
     /// Users with a session on `project`.
     pub fn users(&self, project: &str) -> Vec<String> {
         let users: BTreeSet<&String> = self.sessions.values().filter(|s| s.project == project).map(|s| &s.user).collect();

@@ -836,6 +836,7 @@ Isolating and switching devices in the right places	断路器と開閉器の位�
 Item	アイテム
 Item ID	アイテム ID
 Items	アイテム
+Items from standards further down the list	リストの下位の規格からの項目
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	ジュール
 Jumpers	ジャンパー
@@ -1278,6 +1279,7 @@ Part description	部品の説明
 Part differs	部品が異なります
 Part note	部品の備考
 Part numbers	部品番号
+Part numbers that differ only in case	大文字と小文字だけが異なる部品番号
 Part {} is {} in the PLM system (used by {})	部品 {} は PLM システムで {} です ({} で使用)
 Partial	部分的
 Partition {}	仕切り板 {}
@@ -1318,6 +1320,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
 Plate {}	板 {}
+Plot frame {} comes from standard {}, further down the list than {}	図枠 {} は規格 {} からのもので、リストで {} より下にあります
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
@@ -1825,6 +1828,7 @@ Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
@@ -1867,13 +1871,19 @@ The library holds {} macros; name one	ライブラリには {} 個のマクロ�
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
+The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
+The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ページテンプレート {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
+The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません

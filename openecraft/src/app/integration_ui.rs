@@ -4,7 +4,7 @@ use openecraft_integration::integration::{self, Direction, Field, Preview, Profi
 use crate::io::Purpose;
 use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 pub(crate) use openecraft_panes::app::integration_ui::*;
 
 impl App {
@@ -156,14 +156,20 @@ impl App {
         ui.horizontal(|ui| {
             ui.add(egui::TextEdit::singleline(&mut self.integration_ui.new_profile).hint_text(tr("Profile name")).desired_width(160.0));
             let name = self.integration_ui.new_profile.trim();
-            let ok = !name.is_empty() && self.session.prj.integration.profile(name).is_none();
-            if ui.add_enabled(ok, egui::Button::new(tr("Add profile for this connector"))).clicked() {
+            let can_add = self.plugins.command("set_integration_profile").is_some();
+            let ok = can_add && !name.is_empty() && self.session.prj.integration.profile(name).is_none();
+            let mut add = ui.add_enabled(ok, egui::Button::new(tr("Add profile for this connector")));
+            if !can_add {
+                add = add.on_disabled_hover_text(tr("The plugin of integration is switched off"));
+            }
+            if add.clicked() {
                 actions.push(Action::AddProfile);
             }
         });
         ui.separator();
+        // Typing a column name edits the copy `edited`, committed once when the typing ends (see `open_profile`).
+        let mut changed: Option<(usize, Profile)> = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
-            let mut changed: Option<(usize, Profile)> = None;
             for (pi, p) in self.session.prj.integration.profiles.iter().enumerate() {
                 let title = integration::connector(&p.connector).map(|c| tr(c.title)).unwrap_or_default();
                 egui::CollapsingHeader::new(RichText::new(format!("{} – {}", p.name, title)).strong()).id_salt(("integration_profile", pi)).show(ui, |ui| {
@@ -188,14 +194,16 @@ impl App {
                         changed = Some((pi, edited));
                     }
                     if ui.button(tr("Remove profile")).clicked() {
-                        actions.push(Action::RemoveProfile(pi));
+                        actions.push(Action::RemoveProfile(pi, p.name.clone()));
                     }
                 });
             }
-            if let Some((i, p)) = changed {
-                self.session.prj.legacy_mut().integration.profiles[i] = p;
-            }
         });
+        if let Some((i, p)) = changed {
+            if let Err(e) = open_profile(&mut self.session, i, p) {
+                self.notify_error(&ui.ctx().clone(), e);
+            }
+        }
     }
 
     fn integration_linked(&mut self, ui: &mut egui::Ui) {
@@ -299,8 +307,11 @@ impl App {
         match a {
             Action::Export => {
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                let text = integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today);
+                let text = match integration_step(&mut self.session, &self.plugins, Step::Export(c, today)) {
+                    Ok(Done::Text(text)) => text,
+                    Ok(_) => return,
+                    Err(e) => return self.notify_error(ctx, e),
+                };
                 let name = format!("{}_{}.{}", self.session.prj.info.name, c.id, c.extension);
                 let filter = match c.extension {
                     "csv" => "CSV",
@@ -316,25 +327,36 @@ impl App {
             }
             Action::Import => self.io.open(ctx, Purpose::Integration),
             Action::Apply => {
-                let Some(imp) = self.integration_ui.import.take() else { return };
+                let Some(imp) = &self.integration_ui.import else { return };
                 let Ok(p) = &imp.preview else { return };
                 let picked: Vec<_> = imp.checked.iter().filter_map(|&i| p.changes.get(i).cloned()).collect();
+                let connector = &CONNECTORS[imp.connector];
                 // Checked conflicts were chosen to overwrite the project's values.
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                let n = integration::apply(self.session.prj.legacy_mut(), &self.session.analysis, &CONNECTORS[imp.connector], &picked, true, &today);
-                self.notify(ctx, tr_fmt!("{} values taken over", n));
+                // The review stays when the step fails: the file, the mapping and the checked changes are not lost.
+                match integration_step(&mut self.session, &self.plugins, Step::Apply(connector, picked, today)) {
+                    Ok(Done::Count(n)) => {
+                        self.integration_ui.import = None;
+                        self.notify(ctx, tr_fmt!("{} values taken over", n));
+                    }
+                    Ok(_) => self.integration_ui.import = None,
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
             Action::Discard => self.integration_ui.import = None,
             Action::AddProfile => {
                 let name = self.integration_ui.new_profile.trim().to_string();
-                self.session.prj.legacy_mut().integration.profiles.push(Profile { name: name.clone(), connector: c.id.to_string(), mapping: BTreeMap::new() });
-                self.integration_ui.profile = name;
-                self.integration_ui.new_profile.clear();
+                match integration_step(&mut self.session, &self.plugins, Step::AddProfile(name.clone(), c.id)) {
+                    Ok(_) => {
+                        self.integration_ui.profile = name;
+                        self.integration_ui.new_profile.clear();
+                    }
+                    Err(e) => self.notify_error(ctx, e),
+                }
             }
-            Action::RemoveProfile(i) => {
-                if i < self.session.prj.integration.profiles.len() {
-                    self.session.prj.legacy_mut().integration.profiles.remove(i);
+            Action::RemoveProfile(i, name) => {
+                if let Err(e) = integration_step(&mut self.session, &self.plugins, Step::RemoveProfile(i, name)) {
+                    self.notify_error(ctx, e);
                 }
             }
         }
@@ -371,3 +393,6 @@ impl App {
         ui_state.open = true;
     }
 }
+
+#[cfg(test)]
+mod tests;

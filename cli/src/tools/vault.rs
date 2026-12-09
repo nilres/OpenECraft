@@ -208,7 +208,7 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     // Saving over a local project of an older format (file, archive, project folder or split
     // project) writes it over: only with consent, after a backup of it.
     if let Some(path) = a.str("path").map(std::path::Path::new).filter(|p| p.exists()) {
-        if let Ok((_, local, _)) = crate::session::read_project(path) {
+        if let Ok((_, local, _)) = crate::session::read_project_to_write(path) {
             if local.converted() {
                 if !a.flag("upgrade") {
                     return Err(tr_fmt!("{} is in the older file format {}: pass upgrade to write over it in format {} (the original is kept beside it)", path.display(), local.from, openecraft_core::model::FORMAT));
