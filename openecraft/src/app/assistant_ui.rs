@@ -250,11 +250,10 @@ impl App {
     }
 
     /// Goes back to before the request `at`: the project and the chat. When the project
-    /// cannot be restored, the chat and its checkpoints stay as they are.
+    /// cannot be restored, the chat, its checkpoints and a running request stay as they are.
     pub(super) fn restore_checkpoint(&mut self, at: usize) {
         let Some(pos) = self.assistant.checkpoints.iter().position(|(i, _)| *i == at) else { return };
         let prj = self.assistant.checkpoints[pos].1.clone();
-        self.assistant.stop();
         // The restore is an undo step of its own.
         if let Err(e) = super::edit_copy(&mut self.session, "restore_checkpoint", |p| {
             *p = prj;
@@ -263,6 +262,7 @@ impl App {
             self.assistant.agent.notice = Some(tr_fmt!("The project could not be restored to before this request: {}", e));
             return;
         }
+        self.assistant.stop();
         let text = self.assistant.agent.messages.get(at).map(|m| m.text()).unwrap_or_default();
         self.assistant.agent.truncate(at);
         self.assistant.checkpoints.truncate(pos);
