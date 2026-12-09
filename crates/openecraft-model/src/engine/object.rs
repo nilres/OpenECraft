@@ -530,16 +530,12 @@ impl TypedOp {
                     return Ok(());
                 }
                 let (at, _) = find(p, *object).ok_or(EngineError::Missing(*object))?;
-                // A failed insert (an id held twice) puts the page back: the op then changes nothing.
-                let saved = p.pages.iter().find(|pg| pg.id == at.parent).cloned();
+                // The insert after the remove fails only for an id held twice: refused before anything changes.
+                if id_count(p, *object) != 1 {
+                    return Err(EngineError::Invalid(format!("object {object} exists already")));
+                }
                 remove(p, at, before)?;
-                insert(p, at, after).inspect_err(|_| {
-                    if let Some(pg) = saved {
-                        if let Some(slot) = p.pages.iter_mut().find(|x| x.id == pg.id) {
-                            *slot = pg;
-                        }
-                    }
-                })
+                insert(p, at, after)
             }
             TypedOp::Move { object, from, to } => {
                 if from.parent == to.parent {
