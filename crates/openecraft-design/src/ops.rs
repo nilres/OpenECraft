@@ -367,23 +367,34 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .collect()
 }
 
+/// Whether the selection holds a drawn item (shape, dimension, image), so that edits of
+/// symbols, wires and texts alone never take the drawn fields for writing.
+fn selects_drawn(page: &Page, sel: &BTreeSet<u64>) -> bool {
+    let g = page.graphics();
+    g.shapes().iter().any(|s| sel.contains(&s.id))
+        || g.dimensions().iter().any(|d| sel.contains(&d.id))
+        || g.images().iter().any(|i| sel.contains(&i.id))
+}
+
 /// Applies `f` to the points of the selected items other than symbols and wires.
 fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
     for t in page.texts.iter_mut().filter(|t| sel.contains(&t.id)) {
         t.pos = f(t.pos);
     }
-    for s in page.graphics_mut().shapes_mut().iter_mut().filter(|s| sel.contains(&s.id)) {
-        crate::graphics::map_shape(s, &f);
-    }
-    for d in page.graphics_mut().dimensions_mut().iter_mut().filter(|d| sel.contains(&d.id)) {
-        d.a = f(d.a);
-        d.b = f(d.b);
-    }
-    for i in page.graphics_mut().images_mut().iter_mut().filter(|i| sel.contains(&i.id)) {
-        let (a, b) = (f(i.a), f(i.b));
-        let r = R::from_points(a, b);
-        i.a = r.min;
-        i.b = r.max;
+    if selects_drawn(page, sel) {
+        for s in page.graphics_mut().shapes_mut().iter_mut().filter(|s| sel.contains(&s.id)) {
+            crate::graphics::map_shape(s, &f);
+        }
+        for d in page.graphics_mut().dimensions_mut().iter_mut().filter(|d| sel.contains(&d.id)) {
+            d.a = f(d.a);
+            d.b = f(d.b);
+        }
+        for i in page.graphics_mut().images_mut().iter_mut().filter(|i| sel.contains(&i.id)) {
+            let (a, b) = (f(i.a), f(i.b));
+            let r = R::from_points(a, b);
+            i.a = r.min;
+            i.b = r.max;
+        }
     }
     for c in page.conn_defs.iter_mut().filter(|c| sel.contains(&c.id)) {
         c.pos = f(c.pos);
@@ -664,9 +675,11 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.symbols.retain(|s| !sel.contains(&s.id));
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
-    page.graphics_mut().shapes_mut().retain(|s| !sel.contains(&s.id));
-    page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
-    page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
+    if selects_drawn(page, sel) {
+        page.graphics_mut().shapes_mut().retain(|s| !sel.contains(&s.id));
+        page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
+        page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
+    }
     page.conn_defs.retain(|s| !sel.contains(&s.id));
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));

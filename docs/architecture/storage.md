@@ -270,13 +270,13 @@ writer's images, `self`). The uses of a page's fields when the accessors came:
 | --- | --- | --- |
 | `openecraft-core` | 49 | Drawing and export: `render` (the `Draw` of a page: canvas, SVG, PDF, print, page pictures), `spatial` (the R-tree of hit tests and snaps), `dxf` (a reference drawing exported). Editing: `grips`, `ref_drawing`, `arrange` (IDs of the items). Comparison: `revision::compare` (`document` named, the lists compared item by item; read by `revision::pending`, a query of the analysis), `compare` (project comparison, fresh IDs). IDs: `verify` (the repair renumbers duplicate IDs of shapes, dimensions and images, `renumber!`), `subproject` (inserted pages renumbered, `renumber!`). Test helper: `store/conformance`. Never loads: `storage::graphics` (`Graphics::of`, the save of the split files, through `graphics_if_loaded`: graphics on disk keep their file); `combined` (a merge) through the accessors |
 | `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
-| `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
+| `openecraft-design` | 0 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document), moved to `graphics()` / `graphics_mut()` (21 uses); a move, turn or delete takes `graphics_mut()` only when the selection holds a drawn item |
 | `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
 | `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
 | `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
 | `openecraft-api` | 2 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
-| `openecraft-pdf` | 1 | Export: the document of a document page attached |
-| `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
+| `openecraft-pdf` | 0 | Export: the document of a document page attached, moved to `with_graphics` for document pages only (1 use) |
+| `openecraft-dxf` | 0 | Import: shapes of a DXF / DWG drawing, moved to `graphics_mut()` (1 use) |
 | `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
 | `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
 
