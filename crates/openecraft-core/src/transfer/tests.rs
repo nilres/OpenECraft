@@ -6,6 +6,11 @@ use crate::model::forms::Form;
 use crate::sample::demo_project;
 use crate::symlib::UserSymbol;
 
+/// A copy between projects whose folders are not known.
+fn copy_pages(from: &Project, pages: &[u64], to: &mut Project, at: usize) -> Result<Copied, String> {
+    copy_pages_between(from, pages, to, at, Folders::default())
+}
+
 fn user_symbol(key: &str, name: &str) -> UserSymbol {
     UserSymbol { key: key.into(), name: name.into(), ..Default::default() }
 }
@@ -472,4 +477,202 @@ fn content_of_options_is_refused_while_hidden_and_keeps_its_option_otherwise() {
     let e = copy_pages(&src, &pages[..1], &mut to, 1).unwrap_err();
     assert!(e.contains("Heater"), "{e}");
     assert_eq!(to, before);
+}
+
+#[test]
+fn a_relative_project_folder_is_taken_from_the_current_folder_before_rebasing() {
+    let (mut src, pages) = across_pages();
+    let id = src.new_id();
+    src.pages[0].graphics_mut().ref_drawings_mut().push(RefDrawing { id, path: "refs/b.dwg".into(), ..Default::default() });
+    let cwd = std::env::current_dir().unwrap();
+    let paths = |folders: Folders| {
+        let mut to = Project::new_default();
+        let r = copy_pages_between(&src, &pages[..1], &mut to, 1, folders).unwrap();
+        assert!(r.unlinked.is_empty());
+        to.pages.iter().find(|p| p.id == r.pages[0]).unwrap().graphics().ref_drawings()[0].path.clone()
+    };
+    // The source opened as `src.oec` (its folder ""), the target by its absolute path.
+    let dst = cwd.join("dst");
+    assert_eq!(paths(Folders { from: Some(Path::new("")), to: Some(&dst) }), "../refs/b.dwg");
+    // The source by its absolute path, the target as `dst/main.oec`.
+    let from = cwd.join("src");
+    assert_eq!(paths(Folders { from: Some(&from), to: Some(Path::new("dst")) }), "../src/refs/b.dwg");
+    // A target without a folder keeps the absolute path of the file.
+    let full = cwd.join("src").join("refs").join("b.dwg").to_string_lossy().replace('\\', "/");
+    assert_eq!(paths(Folders { from: Some(&from), to: None }), full);
+}
+
+#[test]
+fn copied_objects_follow_the_option_rules_of_pages() {
+    use crate::options;
+    let (mut src, pages) = across_pages();
+    let coil = src.pages[0].symbols[0].id;
+    options::define(&mut src, "Heater", "", "").unwrap();
+    options::assign(&mut src, "Heater", &[coil]).unwrap();
+    let sel: BTreeSet<u64> = [coil].into();
+    // The copy joins a copy of the option.
+    let mut to = Project::new_default();
+    let onto = to.pages[0].id;
+    let r = copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap();
+    let new = *r.objects.iter().next().unwrap();
+    assert_eq!(to.model_options.option_of(new).map(|o| o.name.as_str()), Some("Heater"));
+    assert_eq!(r.options, ["Heater"]);
+    // The target's option of that name is switched off: refused.
+    let mut to = Project::new_default();
+    options::define(&mut to, "Heater", "", "").unwrap();
+    options::set_active(&mut to, "Heater", false).unwrap();
+    let before = to.clone();
+    let onto = to.pages[0].id;
+    let e = copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap_err();
+    assert!(e.contains("Heater"), "{e}");
+    assert_eq!(to, before);
+}
+
+#[test]
+fn copied_objects_follow_the_station_rules_of_pages_and_report_their_new_tags() {
+    use crate::model::plc_hw::Station;
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    src.plc.stations.push(Station { name: "S1".into(), address: "192.168.0.10".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: "S1".into(), slot: "3".into(), ..Default::default() });
+    let sel: BTreeSet<u64> = [src.pages[0].symbols[0].id].into();
+    let mut to = Project::new_default();
+    to.plc.stations.push(Station { name: "S1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    let onto = to.pages[0].id;
+    let r = copy_objects(&src, pages[0], &sel, &mut to, onto, None).unwrap();
+    assert_eq!(to.plc_cards["-A2"].station, "S1 2");
+    assert_eq!(to.plc.stations.iter().map(|s| (s.name.as_str(), s.address.as_str())).collect::<Vec<_>>(), [("S1", "10.0.0.1"), ("S1 2", "192.168.0.10")]);
+    assert!(r.renamed.contains(&("S1".to_string(), "S1 2".to_string())));
+
+    // A tag the target uses: the copy's new tag is reported.
+    let (src, pages) = across_pages();
+    let mut to = Project::new_default();
+    let id = to.new_id();
+    to.pages[0].symbols.push(SymbolInst { id, sym: "coil".into(), tag: "-K1".into(), ..Default::default() });
+    let onto = to.pages[0].id;
+    let r = copy_objects(&src, pages[0], &[src.pages[0].symbols[0].id].into(), &mut to, onto, Some(p(200.0, 200.0))).unwrap();
+    let new = to.pages[0].symbols.iter().find(|s| r.objects.contains(&s.id)).unwrap().tag.clone();
+    assert_ne!(new, "-K1");
+    assert_eq!(r.renamed, [("-K1".to_string(), new)]);
+}
+
+#[test]
+fn an_option_condition_with_a_configurator_option_the_target_lacks_is_dropped_and_reported() {
+    use crate::model::config::ConfigOption;
+    use crate::options;
+    let (mut src, pages) = across_pages();
+    for (name, value) in [("VARIANT", "big"), ("HEAT", "yes")] {
+        src.configuration.options.push(ConfigOption { name: name.into(), value: value.into(), ..Default::default() });
+    }
+    let coil = src.pages[0].symbols[0].id;
+    options::define(&mut src, "Heater", "", "VARIANT=big & HEAT=yes").unwrap();
+    options::assign(&mut src, "Heater", &[coil]).unwrap();
+    // The first clause does not hold in the target, the second names an option it lacks.
+    let mut to = Project::new_default();
+    to.configuration.options.push(ConfigOption { name: "VARIANT".into(), value: "small".into(), ..Default::default() });
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert_eq!(to.model_options.get("Heater").unwrap().condition, "");
+    assert_eq!(r.unconditioned, ["Heater"]);
+    assert!(options::apply_conditions(&mut to).is_ok(), "the target's conditions still switch");
+    // Every name known and the condition holding: it is kept.
+    to.configuration.options[0].value = "big".into();
+    to.configuration.options.push(ConfigOption { name: "HEAT".into(), value: "yes".into(), ..Default::default() });
+    let mut to2 = to.clone();
+    to2.model_options.options.clear();
+    let r = copy_pages(&src, &pages[..1], &mut to2, 1).unwrap();
+    assert_eq!(to2.model_options.get("Heater").unwrap().condition, "VARIANT=big & HEAT=yes");
+    assert!(r.unconditioned.is_empty());
+}
+
+#[test]
+fn a_copied_station_brings_its_bus_system_and_controller_and_no_head_of_the_target() {
+    use crate::model::plc_hw::{BusSystem, Station};
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    src.plc.networks.push(BusSystem { name: "PN1".into(), subnet: "192.168.0.0".into(), ..Default::default() });
+    src.plc.stations.push(Station { name: "CPU1".into(), network: "PN1".into(), address: "192.168.0.1".into(), ..Default::default() });
+    src.plc.stations.push(Station { name: "ET1".into(), network: "PN1".into(), controller: "CPU1".into(), tag: "-A9".into(), address: "192.168.0.20".into(), ..Default::default() });
+    src.plc_cards.insert("-A2".into(), PlcCard { station: "ET1".into(), ..Default::default() });
+    // The target has another CPU1 and a device -A9 of its own.
+    let mut to = Project::new_default();
+    to.plc.stations.push(Station { name: "CPU1".into(), address: "10.0.0.1".into(), ..Default::default() });
+    to.devices.insert("-A9".into(), DeviceData { description: "The target's own".into(), ..Default::default() });
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    assert_eq!(r.networks, ["PN1"]);
+    assert!(to.plc.network("PN1").is_some());
+    let et = to.plc.stations.iter().find(|s| s.name == "ET1").unwrap();
+    assert_eq!(et.controller, "CPU1 2", "the controller came along under a free name");
+    assert_eq!(et.tag, "", "the target's -A9 is no head of it");
+    assert_eq!(to.plc.stations.iter().find(|s| s.name == "CPU1 2").unwrap().address, "192.168.0.1");
+    assert!(r.definitions() >= 1);
+}
+
+#[test]
+fn cards_of_one_station_copied_one_after_the_other_join_one_station() {
+    use crate::model::plc_hw::Station;
+    let (mut src, pages) = across_pages();
+    src.pages[0].symbols[0].tag = "-A2".into();
+    src.pages[1].symbols[0].tag = "-A3".into();
+    src.plc.stations.push(Station { name: "PLC".into(), address: "192.168.0.10".into(), ..Default::default() });
+    for tag in ["-A2", "-A3"] {
+        src.plc_cards.insert(tag.into(), PlcCard { station: "PLC".into(), ..Default::default() });
+    }
+    let mut to = Project::new_default();
+    to.plc.stations.push(Station { name: "PLC".into(), address: "10.0.0.1".into(), ..Default::default() });
+    copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let r = copy_pages(&src, &pages[1..], &mut to, 2).unwrap();
+    assert_eq!(to.plc.stations.iter().map(|s| s.name.as_str()).collect::<Vec<_>>(), ["PLC", "PLC 2"]);
+    assert_eq!(to.plc_cards["-A2"].station, "PLC 2");
+    assert_eq!(to.plc_cards["-A3"].station, "PLC 2");
+    assert!(r.renamed.contains(&("PLC".to_string(), "PLC 2".to_string())));
+}
+
+#[test]
+fn window_macro_boxes_and_open_line_ends_come_along_with_the_new_ids() {
+    use crate::model::macro_box::MacroBox;
+    let (mut src, pages) = across_pages();
+    let (coil, wire) = (src.pages[0].symbols[0].id, src.pages[0].wires[0].id);
+    let b = src.new_id();
+    src.pages[0].macro_boxes.push(MacroBox { id: b, name: "Motor".into(), variant: "B".into(), items: vec![coil, u64::MAX], ..Default::default() });
+    src.pages[0].moved_lines.push(MovedLine { wire, at: p(60.0, 40.0) });
+    src.pages[0].moved_lines.push(MovedLine { wire: u64::MAX, at: p(0.0, 0.0) });
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let pg = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap();
+    assert_eq!(pg.macro_boxes.len(), 1);
+    let mb = &pg.macro_boxes[0];
+    assert_eq!((mb.name.as_str(), mb.variant.as_str()), ("Motor", "B"));
+    assert_eq!(mb.items, [pg.symbols[0].id]);
+    assert_ne!(mb.id, b);
+    assert_eq!(pg.moved_lines, [MovedLine { wire: pg.wires[0].id, at: p(60.0, 40.0) }]);
+}
+
+#[test]
+fn property_definitions_the_target_lacks_come_with_the_values_that_use_them() {
+    use crate::properties::{self, DataType, Object, ObjectClass, PropDef};
+    let (mut src, pages) = across_pages();
+    properties::define(&mut src, PropDef { key: "user.note".into(), name: "Note".into(), class: ObjectClass::Function, ty: DataType::Text, ..Default::default() }).unwrap();
+    properties::define(&mut src, PropDef { key: "user.supplier".into(), name: "Supplier".into(), class: ObjectClass::Device, ty: DataType::Text, ..Default::default() }).unwrap();
+    properties::define(&mut src, PropDef { key: "user.unused".into(), name: "Unused".into(), class: ObjectClass::Device, ty: DataType::Text, ..Default::default() }).unwrap();
+    src.sync_device_ids();
+    let coil = src.pages[0].symbols[0].id;
+    properties::set(&mut src, &Object::Function(coil), "user.note", "row of the symbol").unwrap();
+    properties::set(&mut src, &Object::Device("-K1".into()), "user.supplier", "X").unwrap();
+    let text = |prj: &Project, object: u64, key: &str| properties::row_texts(prj, object).into_iter().find(|(k, _)| k == key).map(|(_, v)| v);
+    let mut to = Project::new_default();
+    let r = copy_pages(&src, &pages[..1], &mut to, 1).unwrap();
+    let mut keys = r.properties.clone();
+    keys.sort();
+    assert_eq!(keys, ["user.note", "user.supplier"]);
+    assert!(!to.property_db.properties.iter().any(|d| d.key == "user.unused"));
+    let new = to.pages.iter().find(|p| p.id == r.pages[0]).unwrap().symbols[0].id;
+    assert_eq!(text(&to, new, "user.note").as_deref(), Some("row of the symbol"));
+    assert_eq!(text(&to, to.device_id("-K1").unwrap(), "user.supplier").as_deref(), Some("X"));
+    // Objects too.
+    let mut to = Project::new_default();
+    let onto = to.pages[0].id;
+    let r = copy_objects(&src, pages[0], &[coil].into(), &mut to, onto, None).unwrap();
+    assert!(r.properties.contains(&"user.note".to_string()));
+    let new = *r.objects.iter().next().unwrap();
+    assert_eq!(text(&to, new, "user.note").as_deref(), Some("row of the symbol"));
 }

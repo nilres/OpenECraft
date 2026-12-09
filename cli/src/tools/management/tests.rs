@@ -404,3 +404,44 @@ fn pages_chosen_by_structure_skip_those_of_the_panel_layout() {
     let name = demo.pages[mounting].name.clone();
     assert!(run(&mut s, "copy_pages_from_project", json!({ "path": path.display().to_string(), "pages": name })).is_err());
 }
+
+#[test]
+fn a_relative_path_of_the_source_rebases_its_reference_drawings_from_the_current_folder() {
+    let dir = std::path::absolute(temp_dir("mgmt-copy-relative")).unwrap();
+    std::fs::create_dir_all(dir.join("src")).unwrap();
+    std::fs::create_dir_all(dir.join("dst")).unwrap();
+    let mut src = openecraft_core::sample::demo_project();
+    let i = src.pages.iter().position(|p| p.kind.is_drawing()).unwrap();
+    let id = src.new_id();
+    src.pages[i].graphics_mut().ref_drawings_mut().push(openecraft_core::model::RefDrawing { id, path: "refs/plan.dxf".into(), ..Default::default() });
+    let name = src.pages[i].name.clone();
+    let source = dir.join("src").join("src.oec");
+    std::fs::write(&source, src.to_json()).unwrap();
+    let target = dir.join("dst").join("main.oec");
+    std::fs::write(&target, Project::new_default().to_json()).unwrap();
+    // The source named relative to the current folder, the target by its absolute path.
+    let cwd = std::env::current_dir().unwrap();
+    let Some(relative) = relative_to(&cwd, &source) else { return };
+    let mut s = session();
+    run(&mut s, "open_project", json!({ "path": target.display().to_string() })).unwrap();
+    let out = run(&mut s, "copy_pages_from_project", json!({ "path": relative.display().to_string(), "pages": name })).unwrap();
+    assert_eq!(out["unlinked_reference_drawings"], json!([]), "{out}");
+    let prj = s.project().unwrap();
+    let pg = prj.pages.last().unwrap();
+    assert_eq!(pg.graphics().ref_drawings()[0].path, "../src/refs/plan.dxf");
+}
+
+/// `to` as a path relative to the folder `from`, when both are on one drive.
+fn relative_to(from: &Path, to: &Path) -> Option<std::path::PathBuf> {
+    let (a, b): (Vec<_>, Vec<_>) = (from.components().collect(), to.components().collect());
+    if a.first() != b.first() {
+        return None;
+    }
+    let common = a.iter().zip(&b).take_while(|(x, y)| x == y).count();
+    let mut out = std::path::PathBuf::new();
+    for _ in common..a.len() {
+        out.push("..");
+    }
+    b[common..].iter().for_each(|c| out.push(c));
+    Some(out)
+}
