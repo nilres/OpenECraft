@@ -156,8 +156,9 @@ pub fn builtin() -> &'static [NumberingScheme] {
             tree_depth: 2,
             labels: &[],
         },
-        NumberingScheme { kind: "report_form", segments: &[seg("report_kind", tr_const!("Report kind"), 1), seg("form", tr_const!("Form"), 1)], rest: false, open: false, tree_depth: 1, labels: &[] },
+        NumberingScheme { kind: "report_form", segments: &[seg("report_kind", tr_const!("Report kind"), 1), seg("form", tr_const!("Report form"), 1)], rest: false, open: false, tree_depth: 1, labels: &[] },
         NumberingScheme { kind: "macro", segments: &[CATEGORY, NAME], rest: false, open: true, tree_depth: MACRO_DEPTH, labels: &[] },
+        NumberingScheme { kind: "panel_macro", segments: &[NAME], rest: false, open: false, tree_depth: 0, labels: &[] },
         NumberingScheme { kind: "property", segments: &[NAME], rest: false, open: true, tree_depth: 1, labels: &[] },
         named("title_block"),
         named("page_template"),
@@ -179,6 +180,21 @@ impl NumberingScheme {
     pub fn label(&self, prefix: &ItemNumber) -> Option<&Label> {
         let text = prefix.to_string();
         self.labels.iter().find(|(p, _)| *p == text).map(|(_, l)| l)
+    }
+
+    /// The titles of the nodes a number lies in, from the top (translated).
+    pub fn titles(&self, n: &ItemNumber) -> Vec<&'static str> {
+        (1..=self.tree_depth.min(n.len())).filter_map(|k| self.label(&n.prefix(k))).map(|l| tr(l.name)).collect()
+    }
+
+    /// A number of this scheme from its text: where the last segment holds the rest
+    /// ([`NumberingScheme::rest`]), the dots after the segments before it stay in it.
+    pub fn parse(&self, text: &str) -> Option<ItemNumber> {
+        if self.rest {
+            ItemNumber::parse_with_rest(text, self.segments.len().saturating_sub(1))
+        } else {
+            ItemNumber::parse(text)
+        }
     }
 
     /// Whether the scheme names nodes with `depth` segments.
@@ -203,13 +219,6 @@ pub struct Node<T> {
     pub children: Vec<Node<T>>,
     pub items: Vec<(ItemNumber, T)>,
     pub initially_open: bool,
-}
-
-impl<T> Node<T> {
-    /// The number of items in the node and below.
-    pub fn count(&self) -> usize {
-        self.items.len() + self.children.iter().map(Node::count).sum::<usize>()
-    }
 }
 
 /// A node with more items than this starts closed.
@@ -275,6 +284,9 @@ fn level<T>(scheme: &NumberingScheme, depth: usize, mut items: Vec<(ItemNumber, 
     loose.sort_by(|a, b| a.0.cmp(&b.0));
     (nodes, loose)
 }
+
+/// The symbol sets in the order they are listed (the Insert center's nodes, `library_items`).
+pub const SYMBOL_SETS: [&str; 7] = ["iec", "single_line", "nfpa", "gb", "gost", "jis", "user"];
 
 /// The symbol set a built-in symbol belongs to: its numbers are unique within the set, and
 /// the national and NFPA sets reuse the numbers of the IEC symbols they stand for. The

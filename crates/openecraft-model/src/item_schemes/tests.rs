@@ -25,7 +25,7 @@ fn titles<T>(nodes: &[Node<T>]) -> Vec<&str> {
 fn builtin_schemes_are_valid() {
     let kinds: BTreeSet<&str> = builtin().iter().map(|s| s.kind).collect();
     assert_eq!(kinds.len(), builtin().len(), "one scheme per kind");
-    for kind in ["symbol", "function_definition", "part", "plot_frame", "report_form", "macro", "property", "title_block", "page_template", "report_scheme", "property_scheme", "letter_scheme", "numbering_scheme"] {
+    for kind in ["symbol", "function_definition", "part", "plot_frame", "report_form", "macro", "panel_macro", "property", "title_block", "page_template", "report_scheme", "property_scheme", "letter_scheme", "numbering_scheme"] {
         assert!(super::scheme(kind).is_some(), "{kind}");
     }
     for s in builtin() {
@@ -51,7 +51,31 @@ fn tree_follows_segments() {
     assert_eq!(one.prefix, "1", "1 holds only 1.10 and takes its content");
     assert_eq!(titles(&one.children), ["Twenty"]);
     assert_eq!(one.children[0].items.len(), 2);
-    assert_eq!(root.count(), 4);
+    assert_eq!(count(&root), 4);
+}
+
+fn count<T>(node: &Node<T>) -> usize {
+    node.items.len() + node.children.iter().map(count).sum::<usize>()
+}
+
+#[test]
+fn titles_of_the_nodes_of_a_number() {
+    let symbols = super::scheme("symbol").unwrap();
+    let tr = openecraft_i18n::tr;
+    assert_eq!(symbols.titles(&n("1.10.20.10.2.0.1.A")), [tr("Electrical engineering"), tr("Coils and contacts"), tr("Contacts")]);
+    assert_eq!(symbols.titles(&n("1.50.10.10.1.0.1.A")), [tr("Electrical engineering"), tr("Signal devices")], "1.50 has no title");
+}
+
+#[test]
+fn a_rest_segment_keeps_its_dots() {
+    let parts = super::scheme("part").unwrap();
+    let printed = "10.20.30.SIE.3RT2016.1AP01";
+    let number = parts.parse(printed).unwrap();
+    assert_eq!(number.segments().last().map(String::as_str), Some("SIE.3RT2016.1AP01"));
+    assert!(parts.fits(&number) && number.to_string() == printed);
+    assert!(!parts.fits(&ItemNumber::parse(printed).unwrap()), "split at every dot");
+    assert_eq!(parts.parse("10.20").unwrap().len(), 2, "a prefix");
+    assert_eq!(super::scheme("symbol").unwrap().parse("1.10.20").unwrap().len(), 3);
 }
 
 #[test]

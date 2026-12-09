@@ -178,6 +178,9 @@ const ROWS: &[Row] = {
         ("fn.junction_box", tr_const!("Junction box"), C::Installation, K::Generic, "X", &["inst_junction"], "1.180.10.70.1.0"),
         ("fn.motion_detector", tr_const!("Motion detector"), C::Installation, K::Generic, "B", &["inst_motion"], "1.180.10.80.1.0"),
         ("fn.distribution_board", tr_const!("Distribution board"), C::Installation, K::Generic, "A", &["inst_board"], "1.180.10.90.1.0"),
+        // The filing place of the installation symbols no definition above stands for (boxes,
+        // thermostat, bell, …: `FILED` of the example `number_items`), so that their numbers lie
+        // in this category; it lists no symbol, so placing one keeps the definition it had.
         ("fn.installation_device", tr_const!("Installation device"), C::Installation, K::Generic, "", &[], "1.180.10.100.n.0"),
         ("fn.terminal", tr_const!("Terminal"), C::Terminals, K::Terminal, "X", &["term", "term_4"], "1.110.10.10.n.0"),
         ("fn.terminal_pe", tr_const!("PE terminal"), C::Terminals, K::Terminal, "X", &["term_pe"], "1.110.10.10.2.0"),

@@ -36,8 +36,10 @@ fn frozen_numbers() -> &'static HashMap<(&'static str, &'static str), ItemNumber
 }
 
 /// The numbers of the items of a counted kind, each given with the group it is counted in:
-/// the frozen number, else the next free count of the group (counts of removed items stay taken).
+/// the frozen number, else the next free count of the group in the step of the scheme's last
+/// segment (counts of removed items stay taken).
 fn counted(kind: &str, items: impl IntoIterator<Item = (String, ItemNumber)>) -> Vec<(String, ItemNumber)> {
+    let step = item_schemes::scheme(kind).and_then(|s| s.segments.last()).map_or(1, |g| u64::from(g.step));
     let table = frozen_numbers();
     let mut taken: Vec<ItemNumber> = table.iter().filter(|((k, _), _)| *k == kind).map(|(_, n)| n.clone()).collect();
     let mut out = Vec::new();
@@ -49,7 +51,7 @@ fn counted(kind: &str, items: impl IntoIterator<Item = (String, ItemNumber)>) ->
         }
     }
     for (key, group) in new {
-        let n = group.next_child(1, &taken);
+        let n = group.next_child(step, &taken);
         taken.push(n.clone());
         out.push((key, n));
     }
@@ -68,6 +70,9 @@ pub const CATEGORY_SEPARATOR: &str = " / ";
 
 /// The number of a macro: the levels of its category path ([`CATEGORY_SEPARATOR`] between
 /// them), then its name as one segment, dots and all; `None` for a macro without a name.
+/// The name is the key of a macro in its library, so two macros never have the same number;
+/// a name with dots can print like a deeper path (`A` › `B.C` and `A` › `B` › `C` both print
+/// `A.B.C`), which is why lists give the name beside the number.
 pub fn macro_number(category: &str, name: &str) -> Option<ItemNumber> {
     let name = name.trim();
     if name.is_empty() {
@@ -84,7 +89,9 @@ pub fn part_number(part: &openecraft_parts::Part) -> Option<ItemNumber> {
 }
 
 /// The shipped items of a kind with their numbers, by key (name, key or part number) in
-/// number order; an unknown kind has none.
+/// number order (symbols of one number in the order of their sets, `item_schemes::SYMBOL_SETS`);
+/// an unknown kind has none. No macro of the macro library is shipped (`macro`: the user's
+/// library, numbered by [`macro_number`]); the 3D macros of the panel layout are `panel_macro`.
 pub fn shipped(kind: &str) -> Vec<(String, ItemNumber)> {
     let mut out: Vec<(String, ItemNumber)> = match kind {
         "symbol" => symbols::library().iter().filter_map(|d| Some((d.key.to_string(), item_schemes::symbol_number(d.key)?.clone()))).collect(),
@@ -98,7 +105,7 @@ pub fn shipped(kind: &str) -> Vec<(String, ItemNumber)> {
             }),
         ),
         "report_form" => ReportKind::ALL.iter().filter_map(|k| Some((k.name().to_string(), ItemNumber::from_segments([k.name(), "1"])?))).collect(),
-        "macro" => panel::macros::BUILTIN.iter().filter_map(|name| Some((name.to_string(), macro_number("panel", name)?))).collect(),
+        "panel_macro" => panel::macros::BUILTIN.iter().filter_map(|name| Some((name.to_string(), ItemNumber::from_segments([*name])?))).collect(),
         "property" => properties::builtin().iter().filter_map(|p| Some((p.key.clone(), ItemNumber::parse(&p.key).or_else(|| ItemNumber::from_segments([p.key.as_str()]))?))).collect(),
         "title_block" => by_kind(kind, forms::builtin().into_iter().map(|f| f.name)),
         "page_template" => by_kind(kind, page_templates::builtin().into_iter().map(|t| t.name)),
@@ -107,7 +114,12 @@ pub fn shipped(kind: &str) -> Vec<(String, ItemNumber)> {
         "numbering_scheme" => by_kind(kind, item_schemes::builtin().iter().map(|s| s.kind.to_string())),
         _ => Vec::new(),
     };
-    out.sort_by(|a, b| a.1.cmp(&b.1));
+    if kind == "symbol" {
+        let set = |key: &str| symbols::builtin(key).map_or(usize::MAX, |d| item_schemes::SYMBOL_SETS.iter().position(|s| *s == item_schemes::symbol_set(d.category)).unwrap_or(usize::MAX));
+        out.sort_by(|a, b| a.1.cmp(&b.1).then_with(|| set(&a.0).cmp(&set(&b.0))));
+    } else {
+        out.sort_by(|a, b| a.1.cmp(&b.1));
+    }
     out
 }
 

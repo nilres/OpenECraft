@@ -10,7 +10,8 @@ fn every_shipped_item_has_a_number() {
     assert_eq!(shipped("part").len(), parts.len());
     assert_eq!(shipped("plot_frame").len(), frame::builtin().len());
     assert_eq!(shipped("report_form").len(), ReportKind::ALL.len());
-    assert_eq!(shipped("macro").len(), panel::macros::BUILTIN.len());
+    assert!(shipped("macro").is_empty(), "the macro library is the user's");
+    assert_eq!(shipped("panel_macro").len(), panel::macros::BUILTIN.len());
     assert_eq!(shipped("property").len(), properties::builtin().len());
     assert_eq!(shipped("title_block").len(), forms::builtin().len());
     assert_eq!(shipped("page_template").len(), page_templates::builtin().len());
@@ -42,8 +43,11 @@ fn numbers_fit_their_scheme() {
         }
     }
     // Open schemes take any number of segments (`fits`): what their numbers hold instead.
-    assert!(shipped("macro").iter().all(|(key, n)| n.segments() == ["panel", key.as_str()]));
+    // These numbers follow from the key alone, so no table pins them.
     assert!(shipped("property").iter().all(|(key, n)| n.to_string() == *key));
+    assert!(shipped("panel_macro").iter().all(|(key, n)| n.segments() == [key.as_str()]));
+    assert!(shipped("report_form").iter().all(|(key, n)| n.to_string() == format!("{key}.1")));
+    assert!(shipped("function_definition").iter().all(|(key, n)| functions::number(key) == Some(n.to_string().as_str())));
 }
 
 #[test]
@@ -73,7 +77,6 @@ fn macros_by_category_path() {
     // A slash without blanks is part of a flat category, as categories were before.
     assert_eq!(macro_number("I/O modules", "DI 16").unwrap().segments(), ["I/O modules", "DI 16"]);
     assert_eq!(macro_number("AC/DC converters / 24 V", "PSU").unwrap().segments(), ["AC/DC converters", "24 V", "PSU"]);
-    assert!(shipped("macro").iter().all(|(_, n)| n.segments()[0] == "panel"));
 }
 
 /// A counted item keeps its frozen number; one not in the table takes the next free count of
@@ -115,21 +118,22 @@ fn frozen_numbers_cover_shipped_items() {
     assert!(lines.is_empty(), "items without a frozen number; run with UPDATE_GOLDEN=1: {lines:?}");
 }
 
-/// The numbers of the derived kinds (not the symbols, frozen in their own table, the counted
-/// kinds, frozen in `frozen.tsv`, nor the parts, data of the catalogs): a change shows in
-/// review. `UPDATE_GOLDEN=1` rewrites the file.
+/// A symbol's copies in the other sets share its number and follow it in the order of the sets.
 #[test]
-fn golden_item_numbers() {
-    let mut text = String::new();
-    for kind in kinds().filter(|k| !matches!(*k, "symbol" | "part") && !COUNTED.contains(k)) {
-        for (key, number) in shipped(kind) {
-            text.push_str(&format!("{kind}\t{key}\t{number}\n"));
-        }
-    }
-    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src/item_numbers/golden.tsv");
-    if std::env::var_os("UPDATE_GOLDEN").is_some() {
-        std::fs::write(&path, &text).unwrap();
-    }
-    let golden = std::fs::read_to_string(&path).unwrap_or_default().replace("\r\n", "\n");
-    assert!(golden == text, "item numbers changed; run with UPDATE_GOLDEN=1 and review the diff of {}", path.display());
+fn symbols_of_one_number_in_set_order() {
+    let same: Vec<String> = shipped("symbol").into_iter().filter(|(_, n)| n.to_string() == "1.10.20.10.2.0.1.A").map(|(k, _)| k).collect();
+    let sets: Vec<&str> = same.iter().map(|k| item_schemes::symbol_set(symbols::builtin(k).unwrap().category)).collect();
+    assert!(same.len() > 1 && same[0] == "no", "{same:?}");
+    let order: Vec<usize> = sets.iter().map(|s| item_schemes::SYMBOL_SETS.iter().position(|x| x == s).unwrap()).collect();
+    assert!(order.windows(2).all(|w| w[0] < w[1]), "{sets:?}");
+}
+
+/// A new item of a counted kind takes the step of the scheme's last segment.
+#[test]
+fn counted_items_take_the_step_of_their_scheme() {
+    let step = item_schemes::scheme("title_block").and_then(|s| s.segments.last()).unwrap().step;
+    let group = ItemNumber::parse("title_block").unwrap();
+    let new = counted("title_block", [("New".to_string(), group.clone())]);
+    let taken: Vec<ItemNumber> = frozen_numbers().iter().filter(|((k, _), _)| *k == "title_block").map(|(_, n)| n.clone()).collect();
+    assert_eq!(new[0].1, group.next_child(u64::from(step), &taken));
 }
