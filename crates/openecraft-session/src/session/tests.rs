@@ -2259,3 +2259,16 @@ fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_
     assert_eq!(s.history.rev, rev);
     assert!(!s.dirty());
 }
+
+#[test]
+fn deleting_a_page_counts_its_drawn_items_and_its_document() {
+    use openecraft_core::document::Document;
+    use openecraft_core::model::{Dimension, ImageItem, Shape};
+    let mut pg = Page::new(1, "1", "", PageKind::Document);
+    pg.graphics_mut().shapes_mut().push(Shape { id: 2, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 3, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 4, ..Default::default() });
+    *pg.graphics_mut().document_mut() = Some(Document::new("a.txt", b"a"));
+    let s = Session::new(Project { pages: vec![pg, Page::new(5, "2", "", PageKind::Schematic)], ..Default::default() }, None);
+    assert_eq!(s.page_items(0), 4, "a shape, a dimension, an image and the document");
+}

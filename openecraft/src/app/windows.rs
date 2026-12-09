@@ -592,17 +592,19 @@ impl App {
                 report_action = report_info.as_ref().and_then(|info| report_page_ui::report_page_options(ui, pg, info)).or(report_action.take());
                 if pg.kind == PageKind::Document {
                     ui.horizontal(|ui| {
-                        match &pg.document {
-                            Some(doc) => {
+                        // Painted every frame: never waits for the drawn fields, shows the file once they are loaded.
+                        match pg.graphics_ready().map(|g| g.document()) {
+                            Some(Some(doc)) => {
                                 ui.label(RichText::new(&doc.name).strong());
                                 ui.weak(format!("{}, {}", doc.kind().title(), openecraft_core::document::size_text(doc.size())));
                                 if ui.button(tr("Save file…")).clicked() {
                                     document_action = Some(false);
                                 }
                             }
-                            None => {
+                            Some(None) => {
                                 ui.weak(tr("No document embedded"));
                             }
+                            None => {}
                         }
                         if ui.button(tr("Choose file…")).on_hover_text(tr("Embeds the file in the project (replaces the current one)")).clicked() {
                             document_action = Some(true);

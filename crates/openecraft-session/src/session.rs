@@ -1448,10 +1448,12 @@ impl Session {
     }
 
     /// What deleting page `page` loses: its items (a document page counts its file);
-    /// an empty page is deleted without asking.
+    /// an empty page is deleted without asking. For the delete command: it takes the drawn
+    /// fields of the page, so the confirmation that asks it again finds them loaded.
     pub fn page_items(&self, page: usize) -> usize {
         let Some(p) = self.prj.pages.get(page) else { return 0 };
-        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(p.document.is_some())
+        let g = p.graphics();
+        p.symbols.len() + p.wires.len() + p.texts.len() + g.shapes().len() + g.dimensions().len() + g.images().len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(g.document().is_some())
     }
 }
 

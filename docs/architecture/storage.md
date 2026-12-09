@@ -272,12 +272,12 @@ writer's images, `self`). The uses of a page's fields when the accessors came:
 | `openecraft-model` | 36 | Accessors: `model/page_graphics` (5). Editing: `graphics` (layers of drawn objects: find, rename, count), `options` (`put` and `take_list!` of parked content). IDs: `options::item_ids` (read by `verify`, `compare`, `subproject` and the options). Engine: `engine/object` (object counts, the lists through `page_objects!`). `Page::is_empty` through the accessors |
 | `openecraft-design` | 21 | Editing: `ops` (find, move, rotate, delete, copy to the clipboard, paste, insert a document) |
 | `openecraft-canvas` | 14 | Drawing and editing: `editor` (hit tests, paste preview, draw tools, images under the cursor) |
-| `openecraft` (editor) | 6 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown) |
-| `openecraft-session` | 4 | `Session::page_items` (what deleting a page loses) |
+| `openecraft` (editor) | 2 | Editing: `app/drawing_ui` (property panels of a shape, dimension, image), `app/pages_ui` (insert and save the document of a page), `app/windows` (the document shown); `drawing_ui` and `windows` moved to `graphics_ready()` / `graphics_mut()` (4 uses): the panels and the page properties find a drawn item in loaded fields only and take them for writing only for one |
+| `openecraft-session` | 0 | `Session::page_items` (what deleting a page loses), moved to `graphics()` (4 uses) |
 | `openecraft-api` | 2 | Commands: `builtin/common` (page JSON: name of the document), `builtin/pages` (shapes of a page as JSON) |
 | `openecraft-pdf` | 1 | Export: the document of a document page attached |
 | `openecraft-dxf` | 1 | Import: shapes of a DXF / DWG drawing |
-| `openecraft-cli` | 1 | Export: `tools/sheets` (the document of a page saved) |
+| `openecraft-cli` | 0 | Export: `tools/sheets` (the document of a page saved), moved to `graphics()` (1 use) |
 | `openecraft-epr` | 0 | Import: shapes and pictures of an EPLAN page, moved to `graphics_mut()` (9 uses) |
 
 No check and no report reads a drawn field: inside the analysis only `revision::pending` (through `revision::compare`)

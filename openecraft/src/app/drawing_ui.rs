@@ -133,11 +133,16 @@ impl App {
         let cables: Vec<(String, Vec<String>)> = self.session.prj.cables.iter().map(|c| (c.tag.clone(), c.core_list())).collect();
         let scale = graphics::page_scale(&self.session.prj.pages[pi]);
         let pg = &mut self.session.prj.legacy_mut().pages[pi];
+        // Painted every frame: the drawn item is looked up only in loaded drawn fields, and they are
+        // taken for writing only when `id` is one of them.
+        let (shape, dimension, image) = pg.graphics_ready().map_or((None, None, None), |g| {
+            (g.shapes().iter().position(|s| s.id == id), g.dimensions().iter().position(|d| d.id == id), g.images().iter().position(|i| i.id == id))
+        });
         if let Some(t) = pg.texts.iter_mut().find(|t| t.id == id) {
             text_properties(ui, t, &names);
             return true;
         }
-        if let Some(s) = pg.shapes.iter_mut().find(|s| s.id == id) {
+        if let Some(s) = shape.map(|i| &mut pg.graphics_mut().shapes_mut()[i]) {
             ui.label(RichText::new(shape_title(s.kind)).strong());
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Line width"));
@@ -175,7 +180,7 @@ impl App {
             }
             return true;
         }
-        if let Some(d) = pg.dimensions.iter_mut().find(|d| d.id == id) {
+        if let Some(d) = dimension.map(|i| &mut pg.graphics_mut().dimensions_mut()[i]) {
             ui.label(RichText::new(tr("Dimension")).strong());
             egui::Grid::new("dimprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Direction"));
@@ -211,7 +216,7 @@ impl App {
             });
             return true;
         }
-        if let Some(img) = pg.images.iter_mut().find(|i| i.id == id) {
+        if let Some(img) = image.map(|i| &mut pg.graphics_mut().images_mut()[i]) {
             ui.label(RichText::new(tr("Image")).strong());
             ui.label(RichText::new(&img.file.name).monospace());
             ui.weak(tr_fmt!("{} × {} pixels, {}", img.px[0], img.px[1], openecraft_core::document::size_text(img.file.size())));
