@@ -42,6 +42,18 @@ fn broken_data_is_found_and_repaired() {
 }
 
 #[test]
+fn a_repeated_reference_drawing_id_is_renumbered() {
+    let mut prj = demo_project();
+    let dup = prj.pages[1].symbols[0].id;
+    prj.pages[2].graphics_mut().ref_drawings_mut().push(RefDrawing { id: dup, name: "xref".into(), ..Default::default() });
+    let twice = |prj: &Project| verify(prj).findings.iter().any(|f| f.message.contains("more than once"));
+    assert!(twice(&prj));
+    repair(&mut prj);
+    assert_ne!(prj.pages[2].graphics().ref_drawings()[0].id, dup);
+    assert!(!twice(&prj));
+}
+
+#[test]
 fn missing_parts_and_unknown_symbols_are_errors() {
     let mut prj = demo_project();
     prj.parts.clear();

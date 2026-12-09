@@ -93,24 +93,32 @@ macro_rules! project_fields {
                 match self { $(FieldValue::$f(_) => FieldValue::$f(p.$f.clone())),* }
             }
 
-            /// Whether `self` and `other` hold the same value, a cable length or a frame measure that is not a number
-            /// too (`==` never finds such a value equal to itself).
+            /// Whether `self` and `other` hold the same value, a cable length, a frame measure or a value of the buildings
+            /// that is not a number too (`==` never finds such a value equal to itself).
             pub fn same(&self, other: &FieldValue) -> bool {
                 match (self, other) {
                     (FieldValue::cables(a), FieldValue::cables(b)) => Cable::same_list(a, b),
                     (FieldValue::forms(a), FieldValue::forms(b)) => a.same(b),
+                    (FieldValue::layout(a), FieldValue::layout(b)) => a.same(b),
+                    (FieldValue::review(a), FieldValue::review(b)) => a.same(b),
                     (FieldValue::property_db(a), FieldValue::property_db(b)) => a.same(b),
                     _ => self == other,
                 }
             }
 
             pub(super) fn is_in(&self, p: &Project) -> bool {
-                // A cable length or a frame measure that is not a number is never `==` to itself.
+                // A cable length, a frame measure or a value of the buildings that is not a number is never `==` to itself.
                 if let FieldValue::cables(v) = self {
                     return Cable::same_list(&p.cables, v);
                 }
                 if let FieldValue::forms(v) = self {
                     return p.forms.same(v);
+                }
+                if let FieldValue::layout(v) = self {
+                    return p.layout.same(v);
+                }
+                if let FieldValue::review(v) = self {
+                    return p.review.same(v);
                 }
                 if let FieldValue::property_db(v) = self {
                     return p.property_db.same(v);
@@ -145,12 +153,15 @@ macro_rules! project_fields {
     };
 }
 
-/// Whether the field named `f` is the cables, the forms or the property library and `a` and `b` hold the same ones: a
-/// cable length, a measure of a plot frame or a placement that is not a number is never `==` to itself.
+/// Whether the field named `f` is the cables, the forms, the layout, the review or the property library and `a` and `b`
+/// hold the same ones: a cable length, a measure of a plot frame, a value of the buildings, a position of the review or a
+/// placement that is not a number is never `==` to itself.
 fn same_floats(f: &str, a: &Project, b: &Project) -> bool {
     match f {
         "cables" => Cable::same_list(&a.cables, &b.cables),
         "forms" => a.forms.same(&b.forms),
+        "layout" => a.layout.same(&b.layout),
+        "review" => a.review.same(&b.review),
         "property_db" => a.property_db.same(&b.property_db),
         _ => false,
     }
@@ -211,6 +222,7 @@ project_fields!(
     clients: crate::objectid::Clients,
     names: crate::model::name_table::NameTable,
     library_ids: BTreeMap<String, BTreeMap<String, String>>,
+    standards: crate::model::standards::Standards,
     property_rows: crate::model::prop_rows::PropRows,
     simulation: crate::model::simulation::Simulation,
     extra: crate::model::extra::Extra,

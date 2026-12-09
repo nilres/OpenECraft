@@ -127,8 +127,13 @@ pub fn get(e: &Entity, code: i32) -> Option<&str> {
     e.iter().find(|(c, _)| *c == code).map(|(_, v)| v.as_str())
 }
 
+/// The number of a value: `nan` and `inf`, which `str::parse` takes, are none, as text that is no number.
+pub fn number(v: &str) -> Option<f32> {
+    v.parse::<f32>().ok().filter(|n| n.is_finite())
+}
+
 pub fn num(e: &Entity, code: i32, default: f32) -> f32 {
-    get(e, code).and_then(|v| v.parse().ok()).unwrap_or(default)
+    get(e, code).and_then(number).unwrap_or(default)
 }
 
 pub fn point(e: &Entity, code: i32) -> P {
@@ -140,8 +145,8 @@ pub fn points(e: &Entity, code: i32) -> Vec<P> {
     let mut v = Vec::new();
     for (k, (c, x)) in e.iter().enumerate() {
         if *c == code {
-            let y = e[k + 1..].iter().find(|(c2, _)| *c2 == code + 10).map(|(_, y)| y.parse().unwrap_or(0.0)).unwrap_or(0.0);
-            v.push(p(x.parse().unwrap_or(0.0), y));
+            let y = e[k + 1..].iter().find(|(c2, _)| *c2 == code + 10).and_then(|(_, y)| number(y)).unwrap_or(0.0);
+            v.push(p(number(x).unwrap_or(0.0), y));
         }
     }
     v
@@ -239,7 +244,7 @@ pub fn polyline(out: &mut Vec<Geo>, pts: &[P], closed: bool, dash: bool) {
 pub fn bulged(e: &Entity) -> Vec<(P, f32)> {
     let mut v: Vec<(P, f32)> = Vec::new();
     for (c, x) in e {
-        let x: f32 = x.parse().unwrap_or(0.0);
+        let x = number(x).unwrap_or(0.0);
         if *c == 10 {
             v.push((p(x, 0.0), 0.0));
             continue;
@@ -320,7 +325,7 @@ pub fn ellipse_points(c: P, m: P, ratio: f32, t0: f32, sweep: f32) -> Vec<P> {
 /// knot span), else its fit points or its control points.
 pub fn spline_points(e: &Entity) -> (Vec<P>, bool) {
     let ctrl = points(e, 10);
-    let values = |code: i32| e.iter().filter(|(c, _)| *c == code).filter_map(|(_, v)| v.parse::<f32>().ok()).collect::<Vec<_>>();
+    let values = |code: i32| e.iter().filter(|(c, _)| *c == code).filter_map(|(_, v)| number(v)).collect::<Vec<_>>();
     let (knots, weights) = (values(40), values(41));
     let degree = num(e, 71, 3.0) as usize;
     if degree >= 1 && ctrl.len() > degree && knots.len() == ctrl.len() + degree + 1 {

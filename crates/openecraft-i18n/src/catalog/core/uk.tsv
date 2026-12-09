@@ -264,6 +264,8 @@ Circuit diagrams	Принципові схеми
 Circuits, protective devices, switches and terminals labelled	Кола, захисні пристрої, вимикачі та клеми марковані
 Circular milling	Кругове фрезерування
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Класи редакції 2019 року за властивою функцією: -KF1 реле, -QA1 контактор, -SJ1 кнопка
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клієнта {} закріплено за комп'ютером {} на цій стороні та за комп'ютером {} на іншій: копія однієї з цих двох гілок має виконати resolve_client_clash перед злиттям
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клієнта {} цієї робочої копії було віддано під час розв'язання конфлікту: відкрийте проєкт знову
 Clip / snap-on	Затискач / защіпка
 Clockwise	Обертання вправо
 Cloud	Хмара
@@ -857,6 +859,7 @@ Isolating and switching devices in the right places	Пристрої відкл�
 Item	Елемент
 Item ID	Ідентифікатор позиції
 Items	Елементи
+Items from standards further down the list	Елементи зі стандартів нижче у списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемички
@@ -1109,6 +1112,7 @@ Neutral and protective conductors identified	Нульові та захисні 
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральні провідники мають бути блакитними (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новий власний пункт огляду
 Nibbling	Висічка
+No client number is left for this working copy	Для цієї робочої копії не залишилося вільного номера клієнта
 No connection {}	Немає з’єднання {}
 No core {} on cable {}	Немає жили {} у кабелі {}
 No devices to add to the single-line diagram	Немає пристроїв для додавання до однолінійної схеми
@@ -1314,6 +1318,7 @@ Part description	Опис виробу
 Part differs	Виріб відрізняється
 Part note	Примітка до виробу
 Part numbers	Номери виробів
+Part numbers that differ only in case	Номери виробів, що відрізняються лише регістром
 Part {} is {} in the PLM system (used by {})	Виріб {} у системі PLM має стан {} (використовується в {})
 Partial	Часткова
 Partition {}	Перегородка {}
@@ -1354,6 +1359,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковий корпус
 Plate {}	Панель {}
+Plot frame {} comes from standard {}, further down the list than {}	Рамка аркуша {} походить зі стандарту {}, нижче у списку, ніж {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Роз'єми з їхніми виробами: датчик на M12 і клапан на M8, вентилятор і його термостат на авіаційних роз'ємах GX16 і GX12, зумер на D-sub 9 і пульт оператора на плоскому шлейфі між двома роз'ємами IDC; вікно роз'ємів показує розпіновку кожного роз'єму на його боках з'єднання з кольорами проводів і жил.
 Plug data of {} without pins	Дані штекера {} без штирів
 Plug female socket	Гніздо штекера
@@ -1789,6 +1795,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Маска підмережі
 Subproject {} is already out	Підпроєкт {} уже винесено
 Subproject {} is being edited outside (since {})	Підпроєкт {} редагується зовні (з {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Підпроєкт {} вилучено з ID конфліктного номера клієнта: спершу вставте його, потім розв'яжіть конфлікт
 Subproject {} was not taken out of this project	Підпроєкт {} не було винесено з цього проєкту
 Subproject {}: {} of its pages no longer exist	Підпроєкт {}: його сторінок, яких більше не існує: {}
 Substation 1	Підстанція 1
@@ -1863,6 +1870,7 @@ Termination (from)	Оконцювання (від)
 Termination (to)	Оконцювання (до)
 Text file	Текстовий файл
 Texts of symbols that show a parameter of the placed symbol	Тексти символів, що показують параметр розміщеного символу
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
@@ -1884,6 +1892,7 @@ The cable of {} needs at least {} cores	Кабелю {} потрібно щон�
 The change would change what {} stands for in another element	Зміна змінила б значення {} в іншому елементі
 The codes set class by class for this project; a project template passes them on	Коди, задані за класами для цього проєкту; шаблон проєкту передає їх далі
 The comment does not end	Коментар не закрито
+The computer ID does not belong to project {}	ID комп'ютера не належить до проєкту {}
 The configuration is not a JSON object	Конфігурація не є об’єктом JSON
 The connection point at {} has no name.	Точка підключення в {} не має назви.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвеєр після першого випуску: випущена та заблокована ревізія, позначені відтоді зміни, коментарі перевірки з червоними позначками, запит на зміну, ревізія B у процесі погодження та базова версія для порівняння.
@@ -1915,13 +1924,19 @@ The macro box has no items left	У рамці макросу не залишил
 The netlist has no component {} with connected pins	Список з’єднань не містить компонента {} з підключеними контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Список з’єднань не містить роз’ємів (позначення J, P, X, CN, TB): укажіть компоненти, контакти яких є підключеннями плати
 The next free id is already in use	Наступний вільний ідентифікатор уже зайнято
+The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
+The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон сторінки {} походить зі стандарту {}: щоб змінити шаблон проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
+The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
@@ -1962,6 +1977,8 @@ Thermistor (PTC)	Термістор (PTC)
 Thermistor NTC	Термістор NTC
 Thermistor PTC	Термістор PTC
 Thermometer / pyrometer	Термометр / пірометр
+This computer has no ID in the project	Цей комп'ютер не має ID у проєкті
+This computer is registered in the client table of neither side	Цей комп'ютер не зареєстровано в таблиці клієнтів жодної зі сторін
 This format needs a page	Цей формат потребує сторінки
 This is subproject {} of {}	Це підпроєкт {} проєкту {}
 This project is not a subproject	Цей проєкт не є підпроєктом
@@ -2298,6 +2315,7 @@ yellow	жовтий
 {} has no input {}	{} не має входу {}
 {} has nothing to manufacture	{} не має що виготовляти
 {} has three phases: it needs a three-phase protective device	{} має три фази: йому потрібен трифазний захисний пристрій
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} містить конфлікт злиття git: дві робочі копії взяли той самий номер клієнта. Перервіть злиття (git merge --abort), виконайте resolve_client_clash у копії однієї з двох гілок, зробіть коміт і виконайте злиття знову (злиття, а не rebase: git pull --no-rebase); налаштуйте драйвер злиття; вибір однієї версії залишить двічі використані ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} містить нерозв'язаний конфлікт злиття git: файл було об'єднано як текст. Візьміть одну версію файлу (git checkout --ours або --theirs), потім налаштуйте драйвер злиття для розділених проєктів (merge_project_file) перед повторним злиттям
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} містить обидві сторони конфлікту злиття: розв'яжіть конфлікт у git, потім знову відкрийте проєкт
 {} is a built-in function definition	{} – вбудоване визначення функції
