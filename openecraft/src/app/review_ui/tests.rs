@@ -347,3 +347,18 @@ fn the_selection_and_the_reply_belong_to_the_project_window() {
     app.activate(n);
     assert_eq!((app.review_ui.selected, app.review_ui.reply.as_str()), (Some(Hit::Comment(id)), "typed in the other"));
 }
+
+#[test]
+fn another_project_in_the_window_starts_with_no_selection_and_no_reply() {
+    let (ctx, mut app) = app();
+    let mut session = session();
+    let Target::Comment { id, row } = add_comment(&mut session) else { unreachable!() };
+    app.replace_project(Project::clone(&session.prj), None);
+    app.review_ui.select_comment(id, row);
+    draw(&ctx, &mut app);
+    app.review_ui.reply = "for the old project".into();
+    // The next project holds a comment with the same id in the same row: it is another comment.
+    app.replace_project(Project::clone(&session.prj), None);
+    assert_eq!((app.review_ui.selected, app.review_ui.reply.as_str(), app.review_ui.reply_for), (None, "", None));
+    assert_eq!(app.review_ui.selected_comment(&app.session.prj.review), None);
+}

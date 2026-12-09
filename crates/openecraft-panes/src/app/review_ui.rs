@@ -33,6 +33,13 @@ impl ReviewUi {
         self.comment_row = None;
     }
 
+    /// Forgets the selection and the typed reply: another project came into the window.
+    pub fn forget_project(&mut self) {
+        self.select(None);
+        self.reply.clear();
+        self.reply_for = None;
+    }
+
     /// Selects the comment in the row `row` of the stored list.
     pub fn select_comment(&mut self, id: u64, row: usize) {
         self.selected = Some(Hit::Comment(id));
