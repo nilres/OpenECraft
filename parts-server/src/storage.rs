@@ -233,18 +233,18 @@ struct SlimIndex {
     parts: Vec<Part>,
     /// What the dashboard counts beyond the slim parts, in the order of `parts`.
     extras: Vec<Extra>,
-    at: HashMap<String, usize>,
+    slot_of: HashMap<String, usize>,
 }
 
 impl SlimIndex {
     fn put(&mut self, part: Part, extra: Extra) {
-        match self.at.get(&part.number) {
+        match self.slot_of.get(&part.number) {
             Some(&i) => {
                 self.parts[i] = part;
                 self.extras[i] = extra;
             }
             None => {
-                self.at.insert(part.number.clone(), self.parts.len());
+                self.slot_of.insert(part.number.clone(), self.parts.len());
                 self.parts.push(part);
                 self.extras.push(extra);
             }
@@ -252,11 +252,11 @@ impl SlimIndex {
     }
 
     fn remove(&mut self, number: &str) {
-        if let Some(i) = self.at.remove(number) {
+        if let Some(i) = self.slot_of.remove(number) {
             self.parts.swap_remove(i);
             self.extras.swap_remove(i);
             if let Some(moved) = self.parts.get(i) {
-                self.at.insert(moved.number.clone(), i);
+                self.slot_of.insert(moved.number.clone(), i);
             }
         }
     }
