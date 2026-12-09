@@ -315,13 +315,26 @@ grille, que des fils peuvent partir de tels points et que l'on peut se connecter
 tels fils ; un symbole en cours de placement ou de déplacement s'accroche à partir de ses
 propres points de connexion (et un fil déplacé à partir de ses extrémités), ils arrivent
 donc sur de telles lignes et la connexion auto les relie ;
-un champ de coordonnées dans la barre d'outils (`x y` absolu ou `@dx dy` relatif au
+un champ de coordonnées dans la barre d'outils (`x y` depuis le point de base ou `@dx dy` relatif au
 dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
 numéros de bornes) ;
 les extrémités de fil attachées suivent. Commandes : `align_items`, `distribute_items`,
 `copy_items`.
+
+**Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (Ctrl+E) ouvre une
+petite fenêtre pendant qu'un outil de placement ou de dessin attend un point : `x y` et
+`longueur<angle` partent du point de base, `@dx dy` et `@longueur<angle` du dernier point
+et `!x y` de l'origine de la page (mm, degrés dans le sens antihoraire) ; chaque point
+saisi agit comme un clic et la fenêtre reste ouverte pour le suivant. *Définir le point
+de base* prend le prochain clic ou point saisi comme point de base, marqué sur la page
+par une croix dans un cercle ; la barre d'état affiche alors la position du curseur par
+rapport à lui, marquée Δ, jusqu'à *Réinitialiser le point de base*. *Coordonnées en
+unités de grille* compte les coordonnées de la barre d'état en pas de grille.
+*Incrément* est le pas du curseur clavier : la taille de la grille, sauf si un autre pas
+est choisi. Point de base, incrément et unités de grille appartiennent à l'éditeur,
+comme le zoom, et ne sont pas enregistrés dans le projet.
 
 ## Textes
 

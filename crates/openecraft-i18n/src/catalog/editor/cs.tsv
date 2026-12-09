@@ -265,6 +265,8 @@ Back-up up to (kA)	Záložní do (kA)
 Background	Pozadí
 Ballast	Zátěž
 Ballast per module	Zátěž na modul
+Base point: page origin	Základní bod: počátek stránky
+Base point: {} / {} mm	Základní bod: {} / {} mm
 Baseline {}	Základní verze {}
 Baseline {} created	Základní verze {} vytvořena
 Baseline {} {}	Základní verze {} {}
@@ -412,6 +414,7 @@ Click on the 4 mm grid	Klikněte na rastr 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klikněte na montážní desku, stěnu, střechu nebo dno skříně
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klikněte na montážní desku, stěnu, střechu nebo dno: umístit před ně montážní rovinu · Esc: ukončit · tažení: otáčení · kolečko: zoom
 Click on the wall: the part goes there at its mounting height	Klepněte na stěnu: díl se tam umístí ve své montážní výšce
+Click or type the base point the coordinates are shown relative to · Esc to cancel	Klikněte nebo zadejte základní bod, ke kterému se souřadnice vztahují · Esc zruší
 Click or window: add to the selection or take out of it	Klepnutí nebo okno: přidat do výběru nebo z něj odebrat
 Click start and end point	Klikněte na počáteční a koncový bod
 Click the corners of a machine or building, double-click to finish	Klikněte na rohy stroje nebo budovy, poklikáním dokončete
@@ -528,6 +531,8 @@ Control point {} of {} moved: routing again…	Průchozí bod {} prvku {} přesu
 Control points: {}	Průchozí body: {}
 Cooling estimate (IEC 60890)	Odhad chlazení (IEC 60890)
 Coordinate reference system	Souřadnicový referenční systém
+Coordinates	Souřadnice
+Coordinates in grid units	Souřadnice v jednotkách mřížky
 Copied project folder	Zkopírovaná složka projektu
 Copies	Kopie
 Copies function texts between both representations where one is empty	Zkopíruje texty funkcí mezi oběma zobrazeními tam, kde je jedno prázdné
@@ -849,6 +854,8 @@ Enclosures, devices to place and placed devices	Skříně, přístroje k umíst�
 End	Konec
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Koncové příchytky a koncové kryty z technických údajů artiklů svorek (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Zadejte uživatelské jméno: ostatní uživatelé je uvidí u vašich zámků.
+Enter coordinates	Zadat souřadnice
+Enter coordinates…	Zadat souřadnice…
 Entry	Položka
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Odhadovaná teplota vzduchu před montážní deskou (ztrátový výkon přístrojů, klima)
@@ -1034,6 +1041,7 @@ Greatest distance of the roof hooks along a rail	Největší vzdálenost střeš
 Grid	Rastr
 Grid north	Sever sítě
 Grid size	Velikost mřížky
+Grid size ({} mm)	Velikost mřížky ({} mm)
 Grid {} mm	Rastr {} mm
 Group as assembly	Seskupit jako sestavu
 Group column	Sloupec seskupení
@@ -1151,6 +1159,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	V projektu
 In the structure of the current page	Ve struktuře aktuální stránky
 Include manually set numbers	Zahrnout ručně zadaná čísla
+Increment	Krok
 Index	Index
 Indices	Indexy
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Výchozí revize (IEC 60364-6, DIN VDE 0100-600): vyplněná ze schématu, výsledky zadávané zde
@@ -1886,6 +1895,7 @@ Portrait	Na výšku
 Position X {} mm, Y {} mm	Poloha X {} mm, Y {} mm
 Position in the parts list	Pozice v seznamu dílů
 Position of the cursor	Poloha kurzoru
+Position of the cursor from the base point	Poloha kurzoru od základního bodu
 Position of the device tag (instead of the tag block)	Poloha označení přístroje (místo bloku označení)
 Position of the label (terminal number, address …)	Poloha popisku (číslo svorky, adresa …)
 Position: {} %	Poloha: {} %
@@ -2094,6 +2104,7 @@ Reservations	Rezervace
 Reserve per cable end	Rezerva na konec kabelu
 Reset	Obnovit
 Reset all to the defaults	Obnovit vše na výchozí hodnoty
+Reset base point	Obnovit základní bod
 Reset pane layout	Obnovit uspořádání panelů
 Reset the ribbon	Obnovit pás karet
 Reset to automatic placement	Obnovit automatické umístění
@@ -2307,6 +2318,7 @@ Server project properties	Vlastnosti projektu na serveru
 Server type	Typ serveru
 Servers	Servery
 Service space in front	Servisní prostor vpředu
+Set base point	Nastavit základní bod
 Set by hand	Nastavit ručně
 Set the cable lengths to the planned cut lengths	Nastavit délky kabelů na plánované délky řezu
 Set value	Nastavit hodnotu
@@ -2560,6 +2572,7 @@ The changes are written in English.	Změny jsou popsány anglicky.
 The check warns about cable ducts filled above this level	Kontrola upozorní na kabelové kanály zaplněné nad tuto mez
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroly dodržují vzdálenosti mezi třídami a nechávají třídy překrývat podle nastavení v Kontrolách rozvržení
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Příkazy všech pluginů podle pluginu, s vyhledáváním; hvězdička připne příkaz na kartu Pluginy
+The coordinates start from the page origin again	Souřadnice opět začínají od počátku stránky
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopie vzniká ze stavu uloženého na projektovém serveru. Změny, které ostatní uživatelé ještě neuložili, do ní nepatří. Relace, zámky a přístupová práva se nekopírují; originál zůstává, jak je.
 The crossed wires get free cores of the cable in order	Překřížené vodiče dostanou postupně volné žíly kabelu
 The current page belongs to option {}.	Aktuální stránka patří k volbě {}.
@@ -2604,6 +2617,7 @@ The modules no string takes yet in series, on the first inverter	Moduly, které 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Název na serveru se skládá z písmen, číslic, mezer, - _ . (nejvýše 64 znaků).
 The names of its pages follow	Názvy jeho stránek se změní s ním
 The new features of every version of OpenECraft, one page per version	Nové funkce každé verze OpenECraft, jedna stránka na verzi
+The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	Další kliknutí nebo zadaný bod se stane základním bodem: stavový řádek ukazuje souřadnice vůči němu a zadané x y začínají od něj
 The open project already has your version	Otevřený projekt již obsahuje vaši verzi
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Otevřený projekt má změny, které ještě nejsou uloženy na projektovém serveru. Budete dotázáni, zda je nejprve uložit; do kopie patří jen uložené změny.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Otevřený projekt je místní obnovovací kopie tohoto projektu. Jeho změny nejsou na projektovém serveru a nepatří do kopie.
@@ -2659,6 +2673,8 @@ The service refused the key ({}): {}	Služba odmítla klíč ({}): {}
 The side of {} is open	Strana {} je otevřená
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Stav uložení je vidět ve stavovém řádku a v panelu Projektový server: uloženo, ještě neuloženo, ukládání, čekání na server, nezdařilo se nebo uloženo částečně. Místní obnovovací kopie se vede navíc; není uložením na projektovém serveru.
 The states of the devices and the values at the probes over the time of the simulation	Stavy přístrojů a hodnoty v měřicích bodech v průběhu času simulace
+The status bar counts the coordinates in steps of the grid instead of mm	Stavový řádek počítá souřadnice v krocích mřížky místo v mm
+The step of the keyboard cursor: the grid size or a step of its own	Krok kurzoru klávesnice: velikost mřížky nebo vlastní krok
 The symbol is placed in the project	Symbol je v projektu použit
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Artikly svorek neuvádějí žádné koncové příchytky ani koncové kryty (technické údaje End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Text obsahuje chybu: opravte ji na kartě Text, abyste mohli upravit jeho prvky.
@@ -2724,7 +2740,7 @@ Two fingers	Dva prsty
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Dvě křídla, každé zavěšené na své vnější hraně; přístroje na dveřích jdou s křídlem pod svým středem
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Zde se musí stýkat dva vodiče v pravém úhlu. Při zapnutém automatickém spojování se k němu připojí připojovací body naproti jeho ramenům.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Zadejte ve stavovém řádku příkaz editoru nebo pluginu jeho názvem nebo krátkým aliasem (l čára, rec obdélník, sa uložit) a stiskněte Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm, @dx dy relativně k poslednímu bodu nebo @délka<úhel (stupně); působí jako kliknutí aktuálním nástrojem
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Zadejte bod a stiskněte Enter: x y v mm od základního bodu, @dx dy relativně k poslednímu bodu, @délka<úhel (stupně) nebo !x y na stránce; působí jako kliknutí aktuálního nástroje
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Měřítko rozhraní
 Understood	Rozumím
@@ -2834,6 +2850,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Kde se ve 3D pohledu kliklo na střechu
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Odkud pochází struktura přístroje: aspekty shodné se strukturou kolem symbolu jsou zděděné a mění se, když se přesune do rámečku struktury nebo z něj; ostatní aspekty patří přístroji a zůstávají.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Kde vodič začíná a končí: přípojný bod z dat artiklu, bod vygenerovaný ze šablony funkce, nebo střed přístroje, pokud žádný přípojný bod neodpovídá
+While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Když nástroj čeká na bod: zadejte x y od základního bodu, @dx dy nebo @délka<úhel od posledního bodu, nebo !x y na stránce; působí jako kliknutí
 Who created the project on the project server and when; not the drawing author below	Kdo a kdy vytvořil projekt na projektovém serveru; nejde o autora výkresu níže
 Whole building	Celá budova
 Whole line-up	Celá řada
@@ -3007,6 +3024,7 @@ value set…	sada hodnot…
 vertical	svisle
 with bus cables	se sběrnicovými kabely
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	x y od základního bodu · @dx dy nebo @délka<úhel od posledního bodu · !x y na stránce (mm, stupně proti směru hodinových ručiček)
 {}   {} m east, {} m north of the reference point	{}   {} m východně, {} m severně od referenčního bodu
 {}  (door)	{}  (dveře)
 {}  (free)	{}  (volná)

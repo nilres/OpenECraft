@@ -317,12 +317,25 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 (und eine verschobene Leitung von ihren Enden), sodass sie auf solchen Linien landen und
 Autoverbinden sie
 verbindet; ein
-Koordinatenfeld in der Werkzeugleiste (`x y` absolut oder `@dx dy` relativ zum letzten
+Koordinatenfeld in der Werkzeugleiste (`x y` vom Basispunkt oder `@dx dy` relativ zum letzten
 Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
 Kennzeichen und Klemmennummern);
 angehängte Leitungsenden folgen. Befehle: `align_items`, `distribute_items`, `copy_items`.
+
+**Koordinaten** (*Bearbeiten › Koordinaten*): *Koordinaten eingeben…* (Strg+E) öffnet ein
+kleines Fenster, während ein Werkzeug zum Platzieren oder Zeichnen auf einen Punkt
+wartet: `x y` und `Länge<Winkel` gehen vom Basispunkt aus, `@dx dy` und `@Länge<Winkel`
+vom letzten Punkt und `!x y` vom Ursprung der Seite (mm, Grad gegen den Uhrzeigersinn);
+jeder eingegebene Punkt wirkt wie ein Klick, und das Fenster bleibt für den nächsten
+offen. *Basispunkt setzen* nimmt den nächsten Klick oder eingegebenen Punkt als
+Basispunkt, auf der Seite durch ein Kreuz im Kreis markiert; die Statusleiste zeigt die
+Position des Cursors dann relativ zu ihm, mit Δ markiert, bis *Basispunkt
+zurücksetzen*. *Koordinaten in Rastereinheiten* zählt die Koordinaten der Statusleiste
+in Rasterschritten. *Schrittweite* ist der Schritt des Tastaturcursors: die Rastergröße,
+sofern keine andere gewählt ist. Basispunkt, Schrittweite und Rastereinheiten gehören
+wie der Zoom zum Editor und werden nicht im Projekt gespeichert.
 
 ## Texte
 

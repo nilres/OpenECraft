@@ -265,6 +265,8 @@ Back-up up to (kA)	Protecție de rezervă până la (kA)
 Background	Fundal
 Ballast	Balast
 Ballast per module	Balast pe modul
+Base point: page origin	Punct de bază: originea paginii
+Base point: {} / {} mm	Punct de bază: {} / {} mm
 Baseline {}	Versiunea de referință {}
 Baseline {} created	Versiunea de referință {} a fost creată
 Baseline {} {}	Versiunea de referință {} {}
@@ -412,6 +414,7 @@ Click on the 4 mm grid	Faceți clic pe grila de 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Faceți clic pe placa de montaj, pe un perete, pe plafon sau pe baza dulapului
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Faceți clic pe placa de montaj, pe un perete, pe plafon sau pe bază: plasează planul de montaj în fața acesteia · Esc: oprire · glisare: orbitare · rotiță: zoom
 Click on the wall: the part goes there at its mounting height	Faceți clic pe perete: piesa se așază acolo la înălțimea ei de montaj
+Click or type the base point the coordinates are shown relative to · Esc to cancel	Faceți clic sau tastați punctul de bază față de care sunt afișate coordonatele · Esc pentru anulare
 Click or window: add to the selection or take out of it	Clic sau fereastră: adăugare la selecție sau scoatere din ea
 Click start and end point	Faceți clic pe punctul de start și pe cel final
 Click the corners of a machine or building, double-click to finish	Faceți clic pe colțurile unei mașini sau ale unei clădiri, dublu clic pentru a termina
@@ -528,6 +531,8 @@ Control point {} of {} moved: routing again…	Punctul de trecere {} al {} a fos
 Control points: {}	Puncte de trecere: {}
 Cooling estimate (IEC 60890)	Estimarea răcirii (IEC 60890)
 Coordinate reference system	Sistem de coordonate de referință
+Coordinates	Coordonate
+Coordinates in grid units	Coordonate în unități de grilă
 Copied project folder	Dosar de proiect copiat
 Copies	Copii
 Copies function texts between both representations where one is empty	Copiază textele de funcție între cele două reprezentări acolo unde una este goală
@@ -849,6 +854,8 @@ Enclosures, devices to place and placed devices	Dulapuri, dispozitive de plasat 
 End	Sfârșit
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Opritoare de capăt și plăci de capăt din datele tehnice ale articolelor de bornă (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Introduceți un nume de utilizator: ceilalți utilizatori îl văd la blocările dvs.
+Enter coordinates	Introduceți coordonate
+Enter coordinates…	Introduceți coordonate…
 Entry	Intrare
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura estimată a aerului în fața plăcii de montaj (puterea disipată a dispozitivelor, climat)
@@ -1034,6 +1041,7 @@ Greatest distance of the roof hooks along a rail	Distanța maximă a cârligelor
 Grid	Grilă
 Grid north	Nordul rețelei
 Grid size	Dimensiunea grilei
+Grid size ({} mm)	Dimensiunea grilei ({} mm)
 Grid {} mm	Grilă {} mm
 Group as assembly	Grupare ca ansamblu
 Group column	Coloană de grupare
@@ -1151,6 +1159,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	În proiect
 In the structure of the current page	În structura paginii curente
 Include manually set numbers	Includere numere setate manual
+Increment	Increment
 Index	Index
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verificare inițială (IEC 60364-6, DIN VDE 0100-600): completată din schemă, rezultatele introduse aici
@@ -1886,6 +1895,7 @@ Portrait	Portret
 Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
 Position in the parts list	Poziția în lista de piese
 Position of the cursor	Poziția cursorului
+Position of the cursor from the base point	Poziția cursorului față de punctul de bază
 Position of the device tag (instead of the tag block)	Poziția identificatorului de dispozitiv (în locul blocului de identificator)
 Position of the label (terminal number, address …)	Poziția etichetei (număr de bornă, adresă …)
 Position: {} %	Poziție: {} %
@@ -2094,6 +2104,7 @@ Reservations	Rezervări
 Reserve per cable end	Rezervă pe capăt de cablu
 Reset	Resetare
 Reset all to the defaults	Resetare totală la valorile implicite
+Reset base point	Resetați punctul de bază
 Reset pane layout	Resetare aranjare panouri
 Reset the ribbon	Resetarea panglicii
 Reset to automatic placement	Revenire la plasarea automată
@@ -2307,6 +2318,7 @@ Server project properties	Proprietățile proiectului de pe server
 Server type	Tip de server
 Servers	Servere
 Service space in front	Spațiu de service în față
+Set base point	Setați punctul de bază
 Set by hand	Setare manuală
 Set the cable lengths to the planned cut lengths	Setați lungimile cablurilor la lungimile de tăiere planificate
 Set value	Setare valoare
@@ -2560,6 +2572,7 @@ The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Verificările respectă distanțele dintre clase și permit suprapunerea claselor conform setărilor din Verificări de amplasare
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Comenzile tuturor pluginurilor, pe pluginuri, cu căutare; steaua fixează o comandă în fila Pluginuri
+The coordinates start from the page origin again	Coordonatele pornesc din nou de la originea paginii
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Copia este creată din starea salvată pe serverul de proiecte. Modificările pe care alți utilizatori nu le-au salvat încă nu fac parte din ea. Sesiunile, blocările și drepturile de acces nu se copiază; originalul rămâne așa cum este.
 The crossed wires get free cores of the cable in order	Conductoarele intersectate primesc pe rând fire libere ale cablului
 The current page belongs to option {}.	Pagina curentă aparține opțiunii {}.
@@ -2604,6 +2617,7 @@ The modules no string takes yet in series, on the first inverter	Modulele pe car
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Numele de pe server este format din litere, cifre, spații, - _ . (cel mult 64 de caractere).
 The names of its pages follow	Numele paginilor ei se schimbă odată cu ea
 The new features of every version of OpenECraft, one page per version	Funcțiile noi ale fiecărei versiuni OpenECraft, câte o pagină pe versiune
+The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	Următorul clic sau punct tastat devine punctul de bază: bara de stare arată coordonatele față de el, iar x y tastate pornesc de la el
 The open project already has your version	Proiectul deschis are deja versiunea dvs.
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
@@ -2658,6 +2672,8 @@ The service refused the key ({}): {}	Serviciul a refuzat cheia ({}): {}
 The side of {} is open	Partea lui {} este deschisă
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Starea salvării apare în bara de stare și în panoul Server de proiecte: salvat, încă nesalvat, se salvează, se așteaptă serverul, eșuat sau salvat parțial. Copia locală de recuperare este ținută separat; ea nu este o salvare pe serverul de proiecte.
 The states of the devices and the values at the probes over the time of the simulation	Stările dispozitivelor și valorile din punctele de măsurare de-a lungul timpului simulării
+The status bar counts the coordinates in steps of the grid instead of mm	Bara de stare numără coordonatele în pași de grilă în loc de mm
+The step of the keyboard cursor: the grid size or a step of its own	Pasul cursorului de tastatură: dimensiunea grilei sau un pas propriu
 The symbol is placed in the project	Simbolul este plasat în proiect
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Articolele de bornă nu indică opritoare de capăt sau plăci de capăt (date tehnice End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Textul are o eroare: corectați-o în fila Text pentru a-i edita elementele.
@@ -2723,7 +2739,7 @@ Two fingers	Două degete
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Două canaturi, fiecare cu balamale pe marginea exterioară; aparatele de pe ușă merg cu canatul de sub mijlocul lor
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Aici trebuie să se întâlnească două fire în unghi drept. Cu conectarea automată activă, punctele de conexiune aflate în fața brațelor sale sunt cablate la el.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Introduceți în bara de stare o comandă a editorului sau a unui plugin după nume sau după un alias scurt (l linie, rec dreptunghi, sa salvare) și apăsați Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Introduceți un punct și apăsați Enter: x y în mm, @dx dy relativ la ultimul punct sau @lungime<unghi (grade); acționează ca un clic al instrumentului curent
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Tastați un punct și apăsați Enter: x y în mm de la punctul de bază, @dx dy relativ la ultimul punct, @lungime<unghi (grade) sau !x y pe pagină; acționează ca un clic al instrumentului curent
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scara interfeței
 Understood	Am înțeles
@@ -2833,6 +2849,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în vederea 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
+While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Cât timp un instrument așteaptă un punct: tastați x y de la punctul de bază, @dx dy sau @lungime<unghi de la ultimul punct, ori !x y pe pagină; acționează ca un clic
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Whole building	Întreaga clădire
 Whole line-up	Tot rândul
@@ -3006,6 +3023,7 @@ value set…	set de valori…
 vertical	vertical
 with bus cables	cu cabluri de magistrală
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	x y de la punctul de bază · @dx dy sau @lungime<unghi de la ultimul punct · !x y pe pagină (mm, grade în sens antiorar)
 {}   {} m east, {} m north of the reference point	{}   {} m est, {} m nord de punctul de referință
 {}  (door)	{}  (ușă)
 {}  (free)	{}  (liber)

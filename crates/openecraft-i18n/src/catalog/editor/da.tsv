@@ -265,6 +265,8 @@ Back-up up to (kA)	Backup op til (kA)
 Background	Baggrund
 Ballast	Ballast
 Ballast per module	Ballast pr. modul
+Base point: page origin	Basispunkt: sidens origo
+Base point: {} / {} mm	Basispunkt: {} / {} mm
 Baseline {}	Baseline {}
 Baseline {} created	Baseline {} er oprettet
 Baseline {} {}	Baseline {} {}
@@ -412,6 +414,7 @@ Click on the 4 mm grid	Klik på 4 mm-gitteret
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik på monteringspladen, en væg, taget eller bunden af skabet
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klik på monteringspladen, en væg, taget eller bunden: placer monteringsplanet foran · Esc: afslut · træk: kredsløb · hjul: zoom
 Click on the wall: the part goes there at its mounting height	Klik på væggen: delen sidder der i sin monteringshøjde
+Click or type the base point the coordinates are shown relative to · Esc to cancel	Klik eller skriv basispunktet, som koordinaterne vises i forhold til · Esc annullerer
 Click or window: add to the selection or take out of it	Klik eller vindue: føj til markeringen eller fjern fra den
 Click start and end point	Klik på start- og slutpunkt
 Click the corners of a machine or building, double-click to finish	Klik på hjørnerne af en maskine eller bygning, dobbeltklik for at afslutte
@@ -528,6 +531,8 @@ Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: f
 Control points: {}	Støttepunkter: {}
 Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
+Coordinates	Koordinater
+Coordinates in grid units	Koordinater i gitterenheder
 Copied project folder	Kopieret projektmappe
 Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
@@ -849,6 +854,8 @@ Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres
 End	Slut
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endeholdere og endeplader fra de tekniske data for klemmeartiklerne (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre brugere ser det på dine låse.
+Enter coordinates	Indtast koordinater
+Enter coordinates…	Indtast koordinater…
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
@@ -1034,6 +1041,7 @@ Greatest distance of the roof hooks along a rail	Største afstand mellem tagkrog
 Grid	Gitter
 Grid north	Gitternord
 Grid size	Gitterstørrelse
+Grid size ({} mm)	Gitterstørrelse ({} mm)
 Grid {} mm	Gitter {} mm
 Group as assembly	Gruppér som samling
 Group column	Grupperingskolonne
@@ -1151,6 +1159,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
 Include manually set numbers	Medtag manuelt angivne numre
+Increment	Trinstørrelse
 Index	Indeks
 Indices	Indekser
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Første eftersyn (IEC 60364-6, DIN VDE 0100-600): udfyldt fra diagrammet, resultaterne indtastes her
@@ -1886,6 +1895,7 @@ Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i styklisten
 Position of the cursor	Markørens position
+Position of the cursor from the base point	Markørens position fra basispunktet
 Position of the device tag (instead of the tag block)	Position af enhedsmærkningen (i stedet for mærkningsblokken)
 Position of the label (terminal number, address …)	Position af etiketten (klemnummer, adresse …)
 Position: {} %	Position: {} %
@@ -2094,6 +2104,7 @@ Reservations	Reservationer
 Reserve per cable end	Tillæg pr. kabelende
 Reset	Nulstil
 Reset all to the defaults	Nulstil alle til standarderne
+Reset base point	Nulstil basispunkt
 Reset pane layout	Nulstil panelarrangement
 Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering
@@ -2307,6 +2318,7 @@ Server project properties	Egenskaber for serverprojektet
 Server type	Servertype
 Servers	Servere
 Service space in front	Serviceområde foran
+Set base point	Angiv basispunkt
 Set by hand	Sæt manuelt
 Set the cable lengths to the planned cut lengths	Sæt kabellængderne til de planlagte afkortningslængder
 Set value	Angiv værdi
@@ -2560,6 +2572,7 @@ The changes are written in English.	Ændringerne er skrevet på engelsk.
 The check warns about cable ducts filled above this level	Kontrollen advarer om kabelkanaler, der er fyldt over dette niveau
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandoerne fra alle plugins efter plugin, med søgning; stjernen fastgør en kommando til fanen Plugins
+The coordinates start from the page origin again	Koordinaterne regnes igen fra sidens origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopien oprettes ud fra den tilstand, der er gemt på projektserveren. Ændringer, som andre brugere endnu ikke har gemt, er ikke med. Sessioner, låse og adgangsrettigheder kopieres ikke; originalen forbliver, som den er.
 The crossed wires get free cores of the cable in order	De krydsede ledninger får kablets ledige ledere i rækkefølge
 The current page belongs to option {}.	Den aktuelle side tilhører option {}.
@@ -2604,6 +2617,7 @@ The modules no string takes yet in series, on the first inverter	Modulerne, som 
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Navnet på serveren består af bogstaver, cifre, mellemrum, - _ . (højst 64 tegn).
 The names of its pages follow	Navnene på dets sider følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
+The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	Det næste klik eller indtastede punkt bliver basispunkt: statuslinjen viser koordinaterne i forhold til det, og indtastede x y regnes fra det
 The open project already has your version	Det åbne projekt har allerede din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
@@ -2659,6 +2673,8 @@ The service refused the key ({}): {}	Tjenesten afviste nøglen ({}): {}
 The side of {} is open	Siden af {} er åben
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
+The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
+The step of the keyboard cursor: the grid size or a step of its own	Tastaturmarkørens trin: gitterstørrelsen eller et eget trin
 The symbol is placed in the project	Symbolet bruges i projektet
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Klemmeartiklerne angiver ingen endeholdere eller endeplader (tekniske data End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Teksten har en fejl: ret den på fanen Tekst for at redigere dens elementer.
@@ -2724,7 +2740,7 @@ Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Her skal to ledere mødes i ret vinkel. Med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Skriv en kommando fra editoren eller et plugin med dens navn eller et kort alias (l linje, rec rektangel, sa gem) i statuslinjen, og tryk på Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm, @dx dy i forhold til det sidste punkt eller @længde<vinkel (grader); det virker som et klik med det aktuelle værktøj
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Skriv et punkt og tryk Enter: x y i mm fra basispunktet, @dx dy i forhold til det sidste punkt, @længde<vinkel (grader) eller !x y på siden; virker som et klik med det aktuelle værktøj
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skalering af brugerfladen
 Understood	Forstået
@@ -2834,6 +2850,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Hvor der blev klikket på taget i 3D-visningen
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Hvor enhedens struktur kommer fra: aspekter, der er lig med strukturen omkring symbolet, arves og følger med, når det flyttes ind i eller ud af en strukturboks; andre aspekter er enhedens egne og bliver.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Hvor ledningen starter og slutter: et tilslutningspunkt fra artikeldataene, et genereret fra funktionsskabelonen eller enhedens midte, hvis intet tilslutningspunkt passer
+While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mens et værktøj venter på et punkt: skriv x y fra basispunktet, @dx dy eller @længde<vinkel fra det sidste punkt, eller !x y på siden; virker som et klik
 Who created the project on the project server and when; not the drawing author below	Hvem der oprettede projektet på projektserveren og hvornår; ikke tegningens forfatter nedenfor
 Whole building	Hele bygningen
 Whole line-up	Hele rækken
@@ -3007,6 +3024,7 @@ value set…	værdisæt…
 vertical	lodret
 with bus cables	med buskabler
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	x y fra basispunktet · @dx dy eller @længde<vinkel fra det sidste punkt · !x y på siden (mm, grader mod uret)
 {}   {} m east, {} m north of the reference point	{}   {} m øst, {} m nord for referencepunktet
 {}  (door)	{}  (dør)
 {}  (free)	{}  (ledig)

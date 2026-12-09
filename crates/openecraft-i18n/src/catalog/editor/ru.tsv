@@ -265,6 +265,8 @@ Back-up up to (kA)	Резервная защита до (kA)
 Background	Фон
 Ballast	Балласт
 Ballast per module	Балласт на модуль
+Base point: page origin	Базовая точка: начало страницы
+Base point: {} / {} mm	Базовая точка: {} / {} мм
 Baseline {}	Базовая версия {}
 Baseline {} created	Базовая версия {} создана
 Baseline {} {}	Базовая версия {} {}
@@ -412,6 +414,7 @@ Click on the 4 mm grid	Щёлкните по сетке 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Щёлкните по монтажной панели, стенке, крыше или дну шкафа
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Щёлкните по монтажной панели, стенке, крыше или дну: разместить перед ней монтажную плоскость · Esc: завершить · перетаскивание: вращение · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Щёлкните по стене: изделие встанет там на свою высоту монтажа
+Click or type the base point the coordinates are shown relative to · Esc to cancel	Щёлкните или введите базовую точку, от которой отсчитываются координаты · Esc для отмены
 Click or window: add to the selection or take out of it	Щелчок или рамка: добавить к выбору или убрать из него
 Click start and end point	Щёлкните начальную и конечную точки
 Click the corners of a machine or building, double-click to finish	Щёлкните углы машины или здания, дважды щёлкните для завершения
@@ -527,6 +530,8 @@ Control point {} of {} moved: routing again…	Опорная точка {} дл
 Control points: {}	Опорные точки: {}
 Cooling estimate (IEC 60890)	Оценка охлаждения (IEC 60890)
 Coordinate reference system	Система координат
+Coordinates	Координаты
+Coordinates in grid units	Координаты в единицах сетки
 Copied project folder	Скопированная папка проекта
 Copies	Копии
 Copies function texts between both representations where one is empty	Копирует тексты функций между обоими представлениями, если одно из них пусто
@@ -848,6 +853,8 @@ Enclosures, devices to place and placed devices	Шкафы, устройства
 End	Конец
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Концевые держатели и концевые крышки из технических данных изделий клемм (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Введите имя пользователя: другие пользователи видят его на ваших блокировках.
+Enter coordinates	Ввести координаты
+Enter coordinates…	Ввести координаты…
 Entry	Запись
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Расчётная температура воздуха перед монтажной панелью (потери мощности устройств, климат)
@@ -1033,6 +1040,7 @@ Greatest distance of the roof hooks along a rail	Наибольшее расст
 Grid	Сетка
 Grid north	Север сетки
 Grid size	Шаг сетки
+Grid size ({} mm)	Размер сетки ({} мм)
 Grid {} mm	Сетка {} мм
 Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
@@ -1150,6 +1158,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
 Include manually set numbers	Включить номера, заданные вручную
+Increment	Шаг
 Index	Индекс
 Indices	Индексы
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первичная проверка (IEC 60364-6, DIN VDE 0100-600): заполнена по схеме, результаты вводятся здесь
@@ -1885,6 +1894,7 @@ Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
 Position in the parts list	Позиция в перечне элементов
 Position of the cursor	Положение курсора
+Position of the cursor from the base point	Положение курсора от базовой точки
 Position of the device tag (instead of the tag block)	Положение обозначения устройства (вместо блока обозначения)
 Position of the label (terminal number, address …)	Положение надписи (номер клеммы, адрес …)
 Position: {} %	Положение: {} %
@@ -2093,6 +2103,7 @@ Reservations	Резервирования
 Reserve per cable end	Запас на конец кабеля
 Reset	Сбросить
 Reset all to the defaults	Сбросить все к значениям по умолчанию
+Reset base point	Сбросить базовую точку
 Reset pane layout	Сбросить расположение панелей
 Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
@@ -2306,6 +2317,7 @@ Server project properties	Свойства проекта сервера
 Server type	Тип сервера
 Servers	Серверы
 Service space in front	Зона обслуживания спереди
+Set base point	Задать базовую точку
 Set by hand	Задать вручную
 Set the cable lengths to the planned cut lengths	Установить длины кабелей равными запланированным длинам отрезков
 Set value	Задать значение
@@ -2559,6 +2571,7 @@ The changes are written in English.	Изменения описаны на ан�
 The check warns about cable ducts filled above this level	Проверка предупреждает о кабельных каналах, заполненных сверх этого уровня
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Проверки соблюдают расстояния между классами и допускают перекрытие классов, как задано в «Проверках компоновки»
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команды всех плагинов по плагинам, с поиском; звёздочка закрепляет команду на вкладке «Плагины»
+The coordinates start from the page origin again	Координаты снова отсчитываются от начала страницы
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копия создаётся из состояния, сохранённого на сервере проектов. Изменения, которые другие пользователи ещё не сохранили, в неё не входят. Сеансы, блокировки и права доступа не копируются; оригинал остаётся как есть.
 The crossed wires get free cores of the cable in order	Пересекаемые провода по порядку получают свободные жилы кабеля
 The current page belongs to option {}.	Текущий лист относится к опции {}.
@@ -2603,6 +2616,7 @@ The modules no string takes yet in series, on the first inverter	Модули, �
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Имя на сервере состоит из букв, цифр, пробелов, - _ . (до 64 символов).
 The names of its pages follow	Имена его листов меняются вместе с ним
 The new features of every version of OpenECraft, one page per version	Новые функции каждой версии OpenECraft, по странице на версию
+The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	Следующий щелчок или введённая точка становится базовой: строка состояния показывает координаты относительно неё, введённые x y отсчитываются от неё
 The open project already has your version	Открытый проект уже содержит вашу версию
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	В открытом проекте есть изменения, ещё не сохранённые на сервере проектов. Вас спросят, сохранить ли их сначала; в копию входят только сохранённые изменения.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Открытый проект — локальная копия восстановления этого проекта. Его изменений нет на сервере проектов, и в копию они не входят.
@@ -2658,6 +2672,8 @@ The service refused the key ({}): {}	Служба отклонила ключ ({
 The side of {} is open	Сторона {} открыта
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Состояние сохранения показано в строке состояния и на панели «Сервер проектов»: сохранено, ещё не сохранено, сохранение, ожидание сервера, сбой или сохранено частично. Локальная копия восстановления ведётся дополнительно; она не является сохранением на сервере проектов.
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
+The status bar counts the coordinates in steps of the grid instead of mm	Строка состояния считает координаты в шагах сетки вместо мм
+The step of the keyboard cursor: the grid size or a step of its own	Шаг клавиатурного курсора: размер сетки или собственный шаг
 The symbol is placed in the project	Символ используется в проекте
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	В изделиях клемм не указаны концевые держатели или концевые крышки (технические данные End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	В тексте ошибка: исправьте её на вкладке «Текст», чтобы изменить его элементы.
@@ -2723,7 +2739,7 @@ Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Здесь должны сходиться два провода под прямым углом. При включённом автосоединении точки подключения напротив его плеч соединяются с ним.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введите в строке состояния команду редактора или плагина по имени или по короткому псевдониму (l линия, rec прямоугольник, sa сохранить) и нажмите Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм, @dx dy относительно последней точки или @длина<угол (градусы); действует как щелчок текущим инструментом
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм от базовой точки, @dx dy относительно последней точки, @длина<угол (градусы) или !x y на странице; действует как щелчок текущего инструмента
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пик
 UI scale	Масштаб интерфейса
 Understood	Понятно
@@ -2833,6 +2849,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Где в 3D-виде щёлкнули по крыше
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Откуда берётся структура устройства: аспекты, равные структуре вокруг символа, наследуются и меняются при перемещении в рамку структуры или из неё; остальные аспекты принадлежат устройству и сохраняются.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Где провод начинается и заканчивается: точка подключения из данных изделия, точка, созданная из шаблона функций, или центр устройства, если ни одна точка подключения не подходит
+While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Пока инструмент ждёт точку: введите x y от базовой точки, @dx dy или @длина<угол от последней точки либо !x y на странице; действует как щелчок
 Who created the project on the project server and when; not the drawing author below	Кто и когда создал проект на сервере проектов; это не автор чертежа ниже
 Whole building	Всё здание
 Whole line-up	Весь ряд
@@ -3006,6 +3023,7 @@ value set…	набор значений…
 vertical	вертикально
 with bus cables	с шинными кабелями
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	x y от базовой точки · @dx dy или @длина<угол от последней точки · !x y на странице (мм, градусы против часовой стрелки)
 {}   {} m east, {} m north of the reference point	{}   {} м к востоку, {} м к северу от опорной точки
 {}  (door)	{}  (дверь)
 {}  (free)	{}  (свободно)

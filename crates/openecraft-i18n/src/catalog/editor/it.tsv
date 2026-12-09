@@ -265,6 +265,8 @@ Back-up up to (kA)	Back-up fino a (kA)
 Background	Sfondo
 Ballast	Zavorra
 Ballast per module	Zavorra per modulo
+Base point: page origin	Punto base: origine della pagina
+Base point: {} / {} mm	Punto base: {} / {} mm
 Baseline {}	Baseline {}
 Baseline {} created	Baseline {} creata
 Baseline {} {}	Baseline {} {}
@@ -412,6 +414,7 @@ Click on the 4 mm grid	Fai clic sulla griglia da 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo dell'armadio
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo: posiziona il piano di montaggio davanti · Esc: termina · trascina: orbita · rotellina: zoom
 Click on the wall: the part goes there at its mounting height	Fai clic sulla parete: il componente va lì alla sua altezza di montaggio
+Click or type the base point the coordinates are shown relative to · Esc to cancel	Fare clic o digitare il punto base a cui si riferiscono le coordinate · Esc per annullare
 Click or window: add to the selection or take out of it	Clic o finestra: aggiungere alla selezione o toglierne
 Click start and end point	Fai clic sul punto iniziale e finale
 Click the corners of a machine or building, double-click to finish	Fai clic sugli angoli di una macchina o di un edificio, doppio clic per terminare
@@ -528,6 +531,8 @@ Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spost
 Control points: {}	Punti di passaggio: {}
 Cooling estimate (IEC 60890)	Stima del raffreddamento (IEC 60890)
 Coordinate reference system	Sistema di riferimento delle coordinate
+Coordinates	Coordinate
+Coordinates in grid units	Coordinate in unità di griglia
 Copied project folder	Cartella di progetto copiata
 Copies	Copie
 Copies function texts between both representations where one is empty	Copia i testi di funzione tra le due rappresentazioni dove una è vuota
@@ -849,6 +854,8 @@ Enclosures, devices to place and placed devices	Armadi, dispositivi da posiziona
 End	Fine
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Supporti terminali e coperchi terminali dai dati tecnici degli articoli morsetto (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Immetti un nome utente: gli altri utenti lo vedono sui tuoi blocchi.
+Enter coordinates	Inserisci coordinate
+Enter coordinates…	Inserisci coordinate…
 Entry	Voce
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura dell'aria stimata davanti alla piastra di montaggio (potenza dissipata dei dispositivi, clima)
@@ -1034,6 +1041,7 @@ Greatest distance of the roof hooks along a rail	Distanza massima dei ganci da t
 Grid	Griglia
 Grid north	Nord della griglia
 Grid size	Dimensione della griglia
+Grid size ({} mm)	Dimensione griglia ({} mm)
 Grid {} mm	Griglia {} mm
 Group as assembly	Raggruppa come assieme
 Group column	Colonna di raggruppamento
@@ -1151,6 +1159,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Nel progetto
 In the structure of the current page	Nella struttura della pagina corrente
 Include manually set numbers	Includi i numeri impostati manualmente
+Increment	Incremento
 Index	Indice
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verifica iniziale (IEC 60364-6, DIN VDE 0100-600): compilata dallo schema, i risultati inseriti qui
@@ -1886,6 +1895,7 @@ Portrait	Verticale
 Position X {} mm, Y {} mm	Posizione X {} mm, Y {} mm
 Position in the parts list	Posizione nell'elenco componenti
 Position of the cursor	Posizione del cursore
+Position of the cursor from the base point	Posizione del cursore dal punto base
 Position of the device tag (instead of the tag block)	Posizione della sigla dispositivo (al posto del blocco sigla)
 Position of the label (terminal number, address …)	Posizione dell'etichetta (numero morsetto, indirizzo …)
 Position: {} %	Posizione: {} %
@@ -2094,6 +2104,7 @@ Reservations	Spazi riservati
 Reserve per cable end	Riserva per estremità del cavo
 Reset	Reimposta
 Reset all to the defaults	Ripristina tutto ai valori predefiniti
+Reset base point	Reimposta punto base
 Reset pane layout	Reimposta disposizione dei riquadri
 Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
@@ -2307,6 +2318,7 @@ Server project properties	Proprietà del progetto del server
 Server type	Tipo di server
 Servers	Server
 Service space in front	Spazio di servizio anteriore
+Set base point	Imposta punto base
 Set by hand	Imposta a mano
 Set the cable lengths to the planned cut lengths	Imposta le lunghezze dei cavi sulle lunghezze di taglio pianificate
 Set value	Imposta valore
@@ -2560,6 +2572,7 @@ The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	I comandi di tutti i plugin per plugin, con ricerca; la stella fissa un comando nella scheda Plugin
+The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
 The crossed wires get free cores of the cable in order	I conduttori attraversati ricevono in ordine le anime libere del cavo
 The current page belongs to option {}.	La pagina corrente appartiene all'opzione {}.
@@ -2604,6 +2617,7 @@ The modules no string takes yet in series, on the first inverter	I moduli che ne
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	Il nome sul server richiede lettere, cifre, spazi, - _ . (fino a 64 caratteri).
 The names of its pages follow	I nomi delle sue pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
+The next click or typed point becomes the base point: the status bar shows the coordinates relative to it and typed x y start from it	Il prossimo clic o punto digitato diventa il punto base: la barra di stato mostra le coordinate rispetto a esso e gli x y digitati partono da esso
 The open project already has your version	Il progetto aperto ha già la tua versione
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Il progetto aperto contiene modifiche non ancora salvate sul server di progetto. Ti verrà chiesto se salvarle prima; solo le modifiche salvate fanno parte della copia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Il progetto aperto è una copia di ripristino locale di questo progetto. Le sue modifiche non sono sul server di progetto e non fanno parte della copia.
@@ -2659,6 +2673,8 @@ The service refused the key ({}): {}	Il servizio ha rifiutato la chiave ({}): {}
 The side of {} is open	Il lato di {} è aperto
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
+The status bar counts the coordinates in steps of the grid instead of mm	La barra di stato conta le coordinate in passi di griglia invece che in mm
+The step of the keyboard cursor: the grid size or a step of its own	Il passo del cursore da tastiera: la dimensione della griglia o un passo proprio
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Gli articoli morsetto non indicano supporti terminali né coperchi terminali (dati tecnici End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Il testo contiene un errore: correggilo nella scheda Testo per modificarne gli elementi.
@@ -2724,7 +2740,7 @@ Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Digita nella barra di stato un comando dell'editor o di un plugin con il suo nome o un alias breve (l linea, rec rettangolo, sa salva) e premi Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm, @dx dy rispetto all'ultimo punto o @lunghezza<angolo (gradi); agisce come un clic dello strumento corrente
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Digitare un punto e premere Invio: x y in mm dal punto base, @dx dy relativo all'ultimo punto, @lunghezza<angolo (gradi) o !x y sulla pagina; agisce come un clic dello strumento corrente
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scala dell'interfaccia
 Understood	Capito
@@ -2834,6 +2850,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
+While a tool waits for a point: type it as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitare x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Whole building	Edificio intero
 Whole line-up	Intera fila
@@ -3007,6 +3024,7 @@ value set…	set di valori…
 vertical	verticale
 with bus cables	con cavi bus
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)	x y dal punto base · @dx dy o @lunghezza<angolo dall'ultimo punto · !x y sulla pagina (mm, gradi in senso antiorario)
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento
 {}  (door)	{}  (porta)
 {}  (free)	{}  (libero)

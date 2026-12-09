@@ -36,12 +36,10 @@ impl App {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 6.0;
             if on_page {
-                let pos = match self.editor.hover {
-                    Some(p) if width > 900.0 => format!("x {:>7.1}  y {:>7.1} mm", p.x, p.y),
-                    Some(p) => format!("{:.0} / {:.0}", p.x, p.y),
-                    None => "x –  y –".to_string(),
-                };
-                ui.monospace(pos).on_hover_text(tr("Position of the cursor"));
+                // Relative to the base point (marked Δ), in mm or in steps of the grid.
+                let pos = self.editor.coords.readout(self.editor.hover, self.editor.grid, width > 900.0);
+                let tip = if self.editor.coords.base.is_some() { tr("Position of the cursor from the base point") } else { tr("Position of the cursor") };
+                ui.monospace(pos).on_hover_text(tip);
                 if width > 1100.0 {
                     self.coordinate_field(ui);
                 } else {

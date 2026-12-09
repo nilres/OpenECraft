@@ -746,6 +746,8 @@ pub struct Editor {
     /// Symbols of the page that belong to the devices selected in the page worked in (on
     /// a second page): drawn highlighted.
     pub linked: BTreeSet<u64>,
+    /// Base point, increment, grid units and the coordinate entry window.
+    pub coords: crate::coords::Coords,
 }
 
 /// True when `page` holds an item of `clip` where the clip has it: pasted at its own
@@ -846,6 +848,7 @@ impl Default for Editor {
             clip_text: String::new(),
             clip_page: None,
             linked: BTreeSet::new(),
+            coords: crate::coords::Coords::default(),
         }
     }
 }
@@ -977,6 +980,9 @@ impl Editor {
 
     /// What the current tool expects, with the user's keys.
     pub fn hint(&self) -> String {
+        if self.coords.picking_base {
+            return tr("Click or type the base point the coordinates are shown relative to · Esc to cancel").to_string();
+        }
         let finish = Action::FinishPolyline.id();
         match &self.tool {
             Tool::Select => format!(
@@ -1217,6 +1223,7 @@ impl Editor {
         self.clip = from.clip.clone();
         self.clip_text = from.clip_text.clone();
         self.clip_page = from.clip_page;
+        self.coords.take_settings(&from.coords);
     }
 
     /// Another page becomes the one worked in (a second page was clicked): `to` takes
@@ -1622,7 +1629,13 @@ impl Editor {
                 out.response = Some(resp.clone());
             }
         }
-        if !pointer_tools {
+        if self.coords.picking_base {
+            // Set base point: the next click or typed point, on any page; no tool sees it.
+            let click = resp.clicked_by(PointerButton::Primary).then_some(snapped.or(world)).flatten().or_else(|| self.typed.take());
+            if let Some(q) = click {
+                self.coords.set_base(q);
+            }
+        } else if !pointer_tools {
             // The fingers navigate.
         } else if self.tool.is_review() {
             self.review_mouse(&resp, world, &mut out);
@@ -1761,6 +1774,14 @@ impl Editor {
             snap_marker(&painter.with_clip_rect(rect), at, found.kind);
             let label = tr(found.kind.name());
             painter.with_clip_rect(rect).text(at + vec2(10.0, -10.0), Align2::LEFT_BOTTOM, label, FontId::proportional(11.0), crate::style::snap());
+        }
+        // The base point the coordinates are shown relative to: a small cross in a circle.
+        if let Some(base) = self.coords.base {
+            let (at, stroke) = (self.w2s(rect, base), Stroke::new(1.0, crate::style::snap()));
+            let clip = painter.with_clip_rect(rect);
+            clip.circle_stroke(at, 4.0, stroke);
+            clip.line_segment([at + vec2(-7.0, 0.0), at + vec2(7.0, 0.0)], stroke);
+            clip.line_segment([at + vec2(0.0, -7.0), at + vec2(0.0, 7.0)], stroke);
         }
         if let Drag::Box { start } = self.drag {
             if let Some(ptr) = ptr {
@@ -2147,7 +2168,9 @@ impl Editor {
             )
         });
         if esc {
-            if self.wire_start.is_some() || !self.pts.is_empty() {
+            if self.coords.picking_base {
+                self.coords.picking_base = false;
+            } else if self.wire_start.is_some() || !self.pts.is_empty() {
                 self.wire_start = None;
                 self.pts.clear();
             } else if self.tool != Tool::Select {

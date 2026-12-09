@@ -1,5 +1,6 @@
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use crate::commands::Cmd;
 use openecraft_core::arrange::{self};
 use openecraft_core::geom::p;
 use openecraft_core::routing;
@@ -10,9 +11,9 @@ impl App {
     pub(super) fn coordinate_field(&mut self, ui: &mut egui::Ui) {
         let r = ui
             .add(egui::TextEdit::singleline(&mut self.arrange_ui.coord).desired_width(80.0).hint_text(tr("x y")))
-            .on_hover_text(tr("Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool"));
+            .on_hover_text(tr("Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool"));
         if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
-            match arrange::parse_point(&self.arrange_ui.coord, self.editor.last_point) {
+            match self.editor.coords.parse(&self.arrange_ui.coord, self.editor.last_point) {
                 Some(q) => {
                     self.editor.typed = Some(q);
                     self.arrange_ui.coord.clear();
@@ -76,7 +77,54 @@ impl App {
         } else { self.arrange_ui.core_labels = Some((page_id, id, before, gap)); }
     }
 
+    /// Enter coordinates: a point typed while a tool waits for one goes to it like a click;
+    /// the window stays open for the next point until Esc or Close.
+    fn coordinate_window(&mut self, ctx: &egui::Context) {
+        let Some(mut text) = self.editor.coords.entry.take() else { return };
+        let waits = self.cmd_enabled(Cmd::EnterCoordinates);
+        let (window, esc) = self.dialogs.window(ctx, tr("Enter coordinates"), "enter_coordinates", None);
+        let mut open = !esc && waits;
+        let mut close = false;
+        let mut typed = None;
+        let mut wrong = false;
+        let (coords, last) = (&self.editor.coords, self.editor.last_point);
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.label(tr("x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (mm, degrees counter-clockwise)"));
+            let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(tr("x y")));
+            // The field takes the keys back after a click into the page; another field keeps them.
+            if ui.memory(|m| m.focused().is_none()) {
+                r.request_focus();
+            }
+            let enter = r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            ui.horizontal(|ui| {
+                let ok = ui.button(tr("Apply")).clicked();
+                close = ui.button(tr("Close")).clicked();
+                if (enter || ok) && !text.trim().is_empty() {
+                    match coords.parse(&text, last) {
+                        Some(q) => typed = Some(q),
+                        None => wrong = true,
+                    }
+                }
+            });
+            match coords.base {
+                Some(b) => ui.weak(tr_fmt!("Base point: {} / {} mm", b.x, b.y)),
+                None => ui.weak(tr("Base point: page origin")),
+            };
+        });
+        if wrong {
+            self.notify(ctx, tr("Not a point: type x y, @dx dy or @length<angle"));
+        }
+        if let Some(q) = typed {
+            self.editor.typed = Some(q);
+            text.clear();
+        }
+        if open && !close {
+            self.editor.coords.entry = Some(text);
+        }
+    }
+
     pub(super) fn arrange_windows(&mut self, ctx: &egui::Context) {
+        self.coordinate_window(ctx);
         self.core_label_window(ctx);
         let page = self.session.page;
         if self.arrange_ui.show_move {

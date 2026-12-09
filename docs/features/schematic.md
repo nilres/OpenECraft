@@ -279,11 +279,23 @@ are nearer than the grid, wires can start at such points and things can be conne
 to such wires; a symbol being placed or moved snaps from its own connection points
 (and a moved wire from its ends), so they land on such lines and auto-connect joins
 them; a
-coordinate field in the tool bar (`x y` absolute or `@dx dy` relative to the last
+coordinate field in the tool bar (`x y` from the base point or `@dx dy` relative to the last
 point, `@length<angle` in degrees, Enter acts like a click of the current tool); *Home › Align* (edges or
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
+
+**Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (Ctrl+E) opens a small
+window while a placing or drawing tool waits for a point: `x y` and `length<angle` start
+from the base point, `@dx dy` and `@length<angle` from the last point and `!x y` from the
+page origin (mm, degrees counter-clockwise); every point typed acts like a click and the
+window stays open for the next one. *Set base point* takes the next click or typed point
+as the base point, marked on the page by a circled cross; the status bar then shows the
+position of the cursor relative to it, marked Δ, until *Reset base point*. *Coordinates
+in grid units* counts the coordinates of the status bar in steps of the grid. *Increment*
+is the step of the keyboard cursor: the grid size unless another step is chosen. Base
+point, increment and grid units belong to the editor, like zoom, and are not saved in the
+project.
 
 ## Texts
 

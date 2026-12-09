@@ -317,12 +317,25 @@ rejilla, los hilos pueden empezar en tales puntos y se pueden conectar cosas a t
 hilos; un símbolo que se coloca o se mueve se ajusta desde sus propios puntos de
 conexión (y un hilo movido desde sus extremos), de modo que caen sobre tales líneas y la
 autoconexión los une; un
-campo de coordenadas en la barra de herramientas (`x y` absoluto o `@dx dy` relativo al
+campo de coordenadas en la barra de herramientas (`x y` desde el punto base o `@dx dy` relativo al
 último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
 `distribute_items`, `copy_items`.
+
+**Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (Ctrl+E) abre una
+pequeña ventana mientras una herramienta de colocar o dibujar espera un punto: `x y` y
+`longitud<ángulo` parten del punto base, `@dx dy` y `@longitud<ángulo` del último punto
+y `!x y` del origen de la página (mm, grados en sentido antihorario); cada punto escrito
+actúa como un clic y la ventana queda abierta para el siguiente. *Fijar punto base* toma
+el siguiente clic o punto escrito como punto base, marcado en la página con una cruz en
+un círculo; la barra de estado muestra entonces la posición del cursor respecto a él,
+marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de rejilla*
+cuenta las coordenadas de la barra de estado en pasos de la rejilla. *Incremento* es el
+paso del cursor de teclado: el tamaño de la rejilla, salvo que se elija otro paso. El
+punto base, el incremento y las unidades de rejilla pertenecen al editor, como el zoom,
+y no se guardan en el proyecto.
 
 ## Textos
 
