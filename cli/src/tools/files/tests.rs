@@ -493,3 +493,17 @@ fn check_files_reads_the_hidden_files_the_reader_of_the_project_reads() {
         assert!(findings(&err).iter().any(|f| f["file"] == "data/devices/.hidden.json" && f["problem"] == "parse"), "{err}");
     }
 }
+
+#[test]
+fn check_files_leaves_a_stopped_save_of_a_split_project_as_it_is_and_names_it() {
+    let dir = demo_as("files-check-journal", "demo.oecp");
+    let journal = dir.join(".oecp-save");
+    let content = br#"{"index": "demo.oecp", "new": false, "write": [], "remove": ["pages/3.json"]}"#;
+    std::fs::write(&journal, content).unwrap();
+    let page = std::fs::read(dir.join("pages").join("3.json")).unwrap();
+    let err = run(&mut session(), "check_files", json!({ "path": dir.to_str().unwrap() })).unwrap_err();
+    assert!(findings(&err).iter().any(|f| f["file"] == ".oecp-save" && f["line"] == 1 && f["problem"] == "parse"), "{err}");
+    // Nothing written: the journal and the page it would remove are still there.
+    assert_eq!(std::fs::read(&journal).unwrap(), content);
+    assert_eq!(std::fs::read(dir.join("pages").join("3.json")).unwrap(), page);
+}

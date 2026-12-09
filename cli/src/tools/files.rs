@@ -10,7 +10,7 @@ use openecraft_core::fsys::{self, FileSystem};
 use openecraft_core::model::names::{Kind as NameKind, Texts};
 use openecraft_core::model::Project;
 use openecraft_core::storage::{self, file_check, library, merge};
-use openecraft_core::store::{is_split_index, layout, split_files, FolderStore, ProjectFolderStore, ProjectStore};
+use openecraft_core::store::{is_split_index, layout, split_files, split_stopped_save, FolderStore, ProjectFolderStore, ProjectStore};
 use openecraft_core::structure::Dt;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
@@ -33,7 +33,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "check_files",
-        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line"),
+        help: tr_const!("Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line"),
         params: &[param("path", Kind::Str, PROJECT)],
         needs_project: false,
         run: check_files,
@@ -224,13 +224,17 @@ fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
     let files = if manifest.is_some() { layout::files_of(&on.opener)? } else { split_files(&on.opener)? };
     // The manifest and the index first: one that does not parse is named with its line, before
     // the check of the version reads them.
+    let manifest_read = manifest.clone();
     let mut found: Vec<file_check::Finding> = manifest.and_then(|bytes| file_check::parse_problem(&on.name_of(&on.opener), &bytes)).into_iter().collect();
     let heads = found.is_empty() && files.get(storage::INDEX).is_none_or(|index| file_check::parse_problem(storage::INDEX, index).is_none());
     // Of a layout not known or older (its files are named and grouped otherwise): only the files
     // that do not parse.
     let parse_only = |files: &storage::Files| file_check::check(files, || None).into_iter().filter(|f| f.problem == file_check::Problem::Parse);
     if heads && on.is_current()? {
-        found.extend(file_check::check(&files, || Some(on.open())));
+        // Opened from the files read, never through the store: opening a split project finishes a
+        // save that was stopped, which writes into the folder.
+        let split = manifest_read.is_none();
+        found.extend(file_check::check(&files, || Some(if split { storage::join(&files).map(|(prj, _)| prj) } else { on.open() })));
     } else {
         found.extend(parse_only(&files));
         found.sort();
@@ -238,8 +242,14 @@ fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("{} was written by an older version: open it with the editor or the command line and save it once, then check its files", fsys::display_path(&on.opener)));
         }
     }
+    // A save that was stopped: the files are checked as they are, before the next open finishes it.
+    if let Some(journal) = split_stopped_save(&on.opener).filter(|_| manifest_read.is_none()) {
+        found.insert(0, file_check::Finding { file: journal.to_string(), line: 1, problem: file_check::Problem::Parse, message: tr("A save of the project was stopped: the next open finishes it, check the files after that").to_string() });
+    }
+    // The JSON files the check reads (the embedded files are read only to open the project).
+    let checked = files.keys().filter(|name| file_check::checked(name)).count();
     if found.is_empty() {
-        return Ok(json!({ "files": files.len(), "findings": [] }));
+        return Ok(json!({ "files": checked, "findings": [] }));
     }
     let shown = |file: &str| if file == storage::INDEX { on.index.clone() } else { file_check::one_line(file) };
     let lines: Vec<String> = found.iter().map(|f| format!("{}:{}: {} ({})", shown(&f.file), f.line, f.message, f.problem.name())).collect();
@@ -247,7 +257,10 @@ fn check_files(_: &mut Session, a: &Args) -> Result<Value, String> {
     let named = |file: &str| if file == storage::INDEX { on.index.clone() } else { file.to_string() };
     let records: Vec<Value> = found.iter().map(|f| json!({ "file": named(&f.file), "line": f.line, "problem": f.problem.name(), "message": f.message })).collect();
     let text = tr_fmt!("Problems in the files of the project ({}):\n{}", found.len(), lines.join("\n"));
-    Err(format!("{text}\n{}", json!({ "files": files.len(), "findings": records })))
+    // The line and paragraph separators escaped too, which serde_json writes as they are: the JSON
+    // stays the last line for a reader that splits at them.
+    let json = json!({ "files": checked, "findings": records }).to_string().replace('\u{2028}', "\\u2028").replace('\u{2029}', "\\u2029");
+    Err(format!("{text}\n{json}"))
 }
 
 /// The name of every object of the project by its id.
