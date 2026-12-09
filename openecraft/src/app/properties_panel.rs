@@ -920,8 +920,8 @@ impl App {
             if tab == PropTab::Properties {
                 ui.label(RichText::new(tr("Device properties")).strong());
                 let object = properties::Object::Device(edited.tag.clone());
-                properties_ui::property_grid(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
-                out.opens.extend(grid_edits(&object, &mut self.properties_ui.device_grid));
+                let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
+                out.opens.extend(grid_edits(&object, edits));
             }
             if tab == PropTab::Device {
                 if let Some(value) = super::report_page_ui::board_overview_row(ui, &self.session.prj, &edited.tag) {
@@ -1004,8 +1004,8 @@ impl App {
             ui.separator();
             ui.label(RichText::new(tr("Function properties")).strong());
             let object = properties::Object::Function(s.id);
-            properties_ui::property_grid(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
-            out.opens.extend(grid_edits(&object, &mut self.properties_ui.function_grid));
+            let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
+            out.opens.extend(grid_edits(&object, edits));
         }
 
         // Potentials at the connection points
@@ -1039,12 +1039,12 @@ impl App {
 }
 
 /// The open edits for what the user did in a property grid.
-fn grid_edits(object: &properties::Object, grid: &mut properties_ui::GridState) -> Vec<Open> {
-    std::mem::take(&mut grid.writes)
+fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
+    edits
         .into_iter()
-        .map(|write| match write {
-            properties_ui::GridWrite::Set { key, value } => Open::Property { object: object.clone(), key, value },
-            properties_ui::GridWrite::Freeze { key } => Open::Freeze { object: object.clone(), key },
+        .map(|edit| match edit {
+            properties_ui::GridEdit::Set(key, value) => Open::Property { object: object.clone(), key, value },
+            properties_ui::GridEdit::Freeze(key) => Open::Freeze { object: object.clone(), key },
         })
         .collect()
 }

@@ -395,6 +395,7 @@ No circuits found	Ingen kredse fundet
 No connection point {}	Intet tilslutningspunkt {}
 No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
+No fixing {}	Ingen fastgørelse {}
 No item with id {}	Intet element med id {}
 No items to save in {}	Ingen elementer at gemme i {}
 No labeling scheme named {}	Intet mærkningsskema med navnet {}
@@ -409,6 +410,7 @@ No parts found	Ingen artikler fundet
 No planned device {}	Ingen planlagt enhed {}
 No plug {}	Intet stik {}
 No project is open: use open_project or new_project first	Intet projekt er åbent: Brug først open_project eller new_project
+No protection {}	Ingen beskyttelse {}
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No report block {}	Ingen rapportblok {}
@@ -416,7 +418,10 @@ No scenario named {}	Intet scenarie med navnet {}
 No segment {}	Intet segment {}
 No station {}	Ingen station {}
 No such PV array	Intet sådant solcelleanlæg
+No such building	Ingen sådan bygning
+No such level	Ingen sådan etage
 No such page	Siden findes ikke
+No such roof	Intet sådant tag
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
@@ -476,6 +481,7 @@ Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
 Page name as shown by list_pages	Sidenavn som vist af list_pages
+Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
 Page names, separated by ','	Sidenavne adskilt af ','
 Page properties	Sideegenskaber
 Page templates	Sideskabeloner
@@ -585,6 +591,7 @@ Reason for the test	Årsag til afprøvningen
 Rectangle	Rektangel
 Rectangular	Rektangulær
 Redo	Annuller fortryd
+Reference drawings	Referencetegninger
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referencer (J1) eller referencepræfikser (J) for de komponenter, hvis ben bliver tilslutningspunkter, adskilt af kommaer (standard: stikkene)
 Refresh	Opdater
 Register entry	Registrering
@@ -691,6 +698,7 @@ Sort by	Sortér efter
 Source	Kilde
 Stand-offs	Afstandsbolte
 Standard	Standard
+Standards	Standarder
 Start	Start
 Start page	Startside
 Started	Startet
@@ -775,6 +783,7 @@ Unknown field: {}	Ukendt felt: {}
 Unknown format: {}	Ukendt format: {}
 Unknown function definition: {}	Ukendt funktionsdefinition: {}
 Unknown language: {}	Ukendt sprog: {}
+Unknown node: {}	Ukendt knude: {}
 Unknown option {}	Ukendt indstilling {}
 Unknown parameter: {}	Ukendt parameter: {}
 Unknown part: {}	Ukendt artikel: {}
@@ -783,6 +792,7 @@ Unknown report scheme: {}	Ukendt rapportskema: {}
 Unknown report: {}	Ukendt rapport: {}
 Unknown scheme: {}	Ukendt skema: {}
 Unknown segment	Ukendt segment
+Unknown segment: {}	Ukendt afsnit: {}
 Unknown setting: {}	Ukendt indstilling: {}
 Unknown symbol {}	Ukendt symbol {}
 Unknown symbol: {}	Ukendt symbol: {}
@@ -851,6 +861,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
+{} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
 {} is not defined	{} er ikke defineret
 {} mm	{} mm
