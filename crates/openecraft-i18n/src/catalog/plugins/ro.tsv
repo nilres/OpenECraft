@@ -401,6 +401,7 @@ Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	Adresă IP sau adresă de magistrală
 IT system with distributed neutral	Sistem IT cu neutru distribuit
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id-ul unui simbol de bornă (vezi get_strip): nivelul se setează doar pe acel simbol, astfel încât bornele cu aceeași denumire pe mai multe niveluri pot diferi; o punte aparține cheii bornei (denumire@nivel)
+Id of the cable, for cables that share the tag (old files)	Id-ul cablului, pentru cabluri cu același marcaj (fișiere vechi)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării

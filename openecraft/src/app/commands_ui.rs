@@ -43,7 +43,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -387,7 +387,7 @@ impl App {
                 self.pages_ui.replace_document = None;
                 self.io.open(ctx, Purpose::Document);
             }
-            Cmd::NewSection => self.new_section(),
+            Cmd::NewSection => self.new_section(ctx),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;

@@ -401,6 +401,7 @@ Hyperlink (URL)	Hyperlänk (URL)
 IP address or bus address	IP-adress eller bussadress
 IT system with distributed neutral	IT-system med distribuerad neutralledare
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id för en plintsymbol (se get_strip): dess våning sätts bara på den symbolen, så plintar med samma beteckning på flera våningar kan skilja sig; en bygel hör till plintens nyckel (beteckning@våning)
+Id of the cable, for cables that share the tag (old files)	Kabelns id, för kablar med samma beteckning (gamla filer)
 Id of the door or window (as listed by list_rooms)	Id för dörren eller fönstret (som list_rooms listar)
 Id of the panel item (from mounting_list)	Layoutobjektets ID (från mounting_list)
 Id of the path or reservation	ID för vägen eller reservationen

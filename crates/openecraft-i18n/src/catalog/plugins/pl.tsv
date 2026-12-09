@@ -402,6 +402,7 @@ Hyperlink (URL)	Hiperłącze (URL)
 IP address or bus address	Adres IP lub adres magistrali
 IT system with distributed neutral	Układ IT z rozprowadzonym przewodem neutralnym
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id jednego symbolu zacisku (zob. get_strip): jego piętro ustawia się tylko na tym symbolu, więc zaciski o tym samym oznaczeniu na kilku piętrach mogą się różnić; mostek należy do klucza zacisku (oznaczenie@piętro)
+Id of the cable, for cables that share the tag (old files)	Id kabla dla kabli o tym samym oznaczeniu (stare pliki)
 Id of the door or window (as listed by list_rooms)	Id drzwi lub okna (jak w list_rooms)
 Id of the panel item (from mounting_list)	Identyfikator elementu zabudowy (z mounting_list)
 Id of the path or reservation	Identyfikator ścieżki lub rezerwacji

@@ -40,6 +40,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
             param("tag", Kind::Str, tr_const!("New tag")),
+            optional("id", Kind::Int, tr_const!("Id of the cable, for cables that share the tag (old files)")),
         ],
         run: |c, a| c.edit(|prj| rename_cable(prj, a)),
     },
@@ -876,7 +877,13 @@ fn not_editable(prj: &Project, pi: usize) -> String {
 
 fn rename_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("cable");
-    let id = prj.cable(tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?.id;
+    // By its id where cables share the tag: the cable of the id must carry it.
+    let id = match a.int("id") {
+        Some(id) => prj.cables.iter().find(|c| i64::try_from(c.id) == Ok(id) && c.tag == tag),
+        None => prj.cable(tag),
+    }
+    .ok_or_else(|| tr_fmt!("No cable {}", tag))?
+    .id;
     let changed = openecraft_core::ops::rename_project_cable(prj, id, a.req("tag"))?;
     Ok(json!({ "id": id, "tag": a.req("tag").trim(), "changed": changed }))
 }

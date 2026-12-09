@@ -401,6 +401,7 @@ Hyperlink (URL)	Hyperlinkki (URL)
 IP address or bus address	IP-osoite tai väyläosoite
 IT system with distributed neutral	IT-järjestelmä jaetulla nollajohtimella
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Yhden riviliitinsymbolin id (katso get_strip): sen kerros asetetaan vain tälle symbolille, joten samannimiset riviliittimet eri kerroksissa voivat erota; silta kuuluu riviliittimen avaimelle (nimitys@kerros)
+Id of the cable, for cables that share the tag (old files)	Kaapelin id kaapeleille, joilla on sama tunnus (vanhat tiedostot)
 Id of the door or window (as listed by list_rooms)	Oven tai ikkunan tunnus (kuten list_rooms luettelee)
 Id of the panel item (from mounting_list)	Asennusosan ID (komennosta mounting_list)
 Id of the path or reservation	Polun tai varauksen tunniste

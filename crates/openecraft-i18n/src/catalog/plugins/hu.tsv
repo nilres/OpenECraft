@@ -401,6 +401,7 @@ Hyperlink (URL)	Hivatkozás (URL)
 IP address or bus address	IP-cím vagy buszcím
 IT system with distributed neutral	IT-rendszer kivezetett nullavezetővel
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Egy sorkapocs-szimbólum azonosítója (lásd get_strip): a szintje csak ezen a szimbólumon áll be, így az azonos jelölésű, több szinten lévő sorkapcsok különbözhetnek; az áthidalás a sorkapocs kulcsához tartozik (jelölés@szint)
+Id of the cable, for cables that share the tag (old files)	A kábel azonosítója az azonos jelölésű kábelekhez (régi fájlok)
 Id of the door or window (as listed by list_rooms)	Az ajtó vagy ablak azonosítója (ahogy a list_rooms felsorolja)
 Id of the panel item (from mounting_list)	Az elrendezési elem azonosítója (a mounting_list alapján)
 Id of the path or reservation	Az út vagy foglalás azonosítója

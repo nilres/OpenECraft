@@ -401,6 +401,7 @@ Hyperlink (URL)	Hiperlink (URL)
 IP address or bus address	Endereço IP ou endereço de barramento
 IT system with distributed neutral	Sistema IT com neutro distribuído
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id de um símbolo de borne (ver get_strip): o nível é definido só nesse símbolo, de modo que bornes com a mesma designação em vários níveis podem diferir; um jumper pertence à chave do borne (designação@nível)
+Id of the cable, for cables that share the tag (old files)	Id do cabo, para cabos que compartilham a identificação (arquivos antigos)
 Id of the door or window (as listed by list_rooms)	Id da porta ou janela (como listado por list_rooms)
 Id of the panel item (from mounting_list)	ID do item do painel (de mounting_list)
 Id of the path or reservation	ID do caminho ou da reserva

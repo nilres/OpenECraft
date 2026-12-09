@@ -401,6 +401,7 @@ Hyperlink (URL)	Гиперссылка (URL)
 IP address or bus address	IP-адрес или адрес на шине
 IT system with distributed neutral	Система IT с распределённой нейтралью
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id одного символа клеммы (см. get_strip): ярус задаётся только на этом символе, так что клеммы с одним обозначением на нескольких ярусах могут различаться; перемычка принадлежит ключу клеммы (обозначение@ярус)
+Id of the cable, for cables that share the tag (old files)	Id кабеля для кабелей с одинаковым обозначением (старые файлы)
 Id of the door or window (as listed by list_rooms)	Id двери или окна (как в list_rooms)
 Id of the panel item (from mounting_list)	Идентификатор элемента компоновки (из mounting_list)
 Id of the path or reservation	ID пути или резервирования
