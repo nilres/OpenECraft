@@ -50,11 +50,16 @@ another mirror, for a change not handed out or after a failure); `confirmed()` s
 snapshot sees them), durable up to the last confirmed `Flush`. `fail(mirror, n, message)` takes a failure of the
 worker on change `n` (quota used up, OPFS cleared): the changes before `n` are made, the changes not handed out yet
 never are, no later answer is taken (the disk keeps a prefix of the log), and every later change is refused, so the
-journal turns the editor read-only (3.26) instead of losing an operation. `load` takes a `snapshot` of a folder that
-the worker read (the folder first, so an empty one exists too), without logging it, and replaces what the mirror
-held below it once the whole snapshot was read without a fault; it is refused (`ResourceBusy`) while the worker has
-not made every change logged, as the snapshot may be older than they are, and after a failure with its message for
-good: the page has to be loaded again. `apply` is the reference of how the worker makes one change; the native tests
+journal turns the editor read-only (3.26) instead of losing an operation; a second failure, or one for a change not
+handed out, is ignored too. `load(mirror, as_of, snapshot)` takes a `snapshot` of a folder that the worker read (the
+folder first, so an empty one exists too) without logging it; `as_of` is the last change of the mirror the worker had
+made before it began to read, as the worker may make a batch while it reads. It is refused (`ResourceBusy`) when the
+snapshot is older than a change logged (`as_of < logged()`), for another mirror, and after a failure with its message
+for good: the page has to be loaded again. Otherwise it replaces what the mirror held below the folder once the whole
+snapshot was checked, counts `as_of` as confirmed and gives the mirror a new id: the caches of the process
+(`store::layout` keeps hashes, backups and the files it read by the id of the file system and the path) then forget
+what they knew of a folder whose files were swapped. No batch carries the old id any more, as every change was
+made. `apply` is the reference of how the worker makes one change; the native tests
 replay batches through it.
 
 **Order is the contract.** Changes are never merged or reordered, not even two writes of one file in one batch:
@@ -66,13 +71,15 @@ durability (the journal when hosting, 3.26) waits for the barrier's confirmation
 
 **The worker** (`openecraft/opfs.js`, beside `worker.js`; slice 2): takes `{batch: ArrayBuffer}` messages, decodes
 them as `Batch::decode` does and makes each change in order: a write by `createSyncAccessHandle`, `truncate(0)`,
-`write`, `flush` at a barrier and `close`; a rename by `FileSystemHandle.move` where the browser has it and by a copy
-(**Assumption**: `move` of OPFS entries is in Chromium, Safari and Firefox at the versions the editor supports). A
-rename by a copy and a removal is not atomic: a page killed while the copy overwrites the target leaves it torn,
-which is what `write_atomic` exists to prevent, and a folder copied half leaves two folders. So the worker needs
-`move`: in a browser without it, projects are not opened writable on OPFS (the web editor keeps its IndexedDB
-autosave there). It answers `{mirror, done: last}` or `{mirror, failed: number, message}`; `{load: path}` answers a
-snapshot of a folder. Every answer carries the `mirror` of its batch. After a change it could not make, the worker
+`write`, `flush` at a barrier and `close`; a rename by `FileSystemHandle.move`, replacing a file at the target, as
+every atomic save ends in a rename onto the file it replaces (**Assumption**: `move` of OPFS entries exists and
+replaces an existing target file in Chromium, Safari and Firefox at the versions the editor supports; a page test of
+slice 2 checks both). A rename by a copy and a removal, or by a removal of the target first, is not atomic: a page
+killed in between leaves the target torn or missing, which is what `write_atomic` exists to prevent. So the worker
+needs a `move` that replaces: in a browser without one, projects are not opened writable on OPFS (the web editor
+keeps its IndexedDB autosave there). It answers `{mirror, done: last}` or `{mirror, failed: number, message}`;
+`{mirror, load: path}` answers a snapshot of a folder with `as_of`, the last change of that mirror it had made before
+it began to read. Every answer carries the `mirror` of its batch. After a change it could not make, the worker
 makes nothing more of that mirror: it drops the rest of the batch and every later batch of the mirror and answers
 only the failure, so the disk keeps a prefix of the log (the glue may have posted later batches before the failure
 arrived). The glue in `openecraft_ui::io` (slice 2, small: the page's worker already exists for routings) starts the
@@ -109,6 +116,9 @@ in the log until the mirror overrides it with an `Append` change (a new tag, wir
 2. **Worker and glue**: `opfs.js`, the glue in `openecraft_ui::io`, the Web Lock, a page test in a browser
    (`wasm-bindgen-test` in a headless browser in CI); the journal tests (3.26 PR 1, #642) on the mirror.
 3. **The web editor on OPFS** (3.14): a project folder kept on OPFS instead of the IndexedDB autosave, with a
-   migration of the autosaved project; the times of the snapshot for the stamps and the open cache; `Append`.
+   migration of the autosaved project; the times of the snapshot for the stamps and the open cache; `Append`. The
+   project folder store (`store::layout`) still reads the clock and the process id of std (`new_id`, the daily
+   backups), which panic on wasm32: they move to the caller or the file system (`nonce`, a time the page gives), and
+   a check on wasm keeps them out. The store conformance test on the mirror runs natively only until then.
 
 Project files: unchanged.

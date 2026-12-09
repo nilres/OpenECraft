@@ -12,6 +12,11 @@ fn replay(batch: &Batch, disk: &dyn FileSystem) {
     }
 }
 
+/// Loads `entries` into `mirror` as a snapshot read after every change handed out.
+fn load(mirror: &MirrorFs, entries: Vec<(PathBuf, Option<Vec<u8>>)>) -> io::Result<()> {
+    mirror.load(mirror.id(), mirror.logged(), entries)
+}
+
 /// Some work of a store: folders, writes, an exclusive create, an atomic save, renames
 /// of a file and a folder, removals and flushes.
 fn work(fs: &dyn FileSystem, root: &Path) {
@@ -237,7 +242,7 @@ fn after_a_failure_of_the_worker_changes_are_refused_and_reads_go_on() {
     mirror.write(Path::new("/d/c"), b"c").unwrap();
     mirror.write(Path::new("/d/d"), b"d").unwrap();
     assert!(mirror.fail(id, 2, "quota exceeded"));
-    mirror.fail(id, 3, "later");
+    assert!(!mirror.fail(id, 3, "later"), "a second failure is not taken");
     assert_eq!(mirror.failure().as_deref(), Some("quota exceeded"), "the first failure is kept");
     assert_eq!(mirror.confirmed(), 1, "the changes before the failed one are on the disk");
     assert_eq!(mirror.take().changes, Vec::new(), "nothing past the failure is handed out");
@@ -252,7 +257,7 @@ fn after_a_failure_of_the_worker_changes_are_refused_and_reads_go_on() {
     assert!(!mirror.confirm(id, 3) && !mirror.confirm(id, mirror.logged()));
     assert_eq!(mirror.confirmed(), 1);
     let snapshot = vec![(PathBuf::from("/e"), None)];
-    let refused = mirror.load(snapshot).unwrap_err();
+    let refused = mirror.load(id, 5, snapshot).unwrap_err();
     assert!(refused.kind() != ErrorKind::ResourceBusy && refused.to_string().contains("quota exceeded"), "a load waits in vain: {refused}");
 }
 
@@ -268,6 +273,8 @@ fn a_failure_with_changes_not_handed_out_confirms_nothing_past_it() {
     for n in 11..=15 {
         mirror.write(&Path::new("/d").join(n.to_string()), b"x").unwrap();
     }
+    assert!(!mirror.fail(id, 0, "no change") && !mirror.fail(id, 11, "not handed out"), "a failure of no change sent");
+    assert_eq!(mirror.failure(), None);
     assert!(mirror.fail(id, 4, "quota exceeded"));
     assert_eq!(mirror.confirmed(), 3);
     assert!(!mirror.confirm(id, 15) && !mirror.confirm(id, 10) && !mirror.confirm(id, 5));
@@ -301,14 +308,24 @@ fn a_loaded_snapshot_is_not_logged_and_reads_as_the_disk() {
         assert!(entries[..i].iter().any(|(p, b)| p == dir && b.is_none()), "{} after its folder", path.display());
     }
     let mirror = MirrorFs::new(1);
-    mirror.load(entries.clone()).unwrap();
+    load(&mirror, entries.clone()).unwrap();
     assert_eq!(mirror.logged(), 0);
     assert_eq!(snapshot(&mirror, Path::new("/opfs/q")).unwrap(), entries);
-    assert!(mirror.load(Vec::new()).is_err() && mirror.load(vec![(PathBuf::from("/opfs/q/a"), Some(Vec::new()))]).is_err(), "no folder first");
-    assert!(mirror.load(vec![(PathBuf::from("/opfs/q"), None), (PathBuf::from("/opfs/r"), None)]).is_err(), "an entry outside the folder");
-    let clash = vec![(PathBuf::from("/opfs/q"), None), (PathBuf::from("/opfs/q/a"), Some(b"a".to_vec())), (PathBuf::from("/opfs/q/a/b"), None)];
-    assert!(mirror.load(clash).is_err(), "a folder below a file");
+    let (q, a) = (PathBuf::from("/opfs/q"), PathBuf::from("/opfs/q/a"));
+    let refused = [
+        ("no folder first", vec![]),
+        ("a file first", vec![(a.clone(), Some(Vec::new()))]),
+        ("an entry outside the folder", vec![(q.clone(), None), (PathBuf::from("/opfs/r"), None)]),
+        ("a folder below a file", vec![(q.clone(), None), (a.clone(), Some(b"a".to_vec())), (a.join("b"), None)]),
+        ("a file before its folder", vec![(q.clone(), None), (a.join("b"), Some(Vec::new())), (a.clone(), None)]),
+        ("an entry twice", vec![(q.clone(), None), (a.clone(), None), (a.clone(), Some(Vec::new()))]),
+    ];
+    for (why, entries) in refused {
+        assert_eq!(load(&mirror, entries).unwrap_err().kind(), ErrorKind::InvalidData, "{why}");
+    }
     assert_eq!(snapshot(&mirror, Path::new("/opfs/q")).unwrap(), entries, "a refused snapshot changes nothing");
+    assert_eq!(mirror.load(mirror.id() + 1, 0, entries.clone()).unwrap_err().kind(), ErrorKind::InvalidInput, "a snapshot for another mirror");
+    assert_eq!(mirror.load(mirror.id(), 1, entries).unwrap_err().kind(), ErrorKind::InvalidData, "a snapshot after a change not handed out");
 }
 
 #[test]
@@ -317,7 +334,7 @@ fn an_empty_folder_is_loaded_as_a_folder() {
     disk.create_dir_all(Path::new("/opfs/new.oecproj")).unwrap();
     let entries = snapshot(&disk, Path::new("/opfs/new.oecproj")).unwrap();
     let mirror = MirrorFs::new(1);
-    mirror.load(entries).unwrap();
+    load(&mirror, entries).unwrap();
     assert!(mirror.list(Path::new("/opfs/new.oecproj")).unwrap().is_empty());
     mirror.write(Path::new("/opfs/new.oecproj/project.json"), b"{}").unwrap();
     assert_eq!(mirror.logged(), 1, "only the write");
@@ -339,9 +356,9 @@ fn a_folder_reopened_before_its_changes_are_on_the_disk_is_not_loaded() {
     mirror.write_atomic(&root.join("page"), b"new").unwrap();
     mirror.remove_file(&root.join(".lock")).unwrap();
     let stale = snapshot(&disk, root).unwrap();
-    assert_eq!(mirror.load(stale.clone()).unwrap_err().kind(), ErrorKind::ResourceBusy, "pending changes");
+    assert_eq!(mirror.load(id, 3, stale.clone()).unwrap_err().kind(), ErrorKind::ResourceBusy, "pending changes");
     let batch = mirror.take();
-    assert_eq!(mirror.load(stale).unwrap_err().kind(), ErrorKind::ResourceBusy, "changes not confirmed");
+    assert_eq!(mirror.load(id, 3, stale).unwrap_err().kind(), ErrorKind::ResourceBusy, "changes not made");
     assert_eq!(mirror.read(&root.join("page")).unwrap(), b"new");
     assert!(!mirror.exists(&root.join(".lock")));
     replay(&batch, &disk);
@@ -349,9 +366,55 @@ fn a_folder_reopened_before_its_changes_are_on_the_disk_is_not_loaded() {
     // Reopened: the folder is read anew, a file only the disk lost is gone.
     disk.remove_file(&root.join("page")).unwrap();
     disk.write(&root.join("other"), b"theirs").unwrap();
-    mirror.load(snapshot(&disk, root).unwrap()).unwrap();
+    mirror.load(id, batch.last(), snapshot(&disk, root).unwrap()).unwrap();
     assert_eq!(snapshot(&mirror, root).unwrap(), snapshot(&disk, root).unwrap(), "the folder is replaced");
     assert_eq!(mirror.logged(), mirror.confirmed());
+}
+
+#[test]
+fn a_snapshot_read_before_a_confirmed_change_is_refused() {
+    // The worker reads the folder while it makes a batch posted meanwhile: the snapshot
+    // arrives after the confirmation, older than the change.
+    let disk = MemoryFs::new();
+    let root = Path::new("/opfs/p");
+    let mirror = MirrorFs::new(1);
+    let id = mirror.id();
+    mirror.create_dir_all(root).unwrap();
+    mirror.write(&root.join("page.json"), b"old").unwrap();
+    let batch = mirror.take();
+    replay(&batch, &disk);
+    assert!(mirror.confirm(id, batch.last()));
+    let (as_of, read) = (batch.last(), snapshot(&disk, root).unwrap());
+    mirror.write(&root.join("page.json"), b"new").unwrap();
+    let batch = mirror.take();
+    replay(&batch, &disk);
+    assert!(mirror.confirm(id, batch.last()));
+    assert_eq!(mirror.confirmed(), mirror.logged());
+    assert_eq!(mirror.load(id, as_of, read).unwrap_err().kind(), ErrorKind::ResourceBusy);
+    assert_eq!(mirror.read(&root.join("page.json")).unwrap(), b"new", "the newer content stays");
+}
+
+#[test]
+fn a_load_gives_the_mirror_a_new_id() {
+    // The caches of the process know the files of a folder by the id of its file system:
+    // a folder read anew is another one for them.
+    let disk = MemoryFs::new();
+    let root = Path::new("/opfs/p");
+    disk.create_dir_all(root).unwrap();
+    disk.write(&root.join("hashes.json"), b"theirs").unwrap();
+    let mirror = MirrorFs::new(1);
+    mirror.create_dir_all(Path::new("/opfs/other")).unwrap();
+    let batch = mirror.take();
+    let before = mirror.id();
+    assert!(mirror.confirm(before, batch.last()));
+    mirror.load(before, batch.last(), snapshot(&disk, root).unwrap()).unwrap();
+    assert_ne!(mirror.id(), before);
+    assert_ne!(mirror.id(), MemoryFs::new().id(), "apart from the ids of memory file systems");
+    assert!(!mirror.confirm(before, batch.last()), "an answer for the old id is not taken");
+    assert_eq!(mirror.confirmed(), batch.last(), "the load confirmed what the worker had made");
+    mirror.write(&root.join("x"), b"x").unwrap();
+    assert_eq!(mirror.take().mirror, mirror.id(), "batches carry the new id");
+    assert_eq!(mirror.read(&root.join("hashes.json")).unwrap(), b"theirs");
 }
 
 #[test]
@@ -390,6 +453,9 @@ fn a_damaged_batch_is_refused() {
     assert_eq!(Batch::decode(&past).unwrap_err().kind(), ErrorKind::InvalidData, "a last change past the numbers");
     let empty = Batch { mirror: 1, first: 0, changes: Vec::new() }.encode().unwrap();
     assert!(Batch::decode(&empty).is_err(), "an empty batch numbered 0");
+    for edge in [Batch { mirror: 1, first: u64::MAX, changes: vec![Change::Flush { path: "/".into() }] }, Batch { mirror: 1, first: u64::MAX, changes: Vec::new() }] {
+        assert_eq!(Batch::decode(&edge.encode().unwrap()).unwrap(), edge, "the last number there is");
+    }
 }
 
 #[test]

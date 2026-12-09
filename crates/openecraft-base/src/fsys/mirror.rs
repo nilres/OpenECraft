@@ -22,6 +22,8 @@
 use super::{Entry, FileSystem, MemoryFs, Stat};
 use std::io::{self, ErrorKind};
 use std::path::{Component, Path, PathBuf};
+use std::collections::HashSet;
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 
 /// One change of a [`MirrorFs`], to be made on the disk in the order of the log.
@@ -107,7 +109,7 @@ impl Batch {
         let mirror = at.u64()?;
         let first = at.u64()?;
         let count = at.u32()?;
-        if first == 0 || first.checked_add(u64::from(count)).is_none() {
+        if first == 0 || count > 0 && first.checked_add(u64::from(count) - 1).is_none() {
             return Err(invalid("no change has this number"));
         }
         let mut changes = Vec::with_capacity(count.min(1 << 16) as usize);
@@ -260,49 +262,59 @@ pub struct MirrorFs {
     mem: MemoryFs,
     log: Mutex<Log>,
     nonce: u64,
+    /// The [`FileSystem::id`], new with every [`MirrorFs::load`].
+    id: AtomicU64,
 }
+
+/// The ids of mirrors, apart from those of [`MemoryFs`] (which count from 1).
+static MIRROR_IDS: AtomicU64 = AtomicU64::new(1 << 62);
 
 impl MirrorFs {
     /// An empty mirror. `nonce` is drawn by the page (`crypto.getRandomValues`): the hash
     /// seeds of std are the same in every browser.
     pub fn new(nonce: u64) -> MirrorFs {
-        MirrorFs { mem: MemoryFs::new(), log: Mutex::new(Log { next: 1, ..Log::default() }), nonce }
+        MirrorFs { mem: MemoryFs::new(), log: Mutex::new(Log { next: 1, ..Log::default() }), nonce, id: AtomicU64::new(MIRROR_IDS.fetch_add(1, Ordering::Relaxed)) }
     }
 
-    /// Takes a folder as the disk holds it (a [`snapshot`] of the worker, its folder
-    /// first) without logging it: it is there already. What the mirror held below that
-    /// folder is replaced, only once the whole snapshot was read without a fault (a
-    /// refused snapshot changes nothing). Refused with `ResourceBusy` while the worker has
-    /// not made every change logged, as the snapshot may be older than they are, and
-    /// after [`MirrorFs::fail`] with its message for good: a new mirror (a load of the
-    /// page) is needed.
-    pub fn load(&self, entries: impl IntoIterator<Item = (PathBuf, Option<Vec<u8>>)>) -> io::Result<()> {
-        let log = self.log();
+    /// Takes a folder as the disk holds it (a [`snapshot`] of the worker for the mirror
+    /// `mirror`, its folder first) without logging it: it is there already. `as_of` is the
+    /// last change of the mirror the worker had made before it began to read; it counts
+    /// as confirmed. What the mirror held below that folder is replaced, only once the
+    /// whole snapshot was checked (a refused snapshot changes nothing), and the mirror
+    /// takes a new [`FileSystem::id`], so that the caches of the process forget what they
+    /// knew of its files. Refused with `ResourceBusy` when the snapshot is older than a
+    /// change logged (`as_of < logged`), with `InvalidInput` for another mirror, and after
+    /// [`MirrorFs::fail`] with its message for good: a new mirror (a load of the page) is
+    /// needed.
+    pub fn load(&self, mirror: u64, as_of: u64, entries: impl IntoIterator<Item = (PathBuf, Option<Vec<u8>>)>) -> io::Result<()> {
+        let mut log = self.log();
         if let Some(message) = &log.failed {
             return Err(io::Error::other(message.clone()));
         }
-        if log.confirmed < log.next - 1 {
-            return Err(io::Error::new(ErrorKind::ResourceBusy, "changes of the mirror are not made on the disk yet"));
+        if mirror != self.id() {
+            return Err(io::Error::new(ErrorKind::InvalidInput, "a snapshot for another mirror"));
+        }
+        if as_of > log.handed {
+            return Err(invalid("a snapshot after a change not handed out"));
+        }
+        if as_of < log.next - 1 {
+            return Err(io::Error::new(ErrorKind::ResourceBusy, "the snapshot is older than changes of the mirror"));
         }
         let mut entries = entries.into_iter();
         let Some((root, None)) = entries.next() else {
             return Err(invalid("a snapshot starts with its folder"));
         };
-        // The snapshot is built aside first: a fault in it leaves the mirror as it was.
-        let scratch = MemoryFs::new();
-        scratch.create_dir_all(&root)?;
-        for (path, bytes) in entries {
-            if !path.starts_with(&root) || path == root {
-                return Err(invalid("a snapshot holds what is below its folder"));
+        // Checked before anything changes: each entry below the folder, once, after the
+        // folder it is in (the order of `snapshot`).
+        let entries: Vec<_> = entries.collect();
+        let mut dirs = HashSet::from([root.clone()]);
+        let mut seen = HashSet::new();
+        for (path, bytes) in &entries {
+            if !path.parent().is_some_and(|dir| dirs.contains(dir)) || !seen.insert(path.as_path()) {
+                return Err(invalid("a snapshot holds what is below its folder, once and after the folder it is in"));
             }
-            match bytes {
-                None => scratch.create_dir_all(&path)?,
-                Some(bytes) => {
-                    if let Some(dir) = path.parent() {
-                        scratch.create_dir_all(dir)?;
-                    }
-                    scratch.write(&path, &bytes)?;
-                }
+            if bytes.is_none() {
+                dirs.insert(path.clone());
             }
         }
         self.mem.create_dir_all(&root)?;
@@ -313,14 +325,14 @@ impl MirrorFs {
                 self.mem.remove_file(&path)?;
             }
         }
-        for (path, is_dir) in tree(&scratch, &root)?.into_iter().skip(1) {
-            if is_dir {
-                self.mem.create_dir_all(&path)?;
-            } else {
-                self.mem.write(&path, &scratch.read(&path)?)?;
+        for (path, bytes) in entries {
+            match bytes {
+                None => self.mem.create_dir_all(&path)?,
+                Some(bytes) => self.mem.write(&path, &bytes)?,
             }
         }
-        drop(log);
+        log.confirmed = log.confirmed.max(as_of);
+        self.id.store(MIRROR_IDS.fetch_add(1, Ordering::Relaxed), Ordering::Relaxed);
         Ok(())
     }
 
@@ -354,18 +366,16 @@ impl MirrorFs {
     /// the browser is used up, the private file system was cleared) and made nothing of
     /// the mirror after it: every later change fails with `message`, the changes not
     /// handed out yet never are and no later answer is taken, so the disk keeps the
-    /// changes before `number`. The first failure counts; an answer for another mirror is
-    /// ignored (false).
+    /// changes before `number`. An answer for another mirror, after a failure or for a
+    /// change not handed out is ignored (false): the first failure counts.
     pub fn fail(&self, mirror: u64, number: u64, message: &str) -> bool {
         let mut log = self.log();
-        if mirror != self.id() {
+        if mirror != self.id() || log.failed.is_some() || !(1..=log.handed).contains(&number) {
             return false;
         }
-        if log.failed.is_none() && (1..=log.handed).contains(&number) {
-            log.confirmed = log.confirmed.max(number - 1);
-        }
+        log.confirmed = log.confirmed.max(number - 1);
         log.pending.clear();
-        log.failed.get_or_insert_with(|| message.to_string());
+        log.failed = Some(message.to_string());
         true
     }
 
@@ -462,7 +472,7 @@ impl FileSystem for MirrorFs {
     }
 
     fn id(&self) -> u64 {
-        self.mem.id()
+        self.id.load(Ordering::Relaxed)
     }
 
     fn nonce(&self) -> u64 {
