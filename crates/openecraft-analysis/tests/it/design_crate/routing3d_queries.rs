@@ -155,6 +155,20 @@ fn moving_a_part_routes_its_component_only() {
 }
 
 
+#[test]
+fn a_component_that_is_gone_takes_its_input_and_results_along() {
+    let prj = openecraft_core::sample::example("industrial_main_distribution").unwrap();
+    let mut q = RouteQueries::default();
+    both(&split(&prj), &mut q);
+    let (inputs, results) = (q.db.inputs(), q.db.memos());
+    let (new, old) = both(&prj, &mut q);
+    same(&new.0, &old.0, "joined again");
+    let mut fresh = RouteQueries::default();
+    both(&prj, &mut fresh);
+    assert_eq!((q.db.inputs(), q.db.memos()), (fresh.db.inputs(), fresh.db.memos()));
+    assert!(q.db.inputs() < inputs && q.db.memos() < results);
+}
+
 /// Reads the length of a route only, as a check or a report would.
 const DEPENDENT: Query<(u64, String), u32> = Query { name: "dependent", run: dependent };
 
