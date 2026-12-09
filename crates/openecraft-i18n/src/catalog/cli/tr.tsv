@@ -1,5 +1,7 @@
 # English<TAB>Türkçe – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(yalnızca MCP sunucusu)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Bir birleştirme, rebase veya cherry-pick sürüyor: önce iptal edin (git merge --abort, git rebase --abort veya git cherry-pick --abort), sonra resolve_client_clash çalıştırın
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Bir squash birleştirme, bir revert veya henüz birleştirilmemiş dosyalar sürüyor: önce geri alın (git reset --merge veya git revert --abort), sonra resolve_client_clash çalıştırın
 A template needs a name	Bir şablonun adı olmalıdır
 Access token for changes	Değişiklikler için erişim belirteci
 Access token of a Vault session or an Autodesk account instead of user and password	Kullanıcı ve parola yerine bir Vault oturumunun veya Autodesk hesabının erişim belirteci
@@ -21,18 +23,21 @@ Archive file (.oecz)	Arşiv dosyası (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Bir cihaza parça atar (projeden, yerleşik katalogdan veya parça sunucusundan)
 Author of comments without one (default: the user name)	Yazarı olmayan yorumların yazarı (varsayılan: kullanıcı adı)
 AutomationML file	AutomationML dosyası
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Git'te bir proje klasörünün veya bölünmüş projenin birleştirilmesinden önce, git fetch'ten sonra ya da istemci dosyasında durup iptal edilen bir pull'dan sonra: diğer taraf da bu çalışma kopyasının istemci numarasını aldıysa (ikisi de push etmeden önce onu alan iki kopya), bu kopya yeni bir numara alır ve gönderilmemiş nesnelerini (verilen revizyonla birleştirme tabanında olmayanları: yalnızca başka bir dala gönderilen nesneler de yeniden numaralandırılır) onlara yapılan tüm başvurularla birlikte yeniden numaralandırır; değişen dosyaları commit edin, sonra birleştirin (git pull --no-rebase: rebase, yeniden numaralandırmadan önceki commit'leri yeniden oynatır)
 CSV content instead of a file	Dosya yerine CSV içeriği
 CSV file	CSV dosyası
 CSV or Excel file	CSV veya Excel dosyası
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV veya JSON dosyası, KiCad net listesi (.net) veya FreeCAD belgesi (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV, JSON, BMEcat, EPLAN XML veya EDZ dosyası
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV, JSON, BMEcat, EPLAN XML, EDZ veya ZIP dosyası
+Cannot run git: {}	git çalıştırılamıyor: {}
 Catalog data; without id it is derived from the name	Katalog verileri; kimlik verilmezse addan türetilir
 Changes project properties	Proje özelliklerini değiştirir
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Birçok proje dosyasındaki proje özelliklerini tek seferde değiştirir (name, description, company, creator, date, revision alanları veya proje özellikleri)
 Changes the number of a part on the parts server	Parça sunucusundaki bir parçanın numarasını değiştirir
 Check scheme file (JSON)	Kontrol şeması dosyası (JSON)
 Check-in comment	İade açıklaması
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	İstemci numarası {}, {} ve {} bilgisayarlarının iki çalışma kopyası tarafından alındı: birleştirmeyi iptal edin, bu iki daldan birinin kopyasında resolve_client_clash çalıştırıp commit edin, sonra yeniden birleştirin (rebase değil, birleştirme: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access yalnızca bir OpenECraft parça sunucusunun önünde bulunur
 Column mapping {field code: column name} (added to the profile's)	Sütun eşlemesi {alan kodu: sütun adı} (profilinkine eklenir)
 Comment stored in the archive	Arşivde saklanan yorum
@@ -95,6 +100,7 @@ Further parameters of the export as name=value, separated by commas	Dışa aktar
 GSDML or ESI file	GSDML veya ESI dosyası
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Sayfa makrosu olan ve henüz şemada bulunmayan her planlanmış cihaz için bir şema sayfası oluşturur
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rapor bloklarının sayfalarını yeniden oluşturur (daha önce oluşturdukları sayfaları değiştirerek)
+Git revision of the other side (default: the upstream branch of the current one)	Diğer tarafın git revizyonu (varsayılan: geçerli dalın upstream dalı)
 Give a device tag	Bir cihaz etiketi belirtin
 Give either template or path	template veya path parametrelerinden birini verin
 Give the project (path) or its files (files)	Projeyi (path) veya dosyalarını (files) belirtin
@@ -163,6 +169,7 @@ No profile named {}	{} adlı profil yok
 No role {} defined	{} rolü tanımlanmamış
 No simulation is running: simulation_step starts one	Çalışan simülasyon yok: simulation_step bir tane başlatır
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Şablon klasörü yok: --templates <klasör> verin veya OPENECRAFT_TEMPLATES ayarlayın
+Not a git revision: {}	Bir git revizyonu değil: {}
 Not a valid catalog: {}	Geçerli bir katalog değil: {}
 Not a valid part: {}	Geçerli bir parça değil: {}
 Not connected to a vault: use vault_connect first	Bir kasaya bağlı değil: önce vault_connect kullanın
@@ -290,11 +297,15 @@ The catalog needs a name	Katalog için bir ad gerekli
 The open project has unsaved changes: save it first or pass discard	Açık projede kaydedilmemiş değişiklikler var: önce kaydedin veya discard verin
 The part number must not be empty	Parça numarası boş olamaz
 The parts server has no form library yet	Parça sunucusunda henüz form kütüphanesi yok
+The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
 The project has no file yet: pass a path	Projenin henüz dosyası yok: bir yol verin
 The project has no title blocks, report schemes or plot frames of its own	Projenin kendi antetleri, rapor şemaları veya çizim çerçeveleri yok
+The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depo sığ olduğundan gönderilen nesneler ayırt edilemiyor: önce geçmişini getirin (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Çalışan simülasyonun durumu: gerilim, akım ve güçleriyle cihazlar, potansiyeller ve şimdiye kadarki durum değişiklikleri
 The value; empty removes the value of the level	Değer; boş bırakılırsa düzeyin değeri kaldırılır
 This command needs a project: --project <file>	Bu komut bir proje gerektirir: --project <dosya>
+This computer keeps no record of its working copies	Bu bilgisayar çalışma kopyalarının kaydını tutmuyor
 Title block of the project (list_title_blocks)	Projenin antedi (list_title_blocks)
 Top edge in mm from the top of the title block area	Antet alanının üstünden mm cinsinden üst kenar
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Parça sunucusundaki tüm parçaların geçmişini kısaltır, artık kullanılmayan dosyaları kaldırır ve veritabanını sıkıştırır (yalnızca yöneticiler)
@@ -333,6 +344,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (varsayılan) veya eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad veya freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad veya exchange
+git {} failed: {}	git {} başarısız oldu: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach, düzenleyicinin adresine ve belirtecine ihtiyaç duyar (yapay zeka asistanı ayarları): --attach <url> --token <token> veya OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN
 on page {}	{} sayfasında
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nMesajları çalışan düzenleyicinin MCP sunucusuna iletir (adres ve belirteç onun yapay zeka asistanı ayarlarında, ayrıca OPENECRAFT_EDITOR_URL ve OPENECRAFT_EDITOR_TOKEN): ajan, düzenleyicide açık olan proje üzerinde çalışır.\n

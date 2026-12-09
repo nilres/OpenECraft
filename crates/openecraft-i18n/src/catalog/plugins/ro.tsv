@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Punctele de î
 Invalid answer of the plugin: {}	Răspuns nevalid al pluginului: {}
 Invalid segment name: {}	Nume de segment nevalid: {}
 Invalid title block elements: {}	Elemente de cartuș nevalide: {}
+Invalid value for {}: {}	Valoare nevalidă pentru {}: {}
 It goes back by itself while nothing moves it forward	Ea revine singură cât timp nimic nu o mișcă înainte
 Item id	ID element
 Item id of the frame	Id-ul elementului cadrului
@@ -912,6 +913,7 @@ Report blocks and report schemes	Blocuri de raport și scheme de raport
 Report name as shown by list_reports	Numele raportului, așa cum este afișat de list_reports
 Report scheme: its filter, sort order and columns	Schemă de raport: filtrul, ordinea de sortare și coloanele sale
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervă spațiu deasupra plăcii de montaj: păstrat liber de trasee sau doar pentru o clasă
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Rezolvă un conflict de numere de client înainte de o îmbinare: dacă cealaltă parte a luat și ea numărul de client al acestei copii de lucru, copia ia un număr nou și renumerotează obiectele și proprietățile personalizate pe care baza de îmbinare nu le are, cu toate referințele la ele; numărul abandonat este notat pe acest calculator, astfel încât programele care încă lucrează cu el să nu mai salveze (nu pentru proiectele divizate); rezultatul listează ID-urile modificate (resolve_client_clash din linia de comandă citește ambele părți din git)
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnează un macro nativ format din elemente ale unei pagini (macro de fereastră) sau din întreaga pagină (macro de pagină), cu definițiile de simboluri, dispozitivele, cablurile și articolele pe care le folosește
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnează programul pe care PLC-ul îl rulează în simulare (Text structurat), timpul său de ciclu, intrările și ieșirile pe care le poate numi și ce este greșit în el
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Text când revizia este apro
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text cât timp o revizie este ciornă sau nimic nu este încă eliberat (substituenți permiși; gol: niciunul)
 Text while a revision is in review or was rejected	Text cât timp o revizie este în verificare sau a fost respinsă
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; substituenții precum {page} sau {prop:Name} sunt completați la desenare
+The ID this computer has in the project, as its entry in the client table holds it	ID-ul acestui calculator în proiect, așa cum îl conține intrarea sa din tabelul de clienți
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Brațele unui colț sunt o direcție verticală și una orizontală, de ex. down left, nu {}
 The cable definition line crosses no wire	Linia de definire a cablului nu intersectează niciun conductor
 The cable definition line has no length	Linia de definire a cablului nu are lungime
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Clasele se pot suprapune (fără coliziune)
 The configuration (JSON)	Configurația (JSON)
 The copies would leave the page	Copiile ar ieși din pagină
+The counters this computer kept for the project, by client number	Contoarele păstrate de acest calculator pentru proiect, după numărul de client
 The counting step must be at least 1	Pasul de numărare trebuie să fie cel puțin 1
 The cycle time has to be between 1 and 10000 ms	Timpul de ciclu trebuie să fie între 1 și 10000 ms
 The devices do not fit onto rail {}	Dispozitivele nu încap pe șina {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	Primul număr de pagină nu trebuie să fie negativ
 The format xlsx needs a path	Formatul xlsx necesită o cale
 The items would leave the page	Elementele ar ieși din pagină
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Cheia proiectului în registrul acestui calculator, sub care sunt notate numerele abandonate (implicit: proiectul căruia îi aparține ID-ul calculatorului)
 The length must not be negative	Lungimea nu trebuie să fie negativă
 The line of a crossing is vertical or horizontal, not {}	Linia unei încrucișări este vertical sau horizontal, nu {}
 The linked file, relative to the project folder or absolute	Fișierul legat, relativ la folderul proiectului sau absolut
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Programul pluginul
 The plugin program failed: {}	Programul pluginului a eșuat: {}
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Proiectul bazei de îmbinare, ca JSON al unui fișier de proiect (niciunul: nimic nu a fost comun)
+The project of the other side, as the JSON of a project file	Proiectul celeilalte părți, ca JSON al unui fișier de proiect
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)

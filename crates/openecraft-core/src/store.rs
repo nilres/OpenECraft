@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 
 pub mod conformance;
 pub mod integrity;
+pub mod journal;
 pub mod layout;
 
 pub use crate::storage::folder::Saved;

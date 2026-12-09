@@ -1867,6 +1867,8 @@ The library holds {} macros; name one	ライブラリには {} 個のマクロ�
 The loop does not end within a cycle	ループが 1 サイクル内に終了しません
 The macro box has no items left	マクロボックスにアイテムが残っていません
 The next free id is already in use	次の空き ID はすでに使用されています
+The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
+The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります

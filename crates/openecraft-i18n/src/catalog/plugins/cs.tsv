@@ -425,6 +425,7 @@ Interruption points refer to: all (default), star, pairs or chain	Body přeruše
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
+Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
@@ -912,6 +913,7 @@ Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervuje prostor nad montážní deskou: bez tras, nebo jen pro jednu třídu
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Řeší kolizi čísel klientů před sloučením: pokud druhá strana vzala také číslo klienta této pracovní kopie, tato kopie vezme nové číslo a přečísluje své objekty a vlastní vlastnosti, které báze sloučení nemá, se všemi odkazy na ně; opuštěné číslo se zapíše na tomto počítači, aby programy, které s ním ještě pracují, přestaly ukládat (ne pro dělené projekty); výsledek uvádí změněná ID (resolve_client_clash příkazové řádky čte obě strany z gitu)
 Rest (mm)	Zbytek (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Vrátí nativní makro složené z prvků stránky (makro okna) nebo z celé stránky (makro stránky) s definicemi symbolů, přístroji, kabely a artikly, které používá
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Vrátí program, který PLC v simulaci vykonává (strukturovaný text), jeho dobu cyklu, vstupy a výstupy, které může jmenovat, a co je v něm špatně
@@ -1092,6 +1094,7 @@ Text when the revision is approved but not released	Text, když je revize schvá
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text, dokud je revize návrhem nebo ještě nic není uvolněno (zástupné symboly povoleny; prázdné: žádný)
 Text while a revision is in review or was rejected	Text, dokud je revize v kontrole nebo byla zamítnuta
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; zástupné symboly jako {page} nebo {prop:Name} se doplní při vykreslení
+The ID this computer has in the project, as its entry in the client table holds it	ID tohoto počítače v projektu, jak je uvádí jeho záznam v tabulce klientů
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramena rohu jsou jeden svislý a jeden vodorovný směr, např. down left, nikoli {}
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
 The cable definition line has no length	Čára definice kabelu nemá délku
@@ -1100,6 +1103,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
 The configuration (JSON)	Konfigurace (JSON)
 The copies would leave the page	Kopie by opustily stránku
+The counters this computer kept for the project, by client number	Čítače, které si tento počítač pro projekt uchoval, podle čísla klienta
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1110,6 +1114,7 @@ The file the new revision was read from, to link instead (default: the linked fi
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
 The items would leave the page	Prvky by opustily stránku
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
 The length must not be negative	Délka nesmí být záporná
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
@@ -1124,6 +1129,8 @@ The plugin program did not answer within {} s and was stopped	Program pluginu ne
 The plugin program failed: {}	Program pluginu selhal: {}
 The program as Structured Text	Program jako strukturovaný text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
+The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)

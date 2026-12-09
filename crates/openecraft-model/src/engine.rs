@@ -5,6 +5,7 @@
 //! states. `Ctx` is what a command works on: its methods make typed ops.
 
 pub mod ctx;
+pub mod journal;
 pub mod log;
 pub mod object;
 pub mod op;

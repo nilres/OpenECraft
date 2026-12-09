@@ -1841,6 +1841,8 @@ The library holds {} macros; name one	库中有 {} 个宏；请指定一个
 The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
+The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
+The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
