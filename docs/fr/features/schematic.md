@@ -92,17 +92,26 @@ Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 Les **régions** font de même avec un contour de forme quelconque : un polygone d'au moins
 trois sommets qui ne se croise pas lui-même. Un appareil dont la fonction principale s'y
 trouve prend les aspects que donne la région, comme dans un cadre de structure ; régions
-et cadres s'imbriquent selon leur géométrie, le plus intérieur l'emporte, et déplacer un
-appareil dans une région ou hors d'elle le renomme dans la même étape d'annulation. Une
-région donne aussi des valeurs de propriétés : une propriété utilisateur définie avec
-`inherit_from_region` prend, pour un objet sans valeur propre, la valeur de la région la
-plus intérieure autour de lui qui en a une (les propriétés affichent *D'une région qui
-le contient*) ; ces valeurs ne sont pas enregistrées sur les objets mais découlent de
-l'endroit où ils se trouvent. La vérification *Identifiants de structure* signale les
-contours qui ne forment pas de région et les régions d'un même type qui se chevauchent
-sans que l'une soit à l'intérieur de l'autre. Les régions sont dessinées avec un contour
-en trait mixte ; leur dessin dans l'éditeur suivra. Commandes `add_region`,
-`update_region`, `delete_region`, `list_regions`, `get_regions_at`.
+et cadres s'imbriquent selon leur géométrie, le plus intérieur l'emporte (de deux de même
+taille la région, puis celle ajoutée en premier), et déplacer un appareil dans une région
+ou hors d'elle le renomme dans la même étape d'annulation. Une région donne aussi des
+valeurs de propriétés : une propriété utilisateur d'appareils ou de fonctions définie
+avec `inherit_from_region` prend, pour un objet sans valeur propre, la valeur de la
+région la plus intérieure autour de lui qui en a une (les propriétés affichent *D'une
+région qui le contient*) ; ces valeurs ne sont pas enregistrées sur les objets mais
+découlent de l'endroit où ils se trouvent. Les régions sont copiées, collées et
+enregistrées dans des macros et des modèles de page avec leurs appareils. Une région a un
+type, le `kind` donné à `add_region` (`structure_box` par défaut). La vérification
+*Identifiants de structure* signale les contours qui ne forment pas de région (moins de
+trois sommets, aucune surface, côtés qui se croisent) ; les régions qui se chevauchent
+sans que l'une soit à l'intérieur de l'autre lorsqu'elles sont d'un même type, donnent un
+même aspect ou une valeur d'une même propriété ; les régions qui chevauchent ainsi un
+cadre de structure lorsque tous deux fixent un même aspect ; les appareils sur le bord
+commun de deux régions qui leur donnent des valeurs différentes ; et les appareils à
+l'intérieur d'une région dont le repère a une autre valeur pour un aspect que la région
+donne. Les régions sont dessinées avec un contour en trait mixte ; leur dessin dans
+l'éditeur suivra. Commandes `add_region`, `update_region`, `delete_region`,
+`list_regions`, `get_regions_at`.
 
 **Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de
 structure peuvent porter une affectation fonctionnelle (`==`), un lieu d'installation

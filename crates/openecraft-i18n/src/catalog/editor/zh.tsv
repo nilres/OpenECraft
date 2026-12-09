@@ -2909,6 +2909,7 @@ from the parts	取自部件
 horizontal	水平
 if	如果
 inherited	继承
+inherited from region {}	继承自区域 {}
 inherited from structure box {}	继承自结构框 {}
 inherited from the page	继承自页
 inherited: {}	继承：{}

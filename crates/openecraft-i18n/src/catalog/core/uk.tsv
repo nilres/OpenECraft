@@ -1528,6 +1528,8 @@ Redline	Червона розмітка
 Redundancy	Резервування
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорне креслення (назва або id): сторінка, що містить його у своїх координатах, щоб інший фах прийняв його як зовнішнє посилання
 Reference to another page	Посилання на іншу сторінку
+Region	Область
+Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} і рамка структури {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Region {} on page {}: {}	Область {} на сторінці {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Області {} і {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Relay / contactor coil	Котушка реле / контактора
@@ -2282,6 +2284,7 @@ yellow	жовтий
 {} cannot be changed	{} не можна змінити
 {} cannot be removed	{} не можна вилучити
 {} cannot be renamed	{} не можна перейменувати
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} не може отримувати значення області: це можуть лише властивості пристроїв і функцій без формату
 {} differences taken over	Перенесено відмінностей: {}
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}
@@ -2336,8 +2339,9 @@ yellow	жовтий
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
 {} is used already	{} уже використовується
 {} is used before it is defined	{} використовується до визначення
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})
 {} keeps its structure: {} exists already	{} зберігає свою структуру: {} вже існує
+{} lies on the common edge of the regions {} and {}, which give it different values	{} лежить на спільній межі областей {} і {}, які задають йому різні значення
 {} lies outside page {}	{} знаходиться поза сторінкою {}
 {} min {} s	{} хв {} с
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}

@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundanță
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desen de referință (nume sau id): pagina care îl are, în coordonatele ei, pentru ca cealaltă specialitate să îl preia ca referință externă
 Reference to another page	Trimitere la altă pagină
+Region	Regiune
+Region {} and structure box {} on page {} overlap without one lying inside the other	Regiunea {} și caseta de structură {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Region {} on page {}: {}	Regiunea {} de pe pagina {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Regiunile {} și {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Relay / contactor coil	Bobină de releu / contactor
@@ -2282,6 +2284,7 @@ yellow	galben
 {} cannot be changed	{} nu poate fi modificat
 {} cannot be removed	{} nu poate fi eliminat
 {} cannot be renamed	{} nu poate fi redenumit
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} nu poate prelua valoarea unei regiuni: pot doar proprietățile dispozitivelor și funcțiilor fără format
 {} differences taken over	{} diferențe preluate
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
@@ -2336,8 +2339,9 @@ yellow	galben
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} este selectiv față de {} doar până la {} A (curent de scurtcircuit {} A)
 {} is used already	{} este deja folosit
 {} is used before it is defined	{} este folosit înainte de a fi definit
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} își păstrează structura: funcțiile sale principale se află în casete de structură diferite ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} își păstrează structura: funcțiile sale principale se află în casete de structură sau regiuni diferite ({})
 {} keeps its structure: {} exists already	{} își păstrează structura: {} există deja
+{} lies on the common edge of the regions {} and {}, which give it different values	{} se află pe marginea comună a regiunilor {} și {}, care îi dau valori diferite
 {} lies outside page {}	{} se află în afara paginii {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcaje de montaj aparțin unor elemente care nu mai există

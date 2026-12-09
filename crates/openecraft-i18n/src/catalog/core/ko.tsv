@@ -1474,6 +1474,8 @@ Redline	레드라인
 Redundancy	이중화
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	참조 도면(이름 또는 ID): 그것을 가진 페이지를 해당 페이지의 좌표로, 다른 공종이 외부 참조로 가져갈 수 있도록
 Reference to another page	다른 페이지에 대한 참조
+Region	영역
+Region {} and structure box {} on page {} overlap without one lying inside the other	영역 {}과(와) 구조 박스 {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Region {} on page {}: {}	영역 {}(페이지 {}): {}
 Regions {} and {} on page {} overlap without one lying inside the other	영역 {}과(와) {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Relay / contactor coil	릴레이 / 접촉기 코일
@@ -2209,6 +2211,7 @@ yellow	노랑
 {} cannot be changed	{}은(는) 변경할 수 없습니다
 {} cannot be removed	{}을(를) 제거할 수 없습니다
 {} cannot be renamed	{}의 이름을 바꿀 수 없습니다
+{} cannot take the value of a region: only properties of devices and functions without a format can	{}은(는) 영역의 값을 받을 수 없습니다: 형식이 없는 장치와 기능의 속성만 받을 수 있습니다
 {} differences taken over	차이점 {}개 가져옴
 {} does not take these values	{}은(는) 이러한 값을 받지 않습니다
 {} does not take {} and {}	{}은(는) {} 및 {}을(를) 받지 않습니다
@@ -2262,8 +2265,9 @@ yellow	노랑
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0}은(는) {1}에 대해 {2} A까지만 선택 차단됩니다(단락 전류 {3} A)
 {} is used already	{}은(는) 이미 사용 중입니다
 {} is used before it is defined	{}이(가) 정의되기 전에 사용됩니다
-{} keeps its structure: its main functions lie in different structure boxes ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스에 있습니다({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스 또는 영역에 있습니다({})
 {} keeps its structure: {} exists already	{}의 구조가 유지됩니다: {}이(가) 이미 있습니다
+{} lies on the common edge of the regions {} and {}, which give it different values	{}이(가) 영역 {}과(와) {}의 공통 가장자리에 있으며, 두 영역이 서로 다른 값을 줍니다
 {} lies outside page {}	{}이(가) 페이지 {} 밖에 있습니다
 {} min {} s	{}분 {}초
 {} mounting marks belong to items that no longer exist	장착 표시 {}개가 더 이상 존재하지 않는 항목에 속합니다

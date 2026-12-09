@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
+Region	Område
+Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
 Region {} on page {}: {}	Område {} på sidan {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Områdena {} och {} på sidan {} överlappar utan att det ena ligger i det andra
 Relay / contactor coil	Relä- / kontaktorspole
@@ -2282,6 +2284,7 @@ yellow	gul
 {} cannot be changed	{} kan inte ändras
 {} cannot be removed	{} kan inte tas bort
 {} cannot be renamed	{} kan inte byta namn
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} kan inte få ett områdes värde: det kan bara egenskaper för apparater och funktioner utan format
 {} differences taken over	{} skillnader överförda
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
@@ -2336,8 +2339,9 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)
 {} is used already	{} används redan
 {} is used before it is defined	{} används innan det definieras
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor eller områden ({})
 {} keeps its structure: {} exists already	{} behåller sin struktur: {} finns redan
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligger på den gemensamma kanten mellan områdena {} och {}, som ger det olika värden
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns

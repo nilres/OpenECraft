@@ -61,6 +61,7 @@ Also renumber terminal strips, plugs and PLC cards	Renumerotează și șirurile 
 Also renumber wires with a fixed number	Renumerotează și conductoarele cu număr fix
 Altitude of the site in m	Altitudinea amplasamentului în m
 Ambient temperature of the conductors in °C	Temperatura ambiantă a conductoarelor în °C
+An object without a value of its own takes the value of the innermost region that contains it and has one	Un obiect fără o valoare proprie preia valoarea celei mai interioare regiuni care îl conține și are una
 An outline needs {} points at least	Un contur necesită cel puțin {} puncte
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Ancorare de-a lungul axei: free, start:<mm>, center:<mm>, end:<mm> sau stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Unghi în grade, în sens antiorar
@@ -113,6 +114,7 @@ Changes a cell of a table: device tag, function text, description, part; wire nu
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Modifică o ușă sau o fereastră a unei încăperi: cum se deschide (balamale în stânga sau în dreapta, spre interior sau exterior, sau glisant), locul de-a lungul peretelui, dimensiunea și parapetul
 Changes a placed symbol; when it moves, connected wire ends follow	Modifică un simbol plasat; când acesta se mută, capetele conductoarelor conectate îl urmează
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Modifică un desen de referință: nume, fișier legat, plasare (origine, scară, unghi), cât de șters este desenat și care dintre straturile sale sunt afișate și tipărite
+Changes a region (only the given properties); the devices in it follow	Modifică o regiune (doar proprietățile date); dispozitivele din ea urmează
 Changes a text (only the given properties)	Modifică un text (numai proprietățile indicate)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Modifică o priză de pământ a unei clădiri: locul, lungimea, distanța față de pereți, adâncimea, ochiul, articolul sau bara; o redenumește sau o elimină
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Trece dispozitivele cu articole în curs de retragere sau scoase din fabricație la articolele succesoare (succesorii trebuie să fie articole ale proiectului)
@@ -166,6 +168,7 @@ Core designation	Denumirea firului
 Core designation to put it before; without it: at the end	Denumirea firului înaintea căruia să fie plasat; fără: la sfârșit
 Corner points in metres	Puncte de colț în metri
 Corner points on the mounting plate in mm	Colțuri pe placa de montaj în mm
+Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Colțurile conturului în mm, cel puțin 3, de ex. 0,0 100,0 100,80
 Correction of the time estimate	Corecția estimării de timp
 Cost of free air against ducts and routing paths	Costul pozării libere față de canale și căi de pozare
 Counting step (default 1)	Pas de numărare (implicit 1)
@@ -224,6 +227,7 @@ Deletes a page	Șterge o pagină
 Deletes a page template of the project	Șterge un șablon de pagină al proiectului
 Deletes a plot frame of the project that no page uses	Șterge un chenar al proiectului pe care nu îl folosește nicio pagină
 Deletes a potential definition	Șterge o definiție de potențial
+Deletes a region; the devices in it take the structure of the place around	Șterge o regiune; dispozitivele din ea preiau structura locului din jur
 Deletes a simulation scenario	Șterge un scenariu de simulare
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Șterge un cartuș al proiectului; paginile, șabloanele de pagină, chenarele și tipurile de pagină care l-au ales primesc cartușul implicit
 Deletes a work area	Șterge o zonă de lucru
@@ -276,6 +280,7 @@ Draw wires to the connection points facing its free arms	Desenează fire către 
 Drawing	Desen
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Scara desenului: lungimea reală pe milimetru pe pagină, de ex. 50 pentru 1 : 50 (dimensiunile formelor, cote noi)
 Draws a circuit from a description on a new page	Desenează un circuit după o descriere pe o pagină nouă
+Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Desenează o regiune cu un contur de orice formă: dispozitivele a căror funcție principală se află în ea preiau identificatorii ei de structură în locul celor ai paginii
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Desenează un conductor între două puncte de conexiune, de ex. -K1:A1 la -S1:14 (#id:pin pentru cele ambigue, numele pentru potențiale, 1, 2… pentru punctele fără denumire)
 Draws a wire through two or more points	Desenează un conductor prin două sau mai multe puncte
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Desenează conductoarele pe paginile de schemă și în exportul PDF / SVG în culoarea lor sau în negru
@@ -350,10 +355,12 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Frecvența în Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Sarcini frecvente pentru asistenții IA: revizuirea proiectului, remedierea erorilor sale, explicarea unei pagini, desenarea unui circuit
 Function (= without the sign; empty: the parent's)	Funcție (= fără semn; gol: cea a părintelui)
+Function (=) the region gives; empty = inherited	Funcția (=) dată de regiune; gol = moștenită
 Function aspect (=) of the page; the devices on the page move along	Aspectul de funcție (=) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Function definition key	Cheia definiției de funcție
 Function filter (= A1, A*; empty = any)	Filtru de funcție (= A1, A*; gol = oricare)
 Functional assignment (==) the box sets; empty = inherited	Alocarea funcțională (==) stabilită de casetă; gol = moștenită
+Functional assignment (==) the region gives; empty = inherited	Alocarea funcțională (==) dată de regiune; gol = moștenită
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspectul de alocare funcțională (==) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Functional assignment filter (==)	Filtru de alocare funcțională (==)
 Further device tags of the loop, separated by commas or blanks	Alți identificatori de dispozitiv ai buclei, separați prin virgule sau spații
@@ -401,10 +408,12 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	Adresă IP sau adresă de magistrală
 IT system with distributed neutral	Sistem IT cu neutru distribuit
+Id of a symbol on the page: its insertion point is asked	Id-ul unui simbol de pe pagină: se folosește punctul său de inserare
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id-ul unui simbol de bornă (vezi get_strip): nivelul se setează doar pe acel simbol, astfel încât bornele cu aceeași denumire pe mai multe niveluri pot diferi; o punte aparține cheii bornei (denumire@nivel)
 Id of the door or window (as listed by list_rooms)	Id-ul ușii sau ferestrei (așa cum îl listează list_rooms)
 Id of the panel item (from mounting_list)	ID-ul elementului de tablou (din mounting_list)
 Id of the path or reservation	ID-ul căii sau al rezervării
+Id of the region	Id-ul regiunii
 Id of the text	ID-ul textului
 Identifier or code of the same level to put it before; empty: at the end	Identificatorul sau codul de același nivel înaintea căruia să fie plasat; gol: la sfârșit
 Identifier, e.g. A1 or CAB1	Identificator, de ex. A1 sau CAB1
@@ -418,6 +427,7 @@ Inner width in mm (0 = no limit)	Lățime interioară în mm (0 = fără limită
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Inserează un macro 3D ca ansamblu: elementele ancorate la locul lor, celelalte relativ la x / y pe față
 Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Inserează un macro nativ cu definițiile sale de simboluri: un macro de fereastră pe o pagină ca casetă macro, un macro de pagină ca pagină nouă după aceasta
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Plan de instalare: aspectele afișate ale identificatorilor de dispozitiv, separate prin virgulă (assignment, function, installation, location, other, product sau ==, =, ++, +, #, -); all: identificatorul complet
+Installation site (++) the region gives; empty = inherited	Locul de instalare (++) dat de regiune; gol = moștenit
 Installation site aspect (++) of the page; the devices on the page move along	Aspectul de amplasament (++) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Installation site filter (++)	Filtru de amplasament (++)
 Integration profiles and status	Profiluri de integrare și stare
@@ -521,6 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Listează proprietățile unui obiect cu valorile lor și proveniența acestora
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Listează definițiile de proprietăți (integrate și definite de utilizator) cu clasa de obiect, grupul, tipul și unitatea
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Listează desenele de referință (DXF / DWG ale altor specialități) ale paginilor și ale nivelurilor cu plasarea și straturile lor
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Listează regiunile unei pagini (sau ale tuturor paginilor) cu conturul lor, ce dau și dispozitivele din ele
 Lists the report blocks with their report, scheme, groups and generated pages	Listează blocurile de raport cu raportul, schema, grupele și paginile generate
 Lists the report schemes (named report forms) with their settings	Listează schemele de raport (formulare de raport denumite) cu setările lor
 Lists the reports (built-in and of plugins): name for report and title	Listează rapoartele (integrate și ale pluginurilor): numele pentru report și titlul
@@ -543,6 +554,7 @@ Load losses of the transformer in W (0: typical)	Pierderile în sarcină ale tra
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Consumatorii rețelei, sarcina fiecărui dispozitiv de protecție, necesarul cu factorul de simultaneitate, echilibrul fazelor și bilanțurile surselor de alimentare
 Loads the potential definitions of a standard (replaces those of the same name)	Încarcă definițiile de potențial ale unui standard (le înlocuiește pe cele cu același nume)
 Location (+ without the sign; empty: the parent's)	Loc de montare (+ fără semn; gol: cel al părintelui)
+Location (+) the region gives; empty = inherited	Amplasarea (+) dată de regiune; gol = moștenită
 Location aspect (+) of the page; the devices on the page move along	Aspectul de loc de montare (+) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Location filter (+)	Filtru de loc de montare (+)
 Location or device tag	Loc de montare sau identificator de dispozitiv
@@ -616,6 +628,7 @@ Name of the mounting plane	Numele planului de montaj
 Name of the page	Numele paginii
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Numele substituentului, de ex. POWER_KW pentru {POWER_KW}: litere, cifre și _
 Name of the prompt	Numele promptului
+Name of the region	Numele regiunii
 Name of the report scheme (empty: the standard form of the report)	Numele schemei de raport (gol: formularul standard al raportului)
 Name of the safety function to remove	Numele funcției de securitate de eliminat
 Name of the scenario	Numele scenariului
@@ -631,6 +644,7 @@ Name, e.g. the location +M1	Nume, de ex. locul de montare +M1
 Name, parameters, formulas and page conditions of a project template	Numele, parametrii, formulele și condițiile de pagină ale unui șablon de proiect
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Nume: rotire în grade în sens antiorar (90 se citește de jos în sus); fără deplasări, 90 sau 270 pe un punct vertical îl așază de-a lungul conductorului, alt unghi îl rotește în jurul ancorei
 Native macro JSON, or a macro library (JSON) with the macro given by name	Macro nativ în JSON sau o bibliotecă de macro-uri (JSON) cu macro-ul indicat prin nume
+New corners of the outline in mm	Colțurile noi ale conturului în mm
 New device tag	Identificator de dispozitiv nou
 New identifier	Identificator nou
 New name of the title block	Numele nou al cartușului
@@ -736,6 +750,7 @@ Option {} needs the form name=value	Opțiunea {} necesită forma nume=valoare
 Options and rules of the configurator	Opțiunile și regulile configuratorului
 Other aspect (#) of the page; the devices on the page move along	Alt aspect (#) al paginii; dispozitivele de pe pagină se mută odată cu ea
 Other aspect (#) the box sets; empty = inherited	Alt aspect (#) stabilit de casetă; gol = moștenit
+Other aspect (#) the region gives; empty = inherited	Alt aspect (#) dat de regiune; gol = moștenit
 Other aspect filter (#)	Filtru de alt aspect (#)
 Other end of the wire, e.g. -X1:3: only this wire	Celălalt capăt al conductorului, de ex. -X1:3: doar acest conductor
 Other end, e.g. -X1:3	Celălalt capăt, de ex. -X1:3
@@ -839,6 +854,7 @@ Potential name, e.g. L1 or +24V	Nume potențial, de ex. L1 sau +24V
 Potential {} already exists	Potențialul {} există deja
 Pre-planning (CSV)	Preplanificare (CSV)
 Pre-planning (Excel)	Preplanificare (Excel)
+Product (-) the region gives; empty = inherited	Produsul (-) dat de regiune; gol = moștenit
 Product filter (-)	Filtru de produs (-)
 Production status	Stadiul producției
 Profile name, e.g. SAP	Nume profil, de ex. SAP
@@ -857,6 +873,8 @@ Prompts	Prompturi
 Property and function definitions, property values and placement schemes	Definiții de proprietăți și de funcții, valori de proprietăți și scheme de plasare
 Property key	Cheie de proprietate
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Chei și valori de proprietăți, de ex. {\"device.rated_power\": \"5.5\"}
+Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Valorile proprietăților pe care le preiau obiectele din interior cât timp nu au valori proprii (proprietăți definite cu inherit_from_region), de ex. {\"user.zone\": \"Z1\"}; o valoare goală elimină una
+Property {} is not inherited from regions	Proprietatea {} nu se moștenește de la regiuni
 Put in front of the numbers, e.g. W	Plasat în fața numerelor, de ex. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Pune un aparat din schemă într-o carcasă (pe placa de montaj, pe o șină de pe ea sau pe ușă): dimensiunea sa din articolul său, fixat pe o șină pe care încape; plasat anterior în altă parte, este mutat
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Plasează un desen al altei specialități, dat ca text DXF, sub o pagină sau un nivel ca desen de referință (instrumentul add_reference_drawing îl citește dintr-un fișier DXF sau DWG)
@@ -871,6 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Colțul din stânga spate al rândului de carcase în mm, spre dreapta
 Rear left corner of the line-up in mm, towards the front	Colțul din stânga spate al rândului de carcase în mm, spre față
 Reference drawing: its id, or its name if no other has it	Desen de referință: id-ul său sau numele său, dacă niciun altul nu îl are
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Tipul regiunii: structure_box (default), device_box, macro_box, mounting_panel sau o cheie proprie
 Regions	Regiuni
 Relative humidity of the ambient air in % (0: no condensation check)	Umiditatea relativă a aerului ambiant în % (0: fără verificarea condensului)
 Release instead of freeze	Eliberare în loc de fixare
@@ -1130,6 +1149,7 @@ The plugin program failed: {}	Programul pluginului a eșuat: {}
 The program as Structured Text	Programul ca Text structurat
 The project has no letter codes: choose a scheme or set the codes of the classes	Proiectul nu are coduri de litere: alegeți o schemă sau stabiliți codurile claselor
 The reference drawing {} has no layer {}	Desenul de referință {} nu are stratul {}
+The regions that contain a point or a symbol, innermost first, and the structure in effect there	Regiunile care conțin un punct sau un simbol, cea mai interioară prima, și structura în vigoare acolo
 The rotation must be 0, 90, 180 or 270	Rotația trebuie să fie 0, 90, 180 sau 270
 The straight line of a crossing: vertical or horizontal (default vertical)	Linia dreaptă a unei încrucișări: vertical sau horizontal (implicit vertical)
 The text height must be at least 0.5 mm	Înălțimea textului trebuie să fie de cel puțin 0,5 mm

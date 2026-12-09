@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundância
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desenho de referência (nome ou id): a página que o contém, em suas coordenadas, para que a outra disciplina o incorpore como referência externa
 Reference to another page	Referência a outra página
+Region	Região
+Region {} and structure box {} on page {} overlap without one lying inside the other	A região {} e a caixa de estrutura {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Region {} on page {}: {}	Região {} na página {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	As regiões {} e {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Relay / contactor coil	Bobina de relé / contator
@@ -2282,6 +2284,7 @@ yellow	amarelo
 {} cannot be changed	{} não pode ser alterado
 {} cannot be removed	{} não pode ser removido
 {} cannot be renamed	{} não pode ser renomeado
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} não pode receber o valor de uma região: só propriedades de dispositivos e funções sem formato podem
 {} differences taken over	{} diferenças aplicadas
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}
@@ -2336,8 +2339,9 @@ yellow	amarelo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)
 {} is used already	{} já está em uso
 {} is used before it is defined	{} é usado antes de ser definido
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura diferentes ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura ou regiões diferentes ({})
 {} keeps its structure: {} exists already	{} mantém sua estrutura: {} já existe
+{} lies on the common edge of the regions {} and {}, which give it different values	{} está na borda comum das regiões {} e {}, que lhe dão valores diferentes
 {} lies outside page {}	{} está fora da página {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais

@@ -61,6 +61,7 @@ Also renumber terminal strips, plugs and PLC cards	Omnummerér også klemrækker
 Also renumber wires with a fixed number	Omnummerér også ledninger med et fast nummer
 Altitude of the site in m	Opstillingsstedets højde i m
 Ambient temperature of the conductors in °C	Ledernes omgivelsestemperatur i °C
+An object without a value of its own takes the value of the innermost region that contains it and has one	Et objekt uden egen værdi får værdien fra det inderste område, der indeholder det og har en
 An outline needs {} points at least	Et omrids skal have mindst {} punkter
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Anker langs aksen: free, start:<mm>, center:<mm>, end:<mm> eller stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Vinkel i grader, mod uret
@@ -113,6 +114,7 @@ Changes a cell of a table: device tag, function text, description, part; wire nu
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Ændrer en dør eller et vindue i et rum: hvordan det åbner (hængsler til venstre eller højre, indad eller udad, eller skydes), dets plads langs væggen, størrelse og brystning
 Changes a placed symbol; when it moves, connected wire ends follow	Ændrer et placeret symbol; når det flyttes, følger tilsluttede ledningsender med
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Ændrer en referencetegning: navn, tilknyttet fil, placering (oprindelse, skala, vinkel), hvor svagt den tegnes og hvilke af dens lag der vises og udskrives
+Changes a region (only the given properties); the devices in it follow	Ændrer et område (kun de angivne egenskaber); enhederne i det følger med
 Changes a text (only the given properties)	Ændrer en tekst (kun de angivne egenskaber)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Ændrer en jordelektrode i en bygning: placering, længde, afstand fra væggene, dybde, maske, del eller skinne; omdøber eller fjerner den
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Skifter enheder med udfasede eller udgåede artikler til efterfølgerartiklerne (efterfølgerne skal være projektartikler)
@@ -166,6 +168,7 @@ Core designation	Lederens betegnelse
 Core designation to put it before; without it: at the end	Betegnelse på lederen, den skal placeres foran; uden: til sidst
 Corner points in metres	Hjørnepunkter i meter
 Corner points on the mounting plate in mm	Hjørnepunkter på monteringspladen i mm
+Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Omridsets hjørner i mm, mindst 3, f.eks. 0,0 100,0 100,80
 Correction of the time estimate	Korrektion af tidsestimatet
 Cost of free air against ducts and routing paths	Omkostning for fri luft i forhold til kanaler og føringsveje
 Counting step (default 1)	Tællertrin (standard 1)
@@ -224,6 +227,7 @@ Deletes a page	Sletter en side
 Deletes a page template of the project	Sletter en sideskabelon i projektet
 Deletes a plot frame of the project that no page uses	Sletter en plotramme i projektet, som ingen side bruger
 Deletes a potential definition	Sletter en potentialedefinition
+Deletes a region; the devices in it take the structure of the place around	Sletter et område; enhederne i det får omgivelsernes struktur
 Deletes a simulation scenario	Sletter et simuleringsscenarie
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Sletter et tegningshoved i projektet; sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
 Deletes a work area	Sletter et arbejdsområde
@@ -276,6 +280,7 @@ Draw wires to the connection points facing its free arms	Tegn ledere til tilslut
 Drawing	Tegning
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
+Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Tegner et område med et omrids af vilkårlig form: de enheder, hvis hovedfunktion ligger i det, får dets strukturbetegnelser i stedet for sidens
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
 Draws a wire through two or more points	Tegner en ledning gennem to eller flere punkter
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Tegner ledningerne i deres farve på diagramsiderne og i PDF- / SVG-eksport eller i sort
@@ -350,10 +355,12 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Frekvens i Hz
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Hyppige opgaver for AI-assistenter: gennemgå projektet, ret dets fejl, forklar en side, tegn en kreds
 Function (= without the sign; empty: the parent's)	Funktion (= uden tegnet; tom: det overordnede segments)
+Function (=) the region gives; empty = inherited	Funktion (=), som området giver; tom = arvet
 Function aspect (=) of the page; the devices on the page move along	Funktionsaspekt (=) for siden; enhederne på siden flytter med
 Function definition key	Nøgle for funktionsdefinition
 Function filter (= A1, A*; empty = any)	Funktionsfilter (= A1, A*; tom = alle)
 Functional assignment (==) the box sets; empty = inherited	Funktionel tilordning (==), som boksen angiver; tom = arvet
+Functional assignment (==) the region gives; empty = inherited	Funktionel tilordning (==), som området giver; tom = arvet
 Functional assignment aspect (==) of the page; the devices on the page move along	Aspektet funktionel tilordning (==) for siden; enhederne på siden flytter med
 Functional assignment filter (==)	Filter for funktionel tilordning (==)
 Further device tags of the loop, separated by commas or blanks	Yderligere enhedsmærkninger for sløjfen, adskilt af kommaer eller mellemrum
@@ -401,10 +408,12 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adresse eller busadresse
 IT system with distributed neutral	IT-system med fremført nulleder
+Id of a symbol on the page: its insertion point is asked	Id på et symbol på siden: dets indsætningspunkt bruges
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id for ét klemmesymbol (se get_strip): dets etage sættes kun på dette symbol, så klemmer med samme betegnelse på flere etager kan være forskellige; en lus hører til klemmens nøgle (betegnelse@etage)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
+Id of the region	Områdets id
 Id of the text	Tekstens id
 Identifier or code of the same level to put it before; empty: at the end	Betegnelse eller kode på samme niveau, som den skal placeres før; tom: til sidst
 Identifier, e.g. A1 or CAB1	Betegnelse, f.eks. A1 eller CAB1
@@ -418,6 +427,7 @@ Inner width in mm (0 = no limit)	Indvendig bredde i mm (0 = ingen grænse)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Indsætter en 3D-makro som en samling: forankrede elementer på deres plads, de andre i forhold til x / y på fladen
 Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Indsætter en nativ makro med dens symboldefinitioner: en vinduesmakro på en side som makroboks, en sidemakro som en ny side efter den
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Installationsplan: de viste aspekter af enhedsmærkningerne, kommasepareret (assignment, function, installation, location, other, product eller ==, =, ++, +, #, -); all: hele mærkningen
+Installation site (++) the region gives; empty = inherited	Installationssted (++), som området giver; tom = arvet
 Installation site aspect (++) of the page; the devices on the page move along	Aspektet opstillingssted (++) for siden; enhederne på siden flytter med
 Installation site filter (++)	Filter for opstillingssted (++)
 Integration profiles and status	Integrationsprofiler og -status
@@ -521,6 +531,7 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Viser et objekts egenskaber med deres værdier og deres oprindelse
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Viser egenskabsdefinitionerne (indbyggede og brugerdefinerede) med objektklasse, gruppe, type og enhed
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Viser referencetegningerne (DXF / DWG fra andre fag) for siderne og etagerne med deres placering og lag
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices inside	Viser områderne på en side (eller på alle sider) med deres omrids, hvad de giver, og enhederne i dem
 Lists the report blocks with their report, scheme, groups and generated pages	Viser rapportblokkene med deres rapport, skema, grupper og genererede sider
 Lists the report schemes (named report forms) with their settings	Viser rapportskemaerne (navngivne rapportformularer) med deres indstillinger
 Lists the reports (built-in and of plugins): name for report and title	Viser rapporterne (indbyggede og fra plugins): navn til report og titel
@@ -543,6 +554,7 @@ Load losses of the transformer in W (0: typical)	Transformerens belastningstab i
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Forsyningsnettets belastninger, belastningen af hver beskyttelsesenhed, behov med samtidighedsfaktoren, fasebalance og belastningsbudgetter for strømforsyninger
 Loads the potential definitions of a standard (replaces those of the same name)	Indlæser potentialedefinitionerne fra en standard (erstatter dem med samme navn)
 Location (+ without the sign; empty: the parent's)	Placering (+ uden tegnet; tom: det overordnede segments)
+Location (+) the region gives; empty = inherited	Placering (+), som området giver; tom = arvet
 Location aspect (+) of the page; the devices on the page move along	Placeringsaspekt (+) for siden; enhederne på siden flytter med
 Location filter (+)	Filter for placering (+)
 Location or device tag	Placering eller enhedsmærkning
@@ -616,6 +628,7 @@ Name of the mounting plane	Monteringsplanets navn
 Name of the page	Sidens navn
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Pladsholderens navn, f.eks. POWER_KW for {POWER_KW}: bogstaver, cifre og _
 Name of the prompt	Promptens navn
+Name of the region	Områdets navn
 Name of the report scheme (empty: the standard form of the report)	Navnet på rapportskemaet (tomt: rapportens standardformular)
 Name of the safety function to remove	Navn på den sikkerhedsfunktion, der skal fjernes
 Name of the scenario	Scenariets navn
@@ -631,6 +644,7 @@ Name, e.g. the location +M1	Navn, f.eks. placeringen +M1
 Name, parameters, formulas and page conditions of a project template	Navn, parametre, formler og sidebetingelser for en projektskabelon
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Navn: drejning i grader mod uret (90 læses nedefra og op); uden forskydninger lægger 90 eller 270 på et lodret punkt teksten langs lederen, en anden vinkel drejer den om dens anker
 Native macro JSON, or a macro library (JSON) with the macro given by name	Nativ makro som JSON eller et makrobibliotek (JSON) med makroen angivet ved navn
+New corners of the outline in mm	Omridsets nye hjørner i mm
 New device tag	Ny enhedsmærkning
 New identifier	Ny betegnelse
 New name of the title block	Nyt navn på tegningshovedet
@@ -736,6 +750,7 @@ Option {} needs the form name=value	Option {} skal have formen navn=værdi
 Options and rules of the configurator	Konfiguratorens optioner og regler
 Other aspect (#) of the page; the devices on the page move along	Andet aspekt (#) for siden; enhederne på siden flytter med
 Other aspect (#) the box sets; empty = inherited	Andet aspekt (#), som boksen angiver; tom = arvet
+Other aspect (#) the region gives; empty = inherited	Andet aspekt (#), som området giver; tom = arvet
 Other aspect filter (#)	Filter for andet aspekt (#)
 Other end of the wire, e.g. -X1:3: only this wire	Lederens anden ende, f.eks. -X1:3: kun denne leder
 Other end, e.g. -X1:3	Den anden ende, f.eks. -X1:3
@@ -839,6 +854,7 @@ Potential name, e.g. L1 or +24V	Potentialenavn, f.eks. L1 eller +24V
 Potential {} already exists	Potentialet {} findes allerede
 Pre-planning (CSV)	Forprojektering (CSV)
 Pre-planning (Excel)	Forprojektering (Excel)
+Product (-) the region gives; empty = inherited	Produkt (-), som området giver; tom = arvet
 Product filter (-)	Filter for produkt (-)
 Production status	Produktionsstatus
 Profile name, e.g. SAP	Profilnavn, f.eks. SAP
@@ -857,6 +873,8 @@ Prompts	Prompts
 Property and function definitions, property values and placement schemes	Egenskabs- og funktionsdefinitioner, egenskabsværdier og placeringsskemaer
 Property key	Egenskabsnøgle
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Egenskabsnøgler og værdier, f.eks. {\"device.rated_power\": \"5.5\"}
+Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	Egenskabsværdier, som objekterne indeni får, så længe de ikke har egne (egenskaber defineret med inherit_from_region), f.eks. {\"user.zone\": \"Z1\"}; en tom værdi fjerner en
+Property {} is not inherited from regions	Egenskaben {} arves ikke fra områder
 Put in front of the numbers, e.g. W	Sættes foran numrene, f.eks. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Sætter en enhed fra diagrammet i et skab (på monteringspladen, på en skinne der eller på døren): dens størrelse fra dens del, klikket på en skinne den passer på; placeret et andet sted før, flyttes den
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	Lægger en tegning fra et andet fag, angivet som DXF-tekst, under en side eller en etage som referencetegning (værktøjet add_reference_drawing læser den fra en DXF- eller DWG-fil)
@@ -871,6 +889,7 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Sammenbygningens bageste venstre hjørne i mm, mod højre
 Rear left corner of the line-up in mm, towards the front	Sammenbygningens bageste venstre hjørne i mm, fremad
 Reference drawing: its id, or its name if no other has it	Referencetegning: dens id, eller dens navn, hvis ingen anden har det
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own	Områdetype: structure_box (default), device_box, macro_box, mounting_panel eller en egen nøgle
 Regions	Områder
 Relative humidity of the ambient air in % (0: no condensation check)	Omgivelsesluftens relative luftfugtighed i % (0: ingen kontrol af kondensation)
 Release instead of freeze	Frigiv i stedet for at fastlåse
@@ -1130,6 +1149,7 @@ The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The program as Structured Text	Programmet som struktureret tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
 The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}
+The regions that contain a point or a symbol, innermost first, and the structure in effect there	Områderne, der indeholder et punkt eller et symbol, det inderste først, og den struktur, der gælder der
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm

@@ -2956,6 +2956,7 @@ given	задана
 horizontal	горизонтально
 if	якщо
 inherited	успадковується
+inherited from region {}	успадковано від області {}
 inherited from structure box {}	успадковано від рамки структури {}
 inherited from the page	успадковано від сторінки
 inherited: {}	успадковується: {}

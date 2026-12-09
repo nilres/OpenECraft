@@ -235,6 +235,7 @@ readers of each `Page` field in `netlist`, `analysis`, the checks, the reports, 
 | `frame` | references, checks and reports (`frame::of_page`: the columns of cross-references) | Engineering |
 | `title_block`, `scale`, `locked`, `generated`, `condition`, `plan`, `model`, `report` | none; page properties, kept with them | Engineering |
 | `symbols`, `wires`, `junctions`, `conn_defs`, `cable_defs`, `structure_boxes`, `macro_boxes`, `moved_lines` | netlist, checks, reports, references, functions, device boxes | Engineering |
+| `regions` | structure (identifiers), properties (region values), checks | Engineering |
 | `texts` | reports (path function texts, `text::function_text`), checks (the translations check counts every text) | Engineering, against the plan's table |
 | `extra` (fields of a newer version) | unknown | Engineering |
 | `shapes`, `dimensions`, `images`, `ref_drawings`, `document` | none | Graphics |

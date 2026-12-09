@@ -2910,6 +2910,7 @@ from the parts	部品から
 horizontal	水平
 if	条件
 inherited	継承
+inherited from region {}	領域 {} から継承
 inherited from structure box {}	構造ボックス {} から継承
 inherited from the page	ページから継承
 inherited: {}	継承: {}

@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundanssi
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Viitepiirustus (nimi tai id): sivu, jolla se on omissa koordinaateissaan, jotta toinen ala voi ottaa sen ulkoisena viitteenä
 Reference to another page	Viittaus toiselle sivulle
+Region	Alue
+Region {} and structure box {} on page {} overlap without one lying inside the other	Alue {} ja rakennelaatikko {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Region {} on page {}: {}	Alue {} sivulla {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Alueet {} ja {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Relay / contactor coil	Releen / kontaktorin kela
@@ -2284,6 +2286,7 @@ yellow	keltainen
 {} cannot be changed	Kohdetta {} ei voi muuttaa
 {} cannot be removed	Kohdetta {} ei voi poistaa
 {} cannot be renamed	Kohdetta {} ei voi nimetä uudelleen
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} ei voi saada alueen arvoa: vain laitteiden ja toimintojen ominaisuudet ilman muotoa voivat
 {} differences taken over	{} eroa otettu käyttöön
 {} does not take these values	{} ei hyväksy näitä arvoja
 {} does not take {} and {}	{} ei hyväksy arvoja {} ja {}
@@ -2338,8 +2341,9 @@ yellow	keltainen
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} on selektiivinen kohteeseen {} vain {} A:iin asti (oikosulkuvirta {} A)
 {} is used already	{} on jo käytössä
 {} is used before it is defined	{} on käytössä ennen määrittelyään
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} säilyttää rakenteensa: sen päätoiminnot ovat eri rakennelaatikoissa ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} säilyttää rakenteensa: sen päätoiminnot ovat eri rakennelaatikoissa tai alueilla ({})
 {} keeps its structure: {} exists already	{} säilyttää rakenteensa: {} on jo olemassa
+{} lies on the common edge of the regions {} and {}, which give it different values	{} on alueiden {} ja {} yhteisellä reunalla, ja ne antavat sille eri arvot
 {} lies outside page {}	{} on sivun {} ulkopuolella
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} asennusmerkintää kuuluu kohteisiin, joita ei enää ole

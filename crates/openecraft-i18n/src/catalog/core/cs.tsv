@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundance
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenční výkres (název nebo id): stránka, která jej obsahuje, v jeho souřadnicích, aby jej jiná profese převzala jako externí referenci
 Reference to another page	Odkaz na jinou stránku
+Region	Oblast
+Region {} and structure box {} on page {} overlap without one lying inside the other	Oblast {} a rámeček struktury {} na stránce {} se překrývají, aniž by jedno leželo v druhém
 Region {} on page {}: {}	Oblast {} na stránce {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Oblasti {} a {} na stránce {} se překrývají, aniž by jedna ležela v druhé
 Relay / contactor coil	Cívka relé / stykače
@@ -2282,6 +2284,7 @@ yellow	žlutá
 {} cannot be changed	{} nelze změnit
 {} cannot be removed	{} nelze odebrat
 {} cannot be renamed	{} nelze přejmenovat
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} nemůže převzít hodnotu oblasti: mohou to jen vlastnosti přístrojů a funkcí bez formátu
 {} differences taken over	Převzato rozdílů: {}
 {} does not take these values	{} tyto hodnoty nepřijímá
 {} does not take {} and {}	{} nepřijímá {} a {}
@@ -2336,8 +2339,9 @@ yellow	žlutá
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)
 {} is used already	{} je již použito
 {} is used before it is defined	{} se používá dříve, než je definováno
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury nebo oblastech ({})
 {} keeps its structure: {} exists already	{} si ponechává svou strukturu: {} již existuje
+{} lies on the common edge of the regions {} and {}, which give it different values	{} leží na společné hraně oblastí {} a {}, které mu dávají různé hodnoty
 {} lies outside page {}	{} leží mimo stránku {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují

@@ -2957,6 +2957,7 @@ given	angivet
 horizontal	vandret
 if	hvis
 inherited	arvet
+inherited from region {}	arvet fra området {}
 inherited from structure box {}	arvet fra strukturboksen {}
 inherited from the page	arvet fra siden
 inherited: {}	arvet: {}

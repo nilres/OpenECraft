@@ -2956,6 +2956,7 @@ given	megadott
 horizontal	vízszintes
 if	ha
 inherited	öröklött
+inherited from region {}	a(z) {} tartománytól öröklött
 inherited from structure box {}	a(z) {} struktúrakerettől öröklött
 inherited from the page	az oldaltól öröklött
 inherited: {}	öröklött: {}

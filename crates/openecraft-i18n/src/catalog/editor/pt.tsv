@@ -2957,6 +2957,7 @@ given	fixado
 horizontal	horizontal
 if	se
 inherited	herdado
+inherited from region {}	herdado da região {}
 inherited from structure box {}	herdado da caixa de estrutura {}
 inherited from the page	herdado da página
 inherited: {}	herdado: {}

@@ -81,14 +81,21 @@ Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 **Regions** do the same with an outline of any shape: a polygon of at least three
 corners that does not cross itself. A device whose main function lies inside takes the
 aspects the region gives, as in a structure box; regions and boxes nest by their
-geometry, the innermost wins, and moving a device into or out of a region renames it in
-the same undo step. A region also gives property values: a user property defined with
-`inherit_from_region` takes, for an object without a value of its own, the value of the
-innermost region around it that has one (the properties show *From a region that
+geometry, the innermost wins (of two of the same size the region, then the one added
+first), and moving a device into or out of a region renames it in the same undo step.
+A region also gives property values: a user property of devices or functions defined
+with `inherit_from_region` takes, for an object without a value of its own, the value of
+the innermost region around it that has one (the properties show *From a region that
 contains it*); these values are not stored on the objects but follow from where they
-lie. The check *Structure identifiers* reports outlines that are no region and regions
-of one type that overlap without one lying inside the other. Regions are drawn with a
-dash-dot outline; drawing them in the editor follows. Commands `add_region`,
+lie. Regions are copied, pasted and saved in macros and page templates with their
+devices. A region has a type, the `kind` given to `add_region` (`structure_box` by
+default). The check *Structure identifiers* reports outlines that are no region (fewer
+than three corners, no area, crossing edges); regions that overlap without one lying
+inside the other while they are of one type, give one aspect or give a value of one
+property; regions that overlap a structure box so while both set one aspect; devices on
+the common edge of two regions that give them different values; and devices inside a
+region whose tag has another value for an aspect the region gives. Regions are drawn
+with a dash-dot outline; drawing them in the editor follows. Commands `add_region`,
 `update_region`, `delete_region`, `list_regions`, `get_regions_at`.
 
 **Aspects and levels.** Besides function and location, pages and structure boxes can

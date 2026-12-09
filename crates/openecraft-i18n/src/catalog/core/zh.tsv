@@ -1466,6 +1466,8 @@ Redline	红线
 Redundancy	冗余
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参考图纸（名称或 ID）：包含它的页，使用该页的坐标，供其他专业作为外部参照引入
 Reference to another page	到其他页的引用
+Region	区域
+Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页面 {}）重叠，但二者互不包含
 Region {} on page {}: {}	区域 {}（页面 {}）：{}
 Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页面 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
@@ -2200,6 +2202,7 @@ yellow	黄色
 {} cannot be changed	{} 无法更改
 {} cannot be removed	{} 无法删除
 {} cannot be renamed	{} 无法重命名
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} 不能取区域的值：只有没有格式的设备和功能属性可以
 {} differences taken over	已采用 {} 处差异
 {} does not take these values	{} 不接受这些值
 {} does not take {} and {}	{} 不接受 {} 和 {}
@@ -2253,8 +2256,9 @@ yellow	黄色
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
 {} is used already	{} 已被使用
 {} is used before it is defined	{} 在定义之前被使用
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} 保留其结构：其主功能位于不同的结构框中 ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} 保留其结构：其主功能位于不同的结构框或区域中 ({})
 {} keeps its structure: {} exists already	{} 保留其结构：{} 已存在
+{} lies on the common edge of the regions {} and {}, which give it different values	{} 位于区域 {} 和 {} 的公共边上，它们给出不同的值
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件

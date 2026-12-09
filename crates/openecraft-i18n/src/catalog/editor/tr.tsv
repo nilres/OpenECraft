@@ -2957,6 +2957,7 @@ given	verilmiş
 horizontal	yatay
 if	eğer
 inherited	devralınır
+inherited from region {}	{} bölgesinden devralındı
 inherited from structure box {}	{} yapı kutusundan devralındı
 inherited from the page	sayfadan devralındı
 inherited: {}	devralınır: {}

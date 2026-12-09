@@ -2957,6 +2957,7 @@ given	vast
 horizontal	horizontaal
 if	als
 inherited	geërfd
+inherited from region {}	geërfd van gebied {}
 inherited from structure box {}	geërfd van structuurkader {}
 inherited from the page	geërfd van de pagina
 inherited: {}	geërfd: {}

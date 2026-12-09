@@ -2957,6 +2957,7 @@ given	angiven
 horizontal	horisontell
 if	om
 inherited	ärvs
+inherited from region {}	ärvt från området {}
 inherited from structure box {}	ärvt från strukturrutan {}
 inherited from the page	ärvt från sidan
 inherited: {}	ärvs: {}

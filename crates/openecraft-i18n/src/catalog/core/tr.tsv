@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Yedeklilik
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referans çizimi (ad veya kimlik): onu koordinatlarında taşıyan sayfa, diğer disiplinin harici başvuru olarak alması için
 Reference to another page	Başka bir sayfaya referans
+Region	Bölge
+Region {} and structure box {} on page {} overlap without one lying inside the other	{} bölgesi ve {} yapı kutusu (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Region {} on page {}: {}	{} bölgesi, sayfa {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	{} ve {} bölgeleri (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Relay / contactor coil	Röle / kontaktör bobini
@@ -2281,6 +2283,7 @@ yellow	sarı
 {} cannot be changed	{} değiştirilemez
 {} cannot be removed	{} kaldırılamaz
 {} cannot be renamed	{} yeniden adlandırılamaz
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} bir bölgenin değerini alamaz: bunu yalnızca formatı olmayan cihaz ve fonksiyon özellikleri yapabilir
 {} differences taken over	{} fark aktarıldı
 {} does not take these values	{} bu değerleri kabul etmiyor
 {} does not take {} and {}	{} şunları kabul etmiyor: {} ve {}
@@ -2335,8 +2338,9 @@ yellow	sarı
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
+{} lies on the common edge of the regions {} and {}, which give it different values	{}, {} ve {} bölgelerinin ortak kenarında duruyor; bu bölgeler ona farklı değerler veriyor
 {} lies outside page {}	{} sayfa {} dışında
 {} min {} s	{} dk {} sn
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait

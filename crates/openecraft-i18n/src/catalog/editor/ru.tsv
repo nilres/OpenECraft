@@ -2956,6 +2956,7 @@ given	задана
 horizontal	горизонтально
 if	если
 inherited	наследуется
+inherited from region {}	унаследовано от области {}
 inherited from structure box {}	унаследовано от рамки структуры {}
 inherited from the page	унаследовано от листа
 inherited: {}	наследуется: {}

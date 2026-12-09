@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Ridondanza
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Disegno di riferimento (nome o id): la pagina che lo contiene, nelle sue coordinate, perché l'altro settore lo acquisisca come riferimento esterno
 Reference to another page	Rimando a un'altra pagina
+Region	Regione
+Region {} and structure box {} on page {} overlap without one lying inside the other	La regione {} e il riquadro di struttura {} nella pagina {} si sovrappongono senza che uno sia dentro l'altro
 Region {} on page {}: {}	Regione {} nella pagina {}: {}
 Regions {} and {} on page {} overlap without one lying inside the other	Le regioni {} e {} nella pagina {} si sovrappongono senza che una sia dentro l'altra
 Relay / contactor coil	Bobina relè / contattore
@@ -2282,6 +2284,7 @@ yellow	giallo
 {} cannot be changed	{} non può essere modificato
 {} cannot be removed	{} non può essere rimosso
 {} cannot be renamed	{} non può essere rinominato
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} non può prendere il valore di una regione: possono farlo solo le proprietà di dispositivi e funzioni senza formato
 {} differences taken over	{} differenze acquisite
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}
@@ -2336,8 +2339,9 @@ yellow	giallo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} è selettivo rispetto a {} solo fino a {} A (corrente di cortocircuito {} A)
 {} is used already	{} è già in uso
 {} is used before it is defined	{} è usato prima di essere definito
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} mantiene la sua struttura: le sue funzioni principali si trovano in riquadri di struttura diversi ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantiene la sua struttura: le sue funzioni principali si trovano in riquadri di struttura o regioni diversi ({})
 {} keeps its structure: {} exists already	{} mantiene la sua struttura: {} esiste già
+{} lies on the common edge of the regions {} and {}, which give it different values	{} si trova sul bordo comune delle regioni {} e {}, che gli danno valori diversi
 {} lies outside page {}	{} si trova fuori dalla pagina {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} contrassegni di montaggio appartengono a elementi che non esistono più

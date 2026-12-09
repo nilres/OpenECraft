@@ -1528,6 +1528,8 @@ Redline	Redline
 Redundancy	Redundancia
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenciarajz (név vagy azonosító): az oldal, amelyik tartalmazza, az ő koordinátáiban, hogy a másik szakág külső hivatkozásként átvegye
 Reference to another page	Hivatkozás egy másik oldalra
+Region	Tartomány
+Region {} and structure box {} on page {} overlap without one lying inside the other	A(z) {} tartomány és a(z) {} struktúrakeret a(z) {} oldalon átfedi egymást úgy, hogy egyik sincs a másikban
 Region {} on page {}: {}	{} tartomány a(z) {} oldalon: {}
 Regions {} and {} on page {} overlap without one lying inside the other	A(z) {} és {} tartomány a(z) {} oldalon átfedi egymást úgy, hogy egyik sincs a másikban
 Relay / contactor coil	Relé- / mágneskapcsoló-tekercs
@@ -2282,6 +2284,7 @@ yellow	sárga
 {} cannot be changed	{} nem módosítható
 {} cannot be removed	{} nem távolítható el
 {} cannot be renamed	{} nem nevezhető át
+{} cannot take the value of a region: only properties of devices and functions without a format can	{} nem kaphatja meg egy tartomány értékét: erre csak a formátum nélküli készülék- és funkciótulajdonságok képesek
 {} differences taken over	{} különbség átvéve
 {} does not take these values	A(z) {} nem fogadja el ezeket az értékeket
 {} does not take {} and {}	A(z) {} nem fogadja el ezeket: {} és {}
@@ -2336,8 +2339,9 @@ yellow	sárga
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0} csak {2} A-ig szelektív ehhez képest: {1} (zárlati áram {3} A)
 {} is used already	A(z) {} már használatban van
 {} is used before it is defined	{} a definiálása előtt van használva
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} megtartja a struktúráját: főfunkciói különböző struktúrakeretekben vannak ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} megtartja a struktúráját: főfunkciói különböző struktúrakeretekben vagy tartományokban vannak ({})
 {} keeps its structure: {} exists already	{} megtartja a struktúráját: {} már létezik
+{} lies on the common edge of the regions {} and {}, which give it different values	{} a(z) {} és {} tartomány közös élén van, amelyek eltérő értékeket adnak neki
 {} lies outside page {}	{} a(z) {} oldalon kívül esik
 {} min {} s	{} perc {} mp
 {} mounting marks belong to items that no longer exist	{} szerelési jelölés már nem létező elemekhez tartozik

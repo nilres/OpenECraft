@@ -92,20 +92,29 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
-**Bereiche** tun dasselbe mit einem Umriss beliebiger Form: einem Polygon mit mindestens
+**Regionen** tun dasselbe mit einem Umriss beliebiger Form: einem Polygon mit mindestens
 drei Ecken, das sich nicht selbst kreuzt. Ein Betriebsmittel, dessen Hauptfunktion darin
-liegt, erhält die Aspekte, die der Bereich gibt, wie bei einem Strukturkasten; Bereiche
-und Kästen schachteln sich nach ihrer Geometrie, der innerste gewinnt, und das Schieben
-eines Betriebsmittels in einen Bereich hinein oder heraus benennt es im selben
-Rückgängig-Schritt um. Ein Bereich gibt auch Eigenschaftswerte: eine mit
-`inherit_from_region` definierte Benutzereigenschaft erhält für ein Objekt ohne eigenen
-Wert den Wert des innersten umgebenden Bereichs, der einen hat (die Eigenschaften zeigen
-*Aus einem Bereich, der es enthält*); diese Werte werden nicht an den Objekten
-gespeichert, sondern folgen daraus, wo sie liegen. Die Prüfung *Strukturkennzeichen* meldet Umrisse,
-die kein Bereich sind, und Bereiche eines Typs, die sich überlappen, ohne dass einer im
-anderen liegt. Bereiche werden strichpunktiert umrandet gezeichnet; das Zeichnen im
-Editor folgt. Befehle `add_region`, `update_region`, `delete_region`, `list_regions`,
-`get_regions_at`.
+liegt, erhält die Aspekte, die die Region gibt, wie bei einem Strukturkasten; Regionen
+und Kästen schachteln sich nach ihrer Geometrie, das innerste gewinnt (von zwei gleich
+großen die Region, dann die zuerst hinzugefügte), und das Schieben eines
+Betriebsmittels in eine Region hinein oder heraus benennt es im selben
+Rückgängig-Schritt um. Eine Region gibt auch Eigenschaftswerte: eine mit
+`inherit_from_region` definierte Benutzereigenschaft von Betriebsmitteln oder Funktionen
+erhält für ein Objekt ohne eigenen Wert den Wert der innersten umgebenden Region, die
+einen hat (die Eigenschaften zeigen *Aus einer Region, die es enthält*); diese Werte
+werden nicht an den Objekten gespeichert, sondern folgen daraus, wo sie liegen. Regionen
+werden mit ihren Betriebsmitteln kopiert, eingefügt und in Makros und Seitenvorlagen
+gespeichert. Eine Region hat einen Typ, den an `add_region` übergebenen `kind`
+(standardmäßig `structure_box`). Die Prüfung *Strukturkennzeichen* meldet Umrisse, die
+keine Region sind (weniger als drei Ecken, keine Fläche, sich kreuzende Kanten);
+Regionen, die sich überlappen, ohne dass eine in der anderen liegt, wenn sie vom selben
+Typ sind, denselben Aspekt geben oder einen Wert derselben Eigenschaft geben; Regionen,
+die einen Strukturkasten so überlappen, wenn beide denselben Aspekt setzen;
+Betriebsmittel auf der gemeinsamen Kante zweier Regionen, die ihnen verschiedene Werte
+geben; und Betriebsmittel in einer Region, deren Kennzeichen für einen Aspekt, den die
+Region gibt, einen anderen Wert hat. Regionen werden strichpunktiert umrandet
+gezeichnet; das Zeichnen im Editor folgt. Befehle `add_region`, `update_region`,
+`delete_region`, `list_regions`, `get_regions_at`.
 
 **Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine
 funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspekt

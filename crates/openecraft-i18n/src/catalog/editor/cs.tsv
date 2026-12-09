@@ -2957,6 +2957,7 @@ given	zadaná
 horizontal	vodorovně
 if	pokud
 inherited	zděděno
+inherited from region {}	zděděno z oblasti {}
 inherited from structure box {}	zděděno z rámečku struktury {}
 inherited from the page	zděděno ze stránky
 inherited: {}	zděděno: {}
