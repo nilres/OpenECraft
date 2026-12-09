@@ -214,7 +214,7 @@ fn a_page_name_several_pages_share_refuses_the_import() {
 }
 
 #[test]
-fn reviews_with_positions_that_are_not_numbers_compare_by_their_bits() {
+fn reviews_with_positions_that_are_not_numbers_are_the_same_only_with_the_same_numbers() {
     let at = |x: f32| Review { comments: vec![Comment { id: 1, pos: p(x, 1.0), ..Default::default() }], markups: vec![Markup { id: 2, a: p(0.0, x), ..Default::default() }], ..Default::default() };
     assert!(at(f32::NAN).same(&at(f32::NAN)));
     assert!(at(f32::INFINITY).same(&at(f32::INFINITY)));

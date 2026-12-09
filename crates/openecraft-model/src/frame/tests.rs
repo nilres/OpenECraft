@@ -59,7 +59,7 @@ fn pages_use_their_frame_or_the_project_default() {
     assert_eq!(of_page(&prj, 0).size(), (420.0, 297.0));
     prj.forms.default_frame = "A4 landscape".into();
     assert_eq!(of_page(&prj, 0).size(), (297.0, 210.0));
-    set(&mut prj, PlotFrame { name: "Wide".into(), paper: Paper::Custom, custom: [800.0, 297.0], columns: 20, ..Default::default() });
+    set(&mut prj, PlotFrame { name: "Wide".into(), paper: Paper::Custom, custom: [800.0, 297.0], columns: 20, ..Default::default() }).unwrap();
     prj.pages[0].frame = "Wide".into();
     assert_eq!(of_page(&prj, 0).columns, 20);
     assert_eq!(names(&prj)[0], "Wide");
@@ -119,7 +119,7 @@ fn cross_references_follow_the_strips() {
     let mut prj = Project::default();
     prj.pages[0].name = "3".into();
     prj.xref.row = true;
-    set(&mut prj, PlotFrame { name: "Company".into(), margin_y: Some(8.5), right_strip: true, bottom_strip: true, ..Default::default() });
+    set(&mut prj, PlotFrame { name: "Company".into(), margin_y: Some(8.5), right_strip: true, bottom_strip: true, ..Default::default() }).unwrap();
     prj.forms.default_frame = "Company".into();
     // Column 2 starts at 15 + 39 mm, row B at 13.5 + 39.67 mm.
     assert_eq!(reference(&prj, 0, p(55.0, 54.0)), format!("/3{}2{}B", prj.xref.separator, prj.xref.separator));
@@ -136,4 +136,19 @@ fn frames_with_a_measure_that_is_not_a_number_are_the_same() {
     assert!(!f.same(&PlotFrame { margin: 5.0, ..f.clone() }));
     assert!(!f.same(&PlotFrame { margin_y: None, ..f.clone() }));
     assert!(PlotFrame::default().same(&PlotFrame::default()));
+}
+
+#[test]
+fn a_frame_only_a_standard_has_is_listed_and_a_shadowed_one_cannot_be_edited() {
+    let mut prj = Project::default();
+    prj.standards.libraries.insert("acme".into(), serde_json::from_value(serde_json::json!({ "plot_frame": [{ "name": "Client A3" }, { "name": "A3", "title_block": "acme" }] })).unwrap());
+    prj.forms.frames.push(serde_json::from_value(serde_json::json!({ "name": "A3", "title_block": "general" })).unwrap());
+    prj.standards.order = vec!["acme".into()];
+    let names = names(&prj);
+    assert!(names.contains(&"Client A3".to_string()) && names.iter().filter(|n| *n == "A3").count() == 1, "{names:?}");
+    // General's A3 is shadowed by ACME's: an edit is refused instead of changing a frame no page draws.
+    let edited = PlotFrame { title_block: "edited".into(), ..find(&prj, "A3") };
+    assert!(set(&mut prj, edited).unwrap_err().contains("acme"));
+    assert_eq!(prj.forms.frames[0].title_block, "general");
+    assert_eq!(find(&prj, "A3").title_block, "acme");
 }

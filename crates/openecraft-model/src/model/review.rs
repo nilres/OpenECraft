@@ -166,25 +166,39 @@ pub enum RequestStatus {
     Closed,
 }
 
+/// Whether two positions are the same, a coordinate that is not a number too (`==` never finds it equal to itself).
+fn same_point(a: P, b: P) -> bool {
+    let same = |a: f32, b: f32| a == b || (a.is_nan() && b.is_nan());
+    same(a.x, b.x) && same(a.y, b.y)
+}
+
+fn same_list<T>(a: &[T], b: &[T], same: impl Fn(&T, &T) -> bool) -> bool {
+    a.len() == b.len() && a.iter().zip(b).all(|(a, b)| same(a, b))
+}
+
+impl Comment {
+    /// Whether the comments are the same, a position that is not a number too.
+    pub fn same(&self, other: &Comment) -> bool {
+        same_point(self.pos, other.pos) && Comment { pos: P::default(), ..self.clone() } == Comment { pos: P::default(), ..other.clone() }
+    }
+}
+
+impl Markup {
+    /// Whether the markups are the same, a position that is not a number too.
+    pub fn same(&self, other: &Markup) -> bool {
+        same_point(self.a, other.a) && same_point(self.b, other.b) && Markup { a: P::default(), b: P::default(), ..self.clone() } == Markup { a: P::default(), b: P::default(), ..other.clone() }
+    }
+}
+
 impl Review {
-    /// Whether `self` and `other` hold the same review, a comment or markup at a position that is not a number too
-    /// (`==` never finds such a review equal to itself). Positions compare by their bits, so NaN, +inf and -inf differ.
+    /// Whether `self` and `other` hold the same review, a position that is not a number too (`==` never finds such a
+    /// review equal to itself; the PDF import and old files can hold one).
     pub fn same(&self, other: &Review) -> bool {
-        if self == other {
-            return true;
-        }
-        let bits = |p: &P, q: &P| p.x.to_bits() == q.x.to_bits() && p.y.to_bits() == q.y.to_bits();
-        let positions = self.comments.len() == other.comments.len()
-            && self.markups.len() == other.markups.len()
-            && self.comments.iter().zip(&other.comments).all(|(a, b)| bits(&a.pos, &b.pos))
-            && self.markups.iter().zip(&other.markups).all(|(a, b)| bits(&a.a, &b.a) && bits(&a.b, &b.b));
-        let rest = |r: &Review| {
-            let mut r = r.clone();
-            r.comments.iter_mut().for_each(|c| c.pos = P::default());
-            r.markups.iter_mut().for_each(|m| (m.a, m.b) = (P::default(), P::default()));
-            r
-        };
-        positions && rest(self) == rest(other)
+        self == other
+            || (self.approvals == other.approvals
+                && self.requests == other.requests
+                && same_list(&self.comments, &other.comments, Comment::same)
+                && same_list(&self.markups, &other.markups, Markup::same))
     }
 
     pub fn is_empty(&self) -> bool {
