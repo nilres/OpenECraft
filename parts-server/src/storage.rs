@@ -225,8 +225,8 @@ pub struct Store {
 
 /// The parts reduced to the fields a search reads (see [`slim`]), so that a search or
 /// a list neither reads the database nor holds whole parts: only the parts of the
-/// requested page are read in full. Kept up to date by [`Store::commit`]; built again
-/// when the revision of the database differs (changed by another program).
+/// requested page are read in full. Kept up to date by [`Store::commit`]; dropped when
+/// a commit fails and built again at the next request.
 #[derive(Default)]
 struct SlimIndex {
     revision: u64,
@@ -282,6 +282,7 @@ struct Extra {
     files: u32,
     file_size: u64,
     datasheet: bool,
+    links: bool,
 }
 
 fn extra(p: &Part, models: u8) -> Extra {
@@ -289,7 +290,9 @@ fn extra(p: &Part, models: u8) -> Extra {
         models,
         files: p.attachments.len() as u32,
         file_size: p.attachments.iter().map(|a| a.size).sum(),
-        datasheet: !p.datasheet.trim().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
+        // As the dashboard counts them: a datasheet field, link or file.
+        datasheet: !p.datasheet_url().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
+        links: !p.links.is_empty(),
     }
 }
 
@@ -370,8 +373,6 @@ impl Store {
         self.retention
     }
 
-    /// Sets the history kept per part for the next changes ([`Store::trim_history`]
-    /// applies it to the history there is).
     /// Keeps the search index in memory between requests (`true`, the default) or builds
     /// it for each search, list, dashboard and accessory lookup and drops it afterwards
     /// (`false`): little memory at rest, but every such request reads all parts.
@@ -382,6 +383,8 @@ impl Store {
         }
     }
 
+    /// Sets the history kept per part for the next changes ([`Store::trim_history`]
+    /// applies it to the history there is).
     pub fn set_retention(&mut self, retention: HistoryRetention) {
         self.retention = HistoryRetention { keep: retention.keep.max(1), ..retention };
     }
@@ -479,6 +482,7 @@ impl Store {
             c.model_3d = x.iter().filter(|e| e.models & HAS_3D != 0).count();
             c.files = x.iter().filter(|e| e.files > 0).count();
             c.datasheet = x.iter().filter(|e| e.datasheet).count();
+            c.links = x.iter().filter(|e| e.links).count();
             d.files = x.iter().map(|e| e.files as usize).sum();
             d.file_size = x.iter().map(|e| e.file_size).sum();
             d
@@ -524,13 +528,18 @@ impl Store {
 
     /// The stored parts of a page of the search index, in its order.
     fn full(&self, page: Vec<Part>, brief_only: bool) -> io::Result<Vec<Part>> {
+        if brief_only {
+            // Without their models, in batches the database takes at once.
+            let numbers: Vec<String> = page.iter().map(|s| s.number.clone()).collect();
+            let mut found: HashMap<String, Part> = HashMap::new();
+            for chunk in numbers.chunks(500) {
+                found.extend(self.backend.candidates(&[], chunk, true)?.into_iter().map(|p| (p.number.clone(), p)));
+            }
+            return Ok(page.into_iter().map(|s| found.remove(&s.number).map_or(s, |p| brief(&p))).collect());
+        }
         page.into_iter()
             .map(|s| {
-                Ok(match self.backend.part(&s.number)? {
-                    Some(p) if brief_only => brief(&p),
-                    Some(p) => p,
-                    None => s,
-                })
+                Ok(self.backend.part(&s.number)?.unwrap_or(s))
             })
             .collect()
     }

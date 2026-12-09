@@ -186,6 +186,13 @@ impl Backend for JsonBackend {
             .collect())
     }
 
+    fn each_brief(&self, f: &mut dyn FnMut(Part, u8)) -> io::Result<()> {
+        for p in &self.db.parts {
+            f(brief(p), super::model_flags(p));
+        }
+        Ok(())
+    }
+
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
         Ok(self.db.parts.iter().find(|p| p.number == number).cloned())
     }

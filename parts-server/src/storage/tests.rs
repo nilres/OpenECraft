@@ -636,6 +636,8 @@ pub(crate) fn dashboard_parts() -> Vec<Part> {
         Part { model_3d: mesh.clone(), attachments: vec![file(AttachmentKind::Datasheet, 100)], ..part("D-2") },
         Part { model_2d: front, model_3d: mesh, datasheet: "https://example.com/d3.pdf".into(), ..part("D-3") },
         Part { model_2d: Some(Model2d::default().into()), attachments: vec![file(AttachmentKind::Image, 50), file(AttachmentKind::Other, 7)], ..part("D-4") },
+        // A datasheet only as a link.
+        Part { links: vec![openecraft_parts::PartLink { kind: openecraft_parts::LinkKind::Datasheet, url: "https://example.com/d5.pdf".into(), title: String::new() }], ..part("D-5") },
     ]
 }
 
@@ -646,16 +648,16 @@ fn the_dashboard_from_the_index_matches_the_whole_parts() {
     for mut store in stores() {
         let figures = |store: &Store| {
             let d = store.dashboard(now()).unwrap();
-            (d.coverage.model_2d, d.coverage.model_3d, d.coverage.datasheet, d.files)
+            (d.coverage.model_2d, d.coverage.model_3d, d.coverage.datasheet, d.files, d.coverage.links)
         };
-        let (m2, m3, ds, files) = figures(&store);
+        let (m2, m3, ds, files, links) = figures(&store);
         store.put_parts("test", dashboard_parts()).unwrap();
         let check = |store: &Store| {
             let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), now());
             assert_eq!(store.dashboard(now()).unwrap(), whole);
         };
         check(&store);
-        assert_eq!(figures(&store), (m2 + 2, m3 + 2, ds + 2, files + 3), "an empty front view is no model");
+        assert_eq!(figures(&store), (m2 + 2, m3 + 2, ds + 3, files + 3, links + 1), "an empty front view is no model, a datasheet link is a datasheet");
         store.put_parts("test", vec![Part { model_3d: None, ..store.get("D-3").unwrap().unwrap() }]).unwrap();
         store.delete("test", "D-2").unwrap();
         check(&store);
