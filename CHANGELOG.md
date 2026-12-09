@@ -703,6 +703,7 @@ its GitHub release ([docs/releasing.md](docs/releasing.md)).
   writes its log to `%TEMP%\openecraft-update\setup.log`.
 - **Parts server imports large catalogs faster:** the check for part numbers that differ only in case uses an index instead of reading every part, so importing a large manufacturer catalog (tested with 357,000 parts of an EPLAN export) no longer slows down as the database grows. The first start with an existing database builds the index once, which takes a moment on a large one.
 - **Parts server on large catalogs:** lists, searches, the dashboard and the accessories of a part are computed from a slim copy of the parts kept in memory, and only the parts shown are read in full: with 357,000 parts (about 90 GB) they answer in under a second instead of tens of seconds, and the dashboard no longer loads every part with its models. The index takes about 1.5 to 2 kB a part; on a host with little memory `search_index = false` (`--search-index false`, `OPENECRAFT_SEARCH_INDEX`) builds it for each request instead.
+- **Parts server starts faster:** the clean-up of unused files at startup is skipped while nothing changed since the last one, and where it runs it reads the parts on all processor cores (on 357,000 parts: 600 s → 144 s).
 
 ## [0.1.5] - 2026-12-04
 
