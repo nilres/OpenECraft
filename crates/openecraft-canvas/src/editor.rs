@@ -770,27 +770,25 @@ fn holds_drawn_copy(page: &Page, clip: &Clip) -> bool {
         || clip.images.iter().any(|c| g.images().iter().any(|i| (i.a, i.b) == (c.a, c.b)))
 }
 
-/// [`ops::item_bounds`] for drawing: a shape, dimension or image only once the drawn fields
-/// of the page are loaded, so that a paint never waits on the disk (the front end repaints
-/// once they are); the other items as always. It repeats the dispatch of `item_bounds` by item
-/// kind until that takes the drawn fields as a parameter (a later part of PR 7, plan 3.27);
-/// the test `ready_bounds_frames_every_kind_of_item_as_ops_does` compares both for an item of
-/// every kind of `ops::all_ids`, so a kind added there and missed here fails it.
+/// [`ops::item_bounds`] for drawing, so that a paint never waits on the disk: while the drawn
+/// fields of the page are loaded it is `item_bounds` itself; while they are not (the front end
+/// repaints once they are), shapes, dimensions and images get no frame and the other items
+/// are framed from a list of their kinds that never reads the drawn fields. A kind missed in
+/// that list loses only its hover frame in that state, until `item_bounds` takes the drawn
+/// fields as a parameter (a later part of PR 7, plan 3.27) and replaces the list.
 fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
-    let drawn_kind = !(page.symbols.iter().any(|s| s.id == id)
-        || page.wires.iter().any(|w| w.id == id)
-        || page.texts.iter().any(|t| t.id == id)
-        || page.junctions.iter().any(|j| j.id == id)
-        || page.conn_defs.iter().any(|c| c.id == id)
-        || page.structure_boxes.iter().any(|b| b.id == id)
-        || page.cable_defs.iter().any(|c| c.id == id));
-    if !drawn_kind {
+    if page.graphics_ready().is_some() {
         return ops::item_bounds(symbols, page, id);
     }
-    let g = page.graphics_ready()?;
-    g.shapes().iter().find(|s| s.id == id).map(graphics::shape_bounds)
-        .or_else(|| g.dimensions().iter().find(|d| d.id == id).map(graphics::dim_bounds))
-        .or_else(|| g.images().iter().find(|i| i.id == id).map(graphics::image_bounds))
+    // `item_bounds` looks at symbols, wires and texts before the drawn fields.
+    if page.symbols.iter().any(|s| s.id == id) || page.wires.iter().any(|w| w.id == id) || page.texts.iter().any(|t| t.id == id) {
+        return ops::item_bounds(symbols, page, id);
+    }
+    let dot = |q: P| R::from_points(q, q).expand(1.0);
+    page.conn_defs.iter().find(|c| c.id == id).map(|c| dot(c.pos))
+        .or_else(|| page.junctions.iter().find(|j| j.id == id).map(|j| dot(j.pos)))
+        .or_else(|| page.structure_boxes.iter().find(|b| b.id == id).map(|b| b.rect()))
+        .or_else(|| page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b)))
 }
 
 /// The extent of `clip` with the graphics of its symbols, not only their insertion
@@ -1340,7 +1338,7 @@ impl Editor {
         self.hit_with(prj, page_i, q, prj.pages[page_i].graphics_ready())
     }
 
-    /// [`Self::hit`] for a user action (click, drag start, simulation click): shapes,
+    /// [`Self::hit`] for a user action (click, right click, drag start, simulation click): shapes,
     /// dimensions and images are always hit (their fields load).
     pub fn hit_for_action(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
         self.hit_with(prj, page_i, q, Some(prj.pages[page_i].graphics()))
