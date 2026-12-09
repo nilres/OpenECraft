@@ -313,7 +313,19 @@ fn the_start_up_clean_up_is_skipped_until_something_changes() {
     store.put_parts("test", vec![macro_part("K9")]).unwrap();
     assert!(store.collect_garbage_if_changed().unwrap().is_some(), "a new revision: cleaned up again");
     assert_eq!(store.collect_garbage_if_changed().unwrap(), None);
+    // History entries removed at the start (same revision): not skipped.
+    store.put_parts("test", vec![Part { description: "changed".into(), ..macro_part("K9") }]).unwrap();
+    store.collect_garbage_if_changed().unwrap();
+    assert_eq!(store.collect_garbage_if_changed().unwrap(), None);
+    let (entries, _) = store.trim_history(HistoryRetention { keep: 1, max_age_days: None }).unwrap();
+    assert!(entries > 0);
+    assert!(store.collect_garbage_if_changed().unwrap().is_some(), "history removed: cleaned up again");
     drop(store);
+    // A clean-up noted by another version of the server is not taken as done.
+    let state = SqliteBackend::open(&path).unwrap().note("garbage_collected").unwrap().unwrap();
+    assert!(state.starts_with(concat!(env!("CARGO_PKG_VERSION"), " ")), "{state}");
+    SqliteBackend::open(&path).unwrap().set_note("garbage_collected", &state.replacen(env!("CARGO_PKG_VERSION"), "0.0.0", 1)).unwrap();
+    assert!(open().collect_garbage_if_changed().unwrap().is_some(), "another version: cleaned up again");
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
 
@@ -387,6 +399,9 @@ fn model_flags_read_quickly_equal_the_full_reading() {
             r#"{"model_3d":{"triangles":[[0,1,2],[1,2,3]]},"model_2d":{"prims":[]}}"#,
             r#"{"model_2d":{"prims":null}}"#,
             r#"{"connection_points":[],"eplan_variants":[],"model_2d":{"prims":[{"type":"line","a":[0,0],"b":[1,1]}]}}"#,
+            // An element of a later version: neither reading counts the front view.
+            r#"{"model_2d":{"prims":[{"type":"from_the_future"}]}}"#,
+            r#"{"model_2d":{"prims":[{"type":"line","a":[0,0],"b":[1,1]},{"type":"from_the_future"}]},"model_3d":{"triangles":[[0,1,2]]}}"#,
         ]
         .map(String::from),
     );
@@ -394,4 +409,32 @@ fn model_flags_read_quickly_equal_the_full_reading() {
         let full = crate::storage::model_flags(&crate::storage::join_models(Part::default(), Some(json)));
         assert_eq!(crate::storage::model_flags_of_json(json), full, "{json}");
     }
+}
+
+/// When every worker fails, the reading stops and the error is returned: the start
+/// logs it and goes on instead of waiting for a full channel forever.
+#[test]
+fn reading_on_all_cores_ends_when_every_worker_fails() {
+    let (done, finished) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 19999) INSERT INTO t SELECT i FROM n;").unwrap();
+        let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, _| Err(io::Error::other("cannot read")));
+        done.send(result.map(|states| states.len()).map_err(|e| e.to_string())).unwrap();
+    });
+    let result = finished.recv_timeout(std::time::Duration::from_secs(30)).expect("the reading ended");
+    assert_eq!(result, Err("cannot read".to_string()));
+}
+
+/// A failing row among many: the others are still read by the workers that did not
+/// fail, and the error is returned.
+#[test]
+fn one_failing_row_on_all_cores_gives_its_error() {
+    let conn = Connection::open_in_memory().unwrap();
+    conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 4999) INSERT INTO t SELECT i FROM n;").unwrap();
+    let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, row| match row[0] {
+        Value::Integer(4321) => Err(io::Error::other("row 4321")),
+        _ => Ok(()),
+    });
+    assert_eq!(result.map(|s| s.len()).map_err(|e| e.to_string()), Err("row 4321".to_string()));
 }

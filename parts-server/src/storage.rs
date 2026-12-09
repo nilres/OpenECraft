@@ -315,10 +315,33 @@ pub(crate) fn model_flags_of_json(json: &str) -> u8 {
             d.deserialize_seq(Counter)
         }
     }
+    /// The number of drawing elements, each read (and dropped) so that an element this
+    /// version cannot read fails as in the full reading.
+    #[derive(Default)]
+    struct Prims(usize);
+    impl<'de> Deserialize<'de> for Prims {
+        fn deserialize<D: Deserializer<'de>>(d: D) -> Result<Prims, D::Error> {
+            struct Counter;
+            impl<'de> Visitor<'de> for Counter {
+                type Value = Prims;
+                fn expecting(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+                    f.write_str("a list of drawing elements")
+                }
+                fn visit_seq<A: SeqAccess<'de>>(self, mut seq: A) -> Result<Prims, A::Error> {
+                    let mut n = 0;
+                    while seq.next_element::<openecraft_parts::Prim2d>()?.is_some() {
+                        n += 1;
+                    }
+                    Ok(Prims(n))
+                }
+            }
+            d.deserialize_seq(Counter)
+        }
+    }
     #[derive(Deserialize, Default)]
     #[serde(default)]
     struct Front {
-        prims: Count,
+        prims: Prims,
     }
     #[derive(Deserialize, Default)]
     #[serde(default)]
@@ -455,7 +478,18 @@ impl Store {
     /// Removes the history entries `retention` does not keep from all parts, then the
     /// files only they referred to. Returns the number of removed entries and files.
     pub fn trim_history(&mut self, retention: HistoryRetention) -> io::Result<(usize, usize)> {
-        let trimmed = self.backend.trim_history(HistoryLimit::new(retention, now()))?;
+        // Removing history entries keeps the revision: the next clean-up must not be
+        // skipped if the files they used are not removed here (an error, a stop).
+        let trimmed = match self.backend.trim_history(HistoryLimit::new(retention, now())) {
+            Ok(t) => t,
+            Err(e) => {
+                let _ = self.backend.set_note(GARBAGE_NOTE, "");
+                return Err(e);
+            }
+        };
+        if trimmed.entries > 0 {
+            self.backend.set_note(GARBAGE_NOTE, "")?;
+        }
         let files = self.remove_unused(trimmed.files)?;
         Ok((trimmed.entries, files))
     }
@@ -721,9 +755,10 @@ impl Store {
         self.collect_garbage().map(Some)
     }
 
-    /// What a clean-up depends on: the revision and the number of stored files.
+    /// What a clean-up depends on: the version of the server (which decides what
+    /// counts as used), the revision and the number of stored files.
     fn garbage_state(&self) -> io::Result<String> {
-        Ok(format!("{} {}", self.revision, self.backend.file_ids()?.len()))
+        Ok(format!("{} {} {}", env!("CARGO_PKG_VERSION"), self.revision, self.backend.file_ids()?.len()))
     }
 
     /// Inserts or replaces parts as one revision. Parts equal to the stored version

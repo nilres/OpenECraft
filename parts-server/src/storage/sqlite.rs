@@ -591,19 +591,32 @@ fn on_all_cores<S: Send>(
     let workers = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 16);
     let (send, receive) = std::sync::mpsc::sync_channel::<Vec<Vec<Value>>>(workers * 2);
     let receive = std::sync::Mutex::new(receive);
+    // Set by the first worker whose work fails: the reader then stops reading.
+    let failed = std::sync::atomic::AtomicBool::new(false);
     std::thread::scope(|s| {
         let handles: Vec<_> = (0..workers)
             .map(|_| {
                 s.spawn(|| -> io::Result<S> {
                     let mut state = init();
+                    let mut error = None;
                     loop {
                         // The lock is held only while waiting for the next batch.
                         let next = receive.lock().unwrap_or_else(|e| e.into_inner()).recv();
-                        let Ok(batch) = next else { return Ok(state) };
+                        let Ok(batch) = next else { break };
+                        // A worker that failed keeps taking batches until the reader
+                        // stops, so that the reader never waits for a full channel.
+                        if error.is_some() {
+                            continue;
+                        }
                         for row in batch {
-                            work(&mut state, row)?;
+                            if let Err(e) = work(&mut state, row) {
+                                failed.store(true, std::sync::atomic::Ordering::Relaxed);
+                                error = Some(e);
+                                break;
+                            }
                         }
                     }
+                    error.map_or(Ok(state), Err)
                 })
             })
             .collect();
@@ -613,9 +626,15 @@ fn on_all_cores<S: Send>(
             let mut batch = Vec::with_capacity(BATCH);
             while let Some(r) = rows.next().map_err(err)? {
                 batch.push((0..columns).map(|i| r.get::<_, Value>(i)).collect::<Result<Vec<_>, _>>().map_err(err)?);
-                if batch.len() == BATCH && send.send(std::mem::replace(&mut batch, Vec::with_capacity(BATCH))).is_err() {
-                    // Every worker stopped (with an error, returned below).
-                    return Ok(());
+                if batch.len() == BATCH {
+                    if failed.load(std::sync::atomic::Ordering::Relaxed) {
+                        // A worker failed: its error is returned below.
+                        return Ok(());
+                    }
+                    if send.send(std::mem::replace(&mut batch, Vec::with_capacity(BATCH))).is_err() {
+                        // Every worker stopped unexpectedly (returned below).
+                        return Ok(());
+                    }
                 }
             }
             if !batch.is_empty() {
