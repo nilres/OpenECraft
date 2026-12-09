@@ -465,3 +465,104 @@ fn a_project_file_that_cannot_be_read_is_told() {
     app.request_replace(&ctx, Replace::Path(missing.display().to_string()));
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
 }
+
+fn command_of_last_step(app: &App) -> String {
+    app.session.history.log().entries().last().unwrap().txn.command.clone()
+}
+
+#[test]
+fn adding_a_page_is_one_named_step_with_exact_undo_and_redo() {
+    let (mut app, _ctx) = demo_app();
+    app.session.page = 0;
+    let before = Project::clone(&app.session.prj);
+    let rev = app.session.history.rev;
+    app.add_page(PageKind::Cover);
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(command_of_last_step(&app), "add_page");
+    assert_eq!(app.session.prj.pages.len(), before.pages.len() + 1);
+    assert_eq!(app.session.page, 1, "the new page is shown");
+    assert_eq!(app.session.prj.pages[1].kind, PageKind::Cover);
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(Project::clone(&app.session.prj), before);
+    app.session.redo();
+    assert_eq!(Project::clone(&app.session.prj), after);
+}
+
+#[test]
+fn adding_plan_pages_is_one_named_step_and_an_unknown_building_changes_nothing() {
+    let (mut app, ctx) = demo_app();
+    let at = {
+        let prj = &mut app.session.prj;
+        let b = openecraft_core::panel::buildings::add_building(prj.legacy_mut(), "+H1").unwrap();
+        let level = prj.layout.buildings[b].levels[0].id;
+        let id = prj.legacy_mut().new_id();
+        prj.legacy_mut().layout.enclosures.push(openecraft_core::model::panel::Enclosure { id, name: "+ROOM1".into(), kind: openecraft_core::model::panel::EnclosureKind::Room, level, ..Default::default() });
+        prj.pages.len()
+    };
+    app.session.commit(true);
+    let before = Project::clone(&app.session.prj);
+    let rev = app.session.history.rev;
+    app.add_plan_pages(&ctx, "+NONE");
+    assert_eq!(app.session.history.rev, rev, "no step");
+    assert_eq!(Project::clone(&app.session.prj), before);
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
+    app.session.page = at - 1;
+    app.add_plan_pages(&ctx, "+H1");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(command_of_last_step(&app), "add_plan_pages");
+    assert_eq!(app.session.prj.pages.len(), at + 1);
+    assert_eq!(app.session.page, at, "the first new page is shown");
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(Project::clone(&app.session.prj), before);
+    app.session.redo();
+    assert_eq!(Project::clone(&app.session.prj), after);
+}
+
+/// A project with a PLC channel of the tag -A3 and no part on it, and the catalog part that owns the channel.
+fn with_unassigned_plc_part() -> (Project, PartsDb) {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    use openecraft_core::symlib::UserSymbol;
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    let mut prj = Project::new_default();
+    prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    let mut card = Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    (prj, PartsDb { parts: vec![card] })
+}
+
+#[test]
+fn opening_a_project_with_an_unassigned_plc_part_links_it_in_one_named_step() {
+    let (mut app, _ctx) = demo_app();
+    let (prj, db) = with_unassigned_plc_part();
+    app.parts_db = db;
+    app.replace_project(prj, None);
+    assert_eq!(app.session.prj.devices["-A3"].parts[0].number, "BEC.EL3174", "linked");
+    assert_eq!(command_of_last_step(&app), "link_unassigned_plc_parts");
+    assert!(app.session.dirty(), "changed by the link: unsaved");
+    assert!(app.session.can_undo());
+    // Nothing to link: no step, the project opens saved.
+    app.replace_project(Project::new_default(), None);
+    assert!(!app.session.can_undo());
+    assert!(!app.session.dirty());
+}
+
+#[test]
+fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    let (prj, db) = with_unassigned_plc_part();
+    openecraft_core::store::ProjectFolderStore::create(&index, &prj).unwrap();
+    assert!(openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project.devices.get("-A3").is_none_or(|d| d.parts.is_empty()));
+    let (mut app, _ctx) = demo_app();
+    app.parts_db = db;
+    app.replace_project(prj, Some(index.display().to_string()));
+    app.session.commit(true);
+    let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
+    let _ = std::fs::remove_dir_all(&dir);
+}

@@ -49,7 +49,6 @@ crates/openecraft-panes/src/app/templates_ui.rs 1
 crates/openecraft-panes/src/autosave.rs 1
 crates/openecraft-remote/src/remote.rs 2
 crates/openecraft-session/src/session.rs 9
-openecraft/src/app.rs 3
 openecraft/src/app/arrange_ui.rs 3
 openecraft/src/app/assistant_ui.rs 5
 openecraft/src/app/buildings_ui.rs 6

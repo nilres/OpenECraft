@@ -849,7 +849,10 @@ impl App {
                         if target.is_some() {
                             app.session.file_name = Some(io::short_name(&name).to_string());
                             app.session.work_on_copy();
-                            app.session.mark_saved();
+                            // A step of the open (links of PLC parts) stays unsaved.
+                            if !app.session.can_undo() {
+                                app.session.mark_saved();
+                            }
                         }
                         app.web_target = target;
                     });

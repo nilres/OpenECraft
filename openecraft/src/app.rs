@@ -1045,7 +1045,13 @@ impl App {
         }
         self.example = None;
         self.find_ui.clear_results();
-        parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
+        // One step when it links something (then the project is unsaved and a project folder writes the links): `can_undo` tells callers that mark it saved afterwards.
+        let parts_db = &self.parts_db;
+        // A file the engine refuses to diff (a number that is no number, written by hand) opens as it is.
+        let _ = edit_copy(&mut self.session, "link_unassigned_plc_parts", |prj| {
+            parts::link_unassigned_plc_parts(prj, parts_db, None);
+            Ok(())
+        });
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();
@@ -1152,16 +1158,32 @@ impl App {
 
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        self.session.page = ops::add_page(self.session.prj.legacy_mut(), kind, at);
-        self.editor.selection.clear();
-        self.show_pane(self.page_pane_id());
+        let mut page = at;
+        match edit_copy(&mut self.session, "add_page", |prj| {
+            page = ops::add_page(prj, kind, at);
+            Ok(())
+        }) {
+            Ok(()) => {
+                self.session.page = page;
+                self.editor.selection.clear();
+                self.show_pane(self.page_pane_id());
+            }
+            // The callers have no frame context: the refusal goes to the message log.
+            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+        }
     }
 
     /// The installation plan pages of the levels of a building that have none yet,
     /// after the page shown; the first of them is shown.
     fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        match openecraft_core::installation::add_plan_pages(self.session.prj.legacy_mut(), Some(building), Some(at)) {
+        let mut added = Vec::new();
+        match edit_copy(&mut self.session, "add_plan_pages", |prj| {
+            added = openecraft_core::installation::add_plan_pages(prj, Some(building), Some(at))?;
+            Ok(())
+        })
+        .map(|()| added)
+        {
             Ok(pages) => {
                 if let Some(first) = pages.first() {
                     self.session.page = *first;
