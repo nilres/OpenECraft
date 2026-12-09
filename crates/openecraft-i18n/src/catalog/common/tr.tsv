@@ -415,7 +415,10 @@ No scenario named {}	{} adlı senaryo yok
 No segment {}	{} segmenti yok
 No station {}	{} istasyonu yok
 No such PV array	Böyle bir PV dizisi yok
+No such building	Böyle bir bina yok
+No such level	Böyle bir kat yok
 No such page	Böyle bir sayfa yok
+No such roof	Böyle bir çatı yok
 No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
@@ -851,6 +854,7 @@ yes	evet
 {} does not stand on the floor: choose a part marked for floor mounting	{} zemine konmaz: zemine montaj için işaretlenmiş bir parça seçin
 {} exists already	{} zaten var
 {} exists already: pass overwrite to replace it	{} zaten var: değiştirmek için overwrite verin
+{} is missing at this revision	{} bu revizyonda yok
 {} is not a PNG or JPEG image	{} bir PNG veya JPEG görüntüsü değil
 {} is not defined	{} tanımlı değil
 {} mm	{} mm

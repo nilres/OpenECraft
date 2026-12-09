@@ -468,6 +468,7 @@ Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
+Library items	ライブラリ項目
 Line in the source language	ソース言語の行
 Line-to-line voltage in V	線間電圧 (V)
 Linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
@@ -500,6 +501,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	盤レイアウトのアイテムを取付順に位置、サイズ、部品、取付状況とともに一覧表示します
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します
@@ -706,6 +708,7 @@ Only lines without a translation into this language	この言語への翻訳が�
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
@@ -1103,6 +1106,7 @@ The first page number must not be negative	最初のページ番号に負の値�
 The format xlsx needs a path	形式 xlsx にはパスが必要です
 The items would leave the page	要素がページの外に出てしまいます
 The length must not be negative	長さに負の値は指定できません
+The library items of the project with their IDs and content hashes	プロジェクトのライブラリ項目とその ID およびコンテンツハッシュ
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
@@ -1177,6 +1181,7 @@ Unknown insulation: {}	不明な絶縁: {}
 Unknown jump style: {}	不明なジャンプスタイル: {}
 Unknown jumper kind: {}	不明なジャンパーの種類: {}
 Unknown jumping wire: {}	不明なジャンプする配線: {}
+Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown kind of mounting plane: {}	不明な取付面の種類: {}
 Unknown kind: {}	不明な種類: {}
 Unknown labels: {}	不明なラベル: {}

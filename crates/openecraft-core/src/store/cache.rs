@@ -1,0 +1,361 @@
+//! The open cache of a project folder (plan 3.27, section 2): `.cache/open-<key>.bin`, the project
+//! as its files gave it, in sections (`storage::sections`), with the stamps of the files it
+//! was read from. An open whose files all hold their stamps decodes the sections on all
+//! threads instead of reading and converting every file; any other reads the files.
+//!
+//! ```text
+//! OECOPEN\0                magic
+//! hash                     keyed BLAKE3 of everything after it (32 bytes)
+//! header length, header    JSON: cache format, program version, build ID, layouts,
+//!                          model format, codec, canonical folder path, parts and lengths
+//! parts                    the files (stamps, SHA-256 hashes, embedded files named),
+//!                          then the sections
+//! ```
+//!
+//! - A miss is never an error: another format, version, build ID, layout, codec or folder,
+//!   a hash that does not match (a cache damaged, cut short, or written by another user:
+//!   the hash is keyed by a secret of the user), or a section that does not decode reads
+//!   the files and writes the cache anew. `.cache/` ignores itself (its own `.gitignore`,
+//!   so an open changes no file git tracks), and archives and backups leave it out.
+//! - One file per user ([`Context::file`]): users of a folder on a share keep a cache each
+//!   instead of writing over each other's. Another build of the same user writes over it
+//!   (a miss for the other build). A write removes the cache files of other keys (other
+//!   users, computers, records made anew) not written for [`PRUNE_AFTER`].
+//! - Written through the file system layer, a temporary file of its own made anew and a
+//!   rename, never through a link; never by a read-only open. `.cache/` is made only for a
+//!   cache that is written. A build without a build ID writes and reads none ([`build_id`]).
+//! - Not in the cache: the graphics of the pages (their files are read with the sections)
+//!   and the embedded files (read from `documents/`).
+//!
+//! shortcut: written synchronously after an open from files and after a save; in the background at most once a minute is PR 4
+//! shortcut: one changed file reads every file; patching its section alone is PR 3
+
+use crate::fsys::FileSystem;
+use crate::model::{Project, FORMAT as MODEL_FORMAT};
+use crate::storage::sections::{self, Codec};
+use crate::storage::stamps::{self, Table};
+use crate::storage::{self, graphics};
+use crate::working_copy;
+use serde::{Deserialize, Serialize};
+use std::collections::{BTreeMap, BTreeSet};
+use std::fmt;
+use std::path::Path;
+use std::time::{Duration, SystemTime};
+
+/// The folder of the caches in a project folder.
+pub const DIR: &str = ".cache";
+/// What `.cache/.gitignore` holds: the folder ignores itself.
+const IGNORE_ALL: &[u8] = b"*\n";
+const MAGIC: &[u8; 8] = b"OECOPEN\0";
+/// Version of the layout of the cache file: a cache of another one is a miss.
+pub const FORMAT: u32 = 1;
+/// The codec this build writes.
+pub const CODEC: Codec = Codec::Json;
+/// The context of the key derived from the user's secret (BLAKE3 `derive_key`).
+const KEY_CONTEXT: &str = "OpenECraft 2026-12-07 open cache key";
+const HASH_LEN: usize = 32;
+/// The part of the files the sections came from.
+const FILES_PART: &str = "files";
+/// The age after which a write removes the cache files of other keys and the temporary
+/// files a write left in `.cache/` (the caches of co-workers who open the folder stay).
+pub const PRUNE_AFTER: Duration = Duration::from_secs(30 * 86_400);
+
+/// What tells this build from others that may read the model another way: the variable
+/// `OPENECRAFT_BUILD_ID` of the build (CI, the Docker images and the installer scripts set
+/// the commit). A build without one keeps no cache: the version alone does not tell two
+/// builds of other code apart.
+pub fn build_id() -> Option<&'static str> {
+    build_id_of(option_env!("OPENECRAFT_BUILD_ID"))
+}
+
+/// The build ID `raw` the build was given: none when empty.
+fn build_id_of(raw: Option<&'static str>) -> Option<&'static str> {
+    raw.filter(|id| !id.trim().is_empty())
+}
+
+/// Who a cache is for: the key of its hash, from a secret of the user, and the build.
+#[derive(Clone)]
+pub struct Context {
+    key: [u8; 32],
+    build: String,
+}
+
+impl fmt::Debug for Context {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Context").field("build", &self.build).finish_non_exhaustive()
+    }
+}
+
+impl Context {
+    /// The context of the user with `secret` and the build `build`.
+    pub fn new(secret: &[u8], build: &str) -> Context {
+        Context { key: blake3::derive_key(KEY_CONTEXT, secret), build: build.to_string() }
+    }
+
+    /// The context of the build `build` and the user of the computer's record
+    /// (`working_copy::Installed::secret`); none without a build ID or a kept record
+    /// (`layout::CacheFor::Installed`). Takes the record: never call it while the record is
+    /// held (`working_copy::with_installed`).
+    pub(crate) fn installed_as(build: Option<&str>) -> Option<Context> {
+        let build = build?;
+        let secret = working_copy::with_installed(|record| record.secret().map(str::to_string)).flatten()?;
+        Some(Context::new(secret.as_bytes(), build))
+    }
+
+    /// The cache file of this context in a project folder, `.cache/open-<key>.bin`, named by
+    /// a hash of its key.
+    pub fn file(&self) -> String {
+        format!("{DIR}/open-{}.bin", &blake3::hash(&self.key).to_hex()[..8])
+    }
+}
+
+#[derive(Debug, PartialEq, Serialize, Deserialize)]
+struct Header {
+    format: u32,
+    version: String,
+    build: String,
+    layout: u32,
+    folder_layout: u32,
+    model_format: u32,
+    codec: Codec,
+    folder: String,
+    parts: Vec<(String, u64)>,
+}
+
+/// The files of the folder the sections came from.
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+pub struct Files {
+    /// The stamps of the files read, by path in the folder (`documents/` by name: no hash).
+    pub stamps: Table,
+    /// Their SHA-256 hashes, for the record of the builds before BLAKE3.
+    pub sha256: BTreeMap<String, String>,
+    /// The embedded files the sections name (`files/<hash>.<ext>`).
+    pub documents: BTreeSet<String>,
+}
+
+/// A cache read and checked: its header fits this build, the folder and the user.
+pub struct Cached {
+    pub files: Files,
+    codec: Codec,
+    bytes: Vec<u8>,
+    /// The sections: name and place in `bytes`.
+    sections: Vec<(String, std::ops::Range<usize>)>,
+}
+
+/// The canonical path of the folder `dir`, as the header names it.
+fn folder_name(fs: &dyn FileSystem, dir: &Path) -> String {
+    fs.canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()).display().to_string()
+}
+
+/// Reads the cache of the folder `dir` of the folder layout `folder_layout`; the error says
+/// why it does not fit (a miss, never shown).
+pub fn read(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32) -> Result<Cached, String> {
+    let bytes = fs.read(&dir.join(ctx.file())).map_err(|e| e.to_string())?;
+    let start = MAGIC.len() + HASH_LEN;
+    if bytes.len() < start + 4 || !bytes.starts_with(MAGIC) {
+        return Err("no open cache".into());
+    }
+    if blake3::keyed_hash(&ctx.key, &bytes[start..]).as_bytes() != &bytes[MAGIC.len()..start] {
+        return Err("the hash does not match".into());
+    }
+    let len = u32::from_le_bytes(bytes[start..start + 4].try_into().unwrap_or_default()) as usize;
+    let at = start + 4;
+    let header: Header = bytes.get(at..at + len).ok_or("cut short").and_then(|h| serde_json::from_slice(h).map_err(|_| "no header"))?;
+    let expected = Header { parts: header.parts.clone(), codec: header.codec, ..header_of(fs, dir, ctx, folder_layout) };
+    if header != expected {
+        return Err(format!("written for another build, layout or folder: {header:?}"));
+    }
+    let mut parts = Vec::new();
+    let mut from = at + len;
+    for (name, len) in &header.parts {
+        let to = usize::try_from(*len).ok().and_then(|len| from.checked_add(len)).filter(|to| *to <= bytes.len()).ok_or("cut short")?;
+        parts.push((name.clone(), from..to));
+        from = to;
+    }
+    if from != bytes.len() {
+        return Err("longer than its parts".into());
+    }
+    let mut parts = parts.into_iter();
+    let files = match parts.next() {
+        Some((name, range)) if name == FILES_PART => header.codec.decode::<Files>(&bytes[range])?,
+        _ => return Err("no files".into()),
+    };
+    Ok(Cached { files, codec: header.codec, bytes, sections: parts.collect() })
+}
+
+/// The header of a cache of the folder `dir` written now, without its parts.
+fn header_of(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32) -> Header {
+    Header {
+        format: FORMAT,
+        version: env!("CARGO_PKG_VERSION").into(),
+        build: ctx.build.clone(),
+        layout: storage::LAYOUT,
+        folder_layout,
+        model_format: MODEL_FORMAT,
+        codec: CODEC,
+        folder: folder_name(fs, dir),
+        parts: Vec::new(),
+    }
+}
+
+impl Cached {
+    /// The project of the sections with the graphics files of its pages and the embedded
+    /// files it names, read from the folder `dir`: a graphics file must hold the hash of its
+    /// stamp. An embedded file that is not there is left out (`sections::decode` fails for
+    /// one the project needs). Also gives the embedded files read (`documents/<name>`).
+    pub fn project(&self, fs: &dyn FileSystem, dir: &Path) -> Result<(Project, BTreeSet<String>), String> {
+        let sections: Vec<(&str, &[u8])> = self.sections.iter().map(|(name, range)| (name.as_str(), &self.bytes[range.clone()])).collect();
+        let drawn: Vec<(String, String)> = sections
+            .iter()
+            .filter(|(name, _)| *name != sections::REST)
+            .filter_map(|(name, _)| Some((name.to_string(), graphics::path(sections::page_id(name)?))))
+            .filter(|(_, file)| self.files.stamps.contains_key(file))
+            .collect();
+        let read = crate::parallel::par_map(&drawn, |(page, file)| -> Result<(String, Vec<u8>), String> {
+            let content = fs.read(&dir.join(file)).map_err(|e| e.to_string())?;
+            if self.files.stamps.get(file).is_none_or(|stamp| stamp.hash != stamps::hash(&content)) {
+                return Err(format!("{file} changed"));
+            }
+            Ok((page.clone(), content))
+        });
+        let drawn: BTreeMap<String, Vec<u8>> = read.into_iter().collect::<Result<_, _>>()?;
+        let mut named: BTreeSet<String> = self.files.documents.clone();
+        for content in drawn.values() {
+            named.extend(storage::named_embedded(content));
+        }
+        named.retain(|path| path.strip_prefix(storage::EMBEDDED).is_some_and(storage::is_embedded_name));
+        let mut documents = BTreeMap::new();
+        for path in &named {
+            let name = path.strip_prefix(storage::EMBEDDED).unwrap_or(path);
+            if let Ok(content) = fs.read(&dir.join(super::layout::DOCUMENTS).join(name)) {
+                documents.insert(path.clone(), content);
+            }
+        }
+        let project = sections::decode(&sections, self.codec, &drawn, &documents)?;
+        Ok((project, documents.keys().map(|path| path.strip_prefix(storage::EMBEDDED).unwrap_or(path).to_string()).collect()))
+    }
+
+    /// Writes this cache again with the files `files` (stamps taken anew, the same hashes) and
+    /// the same sections.
+    pub fn restamp(&self, fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, files: Files) -> Result<(), String> {
+        let files = Files { documents: self.files.documents.clone(), ..files };
+        let sections = self.sections.iter().map(|(name, range)| (name.clone(), self.bytes[range.clone()].to_vec()));
+        write_parts(fs, dir, ctx, folder_layout, self.codec, &files, sections.collect())
+    }
+}
+
+/// Writes the cache of `prj`, read from the files `files` of the folder `dir` (stamps and
+/// SHA-256 hashes; the embedded files are added), through a temporary file and a rename.
+/// Returns whether it was written: a project whose pages share an id has none, nor one with
+/// an embedded file the files hold under another name than its content gives.
+pub fn write(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, prj: &mut Project, files: Files) -> Result<bool, String> {
+    let Some(encoded) = sections::encode(prj, CODEC)? else { return Ok(false) };
+    // A document read from a file of another name than its content gives
+    // (`storage::embedded_path`), which the cache would look for: none.
+    let read = |path: &String| path.strip_prefix(storage::EMBEDDED).is_some_and(|name| files.stamps.contains_key(&format!("{}/{name}", super::layout::DOCUMENTS)));
+    if !encoded.documents.iter().all(read) {
+        return Ok(false);
+    }
+    let files = Files { documents: encoded.documents, ..files };
+    write_parts(fs, dir, ctx, folder_layout, CODEC, &files, encoded.sections)?;
+    Ok(true)
+}
+
+/// Writes the cache of the files `files` and the sections `sections` in `codec`.
+fn write_parts(fs: &dyn FileSystem, dir: &Path, ctx: &Context, folder_layout: u32, codec: Codec, files: &Files, sections: Vec<(String, Vec<u8>)>) -> Result<(), String> {
+    let mut parts = vec![(FILES_PART.to_string(), codec.encode(files)?)];
+    parts.extend(sections);
+    let header = Header { codec, parts: parts.iter().map(|(name, bytes)| (name.clone(), bytes.len() as u64)).collect(), ..header_of(fs, dir, ctx, folder_layout) };
+    let header = serde_json::to_vec(&header).map_err(|e| e.to_string())?;
+    let mut body = Vec::with_capacity(4 + header.len() + parts.iter().map(|(_, b)| b.len()).sum::<usize>());
+    body.extend_from_slice(&u32::try_from(header.len()).map_err(|e| e.to_string())?.to_le_bytes());
+    body.extend_from_slice(&header);
+    for (_, bytes) in &parts {
+        body.extend_from_slice(bytes);
+    }
+    let mut out = Vec::with_capacity(MAGIC.len() + HASH_LEN + body.len());
+    out.extend_from_slice(MAGIC);
+    out.extend_from_slice(blake3::keyed_hash(&ctx.key, &body).as_bytes());
+    out.extend_from_slice(&body);
+    make_dir(fs, dir)?;
+    let ignore = Path::new(DIR).join(".gitignore");
+    if !fs.is_file(&dir.join(&ignore)) {
+        put(fs, dir, &ignore, IGNORE_ALL)?;
+    }
+    put(fs, dir, Path::new(&ctx.file()), &out)?;
+    prune(fs, dir, &ctx.file());
+    Ok(())
+}
+
+/// Removes the files of `.cache/` in the folder `dir` beside `own`, the cache just written,
+/// that were not written for [`PRUNE_AFTER`]: the caches of other keys and the temporary
+/// files of writes that failed. The age is measured by the time of `own`, a time of the
+/// file system, never the clock.
+fn prune(fs: &dyn FileSystem, dir: &Path, own: &str) {
+    let Some(edge) = fs.stat(&dir.join(own)).ok().and_then(|s| s.modified).and_then(|now| now.checked_sub(PRUNE_AFTER)) else { return };
+    let own = Path::new(own).file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    for entry in fs.list(&dir.join(DIR)).unwrap_or_default() {
+        let kept = (entry.name.starts_with("open-") && entry.name.ends_with(".bin")) || entry.name.ends_with(".tmp");
+        if kept && entry.name != own && !entry.stat.is_dir && entry.stat.modified.is_some_and(|time| time < edge) {
+            let _ = fs.remove_file(&entry.path);
+        }
+    }
+}
+
+/// Makes `.cache/` in the folder `dir` unless it is there; whether it was made. A `.cache`
+/// that is a link is refused: the cache never writes through a link the folder holds.
+fn make_dir(fs: &dyn FileSystem, dir: &Path) -> Result<bool, String> {
+    let cache = dir.join(DIR);
+    if fs.link_target(&cache).is_some() {
+        return Err(format!("{} is a link", cache.display()));
+    }
+    if fs.is_dir(&cache) {
+        return Ok(false);
+    }
+    fs.create_dir_all(&cache).map_err(|e| e.to_string())?;
+    Ok(true)
+}
+
+/// Writes the file `rel` of the folder `dir` through a temporary file of this write, made
+/// anew (`create_new`: never through a link at its name; another program writing the same
+/// file has its own), and a rename, which replaces a link at `rel` instead of writing
+/// through it.
+fn put(fs: &dyn FileSystem, dir: &Path, rel: &Path, bytes: &[u8]) -> Result<(), String> {
+    let path = dir.join(rel);
+    let mut tmp = path.clone().into_os_string();
+    tmp.push(format!(".{:016x}.tmp", fs.nonce()));
+    let tmp = std::path::PathBuf::from(tmp);
+    fs.create_new(&tmp, bytes).and_then(|()| fs.rename(&tmp, &path)).map_err(|e| {
+        let _ = fs.remove_file(&tmp);
+        e.to_string()
+    })
+}
+
+/// The time of the file system now in the folder `dir` (`stamps::now` in `.cache/`, which
+/// git ignores): taken before the files are listed (an open) or after they were written (a
+/// save) for the stamps of a cache. Also says whether `.cache/` was made for it: an open or
+/// save that then writes no cache removes it again ([`unmake`]).
+pub fn clock(fs: &dyn FileSystem, dir: &Path) -> Option<(SystemTime, bool)> {
+    let made = make_dir(fs, dir).ok()?;
+    let now = stamps::now(fs, &dir.join(DIR));
+    if now.is_none() && made {
+        unmake(fs, dir);
+    }
+    Some((now?, made))
+}
+
+/// Removes `.cache/` of the folder `dir` when it is empty: [`clock`] made it, and no cache
+/// was written.
+pub fn unmake(fs: &dyn FileSystem, dir: &Path) {
+    let _ = fs.remove_dir(&dir.join(DIR));
+}
+
+/// Says what the cache did when `OPENECRAFT_CACHE_LOG` is set (on the error output).
+pub fn log(dir: &Path, what: &str) {
+    if std::env::var_os("OPENECRAFT_CACHE_LOG").is_some() {
+        eprintln!("open cache of {}: {what}", dir.display());
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,10 +1,11 @@
 //! The AI assistant pane: a chat with the model of a service the user connects, which
 //! reads the project with the tools of the plugins and changes it once the user
-//! allowed it. Every request is one undo step and can be taken back from the chat
-//! (Restore). The agent program of a subscription (Claude Code, Codex, Gemini CLI)
-//! runs a request itself and reaches the project through an endpoint of its own, whose
-//! changes wait here too. The settings page connects services and the MCP endpoint
-//! through which agents on this computer use the open project.
+//! allowed it. Every change of a tool is an undo step of its own; a request can be
+//! taken back from the chat (Restore). The agent program of a subscription (Claude
+//! Code, Codex, Gemini CLI) runs a request itself and reaches the project through an
+//! endpoint of its own, whose changes wait here too. The settings page connects
+//! services and the MCP endpoint through which agents on this computer use the open
+//! project.
 
 use egui::RichText;
 use openecraft_assistant::agent::Allow;

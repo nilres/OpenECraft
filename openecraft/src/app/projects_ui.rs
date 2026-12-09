@@ -15,6 +15,7 @@ impl App {
     pub(super) fn projects_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let mut action = None;
+        let mut typed = Vec::new();
         ui.scope(|ui| {
             ui.horizontal(|ui| {
                 let st = &mut self.projects_ui;
@@ -28,11 +29,15 @@ impl App {
             action = match self.projects_ui.tab {
                 Tab::Database => self.database_tab(ui),
                 Tab::Subprojects => self.subprojects_tab(ui),
-                Tab::Options => self.options_tab(ui),
+                Tab::Options => self.options_tab(ui, &mut typed),
                 Tab::Archive => self.archive_tab(ui),
                 Tab::Verification => self.verification_tab(ui),
             };
         });
+        // The typing first: a click after it commits it as a step of its own.
+        if let Err(e) = open_model_options(&mut self.session, &typed) {
+            self.notify(ctx, e);
+        }
         match action {
             // Like a recent file: the questions about unsaved changes and an older format first.
             Some(Action::Open(path)) => self.request_replace(ctx, super::Replace::Path(path)),
@@ -55,8 +60,27 @@ impl App {
                 self.export_bytes(ctx, self.suggested_name(archive::ARCHIVE_EXT), (tr("OpenECraft project archive"), archive::ARCHIVE_EXT), &bytes);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
+            Some(Action::Step(step)) => self.run_projects_step(ctx, step),
             None => {}
         }
+    }
+
+    /// Runs the click `step` of the pane; one refused changes nothing and keeps what the pane shows.
+    fn run_projects_step(&mut self, ctx: &egui::Context, step: Step) {
+        let define = matches!(step, Step::Define(_));
+        match projects_step(&mut self.session, &self.plugins, step) {
+            Ok(Done::Switched(n)) => self.notify(ctx, tr_fmt!("{} options switched", n)),
+            Ok(Done::Repaired(repaired)) => {
+                self.projects_ui.repaired = repaired;
+                self.projects_ui.result = Some(verify::verify_with(&self.session.prj, &openecraft_analysis::checked_analysis(&self.session.prj)));
+            }
+            Ok(_) if define => self.projects_ui.new_option.clear(),
+            Ok(_) => {}
+            Err(e) => self.notify(ctx, e),
+        }
+        // Hidden objects can no longer be selected.
+        let prj = &self.session.prj;
+        self.editor.selection.retain(|id| options::in_pages(prj, *id));
     }
 
     // --------------------------------------------------------------- database
@@ -240,8 +264,9 @@ impl App {
             let name = io::short_name(&path).to_string();
             // The open project is changed in the editor (one undo step), not in its file.
             if self.session.file_name.as_deref() == Some(path.as_str()) {
-                match b.apply(self.session.prj.legacy_mut()) {
-                    Ok(c) => log.push(tr_fmt!("{}: {} changes in the open project (not saved yet)", name, c.len())),
+                match projects_step(&mut self.session, &self.plugins, Step::Batch(b.clone())) {
+                    Ok(Done::Changes(c)) => log.push(tr_fmt!("{}: {} changes in the open project (not saved yet)", name, c)),
+                    Ok(_) => {}
                     Err(e) => log.push(format!("{name}: {e}")),
                 }
                 continue;
@@ -271,6 +296,7 @@ impl App {
         }
         let page_name = |id: &u64| self.session.prj.pages.iter().find(|p| p.id == *id).map(|p| p.name.clone()).unwrap_or_else(|| "?".into());
         let mut discard = None;
+        let on = commands_on(&self.plugins);
         if self.session.prj.subprojects.children.is_empty() {
             ui.label(tr("No subprojects were taken out of this project."));
         } else {
@@ -284,7 +310,7 @@ impl App {
                     ui.label(c.pages.iter().map(page_name).collect::<Vec<_>>().join(", "));
                     if c.out {
                         ui.label(tr_fmt!("Out since {} (pages locked)", c.exported));
-                        if ui.button(tr("Discard")).on_hover_text(tr("Gives up a subproject: its pages are unlocked again")).clicked() {
+                        if ui.add_enabled(on, egui::Button::new(tr("Discard"))).on_hover_text(tr("Gives up a subproject: its pages are unlocked again")).on_disabled_hover_text(plugin_off()).clicked() {
                             discard = Some(c.name.clone());
                         }
                     } else {
@@ -294,11 +320,6 @@ impl App {
                     ui.end_row();
                 }
             });
-        }
-        if let Some(name) = discard {
-            if let Err(e) = subproject::discard(self.session.prj.legacy_mut(), &name) {
-                action = Some(Action::Notify(e));
-            }
         }
         if ui.button(tr("Insert edited subproject…")).on_hover_text(tr("Its pages replace the pages taken out")).clicked() {
             action = Some(Action::Insert);
@@ -343,21 +364,29 @@ impl App {
         if ui.add_enabled(n > 0 && !st.sub_name.trim().is_empty(), egui::Button::new(tr_fmt!("Take out {} pages…", n))).clicked() {
             action = Some(Action::Extract);
         }
+        if let Some(name) = discard {
+            action = Some(Action::Step(Step::Discard(name)));
+        }
         action
     }
 
     fn extract_subproject(&mut self, ctx: &egui::Context) {
         let st = &self.projects_ui;
         let pages: Vec<u64> = self.session.prj.pages.iter().filter(|p| st.sub_pages.contains(&p.id)).map(|p| p.id).collect();
+        let date = fs::today();
+        // The file first, from a copy; the project takes the pages out (the same step on it) once the file is saved.
         let mut edited = self.session.prj.clone();
-        let sub = match subproject::extract(&mut edited, &st.sub_name, &st.sub_description, &pages, &fs::today()) {
+        let sub = match subproject::extract(&mut edited, &st.sub_name, &st.sub_description, &pages, &date) {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
         let name: String = st.sub_name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
         match self.io.save_as(&format!("{name}.{}", crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
             Ok(Some(path)) => {
-                *self.session.prj.legacy_mut() = edited;
+                let step = Step::Extract { name: st.sub_name.clone(), description: st.sub_description.clone(), pages, date };
+                if let Err(e) = projects_step(&mut self.session, &self.plugins, step) {
+                    return self.notify_error(ctx, e);
+                }
                 self.projects_ui.sub_pages.clear();
                 self.notify(ctx, tr_fmt!("Subproject saved as {}: its pages are locked until it is inserted", io::short_name(&path)));
             }
@@ -367,107 +396,94 @@ impl App {
     }
 
     pub(super) fn insert_subproject(&mut self, ctx: &egui::Context, loaded: &io::Loaded) {
-        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, _, _)| subproject::insert(self.session.prj.legacy_mut(), &sub, &fs::today()));
+        let result = io::read_project(&loaded.name, &loaded.bytes).and_then(|(sub, _, _)| projects_step(&mut self.session, &self.plugins, Step::Insert(Box::new(sub), fs::today())));
         match result {
-            Ok(r) => {
+            Ok(Done::Inserted(r)) => {
                 self.editor.selection.clear();
                 let msg = tr_fmt!("Subproject {} inserted: {} pages replaced by {}", r.name, r.pages_removed, r.pages_inserted);
                 self.notify(ctx, msg);
             }
+            Ok(_) => {}
             Err(e) => self.notify_error(ctx, e),
         }
     }
 
     // ----------------------------------------------------------------- options
 
-    fn options_tab(&mut self, ui: &mut egui::Ui) -> Option<Action> {
-        let mut action = None;
+    /// Draws the model options; the descriptions and conditions as typed go to `typed`, applied after drawing.
+    fn options_tab(&mut self, ui: &mut egui::Ui, typed: &mut Vec<OptionFields>) -> Option<Action> {
+        let mut step = None;
         ui.label(tr("Content of an inactive option is hidden: it is not drawn, evaluated, reported or exported."));
         let page_id = self.session.prj.pages.get(self.session.page).map(|p| p.id).unwrap_or(0);
         let selection: Vec<u64> = self.editor.selection.iter().copied().collect();
         if let Some(o) = self.session.prj.model_options.option_of(page_id) {
             ui.label(tr_fmt!("The current page belongs to option {}.", o.name));
         }
-        let mut set_active = None;
-        let mut assign = None;
-        let mut remove = None;
-        let config = self.session.prj.configuration.clone();
-        let names: Vec<String> = self.session.prj.model_options.options.iter().map(|o| o.name.clone()).collect();
+        let on = commands_on(&self.plugins);
+        let off = plugin_off();
+        // Why a control is greyed out when the plugin is off; otherwise its own reason shows (or none).
+        let why = |r: egui::Response| if on { r } else { r.on_disabled_hover_text(off) };
+        let prj = &self.session.prj;
+        let config = &prj.configuration;
         egui::Grid::new("model_options").striped(true).num_columns(6).show(ui, |ui| {
             for h in [tr("Active"), tr("Name"), tr("Description"), tr("Condition"), tr("Content"), ""] {
                 ui.strong(h);
             }
             ui.end_row();
-            for (i, name) in names.iter().enumerate() {
-                let pages = options::page_count(&self.session.prj, &self.session.prj.model_options.options[i]);
-                let o = &mut self.session.prj.legacy_mut().model_options.options[i];
+            for (i, o) in prj.model_options.options.iter().enumerate() {
+                let pages = options::page_count(prj, o);
+                let mut fields = OptionFields { row: i, name: o.name.clone(), description: o.description.clone(), condition: o.condition.clone() };
                 let mut active = o.active;
                 let by_hand = o.condition.trim().is_empty();
-                if ui.add_enabled(by_hand, egui::Checkbox::new(&mut active, "")).on_disabled_hover_text(tr("Follows its condition: use Apply conditions")).changed() {
-                    set_active = Some((name.clone(), active));
+                let r = ui.add_enabled(by_hand && on, egui::Checkbox::new(&mut active, ""));
+                if r.on_disabled_hover_text(if on { tr("Follows its condition: use Apply conditions") } else { off }).changed() {
+                    step = Some(Step::SetActive(o.name.clone(), active));
                 }
-                ui.label(name);
-                ui.add(egui::TextEdit::singleline(&mut o.description).desired_width(180.0));
-                let r = ui.add(egui::TextEdit::singleline(&mut o.condition).hint_text(tr("HEATER=yes")).desired_width(140.0));
-                if !o.condition.trim().is_empty() {
-                    if let Err(e) = config.holds(&o.condition) {
+                ui.label(&o.name);
+                why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.description).desired_width(180.0)));
+                let r = why(ui.add_enabled(on, egui::TextEdit::singleline(&mut fields.condition).hint_text(tr("HEATER=yes")).desired_width(140.0)));
+                if !fields.condition.trim().is_empty() {
+                    if let Err(e) = config.holds(&fields.condition) {
                         r.on_hover_text(e);
                         ui.colored_label(crate::style::error(), "⚠");
                     }
                 }
                 ui.label(tr_fmt!("{} objects, {} pages", o.members.len(), pages));
                 ui.horizontal(|ui| {
-                    if ui.add_enabled(!selection.is_empty(), egui::Button::new(tr("Assign selection"))).clicked() {
-                        assign = Some((name.clone(), selection.clone()));
+                    if why(ui.add_enabled(on && !selection.is_empty(), egui::Button::new(tr("Assign selection")))).clicked() {
+                        step = Some(Step::Assign(o.name.clone(), selection.clone()));
                     }
-                    if ui.button(tr("Assign page")).on_hover_text(tr("Makes the current page content of the option")).clicked() {
-                        assign = Some((name.clone(), vec![page_id]));
+                    if ui.add_enabled(on, egui::Button::new(tr("Assign page"))).on_hover_text(tr("Makes the current page content of the option")).on_disabled_hover_text(off).clicked() {
+                        step = Some(Step::Assign(o.name.clone(), vec![page_id]));
                     }
-                    if icons::button(ui, Icon::Delete, tr("Removes the option; its content stays in the project")).clicked() {
-                        remove = Some(name.clone());
+                    if ui.add_enabled_ui(on, |ui| icons::button(ui, Icon::Delete, tr("Removes the option; its content stays in the project"))).inner.on_disabled_hover_text(off).clicked() {
+                        step = Some(Step::Remove(o.name.clone()));
                     }
                 });
+                typed.push(fields);
                 ui.end_row();
             }
         });
         let st = &mut self.projects_ui;
         ui.horizontal(|ui| {
             ui.add(egui::TextEdit::singleline(&mut st.new_option).hint_text(tr("New option")).desired_width(160.0));
-            if ui.add_enabled_ui(!st.new_option.trim().is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner.clicked() {
-                match options::define(self.session.prj.legacy_mut(), &st.new_option, "", "") {
-                    Ok(()) => st.new_option.clear(),
-                    Err(e) => action = Some(Action::Notify(e)),
-                }
+            if why(ui.add_enabled_ui(on && !st.new_option.trim().is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner).clicked() {
+                step = Some(Step::Define(st.new_option.clone()));
             }
-            if ui.add_enabled(!selection.is_empty(), egui::Button::new(tr("Take selection out of its option"))).clicked() {
-                options::unassign(self.session.prj.legacy_mut(), &selection);
+            if why(ui.add_enabled(on && !selection.is_empty(), egui::Button::new(tr("Take selection out of its option")))).clicked() {
+                step = Some(Step::Unassign(selection.clone()));
             }
-            if ui.button(tr("Take page out of its option")).clicked() {
-                options::unassign(self.session.prj.legacy_mut(), &[page_id]);
+            if ui.add_enabled(on, egui::Button::new(tr("Take page out of its option"))).on_disabled_hover_text(off).clicked() {
+                step = Some(Step::Unassign(vec![page_id]));
             }
-            if ui.button(tr("Apply conditions")).on_hover_text(tr("Switches the options with a condition by the configurator options")).clicked() {
-                match options::apply_conditions(self.session.prj.legacy_mut()) {
-                    Ok(s) => action = Some(Action::Notify(tr_fmt!("{} options switched", s.len()))),
-                    Err(e) => action = Some(Action::Notify(e)),
-                }
+            if ui.add_enabled(on, egui::Button::new(tr("Apply conditions"))).on_hover_text(tr("Switches the options with a condition by the configurator options")).on_disabled_hover_text(off).clicked() {
+                step = Some(Step::ApplyConditions);
             }
         });
-        let result = if let Some((name, active)) = set_active {
-            options::set_active(self.session.prj.legacy_mut(), &name, active).map(|_| ())
-        } else if let Some((name, ids)) = assign {
-            options::assign(self.session.prj.legacy_mut(), &name, &ids).map(|_| ())
-        } else if let Some(name) = remove {
-            options::remove(self.session.prj.legacy_mut(), &name)
-        } else {
-            Ok(())
-        };
-        if let Err(e) = result {
-            action = Some(Action::Notify(e));
-        }
         // Hidden objects can no longer be selected.
         let prj = &self.session.prj;
         self.editor.selection.retain(|id| options::in_pages(prj, *id));
-        action
+        step.map(Action::Step)
     }
 
     // ----------------------------------------------------------------- archive
@@ -508,9 +524,10 @@ impl App {
                 self.projects_ui.repaired.clear();
             }
             let repairable = self.projects_ui.result.as_ref().map_or(0, |v| v.repairable());
-            if ui.add_enabled(repairable > 0, egui::Button::new(tr_fmt!("Repair {} findings", repairable))).clicked() {
-                self.projects_ui.repaired = verify::repair(self.session.prj.legacy_mut());
-                self.projects_ui.result = Some(verify::verify_with(&self.session.prj, &openecraft_analysis::checked_analysis(&self.session.prj)));
+            let on = commands_on(&self.plugins);
+            let r = ui.add_enabled(on && repairable > 0, egui::Button::new(tr_fmt!("Repair {} findings", repairable)));
+            if (if on { r } else { r.on_disabled_hover_text(plugin_off()) }).clicked() {
+                action = Some(Action::Step(Step::Repair));
             }
         });
         let st = &self.projects_ui;
@@ -548,3 +565,6 @@ impl App {
         action
     }
 }
+
+#[cfg(test)]
+mod tests;

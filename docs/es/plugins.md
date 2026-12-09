@@ -61,7 +61,7 @@ comprobaciones del diseño del armario, fabricación del armario, ciclo de vida 
 artículos, y un plugin por área de comandos de proyecto (páginas, hojas, dibujo, cajas de
 dispositivo, dispositivos, conectores, PLC, potenciales, ingeniería de procesos, esquemas
 unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, bastidores de 19 pulgadas, tendido, cableado
-de campo, cableado, mazos, integración, idiomas, estructura, propiedades, configurador,
+de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
 `COMMANDS` de `Spec` (`builtin/<area>.rs`); la línea de comandos y el servidor MCP los
 ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las propias
@@ -927,3 +927,46 @@ Una ruta de propiedad nombra una propiedad de un objeto: `device.rated_power` (n
 ```
 
 Cada resultado tiene `object` (como lo lee `get_properties`), `title` y `value`. `define_property` admite también `id` (cambiar esa propiedad), `kinds` (clases de objeto separadas por comas), `unit_group` (p. ej. `power`), `bounds` (`min..max`) y `pattern`, y el tipo `quantity`; `list_property_definitions` muestra `id`, `kinds` y `unit_group`; `rename_property` da una nueva clave a una propiedad de usuario y conserva su `id`, valores y ubicaciones. Las adiciones son compatibles hacia atrás; `API_VERSION` no cambia. Ampliación posterior: `define_property` acepta `overrides` (los niveles en los que se puede fijar un valor, separados por comas: `project`, `function`, `object`; todos por defecto, `library` para ninguno), `set_properties` y `define_function` rechazan un valor en un nivel no permitido, `set_project_defaults` fija valores para todo el proyecto (el nivel entre la pieza y el valor por defecto de la definición; `get_properties` muestra `origin` `project` y `overridden`), y `reset_property` elimina el valor de un objeto para que se muestre de nuevo el heredado. Propiedades de bloque: `define_property` acepta `format` (el texto de un formato que calcula el valor, en el lenguaje de formatos; una nueva definición sin `format` conserva el formato, un texto vacío lo elimina), `list_property_definitions` lo muestra, `get_properties` muestra `error` donde un formato falla (el valor es entonces `#ERR`), y el comando `eval_format` (`object`, `text`) devuelve el valor como `text`, su `type`, los `steps` dados, las propiedades leídas `reads` y los `errors`. El comando `check_format` (`text`, `class` de la propiedad, `device` por defecto) comprueba el texto de un formato sin evaluarlo: `ok`, los `errors` (un error de sintaxis con su posición, un nombre que ninguna propiedad tiene), las propiedades leídas `reads` y su `cost`, los pasos estimados (el camino más largo por el formato compilado; una ruta que pasa por un conjunto cuenta con el tamaño que el conjunto puede tener en el proyecto); `expensive` dice que el coste supera el `limit` de 2000 pasos, lo que la comprobación `expensive_formats` señala para los formatos de las definiciones de propiedades. Cada formato se ejecuta compilado y su programa se guarda según el texto enlazado. Un valor puesto en un nivel de sustitución que la definición permite prevalece sobre el formato; sin uno (`overrides` `library`), `set_properties` lo rechaza. Los formatos que se leen entre sí comparten un presupuesto de 10000 pasos y se anidan como máximo 16 niveles; un ciclo da un error a cada propiedad que lo forma. Expresiones regulares y tablas de sustitución: los formatos tienen `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` y `regex_captures` (también patrones con referencias inversas y aserciones de contexto; un patrón que retrocede más allá de los pasos restantes da el error de un formato que supera su presupuesto) y `replace(value, table)`. Los comandos `define_replacement_table` (`name`, `entries` como objeto de valores y los textos que los sustituyen, `level` `project` o `global`, `fallback`) y `remove_replacement_table` (`name`, `level`) gestionan las tablas: las globales se exportan e importan con la biblioteca de propiedades, las del proyecto no. Una tabla que nombra un formato no se puede eliminar mientras sea la última de su nombre, y `check_format` señala un formato que nombre una tabla que ningún nivel tiene. Las adiciones son retrocompatibles. Ampliaciones de los formatos: las funciones de dirección `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` y `address_next_even_byte` trabajan con direcciones de PLC escritas `byte.bit` (`2.3`, también tras un operando como `I0.6` o `%IX1.7`, que el resultado conserva; un número solo si es entero; el resultado es una dirección como texto), `error(text)` termina un formato con un valor de error (`#ERR`, el texto como error de la propiedad: su información sobre herramientas en el panel de propiedades y `error` en `get_properties`; `on_error` lo captura), y el comando `freeze_property` (`object`, `keys`) escribe el valor que calcula el formato de una propiedad como valor propio del objeto, en un solo paso de deshacer, donde la definición permite un valor propio en un objeto y ningún valor del objeto o del proyecto prevalece sobre el formato (`reset_property` vuelve a aplicar el formato). Las ampliaciones son retrocompatibles.
+
+### Hashes de los elementos de biblioteca
+
+`list_library_items` (plugin `library`, solo lectura) lista los elementos de biblioteca del
+proyecto (artículos, símbolos, cajetines, marcos, macros, esquemas de informes y los demás
+tipos que una carpeta de proyecto escribe como archivos de `library/`), cada uno con `kind`,
+`key`, `id` y `hash`. `kind` lista solo los elementos de un tipo: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; otro
+nombre es un error que los enumera.
+
+El hash es el hash BLAKE3, en 64 dígitos hexadecimales, del contenido del elemento en una
+forma normal: el `item` de su archivo como JSON sin espacios, las claves de cada objeto
+ordenadas por sus bytes UTF-8. En las cadenas solo se escapan `"` y `\` (`\"`, `\\`) y los
+caracteres de control U+0000 a U+001F, como `\b`, `\f`, `\n`, `\r`, `\t` o si no `\u00xx`
+con dígitos hexadecimales en minúscula; cualquier otro carácter queda en UTF-8. Un entero de
+64 bits (un número escrito sin `.` ni exponente, de -2^63 a 2^64-1) se escribe exactamente con
+sus dígitos, también por encima de 2^53. Un número de coma flotante entero dentro de 2^53 se
+escribe como entero (`60.0` como `60`), salvo -0.0, que conserva su signo y se escribe
+`-0.0`. Cualquier otro número de coma flotante se escribe en la forma más corta que se vuelve
+a leer como el mismo valor, como la escribe serde_json 1.0.154 (con zmij): con punto decimal
+cuando su primer dígito está entre 10^-5 y 10^15 (`0.00001`, `123.456`), si no con un
+exponente con su signo y sin ceros a la izquierda (`1e-7`, `1e+21`, `1.5e+300`).
+
+El ID, la clave y el nombre del sobre no se incluyen en el hash. Donde el elemento contiene su
+nombre (`key` de un símbolo, `number` de un artículo, `name` de un cajetín), un cambio de
+nombre cambia ese campo y con ello el hash; el formulario de un tipo de informe
+(`report_form`) no contiene el informe al que sirve, así que al renombrarlo conserva el hash.
+El ID indica que dos elementos son el mismo. El hash es el del elemento en su archivo, y un
+guardado que no cambia nada lo conserva.
+
+Una entrada no se lista cuando su clave está vacía, cuando otra entrada de su tipo tiene la
+misma clave o cuando su clave da el nombre de archivo de otra entrada; cada una de esas
+entradas figura bajo `skipped` con `kind`, `key` y `reason` (`empty_key`, `repeated_key`,
+`same_file`), así que una clave repetida da una entrada por cada entrada que la comparte. Una
+clave repetida o un nombre de archivo compartido guarda todo el tipo en su archivo de datos en
+lugar de un archivo por elemento, igual que una clave vacía en los tipos guardados en un
+archivo de datos; los artículos y los símbolos escriben una entrada con clave vacía en un
+archivo propio. Las demás entradas de un tipo guardado en su archivo de datos se listan
+igualmente, con el hash que tendría su propio archivo. La ampliación es compatible con
+versiones anteriores; `API_VERSION` no cambia.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```

@@ -46,6 +46,7 @@ Brake	브레이크
 Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
+Buildings	건물
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Bundles	번들
 Busbar	부스바
@@ -409,7 +410,10 @@ No scenario named {}	이름이 {}인 시나리오 없음
 No segment {}	세그먼트 {}이(가) 없습니다
 No station {}	스테이션 {} 없음
 No such PV array	해당 태양광 어레이 없음
+No such building	해당 건물 없음
+No such level	해당 층 없음
 No such page	해당 페이지가 없습니다
+No such roof	해당 지붕 없음
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다

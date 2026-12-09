@@ -37,7 +37,7 @@ use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap};
 
 /// The folder of the library files in a project folder.
 pub const DIR: &str = "library";
@@ -625,6 +625,203 @@ pub fn restore(files: &mut Files, library: &Files) -> Result<(), String> {
         *changed = true;
     }
     records.write(files)
+}
+
+/// A library item of the project with the hash it has in its file.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Item {
+    pub kind: String,
+    pub key: String,
+    pub id: String,
+    /// [`item_hash`] of its content.
+    pub hash: String,
+}
+
+/// An entry of a library kind that is not listed: its key is empty (`empty_key`), another
+/// entry of its kind has the same key (`repeated_key`), or another entry's key gives the same
+/// file name (`same_file`).
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct Skipped {
+    pub kind: String,
+    pub key: String,
+    pub reason: &'static str,
+}
+
+/// The library items of a project and the entries left out.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+pub struct Items {
+    pub items: Vec<Item>,
+    pub skipped: Vec<Skipped>,
+}
+
+/// The content hash of an item: BLAKE3 (64 hex digits) of the `item` of its file in normal
+/// form: no blanks, the keys of every object sorted by their UTF-8 bytes, strings escaped as
+/// `serde_json` writes them (`\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`, the other control
+/// characters as lower-case `\u00xx`, every other character as UTF-8). Numbers: an integer of
+/// 64 bits as its digits, exactly; a whole float within 2^53 as an integer (`60.0` as `60`, as
+/// `storage::canonical` writes it), but -0.0 as `-0.0`; every other float in its shortest
+/// round-trip form as serde_json 1.0.154 writes it (zmij): with a decimal point for a leading
+/// digit from 10^-5 to 10^15 (`0.00001`, `0.1`), else with an exponent that has its sign and
+/// no leading zeros (`1e-7`, `1e+21`, `1.5e+300`). The envelope (ID, kind, key, name) is not
+/// hashed; where the item holds its name, a rename changes the hash.
+pub fn item_hash(item: &Value) -> String {
+    let mut normal = String::new();
+    normal_form(item, &mut normal);
+    crate::storage::stamps::hash(normal.as_bytes())
+}
+
+fn normal_form(value: &Value, out: &mut String) {
+    match value {
+        Value::Object(map) => {
+            let mut fields: Vec<(&String, &Value)> = map.iter().collect();
+            fields.sort_by(|a, b| a.0.as_bytes().cmp(b.0.as_bytes()));
+            out.push('{');
+            for (i, (key, value)) in fields.into_iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                out.push_str(&Value::from(key.as_str()).to_string());
+                out.push(':');
+                normal_form(value, out);
+            }
+            out.push('}');
+        }
+        Value::Array(list) => {
+            out.push('[');
+            for (i, value) in list.iter().enumerate() {
+                if i > 0 {
+                    out.push(',');
+                }
+                normal_form(value, out);
+            }
+            out.push(']');
+        }
+        Value::Number(n) => match n.as_f64().filter(|_| n.is_f64()).and_then(crate::storage::canonical::whole) {
+            Some(whole) => out.push_str(&whole.to_string()),
+            None => out.push_str(&n.to_string()),
+        },
+        other => out.push_str(&other.to_string()),
+    }
+}
+
+/// The library items of the project with their hashes, from the files a project folder
+/// writes for it ([`extract`]), so that a hash equals that of the item in its file. A repeated
+/// key or a shared file name keeps the whole kind in its record, and so does an empty key in
+/// the kinds kept in one record (all but parts and symbols, which write an entry with an empty
+/// key to a file of its own); the entries of such a record are hashed alike, as their own file
+/// would hold them. The entries whose key is empty, repeated or gives the file name of another
+/// entry are not listed but named in [`Items::skipped`].
+pub fn items(prj: &Project) -> Result<Items, String> {
+    let mut files = crate::storage::split_only(prj, &record_fields())?;
+    extract(&mut files)?;
+    items_of(&files)
+}
+
+/// The names of the library kinds.
+pub fn kinds() -> Vec<&'static str> {
+    KINDS.iter().map(|k| k.name).collect()
+}
+
+/// The fields of the project whose records hold the library kinds (beside the index, which
+/// holds the layers and the plot style table).
+pub(crate) fn record_fields() -> Vec<&'static str> {
+    let mut fields: Vec<&'static str> = KINDS
+        .iter()
+        .filter_map(|k| match k.source {
+            Source::List { folder, .. } => Some(folder),
+            Source::Whole { file, .. } | Source::Map { file, .. } | Source::One { file, .. } => file.strip_prefix("data/").and_then(|f| f.strip_suffix(".json")),
+        })
+        .collect();
+    fields.sort_unstable();
+    fields.dedup();
+    fields
+}
+
+/// The items of the library files among `files` and of the entries of the library kinds that
+/// stay in their records, by kind (in the order of the kinds), then by path and record order.
+pub fn items_of(files: &Files) -> Result<Items, String> {
+    let invalid = |path: &str, e: serde_json::Error| tr_fmt!("Not a valid project file: {}", format!("{path}: {e}"));
+    let mut records = Records::default();
+    let ids = ids_of(records.get(files, INDEX)?.0.get(IDS).map(|raw| &**raw))?;
+    let mut out = Items::default();
+    for kind in &KINDS {
+        let dir = item_dir(kind);
+        for (path, content) in files.range(dir.clone()..).take_while(|(p, _)| p.starts_with(&dir)) {
+            let envelope: Envelope<Value> = serde_json::from_slice(content).map_err(|e| invalid(path, e))?;
+            // A list kind writes an entry whose key is empty to a file of its own.
+            if envelope.key.is_empty() {
+                out.skipped.push(Skipped { kind: kind.name.into(), key: envelope.key, reason: "empty_key" });
+                continue;
+            }
+            out.items.push(Item { kind: kind.name.into(), hash: item_hash(&envelope.item), key: envelope.key, id: envelope.id });
+        }
+        let keyed = |list: Vec<Value>, key: &str| -> Vec<(String, Value)> { list.into_iter().map(|item| (item.get(key).and_then(Value::as_str).unwrap_or_default().to_string(), item)).collect() };
+        // The entries the record holds, with their keys (none: empty).
+        let held: Vec<(String, Value)> = match kind.source {
+            Source::List { folder, key, .. } => {
+                let whole = format!("data/{folder}.json");
+                let mut list: Vec<Value> = match files.get(&whole) {
+                    Some(content) => serde_json::from_slice(content).map_err(|e| invalid(&whole, e))?,
+                    None => Vec::new(),
+                };
+                // A record [`extract`] left in its folder: one without a key.
+                let prefix = format!("data/{folder}/");
+                for (path, content) in files.range(prefix.clone()..).take_while(|(p, _)| p.starts_with(&prefix)) {
+                    if path.ends_with(".json") && *path != format!("{prefix}order.json") {
+                        list.push(serde_json::from_slice(content).map_err(|e| invalid(path, e))?);
+                    }
+                }
+                keyed(list, key)
+            }
+            Source::Whole { file, field, key } => {
+                let list = if field.is_empty() {
+                    files.get(file).map(|content| serde_json::from_slice::<Value>(content)).transpose().map_err(|e| invalid(file, e))?
+                } else {
+                    records.get(files, file)?.0.get(field).map(|raw| serde_json::from_str::<Value>(raw.get())).transpose().map_err(|e| invalid(file, e))?
+                };
+                match list {
+                    Some(Value::Array(list)) => keyed(list, key),
+                    _ => Vec::new(),
+                }
+            }
+            Source::Map { file, field } => match records.get(files, file)?.0.get(field).map(|raw| serde_json::from_str::<Value>(raw.get())).transpose().map_err(|e| invalid(file, e))? {
+                Some(Value::Object(map)) => map.into_iter().collect(),
+                _ => Vec::new(),
+            },
+            Source::One { .. } => Vec::new(),
+        };
+        let stem = |key: &str| match kind.source {
+            Source::List { nested: true, .. } => part_file::stem(key),
+            _ => stem_of(key),
+        };
+        // Each key and file name counted once, so that a long list stays linear.
+        let stems: Vec<String> = held.iter().map(|(key, _)| stem(key)).collect();
+        let mut keys: HashMap<&str, usize> = HashMap::new();
+        let mut files_of: HashMap<&str, usize> = HashMap::new();
+        for ((key, _), stem) in held.iter().zip(&stems) {
+            *keys.entry(key.as_str()).or_default() += 1;
+            *files_of.entry(stem.as_str()).or_default() += 1;
+        }
+        for ((key, item), stem) in held.iter().zip(&stems) {
+            let reason = if key.is_empty() {
+                Some("empty_key")
+            } else if keys[key.as_str()] > 1 {
+                Some("repeated_key")
+            } else if files_of[stem.as_str()] > 1 {
+                Some("same_file")
+            } else {
+                None
+            };
+            match reason {
+                Some(reason) => out.skipped.push(Skipped { kind: kind.name.into(), key: key.clone(), reason }),
+                None => {
+                    let id = ids.get(kind.name).and_then(|ids| ids.get(key)).cloned().unwrap_or_else(|| derived_id(kind, key));
+                    out.items.push(Item { kind: kind.name.into(), key: key.clone(), id, hash: item_hash(item) });
+                }
+            }
+        }
+    }
+    Ok(out)
 }
 
 /// The files of the project as a folder of layout 8 (split layout 5) held them: the library

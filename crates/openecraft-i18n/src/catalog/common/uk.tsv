@@ -415,7 +415,10 @@ No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
 No station {}	Немає станції {}
 No such PV array	Немає такого фотоелектричного поля
+No such building	Немає такої будівлі
+No such level	Немає такого рівня
 No such page	Такої сторінки немає
+No such roof	Немає такого даху
 No such section	Такого розділу немає
 No symbol with id {}	Немає символу з ідентифікатором {}
 No terminal {} on strip {}	Немає клеми {} на колодці {}
@@ -851,6 +854,7 @@ yes	так
 {} does not stand on the floor: choose a part marked for floor mounting	{} не встановлюється на підлогу: виберіть виріб із позначкою монтажу на підлогу
 {} exists already	{} вже існує
 {} exists already: pass overwrite to replace it	{} вже існує: вкажіть overwrite, щоб замінити
+{} is missing at this revision	{} відсутній у цій ревізії
 {} is not a PNG or JPEG image	{} не є зображенням PNG або JPEG
 {} is not defined	{} не визначено
 {} mm	{} мм

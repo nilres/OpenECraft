@@ -64,7 +64,7 @@ Plugin je Bereich von Projektbefehlen (Seiten, Blätter, Zeichnung, Geräteboxen
 Betriebsmittel, Stecker, SPS, Potenziale, Verfahrenstechnik, Übersichtsschaltpläne,
 Tabellen, Engineering, Elektrotechnik, Schaltschrankaufbau, Räume, Gebäude,
 19-Zoll-Racks, Verlegung, Feldverdrahtung, Verdrahtung, Kabelbäume, Integration,
-Sprachen, Struktur, Eigenschaften, Konfigurator, Auswertungsblöcke, Projektverwaltung).
+Sprachen, Bibliothekselemente, Struktur, Eigenschaften, Konfigurator, Auswertungsblöcke, Projektverwaltung).
 Ein Bereich listet seine Befehle in einer Tabelle `COMMANDS` von `Spec`s
 (`builtin/<area>.rs`); die Kommandozeile und der MCP-Server bieten sie als Werkzeuge
 neben den Sitzungswerkzeugen von `cli/` an. Die Projektprüfungen selbst sind
@@ -911,3 +911,47 @@ Ein Eigenschaftspfad benennt eine Eigenschaft eines Objekts: `device.rated_power
 ```
 
 Jedes Ergebnis hat `object` (wie `get_properties` es liest), `title` und `value`. `define_property` nimmt auch `id` (diese Eigenschaft ändern), `kinds` (Objektklassen durch Kommas getrennt), `unit_group` (z. B. `power`), `bounds` (`min..max`) und `pattern` sowie den Typ `quantity`; `list_property_definitions` zeigt `id`, `kinds` und `unit_group`; `rename_property` gibt einer Benutzereigenschaft einen neuen Schlüssel und behält `id`, Werte und Platzierungen. Die Erweiterungen sind abwärtskompatibel; `API_VERSION` bleibt gleich. Später ergänzt: `define_property` nimmt `overrides` (die Ebenen, auf denen ein Wert gesetzt werden darf, durch Kommas getrennt: `project`, `function`, `object`; standardmäßig alle, `library` für keine), `set_properties` und `define_function` weisen einen Wert auf einer nicht erlaubten Ebene zurück, `set_project_defaults` setzt Werte für das ganze Projekt (die Ebene zwischen Teil und Vorgabe der Definition; `get_properties` zeigt `origin` `project` und `overridden`), und `reset_property` entfernt den Wert eines Objekts, sodass wieder der geerbte angezeigt wird. Blockeigenschaften: `define_property` nimmt `format` (den Text eines Formats, das den Wert berechnet, in der Formatsprache; eine neue Definition ohne `format` behält das Format, ein leerer Text entfernt es), `list_property_definitions` zeigt es, `get_properties` zeigt `error`, wo ein Format fehlschlägt (der Wert ist dann `#ERR`), und der Befehl `eval_format` (`object`, `text`) liefert den Wert als `text`, seinen `type`, die benötigten `steps`, die gelesenen Eigenschaften `reads` und die `errors`. Der Befehl `check_format` (`text`, `class` der Eigenschaft, standardmäßig `device`) prüft den Text eines Formats, ohne es auszuwerten: `ok`, die `errors` (ein Syntaxfehler mit seiner Stelle, ein Name, den keine Eigenschaft hat), die gelesenen Eigenschaften `reads` und seine `cost`, die geschätzten Schritte (der aufwendigste Weg durch das übersetzte Format, ein Pfad durch eine Menge zählt mit der Größe, die die Menge im Projekt haben kann); `expensive` sagt, dass die Kosten über dem `limit` von 2000 Schritten liegen, was die Prüfung `expensive_formats` für die Formate der Eigenschaftsdefinitionen meldet. Jedes Format läuft übersetzt, und sein Programm wird nach dem gebundenen Text aufbewahrt. Ein Wert auf einer Überschreibungsebene, die die Definition erlaubt, gilt vor dem Format; ohne eine solche (`overrides` `library`) lehnt `set_properties` ihn ab. Formate, die einander lesen, teilen ein Budget von 10000 Schritten und schachteln höchstens 16 tief; ein Zyklus gibt jeder Eigenschaft darin einen Fehler. Reguläre Ausdrücke und Ersetzungstabellen: Formate haben `regex_match`, `regex_find`, `regex_find_all`, `regex_replace`, `regex_split` und `regex_captures` (auch Muster mit Rückverweisen und Look-arounds; ein Muster, das über die verbleibenden Schritte hinaus zurückläuft, gibt den Fehler eines Formats über seinem Budget) und `replace(value, table)`. Die Befehle `define_replacement_table` (`name`, `entries` als Objekt aus Werten und den Texten, die sie ersetzen, `level` `project` oder `global`, `fallback`) und `remove_replacement_table` (`name`, `level`) verwalten die Tabellen: die globalen werden mit der Eigenschaftsbibliothek exportiert und importiert, die des Projekts nicht. Eine Tabelle, die ein Format nennt, lässt sich nicht entfernen, solange sie die letzte ihres Namens ist, und `check_format` meldet ein Format, das eine Tabelle nennt, die keine Ebene hat. Die Ergänzungen sind abwärtskompatibel. Formaterweiterungen: Die Adressfunktionen `address_byte`, `address_bit`, `address_add(a, bits[, startbit, bitsize])`, `address_byte_add`, `address_word_add` und `address_next_even_byte` arbeiten mit SPS-Adressen der Form `byte.bit` (`2.3`, auch nach einem Operanden wie `I0.6` oder `%IX1.7`, den das Ergebnis behält; eine Zahl nur, wenn sie ganz ist; das Ergebnis ist eine Adresse als Text), `error(text)` beendet ein Format mit einem Fehlerwert (`#ERR`, der Text als Fehler der Eigenschaft: ihr Tooltip im Eigenschaftenfenster und `error` in `get_properties`; `on_error` fängt ihn ab), und der Befehl `freeze_property` (`object`, `keys`) schreibt den Wert, den das Format einer Eigenschaft berechnet, in einem Rückgängig-Schritt als eigenen Wert des Objekts, wo die Definition einen eigenen Wert an einem Objekt erlaubt und kein Wert des Objekts oder des Projekts Vorrang vor dem Format hat (`reset_property` lässt das Format wieder gelten). Die Ergänzungen sind abwärtskompatibel.
+
+### Hashes der Bibliothekselemente
+
+`list_library_items` (Plugin `library`, nur lesend) listet die Bibliothekselemente des
+Projekts (Artikel, Symbole, Schriftfelder, Plotrahmen, Makros, Auswertungsschemata und die
+übrigen Arten, die ein Projektordner als Dateien von `library/` schreibt), jedes mit `kind`,
+`key`, `id` und `hash`. `kind` listet nur die Elemente einer Art: `part`, `symbol`, `title_block`, `plot_frame`, `macro`, `report_scheme`, `property_scheme`, `function_definition`, `property`, `table`, `page_template`, `layer`, `report_form`, `rule_set`, `plot_style_table`, `dictionary`; ein
+anderer Name ist ein Fehler, der diese aufzählt.
+
+Der Hash ist der BLAKE3-Hash, in 64 Hexadezimalziffern, des Inhalts des Elements in einer
+Normalform: das `item` seiner Datei als JSON ohne Leerraum, die Schlüssel jedes Objekts nach
+ihren UTF-8-Bytes sortiert. In Zeichenketten werden nur `"` und `\` maskiert (`\"`, `\\`)
+und die Steuerzeichen U+0000 bis U+001F als `\b`, `\f`, `\n`, `\r`, `\t` oder sonst
+`\u00xx` mit kleinen Hexadezimalziffern; jedes andere Zeichen bleibt UTF-8. Eine ganze Zahl
+von 64 Bit (eine Zahl ohne `.` und Exponent, von -2^63 bis 2^64-1) wird genau mit ihren
+Ziffern geschrieben, auch über 2^53. Eine ganze Gleitkommazahl innerhalb von 2^53 wird als
+ganze Zahl geschrieben (`60.0` als `60`), außer -0.0, die ihr Vorzeichen behält und als
+`-0.0` geschrieben wird. Jede andere Gleitkommazahl wird in der kürzesten Form geschrieben,
+die als derselbe Wert zurückgelesen wird, wie serde_json 1.0.154 sie schreibt (mit zmij):
+mit Dezimalpunkt, wenn ihre erste Ziffer zwischen 10^-5 und 10^15 liegt (`0.00001`,
+`123.456`), sonst mit einem Exponenten mit Vorzeichen und ohne führende Nullen (`1e-7`,
+`1e+21`, `1.5e+300`).
+
+ID, Schlüssel und Name der Hülle werden nicht gehasht. Wo das Element seinen Namen enthält
+(`key` eines Symbols, `number` eines Artikels, `name` eines Schriftfelds), ändert ein
+Umbenennen dieses Feld und damit den Hash; das Formular einer Auswertungsart (`report_form`)
+enthält die Auswertung nicht, für die es gilt, daher behält es beim Umbenennen seinen Hash.
+Die ID sagt, dass zwei Elemente dasselbe sind. Der Hash ist der des Elements in seiner Datei,
+und ein Speichern, das nichts ändert, behält ihn.
+
+Ein Eintrag wird nicht gelistet, wenn sein Schlüssel leer ist, wenn ein anderer Eintrag seiner
+Art denselben Schlüssel hat oder wenn sein Schlüssel den Dateinamen eines anderen Eintrags
+ergibt; jeder solche Eintrag steht unter `skipped` mit `kind`, `key` und `reason`
+(`empty_key`, `repeated_key`, `same_file`), ein wiederholter Schlüssel also einmal für jeden
+Eintrag, der ihn teilt. Ein wiederholter Schlüssel oder ein geteilter Dateiname behält die
+ganze Art in ihrer Datendatei statt einer Datei je Element, ebenso ein leerer Schlüssel bei
+den Arten, die in einer Datendatei stehen; Artikel und Symbole schreiben einen Eintrag mit
+leerem Schlüssel in eine eigene Datei. Die übrigen Einträge einer Art in ihrer Datendatei
+werden trotzdem gelistet, mit dem Hash, den ihre eigene Datei hätte. Die Erweiterung ist
+abwärtskompatibel; `API_VERSION` bleibt unverändert.
+
+```json
+{"items": [{"kind": "symbol", "key": "user:x", "id": "0193a4c2-…", "hash": "9f2c…"}], "skipped": [{"kind": "title_block", "key": "A3", "reason": "repeated_key"}, {"kind": "title_block", "key": "A3", "reason": "repeated_key"}]}
+```

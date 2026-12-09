@@ -415,7 +415,10 @@ No scenario named {}	Intet scenarie med navnet {}
 No segment {}	Intet segment {}
 No station {}	Ingen station {}
 No such PV array	Intet sådant solcelleanlæg
+No such building	Ingen sådan bygning
+No such level	Ingen sådan etage
 No such page	Siden findes ikke
+No such roof	Intet sådant tag
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
@@ -850,6 +853,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} står ikke på gulvet: vælg en artikel, der er markeret til gulvmontage
 {} exists already	{} findes allerede
 {} exists already: pass overwrite to replace it	{} findes allerede: angiv overwrite for at erstatte den
+{} is missing at this revision	{} mangler i denne revision
 {} is not a PNG or JPEG image	{} er ikke et PNG- eller JPEG-billede
 {} is not defined	{} er ikke defineret
 {} mm	{} mm
