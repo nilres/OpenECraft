@@ -1900,6 +1900,8 @@ Position X {} mm, Y {} mm	Positie X {} mm, Y {} mm
 Position in the parts list	Positie in de onderdelenlijst
 Position of the cursor	Positie van de cursor
 Position of the cursor from the base point	Positie van de cursor vanaf het basispunt
+Position of the cursor from the base point, in steps of the grid ({} mm)	Positie van de cursor vanaf het basispunt, in rasterstappen ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Positie van de cursor in rasterstappen ({} mm)
 Position of the device tag (instead of the tag block)	Positie van de apparaataanduiding (in plaats van het aanduidingsblok)
 Position of the label (terminal number, address …)	Positie van het label (klemnummer, adres …)
 Position: {} %	Positie: {} %

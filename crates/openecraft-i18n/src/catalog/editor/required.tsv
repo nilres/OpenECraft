@@ -2324,6 +2324,8 @@ Position X {} mm, Y {} mm	Position X {} mm, Y {} mm	Position X {} mm, Y {} mm	Po
 Position in the parts list	Position in der Artikelliste	Position dans la liste des articles	Posición en la lista de artículos
 Position of the cursor	Position des Mauszeigers	Position du curseur	Posición del cursor
 Position of the cursor from the base point	Position des Mauszeigers vom Basispunkt	Position du curseur depuis le point de base	Posición del cursor desde el punto base
+Position of the cursor from the base point, in steps of the grid ({} mm)	Position des Mauszeigers vom Basispunkt, in Rasterschritten ({} mm)	Position du curseur depuis le point de base, en pas de grille ({} mm)	Posición del cursor desde el punto base, en pasos de rejilla ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Position des Mauszeigers in Rasterschritten ({} mm)	Position du curseur en pas de grille ({} mm)	Posición del cursor en pasos de rejilla ({} mm)
 Position of the device tag (instead of the tag block)	Position des Betriebsmittelkennzeichens (anstelle des Kennzeichenblocks)	Position du repère d'appareil (au lieu du bloc de repère)	Posición de la designación del dispositivo (en lugar del bloque de designación)
 Position of the label (terminal number, address …)	Position der Beschriftung (Klemmennummer, Adresse …)	Position du libellé (numéro de borne, adresse …)	Posición de la etiqueta (número de borne, dirección …)
 Position: {} %	Position: {} %	Position : {} %	Posición: {} %

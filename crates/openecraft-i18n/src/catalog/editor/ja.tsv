@@ -1869,6 +1869,8 @@ Position X {} mm, Y {} mm	位置 X {} mm、Y {} mm
 Position in the parts list	部品リスト内の位置
 Position of the cursor	カーソルの位置
 Position of the cursor from the base point	基点からのカーソル位置
+Position of the cursor from the base point, in steps of the grid ({} mm)	基点からのカーソル位置、グリッドの刻みで ({} mm)
+Position of the cursor in steps of the grid ({} mm)	カーソルの位置、グリッドの刻みで ({} mm)
 Position of the device tag (instead of the tag block)	デバイスタグの位置 (タグブロックの代わり)
 Position of the label (terminal number, address …)	ラベルの位置 (端子番号、アドレス …)
 Position: {} %	位置: {} %

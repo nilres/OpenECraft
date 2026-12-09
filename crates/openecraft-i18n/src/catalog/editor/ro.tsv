@@ -1900,6 +1900,8 @@ Position X {} mm, Y {} mm	Poziție X {} mm, Y {} mm
 Position in the parts list	Poziția în lista de piese
 Position of the cursor	Poziția cursorului
 Position of the cursor from the base point	Poziția cursorului față de punctul de bază
+Position of the cursor from the base point, in steps of the grid ({} mm)	Poziția cursorului față de punctul de bază, în pași de grilă ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Poziția cursorului în pași de grilă ({} mm)
 Position of the device tag (instead of the tag block)	Poziția identificatorului de dispozitiv (în locul blocului de identificator)
 Position of the label (terminal number, address …)	Poziția etichetei (număr de bornă, adresă …)
 Position: {} %	Poziție: {} %

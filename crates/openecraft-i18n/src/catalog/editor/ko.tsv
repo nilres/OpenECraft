@@ -1866,6 +1866,8 @@ Position X {} mm, Y {} mm	위치 X {} mm, Y {} mm
 Position in the parts list	부품 목록 내 위치
 Position of the cursor	커서 위치
 Position of the cursor from the base point	기준점에서의 커서 위치
+Position of the cursor from the base point, in steps of the grid ({} mm)	기준점에서의 커서 위치, 그리드 단계로 ({} mm)
+Position of the cursor in steps of the grid ({} mm)	커서 위치, 그리드 단계로 ({} mm)
 Position of the device tag (instead of the tag block)	장치 태그의 위치(태그 블록 대신)
 Position of the label (terminal number, address …)	레이블의 위치(단자 번호, 주소 …)
 Position: {} %	위치: {} %

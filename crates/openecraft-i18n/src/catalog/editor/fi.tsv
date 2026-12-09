@@ -1921,6 +1921,8 @@ Position X {} mm, Y {} mm	Sijainti X {} mm, Y {} mm
 Position in the parts list	Sijainti osaluettelossa
 Position of the cursor	Kohdistimen sijainti
 Position of the cursor from the base point	Kohdistimen sijainti peruspisteestä
+Position of the cursor from the base point, in steps of the grid ({} mm)	Kohdistimen sijainti peruspisteestä ruudukon askelina ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Kohdistimen sijainti ruudukon askelina ({} mm)
 Position of the device tag (instead of the tag block)	Laitetunnuksen paikka (tunnuslohkon sijaan)
 Position of the label (terminal number, address …)	Merkinnän paikka (riviliittimen numero, osoite …)
 Position: {} %	Asema: {} %

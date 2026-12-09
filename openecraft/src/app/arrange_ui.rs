@@ -7,28 +7,29 @@ use openecraft_core::routing;
 pub(crate) use openecraft_panes::app::arrange_ui::*;
 
 impl App {
-    /// Field for a typed point (tool bar): Enter places it like a click.
-    pub(super) fn coordinate_field(&mut self, ui: &mut egui::Ui) {
+    /// Field for a typed point (status bar): Enter places it like a click, Enter on the
+    /// empty field ends the wire or shape drawn, as in the coordinate window. The Enter
+    /// is taken: the page, drawn after the status bar, must not end the shape as well.
+    pub(super) fn coordinate_field(&mut self, ui: &mut egui::Ui) -> egui::Response {
         let r = ui
             .add(egui::TextEdit::singleline(&mut self.arrange_ui.coord).desired_width(80.0).hint_text(tr("x y")))
             .on_hover_text(tr("Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool"));
-        if r.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter)) {
+        if r.lost_focus() && ui.input_mut(|i| i.consume_key(egui::Modifiers::NONE, egui::Key::Enter)) {
             let (ctx, text) = (ui.ctx().clone(), self.arrange_ui.coord.clone());
-            if self.type_point(&ctx, &text) {
+            if text.trim().is_empty() {
+                self.editor.coords.finish = true;
+            } else if self.type_point(&ctx, &text) {
                 self.arrange_ui.coord.clear();
             }
         }
-    }
-
-    /// The id of the page worked in (its base point); 0 without pages.
-    fn shown_page_id(&self) -> u64 {
-        self.session.prj.pages.get(self.session.page).map_or(0, |pg| pg.id)
+        r
     }
 
     /// A typed point (the coordinate field, the coordinate window) goes to the tool like a
     /// click; a text that is no point is reported. True when it was a point.
     pub(super) fn type_point(&mut self, ctx: &egui::Context, text: &str) -> bool {
-        match self.editor.coords.parse(self.shown_page_id(), text, self.editor.last_point) {
+        let Some(page) = self.page_id() else { return false };
+        match self.editor.coords.parse(page, text, self.editor.last_point) {
             Some(q) => {
                 self.editor.typed = Some(q);
                 true
@@ -91,8 +92,10 @@ impl App {
         } else { self.arrange_ui.core_labels = Some((page_id, id, before, gap)); }
     }
 
-    /// Enter coordinates: a point typed while a tool waits for one goes to it like a click;
-    /// the window stays open for the next point until Esc or Close. Enter on the empty field
+    /// Enter coordinates: a point typed while a tool (or Set base point) waits for one goes
+    /// to it like a click. The window is open while one waits: it closes when the tool ends,
+    /// after a base point typed with the Select tool, when another document or a page in a
+    /// window of its own is worked in, and on Esc or Close. Enter on the empty field
     /// ends the wire or shape drawn; Esc cancels picking the base point or the wire or shape
     /// drawn first, as on the page, and closes the window only when nothing is left to cancel.
     fn coordinate_window(&mut self, ctx: &egui::Context) {
@@ -105,10 +108,13 @@ impl App {
         // Esc cancels what the page does first (picking, the wire or shape drawn); an Esc
         // with nothing to cancel closes the window.
         let mut open = !esc || self.editor.cancel_step();
+        if esc && open {
+            self.dialogs.stays("enter_coordinates");
+        }
         let (mut close, mut apply, mut finish) = (false, false, false);
         // Only when the window opens or after a point: the page keeps its keys otherwise.
         let focus = std::mem::take(&mut self.editor.coords.entry_focus);
-        let base = self.editor.coords.base_text(self.shown_page_id());
+        let base = self.page_id().and_then(|page| self.editor.coords.base_text(page));
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr("x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape"));
             let r = ui.add(egui::TextEdit::singleline(&mut text).desired_width(220.0).hint_text(tr("x y")));
@@ -158,6 +164,11 @@ impl App {
     }
 
     pub(super) fn arrange_windows(&mut self, ctx: &egui::Context) {
+        // Picking the base point ends when no page is worked in any more: the next click on
+        // a page later belongs to its tool.
+        if self.editor.coords.picking_base && !self.cmd_enabled(Cmd::SetBasePoint) {
+            self.editor.coords.picking_base = false;
+        }
         self.coordinate_window(ctx);
         self.core_label_window(ctx);
         let page = self.session.page;

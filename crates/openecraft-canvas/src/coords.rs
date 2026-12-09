@@ -12,6 +12,7 @@ pub const INCREMENTS: [f32; 6] = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0];
 pub struct Coords {
     /// The page (id) and the point on it coordinates are shown and typed relative to in
     /// this page pane; none, on every other page and in every other page pane: the origin.
+    /// One per page pane: a base point set on another page moves there.
     pub base: Option<(u64, P)>,
     /// The next click or typed point sets the base point.
     pub picking_base: bool,
@@ -47,7 +48,8 @@ impl Coords {
         self.base_on(page).unwrap_or_default()
     }
 
-    /// Sets the base point of page `page`; the page origin is no base point of its own.
+    /// Sets the base point of page `page`, the one of this page pane (a base point on another
+    /// page goes); the page origin is no base point of its own.
     pub fn set_base(&mut self, page: u64, q: P) {
         self.base = (q != P::default()).then_some((page, q));
         self.picking_base = false;
@@ -88,7 +90,7 @@ impl Coords {
             (true, false) => format!("{delta}x {:>7}  y {:>7} mm", shown(x, 1), shown(y, 1)),
             (true, true) => format!("{delta}x {:>6}  y {:>6} × {grid} mm", shown(x, 2), shown(y, 2)),
             (false, false) => format!("{delta}{} / {}", shown(x, 0), shown(y, 0)),
-            (false, true) => format!("{delta}{} / {}", shown(x, 1), shown(y, 1)),
+            (false, true) => format!("{delta}{} / {} ×{grid}", shown(x, 1), shown(y, 1)),
         }
     }
 

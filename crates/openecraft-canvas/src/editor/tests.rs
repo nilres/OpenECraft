@@ -2114,7 +2114,7 @@ fn a_base_point_picked_while_placing_snaps_to_the_point_not_to_the_symbol() {
 }
 
 #[test]
-fn esc_in_the_coordinate_window_cancels_picking_then_the_shape_then_nothing() {
+fn cancel_step_cancels_picking_then_the_shape_then_nothing() {
     let mut prj = Project::default();
     let ctx = egui::Context::default();
     let mut ed = Editor::default();
@@ -2127,6 +2127,23 @@ fn esc_in_the_coordinate_window_cancels_picking_then_the_shape_then_nothing() {
     assert!(ed.cancel_step() && !ed.busy(), "the wire is dropped");
     assert_eq!(ed.tool, Tool::Wire, "the tool stays");
     assert!(!ed.cancel_step(), "nothing left: the window closes");
+}
+
+#[test]
+fn another_tool_or_cancel_ends_picking_the_base_point() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.coords.picking_base = true;
+    ed.set_tool(Tool::Line);
+    assert!(!ed.coords.picking_base);
+    // The new tool gets the first click.
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    assert!(ed.busy() && ed.coords.base.is_none());
+    ed.coords.picking_base = true;
+    ed.cancel();
+    assert!(!ed.coords.picking_base && !ed.busy());
 }
 
 #[test]

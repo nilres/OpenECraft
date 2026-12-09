@@ -266,7 +266,7 @@ Background	Фон
 Ballast	Балласт
 Ballast per module	Балласт на модуль
 Base point: page origin	Базовая точка: начало страницы
-Base point: {} / {} mm	Базовая точка: {} / {} мм
+Base point: {} / {} mm	Базовая точка: {} / {} mm
 Baseline {}	Базовая версия {}
 Baseline {} created	Базовая версия {} создана
 Baseline {} {}	Базовая версия {} {}
@@ -1040,7 +1040,7 @@ Greatest distance of the roof hooks along a rail	Наибольшее расст
 Grid	Сетка
 Grid north	Север сетки
 Grid size	Шаг сетки
-Grid size ({} mm)	Шаг сетки ({} мм)
+Grid size ({} mm)	Шаг сетки ({} mm)
 Grid {} mm	Сетка {} мм
 Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
@@ -1158,7 +1158,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
 Include manually set numbers	Включить номера, заданные вручную
-Increment	Шаг курсора
+Increment	Шаг перемещения
 Index	Индекс
 Indices	Индексы
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первичная проверка (IEC 60364-6, DIN VDE 0100-600): заполнена по схеме, результаты вводятся здесь
@@ -1899,6 +1899,8 @@ Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
 Position in the parts list	Позиция в перечне элементов
 Position of the cursor	Положение курсора
 Position of the cursor from the base point	Положение курсора от базовой точки
+Position of the cursor from the base point, in steps of the grid ({} mm)	Положение курсора от базовой точки, в шагах сетки ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Положение курсора в шагах сетки ({} mm)
 Position of the device tag (instead of the tag block)	Положение обозначения устройства (вместо блока обозначения)
 Position of the label (terminal number, address …)	Положение надписи (номер клеммы, адрес …)
 Position: {} %	Положение: {} %

@@ -77,7 +77,7 @@ fn grid_units_count_steps_of_the_grid() {
     c.grid_units = true;
     assert_eq!(c.relative(PAGE, p(52.0, 10.0), 4.0), (3.0, -2.5));
     assert_eq!(c.readout(PAGE, Some(p(52.0, 10.0)), 4.0, true), "Δ x   3.00  y  -2.50 × 4 mm");
-    assert_eq!(c.readout(PAGE, Some(p(52.0, 10.0)), 4.0, false), "Δ 3.0 / -2.5");
+    assert_eq!(c.readout(PAGE, Some(p(52.0, 10.0)), 4.0, false), "Δ 3.0 / -2.5 ×4", "marked as steps also when narrow");
     // Without a grid size the view stays in mm.
     assert_eq!(c.relative(PAGE, p(52.0, 10.0), 0.0), (12.0, -10.0));
     // Typed values stay mm.
@@ -144,4 +144,12 @@ fn a_new_project_forgets_the_base_point_picking_and_the_window() {
     let mut c = Coords { base: Some((PAGE, p(4.0, 4.0))), picking_base: true, increment: Some(1.0), grid_units: true, entry: Some(String::new()), entry_focus: false, finish: true };
     c.project_replaced();
     assert_eq!(c, Coords { increment: Some(1.0), grid_units: true, ..Coords::default() });
+}
+
+#[test]
+fn a_comma_separates_x_and_y_decimals_take_a_point() {
+    let c = Coords::default();
+    assert_eq!(c.parse(PAGE, "2,5", None), Some(p(2.0, 5.0)));
+    assert_eq!(c.parse(PAGE, "12.5 7.5", None), Some(p(12.5, 7.5)));
+    assert_eq!(c.parse(PAGE, "12,5 7,5", None), None, "four numbers");
 }

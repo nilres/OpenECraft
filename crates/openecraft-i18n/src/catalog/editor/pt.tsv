@@ -1900,6 +1900,8 @@ Position X {} mm, Y {} mm	Posição X {} mm, Y {} mm
 Position in the parts list	Posição na lista de peças
 Position of the cursor	Posição do cursor
 Position of the cursor from the base point	Posição do cursor a partir do ponto base
+Position of the cursor from the base point, in steps of the grid ({} mm)	Posição do cursor a partir do ponto base, em passos da grade ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Posição do cursor em passos da grade ({} mm)
 Position of the device tag (instead of the tag block)	Posição do identificador de dispositivo (em vez do bloco de identificador)
 Position of the label (terminal number, address …)	Posição do rótulo (número do borne, endereço …)
 Position: {} %	Posição: {} %

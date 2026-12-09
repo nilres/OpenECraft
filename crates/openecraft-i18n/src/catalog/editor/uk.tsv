@@ -266,7 +266,7 @@ Background	Фон
 Ballast	Баласт
 Ballast per module	Баласт на модуль
 Base point: page origin	Базова точка: початок сторінки
-Base point: {} / {} mm	Базова точка: {} / {} мм
+Base point: {} / {} mm	Базова точка: {} / {} mm
 Baseline {}	Базова версія {}
 Baseline {} created	Базову версію {} створено
 Baseline {} {}	Базова версія {} {}
@@ -1040,7 +1040,7 @@ Greatest distance of the roof hooks along a rail	Найбільша відста
 Grid	Сітка
 Grid north	Північ сітки
 Grid size	Крок сітки
-Grid size ({} mm)	Крок сітки ({} мм)
+Grid size ({} mm)	Крок сітки ({} mm)
 Grid {} mm	Сітка {} мм
 Group as assembly	Згрупувати як збірку
 Group column	Стовпець групування
@@ -1158,7 +1158,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	У проєкті
 In the structure of the current page	У структурі поточної сторінки
 Include manually set numbers	Враховувати вручну задані номери
-Increment	Крок курсора
+Increment	Крок переміщення
 Index	Індекс
 Indices	Індекси
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первинна перевірка (IEC 60364-6, DIN VDE 0100-600): заповнена за схемою, результати вводяться тут
@@ -1899,6 +1899,8 @@ Position X {} mm, Y {} mm	Позиція X {} мм, Y {} мм
 Position in the parts list	Позиція в переліку елементів
 Position of the cursor	Положення курсору
 Position of the cursor from the base point	Положення курсора від базової точки
+Position of the cursor from the base point, in steps of the grid ({} mm)	Положення курсора від базової точки, в кроках сітки ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Положення курсора в кроках сітки ({} mm)
 Position of the device tag (instead of the tag block)	Положення позначення пристрою (замість блоку позначення)
 Position of the label (terminal number, address …)	Положення мітки (номер клеми, адреса …)
 Position: {} %	Положення: {} %

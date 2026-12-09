@@ -963,6 +963,7 @@ impl Editor {
         self.place_once = None;
         self.place_part = None;
         self.pts.clear();
+        self.coords.picking_base = false;
         if self.tool != Tool::Select {
             self.selection.clear();
         }
@@ -1092,9 +1093,9 @@ impl Editor {
         self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None)
     }
 
-    /// Esc while the coordinate window is open: cancels picking the base point, else the
-    /// wire or shape drawn, as Esc on the page would. False when there was nothing to
-    /// cancel: the window closes then.
+    /// What Esc cancels first, on the page and in the coordinate window: picking the base
+    /// point, else the wire or shape drawn. False when there was nothing to cancel (the page
+    /// then ends the tool, the window closes).
     pub fn cancel_step(&mut self) -> bool {
         if self.coords.picking_base {
             self.coords.picking_base = false;
@@ -1112,6 +1113,7 @@ impl Editor {
         self.wire_start = None;
         self.pts.clear();
         self.drag = Drag::None;
+        self.coords.picking_base = false;
     }
 
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
@@ -1247,9 +1249,12 @@ impl Editor {
     /// the settings, the clip and the tool with what it places; this one stops what it
     /// was doing and goes back to selecting. Its view and selection stay.
     pub fn hand_over(&mut self, to: &mut Editor) {
+        // Picking the base point goes along; `cancel` would end it.
+        let picking = std::mem::take(&mut self.coords.picking_base);
         self.cancel();
         to.cancel();
         to.take_settings(self);
+        self.coords.picking_base = picking;
         self.coords.hand_over(&mut to.coords);
         to.tool = std::mem::replace(&mut self.tool, Tool::Select);
         to.place_rot = self.place_rot;
@@ -1658,8 +1663,9 @@ impl Editor {
         if self.coords.picking_base {
             // Set base point: the next click or typed point sets it for this page in this pane;
             // no tool, the simulation or the review sees it. A clicked point snaps like the
-            // pointer of the Select tool, not like a symbol being placed.
-            let clicked = resp.clicked_by(PointerButton::Primary).then_some(world).flatten().map(|w| self.snap_pointer(prj, page_i, an.id, w, None));
+            // pointer of the Select tool, not like a symbol being placed. Fingers that navigate
+            // set no point.
+            let clicked = (pointer_tools && resp.clicked_by(PointerButton::Primary)).then_some(world).flatten().map(|w| self.snap_pointer(prj, page_i, an.id, w, None));
             if let Some(q) = clicked.or_else(|| self.typed.take()) {
                 self.coords.set_base(prj.pages[page_i].id, q);
             }
@@ -2196,13 +2202,8 @@ impl Editor {
                 i.events.clone(),
             )
         });
-        if esc {
-            if self.coords.picking_base {
-                self.coords.picking_base = false;
-            } else if self.wire_start.is_some() || !self.pts.is_empty() {
-                self.wire_start = None;
-                self.pts.clear();
-            } else if self.tool != Tool::Select {
+        if esc && !self.cancel_step() {
+            if self.tool != Tool::Select {
                 self.set_tool(Tool::Select);
             } else {
                 self.selection.clear();

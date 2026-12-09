@@ -280,30 +280,34 @@ to such wires; a symbol being placed or moved snaps from its own connection poin
 (and a moved wire from its ends), so they land on such lines and auto-connect joins
 them; a
 coordinate field in the status bar (`x y` from the base point or `@dx dy` relative to the last
-point, `@length<angle` in degrees, Enter acts like a click of the current tool); *Home › Align* (edges or
+point, `@length<angle` in degrees, Enter acts like a click of the current tool, Enter on the empty field ends the shape); *Home › Align* (edges or
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
 
 **Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
-window while a placing or drawing tool waits for a point on the page worked in: `x y` and
-`length<angle` start from the base point, `@dx dy` and `@length<angle` from the last
-point and `!x y` from the page origin (always mm, also while the status bar counts in grid
-units; degrees counter-clockwise); every point typed acts like a click and the window
-stays open for the next one. Enter on its empty field ends a wire, polyline or polygon;
-Esc first cancels picking the base point or the wire or shape drawn, as on the page, and
-closes the window only when nothing is left to cancel. The window closes when another
-document is worked in. *Set base point* (on while it waits) takes the next click or typed
-point as the base point of the page in this page pane, marked on it by a circled cross (a
-typed `x y` starts from the base point shown before, as the status bar counted; `!x y` is
-a page point); other pages, and a second page pane on the same page, keep the origin. The
-status bar then shows the position of the cursor relative to it, marked Δ, until *Reset
-base point*. *Coordinates in grid units* counts the coordinates of the status bar in steps
-of the grid. *Increment* is the step of the arrow keys that move the selection: the grid
-size unless another step is chosen. Base point, increment and grid units belong to the
-editor, like zoom, and are not saved in the project; opening or creating a project forgets
-the base point. F8 and the window work for the page in the main window; for a page in a
-window of its own, use the coordinate field of the status bar.
+window while a placing or drawing tool, or *Set base point*, waits for a point on the page
+worked in: `x y` and `length<angle` start from the base point, `@dx dy` and
+`@length<angle` from the last point and `!x y` from the page origin (always mm, also while
+the status bar counts in grid units; degrees counter-clockwise). A space, a comma or a
+semicolon separates x and y, so decimals take a point: `12.5 7.5`. Every point typed acts
+like a click, and the window stays open while the tool waits for the next one. Enter on
+its empty field ends a wire, polyline or polygon; Esc first cancels picking the base point
+or the wire or shape drawn, as on the page, and closes the window only when nothing is
+left to cancel. The window closes when the tool ends, after a base point typed with the
+Select tool and when another document is worked in. *Set base point* (on while it waits;
+choosing a tool or another document ends it) takes the next click or typed point as the
+base point of the page pane, marked on the page by a circled cross (a typed `x y` starts
+from the base point shown before, as the status bar counted; `!x y` is a page point). A
+page pane has one base point: setting it on another page moves it there, and a second
+page pane has its own. The status bar then shows the position of the cursor on that page
+relative to it, marked Δ, until *Reset base point*. *Coordinates in grid units* counts
+the coordinates of the status bar in steps of the grid, marked with × and the grid size.
+*Increment* is the step of the arrow keys that move the selection: the grid size unless
+another step is chosen. Base point, increment and grid units belong to the editor, like
+zoom, and are not saved in the project; opening or creating a project forgets the base
+point. F8 and the window work for a page in the main window and are off while the page
+worked in is in a window of its own; there, use the coordinate field of the status bar.
 
 ## Texts
 
