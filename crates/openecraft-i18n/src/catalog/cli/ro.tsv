@@ -1,5 +1,7 @@
 # English<TAB>Română – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(doar serverul MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	O îmbinare, un rebase sau un cherry-pick este în curs: anulați-l mai întâi (git merge --abort, git rebase --abort sau git cherry-pick --abort), apoi rulați resolve_client_clash
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	O îmbinare squash, un revert sau fișiere încă neîmbinate sunt în curs: anulați-le mai întâi (git reset --merge sau git revert --abort), apoi rulați resolve_client_clash
 A template needs a name	Un șablon are nevoie de un nume
 Access token for changes	Token de acces pentru modificări
 Access token of a Vault session or an Autodesk account instead of user and password	Tokenul de acces al unei sesiuni Vault sau al unui cont Autodesk în locul utilizatorului și parolei
@@ -21,18 +23,21 @@ Archive file (.oecz)	Fișier arhivă (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribuie un articol unui dispozitiv (din proiect, din catalogul integrat sau de pe serverul de articole)
 Author of comments without one (default: the user name)	Autorul comentariilor fără autor (implicit: numele de utilizator)
 AutomationML file	Fișier AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Înainte de o îmbinare a unui dosar de proiect sau a unui proiect divizat în git, după git fetch sau după un pull oprit la fișierul de client și anulat: dacă cealaltă parte a luat și ea numărul de client al acestei copii de lucru (două copii care l-au luat înainte ca vreuna să trimită), copia ia un număr nou și renumerotează obiectele netrimise (pe care baza de îmbinare cu revizia dată nu le are: obiectele trimise doar pe altă ramură sunt și ele renumerotate), cu toate referințele la ele; faceți commit fișierelor modificate, apoi îmbinați (git pull --no-rebase: un rebase reia commit-urile de dinainte de renumerotare)
 CSV content instead of a file	Conținut CSV în locul unui fișier
 CSV file	Fișier CSV
 CSV or Excel file	Fișier CSV sau Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Fișier CSV sau JSON, listă de conexiuni KiCad (.net) sau document FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Fișier CSV, JSON, BMEcat, XML EPLAN sau EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Fișier CSV, JSON, BMEcat, XML EPLAN, EDZ sau ZIP
+Cannot run git: {}	Nu se poate rula git: {}
 Catalog data; without id it is derived from the name	Date de catalog; fără ID, acesta este derivat din nume
 Changes project properties	Modifică proprietățile proiectului
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Modifică proprietățile de proiect în mai multe fișiere de proiect simultan (câmpurile name, description, company, creator, date, revision sau proprietăți de proiect)
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
 Check scheme file (JSON)	Fișier de schemă de verificare (JSON)
 Check-in comment	Comentariu de check-in
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Numărul de client {} a fost luat de două copii de lucru, ale calculatoarelor {} și {}: anulați îmbinarea, rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri și faceți commit, apoi îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stă doar în fața unui server de piese OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Maparea coloanelor {cod câmp: nume coloană} (adăugată la cea a profilului)
 Comment stored in the archive	Comentariu stocat în arhivă
@@ -95,6 +100,7 @@ Further parameters of the export as name=value, separated by commas	Alți parame
 GSDML or ESI file	Fișier GSDML sau ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Generează o pagină de schemă pentru fiecare dispozitiv planificat care are un macro de pagină și nu este încă în schemă
 Generates the pages of the report blocks again (replacing the pages they generated before)	Generează din nou paginile blocurilor de raport (înlocuind paginile generate anterior de acestea)
+Git revision of the other side (default: the upstream branch of the current one)	Revizia git a celeilalte părți (implicit: ramura upstream a celei curente)
 Give a device tag	Indicați un identificator de dispozitiv
 Give either template or path	Indicați fie template, fie path
 Give the project (path) or its files (files)	Indicați proiectul (path) sau fișierele sale (files)
@@ -163,6 +169,7 @@ No profile named {}	Niciun profil cu numele {}
 No role {} defined	Nu este definit niciun rol {}
 No simulation is running: simulation_step starts one	Nu rulează nicio simulare: simulation_step pornește una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Niciun folder de șabloane: indicați --templates <folder> sau setați OPENECRAFT_TEMPLATES
+Not a git revision: {}	Nu este o revizie git: {}
 Not a valid catalog: {}	Nu este un catalog valid: {}
 Not a valid part: {}	Nu este un articol valid: {}
 Not connected to a vault: use vault_connect first	Nu există conexiune la un vault: folosiți mai întâi vault_connect
@@ -290,11 +297,15 @@ The catalog needs a name	Catalogul necesită un nume
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
+The plugin Project management is switched off	Pluginul Gestionarea proiectului este dezactivat
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
+The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Depozitul este superficial, deci obiectele trimise nu pot fi deosebite: preluați mai întâi istoricul (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Starea simulării în curs: dispozitive cu tensiune, curent și putere, potențiale și schimbările de stare de până acum
 The value; empty removes the value of the level	Valoarea; goală elimină valoarea nivelului
 This command needs a project: --project <file>	Această comandă necesită un proiect: --project <fișier>
+This computer keeps no record of its working copies	Acest calculator nu ține evidența copiilor sale de lucru
 Title block of the project (list_title_blocks)	Cartuș al proiectului (list_title_blocks)
 Top edge in mm from the top of the title block area	Marginea de sus în mm de la partea de sus a zonei cartușului
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Scurtează istoricul tuturor articolelor de pe serverul de articole, elimină fișierele care nu mai sunt folosite și compactează baza de date (doar administratori)
@@ -333,6 +344,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (implicit) sau eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad sau freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad sau exchange
+git {} failed: {}	git {} a eșuat: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach are nevoie de adresa și tokenul editorului (setările asistentului IA): --attach <url> --token <token> sau OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN
 on page {}	pe pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nTransmite mesajele serverului MCP al editorului în execuție (adresa și tokenul în setările asistentului său IA, de asemenea OPENECRAFT_EDITOR_URL și OPENECRAFT_EDITOR_TOKEN): agentul lucrează la proiectul deschis în editor.\n

@@ -1,5 +1,7 @@
 # English<TAB>Magyar – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(csak MCP-kiszolgáló)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Squash-egyesítés, visszavonás vagy még nem egyesített fájlok vannak folyamatban: előbb vonja vissza (git reset --merge vagy git revert --abort), majd futtassa a resolve_client_clash parancsot
 A template needs a name	A sablonnak névre van szüksége
 Access token for changes	Hozzáférési token a módosításokhoz
 Access token of a Vault session or an Autodesk account instead of user and password	Vault-munkamenet vagy Autodesk-fiók hozzáférési tokenje a felhasználó és jelszó helyett
@@ -21,18 +23,21 @@ Archive file (.oecz)	Archívumfájl (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Alkatrészt rendel egy készülékhez (a projektből, a beépített katalógusból vagy az alkatrészszerverről)
 Author of comments without one (default: the user name)	A szerző nélküli megjegyzések szerzője (alapértelmezés: a felhasználónév)
 AutomationML file	AutomationML-fájl
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Egy projektmappa vagy osztott projekt git-egyesítése előtt, git fetch után vagy egy, a kliensfájlnál megállt és megszakított pull után: ha a másik oldal is felvette ennek a munkapéldánynak a kliensszámát (két példány, amely azelőtt vette fel, hogy bármelyik feltöltött volna), ez a példány új számot vesz fel, és átszámozza fel nem töltött objektumait (amelyek a megadott revízióval vett egyesítési alapban nincsenek meg: a csak másik ágra feltöltött objektumokat is átszámozza) minden rájuk mutató hivatkozással együtt; véglegesítse a módosított fájlokat, majd egyesítsen (git pull --no-rebase: a rebase újrajátssza az átszámozás előtti commitokat)
 CSV content instead of a file	CSV-tartalom fájl helyett
 CSV file	CSV-fájl
 CSV or Excel file	CSV- vagy Excel-fájl
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	CSV- vagy JSON-fájl, KiCad hálózati lista (.net) vagy FreeCAD-dokumentum (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	CSV-, JSON-, BMEcat-, EPLAN XML- vagy EDZ-fájl
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	CSV-, JSON-, BMEcat-, EPLAN XML-, EDZ- vagy ZIP-fájl
+Cannot run git: {}	A git nem futtatható: {}
 Catalog data; without id it is derived from the name	Katalógusadatok; azonosító nélkül a névből képződik
 Changes project properties	Módosítja a projekttulajdonságokat
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Egyszerre sok projektfájlban módosítja a projekttulajdonságokat (name, description, company, creator, date, revision mezők vagy projekttulajdonságok)
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
 Check scheme file (JSON)	Ellenőrzésiséma-fájl (JSON)
 Check-in comment	Beadási megjegyzés
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	A(z) {} kliensszámot két munkapéldány vette fel, a(z) {} és a(z) {} számítógépen: szakítsa meg az egyesítést, futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában és véglegesítsen, majd egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	A Cloudflare Access csak egy OpenECraft alkatrészkiszolgáló előtt áll
 Column mapping {field code: column name} (added to the profile's)	Oszlop-hozzárendelés {mezőkód: oszlopnév} (kiegészíti a profilét)
 Comment stored in the archive	Az archívumban tárolt megjegyzés
@@ -95,6 +100,7 @@ Further parameters of the export as name=value, separated by commas	Az export to
 GSDML or ESI file	GSDML- vagy ESI-fájl
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Oldalmakróval rendelkező, a kapcsolási rajzon még nem szereplő tervezett készülékenként generál egy kapcsolásirajz-oldalt
 Generates the pages of the report blocks again (replacing the pages they generated before)	Újragenerálja a kimutatásblokkok oldalait (lecseréli a korábban generált oldalakat)
+Git revision of the other side (default: the upstream branch of the current one)	A másik oldal git-revíziója (alapértelmezés: az aktuális ág upstream ága)
 Give a device tag	Adjon meg egy készülékazonosítót
 Give either template or path	Adja meg vagy a template, vagy a path paramétert
 Give the project (path) or its files (files)	Adja meg a projektet (path) vagy a fájljait (files)
@@ -163,6 +169,7 @@ No profile named {}	Nincs ilyen nevű profil: {}
 No role {} defined	Nincs definiálva {} szerepkör
 No simulation is running: simulation_step starts one	Nem fut szimuláció: a simulation_step indít egyet
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nincs sablonmappa: adja meg a --templates <mappa> kapcsolót, vagy állítsa be az OPENECRAFT_TEMPLATES változót
+Not a git revision: {}	Nem git-revízió: {}
 Not a valid catalog: {}	Nem érvényes katalógus: {}
 Not a valid part: {}	Nem érvényes alkatrész: {}
 Not connected to a vault: use vault_connect first	Nincs kapcsolat vaulttal: előbb használja a vault_connect parancsot
@@ -290,11 +297,15 @@ The catalog needs a name	A katalógushoz név szükséges
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
+The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
+The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	A tároló sekély, így a feltöltött objektumok nem azonosíthatók: előbb töltse le az előzményeit (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	A futó szimuláció állapota: készülékek feszültséggel, árammal és teljesítménnyel, potenciálok és az eddigi állapotváltozások
 The value; empty removes the value of the level	Az érték; üresen a szint értékét eltávolítja
 This command needs a project: --project <file>	Ehhez a parancshoz projekt szükséges: --project <fájl>
+This computer keeps no record of its working copies	Ez a számítógép nem tart nyilván munkapéldányokat
 Title block of the project (list_title_blocks)	A projekt szövegmezője (list_title_blocks)
 Top edge in mm from the top of the title block area	Felső szél mm-ben a szövegmező területének tetejétől
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Lerövidíti az alkatrészszerver összes alkatrészének előzményeit, eltávolítja a már nem használt fájlokat, és tömöríti az adatbázist (csak rendszergazdák)
@@ -333,6 +344,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (alapértelmezett) vagy eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad vagy freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad vagy exchange
+git {} failed: {}	A git {} sikertelen: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Az mcp --attach a szerkesztő címét és tokenjét igényli (MI-asszisztens beállításai): --attach <url> --token <token> vagy OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN
 on page {}	a(z) {}. oldalon
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nTovábbítja az üzeneteket a futó szerkesztő MCP-szerverének (cím és token az MI-asszisztens beállításaiban, továbbá OPENECRAFT_EDITOR_URL és OPENECRAFT_EDITOR_TOKEN): az ügynök a szerkesztőben megnyitott projekten dolgozik.\n

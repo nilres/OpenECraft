@@ -327,10 +327,10 @@ impl PageIndex {
                 Some(_) => geo.extend([Prim::Point(w.a), Prim::Point(w.b)]),
             }
         }
-        for (i, d) in page.dimensions.iter().enumerate() {
+        for (i, d) in page.graphics().dimensions().iter().enumerate() {
             item(Kind::Dimension, i, graphics::dim_bounds(d).expand(2.5));
         }
-        for (i, s) in page.shapes.iter().enumerate() {
+        for (i, s) in page.graphics().shapes().iter().enumerate() {
             item(Kind::Shape, i, graphics::shape_bounds(s));
             if graphics::shown(prj, &s.layer, false) {
                 shape_prims(s, &mut geo);
@@ -339,7 +339,7 @@ impl PageIndex {
         for (i, b) in page.structure_boxes.iter().enumerate() {
             item(Kind::StructureBox, i, b.rect());
         }
-        for (i, img) in page.images.iter().enumerate() {
+        for (i, img) in page.graphics().images().iter().enumerate() {
             let r = R::from_points(img.a, img.b);
             item(Kind::Image, i, R::from_points(r.center(), r.center()).expand(r.width().hypot(r.height()) / 2.0));
         }

@@ -52,16 +52,16 @@ pub struct Grab {
 }
 
 fn item(prj: &Project, page: &Page, id: u64) -> Option<Item> {
-    if let Some(s) = page.shapes.iter().find(|s| s.id == id) {
+    if let Some(s) = page.graphics().shapes().iter().find(|s| s.id == id) {
         return Some(Item::Shape(s.clone()));
     }
-    if let Some(i) = page.images.iter().find(|i| i.id == id) {
+    if let Some(i) = page.graphics().images().iter().find(|i| i.id == id) {
         return Some(Item::Image(R::from_points(i.a, i.b), i.angle));
     }
     if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
         return Some(Item::StructureBox(R::from_points(b.a, b.b)));
     }
-    if let Some(d) = page.dimensions.iter().find(|d| d.id == id) {
+    if let Some(d) = page.graphics().dimensions().iter().find(|d| d.id == id) {
         return Some(Item::Dimension(d.a, d.b));
     }
     let s = page.symbols.iter().find(|s| s.id == id && device_boxes::is_box(s))?;
@@ -259,14 +259,14 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
                 (ShapeKind::Arc, Grip::ArcEnd) if !to.same(s.a) => s.sweep = sweep_like(angle(s.a, to) - angle(s.a, s.b), s0.sweep),
                 _ => return Ok(()),
             }
-            if let Some(t) = prj.pages[page_i].shapes.iter_mut().find(|t| t.id == g.id) {
+            if let Some(t) = prj.pages[page_i].graphics_mut().shapes_mut().iter_mut().find(|t| t.id == g.id) {
                 (t.a, t.b, t.sweep) = (s.a, s.b, s.sweep);
                 t.pts = s.pts;
             }
         }
         (Item::Image(r, angle), Grip::Frame(x, y)) => {
             let r = reframe_turned(*r, *angle, (x, y), to, MIN_SIZE, true);
-            if let Some(i) = prj.pages[page_i].images.iter_mut().find(|i| i.id == g.id) {
+            if let Some(i) = prj.pages[page_i].graphics_mut().images_mut().iter_mut().find(|i| i.id == g.id) {
                 (i.a, i.b) = (r.min, r.max);
             }
         }
@@ -285,7 +285,7 @@ pub fn drag(prj: &mut Project, page_i: usize, g: &Grab, to: P) -> Result<(), Str
             }
         }
         (Item::Dimension(..), Grip::Point(i)) => {
-            if let Some(d) = prj.pages[page_i].dimensions.iter_mut().find(|d| d.id == g.id) {
+            if let Some(d) = prj.pages[page_i].graphics_mut().dimensions_mut().iter_mut().find(|d| d.id == g.id) {
                 if i == 0 { d.a = to } else { d.b = to }
             }
         }
@@ -313,7 +313,7 @@ enum Turned {
 /// grows from (towards the top of the item); none for items that do not turn
 /// (symbols, wires, boxes, dimensions, circles).
 pub fn turn_handle(page: &Page, id: u64) -> Option<(P, P)> {
-    if let Some(s) = page.shapes.iter().find(|s| s.id == id) {
+    if let Some(s) = page.graphics().shapes().iter().find(|s| s.id == id) {
         return match s.kind {
             ShapeKind::Circle => None,
             ShapeKind::Rect | ShapeKind::Ellipse => {
@@ -326,7 +326,7 @@ pub fn turn_handle(page: &Page, id: u64) -> Option<(P, P)> {
             }
         };
     }
-    if let Some(i) = page.images.iter().find(|i| i.id == id) {
+    if let Some(i) = page.graphics().images().iter().find(|i| i.id == id) {
         let r = R::from_points(i.a, i.b);
         return Some((r.center(), turn_about(r.center(), p(r.center().x, r.min.y), i.angle)));
     }
@@ -337,9 +337,9 @@ pub fn turn_handle(page: &Page, id: u64) -> Option<(P, P)> {
 /// Starts turning item `id`; none for items that do not turn.
 pub fn start_turn(page: &Page, id: u64) -> Option<Turning> {
     let (pivot, _) = turn_handle(page, id)?;
-    let from = if let Some(s) = page.shapes.iter().find(|s| s.id == id) {
+    let from = if let Some(s) = page.graphics().shapes().iter().find(|s| s.id == id) {
         Turned::Shape(s.clone())
-    } else if let Some(i) = page.images.iter().find(|i| i.id == id) {
+    } else if let Some(i) = page.graphics().images().iter().find(|i| i.id == id) {
         Turned::Image(i.angle)
     } else {
         Turned::Text(page.texts.iter().find(|t| t.id == id)?.angle)
@@ -350,10 +350,10 @@ pub fn start_turn(page: &Page, id: u64) -> Option<Turning> {
 /// The angle of the frame grips of item `id`: that of a turned rectangle, ellipse or
 /// image, else 0.
 pub fn frame_angle(page: &Page, id: u64) -> f32 {
-    if let Some(s) = page.shapes.iter().find(|s| s.id == id && matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse)) {
+    if let Some(s) = page.graphics().shapes().iter().find(|s| s.id == id && matches!(s.kind, ShapeKind::Rect | ShapeKind::Ellipse)) {
         return s.angle;
     }
-    page.images.iter().find(|i| i.id == id).map_or(0.0, |i| i.angle)
+    page.graphics().images().iter().find(|i| i.id == id).map_or(0.0, |i| i.angle)
 }
 
 /// An angle in degrees from 0 to below 360.
@@ -368,7 +368,7 @@ pub fn normal_angle(deg: f32) -> f32 {
 pub fn turn(page: &mut Page, t: &Turning, deg: f32) {
     match &t.from {
         Turned::Shape(s0) => {
-            let Some(s) = page.shapes.iter_mut().find(|s| s.id == t.id) else { return };
+            let Some(s) = page.graphics_mut().shapes_mut().iter_mut().find(|s| s.id == t.id) else { return };
             if matches!(s0.kind, ShapeKind::Rect | ShapeKind::Ellipse) {
                 s.angle = normal_angle(s0.angle + deg);
             } else {
@@ -379,7 +379,7 @@ pub fn turn(page: &mut Page, t: &Turning, deg: f32) {
             }
         }
         Turned::Image(a0) => {
-            if let Some(i) = page.images.iter_mut().find(|i| i.id == t.id) {
+            if let Some(i) = page.graphics_mut().images_mut().iter_mut().find(|i| i.id == t.id) {
                 i.angle = normal_angle(a0 + deg);
             }
         }
