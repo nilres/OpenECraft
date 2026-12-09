@@ -590,3 +590,23 @@ fn an_update_whose_id_is_held_twice_fails_and_puts_the_object_back() {
     assert!(op.apply(&mut p).is_err());
     assert_eq!(p, before);
 }
+
+#[test]
+fn a_foreign_key_is_set_moved_and_taken_away() {
+    let mut prj = Project::default();
+    let op = |before, after| TypedOp::ForeignKey { system: "eplan".into(), foreign: "O17".into(), before, after };
+    op(None, Some(5)).apply(&mut prj).unwrap();
+    assert_eq!(prj.foreign_keys.object("eplan", "O17"), Some(5));
+    assert!(matches!(op(None, Some(6)).apply(&mut prj), Err(EngineError::Stale(_))), "the key is at 5");
+    op(Some(5), Some(6)).apply(&mut prj).unwrap();
+    op(Some(6), Some(5)).inverse().apply(&mut prj).unwrap_err();
+    op(Some(5), Some(6)).inverse().apply(&mut prj).unwrap();
+    assert_eq!(prj.foreign_keys.foreign("eplan", 5), Some("O17"));
+    // One key per object and system.
+    let other = TypedOp::ForeignKey { system: "eplan".into(), foreign: "O18".into(), before: None, after: Some(5) };
+    assert!(matches!(other.apply(&mut prj), Err(EngineError::Invalid(_))));
+    op(Some(5), None).apply(&mut prj).unwrap();
+    assert!(prj.foreign_keys.is_empty());
+    let json = serde_json::to_string(&op(None, Some(1))).unwrap();
+    assert_eq!(serde_json::from_str::<TypedOp>(&json).unwrap(), op(None, Some(1)));
+}

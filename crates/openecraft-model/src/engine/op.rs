@@ -186,6 +186,7 @@ project_fields!(
     sections: Vec<Section>,
     parts: Vec<Part>,
     import_sources: BTreeMap<String, openecraft_parts::Shared<serde_json::Value>>,
+    foreign_keys: foreign_keys::ForeignKeys,
     devices: ByDevice<DeviceData>,
     layout: Layout,
     cables: Vec<Cable>,
@@ -242,6 +243,15 @@ project_fields!(
     next_id: u64,
     client: u16,
 );
+
+/// The typed ops of the changed fields beside the objects: the foreign keys key by key
+/// ([`TypedOp::ForeignKey`]), every other field whole ([`TypedOp::SetField`]).
+pub(super) fn beside_ops(changes: Vec<Change>) -> impl Iterator<Item = TypedOp> {
+    changes.into_iter().flat_map(|c| match (&*c.before, &*c.after) {
+        (FieldValue::foreign_keys(a), FieldValue::foreign_keys(b)) => super::tables::foreign_key_ops(a, b),
+        _ => vec![TypedOp::SetField { before: c.before, after: c.after }],
+    })
+}
 
 impl Patch {
     /// The patch from `before` to `after`; `None` exactly when the projects are equal.

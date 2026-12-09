@@ -71,6 +71,7 @@ pub fn builtin() -> Vec<Check> {
         Check::declared("mounting_marks", tr_const!("Mounting marks"), |prj| (prj.layout.enclosures.clone(), prj.mounting_marks.clone()), |(enclosures, marks)| check_mounting_marks(&Project { layout: openecraft_core::model::Layout { enclosures: enclosures.clone(), ..Default::default() }, mounting_marks: marks.clone(), ..Project::default() })),
         entry("preplanning", tr_const!("Pre-planning"), |prj, an| openecraft_core::preplanning::issues(prj, &an.index)),
         Check::declared("integration", tr_const!("Enterprise integration"), |prj| (prj.integration.clone(), prj.devices.iter().map(|(t, d)| (t.clone(), d.parts.iter().map(|r| r.number.clone()).collect::<Vec<_>>())).collect::<Vec<_>>()), |(integration, devices)| openecraft_integration::integration::problems(&Project { integration: integration.clone(), devices: devices.iter().map(|(t, nums)| (t.clone(), openecraft_core::model::DeviceData { parts: nums.iter().map(|n| openecraft_core::model::PartRef { number: n.clone(), count: 1, total: false }).collect(), ..Default::default() })).collect(), ..Project::default() })),
+        Check::declared("foreign_keys", tr_const!("Foreign keys"), foreign_keys_without_object, |keys| check_foreign_keys(keys)),
         entry("field_wiring", tr_const!("Field wiring"), |_, an| an.field.issues.clone()),
         entry("buildings", tr_const!("Buildings, levels and shafts"), |prj, _| openecraft_core::panel::buildings::problems(prj)),
         entry("installation", tr_const!("Installation circuits"), |prj, an| openecraft_core::installation::problems(prj, &an.netlist, &an.connections, Some(&|k: &str| an.routing.routed_length(k)))),
@@ -169,6 +170,22 @@ fn check_part_number_case(numbers: &[String]) -> Vec<Issue> {
     let mut groups: Vec<Vec<&str>> = groups.into_values().filter(|g| g.len() > 1).collect();
     groups.sort_by_key(|g| numbers.iter().position(|n| n == g[0]));
     groups.into_iter().map(|g| openecraft_core::issue!(Severity::Warning, None, "The part numbers {} differ only in case", g.join(", "))).collect()
+}
+
+/// The foreign keys whose object is gone, as (system, foreign ID, object); nothing is
+/// looked at when the project has no keys.
+fn foreign_keys_without_object(prj: &Project) -> Vec<(String, String, u64)> {
+    if prj.foreign_keys.is_empty() {
+        return Vec::new();
+    }
+    let ids: std::collections::HashSet<u64> = prj.object_ids().into_iter().collect();
+    prj.foreign_keys.iter().filter(|k| !ids.contains(&k.object)).map(|k| (k.system.to_string(), k.foreign.to_string(), k.object)).collect()
+}
+
+/// A key without its object is kept, so that the next import from the system knows the
+/// object was deleted here; the check says so.
+fn check_foreign_keys(keys: &[(String, String, u64)]) -> Vec<Issue> {
+    keys.iter().map(|(system, foreign, _)| openecraft_core::issue!(Severity::Info, None, "The object with the ID {} of {} was deleted; remove the foreign key when the other system should forget it", foreign, system)).collect()
 }
 
 /// Project texts without a translation into a target language.

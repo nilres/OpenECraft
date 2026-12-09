@@ -322,7 +322,7 @@ pub const TYPED: &[&str] = &[
     "set_check", "set_message_level", "accept_message",
     "list_settings", "get_setting", "set_setting", "reset_setting",
     "list_standards", "set_standards", "pin_library_item", "copy_library_item", "remove_library_item", "resolve_library_item",
-    "set_integration_profile", "import_kicad_board", "import_kicad_symbols",
+    "set_integration_profile", "list_foreign_keys", "set_foreign_key", "remove_foreign_key", "import_kicad_board", "import_kicad_symbols",
     "add_rack", "mount_in_rack",
     "preplanning", "add_segment", "set_segment", "remove_segment", "plan_device", "remove_planned_device", "save_segment_template", "apply_segment_template",
     "enclosure_climate", "size_wires",

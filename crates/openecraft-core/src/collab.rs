@@ -912,6 +912,7 @@ fn with_data(out: &mut Project, src: &Project) {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
@@ -976,6 +977,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.sections = sections.clone();
     out.parts = parts.clone();
     out.import_sources = import_sources.clone();
+    out.foreign_keys = foreign_keys.clone();
     out.devices = devices.clone();
     out.layout = layout.clone();
     out.cables = cables.clone();
@@ -1039,6 +1041,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
@@ -1104,6 +1107,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *sections == b.sections
         && *parts == b.parts
         && *import_sources == b.import_sources
+        && *foreign_keys == b.foreign_keys
         && *devices == b.devices
         && *layout == b.layout
         && crate::model::Cable::same_list(cables, &b.cables)

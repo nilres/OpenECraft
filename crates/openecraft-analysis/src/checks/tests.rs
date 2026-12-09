@@ -661,3 +661,17 @@ fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
     }
     assert!(found > 0);
 }
+
+#[test]
+fn a_foreign_key_of_a_deleted_object_is_reported() {
+    let mut prj = Project::default();
+    let page = prj.pages[0].id;
+    prj.foreign_keys.put("eplan", "P1", Some(page));
+    assert!(foreign_keys_without_object(&prj).is_empty());
+    prj.foreign_keys.put("eplan", "P9", Some(999_999));
+    let keys = foreign_keys_without_object(&prj);
+    assert_eq!(keys, [("eplan".to_string(), "P9".to_string(), 999_999)]);
+    let issues = check_foreign_keys(&keys);
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].message().contains("P9"));
+}
