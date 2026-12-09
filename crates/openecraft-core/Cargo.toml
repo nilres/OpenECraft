@@ -26,6 +26,7 @@ testkit = []
 
 [dev-dependencies]
 png = "0.18"
+rmp-serde = "1"
 
 [[bench]]
 name = "storage"

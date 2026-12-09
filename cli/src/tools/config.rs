@@ -163,6 +163,7 @@ fn import_plot_styles(s: &mut Session, a: &Args) -> Result<Value, String> {
     let table = openecraft_core::plotstyle::parse(&bytes)?;
     let styles = table.styles.len();
     let color_dependent = table.color_dependent;
+    s.project()?.refuse_shadowed("plot_style_table", openecraft_core::model::standards::ONE)?;
     edit_copy(s, "import_plot_styles", |prj| {
         prj.plot_table = Some(table);
         Ok(())

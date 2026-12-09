@@ -1020,6 +1020,7 @@ impl App {
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.forms_ui.forget_typed(self.current);
+        self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -1578,6 +1579,7 @@ impl eframe::App for App {
         }
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
+        self.run_delete_request(&ctx);
         self.cross_select_frame();
         self.session.index = idx;
         self.windows(&ctx);

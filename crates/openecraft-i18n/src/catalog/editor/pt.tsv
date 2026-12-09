@@ -49,6 +49,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = ainda não está no esquema elétrico
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	Um DXF ou DWG de outra disciplina sob o desenho: vinculado ao seu arquivo, mantido como cópia incorporada, posicionado pela sua origem
+A baseline needs a name	Uma linha de base precisa de um nome
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	Uma linha de base armazena o projeto inteiro (páginas, dispositivos, peças, configurações). A liberação de uma revisão armazena uma.
 A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist	Uma placa projetada no KiCad como caixa de dispositivo com um ponto de conexão para cada pino de seus conectores, a partir de sua netlist
 A bug report takes along what the import knows about the file; the file itself is not sent.	Um relatório de bug leva o que a importação sabe sobre o arquivo; o arquivo em si não é enviado.
@@ -81,6 +82,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	Uma página para cada nível que ainda não tem
 A picture kept in the form, e.g. the company logo	Uma imagem guardada no formulário, p. ex. o logotipo da empresa
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	Um perfil mapeia os campos neutros para os nomes de coluna de um sistema específico (por exemplo, MATNR para o número ERP no SAP). Sem mapeamento, nomes comuns em inglês e alemão são reconhecidos.
+A profile needs a name that no other profile has	Um perfil precisa de um nome que nenhum outro perfil tenha
 A project definition based on this one, with its own defaults and scheme	Uma definição de projeto baseada nesta, com seus próprios valores padrão e esquema
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	Um arquivo de projeto aberto pelo gerenciador de arquivos abre em seu lugar. Alterações não salvas da última sessão nunca são descartadas sem perguntar.
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	Uma pasta de projeto é uma pasta de arquivos: o navegador não consegue abri-la. Converta-a primeiro em um arquivo de projeto (.oec).
@@ -296,6 +298,7 @@ Boxes	Caixas
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	Capacidade de interrupção em relação à corrente de curto-circuito em cada dispositivo de proteção da rede, seccionamento com a menor corrente de falta no fim de seu circuito, suportabilidade a curto-circuito dos cabos e seletividade com o dispositivo a montante.
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	Ponte: quatro fios; a conexão entra por um lado e vai para os outros três, primeiro para o lado oposto
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	Traz as janelas dos painéis para o monitor da janela principal (depois de um monitor ser desligado)
+Build {}	Compilação {}
 Building {} added with a level at ground level	Edifício {} adicionado com um piso ao nível do solo
 Building {} at x {} m, z {} m	Edifício {} em x {} m, z {} m
 Building {} at x {} m, z {} m, turned {}°	Edifício {} em x {} m, z {} m, girado {}°
@@ -852,11 +855,11 @@ Enter a user name: other users see it on your locks.	Digite um nome de usuário:
 Entry	Entrada
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura do ar estimada à frente da placa de montagem (potência dissipada dos dispositivos, clima)
+Every change of the assistant is an undo step of its own	Cada alteração do assistente é um passo de desfazer próprio
 Every command of the editor and of the plugins by name	Todos os comandos do editor e dos plug-ins pelo nome
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	Cada conexão recebe um número para todos os seus fios; os dois lados de um borne são conexões separadas.
 Every item of the scope that meets the conditions must meet the requirement.	Todo item do escopo que atende às condições deve atender ao requisito.
 Every project without a value of its own takes this one	Todo projeto sem valor próprio usa este
-Every request of the assistant is one undo step	Cada solicitação do assistente é um passo de desfazer
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	Cada ferramenta é um painel: arraste sua guia ao lado da página, para os navegadores ou para fora como janela.
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	Cada fio entre dois pontos de conexão recebe o seu próprio número, p. ex. para fios pré-cortados: uma conexão em laço de A por B até C recebe dois.
 Everything	Tudo
@@ -984,6 +987,7 @@ From the 3D routing	Do roteamento 3D
 From the function definition	Da definição de função
 From the left end	Da extremidade esquerda
 From the part data	Dos dados da peça
+From the standard {}: copy it to change it	Da norma {}: copie-a para alterá-la
 From the top left corner of the drawing area	A partir do canto superior esquerdo da área de desenho
 From – to	De – até
 From: {}	De: {}
@@ -1587,6 +1591,7 @@ Not changed: {}. Your version is kept in the Project server pane.	Não alterado:
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Ainda não ligado: nenhum equipamento, nenhum cabo. Escolha o dispositivo de proteção do seu circuito.
 Not declared	Não declarada
 Not found: {}	Não encontrado: {}
+Not imported, as a standard of the project has them: {}	Não importados, pois uma norma do projeto os tem: {}
 Not in the project parts – synchronize in parts management	Não está nas peças do projeto – sincronize no gerenciamento de peças
 Not led through its control points: see the messages	Não passa pelos seus pontos de passagem: veja as mensagens
 Not on a wire	Não está em um fio
@@ -1994,7 +1999,6 @@ Reference drawing {} placed: {} drawing elements	Desenho de referência {} posic
 Reference drawing {} placed: {} drawing elements (not shown: {})	Desenho de referência {} posicionado: {} elementos de desenho (não mostrados: {})
 Reference drawing {} read again: {} drawing elements	Desenho de referência {} lido novamente: {} elementos de desenho
 Reference drawing {} read again: {} drawing elements (not shown: {})	Desenho de referência {} lido novamente: {} elementos de desenho (não mostrados: {})
-Reference drawings	Desenhos de referência
 Reference drawing…	Desenho de referência…
 Reference point	Ponto de referência
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	Ponto de referência colocado em x {} m, z {} m; insira suas coordenadas no painel Edifícios
@@ -2556,10 +2560,13 @@ The assistant reads the project and answers; it changes nothing	O assistente lê
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	O assistente envia suas solicitações, o que as acompanha (página, seleção, mensagens da verificação) e os resultados de suas ferramentas ao serviço de IA escolhido. Os termos desse serviço decidem o que acontece com eles.
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	O assistente usa o serviço de IA que você conectar, com sua própria chave. As chaves ficam no armazenamento de credenciais do sistema (Windows) ou apenas nesta sessão; nunca nas configurações ou no projeto.
 The assistant wants to change the project: {}	O assistente quer alterar o projeto: {}
+The baselines changed meanwhile	As linhas de base mudaram entretanto
+The change request is gone	A solicitação de alteração não existe mais
 The changes are written in English.	As alterações estão escritas em inglês.
 The check warns about cable ducts filled above this level	A verificação avisa sobre canaletas ocupadas acima deste nível
 The checks keep the distances between classes and let classes overlap as set in Layout checks	As verificações mantêm as distâncias entre classes e permitem que classes se sobreponham conforme definido em Verificações de layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Os comandos de todos os plug-ins por plug-in, com pesquisa; a estrela fixa um comando na guia Plug-ins
+The comment or markup is no longer in the project	O comentário ou a marcação não está mais no projeto
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A cópia é criada a partir do estado salvo no servidor de projetos. As alterações que outros usuários ainda não salvaram não fazem parte dela. Sessões, bloqueios e direitos de acesso não são copiados; o original permanece como está.
 The crossed wires get free cores of the cable in order	Os fios cruzados recebem veias livres do cabo em ordem
 The current page belongs to option {}.	A página atual pertence à opção {}.
@@ -2567,7 +2574,9 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	Os dispositivos não cabem no trilho
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	Os dispositivos da simulação com seu estado, tensão e corrente, e os cenários do projeto
 The dictionary is empty: collect the texts from the project.	O dicionário está vazio: colete os textos do projeto.
+The differences changed meanwhile	As diferenças mudaram entretanto
 The disk image could not be opened	Não foi possível abrir a imagem de disco
+The distance must be a finite number	A distância deve ser um número finito
 The door seen from the front: door devices and cutouts	A porta vista de frente: dispositivos da porta e recortes
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	A porta vista por dentro (espelhada): canaletas e a fiação atrás da porta
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	O elemento só é desenhado quando este texto com seus marcadores não está vazio, p. ex. as linhas de uma tabela de revisões
@@ -2589,18 +2598,21 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	Os níveis das páginas agrupadas por estrutura: navegador, marcadores PDF, sumário e ordenação. Sem níveis, as páginas são agrupadas por sua designação completa.
 The linked file changed since it was read	O arquivo vinculado mudou desde que foi lido
 The linked file is not found; the embedded copy is drawn	O arquivo vinculado não foi encontrado; a cópia incorporada é desenhada
+The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
 The lock was refused	O bloqueio foi recusado
 The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustado a esta área mantendo a proporção
 The logo of the project properties, e.g. the customer's	O logotipo das propriedades do projeto, p. ex. o do cliente
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Os logotipos dos catálogos dos fabricantes no servidor de peças, ao lado dos detalhes de uma peça
 The macro library has no page macros (Macros › Save page as macro…).	A biblioteca de macros não tem macros de página (Macros › Salvar página como macro…).
+The macro {} is not a page macro	A macro {} não é uma macro de página
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
 The model declined the request.	O modelo recusou a solicitação.
 The model gave no answer.	O modelo não deu resposta.
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	As teclas modificadoras que fazem a roda mover para os lados ou aplicar zoom são definidas em Teclas modificadoras.
 The modules no string takes yet in series, on the first inverter	Os módulos que nenhuma string usa ainda, em série, no primeiro inversor
+The name is empty or used by another report block	O nome está vazio ou é usado por outro bloco de relatório
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	O nome no servidor precisa de letras, dígitos, espaços, - _ . (até 64 caracteres).
 The names of its pages follow	Os nomes de suas páginas acompanham
 The new features of every version of OpenECraft, one page per version	Os novos recursos de cada versão do OpenECraft, uma página por versão
@@ -2608,6 +2620,7 @@ The open project already has your version	O projeto aberto já tem a sua versão
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	O projeto aberto tem alterações que ainda não foram salvas no servidor de projetos. Você será perguntado se elas devem ser salvas antes; somente as alterações salvas fazem parte da cópia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	O projeto aberto é uma cópia de recuperação local deste projeto. Suas alterações não estão no servidor de projetos e não fazem parte da cópia.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	O projeto aberto é uma cópia de recuperação local. Suas alterações não estão salvas no servidor de projetos; antes de o projeto compartilhado abrir, você decide se as salva localmente ou as descarta.
+The page has changed	A página foi alterada
 The page name gets the section number	O nome da página recebe o número da seção
 The page shown goes along with the request	A página exibida acompanha a solicitação
 The page type, plot frame, title block, structure, description and the whole content are saved.	O tipo de página, a moldura de plotagem, o selo, a estrutura, a descrição e todo o conteúdo são salvos.
@@ -2618,16 +2631,22 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A tampa plástica do painel; sem ela veem-se o quadro, os trilhos e a fiação atrás dela
 The plastic covers of all panels of the field grid of this enclosure	As tampas plásticas de todos os campos da grade de campos deste gabinete
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
+The plugin Buildings is switched off	O plugin Edifícios está desativado
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
+The plugin Project management is switched off	O plug-in Gerenciamento de projetos está desativado
+The plugin of integration is switched off	O plug-in da integração está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
+The plugin of properties is switched off	O plug-in das propriedades está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
 The point's coordinates in the coordinate reference system	As coordenadas do ponto no sistema de referência de coordenadas
 The post; its accessories are the table beams, rails and clamps	A estaca; seus acessórios são as vigas da mesa, os trilhos e as braçadeiras
 The pre-planning plugin is switched off	O plug-in de pré-planejamento está desativado
+The profile is not there any more	O perfil não existe mais
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	O programa que o CLP executa na simulação (texto estruturado) e suas entradas, saídas e variáveis para observar e definir manualmente
 The project changed since the search.	O projeto foi alterado desde a pesquisa.
 The project check	A verificação do projeto
+The project could not be restored to before this request: {}	Não foi possível restaurar o projeto ao estado anterior a esta solicitação: {}
 The project data is locked by {}: the properties cannot be changed now.	Os dados do projeto estão bloqueados por {}: as propriedades não podem ser alteradas agora.
 The project database needs the desktop version: the browser cannot search folders.	O banco de dados de projetos precisa da versão desktop: o navegador não pode pesquisar pastas.
 The project folder has a new project ID	A pasta de projeto tem um novo ID de projeto
@@ -2646,6 +2665,7 @@ The recalculation keeps frozen routes as long as they are still possible	O recá
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	Não foi possível abrir a cópia de recuperação da última sessão; ela é mantida até que o projeto aberto mude.
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	O relatório Totais de canaletas e trilhos (barras) lista também as barras dos sistemas de barramentos
 The report as tables and report pages	O relatório como tabelas e páginas de relatório
+The report block has changed	O bloco de relatório foi alterado
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	A faixa de opções com a guia Arquivo substitui os menus; Ctrl+Shift+P encontra qualquer comando.
 The rooms of the level side by side; click the level again for all of the plant	As salas do pavimento lado a lado; clique de novo no pavimento para toda a instalação
 The second fault is checked at the line-to-earth voltage	A segunda falta é verificada com a tensão fase-terra
@@ -2657,9 +2677,11 @@ The service cannot be reached: {}	Não é possível acessar o serviço: {}
 The service is busy or the limit of the account is reached ({}): {}	O serviço está ocupado ou o limite da conta foi atingido ({}): {}
 The service refused the key ({}): {}	O serviço recusou a chave ({}): {}
 The side of {} is open	O lado de {} está aberto
+The standard {} has a template of this name: choose another name	A norma {} tem um modelo com este nome: escolha outro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The symbol is placed in the project	O símbolo está posicionado no projeto
+The target languages changed meanwhile	Os idiomas de destino mudaram entretanto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	As peças de borne não indicam suportes finais nem tampas finais (dados técnicos End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	O texto tem um erro: corrija-o na guia Texto para editar os elementos.
 The timing diagram follows this value now	O diagrama de tempo agora acompanha este valor
@@ -3022,6 +3044,7 @@ x y	x y
 {} (archive)	{} (arquivo compactado)
 {} (built-in)	{} (integrado)
 {} (class {})	{} (classe {})
+{} (copy {})	{} (cópia {})
 {} (copy)	{} (cópia)
 {} (default)	{} (padrão)
 {} (first column)	{} (primeira coluna)
@@ -3032,6 +3055,7 @@ x y	x y
 {} (project server, revision {})	{} (servidor de projetos, revisão {})
 {} (revision {})	{} (revisão {})
 {} (spare)	{} (reserva)
+{} (standard {})	{} (norma {})
 {} (subproject of {})	{} (subprojeto de {})
 {} (template of the user)	{} (modelo do usuário)
 {} (unused)	{} (não usado)
