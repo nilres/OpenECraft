@@ -1092,6 +1092,22 @@ impl Editor {
         self.wire_start.is_some() || !self.pts.is_empty() || !matches!(self.drag, Drag::None)
     }
 
+    /// Esc while the coordinate window is open: cancels picking the base point, else the
+    /// wire or shape drawn, as Esc on the page would. False when there was nothing to
+    /// cancel: the window closes then.
+    pub fn cancel_step(&mut self) -> bool {
+        if self.coords.picking_base {
+            self.coords.picking_base = false;
+            true
+        } else if self.wire_start.is_some() || !self.pts.is_empty() {
+            self.wire_start = None;
+            self.pts.clear();
+            true
+        } else {
+            false
+        }
+    }
+
     pub fn cancel(&mut self) {
         self.wire_start = None;
         self.pts.clear();
@@ -1640,10 +1656,11 @@ impl Editor {
             }
         }
         if self.coords.picking_base {
-            // Set base point: the next click or typed point sets it for this page; no tool,
-            // the simulation or the review sees it.
-            let click = resp.clicked_by(PointerButton::Primary).then_some(snapped.or(world)).flatten().or_else(|| self.typed.take());
-            if let Some(q) = click {
+            // Set base point: the next click or typed point sets it for this page in this pane;
+            // no tool, the simulation or the review sees it. A clicked point snaps like the
+            // pointer of the Select tool, not like a symbol being placed.
+            let clicked = resp.clicked_by(PointerButton::Primary).then_some(world).flatten().map(|w| self.snap_pointer(prj, page_i, an.id, w, None));
+            if let Some(q) = clicked.or_else(|| self.typed.take()) {
                 self.coords.set_base(prj.pages[page_i].id, q);
             }
         } else if !pointer_tools {
@@ -2289,7 +2306,6 @@ impl Editor {
         }
     }
 
-    /// Ends a polyline / polygon (if it has enough points).
     /// Enter: ends the wire, the polyline or the polygon drawn.
     fn finish_shape(&mut self, prj: &mut Project, page_i: usize) {
         if self.tool == Tool::Wire {
@@ -2299,6 +2315,7 @@ impl Editor {
         }
     }
 
+    /// Ends a polyline / polygon (if it has enough points).
     fn finish_poly(&mut self, prj: &mut Project, page_i: usize) {
         let Some(kind) = self.tool.shape_kind().filter(|k| matches!(k, ShapeKind::Polyline | ShapeKind::Polygon)) else { return };
         let mut pts = std::mem::take(&mut self.pts);

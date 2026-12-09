@@ -96,7 +96,7 @@ impl App {
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
             // A point is typed while a tool waits for one (or for the base point).
-            Cmd::EnterCoordinates => pages > 0 && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
+            Cmd::EnterCoordinates => pages > 0 && self.active_doc.is_page() && !self.closed && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
             Cmd::SetBasePoint => pages > 0,
             Cmd::ResetBasePoint => self.session.prj.pages.get(page).is_some_and(|pg| self.editor.coords.base_on(pg.id).is_some()),
             _ => true,
@@ -128,6 +128,7 @@ impl App {
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
             Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
             Cmd::ConnectionPoints => self.editor.show_pins,

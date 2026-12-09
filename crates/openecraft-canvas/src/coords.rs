@@ -10,8 +10,8 @@ pub const INCREMENTS: [f32; 6] = [0.5, 1.0, 2.0, 4.0, 8.0, 16.0];
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Coords {
-    /// The page (id) and the point on it coordinates are shown and typed relative to;
-    /// none, and on every other page: the page origin.
+    /// The page (id) and the point on it coordinates are shown and typed relative to in
+    /// this page pane; none, on every other page and in every other page pane: the origin.
     pub base: Option<(u64, P)>,
     /// The next click or typed point sets the base point.
     pub picking_base: bool,
@@ -27,9 +27,13 @@ pub struct Coords {
     pub finish: bool,
 }
 
-/// `v` as shown with `decimals` places: a value that rounds to zero is 0, never -0.
-fn shown(v: f32, decimals: i32) -> f32 {
-    if (v * 10f32.powi(decimals)).round() == 0.0 { 0.0 } else { v }
+/// `v` with `decimals` places: a value the formatting rounds to zero shows as 0, never -0.
+fn shown(v: f32, decimals: usize) -> String {
+    let s = format!("{v:.decimals$}");
+    match s.strip_prefix('-') {
+        Some(rest) if rest.chars().all(|c| c == '0' || c == '.') => rest.to_string(),
+        _ => s,
+    }
 }
 
 impl Coords {
@@ -81,17 +85,17 @@ impl Coords {
         let (x, y) = self.relative(page, q, grid);
         let delta = if self.base_on(page).is_some() { "Δ " } else { "" };
         match (wide, self.grid_units && grid > 0.0) {
-            (true, false) => format!("{delta}x {:>7.1}  y {:>7.1} mm", shown(x, 1), shown(y, 1)),
-            (true, true) => format!("{delta}x {:>6.2}  y {:>6.2} × {grid} mm", shown(x, 2), shown(y, 2)),
-            (false, false) => format!("{delta}{:.0} / {:.0}", shown(x, 0), shown(y, 0)),
-            (false, true) => format!("{delta}{:.1} / {:.1}", shown(x, 1), shown(y, 1)),
+            (true, false) => format!("{delta}x {:>7}  y {:>7} mm", shown(x, 1), shown(y, 1)),
+            (true, true) => format!("{delta}x {:>6}  y {:>6} × {grid} mm", shown(x, 2), shown(y, 2)),
+            (false, false) => format!("{delta}{} / {}", shown(x, 0), shown(y, 0)),
+            (false, true) => format!("{delta}{} / {}", shown(x, 1), shown(y, 1)),
         }
     }
 
     /// The base point of page `page` as the coordinate window shows it: one decimal like
     /// the status bar.
     pub fn base_text(&self, page: u64) -> Option<(String, String)> {
-        self.base_on(page).map(|b| (format!("{:.1}", shown(b.x, 1)), format!("{:.1}", shown(b.y, 1))))
+        self.base_on(page).map(|b| (shown(b.x, 1), shown(b.y, 1)))
     }
 
     /// A point typed on page `page` ([`arrange::parse_point`]), always in mm, also while the
@@ -111,16 +115,16 @@ impl Coords {
     }
 
     /// The settings of the user another editor takes over (increment, grid units); the
-    /// base point stays with the view.
+    /// base point stays with the page pane it was set in.
     pub fn take_settings(&mut self, from: &Coords) {
         self.increment = from.increment;
         self.grid_units = from.grid_units;
     }
 
     /// Another editor becomes the one worked in: it takes over picking the base point and
-    /// the coordinate window, as it takes over the tool.
+    /// the coordinate window, as it takes over the tool (the settings come with
+    /// [`Coords::take_settings`]).
     pub fn hand_over(&mut self, to: &mut Coords) {
-        to.take_settings(self);
         to.picking_base = std::mem::take(&mut self.picking_base);
         to.entry = self.entry.take();
         to.entry_focus = std::mem::take(&mut self.entry_focus);

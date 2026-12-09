@@ -317,7 +317,7 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 (und eine verschobene Leitung von ihren Enden), sodass sie auf solchen Linien landen und
 Autoverbinden sie
 verbindet; ein
-Koordinatenfeld in der Werkzeugleiste (`x y` vom Basispunkt oder `@dx dy` relativ zum letzten
+Koordinatenfeld in der Statusleiste (`x y` vom Basispunkt oder `@dx dy` relativ zum letzten
 Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
@@ -325,22 +325,27 @@ Kennzeichen und Klemmennummern);
 angehängte Leitungsenden folgen. Befehle: `align_items`, `distribute_items`, `copy_items`.
 
 **Koordinaten** (*Bearbeiten › Koordinaten*): *Koordinaten eingeben…* (F8) öffnet ein
-kleines Fenster, während ein Werkzeug zum Platzieren oder Zeichnen auf einen Punkt
-wartet: `x y` und `Länge<Winkel` gehen vom Basispunkt aus, `@dx dy` und `@Länge<Winkel`
-vom letzten Punkt und `!x y` vom Ursprung der Seite (immer mm, auch wenn die Statusleiste in Rastereinheiten zählt; Grad gegen den
-Uhrzeigersinn);
-jeder eingegebene Punkt wirkt wie ein Klick, und das Fenster bleibt für den nächsten
-offen, und Enter im leeren Feld beendet eine Leitung, Polylinie oder ein Polygon.
-*Basispunkt setzen* nimmt den nächsten Klick oder eingegebenen Punkt als Basispunkt der
-gezeigten Seite, auf ihr durch ein Kreuz im Kreis markiert (ein eingegebenes `x y` geht
-vom zuvor gezeigten Basispunkt aus, wie die Statusleiste zählte; `!x y` ist ein Punkt
-der Seite); andere Seiten behalten den Ursprung; die Statusleiste zeigt die
-Position des Cursors dann relativ zu ihm, mit Δ markiert, bis *Basispunkt
-zurücksetzen*. *Koordinaten in Rastereinheiten* zählt die Koordinaten der Statusleiste
-in Rasterschritten. *Schrittweite* ist der Schritt der Pfeiltasten, die die Auswahl
-verschieben: die Rastergröße, sofern keine andere gewählt ist. Basispunkt, Schrittweite und Rastereinheiten gehören
-wie der Zoom zum Editor und werden nicht im Projekt gespeichert; Öffnen oder Anlegen
-eines Projekts vergisst den Basispunkt.
+kleines Fenster, während ein Werkzeug zum Platzieren oder Zeichnen auf der bearbeiteten
+Seite auf einen Punkt wartet: `x y` und `Länge<Winkel` gehen vom Basispunkt aus, `@dx dy`
+und `@Länge<Winkel` vom letzten Punkt und `!x y` vom Ursprung der Seite (immer mm, auch
+wenn die Statusleiste in Rastereinheiten zählt; Grad gegen den Uhrzeigersinn); jeder
+eingegebene Punkt wirkt wie ein Klick, und das Fenster bleibt für den nächsten offen.
+Enter im leeren Feld beendet eine Leitung, Polylinie oder ein Polygon; Esc bricht zuerst
+das Setzen des Basispunkts oder die gezeichnete Leitung oder Form ab, wie auf der Seite,
+und schließt das Fenster erst, wenn nichts mehr abzubrechen ist. Das Fenster schließt sich,
+wenn ein anderes Dokument bearbeitet wird. *Basispunkt setzen* (aktiv, solange es wartet)
+nimmt den nächsten Klick oder eingegebenen Punkt als Basispunkt der Seite in diesem
+Seitenbereich, auf ihr durch ein Kreuz im Kreis markiert (ein eingegebenes `x y` geht vom
+zuvor gezeigten Basispunkt aus, wie die Statusleiste zählte; `!x y` ist ein Punkt der
+Seite); andere Seiten und ein zweiter Seitenbereich auf derselben Seite behalten den
+Ursprung. Die Statusleiste zeigt die Position des Cursors dann relativ zu ihm, mit Δ
+markiert, bis *Basispunkt zurücksetzen*. *Koordinaten in Rastereinheiten* zählt die
+Koordinaten der Statusleiste in Rasterschritten. *Schrittweite* ist der Schritt der
+Pfeiltasten, die die Auswahl verschieben: die Rastergröße, sofern keine andere gewählt
+ist. Basispunkt, Schrittweite und Rastereinheiten gehören wie der Zoom zum Editor und
+werden nicht im Projekt gespeichert; Öffnen oder Anlegen eines Projekts vergisst den
+Basispunkt. F8 und das Fenster wirken für die Seite im Hauptfenster; für eine Seite in
+einem eigenen Fenster dient das Koordinatenfeld der Statusleiste.
 
 ## Texte
 

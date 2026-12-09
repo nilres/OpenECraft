@@ -62,6 +62,13 @@ fn values_that_round_to_zero_show_no_minus_sign() {
     c.grid_units = true;
     assert_eq!(c.readout(PAGE, Some(p(39.99, 20.0)), 4.0, true), "Δ x   0.00  y   0.00 × 4 mm");
     assert_eq!(based(-0.01, 5.0).base_text(PAGE), Some(("0.0".into(), "5.0".into())));
+    // On the rounding boundary too, where the formatting rounds halves to even.
+    let c = based(40.5, 20.0);
+    assert_eq!(c.readout(PAGE, Some(p(40.0, 23.0)), 4.0, false), "Δ 0 / 3");
+    assert_eq!(shown(-0.005, 2), "0.00");
+    assert_eq!(shown(-0.5, 0), "0");
+    assert_eq!(shown(-1.5, 0), "-2");
+    assert_eq!(shown(-0.06, 1), "-0.1");
 }
 
 #[test]
@@ -128,7 +135,7 @@ fn handing_over_moves_picking_and_the_window() {
     from.hand_over(&mut to);
     assert!(to.picking_base && !from.picking_base);
     assert_eq!((to.entry.as_deref(), from.entry.as_deref()), (Some("1 2"), None));
-    assert_eq!(to.increment, Some(1.0));
+    assert_eq!(to.increment, None, "the settings come with take_settings");
     assert_eq!((to.base, from.base), (None, Some((PAGE, p(4.0, 4.0)))), "the base point stays with its view");
 }
 

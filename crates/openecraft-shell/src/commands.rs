@@ -683,6 +683,7 @@ pub static ALL: &[Def] = &[
         .keys("F8")
         .tip(tr_const!("While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click")),
     d(C::SetBasePoint, "set_base_point", tr_const!("Set base point"), I::Pin)
+        .toggle()
         .tip(tr_const!("The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point")),
     d(C::ResetBasePoint, "reset_base_point", tr_const!("Reset base point"), I::Home).tip(tr_const!("The coordinates start from the page origin again")),
     d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection: the grid size or a step of its own")),

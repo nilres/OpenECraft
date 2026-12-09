@@ -2098,6 +2098,38 @@ fn the_arrow_keys_step_by_the_increment() {
 }
 
 #[test]
+fn a_base_point_picked_while_placing_snaps_to_the_point_not_to_the_symbol() {
+    let mut prj = Project::default();
+    // A wire end off the grid: the pointer snaps onto it, a symbol to place by its pins.
+    prj.pages[0].wires.push(Wire { id: 500, a: p(101.0, 99.0), b: p(101.0, 140.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Place("coil"));
+    ed.coords.picking_base = true;
+    click(&mut ed, &ctx, &mut prj, 0, p(101.0, 99.0));
+    assert_eq!(ed.coords.base_on(prj.pages[0].id), Some(p(101.0, 99.0)));
+    assert!(prj.pages[0].symbols.is_empty(), "nothing placed");
+}
+
+#[test]
+fn esc_in_the_coordinate_window_cancels_picking_then_the_shape_then_nothing() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Wire);
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    ed.coords.picking_base = true;
+    assert!(ed.cancel_step() && !ed.coords.picking_base);
+    assert!(ed.busy(), "the wire stays started");
+    assert!(ed.cancel_step() && !ed.busy(), "the wire is dropped");
+    assert_eq!(ed.tool, Tool::Wire, "the tool stays");
+    assert!(!ed.cancel_step(), "nothing left: the window closes");
+}
+
+#[test]
 fn a_picked_base_point_belongs_to_its_page_and_no_tool_sees_the_click() {
     let mut prj = Project::default();
     ops::add_page(&mut prj, PageKind::Schematic, 1);

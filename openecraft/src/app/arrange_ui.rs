@@ -93,16 +93,18 @@ impl App {
 
     /// Enter coordinates: a point typed while a tool waits for one goes to it like a click;
     /// the window stays open for the next point until Esc or Close. Enter on the empty field
-    /// ends the wire or shape drawn; Esc while the base point is picked cancels picking first.
+    /// ends the wire or shape drawn; Esc cancels picking the base point or the wire or shape
+    /// drawn first, as on the page, and closes the window only when nothing is left to cancel.
     fn coordinate_window(&mut self, ctx: &egui::Context) {
         let Some(mut text) = self.editor.coords.entry.take() else { return };
-        let waits = self.cmd_enabled(Cmd::EnterCoordinates);
-        let (window, esc) = self.dialogs.window(ctx, tr("Enter coordinates"), "enter_coordinates", None);
-        let cancel_picking = esc && self.editor.coords.picking_base;
-        if cancel_picking {
-            self.editor.coords.picking_base = false;
+        if !self.cmd_enabled(Cmd::EnterCoordinates) {
+            self.entry_stops();
+            return;
         }
-        let mut open = (cancel_picking || !esc) && waits;
+        let (window, esc) = self.dialogs.window(ctx, tr("Enter coordinates"), "enter_coordinates", None);
+        // Esc cancels what the page does first (picking, the wire or shape drawn); an Esc
+        // with nothing to cancel closes the window.
+        let mut open = !esc || self.editor.cancel_step();
         let (mut close, mut apply, mut finish) = (false, false, false);
         // Only when the window opens or after a point: the page keeps its keys otherwise.
         let focus = std::mem::take(&mut self.editor.coords.entry_focus);
@@ -125,9 +127,8 @@ impl App {
                 None => ui.weak(tr("Base point: page origin")),
             };
         });
-        if apply && self.type_point(ctx, &text) {
-            text.clear();
-            self.editor.coords.entry_focus = true;
+        if apply {
+            self.apply_entry(ctx, &mut text);
         }
         if finish {
             self.editor.coords.finish = true;
@@ -136,6 +137,24 @@ impl App {
         if open && !close {
             self.editor.coords.entry = Some(text);
         }
+    }
+
+    /// The text of the coordinate window goes to the tool; the field takes the keys again,
+    /// also after a text that is no point (it is kept to be corrected).
+    pub(super) fn apply_entry(&mut self, ctx: &egui::Context, text: &mut String) {
+        if self.type_point(ctx, text) {
+            text.clear();
+        }
+        self.editor.coords.entry_focus = true;
+    }
+
+    /// No tool waits for a point on the page worked in any more (another document, the
+    /// Select tool): the window closes, and what it typed is not left for the page to take
+    /// later.
+    pub(super) fn entry_stops(&mut self) {
+        self.editor.coords.entry = None;
+        self.editor.coords.finish = false;
+        self.editor.typed = None;
     }
 
     pub(super) fn arrange_windows(&mut self, ctx: &egui::Context) {

@@ -315,7 +315,7 @@ grille, que des fils peuvent partir de tels points et que l'on peut se connecter
 tels fils ; un symbole en cours de placement ou de déplacement s'accroche à partir de ses
 propres points de connexion (et un fil déplacé à partir de ses extrémités), ils arrivent
 donc sur de telles lignes et la connexion auto les relie ;
-un champ de coordonnées dans la barre d'outils (`x y` depuis le point de base ou `@dx dy` relatif au
+un champ de coordonnées dans la barre d'état (`x y` depuis le point de base ou `@dx dy` relatif au
 dernier point, `@longueur<angle` en degrés, Entrée agit comme un clic de l'outil courant) ; *Accueil › Aligner* (bords
 ou centres), *Répartir* (régulièrement, horizontalement ou verticalement), *Déplacer la
 sélection de…* et *Copie multiple…* (n copies à une distance fixe, nouveaux repères et
@@ -324,22 +324,27 @@ les extrémités de fil attachées suivent. Commandes : `align_items`, `distribu
 `copy_items`.
 
 **Coordonnées** (*Édition › Coordonnées*) : *Saisir des coordonnées…* (F8) ouvre une
-petite fenêtre pendant qu'un outil de placement ou de dessin attend un point : `x y` et
-`longueur<angle` partent du point de base, `@dx dy` et `@longueur<angle` du dernier point
-et `!x y` de l'origine de la page (toujours en mm, même quand la barre d'état compte en unités de grille ; degrés
-dans le sens antihoraire) ; chaque point
-saisi agit comme un clic et la fenêtre reste ouverte pour le suivant ; Entrée dans le
-champ vide termine un fil, une polyligne ou un polygone. *Définir le point de base*
-prend le prochain clic ou point saisi comme point de base de la page affichée, marqué
-sur elle par une croix dans un cercle (un `x y` saisi part du point de base affiché
-avant, comme la barre d'état comptait ; `!x y` est un point de la page) ; les autres
-pages gardent l'origine ; la barre d'état affiche alors la position du curseur par
-rapport à lui, marquée Δ, jusqu'à *Réinitialiser le point de base*. *Coordonnées en
-unités de grille* compte les coordonnées de la barre d'état en pas de grille.
-*Incrément* est le pas des touches fléchées qui déplacent la sélection : la taille de la
-grille, sauf si un autre pas est choisi. Point de base, incrément et unités de grille appartiennent à l'éditeur,
-comme le zoom, et ne sont pas enregistrés dans le projet ; ouvrir ou créer un projet
-oublie le point de base.
+petite fenêtre pendant qu'un outil de placement ou de dessin attend un point sur la page
+en cours : `x y` et `longueur<angle` partent du point de base, `@dx dy` et
+`@longueur<angle` du dernier point et `!x y` de l'origine de la page (toujours en mm, même
+quand la barre d'état compte en unités de grille ; degrés dans le sens antihoraire) ;
+chaque point saisi agit comme un clic et la fenêtre reste ouverte pour le suivant. Entrée
+dans le champ vide termine un fil, une polyligne ou un polygone ; Échap annule d'abord la
+définition du point de base ou le fil ou la forme en cours, comme sur la page, et ne ferme
+la fenêtre que lorsqu'il n'y a plus rien à annuler. La fenêtre se ferme quand un autre
+document est en cours. *Définir le point de base* (actif tant qu'il attend) prend le
+prochain clic ou point saisi comme point de base de la page dans ce volet de page, marqué
+sur elle par une croix dans un cercle (un `x y` saisi part du point de base affiché avant,
+comme la barre d'état comptait ; `!x y` est un point de la page) ; les autres pages, et un
+second volet de page sur la même page, gardent l'origine. La barre d'état affiche alors la
+position du curseur par rapport à lui, marquée Δ, jusqu'à *Réinitialiser le point de
+base*. *Coordonnées en unités de grille* compte les coordonnées de la barre d'état en pas
+de grille. *Incrément* est le pas des touches fléchées qui déplacent la sélection : la
+taille de la grille, sauf si un autre pas est choisi. Point de base, incrément et unités
+de grille appartiennent à l'éditeur, comme le zoom, et ne sont pas enregistrés dans le
+projet ; ouvrir ou créer un projet oublie le point de base. F8 et la fenêtre agissent pour
+la page de la fenêtre principale ; pour une page dans sa propre fenêtre, utilisez le champ
+de coordonnées de la barre d'état.
 
 ## Textes
 

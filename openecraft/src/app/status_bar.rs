@@ -25,7 +25,7 @@ impl App {
             self.panel_ui.status.clone()
         } else if self.editor.status.is_empty() {
             self.editor.hint()
-        } else if self.editor.tool == Tool::Select {
+        } else if self.editor.tool == Tool::Select && !self.editor.coords.picking_base {
             self.editor.status.clone()
         } else {
             format!("{}   |   {}", self.editor.hint(), self.editor.status)
