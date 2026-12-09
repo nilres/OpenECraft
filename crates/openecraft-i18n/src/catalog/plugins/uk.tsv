@@ -371,7 +371,7 @@ Give either a page or a building and a level	Вкажіть або сторін�
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Дає будівлі блискавкозахист або змінює його: клас, кількість струмовідводів і виріб провідників; блискавкоприймальні провідники на гребенях і ребрах (сітка на плоских дахах), струмовідводи з контрольними з'єднаннями до заземлювачів; або видаляє його
 Greatest distance of the conductor holders, mm (default 1000)	Найбільша відстань між тримачами провідника, мм (типово 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Найбільша відстань між покрівельними гаками вздовж рейки (наземне поле: між стійками вздовж стола) в мм
-Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Крок сітки сторінки в мм (від 0,25 до 100), до якого редактор прив'язує на ній; 0: власного немає, діє крок сітки користувача
+Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	Крок сітки сторінки в мм: 1, 2, 4, 8 або 16, до якого редактор прив'язує на ній; 0: власного немає, діє крок сітки користувача
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Групує елементи у збірку, яка вибирається й переміщується разом; без назви елементи виходять зі своїх збірок
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Передає програми корпусу у виробництво як завдання: маніфест і програми всіх його граней і мідних шин
 Has a divider between power and signal cables	Має розділювальну перегородку між силовими та сигнальними кабелями
@@ -712,6 +712,7 @@ Only doors and windows open	Відчиняються лише двері та в
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Лише для сторінок цього типу: schematic, cover, report, mounting, overview, graphic або document
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
+Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено
 Only the pages of this work area (list_structure)	Лише сторінки цієї робочої області (list_structure)
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основи с
 {} is not a message fingerprint as shown by check (code:hash:item)	{} не є відбитком повідомлення, як його показує check (code:hash:item)
 {} is not in that section	{} не входить до цього розділу
 {} is the source language	{} – мова оригіналу
-{} must be 0 or between {} and {}	{} має бути 0 або від {} до {}
+{} must be 0 or one of {}	{} має бути 0 або одним зі значень {}
 {} must be at least {}	{} має бути щонайменше {}
 {} must be between {} and {}	{} має бути від {} до {}
 {} names several reference drawings; give its id	{} позначає кілька опорних креслень; вкажіть id

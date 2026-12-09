@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Un dosar cu câte un fișier mic pentru fiecare pagină, dispozitiv și articol în locul unui singur fișier de proiect, pentru controlul versiunilor precum git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Cadru în spatele ușii care se rabatează pe balamale: faceți clic pe dulap în vederea 3D (sau pe fața afișată) pentru a-l monta, apoi glisați mânerele pentru a-l muta
 A further view of the model beside the others, at the same scale	O altă vedere a modelului lângă celelalte, la aceeași scară
+A grid size the page keeps as its own; (your grid size): the page uses yours	O dimensiune a grilei pe care pagina o păstrează ca proprie; (dimensiunea grilei dumneavoastră): pagina o folosește pe a dumneavoastră
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un text mare peste fiecare pagină, de ex. CIORNĂ cât timp se pregătește o revizie; textele acceptă substituenți, gol: fără ștampilă.
 A level on top of the highest one	Un nivel deasupra celui mai înalt
 A local file opens locally, a server project is opened on the project server again	Un fișier local se deschide local, un proiect de pe server este redeschis pe serverul de proiecte

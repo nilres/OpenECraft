@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Tek bir proje dosyası yerine her sayfa, cihaz ve parça başına küçük bir dosya içeren klasör, git gibi sürüm denetimi için
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
+A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır

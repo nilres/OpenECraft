@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка с одним небольшим файлом на каждую страницу, устройство и изделие вместо одного файла проекта, для систем контроля версий, таких как git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверью, поворачивающаяся на петлях: щёлкните по шкафу в 3D-виде (или по показанной поверхности), чтобы установить её, затем перетащите маркеры, чтобы переместить
 A further view of the model beside the others, at the same scale	Ещё один вид модели рядом с остальными, в том же масштабе
+A grid size the page keeps as its own; (your grid size): the page uses yours	Шаг сетки, который страница оставляет за собой; (ваш шаг сетки): страница использует ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Крупный текст поперёк каждого листа, например ЧЕРНОВИК, пока готовится изменение; тексты принимают заполнители, пусто: без штампа.
 A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
@@ -1210,7 +1211,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Р�
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
 Keep connections	Сохранять соединения
-Keep on this page	Сохранить для этой страницы
+Keep on this page	Оставить на этой странице
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора

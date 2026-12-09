@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Kansio, jossa on pieni tiedosto jokaista sivua, laitetta ja nimikettä kohti yhden projektitiedoston sijaan, versionhallintaa kuten gitiä varten
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Oven takana oleva kehys, joka kääntyy ulos saranoillaan: napsauta kaappia 3D-näkymässä (tai näytettyä pintaa), niin kehys lisätään; siirrä sitä sitten vetämällä kahvoista
 A further view of the model beside the others, at the same scale	Mallin uusi näkymä muiden viereen, samassa mittakaavassa
+A grid size the page keeps as its own; (your grid size): the page uses yours	Ruudukon koko, jonka sivu säilyttää omanaan; (oma ruudukon kokosi): sivu käyttää sinun kokoasi
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Suuri teksti jokaisen sivun poikki, esim. LUONNOS, kun revisiota valmistellaan; teksteissä voi olla paikkamerkkejä, tyhjä: ei leimaa.
 A level on top of the highest one	Kerros ylimmän päälle
 A local file opens locally, a server project is opened on the project server again	Paikallinen tiedosto avautuu paikallisesti, palvelinprojekti avataan uudelleen projektipalvelimella

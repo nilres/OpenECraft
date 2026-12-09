@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mapp med en liten fil per sida, apparat och artikel i stället för en projektfil, för versionshantering som git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ram bakom dörren som svängs ut på sina gångjärn: klicka på skåpet i 3D-vyn (eller på den visade ytan) för att sätta in den och dra sedan i greppen för att flytta den
 A further view of the model beside the others, at the same scale	Ytterligare en vy av modellen bredvid de andra, i samma skala
+A grid size the page keeps as its own; (your grid size): the page uses yours	En rutnätsstorlek som sidan behåller som sin egen; (din rutnätsstorlek): sidan använder din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor text över varje sida, t.ex. UTKAST medan en revision förbereds; texterna tar platshållare, tomt: ingen stämpel.
 A level on top of the highest one	En våning ovanför den högsta
 A local file opens locally, a server project is opened on the project server again	En lokal fil öppnas lokalt, ett serverprojekt öppnas igen på projektservern

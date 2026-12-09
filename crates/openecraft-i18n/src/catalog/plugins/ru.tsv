@@ -371,7 +371,7 @@ Give either a page or a building and a level	Укажите либо стран�
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Даёт зданию молниезащиту или изменяет её: класс, число токоотводов и изделие проводников; молниеприёмные проводники на коньках и рёбрах (сетка на плоских крышах), токоотводы с контрольными соединениями к заземлителям; или удаляет её
 Greatest distance of the conductor holders, mm (default 1000)	Наибольшее расстояние между держателями проводника, мм (по умолчанию 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Наибольшее расстояние между кровельными крюками вдоль рейки (наземное поле: между стойками вдоль стола) в мм
-Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Шаг сетки страницы в мм (от 0,25 до 100), к которому редактор привязывает на ней; 0: собственного нет, действует шаг сетки пользователя
+Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	Шаг сетки страницы в мм: 1, 2, 4, 8 или 16, к которому редактор привязывает на ней; 0: собственного нет, действует шаг сетки пользователя
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Группирует элементы в сборку, которая выделяется и перемещается целиком; без имени элементы выходят из своих сборок
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Передаёт программы корпуса в производство как задание: манифест и программы всех его поверхностей и медных шин
 Has a divider between power and signal cables	Есть разделительная перегородка между силовыми и сигнальными кабелями
@@ -712,6 +712,7 @@ Only doors and windows open	Открываются только двери и о
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Только для листов этого типа: schematic, cover, report, mounting, overview, graphic или document
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
+Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только страницы схем, обзорные и графические страницы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	z основан�
 {} is not a message fingerprint as shown by check (code:hash:item)	{} не является отпечатком сообщения, как его показывает check (code:hash:item)
 {} is not in that section	{} не входит в этот раздел
 {} is the source language	{} – исходный язык
-{} must be 0 or between {} and {}	{} должно быть 0 или от {} до {}
+{} must be 0 or one of {}	{} должно быть 0 или одним из значений {}
 {} must be at least {}	{} должно быть не меньше {}
 {} must be between {} and {}	{} должно быть от {} до {}
 {} names several reference drawings; give its id	{} обозначает несколько опорных чертежей; укажите id

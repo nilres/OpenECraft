@@ -371,7 +371,7 @@ Give either a page or a building and a level	Adjon meg egy oldalt, vagy egy ép�
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Villámvédelmet ad egy épületnek vagy módosítja: osztály, a levezetők száma és a vezetők alkatrésze; felfogó vezetők a gerinceken és élgerinceken (háló a lapostetőkön), levezetők mérési csatlakozókkal a földelőkig; vagy eltávolítja
 Greatest distance of the conductor holders, mm (default 1000)	A vezetőtartók legnagyobb távolsága, mm (alapértelmezés 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	A tetőkampók legnagyobb távolsága egy sín mentén (szabadföldi: az oszlopoké egy asztal mentén) mm-ben
-Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	A lap rácsmérete mm-ben (0,25 és 100 között), amelyhez a szerkesztő ezen a lapon igazít; 0: nincs saját, a felhasználó rácsmérete érvényes
+Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	Az oldal rácsmérete mm-ben: 1, 2, 4, 8 vagy 16, amelyhez a szerkesztő ezen az oldalon igazít; 0: nincs saját, a felhasználó rácsmérete érvényes
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Elemeket csoportosít egy együtt kijelölt és mozgatott szerelvénybe; név nélkül az elemek kilépnek a szerelvényeikből
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Átadja egy szekrény programjait megbízásként a gyártásnak: az összes felület és rézsín manifestje és programjai
 Has a divider between power and signal cables	Elválasztó van a teljesítmény- és jelkábelek között
@@ -712,6 +712,7 @@ Only doors and windows open	Csak ajtók és ablakok nyílnak
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Csak ilyen típusú oldalakhoz: schematic, cover, report, mounting, overview, graphic vagy document
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
+Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	A rúd talppontj�
 {} is not a message fingerprint as shown by check (code:hash:item)	A(z) {} nem a check által mutatott üzenet-ujjlenyomat (code:hash:item)
 {} is not in that section	{} nincs abban a szakaszban
 {} is the source language	{} a forrásnyelv
-{} must be 0 or between {} and {}	A(z) {} értéke 0 legyen, vagy {} és {} között
+{} must be 0 or one of {}	A(z) {} értéke 0 vagy a következők egyike legyen: {}
 {} must be at least {}	A(z) {} legalább {} legyen
 {} must be between {} and {}	A(z) {} értéke {} és {} között legyen
 {} names several reference drawings; give its id	{} több referenciarajzot jelöl; adja meg az azonosítóját

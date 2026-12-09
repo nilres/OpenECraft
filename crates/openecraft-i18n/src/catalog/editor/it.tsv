@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Una cartella con un piccolo file per pagina, dispositivo e articolo invece di un unico file di progetto, per il controllo di versione come git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Telaio dietro la porta che ruota sulle cerniere: fare clic sull'armadio nella vista 3D (o sulla faccia mostrata) per inserirlo, quindi trascinare le maniglie per spostarlo
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
+A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
 A level on top of the highest one	Un piano sopra il più alto
 A local file opens locally, a server project is opened on the project server again	Un file locale si apre in locale, un progetto del server viene riaperto sul server dei progetti

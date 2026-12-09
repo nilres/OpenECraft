@@ -66,6 +66,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка з одним невеликим файлом на кожну сторінку, пристрій і виріб замість одного файлу проєкту, для систем керування версіями, як-от git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверима, що повертається на петлях: клацніть по шафі у 3D-вигляді (або по показаній поверхні), щоб установити її, потім перетягніть маркери, щоб перемістити
 A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
+A grid size the page keeps as its own; (your grid size): the page uses yours	Крок сітки, який сторінка залишає за собою; (ваш крок сітки): сторінка використовує ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
 A level on top of the highest one	Поверх над найвищим
 A local file opens locally, a server project is opened on the project server again	Локальний файл відкривається локально, проєкт сервера знову відкривається на сервері проєктів
@@ -1210,7 +1211,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	В�
 K, Q, MM …	K, Q, MM …
 Keep	Залишити
 Keep connections	Зберігати з'єднання
-Keep on this page	Зберегти для цієї сторінки
+Keep on this page	Залишити на цій сторінці
 Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторінки (3.a, 3.1) з попередньою сторінкою
 Keep the degree of protection	Зберігати ступінь захисту
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора

@@ -65,6 +65,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
 A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
+A grid size the page keeps as its own; (your grid size): the page uses yours	페이지가 자체적으로 유지하는 그리드 크기. (사용자 그리드 크기): 페이지는 사용자의 크기를 사용합니다
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다

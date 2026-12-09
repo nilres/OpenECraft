@@ -371,7 +371,7 @@ Give either a page or a building and a level	Indica una pagina oppure un edifici
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Dà a un edificio un sistema di protezione contro i fulmini o lo modifica: la classe, il numero di calate e l'articolo dei conduttori; conduttori di captazione sui colmi e sulle displuviali (una maglia sui tetti piani), calate con giunti di misura verso i dispersori; o lo rimuove
 Greatest distance of the conductor holders, mm (default 1000)	Distanza massima dei supporti del conduttore, mm (predefinita 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Distanza massima dei ganci da tetto lungo una guida (a terra: dei pali lungo un tavolo) in mm
-Grid size of the page in mm (0.25 to 100), which the editor snaps to on it; 0: none of its own, the user's grid size applies	Dimensione della griglia della pagina in mm (da 0,25 a 100), a cui l'editor si aggancia su di essa; 0: nessuna propria, vale la dimensione della griglia dell'utente
+Grid size of the page in mm: 1, 2, 4, 8 or 16, which the editor snaps to on it; 0: none of its own, the user's grid size applies	Dimensione della griglia della pagina in mm: 1, 2, 4, 8 o 16, a cui l'editor si aggancia su di essa; 0: nessuna propria, vale la dimensione della griglia dell'utente
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Raggruppa gli elementi in un assieme che viene selezionato e spostato insieme; senza nome gli elementi escono dai loro assiemi
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Consegna i programmi di un armadio alla produzione come commessa: manifest e programmi di tutte le sue facce e barre di rame
 Has a divider between power and signal cables	Ha un setto separatore tra cavi di potenza e di segnale
@@ -712,6 +712,7 @@ Only doors and windows open	Solo porte e finestre si aprono
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Solo per pagine di questo tipo: schematic, cover, report, mounting, overview, graphic o document
 Only lines without a translation into this language	Solo righe senza traduzione in questa lingua
 Only list the new tags, change nothing	Elenca solo le nuove sigle, non modificare nulla
+Only schematic, overview and graphics pages keep a grid size	Solo le pagine di schema, di panoramica e grafiche mantengono una dimensione della griglia
 Only shows the package, no job is recorded	Mostra solo il pacchetto, nessuna commessa viene registrata
 Only shows what would change	Mostra solo cosa cambierebbe
 Only the pages of this work area (list_structure)	Solo le pagine di questa area di lavoro (list_structure)
@@ -1343,7 +1344,7 @@ z of the foot of the rod in the floor plan of the building, mm	z del piede dell'
 {} is not a message fingerprint as shown by check (code:hash:item)	{} non è un'impronta di messaggio come mostrata da check (code:hash:item)
 {} is not in that section	{} non è in quella sezione
 {} is the source language	{} è la lingua di origine
-{} must be 0 or between {} and {}	{} deve essere 0 o compreso tra {} e {}
+{} must be 0 or one of {}	{} deve essere 0 o uno tra {}
 {} must be at least {}	{} deve essere almeno {}
 {} must be between {} and {}	{} deve essere compreso tra {} e {}
 {} names several reference drawings; give its id	{} indica più disegni di riferimento; indicare il suo id
