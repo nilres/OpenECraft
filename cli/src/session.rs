@@ -194,7 +194,8 @@ impl Session {
     }
 
     /// Opens a project file or archive, converted to the current file format in memory:
-    /// nothing is written. Whether a file of an older format may be written over is `upgrade`.
+    /// nothing is written but the open cache of a project folder, in its `.cache/`, which
+    /// ignores itself in git. Whether a file of an older format may be written over is `upgrade`.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);
@@ -524,14 +525,27 @@ impl Session {
     }
 }
 
-/// Reads a project file, the index of a split project or an archive (`true`).
+/// Reads a project file, the index of a split project or an archive (`true`), only to read
+/// it: a project folder gets no open cache and is not remembered for a save.
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, false)
+}
+
+/// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
+/// the files of a project folder are remembered for the save that follows, its open cache is
+/// not written ([`ProjectFolderStore::load_to_save`]).
+pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
+    read_project_as(path, true)
+}
+
+fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, bool), String> {
     if folder::is_index(path) {
         let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
         return Ok((prj, conv, false));
     }
     if layout::is_manifest(path) {
-        let Loaded { project: prj, conversion: conv, .. } = ProjectFolderStore::open(path)?.load()?;
+        let store = ProjectFolderStore::open(path)?;
+        let Loaded { project: prj, conversion: conv, .. } = if write { store.load_to_save()? } else { store.peek()? };
         return Ok((prj, conv, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

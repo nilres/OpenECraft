@@ -46,6 +46,7 @@ Brake	制动器
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
+Buildings	建筑
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
 Busbar	母线
@@ -409,7 +410,10 @@ No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
 No station {}	没有站 {}
 No such PV array	没有此光伏阵列
+No such building	没有此建筑
+No such level	没有此楼层
 No such page	该页不存在
+No such roof	没有此屋顶
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}

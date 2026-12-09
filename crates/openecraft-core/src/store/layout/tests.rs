@@ -899,6 +899,27 @@ fn a_folder_too_large_to_read_back_gets_no_backup() {
 }
 
 #[test]
+fn the_open_cache_is_in_no_backup_or_archive() {
+    let memory = fsys::MemoryFs::shared();
+    let fs: Fs = memory.clone();
+    let manifest = PathBuf::from("/mem/cache-backup/plant/Plant.oecproj");
+    let dir = manifest.parent().unwrap().to_path_buf();
+    let prj = with_document();
+    let mut folder = ProjectFolder::create_at_in(&fs, &manifest, &prj).unwrap();
+    let ctx = Context::new(b"secret", "build");
+    folder.cache = CacheFor::Given(ctx.clone());
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Written);
+    assert!(fs.is_file(&dir.join(ctx.file())));
+    let _ = fs.remove_file(&dir.join(integrity::BACKUP));
+    let backup = folder.backup_archive("2026-12-01", String::new(), zip::MAX_UNPACKED).unwrap();
+    let archive = folder.archive_with(&prj, &ArchiveOptions::default(), Vec::new()).unwrap();
+    for bytes in [backup, archive] {
+        let names: Vec<String> = zip::read_zip(&bytes).unwrap().into_iter().map(|(n, _)| n).collect();
+        assert!(names.iter().any(|n| n.starts_with("pages/")) && !names.iter().any(|n| n.contains(".cache")), "{names:?}");
+    }
+}
+
+#[test]
 fn the_backup_holds_only_the_files_of_the_project() {
     let base = temp_dir("backup-files");
     let dir = base.join("plant");
@@ -2260,4 +2281,33 @@ fn the_hash_of_every_item_of_every_example_is_that_of_the_item_of_its_file_and_a
         let again = folder.load().unwrap().project;
         assert_eq!(library::items(&again).unwrap(), library::items(&loaded).unwrap(), "{}", example.key);
     }
+}
+
+#[test]
+fn a_folder_is_read_from_its_files_as_a_commit_holds_them() {
+    let dir = temp_dir("read-files");
+    let prj = with_document();
+    let folder = ProjectFolder::create(&dir, &prj).unwrap();
+    let mut files = BTreeMap::new();
+    for path in walk(&*folder.fs, &dir) {
+        files.insert(rel_path(&dir, &path), std::fs::read(&path).unwrap());
+    }
+    let manifest = files.keys().find(|rel| rel.ends_with(".oecproj")).unwrap().clone();
+    let read = read_files(&manifest, &files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
+    assert_eq!(read.pages.last().and_then(|p| p.document.as_ref()).map(|d| d.name.as_str()), Some("sheet.pdf"));
+    // The manifest named as the session has it, whatever its case.
+    let upper = manifest.replace(".oecproj", ".OECPROJ");
+    let content = files.remove(&manifest).unwrap();
+    assert!(read_files(&manifest, &files).unwrap_err().contains(&manifest), "no manifest");
+    files.insert(upper.clone(), content);
+    assert_eq!(read_files(&upper, &files).unwrap().pages.len(), prj.pages.len());
+    // A split project, by its index.
+    let index = dir.join("split").join("plant.oecp");
+    split_folder::save(&index, &prj).unwrap();
+    let root = index.parent().unwrap();
+    let files: BTreeMap<String, Vec<u8>> = walk(&*fsys::native(), root).into_iter().map(|path| (rel_path(root, &path), std::fs::read(&path).unwrap())).collect();
+    let read = read_files("plant.oecp", &files).unwrap();
+    assert_eq!(read.pages.len(), prj.pages.len());
+    let _ = std::fs::remove_dir_all(&dir);
 }

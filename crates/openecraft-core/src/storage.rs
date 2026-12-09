@@ -34,6 +34,7 @@ pub mod graphics;
 pub mod library;
 pub mod merge;
 pub mod part_file;
+pub mod sections;
 pub mod stamps;
 
 pub use canonical::canonical;
@@ -87,7 +88,7 @@ pub const ALONE_ABOVE: usize = 64 * 1024;
 /// little at the limit.
 pub const BACK_BELOW: usize = 48 * 1024;
 
-const PAGES: &str = "pages";
+pub(crate) const PAGES: &str = "pages";
 /// The folder of the part files and the field that names them.
 pub(crate) const PARTS: &str = "data/parts";
 const PARTS_FOLDER: &str = "data/parts/";
@@ -824,13 +825,12 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
     let missing = Rc::new(RefCell::new(None::<String>));
     // The reader must own what it reads from: the files the project names are
     // encoded before, found by their names in the JSON files.
-    let named = format!("\"{FILE_REF}{EMBEDDED}");
     for (_, content) in files.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
         let Ok(text) = std::str::from_utf8(content) else { continue };
-        for (at, _) in text.match_indices(&named) {
-            let path = text[at + 1 + FILE_REF.len()..].split('"').next().unwrap_or_default();
-            if let Some(bytes) = files.get(path).filter(|_| !embedded.borrow().contains_key(path)) {
-                embedded.borrow_mut().insert(path.to_string(), base64_encode(bytes).into());
+        for name in embedded_refs(text) {
+            let path = format!("{EMBEDDED}{name}");
+            if let Some(bytes) = files.get(&path).filter(|_| !embedded.borrow().contains_key(&path)) {
+                embedded.borrow_mut().insert(path, base64_encode(bytes).into());
             }
         }
     }
@@ -955,7 +955,9 @@ fn missing_file(path: &str) -> String {
 fn parse<'a, T: Deserialize<'a>>(files: &'a Files, path: &str) -> Result<T, String> {
     let bytes = files.get(path).ok_or_else(|| missing_file(path))?;
     serde_json::from_slice(bytes).map_err(|e| {
-        if conflict_markers(bytes) {
+        if conflict_markers(bytes) && merge::client_file(path) {
+            merge::client_conflict(path)
+        } else if conflict_markers(bytes) {
             tr_fmt!("{} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again", path)
         } else {
             tr_fmt!("Not a valid project file: {}", format!("{path}: {e}"))
@@ -1434,6 +1436,38 @@ fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
         pages.push(raw(&page));
     }
     Ok(pages)
+}
+
+/// Whether `name` (without `files/`) is the name [`embedded_path`] gives an embedded file:
+/// a SHA-256 hash in lowercase hex, a dot and an extension of 1 to 8 lowercase letters and
+/// digits. The open cache reads only these from `documents/`.
+pub fn is_embedded_name(name: &str) -> bool {
+    let Some((hash, ext)) = name.split_once('.') else { return false };
+    hash.len() == 64
+        && hash.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        && (1..=8).contains(&ext.len())
+        && ext.bytes().all(|b| b.is_ascii_digit() || b.is_ascii_lowercase())
+}
+
+/// Whether `name` (without `files/`) can name a file of `documents/` at all: one plain
+/// component, no folder, `..`, drive or stream (`:`). Any version may have written such a
+/// name; [`is_embedded_name`] is the one this version gives.
+pub fn is_document_name(name: &str) -> bool {
+    let mut parts = std::path::Path::new(name).components();
+    !name.contains(['/', '\\', ':']) && matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(_)), None))
+}
+
+/// The embedded files (`files/<name>`, [`is_document_name`]) the JSON `content` names.
+pub fn named_embedded(content: &[u8]) -> BTreeSet<String> {
+    let Ok(text) = std::str::from_utf8(content) else { return BTreeSet::new() };
+    embedded_refs(text).into_iter().filter(|name| is_document_name(name)).map(|name| format!("{EMBEDDED}{name}")).collect()
+}
+
+/// The names (without `files/`) of the embedded files the JSON `text` names, as written:
+/// [`join`] takes any its files hold, a folder reads only [`is_document_name`] ones.
+fn embedded_refs(text: &str) -> Vec<&str> {
+    let named = format!("\"{FILE_REF}{EMBEDDED}");
+    text.match_indices(&named).map(|(at, _)| text[at + named.len()..].split('"').next().unwrap_or_default()).collect()
 }
 
 /// The hash and the path (`files/<hash>.<ext>`) of an embedded file.

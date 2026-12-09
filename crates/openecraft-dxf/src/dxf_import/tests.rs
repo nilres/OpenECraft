@@ -425,3 +425,17 @@ fn invisible_attributes_are_left_out() {
     assert_eq!(texts, ["shown"]);
     assert_eq!(r.lines, 1);
 }
+
+#[test]
+fn values_that_are_no_finite_number_become_no_coordinates() {
+    let text = dxf(
+        "",
+        "",
+        "0 LINE\n8 0\n10 nan\n20 0\n11 100\n21 inf
+         0 LWPOLYLINE\n90 2\n70 0\n10 NaN\n20 10\n42 -inf\n10 10\n20 1e39
+         0 SPLINE\n71 1\n10 0\n20 0\n10 10\n20 nan\n40 0\n40 0\n40 nan\n40 1",
+    );
+    let (prj, _) = import(&text, false);
+    let page = format!("{:?}", prj.pages[0]);
+    assert!(!page.contains("NaN") && !page.contains("inf"), "{page}");
+}

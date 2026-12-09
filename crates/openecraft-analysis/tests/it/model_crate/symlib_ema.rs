@@ -74,6 +74,74 @@ fn repeating_a_card_uses_each_channel_then_starts_a_new_device() {
     assert_ne!(loose.pages[0].symbols[0].tag, loose.pages[0].symbols[8].tag);
 }
 
+/// A card with two channels of one PLC family.
+fn two_channel_card() -> String {
+    let mut source = String::from(r#"<EplanPxfRoot Name="Card" Type="WindowMacro">"#);
+    for (i, pin) in ["1", "5"].iter().enumerate() {
+        let channel = i + 1;
+        source.push_str(&format!(r#"<MacroVariant MacroFuncType="1" VariantId="{i}" ReferencePoint="0/0/0">
+        <ESymLib ID="0" Name="SPECIAL"/><O4><O26>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="3" A1383="7" A185="GND"><S61x183 A1061="1"/><S40x1201 A762="8/0"/></O17>
+        <O17 A1261="0" A1262="13" A1263="0" A1381="300" A1382="1" A1383="2" A185="{pin}"><S61x183 A1061="1"/><P11 P20405="BOOL" P20407="Channel {channel}"/></O17>
+        </O26></O4></MacroVariant>"#));
+    }
+    source.push_str("</EplanPxfRoot>");
+    source
+}
+
+#[test]
+fn part_symbol_ready_agrees_with_part_symbol_for_the_channels_of_a_card() {
+    use openecraft_core::{model::Project, ops, parts};
+    let source = two_channel_card();
+    let vs = decode(&source).unwrap();
+    let part = parts::Part { number: "Card".into(), eplan_variants: vs.iter().map(|v| serde_json::json!(v).into()).collect(), ..Default::default() };
+    let db = parts::PartsDb { parts: vec![part.clone()] };
+    let mut prj = Project::new_default();
+    assert_eq!(part_symbol_ready(&prj, &part, None), Ready::NeedsInstall);
+    let first = part_symbol(&mut prj.clone(), &part, None).unwrap();
+    // The channel it places is there, its sibling is not: still an install.
+    let own: Vec<Variant> = decode(&source).unwrap().into_iter().filter(|v| v.symbol.key == first.0).collect();
+    assert_eq!(own.len(), 1);
+    install(&mut prj.symbols, &own);
+    assert_eq!(part_symbol_ready(&prj, &part, None), Ready::NeedsInstall);
+    assert_eq!(part_symbol(&mut prj, &part, None), Some(first.clone()));
+    assert!(vs.iter().all(|v| prj.symbol(&v.symbol.key).is_some()), "the sibling came in");
+    assert_eq!(part_symbol_ready(&prj, &part, None), Ready::Symbol(Some(first.clone())));
+    // The first channel placed: both pick the other one, without installing anything.
+    let def = prj.symbol(first.0).unwrap();
+    let ctx = ops::PlaceCtx { plc_article: Some(part.number.clone()), ..Default::default() };
+    let inst = ops::new_symbol(&mut prj, 0, &ctx, &def, p(40., 40.), 0, false);
+    parts::assign_placed_part(&mut prj, &db, first.0, &inst.tag, &part.number);
+    prj.pages[0].symbols.push(inst);
+    let Ready::Symbol(Some(next)) = part_symbol_ready(&prj, &part, None) else { panic!("both channels are installed") };
+    assert_ne!(next.0, first.0);
+    let mut placed = prj.clone();
+    assert_eq!(part_symbol(&mut placed, &part, None), Some(next));
+    assert_eq!(placed.symbols, prj.symbols, "nothing to install");
+}
+
+#[test]
+fn install_changes_says_whether_install_would_change_the_definitions() {
+    let vs = decode(&two_channel_card()).unwrap();
+    let mut symbols: Vec<UserSymbol> = Vec::new();
+    assert!(install_changes(&symbols, &vs));
+    install(&mut symbols, &vs);
+    assert!(!install_changes(&symbols, &vs), "all there in their revision");
+    // An older unedited definition is refreshed.
+    let mut older = symbols.clone();
+    older[0].name.push_str(" (older)");
+    restamp(&mut older[0]);
+    assert!(install_changes(&older, &vs));
+    install(&mut older, &vs);
+    assert_eq!(older, symbols);
+    // An edited one is kept.
+    let mut edited = symbols.clone();
+    edited[0].name.push_str(" (edited)");
+    assert!(!install_changes(&edited, &vs));
+    // A missing one comes in.
+    assert!(install_changes(&symbols[..1], &vs));
+}
+
 #[test]
 fn analog_pair_is_one_symbolic_channel_even_when_the_reference_comes_first() {
     use openecraft_core::{model::Project, netlist::Netlist, ops, plc};
