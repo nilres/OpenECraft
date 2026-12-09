@@ -333,12 +333,18 @@ fn technical_values_without_content_are_left_out() {
         voltage: r"$(MD_MACROS)\OEZ\CONTEO_OD-SM1".into(),
         current: "-".into(),
         power: "&le; 0.2".into(),
-        tech_data: "Colour: $(MD_MACROS)\\Wieland\\x.ema\nMounting holes: : 2,33; 48,45\nPoles: 0\nRated current: 32 A".into(),
+        tech_data: "Colour: $(MD_MACROS)\\Wieland\\x.ema\nMounting holes: : 2,33; 48,45\nNC contacts: 0\nPoles: ?\nRated current: 32 A".into(),
         ..Default::default()
     };
+    // `0` is data ("no NC contact"), `-` and `?` are placeholders.
     assert_eq!(
         attributes(&p),
-        vec![("Power".to_string(), "≤ 0.2".to_string()), ("Mounting holes".to_string(), "2,33; 48,45".to_string()), ("Rated current".to_string(), "32 A".to_string())]
+        vec![
+            ("Power".to_string(), "≤ 0.2".to_string()),
+            ("Mounting holes".to_string(), "2,33; 48,45".to_string()),
+            ("NC contacts".to_string(), "0".to_string()),
+            ("Rated current".to_string(), "32 A".to_string())
+        ]
     );
 }
 
@@ -368,5 +374,32 @@ fn the_search_filters_by_series_and_by_what_parts_have() {
     // Told by `search_with` (parts without models, as the server keeps them).
     let slim: Vec<Part> = all.iter().map(|p| Part { model_3d: None, ..p.clone() }).collect();
     assert_eq!(q.search_with(&slim, 1, |i| Has::of(&all[i])).total, 1);
-    assert_eq!(q.search(&slim, 1).total, 0);
+    assert_eq!(q.search(&slim, 1).total, 0);    let numbers = |(n, parts): (usize, Vec<Part>)| (n, parts.into_iter().map(|p| p.number).collect::<Vec<_>>());
+    assert_eq!(numbers(q.apply_with(&slim, |i| Has::of(&all[i]))), numbers(q.apply(&all)), "the list told alike");
+}
+
+/// A part's own Series line (the connectors of the bundled catalog) wins over the
+/// series read from its type number.
+#[test]
+fn a_parts_own_series_wins_over_the_derived_one() {
+    let gx12 = Part { type_number: "CON-GX12-2M".into(), ..part("CON-GX12-2M", "Generic", "Connectors", "Series: GX12\nPoles: 2") };
+    let rj45 = Part { type_number: "CON-RJ45-8".into(), ..part("CON-RJ45-8", "Generic", "Connectors", "Series: RJ45") };
+    let plain = Part { type_number: "CON-X-1".into(), ..part("CON-X-1", "Generic", "Connectors", "") };
+    let all = vec![gx12, rj45, plain];
+    let r = PartQuery::default().search(&all, 1);
+    let series = r.attributes.iter().find(|f| f.name == SERIES).unwrap();
+    assert_eq!(series.values.iter().map(|v| v.value.as_str()).collect::<Vec<_>>(), ["CON", "GX12", "RJ45"]);
+    let q = PartQuery { attributes: vec![(SERIES.into(), "GX12".into())], ..Default::default() };
+    assert_eq!(q.search(&all, 1).parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["CON-GX12-2M"]);
+}
+
+/// Of more values than a facet lists, the most frequent are kept (in natural order).
+#[test]
+fn a_long_facet_keeps_its_most_frequent_values() {
+    let mut values: Vec<String> = (0..200).map(|i| format!("M{i:03}")).collect();
+    values.extend(std::iter::repeat_n("Z-frequent".to_string(), 5));
+    let counted = count(values.into_iter());
+    assert_eq!(counted.len(), MAX_FACET_VALUES);
+    assert!(counted.iter().any(|v| v.value == "Z-frequent" && v.count == 5), "kept although last in the alphabet");
+    assert!(counted.windows(2).all(|w| natural_cmp(&w[0].value, &w[1].value).is_le()));
 }

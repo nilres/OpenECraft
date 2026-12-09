@@ -199,10 +199,10 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   sous-groupe, fabricant, catalogue, cycle de vie et caractéristiques techniques (tension,
   courant, puissance et les lignes `Name: value` des caractéristiques techniques), triée et
   paginée, avec des facettes qui comptent les articles correspondants par valeur (au plus
-  150 valeurs par facette). Les caractéristiques techniques proposent aussi *Series* (la
-  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`) ainsi que
+  150 valeurs par facette, les plus fréquentes). Les caractéristiques techniques proposent aussi *Series* (la
+  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`, si l'article n'a pas sa propre ligne *Series*) ainsi que
   *3D model*, *2D view*, *Datasheet* et *EPLAN macro* (`yes` pour les articles qui en
-  ont un) ; les valeurs sans contenu (`-`, `0`, chemins de fichiers) sont omises.
+  ont un) ; les valeurs sans contenu (`-`, `?`, chemins de fichiers) sont omises.
 - Page web : `http://<server>:8090/` – tableau de bord, recherche avec facettes, détails
   des articles avec fichiers, liens vers les pages et fichiers du fabricant (page produit,
   manuels, EDZ, modèles 3D, …) et historique, catalogues avec les pages de téléchargement

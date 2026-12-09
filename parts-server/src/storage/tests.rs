@@ -664,3 +664,31 @@ fn the_dashboard_from_the_index_matches_the_whole_parts() {
         assert_eq!(figures(&store).1, m3, "the index followed the changes");
     }
 }
+
+/// The yes/no filters (3D model, datasheet, …) give in lists and in searches over a
+/// few numbers (favorites) what they give over the whole parts.
+#[test]
+fn the_yes_filters_work_in_lists_and_on_favorites() {
+    use openecraft_parts::portal::{HAS_3D, HAS_DATASHEET, YES};
+    let numbers: Vec<String> = ["D-1", "D-2", "D-3", "D-5"].map(String::from).to_vec();
+    for keep in [true, false] {
+        for mut store in stores() {
+            store.set_search_index(keep);
+            store.put_parts("test", dashboard_parts()).unwrap();
+            let all = store.all().unwrap();
+            let queries = [
+                PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], ..Default::default() },
+                PartQuery { attributes: vec![(HAS_DATASHEET.into(), YES.into())], brief: true, ..Default::default() },
+                PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], numbers: numbers.clone(), brief: true, ..Default::default() },
+                PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() },
+            ];
+            for q in queries {
+                assert_eq!(store.list(&q).unwrap(), q.apply(&all), "{q:?}");
+                assert_eq!(store.search(&q).unwrap(), q.search(&all, store.revision), "{q:?}");
+            }
+            let favorites = PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() };
+            let r = store.search(&favorites).unwrap();
+            assert!(r.attributes.iter().any(|f| f.name == HAS_3D), "the 3D model facet among favorites");
+        }
+    }
+}

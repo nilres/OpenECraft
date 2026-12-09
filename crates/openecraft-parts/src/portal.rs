@@ -432,7 +432,7 @@ pub fn attributes(part: &Part) -> Vec<(String, String)> {
 /// (`$(MD_MACROS)\…`). HTML entities of imported texts (`&le;`) are decoded.
 fn clean_value(value: &str) -> Option<String> {
     let v = value.trim().trim_start_matches(':').trim();
-    if v.is_empty() || matches!(v, "-" | "--" | "0" | "?") || v.starts_with("$(") || v.contains('\\') || v.to_ascii_lowercase().ends_with(".ema") {
+    if v.is_empty() || matches!(v, "-" | "--" | "?") || v.starts_with("$(") || v.contains('\\') || v.to_ascii_lowercase().ends_with(".ema") {
         return None;
     }
     let mut v = v.to_string();
@@ -481,16 +481,20 @@ pub const YES: &str = "yes";
 /// an EPLAN macro the part has (a filter only for parts that have it: "no" for most
 /// parts of a large catalog would only take up room).
 pub fn search_attributes(part: &Part, has: Has) -> Vec<(String, String)> {
-    let mut out: Vec<(String, String)> = series(&part.type_number).map(|s| (SERIES.to_string(), s)).into_iter().collect();
+    let own = attributes(part);
+    // A part's own Series line (the connectors of the bundled catalog) wins over the
+    // series read from its type number.
+    let own_series = own.iter().find(|(k, _)| k.eq_ignore_ascii_case(SERIES)).cloned();
+    let mut out: Vec<(String, String)> = own_series.or_else(|| series(&part.type_number).map(|s| (SERIES.to_string(), s))).into_iter().collect();
     for (name, yes) in [(HAS_3D, has.model_3d), (HAS_2D, has.model_2d), (HAS_DATASHEET, has.datasheet), (HAS_MACRO, has.eplan_macro)] {
         if yes {
             out.push((name.to_string(), YES.to_string()));
         }
     }
-    // Technical data of the same name (a few parts have a "Datasheet" line) would mix
-    // with these filters: the filters win, whether the part has the thing or not.
+    // Technical data of the same name as a yes filter (a few parts have a "Datasheet"
+    // line) would mix with it: the filters win, whether the part has the thing or not.
     let ours = [SERIES, HAS_3D, HAS_2D, HAS_DATASHEET, HAS_MACRO];
-    for (k, v) in attributes(part) {
+    for (k, v) in own {
         if !ours.iter().any(|n| n.eq_ignore_ascii_case(&k)) {
             out.push((k, v));
         }
@@ -699,7 +703,21 @@ impl PartQuery {
     /// Filters, sorts and pages `parts`. Returns the number of matches before paging
     /// and the requested page.
     pub fn apply(&self, parts: &[Part]) -> (usize, Vec<Part>) {
-        let mut hits: Vec<&Part> = parts.iter().filter(|p| self.matches(p)).collect();
+        self.apply_with(parts, |i| Has::of(&parts[i]))
+    }
+
+    /// [`Self::apply`] where `has(i)` tells what `parts[i]` has, as in
+    /// [`Self::search_with`].
+    pub fn apply_with(&self, parts: &[Part], has: impl Fn(usize) -> Has) -> (usize, Vec<Part>) {
+        let mut hits: Vec<&Part> = parts
+            .iter()
+            .enumerate()
+            .filter(|&(i, p)| {
+                let attrs = if self.attributes.is_empty() { Vec::new() } else { search_attributes(p, has(i)) };
+                self.matches_base(p) && self.matches_facets(p, &attrs, Skip::None)
+            })
+            .map(|(_, p)| p)
+            .collect();
         self.sort(&mut hits);
         (hits.len(), self.page(hits))
     }
@@ -766,15 +784,19 @@ fn tally(map: &mut BTreeMap<String, (String, usize)>, value: &str, by: usize) {
     e.1 = e.1.saturating_add(by);
 }
 
-/// Distinct non-empty values with their counts, in natural order.
+/// Distinct non-empty values with their counts, in natural order; of more than
+/// [`MAX_FACET_VALUES`] values the most frequent are kept.
 fn count(values: impl Iterator<Item = String>) -> Vec<FacetValue> {
     let mut map: BTreeMap<String, (String, usize)> = BTreeMap::new();
     for v in values.filter(|v| !v.trim().is_empty()) {
         tally(&mut map, v.trim(), 1);
     }
     let mut out: Vec<FacetValue> = map.into_values().map(|(value, count)| FacetValue { value, count }).collect();
+    if out.len() > MAX_FACET_VALUES {
+        out.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| natural_cmp(&a.value, &b.value)));
+        out.truncate(MAX_FACET_VALUES);
+    }
     out.sort_by(|a, b| natural_cmp(&a.value, &b.value));
-    out.truncate(MAX_FACET_VALUES);
     out
 }
 
