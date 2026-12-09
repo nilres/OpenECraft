@@ -11,7 +11,9 @@
 //! Changes are never merged or reordered: a page killed at any time leaves on the disk
 //! the changes up to some point of the log, as a disk does after a crash, which the
 //! journal and the atomic saves (a write and a rename) rely on. After a change the worker
-//! could not make, nothing later is handed out, so the disk keeps a prefix of the log.
+//! could not make, the worker makes nothing more of that mirror (the rest of the batch and
+//! every later batch are dropped) and the mirror hands nothing more out, so the disk keeps
+//! a prefix of the log.
 //!
 //! The change times of the mirror count from its load and would repeat on the next load
 //! of the page, so [`MirrorFs`] reports none (every stamp of a file is checked by its
@@ -33,7 +35,8 @@ pub enum Change {
     RemoveFile { path: PathBuf },
     RemoveDir { path: PathBuf },
     CreateDir { path: PathBuf },
-    /// The changes before it reach the disk before the worker confirms it.
+    /// The changes before it are durable (flushed) before the worker confirms it; a
+    /// change confirmed without a later barrier is made, not necessarily durable.
     Flush { path: PathBuf },
 }
 
@@ -131,26 +134,32 @@ fn invalid(what: &str) -> io::Error {
     io::Error::new(ErrorKind::InvalidData, what.to_string())
 }
 
-/// `path` as the worker takes it: its names joined by `/`, with a leading `/` for a
-/// rooted path, so that every spelling of a path (`/a//b/`, `/a/./b`, `\` on Windows) is
-/// one text. A path with `..`, a drive or a name that is no UTF-8 is refused with
-/// `InvalidInput`: the worker could not make it.
+/// `path` as the worker takes it: a `/` and its names joined by `/`, so that every
+/// spelling of a path (`/a//b/`, `/a/./b`, `\` between names on Windows) is one text. The
+/// private file system has one root and no current folder: a path that is not rooted,
+/// with `..` or a drive, or with a name that is no UTF-8 or holds a `\` (a name the File
+/// System standard refuses) is refused with `InvalidInput`: the worker could not make it.
 pub fn wire(path: &Path) -> io::Result<String> {
+    let mut parts = path.components();
+    if parts.next() != Some(Component::RootDir) {
+        return Err(refused(path, "no path of the private file system"));
+    }
     let mut out = String::new();
-    for part in path.components() {
+    for part in parts {
         match part {
-            Component::RootDir => out.push('/'),
             Component::CurDir => {}
             Component::Normal(name) => {
-                if !out.is_empty() && !out.ends_with('/') {
-                    out.push('/');
+                let name = name.to_str().ok_or_else(|| refused(path, "no UTF-8"))?;
+                if name.contains('\\') {
+                    return Err(refused(path, "a name with a \\"));
                 }
-                out.push_str(name.to_str().ok_or_else(|| refused(path, "no UTF-8"))?);
+                out.push('/');
+                out.push_str(name);
             }
-            Component::ParentDir | Component::Prefix(_) => return Err(refused(path, "no path of the private file system")),
+            _ => return Err(refused(path, "no path of the private file system")),
         }
     }
-    Ok(out)
+    Ok(if out.is_empty() { "/".to_string() } else { out })
 }
 
 fn refused(path: &Path, why: &str) -> io::Error {
@@ -234,18 +243,13 @@ struct Log {
     pending: Vec<Change>,
     /// The number of the next change logged.
     next: u64,
+    /// The number of the last change handed out by [`MirrorFs::take`].
+    handed: u64,
     /// The last change the worker confirmed.
     confirmed: u64,
-    /// Why the worker could not make a change: later changes are refused and none is
-    /// handed out any more.
+    /// Why the worker could not make a change: later changes are refused, none is handed
+    /// out and no answer is taken any more.
     failed: Option<String>,
-}
-
-impl Log {
-    /// The number of the last change handed out by [`MirrorFs::take`].
-    fn taken(&self) -> u64 {
-        self.next - 1 - self.pending.len() as u64
-    }
 }
 
 /// Files in memory whose changes are logged for the disk (see the module). Reads never
@@ -267,40 +271,53 @@ impl MirrorFs {
 
     /// Takes a folder as the disk holds it (a [`snapshot`] of the worker, its folder
     /// first) without logging it: it is there already. What the mirror held below that
-    /// folder is replaced. Refused with `ResourceBusy` while the worker has not
-    /// confirmed every change logged: the snapshot may be older than they are.
+    /// folder is replaced, only once the whole snapshot was read without a fault (a
+    /// refused snapshot changes nothing). Refused with `ResourceBusy` while the worker has
+    /// not made every change logged, as the snapshot may be older than they are, and
+    /// after [`MirrorFs::fail`] with its message for good: a new mirror (a load of the
+    /// page) is needed.
     pub fn load(&self, entries: impl IntoIterator<Item = (PathBuf, Option<Vec<u8>>)>) -> io::Result<()> {
         let log = self.log();
+        if let Some(message) = &log.failed {
+            return Err(io::Error::other(message.clone()));
+        }
         if log.confirmed < log.next - 1 {
-            return Err(io::Error::new(ErrorKind::ResourceBusy, "changes of the mirror are not on the disk yet"));
+            return Err(io::Error::new(ErrorKind::ResourceBusy, "changes of the mirror are not made on the disk yet"));
         }
         let mut entries = entries.into_iter();
         let Some((root, None)) = entries.next() else {
             return Err(invalid("a snapshot starts with its folder"));
         };
-        let entries: Vec<_> = entries.collect();
-        if entries.iter().any(|(path, _)| !path.starts_with(&root) || *path == root) {
-            return Err(invalid("a snapshot holds what is below its folder"));
-        }
-        if self.mem.is_dir(&root) {
-            for (path, is_dir) in tree(&self.mem, &root)?.into_iter().skip(1).rev() {
-                if is_dir {
-                    self.mem.remove_dir(&path)?;
-                } else {
-                    self.mem.remove_file(&path)?;
+        // The snapshot is built aside first: a fault in it leaves the mirror as it was.
+        let scratch = MemoryFs::new();
+        scratch.create_dir_all(&root)?;
+        for (path, bytes) in entries {
+            if !path.starts_with(&root) || path == root {
+                return Err(invalid("a snapshot holds what is below its folder"));
+            }
+            match bytes {
+                None => scratch.create_dir_all(&path)?,
+                Some(bytes) => {
+                    if let Some(dir) = path.parent() {
+                        scratch.create_dir_all(dir)?;
+                    }
+                    scratch.write(&path, &bytes)?;
                 }
             }
         }
         self.mem.create_dir_all(&root)?;
-        for (path, bytes) in entries {
-            match bytes {
-                None => self.mem.create_dir_all(&path)?,
-                Some(bytes) => {
-                    if let Some(dir) = path.parent() {
-                        self.mem.create_dir_all(dir)?;
-                    }
-                    self.mem.write(&path, &bytes)?;
-                }
+        for (path, is_dir) in tree(&self.mem, &root)?.into_iter().skip(1).rev() {
+            if is_dir {
+                self.mem.remove_dir(&path)?;
+            } else {
+                self.mem.remove_file(&path)?;
+            }
+        }
+        for (path, is_dir) in tree(&scratch, &root)?.into_iter().skip(1) {
+            if is_dir {
+                self.mem.create_dir_all(&path)?;
+            } else {
+                self.mem.write(&path, &scratch.read(&path)?)?;
             }
         }
         drop(log);
@@ -316,14 +333,17 @@ impl MirrorFs {
     pub fn take(&self) -> Batch {
         let mut log = self.log();
         let changes = std::mem::take(&mut log.pending);
-        Batch { mirror: self.id(), first: log.next - changes.len() as u64, changes }
+        let first = log.next - changes.len() as u64;
+        log.handed = log.next - 1;
+        Batch { mirror: self.id(), first, changes }
     }
 
     /// The worker made the changes of the mirror `mirror` up to number `last`. An answer
-    /// for another mirror or for a change not handed out yet is ignored (false).
+    /// for another mirror, for a change not handed out yet or after [`MirrorFs::fail`] is
+    /// ignored (false).
     pub fn confirm(&self, mirror: u64, last: u64) -> bool {
         let mut log = self.log();
-        if mirror != self.id() || last > log.taken() {
+        if mirror != self.id() || last > log.handed || log.failed.is_some() {
             return false;
         }
         log.confirmed = log.confirmed.max(last);
@@ -331,16 +351,17 @@ impl MirrorFs {
     }
 
     /// The worker could not make the change `number` of the mirror `mirror` (the quota of
-    /// the browser is used up, the private file system was cleared): every later change
-    /// fails with `message`, and the changes not handed out yet never are, so the disk
-    /// keeps the changes before `number`. The first failure counts; an answer for another
-    /// mirror is ignored (false).
+    /// the browser is used up, the private file system was cleared) and made nothing of
+    /// the mirror after it: every later change fails with `message`, the changes not
+    /// handed out yet never are and no later answer is taken, so the disk keeps the
+    /// changes before `number`. The first failure counts; an answer for another mirror is
+    /// ignored (false).
     pub fn fail(&self, mirror: u64, number: u64, message: &str) -> bool {
         let mut log = self.log();
         if mirror != self.id() {
             return false;
         }
-        if log.failed.is_none() && (1..=log.taken()).contains(&number) {
+        if log.failed.is_none() && (1..=log.handed).contains(&number) {
             log.confirmed = log.confirmed.max(number - 1);
         }
         log.pending.clear();
@@ -358,8 +379,9 @@ impl MirrorFs {
         self.log().next - 1
     }
 
-    /// The number of the last change the worker confirmed: every change up to it is on
-    /// the disk.
+    /// The number of the last change the worker confirmed: every change up to it is made
+    /// on the disk (a snapshot sees it); it is durable up to the last confirmed barrier
+    /// ([`FileSystem::flush`]).
     pub fn confirmed(&self) -> u64 {
         self.log().confirmed
     }
@@ -403,7 +425,9 @@ impl FileSystem for MirrorFs {
     }
 
     fn rename(&self, from: &Path, to: &Path) -> io::Result<()> {
-        self.change(&[from, to], |m| m.rename(from, to).map(|_| true), || Change::Rename { from: from.to_path_buf(), to: to.to_path_buf() })
+        // A rename onto itself changes nothing and is not logged: a worker without a move
+        // makes a rename as a copy and a removal.
+        self.change(&[from, to], |m| m.rename(from, to).map(|_| from != to), || Change::Rename { from: from.to_path_buf(), to: to.to_path_buf() })
     }
 
     fn remove_file(&self, path: &Path) -> io::Result<()> {
@@ -427,8 +451,8 @@ impl FileSystem for MirrorFs {
         self.mem.stat(path).map(timeless)
     }
 
-    /// Logs a barrier and returns at once: the page cannot wait for the worker.
-    /// [`MirrorFs::confirmed`] tells when the changes before it are on the disk.
+    /// Logs a barrier and returns at once: the page cannot wait for the worker. Once
+    /// [`MirrorFs::confirmed`] reaches it, the changes before it are durable.
     fn flush(&self, path: &Path) -> io::Result<()> {
         self.change(&[path], |m| m.flush(path).map(|_| true), || Change::Flush { path: path.to_path_buf() })
     }

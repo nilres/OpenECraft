@@ -165,13 +165,17 @@ fn a_stamp_of_an_earlier_mirror_does_not_hold() {
     let first = MirrorFs::new(1);
     first.load(snapshot(&disk, dir).unwrap()).unwrap();
     let stat = first.stat(&dir.join("page.json")).unwrap();
-    let stamp = Stamp::new(&stat, stamps::hash(b"{\"v\":1}"), stamps::now(&first, dir));
+    assert_eq!(stat.modified, None, "the mirror reports no change time");
+    // Taken long after the file changed: not racy, so only the missing time can make
+    // the stamp fail.
+    let taken = std::time::SystemTime::UNIX_EPOCH + std::time::Duration::from_secs(10);
+    let stamp = Stamp::new(&stat, stamps::hash(b"{\"v\":1}"), Some(taken));
     disk.write(&dir.join("page.json"), b"{\"v\":2}").unwrap();
     let second = MirrorFs::new(2);
     second.load(snapshot(&disk, dir).unwrap()).unwrap();
     let now = second.stat(&dir.join("page.json")).unwrap();
     assert_eq!(now.len, stat.len);
-    assert!(!stamp.holds(&now, stamps::resolution([&now])), "the file is read and its change found");
+    assert!(!stamp.holds(&now, std::time::Duration::from_millis(1)), "the file is read and its change found");
 }
 
 #[test]

@@ -201,16 +201,26 @@ fn paths_go_to_the_worker_in_one_spelling() {
     let encoded: Vec<Vec<u8>> = spellings.iter().map(|p| Batch { mirror: 1, first: 1, changes: vec![Change::RemoveFile { path: p.into() }] }.encode().unwrap()).collect();
     assert!(encoded.iter().all(|e| *e == encoded[0]), "every spelling encodes alike");
     assert_eq!(wire(&Path::new("/opfs/p").join("x")).unwrap(), "/opfs/p/x", "a joined path, also on Windows");
-    assert_eq!(wire(Path::new("rel/./a")).unwrap(), "rel/a");
     assert_eq!(wire(Path::new("/")).unwrap(), "/");
+    assert_eq!(wire(Path::new("/./")).unwrap(), "/");
+    for bad in ["a/b", "", ".", "./a"] {
+        assert_eq!(wire(Path::new(bad)).unwrap_err().kind(), ErrorKind::InvalidInput, "{bad:?} is not rooted");
+    }
+    // A name with a `\` (an archive entry of a Windows tool) where `\` parts no names.
+    let entry = Path::new("/opfs/pages\\p1.json");
+    if entry.components().count() == 3 {
+        assert_eq!(wire(entry).unwrap_err().kind(), ErrorKind::InvalidInput);
+    } else {
+        assert_eq!(wire(entry).unwrap(), "/opfs/pages/p1.json");
+    }
 
     let mirror = MirrorFs::new(1);
     mirror.create_dir_all(Path::new("/opfs/p")).unwrap();
-    for bad in ["/opfs/p/../q", "/opfs/../x"] {
+    for bad in ["/opfs/p/../q", "/opfs/../x", "opfs/q", "x"] {
         assert_eq!(mirror.create_dir_all(Path::new(bad)).unwrap_err().kind(), ErrorKind::InvalidInput, "{bad}");
         assert_eq!(mirror.write(Path::new(bad), b"x").unwrap_err().kind(), ErrorKind::InvalidInput, "{bad}");
     }
-    assert!(!mirror.exists(Path::new("/opfs/q")) && !mirror.exists(Path::new("/opfs/x")), "the memory is unchanged");
+    assert!(["/opfs/q", "/opfs/x", "opfs/q", "x"].iter().all(|p| !mirror.exists(Path::new(p))), "the memory is unchanged");
     assert_eq!(mirror.logged(), 1);
 }
 
@@ -237,6 +247,45 @@ fn after_a_failure_of_the_worker_changes_are_refused_and_reads_go_on() {
     assert_eq!(mirror.take().changes, Vec::new());
     assert_eq!(mirror.read(Path::new("/d/a")).unwrap(), b"a", "the memory is unchanged");
     assert_eq!(mirror.logged(), 5);
+    // A late answer for changes after the failed one, or for those never handed out, is
+    // not taken: the worker made nothing after the failure.
+    assert!(!mirror.confirm(id, 3) && !mirror.confirm(id, mirror.logged()));
+    assert_eq!(mirror.confirmed(), 1);
+    let snapshot = vec![(PathBuf::from("/e"), None)];
+    let refused = mirror.load(snapshot).unwrap_err();
+    assert!(refused.kind() != ErrorKind::ResourceBusy && refused.to_string().contains("quota exceeded"), "a load waits in vain: {refused}");
+}
+
+#[test]
+fn a_failure_with_changes_not_handed_out_confirms_nothing_past_it() {
+    let mirror = MirrorFs::new(1);
+    let id = mirror.id();
+    mirror.create_dir_all(Path::new("/d")).unwrap();
+    for n in 2..=10 {
+        mirror.write(&Path::new("/d").join(n.to_string()), b"x").unwrap();
+    }
+    assert_eq!(mirror.take().last(), 10);
+    for n in 11..=15 {
+        mirror.write(&Path::new("/d").join(n.to_string()), b"x").unwrap();
+    }
+    assert!(mirror.fail(id, 4, "quota exceeded"));
+    assert_eq!(mirror.confirmed(), 3);
+    assert!(!mirror.confirm(id, 15) && !mirror.confirm(id, 10) && !mirror.confirm(id, 5));
+    assert_eq!(mirror.confirmed(), 3, "the disk holds changes 1 to 3 only");
+}
+
+#[test]
+fn a_rename_onto_itself_is_not_logged() {
+    let mirror = MirrorFs::new(1);
+    mirror.create_dir_all(Path::new("/d")).unwrap();
+    mirror.write(Path::new("/d/a"), b"a").unwrap();
+    let logged = mirror.logged();
+    mirror.rename(Path::new("/d/a"), Path::new("/d/a")).unwrap();
+    mirror.rename(Path::new("/d/a"), Path::new("/d/./a")).unwrap();
+    mirror.rename(Path::new("/d"), Path::new("/d/")).unwrap();
+    assert_eq!(mirror.logged(), logged);
+    assert_eq!(mirror.read(Path::new("/d/a")).unwrap(), b"a");
+    assert!(mirror.rename(Path::new("/d/none"), Path::new("/d/none")).is_err(), "a missing file is still missing");
 }
 
 #[test]
@@ -257,6 +306,8 @@ fn a_loaded_snapshot_is_not_logged_and_reads_as_the_disk() {
     assert_eq!(snapshot(&mirror, Path::new("/opfs/q")).unwrap(), entries);
     assert!(mirror.load(Vec::new()).is_err() && mirror.load(vec![(PathBuf::from("/opfs/q/a"), Some(Vec::new()))]).is_err(), "no folder first");
     assert!(mirror.load(vec![(PathBuf::from("/opfs/q"), None), (PathBuf::from("/opfs/r"), None)]).is_err(), "an entry outside the folder");
+    let clash = vec![(PathBuf::from("/opfs/q"), None), (PathBuf::from("/opfs/q/a"), Some(b"a".to_vec())), (PathBuf::from("/opfs/q/a/b"), None)];
+    assert!(mirror.load(clash).is_err(), "a folder below a file");
     assert_eq!(snapshot(&mirror, Path::new("/opfs/q")).unwrap(), entries, "a refused snapshot changes nothing");
 }
 
