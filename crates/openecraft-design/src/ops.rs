@@ -328,6 +328,16 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     if let Some(t) = page.texts.iter().find(|t| t.id == id) {
         return Some(text_bounds(t));
     }
+    let g = page.graphics();
+    if let Some(s) = g.shapes().iter().find(|s| s.id == id) {
+        return Some(crate::graphics::shape_bounds(s));
+    }
+    if let Some(d) = g.dimensions().iter().find(|d| d.id == id) {
+        return Some(crate::graphics::dim_bounds(d));
+    }
+    if let Some(i) = g.images().iter().find(|i| i.id == id) {
+        return Some(crate::graphics::image_bounds(i));
+    }
     if let Some(c) = page.conn_defs.iter().find(|c| c.id == id) {
         return Some(R::from_points(c.pos, c.pos).expand(1.0));
     }
@@ -337,18 +347,7 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
         return Some(b.rect());
     }
-    if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {
-        return Some(R::from_points(c.a, c.b));
-    }
-    // The drawn fields last, so that the bounds of an engineering item never reach them.
-    let g = page.graphics();
-    if let Some(s) = g.shapes().iter().find(|s| s.id == id) {
-        return Some(crate::graphics::shape_bounds(s));
-    }
-    if let Some(d) = g.dimensions().iter().find(|d| d.id == id) {
-        return Some(crate::graphics::dim_bounds(d));
-    }
-    g.images().iter().find(|i| i.id == id).map(crate::graphics::image_bounds)
+    page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b))
 }
 
 pub fn all_ids(page: &Page) -> Vec<u64> {
@@ -369,19 +368,11 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
 }
 
 /// Whether the selection holds a drawn item (shape, dimension, image), so that edits of
-/// symbols, wires and texts alone never take the drawn fields for writing. The ids of
-/// engineering items are told apart first, so that such a selection never reaches them.
+/// symbols, wires and texts alone never take the drawn fields for writing. Decided by the
+/// ids of the drawn items alone: an id a drawn item shares with an engineering item (before
+/// Verify › Repair) still counts.
 fn selects_drawn(page: &Page, sel: &BTreeSet<u64>) -> bool {
-    let engineering = |id: &u64| {
-        page.symbols.iter().any(|s| s.id == *id)
-            || page.wires.iter().any(|w| w.id == *id)
-            || page.texts.iter().any(|t| t.id == *id)
-            || page.conn_defs.iter().any(|c| c.id == *id)
-            || page.cable_defs.iter().any(|c| c.id == *id)
-            || page.junctions.iter().any(|j| j.id == *id)
-            || page.structure_boxes.iter().any(|b| b.id == *id)
-    };
-    if !page.has_graphics() || sel.iter().all(engineering) {
+    if sel.is_empty() || !page.has_graphics() {
         return false;
     }
     let g = page.graphics();
@@ -690,10 +681,11 @@ pub fn mirror(symbols: &Symbols, page: &mut Page, sel: &BTreeSet<u64>) {
 }
 
 pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
+    let drawn = selects_drawn(page, sel);
     page.symbols.retain(|s| !sel.contains(&s.id));
     page.wires.retain(|w| !sel.contains(&w.id));
     page.texts.retain(|t| !sel.contains(&t.id));
-    if selects_drawn(page, sel) {
+    if drawn {
         page.graphics_mut().shapes_mut().retain(|s| !sel.contains(&s.id));
         page.graphics_mut().dimensions_mut().retain(|s| !sel.contains(&s.id));
         page.graphics_mut().images_mut().retain(|s| !sel.contains(&s.id));
@@ -1804,3 +1796,6 @@ impl ClipExt for Clip {
         (c.magic == CLIP_MAGIC).then_some(c)
     }
 }
+
+#[cfg(test)]
+mod tests;
