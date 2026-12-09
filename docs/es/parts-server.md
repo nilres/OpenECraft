@@ -150,7 +150,10 @@ ghcr.io/nilres/openecraft-parts-server` (véase [instalación](installation.md))
   poca memoria, la opción de inicio `--search-index false`, `OPENECRAFT_SEARCH_INDEX` o
   `search_index` en el archivo de configuración lo construye para cada una de esas
   peticiones y lo descarta después: poca memoria en reposo, pero cada búsqueda lee todas
-  las piezas.
+  las piezas. El índice ocupa memoria residente mientras el servidor funciona: tenerlo en
+  cuenta al dimensionar un contenedor o un equipo pequeño. Una búsqueda sin filtros
+  necesita más mientras se ejecuta, porque guarda las características técnicas de todas
+  las piezas para contarlas.
 - Las exportaciones llevan la versión del servidor, de modo que una versión posterior pueda
   convertirlas al importarlas: `GET /export.json` es un objeto con `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) y `parts`

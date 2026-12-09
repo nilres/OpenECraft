@@ -152,7 +152,10 @@ ghcr.io/nilres/openecraft-parts-server` (siehe [Installation](installation.md)).
   mitgelieferten Kataloge) und beim Start aufgebaut werden. Auf einem Rechner mit wenig
   Speicher baut die Startoption `--search-index false`, `OPENECRAFT_SEARCH_INDEX` oder
   `search_index` in der Konfigurationsdatei ihn für jede solche Anfrage auf und verwirft
-  ihn danach: wenig Speicher im Ruhezustand, aber jede Suche liest alle Artikel.
+  ihn danach: wenig Speicher im Ruhezustand, aber jede Suche liest alle Artikel. Der
+  Index belegt Arbeitsspeicher, solange der Server läuft: bei der Größe eines Containers
+  oder eines kleinen Rechners einplanen. Eine Suche ohne Filter braucht während sie
+  läuft mehr, weil sie die technischen Merkmale aller Artikel zum Zählen hält.
 - Exporte tragen die Version des Servers, damit eine spätere Version sie beim Import
   umwandeln kann: `GET /export.json` ist ein Objekt mit `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) und `parts`

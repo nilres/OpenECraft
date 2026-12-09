@@ -237,7 +237,9 @@ pub struct Store {
 /// The parts reduced to the fields a search reads (see [`slim`]), so that a search or
 /// a list neither reads the database nor holds whole parts: only the parts of the
 /// requested page are read in full. Kept up to date by [`Store::commit`]; dropped when
-/// a commit fails and built again at the next request.
+/// a commit fails and built again at the next request. It follows the commits of this
+/// store only, not changes another process makes to the database: the server is the
+/// only writer of its database, as [`Store::revision`] already assumes.
 #[derive(Default)]
 struct SlimIndex {
     revision: u64,
@@ -272,6 +274,10 @@ impl SlimIndex {
         }
     }
 }
+
+/// Parts [`Store::full`] reads with one query: well below SQLite's limit on bound
+/// parameters.
+const FULL_BATCH: usize = 500;
 
 /// Bit of [`model_flags`]: the part has a front view with drawing elements.
 pub(crate) const HAS_2D: u8 = 1;
@@ -534,7 +540,9 @@ impl Store {
     }
 
     pub fn list(&self, q: &PartQuery) -> io::Result<(usize, Vec<Part>)> {
-        if !q.numbers.is_empty() {
+        // Without a limit (the exports) the page is every matching part: one scan of the
+        // database reads them faster than looking each of them up.
+        if !q.numbers.is_empty() || q.limit.is_none() {
             return Ok(q.apply(&self.candidates(q)?));
         }
         let (total, page) = self.with_slim(|parts| q.apply(parts))?;
@@ -623,22 +631,27 @@ impl Store {
         Ok(index)
     }
 
-    /// The stored parts of a page of the search index, in its order.
+    /// The stored parts of a page of the search index, in its order: read in batches
+    /// the database takes at once, without their models if `brief_only`. A part the
+    /// index lists but the database no longer has is left out (and logged) rather than
+    /// answered with its slim copy, which lacks most fields.
     fn full(&self, page: Vec<Part>, brief_only: bool) -> io::Result<Vec<Part>> {
-        if brief_only {
-            // Without their models, in batches the database takes at once.
-            let numbers: Vec<String> = page.iter().map(|s| s.number.clone()).collect();
-            let mut found: HashMap<String, Part> = HashMap::new();
-            for chunk in numbers.chunks(500) {
-                found.extend(self.backend.candidates(&[], chunk, true)?.into_iter().map(|p| (p.number.clone(), p)));
-            }
-            return Ok(page.into_iter().map(|s| found.remove(&s.number).map_or(s, |p| brief(&p))).collect());
+        let numbers: Vec<String> = page.iter().map(|s| s.number.clone()).collect();
+        let mut found: HashMap<String, Part> = HashMap::with_capacity(numbers.len());
+        for chunk in numbers.chunks(FULL_BATCH) {
+            found.extend(self.backend.candidates(&[], chunk, brief_only)?.into_iter().map(|p| (p.number.clone(), p)));
         }
-        page.into_iter()
-            .map(|s| {
-                Ok(self.backend.part(&s.number)?.unwrap_or(s))
+        Ok(page
+            .into_iter()
+            .filter_map(|s| match found.remove(&s.number) {
+                Some(p) if brief_only => Some(brief(&p)),
+                Some(p) => Some(p),
+                None => {
+                    log::warn!("part {} is in the search index but not in the database", s.number);
+                    None
+                }
             })
-            .collect()
+            .collect())
     }
 
     /// All parts (tests).
