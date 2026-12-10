@@ -134,8 +134,8 @@ fn symbol_at<'a>(prj: &'a Project, index: usize, key: &str) -> Result<&'a UserSy
     prj.symbols.get(index).filter(|u| u.key == key).ok_or_else(gone)
 }
 
-/// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`,
-/// `create_symbol_from_image`), an edit still open committed first; a refused step changes nothing and says why.
+/// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`, an `Add` as its
+/// `command`), an edit still open committed first; a refused step changes nothing and says why.
 /// Gives the key of the symbol the pane shows afterwards (none after a removal).
 pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Option<String>, String> {
     let mut shown = None;
