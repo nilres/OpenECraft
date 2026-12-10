@@ -235,3 +235,34 @@ fn catalogs_and_logos_load_while_logos_are_shown() {
     b.show_logos = true;
     assert!(b.take_catalogs());
 }
+
+#[test]
+fn a_file_row_keeps_its_buttons_off_the_kind_in_a_narrow_column() {
+    // A column narrower than the buttons and the kind together (the details column at
+    // its narrowest, less its scroll bar), in French: "Utiliser les macros" ran over the
+    // kind of the file.
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::Fr, || {
+        let ctx = egui::Context::default();
+        ctx.all_styles_mut(|s| s.debug.show_interactive_widgets = true);
+        let file = Attachment { id: "f1".into(), name: "SIE.3RT2015_macros_for_all_variants.edz".into(), kind: AttachmentKind::Macro, size: 123_456 };
+        let mut column = egui::Rect::NOTHING;
+        for _ in 0..3 {
+            let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(800.0, 600.0))), ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                column = ui.allocate_ui(egui::vec2(190.0, 40.0), |ui| file_row(ui, &file, Some("https://example.com/f1".into()), false)).response.rect;
+            });
+            out.textures_delta.clear();
+        }
+        let rects = |label: &str| ctx.viewport(|v| {
+            let w = &v.this_pass.widgets;
+            w.layers().flat_map(|(_, l)| l.iter()).filter(|r| w.info(r.id).and_then(|i| i.label.as_deref()).is_some_and(|t| t.starts_with(label))).map(|r| r.rect).collect::<Vec<_>>()
+        });
+        let kind = rects(tr("Macro"));
+        let buttons: Vec<egui::Rect> = [tr("Save the file"), tr("Use macros")].iter().flat_map(|t| rects(t)).collect();
+        assert_eq!((kind.len(), buttons.len()), (1, 2), "{kind:?} {buttons:?}");
+        for b in &buttons {
+            assert!(!b.intersects(kind[0]) || b.intersect(kind[0]).area() <= 0.0, "{b:?} covers the kind {:?}", kind[0]);
+            assert!(b.right() <= column.right() + 1.0, "{b:?} is outside the column {column:?}");
+        }
+    });
+}

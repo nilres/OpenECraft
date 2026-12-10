@@ -10,7 +10,7 @@ use egui::{Color32, RichText};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::icons::{self, Icon};
 use openecraft_parts::api::{Accessories, PartQuery};
-use openecraft_parts::portal::{check_updates, lifecycle_from_key, top_group_from_key, Catalog, Facet, HistoryEntry, Lifecycle, PartUpdate, SearchResult, Sort};
+use openecraft_parts::portal::{check_updates, lifecycle_from_key, top_group_from_key, Attachment, Catalog, Facet, HistoryEntry, Lifecycle, PartUpdate, SearchResult, Sort};
 use openecraft_parts::{date_from_unix, productgroups, Part, PRODUCT_GROUPS};
 use std::collections::BTreeSet;
 
@@ -693,30 +693,10 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                     ui.add_space(6.0);
                     ui.strong(tr("Files"));
                     for a in &p.attachments {
-                        ui.horizontal(|ui| {
-                            ui.label(RichText::new(tr(a.kind.title())).weak());
-                            // The buttons first, from the right: the name gets what is left
-                            // and is shortened, so that a long name cannot widen the window.
-                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                                if let Some(link) = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l)) {
-                                    ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
-                                }
-                                if a.kind == openecraft_parts::portal::AttachmentKind::Macro
-                                    && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
-                                {
-                                    client.download_file(&ctx, &a.id, &a.name, FileUse::Macros);
-                                }
-                                if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
-                                    client.download_file(&ctx, &a.id, &a.name, FileUse::Save);
-                                }
-                                if a.size > 0 {
-                                    ui.label(RichText::new(size_text(a.size)).weak());
-                                }
-                                ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                                    ui.add(egui::Label::new(&a.name).truncate());
-                                });
-                            });
-                        });
+                        let link = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l));
+                        if let Some(usage) = file_row(ui, a, link, busy) {
+                            client.download_file(&ctx, &a.id, &a.name, usage);
+                        }
                     }
                 }
                 ui.add_space(6.0);
@@ -746,6 +726,36 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
         client.catalogs(&ctx);
     }
     event
+}
+
+/// A file of a part: its kind and name, then its size, Save, Use macros and link at the
+/// right. The buttons are placed first, from the right; the kind and the name get what
+/// is left and are shortened, so that neither widens the window nor runs under a button.
+fn file_row(ui: &mut egui::Ui, a: &Attachment, link: Option<String>, busy: bool) -> Option<FileUse> {
+    let mut usage = None;
+    ui.horizontal(|ui| {
+        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+            if let Some(link) = link {
+                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
+            }
+            if a.kind == openecraft_parts::portal::AttachmentKind::Macro
+                && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
+            {
+                usage = Some(FileUse::Macros);
+            }
+            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
+                usage = Some(FileUse::Save);
+            }
+            if a.size > 0 {
+                ui.label(RichText::new(size_text(a.size)).weak());
+            }
+            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                ui.add(egui::Label::new(RichText::new(tr(a.kind.title())).weak()).truncate());
+                ui.add(egui::Label::new(&a.name).truncate());
+            });
+        });
+    });
+    usage
 }
 
 #[cfg(test)]

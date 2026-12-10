@@ -1628,49 +1628,52 @@ pub fn links_list(ui: &mut egui::Ui, links: &[PartLink]) {
     }
 }
 
-/// Read only summary of a part.
+/// Read only summary of a part, top down whatever the layout of `ui` (in a row, its
+/// texts would not wrap and widen the window).
 pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
-    ui.label(RichText::new(&p.number).monospace().strong());
-    ui.label(&p.description);
-    part_picture(ui, p, 200.0);
-    egui::Grid::new("sum").num_columns(2).show(ui, |ui| {
-        for (k, v) in [
-            (tr("Manufacturer"), p.manufacturer.clone()),
-            (tr("Type number"), p.type_number.clone()),
-            (tr("Order number"), p.order_number.clone()),
-            (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
-            (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
-            (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
-            (tr("Dimensions"), if p.width > 0.0 || p.height > 0.0 || p.depth > 0.0 { tr_fmt!("{} × {} × {} mm", p.width, p.height, p.depth) } else { String::new() }),
-            (tr("Functions"), p.template_summary()),
-            (tr("Accessories"), p.accessories.join(", ")),
-            (tr("Fits"), p.fits.join(", ")),
-            (tr("Lifecycle"), if p.lifecycle.is_active() { String::new() } else { tr(p.lifecycle.title()).to_string() }),
-            (tr("Successor"), p.successor.clone()),
-            (tr("Wall mounting"), if p.wall_mountable() { tr("yes").to_string() } else { String::new() }),
-            (tr("Floor mounting"), if p.floor_standing() { tr("yes").to_string() } else { String::new() }),
-            (tr("Mounting"), p.mounting.clone()),
-            (tr("Mounting holes"), p.data_value("Mounting holes").unwrap_or_default()),
-            (tr("Cutout"), p.data_value("Cutout").unwrap_or_default()),
-            (tr("Door cutout"), p.data_value("Door cutout").unwrap_or_default()),
-            (tr("Front cutout"), p.data_value("Front cutout").unwrap_or_default()),
-            (tr("Clearances"), clearance_summary(&p.mounting_data)),
-            (tr("Wire connection"), wire_summary(p)),
-        ] {
-            if !v.trim().is_empty() && v.trim() != "/" {
-                ui.label(RichText::new(k).weak());
-                // A grid lays text out on one line: long values widened the window (#774).
-                ui.add(egui::Label::new(v).wrap());
-                ui.end_row();
+    ui.vertical(|ui| {
+        ui.label(RichText::new(&p.number).monospace().strong());
+        ui.label(&p.description);
+        part_picture(ui, p, 200.0);
+        egui::Grid::new("sum").num_columns(2).show(ui, |ui| {
+            for (k, v) in [
+                (tr("Manufacturer"), p.manufacturer.clone()),
+                (tr("Type number"), p.type_number.clone()),
+                (tr("Order number"), p.order_number.clone()),
+                (tr("Product group"), format!("{} / {}", crate::portal::group_text(&p.group), crate::portal::group_text(&p.subgroup))),
+                (tr("Voltage / current"), format!("{} {}", p.voltage, p.current)),
+                (tr("Price"), if p.price > 0.0 { format!("{} {} / {} {}", openecraft_i18n::decimal(p.price.into(), 2), p.currency, p.price_unit, quantity_unit(&p.quantity_unit)) } else { String::new() }),
+                (tr("Dimensions"), if p.width > 0.0 || p.height > 0.0 || p.depth > 0.0 { tr_fmt!("{} × {} × {} mm", p.width, p.height, p.depth) } else { String::new() }),
+                (tr("Functions"), p.template_summary()),
+                (tr("Accessories"), p.accessories.join(", ")),
+                (tr("Fits"), p.fits.join(", ")),
+                (tr("Lifecycle"), if p.lifecycle.is_active() { String::new() } else { tr(p.lifecycle.title()).to_string() }),
+                (tr("Successor"), p.successor.clone()),
+                (tr("Wall mounting"), if p.wall_mountable() { tr("yes").to_string() } else { String::new() }),
+                (tr("Floor mounting"), if p.floor_standing() { tr("yes").to_string() } else { String::new() }),
+                (tr("Mounting"), p.mounting.clone()),
+                (tr("Mounting holes"), p.data_value("Mounting holes").unwrap_or_default()),
+                (tr("Cutout"), p.data_value("Cutout").unwrap_or_default()),
+                (tr("Door cutout"), p.data_value("Door cutout").unwrap_or_default()),
+                (tr("Front cutout"), p.data_value("Front cutout").unwrap_or_default()),
+                (tr("Clearances"), clearance_summary(&p.mounting_data)),
+                (tr("Wire connection"), wire_summary(p)),
+            ] {
+                if !v.trim().is_empty() && v.trim() != "/" {
+                    ui.label(RichText::new(k).weak());
+                    // A grid lays text out on one line: long values widened the window (#774).
+                    ui.add(egui::Label::new(v).wrap());
+                    ui.end_row();
+                }
             }
+        });
+        let links = p.all_links();
+        if links.iter().any(PartLink::is_web) {
+            ui.add_space(4.0);
+            ui.strong(tr("Links"));
+            links_list(ui, &links);
         }
     });
-    let links = p.all_links();
-    if links.iter().any(PartLink::is_web) {
-        ui.add_space(4.0);
-        ui.strong(tr("Links"));
-        links_list(ui, &links);
-    }
 }
 
 #[cfg(test)]
