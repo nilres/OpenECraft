@@ -126,3 +126,33 @@ fn title_blocks_come_from_dxf_blocks() {
     missing["path"] = json!(dir.join("none.dxf").to_str().unwrap());
     assert!(run(&mut s, "title_block_from_file", missing).unwrap_err().contains("none.dxf"));
 }
+
+#[test]
+fn the_sheet_tools_are_named_steps() {
+    let mut s = new_session();
+    let dir = temp_dir("sheet-steps");
+    let doc = dir.join("manual.pdf");
+    std::fs::write(&doc, b"%PDF-1.4 manual").unwrap();
+    let pg = one_step(&mut s, "add_document_page", json!({ "path": doc.to_str().unwrap(), "description": "Manual" }), "add_document_page");
+    assert_eq!((pg["document"].as_str(), pg["bytes"].as_u64()), (Some("manual.pdf"), Some(15)));
+    refused(&mut s, "add_document_page", json!({ "path": doc.to_str().unwrap(), "after": "Nope" }));
+    refused(&mut s, "add_document_page", json!({ "path": dir.join("none.pdf").to_str().unwrap() }));
+
+    run(&mut s, "set_title_block", json!({ "name": "Company", "based_on": "Standard" })).unwrap();
+    let place = json!({ "title_block": "Company", "x": 2.0, "y": 2.0, "width": 70.0, "height": 12.0 });
+    let added = one_step(&mut s, "add_title_block_image", place.clone(), "add_title_block_image");
+    assert!(added["file"].is_null());
+    let mut missing = place.clone();
+    missing["title_block"] = json!("Standard");
+    refused(&mut s, "add_title_block_image", missing);
+
+    let dxf = dir.join("strip.dxf");
+    let pairs = "0\nSECTION\n2\nBLOCKS\n0\nBLOCK\n2\nSTRIP\n10\n0\n20\n0\n0\nLINE\n10\n0\n20\n16\n11\n400\n21\n16\n0\nENDBLK\n0\nENDSEC\n0\nEOF\n";
+    std::fs::write(&dxf, pairs).unwrap();
+    let args = json!({ "name": "Strip", "path": dxf.to_str().unwrap(), "block": "STRIP", "area": "0,0,400,16" });
+    let v = one_step(&mut s, "title_block_from_file", args.clone(), "title_block_from_dxf");
+    assert_eq!(v["width"].as_f64(), Some(400.0));
+    let mut other_block = args;
+    other_block["block"] = json!("NOPE");
+    refused(&mut s, "title_block_from_file", other_block);
+}

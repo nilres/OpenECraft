@@ -5,7 +5,7 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_integration::integration::{self, CONNECTORS};
+use openecraft_integration::integration::CONNECTORS;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 use serde_json::Map;
@@ -356,8 +356,10 @@ impl App {
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                Ok(integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today).into_bytes())
+                match crate::app::integration_ui::integration_step(&mut self.session, &self.plugins, crate::app::integration_ui::Step::Export(c, today))? {
+                    crate::app::integration_ui::Done::Text(text) => Ok(text.into_bytes()),
+                    _ => Err("the export gave no file".to_string()),
+                }
             }
         }
     }
@@ -407,3 +409,6 @@ impl App {
         })
     }
 }
+
+#[cfg(test)]
+mod tests;

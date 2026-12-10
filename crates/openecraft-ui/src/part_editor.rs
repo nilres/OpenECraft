@@ -127,6 +127,25 @@ fn choice_row(ui: &mut egui::Ui, id: (&str, &str), label: &str, value: &mut Opti
 /// Filter of a part tree: text, manufacturer, supplier, product group and grouping,
 /// followed by the number of shown parts.
 pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFilter) {
+    filter_controls(ui, id, parts, f);
+    filter_count(ui, f, parts.iter().filter(|p| f.matches(p)).count(), parts.len());
+}
+
+/// [`part_filter`] whose shown parts are counted among `narrow(text)` of the filter text (the
+/// parts of `parts` that may hold it, as a search index tells), which it returns for the tree.
+pub fn part_filter_narrowed<'a>(ui: &mut egui::Ui, id: &str, parts: &[&'a Part], f: &mut PartFilter, narrow: impl FnOnce(&str) -> Vec<&'a Part>) -> Vec<&'a Part> {
+    filter_controls(ui, id, parts, f);
+    let candidates = narrow(&f.text);
+    filter_count(ui, f, candidates.iter().filter(|p| f.matches(p)).count(), parts.len());
+    candidates
+}
+
+fn filter_count(ui: &mut egui::Ui, f: &PartFilter, shown: usize, all: usize) {
+    let count = if f.is_active() { tr_fmt!("{} of {} parts", shown, all) } else { tr_fmt!("{} parts", all) };
+    ui.label(RichText::new(count).weak());
+}
+
+fn filter_controls(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFilter) {
     ui.horizontal(|ui| {
         let reset = ui.add_enabled_ui(f.is_active(), |ui| icons::button(ui, Icon::Close, tr("Reset filter"))).inner;
         if reset.clicked() {
@@ -165,9 +184,6 @@ pub fn part_filter(ui: &mut egui::Ui, id: &str, parts: &[&Part], f: &mut PartFil
             ui.end_row();
         });
     });
-    let shown = parts.iter().filter(|p| f.matches(p)).count();
-    let count = if f.is_active() { tr_fmt!("{} of {} parts", shown, parts.len()) } else { tr_fmt!("{} parts", parts.len()) };
-    ui.label(RichText::new(count).weak());
 }
 
 /// Part tree, grouped as the filter says (product group, manufacturer or supplier).

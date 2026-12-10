@@ -236,12 +236,12 @@ impl<'a> PlotDraw<'a> {
 
     /// Whether drawing through a `PlotDraw` changes anything.
     pub fn needed(prj: &Project, mode: OutputMode) -> bool {
-        prj.plot_table.is_some() || mode != OutputMode::Colour
+        prj.library_plot_table().is_some() || mode != OutputMode::Colour
     }
 
     fn map(&mut self, ink: Ink, width: f32) -> (Ink, f32) {
         let prj = self.prj;
-        let style = match &prj.plot_table {
+        let style = match prj.library_plot_table() {
             // Light fills stay with the output mode: a table must not turn them into ink.
             _ if matches!(ink, Ink::Paper | Ink::Plate | Ink::Fill) => None,
             Some(t) if t.color_dependent => t.styles.get(aci_of(ink_rgb(ink)) as usize - 1),
@@ -293,7 +293,7 @@ impl Draw for PlotDraw<'_> {
         self.layer_style = name.and_then(|n| {
             let plot = &crate::graphics::layer(prj, n)?.plot_style;
             let plot = if plot.is_empty() { "Normal" } else { plot };
-            prj.plot_table.as_ref()?.styles.iter().find(|s| s.name.eq_ignore_ascii_case(plot))
+            prj.library_plot_table()?.styles.iter().find(|s| s.name.eq_ignore_ascii_case(plot))
         });
         self.inner.layer(name);
     }

@@ -29,6 +29,9 @@ pub enum CanvasTool {
     Outline,
 }
 
+mod steps;
+pub use steps::*;
+
 /// Drawing units of the plant drawing per metre ([`field::draw::draw`]).
 pub const UNITS: f32 = 10.0;
 

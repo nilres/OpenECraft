@@ -74,6 +74,7 @@ pub mod manufacturing;
 pub mod climate;
 pub mod props;
 pub mod arrangement;
+pub mod standards;
 pub mod ref_drawing;
 pub use ref_drawing::{RefDrawing, RefLayer};
 pub use arrangement::*;
@@ -87,8 +88,14 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut};
 /// structure boxes by the id of their row ([`structure_refs`]), 7 those of report blocks and
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
 /// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
-/// ([`crate::archive::convert`]).
+/// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
+/// is written in [`NEWEST_FORMAT`] instead ([`Project::file_format`]).
 pub const FORMAT: u32 = 8;
+/// The newest file format this version reads and writes: 9 has standards other than
+/// General ([`standards`]), which the builds of format 8 would open as General alone
+/// (roadmap 3.6). Only a project that has them is written in it, so that those builds
+/// refuse it and still open every other one.
+pub const NEWEST_FORMAT: u32 = 9;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -266,6 +273,10 @@ pub struct Project {
     /// them into the library files (`storage::library`), not into `project.json`.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub library_ids: BTreeMap<String, BTreeMap<String, String>>,
+    /// The project's ordered standards, the pins and the items of the standards other than
+    /// General (roadmap 3.6, [`standards`]); none: General alone.
+    #[serde(skip_serializing_if = "standards::Standards::is_default")]
+    pub standards: standards::Standards,
     /// Values of custom and unit properties by object and property id
     /// ([`crate::properties::rows`]), also rows this version cannot read.
     #[serde(skip_serializing_if = "crate::model::prop_rows::PropRows::is_empty")]
@@ -295,7 +306,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -353,6 +364,7 @@ impl Project {
             names: names.clone(),
             stored_names: Default::default(),
             library_ids: library_ids.clone(),
+            standards: standards.clone(),
             property_rows: property_rows.clone(),
             next_id: *next_id,
             client: *client,
@@ -421,6 +433,7 @@ impl Default for Project {
             names: name_table::NameTable::new(),
             stored_names: Default::default(),
             library_ids: BTreeMap::new(),
+            standards: Default::default(),
             property_rows: Default::default(),
             simulation: Default::default(),
             next_id: 1,
@@ -3469,9 +3482,11 @@ impl Project {
         if stored == written { text } else { text.replacen(&stored, &written, 1) }
     }
 
-    /// File format the project is written in: always [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] when a standard other than
+    /// General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
-        FORMAT
+        let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
+        if held { NEWEST_FORMAT } else { FORMAT }
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved
@@ -3481,6 +3496,7 @@ impl Project {
     }
 
     pub fn normalize(&mut self) {
+        self.standards.normalize_names();
         self.format = self.file_format();
         self.fix_next_id();
         if self.clients.get(0).is_none() {

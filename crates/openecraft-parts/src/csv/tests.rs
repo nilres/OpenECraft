@@ -110,3 +110,13 @@ fn comment_lines_before_the_header_are_skipped() {
     assert_eq!(read.len(), 1);
     assert_eq!((read[0].number.as_str(), read[0].description.as_str()), ("A-1", "Relay"));
 }
+
+#[test]
+fn numbers_that_are_not_finite_read_as_zero() {
+    let back = from_csv("Part number;Price;Width;Height;Depth;Weight
+OWN.K1;NaN;inf;-inf;nan;1,5
+").unwrap();
+    let p = &back[0];
+    assert_eq!((p.price, p.width, p.height, p.depth, p.weight), (0.0, 0.0, 0.0, 0.0, 1.5));
+    assert_eq!(*p, back[0].clone(), "a part equals its clone");
+}
