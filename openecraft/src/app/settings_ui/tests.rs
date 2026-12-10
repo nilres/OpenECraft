@@ -115,7 +115,8 @@ fn projects_of_a_new_window_get_the_identity_as_creator() {
     with_levels(user_levels(&[(IDENTITY, "J. Doe")]), || {
         assert_eq!(signed(openecraft_core::model::Project::new_default()).info.creator, "J. Doe");
         app.project_in_new_window(&ctx, false);
-        assert_eq!(app.session.prj.info.creator, "J. Doe");
+        let creators: Vec<_> = app.parked.iter().map(|p| p.session.prj.info.creator.clone()).collect();
+        assert!(creators.iter().any(|c| c == "J. Doe"), "{creators:?}");
     });
 }
 

@@ -2786,7 +2786,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
-While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	프로젝트 서버 사용자가 로그인해 있는 동안에는 그 이름이 댓글, 표시 및 승인에 서명합니다. 그렇지 않으면 위의 이름이 기록되고, 이름이 없으면 계정의 이름 또는 프로젝트의 작성자가 기록됩니다.
+While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	프로젝트 서버 사용자가 로그인해 있는 동안에는 그 이름이 주석, 표시 및 승인에 서명합니다. 그렇지 않으면 위의 이름이 기록되고, 이름이 없으면 계정의 이름 또는 프로젝트의 작성자가 기록됩니다.
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
 Whole line-up	전체 열

@@ -19,7 +19,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	부품 서버에 가입한 사용자를 승인하여 로그인할 수 있게 합니다(관리자만)
 Archive file (.oecz)	아카이브 파일(.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	장치에 부품을 지정합니다(프로젝트, 기본 제공 카탈로그 또는 부품 서버에서)
-Author of comments without one (default: the identity of the settings, else the user name)	작성자가 없는 댓글의 작성자(기본값: 설정의 ID, 그렇지 않으면 사용자 이름)
+Author of comments without one (default: the identity of the settings, else the user name)	작성자가 없는 주석의 작성자(기본값: 설정의 ID, 그렇지 않으면 사용자 이름)
 AutomationML file	AutomationML 파일
 CSV content instead of a file	파일 대신 CSV 내용
 CSV file	CSV 파일

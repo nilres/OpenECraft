@@ -161,6 +161,7 @@ fn one_undo_step_keeps_grouped_and_amended_changes_together() {
     h.redo(&mut prj);
     assert_eq!(prj.info.name, "G3");
     // An amend joins the step before it, also at a limit of one.
+    let before = (prj.info.description.clone(), prj.info.revision.clone());
     prj.info.description = "edit".into();
     h.track(&prj, true);
     let edited = h.state();
@@ -168,7 +169,7 @@ fn one_undo_step_keeps_grouped_and_amended_changes_together() {
     h.amend(&prj);
     assert_eq!(h.undo_steps(), 1);
     h.undo(&mut prj);
-    assert_eq!((prj.info.description.as_str(), prj.info.revision.as_str()), ("", ""));
+    assert_eq!((prj.info.description.clone(), prj.info.revision.clone()), before);
     assert_ne!(h.state(), edited);
     assert!(!h.can_undo());
 }
