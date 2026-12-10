@@ -721,6 +721,7 @@ Right side	Rechte Seite	Côté droit	Lado derecho
 Role	Rolle	Rôle	Rol
 Roof	Dach	Toit	Techo
 Room	Raum	Salle	Sala
+Room (location, e.g. +ROOM1); without: every room	Raum (Ort, z. B. +ROOM1); ohne: jeder Raum	Salle (emplacement, p. ex. +ROOM1) ; sans : toutes les salles	Sala (ubicación, p. ej. +ROOM1); sin ella: todas las salas
 Room thermostat	Raumthermostat	Thermostat d'ambiance	Termostato de ambiente
 Rooms	Räume	Salles	Salas
 Rotation	Drehung	Rotation	Rotación

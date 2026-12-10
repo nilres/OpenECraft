@@ -85,3 +85,27 @@ fn the_lighting_report_is_a_sheet_per_room() {
     let bare = (e.run)(&demo_project(), &Analysis::build(&demo_project()), &Args(&Map::new())).unwrap();
     assert!(String::from_utf8(bare.content.into_bytes()).unwrap().contains("height=\"297mm\""));
 }
+
+#[test]
+fn rooms_and_luminaires_are_handed_over_as_stf() {
+    let mut prj = lit_rooms();
+    prj.structures.define(crate::structure::Aspect::Location, "R1", "Office");
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "lighting_stf").unwrap();
+    assert_eq!(e.extension, "stf");
+    let stf = |a: Value| (e.run)(&prj, &an, &Args(&args(a))).map(|x| String::from_utf8(x.content.into_bytes()).unwrap());
+    let all = stf(json!({})).unwrap();
+    assert!(all.starts_with("[VERSION]\nSTFF=1.0.5\n") && all.contains("Name=Lit rooms\n") && all.contains("NrRooms=2\nRoom1=ROOM.R1\nRoom2=ROOM.R2\n"));
+    // The rooms with their descriptions from the structure, the second 6 m to the right.
+    assert!(all.contains("[ROOM.R1]\nName=+R1\nDescription=Office\nHeight=2.8\n") && all.contains("[ROOM.R2]\nName=+R2\nDescription=\n"));
+    assert!(all.contains("Lum1.Pos=2 -1.5 ") && all.contains("Lum1.Pos=8 -1.5 "));
+    assert_eq!(all.matches("[GEN.LAMP-CEILING-LED]").count(), 1);
+    // One room alone; a room that is not there is an error.
+    let one = stf(json!({ "room": "+R2" })).unwrap();
+    assert!(one.contains("NrRooms=1\n") && one.contains("Name=+R2\n") && !one.contains("Name=+R1\n"));
+    assert!(stf(json!({ "room": "+R9" })).unwrap_err().contains("+R9"));
+    // A project without rooms is a file without rooms.
+    let bare = Project::default();
+    let none = (e.run)(&bare, &Analysis::build(&bare), &Args(&Map::new())).unwrap();
+    assert!(String::from_utf8(none.content.into_bytes()).unwrap().contains("NrRooms=0\n"));
+}

@@ -430,8 +430,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Beleuchtung**: `set_room_lighting` gibt einem Raum seine Nutzung, `arrange_luminaires`
   das Leuchtenfeld, das erreicht, was die Nutzung fordert, `calculate_lighting` die
   Beleuchtungsstärke; `report --kind lighting` listet die Räume, und
-  `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte
-  ([Beleuchtungsberechnung](features/lighting.md)).
+  `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
+  `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
+  ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).
 - **Referenzzeichnungen**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   legt eine DXF oder DWG eines anderen Gewerks unter eine Seite (`--building`, `--level`:
   unter eine Etage), mit der Datei verknüpft und als eingebettete Kopie gespeichert;

@@ -52,3 +52,12 @@
   `lighting_report`, option `room`). The example project *19 · Office lighting* shows
   an office floor whose rooms reach what their uses ask for, and the document
   *Lighting calculation* describes the area.
+- **Lighting, hand-over to DIALux and Relux:** the exports *Rooms and luminaires for
+  DIALux and Relux* write the rooms and their luminaires for another lighting program:
+  as an STF file (`lighting_stf`, option `room`) with the outline, height, working
+  plane, doors and windows of every room, its luminaires at their places and a section
+  per kind of luminaire (manufacturer, order number, size, power, luminous flux), and
+  as IFC 2x3 (`lighting_ifc`) with the buildings, a storey per level, a space per room
+  with the illuminance it asks for and the luminaires with their type. The files name
+  no light distribution, and they have not been opened in DIALux evo or ReluxDesktop
+  yet.

@@ -86,9 +86,19 @@ ceiling*.
 | Report *Lighting of the rooms (illuminance)* (`lighting`) | Pane *Reports*, a report page, `report` | A row per room: use, required values, average and smallest illuminance, uniformity, luminaires, luminous flux, power, power per area and whether the room reaches what it asks for |
 | Export *Lighting report* as PDF (`lighting_report_pdf`) | *File › Export*, `export` | A page per room: the floor plan with the map, its values and its legend, the results, the basis of the calculation, the luminaires with their parts, and the note that it is a planning aid |
 | Export *Lighting report* as SVG (`lighting_report`) | *File › Export*, `export` | The same sheets below each other in one drawing |
+| Export *Rooms and luminaires for DIALux and Relux* as STF (`lighting_stf`) | *File › Export*, `export` | The rooms with their outline, height, working plane, doors and windows and the luminaires at their places, turned as here; a section per kind of luminaire with manufacturer, order number, size, power and luminous flux |
+| Export *Rooms and luminaires for DIALux and Relux* as IFC (`lighting_ifc`) | *File › Export*, `export` | IFC 2x3: the buildings with a storey per level, a space per room with the illuminance it asks for, and the luminaires in their rooms with their type (manufacturer, order number, power, luminous flux) |
 
-Both exports take the rooms that have luminaires or ask for light; the option `room`
-gives the sheet of one room.
+Both exports of the report take the rooms that have luminaires or ask for light; the
+option `room` gives the sheet of one room.
+
+The two files for DIALux and Relux carry all rooms and their luminaires to another
+lighting program, so that neither is drawn a second time there; `lighting_stf` takes
+the option `room` too. They name no light distribution: the other program finds the
+luminaire by manufacturer and order number, or its LDT or IES file is assigned there.
+STF has no public description; the file holds what open exporters of it write. The
+IFC file was read back with the IFC reader of FreeCAD. Neither file has been opened
+in DIALux evo or ReluxDesktop yet.
 
 ## Check
 
@@ -113,6 +123,8 @@ openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
 openecraft-cli export -p office.oec --format lighting_report --options room=+MR1 --path meeting.svg
+openecraft-cli export -p office.oec --format lighting_stf --path office.stf
+openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 ```
 
 `list_lighting` lists the rooms with their inputs and luminaires, `set_luminaire`

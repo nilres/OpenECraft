@@ -421,7 +421,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - **Iluminación**: `set_room_lighting` da a una sala su uso, `arrange_luminaires` el campo
   de luminarias que alcanza lo que pide el uso, `calculate_lighting` la iluminancia;
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
-  escribe una página por sala con el mapa
+  escribe una página por sala con el mapa; `export --format lighting_stf` y
+  `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux
   ([cálculo de iluminación](features/lighting.md)).
 - **Dibujos de referencia**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   coloca un DXF o DWG de otro oficio bajo una página (`--building`, `--level`: bajo un

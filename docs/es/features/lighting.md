@@ -89,9 +89,20 @@ luminarias del techo*.
 | Informe *Iluminación de las salas (iluminancia)* (`lighting`) | Panel *Informes*, una página de informe, `report` | Una fila por sala: uso, valores requeridos, iluminancia media y mínima, uniformidad, luminarias, flujo luminoso, potencia, potencia por superficie y si la sala alcanza lo que pide |
 | Exportación *Informe de iluminación* como PDF (`lighting_report_pdf`) | *Archivo › Exportación*, `export` | Una página por sala: la planta con el mapa, sus valores y su leyenda, los resultados, las bases del cálculo, las luminarias con sus artículos y la nota de que es una ayuda de planificación |
 | Exportación *Informe de iluminación* como SVG (`lighting_report`) | *Archivo › Exportación*, `export` | Las mismas hojas una debajo de otra en un solo dibujo |
+| Exportación *Salas y luminarias para DIALux y Relux* como STF (`lighting_stf`) | *Archivo › Exportación*, `export` | Las salas con su contorno, altura, plano de trabajo, puertas y ventanas y las luminarias en su sitio, giradas como aquí; una sección por clase de luminaria con fabricante, número de pedido, tamaño, potencia y flujo luminoso |
+| Exportación *Salas y luminarias para DIALux y Relux* como IFC (`lighting_ifc`) | *Archivo › Exportación*, `export` | IFC 2x3: los edificios con una planta por nivel, un espacio por sala con la iluminancia que pide, y las luminarias en sus salas con su tipo (fabricante, número de pedido, potencia, flujo luminoso) |
 
-Ambas exportaciones toman las salas que tienen luminarias o piden luz; la opción
-`room` da la hoja de una sola sala.
+Ambas exportaciones del informe toman las salas que tienen luminarias o piden luz; la
+opción `room` da la hoja de una sola sala.
+
+Los dos archivos para DIALux y Relux llevan todas las salas y sus luminarias a otro
+programa de iluminación, para que allí no se dibuje ninguna de las dos por segunda
+vez; `lighting_stf` admite también la opción `room`. No nombran ninguna distribución
+luminosa: el otro programa encuentra la luminaria por fabricante y número de pedido,
+o su archivo LDT o IES se asigna allí. STF no tiene descripción pública; el archivo
+contiene lo que escriben exportadores abiertos de este formato. El archivo IFC se
+releyó con el lector IFC de FreeCAD. Ninguno de los dos archivos se ha abierto aún
+en DIALux evo ni en ReluxDesktop.
 
 ## Comprobación
 
@@ -117,6 +128,8 @@ openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
 openecraft-cli export -p office.oec --format lighting_report --options room=+MR1 --path meeting.svg
+openecraft-cli export -p office.oec --format lighting_stf --path office.stf
+openecraft-cli export -p office.oec --format lighting_ifc --path office.ifc
 ```
 
 `list_lighting` lista las salas con sus entradas y luminarias, `set_luminaire` mueve,

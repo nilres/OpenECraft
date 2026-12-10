@@ -56,6 +56,8 @@ pub(super) fn project() -> Project {
     // matt cover, its light distribution in the part.
     let mut part = crate::parts::catalog().iter().find(|p| p.number == "GEN.LAMP-CEILING-LED").cloned().expect("office lighting");
     part.number = PANEL.into();
+    part.order_number = "PANEL-LED-600".into();
+    part.type_number = part.order_number.clone();
     part.description = "LED panel 30 W, 3600 lm, 4000 K, IP20, 600 x 600 mm, surface-mounted".into();
     (part.width, part.height, part.depth) = (600.0, 600.0, 40.0);
     part.power = format!("{PANEL_POWER:.0} W");

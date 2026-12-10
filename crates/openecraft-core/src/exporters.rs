@@ -23,6 +23,7 @@ const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. 
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
+const HANDOVER_ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"));
 pub const ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1; default: all rooms with luminaires or a required illuminance)"));
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
@@ -119,6 +120,9 @@ pub fn builtin() -> Vec<Exporter> {
         let sheets = lighting_report::sheets_of(prj, a.str("room"))?;
         let (w, h) = lighting_report::stacked(&sheets);
         Ok(crate::svg::drawing_svg(w, h, |d| lighting_report::draw_stacked(d, prj, &sheets)))
+    }))
+    .exporter_with("lighting_stf", tr_const!("Rooms and luminaires for DIALux and Relux (STF)"), "stf", false, vec![HANDOVER_ROOM], text(|prj, _, a| {
+        crate::lighting::stf::of(prj, a.str("room"), &|ri| crate::render::installation_plan::room_description(prj, ri).unwrap_or_default().to_string())
     }))
     .exporter_with("marking", tr_const!("Marking (CSV)"), "csv", false, vec![SCHEME], text(|prj, an, a| {
         let scheme = marking_scheme(prj, a)?;

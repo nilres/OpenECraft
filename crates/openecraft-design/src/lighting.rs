@@ -6,7 +6,8 @@
 //! luminaires reaches them directly ([`direct`]) and reflected by the surfaces of the
 //! room ([`indirect`]), summed up as a [`Calculation`] ([`result`]). A regular field of
 //! luminaires that gives a room its illuminance is found by trying ([`arrange`]). What a
-//! report says of the rooms is in [`report`].
+//! report says of the rooms is in [`report`]; rooms and luminaires go to other lighting
+//! programs as a file ([`stf`]).
 //!
 //! **Requirements** ([`USES`]): for workplaces the values commonly published from
 //! EN 12464-1 (maintained illuminance on the working plane, uniformity, limit of the
@@ -31,11 +32,13 @@ pub use crate::model::lighting::RoomLighting;
 pub mod arrange;
 pub mod direct;
 pub mod grid;
+pub mod handover;
 pub mod indirect;
 pub mod isolines;
 pub mod report;
 pub mod result;
 pub mod scene;
+pub mod stf;
 
 pub use result::Calculation;
 

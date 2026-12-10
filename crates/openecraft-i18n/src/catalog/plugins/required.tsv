@@ -1520,7 +1520,6 @@ Rod: its diameter (default 20), foundation and ring: of a round wire, 0 for a fl
 Roof: its name	Dach: sein Name	Toit : son nom	Cubierta: su nombre
 Roof: its name; without building and roof: a freestanding array on the plot	Dach: sein Name; ohne Gebäude und Dach: eine Freiflächenanlage auf dem Grundstück	Toit : son nom ; sans bâtiment ni toit : un champ au sol sur le terrain	Cubierta: su nombre; sin edificio ni cubierta: un campo sobre suelo en la parcela
 Room (location, e.g. +ROOM1)	Raum (Ort, z. B. +ROOM1)	Salle (emplacement, p. ex. +ROOM1)	Sala (ubicación, p. ej. +ROOM1)
-Room (location, e.g. +ROOM1); without: every room	Raum (Ort, z. B. +ROOM1); ohne: jeder Raum	Salle (emplacement, p. ex. +ROOM1) ; sans : toutes les salles	Sala (ubicación, p. ej. +ROOM1); sin ella: todas las salas
 Room the rack stands in (at its rear)	Raum, in dem das Rack steht (an seiner Rückwand)	Salle où se trouve la baie (contre son mur du fond)	Sala en la que está el rack (en su pared trasera)
 Room with the first building entry	Raum mit der ersten Gebäudeeinführung	Pièce avec la première entrée de bâtiment	Sala con la primera entrada de edificio
 Room with the second building entry	Raum mit der zweiten Gebäudeeinführung	Pièce avec la deuxième entrée de bâtiment	Sala con la segunda entrada de edificio

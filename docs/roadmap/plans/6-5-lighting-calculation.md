@@ -467,6 +467,40 @@ files were opened in DIALux evo and ReluxDesktop and the rooms and luminaires st
 Found so far, not tried: DIALux evo reads IFC 2x3 and takes its spaces, luminaires in IFC are limited; STF is
 documented for DIALux; ReluxDesktop reads IFC since 2024 without luminaires, and gbXML.
 
+**As built.** Two exports, *Rooms and luminaires for DIALux and Relux*, both over `lighting::handover`, which
+says once where things stand in such a file (the site plan with y to the rear, angles counter-clockwise, the
+corners of a room counter-clockwise, doors and windows by the middle of their foot on the wall) and what a kind of
+luminaire is (manufacturer, name, order number, body, power, flux, lamps).
+
+- `lighting_stf` (core, `lighting::stf`, option `room`): STF 1.0.5 in metres. The format has no public
+  description (DIAL sends it on request; it was not asked for). The writer holds what three open exporters write
+  ([kmorin/STF-Exporter](https://github.com/kmorin/STF-Exporter), its fork
+  [pichugin-m/STF-Exporter](https://github.com/pichugin-m/STF-Exporter), the
+  [DIALux toolkit of BHoM](https://github.com/BHoM/DIALux_Toolkit)) and no key none of them writes: version and
+  project, a section per room (name, description, height, working plane, corners, `R_Ceiling`, luminaires with
+  `Pos` and `Rot`, doors and windows as `door` / `win` with `Ref`, `Rot`, `Pos`, `Size`) and a section per kind of
+  luminaire (`Manufacturer`, `Name`, `OrderNr`, `Box`, `Shape`, `Load`, `Flux`, `NrLamps`, `MountingType`).
+  Guessed, because those writers write constants there: the turn about the vertical as the third value of `Rot`,
+  for luminaires and for openings. Not in the format as they write it: the reflectances of walls and floor, the
+  maintenance factor, the suspension as such (the height is in `Pos`), a light distribution.
+- `lighting_ifc` (formats, `export3d::ifc_rooms`): IFC 2x3, the version DIALux evo reads, beside the IFC4 of the
+  panel layout, with which it shares the entity writer and its ids. Project, site, a building per building with
+  a storey per level that has rooms (rooms on no level: a building of their own), an `IfcSpace` per room (the
+  floor plan extruded to the height of the room, `Pset_SpaceLightingRequirements` with the illuminance asked for)
+  and in it the luminaires as `IfcFlowTerminal` of an `IfcLightFixtureType` (IFC 2x3 has no `IfcLightFixture`)
+  with `Pset_LightFixtureTypeCommon`, `Pset_ManufacturerTypeInformation` and the luminous flux. Walls, doors and
+  windows are not written: the rooms are spaces, not a building model.
+
+Neither file carries the light distribution; the luminaire is found there by manufacturer and order number.
+
+**Not reached: the done-when.** DIALux evo and ReluxDesktop are not on the machine this was built on, so neither
+file was opened in them. What was done instead: the IFC of the example was read with ifcopenshell 0.8.4 of
+FreeCAD 1.1 (schema check without errors; the building, its storey, the three spaces with their boxes and
+required illuminance, the 22 luminaires under the ceilings of their rooms, the two types with their values) and
+imported with FreeCAD's native IFC importer (the same objects); the STF was compared by eye with the files the
+three writers produce. Open until someone opens both files in both programs: whether `Rot` turns as guessed,
+whether the openings land on their walls, whether DIALux takes the luminaires of the IFC.
+
 ### Stage 2: furniture, glare, emergency lighting, daylight factor
 
 Every commit from here on extends the report, the example "Office lighting" and the documents with its part.

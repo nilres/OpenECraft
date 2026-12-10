@@ -49,6 +49,7 @@ const PLACES: &[(&str, &str)] = &[
     ("dxf", "pdf"),
     ("dwg", "dxf"),
     ("lighting_report_pdf", "lighting_report"),
+    ("lighting_ifc", "lighting_stf"),
     ("harness_gltf", "wire_rittal"),
     ("harness_jt", "harness_gltf"),
     ("harness_solidcraft", "harness_jt"),
@@ -117,6 +118,7 @@ fn entries() -> Vec<Exporter> {
         let pages: Vec<openecraft_pdf::pdf::Drawing> = lighting_report::page_titles(prj, &sheets).into_iter().zip(&draws).map(|(title, draw)| openecraft_pdf::pdf::Drawing { title, size: lighting_report::SHEET, draw: draw.as_ref() }).collect();
         Ok(openecraft_pdf::pdf::drawings(&prj.info.name, &pages))
     }))
+    .exporter_with("lighting_ifc", tr_const!("Rooms and luminaires for DIALux and Relux (IFC)"), "ifc", false, vec![FILE], text(|prj, _, a| Ok(crate::export3d::rooms_ifc(prj, file_name(a, "rooms.ifc")))))
     .exporter_with("harness_gltf", tr_const!("Harnesses in 3D (glTF)"), "gltf", false, vec![HARNESSES], text(|prj, an, a| {
         with_harnesses(prj)?;
         crate::export3d::harness_gltf(prj, an, a.str("harness"))

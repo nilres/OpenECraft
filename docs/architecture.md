@@ -361,7 +361,10 @@ refer to each other (the registry kinds take an `&Analysis`).
   the luminaires part by part, the notes), drawn as a sheet per room by `render::lighting_report` through
   `Draw`; the export `lighting_report` of core stacks the sheets in one SVG, `lighting_report_pdf` of
   `openecraft-formats` writes them as pages with `openecraft_pdf::pdf::drawings`, which makes a PDF of free
-  drawings with a size and a bookmark each (no project pages).
+  drawings with a size and a bookmark each (no project pages). Rooms and luminaires go to other lighting
+  programs through `lighting::handover` (the plan such a file is written on, doors and windows, what a kind
+  of luminaire is): `lighting::stf` writes the STF file of the export `lighting_stf` of core,
+  `export3d::ifc_rooms` of `openecraft-formats` the IFC 2x3 of `lighting_ifc` (storeys, spaces, luminaires).
 - `openecraft-jobs` (roadmap 2.5, no dependencies, no UI code) is the jobs API: a job is a closure that gets a
   `Ctx` (`cancelled()` / `check()`, `progress(fraction, label)`, `partial(item)`); the caller keeps the `Handle`
   (`cancel()`, `progress()`, `take_partials()`, `take()` giving an `Outcome`: done, cancelled, or failed by a

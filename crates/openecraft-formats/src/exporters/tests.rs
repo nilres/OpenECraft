@@ -84,6 +84,7 @@ fn the_whole_list_keeps_the_order_of_file_export() {
     assert_eq!(&names[..5], ["svg", "html", "pdf", "dxf", "dwg"]);
     assert_eq!(at("harness_jt"), at("harness_gltf") + 1);
     assert_eq!(at("lighting_report_pdf"), at("lighting_report") + 1);
+    assert_eq!((at("lighting_stf"), at("lighting_ifc")), (at("lighting_report") + 2, at("lighting_report") + 3));
     assert_eq!(at("harness_solidcraft"), at("harness_jt") + 1);
     assert_eq!(&names[at("marking_xlsx") + 1..at("marking_xlsx") + 7], ["gltf", "step", "iges", "ifc", "jt", "parasolid"]);
     assert_eq!(&names[at("parasolid") + 1..at("parasolid") + 3], ["solidcraft", "kicad_netlist"]);
@@ -161,4 +162,17 @@ fn the_lighting_report_is_a_pdf_with_a_page_per_room() {
     let bare = Project::default();
     let none = (e.run)(&bare, &Analysis::build(&bare), &Args(&Map::new())).unwrap();
     assert_eq!(String::from_utf8_lossy(&none.content.into_bytes()).matches("/Type /Page ").count(), 1);
+}
+
+#[test]
+fn rooms_and_luminaires_are_handed_over_as_ifc() {
+    let prj = (openecraft_core::sample::EXAMPLES.iter().find(|e| e.key == "office_lighting").unwrap().build)();
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "lighting_ifc").unwrap();
+    assert_eq!(e.extension, "ifc");
+    let run = |a: serde_json::Value| String::from_utf8((e.run)(&prj, &an, &Args(a.as_object().unwrap())).unwrap().content.into_bytes()).unwrap();
+    let ifc = run(serde_json::json!({}));
+    assert!(ifc.contains("FILE_NAME('rooms.ifc',") && ifc.contains("FILE_SCHEMA(('IFC2X3'));"));
+    assert_eq!([ifc.matches("=IFCSPACE(").count(), ifc.matches("=IFCFLOWTERMINAL(").count(), ifc.matches("=IFCLIGHTFIXTURETYPE(").count()], [3, 22, 2]);
+    assert!(run(serde_json::json!({ "file": "office.ifc" })).contains("FILE_NAME('office.ifc',"));
 }
