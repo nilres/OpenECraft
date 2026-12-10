@@ -350,6 +350,7 @@ Change project properties of the selected projects	更改所选项目的项目�
 Change request	变更请求
 Change requests	变更请求
 Change requests (CSV, JSON)	变更请求（CSV、JSON）
+Changed	已更改
 Changed against the frozen routes:	相对于冻结布线的更改：
 Changed by another user before you got the lock	在你获得锁定之前已被其他用户更改
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	在此期间已被其他用户更改：{}。你的版本保留在项目服务器窗格中。

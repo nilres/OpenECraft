@@ -355,6 +355,7 @@ Change project properties of the selected projects	Alterar propriedades de proje
 Change request	Solicitação de alteração
 Change requests	Solicitações de alteração
 Change requests (CSV, JSON)	Solicitações de alteração (CSV, JSON)
+Changed	Alterado
 Changed against the frozen routes:	Alterado em relação às rotas congeladas:
 Changed by another user before you got the lock	Alterado por outro usuário antes de você obter o bloqueio
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Alterado por outro usuário nesse meio-tempo: {}. Sua versão fica guardada no painel Servidor de projetos.

@@ -2,7 +2,7 @@
 //! programs that are opened as a project of their own. The front ends offer them next
 //! to the importers of plugins.
 
-use crate::ext::{Imported, Importer, Registry};
+use crate::ext::{Imported, Importer, Merger, Registry};
 use crate::params::{optional, Kind, Param};
 use openecraft_i18n::tr_const;
 
@@ -23,6 +23,17 @@ pub fn builtin() -> Vec<Importer> {
         crate::epj::import(bytes).map(|i| Imported { project: i.project, left_out: i.left_out })
     });
     reg.importers
+}
+
+const SYSTEM: Param = optional("system", Kind::Str, tr_const!("Name of the system the IDs of the file belong to, e.g. erp (default: csv)"));
+
+/// The built-in imports into the open project.
+pub fn mergers() -> Vec<Merger> {
+    let mut reg = Registry::default();
+    reg.merger("device_list", tr_const!("Device list (.csv): tag, ID, description, part"), &["csv"], vec![SYSTEM], |bytes, a| {
+        openecraft_core::interchange::device_csv(&String::from_utf8_lossy(bytes), a.str("system").filter(|s| !s.trim().is_empty()).unwrap_or("csv"))
+    });
+    reg.mergers
 }
 
 #[cfg(test)]

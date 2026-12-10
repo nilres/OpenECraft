@@ -355,6 +355,7 @@ Change project properties of the selected projects	Seçili projelerin proje öze
 Change request	Değişiklik talebi
 Change requests	Değişiklik talepleri
 Change requests (CSV, JSON)	Değişiklik talepleri (CSV, JSON)
+Changed	Değiştirildi
 Changed against the frozen routes:	Dondurulmuş güzergâhlara göre değişenler:
 Changed by another user before you got the lock	Siz kilidi almadan önce başka bir kullanıcı tarafından değiştirildi
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Bu arada başka bir kullanıcı tarafından değiştirildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.

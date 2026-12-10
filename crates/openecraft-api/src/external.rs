@@ -53,6 +53,8 @@ struct Description {
     reports: Vec<ReportDesc>,
     exporters: Vec<ExporterDesc>,
     importers: Vec<ImporterDesc>,
+    /// Imports into the open project: answered by `merge`.
+    mergers: Vec<ImporterDesc>,
     /// Data only: the codes of the object classes, no requests.
     letter_schemes: Vec<LetterScheme>,
     prompts: Vec<PromptDesc>,
@@ -495,6 +497,14 @@ impl Plugin for External {
                     Ok(a.notes)
                 });
             }
+        }
+        for m in desc.mergers {
+            let (t, name) = (self.transport.clone(), m.name.clone());
+            let extensions: Vec<&str> = m.extensions.iter().map(String::as_str).collect();
+            reg.merger(m.name.clone(), text(m.title, &m.name), &extensions, m.params, move |bytes, args| {
+                let data = openecraft_core::document::base64_encode(bytes);
+                decode(ask(&t, json!({ "method": "merge", "name": name, "params": args.0, "data": data }))?)
+            });
         }
         for s in desc.letter_schemes {
             reg.letter_scheme(s);

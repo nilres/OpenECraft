@@ -66,6 +66,7 @@ mod xref_ui;
 mod ref_drawings_ui;
 mod wires_ui;
 mod compare_ui;
+mod import_preview_ui;
 mod engineering;
 mod field_ui;
 mod forms_ui;
@@ -318,6 +319,7 @@ pub struct App {
     review_ui: review_ui::ReviewUi,
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
+    import_preview: import_preview_ui::ImportPreviewUi,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -390,6 +392,25 @@ pub struct App {
 }
 
 impl App {
+    /// After the panes: what they asked for while they were drawn.
+    fn run_deferred(&mut self, ctx: &egui::Context) {
+        for d in std::mem::take(&mut self.deferred) {
+            match d {
+                Deferred::Cmd(cmd) => self.run(ctx, cmd),
+                Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
+                Deferred::Goto(page, id) => self.goto(page, id),
+                Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
+                Deferred::SecondPage(place, page) => {
+                    self.open_second_page(place, page);
+                }
+                Deferred::Select(page, ids) => self.goto_items(page, ids),
+                Deferred::Show(pane) => self.show_pane(pane),
+                Deferred::Window(pane) => self.open_in_window(pane),
+                Deferred::Workspace(w) => self.set_workspace(w),
+            }
+        }
+    }
+
     #[allow(clippy::too_many_lines)]
     pub fn new(cc: &eframe::CreationContext<'_>) -> App {
         // System fonts for scripts the bundled fonts lack, on screen and in PDF exports.
@@ -667,6 +688,7 @@ impl App {
             review_ui: Default::default(),
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
+            import_preview: Default::default(),
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1575,6 +1597,7 @@ impl App {
             (&mut self.config_ui.open, Pane::Tool(T::Configurator)),
             (&mut self.templates_ui.open, Pane::Tool(T::ProjectTemplate)),
             (&mut self.compare_ui.open, Pane::Tool(T::Compare)),
+            (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),
@@ -1742,21 +1765,7 @@ impl eframe::App for App {
         }
         self.resize_edges(&ctx);
         self.forms_typed_left(&ctx);
-        for d in std::mem::take(&mut self.deferred) {
-            match d {
-                Deferred::Cmd(cmd) => self.run(&ctx, cmd),
-                Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
-                Deferred::Goto(page, id) => self.goto(page, id),
-                Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
-                Deferred::SecondPage(place, page) => {
-                    self.open_second_page(place, page);
-                }
-                Deferred::Select(page, ids) => self.goto_items(page, ids),
-                Deferred::Show(pane) => self.show_pane(pane),
-                Deferred::Window(pane) => self.open_in_window(pane),
-                Deferred::Workspace(w) => self.set_workspace(w),
-            }
-        }
+        self.run_deferred(&ctx);
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
         self.run_delete_request(&ctx);

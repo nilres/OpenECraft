@@ -349,6 +349,7 @@ Change project properties of the selected projects	선택한 프로젝트의 프
 Change request	변경 요청
 Change requests	변경 요청
 Change requests (CSV, JSON)	변경 요청(CSV, JSON)
+Changed	변경됨
 Changed against the frozen routes:	고정된 경로 대비 변경됨:
 Changed by another user before you got the lock	잠금을 받기 전에 다른 사용자가 변경함
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	그동안 다른 사용자가 변경함: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
