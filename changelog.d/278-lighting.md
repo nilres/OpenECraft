@@ -16,7 +16,9 @@
   brightest point – with its uniformity, whether the room reaches what its use asks
   for, the power per area and, if asked, the value at every point of the grid. The
   light of each luminaire is calculated point by point from its light distribution,
-  walls shade it; the reflected light is one average value for the room so far.
+  walls shade it. The light that ceiling, walls and floor send on is calculated too,
+  patch by patch, and an inner wall keeps it on its side; the result names the
+  illuminance of the walls and of the ceiling as well.
 - **Lighting, an area of its own:** *Tools › Lighting* opens the workspace *Lighting*
   with its own tab. The lighting view shows the rooms of a level with their luminaires
   and the illuminance on the working plane as bands of colour, isolines and values,

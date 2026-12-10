@@ -1,16 +1,21 @@
 //! The result of a lighting calculation of a room: the maintained illuminance at the
 //! points of its working plane and the figures that sum it up.
 //!
-//! **Reflected light** is one value for the whole room so far: the luminous flux of
-//! all luminaires, reflected again and again by surfaces of the mean reflectance ρ of
-//! the room, spread evenly over them: E = Φ · ρ / (A · (1 − ρ)) with A the area of
-//! ceiling, walls and floor. It is right on average and blind to where the light lands;
-//! the radiosity of a later step replaces it.
+//! The light that reaches a point straight from the luminaires ([`super::direct`]) and
+//! the light the surfaces of the room send on ([`super::indirect`]) are summed. The
+//! reflected light is worked out in rounds ([`ROUNDS`]), and after each the result so
+//! far is given out ([`calculate_with`]): right on average from the first, the values
+//! finding their places with every round.
 
 use super::direct::direct;
 use super::grid::{grid, Grid};
+use super::indirect::{Radiosity, Surface};
 use super::scene::Scene;
 use super::Target;
+
+/// The share of the reflected light that is still spread evenly over the room after
+/// each round; the last one ends the calculation.
+pub const ROUNDS: [f64; 3] = [0.25, 0.05, 0.002];
 
 /// What a calculation of a room found.
 #[derive(Clone, Debug, PartialEq)]
@@ -25,8 +30,10 @@ pub struct Calculation {
     pub maximum: f64,
     /// Smallest over average illuminance.
     pub uniformity: f64,
-    /// The reflected light in the values, lx.
+    /// The reflected light in the values on average, lx.
     pub reflected: f64,
+    /// Maintained illuminance of the ceiling, the walls and the floor on average, lx.
+    pub surfaces: [f64; 3],
     /// Luminous flux of the luminaires, lm, and their power, W.
     pub flux: f64,
     pub power: f64,
@@ -56,42 +63,62 @@ impl Calculation {
     }
 }
 
-/// The reflected light of a scene as one value, lx as new (see the module).
-pub fn reflected(scene: &Scene) -> f64 {
-    let (floor, walls) = (scene.area(), scene.perimeter() * scene.height);
-    let surfaces = 2.0 * floor + walls;
-    if surfaces <= 0.0 {
-        return 0.0;
-    }
-    let [ceiling, wall, ground] = scene.reflectances;
-    let mean = ((ceiling + ground) * floor + wall * walls) / surfaces;
-    let flux: f64 = scene.lights.iter().map(|l| f64::from(l.light.flux())).sum();
-    flux * mean / (surfaces * (1.0 - mean).max(0.01))
+/// Calculates a scene: direct light point by point and the light its surfaces reflect.
+pub fn calculate(scene: &Scene) -> Calculation {
+    calculate_with(scene, &|| false, &mut |_| {}).expect("nobody cancels")
 }
 
-/// Calculates a scene: direct light point by point and the reflected light on average.
-pub fn calculate(scene: &Scene) -> Calculation {
+/// Calculates a scene like [`calculate`] and gives the result so far to `partial`
+/// before every round of the reflected light. `None` once `cancelled` says so; it is
+/// asked many times in a round.
+pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), partial: &mut dyn FnMut(Calculation)) -> Option<Calculation> {
     let grid = grid(scene);
-    let reflected = reflected(scene) * scene.maintenance;
-    let values: Vec<f64> = direct(scene, &grid).into_iter().zip(&grid.inside).map(|(e, inside)| if *inside { e * scene.maintenance + reflected } else { 0.0 }).collect();
-    let on_plane: Vec<f64> = values.iter().zip(&grid.inside).filter(|(_, inside)| **inside).map(|(v, _)| *v).collect();
-    let average = if on_plane.is_empty() { 0.0 } else { on_plane.iter().sum::<f64>() / on_plane.len() as f64 };
-    let minimum = on_plane.iter().copied().fold(f64::INFINITY, f64::min);
+    let direct = direct(scene, &grid);
+    let mut room = Radiosity::new(scene);
+    let result = |room: &Radiosity| {
+        let reflected = room.at_points(scene, &grid, cancelled);
+        (!cancelled()).then(|| sum_up(scene, &grid, &direct, &reflected, room))
+    };
+    if room.left() > 0.0 {
+        partial(result(&room)?);
+        if !room.prepare(scene, cancelled) {
+            return None;
+        }
+        for (round, limit) in ROUNDS.into_iter().enumerate() {
+            if !room.shoot(limit, cancelled) {
+                return None;
+            }
+            if round + 1 < ROUNDS.len() {
+                partial(result(&room)?);
+            }
+        }
+    }
+    result(&room)
+}
+
+/// The figures of a room from the direct and the reflected light at its points, lx as new.
+fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &Radiosity) -> Calculation {
+    let values: Vec<f64> = (0..grid.inside.len()).map(|i| if grid.inside[i] { (direct[i] + reflected[i]) * scene.maintenance } else { 0.0 }).collect();
+    let on_plane = grid.points();
+    let mean = |of: &dyn Fn(usize) -> f64| if on_plane.is_empty() { 0.0 } else { on_plane.iter().map(|&i| of(i)).sum::<f64>() / on_plane.len() as f64 };
+    let average = mean(&|i| values[i]);
+    let minimum = on_plane.iter().map(|&i| values[i]).fold(f64::INFINITY, f64::min);
     let minimum = if minimum.is_finite() { minimum } else { 0.0 };
     Calculation {
         values: values.iter().map(|v| *v as f32).collect(),
         average,
         minimum,
-        maximum: on_plane.iter().copied().fold(0.0, f64::max),
+        maximum: on_plane.iter().map(|&i| values[i]).fold(0.0, f64::max),
         uniformity: if average > 0.0 { minimum / average } else { 0.0 },
-        reflected,
+        reflected: mean(&|i| reflected[i]) * scene.maintenance,
+        surfaces: [Surface::Ceiling, Surface::Wall, Surface::Floor].map(|s| room.average(s) * scene.maintenance),
         flux: scene.lights.iter().map(|l| f64::from(l.light.flux())).sum(),
         power: scene.lights.iter().map(|l| l.power).sum(),
         area: scene.area(),
         lights: scene.lights.len(),
         dark: scene.dark,
         estimated: scene.lights.iter().any(|l| l.estimated),
-        grid,
+        grid: grid.clone(),
     }
 }
 

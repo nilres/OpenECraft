@@ -13,23 +13,52 @@ fn light(at: [f64; 2], flux: f32, power: f64) -> Light {
 }
 
 #[test]
-fn the_reflected_light_is_the_flux_spread_over_the_surfaces() {
+fn the_surfaces_of_the_room_get_the_flux_and_what_they_reflect() {
     let mut scene = room();
     scene.lights.push(light([2.0, 1.5], 2000.0, 18.0));
-    // Every surface reflects half: E = Φ · ρ / (A · (1 − ρ)) = Φ / A.
+    // Every surface reflects half: the flux Φ becomes Φ / (1 − ρ) = 2 Φ on the surfaces.
     scene.reflectances = [0.5; 3];
-    let surfaces = 2.0 * 12.0 + 14.0 * 2.8;
-    assert!((reflected(&scene) - 2000.0 / surfaces).abs() < 1e-6);
-    // The mean weighs each surface by its area.
-    scene.reflectances = [0.7, 0.5, 0.2];
-    let mean = (0.9 * 12.0 + 0.5 * 39.2) / surfaces;
-    assert!((reflected(&scene) - 2000.0 * mean / (surfaces * (1.0 - mean))).abs() < 1e-6);
-    // Black surfaces give nothing back, no luminaires no light.
+    scene.maintenance = 1.0;
+    let c = calculate(&scene);
+    let on_surfaces = c.surfaces[0] * 12.0 + c.surfaces[1] * 14.0 * 2.8 + c.surfaces[2] * 12.0;
+    assert!((on_surfaces - 4000.0).abs() < 1.0, "{on_surfaces}");
+    // The luminaire shines down: the floor is the brightest, the ceiling has reflected light only.
+    assert!(c.surfaces[2] > c.surfaces[1] && c.surfaces[1] > c.surfaces[0] && c.surfaces[0] > 0.0, "{:?}", c.surfaces);
+    // The reflected light on the working plane is near its mean of the room, Φ / A.
+    let mean = 2000.0 / (2.0 * 12.0 + 14.0 * 2.8);
+    assert!(c.reflected > 0.6 * mean && c.reflected < 1.4 * mean, "{} of {mean}", c.reflected);
+    // Black surfaces give nothing back.
     scene.reflectances = [0.0; 3];
-    assert_eq!(reflected(&scene), 0.0);
-    scene.reflectances = [0.7, 0.5, 0.2];
+    let dark = calculate(&scene);
+    assert!(dark.reflected == 0.0 && dark.surfaces[0] == 0.0 && (dark.surfaces[2] * 12.0 + dark.surfaces[1] * 39.2 - 2000.0).abs() < 1.0);
+}
+
+#[test]
+fn the_result_is_given_out_round_by_round() {
+    let mut scene = room();
+    scene.lights = vec![light([1.0, 1.5], 2000.0, 18.0), light([3.0, 1.5], 2000.0, 18.0)];
+    let mut partials = Vec::new();
+    let done = calculate_with(&scene, &|| false, &mut |c| partials.push(c)).unwrap();
+    assert_eq!(done, calculate(&scene));
+    // One before each round; the first has the reflected light spread evenly.
+    assert_eq!(partials.len(), ROUNDS.len());
+    let first = &partials[0];
+    let spread: Vec<f64> = first.grid.points().iter().map(|&i| f64::from(first.values[i])).collect();
+    assert!(first.reflected > 0.0 && first.minimum < done.minimum + first.reflected);
+    assert!(spread.iter().all(|v| *v >= first.reflected - 1e-3));
+    // Every one is near the end, the later ones nearer.
+    let off = |c: &Calculation| (c.average - done.average).abs() / done.average;
+    assert!(off(first) < 0.2 && off(&partials[2]) < 0.02 && off(&partials[2]) <= off(first), "{} {} {}", off(first), off(&partials[1]), off(&partials[2]));
+    assert!(partials.iter().all(|c| c.grid == done.grid && c.flux == done.flux && c.lights == 2));
+    // Cancelled at the first question, or after some: no result, and the partial ones end.
+    assert!(calculate_with(&scene, &|| true, &mut |_| panic!("a partial result of a cancelled calculation")).is_none());
+    let asked = std::sync::atomic::AtomicUsize::new(0);
+    let mut seen = 0;
+    assert!(calculate_with(&scene, &|| asked.fetch_add(1, std::sync::atomic::Ordering::Relaxed) > 400, &mut |_| seen += 1).is_none());
+    assert!(seen < ROUNDS.len());
+    // A room without light has nothing to refine.
     scene.lights.clear();
-    assert_eq!(reflected(&scene), 0.0);
+    assert!(calculate_with(&scene, &|| false, &mut |_| panic!("nothing to refine")).is_some());
 }
 
 #[test]
@@ -47,9 +76,8 @@ fn a_room_is_summed_up_from_its_points() {
     assert!((c.maximum - on_plane.iter().copied().fold(0.0, f64::max)).abs() < 1e-3);
     assert!(c.minimum < c.average && c.average < c.maximum);
     assert!((c.uniformity - c.minimum / c.average).abs() < 1e-12);
-    // Every point has the reflected light, with the maintenance factor in it.
-    assert!((c.reflected - reflected(&scene) * scene.maintenance).abs() < 1e-9);
-    assert!(c.minimum > c.reflected);
+    // Every point has reflected light, less than it has in all.
+    assert!(c.reflected > 0.0 && c.minimum > c.reflected * 0.5 && c.average > c.reflected);
     assert!(c.direct_share() > 0.5 && c.direct_share() < 1.0);
     // 4000 lm in 12 m² could give 333 lx at best; 8 of 10 lm are maintained.
     assert!(c.average > 100.0 && c.average < 0.8 * 4000.0 / 12.0, "{}", c.average);

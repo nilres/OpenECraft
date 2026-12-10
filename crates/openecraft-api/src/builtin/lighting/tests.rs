@@ -166,6 +166,8 @@ fn the_light_of_a_room_is_calculated() {
     // 2000 lm in 12 m², of which 8 of 10 are maintained: 133 lx at the very best.
     assert!(least > 20.0 && least < average && average < most && average < 133.0, "{r}");
     assert!((value(r, "uniformity") - least / average).abs() < 0.01 && value(r, "reflected") > 5.0 && value(r, "reflected") < least);
+    // The luminaire shines down: the floor gets the most, the ceiling reflected light only.
+    assert!(value(r, "floor") > value(r, "walls") && value(r, "walls") > value(r, "ceiling") && value(r, "ceiling") > 5.0, "{r}");
     // No use yet: nothing to reach.
     assert!(r["required"].is_null() && r["reached"].is_null() && r.get("values").is_none());
     assert_eq!(r["grid"], json!({ "x": 714.3, "z": 700.0, "step_x": 428.6, "step_z": 400.0, "columns": 7, "rows": 5, "points": 35 }));

@@ -44,7 +44,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "calculate_lighting",
-        help: tr_const!("Calculates the light of the luminaires in the rooms: the maintained illuminance on the working plane on average, at its darkest and at its brightest point (lx), the uniformity (darkest over average), whether the room reaches what its use asks for, the reflected light in these values (lx, one average value for the room), luminous flux (lm) and power (W, W/m²), and the grid of the points (mm). With points: the illuminance at every point, row by row along x, null outside the working plane"),
+        help: tr_const!("Calculates the light of the luminaires in the rooms: the maintained illuminance on the working plane on average, at its darkest and at its brightest point (lx), the uniformity (darkest over average), whether the room reaches what its use asks for, the reflected light in these values on average (lx), the illuminance of ceiling, walls and floor on average (lx), luminous flux (lm) and power (W, W/m²), and the grid of the points (mm). With points: the illuminance at every point, row by row along x, null outside the working plane"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid"))],
         run: |ctx, a| calculate_lighting(ctx.project(), a),
     },
@@ -165,6 +165,9 @@ pub fn calculation_json(prj: &Project, ri: usize, points: bool) -> Value {
         "maximum": rounded(c.maximum, 1),
         "uniformity": rounded(c.uniformity, 2),
         "reflected": rounded(c.reflected, 1),
+        "ceiling": rounded(c.surfaces[0], 1),
+        "walls": rounded(c.surfaces[1], 1),
+        "floor": rounded(c.surfaces[2], 1),
         "required": target.map(|t| rounded(f64::from(t.lux), 1)),
         "required_uniformity": target.map(|t| rounded(f64::from(t.uniformity), 2)).filter(|u| *u > 0.0),
         "reached": target.map(|t| c.meets(&t)),

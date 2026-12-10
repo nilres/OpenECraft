@@ -1453,6 +1453,8 @@ Identifiers in use that are not defined are reported by the check.	Verwendete Ke
 Identifiers of the structure management	Kennzeichen der Strukturkennzeichenverwaltung	Identificateurs de la gestion de structure	Identificadores de la gestión de estructura
 Identifying letter: {}	Kennbuchstabe: {}	Lettre d'identification : {}	Letra de identificación: {}
 Identifying letters	Kennbuchstaben	Lettres repères	Letras de código
+Illuminance of the ceiling	Beleuchtungsstärke der Decke	Éclairement du plafond	Iluminancia del techo
+Illuminance of the walls	Beleuchtungsstärke der Wände	Éclairement des murs	Iluminancia de las paredes
 Image drawn when the part has no picture	Bild, das gezeichnet wird, wenn der Artikel kein Bild hat	Image dessinée quand l'article n'a pas d'image	Imagen que se dibuja cuando el artículo no tiene imagen
 Images (PNG, JPEG)	Bilder (PNG, JPEG)	Images (PNG, JPEG)	Imágenes (PNG, JPEG)
 Images (PNG, JPEG, SVG)	Bilder (PNG, JPEG, SVG)	Images (PNG, JPEG, SVG)	Imágenes (PNG, JPEG, SVG)

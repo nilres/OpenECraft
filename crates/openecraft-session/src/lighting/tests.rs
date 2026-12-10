@@ -162,3 +162,87 @@ fn rooms_that_are_gone_are_forgotten() {
     r.keep(&HashSet::new());
     assert!(r.get(a).is_none());
 }
+
+type Watched = Arc<Mutex<Results>>;
+type Seen = Arc<Mutex<Vec<Shown>>>;
+
+/// A runner that keeps its work until the closure given is called, and results that
+/// look at their jobs whenever one reports, as a window does: what they show of room
+/// `room` after each look is kept, and `then` runs after the first.
+fn watched(room: u64, then: impl Fn(&mut Results) + Send + Sync + 'static) -> (Runner, impl Fn(), Watched, Seen) {
+    let results: Watched = Arc::default();
+    let seen: Seen = Arc::default();
+    let queue: Arc<Mutex<Vec<Work>>> = Arc::default();
+    let (q, r, s) = (queue.clone(), results.clone(), seen.clone());
+    let runner = Runner::new(
+        move |w| q.lock().unwrap().push(w),
+        move || {
+            let mut r = r.lock().unwrap();
+            r.poll();
+            let mut seen = s.lock().unwrap();
+            seen.extend(r.get(room));
+            if seen.len() == 1 {
+                then(&mut r);
+            }
+        },
+    );
+    let run = move || {
+        let work: Vec<Work> = std::mem::take(&mut *queue.lock().unwrap());
+        work.into_iter().for_each(|w| w());
+    };
+    (runner, run, results, seen)
+}
+
+#[test]
+fn the_rounds_of_a_calculation_are_shown_while_it_runs() {
+    let (prj, rooms, _) = project();
+    let room = id(&prj, rooms[0]);
+    let (runner, run, results, seen) = watched(room, |_| {});
+    results.lock().unwrap().update(Some(&runner), &prj, &rooms[..1]);
+    run();
+    let seen = seen.lock().unwrap();
+    let rounds = lighting::result::ROUNDS.len();
+    // A result before every round, each of the room as it is but not the last word,
+    // then the finished one.
+    assert_eq!(seen.len(), rounds + 1);
+    assert!(seen[..rounds].iter().all(|s| s.partial && !s.current && s.result.average > 0.0));
+    let last = &seen[rounds];
+    assert!(last.current && !last.partial);
+    assert!(seen[..rounds].iter().all(|s| !Arc::ptr_eq(&s.result, &last.result)));
+    let off = |s: &Shown| (s.result.average - last.result.average).abs();
+    assert!(off(&seen[rounds - 1]) <= off(&seen[0]));
+    assert_eq!(results.lock().unwrap().running(), 0);
+}
+
+#[test]
+fn a_calculation_stopped_between_its_rounds_keeps_what_it_had() {
+    let (mut prj, rooms, lights) = project();
+    let room = id(&prj, rooms[0]);
+    let (runner, run, results, seen) = watched(room, |r| r.stop());
+    results.lock().unwrap().update(Some(&runner), &prj, &rooms[..1]);
+    run();
+    {
+        let mut r = results.lock().unwrap();
+        // The first round was shown, then the work ended without another.
+        assert_eq!(seen.lock().unwrap().len(), 2);
+        let shown = r.get(room).unwrap();
+        assert!(shown.partial && !shown.current && r.stopped() && r.running() == 0);
+        r.update(Some(&runner), &prj, &rooms[..1]);
+        assert_eq!(r.running(), 0);
+        r.restart();
+        r.update(Some(&runner), &prj, &rooms[..1]);
+        assert_eq!(r.running(), 1);
+    }
+    run();
+    assert!(results.lock().unwrap().get(room).unwrap().current);
+    // A room changed and changed back while it is calculated needs no new result.
+    let mut r = results.lock().unwrap();
+    let before = r.get(room).unwrap();
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [1000.0, 1000.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms[..1]);
+    assert_eq!(r.running(), 1);
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [2000.0, 1500.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms[..1]);
+    let after = r.get(room).unwrap();
+    assert!(r.running() == 0 && after.current && Arc::ptr_eq(&after.result, &before.result));
+}

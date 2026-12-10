@@ -344,6 +344,40 @@ the chosen reference cases ([decision 3](#decisions-for-the-maintainer)), the sa
 stops in a test. Measured: rooms of 20, 200 and 2,000 m², native and in the browser; a limit for the browser if
 it blocks input before 1.6.
 
+As built: the surfaces are cut into rectangles of about half a metre (a quarter in a small room, larger in a
+hall: at most 2,400 patches), the walls split at the height of the working plane, inner walls with a face on
+each side. The light of the luminaires lands on the patches first, the mean of four places of a patch, scaled
+to the luminous flux a luminaire sends down and up, so a narrow beam or a luminaire flat on the ceiling loses
+nothing. How much a patch sees of another is the configuration factor of a rectangle from the middle of the
+receiving patch, exact at any distance (a point formula beyond six patch sizes), scaled so that a shot lands
+whole; two places see each other when the line between them on the plan crosses no wall. The patch with the
+most flux shoots first; light not shot yet is spread evenly with the closed form of a room of one reflectance,
+so every state has the right flux. A result is given out before each of three rounds (all of the reflected
+light spread evenly, then a quarter, then a twentieth; the end at 0.2 %): `calculate_with` takes a cancel
+question and a callback and is the first caller of `Ctx::partial`; `Results` shows the newest round as the
+room's result, marked as not finished. A point of the working plane gets what the patches above it send down.
+The result also names the illuminance of ceiling, walls and floor on average.
+
+Tests: the configuration factor against its closed forms (parallel and upright rectangle, a plane without
+end), the flux of a luminaire on the patches, the energy balance of a closed room at every stage and the
+average against Φ / (A · (1 − ρ)) for three reflectances (0.001 %), the reflected light on a floor two ways
+(what its patches received and what its points see: 2 %), a wall across a room, a wall with a door, the far
+leg of an L-shaped room, cancel inside a round, the same numbers from two runs. The analytical cases of
+CIE 171 are not in: the report was not at hand, its case of the reflected light in a closed room is the
+closed form used here. **Not tested**: the same numbers native and in the browser (the order of the work is
+fixed and the sums are `f64`, but the functions `atan2` and `acos` are not the same code on both).
+
+Measured (release build, a desktop with 32 threads, each room open and with five inner walls):
+
+| Room | Patches | Luminaires | All cores | One core |
+| --- | --- | --- | --- | --- |
+| 20 m² | 478 to 956 | 2 | 21 to 29 ms | 26 to 103 ms |
+| 200 m² | 1,768 to 1,948 | 18 | 58 to 71 ms | 0.17 to 0.34 s |
+| 2,000 m² | 1,854 to 1,912 | 200 | 78 to 91 ms | 0.42 to 0.67 s |
+
+One core stands for the browser, which calculates in its one thread: it was not measured there. No limit was
+set: a hall stays under a second, and the first result is there after a third of the time.
+
 #### Commit 7: Levels side by side and 3D
 The view shows several levels beside each other, and the rooms in 3D with the illuminance of their surfaces as
 colours (results of commit 6), with the same legend. First: whether the scene and camera of the layout space

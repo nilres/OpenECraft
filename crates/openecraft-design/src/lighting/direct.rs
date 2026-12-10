@@ -6,6 +6,8 @@
 //! than [`FAR`] times its size is split into pieces that each send their share of the
 //! same distribution ([`pieces`]). A point sees a luminaire while the line between them
 //! crosses no wall: inner walls, and the walls of the room itself around a corner.
+//! [`illuminance_on`] gives the same for a surface that faces any way, which is how the
+//! light reaches walls, floor and ceiling before they reflect it ([`super::indirect`]).
 
 use super::grid::Grid;
 use super::scene::{Light, Scene, V2};
@@ -61,6 +63,13 @@ pub fn visible(scene: &Scene, a: V2, b: V2) -> bool {
 /// Illuminance in lux that `light` gives at point `p` (x, z, height above the floor, m)
 /// of a horizontal plane seen from above, as new (without the maintenance factor).
 pub fn illuminance(scene: &Scene, light: &Light, p: [f64; 3]) -> f64 {
+    illuminance_on(scene, light, p, [0.0, 0.0, 1.0])
+}
+
+/// Illuminance in lux that `light` gives at point `p` of a surface that faces `normal`
+/// (both x, z, height; the normal of length 1), as new: a wall, the ceiling above a
+/// luminaire that also shines upwards.
+pub fn illuminance_on(scene: &Scene, light: &Light, p: [f64; 3], normal: [f64; 3]) -> f64 {
     let c90 = [light.c0[1], -light.c0[0]];
     let middle = ((p[0] - light.at[0]).hypot(p[1] - light.at[1])).hypot(light.at[2] - p[2]);
     let parts = pieces(light, middle);
@@ -71,13 +80,15 @@ pub fn illuminance(scene: &Scene, light: &Light, p: [f64; 3]) -> f64 {
             let at = [light.at[0] + o[0] * light.c0[0] + o[1] * c90[0], light.at[1] + o[0] * light.c0[1] + o[1] * c90[1]];
             let (dx, dz, down) = (p[0] - at[0], p[1] - at[1], light.at[2] - p[2]);
             let d2 = dx * dx + dz * dz + down * down;
-            if down <= 0.0 || d2 <= 0.0 || !visible(scene, at, [p[0], p[1]]) {
+            // How steeply the light falls on the surface.
+            let toward = normal[2] * down - normal[0] * dx - normal[1] * dz;
+            if toward <= 0.0 || d2 <= 0.0 || !visible(scene, at, [p[0], p[1]]) {
                 return 0.0;
             }
             let d = d2.sqrt();
             let gamma = (down / d).clamp(-1.0, 1.0).acos().to_degrees();
             let c = (dx * c90[0] + dz * c90[1]).atan2(dx * light.c0[0] + dz * light.c0[1]).to_degrees().rem_euclid(360.0);
-            share * f64::from(light.light.intensity(c as f32, gamma as f32)) * (down / d) / d2
+            share * f64::from(light.light.intensity(c as f32, gamma as f32)) * (toward / d) / d2
         })
         .sum()
 }

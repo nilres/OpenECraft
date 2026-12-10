@@ -1,6 +1,7 @@
 //! The lighting calculations of the open project ([`Results`]): one result per room, made
 //! beside the window and kept until the room, its luminaires or their light change. While
-//! a room is being calculated again, its result of before stays to be shown. No UI code.
+//! a room is being calculated again, its result of before stays to be shown, and then the
+//! results the calculation gives out round by round: the map refines on screen. No UI code.
 
 use openecraft_core::lighting::{self, Calculation};
 use openecraft_core::model::Project;
@@ -12,17 +13,28 @@ use std::sync::Arc;
 #[derive(Clone)]
 pub struct Shown {
     pub result: Arc<Calculation>,
-    /// It is of the room as it is now; otherwise of an earlier state, while the new one
-    /// is calculated or after the calculation was stopped.
+    /// It is the finished result of the room as it is now; otherwise of an earlier state
+    /// or of a round of the calculation, while it runs or after it was stopped.
     pub current: bool,
+    /// It is of the room as it is now, but of a round before the last.
+    pub partial: bool,
+}
+
+/// A result that is kept.
+struct Kept {
+    /// The key of the scene it is of.
+    key: u64,
+    result: Arc<Calculation>,
+    /// The calculation ended with it.
+    finished: bool,
 }
 
 /// The results of the rooms, by the id of the room.
 #[derive(Default)]
 pub struct Results {
-    /// The last result of each room with the key of the scene it is of.
-    done: HashMap<u64, (u64, Arc<Calculation>)>,
-    jobs: Slots<u64, Option<Calculation>>,
+    /// The last result of each room.
+    done: HashMap<u64, Kept>,
+    jobs: Slots<u64, Option<Calculation>, Calculation>,
     /// The key of the scene each job calculates.
     running: HashMap<u64, u64>,
     /// The key each room has now.
@@ -41,17 +53,23 @@ impl Results {
             let Some(scene) = lighting::scene::scene(prj, ri) else { continue };
             let (id, key) = (prj.layout.enclosures[ri].id, scene.key());
             self.keys.insert(id, key);
-            if self.done.get(&id).is_some_and(|d| d.0 == key) || self.running.get(&id) == Some(&key) || self.stopped.contains(&(id, key)) {
+            let done = self.done.get(&id).is_some_and(|d| d.key == key && d.finished);
+            if done && self.running.get(&id).is_some_and(|k| *k != key) {
+                // The room is back as it was: the calculation of the state between is of no use.
+                self.jobs.cancel(&id);
+                self.running.remove(&id);
+            }
+            if done || self.running.get(&id) == Some(&key) || self.stopped.contains(&(id, key)) {
                 continue;
             }
             match runner {
                 None => {
                     self.jobs.cancel(&id);
                     self.running.remove(&id);
-                    self.done.insert(id, (key, Arc::new(lighting::result::calculate(&scene))));
+                    self.done.insert(id, Kept { key, result: Arc::new(lighting::result::calculate(&scene)), finished: true });
                 }
                 Some(runner) => {
-                    let work = move |ctx: &Ctx| (!ctx.cancelled()).then(|| lighting::result::calculate(&scene));
+                    let work = move |ctx: &Ctx<Calculation>| lighting::result::calculate_with(&scene, &|| ctx.cancelled(), &mut |round| ctx.partial(round));
                     self.jobs.start(runner, id, openecraft_i18n::tr("Calculating the lighting"), work);
                     self.running.insert(id, key);
                 }
@@ -67,11 +85,17 @@ impl Results {
     }
 
     fn take(&mut self) {
+        // What the running calculations gave out since the last look: the newest of each.
+        for (id, key) in &self.running {
+            if let Some(round) = self.jobs.get(id).and_then(|job| job.take_partials().pop()) {
+                self.done.insert(*id, Kept { key: *key, result: Arc::new(round), finished: false });
+            }
+        }
         for (id, outcome) in self.jobs.finished() {
             let Some(key) = self.running.remove(&id) else { continue };
             match outcome {
                 Outcome::Done(Some(result)) => {
-                    self.done.insert(id, (key, Arc::new(result)));
+                    self.done.insert(id, Kept { key, result: Arc::new(result), finished: true });
                 }
                 Outcome::Done(None) | Outcome::Cancelled | Outcome::Failed(_) => {
                     self.stopped.insert((id, key));
@@ -82,8 +106,9 @@ impl Results {
 
     /// The result of the room with id `room`, if it was ever calculated.
     pub fn get(&self, room: u64) -> Option<Shown> {
-        let (key, result) = self.done.get(&room)?;
-        Some(Shown { result: result.clone(), current: self.keys.get(&room).is_none_or(|k| k == key) })
+        let kept = self.done.get(&room)?;
+        let now = self.keys.get(&room).is_none_or(|k| *k == kept.key);
+        Some(Shown { result: kept.result.clone(), current: now && kept.finished, partial: now && !kept.finished })
     }
 
     /// How many rooms are being calculated.

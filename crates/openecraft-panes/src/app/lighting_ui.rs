@@ -236,6 +236,8 @@ fn room_result(ui: &mut egui::Ui, l: &RoomLighting, shown: Option<Shown>) {
         row(ui, tr("Smallest illuminance"), tr_fmt!("{} lx", format!("{:.0}", c.minimum)));
         row(ui, tr("Largest illuminance"), tr_fmt!("{} lx", format!("{:.0}", c.maximum)));
         row(ui, tr("Uniformity"), format!("{:.2}", c.uniformity));
+        row(ui, tr("Illuminance of the walls"), tr_fmt!("{} lx", format!("{:.0}", c.surfaces[1])));
+        row(ui, tr("Illuminance of the ceiling"), tr_fmt!("{} lx", format!("{:.0}", c.surfaces[0])));
         row(ui, tr("Luminaires"), c.lights.to_string());
         row(ui, tr("Luminous flux"), format!("{:.0} lm", c.flux));
         row(ui, tr("Power"), format!("{:.0} W, {:.1} W/m²", c.power, c.power_density()));
