@@ -79,7 +79,7 @@ fn import_pdf_comments(s: &mut Session, a: &Args) -> Result<Value, String> {
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
     let author = a.str("author").map(String::from).unwrap_or_else(|| openecraft_core::settings::signer(&[], &openecraft_core::settings::account_name()));
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-    let r = edit_copy(s, "import_pdf_comments", |prj| pdf_comments::import(prj, &bytes, &author, &openecraft_parts::date_from_unix(secs)))?;
+    let r = edit_copy(s, "import_pdf_comments", |prj| pdf_comments::import(prj, &bytes, &author, &openecraft_core::settings::default_names(), &openecraft_parts::date_from_unix(secs)))?;
     Ok(json!({ "comments": r.comments, "replies": r.replies, "markups": r.markups, "skipped": r.skipped, "outside": r.outside }))
 }
 

@@ -802,6 +802,7 @@ impl App {
                 // so that no value passed on the way drops undo steps or recent projects.
                 let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
                 let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false).update_while_editing(false));
+                eprintln!("DBGW {key} {:?} focus {} enabled {} rect {:?}", r.id, r.has_focus(), r.enabled(), r.rect);
                 if r.changed() {
                     self.settings.counting = Some((key, n));
                 }

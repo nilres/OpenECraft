@@ -2397,8 +2397,8 @@ yellow	sárga
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
 {} is a setting of the user: only the settings file of the user holds it	A(z) {} a felhasználó beállítása: csak a felhasználó beállításfájlja tartalmazza
-{} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: a Beállítások › Indításkor helyen vagy a set_setting_level paranccsal állítható be
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába
 {} is damaged: {}	{} sérült: {}

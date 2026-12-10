@@ -158,10 +158,17 @@ fn arrow_keys_on_a_count_write_it_only_when_the_field_loses_the_focus() {
     app.settings.open_at(Node::General);
     let frame = |app: &mut App, input: RawInput| ctx.run_ui(input, |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
     frame(&mut app, RawInput::default());
+    // Tab through the page; the arrow keys go only to a field being edited (elsewhere
+    // they move the focus): the name, which ignores them, or a count.
     let mut found = false;
     for _ in 0..60 {
         frame(&mut app, key(egui::Key::Tab));
-        frame(&mut app, key(egui::Key::ArrowDown));
+        frame(&mut app, RawInput::default());
+        let editing = ctx.memory(|m| m.focused()).is_some_and(|id| egui::text_edit::TextEditState::load(&ctx, id).is_some());
+        eprintln!("DBGT {:?} {editing}", ctx.memory(|m| m.focused()));
+        if editing {
+            frame(&mut app, key(egui::Key::ArrowDown));
+        }
         if app.settings.counting.is_some() {
             found = true;
             break;

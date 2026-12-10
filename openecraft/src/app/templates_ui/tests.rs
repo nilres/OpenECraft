@@ -258,10 +258,14 @@ fn a_template_without_creator_offers_the_user_and_not_the_creator_of_the_open_pr
     app.ask_start(t.clone());
     let s = app.templates_ui.start.take().unwrap();
     assert_eq!((s.creator.as_str(), s.date.clone()), ("ns", openecraft_ui::io::local_today()));
-    // Without a user the field stays empty.
+    // Without a user: the override identity, else the account name of this computer.
+    use openecraft_core::settings::{account_name, with_levels, Levels, IDENTITY};
     app.remote.user.clear();
-    app.ask_start(t);
-    assert_eq!(app.templates_ui.start.take().unwrap().creator, "");
+    with_levels(Levels::default(), || app.ask_start(t.clone()));
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, account_name().trim());
+    let user = Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
+    with_levels(user, || app.ask_start(t));
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, "J. Doe");
 }
 
 #[test]

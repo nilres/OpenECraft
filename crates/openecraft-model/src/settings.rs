@@ -353,6 +353,12 @@ pub fn signer(known: &[&str], fallback: &str) -> String {
     }
 }
 
+/// The names a record signed without a known name may carry: the override identity and
+/// the account name, those that are set.
+pub fn default_names() -> Vec<String> {
+    identity().into_iter().chain([account_name()]).map(|n| n.trim().to_string()).filter(|n| !n.is_empty()).collect()
+}
+
 /// The name of the account of this computer (empty in the browser).
 pub fn account_name() -> String {
     std::env::var("USERNAME").or_else(|_| std::env::var("USER")).unwrap_or_default()

@@ -871,7 +871,7 @@ impl App {
             },
             Purpose::PdfComments => {
                 let (user, date) = (self.user_name(), self.today());
-                match openecraft_pdf::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &date) {
+                match openecraft_pdf::pdf_comments::import(self.session.prj.legacy_mut(), &loaded.bytes, &user, &openecraft_core::settings::default_names(), &date) {
                     Ok(r) => {
                         self.editor.review_layer = true;
                         let mut msg = tr_fmt!("{} comments, {} replies and {} markups imported", r.comments, r.replies, r.markups);
