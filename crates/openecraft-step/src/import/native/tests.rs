@@ -165,3 +165,37 @@ fn files_the_native_reader_refuses_fall_back_to_the_existing_reader() {
         [10., 20., 30.],
     );
 }
+
+/// The cuboid with one face on a self-intersecting degenerate torus (its edges stay on
+/// the plane), which the kernel cannot represent, and its shell listing `extra` further
+/// copies of the other faces.
+fn with_degenerate_torus(extra: usize) -> String {
+    let faces = ", #25".repeat(extra);
+    CUBOID
+        .replace(
+            "#18 = ADVANCED_FACE('', (#19), #80, .T.);",
+            "#18 = ADVANCED_FACE('', (#19), #990, .T.);\n#990 = DEGENERATE_TOROIDAL_SURFACE('', #81, 5., 15., .T.);",
+        )
+        .replace("(#18, #25, #32, #39, #46, #53));", &format!("(#18, #25, #32, #39, #46, #53{faces}));"))
+}
+
+#[test]
+fn a_few_faces_on_refused_surfaces_are_left_out() {
+    // 1 face of 10 is lost: the shell is read without it.
+    // The colour of the face after it stays on that face and its 4 copies.
+    let source = with_degenerate_torus(4).replace(
+        "#17 = CLOSED_SHELL",
+        "#991 = COLOUR_RGB('',1.,0.,0.);\n#992 = FILL_AREA_STYLE_COLOUR('',#991);\n#993 = FILL_AREA_STYLE('',(#992));\n#994 = SURFACE_STYLE_FILL_AREA(#993);\n#995 = SURFACE_SIDE_STYLE('',(#994));\n#996 = SURFACE_STYLE_USAGE(.BOTH.,#995);\n#997 = PRESENTATION_STYLE_ASSIGNMENT((#996));\n#998 = STYLED_ITEM('',(#997),#25);\n#17 = CLOSED_SHELL",
+    );
+    assert!(source.contains("DEGENERATE_TOROIDAL_SURFACE"));
+    let mesh = read_native(source.as_bytes(), &|_| false).unwrap().unwrap();
+    size(&mesh, [10., 20., 30.]);
+    assert_eq!(
+        mesh.colors.iter().filter(|&&c| c == [255, 0, 0]).count(),
+        10
+    );
+    // 1 face of 6 is lost: refused, and read by the existing reader.
+    assert!(read_native(with_degenerate_torus(0).as_bytes(), &|_| false)
+        .unwrap_err()
+        .contains("1 faces lost of 6"));
+}

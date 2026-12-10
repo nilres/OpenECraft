@@ -103,6 +103,22 @@ impl Source<'_> {
         }
         None
     }
+    /// The surface of a face, through its `ORIENTED_FACE`s.
+    pub(super) fn surface(&self, mut id: u64) -> Option<u64> {
+        let mut seen = HashSet::new();
+        while seen.len() < 64 && seen.insert(id) {
+            if let Some(p) = self.part(id, "ORIENTED_FACE") {
+                id = p.get(2).and_then(reference)?;
+            } else {
+                return self
+                    .part(id, "ADVANCED_FACE")
+                    .or_else(|| self.part(id, "FACE_SURFACE"))?
+                    .get(2)
+                    .and_then(reference);
+            }
+        }
+        None
+    }
 }
 
 #[cfg(test)]

@@ -1,13 +1,14 @@
 use super::*;
 use monstertruck_io::step::load::{
     convert::StepCompressedTrimmedShell,
-    report::LossReason,
+    report::{LossCategory, LossReason},
+    step_geometry::Surface,
     step_p21::{
         self,
         ast::{EntityInstance, Name, Parameter, Record},
-        tables::EntityTable,
+        tables::{EntityTable, IntoOwned, PlaceHolder},
     },
-    ItemDefinedTransformationHolder, Table,
+    ItemDefinedTransformationHolder, SurfaceAnyHolder, Table,
 };
 use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -315,6 +316,13 @@ impl<'a> Source<'a> {
 fn geometry(table: &Table, id: u64) -> bool {
     table.manifold_solid_brep.contains_key(&id) || table.shell_based_surface_model.contains_key(&id)
 }
+/// Whether the kernel refuses the surface, as its shell conversion does.
+fn refused_surface(table: &Table, id: u64) -> bool {
+    PlaceHolder::<SurfaceAnyHolder>::Ref(Name::Entity(id))
+        .into_owned(table)
+        .is_ok_and(|surface| Surface::try_from(&surface).is_err())
+}
+
 fn shells(
     table: &Table,
     id: u64,
@@ -322,7 +330,6 @@ fn shells(
     colors: &BTreeMap<u64, [u8; 3]>,
     default: Option<[u8; 3]>,
 ) -> Result<Vec<PaintedShell>, String> {
-    use step_p21::tables::PlaceHolder;
     let refs = if let Some(solid) = table.manifold_solid_brep.get(&id) {
         let mut refs = vec![match &solid.outer {
             PlaceHolder::Ref(Name::Entity(id)) => *id,
@@ -361,10 +368,16 @@ fn shells(
             }
             .map_err(|e| e.to_string())?;
             // A vertex loop at a cone apex or a sphere pole is reported as lost, but the
-            // kernel needs no edge there.
-            if report
-                .losses()
-                .any(|(_, reason, _)| reason != LossReason::DegenerateVertexLoop)
+            // kernel needs no edge there. Faces on a surface the kernel cannot represent
+            // (a self-intersecting degenerate torus) are left out, a few per shell.
+            let refused = report.lost_for(LossReason::SurfaceRefused);
+            if report.losses().any(|(_, reason, _)| {
+                !matches!(
+                    reason,
+                    LossReason::DegenerateVertexLoop | LossReason::SurfaceRefused
+                )
+            }) || report.lost(LossCategory::Face) != refused
+                || refused * 10 > report.count(LossCategory::Face).listed
             {
                 return Err(format!("STEP shell #{id}: {report}"));
             }
@@ -379,13 +392,15 @@ fn shells(
                     }
                 })
                 .ok_or("missing STEP source shell")?;
-            if original.cfs_faces.len() != shell.faces.len() {
-                return Err("STEP face colour mapping does not match the loaded shell".into());
-            }
             let default = colors.get(&id).copied().or(default);
-            let face_colors = original
+            let face_colors: Vec<_> = original
                 .cfs_faces
                 .iter()
+                .filter(|face| {
+                    refused == 0
+                        || !matches!(face, PlaceHolder::Ref(Name::Entity(id))
+                            if source.surface(*id).is_some_and(|s| refused_surface(table, s)))
+                })
                 .map(|face| match face {
                     PlaceHolder::Ref(Name::Entity(id)) => {
                         source.face_color(*id, colors).or(default)
@@ -393,6 +408,9 @@ fn shells(
                     _ => default,
                 })
                 .collect();
+            if face_colors.len() != shell.faces.len() {
+                return Err("STEP face colour mapping does not match the loaded shell".into());
+            }
             Ok(PaintedShell {
                 geometry: shell,
                 colors: face_colors,
