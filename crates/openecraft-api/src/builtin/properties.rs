@@ -703,10 +703,6 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if ["through", "symbol", "pins"].iter().any(|k| a.str(k).is_some()) {
         d.through = functions::refit_through(&d, &functions::through_points(prj, &d))?;
     }
-    // A new definition stores the pairs it shows as its own.
-    if functions::get(prj, &key).is_none_or(|x| x.builtin) {
-        d.through = Some(d.own_through());
-    }
     if let Some(v) = a.str("description") {
         d.description = v.into();
     }

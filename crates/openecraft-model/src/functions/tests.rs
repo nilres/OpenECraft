@@ -113,8 +113,9 @@ fn a_direct_energy_meter_declares_the_pairs_the_current_passes_a_transformer_ope
     let meter = builtin_def("fn.meter").unwrap();
     assert_eq!((meter.through_pairs("kwh3").count(), meter.through_effective()), (4, ("", true)));
     assert_eq!(ct.through_pairs("kwh3").count(), 0);
-    // The two-pin IEC watt-hour meter is a direct one too: 1 to 2.
-    assert_eq!(builtin_through("wh_meter"), direct.through.as_deref().unwrap());
+    // The two-pin IEC watt-hour meter is a direct one too: of its pairs those it has, 1 to 2;
+    // the single-line meter has no designations to name.
+    assert_eq!((builtin_through("wh_meter"), builtin_through("sl_meter")), ("1:2", ""));
     assert_eq!(default_for_symbol(&prj, "wh_meter").key, "fn.energy_meter");
 }
 
@@ -144,16 +145,21 @@ fn definitions_stored_before_the_pairs_load_without_them() {
 }
 
 #[test]
-fn new_definitions_store_the_pairs_they_show() {
+fn copies_keep_the_pairs_of_their_base_and_follow_a_new_symbol_with_built_in_ones() {
     let prj = Project::default();
+    // A copy of a definition without pairs of its own inherits them as the original does.
     let copy = derive(&prj, builtin_def("fn.meter").unwrap());
-    assert_eq!((copy.through.as_deref(), copy.through_pairs("kwh3").count()), (Some(""), 0));
+    assert_eq!((copy.through.as_deref(), copy.through_pairs("kwh3").count()), (None, 4));
+    // Inherited pairs stay inherited when its symbol or connection points change.
+    let mut moved = FunctionDef { pins: "1 2".into(), ..copy.clone() };
+    follow_through(&copy, &mut moved);
+    assert_eq!((moved.through.as_deref(), moved.through_pairs("kwh3").count()), (None, 4));
+    // Pairs of the built-in definition of its symbol follow another symbol, fitted to it.
     let direct = derive(&prj, builtin_def("fn.energy_meter").unwrap());
     assert_eq!(direct.through.as_deref(), Some("1:2 3:4 5:6 N:N'"));
-    // Pairs of the built-in definition of its symbol follow another symbol.
-    let mut moved = FunctionDef { symbol: "kwh3".into(), ..copy.clone() };
-    follow_through(&copy, &mut moved);
-    assert_eq!(moved.through.as_deref(), Some("1:2 3:4 5:6 N:N'"));
+    let mut wh = FunctionDef { symbol: "wh_meter".into(), ..direct.clone() };
+    follow_through(&direct, &mut wh);
+    assert_eq!(wh.through.as_deref(), Some("1:2"));
     let mut own = FunctionDef { through: Some("1:2".into()), ..direct.clone() };
     let base = own.clone();
     own.symbol = "kwh3_ct".into();
@@ -195,10 +201,11 @@ fn pairs_that_are_not_written_as_two_designations_are_refused() {
 
 #[test]
 fn pairs_are_read_split_by_blanks_commas_and_semicolons() {
-    assert_eq!(check_through("1:2, 3:4;5:6  N:N'", &[]).as_deref(), Ok("1:2 3:4 5:6 N:N'"));
+    let points: Vec<String> = ["1", "2", "3", "4", "5", "6", "N", "N'"].map(String::from).to_vec();
+    assert_eq!(check_through("1:2, 3:4;5:6  N:N'", &points).as_deref(), Ok("1:2 3:4 5:6 N:N'"));
     assert_eq!(check_through("  ", &[]).as_deref(), Ok(""));
     for bad in ["1:2:3", "1", "1:", ":2", "1:2 x"] {
-        assert!(check_through(bad, &[]).is_err(), "{bad}");
+        assert!(check_through(bad, &points).is_err(), "{bad}");
     }
     // A definition with designations of its own: the pairs name those.
     let prj = Project::default();
@@ -226,7 +233,6 @@ fn imported_pairs_are_normalised_and_invalid_ones_kept_as_written() {
 fn only_meters_and_generic_functions_declare_pairs() {
     let mut prj = Project::default();
     let breaker = derive(&prj, builtin_def("fn.cb3").unwrap());
-    assert_eq!(breaker.through.as_deref(), Some(""));
     // Pairs of a kind that does not pass the current (its kind changed) stay, unused, and
     // apply again when the kind passes it again.
     let heater = FunctionDef { kind: FnKind::Heater, ..derive(&prj, builtin_def("fn.energy_meter").unwrap()) };
@@ -242,11 +248,13 @@ fn only_meters_and_generic_functions_declare_pairs() {
 }
 
 #[test]
-fn unlabelled_connection_points_can_be_any() {
+fn unlabelled_connection_points_take_no_pairs_until_the_definition_names_them() {
     let prj = Project::default();
     let d = derive(&prj, default_for_symbol(&prj, "sl_meter"));
     assert_eq!((d.key.as_str(), d.symbol.as_str()), ("user.energy_meter", "kwh3"));
     let d = FunctionDef { symbol: "sl_meter".into(), ..d };
     assert!(through_points(&prj, &d).is_empty());
-    assert_eq!(refit_through(&d, &through_points(&prj, &d)), Ok(d.through.clone()));
+    assert!(check_through("1:2", &through_points(&prj, &d)).unwrap_err().contains("connection point 1"));
+    let named = FunctionDef { pins: "1 2".into(), ..d };
+    assert_eq!(check_through("1:2", &through_points(&prj, &named)).as_deref(), Ok("1:2"));
 }

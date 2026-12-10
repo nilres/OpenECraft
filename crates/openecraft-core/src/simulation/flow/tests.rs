@@ -142,6 +142,31 @@ fn the_current_passes_a_kwh3_given_another_built_in_meter_definition() {
     assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
 }
 
+/// A copy of the measuring instrument, edited, on a kwh3: it inherits the pairs of the kwh3
+/// as the original does (#644).
+#[test]
+fn the_current_passes_a_kwh3_given_an_edited_copy_of_the_measuring_instrument() {
+    let (mut k, wires) = behind_a_meter(Some("user.meter"));
+    let copy = crate::functions::derive(&k.prj, crate::functions::builtin_def("fn.meter").unwrap());
+    let mut edited = crate::functions::FunctionDef { key: "user.meter".into(), pins: "1 3 5 N 2 4 6 N'".into(), ..copy.clone() };
+    crate::functions::follow_through(&copy, &mut edited);
+    crate::functions::define(&mut k.prj, edited).unwrap();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}
+
+/// Pairs that name points the definition's designations lack join nothing, as the
+/// definition reports them (#644).
+#[test]
+fn pairs_that_do_not_fit_the_designations_join_nothing() {
+    let (mut k, _) = behind_a_meter(Some("user.meter"));
+    let base = crate::functions::builtin_def("fn.energy_meter").unwrap().clone();
+    let d = crate::functions::FunctionDef { key: "user.meter".into(), pins: "L1 L2 L3 PEN L1' L2' L3' PEN'".into(), builtin: false, ..base };
+    crate::functions::define(&mut k.prj, d).unwrap();
+    let s = k.prj.pages[0].symbols.iter().find(|s| s.sym == "kwh3").unwrap();
+    assert!((0..8).all(|i| crate::sizing::declared_partner(&k.prj, s, i).is_none()));
+}
+
 /// Renamed designations of the meter: the pairs still name its connection points.
 #[test]
 fn the_current_passes_a_meter_with_renamed_designations() {

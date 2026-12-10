@@ -228,15 +228,19 @@ fn function_definitions_are_defined_and_assigned() {
     let m = run(&mut s, "define_function", json!({ "key": "user.meter", "from": "fn.energy_meter", "through": "1:2, 3:4;N:N'" })).unwrap();
     assert_eq!(m["through"], "1:2 3:4 N:N'");
     assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "through": "1:2:3" })).is_err());
-    // Another symbol without pairs passed: those of its built-in definition, stored as its own.
+    // Another symbol without pairs passed: those of its built-in definition it has, stored as its own.
     let sl = run(&mut s, "define_function", json!({ "key": "user.sl", "from": "fn.energy_meter", "symbol": "sl_meter" })).unwrap();
-    assert_eq!((sl["through"].as_str(), sl["through_inherited"].as_bool()), (Some("1:2 3:4 5:6 N:N'"), Some(false)), "{sl}");
+    assert_eq!((sl["through"].as_str(), sl["through_inherited"].as_bool()), (Some(""), Some(false)), "{sl}");
+    let wh = run(&mut s, "define_function", json!({ "key": "user.wh", "from": "fn.energy_meter", "symbol": "wh_meter" })).unwrap();
+    assert_eq!((wh["through"].as_str(), wh["through_inherited"].as_bool()), (Some("1:2"), Some(false)), "{wh}");
+    let wh = run(&mut s, "define_function", json!({ "key": "user.wh_generic", "name": "Watt-hour meter", "symbol": "wh_meter" })).unwrap();
+    assert_eq!((wh["through"].as_str(), wh["through_inherited"].as_bool()), (Some("1:2"), Some(true)), "{wh}");
     let ct = run(&mut s, "define_function", json!({ "key": "user.ct", "from": "fn.energy_meter", "symbol": "kwh3_ct" })).unwrap();
     assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(false)), "{ct}");
     assert!(run(&mut s, "define_function", json!({ "key": "user.ct", "through": "1:2" })).is_err(), "kwh3_ct has no 1 and 2");
-    // A new definition without a base stores none of its own.
+    // A new definition without a base inherits those of the symbol it is placed on.
     let fresh = run(&mut s, "define_function", json!({ "key": "user.fresh", "name": "Fresh" })).unwrap();
-    assert_eq!((fresh["through"].as_str(), fresh["through_inherited"].as_bool()), (Some(""), Some(false)), "{fresh}");
+    assert_eq!((fresh["through"].as_str(), fresh["through_inherited"].as_bool()), (Some(""), Some(true)), "{fresh}");
     // Pairs of a project definition stay with another symbol: none too, refused where they no longer fit.
     run(&mut s, "define_function", json!({ "key": "user.none", "from": "fn.energy_meter", "through": "" })).unwrap();
     let none = run(&mut s, "define_function", json!({ "key": "user.none", "symbol": "kwh3_ct" })).unwrap();

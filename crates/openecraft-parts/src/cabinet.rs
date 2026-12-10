@@ -124,8 +124,9 @@ pub fn number(text: &str) -> Option<f32> {
 const GROUP: &[char] = &[' ', '\'', '\u{a0}', '\u{202f}', '\u{2009}'];
 
 /// A current in kA: the first number followed by `kA` (`EN 60898-1: 6 kA` → 6), else the
-/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the last number
-/// that is not one of a standard (`EN 60898-1: 6000` → 6), in A from 1000.
+/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the first number
+/// that is not one of a standard and has no unit of its own (`EN 60898-1: 6000` → 6,
+/// `Icu 25, Ics 100 %` → 25), in A from 1000.
 pub fn kilo_amps(text: &str) -> Option<f32> {
     let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
     let digits = |t: &str| t.chars().take_while(char::is_ascii_digit).count();
@@ -192,7 +193,8 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
             return amount(t).map(|a| a / 1000.0);
         }
     }
-    // A bare number: not one of a standard (`EN 60898-1`, `IEC 60898`); of the others the last.
+    // A bare number: the first that is not one of a standard (`EN 60898-1`, `IEC 60898`)
+    // and has no unit of its own (`100 %`, `400 V`, `50 Hz`).
     let standard = |i: usize| {
         let before = text[..i].trim_end();
         let word = before.rsplit(|c: char| !c.is_ascii_alphabetic()).next().unwrap_or("");
@@ -201,7 +203,11 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
             || before.len() == i && before.strip_suffix('-').is_some_and(|b| b.ends_with(|c: char| c.is_ascii_digit()))
             || after.strip_prefix('-').is_some_and(|a| a.starts_with(|c: char| c.is_ascii_digit()))
     };
-    let n = amount(number(*starts.iter().rfind(|&&i| !standard(i))?)?)?;
+    let unit_of_its_own = |i: usize| {
+        let word: String = unit(i, number(i).unwrap_or_default()).chars().take_while(|c| c.is_alphanumeric() || "%°²".contains(*c)).collect();
+        word.starts_with('%') || ["V", "VAC", "VDC", "kV", "Hz", "W", "kW", "VA", "kVA", "mm", "mm²", "ms", "s", "°C"].contains(&word.as_str())
+    };
+    let n = amount(number(*starts.iter().find(|&&i| !standard(i) && !unit_of_its_own(i))?)?)?;
     Some(if n >= 1000.0 { n / 1000.0 } else { n })
 }
 
