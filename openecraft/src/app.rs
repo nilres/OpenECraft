@@ -1072,12 +1072,15 @@ impl App {
         self.example = None;
         self.find_ui.clear_results();
         // One step when it links something (then the project is unsaved and a project folder writes the links): `can_undo` tells callers that mark it saved afterwards.
-        let parts_db = &self.parts_db;
-        // A file the engine refuses to diff (a number that is no number, written by hand) opens as it is.
-        let _ = edit_copy(&mut self.session, "link_unassigned_plc_parts", |prj| {
-            parts::link_unassigned_plc_parts(prj, parts_db, None);
-            Ok(())
-        });
+        // Looked for first, so that opening a project with nothing to link copies and compares nothing.
+        if !parts::unassigned_plc_links(&self.session.prj, &self.parts_db, None).is_empty() {
+            let parts_db = &self.parts_db;
+            // A file the engine refuses to diff (a number that is no number, written by hand) opens as it is.
+            let _ = edit_copy(&mut self.session, "link_unassigned_plc_parts", |prj| {
+                parts::link_unassigned_plc_parts(prj, parts_db, None);
+                Ok(())
+            });
+        }
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();
