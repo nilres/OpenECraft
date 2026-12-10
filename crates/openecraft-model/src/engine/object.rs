@@ -239,6 +239,7 @@ page_objects!(
     Junction(Junction) => junctions,
     StructureBox(structure::StructureBox) => structure_boxes,
     MacroBox(macro_box::MacroBox) => macro_boxes,
+    Region(region::Region) => regions,
 );
 
 /// A known field of a kind of object. Until the property paths of roadmap 2.6 exist, this
@@ -259,6 +260,7 @@ pub enum PropRef {
     PageTitleBlock,
     PageFrame,
     PageScale,
+    PageGrid,
     PagePlan,
     PageModel,
     SymbolTag,
@@ -288,7 +290,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 15] = [
+    pub const PAGE: [PropRef; 16] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -302,6 +304,7 @@ impl PropRef {
         PropRef::PageTitleBlock,
         PropRef::PageFrame,
         PropRef::PageScale,
+        PropRef::PageGrid,
         PropRef::PagePlan,
         PropRef::PageModel,
     ];
@@ -326,6 +329,7 @@ impl PropRef {
             PropRef::PageTitleBlock => Value::Text(pg.title_block.clone()),
             PropRef::PageFrame => Value::Text(pg.frame.clone()),
             PropRef::PageScale => Value::Num(pg.scale),
+            PropRef::PageGrid => Value::Num(pg.grid),
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
             _ => unreachable!("{self:?} is no page field"),
@@ -365,6 +369,7 @@ impl PropRef {
             (PropRef::PageTitleBlock, Value::Text(t)) => pg.title_block = t.clone(),
             (PropRef::PageFrame, Value::Text(t)) => pg.frame = t.clone(),
             (PropRef::PageScale, Value::Num(x)) => pg.scale = *x,
+            (PropRef::PageGrid, Value::Num(x)) => pg.grid = *x,
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
             _ => return Err(wrong()),
@@ -451,6 +456,11 @@ pub enum TypedOp {
     /// level with one that exists (a merge is not this op). The inverse has `before` and `after`
     /// exchanged and restores the project exactly.
     RenameSegment { id: u64, before: String, after: String },
+    /// Sets the object of the foreign ID `foreign` of `system` (`Project::foreign_keys`):
+    /// created (`before` is `None`), taken away (`after` is `None`) or moved to another
+    /// object. Stale when the key is not at `before`, Invalid when the object of `after`
+    /// has another key of the system already.
+    ForeignKey { system: String, foreign: String, before: Option<u64>, after: Option<u64> },
 }
 
 impl TypedOp {
@@ -500,6 +510,7 @@ impl TypedOp {
             TypedOp::PartRow { at, before, after } => TypedOp::PartRow { at: *at, before: after.clone(), after: before.clone() },
             TypedOp::SetField { before, after } => TypedOp::SetField { before: after.clone(), after: before.clone() },
             TypedOp::RenameSegment { id, before, after } => TypedOp::RenameSegment { id: *id, before: after.clone(), after: before.clone() },
+            TypedOp::ForeignKey { system, foreign, before, after } => TypedOp::ForeignKey { system: system.clone(), foreign: foreign.clone(), before: *after, after: *before },
         }
     }
 
@@ -553,6 +564,7 @@ impl TypedOp {
             }
             TypedOp::Device { tag, before, after } => super::tables::set_device(p, tag, before, after),
             TypedOp::DeviceId { tag, before, after } => super::tables::set_device_id(&mut p.names, tag, *before, *after).map(|()| p.adopt_device_id(tag)),
+            TypedOp::ForeignKey { system, foreign, before, after } => super::tables::set_foreign_key(&mut p.foreign_keys, system, foreign, *before, *after),
             TypedOp::RenameDevice { id, before, after } => super::tables::rename_device(&mut p.devices, &mut p.names, *id, before, after).map(|()| p.adopt_device_id(after)),
             TypedOp::PartRow { at, before, after } => super::tables::set_part(p, *at, before, after),
             TypedOp::SetField { before, after } => {
@@ -599,7 +611,7 @@ impl TypedOp {
             TypedOp::Update { object, page, .. } => vec![*object, *page],
             TypedOp::Move { object, from, to } => vec![*object, from.parent, to.parent],
             TypedOp::Reorder { object, parent, .. } => vec![*object, *parent],
-            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } => Vec::new(),
+            TypedOp::Device { .. } | TypedOp::DeviceId { .. } | TypedOp::RenameDevice { .. } | TypedOp::PartRow { .. } | TypedOp::SetField { .. } | TypedOp::RenameSegment { .. } | TypedOp::ForeignKey { .. } => Vec::new(),
         }
     }
 }
@@ -619,5 +631,6 @@ fn count(pg: &Page, kind: ObjectKind) -> usize {
         ObjectKind::Junction => pg.junctions.len(),
         ObjectKind::StructureBox => pg.structure_boxes.len(),
         ObjectKind::MacroBox => pg.macro_boxes.len(),
+        ObjectKind::Region => pg.regions.len(),
     }
 }

@@ -146,6 +146,7 @@ DXF drawing	Výkres DXF
 Dark	Tmavý
 Data portal	Datový portál
 Data type	Datový typ
+Datasheet	Katalogový list
 Date	Datum
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
@@ -417,6 +418,7 @@ No protection {}	Žádná ochrana {}
 No protective measure of its own	Žádné vlastní ochranné opatření
 No report block named {}	Žádný blok výkazů s názvem {}
 No report block {}	Žádný blok výkazů {}
+No routed wire {} – {}	Žádný vedený vodič {} – {}
 No rule {}	Žádné pravidlo {}
 No scenario named {}	Žádný scénář s názvem {}
 No segment {}	Žádný segment {}
@@ -424,11 +426,13 @@ No station {}	Žádná stanice {}
 No such PV array	Takové FV pole neexistuje
 No such building	Taková budova neexistuje
 No such level	Takové podlaží neexistuje
+No such object: {}	Žádný takový objekt: {}
 No such page	Taková stránka neexistuje
 No such roof	Taková střecha neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
+No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
 No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 No wire with id {}	Žádný vodič s ID {}
@@ -486,6 +490,7 @@ Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
+Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page names, separated by ','	Názvy stránek oddělené ','
 Page properties	Vlastnosti stránky
@@ -675,6 +680,7 @@ Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
 Show history	Zobrazit historii
 Show the logos of the catalogs	Zobrazit loga katalogů
+Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
 Sign in	Přihlásit se

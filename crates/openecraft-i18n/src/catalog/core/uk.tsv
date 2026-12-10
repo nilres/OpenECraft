@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Ревізії, перевірка та запити на зміну
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
+A corner of the region is no finite number	Кут області не є скінченним числом
+A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
@@ -30,6 +32,9 @@ A name expected instead of {}	Замість {} очікується ім’я
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A region cannot belong to a model option	Область не може належати до опції моделі
+A region has at most {} corners	Область має щонайбільше {} кутів
+A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Немає опорного кресленн
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
-No such object: {}	Немає такого об’єкта: {}
 No such page or level	Немає такої сторінки або такого поверху
 No such reference drawing on the page	Немає такого опорного креслення на сторінці
 No surge protective device at the supply (IEC 60364-4-44)	На вводі живлення немає пристрою захисту від перенапруг (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
 Page name	Назва сторінки
-Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page number	Номер сторінки
 Page order	Порядок сторінок
 Page property of the property database (by key)	Властивість сторінки з бази даних властивостей (за ключем)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Стор
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Сторінка {}: ідентифікатор структури сторінки, рамки структури або області посилається на рядок {}, якого немає у файлі: задайте його знову
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
@@ -1564,6 +1568,14 @@ Redline	Червона розмітка
 Redundancy	Резервування
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорне креслення (назва або id): сторінка, що містить його у своїх координатах, щоб інший фах прийняв його як зовнішнє посилання
 Reference to another page	Посилання на іншу сторінку
+Region	Область
+Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} і рамка структури {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
+Region {} on page {} encloses no area	Область {} на сторінці {} не охоплює жодної площі
+Region {} on page {} has a corner more than {} mm from the origin	Область {} на сторінці {} має кут далі ніж {} мм від початку координат
+Region {} on page {} has a corner that is no finite number	Область {} на сторінці {} має кут, що не є скінченним числом
+Region {} on page {} has fewer than 3 corners	Область {} на сторінці {} має менше 3 кутів
+Region {} on page {} has more than {} corners	Область {} на сторінці {} має більше {} кутів
+Regions {} and {} on page {} overlap without one lying inside the other	Області {} і {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Relay / contactor coil	Котушка реле / контактора
 Relay coil (NFPA)	Котушка реле (NFPA)
 Relay coil K (GOST)	Котушка реле K (ГОСТ)
@@ -1584,6 +1596,7 @@ Relays, contactors	Реле, контактори
 Released pages cannot be deleted	Затверджені сторінки не можна видалити
 Remote I/O	Розподілений ввід/вивід
 Remote I/O {} has no controller	Розподілений ввід/вивід {} не має контролера
+Reopen the last project at start	Знову відкривати останній проєкт під час запуску
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
 Report form	Форма звіту
@@ -1966,6 +1979,9 @@ The next free id is already in use	Наступний вільний ідент�
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
+The outline of region {} on page {} crosses itself	Контур області {} на сторінці {} перетинає сам себе
+The outline of the region crosses itself	Контур області перетинає сам себе
+The outline of the region encloses no area	Контур області не охоплює площі
 The page has no ID	Сторінка не має ID
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
@@ -2375,11 +2391,13 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is a name the file system keeps for a device	{} — це назва, яку файлова система резервує для пристрою
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — налаштування цього комп'ютера: задайте його в Параметри › Під час запуску або за допомогою set_setting_level
 {} is above the last step	{} вище останнього ступеня
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}
 {} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі
+{} is inside the region {} but has another structure	{} лежить в області {}, але має іншу структуру
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
 {} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
@@ -2402,8 +2420,9 @@ yellow	жовтий
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
 {} is used already	{} уже використовується
 {} is used before it is defined	{} використовується до визначення
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})
 {} keeps its structure: {} exists already	{} зберігає свою структуру: {} вже існує
+{} lies on the common edge of the regions {} and {}, which give it different values	{} лежить на спільній межі областей {} і {}, які задають йому різні значення
 {} lies outside page {}	{} знаходиться поза сторінкою {}
 {} min {} s	{} хв {} с
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
@@ -2416,6 +2435,7 @@ yellow	жовтий
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
+{} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с

@@ -220,7 +220,22 @@ Als Container: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
 - *Datei › Einstellungen › Beim Start* legt fest, was der Editor beim Start öffnet: die
   Startseite mit lokalen Dateien und Serverprojekten, das letzte Projekt (ein
   Serverprojekt wird wieder auf dem Server geöffnet), die Projektliste des Servers oder
-  eine gewählte Datei oder ein gewähltes Serverprojekt. Kann der Server das Projekt
+  eine gewählte Datei oder ein gewähltes Serverprojekt. Unter *Letztes Projekt wieder
+  öffnen* öffnet *Im wieder geöffneten Projekt die zuletzt gezeigte Seite zeigen* die
+  Seite, die beim Beenden des Editors zu sehen war (lokale Datei, Ordner oder
+  Serverprojekt; nur auf dem Desktop). Die Wahl ist auch die Einstellung
+  `project.reopen_last_project`: zuerst zählt der Wert des Benutzers, dann die hier
+  getroffene Wahl, dann Arbeitsplatz und Firma, die nur zählen, solange der Benutzer hier nie
+  gewählt hat (jeder Klick auf eine Wahl zählt; Einstellungen früherer Versionen zählen
+  eine andere Wahl als die Startseite); die Ebene, deren Wert entscheidet, steht unter der
+  Wahl, die sie trifft. Ist die Datei oder der Ordner des letzten Projekts nicht mehr da,
+  meldet eine Warnung das: ohne ungespeicherte Änderungen startet der Editor ohne Projekt
+  oder öffnet die Datei, den Link oder das Projekt, mit dem er startet; ungespeicherte
+  Änderungen bleiben geöffnet, Speichern fragt nach dem Ort. Nur eine Datei, die in einem
+  vorhandenen Ordner mit Inhalt fehlt, gilt als verschwunden: ein Laufwerk oder eine
+  Freigabe, die nicht da sind (ein abgezogener Stick, ein getrenntes Netzlaufwerk), ein
+  leerer Ordner (ein nicht eingehängter Einhängepunkt) und ein Einhängepunkt behalten das
+  Projekt. Kann der Server das Projekt
   nicht öffnen, bietet ein Dialog an, es erneut zu versuchen, sich anzumelden, ein
   anderes Projekt zu wählen oder mit der lokalen Kopie weiterzuarbeiten; nicht
   gespeicherte Änderungen der Kopie werden zuerst gespeichert oder verworfen, nie

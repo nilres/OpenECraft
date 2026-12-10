@@ -273,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hledané výrazy, nap�
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Prohledá položky trezoru (číslo, název, revize, stav životního cyklu, číslo artiklu)
 Segment path (default: all segments)	Cesta segmentu (výchozí: všechny segmenty)
 Server URL, e.g. http://127.0.0.1:8090	Adresa URL serveru, např. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Nastaví nastavení pro každý projekt na tomto počítači: v souboru nastavení uživatele, pracovní stanice nebo firmy (OPENECRAFT_COMPANY_SETTINGS); vlastní hodnota projektu má přednost
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Nastaví nastavení pro každý projekt na tomto počítači: v souboru nastavení uživatele, pracovní stanice nebo firmy (OPENECRAFT_COMPANY_SETTINGS); vlastní hodnota projektu má přednost, kromě nastavení tohoto počítače
 Sets the parts server (URL and access token, or user and password) and shows its state	Nastaví server artiklů (URL a přístupový token nebo uživatele a heslo) a zobrazí jeho stav
 Settings scheme file (JSON)	Soubor schématu nastavení (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Zobrazí soubor složky projektu nebo rozděleného projektu s názvem za každým ID objektu (označení přístroje a kabelu, název stránky, číslo vodiče, označení struktury)

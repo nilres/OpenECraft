@@ -143,6 +143,7 @@ DXF drawing	DXF 도면
 Dark	어둡게
 Data portal	데이터 포털
 Data type	데이터 유형
+Datasheet	데이터시트
 Date	날짜
 Default value	기본값
 Degree of protection	보호 등급
@@ -412,6 +413,7 @@ No protection {}	보호 {} 없음
 No protective measure of its own	자체 보호 조치 없음
 No report block named {}	이름이 {}인 보고서 블록 없음
 No report block {}	보고서 블록 {} 없음
+No routed wire {} – {}	배선 경로가 지정된 전선 {} – {} 없음
 No rule {}	규칙 {} 없음
 No scenario named {}	이름이 {}인 시나리오 없음
 No segment {}	세그먼트 {}이(가) 없습니다
@@ -419,11 +421,13 @@ No station {}	스테이션 {} 없음
 No such PV array	해당 태양광 어레이 없음
 No such building	해당 건물 없음
 No such level	해당 층 없음
+No such object: {}	해당 개체가 없습니다: {}
 No such page	해당 페이지가 없습니다
 No such roof	해당 지붕 없음
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
+No title block named {}	이름이 {}인 표제란이 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
 No user defined property {}	사용자 정의 속성 {}이(가) 없습니다
 No wire with id {}	ID가 {}인 전선 없음
@@ -481,6 +485,7 @@ Packaging quantity	포장 수량
 Page	페이지
 Page description	페이지 설명
 Page name as shown by list_pages	list_pages에 표시된 페이지 이름
+Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
 Page names, separated by ','	페이지 이름(','로 구분)
 Page properties	페이지 속성
@@ -669,6 +674,7 @@ Short-circuit current	단락 전류
 Short-circuit voltage	단락 전압
 Show history	기록 표시
 Show the logos of the catalogs	카탈로그 로고 표시
+Show the page that was open last in the reopened project	다시 연 프로젝트에서 마지막으로 열려 있던 페이지 표시
 Show the row after the column	열 다음에 행 표시
 Side	측
 Sign in	로그인

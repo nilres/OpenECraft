@@ -196,7 +196,7 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     if let (Err(_), Some(prj)) = (&result, before) {
         session.restore(prj);
     }
-    session.commit();
+    session.commit(entry.name())?;
     // A change of a project folder that may not be written yet is no silent loss, nor is a change that could not be
     // recorded after a file was written or report pages that could not follow.
     let warnings: Vec<String> = session.take_warnings().into_iter().chain(session.unwritten()).collect();

@@ -95,7 +95,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
   Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die erste
   Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
+  neu zu verbinden); `project.reopen_last_project` und `project.reopen_last_page`
+  lassen den Editor beim Start das Projekt der letzten Sitzung wieder öffnen, auf der
+  zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
+  Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
+  sollen folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
   Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Anschlusspunkte, Definition,
@@ -154,6 +158,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest, wie eines nach einem git checkout oder pull, nur die seitdem geänderten Dateien (alle Dateien außer den Seiten, wenn sich eine der anderen Dateien geändert hat) und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
+  Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
+  verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
+  die nichts verwendet, und Eigenschaftswerte, die keine Definition erklärt (auch die einer neueren Version und entfernter Eigenschaften); `--dry_run
+  false` entfernt sie in einem Rückgängig-Schritt, `--parts`, `--structure`,
+  `--translations`, `--schemes` und `--unknown false` lassen eine Art aus. Was die Seiten
+  einer Revision zeigen, bleibt und wird aufgelistet (`kept_for_revisions`).
+  `remove_resolved_state` entfernt die akzeptierten Prüfmeldungen, zu denen keine
+  eingebaute Prüfung mehr einen Befund liefert (die abgeschalteter Prüfungen und von
+  Plugins bleiben). `reorganize_project` legt eine Kopie des Projektordners daneben ab
+  (`<folder>.reorganized-<date>.bak`), schreibt jede Datei im aktuellen Aufbau und Format
+  neu, entfernt die Dateien von Seiten und Datensätzen, die das Projekt nicht mehr hat, und
+  führt die Datenprüfung von `check_project_data` aus. Im Editor: Projektdaten › Projektpflege.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und

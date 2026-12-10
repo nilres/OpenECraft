@@ -1,7 +1,7 @@
 //! Grips of a selected item, dragged to change its size or shape: the corners and
 //! edge middles of rectangles, ellipses, structure boxes and device boxes, the corners
 //! of images (their aspect ratio is kept), the ends and corner points of lines,
-//! polylines, polygons and dimensions, the radius of circles and the ends of arcs.
+//! polylines, polygons and dimensions, the radius of circles and the ends of arcs and sectors.
 //! Shapes, images and texts are also turned to any angle about their middle.
 
 use crate::device_boxes;
@@ -21,11 +21,11 @@ pub enum Grip {
     /// 0 (middle) or 1 (right, bottom).
     Frame(i8, i8),
     /// End or corner point: 0 = `a`, 1 = `b` of lines and dimensions, the start of an
-    /// arc (1), corner `i` of polylines and polygons.
+    /// arc or a sector (1), corner `i` of polylines and polygons.
     Point(usize),
     /// A point on a circle (right, bottom, left, top): its radius.
     Radius(u8),
-    /// The end of an arc: its angle.
+    /// The end of an arc or a sector: its angle.
     ArcEnd,
 }
 

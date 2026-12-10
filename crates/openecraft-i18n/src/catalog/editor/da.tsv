@@ -18,6 +18,7 @@
 (standard columns)	(standardkolonner)
 (top level)	(øverste niveau)
 (whole project)	(hele projektet)
+(your grid size)	(din gitterstørrelse)
 * (all)	* (alle)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = en enkelt værdi; ellers værdierne [1] … [n]
@@ -74,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mappe med en lille fil pr. side, komponent og artikel i stedet for en projektfil, til versionsstyring som git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ramme bag døren, der svinger ud på sine hængsler: klik på skabet i 3D-visningen (eller på den viste flade) for at sætte den ind, og træk derefter i håndtagene for at flytte den
 A further view of the model beside the others, at the same scale	Endnu en visning af modellen ved siden af de andre, i samme målestok
+A grid size the page keeps as its own; (your grid size): the page uses yours	En gitterstørrelse, som siden beholder som sin egen; (din gitterstørrelse): siden bruger din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor tekst hen over hver side, f.eks. UDKAST mens en revision forberedes; teksterne tager pladsholdere, tom: intet stempel.
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
@@ -277,6 +279,8 @@ Back-up up to (kA)	Backup op til (kA)
 Background	Baggrund
 Ballast	Ballast
 Ballast per module	Ballast pr. modul
+Base point: page origin	Basispunkt: sidens origo
+Base point: {} / {} mm	Basispunkt: {} / {} mm
 Baseline {}	Baseline {}
 Baseline {} created	Baseline {} er oprettet
 Baseline {} {}	Baseline {} {}
@@ -425,8 +429,10 @@ Click on the 4 mm grid	Klik på 4 mm-gitteret
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Klik på monteringspladen, en væg, taget eller bunden af skabet
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Klik på monteringspladen, en væg, taget eller bunden: placer monteringsplanet foran · Esc: afslut · træk: kredsløb · hjul: zoom
 Click on the wall: the part goes there at its mounting height	Klik på væggen: delen sidder der i sin monteringshøjde
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Klik eller skriv basispunktet, som koordinaterne vises i forhold til (indtastede x y fra det aktuelle basispunkt, !x y på siden) · Esc annullerer
 Click or window: add to the selection or take out of it	Klik eller vindue: føj til markeringen eller fjern fra den
 Click start and end point	Klik på start- og slutpunkt
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Klik på centrum, startpunktet og slutpunktet for cirkeludsnittet (mod uret) · Esc eller højreklik afslutter
 Click the corners of a machine or building, double-click to finish	Klik på hjørnerne af en maskine eller bygning, dobbeltklik for at afslutte
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Klik på grundgrænsens hjørner · klik på det første, dobbeltklik eller Enter: luk · Tilbage: fortryd · Esc: stop
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Klik på indervæggenes ender; hvert klik starter den næste, ender nær en væg fastgøres til den. Esc, Enter eller dobbeltklik afslutter kæden, Esc igen værktøjet.
@@ -541,6 +547,8 @@ Control point {} of {} moved: routing again…	Støttepunkt {} for {} flyttet: f
 Control points: {}	Støttepunkter: {}
 Cooling estimate (IEC 60890)	Overslag over køling (IEC 60890)
 Coordinate reference system	Koordinatreferencesystem
+Coordinates	Koordinater
+Coordinates in grid units	Koordinater i gitterenheder
 Copied project folder	Kopieret projektmappe
 Copied the project to {}	Projektet blev kopieret til {}
 Copies	Kopier
@@ -870,6 +878,8 @@ Enclosures, devices to place and placed devices	Skabe, enheder der skal placeres
 End	Slut
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Endeholdere og endeplader fra de tekniske data for klemmeartiklerne (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Angiv et brugernavn: Andre brugere ser det på dine låse.
+Enter coordinates	Indtast koordinater
+Enter coordinates…	Indtast koordinater…
 Entry	Post
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Anslået lufttemperatur foran monteringspladen (enhedernes effekttab, klima)
@@ -1000,6 +1010,7 @@ Freeze page	Fastlås side
 Freeze page: cross references and jumps from the navigators open their target in a second page	Fastlås side: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Freeze route	Fastlås føring
 From / to	Fra / til
+From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
@@ -1047,6 +1058,8 @@ Go back to before this request: the project and the chat	Gå tilbage til før de
 Go on working locally; Save saves to a local file	Arbejd videre lokalt; Gem gemmer i en lokal fil
 Go to page	Gå til side
 Goes back by itself while nothing moves it forward	Går selv tilbage, så længe intet bevæger den fremad
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Går tilbage til visningen før: siden og zoomen vist før en tilpasning, et spring til en anden side eller et andet element, eller zoom og panorering
+Goes forward to the view left by View back	Går til visningen, som Forrige visning forlod
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Går til det næste af alle åbne paneler: faner bag andre, flydende paneler, paneler i egne vinduer og paneler skjult ved en kant
 Graphic line	Grafisk linje
 Graphic rectangle	Grafisk rektangel
@@ -1057,6 +1070,7 @@ Greatest distance of the roof hooks along a rail	Største afstand mellem tagkrog
 Grid	Gitter
 Grid north	Gitternord
 Grid size	Gitterstørrelse
+Grid size ({} mm)	Gitterstørrelse ({} mm)
 Grid {} mm	Gitter {} mm
 Group as assembly	Gruppér som samling
 Group column	Grupperingskolonne
@@ -1176,6 +1190,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	I projektet
 In the structure of the current page	I den aktuelle sides struktur
 Include manually set numbers	Medtag manuelt angivne numre
+Increment	Trinstørrelse
 Index	Indeks
 Indices	Indekser
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Første eftersyn (IEC 60364-6, DIN VDE 0100-600): udfyldt fra diagrammet, resultaterne indtastes her
@@ -1235,6 +1250,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Sam
 K, Q, MM …	K, Q, MM …
 Keep	Behold
 Keep connections	Bevar forbindelser
+Keep on this page	Behold på denne side
 Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen med den forrige side
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
@@ -1442,6 +1458,10 @@ Move right	Flyt til højre
 Move right in the 3D view (held)	Flyt til højre i 3D-visningen (hold nede)
 Move selection by	Flyt markeringen med
 Move selection by…	Flyt markeringen med…
+Move selection down by one increment	Flyt markeringen et trin ned
+Move selection left by one increment	Flyt markeringen et trin til venstre
+Move selection right by one increment	Flyt markeringen et trin til højre
+Move selection up by one increment	Flyt markeringen et trin op
 Move the devices of this page into the new structure	Flyt enhederne på denne side til den nye struktur
 Move to section	Flyt til afsnit
 Move to window	Flyt til vindue
@@ -1606,7 +1626,7 @@ Node	Knude
 None – draw it with the redline / greenline tools of the toolbar.	Ingen – tegn dem med redline- / greenline-værktøjerne på værktøjslinjen.
 None – editing a page or the project data locks it.	Ingen – når du redigerer en side eller projektdataene, låses de.
 Not a page template file: {}	Ikke en sideskabelonfil: {}
-Not a point: type x y, @dx dy or @length<angle	Ikke et punkt: skriv x y, @dx dy eller @længde<vinkel
+Not a point: type x y, @dx dy, @length<angle or !x y	Intet punkt: skriv x y, @dx dy, @længde<vinkel eller !x y
 Not a symbol library: {}	Ikke et symbolbibliotek: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Ikke ændret, låsen blev afvist: {}. Din version gemmes i ruden Projektserver.
 Not changed: {}	Ikke ændret: {}
@@ -1848,6 +1868,7 @@ Pause	Pause
 Peak power	Spidseffekt
 Pick a part in the list.	Vælg en del på listen.
 Picture of	Billede af
+Pie of a circle: centre, start point and end point	Cirkeludsnit: centrum, startpunkt og slutpunkt
 Pin to the top of the list	Fastgør øverst på listen
 Pin-out	Benforbindelse
 Pipe run	Rørtracé
@@ -1918,6 +1939,9 @@ Portrait	Stående
 Position X {} mm, Y {} mm	Position X {} mm, Y {} mm
 Position in the parts list	Position i styklisten
 Position of the cursor	Markørens position
+Position of the cursor from the base point	Markørens position fra basispunktet
+Position of the cursor from the base point, in steps of the grid ({} mm)	Markørens position fra basispunktet, i gittertrin ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Markørens position i gittertrin ({} mm)
 Position of the device tag (instead of the tag block)	Position af enhedsmærkningen (i stedet for mærkningsblokken)
 Position of the label (terminal number, address …)	Position af etiketten (klemnummer, adresse …)
 Position: {} %	Position: {} %
@@ -2126,6 +2150,7 @@ Reservations	Reservationer
 Reserve per cable end	Tillæg pr. kabelende
 Reset	Nulstil
 Reset all to the defaults	Nulstil alle til standarderne
+Reset base point	Nulstil basispunkt
 Reset pane layout	Nulstil panelarrangement
 Reset the ribbon	Nulstil båndet
 Reset to automatic placement	Nulstil til automatisk placering
@@ -2298,6 +2323,7 @@ Section properties	Afsnitsegenskaber
 Section properties…	Afsnitsegenskaber…
 Section {} is now section {}	Afsnit {} er nu afsnit {}
 Section, exploded view and dimensions below belong to view 1.	Snit, sprængt visning og mål nedenfor hører til visning 1.
+Sector	Cirkeludsnit
 See-through PV modules	Gennemsigtige solcellemoduler
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Set mod stiksiderne; farverne er ledernes og kabellederes ved benene.
 Segment {}	Segment {}
@@ -2340,6 +2366,7 @@ Server project properties	Egenskaber for serverprojektet
 Server type	Servertype
 Servers	Servere
 Service space in front	Serviceområde foran
+Set base point	Angiv basispunkt
 Set by hand	Sæt manuelt
 Set the cable lengths to the planned cut lengths	Sæt kabellængderne til de planlagte afkortningslængder
 Set value	Angiv værdi
@@ -2518,6 +2545,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Sving tavledøren åben eller lukket (dørapparater og deres ledninger følger med); vinklen findes i højrekliksmenuen
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Sving svingrammerne ud af det åbne skab eller ind igen: det, der er monteret på en ramme, drejer med den, dens ledninger hen til hængslet
 Switch off the check \"{}\"	Slå kontrollen \"{}\" fra
+Switched off for this installation ({})	Slået fra for denne installation ({})
 Switched off on this computer ({})	Slået fra på denne computer ({})
 Switches	Afbrydere
 Switches the options with a condition by the configurator options	Skifter optionerne med en betingelse efter konfiguratorens optioner
@@ -2599,6 +2627,7 @@ The check warns about cable ducts filled above this level	Kontrollen advarer om 
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontrollerne overholder afstandene mellem klasser og lader klasser overlappe som angivet i Layoutkontroller
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Kommandoerne fra alle plugins efter plugin, med søgning; stjernen fastgør en kommando til fanen Plugins
 The comment or markup is no longer in the project	Kommentaren eller markeringen er ikke længere i projektet
+The coordinates start from the page origin again	Koordinaterne regnes igen fra sidens origo
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopien oprettes ud fra den tilstand, der er gemt på projektserveren. Ændringer, som andre brugere endnu ikke har gemt, er ikke med. Sessioner, låse og adgangsrettigheder kopieres ikke; originalen forbliver, som den er.
 The crossed wires get free cores of the cable in order	De krydsede ledninger får kablets ledige ledere i rækkefølge
 The current page belongs to option {}.	Den aktuelle side tilhører option {}.
@@ -2623,6 +2652,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	For
 The format is empty: add its first part.	Formatet er tomt: tilføj dets første del.
 The horizontal wire	Den vandrette ledning
 The input reads its connection again, the output follows the program	Indgangen læser igen sin tilslutning, udgangen følger programmet
+The installation file {} could not be read and switches nothing	Installationsfilen {} kunne ikke læses og ændrer intet
+The installation file {} has a value of update_check OpenECraft does not know: {}	Installationsfilen {} har en værdi af update_check, som OpenECraft ikke kender: {}
+The installation file {} has settings OpenECraft does not know: {}	Installationsfilen {} har indstillinger, som OpenECraft ikke kender: {}
 The items are selected and moved together	Elementerne markeres og flyttes samlet
 The items selected on the page go along with the request	De elementer, der er markeret på siden, følger med anmodningen
 The key {} cannot be written in a format.	Nøglen {} kan ikke skrives i et format.
@@ -2652,18 +2684,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	Navnet {} bruges to gange: omdøb det ene
 The names of its pages follow	Navnene på dets sider følger med
 The new features of every version of OpenECraft, one page per version	De nye funktioner i hver version af OpenECraft, én side pr. version
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Det næste klik eller indtastede punkt bliver basispunkt for denne side: statuslinjen viser koordinaterne i forhold til det, og indtastede x y regnes fra det; !x y angiver et punkt på siden
 The object has changed in the meantime	Objektet er ændret i mellemtiden
 The open project already has your version	Det åbne projekt har allerede din version
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Det åbne projekt har ændringer, som endnu ikke er gemt på projektserveren. Du bliver spurgt, om de skal gemmes først; kun gemte ændringer er med i kopien.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
 The page has changed	Siden er ændret
+The page keeps this grid size; the other pages use yours	Siden beholder denne gitterstørrelse; de andre sider bruger din
 The page name gets the section number	Sidenavnet får afsnitsnummeret
 The page shown goes along with the request	Den viste side følger med anmodningen
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
 The pages are already in the order of their designation	Siderne er allerede i rækkefølge efter deres betegnelse
 The pages it generated stay	De sider, den har genereret, bevares
 The pages, page templates, plot frames and page types that chose it get the default	Sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
+The part of the placed symbol could not be assigned.	Artiklen for det placerede symbol kunne ikke tildeles.
+The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
@@ -2723,6 +2759,9 @@ The side of {} is open	Siden af {} er åben
 The standard {} has a template of this name: choose another name	Standarden {} har en skabelon med dette navn: vælg et andet navn
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lagringens tilstand vises i statuslinjen og i ruden Projektserver: gemt, ikke gemt endnu, gemmer, venter på serveren, mislykkedes eller delvist gemt. Den lokale gendannelseskopi føres ved siden af; den er ikke en lagring på projektserveren.
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
+The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
+The step of the arrow keys that move the selection: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen: gitterstørrelsen eller et eget trin
+The symbol is no longer in the library	Symbolet er ikke længere i biblioteket
 The symbol is placed in the project	Symbolet bruges i projektet
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Systemet oplyser ikke, hvor vinduerne er: kopiér siden med dens genvejsmenu › Kopiér til projekt.
 The target languages changed meanwhile	Målsprogene er ændret i mellemtiden
@@ -2792,7 +2831,7 @@ Two fingers	To fingre
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	To fløje, hver hængslet i sin yderkant; udstyr på døren følger fløjen under dets midte
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Her skal to ledere mødes i ret vinkel. Med automatisk forbindelse slået til forbindes tilslutningspunkter over for dets arme med det.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Skriv en kommando fra editoren eller et plugin med dens navn eller et kort alias (l linje, rec rektangel, sa gem) i statuslinjen, og tryk på Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Skriv et punkt, og tryk på Enter: x y i mm, @dx dy i forhold til det sidste punkt eller @længde<vinkel (grader); det virker som et klik med det aktuelle værktøj
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Skriv et punkt og tryk Enter: x y i mm fra basispunktet, @dx dy i forhold til det sidste punkt, @længde<vinkel (grader) eller !x y på siden; virker som et klik med det aktuelle værktøj
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Skalering af brugerfladen
 Understood	Forstået
@@ -2812,6 +2851,7 @@ Update part links from Vault items	Opdater artikellinks fra Vault-elementer
 Update report blocks	Opdatér rapportblokke
 Update {} changed macros	Opdater {} ændrede makroer
 Updates	Opdateringer
+Updates are looked for at every start of this installation ({})	Der søges efter opdateringer ved hver start af denne installation ({})
 Updates the project parts with the current database data	Opdaterer projektartiklerne med de aktuelle data fra databasen
 Updating the 3D routing	Opdaterer 3D-føringen
 Upgrade	Konvertér
@@ -2866,7 +2906,9 @@ Vertical position	Lodret position
 Vertically	Lodret
 Via:	Via:
 View	Vis
+View back	Forrige visning
 View buttons	Visningsknapper
+View forward	Næste visning
 View {}	Visning {}
 Visible	Synlig
 Voltage (line to line)	Spænding (mellem faser)
@@ -2905,6 +2947,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Hvor der blev klikket på taget i 3D-visningen
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Hvor enhedens struktur kommer fra: aspekter, der er lig med strukturen omkring symbolet, arves og følger med, når det flyttes ind i eller ud af en strukturboks; andre aspekter er enhedens egne og bliver.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Hvor ledningen starter og slutter: et tilslutningspunkt fra artikeldataene, et genereret fra funktionsskabelonen eller enhedens midte, hvis intet tilslutningspunkt passer
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mens et værktøj venter på et punkt: skriv det i mm som x y fra basispunktet, @dx dy eller @længde<vinkel fra det sidste punkt, eller !x y på siden; virker som et klik
 Who created the project on the project server and when; not the drawing author below	Hvem der oprettede projektet på projektserveren og hvornår; ikke tegningens forfatter nedenfor
 Whole building	Hele bygningen
 Whole line-up	Hele rækken
@@ -3028,6 +3071,7 @@ given	angivet
 horizontal	vandret
 if	hvis
 inherited	arvet
+inherited from region {}	arvet fra området {}
 inherited from structure box {}	arvet fra strukturboksen {}
 inherited from the page	arvet fra siden
 inherited: {}	arvet: {}
@@ -3079,6 +3123,7 @@ value set…	værdisæt…
 vertical	lodret
 with bus cables	med buskabler
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y fra basispunktet · @dx dy eller @længde<vinkel fra det sidste punkt · !x y på siden (altid mm, også i gitterenheder; grader mod uret) · Enter i det tomme felt afslutter formen
 {}   {} m east, {} m north of the reference point	{}   {} m øst, {} m nord for referencepunktet
 {}  (door)	{}  (dør)
 {}  (free)	{}  (ledig)
@@ -3230,6 +3275,9 @@ x y	x y
 {} objects pasted	{} objekter indsat
 {} objects selected	{} objekter markeret
 {} objects, {} pages	{} objekter, {} sider
+{} of the last session is gone.	{} fra den seneste session findes ikke længere.
+{} of the last session is gone; OpenECraft starts without a project.	{} fra den seneste session findes ikke længere; OpenECraft starter uden projekt.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} fra den seneste session findes ikke længere; de ikke-gemte ændringer forbliver åbne, Gem spørger, hvor de skal gemmes.
 {} of {} approvals	{} af {} godkendelser
 {} of {} connections numbered	{} af {} forbindelser nummereret
 {} of {} enclosures	{} af {} kapslinger

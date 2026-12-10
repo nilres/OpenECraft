@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisioner, gennemgang og ændringsanmodninger
 8 · Control cabinets in a line-up	8 · Tavler på række
 9 · Electrical room	9 · Elrum
+A corner of the region is no finite number	Et hjørne i området er ikke et endeligt tal
+A corner of the region lies more than {} mm from the origin	Et hjørne af området ligger mere end {} mm fra origo
 A device tag must not be empty	En komponentbetegnelse må ikke være tom
 A harness or a cable accessory shows a tag other than the name of its device	Et ledningsnet eller et kabeltilbehør viser en anden betegnelse end navnet på sin enhed
 A let line is a variable, not an element	En let-linje er en variabel, ikke et element
@@ -30,6 +32,9 @@ A name expected instead of {}	Der forventes et navn i stedet for {}
 A pipe run turns at right angles	Et rørtracé drejer i rette vinkler
 A plot boundary has at least three corners	En grundgrænse har mindst tre hjørner
 A port cannot be connected to itself	En port kan ikke forbindes med sig selv
+A region cannot belong to a model option	Et område kan ikke høre til en modelindstilling
+A region has at most {} corners	Et område har højst {} hjørner
+A region needs at least 3 corners	Et område skal have mindst 3 hjørner
 A room goes before or after another room	Et rum flyttes før eller efter et andet rum
 A room needs at least four walls	Et rum skal have mindst fire vægge
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En gemning af projektet blev afbrudt, før den var færdig. Åbn projektet én gang i skrivebordsprogrammet, som fuldfører gemningen, og åbn det derefter her igen.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Ingen referencetegning {} på siden
 No routed wire, cable or tube {}	Ingen ført ledning, kabel eller rør {}
 No segment template named {}	Ingen segmentskabelon med navnet {}
 No subproject {}	Intet delprojekt {}
-No such object: {}	Intet sådant objekt: {}
 No such page or level	Ingen sådan side eller etage
 No such reference drawing on the page	Ingen sådan referencetegning på siden
 No surge protective device at the supply (IEC 60364-4-44)	Ingen overspændingsbeskyttelse ved forsyningen (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Side / kolonne (3.4.1)
 Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
 Page name	Sidenavn
-Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page number	Sidenummer
 Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Side {} 
 Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Side {}: en strukturbetegnelse på siden, i en strukturboks eller i et område henviser til række {}, som filen mangler: angiv den igen
 Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke længere
 Page {}: mounting layout pages stay in the main project	Side {}: sider med monteringslayout forbliver i hovedprojektet
 Page {}: pages of the panel layout and of buildings stay in their project	Side {}: sider med tavlelayout og bygninger forbliver i deres projekt
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referencetegning (navn eller id): siden, der har den i sine koordinater, så det andet fag kan overtage den som ekstern reference
 Reference to another page	Henvisning til en anden side
+Region	Område
+Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} og strukturboksen {} på side {} overlapper, uden at den ene ligger i den anden
+Region {} on page {} encloses no area	Området {} på side {} omslutter intet areal
+Region {} on page {} has a corner more than {} mm from the origin	Området {} på side {} har et hjørne mere end {} mm fra origo
+Region {} on page {} has a corner that is no finite number	Området {} på side {} har et hjørne, der ikke er et endeligt tal
+Region {} on page {} has fewer than 3 corners	Området {} på side {} har færre end 3 hjørner
+Region {} on page {} has more than {} corners	Området {} på side {} har mere end {} hjørner
+Regions {} and {} on page {} overlap without one lying inside the other	Områderne {} og {} på side {} overlapper, uden at det ene ligger i det andet
 Relay / contactor coil	Relæ- / kontaktorspole
 Relay coil (NFPA)	Relæspole (NFPA)
 Relay coil K (GOST)	Relæspole K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Relæer, kontaktorer
 Released pages cannot be deleted	Frigivne sider kan ikke slettes
 Remote I/O	Decentral I/O
 Remote I/O {} has no controller	Den decentrale I/O {} har ingen controller
+Reopen the last project at start	Åbn det seneste projekt igen ved start
 Replace needs the text to find	Erstat kræver den tekst, der skal søges efter
 Replacement part number	Erstatningsartikelnummer
 Report form	Rapportformular
@@ -1966,6 +1979,9 @@ The next free id is already in use	Det næste ledige id er allerede i brug
 The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke skrives ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
 The option needs a name	Optionen skal have et navn
+The outline of region {} on page {} crosses itself	Omridset af området {} på side {} krydser sig selv
+The outline of the region crosses itself	Områdets omrids krydser sig selv
+The outline of the region encloses no area	Områdets omrids omslutter intet areal
 The page has no ID	Siden har intet ID
 The page needs a number	Siden skal have et nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Siden for {} er fuld: den næste afbryder i dens korrespondanceafbrydning skal tegnes på samme side
@@ -2374,11 +2390,13 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} er en indstilling for denne computer: angiv den under Indstillinger › Ved start eller med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}
 {} is declared twice	{} er erklæret to gange
 {} is defined twice	{} er defineret to gange
+{} is inside the region {} but has another structure	{} ligger i området {}, men har en anden struktur
 {} is neither the protective device nor a device of the circuit of {}	{} er hverken beskyttelsesenheden eller en enhed i gruppen for {}
 {} is no ID: an ID is a whole number of a client and a counter	{} er intet ID: et ID er et heltal af en klient og en tæller
 {} is no cabinet: only cabinets have mounting planes	{} er ikke et skab: kun skabe har monteringsplaner
@@ -2401,8 +2419,9 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} er kun selektiv over for {} op til {} A (kortslutningsstrøm {} A)
 {} is used already	{} er allerede i brug
 {} is used before it is defined	{} bruges, før det er defineret
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} beholder sin struktur: dens hovedfunktioner ligger i forskellige strukturbokse ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} beholder sin struktur: dens hovedfunktioner ligger i forskellige strukturbokse eller områder ({})
 {} keeps its structure: {} exists already	{} beholder sin struktur: {} findes allerede
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligger på den fælles kant mellem områderne {} og {}, som giver det forskellige værdier
 {} lies outside page {}	{} ligger uden for side {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringer tilhører elementer, der ikke længere findes
@@ -2415,6 +2434,7 @@ yellow	gul
 {} planned devices are not in the schematic yet	{} planlagte enheder er endnu ikke i diagrammet
 {} poles	{} poler
 {} protective devices of the mains have no breaking capacity data	{} beskyttelsesenheder i forsyningsnettet har ingen data for brydeevne
+{} regions were left out: a region cannot belong to a model option	{} områder blev udeladt: et område kan ikke høre til en modelindstilling
 {} report references converted to report names	{} rapporthenvisninger konverteret til rapportnavne
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, døre og apparater fra plantegninger, som ikke fandt plads i monteringsrummet
 {} s	{} s

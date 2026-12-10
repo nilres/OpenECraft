@@ -117,7 +117,7 @@ fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn export_document(s: &mut Session, a: &Args) -> Result<Value, String> {
     let prj = s.project()?;
     let pg = &prj.pages[page_index(prj, a.req("page"))?];
-    let doc = pg.document.as_ref().ok_or_else(|| tr_fmt!("Page {} has no embedded document", pg.name))?;
+    let doc = pg.graphics().document().ok_or_else(|| tr_fmt!("Page {} has no embedded document", pg.name))?;
     let bytes = doc.bytes()?;
     let path = a.req("path");
     std::fs::write(path, &bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", path, openecraft_i18n::io_error(&e)))?;

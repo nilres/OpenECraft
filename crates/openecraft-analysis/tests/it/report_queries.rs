@@ -4,6 +4,7 @@ use openecraft_core::model::Project;
 use std::sync::Arc;
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::model::{ReportId, ReportKind};
+use openecraft_core::report_queries::Area;
 use openecraft_i18n::{with_lang, Lang};
 
 fn analysis(prj: &Project, cache: &mut QueryDb, reports: &[Report]) -> Analysis {
@@ -318,6 +319,109 @@ fn the_diagram_reports_place_their_cross_references_on_the_frames_of_the_project
         assert_eq!(*an.report(&prj, k).unwrap(), (r.run)(&prj, &an).unwrap(), "{k:?}");
     }
     assert_eq!(an.reports_computed(), computed + 3);
+}
+
+/// The demo with what only some projects have: structure identifiers that are not defined, a structure box, further
+/// designations of a device, and tags of a cable, a harness and a panel item that no page has.
+fn structured_project() -> Project {
+    use openecraft_core::model::{harness::Harness, panel::PanelItem, structure::StructureBox};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.structures.define(openecraft_core::structure::Aspect::Function, "ZZFUNC", "Defined and unused");
+    prj.structures.define_code("document", "ZZDOC", "A code", None);
+    prj.pages[0].designation.insert("document".into(), "ZZUNDEFINED".into());
+    prj.pages[0].structure_boxes.push(StructureBox::default());
+    prj.devices.entry("=ZZBOX+ZZLOC-Q1".into()).or_default().values.insert(openecraft_core::structure::FURTHER_DESIGNATIONS.into(), "=ZZFURTHER-X1".into());
+    prj.cables.push(openecraft_core::model::Cable { tag: "=ZZCABLE-W1".into(), ..Default::default() });
+    prj.harnesses.push(Harness { tag: "=ZZHARNESS-W2".into(), ..Default::default() });
+    let enclosure = prj.layout.enclosures.first_mut().expect("an enclosure");
+    enclosure.items.push(PanelItem { tag: "=ZZPANEL-Q9".into(), ..Default::default() });
+    prj
+}
+
+#[test]
+fn the_structure_overview_declares_its_reads_and_equals_its_full_computation() {
+    let reports = builtin();
+    let r = reports.iter().find(|r| r.name == ReportKind::StructureOverview.name()).unwrap();
+    assert!(r.reads.is_some() && r.areas == [Area::Pages, Area::Rest], "{:?}", r.areas);
+    let mut projects: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    projects.extend([("demo".into(), openecraft_core::sample::demo_project()), ("structured".into(), structured_project()), ("bench".into(), openecraft_core::sample::bench_project(20, 1))]);
+    let mut with_rows = 0;
+    for (name, prj) in &projects {
+        for lang in if name == "structured" { vec![Lang::En, Lang::De] } else { vec![Lang::En] } {
+            with_lang(lang, || {
+                let an = analysis(prj, &mut QueryDb::default(), &reports);
+                let table = an.report(prj, ReportKind::StructureOverview).unwrap();
+                assert_eq!(*table, (r.run)(prj, &an).unwrap(), "{name} in {lang:?}");
+                assert!(an.reports_undeclared().is_empty(), "{name}: {:?}", an.reports_undeclared());
+                with_rows += usize::from(!table.rows.is_empty());
+            });
+        }
+    }
+    assert!(with_rows > 2, "the overview has rows in some of the projects");
+    let table = (r.run)(&structured_project(), &analysis(&structured_project(), &mut QueryDb::default(), &reports)).unwrap();
+    for id in ["ZZFUNC", "ZZDOC", "ZZUNDEFINED", "ZZFURTHER", "ZZCABLE", "ZZHARNESS", "ZZPANEL"] {
+        assert!(table.rows.iter().any(|row| row[1].contains(id)), "{id} in the overview");
+    }
+}
+
+#[test]
+fn the_structure_overview_is_kept_by_what_it_does_not_read_and_follows_what_it_reads() {
+    let reports = builtin();
+    let k = ReportKind::StructureOverview;
+    let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+    let mut prj = structured_project();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    let before = first.report(&prj, k).unwrap();
+    assert_eq!(first.reports_computed(), 1);
+
+    // The info, the revisions, the report blocks, the forms and the counter of ids are not read; neither is another
+    // analysis of the same project.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.forms.default_title_block.push('x');
+    prj.next_id += 10;
+    for _ in 0..2 {
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, k).unwrap()));
+        assert_eq!(an.reports_computed(), 1);
+        assert!(an.reports_undeclared().is_empty());
+    }
+
+    // Each edit of what it reads computes it again and changes the table.
+    type Edit = (&'static str, fn(&mut Project));
+    let edits: [Edit; 6] = [
+        ("a description", |p| p.structures.define(openecraft_core::structure::Aspect::Function, "ZZFUNC", "Changed")),
+        ("the code of a page", |p| { p.pages[1].designation.insert("document".into(), "ZZOTHER".into()); }),
+        ("the tag of a cable", |p| p.cables.last_mut().unwrap().tag = "=ZZCABLE2-W1".into()),
+        ("the tag of a panel item", |p| p.layout.enclosures[0].items.last_mut().unwrap().tag = "=ZZPANEL2-Q9".into()),
+        ("a further designation", |p| { p.devices.get_mut("=ZZBOX+ZZLOC-Q1").unwrap().values.insert(openecraft_core::structure::FURTHER_DESIGNATIONS.into(), "=ZZFURTHER2-X1".into()); }),
+        ("the tag of a symbol", |p| { p.pages.iter_mut().flat_map(|pg| pg.symbols.iter_mut()).find(|s| !s.tag.is_empty()).unwrap().tag = "=ZZSYMBOL-K1".into() }),
+    ];
+    let mut computed = 1;
+    let mut last = before.clone();
+    for (what, edit) in edits {
+        edit(&mut prj);
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        computed += 1;
+        assert_eq!(an.reports_computed(), computed, "{what}");
+        assert_ne!(last.rows, after.rows, "{what}");
+        assert_eq!(*after, (r.run)(&prj, &an).unwrap(), "{what}");
+        assert!(an.reports_undeclared().is_empty(), "{what}: {:?}", an.reports_undeclared());
+        last = after;
+    }
+}
+
+#[test]
+fn the_structure_overview_follows_the_language() {
+    let reports = builtin();
+    let prj = structured_project();
+    let mut cache = QueryDb::default();
+    let en = with_lang(Lang::En, || analysis(&prj, &mut cache, &reports).report(&prj, ReportKind::StructureOverview).unwrap());
+    let de = with_lang(Lang::De, || analysis(&prj, &mut cache, &reports).report(&prj, ReportKind::StructureOverview).unwrap());
+    assert_ne!(en.rows, de.rows);
 }
 
 #[test]

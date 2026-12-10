@@ -1309,6 +1309,6 @@ async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open
     let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
     assert!(code.is_success());
     let saved: Snapshot = ok(&app, "PUT", path, &req).await;
-    assert_eq!(saved.project.format, openecraft_core::model::NEWEST_FORMAT);
+    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
     assert!(!saved.project.standards.libraries.is_empty());
 }

@@ -136,11 +136,20 @@ impl App {
     /// What opens when the editor starts: the start page, the last project, the project
     /// server or a chosen local file or server project.
     fn startup_settings(&mut self, ui: &mut egui::Ui) {
-        use crate::startup::{ServerProject, Startup, Target, MODES};
+        use crate::startup::{Mode, ServerProject, Startup, Target, MODES};
+        use openecraft_core::settings;
         let local = FileIo::can_save_in_place();
         ui.weak(tr("A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking."));
         ui.add_space(4.0);
-        let mode = self.shell.startup.mode();
+        // The user's value, the user's choice here, then the workstation and the company
+        // (roadmap F01.1, `startup::Reopen`).
+        let reopen = crate::startup::Reopen::installed();
+        let mode = crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &reopen).mode();
+        // The level whose value decides is shown under the choice it makes: reopening, or the
+        // start page in place of a stored *Reopen last project*.
+        let deciding = reopen.deciding(&self.shell.startup, self.shell.startup_chosen);
+        let switched_off = deciding.filter(|(on, _)| !on && self.shell.startup.mode() == Mode::ReopenLast).map(|(_, level)| level);
+        let files = openecraft_ui::io::has_file_system();
         for (m, title, tip) in MODES {
             if ui.radio(mode == m, tr(title)).clicked() {
                 // A specific project starts as the open one.
@@ -149,9 +158,31 @@ impl App {
                     (None, Some(f)) if local => Target::File(f.clone()),
                     _ => Target::Server(ServerProject { url: self.remote.url.clone(), name: String::new() }),
                 };
+                let (before, chosen) = (self.shell.startup.clone(), self.shell.startup_chosen);
                 self.shell.startup.set_mode(m, target);
+                // A choice made here wins over the workstation and the company from now on.
+                self.shell.startup_chosen = true;
+                // The user level is written only when whether the last project reopens changes.
+                if let Some(value) = reopen.user_value(&before, chosen, &self.shell.startup).filter(|_| files) {
+                    if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PROJECT, value) {
+                        self.notify_error(ui.ctx(), e);
+                    }
+                }
             }
-            ui.indent(("startup_tip", title), |ui| ui.weak(tr(tip)));
+            ui.indent(("startup_tip", title), |ui| {
+                ui.weak(tr(tip));
+                if m == Mode::ReopenLast && mode == m {
+                    self.reopen_page_row(ui, deciding.map(|(_, level)| level), files);
+                } else if mode == m {
+                    if let Some(level) = switched_off {
+                        ui.weak(origin_text(level));
+                    }
+                }
+            });
+        }
+        // The controls of a specific project only while that is what the start does.
+        if crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &crate::startup::Reopen::installed()).mode() != Mode::Project {
+            return;
         }
         let Startup::Project(target) = &mut self.shell.startup else { return };
         ui.separator();
@@ -210,6 +241,30 @@ impl App {
             }
             self.remote.list();
         }
+    }
+
+    /// Under *Reopen last project*: the level the choice comes from and whether the last
+    /// page is shown too, kept as the user's setting (desktop: the browser has no levels).
+    fn reopen_page_row(&mut self, ui: &mut egui::Ui, level: Option<openecraft_core::settings::SettingLevel>, files: bool) {
+        use openecraft_core::settings;
+        if let Some(level) = level {
+            ui.weak(origin_text(level));
+        }
+        if !files {
+            return;
+        }
+        let (mut on, page_level) = match settings::outer(settings::REOPEN_PAGE) {
+            Some((v, l)) => (v == "true", l),
+            None => (false, settings::SettingLevel::Default),
+        };
+        ui.horizontal(|ui| {
+            if ui.checkbox(&mut on, tr("Show the page that was open last in the reopened project")).changed() {
+                if let Err(e) = crate::io::set_user_setting(settings::REOPEN_PAGE, if on { "true" } else { "false" }) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            ui.weak(origin_text(page_level));
+        });
     }
 
     fn appearance_settings(&mut self, ui: &mut egui::Ui) {

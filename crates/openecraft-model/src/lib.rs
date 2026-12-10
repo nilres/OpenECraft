@@ -16,6 +16,7 @@ pub mod graphics;
 pub mod history;
 pub mod identity;
 pub mod item_schemes;
+pub mod maintenance;
 pub mod model;
 pub mod mounting;
 pub mod names;

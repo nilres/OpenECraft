@@ -18,6 +18,8 @@
 7 · Revisions, review and change requests	7 · リビジョン、レビュー、変更要求
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
+A corner of the region is no finite number	領域の角が有限の数ではありません
+A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
 A device tag must not be empty	機器タグは空にできません
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
@@ -27,6 +29,9 @@ A name expected instead of {}	{} ではなく名前が必要です
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
+A region cannot belong to a model option	領域はモデル オプションに属することができません
+A region has at most {} corners	領域の角は最大 {} 個です
+A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
 A section number consists of letters and digits and does not start with 0	セクション番号は英字と数字からなり、0 で始まりません
@@ -1126,7 +1131,6 @@ No reference drawing {} on the page	ページに参照図面 {} はありませ�
 No routed wire, cable or tube {}	配線済みの電線、ケーブル、チューブ {} はありません
 No segment template named {}	{} という名前のセグメントテンプレートはありません
 No subproject {}	サブプロジェクト {} がありません
-No such object: {}	該当するオブジェクトがありません: {}
 No such page or level	そのようなページまたはレベルはありません
 No such reference drawing on the page	ページにそのような参照図面はありません
 No surge protective device at the supply (IEC 60364-4-44)	電源供給部にサージ防護デバイスがありません (IEC 60364-4-44)
@@ -1275,7 +1279,6 @@ Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page name	ページ名
-Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page number	ページ番号
 Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
@@ -1286,6 +1289,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	ペー�
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	ページ {}: ページ、構造ボックスまたは領域の構造識別子が行 {} を指していますが、ファイルにありません: もう一度設定してください
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
@@ -1524,6 +1528,14 @@ Redline	レッドライン
 Redundancy	冗長性
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参照図面（名前または ID）：それを持つページを、そのページの座標で、他の工種が外部参照として取り込めるように
 Reference to another page	他のページへの参照
+Region	領域
+Region {} and structure box {} on page {} overlap without one lying inside the other	領域 {} と構造ボックス {} (ページ {}) が、一方が他方に含まれることなく重なっています
+Region {} on page {} encloses no area	ページ {1} の領域 {0} は面積を囲んでいません
+Region {} on page {} has a corner more than {} mm from the origin	ページ {1} の領域 {0} に原点から {2} mm より離れた角があります
+Region {} on page {} has a corner that is no finite number	ページ {1} の領域 {0} に有限の数値でない角があります
+Region {} on page {} has fewer than 3 corners	ページ {1} の領域 {0} の角が 3 個未満です
+Region {} on page {} has more than {} corners	ページ {1} の領域 {0} の角が {2} 個を超えています
+Regions {} and {} on page {} overlap without one lying inside the other	領域 {} と {}（ページ {}）が、一方が他方に含まれることなく重なっています
 Relay / contactor coil	リレー / 電磁接触器コイル
 Relay coil (NFPA)	リレーコイル (NFPA)
 Relay coil K (GOST)	リレーコイル K (GOST)
@@ -1544,6 +1556,7 @@ Relays, contactors	リレー、電磁接触器
 Released pages cannot be deleted	リリース済みのページは削除できません
 Remote I/O	リモート I/O
 Remote I/O {} has no controller	リモート I/O {} にコントローラーがありません
+Reopen the last project at start	起動時に前回のプロジェクトを再び開く
 Replace needs the text to find	置換には検索するテキストが必要です
 Replacement part number	代替部品番号
 Report form	レポートフォーム
@@ -1913,6 +1926,9 @@ The next free id is already in use	次の空き ID はすでに使用されて�
 The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
+The outline of region {} on page {} crosses itself	ページ {1} の領域 {0} の輪郭が自己交差しています
+The outline of the region crosses itself	領域の輪郭が自己交差しています
+The outline of the region encloses no area	領域の輪郭が面積を囲んでいません
 The page has no ID	ページに ID がありません
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
@@ -2313,11 +2329,13 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
+{} is inside the region {} but has another structure	{} は領域 {} の中にありますが、構造が異なります
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
 {} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
@@ -2340,8 +2358,9 @@ yellow	黄
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
 {} is used already	{} は既に使用されています
 {} is used before it is defined	{} は定義される前に使用されています
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} は構造を保持します: 主機能が異なる構造ボックスにあります ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} は構造を保持します: 主機能が異なる構造ボックスまたは領域にあります ({})
 {} keeps its structure: {} exists already	{} は構造を保持します: {} は既に存在します
+{} lies on the common edge of the regions {} and {}, which give it different values	{} は領域 {} と {} の共通の辺上にあり、それらは異なる値を与えます
 {} lies outside page {}	{} はページ {} の外にあります
 {} min {} s	{} 分 {} 秒
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
@@ -2354,6 +2373,7 @@ yellow	黄
 {} planned devices are not in the schematic yet	{} 個の計画済みデバイスがまだ回路図にありません
 {} poles	{} 極
 {} protective devices of the mains have no breaking capacity data	電源系統の {} 個の保護機器に遮断容量データがありません
+{} regions were left out: a region cannot belong to a model option	{} 個の領域を除外しました: 領域はモデル オプションに属することができません
 {} report references converted to report names	レポート参照 {} 件をレポート名に変換しました
 {} rooms, doors and devices of floor plans that found no place in the layout	平面図の部屋、ドア、機器のうち {} 個はレイアウト空間に配置できませんでした
 {} s	{} 秒

@@ -95,8 +95,12 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
   proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
-  ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  por línea en lugar de reconectar los dispositivos movidos);
+  `project.reopen_last_project` y `project.reopen_last_page` hacen que el editor vuelva
+  a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
+  (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
+  abierto, y `set_setting` los rechaza); otros del cuadro de ajustes
+  seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
 - **Números de elemento**: cada elemento de biblioteca suministrado tiene un número según
   el esquema de numeración de su tipo (disciplina, zona, categoría, grupo, puntos de conexión,
@@ -155,6 +159,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio, como la que sigue a un git checkout o pull, solo lee los archivos cambiados desde entonces (todos los archivos salvo las páginas cuando cambió uno de los demás) y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+- **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
+  artículos que nada nombra, identificadores de estructura y códigos de página que
+  nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
+  propiedades que nada usa y valores de propiedades que ninguna definición explica (también los de una versión más reciente y de propiedades eliminadas);
+  `--dry_run false` los elimina en un solo paso de deshacer, y `--parts`, `--structure`,
+  `--translations`, `--schemes` y `--unknown false` dejan fuera un tipo. Lo que muestran las
+  páginas de una revisión se queda y se lista (`kept_for_revisions`).
+  `remove_resolved_state` elimina los mensajes de comprobación aceptados a los que ya no
+  corresponde ningún hallazgo de las comprobaciones integradas (los de comprobaciones
+  desactivadas o de plugins se quedan). `reorganize_project` guarda una copia de la carpeta
+  de proyecto a su lado (`<folder>.reorganized-<date>.bak`), reescribe cada archivo con la
+  organización y el formato actuales, elimina los archivos de páginas y registros que el
+  proyecto ya no tiene y ejecuta la comprobación de datos de `check_project_data`. En el
+  editor: Datos de proyecto › Mantenimiento del proyecto.
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e

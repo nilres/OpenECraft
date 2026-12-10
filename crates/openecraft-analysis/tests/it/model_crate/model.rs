@@ -157,3 +157,66 @@ fn move_before_by_finds_both_items_or_says_which_is_missing() {
     assert_eq!(move_before_by(&mut v, "a", Some("y"), at), Err("y".to_string()));
     assert_eq!(v, ["c", "a", "b"]);
 }
+
+/// F02.6: a page of a file written before pages kept a grid size has none of its own, and a
+/// page without one is written as before.
+#[test]
+fn a_page_without_a_stored_grid_size_loads_and_saves_as_before() {
+    let old: Page = serde_json::from_str(r#"{"id": 7, "name": "3", "scale": 2.0}"#).unwrap();
+    assert_eq!((old.grid, old.own_grid(), old.scale), (0.0, None, 2.0));
+    assert!(!serde_json::to_string(&old).unwrap().contains("grid"));
+    let mut pg = old.clone();
+    pg.grid = 8.0;
+    let text = serde_json::to_string(&pg).unwrap();
+    assert!(text.contains(r#""grid":8.0"#), "{text}");
+    let back: Page = serde_json::from_str(&text).unwrap();
+    assert_eq!(back.own_grid(), Some(8.0));
+    assert_eq!(back, pg);
+}
+
+/// F02.6: a stored size is checked where it is read: one that is none of the sizes a
+/// page can keep, not a number, or on a page that is no drawing gives the user's grid size.
+#[test]
+fn a_stored_grid_size_out_of_the_offered_sizes_gives_the_users() {
+    for text in [r#"{"grid": 1000000.0}"#, r#"{"grid": 0.000001}"#, r#"{"grid": -4.0}"#, r#"{"grid": 3.7}"#] {
+        let pg: Page = serde_json::from_str(text).unwrap();
+        assert_eq!(pg.own_grid(), None, "{text}");
+    }
+    let mut pg = Page { grid: f32::NAN, ..Page::default() };
+    assert_eq!(pg.own_grid(), None);
+    pg.grid = 8.0;
+    assert_eq!(pg.own_grid(), Some(8.0));
+    pg.kind = PageKind::Cover;
+    assert_eq!(pg.own_grid(), None);
+}
+
+/// F02.6: a page that becomes no drawing drops its grid size, so it does not come back hidden
+/// when the page is a drawing again.
+#[test]
+fn a_page_that_becomes_no_drawing_drops_its_grid_size() {
+    let mut pg = Page { grid: 8.0, ..Page::default() };
+    pg.set_kind(PageKind::Graphic);
+    assert_eq!(pg.own_grid(), Some(8.0));
+    pg.set_kind(PageKind::Cover);
+    assert_eq!((pg.kind, pg.grid), (PageKind::Cover, 0.0));
+    pg.set_kind(PageKind::Schematic);
+    assert_eq!(pg.own_grid(), None);
+}
+
+/// F02.6: a grid size no `f32` holds, `null` or an odd size is read as none, and a size the page
+/// cannot keep is never written: the file always opens again (a non-finite size would be `null`).
+#[test]
+fn a_grid_size_out_of_range_never_reaches_the_next_save() {
+    for text in [r#"{"grid": 1e39}"#, r#"{"grid": null}"#, r#"{"grid": 3.7}"#, r#"{"grid": -8.0}"#] {
+        let pg: Page = serde_json::from_str(text).unwrap();
+        assert_eq!(pg.grid, 0.0, "{text}");
+        let again: Page = serde_json::from_str(&serde_json::to_string(&pg).unwrap()).unwrap();
+        assert_eq!(again.grid, 0.0, "{text}");
+    }
+    for odd in [f32::INFINITY, f32::NAN, 3.7] {
+        let pg = Page { grid: odd, ..Page::default() };
+        let text = serde_json::to_string(&pg).unwrap();
+        assert!(!text.contains("grid"), "{text}");
+        assert_eq!(serde_json::from_str::<Page>(&text).unwrap().grid, 0.0);
+    }
+}

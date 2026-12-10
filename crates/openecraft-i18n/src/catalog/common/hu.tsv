@@ -4,6 +4,7 @@
 (no structure)	(nincs struktúra)
 (optional)	(nem kötelező)
 --json needs a JSON object	A --json JSON-objektumot vár
+2D view	2D nézet
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
@@ -146,6 +147,7 @@ DXF drawing	DXF-rajz
 Dark	Sötét
 Data portal	Adatportál
 Data type	Adattípus
+Datasheet	Adatlap
 Date	Dátum
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
@@ -187,6 +189,7 @@ Drag to turn the model	Húzással forgathatja a modellt
 Drawing	Rajz
 Drawings	Rajzok
 EMC clearance	EMC-távolság
+EPLAN macro	EPLAN makró
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
@@ -417,6 +420,7 @@ No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No rule {}	Nincs {} szabály
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
@@ -424,11 +428,13 @@ No station {}	Nincs {} állomás
 No such PV array	Nincs ilyen PV-mező
 No such building	Nincs ilyen épület
 No such level	Nincs ilyen szint
+No such object: {}	Nincs ilyen objektum: {}
 No such page	Nincs ilyen oldal
 No such roof	Nincs ilyen tető
 No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
+No title block named {}	Nincs {} nevű szövegmező
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 No wire with id {}	Nincs {} azonosítójú vezeték
@@ -486,6 +492,7 @@ Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
+Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
 Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
@@ -666,6 +673,7 @@ Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fáb
 Selection list	Választéklista
 Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
+Series	Sorozat
 Server	Szerver
 Service space	Szervizterület
 Settings	Beállítások
@@ -675,6 +683,7 @@ Short-circuit current	Rövidzárlati áram
 Short-circuit voltage	Rövidzárási feszültség
 Show history	Előzmények megjelenítése
 Show the logos of the catalogs	A katalógusok logóinak megjelenítése
+Show the page that was open last in the reopened project	Az újra megnyitott projektben a legutóbb nyitva lévő oldal megjelenítése
 Show the row after the column	A sor megjelenítése az oszlop után
 Side	Oldal
 Sign in	Bejelentkezés

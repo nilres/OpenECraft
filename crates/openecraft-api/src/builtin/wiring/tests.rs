@@ -236,7 +236,7 @@ fn ferrule_colour_code_is_set() {
 }
 
 /// The wiring commands that change the project through typed ops.
-const TYPED_HERE: [&str; 9] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
+const TYPED_HERE: [&str; 10] = ["renumber_wires", "set_wire_numbering", "mark_wire", "set_marking_scheme", "move_marking_column", "mark_mounted", "remove_old_mounting_marks", "remove_old_wiring_marks", "set_termination", "set_ferrules"];
 
 #[test]
 fn the_typed_wiring_commands_are_listed_and_have_a_context_body() {
@@ -285,6 +285,35 @@ fn the_typed_wiring_commands_make_typed_steps_that_undo() {
     stale.wiring_marks.push(openecraft_core::wiring::WiringMark { from: "-Z1:1".into(), to: "-Z1:2".into(), mark: Mark::Done, note: String::new(), color: String::new(), cross_section: String::new(), number: String::new() });
     let after = step(&p, &stale, "remove_old_wiring_marks", json!({}), true, &[]);
     assert!(after.wiring_marks.is_empty());
+}
+
+#[test]
+fn removing_old_mounting_marks_is_a_typed_step_that_keeps_the_marks_of_items_that_exist() {
+    use crate::builtin::step_testing::{changes, setup, step};
+    use openecraft_core::changes::Input;
+    use openecraft_core::mounting::MountingMark;
+    let (p, prj) = setup();
+    let id = prj.layout.enclosures.iter().flat_map(|e| &e.items).next().expect("the demo has panel items").id;
+    let mut stale = prj.clone();
+    let mark = |item| MountingMark { item, mark: Mark::Done, note: String::new(), x: 0.0, y: 0.0, part: String::new() };
+    stale.mounting_marks.extend([mark(id), mark(u64::MAX >> 12)]);
+    let after = step(&p, &stale, "remove_old_mounting_marks", json!({}), true, &[]);
+    assert_eq!(after.mounting_marks.iter().map(|m| m.item).collect::<Vec<_>>(), vec![id]);
+    assert!(changes(&p, &stale, "remove_old_mounting_marks", json!({})).contains(Input::Area("mounting_marks")));
+    let mut s = demo();
+    assert_eq!(run(&mut s, "remove_old_mounting_marks", json!({})).unwrap()["removed"], 0);
+}
+
+#[test]
+fn a_wire_is_found_by_its_ends_with_blanks_around_them_on_either_side() {
+    let mut w = Analysis::build(&demo().project().unwrap().clone()).wiring[0].clone();
+    let (from, to) = (w.from.clone(), w.to.clone());
+    assert!(ends_match(&w, &from, &to) && ends_match(&w, &to, &from));
+    assert!(ends_match(&w, &format!(" {from} "), &format!("{to} ")) && ends_match(&w, &format!(" {to}"), &from));
+    // Ends held with blanks match the names given without.
+    (w.from, w.to) = (format!(" {from} "), format!("{to} "));
+    assert!(ends_match(&w, &from, &to) && ends_match(&w, &to, &from));
+    assert!(!ends_match(&w, &from, &from) && !ends_match(&w, &format!("{from}x"), &to));
 }
 
 /// A project with an own labeling scheme `Mine` of the columns Material, Text and Count.
