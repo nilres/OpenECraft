@@ -9,6 +9,7 @@ A page named {} already exists	Stránka s názvem {} již existuje
 A page needs a name	Stránka musí mít název
 A segment cannot be moved below itself	Segment nelze přesunout pod sebe sama
 A segment needs two different nodes	Úsek potřebuje dva různé uzly
+A standard cannot hold {} yet: only {}	Norma zatím nemůže obsahovat {}: pouze {}
 A wire needs at least two points	Vodič potřebuje alespoň dva body
 A {} has no {}; it takes {}	{} nemá {}; přijímá {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid nebo custom
@@ -158,6 +159,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID konektoru (povinné, pokud se neodebírá)
 Connects two connection points with wires routed around symbols and other wires	Propojí dva přípojné body vodiči vedenými kolem symbolů a jiných vodičů
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Spojí dva porty stanic síťovým kabelem; stávající spojení na těchto portech se nahradí
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	Zkopíruje položku knihovny do jiné normy než General, jak ji projekt nyní řeší, nebo z jiné normy
 Copies function texts between the single-line diagram and the schematic where one side is empty	Zkopíruje texty funkcí mezi jednopólovým schématem a schématem zapojení tam, kde je jedna strana prázdná
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Zkopíruje prvky několikrát v pevné vzdálenosti; přístroje dostanou nová označení, svorky nová čísla
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Zkopíruje prvky s prvky na nich namontovanými na x / y na ploše, i jiné skříně; přístroje se vynechají (přístroj se umisťuje jen jednou)
@@ -273,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Kreslit zrcad
 Draw the junction as a connection dot; its routing stays	Kreslit T-kus jako spojovací bod; jeho vedení zůstává
 Draw wires in their colour	Kreslit vodiče v jejich barvě
 Draw wires to the connection points facing its free arms	Nakreslit vodiče k připojovacím bodům naproti jeho volným ramenům
-Drawing	Výkres
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Měřítko výkresu: skutečná délka na milimetr stránky, např. 50 pro 1 : 50 (velikosti tvarů, nové kóty)
 Draws a circuit from a description on a new page	Nakreslí obvod podle popisu na novou stránku
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Nakreslí vodič mezi dvěma přípojnými body, např. -K1:A1 do -S1:14 (#id:pin u nejednoznačných, název u potenciálů, 1, 2… u bodů bez označení)
@@ -361,6 +362,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Přehled jištění
 Gap between devices side by side	Mezera mezi přístroji vedle sebe
 Gap between the devices on the rail in mm	Mezera mezi přístroji na liště v mm
+General always comes last: {}	General je vždy poslední: {}
 Generates a report as table	Vytvoří výkaz jako tabulku
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Vygeneruje jednopólové schéma silových přístrojů schématu zapojení, které ho ještě nemají, na nové přehledové stránce za stránkou
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Vygeneruje program CNC plochy pro její stroj (ISO G-kód, Heidenhain, kód pro děrování nebo CSV)
@@ -425,6 +427,7 @@ Interruption points refer to: all (default), star, pairs or chain	Body přeruše
 Invalid answer of the plugin: {}	Neplatná odpověď pluginu: {}
 Invalid segment name: {}	Neplatný název segmentu: {}
 Invalid title block elements: {}	Neplatné prvky rohového razítka: {}
+Invalid value for {}: {}	Neplatná hodnota pro {}: {}
 It goes back by itself while nothing moves it forward	Vrací se sám, dokud jím nic nepohybuje vpřed
 Item id	ID prvku
 Item id of the frame	ID prvku rámečku
@@ -435,6 +438,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Zachovat stupeň krytí: výměník tepla nebo chladicí jednotka místo filtračních ventilátorů
 Key figures of the project and a list of its device tags	Klíčové ukazatele projektu a seznam jeho označení přístrojů
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Klíčové ukazatele projektu: stránky, symboly, vodiče, přístroje, artikly, kabely a výsledky kontrol
+Key of the item: its name; project for the plot style table	Klíč položky: její název; project pro tabulku stylů tisku
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Klíč vedeného prvku: označení kabelu, hose:od|do trubky, od|do vodiče
 Key, e.g. user.coupling_relay	Klíč, např. user.coupling_relay
 Key, e.g. user.customer_code	Klíč, např. user.customer_code
@@ -442,6 +446,7 @@ Keys of the routes, comma separated (all if missing)	Klíče tras oddělené č�
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Deska KiCad (obsah souboru .kicad_pcb): její obrys určuje velikost artiklu
 KiCad netlist of the board: the content of its .net export	Seznam sítí KiCad desky (obsah souboru .net)
 KiCad symbol library: the content of a .kicad_sym	Knihovna symbolů KiCad (obsah souboru .kicad_sym)
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Druh položky knihovny, kterou může norma obsahovat: plot_frame, macro, page_template nebo plot_style_table
 Kind: machining, punching or busbar	Druh: machining, punching nebo busbar
 Known length of the cable in m (taken instead of the 3D route)	Známá délka kabelu v m (použije se místo 3D trasy)
 Label shown when the value is asked for	Popisek zobrazený při dotazu na hodnotu
@@ -474,6 +479,7 @@ Length of a shield pigtail in mm	Délka pigtailu stínění v mm
 Letter-code class (list_letter_codes), e.g. relay	Třída písmenného kódu (list_letter_codes), např. relay
 Library id or customer rule set name to no longer verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se již nemá ověřovat
 Library id or customer rule set name to verify against	ID knihovny nebo název zákaznické sady pravidel, podle které se má ověřovat
+Library items	Položky knihovny
 Library the symbols are listed under (default: KiCad)	Knihovna, pod kterou jsou symboly uvedeny (výchozí: KiCad)
 Line in the source language	Řádek ve zdrojovém jazyce
 Line-to-line voltage in V	Sdružené napětí ve V
@@ -507,6 +513,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Vypíše prvky rozvržení rozváděče v pořadí montáže s místem, velikostí, artiklem a stavem montáže
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Vypíše schémata popisování pro programy pro popisování (vestavěná a projektová) a vybrané schéma
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Vypíše třídy písmenných kódů s písmeny jejich symbolů a jejich kódem v systému projektu
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Vypíše položky knihovny projektu s druhem, klíčem, ID a hashem obsahu; hash se mění s každou změnou položky, včetně přejmenování, pokud položka obsahuje svůj název
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Vypíše montážní roviny rozváděčů s jejich plochami, plechy a distančními sloupky
 Lists the page templates (built-in and the project's own)	Vypíše šablony stránek (vestavěné i vlastní šablony projektu)
 Lists the pages of the project	Vypíše stránky projektu
@@ -664,9 +671,9 @@ No routed wire {} – {}	Žádný vedený vodič {} – {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
 No rule library or rule set {}	Žádná knihovna pravidel ani sada pravidel {}
-No rule {}	Žádné pravidlo {}
 No safety function {}	Žádná bezpečnostní funkce {}
 No source {}	Žádný zdroj {}
+No standard of the project has {} {}	Žádná norma projektu nemá {} {}
 No standard size of {} holds the layout of {}	Žádná standardní velikost {} nepojme rozvržení {}
 No terminal strip {}	Žádná svorkovnice {}
 No text with id {}	Žádný text s ID {}
@@ -674,8 +681,8 @@ No three wires meet at {} / {} mm: give the direction of the stem	V {} / {} mm s
 No title block named {}	Žádné rohové razítko s názvem {}
 No transformer: set {} first	Žádný transformátor: nejprve nastavte {}
 No wire at {} / {} mm	V místě {} / {} mm není žádný vodič
-No wire with id {}	Žádný vodič s ID {}
 No work area named {}	Žádná pracovní oblast s názvem {}
+No {} {} is pinned	Žádné {} {} není připnuto
 Node name or id	Název nebo ID uzlu
 Node {} exists already	Uzel {} již existuje
 Nodes to pass in this order, comma separated	Uzly, kterými se má projít v tomto pořadí, oddělené čárkou
@@ -683,6 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Jmenovitá světlost, např. 8 mm nebo DN25
 None of the items is an interruption point	Žádný z prvků není bod přerušení
 Not a colour (#RRGGBB): {}	Není barva (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Nejde o průřez: {} (např. 1.5 mm²)
+Not a name of a standard: {} (letters, digits, _ - . only)	Není název normy: {} (jen písmena, číslice, _ - .)
 Not a valid safety function: {}	Neplatná bezpečnostní funkce: {}
 Note, e.g. what the problem is	Poznámka, např. v čem je problém
 Nothing to copy: devices are placed once	Nic ke kopírování: přístroje se umisťují jen jednou
@@ -709,10 +717,12 @@ One row per printed label instead of a count	Jeden řádek na každý vytištěn
 Only devices on these pages (names separated by commas)	Pouze přístroje na těchto stránkách (názvy oddělené čárkami)
 Only doors and windows open	Otevírají se jen dveře a okna
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Jen pro stránky tohoto typu: schematic, cover, report, mounting, overview, graphic nebo document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Jen pro tento druh položky knihovny (např. plot_frame): samotné general mu dá jen General, prázdné pořadí jej vrátí k seznamu projektu
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo
+Only the items of this kind, e.g. part, symbol or title_block	Jen položky tohoto druhu, např. part, symbol nebo title_block
 Only the pages of this work area (list_structure)	Jen stránky této pracovní oblasti (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Jen nastavení z této úrovně: default, company, workstation, user nebo project
 Only these identifying letters (separated by commas, e.g. K,Q)	Pouze tato identifikační písmena (oddělená čárkami, např. K,Q)
@@ -783,6 +793,7 @@ Pass ids or pages	Zadejte ID nebo stránky
 Path function text: function text of the functions in its column that have none	Text funkce cesty: text funkce pro funkce v jeho sloupci, které žádný nemají
 Pin designation	Označení pinu
 Pin designation to put it before; without it: at the end	Označení pinu, před který ho umístit; bez něj: na konec
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Připne položku knihovny k normě ze seznamu jejího druhu, aby se její klíč řešil odtud bez ohledu na to, co stojí před ní
 Placed by hand: X offset of its first contact from the insertion point in mm	Umístěno ručně: posun X prvního kontaktu od vkládacího bodu v mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Umístěno ručně: posun Y prvního kontaktu od vkládacího bodu v mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Hodnoty zástupných symbolů KEY=hodnota; KEY2=hodnota (může používat {OPTION})
@@ -880,6 +891,7 @@ Remove unused definitions (default: false)	Odebrat nepoužívané definice (výc
 Removes a control point of the route of a wire, cable or tube, or all of them	Odstraní průchozí bod trasy vodiče, kabelu nebo trubky, nebo všechny
 Removes a copper bar	Odebere měděnou přípojnici
 Removes a layer; its items move to the default layer	Odstraní vrstvu; její objekty se přesunou do výchozí vrstvy
+Removes a library item from a standard other than General	Odebere položku knihovny z jiné normy než General
 Removes a mounting plane with everything mounted on it	Odebere montážní rovinu se vším, co je na ní namontováno
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Odebere uzel (s jeho úseky a umístěními), úsek, umístění, obrys, vodič pospojování nebo příslušenství
 Removes a parameter or formula of the template	Odebere parametr nebo vzorec šablony
@@ -912,6 +924,7 @@ Report blocks and report schemes	Bloky výkazů a schémata výkazů
 Report name as shown by list_reports	Název výkazu, jak jej zobrazuje list_reports
 Report scheme: its filter, sort order and columns	Schéma výkazu: jeho filtr, řazení a sloupce
 Reserves space over the mounting plate: kept free of routes, or for one class only	Rezervuje prostor nad montážní deskou: bez tras, nebo jen pro jednu třídu
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Řeší kolizi čísel klientů před sloučením: pokud druhá strana vzala také číslo klienta této pracovní kopie, tato kopie vezme nové číslo a přečísluje své objekty a vlastní vlastnosti, které báze sloučení nemá, se všemi odkazy na ně; opuštěné číslo se zapíše na tomto počítači, aby programy, které s ním ještě pracují, přestaly ukládat (ne pro dělené projekty); výsledek uvádí změněná ID (resolve_client_clash příkazové řádky čte obě strany z gitu)
 Rest (mm)	Zbytek (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Vrátí nativní makro složené z prvků stránky (makro okna) nebo z celé stránky (makro stránky) s definicemi symbolů, přístroji, kabely a artikly, které používá
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Vrátí program, který PLC v simulaci vykonává (strukturovaný text), jeho dobu cyklu, vstupy a výstupy, které může jmenovat, a co je v něm špatně
@@ -971,6 +984,7 @@ Sets the shield and the outer diameter of a cable	Nastaví stínění a vnějš�
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Nastaví zdrojový jazyk textů projektu a cílové jazyky (kódy ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Nastaví rezervní svorky svorkovnice a zda se její příslušenství doplní automaticky
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Nastaví razítko kreslené přes všechny stránky podle stavu revizního procesu (např. NÁVRH); bez parametrů razítko zobrazí
+Sets the standards of the project in their order; General always comes last and may only be named there	Nastaví normy projektu v jejich pořadí; General je vždy poslední a smí být uvedena jen tam
 Sets the title block of all pages that do not choose one, or of the pages of one type	Nastaví razítko všech stránek, které žádné nevybírají, nebo stránek jednoho typu
 Sets the translation of a line of the project texts (empty removes it)	Nastaví překlad řádku textů projektu (prázdný jej odebere)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Nastaví barvu a průřez vodičů pro sítě bez definovaného potenciálu (prázdné = žádné)
@@ -1007,6 +1021,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	Zobrazí pravidla 3D vedení a změní zadaná: rastr, odstup, faktor volného vedení, oddělení, poloměry ohybu, délky řezu, rezervy
 Shows the rules of the field cable planning and changes those given	Zobrazí pravidla plánování polních kabelů a změní zadaná
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Zobrazí nastavení kontroly projektu: vypnuté kontroly, změněné úrovně hlášení a přijatá hlášení
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Zobrazí normy projektu v jejich pořadí, seznamy jednotlivých druhů, připnuté položky a kolik položek každá norma obsahuje
+Shows which standard a key of a library item resolves from and which standards have it	Zobrazí, ze které normy se klíč položky knihovny řeší a které normy jej mají
 Side of the plug the cable leaves: socket or pin (default: socket)	Strana konektoru, ze které vychází kabel: socket nebo pin (výchozí: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Strana racku, ze které se díl montuje: front (výchozí) nebo rear (na zadní profily)
 Side the connection comes from: left, right, up or down (default up)	Strana, odkud spojení přichází: left, right, up nebo down (výchozí up)
@@ -1036,6 +1052,7 @@ Smallest web between holes	Nejmenší můstek mezi otvory
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Seřadí stránky podle jejich označení v rámci oddílů: podle úrovní stromu stránek (bez nich podle všech aspektů), podle kódů aspektu stránky v pořadí jejich definice, poté podle čísla stránky
 Spare terminals at the end of the strip	Rezervní svorky na konci svorkovnice
 Springback in percent of the angle	Odpružení v procentech úhlu
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Normy oddělené čárkami, vyhrává první shoda, např. acme, nfpa; prázdné: jen General; názvy se píší malými písmeny a obsahují jen písmena, číslice, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Začít znovu na každé stránce, jejíž označení (struktura a druh dokumentu) se liší od předchozí stránky
 Start and end are the same connection point	Začátek a konec jsou stejný přípojný bod
 Start and end point of the line	Počáteční a koncový bod čáry
@@ -1092,6 +1109,7 @@ Text when the revision is approved but not released	Text, když je revize schvá
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Text, dokud je revize návrhem nebo ještě nic není uvolněno (zástupné symboly povoleny; prázdné: žádný)
 Text while a revision is in review or was rejected	Text, dokud je revize v kontrole nebo byla zamítnuta
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Text; zástupné symboly jako {page} nebo {prop:Name} se doplní při vykreslení
+The ID this computer has in the project, as its entry in the client table holds it	ID tohoto počítače v projektu, jak je uvádí jeho záznam v tabulce klientů
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Ramena rohu jsou jeden svislý a jeden vodorovný směr, např. down left, nikoli {}
 The cable definition line crosses no wire	Čára definice kabelu nekříží žádný vodič
 The cable definition line has no length	Čára definice kabelu nemá délku
@@ -1100,6 +1118,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Třídy se smějí překrývat (žádná kolize)
 The configuration (JSON)	Konfigurace (JSON)
 The copies would leave the page	Kopie by opustily stránku
+The counters this computer kept for the project, by client number	Čítače, které si tento počítač pro projekt uchoval, podle čísla klienta
 The counting step must be at least 1	Krok číslování musí být alespoň 1
 The cycle time has to be between 1 and 10000 ms	Doba cyklu musí být mezi 1 a 10000 ms
 The devices do not fit onto rail {}	Přístroje se nevejdou na lištu {}
@@ -1109,23 +1128,36 @@ The feedback (CSV with header or JSON)	Zpětné hlášení (CSV se záhlavím ne
 The file the new revision was read from, to link instead (default: the linked file stays)	Soubor, ze kterého byla načtena nová revize, který se má propojit místo původního (výchozí: propojený soubor zůstane)
 The first page number must not be negative	První číslo stránky nesmí být záporné
 The format xlsx needs a path	Formát xlsx vyžaduje cestu
+The items of General are the project's own: edit them where they are	Položky General patří projektu: upravte je tam, kde jsou
 The items would leave the page	Prvky by opustily stránku
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Klíč projektu v záznamu tohoto počítače, pod kterým se zapisují opuštěná čísla (výchozí: projekt, ke kterému patří ID počítače)
 The length must not be negative	Délka nesmí být záporná
+The library items of the project with their IDs and content hashes	Položky knihovny projektu s jejich ID a hashi obsahu
 The line of a crossing is vertical or horizontal, not {}	Čára křížení je vertical nebo horizontal, nikoli {}
 The linked file, relative to the project folder or absolute	Propojený soubor, relativní ke složce projektu nebo absolutní
 The message text, kept for the list of accepted messages	Text hlášení, uchovaný pro seznam přijatých hlášení
 The name must not be empty	Název nesmí být prázdný
 The number of copies must be between 1 and 100	Počet kopií musí být mezi 1 a 100
 The number of cores must be from 1 to 60	Počet žil musí být od 1 do 60
+The ordered standards of the project that library items are looked up in, first match down to General	Seřazené normy projektu, ve kterých se hledají položky knihovny, první shoda až po General
 The page is released	Stránka je uvolněna
 The plinth height must not be negative	Výška soklu nesmí být záporná
 The plot frame {} is in use	Rámeček výkresu {} se používá
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Rámeček výkresu {} používají stránky {}: po této změně by jej neměla žádná norma projektu
 The plugin program did not answer within {} s and was stopped	Program pluginu neodpověděl do {} s a byl ukončen
 The plugin program failed: {}	Program pluginu selhal: {}
 The program as Structured Text	Program jako strukturovaný text
 The project has no letter codes: choose a scheme or set the codes of the classes	Projekt nemá písmenné kódy: zvolte systém nebo nastavte kódy tříd
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Projekt báze sloučení jako JSON souboru projektu (žádný: nic nebylo sdíleno)
+The project of the other side, as the JSON of a project file	Projekt druhé strany jako JSON souboru projektu
 The reference drawing {} has no layer {}	Referenční výkres {} nemá vrstvu {}
 The rotation must be 0, 90, 180 or 270	Otočení musí být 0, 90, 180 nebo 270
+The standard to copy it from (default: the one it resolves from)	Norma, ze které kopírovat (výchozí: ta, ze které se řeší)
+The standard to copy it into	Norma, do které kopírovat
+The standard to remove it from	Norma, ze které odebrat
+The standard {} has no {} {}	Norma {} nemá {} {}
+The standard {} is not in the list of {}: {}	Norma {} není v seznamu {}: {}
+The standard; empty takes the pin back	Norma; prázdné zruší připnutí
 The straight line of a crossing: vertical or horizontal (default vertical)	Přímá čára křížení: vertical nebo horizontal (výchozí vertical)
 The text height must be at least 0.5 mm	Výška textu musí být alespoň 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Doba pohybu musí být mezi 0,01 a 3600 s
@@ -1185,6 +1217,8 @@ Unknown insulation: {}	Neznámá izolace: {}
 Unknown jump style: {}	Neznámý styl přeskoku: {}
 Unknown jumper kind: {}	Neznámý druh propojky: {}
 Unknown jumping wire: {}	Neznámý přeskakující vodič: {}
+Unknown kind of library item: {} (kinds: {})	Neznámý druh položky knihovny: {} (druhy: {})
+Unknown kind of library item: {} (one of {})	Neznámý druh položky knihovny: {} (jeden z {})
 Unknown kind of mounting plane: {}	Neznámý druh montážní roviny: {}
 Unknown kind: {}	Neznámý druh: {}
 Unknown labels: {}	Neznámé popisky: {}
@@ -1195,7 +1229,6 @@ Unknown marker category: {}	Neznámá kategorie popisu: {}
 Unknown material: {}	Neznámý materiál: {}
 Unknown medium: {}	Neznámé médium: {}
 Unknown method {}	Neznámá metoda {}
-Unknown node: {}	Neznámý uzel: {}
 Unknown numbering scheme: {}	Neznámé schéma číslování: {}
 Unknown object class: {}	Neznámá třída objektu: {}
 Unknown order: {}	Neznámé pořadí: {}
@@ -1209,7 +1242,6 @@ Unknown preset: {}	Neznámá předvolba: {}
 Unknown program format {}	Neznámý formát programu {}
 Unknown prompt: {}	Neznámý prompt: {}
 Unknown segment kind: {}	Neznámý druh úseku: {}
-Unknown segment: {}	Neznámý úsek: {}
 Unknown separator: {}	Neznámý oddělovač: {}
 Unknown shield ends: {}	Neznámé konce stínění: {}
 Unknown side of a rack: {} (front or rear)	Neznámá strana racku: {} (front nebo rear)

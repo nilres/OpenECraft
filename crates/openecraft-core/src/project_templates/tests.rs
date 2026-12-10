@@ -88,6 +88,19 @@ fn direct_on_line_is_sized_from_the_motor_power() {
 }
 
 #[test]
+fn the_standards_keep_their_placeholders_like_the_page_templates() {
+    let mut t = builtin("Motor starter direct on line").unwrap();
+    let template = crate::page_templates::PageTemplate { name: "Drive".into(), description: "Drive {MOTOR}".into(), ..Default::default() };
+    t.page_templates.push(template.clone());
+    t.standards.libraries.entry("iec".into()).or_default().page_template.push(template);
+    t.standards.order = vec!["iec".into()];
+    let prj = instantiate(&t, "", "", &given(&[("MOTOR", "Conveyor 2")])).unwrap();
+    assert_eq!(prj.page_templates.last().unwrap().description, "Drive {MOTOR}");
+    assert_eq!(prj.standards.libraries["iec"].page_template[0].description, "Drive {MOTOR}");
+    assert_eq!(prj.standards.order, ["iec"]);
+}
+
+#[test]
 fn started_projects_pass_the_checks() {
     for name in ["Motor starter direct on line", "Motor starter star-delta", "Motor starter reversing"] {
         let t = builtin(name).unwrap();
@@ -159,7 +172,7 @@ fn templates_are_kept_in_a_folder() {
     assert_eq!(found[0].1.template, t.template, "parameters and formulas kept");
     assert!(errors[0].contains("broken.oec"), "{errors:?}");
     // A template of a newer format is not offered.
-    let newer = t.to_json().replacen(&format!("\"format\": {},", crate::model::FORMAT), &format!("\"format\": {},", crate::model::FORMAT + 1), 1);
+    let newer = t.to_json().replacen(&format!("\"format\": {},", crate::model::FORMAT), &format!("\"format\": {},", crate::model::NEWEST_FORMAT + 1), 1);
     std::fs::write(dir.join("newer.oec"), newer).unwrap();
     let (found, errors) = read_folder(&dir);
     assert_eq!(found.len(), 1);

@@ -59,6 +59,7 @@ pub mod spatial;
 pub mod storage;
 pub mod store;
 pub mod subproject;
+pub mod transfer;
 pub mod svg;
 pub mod symbol_image;
 pub mod tables;

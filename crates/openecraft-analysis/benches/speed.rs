@@ -1,4 +1,5 @@
-//! Speed budgets of `docs/architecture.md` ("Benchmarks"): measures opening, an edit with
+//! Speed budgets of `docs/architecture.md` ("Benchmarks"): measures opening (also of a project
+//! folder with the open cache), an edit with
 //! the analysis refresh, drawing and switching a page and the full checks on the benchmark projects of
 //! `sample::bench_project` and fails when one is over its budget.
 //!
@@ -20,10 +21,11 @@ use openecraft_core::render::{draw_page, Draw, Ink, Opts, VAnchor};
 use openecraft_core::symbols::Anchor;
 use openecraft_jobs::Runner;
 use openecraft_session::session::Session;
-use openecraft_core::sample::{bench_project, BENCH_SIZES};
+use openecraft_core::sample::{bench_project, BENCH_SEED, BENCH_SIZES};
+use openecraft_core::store::cache::{self, Context};
+use openecraft_core::store::layout::with_open_cache;
+use openecraft_core::store::{ProjectFolderStore, ProjectStore};
 use std::time::Instant;
-
-const SEED: u64 = 2026;
 
 /// `target_ms`: the budget of `docs/architecture.md` (None: the document names none); only
 /// reported, as the editor does not reach it yet. `limit_ms`: what CI enforces for 1,000 and
@@ -36,6 +38,9 @@ struct Budget {
 }
 
 const OPEN: Budget = Budget { name: "open", target_ms: Some(1000.0), limit_ms: [40_000.0, 400_000.0] };
+const FOLDER_MISS: Budget = Budget { name: "open folder, cache written", target_ms: None, limit_ms: [120_000.0, 1_200_000.0] };
+const FOLDER_HIT: Budget = Budget { name: "open folder from its cache", target_ms: Some(1000.0), limit_ms: [30_000.0, 300_000.0] };
+const FOLDER_SAVE: Budget = Budget { name: "save folder, cache written", target_ms: None, limit_ms: [180_000.0, 1_800_000.0] };
 const EDIT: Budget = Budget { name: "edit + analysis refresh", target_ms: Some(100.0), limit_ms: [30_000.0, 200_000.0] };
 const EDIT_FRAME_WORKER: Budget = Budget { name: "edit frame, analysis on worker", target_ms: Some(100.0), limit_ms: [30_000.0, 200_000.0] };
 const EDIT_FRAME_INLINE: Budget = Budget { name: "edit frame, analysis inline", target_ms: None, limit_ms: [60_000.0, 400_000.0] };
@@ -89,6 +94,34 @@ fn report(pages: usize, size: usize, b: &Budget, ms: f64) -> bool {
     ms <= limit
 }
 
+/// A project folder of `prj` opened and saved the way the published builds do (built with a build ID: with
+/// the open cache, `store::cache`): opened from its files, which writes the cache, opened from the cache, and
+/// saved whole, which writes it again. The files only, without the analysis.
+fn folder_budgets(pages: usize, size: usize, runs: usize, prj: &Project) -> bool {
+    let dir = std::env::temp_dir().join(format!("openecraft-speed-{}-{pages}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let manifest = dir.join("Bench.oecproj");
+    ProjectFolderStore::create(&manifest, prj).expect("project folder");
+    let cached = || std::fs::read_dir(dir.join(cache::DIR)).is_ok_and(|mut d| d.any(|e| e.is_ok_and(|e| e.file_name().to_string_lossy().ends_with(".bin"))));
+    let ok = with_open_cache(Context::new(b"speed", "speed build"), || {
+        let open = || drop(ProjectFolderStore::open(&manifest).expect("open").load().expect("load"));
+        let mut ok = report(pages, size, &FOLDER_MISS, median_ms(runs, || {
+            let _ = std::fs::remove_dir_all(dir.join(cache::DIR));
+            open();
+        }));
+        assert!(cached(), "an open of the files writes the open cache");
+        ok &= report(pages, size, &FOLDER_HIT, median_ms(runs, open));
+        ok &= report(pages, size, &FOLDER_SAVE, median_ms(runs, || {
+            let _ = std::fs::remove_dir_all(dir.join(cache::DIR));
+            ProjectFolderStore::open(&manifest).expect("open").save(prj).expect("save");
+        }));
+        assert!(cached(), "a save writes the open cache");
+        ok
+    });
+    let _ = std::fs::remove_dir_all(&dir);
+    ok
+}
+
 /// Moves one symbol and refreshes the session the way a frame of the editor does after an edit (typed ops, known
 /// change set), then polls frames until the analysis and the checks are done. Gives the longest time the UI
 /// thread spent in one frame, the structure and the checks run apart on a worker (`checks_on_worker`) or in
@@ -129,9 +162,10 @@ fn main() {
     for (size, pages) in sizes {
         // The large project takes minutes per run: one run each, the small ones a median.
         let runs = |n: usize| if pages > 2000 { 1 } else { n };
-        let mut prj = bench_project(pages, SEED);
+        let mut prj = bench_project(pages, BENCH_SEED);
         let json = prj.to_json();
         ok &= report(pages, size, &OPEN, median_ms(runs(3), || drop(Analysis::build(&Project::from_json(&json).expect("project")))));
+        ok &= folder_budgets(pages, size, runs(3), &prj);
 
         // After every edit the ids of the devices and of the structure levels are synced: a project that is current must cost little.
         prj.sync_device_ids();
@@ -154,12 +188,7 @@ fn main() {
         // and checks in the frame. The longest frame of either is the time the window is blocked.
         let plugins = Plugins::new(Vec::<String>::new());
         let mut session = Session::new(prj.clone(), None);
-        session.refresh(&plugins, false);
-        while session.opening().is_some() {
-            session.opening_shown();
-            std::thread::sleep(std::time::Duration::from_millis(10));
-            session.refresh(&plugins, false);
-        }
+        session.wait_opened(&plugins);
         ok &= report(pages, size, &SNAPSHOT, median_ms(runs(5), || drop((session.prj.clone(), session.queries().clone(), session.analysis.routing.clone()))));
         ok &= report(pages, size, &EDIT_FRAME_WORKER, longest_frame(&mut session, &plugins, runs(5), true));
         ok &= report(pages, size, &EDIT_FRAME_INLINE, longest_frame(&mut session, &plugins, runs(3), false));

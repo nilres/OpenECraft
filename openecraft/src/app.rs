@@ -74,6 +74,7 @@ mod integration_ui;
 mod languages_ui;
 mod config_ui;
 mod templates_ui;
+mod transfer_ui;
 mod wizard_ui;
 mod drawing_ui;
 mod electrical_ui;
@@ -1136,6 +1137,7 @@ impl App {
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.forms_ui.forget_typed(self.current);
+        self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -1251,8 +1253,7 @@ impl App {
             return;
         }
         self.session.page = page;
-        self.editor.cancel();
-        self.editor.selection.clear();
+        self.editor.leave_page();
         let pane = self.page_pane_id();
         if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);
@@ -1393,6 +1394,8 @@ impl App {
         self.shell.sides.switch(self.workspace, w, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        // The windows got new ids: the focus orders them again.
+        self.projects.forget_raised();
         self.workspace = w;
         self.ribbon.follow_workspace(w);
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
@@ -1407,6 +1410,7 @@ impl App {
         crate::dock::reset(self.workspace, &mut self.dock, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        self.projects.forget_raised();
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
     }
 
@@ -1699,6 +1703,7 @@ impl eframe::App for App {
         }
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
+        self.run_delete_request(&ctx);
         self.cross_select_frame();
         self.session.index = idx;
         self.windows(&ctx);
@@ -1883,5 +1888,7 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
     archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
 }
 
+#[cfg(test)]
+mod test_steps;
 #[cfg(test)]
 mod tests;

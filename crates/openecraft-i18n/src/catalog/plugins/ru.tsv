@@ -9,6 +9,7 @@ A page named {} already exists	Лист с именем {} уже существ
 A page needs a name	Странице нужно имя
 A segment cannot be moved below itself	Сегмент нельзя переместить под самого себя
 A segment needs two different nodes	Для участка требуются два разных узла
+A standard cannot hold {} yet: only {}	Стандарт пока не может содержать {}: только {}
 A wire needs at least two points	Проводу нужны как минимум две точки
 A {} has no {}; it takes {}	{} не имеет {}; принимает {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid или custom
@@ -158,6 +159,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	ID коннектора (обязательно, кроме удаления)
 Connects two connection points with wires routed around symbols and other wires	Соединяет две точки подключения проводами в обход символов и других проводов
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Соединяет два порта станций сетевым кабелем; существующие соединения на этих портах заменяются
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копирует элемент библиотеки в стандарт, отличный от General, как его сейчас находит проект, или из другого стандарта
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копирует тексты функций между однолинейной схемой и схемой, если на одной из них текст пуст
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копирует элементы несколько раз с фиксированным шагом; устройства получают новые обозначения, клеммы – новые номера
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копирует элементы вместе с установленными на них элементами в x / y на поверхности, также другого корпуса; устройства пропускаются (устройство размещается только один раз)
@@ -273,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Рисова�
 Draw the junction as a connection dot; its routing stays	Рисовать узел как точку соединения; его маршрут сохраняется
 Draw wires in their colour	Рисовать провода их цветом
 Draw wires to the connection points facing its free arms	Провести провода к точкам подключения напротив его свободных плеч
-Drawing	Чертёж
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб чертежа: реальная длина на миллиметр листа, например 50 для 1 : 50 (размеры фигур, новые размерные линии)
 Draws a circuit from a description on a new page	Рисует цепь по описанию на новом листе
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Рисует провод между двумя точками подключения, например от -K1:A1 к -S1:14 (#id:pin для неоднозначных, имя для потенциалов, 1, 2… для точек без обозначения)
@@ -361,6 +362,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Обзор предохранителей
 Gap between devices side by side	Зазор между соседними устройствами
 Gap between the devices on the rail in mm	Зазор между устройствами на рейке в мм
+General always comes last: {}	General всегда последний: {}
 Generates a report as table	Создаёт отчёт в виде таблицы
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Создаёт однолинейную схему для силовых устройств схемы, у которых её ещё нет, на новом обзорном листе после заданного листа
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Создаёт программу ЧПУ поверхности для её станка (ISO G-код, Heidenhain, код пробивки или CSV)
@@ -425,6 +427,7 @@ Interruption points refer to: all (default), star, pairs or chain	Точки р�
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
+Invalid value for {}: {}	Недопустимое значение для {}: {}
 It goes back by itself while nothing moves it forward	Оно возвращается само, пока ничто не двигает его вперёд
 Item id	ID элемента
 Item id of the frame	Идентификатор элемента рамки
@@ -435,6 +438,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Сохранить степень защиты: теплообменник или холодильный агрегат вместо вентиляторов с фильтром
 Key figures of the project and a list of its device tags	Ключевые показатели проекта и список обозначений его устройств
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключевые показатели проекта: листы, символы, провода, устройства, изделия, кабели и результаты проверок
+Key of the item: its name; project for the plot style table	Ключ элемента: его имя; project для таблицы стилей печати
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ проложенного элемента: обозначение кабеля, hose:от|до для трубки, от|до для провода
 Key, e.g. user.coupling_relay	Ключ, например user.coupling_relay
 Key, e.g. user.customer_code	Ключ, например user.customer_code
@@ -442,6 +446,7 @@ Keys of the routes, comma separated (all if missing)	Ключи трасс че�
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Плата KiCad (содержимое файла .kicad_pcb): её контур задаёт размер изделия
 KiCad netlist of the board: the content of its .net export	Список цепей KiCad платы (содержимое файла .net)
 KiCad symbol library: the content of a .kicad_sym	Библиотека символов KiCad (содержимое файла .kicad_sym)
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Вид элемента библиотеки, который может содержать стандарт: plot_frame, macro, page_template или plot_style_table
 Kind: machining, punching or busbar	Тип: machining, punching или busbar
 Known length of the cable in m (taken instead of the 3D route)	Известная длина кабеля в m (берётся вместо 3D-трассы)
 Label shown when the value is asked for	Надпись, показываемая при запросе значения
@@ -474,6 +479,7 @@ Length of a shield pigtail in mm	Длина косички экрана в мм
 Letter-code class (list_letter_codes), e.g. relay	Класс буквенного кода (list_letter_codes), напр. relay
 Library id or customer rule set name to no longer verify against	ID библиотеки или имя набора правил заказчика, по которому больше не выполняется проверка
 Library id or customer rule set name to verify against	ID библиотеки или имя набора правил заказчика, по которому выполняется проверка
+Library items	Элементы библиотеки
 Library the symbols are listed under (default: KiCad)	Библиотека, в которой перечисляются символы (по умолчанию: KiCad)
 Line in the source language	Строка на исходном языке
 Line-to-line voltage in V	Линейное напряжение в V
@@ -507,6 +513,7 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Выводит список элементов компоновки шкафа в порядке монтажа с местом, размером, изделием и состоянием монтажа
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Выводит список схем маркировки для программ маркировки (встроенных и проекта) и выбранную схему
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the pages of the project	Выводит список листов проекта
@@ -664,9 +671,9 @@ No routed wire {} – {}	Нет проложенного провода {} – {
 No routing path or reservation {}	Нет пути прокладки или резервирования {}
 No rule for {} and {}	Нет правила для {} и {}
 No rule library or rule set {}	Нет библиотеки правил или набора правил {}
-No rule {}	Нет правила {}
 No safety function {}	Нет функции безопасности {}
 No source {}	Нет источника {}
+No standard of the project has {} {}	Ни в одном стандарте проекта нет {} {}
 No standard size of {} holds the layout of {}	Ни один стандартный размер {} не вмещает компоновку {}
 No terminal strip {}	Нет клеммной колодки {}
 No text with id {}	Нет текста с идентификатором {}
@@ -674,8 +681,8 @@ No three wires meet at {} / {} mm: give the direction of the stem	В точке 
 No title block named {}	Нет основной надписи с именем {}
 No transformer: set {} first	Нет трансформатора: сначала задайте {}
 No wire at {} / {} mm	В точке {} / {} мм нет провода
-No wire with id {}	Нет провода с ID {}
 No work area named {}	Нет рабочей области с именем {}
+No {} {} is pinned	{} {} не закреплён
 Node name or id	Имя или идентификатор узла
 Node {} exists already	Узел {} уже существует
 Nodes to pass in this order, comma separated	Узлы для прохождения в этом порядке, через запятую
@@ -683,6 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Условный проход, например 
 None of the items is an interruption point	Ни один из элементов не является точкой разрыва
 Not a colour (#RRGGBB): {}	Не цвет (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Не является сечением: {} (например 1.5 mm²)
+Not a name of a standard: {} (letters, digits, _ - . only)	Не имя стандарта: {} (только буквы, цифры, _ - .)
 Not a valid safety function: {}	Недопустимая функция безопасности: {}
 Note, e.g. what the problem is	Примечание, например в чём проблема
 Nothing to copy: devices are placed once	Нечего копировать: устройства размещаются только один раз
@@ -709,10 +717,12 @@ One row per printed label instead of a count	Одна строка на кажд
 Only devices on these pages (names separated by commas)	Только устройства на этих листах (имена через запятую)
 Only doors and windows open	Открываются только двери и окна
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Только для листов этого типа: schematic, cover, report, mounting, overview, graphic или document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
+Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
@@ -783,6 +793,7 @@ Pass ids or pages	Укажите идентификаторы или листы
 Path function text: function text of the functions in its column that have none	Текст функции пути: текст функции для функций в его столбце, у которых нет собственного
 Pin designation	Обозначение контакта
 Pin designation to put it before; without it: at the end	Обозначение контакта, перед которым его поставить; без него: в конец
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Закрепляет элемент библиотеки за стандартом из списка его вида, чтобы его ключ находился там независимо от того, что стоит перед ним
 Placed by hand: X offset of its first contact from the insertion point in mm	Размещено вручную: смещение X первого контакта от точки вставки в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Размещено вручную: смещение Y первого контакта от точки вставки в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значения заполнителей KEY=значение; KEY2=значение (можно использовать {OPTION})
@@ -880,6 +891,7 @@ Remove unused definitions (default: false)	Удалить неиспользуе
 Removes a control point of the route of a wire, cable or tube, or all of them	Удаляет опорную точку трассы провода, кабеля или трубки или все
 Removes a copper bar	Удаляет медную шину
 Removes a layer; its items move to the default layer	Удаляет слой; его объекты переносятся на слой по умолчанию
+Removes a library item from a standard other than General	Удаляет элемент библиотеки из стандарта, отличного от General
 Removes a mounting plane with everything mounted on it	Удаляет монтажную плоскость со всем, что на ней смонтировано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Удаляет узел (с его участками и размещениями), участок, размещение, контур, проводник уравнивания потенциалов или принадлежность
 Removes a parameter or formula of the template	Удаляет параметр или формулу шаблона
@@ -912,6 +924,7 @@ Report blocks and report schemes	Блоки отчётов и схемы отч�
 Report name as shown by list_reports	Имя отчёта, как показывает list_reports
 Report scheme: its filter, sort order and columns	Схема отчёта: её фильтр, порядок сортировки и столбцы
 Reserves space over the mounting plate: kept free of routes, or for one class only	Резервирует пространство над монтажной панелью: свободное от трасс или только для одного класса
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Разрешает конфликт номеров клиентов перед слиянием: если другая сторона тоже взяла номер клиента этой рабочей копии, эта копия берёт новый номер и перенумеровывает свои объекты и пользовательские свойства, которых нет в базе слияния, со всеми ссылками на них; отданный номер отмечается на этом компьютере, чтобы программы, ещё работающие с ним, перестали сохранять (не для разделённых проектов); результат перечисляет изменённые ID (resolve_client_clash командной строки читает обе стороны из git)
 Rest (mm)	Остаток (мм)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Возвращает нативный макрос из элементов листа (макрос окна) или из всего листа (макрос листа) с используемыми им определениями символов, устройствами, кабелями и изделиями
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Возвращает программу, которую ПЛК выполняет в симуляции (структурированный текст), время её цикла, входы и выходы, которые она может называть, и ошибки в ней
@@ -971,6 +984,7 @@ Sets the shield and the outer diameter of a cable	Задаёт экран и н�
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Задаёт исходный язык текстов проекта и целевые языки (коды ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Задаёт резервные клеммы колодки и то, добавляются ли её принадлежности автоматически
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Задаёт штамп поперёк всех листов по состоянию процесса изменений (например, ЧЕРНОВИК); без параметров показывает штамп
+Sets the standards of the project in their order; General always comes last and may only be named there	Задаёт стандарты проекта в их порядке; General всегда последний и может быть указан только там
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задаёт основную надпись всех листов, которые не выбирают свою, или листов одного типа
 Sets the translation of a line of the project texts (empty removes it)	Задаёт перевод строки текстов проекта (пустое значение удаляет его)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задаёт цвет и сечение проводов цепей без определённого потенциала (пусто = нет)
@@ -1007,6 +1021,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	Показывает правила 3D-прокладки и изменяет указанные: сетка, зазор, коэффициент открытой прокладки, разделение, радиусы изгиба, длины отрезков, запасы
 Shows the rules of the field cable planning and changes those given	Показывает правила планирования полевых кабелей и изменяет заданные
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Показывает настройки проверки проекта: отключённые проверки, изменённые уровни сообщений и принятые сообщения
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показывает стандарты проекта в их порядке, списки отдельных видов, закреплённые элементы и сколько элементов содержит каждый стандарт
+Shows which standard a key of a library item resolves from and which standards have it	Показывает, из какого стандарта находится ключ элемента библиотеки и в каких стандартах он есть
 Side of the plug the cable leaves: socket or pin (default: socket)	Сторона разъёма, с которой уходит кабель: socket или pin (по умолчанию: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стойки, с которой монтируется деталь: front (по умолчанию) или rear (на задних профилях)
 Side the connection comes from: left, right, up or down (default up)	Сторона, с которой приходит соединение: left, right, up или down (по умолчанию up)
@@ -1036,6 +1052,7 @@ Smallest web between holes	Минимальная перемычка между 
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортирует листы внутри разделов по их обозначению: по уровням дерева листов (без них по всем аспектам), по кодам аспекта листа в порядке их определения, затем по номеру листа
 Spare terminals at the end of the strip	Резервные клеммы в конце колодки
 Springback in percent of the angle	Пружинение в процентах от угла
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарты через запятую, побеждает первое совпадение, напр. acme, nfpa; пусто: только General; имена пишутся строчными буквами и содержат только буквы, цифры, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Начинать заново на каждом листе, обозначение которого (структура и вид документа) отличается от предыдущего
 Start and end are the same connection point	Начало и конец – одна и та же точка подключения
 Start and end point of the line	Начальная и конечная точки линии
@@ -1092,6 +1109,7 @@ Text when the revision is approved but not released	Текст, когда из�
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Текст, пока изменение — черновик или ещё ничего не выпущено (заполнители разрешены; пусто: нет)
 Text while a revision is in review or was rejected	Текст, пока изменение на проверке или было отклонено
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Текст; заполнители, например {page} или {prop:Name}, подставляются при отрисовке
+The ID this computer has in the project, as its entry in the client table holds it	ID этого компьютера в проекте, как его хранит запись в таблице клиентов
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Плечи угла – одно вертикальное и одно горизонтальное направление, например down left, а не {}
 The cable definition line crosses no wire	Линия определения кабеля не пересекает ни одного провода
 The cable definition line has no length	Линия определения кабеля не имеет длины
@@ -1100,6 +1118,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Классы могут перекрываться (нет коллизии)
 The configuration (JSON)	Конфигурация (JSON)
 The copies would leave the page	Копии вышли бы за пределы листа
+The counters this computer kept for the project, by client number	Счётчики, которые этот компьютер сохранил для проекта, по номерам клиентов
 The counting step must be at least 1	Шаг счёта должен быть не меньше 1
 The cycle time has to be between 1 and 10000 ms	Время цикла должно быть от 1 до 10000 ms
 The devices do not fit onto rail {}	Устройства не помещаются на рейку {}
@@ -1109,23 +1128,36 @@ The feedback (CSV with header or JSON)	Обратная связь (CSV со с�
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, из которого прочитана новая ревизия, для связывания вместо прежнего (по умолчанию: связанный файл остаётся)
 The first page number must not be negative	Первый номер листа не может быть отрицательным
 The format xlsx needs a path	Для формата xlsx требуется путь
+The items of General are the project's own: edit them where they are	Элементы General принадлежат самому проекту: редактируйте их там, где они находятся
 The items would leave the page	Элементы вышли бы за пределы листа
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проекта в записи этого компьютера, под которым отмечаются отданные номера (по умолчанию: проект, которому принадлежит ID компьютера)
 The length must not be negative	Длина не может быть отрицательной
+The library items of the project with their IDs and content hashes	Элементы библиотеки проекта с их ID и хешами содержимого
 The line of a crossing is vertical or horizontal, not {}	Линия пересечения – vertical или horizontal, а не {}
 The linked file, relative to the project folder or absolute	Связанный файл, относительно папки проекта или абсолютный
 The message text, kept for the list of accepted messages	Текст сообщения, сохраняемый для списка принятых сообщений
 The name must not be empty	Имя не может быть пустым
 The number of copies must be between 1 and 100	Число копий должно быть от 1 до 100
 The number of cores must be from 1 to 60	Число жил должно быть от 1 до 60
+The ordered standards of the project that library items are looked up in, first match down to General	Упорядоченные стандарты проекта, в которых ищутся элементы библиотеки, от первого совпадения до General
 The page is released	Лист выпущен
 The plinth height must not be negative	Высота цоколя не может быть отрицательной
 The plot frame {} is in use	Рамка листа {} используется
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамка листа {} используется листами {}: после этого изменения её не было бы ни в одном стандарте проекта
 The plugin program did not answer within {} s and was stopped	Программа плагина не ответила за {} с и была остановлена
 The plugin program failed: {}	Сбой программы плагина: {}
 The program as Structured Text	Программа в виде структурированного текста
 The project has no letter codes: choose a scheme or set the codes of the classes	У проекта нет буквенных кодов: выберите систему или задайте коды классов
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Проект базы слияния в виде JSON файла проекта (нет: ничего общего не было)
+The project of the other side, as the JSON of a project file	Проект другой стороны в виде JSON файла проекта
 The reference drawing {} has no layer {}	У опорного чертежа {} нет слоя {}
 The rotation must be 0, 90, 180 or 270	Поворот должен быть 0, 90, 180 или 270
+The standard to copy it from (default: the one it resolves from)	Стандарт, из которого копировать (по умолчанию: тот, из которого он находится)
+The standard to copy it into	Стандарт, в который копировать
+The standard to remove it from	Стандарт, из которого удалить
+The standard {} has no {} {}	В стандарте {} нет {} {}
+The standard {} is not in the list of {}: {}	Стандарта {} нет в списке {}: {}
+The standard; empty takes the pin back	Стандарт; пусто снимает закрепление
 The straight line of a crossing: vertical or horizontal (default vertical)	Прямая линия пересечения: vertical или horizontal (по умолчанию vertical)
 The text height must be at least 0.5 mm	Высота текста должна быть не меньше 0,5 мм
 The time of a motion has to be between 0.01 and 3600 s	Время движения должно быть от 0,01 до 3600 s
@@ -1185,6 +1217,8 @@ Unknown insulation: {}	Неизвестная изоляция: {}
 Unknown jump style: {}	Неизвестный стиль перескока: {}
 Unknown jumper kind: {}	Неизвестный вид перемычки: {}
 Unknown jumping wire: {}	Неизвестный перескакивающий провод: {}
+Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
+Unknown kind of library item: {} (one of {})	Неизвестный вид элемента библиотеки: {} (один из {})
 Unknown kind of mounting plane: {}	Неизвестный вид монтажной плоскости: {}
 Unknown kind: {}	Неизвестный вид: {}
 Unknown labels: {}	Неизвестные подписи: {}
@@ -1195,7 +1229,6 @@ Unknown marker category: {}	Неизвестная категория марке
 Unknown material: {}	Неизвестный материал: {}
 Unknown medium: {}	Неизвестная среда: {}
 Unknown method {}	Неизвестный метод {}
-Unknown node: {}	Неизвестный узел: {}
 Unknown numbering scheme: {}	Неизвестная схема нумерации: {}
 Unknown object class: {}	Неизвестный класс объекта: {}
 Unknown order: {}	Неизвестный порядок: {}
@@ -1209,7 +1242,6 @@ Unknown preset: {}	Неизвестный шаблон: {}
 Unknown program format {}	Неизвестный формат программы {}
 Unknown prompt: {}	Неизвестный промпт: {}
 Unknown segment kind: {}	Неизвестный вид участка: {}
-Unknown segment: {}	Неизвестный участок: {}
 Unknown separator: {}	Неизвестный разделитель: {}
 Unknown shield ends: {}	Неизвестные концы экрана: {}
 Unknown side of a rack: {} (front or rear)	Неизвестная сторона стойки: {} (front или rear)

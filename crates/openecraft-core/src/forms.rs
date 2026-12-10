@@ -82,13 +82,28 @@ impl FormLibrary {
     }
 }
 
+/// What [`merge`] took: the numbers of title blocks, report schemes and plot frames, and the
+/// names of the plot frames it left out because a standard of the project shadows them
+/// ([`Project::shadowed`]).
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Merged {
+    pub title_blocks: usize,
+    pub schemes: usize,
+    pub frames: usize,
+    pub shadowed: Vec<String>,
+}
+
 /// Adds the title blocks, report schemes and plot frames of a library to the
-/// project; ones with the same name (schemes: of the same report) are replaced.
-/// Returns the numbers of title blocks and schemes.
-pub fn merge(prj: &mut Project, lib: FormLibrary) -> (usize, usize) {
-    let n = (lib.title_blocks.len(), lib.schemes.len());
+/// project; ones with the same name (schemes: of the same report) are replaced. A plot frame
+/// a standard of the project shadows is left out (and named), the rest is taken.
+pub fn merge(prj: &mut Project, lib: FormLibrary) -> Merged {
+    let mut n = Merged { title_blocks: lib.title_blocks.len(), schemes: lib.schemes.len(), ..Default::default() };
     for f in lib.frames {
-        crate::frame::set(prj, f);
+        if prj.shadowed("plot_frame", &f.name).is_some() {
+            n.shadowed.push(f.name);
+        } else if crate::frame::set(prj, f).is_ok() {
+            n.frames += 1;
+        }
     }
     for f in lib.title_blocks {
         match prj.forms.title_blocks.iter_mut().find(|x| x.name == f.name) {
@@ -152,7 +167,7 @@ pub fn delete_scheme(prj: &mut Project, kind: impl Into<ReportId>, name: &str) -
 }
 
 /// The places that choose a title block by name: pages (also those parked in model options), page
-/// templates, plot frames, page types and the project default.
+/// templates and plot frames (also those of the standards), page types and the project default.
 fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
     use crate::model::options::Item;
     let parked = prj.model_options.options.iter_mut().flat_map(|o| &mut o.parked).filter_map(|p| match &mut p.item {
@@ -163,7 +178,11 @@ fn title_block_refs(prj: &mut Project) -> impl Iterator<Item = &mut String> {
     let templates = prj.page_templates.iter_mut().map(|t| &mut t.title_block);
     let frames = prj.forms.frames.iter_mut().map(|f| &mut f.title_block);
     let types = prj.forms.page_type_title_blocks.values_mut();
-    pages.chain(templates).chain(frames).chain(types).chain(std::iter::once(&mut prj.forms.default_title_block))
+    let standards = prj.standards.libraries.values_mut().flat_map(|l| {
+        let frames = l.plot_frame.iter_mut().map(|f| &mut f.title_block);
+        frames.chain(l.page_template.iter_mut().map(|t| &mut t.title_block))
+    });
+    pages.chain(templates).chain(frames).chain(standards).chain(types).chain(std::iter::once(&mut prj.forms.default_title_block))
 }
 
 /// Renames the project's title block `old` (the first of that name) to `new`, trimmed, together with the places

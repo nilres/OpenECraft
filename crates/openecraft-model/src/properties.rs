@@ -382,6 +382,28 @@ pub fn builtin() -> &'static [PropDef] {
 }
 
 impl Library {
+    /// Whether `self` and `other` hold the same library, a placement or a bound that is not a number too (`==` never
+    /// finds such a library equal to itself): compared as printed, where NaN equals NaN and differs from infinity. Entry
+    /// by entry, so that a real change prints only the entries that differ; every field is named, so a new one does not
+    /// build until it is compared here.
+    pub fn same(&self, other: &Library) -> bool {
+        fn one<T: PartialEq + std::fmt::Debug>(a: &T, b: &T) -> bool {
+            a == b || format!("{a:?}") == format!("{b:?}")
+        }
+        fn list<T: PartialEq + std::fmt::Debug>(a: &[T], b: &[T]) -> bool {
+            a.len() == b.len() && a.iter().zip(b).all(|(x, y)| one(x, y))
+        }
+        let Library { properties, functions, schemes, symbol_schemes, project_defaults, replacements, project_replacements } = self;
+        self == other
+            || (list(properties, &other.properties)
+                && list(functions, &other.functions)
+                && list(schemes, &other.schemes)
+                && one(symbol_schemes, &other.symbol_schemes)
+                && one(project_defaults, &other.project_defaults)
+                && list(replacements, &other.replacements)
+                && list(project_replacements, &other.project_replacements))
+    }
+
     pub fn is_empty(&self) -> bool {
         self.properties.is_empty() && self.functions.is_empty() && self.schemes.is_empty() && self.symbol_schemes.is_empty() && self.project_defaults.is_empty() && self.replacements.is_empty() && self.project_replacements.is_empty()
     }

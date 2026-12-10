@@ -77,20 +77,43 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Projekt geöffnet, und `set_setting` lehnt sie ab); weitere des Einstellungsdialogs
   sollen folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
+- **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
+  3D-Makros, Seitenvorlagen und die Plotstiltabelle werden über ihren Schlüssel in der
+  ersten Norm gesucht, die sie hat, bis hinunter zu General (die übrigen
+  Bibliothekselemente gehören vorerst nur General). `set_standards --order "acme, nfpa"`
+  legt die Liste fest (`--kind plot_frame` eine eigene Liste einer Art, `--order general`
+  nur General für sie), `list_standards` zeigt sie mit den angehefteten Elementen und der
+  Zahl der Elemente jeder Norm, `copy_library_item --kind plot_frame --key "Client A3"
+  --standard acme` kopiert ein Element in eine Norm (der Schlüssel ist sein Name, `project`
+  für die Plotstiltabelle) und `remove_library_item` nimmt es wieder heraus,
+  `pin_library_item` hält ein Element bei einer Norm seiner Liste, egal was davor steht, und
+  `resolve_library_item` sagt, woher ein Schlüssel kommt. Ein Element, das eine Norm
+  verdeckt, wird im Projekt nicht bearbeitet: Die Änderung wird abgelehnt. Die Prüfung
+  `standards` listet die Plotrahmen der Seiten aus einer Norm weiter unten in der Liste als
+  der ersten, die ihre Art hat. Namen von Normen sind Ordnernamen: Buchstaben, Ziffern, `_`,
+  `-` und `.`, kleingeschrieben (`ACME` wird `acme`, auch in einer Datei); ein Element wird
+  nur in eine Norm der Liste seiner Art kopiert. Ein Projekt ohne Liste hat nur
+  General; eines, dessen Normen Elemente enthalten, wird im Dateiformat 9 geschrieben, das
+  ältere Versionen ablehnen.
 - Ein **Projektordner** `Name.oecproj` hält das Projekt als lesbare Dateien: die Datei
   `Name.oecproj` (Name, Dateiformat, Projekt-ID, Normen), `project.json` und die Ordner
-  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular und Regelwerk sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
+  `pages`, `data`, `documents`, `models` und `library` (eine Datei je Artikel, Symbol, Schriftfeld, Plotrahmen, Auswertungsschema, Makro, Eigenschaftsanordnung, Funktionsdefinition, Eigenschaftsdefinition, globale Ersetzungstabelle, Seitenvorlage, Ebene, Berichtsformular, Regelwerk und Beschriftungsschema sowie je eine für die Plotstiltabelle und das Wörterbuch in `library/general/<kind>/`; ein Artikel im Ordner seines Herstellerpräfixes, benannt nach seiner Artikelnummer, `library/general/part/SIE/3RT2015-1BB41.json`). Geben Sie eine
   `.oecproj`-Datei als `--project` oder `path` an: Jeder Befehl, der das Projekt ändert,
   schreibt die geänderten Dateien sofort, es gibt also nichts zu speichern.
   `convert_project --format oecproj` schreibt einen, `--format oecz` packt ihn mit seinen
   `library`-Dateien, `--format oec` exportiert ihn. Ein `new_project` mit einem Pfad ohne
-  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien und das Wörterbuch in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien und des Wörterbuchs (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) und behält seine übrigen Zeilen. Grenzen: Die Dateien einer Änderung werden nacheinander
+  Endung erzeugt einen Projektordner. `save_project --path` mit einer neuen `.oecproj` schreibt ein eigenes Projekt mit neuer Projekt-ID. Ein von Hand kopierter Ordner behält die ID seines Originals: Solange das Original noch dort liegt, wo dieser Rechner es zuletzt geöffnet hat, nennen `open_project` und ein Befehl mit `--project` das Original in `copy_of` mit einem Hinweis (`copy_note`); `new_project_id` gibt dem Ordner eine eigene Projekt-ID, `new_project_id --keep` behält die ID und beendet den Hinweis. Ein verschobener Ordner wird als dasselbe Projekt fortgeführt, und ein Ordner in einem git-Arbeitsverzeichnis wird nie genannt, da sich eine Kopie dort nicht von einem Klon unterscheiden lässt; als Original gilt der Ordner, den dieser Rechner zuerst geöffnet hat. Ein auf einen Ordner beschränkter MCP-Server (`OPENECRAFT_MCP_ROOT`) nennt kein Original außerhalb davon. Ein Speichern schreibt eine `.gitattributes` und eine `.gitignore` in den Ordner, sofern sie fehlen: die `.gitignore` lässt `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` und `/backup.oecz` aus (`history/` wird eingecheckt), und der Merge-Treiber gilt für `project.json`, `pages/`, `data/` und die Artikeldateien, das Wörterbuch und die Reihenfolgedateien der Arten in `library/`; das erste Speichern eines Ordners einer früheren Version ergänzt seine `.gitattributes` um die Zeilen der Artikeldateien, des Wörterbuchs und der Reihenfolgedateien (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) und behält seine übrigen Zeilen. Eine schon vorhandene `.gitignore` erhält die ihr fehlenden Zeilen von `/journal/` und `/backup.oecz` und behält ihre übrigen Zeilen; `.cache/` enthält eine eigene `.gitignore`, die alles darin auslässt. Grenzen: Die Dateien einer Änderung werden nacheinander
   geschrieben und über Dateien hinweg noch nicht journalisiert (ein Absturz dazwischen kann
   eine Mischung hinterlassen, anders als bei einem geteilten Projekt).
 - **Integrität und Sicherungen eines Projektordners:** Jedes Schreiben hält die Hashes der
   Dateien in `journal/folded.json` fest (nicht in git). `open_project` prüft die Dateien, die
   davon abweichen: Eine Datei, die git als Text mit beiden Fassungen zusammengeführt hat, oder
-  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Haben sich Dateien
+  eine ohne gültiges JSON wird genannt und das Projekt nicht geöffnet. Ebenso ein Element,
+  das ein Merge mit einem Zweig einer früheren Version an zwei Stellen mit verschiedenem
+  Inhalt hinterlassen hat: ein Beschriftungsschema in `project.json`, ein Regelwerk in
+  `data/electrical.json` oder ein Berichtsformular in `data/forms.json` neben seiner
+  Datei in `library/general/<kind>/`. Die Meldung nennt beide Dateien; entfernen Sie die
+  Kopie im Datensatz oder gleichen Sie sie an die Datei an und committen Sie. Haben sich Dateien
   geändert, seit diese App den Ordner zuletzt geschrieben hat (ein Merge, ein Pull), nennt
   die Antwort von `open_project`, von `save_project`, das sie eingelesen hat, und eines mit
   `--project` ausgeführten Befehls sie (`changed_files`) und enthält die Datenprüfung von
@@ -101,7 +124,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `backup.oecz`, die bei der ersten Änderung eines späteren Tages ersetzt wird; die
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
-  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`).
+  über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest die Dateien und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
@@ -159,6 +182,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   solche Datei wird genannt, wenn das Projekt geöffnet
   wird: Nehmen Sie eine Fassung (`git checkout --ours` oder `--theirs`) und richten Sie
   den Treiber ein.
+  Zwei Arbeitskopien eines Projektordners oder geteilten Projekts, die dieselbe
+  Clientnummer nahmen, bevor eine davon pushte, kollidieren: Der Treiber scheitert an
+  ihrer Clientdatei (`data/clients/<n>.json`), nennt beide Computer und
+  `resolve_client_clash`, das eine Kopie eines der beiden Zweige ausführt; eine
+  Clientdatei, die git als Text gemergt hat (ohne den Treiber), wird beim Öffnen des
+  Projekts mit demselben Rat genannt. Führen Sie es vor dem Merge nach `git fetch` aus
+  (zuvor `git merge --abort`, falls einer begonnen hat; während eines Merge, Rebase, Cherry-Pick,
+  Squash-Merge oder Revert oder bei noch nicht gemergten Dateien verweigert es die Arbeit):
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (Standard: der Upstream-Branch) gibt dieser Kopie eine neue Clientnummer und nummeriert
+  ihre nicht gepushten Objekte und benutzerdefinierten Eigenschaften mit allen Verweisen
+  darauf um, auch die Seiten-IDs von Connector-Exporten und die Objekte akzeptierter
+  Prüfmeldungen; Texte und Eigenschaftswerte bleiben, wie sie sind, und das Ergebnis
+  listet die geänderten IDs. Committen Sie die geänderten Dateien und mergen Sie erneut
+  mit einem Merge, nicht mit einem Rebase (`git pull --no-rebase`): Ein Rebase spielt die
+  Commits von vor der Umnummerierung erneut ein. Gepusht heißt, was die Merge-Basis mit
+  der angegebenen Revision hat: Nur auf einen anderen Zweig gepushte Objekte werden
+  ebenfalls umnummeriert; lösen Sie die Kollision daher gegen den Zweig, den die Kopie
+  teilt, bevor andere darauf aufbauen. Ein ausgelagertes Teilprojekt mit umzunummerierenden
+  IDs muss zuerst wieder eingefügt werden. Die aufgegebene Nummer wird auf dem Computer
+  vermerkt: Ein Editor oder eine MCP-Sitzung, die den Projektordner noch offen hat, hört
+  beim nächsten Speichern auf zu speichern, und Änderungen nach dem Auflösen gehen
+  verloren: Schließen Sie sie vor dem Auflösen oder öffnen Sie das Projekt dort erneut.
+  Geteilte Projekte teilen sich in diesem Eintrag einen Schlüssel, daher werden ihre
+  offenen Sitzungen nicht gestoppt: Schließen Sie sie vorher. Grenzen: Alle Programme auf
+  dem Computer müssen diese Version haben (ein älteres schreibt den Eintrag ohne die
+  aufgegebenen Nummern); der Befehl muss mit dem Eintrag laufen, mit dem die Kopie
+  bearbeitet wurde (nicht aus WSL oder einem anderen Konto für einen Editor unter
+  Windows), sonst nennt er die beiden Computer, statt aufzulösen; andere Klone des
+  Projekts auf diesem Computer nehmen beim nächsten Öffnen eine eigene Nummer (eine
+  Nummer je offener Sitzung folgt in einem späteren Pull Request von 3.28).
 - **Dateiwerkzeuge** für Dateien, die von Hand oder von einem Agenten bearbeitet wurden,
   auf der Kommandozeile und über MCP: `fmt` schreibt jede Datei eines Projektordners oder
   geteilten Projekts (`--path`: der Index, `pages/`, `data/` und `library/`) oder die
@@ -187,7 +241,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
-  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Client-Nummer,
+  Projektordner bearbeitet, erzeugt seine Objekte unter einer eigenen Clientnummer,
   sodass zwei Personen, die auf ihren Zweigen Objekte hinzufügen, ihnen nicht dieselben
   IDs geben. Die Nummer wird beim ersten Bearbeiten durch einen Computer zufällig unter
   den unbenutzten von 1 bis 63 gewählt und in `data/clients/<n>.json` mit einer ID
@@ -201,12 +255,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Browser, der nichts speichert), nimmt ein Lauf eine unbenutzte Nummer nur für sich und
   trägt keine ein.
   - Zwei Computer, die dieselbe Nummer gewählt haben, bevor einer von beiden gepusht hat
-    (etwa 1 zu 63 für zwei Kopien), treffen sich in einem Merge-Konflikt von
-    `data/clients/<n>.json`. Die lokale Kopie wird noch nicht umnummeriert: Schließen Sie
-    das Projekt im Editor und beenden Sie jede MCP-Sitzung darauf, brechen Sie den Merge
-    ab (`git merge --abort`), setzen Sie den Zweig auf den geholten zurück, öffnen Sie das
-    Projekt erneut und nehmen Sie die lokalen Änderungen erneut vor; der Computer nimmt
-    dann eine andere Nummer.
+    (etwa 1 zu 63 für zwei Kopien), kollidieren in einem Merge: Der Merge-Treiber
+    scheitert an `data/clients/<n>.json` und nennt `resolve_client_clash`, das die lokale
+    Kopie vor dem Merge umnummeriert (siehe den Merge-Treiber oben).
   - Zwei Kopien eines Projekts, die auf einem Computer gleichzeitig bearbeitet werden
     (zwei Klone oder Worktrees in zwei Editoren, oder der Editor und eine MCP-Sitzung),
     teilen sich seine Nummer und können dieselben IDs vergeben. Führen Sie nach ihrem
@@ -283,14 +334,17 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   beginnen, `*` alle (z. B. `core,panel*,parts_*`).
 - Jedes Werkzeug des MCP-Servers hat einen Titel (seinen Namen in Wörtern) und
   Annotationen, nach denen ein Client entscheidet, ob er seinen Benutzer vor einem
-  Aufruf fragt: `readOnlyHint` für ein Werkzeug, das nichts ändert (`list_…`, `get_…`,
+  Aufruf fragt: `readOnlyHint` für ein Werkzeug, das nichts am Projekt ändert (`list_…`, `get_…`,
   `check`, `parts_search` und andere), `destructiveHint` für eines, das ändern, ersetzen
   oder entfernen kann, was da ist (ein Werkzeug, das eine Datei schreiben kann, gehört
   dazu), `openWorldHint` für eines, das den Artikelserver, Autodesk Vault oder das Programm
   eines externen Plugins erreicht.
 - Ohne Artikelserver verwenden `parts_search` und `parts_get` die Artikel des Projekts
   und den eingebauten Katalog (`parts_search --local` immer), und `assign_part` nennt
-  ähnliche Artikel für eine Nummer, die es nicht kennt.
+  ähnliche Artikel für eine Nummer, die es nicht kennt. Eine Suche mit Wörtern in einem
+  Projektordner geht über den Suchcache `.cache/parts-index.json`, den sie anlegt oder
+  aktualisiert (mit einer `.cache/.gitignore`): die einzigen Dateien, die sie schreibt,
+  kein Teil des Projekts und aus den Artikeldateien neu aufgebaut, wenn sie fehlen.
 - `new_project --path` ersetzt keine vorhandene Datei, sofern nicht `overwrite`
   angegeben ist. `search_projects` durchsucht den aktuellen Ordner, sofern keine
   Datenbank und kein Ordner angegeben ist.
