@@ -594,7 +594,7 @@ hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unt
 braucht das Hineinziehen X11 oder XWayland, bis die Fensterbibliothek es unter Wayland
 kann: Starten Sie das Programm ohne `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
 openecraft`), das Flatpak mit `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Datei › Öffnen* geht überall. Die zuletzt
-verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
+verwendeten Projekte unter *Datei › Öffnen* (nach diesem Tag gruppiert) und auf der Startseite zeigen den Tag, an dem
 jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
 geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
 kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie enthalten soll:

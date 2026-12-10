@@ -150,5 +150,56 @@ pub fn recent_first<T>(items: Vec<T>, name: impl Fn(&T) -> String, recent: &[Str
     items.into_iter().map(|(_, t)| t).collect()
 }
 
+/// The group of File › Open a project is listed in, by the day it was last opened.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
+pub enum When {
+    Pinned,
+    Today,
+    Yesterday,
+    LastWeek,
+    Older,
+}
+
+impl When {
+    pub fn title(self) -> &'static str {
+        match self {
+            When::Pinned => openecraft_i18n::tr_const!("Pinned"),
+            When::Today => openecraft_i18n::tr_const!("Today"),
+            When::Yesterday => openecraft_i18n::tr_const!("Yesterday"),
+            When::LastWeek => openecraft_i18n::tr_const!("Last 7 days"),
+            When::Older => openecraft_i18n::tr_const!("Older"),
+        }
+    }
+}
+
+/// The group of `r` on the day `today` (`YYYY-MM-DD`); one without a day is older.
+pub fn when(r: &Recent, today: &str) -> When {
+    if r.pinned {
+        return When::Pinned;
+    }
+    match (day_number(&r.date), day_number(today)) {
+        (Some(d), Some(t)) if d >= t => When::Today,
+        (Some(d), Some(t)) if t - d == 1 => When::Yesterday,
+        (Some(d), Some(t)) if t - d <= 7 => When::LastWeek,
+        _ => When::Older,
+    }
+}
+
+/// Days since 1970-01-01 of a day `YYYY-MM-DD` (civil calendar).
+fn day_number(day: &str) -> Option<i64> {
+    let mut parts = day.trim().splitn(3, '-').map(|p| p.parse::<i64>().ok());
+    let (y, m, d) = (parts.next()??, parts.next()??, parts.next()??);
+    if !(1..=12).contains(&m) || !(1..=31).contains(&d) {
+        return None;
+    }
+    let y = if m <= 2 { y - 1 } else { y };
+    let era = y.div_euclid(400);
+    let yoe = y - era * 400;
+    let mp = (m + 9) % 12;
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    Some(era * 146_097 + doe - 719_468)
+}
+
 #[cfg(test)]
 mod tests;

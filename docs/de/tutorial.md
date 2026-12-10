@@ -21,10 +21,12 @@ sich daran ausprobieren.
 - *Datei › Neu › Neues Projekt* beginnt ein leeres Projekt mit einer Schaltplanseite; die
   Vorlagen darunter beginnen mit einer mitgelieferten Vorlage (Rahmen im IEC- oder
   NFPA-Stil, Struktur, Potenziale) und *Aus einer Vorlagendatei…* mit einem beliebigen
-  gespeicherten Projekt. *Datei › Start*, mit dem der Editor
-  startet, zeigt dieselbe Auswahl, die zuletzt geöffneten Projekte neben dem Demo- und
-  den Beispielprojekten und die Projekte des Projektservers (*Datei › Einstellungen ›
-  Beim Start* öffnet stattdessen das letzte Projekt wieder).
+  gespeicherten Projekt. Die **Startseite**, ein Reiter neben der Seite, mit dem der
+  Editor startet, zeigt dieselbe Auswahl, die zuletzt geöffneten Projekte neben dem Demo-
+  und den Beispielprojekten, die Kapitel dieses Tutorials und die Neuerungen (*Datei ›
+  Einstellungen › Beim Start* öffnet stattdessen das letzte Projekt wieder und schaltet
+  die Startseite ab). *Datei › Projekt öffnen* listet die zuletzt verwendeten Projekte
+  nach dem Tag, an dem sie zuletzt geöffnet wurden, und die Projekte des Projektservers.
 - *Projektdaten › Projekteigenschaften…* enthält die Projektdaten, die in den
   Schriftfeldern stehen (Name, Kunde, Ersteller), sowie den Standard-Plotrahmen und das
   Standard-Schriftfeld.
@@ -53,8 +55,8 @@ sich daran ausprobieren.
   repariert sie. Die Web-Version behält ihre einzelne Datei.
 - *Datei › Projekt schließen* (Strg+Umschalt+F4) schließt das Projekt, fragt bei
   ungespeicherten Änderungen nach dem Speichern und schließt seine Schaltplanseiten,
-  Aufbaupläne und Werkzeuge: nur *Datei › Start* bleibt, bis ein Projekt geöffnet oder
-  begonnen wird.
+  Aufbaupläne und Werkzeuge: ihre Fenster bleiben leer an ihrem Platz, die Startseite
+  vorne, bis ein Projekt geöffnet oder begonnen wird.
 
 ## 2. Seiten und Struktur
 

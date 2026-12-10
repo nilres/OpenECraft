@@ -33,9 +33,8 @@ impl App {
         let band = ui.painter().add(egui::Shape::Noop);
         let top = ui.max_rect().top();
         self.quick_access(ui);
-        // File takes the whole window, as a mode of its own, left by Back or Esc; without
-        // a project the tabs stay, the way to the functions that need none.
-        if self.backstage.is_none() || self.closed {
+        // File takes the whole window, as a mode of its own, left by Back or Esc.
+        if self.backstage.is_none() {
             self.tab_row(ui);
         }
         let rect = egui::Rect::from_x_y_ranges(ui.max_rect().x_range(), top..=ui.min_rect().bottom()).expand2(egui::vec2(8.0, 0.0)).with_min_y(top - 2.0);
@@ -561,7 +560,7 @@ impl App {
         match tips {
             Tips::Tabs => {
                 if letter == 'F' {
-                    self.backstage = Some(crate::ribbon::Page::Start);
+                    self.backstage = Some(self.file_first_page());
                     self.ribbon.tips = None;
                 } else if let Some(t) = TABS.iter().find(|t| t.key_tip == letter && shown.contains(&t.id)) {
                     self.ribbon.tab = t.id;

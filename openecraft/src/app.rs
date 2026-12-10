@@ -331,6 +331,10 @@ pub struct App {
     ribbon: ribbon_ui::RibbonUi,
     /// Open page of the backstage (File tab).
     backstage: Option<crate::ribbon::Page>,
+    /// File › Open lists the projects of the project server instead of the recent ones.
+    open_server: bool,
+    /// The recent project File › Open shows the properties of.
+    open_preview: Option<String>,
     /// Project files opened or saved lately (desktop), pinned ones first.
     recent: Vec<crate::recent::Recent>,
     /// File › Copy project: the number of the project it copies and the dialog.
@@ -675,6 +679,8 @@ impl App {
             server_auto: crate::server_save::Auto::default(),
             ribbon,
             backstage: None,
+            open_server: false,
+            open_preview: None,
             recent,
             copy_project: None,
             window_drops: Vec::new(),
@@ -815,6 +821,10 @@ impl App {
         // Changes discarded when the app was closed are not unsaved work to keep.
         let discarded = std::mem::take(&mut self.shell.discarded);
         self.open_first(file, discarded);
+        // The welcome page in front, unless Settings › On startup switched it off.
+        if self.shell.welcome {
+            self.show_pane(Pane::Tool(ToolPane::Start));
+        }
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
         self
@@ -873,10 +883,9 @@ impl App {
         match action {
             Action::Keep => {}
             Action::ShowStart => {
-                // Unsaved work of the last session stays open behind File › Start;
+                // Unsaved work of the last session stays open behind the welcome page;
                 // otherwise no project is open until one is chosen there.
                 if unsaved {
-                    self.backstage = Some(crate::ribbon::Page::Start);
                     self.remote.list();
                 } else {
                     self.close_project();
@@ -1164,16 +1173,24 @@ impl App {
     }
 
     fn backstage_page(&self) -> Option<crate::ribbon::Page> {
-        self.backstage.or(self.closed.then_some(crate::ribbon::Page::Start))
+        self.backstage
     }
 
-    /// File › Close project and the start: no project stays open, File › Start takes the
-    /// place of the pages, the layout and the tools of the project (an empty project,
-    /// saved nowhere, stays behind it until a project is opened).
+    /// The page File opens on: what the open project is, or where to open one.
+    pub(super) fn file_first_page(&self) -> crate::ribbon::Page {
+        if self.closed { crate::ribbon::Page::Open } else { crate::ribbon::Page::Info }
+    }
+
+    /// File › Close project and the start: no project stays open; the panes of the
+    /// project stay in their places, empty (an empty project, saved nowhere, stays behind
+    /// them until a project is opened), and the welcome page comes to the front.
     fn close_project(&mut self) {
         self.replace_project(self.new_project(), None);
         self.closed = true;
         self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
+        if self.shell.welcome {
+            self.show_pane(Pane::Tool(ToolPane::Start));
+        }
         self.remote.list();
     }
 
@@ -1373,16 +1390,19 @@ impl App {
             return;
         }
         if self.closed {
-            // The dock and the windows of panes wait behind File › Start: a pane that
-            // needs no project opens as a window over it, wherever it is kept.
-            if !crate::commands::pane_needs_project(pane) {
+            // The panes of the project stay empty in their places until one is open.
+            if crate::commands::pane_needs_project(pane) {
+                return;
+            }
+            // The windows of panes wait for a project: a pane kept there floats meanwhile.
+            if self.shell.windows.find(pane).is_some() {
                 if !self.floating.contains(&pane) {
                     self.floating.push(pane);
                 }
                 self.raise = Some(pane);
                 self.active_pane = Some(pane);
+                return;
             }
-            return;
         }
         // A pane in a window of its own: its tab in front, the window too.
         if let Some(id) = self.shell.windows.find(pane) {

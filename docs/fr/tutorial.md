@@ -20,10 +20,12 @@ ci-dessous peuvent y être essayées.
 - *Fichier › Nouveau › Nouveau projet* démarre un projet vide avec une page de schéma ;
   les modèles en dessous partent d'un modèle intégré (cadres de style IEC ou NFPA,
   structure, potentiels) et *À partir d'un fichier modèle…* de n'importe quel projet
-  enregistré. *Fichier › Départ*, sur lequel l'éditeur
+  enregistré. La **page d'accueil**, un onglet à côté de la page sur lequel l'éditeur
   s'ouvre, montre les mêmes choix, les projets ouverts en dernier à côté des projets de
-  démonstration et d'exemple et les projets du serveur de projets (*Fichier › Paramètres
-  › Au démarrage* rouvre plutôt le dernier projet).
+  démonstration et d'exemple, les chapitres de ce tutoriel et les nouveautés (*Fichier ›
+  Paramètres › Au démarrage* rouvre plutôt le dernier projet et désactive la page
+  d'accueil). *Fichier › Ouvrir le projet* liste les projets récents selon le jour de leur
+  dernière ouverture et les projets du serveur de projets.
 - *Données de projet › Propriétés du projet…* contient les données du projet affichées
   dans les cartouches (nom, client, auteur) ainsi que le cadre et le cartouche par défaut.
 - Le projet est enregistré dans un seul fichier `.oec` (*Fichier › Enregistrer*, Ctrl+S).
@@ -53,8 +55,8 @@ ci-dessous peuvent y être essayées.
   avertit ; *Projets › Vérification › Vérifier le projet* les montre et les répare. La version web garde son fichier unique.
 - *Fichier › Fermer le projet* (Ctrl+Shift+F4) ferme le projet, propose d'enregistrer
   les modifications non enregistrées et ferme ses pages de schéma, implantations
-  d'armoire et outils : seul *Fichier › Départ* reste jusqu'à ce qu'un projet soit
-  ouvert ou commencé.
+  d'armoire et outils : leurs panneaux restent vides à leur place, la page d'accueil
+  devant, jusqu'à ce qu'un projet soit ouvert ou commencé.
 
 ## 2. Pages et structure
 

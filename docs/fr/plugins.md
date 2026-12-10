@@ -296,7 +296,7 @@ en crée un qui ne se relance que si ces zones changent. Le titre d'un outil est
 en mots (`set_spares` : *Set spares*).
 
 `needs_project` d'une commande vaut `false` pour une commande qui ne lit aucun projet, seulement
-ses propres données (la bibliothèque livrée, comme `library_items`) : l'éditeur (Fichier › Départ),
+ses propres données (la bibliothèque livrée, comme `library_items`) : l'éditeur (sans projet ouvert),
 la ligne de commande et le serveur MCP l'exécutent avant qu'un projet soit ouvert, sur un projet vide
 ensuite abandonné ; la valeur par défaut est `true`. Seule une commande à l'effet `read` peut le
 dire : un plugin qui le déclare pour une autre commande est refusé au chargement, afin qu'aucune

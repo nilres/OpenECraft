@@ -1,7 +1,7 @@
-//! The backstage view behind the File tab: a left column of pages and commands (start,
-//! new, open, save, import, export, print, info, settings, help, quit) and the page
-//! chosen on the right. Esc or the arrow at the top goes back to the project; while no
-//! project is open the backstage stays (File › Start, `start_page`).
+//! The backstage view behind the File tab: a left column of pages and commands (new,
+//! open, save, import, export, print, info, settings, help, quit) and the page chosen on
+//! the right, over the whole window. Esc or the arrow at the top goes back to the
+//! workspace.
 
 use super::*;
 
@@ -20,6 +20,59 @@ pub fn backstage_entry(ui: &mut egui::Ui, icon: Icon, title: &str, selected: boo
     icons::paint(ui.painter(), egui::Rect::from_min_size(rect.min + egui::vec2(8.0, 6.0), egui::Vec2::splat(18.0)), icon, color);
     ui.painter().text(egui::pos2(rect.min.x + 34.0, rect.center().y), egui::Align2::LEFT_CENTER, title, egui::TextStyle::Button.resolve(ui.style()), color);
     resp
+}
+
+/// What a row of the recent projects was asked for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum RowAction {
+    Open,
+    Pin,
+    Forget,
+}
+
+/// A row of the recent projects drawn: pointed at, and what was clicked.
+pub struct Row {
+    pub hovered: bool,
+    pub action: Option<RowAction>,
+}
+
+/// A recent project as a row of File › Open: its name large, where it is below, the day
+/// on the right with the buttons to pin it and to take it from the list.
+pub fn recent_row(ui: &mut egui::Ui, r: &crate::recent::Recent, marked: bool) -> Row {
+    let h = 44.0;
+    let (rect, resp) = ui.allocate_exact_size(egui::vec2(ui.available_width(), h), egui::Sense::click());
+    let name = crate::io::short_name(&r.path);
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, name));
+    let v = ui.visuals();
+    if resp.hovered() || marked {
+        ui.painter().rect_filled(rect, 3.0, v.widgets.hovered.weak_bg_fill);
+    }
+    let painter = ui.painter();
+    icons::paint(painter, egui::Rect::from_min_size(rect.min + egui::vec2(8.0, 11.0), egui::Vec2::splat(22.0)), Icon::File, v.selection.stroke.color);
+    let text_x = rect.min.x + 40.0;
+    let right = rect.max.x - 64.0;
+    let body = egui::TextStyle::Body.resolve(ui.style());
+    let small = egui::FontId::proportional(body.size - 1.0);
+    let title = egui::FontId::proportional(body.size + 2.0);
+    let clip = egui::Rect::from_x_y_ranges(text_x..=right - 4.0, rect.y_range());
+    painter.with_clip_rect(clip).text(egui::pos2(text_x, rect.min.y + 13.0), egui::Align2::LEFT_CENTER, name, title, v.strong_text_color());
+    let date = painter.text(egui::pos2(right, rect.min.y + 32.0), egui::Align2::RIGHT_CENTER, &r.date, small.clone(), v.weak_text_color());
+    let path_clip = egui::Rect::from_x_y_ranges(text_x..=date.left() - 12.0, rect.y_range());
+    painter.with_clip_rect(path_clip).text(egui::pos2(text_x, rect.min.y + 32.0), egui::Align2::LEFT_CENTER, &r.path, small, v.weak_text_color());
+    let mut action = resp.clicked().then_some(RowAction::Open);
+    // The buttons are drawn on top: their clicks win over the row's.
+    let button = |ui: &mut egui::Ui, x: f32, icon: Icon, tip: &str| {
+        let at = egui::Rect::from_center_size(egui::pos2(x, rect.center().y), egui::Vec2::splat(22.0));
+        ui.put(at, |ui: &mut egui::Ui| icons::button(ui, icon, tip))
+    };
+    let (pin_icon, pin_tip) = if r.pinned { (Icon::StarFilled, tr("Unpin from the top of the list")) } else { (Icon::Star, tr("Pin to the top of the list")) };
+    if (r.pinned || resp.hovered() || marked) && button(ui, rect.max.x - 46.0, pin_icon, pin_tip).clicked() {
+        action = Some(RowAction::Pin);
+    }
+    if (resp.hovered() || marked) && button(ui, rect.max.x - 18.0, Icon::Close, tr("Remove from the list")).clicked() {
+        action = Some(RowAction::Forget);
+    }
+    Row { hovered: resp.hovered(), action }
 }
 
 /// The icon of an export: what it puts out.

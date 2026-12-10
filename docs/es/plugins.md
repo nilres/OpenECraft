@@ -294,7 +294,7 @@ ejecuta de nuevo cuando cambian esas áreas. El título de una herramienta es su
 (`set_spares`: *Set spares*).
 
 `needs_project` de un comando es `false` para uno que no lee ningún proyecto, solo datos propios
-(la biblioteca suministrada, como `library_items`): el editor (Archivo › Inicio), la línea de comandos y
+(la biblioteca suministrada, como `library_items`): el editor (sin proyecto abierto), la línea de comandos y
 el servidor MCP lo ejecutan antes de que haya un proyecto abierto, sobre un proyecto vacío que luego
 se descarta; el valor por defecto es `true`. Solo un comando con el efecto `read` puede decirlo: un
 plugin que lo declara para otro comando se rechaza al cargarlo, para que ningún cambio se pierda sin

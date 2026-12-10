@@ -139,6 +139,8 @@ impl App {
         use crate::startup::{Mode, ServerProject, Startup, Target, MODES};
         use openecraft_core::settings;
         let local = FileIo::can_save_in_place();
+        ui.checkbox(&mut self.shell.welcome, tr("Show the welcome page at start"));
+        ui.add_space(8.0);
         ui.weak(tr("A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking."));
         ui.add_space(4.0);
         // The user's value, the user's choice here, then the workstation and the company

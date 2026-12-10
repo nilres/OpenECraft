@@ -298,7 +298,7 @@ runs again only when its slice of the project (what `read` returns) changes; `.c
 after `reg.check(…)` makes one that runs again only when those areas change. The title of a tool is its name as words (`set_spares`: *Set spares*).
 
 `needs_project` of a command is `false` for one that reads no project, only data of its own
-(the shipped library, as `library_items` does): the editor (File › Start), the command line and
+(the shipped library, as `library_items` does): the editor (without an open project), the command line and
 the MCP server run it before a project is open, on an empty project that is then thrown away;
 the default is `true`. Only a command with the effect `read` may say so: a plugin that declares
 it for another command is refused when it is loaded, so that no change is lost without a word.

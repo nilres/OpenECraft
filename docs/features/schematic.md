@@ -527,7 +527,7 @@ project of that window. In the browser only files can be dropped (a folder opens
 back. On Linux dropping needs X11 or XWayland until the window library supports it under
 Wayland: start the program with `WAYLAND_DISPLAY` unset (`env -u WAYLAND_DISPLAY
 openecraft`), the Flatpak with `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *File › Open* works everywhere. The recent
-projects of *File › Open* and the start page show the day each was last opened and how
+projects of *File › Open* (grouped by that day) and the welcome page show the day each was last opened and how
 it is stored (project folder, project file, split project, archive); the star pins one
 to the top of the list. *File › Copy project…* saves a copy under another name with what
 it is to hold: the entire project, the entire project without reports, the header data

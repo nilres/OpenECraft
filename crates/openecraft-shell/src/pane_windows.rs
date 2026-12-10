@@ -366,7 +366,7 @@ impl PaneWindows {
         });
         for w in &mut self.list {
             for p in w.panes() {
-                if p == Pane::Tool(dock::ToolPane::Start) || seen.contains(&p) {
+                if seen.contains(&p) {
                     if let Some(id) = dock::find(&w.tree, p) {
                         w.tree.remove_recursively(id);
                     }

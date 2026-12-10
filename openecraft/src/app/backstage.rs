@@ -10,8 +10,7 @@ impl App {
         let rail = egui::Frame::side_top_panel(ui.style()).fill(crate::style::tones(ui.visuals()).header).inner_margin(egui::Margin::symmetric(10, 4));
         egui::Panel::left("backstage_nav").exact_size(250.0).frame(rail).show_separator_line(false).show(ui, |ui| {
             ui.add_space(6.0);
-            let back = ui.add_enabled_ui(!self.closed, |ui| icons::text_button(ui, Icon::ChevronLeft, tr("Back"))).inner;
-            if back.on_hover_text(tr("Back to the project (Esc)")).on_disabled_hover_text(tr("No project is open: open or create one")).clicked() {
+            if icons::text_button(ui, Icon::ChevronLeft, tr("Back")).on_hover_text(tr("Back to the workspace (Esc)")).clicked() {
                 self.backstage = None;
             }
             ui.add_space(8.0);
@@ -49,14 +48,14 @@ impl App {
                 ui.label(RichText::new(tr(page.title())).size(30.0));
                 ui.add_space(12.0);
                 match page {
-                    Page::Start => self.start_page(ui),
                     Page::New => self.backstage_new(ui),
                     Page::Open => self.backstage_open(ui),
                     Page::Export => self.backstage_export(ui),
                     Page::Info => self.backstage_info(ui),
                     _ => {}
                 }
-                if !matches!(page, Page::Start) {
+                // File › Open shows its commands beside the list.
+                if page != Page::Open {
                     ui.add_space(12.0);
                     for &c in page.commands() {
                         self.backstage_command(ui, c);
@@ -114,46 +113,6 @@ impl App {
         });
     }
 
-    /// Projects opened or saved lately (desktop: open by click), pinned ones first, each
-    /// with the day it was last opened and how it is stored.
-    pub(super) fn recent_list(&mut self, ui: &mut egui::Ui) {
-        ui.label(RichText::new(tr("Recent projects")).strong());
-        if self.recent.is_empty() {
-            ui.weak(tr("Projects you open or save appear here."));
-            return;
-        }
-        let (mut open, mut forget, mut pin) = (None, None, None);
-        for r in &self.recent {
-            ui.horizontal(|ui| {
-                let (icon, tip) = if r.pinned { (Icon::StarFilled, tr("Unpin from the top of the list")) } else { (Icon::Star, tr("Pin to the top of the list")) };
-                if icons::button(ui, icon, tip).clicked() {
-                    pin = Some((r.path.clone(), !r.pinned));
-                }
-                let link = ui.link(io::short_name(&r.path)).on_hover_text(&r.path);
-                if link.clicked() {
-                    open = Some(r.path.clone());
-                }
-                if icons::button(ui, Icon::Close, tr("Remove from the list")).clicked() {
-                    forget = Some(r.path.clone());
-                }
-                ui.weak(r.mode());
-                if !r.date.is_empty() {
-                    ui.weak(&r.date);
-                }
-                ui.add(egui::Label::new(RichText::new(&r.path).weak()).truncate());
-            });
-        }
-        if let Some(p) = open {
-            self.request_replace(&ui.ctx().clone(), Replace::Path(p));
-        }
-        if let Some(p) = forget {
-            crate::recent::forget(&mut self.recent, &p);
-        }
-        if let Some((p, on)) = pin {
-            crate::recent::pin(&mut self.recent, &p, on);
-        }
-    }
-
     fn backstage_new(&mut self, ui: &mut egui::Ui) {
         ui.label(RichText::new(tr("New project from template")).strong());
         self.backstage_templates(ui);
@@ -165,12 +124,113 @@ impl App {
         self.example_list(ui);
     }
 
+    /// File › Open: a column of where projects come from (the recent ones, a file to
+    /// browse for, the project server, …), the recent projects by the day they were last
+    /// opened, and what is known of the one pointed at.
     fn backstage_open(&mut self, ui: &mut egui::Ui) {
-        self.recent_list(ui);
-        ui.add_space(8.0);
+        let ctx = ui.ctx().clone();
+        let height = ui.available_height().max(320.0);
+        ui.horizontal_top(|ui| {
+            ui.vertical(|ui| {
+                ui.set_width(220.0);
+                if backstage_entry(ui, Icon::Clock, tr("Recent projects"), !self.open_server).clicked() {
+                    self.open_server = false;
+                }
+                if backstage_entry(ui, Icon::Server, tr("Project server"), self.open_server).clicked() {
+                    self.open_server = true;
+                    self.remote.list();
+                }
+                ui.separator();
+                for &c in Page::Open.commands().iter().filter(|c| **c != Cmd::ProjectServer) {
+                    let d = commands::def(c);
+                    let r = ui.add_enabled_ui(self.cmd_enabled(c), |ui| backstage_entry(ui, d.icon, tr(d.title), false)).inner;
+                    if r.on_hover_text(tr(d.tip)).clicked() {
+                        self.run(&ctx, c);
+                    }
+                }
+            });
+            ui.separator();
+            ui.vertical(|ui| {
+                ui.set_width((ui.available_width() * 0.6).max(360.0));
+                ui.set_min_height(height);
+                if self.open_server {
+                    self.server_projects(ui);
+                } else {
+                    self.recent_by_day(ui);
+                }
+            });
+            if !self.open_server {
+                ui.separator();
+                ui.vertical(|ui| self.recent_preview(ui));
+            }
+        });
+    }
+
+    /// The recent projects in groups by the day they were last opened, pinned ones first.
+    fn recent_by_day(&mut self, ui: &mut egui::Ui) {
         if let Some(sh) = &self.remote.shared {
             ui.label(tr_fmt!("{} (project server, revision {})", sh.name, sh.revision));
+            ui.add_space(8.0);
         }
+        if self.recent.is_empty() {
+            ui.weak(tr("Projects you open or save appear here."));
+            return;
+        }
+        let today = openecraft_ui::io::local_today();
+        let (mut open, mut forget, mut pin) = (None, None, None);
+        let mut shown = None;
+        egui::ScrollArea::vertical().id_salt("recent_by_day").auto_shrink([false, true]).show(ui, |ui| {
+            for r in &self.recent {
+                let when = crate::recent::when(r, &today);
+                if shown != Some(when) {
+                    shown = Some(when);
+                    ui.add_space(10.0);
+                    ui.label(RichText::new(tr(when.title())).size(20.0));
+                    ui.separator();
+                }
+                let row = recent_row(ui, r, self.open_preview.as_deref() == Some(r.path.as_str()));
+                if row.hovered {
+                    self.open_preview = Some(r.path.clone());
+                }
+                match row.action {
+                    Some(RowAction::Open) => open = Some(r.path.clone()),
+                    Some(RowAction::Pin) => pin = Some((r.path.clone(), !r.pinned)),
+                    Some(RowAction::Forget) => forget = Some(r.path.clone()),
+                    None => {}
+                }
+            }
+        });
+        if let Some(p) = open {
+            self.request_replace(&ui.ctx().clone(), Replace::Path(p));
+        }
+        if let Some(p) = forget {
+            crate::recent::forget(&mut self.recent, &p);
+        }
+        if let Some((p, on)) = pin {
+            crate::recent::pin(&mut self.recent, &p, on);
+        }
+    }
+
+    /// What the list knows of the recent project pointed at last.
+    fn recent_preview(&mut self, ui: &mut egui::Ui) {
+        ui.label(RichText::new(tr("Preview")).size(20.0));
+        ui.separator();
+        let Some(r) = self.open_preview.as_ref().and_then(|p| self.recent.iter().find(|r| &r.path == p)) else {
+            ui.weak(tr("Point at a project to see where it is kept."));
+            return;
+        };
+        egui::Grid::new("recent_preview").num_columns(2).spacing([12.0, 4.0]).show(ui, |ui| {
+            for (k, v) in [
+                (tr("Name"), io::short_name(&r.path).to_string()),
+                (tr("Kept as"), r.mode().to_string()),
+                (tr("Last opened"), r.date.clone()),
+                (tr("Path"), r.path.clone()),
+            ] {
+                ui.label(RichText::new(k).strong());
+                ui.add(egui::Label::new(v).wrap());
+                ui.end_row();
+            }
+        });
     }
 
     fn backstage_export(&mut self, ui: &mut egui::Ui) {

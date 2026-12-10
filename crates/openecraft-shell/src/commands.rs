@@ -543,7 +543,7 @@ use Icon as I;
 pub static ALL: &[Def] = &[
     // ---------------------------------------------------------------- file
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
-    d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tip(tr_const!("File › Start: new, recent, demo and example projects and the tutorial")),
+    d(C::StartPage, "start_page", tr_const!("Welcome page"), I::Home).tool(ToolPane::Start).tip(tr_const!("New and recent projects, the demo and example projects, the tutorial and what is new")),
     d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
     d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
         .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),
