@@ -448,6 +448,10 @@ fn a_device_list_is_imported_twice_into_the_open_project() {
     let dry = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp" })).unwrap();
     assert_eq!((dry["added"].as_u64(), dry["applied"].as_bool()), (Some(2), Some(false)));
     assert!(s.project().unwrap().devices.get("-K91").is_none(), "a dry run changes nothing");
+    let one = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "only": "-F91", "dry_run": false })).unwrap();
+    assert_eq!(one["added"].as_u64(), Some(1));
+    assert!(s.project().unwrap().devices.get("-K91").is_none(), "only the chosen record is imported");
+    run(&mut s, "undo", json!({})).unwrap();
     let done = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "dry_run": false })).unwrap();
     assert_eq!(done["applied"], true);
     let prj = s.project().unwrap();
