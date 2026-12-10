@@ -186,7 +186,7 @@ impl App {
                 let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
                 let c = crate::style::colors(self.dark);
                 // After a cancelled check the counts are of an earlier state, or of fewer messages.
-                let outdated = !self.session.issues_current() && !self.session.checking();
+                let outdated = self.session.issues_outdated();
                 let (text, color) = if outdated { (format!("{} ?", super::errors_warnings(n, w)), ui.visuals().weak_text_color()) } else { (super::errors_warnings(n, w), if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() }) };
                 let r = ui.add(egui::Button::new(RichText::new(text).color(color)).frame(false));
                 let why = if outdated { tr("Results of an earlier state: the project changed since it was last checked") } else { tr("Results of the project check") };

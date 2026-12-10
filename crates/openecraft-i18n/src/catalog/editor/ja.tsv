@@ -2636,6 +2636,7 @@ The logos of the manufacturers' catalogs on the parts server, beside the details
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
 The macro {} is not a page macro	マクロ {} はページマクロではありません
 The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
+The messages are those of an earlier state: check the project again before exporting them	メッセージは以前の状態のものです。エクスポートする前にプロジェクトを再チェックしてください
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。

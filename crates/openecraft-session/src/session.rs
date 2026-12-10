@@ -1301,12 +1301,11 @@ impl Session {
     /// the change (or the undo) that moved the rows: a step of their own would come back after every undo.
     fn follow_report_blocks(&mut self) {
         if self.prj.report_blocks.iter().any(|b| b.auto) {
-            // On a copy: a write that changes nothing would hold back the checks in a worker
-            // until a commit ([`Session::check_request`]).
-            let mut prj = self.prj.project.clone();
-            if openecraft_core::report_blocks::follow(&mut prj, &self.analysis) > 0 || prj != self.prj.project {
-                let clean = self.prj == *self.history.committed();
-                *self.prj.legacy_mut() = prj;
+            let clean = self.prj == *self.history.committed();
+            // A write is counted only for pages added or removed: one that changes nothing would hold back
+            // the checks in a worker until a commit ([`Session::check_request`]).
+            if openecraft_core::report_blocks::follow(&mut self.prj.project, &self.analysis) > 0 {
+                self.prj.legacy_mut();
                 if clean {
                     self.history.amend(&self.prj);
                 }
@@ -1475,6 +1474,13 @@ impl Session {
     /// that an accepted issue missing from them may still hold.
     pub fn issues_current(&self) -> bool {
         self.issues_of == Some((self.analysis_rev, self.analysis_lang))
+    }
+
+    /// The issues shown are of an earlier state and no check runs that brings the current
+    /// ones (its checks were cancelled): the front ends mark them and offer to check again
+    /// ([`Session::plugins_changed`]).
+    pub fn issues_outdated(&self) -> bool {
+        !self.issues_current() && !self.checking()
     }
 
     /// The ids of the accepted issues the checks no longer report; none while the issues

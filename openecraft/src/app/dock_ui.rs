@@ -488,7 +488,11 @@ impl App {
             Pane::Properties => tr("Properties").into(),
             Pane::Navigator(LeftTab::Check) => {
                 let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
-                if n > 0 {
+                // After a cancelled check the count is of an earlier state.
+                if self.session.issues_outdated() {
+                    let title = if n > 0 { tr_fmt!("Messages ({})", n) } else { tr("Messages").to_string() };
+                    RichText::new(format!("{title} ?")).weak().into()
+                } else if n > 0 {
                     RichText::new(tr_fmt!("Messages ({})", n)).color(crate::style::colors(self.dark).error).into()
                 } else {
                     tr("Messages").into()

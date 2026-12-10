@@ -2561,6 +2561,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     assert!(!openecraft_core::checks::stale_accepted(&s.prj, &s.analysis.issues).is_empty(), "the message is hidden, not gone");
     assert!(openecraft_core::checks::stale_accepted(&s.prj, &found_here(&s, &plugins)).is_empty());
     assert!(!s.issues_current() && s.stale_accepted().is_empty(), "so it is not offered for removal");
+    assert!(s.issues_outdated(), "nothing checks: the front ends mark the results and offer Check again");
 }
 
 #[test]

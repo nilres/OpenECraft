@@ -30,6 +30,9 @@ pub fn run(kind: &str, input: &str) -> Result<String, String> {
 /// The error of a [`CHECK`] job whose worker has other checks than the editor.
 const OTHER_CHECKS: &str = "the checks of the worker are not those of the editor";
 
+/// The start of the error of a [`CHECK`] job in a language whose texts the worker lacks.
+const NO_TEXTS: &str = "the worker has no texts of the language ";
+
 /// The start of the error of a [`CHECK`] job whose project the worker cannot read (JSON
 /// has no number that is not finite: such a coordinate arrives as `null`).
 const UNREADABLE: &str = "the worker cannot read the project: ";
@@ -84,6 +87,11 @@ pub fn check_input(prj: &Project, plugins: &Plugins, queries: &QueryDb, lang: op
 pub fn check(input: &str) -> Result<String, String> {
     let input: CheckInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
     let lang = openecraft_i18n::Lang::from_code(input.lang).ok_or_else(|| format!("unknown language: {}", input.lang))?;
+    // Without its texts (the fetch of the catalog failed) the messages would differ from the
+    // editor's: the editor checks this state itself.
+    if !openecraft_i18n::loaded(lang) {
+        return Err(format!("{NO_TEXTS}{}", input.lang));
+    }
     let mut plugins = plugins(None);
     for id in &input.disabled {
         plugins.set_enabled(id, false);

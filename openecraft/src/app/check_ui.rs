@@ -21,6 +21,15 @@ impl App {
         let colors = crate::style::colors(self.dark);
         let mut export = false;
         let mut settings = false;
+        let outdated = self.session.issues_outdated();
+        if outdated {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(tr("Results of an earlier state: the project changed since it was last checked")).weak());
+                if ui.button(tr("Check again")).on_hover_text(tr("Check the project as it is now")).clicked() {
+                    self.session.plugins_changed();
+                }
+            });
+        }
         {
             let st = &mut self.check_ui;
             ui.horizontal_wrapped(|ui| {
@@ -34,7 +43,7 @@ impl App {
                 ui.toggle_value(&mut st.current_page, tr("This page")).on_hover_text(tr("Only messages of the current page"));
                 ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(140.0));
                 settings = icons::button(ui, Icon::Settings, tr("Check settings: checks, message levels, accepted messages")).clicked();
-                export = icons::button(ui, Icon::Download, tr("Export the messages as CSV")).clicked();
+                export = ui.add_enabled_ui(!outdated, |ui| icons::button(ui, Icon::Download, tr("Export the messages as CSV"))).inner.on_disabled_hover_text(tr("The messages are those of an earlier state: check the project again before exporting them")).clicked();
             });
         }
         if settings {

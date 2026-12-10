@@ -222,6 +222,15 @@ entre projets. Commandes :
 outils `export_check_scheme`, `import_check_scheme` ; `check` montre les codes et les
 empreintes.
 
+**Dans l'éditeur web**, la vérification s'exécute dans un worker à côté de la page, qui
+reste ainsi utilisable pendant ce temps ; *Annuler* à côté de *Vérification du projet*
+dans la barre d'état l'arrête aussitôt. Les résultats affichés sont alors ceux d'un état
+antérieur : les compteurs de la barre d'état et le titre du panneau Messages portent un
+"?", le panneau ne les exporte pas, et *Vérifier à nouveau* vérifie le projet dans son
+état actuel. Après l'ajout ou la suppression de pages, d'appareils ou de fils, les
+messages qui désignent un emplacement sont masqués jusqu'à la prochaine vérification ;
+d'ici là, les réglages ne marquent pas les messages acceptés comme n'étant plus signalés.
+
 **Normes** (vérification `standards`) : un projet peut chercher ses cadres, macros 3D,
 modèles de page et sa table de styles de tracé dans une liste ordonnée de normes placées
 avant General (`set_standards`). La vérification avertit quand un cadre utilisé par les pages
