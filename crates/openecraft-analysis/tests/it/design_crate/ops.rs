@@ -1212,3 +1212,18 @@ fn a_core_designation_the_cable_has_twice_is_not_moved() {
     let cores: Vec<String> = ["BK", "GY", "BN"].map(String::from).to_vec();
     assert_eq!(core_step(&cores, 2, true), Some(("BN".into(), Some("GY".into()))));
 }
+
+#[test]
+fn a_pasted_copy_carries_no_foreign_key() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let (pi, id) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.first().map(|s| (i, s.id))).unwrap();
+    prj.foreign_keys.put("eplan", "O1", Some(id));
+    let keys = prj.foreign_keys.clone();
+    let sel = BTreeSet::from([id]);
+    let clip = copy(&prj.pages[pi], &sel);
+    assert!(!paste(&mut prj, pi, &clip, p(300.0, 200.0)).is_empty());
+    let m = openecraft_core::macros::from_selection(&prj.pages[pi], &sel, "M");
+    assert!(!paste(&mut prj, pi, &m.clip, p(340.0, 200.0)).is_empty());
+    // The copies are new objects for the other system: the keys stay those of the original.
+    assert_eq!(prj.foreign_keys, keys);
+}

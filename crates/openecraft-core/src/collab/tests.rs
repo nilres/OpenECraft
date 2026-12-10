@@ -14,6 +14,18 @@ fn imported_source_records_participate_in_project_data_and_merge() {
     assert_eq!(restored.import_sources, source.import_sources);
 }
 
+#[test]
+fn foreign_keys_participate_in_project_data() {
+    let mut source = Project::default();
+    let page = source.pages[0].id;
+    source.foreign_keys.put("erp", "4711", Some(page));
+    let mut target = Project::default();
+    assert!(!same_data(&source, &target));
+    with_data(&mut target, &source);
+    assert!(same_data(&source, &target));
+    assert_eq!(target.foreign_keys, source.foreign_keys);
+}
+
 fn project() -> Project {
     let mut prj = Project::default();
     let id = prj.new_id();

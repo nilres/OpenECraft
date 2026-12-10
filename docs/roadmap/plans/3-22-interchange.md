@@ -23,9 +23,14 @@ scheme keys start as a fixed list), the operation journal (3.26), the EPLAN form
 
 ## Current state (`master`, 2026-12-10)
 
-- **No foreign keys.** Objects have ObjectIds (`objectid`, `Project::names` for devices, `id` of pages, symbols,
-  cables, harnesses; all in `openecraft-model`); nothing records the ID another system gave them. Typed ops are
-  `TypedOp` in `openecraft-model` (`engine/object.rs`).
+- **Foreign keys (PR 1).** Objects have ObjectIds (`objectid`, `Project::names` for devices, `id` of pages, symbols,
+  cables, harnesses; all in `openecraft-model`). `Project::foreign_keys` (`model::foreign_keys::ForeignKeys`,
+  `openecraft-model`) holds by system and foreign ID the object, one key per object and system, written by the
+  typed op `TypedOp::ForeignKey` (`engine/object.rs`, the table ops in `engine/tables.rs`); an edit that changes the
+  table becomes key ops, not the whole field. Stored in the index of a project folder (a field without a rule in
+  `storage.rs`), kept by `collab`. Commands `list_foreign_keys`, `set_foreign_key` and `remove_foreign_key` of the
+  plugin `integration` (`openecraft-api`); the check `foreign_keys` (`openecraft-analysis`) lists keys whose object
+  is gone. Nothing fills the table yet.
 - **`Project::import_sources`** (`Rule::Map` in `storage.rs` of `openecraft-core`): source records an importer keeps
   for data without a native field, by a key of the importer. Untyped JSON, no link to an object.
 - **Importers** (`ext::Importer` of `openecraft-core`; `openecraft_formats::importers::builtin`: `.epr` and `.epj`;
@@ -58,12 +63,13 @@ scheme keys start as a fixed list), the operation journal (3.26), the EPLAN form
 
 ## Steps (each a pull request: buildable, tested, editor, CLI/MCP and website work as before)
 
-**PR 1 (S). Foreign keys.** `ForeignKeys` (a field of `Project`, stored as one file per system: `Rule::Map`),
+**PR 1 (S, done). Foreign keys.** `ForeignKeys` (a field of `Project`, kept in the index of a project folder: one
+file per system, `Rule::Map` with a new layout, follows when 4.1 fills the table),
 `TypedOp::ForeignKey { system, foreign, before: Option<u64>, after: Option<u64> }` with inverse and the checks
 Stale (another object holds the key) and Invalid (the object has a key of that system already); merge in `collab`.
-Commands `foreign_keys` (list, by system or object) and `set_foreign_key` / `remove_foreign_key` as `CtxSpec` entries.
+Commands `list_foreign_keys` (by system or object) and `set_foreign_key` / `remove_foreign_key` as `CtxSpec` entries.
 A check: a key whose object is gone (kept, not deleted with the object: a re-import reports it). Texts in the four
-languages. Tests: undo and redo, uniqueness, save and load, merge of two working copies.
+languages. Tests: undo and redo, uniqueness, save and load, the data of a shared project, paste and macros.
 
 **PR 2 (M). Proposal and the import extension.** `Proposal` with its rows and `Proposal::apply` as one transaction;
 the extension kind in `Registry`, `Plugins`, `external.rs` and `docs/plugins.md` (backwards compatible: a new
@@ -97,8 +103,8 @@ after PR 1. 4.1 can record EPLAN object IDs as soon as PR 1 is merged.
   for the other system): paste and macros drop keys, covered by a test in PR 1.
 - **Deletion.** A key of a deleted object stays, so that a re-import says "deleted in OpenECraft" instead of
   creating it again; the check of PR 1 lists them and `remove_foreign_key` clears them.
-- **Size.** An EPLAN project has hundreds of thousands of objects; the table is two sorted maps, saved per system,
-  and is part of the speed benchmark once 4.1 fills it.
+- **Size.** An EPLAN project has hundreds of thousands of objects; the table is sorted maps by system, in the index
+  of the project folder until 4.1 fills it, then saved per system and part of the speed benchmark.
 
 ## Open questions
 
