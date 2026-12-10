@@ -536,3 +536,13 @@ fn ids_written_as_texts_are_named_in_the_index_and_the_structures() {
     let found = run(&files);
     assert!(of(&found, Problem::MalformedId).contains(&format!("{STRUCTURES}:{}", line_of(&files, STRUCTURES, "\"id\": \"6\""))), "{found:?}");
 }
+
+#[test]
+fn texts_of_digits_are_no_malformed_ids_where_the_kind_has_text_ids() {
+    // A harness node named by people, a device description keyed by its part number.
+    let mut prj = demo_project();
+    prj.harnesses[0].nodes.push(crate::model::harness::Node { id: "1".into(), ..Default::default() });
+    prj.plc.descriptions.push(crate::model::devdesc::DeviceDescription { id: "2702783".into(), name: "Bus coupler".into(), ..Default::default() });
+    let files = split(&prj).unwrap();
+    assert_eq!(run(&files), vec![]);
+}

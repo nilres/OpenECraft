@@ -322,17 +322,21 @@ pub fn check(files: &Files, open: impl FnOnce() -> Option<Result<Project, String
     let mut check = Check { files, trees: &trees, failed: &failed, out };
     check.keys();
     check.places();
-    check.ids();
+    let texts = check.ids();
     check.references();
-    if failed.is_empty() {
-        match open() {
-            Some(Ok(prj)) => check.duplicates(&prj),
-            // A problem named already keeps the project from opening as well: not named twice.
-            Some(Err(e)) if !check.out.iter().any(|f| matches!(f.problem, Problem::Parse | Problem::MalformedId | Problem::MissingObject | Problem::DuplicateId)) => {
-                check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", without_position(&e)))
-            }
-            _ => {}
+    let opened = if failed.is_empty() { open() } else { None };
+    // A text where a number ID belongs keeps the project from opening; a project that opens took
+    // its texts as the IDs of kinds that have texts (harness nodes, device descriptions, codes).
+    if !matches!(opened, Some(Ok(_))) {
+        check.out.extend(texts);
+    }
+    match opened {
+        Some(Ok(prj)) => check.duplicates(&prj),
+        // A problem named already keeps the project from opening as well: not named twice.
+        Some(Err(e)) if !check.out.iter().any(|f| matches!(f.problem, Problem::Parse | Problem::MalformedId | Problem::MissingObject | Problem::DuplicateId)) => {
+            check.push(INDEX, 1, Problem::Parse, tr_fmt!("The project does not open: {}", without_position(&e)))
         }
+        _ => {}
     }
     let mut out = check.out;
     out.sort();
@@ -355,7 +359,7 @@ impl Check<'_> {
 
     /// An ID written as something else than a number (a text, `true`).
     fn malformed(&mut self, name: &str, node: &Node) {
-        self.push(name, node.line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", malformed_text(node)));
+        self.out.push(malformed_id(name, node));
     }
 
     /// Keys written twice in an object: the reader of the project keeps one of them (a record of
@@ -480,8 +484,9 @@ impl Check<'_> {
     }
 
     /// The IDs of the objects of the files (members `id` of objects with more): whole numbers
-    /// of a client and a counter, the clients other than 0 with a file of their own.
-    fn ids(&mut self) {
+    /// of a client and a counter, the clients other than 0 with a file of their own. Gives the
+    /// IDs written as texts of numbers, which [`check`] names unless the project opens.
+    fn ids(&mut self) -> Vec<Finding> {
         let mut clients: BTreeMap<u16, (String, usize, usize)> = BTreeMap::new();
         let mut malformed = Vec::new();
         let mut texts = Vec::new();
@@ -505,13 +510,11 @@ impl Check<'_> {
         for (name, line, written) in malformed {
             self.push(name, line, Problem::MalformedId, tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", written));
         }
-        for (name, id) in texts {
-            self.malformed(name, id);
-        }
+        let texts: Vec<Finding> = texts.into_iter().map(|(name, id)| malformed_id(name, id)).collect();
         // The clients may also be listed whole in `data/clients.json`, which the reader then takes
         // instead of the folder; one that does not parse names none of them missing.
         if self.failed.contains(CLIENTS_FILE) {
-            return;
+            return texts;
         }
         let mut listed = BTreeSet::new();
         if let Some(tree) = self.trees.get(CLIENTS_FILE) {
@@ -537,6 +540,7 @@ impl Check<'_> {
         for (name, line, message) in found {
             self.push(&name, line, Problem::ClientWithoutFile, message);
         }
+        texts
     }
 
     /// The IDs of the objects at `path` in a file; none when the file does not parse.
@@ -717,6 +721,11 @@ const ENCLOSURE: &str = tr_const!("Names enclosure {}, which the files do not ha
 const ITEM: &str = tr_const!("Names panel item {}, which the files do not have");
 const LEVEL: &str = tr_const!("Names building level {}, which the files do not have");
 const ROW: &str = tr_const!("Names structure identifier row {}, which the files do not have");
+
+/// The finding of an ID written as something else than a number (a text, `true`).
+fn malformed_id(name: &str, node: &Node) -> Finding {
+    Finding { file: name.to_string(), line: node.line, problem: Problem::MalformedId, message: tr_fmt!("{} is no ID: an ID is a whole number of a client and a counter", malformed_text(node)) }
+}
 
 /// A value written where an ID belongs, as a finding shows it.
 fn malformed_text(node: &Node) -> String {
