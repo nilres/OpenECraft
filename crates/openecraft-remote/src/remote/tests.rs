@@ -461,12 +461,21 @@ fn a_refused_lock_keeps_the_change() {
     let (anna, _) = server.open("anna");
     let (mut ben, mut b) = server.open("ben");
     server.lock(&anna, &[Target::Page(1)]).unwrap();
+    edit(&mut b, 1, "Ben 2");
+    let steps = b.history.undo_steps();
     edit(&mut b, 0, "Ben");
     assert!(server.lock(&ben, &[Target::Page(1)]).is_err());
-    let kept = ben.revert(b.prj.legacy_mut(), &[Target::Page(1)], KeptReason::Refused, "now".into());
+    let legacy = b.prj.legacy_writes();
+    let kept = ben.revert(&mut b, &[Target::Page(1)], KeptReason::Refused, "now".into());
     assert_eq!(kept.len(), 1);
     assert_eq!(b.prj.pages[0].description, "Supply");
     assert_eq!(ben.kept[0].project.pages[0].description, "Ben");
+    // Taken out of the undo steps too: one undo reaches the change before it, not the refused one.
+    assert_eq!(b.prj.legacy_writes(), legacy);
+    assert_eq!(b.history.undo_steps(), steps);
+    b.undo();
+    assert_eq!(b.prj.pages[0].description, "Supply");
+    assert_eq!(b.prj.pages[1].description, "Motors");
 }
 
 #[test]
@@ -1231,7 +1240,7 @@ fn a_project_of_a_newer_format_is_a_refusal_the_connection_does_not_follow() {
     let rights = r.rights.clone();
     let newer = |session: &str| {
         let mut opened = Opened { session: Session { user: "anna".into(), session: session.into() }, rights: vec![ProjectRight::EditProject], ..Default::default() };
-        opened.snapshot.project.format = openecraft_core::model::FORMAT + 1;
+        opened.snapshot.project.format = openecraft_core::model::NEWEST_FORMAT + 1;
         Box::new(opened)
     };
     // The open project, opened again by a server of a newer version: not reopened with every heartbeat.

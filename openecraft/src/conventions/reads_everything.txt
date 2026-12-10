@@ -8,15 +8,10 @@
 # nothing asserts it). Declare the first entries next.
 check cable_sizing 1199.6
 report bill_of_materials 692.8
-report device_list 566.5
 report marking 260.1
 report terminal_connections 205.9
 report structure_overview 163.7
 report project_statistics 157.9
-check fluid_and_process 149.4
-report electro_fluid 138.3
-report potential_list 133.4
-report terminal_lineup 115.6
 report cable_sizing 91.6
 report board_overview 56.5
 check harnesses 45.8

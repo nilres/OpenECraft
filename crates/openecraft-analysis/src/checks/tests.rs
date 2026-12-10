@@ -17,6 +17,26 @@ fn a_removed_function_part_is_reported_at_its_symbol() {
 use openecraft_core::sample::demo_project;
 
 #[test]
+fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
+    let part = |number: &str| openecraft_core::model::Part { number: number.into(), ..Default::default() };
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "part_number_case").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap();
+    assert!(run(&prj).is_empty());
+    prj.parts.extend(["SIE.3RT2015", "Sie.3rt2015", "PX.A-1", "PX.A-2", "SIE.3RT2015", "px.a-1", "Ü.1", "ü.1", "STRASSE-1", "Straße-1"].map(part));
+    let issues = run(&prj);
+    let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
+    assert_eq!(issues.len(), 4, "{messages:?}");
+    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
+    assert!(messages[0].contains("SIE.3RT2015, Sie.3rt2015") && !messages[0].contains("SIE.3RT2015, Sie.3rt2015, SIE"), "{}", messages[0]);
+    assert!(messages[1].contains("PX.A-1, px.a-1") && !messages[1].contains("A-2"), "{}", messages[1]);
+    assert!(messages[2].contains("Ü.1, ü.1"), "{}", messages[2]);
+    assert!(messages[3].contains("STRASSE-1, Straße-1"), "{}", messages[3]);
+    prj.parts.retain(|p| !["Sie.3rt2015", "px.a-1", "ü.1", "Straße-1"].contains(&p.number.as_str()));
+    assert!(run(&prj).is_empty());
+}
+
+#[test]
 fn the_expensive_formats_check_fires_above_its_limit_only() {
     use openecraft_core::block_format::EXPENSIVE_STEPS;
     use openecraft_core::properties::{define, FormatDef, Group, ObjectClass, PropDef};
@@ -288,6 +308,7 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
         "open_wire_ends" => check_open_wire_ends(prj),
+        "fluid_and_process" => check_fluid_and_process(prj, &an.index, &an.open),
         "structure" => {
             let mut v: Vec<Issue> = openecraft_core::structure::problems(prj).into_iter().map(|message| Issue::plain(Severity::Warning, message, None)).collect();
             v.extend(openecraft_core::structure_boxes::problems(prj));
@@ -299,7 +320,8 @@ fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> 
 
 /// The examples, the demo, a small benchmark project and the demo with what no example has: twin ferrules chosen at
 /// a terminal with two wires, wires and cables too thin and too long, an identifier of the structure management that
-/// is not defined, a wire that ends open in the middle of a page whose frame is of the project.
+/// is not defined, a PCT loop without an instrument, a wire that ends open in the middle of a page whose frame is of
+/// the project.
 fn projects() -> Vec<(String, Project)> {
     let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
     all.push(("demo".into(), demo_project()));
@@ -314,13 +336,14 @@ fn projects() -> Vec<(String, Project)> {
     odd.cables.iter_mut().for_each(|c| (c.cross_section, c.length) = ("0.5 mm²".into(), 5000.0));
     odd.structures.define(openecraft_core::model::structure::Aspect::Function, "ZZ", "Defined");
     odd.devices.insert("=UNDEFINED-K99".into(), Default::default());
+    odd.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
     let page = odd.pages.iter().position(|p| p.kind == PageKind::Schematic).expect("a schematic");
     let id = odd.new_id();
     let open = openecraft_core::model::Wire { id, a: openecraft_core::geom::P { x: 200.0, y: 271.0 }, b: openecraft_core::geom::P { x: 208.0, y: 271.0 }, ..Default::default() };
     odd.pages[page].wires.push(open);
     let mut frame = openecraft_core::frame::of_page(&odd, page);
     (frame.name, frame.columns) = ("Odd".into(), 4);
-    openecraft_core::frame::set(&mut odd, frame);
+    openecraft_core::frame::set(&mut odd, frame).expect("the frame of the project");
     odd.pages[page].frame = "Odd".into();
     all.push(("demo with what no example has".into(), odd));
     all
@@ -330,7 +353,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "open_wire_ends"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -374,4 +397,25 @@ fn a_makers_enclosure_model_of_another_size_is_reported() {
     prj.layout.enclosures[0].height = 600.0;
     assert!(check_enclosure_models(&prj).is_empty());
     assert!(builtin().iter().any(|c| c.name == "enclosure_models"));
+}
+
+#[test]
+fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
+    use openecraft_core::analysis::QueryDb;
+    let check = builtin().into_iter().find(|c| c.name == "fluid_and_process").unwrap();
+    let mut projects = vec![demo_project(), openecraft_core::sample::bench_project(30, 1)];
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.build)()));
+    let mut found = 0;
+    for mut prj in projects {
+        // A loop without an instrument and a link to a fluid device that is not drawn: issues in every project.
+        prj.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
+        prj.fluid.links.insert("-QM999".into(), vec!["-MB999".into()]);
+        let mut cache = QueryDb::default();
+        let an = cache.analyse(&prj);
+        let full = check_fluid_and_process(&prj, &an.index, &an.open);
+        assert_eq!(cache.checks_mut().issues(&check, &prj, &an).unwrap(), full, "{}", prj.info.name);
+        assert!(cache.checks_mut().undeclared().is_empty(), "{:?}", cache.checks_mut().undeclared());
+        found += full.len();
+    }
+    assert!(found > 0);
 }
