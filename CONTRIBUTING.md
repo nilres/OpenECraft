@@ -111,6 +111,8 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 
 ## Pull requests
 
+- Branch from `master` and open the pull request against `master`; it is the only
+  long-lived branch.
 - One topic per pull request, with a short description of what changes for the user
   and how you tested it.
 - User-visible changes add a fragment `changelog.d/<branch-key>.md` instead of editing
