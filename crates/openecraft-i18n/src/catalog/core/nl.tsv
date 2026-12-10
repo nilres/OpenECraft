@@ -88,6 +88,7 @@ Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Een ID van client {}, die geen bestand {} heeft ({} ID's van deze client in de bestanden)
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
@@ -218,6 +219,7 @@ Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
 Cam switch NC	Nokkenschakelaar verbreekcontact
 Cam switch NO	Nokkenschakelaar maakcontact
+Cannot be read at this line	Kan op deze regel niet gelezen worden
 Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
 Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
@@ -282,6 +284,7 @@ Clutch (electromagnetic)	Koppeling (elektromagnetisch)
 Coil and timing	Spoel en tijdgedrag
 Coil voltage type	Type spoelspanning
 Coils / Relays	Spoelen / relais
+Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
 Column Segment is missing	Kolom Segment ontbreekt
@@ -359,6 +362,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Koperrail {}: {} 
 Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
+Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
+Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -416,6 +421,7 @@ Data sheet	Gegevensblad
 Date of the approval of the last revision	Datum van de goedkeuring van de laatste revisie
 Date of the last revision	Datum van de laatste revisie
 Default {} ({})	Standaard {} ({})
+Definition	Definitie
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
@@ -489,6 +495,7 @@ Document number	Documentnummer
 Document reference	Documentverwijzing
 Documentation language	Documentatietaal
 Does not match	Komt niet overeen
+Does not parse as JSON: {}	Is geen geldige JSON: {}
 Door (front view)	Deur (vooraanzicht)
 Door and walls	Deur en wanden
 Door handle and document holder	Deurgreep en schemahouder
@@ -571,10 +578,14 @@ Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
+Entire project	Volledig project
+Entire project without reports	Volledig project zonder rapporten
 Environment	Omgeving
 Equipment accessible for operation, inspection and maintenance	Materieel toegankelijk voor bediening, inspectie en onderhoud
 Equipment and protective measures suit the external influences	Materieel en beschermingsmaatregelen passen bij de uitwendige invloeden
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Beschermingsleidingen van apparatuur moeten groen zijn (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle pagina's en alle gegevens van het project
+Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Excel workbook	Excel-werkmap
 Exhaust {} open to the atmosphere (no silencer)	Ontluchting {} open naar de atmosfeer (geen geluiddemper)
 Explosion protection marking	Ex-markering
@@ -741,6 +752,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: v
 Harnesses and cable accessories bound to the device of their tag	Kabelbomen en kabeltoebehoren gekoppeld aan het apparaat van hun aanduiding
 Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
+Header data and interactive pages	Kopgegevens en interactieve pagina's
+Header data only	Alleen kopgegevens
 Heat exchanger	Warmtewisselaar
 Heater	Verwarmingselement
 Heating (W)	Verwarming (W)
@@ -758,6 +771,7 @@ Hinged right, opens outwards	Scharnieren rechts, draait naar buiten
 Hip roof	Schilddak
 Hold-up time	Overbruggingstijd bij netuitval
 Holding power	Houdvermogen
+Holds both sides of a merge conflict of git	Bevat beide kanten van een mergeconflict van git
 Horizontal, above the floor	Horizontaal, boven de vloer
 Horizontal, below the ceiling	Horizontaal, onder het plafond
 Horn (NFPA)	Claxon (NFPA)
@@ -834,6 +848,7 @@ Inspection and test report: data	Inspectie- en testrapport: gegevens
 Inspection and test report: summary	Inspectie- en testrapport: samenvatting
 Installation altitude	Opstellingshoogte
 Installation date	Installatiedatum
+Installation device	Installatieapparaat
 Installation devices	Installatieapparaten
 Installation method	Installatiemethode
 Installation of {}	Installatie van {}
@@ -863,6 +878,7 @@ Invalid property key: {}	Ongeldige eigenschapssleutel: {}
 Inverter / charger	Omvormer / lader
 Inverter DC/AC	Omvormer DC/AC
 Inverter, DC/DC converter, charge controller	Omvormer, DC/DC-omvormer, laadregelaar
+Is UTF-16: save the file as UTF-8	Is UTF-16: sla het bestand op als UTF-8
 Isolating and switching devices in the right places	Scheidings- en schakelapparaten op de juiste plaatsen
 Item	Element
 Item ID	Item-ID
@@ -1009,6 +1025,7 @@ Measuring range start	Begin meetbereik
 Measuring transducer	Meetomvormer
 Mechanical data	Mechanische gegevens
 Mechanical endurance (operating cycles)	Mechanische levensduur (schakelcycli)
+Mechanics and panel layout	Mechanica en kastopbouw
 Medium temperature range	Temperatuurbereik medium
 Medium voltage	Middenspanning
 Medium voltage switchgear	Middenspanningsinstallatie
@@ -1072,6 +1089,7 @@ Motor starter star-delta	Motorstarter ster-driehoek
 Motor, electronically commutated (brushless DC)	Motor, elektronisch gecommuteerd (borstelloze gelijkstroommotor)
 Motors	Motoren
 Motors / Loads	Motoren / belastingen
+Motors and drives	Motoren en aandrijvingen
 Mounting arrangement	Bouwvorm
 Mounting clearance	Montageafstand
 Mounting diameter	Inbouwdiameter
@@ -1113,6 +1131,12 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
+Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
+Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
+Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
+Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
+Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1174,6 +1198,7 @@ Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
+Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of changeover contacts	Aantal wisselcontacten
@@ -1322,6 +1347,7 @@ Panel layout in 3D (glTF)	Kastlay-out in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kastlay-out in 3D voor FreeCAD (macro)
 Panel layout settings	Instellingen kastlay-out
 Panel legend	Kastlegenda
+Paper size	Papierformaat
 Parallel to the roof on roof hooks	Parallel aan het dak op dakhaken
 Part accessories	Artikeltoebehoren
 Part description	Artikelbeschrijving
@@ -1462,6 +1488,7 @@ Program default	Programmastandaard
 Project description	Projectbeschrijving
 Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projecteigenschappen, instellingen, formulieren, symbolen en artikelen; één lege pagina, geen apparaten of kabels
 Project property of the property database (by key)	Projecteigenschap van de eigenschappendatabase (via de sleutel)
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
@@ -1573,6 +1600,8 @@ Remote I/O	Decentrale I/O
 Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
+Report form	Rapportformulier
+Report kind	Rapportsoort
 Report pages	Rapportpagina's
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
 Residual current device	Aardlekschakelaar
@@ -1780,6 +1809,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Begindatum
 Starting current ratio	Verhouding aanloopstroom
 Starting torque	Aanloopkoppel
+Starts with a byte order mark: save the file as UTF-8 without one	Begint met een byte-ordermarkering: sla het bestand op als UTF-8 zonder
 State of the project: draft, in review, approved, released	Status van het project: concept, in beoordeling, goedgekeurd, vrijgegeven
 Station 10: feeding	Station 10: toevoer
 Station 20: assembly	Station 20: assemblage
@@ -1810,6 +1840,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struc
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
+Subgroup	Subgroep
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
 Subproject {} is being edited outside (since {})	Deelproject {} wordt extern bewerkt (sinds {})
@@ -1891,6 +1922,7 @@ Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
+The ID {} ({}) is used more than once	Het ID {} ({}) wordt meer dan eens gebruikt
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
 The PLC has no input or output {}	De PLC heeft geen ingang of uitgang {}
@@ -1923,6 +1955,7 @@ The embedded copy of the reference drawing is damaged	De ingesloten kopie van de
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
+The file is named after client {}, which has no file {}	Het bestand is genoemd naar client {}, die geen bestand {} heeft
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
@@ -1932,6 +1965,8 @@ The formula ends too early	De formule eindigt te vroeg
 The function definition needs a key and a name	De functiedefinitie heeft een sleutel en een naam nodig
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
+The key {} is no ID of the form client.counter	De sleutel {} is geen ID van de vorm client.counter
+The key {} is written more than once	De sleutel {} staat er meer dan eens
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Het soort van de apparaten die in plattegronden als {} zijn getekend: ze staan in hun ruimtes als apparaataansluitdozen
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
@@ -1948,27 +1983,37 @@ The option needs a name	De optie heeft een naam nodig
 The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf
 The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
 The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
+The page has no ID	De pagina heeft geen ID
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het paginasjabloon {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The page {} belongs in {}	De pagina {} hoort in {}
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
+The part {} belongs in {}	Het artikel {} hoort in {}
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
+The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
 The project has no panel layout	Het project heeft geen kastlay-out
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
+The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
+The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
+The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Het pompstation ingebouwd in twee aaneengeschakelde vloerkasten: railsysteem, montagerails en kabelgoten, deurapparaten en grepen, filterventilator, verlichting, aardrail, kabelwartels, een kabeldoorvoer, klimaatberekening, gootvulling en 3D-routing.
+The record of the key {} has the ID {}	Het record van de sleutel {} heeft het ID {}
+The record {} belongs in {}	Het record {} hoort in {}
 The reference drawing has no scale	De referentietekening heeft geen schaal
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
 The result of a format needs at least one part	Het resultaat van een indeling heeft minstens één deel nodig
@@ -2038,6 +2083,7 @@ Total price	Totale prijs
 Total weight	Totaal gewicht
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
+Trade	Vakgebied
 Transformation ratio	Overzetverhouding
 Transformer (single-line)	Transformator (eenlijnig)
 Transformer 1	Transformator 1
@@ -2094,6 +2140,7 @@ Unexpected {}	Onverwacht: {}
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
@@ -2319,6 +2366,7 @@ yellow	geel
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
+{} exists already: nothing was written over	{} bestaat al: er is niets overschreven
 {} expected at the end of the program	Aan het einde van het programma wordt {} verwacht
 {} expected instead of {}	{} verwacht in plaats van {}
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
@@ -2343,6 +2391,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}
@@ -2350,6 +2399,7 @@ yellow	geel
 {} is defined twice	{} is twee keer gedefinieerd
 {} is inside the region {} but has another structure	{} ligt in het gebied {} maar heeft een andere structuur
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
+{} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine

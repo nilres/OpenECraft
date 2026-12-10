@@ -88,6 +88,7 @@ Ammeter	Amperímetro
 Ammeter, reactive current	Amperímetro, corrente reativa
 Ampere	Ampère
 Ampere-hour meter	Medidor de ampère-hora
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Um ID do cliente {}, que não tem o arquivo {} ({} IDs deste cliente nos arquivos)
 An address expected instead of {}	Um endereço é esperado em vez de {}
 An enclosure or panel item shows a tag other than the name of its device	Um gabinete ou item do painel mostra um identificador diferente do nome do seu dispositivo
 An option cannot hide all pages	Uma opção não pode ocultar todas as páginas
@@ -218,6 +219,7 @@ Cam profile switch NC	Chave de came de perfil NF
 Cam profile switch NO	Chave de came de perfil NA
 Cam switch NC	Chave de came NF
 Cam switch NO	Chave de came NA
+Cannot be read at this line	Não pode ser lido nesta linha
 Cannot delete {}: {}	Não é possível excluir {}: {}
 Cannot read the DWG file: {}	Não é possível ler o arquivo DWG: {}
 Cannot read the position switch: {}	Não é possível ler a chave de posição: {}
@@ -282,6 +284,7 @@ Clutch (electromagnetic)	Embreagem (eletromagnética)
 Coil and timing	Bobina e temporização
 Coil voltage type	Tipo de tensão da bobina
 Coils / Relays	Bobinas / relés
+Coils and contacts	Bobinas e contatos
 Coils, valves, lamps, heaters and motors	Bobinas, válvulas, lâmpadas, aquecedores e motores
 Collision	Colisão
 Column Segment is missing	A coluna Segment está ausente
@@ -359,6 +362,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra de cobre {}
 Copper bar {}: {} mm are too thick for {}	Barra de cobre {}: {} mm é espesso demais para {}
 Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam de {} dobras
 Copper-bonded steel	Aço cobreado
+Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
+Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
@@ -416,6 +421,7 @@ Data sheet	Folha de dados
 Date of the approval of the last revision	Data da aprovação da última revisão
 Date of the last revision	Data da última revisão
 Default {} ({})	Padrão {} ({})
+Definition	Definição
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
@@ -489,6 +495,7 @@ Document number	Número do documento
 Document reference	Referência do documento
 Documentation language	Idioma da documentação
 Does not match	Não corresponde
+Does not parse as JSON: {}	Não é JSON válido: {}
 Door (front view)	Porta (vista frontal)
 Door and walls	Porta e paredes
 Door handle and document holder	Manopla da porta e porta-documentos
@@ -571,10 +578,14 @@ Energy	Energia
 Energy limitation class	Classe de limitação de energia
 Engineered	Projetado
 Engineering unit	Unidade de engenharia
+Entire project	Projeto inteiro
+Entire project without reports	Projeto inteiro sem relatórios
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Equipamentos acessíveis para operação, inspeção e manutenção
 Equipment and protective measures suit the external influences	Equipamentos e medidas de proteção adequados às influências externas
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Os condutores de aterramento do equipamento devem ser verdes (NFPA 79, 13.2.2)
+Every page and all data of the project	Todas as páginas e todos os dados do projeto
+Every page but the report pages; the report blocks stay to generate them again	Todas as páginas, exceto as páginas de relatório; os blocos de relatório permanecem para gerá-las novamente
 Excel workbook	Pasta de trabalho do Excel
 Exhaust {} open to the atmosphere (no silencer)	Escape {} aberto para a atmosfera (sem silenciador)
 Explosion protection marking	Marcação de proteção contra explosão
@@ -741,6 +752,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Chicote {}: a c
 Harnesses and cable accessories bound to the device of their tag	Chicotes e acessórios de cabo vinculados ao dispositivo do seu identificador
 Harnesses in 3D (SolidCraft)	Chicotes em 3D (SolidCraft)
 Hazardous area zone	Zona de área classificada
+Header data and interactive pages	Dados de cabeçalho e páginas interativas
+Header data only	Somente dados de cabeçalho
 Heat exchanger	Trocador de calor
 Heater	Aquecedor
 Heating (W)	Aquecimento (W)
@@ -758,6 +771,7 @@ Hinged right, opens outwards	Dobradiças à direita, abre para fora
 Hip roof	Telhado de quatro águas
 Hold-up time	Tempo de retenção
 Holding power	Potência de retenção
+Holds both sides of a merge conflict of git	Contém os dois lados de um conflito de mesclagem do git
 Horizontal, above the floor	Horizontal, acima do piso
 Horizontal, below the ceiling	Horizontal, abaixo do teto
 Horn (NFPA)	Buzina (NFPA)
@@ -834,6 +848,7 @@ Inspection and test report: data	Relatório de inspeção e ensaio: dados
 Inspection and test report: summary	Relatório de inspeção e ensaio: resumo
 Installation altitude	Altitude de instalação
 Installation date	Data de instalação
+Installation device	Dispositivo de instalação
 Installation devices	Dispositivos de instalação
 Installation method	Método de instalação
 Installation of {}	Instalação de {}
@@ -863,6 +878,7 @@ Invalid property key: {}	Chave de propriedade inválida: {}
 Inverter / charger	Inversor / carregador
 Inverter DC/AC	Inversor CC/CA
 Inverter, DC/DC converter, charge controller	Inversor, conversor CC/CC, controlador de carga
+Is UTF-16: save the file as UTF-8	Está em UTF-16: salve o arquivo como UTF-8
 Isolating and switching devices in the right places	Dispositivos de seccionamento e manobra nos lugares certos
 Item	Item
 Item ID	ID do item
@@ -1009,6 +1025,7 @@ Measuring range start	Início da faixa de medição
 Measuring transducer	Transdutor de medição
 Mechanical data	Dados mecânicos
 Mechanical endurance (operating cycles)	Vida útil mecânica (ciclos de manobra)
+Mechanics and panel layout	Mecânica e layout do painel
 Medium temperature range	Faixa de temperatura do meio
 Medium voltage	Média tensão
 Medium voltage switchgear	Painel de média tensão
@@ -1073,6 +1090,7 @@ Motor starter star-delta	Partida de motor estrela-triângulo
 Motor, electronically commutated (brushless DC)	Motor com comutação eletrônica (CC sem escovas)
 Motors	Motores
 Motors / Loads	Motores / cargas
+Motors and drives	Motores e acionamentos
 Mounting arrangement	Forma construtiva
 Mounting clearance	Distância de montagem
 Mounting diameter	Diâmetro de montagem
@@ -1114,6 +1132,12 @@ NO contact, on-delay KT (GOST)	Contato NA, retardo na energização KT (GOST)
 NO contact, on-delay TLR (JIS)	Contato NA, retardo na energização TLR (JIS)
 NO contact, timed closing (NFPA)	Contato NA, fechamento temporizado (NFPA)
 Nailboard {}	Gabarito de montagem {}
+Names building level {}, which the files do not have	Nomeia o pavimento {}, que os arquivos não têm
+Names enclosure {}, which the files do not have	Nomeia o gabinete {}, que os arquivos não têm
+Names panel item {}, which the files do not have	Nomeia o item de painel {}, que os arquivos não têm
+Names section {}, which the files do not have	Nomeia a seção {}, que os arquivos não têm
+Names structure identifier row {}, which the files do not have	Nomeia a linha {} dos identificadores de estrutura, que os arquivos não têm
+Names {}, which the files do not have	Nomeia {}, que os arquivos não têm
 Network (m)	Rede (m)
 Neutral (N)	Neutro (N)
 Neutral and protective conductors identified	Condutores neutro e de proteção identificados
@@ -1173,6 +1197,7 @@ Not actuated	Não acionado
 Not an Excel workbook (.xlsx)	Não é uma pasta de trabalho do Excel (.xlsx)
 Not connected	Não conectado
 Not in the single-line diagram	Fora do diagrama unifilar
+Not of the form the reader takes: {}	Não tem a forma que o leitor aceita: {}
 Number of NC contacts	Número de contatos NF
 Number of NO contacts	Número de contatos NA
 Number of changeover contacts	Número de contatos reversores
@@ -1321,6 +1346,7 @@ Panel layout in 3D (glTF)	Layout do painel em 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout do painel em 3D para FreeCAD (macro)
 Panel layout settings	Configurações do layout do painel
 Panel legend	Legenda do painel
+Paper size	Tamanho do papel
 Parallel to the roof on roof hooks	Paralelo ao telhado sobre ganchos
 Part accessories	Acessórios de peças
 Part description	Descrição da peça
@@ -1461,6 +1487,7 @@ Program default	Padrão do programa
 Project description	Descrição do projeto
 Project description on one line	Descrição do projeto em uma linha
 Project number	Número do projeto
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Propriedades do projeto, configurações, formulários, símbolos e peças; uma página vazia, sem dispositivos nem cabos
 Project property of the property database (by key)	Propriedade de projeto do banco de dados de propriedades (pela chave)
 Project revision	Revisão do projeto
 Project symbols	Símbolos do projeto
@@ -1572,6 +1599,8 @@ Remote I/O	E/S remota
 Remote I/O {} has no controller	A E/S remota {} não tem controlador
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
+Report form	Formulário de relatório
+Report kind	Tipo de relatório
 Report pages	Páginas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
 Residual current device	Dispositivo DR
@@ -1779,6 +1808,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Data de início
 Starting current ratio	Relação de corrente de partida
 Starting torque	Torque de partida
+Starts with a byte order mark: save the file as UTF-8 without one	Começa com uma marca de ordem de bytes: salve o arquivo como UTF-8 sem ela
 State of the project: draft, in review, approved, released	Estado do projeto: rascunho, em revisão, aprovado, liberado
 Station 10: feeding	Estação 10: alimentação
 Station 20: assembly	Estação 20: montagem
@@ -1809,6 +1839,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	O ide
 Structure identifiers	Identificadores de estrutura
 Structure overview	Visão geral da estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
+Subgroup	Subgrupo
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
 Subproject {} is being edited outside (since {})	O subprojeto {} está sendo editado externamente (desde {})
@@ -1890,6 +1921,7 @@ Texts of symbols that show a parameter of the placed symbol	Textos de símbolos 
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A macro 3D {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The DXF file contains nothing that can be imported	O arquivo DXF não contém nada que possa ser importado
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	O documento do FreeCAD não tem dispositivos do OpenECraft (objetos com a propriedade OEC_Tag)
+The ID {} ({}) is used more than once	O ID {} ({}) é usado mais de uma vez
 The KiCad symbol library has no symbols	A biblioteca de símbolos do KiCad não tem símbolos
 The PDF has no pages that can be read	O PDF não tem páginas que possam ser lidas
 The PLC has no input or output {}	O CLP não tem nenhuma entrada ou saída {}
@@ -1922,6 +1954,7 @@ The embedded copy of the reference drawing is damaged	A cópia incorporada do de
 The embedded document {} is damaged	O documento incorporado {} está danificado
 The file is damaged or not a project of Elektroplanung	O arquivo está danificado ou não é um projeto do Elektroplanung
 The file is empty	O arquivo está vazio
+The file is named after client {}, which has no file {}	O arquivo tem o nome do cliente {}, que não tem o arquivo {}
 The first column must be Key	A primeira coluna deve ser Key
 The first value of a variable has to be a constant	O valor inicial de uma variável deve ser uma constante
 The folder {} already holds the project {}: a split project needs a folder of its own	A pasta {} já contém o projeto {}: um projeto dividido precisa de uma pasta própria
@@ -1931,6 +1964,8 @@ The formula ends too early	A fórmula termina cedo demais
 The function definition needs a key and a name	A definição de função precisa de uma chave e de um nome
 The index of the project names no file layout: it was not written by OpenECraft	O índice do projeto não indica nenhuma estrutura de arquivos: ele não foi gravado pelo OpenECraft
 The item is no frame in an opening of a side wall	O item não é um quadro numa abertura de uma parede lateral
+The key {} is no ID of the form client.counter	A chave {} não é um ID da forma client.counter
+The key {} is written more than once	A chave {} está escrita mais de uma vez
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	O tipo dos aparelhos desenhados como {} nas plantas baixas: ficam nas suas salas como caixas de ligação de aparelho
 The last page cannot be deleted	A última página não pode ser excluída
 The letter code scheme needs a name	O esquema de códigos de letras precisa de um nome
@@ -1947,27 +1982,37 @@ The option needs a name	A opção precisa de um nome
 The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo
 The outline of the region crosses itself	O contorno da região cruza a si mesmo
 The outline of the region encloses no area	O contorno da região não envolve nenhuma área
+The page has no ID	A página não tem ID
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O modelo de página {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The page {} belongs in {}	A página {} pertence a {}
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	As páginas desenhadas à mão com seus dispositivos; sem páginas de relatório, padrões de furação nem vistas de modelo
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
+The part {} belongs in {}	A peça {} pertence a {}
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
 The plot boundary encloses no area	O limite do terreno não delimita nenhuma área
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	O limite do terreno não é um polígono: cruza-se a si mesmo ou tem menos de três vértices
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A moldura de plotagem {} vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A tabela de estilos de plotagem vem da norma {}: para alterar a do projeto, remova-a da norma ou tire a norma da lista
 The project cannot be written as files: {}	O projeto não pode ser gravado como arquivos: {}
+The project does not open: {}	O projeto não abre: {}
 The project file {} is missing	O arquivo de projeto {} está faltando
 The project folder holds a backup of {}: {}	A pasta do projeto contém um backup de {}: {}
 The project folder is too large for the daily backup (more than {} MB)	A pasta do projeto é grande demais para o backup diário (mais de {} MB)
 The project has no panel layout	O projeto não tem layout do painel
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	O projeto está no formato de arquivo {}, gravado por uma versão mais recente do OpenECraft; esta versão ({}) abre formatos de arquivo até {}. Atualize o OpenECraft para abri-lo.
 The project is in the older file format {}: upgrade it first	O projeto está no formato de arquivo antigo {}: converta-o primeiro
+The project name must not contain these characters: {}	O nome do projeto não pode conter estes caracteres: {}
+The project name must not end in a dot or a space	O nome do projeto não pode terminar em ponto nem em espaço
+The project name must not start with a dot	O nome do projeto não pode começar com um ponto
 The project was written by a newer version (file layout {})	O projeto foi gravado por uma versão mais recente (estrutura de arquivos {})
 The property needs a name	A propriedade precisa de um nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	A estação de bombeamento montada em dois painéis de piso em linha: sistema de barramentos, trilhos e canaletas, dispositivos de porta e puxadores, ventilador com filtro, luminária, barra de terra, prensa-cabos, uma passagem de cabos, cálculo de climatização, ocupação das canaletas e roteamento 3D.
+The record of the key {} has the ID {}	O registro da chave {} tem o ID {}
+The record {} belongs in {}	O registro {} pertence a {}
 The reference drawing has no scale	O desenho de referência não tem escala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	O circuito de relé do nível 2 montado num armário com dois níveis de montagem: disjuntor e régua de bornes na placa de montagem, o relé numa placa sobre espaçadores à frente dela com seu próprio trilho de montagem e sua própria canaleta, botões e lâmpadas na porta; os fios entre os dois níveis são roteados em 3D ao redor da placa e fornecem seus comprimentos, a placa tem seu próprio padrão de furação e seus espaçadores são furados na placa de montagem.
 The result of a format needs at least one part	O resultado de um formato precisa de pelo menos uma parte
@@ -2037,6 +2082,7 @@ Total price	Preço total
 Total weight	Peso total
 Touch sensor, 2-wire	Sensor de toque, 2 fios
 Touch sensor, 3-wire	Sensor de toque, 3 fios
+Trade	Disciplina
 Transformation ratio	Relação de transformação
 Transformer (single-line)	Transformador (unifilar)
 Transformer 1	Transformador 1
@@ -2093,6 +2139,7 @@ Unexpected {}	Inesperado: {}
 Unit of measurement	Unidade de medida
 Unit price	Preço unitário
 Unknown cable {}	Cabo desconhecido {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Escopo de cópia {} desconhecido: informe full, without_reports, header ou interactive
 Unknown function {}	Função desconhecida {}
 Unknown function {} in the formula	Função desconhecida {} na fórmula
 Unknown job {}	Ordem desconhecida {}
@@ -2318,6 +2365,7 @@ yellow	amarelo
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}
 {} duplicate ids renumbered	{} IDs duplicados renumerados
+{} exists already: nothing was written over	{} já existe: nada foi sobrescrito
 {} expected at the end of the program	{} é esperado no fim do programa
 {} expected instead of {}	{} é esperado em vez de {}
 {} fits none of the parts of {}	{} não serve para nenhuma peça de {}
@@ -2342,6 +2390,7 @@ yellow	amarelo
 {} is a built-in property	{} é uma propriedade integrada
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
+{} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}
@@ -2349,6 +2398,7 @@ yellow	amarelo
 {} is defined twice	{} está definido duas vezes
 {} is inside the region {} but has another structure	{} está dentro da região {} mas tem outra estrutura
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
+{} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
 {} is no valid name: letters, digits and _, not starting with a digit	{} não é um nome válido: letras, dígitos e _, sem começar com um dígito
 {} is not a busbar machine	{} não é uma máquina de processamento de barramentos

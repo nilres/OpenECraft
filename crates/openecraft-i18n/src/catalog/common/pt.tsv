@@ -31,6 +31,7 @@ Angle	Ângulo
 Apply	Aplicar
 Approve	Aprovar
 Approvers	Aprovadores
+Area	Área
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Como em todo site, o servidor que entrega esta página recebe o endereço IP do seu dispositivo para poder responder.
 Aspect	Aspecto
 At rest	Em repouso
@@ -68,7 +69,7 @@ Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
-Category, e.g. Motors	Categoria, p. ex. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
 Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Resistência do eletrodo de aterramento RA (Ω)
 Edit	Editar
 Editor	Editor
+Electrical engineering	Engenharia elétrica
 Electrical separation	Separação elétrica
 Electro-fluid cross reference	Referência cruzada eletrofluídica
 Email	E-mail
@@ -415,6 +417,7 @@ No protection {}	Nenhuma proteção {}
 No protective measure of its own	Sem medida de proteção própria
 No report block named {}	Nenhum bloco de relatório chamado {}
 No report block {}	Nenhum bloco de relatório {}
+No routed wire {} – {}	Nenhum fio roteado {} – {}
 No rule {}	Nenhuma regra {}
 No scenario named {}	Nenhum cenário chamado {}
 No segment {}	Nenhum segmento {}
@@ -427,6 +430,7 @@ No such roof	Telhado inexistente
 No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
+No title block named {}	Nenhum selo chamado {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 No wire with id {}	Nenhum fio com o ID {}
@@ -461,6 +465,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Pressão de operação
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
+Orientation	Orientação
 Other	Outro
 Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
@@ -755,6 +760,7 @@ The plugin Project management is switched off	O plug-in Gerenciamento de projeto
 The plugin Sheets is switched off	O plugin Folhas está desativado
 The project changed: the simulation starts at rest again	O projeto foi alterado: a simulação recomeça em repouso
 The project has no circuits fed from the mains	O projeto não tem circuitos alimentados pela rede
+The project name is empty	O nome do projeto está vazio
 The reference drawing {} has no linked file	O desenho de referência {} não tem arquivo vinculado
 The scheme needs a name	O esquema precisa de um nome
 The sign-in was cancelled	O login foi cancelado
@@ -808,6 +814,7 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão
 Viewer	Visualizador

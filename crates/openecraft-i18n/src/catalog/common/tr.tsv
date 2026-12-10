@@ -31,6 +31,7 @@ Angle	Açı
 Apply	Uygula
 Approve	Onayla
 Approvers	Onaylayıcılar
+Area	Alan
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Her web sitesinde olduğu gibi, bu sayfayı sunan sunucu yanıt verebilmek için cihazınızın IP adresini alır.
 Aspect	Yön
 At rest	Durağan durumda
@@ -68,7 +69,7 @@ Cannot write {}: {}	{} yazılamıyor: {}
 Catalog	Katalog
 Catalog id	Katalog kimliği
 Category	Kategori
-Category, e.g. Motors	Kategori, ör. Motorlar
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" düzeylerini ayırır, ör. Motorlar / Yıldız-üçgen
 Centre point	Merkez
 Centred	Ortalanmış
 Certificates	Sertifikalar
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Topraklama elektrodu direnci RA (Ω)
 Edit	Düzen
 Editor	Düzenleyici
+Electrical engineering	Elektrik mühendisliği
 Electrical separation	Elektriksel ayırma
 Electro-fluid cross reference	Elektro-akışkan çapraz referansı
 Email	E-posta
@@ -415,6 +417,7 @@ No protection {}	Koruma {} yok
 No protective measure of its own	Kendi koruma önlemi yok
 No report block named {}	{} adlı rapor bloğu yok
 No report block {}	{} rapor bloğu yok
+No routed wire {} – {}	Yönlendirilmiş tel yok {} – {}
 No rule {}	{} kuralı yok
 No scenario named {}	{} adlı senaryo yok
 No segment {}	{} segmenti yok
@@ -427,6 +430,7 @@ No such roof	Böyle bir çatı yok
 No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
+No title block named {}	{} adında antet yok
 No title block of the project named {}	Projede {} adında antet yok
 No user defined property {}	{} kullanıcı tanımlı özelliği yok
 No wire with id {}	{} kimlikli tel yok
@@ -461,6 +465,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Çalışma basıncı
 Option {}: {} is not one of its choices	Seçenek {}: {} geçerli bir seçim değil
 Order number	Sipariş numarası
+Orientation	Yön
 Other	Diğer
 Other aspect	Diğer yön
 Outer diameter	Dış çap
@@ -755,6 +760,7 @@ The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
 The plugin Sheets is switched off	Paftalar eklentisi kapalı
 The project changed: the simulation starts at rest again	Proje değişti: simülasyon yeniden durağan durumda başlıyor
 The project has no circuits fed from the mains	Projede şebekeden beslenen devre yok
+The project name is empty	Proje adı boş
 The reference drawing {} has no linked file	{} referans çiziminin ilişkilendirilmiş dosyası yok
 The scheme needs a name	Şema için bir ad gerekli
 The sign-in was cancelled	Oturum açma iptal edildi
@@ -808,6 +814,7 @@ User name	Kullanıcı adı
 Users	Kullanıcılar
 VAT ID	KDV numarası
 Value	Değer
+Variant	Varyant
 Variant of the macro (default: its first)	Makronun varyantı (varsayılan: ilki)
 Version	Sürüm
 Viewer	Görüntüleyici

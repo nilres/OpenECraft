@@ -157,6 +157,34 @@ impl<K> Clone for FileIo<K> {
 }
 
 impl<K: FileKind> FileIo<K> {
+    /// Reads a file dropped onto the window: on the desktop the file at `path` (the
+    /// dropped one or one found in a dropped folder), in the browser the dropped file.
+    #[cfg(not(target_arch = "wasm32"))]
+    pub fn open_dropped(&self, _ctx: &egui::Context, path: &str, _file: egui::DroppedFileHandle, purpose: K) -> Result<(), String> {
+        self.open_path(path, purpose)
+    }
+
+    #[cfg(target_arch = "wasm32")]
+    pub fn open_dropped(&self, ctx: &egui::Context, path: &str, file: egui::DroppedFileHandle, purpose: K) -> Result<(), String> {
+        let (inbox, failed, ctx, name) = (self.inbox.clone(), self.failed.clone(), ctx.clone(), path.to_string());
+        wasm_bindgen_futures::spawn_local(async move {
+            match file.bytes_async().await {
+                Ok(bytes) => {
+                    if let Ok(mut inbox) = inbox.lock() {
+                        inbox.push(Loaded { purpose, name, bytes, folder: None, handle: None });
+                    }
+                }
+                Err(e) => {
+                    if let Ok(mut failed) = failed.lock() {
+                        failed.push(openecraft_i18n::tr_fmt!("Cannot read {}: {}", name, e));
+                    }
+                }
+            }
+            ctx.request_repaint();
+        });
+        Ok(())
+    }
+
     #[cfg(not(target_arch = "wasm32"))]
     pub fn open(&self, _ctx: &egui::Context, purpose: K) {
         let (name, ext) = purpose.filter();
@@ -564,6 +592,12 @@ pub fn set_title(ctx: &egui::Context, title: &str) {
 /// Today's date `YYYY-MM-DD` (UTC).
 pub fn today() -> String {
     openecraft_parts::date_from_unix(unix_now())
+}
+
+/// Today's date `YYYY-MM-DD` where the user is (the time zone of the computer or the
+/// browser): for the days the user reads, such as the date of a new project.
+pub fn local_today() -> String {
+    chrono::Local::now().format("%Y-%m-%d").to_string()
 }
 
 /// Date and time now, `YYYY-MM-DD HH:MM UTC`.

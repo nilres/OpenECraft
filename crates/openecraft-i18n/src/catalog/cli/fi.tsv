@@ -1,6 +1,8 @@
 # English<TAB>Suomi – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(vain MCP-palvelin)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Yhdistäminen, rebase tai cherry-pick on kesken: keskeytä se ensin (git merge --abort, git rebase --abort tai git cherry-pick --abort) ja suorita sitten resolve_client_clash
+A name is given to the copy of one project only	Nimi annetaan vain yhden projektin kopiolle
+A save of the project was stopped: the next open finishes it, check the files after that	Projektin tallennus keskeytyi: seuraava avaus viimeistelee sen, tarkista tiedostot sen jälkeen
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Squash-yhdistäminen, revert tai vielä yhdistämättömiä tiedostoja on kesken: peru se ensin (git reset --merge tai git revert --abort) ja suorita sitten resolve_client_clash
 A template needs a name	Mallilla on oltava nimi
 Access token for changes	Käyttöoikeustokeni muutoksia varten
@@ -37,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
 Check-in comment	Sisäänkirjauksen kommentti
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Tarkistaa projektikansion tai jaetun projektin tiedostot ja nimeää jokaisen ongelman tiedostoineen ja riveineen: tiedostot, jotka eivät ole kelvollista JSONia tai sisältävät gitin yhdistämisristiriidan molemmat puolet, virheelliset tai kahdesti käytetyt tunnukset, useammin kuin kerran kirjoitetut avaimet, viittaukset objekteihin, joita tiedostoissa ei ole, asiakasnumeron tunnukset ilman sen tiedostoa kansiossa data/clients/ sekä tietueet muussa tiedostossa kuin niiden avaimen tai tunnuksen osoittamassa. Epäonnistuu, jos niitä on, ja antaa ne JSONina viimeisellä rivillä
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Asiakasnumeron {} otti kaksi työkopiota, tietokoneilla {} ja {}: keskeytä yhdistäminen, suorita resolve_client_clash jommankumman haaran kopiossa ja tee commit, yhdistä sitten uudelleen (yhdistäminen, ei rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access on vain OpenECraft-osapalvelimen edessä
 Column mapping {field code: column name} (added to the profile's)	Sarakemääritys {kenttäkoodi: sarakkeen nimi} (lisätään profiilin määritykseen)
@@ -47,6 +50,7 @@ Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer):
 Convert the archive with convert_project first	Muunna arkisto ensin komennolla convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Muuntaa projektin nykyiseen tiedostomuotoon tai toiseen tallennustapaan: projektitiedosto, jaettu projekti (kansio versionhallintaa varten) tai arkisto
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopioi toisen projektitiedoston sivuja tähän projektiin uusin tunnistein ja piirtää ne tämän projektin standardin mukaan: samannimiset symbolit, osat, piirtokehykset, nimiöt, raporttimallit ja tasot jäävät tämän projektin omiksi; vain puuttuvat kopioidaan. Rakenteen mukaan valitut kaappiasennuksen ja rakennusten sivut ohitetaan
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopioi projektit kansioon, koko projektin tai sen osan (scope); ilman files-parametria kopioidaan avoin projekti
 Creates a new project (optionally the demo project) and saves it if a path is given	Luo uuden projektin (valinnaisesti esittelyprojektin) ja tallentaa sen, jos polku on annettu
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Luo tai muuttaa luettelon osapalvelimella (ID, nimi, valmistaja, versio, kuvaus)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Luo tai muuttaa raporttilohkon (yhdessä luodut raporttisivut, esim. yksi riviliitinkaavio rimaa kohden)
@@ -58,6 +62,7 @@ DWG file	DWG-tiedosto
 DXF file	DXF-tiedosto
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro tai Other (oletus: tiedostonimen mukaan)
 Date for the exchange log	Päivämäärä siirtolokia varten
+Date of the project	Projektin päivämäärä
 Defines, changes or deletes a role of the parts server (administrators only)	Määrittää, muuttaa tai poistaa osapalvelimen roolin (vain järjestelmänvalvojat)
 Delete the role	Poista rooli
 Deletes a catalog without parts from the parts server	Poistaa osattoman luettelon osapalvelimelta
@@ -93,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Etsii projektin osien Vault-nimikkeet (nimikenumeron tai ominaisuuden Part Number perusteella) ja luettelee nimikkeen ID:n, revision ja elinkaaren tilan muutokset; valinnalla apply ne otetaan käyttöön
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Etsii laitteen tiedostot ja rivit: täydellinen tunnus kuten =PLANT+CAB1-K1 tai tunnus ilman rakennetta kuten -K1 jokaiselle sen nimiselle laitteelle
 Folder id (default root)	Kansion ID (oletus root)
+Folder the copies go into	Kansio, johon kopiot tulevat
 Folder with project files	Projektitiedostojen kansio
 Folder with project files (instead of a database; default: the current folder)	Projektitiedostojen kansio (tietokannan sijaan; oletus: nykyinen kansio)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Lomake: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (riviliitin- ja kaapelikaaviot piirroksina), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -104,6 +110,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	Toisen puolen git-revisio (oletus: nykyisen haaran upstream-haara)
 Give a device tag	Anna laitetunnus
 Give either template or path	Anna joko template tai path
+Give the folder the copies go into	Anna kansio, johon kopiot tulevat
 Give the project (path) or its files (files)	Anna projekti (path) tai sen tiedostot (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Antaa käyttäjälle tai ryhmälle roolin osapalvelimen valmistajaan (laajuus), valinnalla deny poistaa sen oikeudet, valinnalla revoke poistaa myönnöt (vain järjestelmänvalvojat)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Luotavat ryhmät, jokerimerkit sallittu (-X*, -W1); tyhjä: kaikki
@@ -136,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Luettelee kotelojärjestelmät vakiokokoineen, seinämänpaksuuksineen ja sokkeleineen sekä sen, voiko ne rivittää
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Luettelee esimerkkiprojektit ensimmäisestä piiristä kokonaiseen laitokseen ja niiden näyttämät toiminnot
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Luettelee Vault-kansion kansiot ja tiedostot tai hakee tiedostojen ominaisuuksista sen alta (tai koko Vaultista)
-Lists the macros of a macro library file with their kind, variants and placeholders	Luettelee makrokirjastotiedoston makrot niiden lajin, muunnelmien ja paikkamerkkien kanssa
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Luettelee makrokirjastotiedoston makrot niiden nimikenumeron, lajin, muunnelmien ja paikkamerkkien kanssa
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Luettelee projektimallit (mukana tulevat ja mallikansion mallit: --templates / OPENECRAFT_TEMPLATES) parametreineen, kaavoineen ja sivuineen, jotka ehto jättää pois
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Luettelee laitetunnusten kirjaintunnusten järjestelmät (IEC 81346-2 ja laajennusten omat) sekä projektin järjestelmän; scheme-parametrilla valitsee sen, jonka uudet laitteet saavat ja johon tarkistus vertaa tunnuksia
 Lists the users of the parts server (administrators only)	Luettelee osapalvelimen käyttäjät (vain järjestelmänvalvojat)
@@ -154,6 +161,7 @@ Maximum number of hits (default 50)	Osumien enimmäismäärä (oletus 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Yhdistää jaetun projektin tiedoston kaksi versiota tietue kerrallaan (gitin yhdistämisajuri): tulos korvaa tämän puolen tiedoston; missä puolet eroavat, sen arvot säilyvät ja komento epäonnistuu
 Name of a built-in template (list_structure_templates)	Sisäisen mallin nimi (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Mallin nimi (list_project_templates) tai mallitiedosto
+Name of the copy and its file (one project only), without the characters file systems refuse	Kopion ja sen tiedoston nimi (vain yksi projekti) ilman merkkejä, joita tiedostojärjestelmät eivät hyväksy
 Name of the importer (default: chosen by the extension)	Tuojan nimi (oletus: valitaan tiedostopäätteen mukaan)
 Name of the knowledge vault (default Vault)	Vaultin nimi (oletus Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Valittavan järjestelmän nimi; none = symbolien kirjaimet, tarkistamatta
@@ -211,6 +219,7 @@ Password of the Vault user	Vault-käyttäjän salasana
 Password of the user	Käyttäjän salasana
 Path of the file in the project (%P of git): its name says how it is merged	Tiedoston polku projektissa (gitin %P): sen nimi määrää, miten se yhdistetään
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Toistaa askelia avoimen projektin simulaatiossa ja palauttaa niiden tulokset ja tilan niiden jälkeen. Ensimmäinen kutsu käynnistää simulaation lepotilasta, jokainen seuraava jatkaa siitä, mihin edellinen päättyi; projektin muutokset näkyvät, kun simulaatio käynnistyy uudelleen
+Problems in the files of the project ({}):\n{}	Ongelmia projektin tiedostoissa ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Tuotteen pääryhmä: Electrical, Fluid, Mechanics tai Process
 Profile whose column mapping is used	Profiili, jonka sarakemääritystä käytetään
 Project database file (JSON)	Projektitietokantatiedosto (JSON)
@@ -219,6 +228,7 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Projektitiedosto, joka saa sivut
 Project file to copy from	Projektitiedosto, josta kopioidaan
 Project file to write (default: the file itself; archives: next to it as .oec)	Kirjoitettava projektitiedosto (oletus: tiedosto itse; arkistot: sen viereen .oec-tiedostona)
+Project files, project folders, split projects or archives to copy, separated by ';'	Kopioitavat projektitiedostot, projektikansiot, jaetut projektit tai arkistot merkillä ';' erotettuina
 Project files, separated by ';'	Projektitiedostot merkillä ';' erotettuina
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektikansio, sen .oecproj-tiedosto tai jaetun projektin hakemisto (.oecp): kaikki sen tiedostot
@@ -333,8 +343,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Asetettavat arvot (nimi: arvo; tyhjä arvo poistaa ominaisuuden)
 Variant (default A): another variant of a macro of this name	Muunnelma (oletus A): toinen muunnelma samannimisestä makrosta
 Vault user name (signs in)	Vault-käyttäjänimi (kirjautuu sisään)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mitä kopio sisältää: full (oletus), without_reports, header (vain otsikkotiedot) tai interactive (otsikkotiedot ja interaktiiviset sivut)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mitä kirjoitetaan: oec (projektitiedosto), oecproj (projektikansio omassa kansiossaan), oecp (jaettu projekti omassa kansiossaan) tai oecz (arkisto); oletus: tulosteen tiedostopäätteen mukaan
+Who creates the project (Created by)	Kuka luo projektin (Luonut)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Laskee projektimallin arvot annetuille parametreille (mitoitusvirta, asettelualueet, osat) aloittamatta projektia
 Write the table as CSV to this file	Kirjoita taulukko CSV-muodossa tähän tiedostoon
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ei kirjoita mitään: luettelee tiedostot, jotka eivät ole kanonisessa muodossa, ja epäonnistuu, jos niitä on
@@ -367,5 +379,6 @@ wire {} on page {}	johto {} sivulla {}
 {} is no project folder or split project	{} ei ole projektikansio eikä jaettu projekti
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} on page {}	{} sivulla {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}

@@ -294,7 +294,7 @@ impl App {
             let own: Vec<u64> = open_net.as_ref().map(|n| n.wires.iter().map(|w| w.1).collect()).unwrap_or_default();
             let cable_now = self.session.prj.pages[pi].wires[wi].cable.clone();
             if let Some(cable) = self.session.prj.cable(&cable_now).map(|c| c.id) {
-                if ui.button(tr("Rename cable…")).clicked() { self.open_cable_rename(cable); }
+                if ui.add_enabled(self.can_rename_cable(), egui::Button::new(tr("Rename cable…"))).clicked() { self.open_cable_rename(cable); }
             }
             let used: Vec<String> = self
                 .session.prj
