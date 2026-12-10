@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+use openecraft_core::model::{FORMAT, NEWEST_FORMAT, STANDARDS_FORMAT};
 
 fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-project-server-{name}-{}", std::process::id()));
@@ -206,8 +206,8 @@ fn a_saved_project_has_the_format_its_content_needs() {
     prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
     assert_eq!(prj.format, FORMAT);
     assert_eq!(store.save("Plant", prj.clone(), "anna", 200).unwrap(), 2);
-    assert_eq!(store.get("Plant").unwrap().project.format, NEWEST_FORMAT);
-    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, NEWEST_FORMAT);
+    assert_eq!(store.get("Plant").unwrap().project.format, STANDARDS_FORMAT);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, STANDARDS_FORMAT);
     // Back to General alone: the older format again, which older versions open.
     assert_eq!(store.save("Plant", Project::default(), "anna", 300).unwrap(), 3);
     assert_eq!(store.get("Plant").unwrap().project.format, FORMAT);

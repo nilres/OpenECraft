@@ -8,6 +8,7 @@
 (empty)	(пусто)
 (included)	(входит в состав)
 (no cable highlighted)	(кабель не выделен)
+(no category)	(без категории)
 (no part)	(без изделия)
 (none)	(нет)
 (project default)	(по умолчанию для проекта)
@@ -17,6 +18,7 @@
 (standard columns)	(стандартные столбцы)
 (top level)	(верхний уровень)
 (whole project)	(весь проект)
+(your grid size)	(ваш шаг сетки)
 * (all)	* (все)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = одно значение; иначе значения [1] … [n]
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка с одним небольшим файлом на каждую страницу, устройство и изделие вместо одного файла проекта, для систем контроля версий, таких как git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверью, поворачивающаяся на петлях: щёлкните по шкафу в 3D-виде (или по показанной поверхности), чтобы установить её, затем перетащите маркеры, чтобы переместить
 A further view of the model beside the others, at the same scale	Ещё один вид модели рядом с остальными, в том же масштабе
+A grid size the page keeps as its own; (your grid size): the page uses yours	Шаг сетки, который лист оставляет за собой; (ваш шаг сетки): лист использует ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Крупный текст поперёк каждого листа, например ЧЕРНОВИК, пока готовится изменение; тексты принимают заполнители, пусто: без штампа.
 A level on top of the highest one	Этаж над самым верхним
 A local file opens locally, a server project is opened on the project server again	Локальный файл открывается локально, проект с сервера снова открывается на сервере проектов
@@ -276,6 +279,8 @@ Back-up up to (kA)	Резервная защита до (kA)
 Background	Фон
 Ballast	Балласт
 Ballast per module	Балласт на модуль
+Base point: page origin	Базовая точка: начало страницы
+Base point: {} / {} mm	Базовая точка: {} / {} mm
 Baseline {}	Базовая версия {}
 Baseline {} created	Базовая версия {} создана
 Baseline {} {}	Базовая версия {} {}
@@ -424,6 +429,7 @@ Click on the 4 mm grid	Щёлкните по сетке 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Щёлкните по монтажной панели, стенке, крыше или дну шкафа
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Щёлкните по монтажной панели, стенке, крыше или дну: разместить перед ней монтажную плоскость · Esc: завершить · перетаскивание: вращение · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Щёлкните по стене: изделие встанет там на свою высоту монтажа
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Щёлкните или введите базовую точку, от которой отсчитываются координаты (введённые x y от текущей базовой точки, !x y на странице) · Esc для отмены
 Click or window: add to the selection or take out of it	Щелчок или рамка: добавить к выбору или убрать из него
 Click start and end point	Щёлкните начальную и конечную точки
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Щёлкните центр, начальную точку и конечную точку сектора (против часовой стрелки) · Esc или правый щелчок для завершения
@@ -540,6 +546,8 @@ Control point {} of {} moved: routing again…	Опорная точка {} дл
 Control points: {}	Опорные точки: {}
 Cooling estimate (IEC 60890)	Оценка охлаждения (IEC 60890)
 Coordinate reference system	Система координат
+Coordinates	Координаты
+Coordinates in grid units	Координаты в единицах сетки
 Copied project folder	Скопированная папка проекта
 Copied the project to {}	Проект скопирован в {}
 Copies	Копии
@@ -869,6 +877,8 @@ Enclosures, devices to place and placed devices	Шкафы, устройства
 End	Конец
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Концевые держатели и концевые крышки из технических данных изделий клемм (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Введите имя пользователя: другие пользователи видят его на ваших блокировках.
+Enter coordinates	Ввести координаты
+Enter coordinates…	Ввести координаты…
 Entry	Запись
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Расчётная температура воздуха перед монтажной панелью (потери мощности устройств, климат)
@@ -975,6 +985,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для изделий без Stock length; более длинные профили требуют стыковки
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для изделий без температурных данных (Max temperature, Operating temperature); 0: не проверяется
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для импорта в управление изделиями EPLAN (атрибуты P_ARTICLE_*, тексты на en_US)
+Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перекрёстных ссылок, структура целевого листа, точки разрыва, зеркала контактов
 Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Чертёж плаза жгута в масштабе с длинами ответвлений и таблицами контактов разъёмов
@@ -998,6 +1009,7 @@ Freeze page	Закрепить лист
 Freeze page: cross references and jumps from the navigators open their target in a second page	Закрепить лист: перекрёстные ссылки и переходы из навигаторов открывают цель на втором листе
 Freeze route	Зафиксировать трассу
 From / to	От / к
+From a region that contains it	Из содержащей его области
 From a template file…	Из файла шаблона…
 From row to row; 0: free of shade in winter	От ряда к ряду; 0: без затенения зимой
 From the 3D routing	Из 3D-трассировки
@@ -1045,6 +1057,8 @@ Go back to before this request: the project and the chat	Вернуться к �
 Go on working locally; Save saves to a local file	Продолжить работу локально; «Сохранить» сохраняет в локальный файл
 Go to page	Перейти к листу
 Goes back by itself while nothing moves it forward	Возвращается само, пока ничто не двигает его вперёд
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Возврат к предыдущему виду: лист и масштаб до вписывания, перехода на другой лист или элемент либо до масштабирования и сдвига
+Goes forward to the view left by View back	Переход к виду, покинутому командой Предыдущий вид
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Переходит к следующей из всех открытых панелей: вкладки за другими, плавающие панели, панели в собственных окнах и панели, скрытые у края
 Graphic line	Графическая линия
 Graphic rectangle	Графический прямоугольник
@@ -1055,6 +1069,7 @@ Greatest distance of the roof hooks along a rail	Наибольшее расст
 Grid	Сетка
 Grid north	Север сетки
 Grid size	Шаг сетки
+Grid size ({} mm)	Шаг сетки ({} mm)
 Grid {} mm	Сетка {} мм
 Group as assembly	Сгруппировать как сборку
 Group column	Столбец группировки
@@ -1174,6 +1189,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	В проекте
 In the structure of the current page	В структуре текущего листа
 Include manually set numbers	Включить номера, заданные вручную
+Increment	Шаг перемещения
 Index	Индекс
 Indices	Индексы
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первичная проверка (IEC 60364-6, DIN VDE 0100-600): заполнена по схеме, результаты вводятся здесь
@@ -1233,6 +1249,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Р�
 K, Q, MM …	K, Q, MM …
 Keep	Оставить
 Keep connections	Сохранять соединения
+Keep on this page	Оставить на этом листе
 Keep sub-pages (3.a, 3.1) with the page before	Оставлять подлисты (3.a, 3.1) при предыдущем листе
 Keep the degree of protection	Сохранять степень защиты
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Хранить ключ в хранилище учётных данных системы; иначе он действует до закрытия редактора
@@ -1440,6 +1457,10 @@ Move right	Сдвинуть вправо
 Move right in the 3D view (held)	Двигаться вправо в 3D-виде (удерживать)
 Move selection by	Переместить выделенное на
 Move selection by…	Переместить выделенное на…
+Move selection down by one increment	Сдвинуть выделение на один шаг вниз
+Move selection left by one increment	Сдвинуть выделение на один шаг влево
+Move selection right by one increment	Сдвинуть выделение на один шаг вправо
+Move selection up by one increment	Сдвинуть выделение на один шаг вверх
 Move the devices of this page into the new structure	Переместить устройства этого листа в новую структуру
 Move to section	Переместить в раздел
 Move to window	Переместить в окно
@@ -1604,7 +1625,7 @@ Node	Узел
 None – draw it with the redline / greenline tools of the toolbar.	Нет – рисуйте их инструментами красной / зелёной правки на панели инструментов.
 None – editing a page or the project data locks it.	Нет – изменение листа или данных проекта блокирует их.
 Not a page template file: {}	Не файл шаблонов листов: {}
-Not a point: type x y, @dx dy or @length<angle	Не точка: введите x y, @dx dy или @длина<угол
+Not a point: type x y, @dx dy, @length<angle or !x y	Не точка: введите x y, @dx dy, @длина<угол или !x y
 Not a symbol library: {}	Не библиотека символов: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не изменено, блокировка отклонена: {}. Ваша версия сохранена на панели «Сервер проектов».
 Not changed: {}	Не изменено: {}
@@ -1733,7 +1754,6 @@ Options	Параметры
 Orbit direction	Направление вращения
 Orbit the 3D view	Вращать 3D-вид
 Ordinary cable	Обычный кабель
-Orientation	Ориентация
 Origin	Источник
 Origin of the plant	Начало координат установки
 Origin x	Начало координат x
@@ -1918,6 +1938,9 @@ Portrait	Книжная
 Position X {} mm, Y {} mm	Положение X {} мм, Y {} мм
 Position in the parts list	Позиция в перечне элементов
 Position of the cursor	Положение курсора
+Position of the cursor from the base point	Положение курсора от базовой точки
+Position of the cursor from the base point, in steps of the grid ({} mm)	Положение курсора от базовой точки, в шагах сетки ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Положение курсора в шагах сетки ({} mm)
 Position of the device tag (instead of the tag block)	Положение обозначения устройства (вместо блока обозначения)
 Position of the label (terminal number, address …)	Положение надписи (номер клеммы, адрес …)
 Position: {} %	Положение: {} %
@@ -2126,6 +2149,7 @@ Reservations	Резервирования
 Reserve per cable end	Запас на конец кабеля
 Reset	Сбросить
 Reset all to the defaults	Сбросить все к значениям по умолчанию
+Reset base point	Сбросить базовую точку
 Reset pane layout	Сбросить расположение панелей
 Reset the ribbon	Сбросить ленту
 Reset to automatic placement	Вернуть автоматическое размещение
@@ -2341,6 +2365,7 @@ Server project properties	Свойства проекта сервера
 Server type	Тип сервера
 Servers	Серверы
 Service space in front	Зона обслуживания спереди
+Set base point	Задать базовую точку
 Set by hand	Задать вручную
 Set the cable lengths to the planned cut lengths	Установить длины кабелей равными запланированным длинам отрезков
 Set value	Задать значение
@@ -2465,6 +2490,7 @@ Stairs	Лестницы
 Stamp	Штамп
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер
+Standard symbols	Стандартные символы
 Standard workspaces	Стандартные рабочие пространства
 Standoff height	Высота стоек
 Star a command in Plugin commands to pin it here	Отметьте команду звёздочкой в окне «Команды плагинов», чтобы закрепить её здесь
@@ -2518,6 +2544,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Открыть или закрыть дверь шкафа (устройства на двери и их провода движутся вместе с ней); угол — в меню правого щелчка
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Повернуть поворотные рамы из открытого шкафа или обратно: всё, что смонтировано на раме, поворачивается с ней, её провода — до петли
 Switch off the check \"{}\"	Отключить проверку «{}»
+Switched off for this installation ({})	Отключено для этой установки ({})
 Switched off on this computer ({})	Отключено на этом компьютере ({})
 Switches	Выключатели
 Switches the options with a condition by the configurator options	Переключает опции с условием по параметрам конфигуратора
@@ -2599,6 +2626,7 @@ The check warns about cable ducts filled above this level	Проверка пр�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Проверки соблюдают расстояния между классами и допускают перекрытие классов, как задано в «Проверках компоновки»
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команды всех плагинов по плагинам, с поиском; звёздочка закрепляет команду на вкладке «Плагины»
 The comment or markup is no longer in the project	Комментария или пометки больше нет в проекте
+The coordinates start from the page origin again	Координаты снова отсчитываются от начала страницы
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копия создаётся из состояния, сохранённого на сервере проектов. Изменения, которые другие пользователи ещё не сохранили, в неё не входят. Сеансы, блокировки и права доступа не копируются; оригинал остаётся как есть.
 The crossed wires get free cores of the cable in order	Пересекаемые провода по порядку получают свободные жилы кабеля
 The current page belongs to option {}.	Текущий лист относится к опции {}.
@@ -2623,6 +2651,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	Ф�
 The format is empty: add its first part.	Формат пуст: добавьте его первую часть.
 The horizontal wire	Горизонтальный провод
 The input reads its connection again, the output follows the program	Вход снова считывает своё подключение, выход управляется программой
+The installation file {} could not be read and switches nothing	Файл установки {} не удалось прочитать, он ничего не переключает
+The installation file {} has a value of update_check OpenECraft does not know: {}	Файл установки {} содержит значение update_check, которого OpenECraft не знает: {}
+The installation file {} has settings OpenECraft does not know: {}	Файл установки {} содержит настройки, которых OpenECraft не знает: {}
 The items are selected and moved together	Элементы выделяются и перемещаются вместе
 The items selected on the page go along with the request	Выделенные на листе элементы прилагаются к запросу
 The key {} cannot be written in a format.	Ключ {} нельзя записать в формате.
@@ -2652,18 +2683,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	Имя {} используется дважды: переименуйте одно из них
 The names of its pages follow	Имена его листов меняются вместе с ним
 The new features of every version of OpenECraft, one page per version	Новые функции каждой версии OpenECraft, по странице на версию
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Следующий щелчок или введённая точка становится базовой точкой этой страницы: строка состояния показывает координаты относительно неё, введённые x y отсчитываются от неё; !x y вводит точку страницы
 The object has changed in the meantime	Объект тем временем изменился
 The open project already has your version	Открытый проект уже содержит вашу версию
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	В открытом проекте есть изменения, ещё не сохранённые на сервере проектов. Вас спросят, сохранить ли их сначала; в копию входят только сохранённые изменения.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Открытый проект — локальная копия восстановления этого проекта. Его изменений нет на сервере проектов, и в копию они не входят.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Открытый проект – локальная копия восстановления. Его изменения не сохранены на сервере проектов; перед открытием общего проекта вы решаете, сохранить их локально или отбросить.
 The page has changed	Страница изменилась
+The page keeps this grid size; the other pages use yours	Лист сохраняет этот шаг сетки; остальные листы используют ваш
 The page name gets the section number	Имя листа получает номер раздела
 The page shown goes along with the request	Показанный лист прилагается к запросу
 The page type, plot frame, title block, structure, description and the whole content are saved.	Сохраняются тип листа, рамка, основная надпись, структура, описание и всё содержимое.
 The pages are already in the order of their designation	Листы уже расположены в порядке их обозначения
 The pages it generated stay	Созданные им листы остаются
 The pages, page templates, plot frames and page types that chose it get the default	Листы, шаблоны листов, рамки листов и типы листов, выбравшие её, получают надпись по умолчанию
+The part of the placed symbol could not be assigned.	Не удалось назначить изделие размещённого символа.
+The part picture is no longer in the symbol	Изображения изделия больше нет в символе
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База данных изделий общая для всех проектов. Изделия копируются в проект, когда их назначают устройству.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластиковая крышка панели; без неё видны рама, рейки и проводка за ней
 The plastic covers of all panels of the field grid of this enclosure	Пластиковые крышки всех полей сетки полей этого шкафа
@@ -2723,6 +2758,9 @@ The side of {} is open	Сторона {} открыта
 The standard {} has a template of this name: choose another name	В стандарте {} есть шаблон с этим именем: выберите другое имя
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Состояние сохранения показано в строке состояния и на панели «Сервер проектов»: сохранено, ещё не сохранено, сохранение, ожидание сервера, сбой или сохранено частично. Локальная копия восстановления ведётся дополнительно; она не является сохранением на сервере проектов.
 The states of the devices and the values at the probes over the time of the simulation	Состояния устройств и значения в точках измерения по времени симуляции
+The status bar counts the coordinates in steps of the grid instead of mm	Строка состояния считает координаты в шагах сетки вместо мм
+The step of the arrow keys that move the selection: the grid size or a step of its own	Шаг клавиш со стрелками, перемещающих выделение: шаг сетки или собственный шаг
+The symbol is no longer in the library	Символа больше нет в библиотеке
 The symbol is placed in the project	Символ используется в проекте
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Система не сообщает, где находятся окна: скопируйте лист через его контекстное меню › Копировать в проект.
 The target languages changed meanwhile	Целевые языки тем временем изменились
@@ -2792,7 +2830,7 @@ Two fingers	Два пальца
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Две створки, каждая на петлях у своей внешней кромки; приборы на двери движутся со створкой под их серединой
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Здесь должны сходиться два провода под прямым углом. При включённом автосоединении точки подключения напротив его плеч соединяются с ним.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введите в строке состояния команду редактора или плагина по имени или по короткому псевдониму (l линия, rec прямоугольник, sa сохранить) и нажмите Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм, @dx dy относительно последней точки или @длина<угол (градусы); действует как щелчок текущим инструментом
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Введите точку и нажмите Enter: x y в мм от базовой точки, @dx dy относительно последней точки, @длина<угол (градусы) или !x y на странице; действует как щелчок текущего инструмента
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пик
 UI scale	Масштаб интерфейса
 Understood	Понятно
@@ -2812,6 +2850,7 @@ Update part links from Vault items	Обновить связи изделий п
 Update report blocks	Обновить блоки отчётов
 Update {} changed macros	Обновить изменённые макросы ({})
 Updates	Обновления
+Updates are looked for at every start of this installation ({})	Обновления проверяются при каждом запуске этой установки ({})
 Updates the project parts with the current database data	Обновляет изделия проекта текущими данными из базы данных
 Updating the 3D routing	Обновление 3D-прокладки
 Upgrade	Преобразовать
@@ -2846,7 +2885,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Переменная
 Variable of the program	Переменная программы
 Variables	Переменные
-Variant	Вариант
 Variant {} of macro {} replaced	Вариант {} макроса {} заменён
 Variant {} of macro {} saved	Вариант {} макроса {} сохранён
 Vault	Vault
@@ -2867,7 +2905,9 @@ Vertical position	Положение по вертикали
 Vertically	По вертикали
 Via:	Через:
 View	Вид
+View back	Предыдущий вид
 View buttons	Кнопки вида
+View forward	Следующий вид
 View {}	Вид {}
 Visible	Видимый
 Voltage (line to line)	Напряжение (линейное)
@@ -2906,6 +2946,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Где в 3D-виде щёлкнули по крыше
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Откуда берётся структура устройства: аспекты, равные структуре вокруг символа, наследуются и меняются при перемещении в рамку структуры или из неё; остальные аспекты принадлежат устройству и сохраняются.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Где провод начинается и заканчивается: точка подключения из данных изделия, точка, созданная из шаблона функций, или центр устройства, если ни одна точка подключения не подходит
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Пока инструмент ждёт точку: введите её в мм как x y от базовой точки, @dx dy или @длина<угол от последней точки либо !x y на странице; действует как щелчок
 Who created the project on the project server and when; not the drawing author below	Кто и когда создал проект на сервере проектов; это не автор чертежа ниже
 Whole building	Всё здание
 Whole line-up	Весь ряд
@@ -3009,7 +3050,7 @@ e.g. CAB1, FIELD	например, CAB1, FIELD
 e.g. EFS	например EFS
 e.g. HALL1, PLANT2	например, HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	например IEC 61355-1 (DCC)
-e.g. Motors	например, Двигатели
+e.g. Motors / Star-delta	например, Двигатели / Звезда-треугольник
 e.g. NAME=Pump; POWER={POWER}	например, NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	например PRD, UTIL
 e.g. S1, OPT2	например S1, OPT2
@@ -3029,6 +3070,7 @@ given	задана
 horizontal	горизонтально
 if	если
 inherited	наследуется
+inherited from region {}	унаследовано от области {}
 inherited from structure box {}	унаследовано от рамки структуры {}
 inherited from the page	унаследовано от листа
 inherited: {}	наследуется: {}
@@ -3080,6 +3122,7 @@ value set…	набор значений…
 vertical	вертикально
 with bus cables	с шинными кабелями
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y от базовой точки · @dx dy или @длина<угол от последней точки · !x y на странице (всегда мм, также в единицах сетки; градусы против часовой стрелки) · Enter в пустом поле завершает фигуру
 {}   {} m east, {} m north of the reference point	{}   {} м к востоку, {} м к северу от опорной точки
 {}  (door)	{}  (дверь)
 {}  (free)	{}  (свободно)
@@ -3231,6 +3274,9 @@ x y	x y
 {} objects pasted	Вставлено объектов: {}
 {} objects selected	Выбрано объектов: {}
 {} objects, {} pages	Объектов: {}, листов: {}
+{} of the last session is gone.	{} последнего сеанса больше нет.
+{} of the last session is gone; OpenECraft starts without a project.	{} последнего сеанса больше нет; OpenECraft запускается без проекта.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} последнего сеанса больше нет; несохранённые изменения остаются открытыми, Сохранить спросит, куда их сохранить.
 {} of {} approvals	{} из {} утверждений
 {} of {} connections numbered	Пронумеровано соединений: {} из {}
 {} of {} enclosures	{} из {} корпусов

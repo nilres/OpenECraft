@@ -96,6 +96,15 @@ fn a_scheme_with_an_unknown_or_refused_setting_is_taken_whole_or_not_at_all() {
 }
 
 #[test]
+fn a_scheme_with_a_setting_of_this_computer_changes_nothing() {
+    let mut b = Project::default();
+    let before = b.clone();
+    let e = apply(&mut b, r#"{ "wire_colors": true, "settings": { "reopen_last_project": true } }"#).unwrap_err();
+    assert!(e.contains("set_setting_level"), "{e}");
+    assert_eq!(b, before, "nothing taken before the refusal");
+}
+
+#[test]
 fn an_older_scheme_with_warn_moved_off_turns_it_off() {
     let mut b = Project::default();
     openecraft_core::settings::set(&mut b, openecraft_core::settings::WARN_MOVED, "true").unwrap();

@@ -67,6 +67,8 @@ pub struct Clip {
     pub junctions: Vec<Junction>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub structure_boxes: Vec<super::structure::StructureBox>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub regions: Vec<super::region::Region>,
 }
 
 impl Clip {
@@ -139,6 +141,9 @@ impl Clip {
         for b in &mut self.structure_boxes {
             let r = R::from_points(f(b.a), f(b.b));
             (b.a, b.b) = (r.min, r.max);
+        }
+        for r in &mut self.regions {
+            r.polygon.iter_mut().for_each(|q| *q = f(*q));
         }
     }
 
@@ -285,6 +290,7 @@ impl Clip {
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
             && self.structure_boxes.is_empty()
+            && self.regions.is_empty()
     }
 
     pub fn bounds(&self) -> R {
@@ -322,6 +328,9 @@ impl Clip {
         }
         for b in &self.structure_boxes {
             r.union(b.rect());
+        }
+        for x in &self.regions {
+            r.union(x.bounds());
         }
         r
     }

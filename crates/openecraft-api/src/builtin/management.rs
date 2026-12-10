@@ -1,12 +1,12 @@
 //! Project management commands: project database, batch changes of project properties,
-//! subprojects, model options, archives, version conversion and verification.
+//! subprojects, model options, archives, version conversion, verification and maintenance.
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::issue::Severity;
 use openecraft_core::model::Project;
-use openecraft_core::{options, subproject, verify};
+use openecraft_core::{maintenance, options, subproject, verify};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 
@@ -18,34 +18,31 @@ impl Plugin for Management {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "share_link",
         help: tr_const!("A share link of the project: an address of the web editor that holds the whole project, compressed; whoever opens it sees the project in the browser, without a server"),
         params: &[optional("editor", Kind::Str, tr_const!("Address of the web editor (default: the public one, https://editor.openecraft.org/)"))],
-        run: share_link,
+        run: |c, a| share_link(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_subprojects",
         help: tr_const!("Lists the subprojects taken out of the project, or the project it was taken from"),
         params: &[],
-        run: list_subprojects,
+        run: |c, a| list_subprojects(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "list_model_options",
         help: tr_const!("Lists the project options that show or hide model content"),
         params: &[],
-        run: list_model_options,
+        run: |c, a| list_model_options(c.project(), a),
     },
-];
-
-/// The commands that change the project, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "renumber_working_copy",
         help: tr_const!("Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)"),
@@ -115,6 +112,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_accept_properties_from_macros,
     },
     CtxSpec {
+        name: "compress_project",
+        help: tr_const!("Removes what the project no longer uses: parts nothing names, unused structure identifiers, translations, property arrangements and unknown property values; what a revision shows stays. Only lists them unless dry_run is false"),
+        params: &[
+            optional("dry_run", Kind::Bool, tr_const!("Only list what would be removed (default: true)")),
+            optional("parts", Kind::Bool, tr_const!("Parts nothing in the project names (default: true)")),
+            optional("structure", Kind::Bool, tr_const!("Structure identifiers and page codes nothing uses (default: true)")),
+            optional("translations", Kind::Bool, tr_const!("Dictionary entries of texts that are gone (default: true)")),
+            optional("schemes", Kind::Bool, tr_const!("Property arrangements nothing uses (default: true)")),
+            optional("unknown", Kind::Bool, tr_const!("Property values no definition explains, also those of a newer version and of removed properties (default: true)")),
+        ],
+        run: compress_project,
+    },
+    CtxSpec {
+        name: "remove_resolved_state",
+        help: tr_const!("Drops the accepted check messages that no finding of the built-in checks matches any more"),
+        params: &[],
+        run: remove_resolved_state,
+    },
+    CtxSpec {
         name: "apply_model_options",
         help: tr_const!("Switches the project options with a condition by the configurator options"),
         params: &[],
@@ -130,7 +146,7 @@ fn severity(s: Severity) -> &'static str {
     }
 }
 
-fn share_link(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn share_link(prj: &Project, a: &Args) -> Result<Value, String> {
     let editor = a.str("editor").filter(|e| !e.trim().is_empty()).unwrap_or(openecraft_core::share::PUBLIC_EDITOR);
     let link = openecraft_core::share::link(editor.trim(), prj);
     Ok(json!({ "link": link, "characters": link.len(), "long": link.len() > openecraft_core::share::LONG }))
@@ -180,7 +196,7 @@ fn renumber_working_copy(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
-fn list_subprojects(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_subprojects(prj: &Project, _: &Args) -> Result<Value, String> {
     let page_names = |ids: &[u64]| -> Vec<String> { ids.iter().filter_map(|id| prj.pages.iter().find(|p| p.id == *id)).map(|p| p.name.clone()).collect() };
     let children: Vec<Value> = prj
         .subprojects
@@ -212,7 +228,7 @@ fn options_json(prj: &Project) -> Value {
         .collect::<Vec<_>>())
 }
 
-fn list_model_options(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_model_options(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(options_json(prj))
 }
 
@@ -248,8 +264,14 @@ fn targets(prj: &Project, a: &Args) -> Result<Vec<u64>, String> {
 fn assign_model_option(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let ids = targets(prj, a)?;
+        let skipped = options::regions_among(prj, &ids).len();
         let n = options::assign(prj, a.req("name"), &ids)?;
-        Ok(json!({ "assigned": n, "options": options_json(prj) }))
+        let mut v = json!({ "assigned": n, "options": options_json(prj) });
+        if let Some(note) = options::regions_left_out(skipped) {
+            v["skipped_regions"] = json!(skipped);
+            v["note"] = json!(note);
+        }
+        Ok(v)
     })
 }
 
@@ -294,6 +316,25 @@ fn apply_model_options(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
         let switched: Vec<Value> = switched.into_iter().map(|(name, active)| json!({ "name": name, "active": active })).collect();
         Ok(json!({ "switched": switched, "options": options_json(prj) }))
     })
+}
+
+fn compress_project(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let on = |name: &str| a.value(name).and_then(Value::as_bool).unwrap_or(true);
+    let opts = maintenance::Opts { parts: on("parts"), structure: on("structure"), translations: on("translations"), schemes: on("schemes"), unknown: on("unknown") };
+    let dry_run = on("dry_run");
+    let p = if dry_run { maintenance::plan(ctx.project(), &opts) } else { ctx.beside_pages().edit(|prj| Ok(maintenance::compress(prj, &opts)))? };
+    let items = |i: &maintenance::Items| json!({ "parts": i.parts, "structure": i.structure, "translations": i.translations, "schemes": i.schemes });
+    Ok(json!({ "dry_run": dry_run, "removed": items(&p.remove), "unknown_values": p.unknown, "kept_for_revisions": items(&p.kept) }))
+}
+
+fn remove_resolved_state(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    let prj = ctx.project();
+    let ran: Vec<String> = openecraft_analysis::checks::builtin().into_iter().map(|c| c.name).filter(|n| openecraft_core::checks::is_enabled(prj, n)).collect();
+    let ids = maintenance::resolved_state(prj, &openecraft_analysis::checked_analysis(prj).issues, &ran);
+    if !ids.is_empty() {
+        ctx.beside_pages().edit(|prj| Ok(maintenance::remove_resolved_state(prj, &ids)))?;
+    }
+    Ok(json!({ "removed": ids, "accepted": ctx.project().check_settings.accepted.len() }))
 }
 
 #[cfg(test)]

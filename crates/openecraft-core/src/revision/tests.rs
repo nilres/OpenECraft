@@ -173,6 +173,19 @@ fn all_page_content_counts_as_a_change() {
 }
 
 #[test]
+fn a_region_value_change_is_a_change_of_the_page() {
+    let mut prj = demo_project();
+    create(&mut prj, "A", "", "", "", false);
+    prj.pages[1].regions.push(crate::model::region::Region { id: 900_010, ..Default::default() });
+    let old = prj.pages.clone();
+    prj.pages[1].regions[0].values.insert("user.zone".into(), "Z2".into());
+    let changes = compare(&old, &prj.pages);
+    let region = changes[0].changes.iter().find(|c| c.what == "Region").unwrap();
+    assert_eq!((region.id, region.kind), (900_010, ChangeKind::Modified));
+    assert!(!changes[0].changes.iter().any(|c| c.what == "Page"));
+}
+
+#[test]
 fn changes_after_the_approval_need_a_new_submission() {
     let mut prj = demo_project();
     create(&mut prj, "A", "", "", "", false);
@@ -336,4 +349,21 @@ fn a_change_in_the_next_revision_needs_the_yes_and_is_all_or_nothing() {
     .unwrap_err();
     assert_eq!(e, "no");
     assert_eq!(prj, before);
+}
+
+#[test]
+fn regions_added_moved_and_removed_are_listed_one_by_one() {
+    use crate::model::region::Region;
+    let square = |x: f32| vec![p(x, 10.0), p(x + 20.0, 10.0), p(x + 20.0, 30.0), p(x, 30.0)];
+    let mut old = Project::default();
+    old.pages[0].regions = vec![Region { id: 100, name: "Field".into(), polygon: square(10.0), ..Default::default() }, Region { id: 101, polygon: square(60.0), ..Default::default() }];
+    let mut new = old.clone();
+    new.pages[0].regions[0].polygon = square(20.0);
+    new.pages[0].regions.remove(1);
+    new.pages[0].regions.push(Region { id: 102, name: "Yard".into(), polygon: square(120.0), ..Default::default() });
+    let changes: Vec<(u64, ChangeKind, String)> = compare(&old.pages, &new.pages).into_iter().flat_map(|pc| pc.changes).filter(|c| c.what == "Region").map(|c| (c.id, c.kind, c.label)).collect();
+    assert_eq!(changes.len(), 3, "{changes:?}");
+    assert!(changes.contains(&(100, ChangeKind::Modified, "Field".into())));
+    assert!(changes.iter().any(|c| c.0 == 101 && c.1 == ChangeKind::Removed));
+    assert!(changes.contains(&(102, ChangeKind::Added, "Yard".into())));
 }

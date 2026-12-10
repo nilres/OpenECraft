@@ -8,6 +8,7 @@
 (empty)	(boş)
 (included)	(dahil)
 (no cable highlighted)	(vurgulanan kablo yok)
+(no category)	(kategori yok)
 (no part)	(parça yok)
 (none)	(yok)
 (project default)	(proje varsayılanı)
@@ -17,6 +18,7 @@
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
 (whole project)	(tüm proje)
+(your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = tek bir değer; aksi halde [1] … [n] değerleri
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Tek bir proje dosyası yerine her sayfa, cihaz ve parça başına küçük bir dosya içeren klasör, git gibi sürüm denetimi için
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
+A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
@@ -276,6 +279,8 @@ Back-up up to (kA)	Yedek koruma sınırı (kA)
 Background	Arka plan
 Ballast	Balast
 Ballast per module	Modül başına balast
+Base point: page origin	Temel nokta: sayfa başlangıcı
+Base point: {} / {} mm	Temel nokta: {} / {} mm
 Baseline {}	Referans sürüm {}
 Baseline {} created	Referans sürüm {} oluşturuldu
 Baseline {} {}	Referans sürüm {} {}
@@ -424,6 +429,7 @@ Click on the 4 mm grid	4 mm ızgarada tıklayın
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Montaj plakasına, bir duvara, üste veya panonun tabanına tıklayın
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Montaj plakasına, bir duvara, üste veya tabana tıklayın: montaj düzlemini önüne yerleştir · Esc: bitir · sürükle: yörünge · tekerlek: yakınlaştır
 Click on the wall: the part goes there at its mounting height	Duvara tıklayın: parça orada montaj yüksekliğine yerleşir
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Koordinatların göre gösterileceği temel noktayı tıklayın veya yazın (yazılan x y geçerli temel noktadan, sayfada !x y) · İptal için Esc
 Click or window: add to the selection or take out of it	Tıklama veya pencere: seçime ekle veya seçimden çıkar
 Click start and end point	Başlangıç ve bitiş noktasına tıklayın
 Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Daire diliminin merkezine, başlangıç noktasına ve bitiş noktasına tıklayın (saat yönünün tersine) · Bitirmek için Esc veya sağ tık
@@ -541,6 +547,8 @@ Control point {} of {} moved: routing again…	Ara nokta {} ({}) taşındı: yen
 Control points: {}	Ara noktalar: {}
 Cooling estimate (IEC 60890)	Soğutma tahmini (IEC 60890)
 Coordinate reference system	Koordinat referans sistemi
+Coordinates	Koordinatlar
+Coordinates in grid units	Izgara biriminde koordinatlar
 Copied project folder	Kopyalanmış proje klasörü
 Copied the project to {}	Proje {} konumuna kopyalandı
 Copies	Kopya sayısı
@@ -870,6 +878,8 @@ Enclosures, devices to place and placed devices	Kabinler, yerleştirilecek ve ye
 End	Bitiş
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Klemens parçalarının teknik verilerinden klemens stoperleri ve uç kapakları (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Bir kullanıcı adı girin: diğer kullanıcılar bunu kilitlerinizde görür.
+Enter coordinates	Koordinat gir
+Enter coordinates…	Koordinat gir…
 Entry	Giriş
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Montaj plakasının önündeki tahmini hava sıcaklığı (cihazların güç kaybı, iklim)
@@ -976,6 +986,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length değeri olmayan parçalar için; daha uzun profillerin eklenmesi gerekir
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Sıcaklık verisi olmayan parçalar için (Max temperature, Operating temperature); 0: kontrol edilmez
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN parça yönetimine içe aktarma için (P_ARTICLE_* öznitelikleri, en_US metinler)
+Form	Biçim
 Format of cross references, structure of the target page, interruption points, contact images	Çapraz referansların formatı, hedef sayfanın yapısı, kesme noktaları, kontak görüntüleri
 Format…	Biçim…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Kablo demetinin dal uzunlukları ve konnektörlerin pin tablolarıyla birlikte ölçekli çivili tahta çizimi
@@ -999,6 +1010,7 @@ Freeze page	Sayfayı sabitle
 Freeze page: cross references and jumps from the navigators open their target in a second page	Sayfayı sabitle: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Freeze route	Güzergâhı dondur
 From / to	Başlangıç / hedef
+From a region that contains it	Onu içeren bir bölgeden
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
@@ -1046,6 +1058,8 @@ Go back to before this request: the project and the chat	Bu istekten önceki dur
 Go on working locally; Save saves to a local file	Yerel olarak çalışmaya devam et; Kaydet yerel bir dosyaya kaydeder
 Go to page	Sayfaya git
 Goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket ettirmediği sürece kendiliğinden geri döner
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Önceki görünüme döner: sığdırma, başka bir sayfaya veya öğeye atlama ya da yakınlaştırma ve kaydırmadan önce gösterilen sayfa ve yakınlaştırma
+Goes forward to the view left by View back	Önceki görünüm komutunun bıraktığı görünüme gider
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Tüm açık panellerin bir sonrakine geçer: diğerlerinin arkasındaki sekmeler, kayan paneller, kendi pencerelerindeki paneller ve bir kenara gizlenmiş paneller
 Graphic line	Grafik çizgi
 Graphic rectangle	Grafik dikdörtgen
@@ -1056,6 +1070,7 @@ Greatest distance of the roof hooks along a rail	Bir ray boyunca çatı kancalar
 Grid	Izgara
 Grid north	Grid kuzeyi
 Grid size	Izgara boyutu
+Grid size ({} mm)	Izgara boyutu ({} mm)
 Grid {} mm	Izgara {} mm
 Group as assembly	Montaj grubu olarak grupla
 Group column	Gruplama sütunu
@@ -1175,6 +1190,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Projede
 In the structure of the current page	Geçerli sayfanın yapısında
 Include manually set numbers	Manuel olarak ayarlanan numaraları dahil et
+Increment	Artış
 Index	Dizin
 Indices	İndeksler
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	İlk doğrulama (IEC 60364-6, DIN VDE 0100-600): şemadan doldurulur, sonuçlar buraya girilir
@@ -1234,6 +1250,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Bua
 K, Q, MM …	K, Q, MM …
 Keep	Koru
 Keep connections	Bağlantıları koru
+Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
@@ -1441,6 +1458,10 @@ Move right	Sağa taşı
 Move right in the 3D view (held)	3B görünümde sağa git (basılı tut)
 Move selection by	Seçimi şu kadar taşı
 Move selection by…	Seçimi taşı…
+Move selection down by one increment	Seçimi bir artış aşağı taşı
+Move selection left by one increment	Seçimi bir artış sola taşı
+Move selection right by one increment	Seçimi bir artış sağa taşı
+Move selection up by one increment	Seçimi bir artış yukarı taşı
 Move the devices of this page into the new structure	Bu sayfanın cihazlarını yeni yapıya taşı
 Move to section	Bölüme taşı
 Move to window	Pencereye taşı
@@ -1605,7 +1626,7 @@ Node	Düğüm
 None – draw it with the redline / greenline tools of the toolbar.	Yok – araç çubuğunun redline / greenline araçlarıyla çizin.
 None – editing a page or the project data locks it.	Yok – bir sayfayı veya proje verilerini düzenlemek onu kilitler.
 Not a page template file: {}	Sayfa şablonu dosyası değil: {}
-Not a point: type x y, @dx dy or @length<angle	Nokta değil: x y, @dx dy veya @uzunluk<açı yazın
+Not a point: type x y, @dx dy, @length<angle or !x y	Nokta değil: x y, @dx dy, @uzunluk<açı veya !x y yazın
 Not a symbol library: {}	Sembol kütüphanesi değil: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Değiştirilmedi, kilit reddedildi: {}. Sizin sürümünüz Proje sunucusu bölmesinde saklanır.
 Not changed: {}	Değiştirilmedi: {}
@@ -1734,7 +1755,6 @@ Options	Seçenekler
 Orbit direction	Döndürme yönü
 Orbit the 3D view	3B görünümü döndür
 Ordinary cable	Normal kablo
-Orientation	Yön
 Origin	Köken
 Origin of the plant	Tesisin orijini
 Origin x	Köken x
@@ -1919,6 +1939,9 @@ Portrait	Dikey
 Position X {} mm, Y {} mm	Konum X {} mm, Y {} mm
 Position in the parts list	Parça listesindeki konum
 Position of the cursor	İmlecin konumu
+Position of the cursor from the base point	İmlecin temel noktaya göre konumu
+Position of the cursor from the base point, in steps of the grid ({} mm)	İmlecin temel noktaya göre konumu, ızgara adımlarıyla ({} mm)
+Position of the cursor in steps of the grid ({} mm)	İmlecin konumu, ızgara adımlarıyla ({} mm)
 Position of the device tag (instead of the tag block)	Cihaz etiketinin konumu (etiket bloğu yerine)
 Position of the label (terminal number, address …)	Yazının konumu (klemens numarası, adres …)
 Position: {} %	Konum: %{}
@@ -2127,6 +2150,7 @@ Reservations	Ayrılmış alanlar
 Reserve per cable end	Kablo ucu başına pay
 Reset	Sıfırla
 Reset all to the defaults	Tümünü varsayılanlara sıfırla
+Reset base point	Temel noktayı sıfırla
 Reset pane layout	Panel düzenini sıfırla
 Reset the ribbon	Şeridi sıfırla
 Reset to automatic placement	Otomatik yerleşime dön
@@ -2342,6 +2366,7 @@ Server project properties	Sunucu projesinin özellikleri
 Server type	Sunucu türü
 Servers	Sunucular
 Service space in front	Öndeki servis alanı
+Set base point	Temel noktayı ayarla
 Set by hand	Elle ayarla
 Set the cable lengths to the planned cut lengths	Kablo uzunluklarını planlanan kesim uzunluklarına ayarla
 Set value	Değer ayarla
@@ -2466,6 +2491,7 @@ Stairs	Merdivenler
 Stamp	Damga
 Standard form of the report	Raporun standart formu
 Standard size	Standart boyut
+Standard symbols	Standart semboller
 Standard workspaces	Standart çalışma alanları
 Standoff height	Mesafe tutucu yüksekliği
 Star a command in Plugin commands to pin it here	Buraya sabitlemek için Eklenti komutları içinde bir komutu yıldızla işaretleyin
@@ -2519,6 +2545,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Pano kapısını açar veya kapatır (kapı cihazları ve kabloları onunla birlikte hareket eder); açı sağ tıklama menüsündedir
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Döner çerçeveleri açık panodan dışarı veya geri döndür: çerçeveye monte edilenler onunla, telleri menteşeye kadar döner
 Switch off the check \"{}\"	\"{}\" kontrolünü kapat
+Switched off for this installation ({})	Bu kurulum için kapatıldı ({})
 Switched off on this computer ({})	Bu bilgisayarda kapatıldı ({})
 Switches	Anahtarlar
 Switches the options with a condition by the configurator options	Koşullu seçenekleri yapılandırıcı seçeneklerine göre değiştirir
@@ -2600,6 +2627,7 @@ The check warns about cable ducts filled above this level	Kontrol, bu düzeyin �
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Kontroller, Yerleşim kontrollerinde ayarlandığı gibi sınıflar arasındaki mesafeleri korur ve sınıfların üst üste binmesine izin verir
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Tüm eklentilerin komutları eklentiye göre, aramayla; yıldız bir komutu Eklentiler sekmesine sabitler
 The comment or markup is no longer in the project	Yorum veya işaret artık projede yok
+The coordinates start from the page origin again	Koordinatlar yeniden sayfanın başlangıç noktasından başlar
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Kopya, proje sunucusunda kayıtlı durumdan oluşturulur. Diğer kullanıcıların henüz kaydetmediği değişiklikler kopyaya dahil değildir. Oturumlar, kilitler ve erişim hakları kopyalanmaz; aslı olduğu gibi kalır.
 The crossed wires get free cores of the cable in order	Kesişen teller kablonun boş damarlarını sırayla alır
 The current page belongs to option {}.	Geçerli sayfa {} seçeneğine ait.
@@ -2624,6 +2652,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	Bu 
 The format is empty: add its first part.	Biçim boş: ilk parçasını ekleyin.
 The horizontal wire	Yatay tel
 The input reads its connection again, the output follows the program	Giriş yeniden bağlantısını okur, çıkış programı izler
+The installation file {} could not be read and switches nothing	Kurulum dosyası {} okunamadı ve hiçbir şeyi değiştirmiyor
+The installation file {} has a value of update_check OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı bir update_check değeri içeriyor: {}
+The installation file {} has settings OpenECraft does not know: {}	Kurulum dosyası {} OpenECraft'ın tanımadığı ayarlar içeriyor: {}
 The items are selected and moved together	Öğeler birlikte seçilir ve taşınır
 The items selected on the page go along with the request	Sayfada seçili öğeler istekle birlikte gönderilir
 The key {} cannot be written in a format.	{} anahtarı bir biçimde yazılamaz.
@@ -2653,18 +2684,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	{} adı iki kez kullanılıyor: birini yeniden adlandırın
 The names of its pages follow	Sayfalarının adları da değişir
 The new features of every version of OpenECraft, one page per version	OpenECraft'ın her sürümünün yeni özellikleri, sürüm başına bir sayfa
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Sonraki tıklama veya yazılan nokta bu sayfanın temel noktası olur: durum çubuğu koordinatları ona göre gösterir ve yazılan x y ondan başlar; !x y sayfa noktası yazar
 The object has changed in the meantime	Nesne bu arada değişti
 The open project already has your version	Açık projede zaten sizin sürümünüz var
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Açık projede henüz proje sunucusuna kaydedilmemiş değişiklikler var. Önce kaydedilip kaydedilmeyeceği sorulur; kopyaya yalnızca kaydedilmiş değişiklikler dahildir.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Açık proje yerel bir kurtarma kopyasıdır. Değişiklikleri proje sunucusuna kaydedilmedi; paylaşılan proje açılmadan önce bunları yerel olarak kaydetmeye veya atmaya siz karar verirsiniz.
 The page has changed	Sayfa değişti
+The page keeps this grid size; the other pages use yours	Sayfa bu ızgara boyutunu korur; diğer sayfalar sizinkini kullanır
 The page name gets the section number	Sayfa adı bölüm numarasını alır
 The page shown goes along with the request	Gösterilen sayfa istekle birlikte gönderilir
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sayfa tipi, çizim çerçevesi, antet, yapı, açıklama ve tüm içerik kaydedilir.
 The pages are already in the order of their designation	Sayfalar zaten tanımlarının sırasında
 The pages it generated stay	Oluşturduğu sayfalar kalır
 The pages, page templates, plot frames and page types that chose it get the default	Onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
+The part of the placed symbol could not be assigned.	Yerleştirilen sembolün parçası atanamadı.
+The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
@@ -2724,6 +2759,9 @@ The side of {} is open	{} tarafı açık
 The standard {} has a template of this name: choose another name	{} standardında bu adda bir şablon var: başka bir ad seçin
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Kaydın durumu durum çubuğunda ve Proje sunucusu bölmesinde gösterilir: kaydedildi, henüz kaydedilmedi, kaydediliyor, sunucu bekleniyor, başarısız veya kısmen kaydedildi. Yerel kurtarma kopyası ayrıca tutulur; proje sunucusuna yapılmış bir kayıt değildir.
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
+The status bar counts the coordinates in steps of the grid instead of mm	Durum çubuğu koordinatları mm yerine ızgara adımlarıyla sayar
+The step of the arrow keys that move the selection: the grid size or a step of its own	Seçimi taşıyan ok tuşlarının adımı: ızgara boyutu veya kendine ait bir adım
+The symbol is no longer in the library	Sembol artık kütüphanede değil
 The symbol is placed in the project	Sembol projede kullanılıyor
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Sistem pencerelerin nerede olduğunu bildirmiyor: sayfayı sağ tık menüsünden › Projeye kopyala ile kopyalayın.
 The target languages changed meanwhile	Hedef diller bu arada değişti
@@ -2793,7 +2831,7 @@ Two fingers	İki parmak
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	İki kanat, her biri dış kenarından menteşeli; kapıdaki cihazlar ortalarının altındaki kanatla birlikte hareket eder
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Burada iki tel dik açıyla birleşmeli. Otomatik bağlama açıkken kollarına bakan bağlantı noktaları ona bağlanır.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Durum çubuğuna düzenleyicinin veya bir eklentinin komutunu adıyla ya da kısa bir takma adla (l çizgi, rec dikdörtgen, sa kaydet) yazın ve Enter'a basın
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Bir nokta yazın ve Enter'a basın: mm cinsinden x y, son noktaya göre @dx dy veya @uzunluk<açı (derece); geçerli aracın tıklaması gibi davranır
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Bir nokta yazıp Enter'a basın: temel noktadan mm cinsinden x y, son noktaya göre @dx dy, @uzunluk<açı (derece) veya sayfada !x y; geçerli aracın tıklaması gibi davranır
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Arayüz ölçeği
 Understood	Anlaşıldı
@@ -2813,6 +2851,7 @@ Update part links from Vault items	Parça bağlantılarını Vault öğelerinden
 Update report blocks	Rapor bloklarını güncelle
 Update {} changed macros	Değişen {} makroyu güncelle
 Updates	Güncellemeler
+Updates are looked for at every start of this installation ({})	Güncellemeler bu kurulumun her başlangıcında aranır ({})
 Updates the project parts with the current database data	Proje parçalarını geçerli veritabanı verileriyle günceller
 Updating the 3D routing	3D yönlendirme güncelleniyor
 Upgrade	Dönüştür
@@ -2847,7 +2886,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Değişken
 Variable of the program	Programın değişkeni
 Variables	Değişkenler
-Variant	Varyant
 Variant {} of macro {} replaced	{1} makrosunun {0} varyantı değiştirildi
 Variant {} of macro {} saved	{1} makrosunun {0} varyantı kaydedildi
 Vault	Vault
@@ -2868,7 +2906,9 @@ Vertical position	Dikey konum
 Vertically	Dikey
 Via:	Üzerinden:
 View	Görünüm
+View back	Önceki görünüm
 View buttons	Görünüm düğmeleri
+View forward	Sonraki görünüm
 View {}	Görünüş {}
 Visible	Görünür
 Voltage (line to line)	Gerilim (fazlar arası)
@@ -2907,6 +2947,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3B görünümde çatıya tıklanan yer
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Cihazın yapısının kaynağı: sembolün çevresindeki yapıya eşit olan yönler devralınır ve sembol bir yapı kutusuna girdiğinde veya çıktığında değişir; diğer yönler cihazın kendisine aittir ve korunur.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Telin başladığı ve bittiği yer: parça verilerinden bir bağlantı noktası, fonksiyon şablonundan oluşturulan bir nokta veya eşleşen bağlantı noktası yoksa cihaz merkezi
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Bir araç nokta beklerken: mm cinsinden temel noktadan x y, son noktadan @dx dy veya @uzunluk<açı ya da sayfada !x y yazın; tıklama gibi davranır
 Who created the project on the project server and when; not the drawing author below	Projeyi proje sunucusunda kimin ne zaman oluşturduğu; aşağıdaki çizim yazarı değildir
 Whole building	Tüm bina
 Whole line-up	Tüm sıra
@@ -3010,7 +3051,7 @@ e.g. CAB1, FIELD	ör. CAB1, FIELD
 e.g. EFS	ör. EFS
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ör. IEC 61355-1 (DCC)
-e.g. Motors	ör. Motorlar
+e.g. Motors / Star-delta	ör. Motorlar / Yıldız-üçgen
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ör. PRD, UTIL
 e.g. S1, OPT2	ör. S1, OPT2
@@ -3030,6 +3071,7 @@ given	verilmiş
 horizontal	yatay
 if	eğer
 inherited	devralınır
+inherited from region {}	{} bölgesinden devralındı
 inherited from structure box {}	{} yapı kutusundan devralındı
 inherited from the page	sayfadan devralındı
 inherited: {}	devralınır: {}
@@ -3081,6 +3123,7 @@ value set…	değer kümesi…
 vertical	dikey
 with bus cables	bus kablolarıyla
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	temel noktadan x y · son noktadan @dx dy veya @uzunluk<açı · sayfada !x y (her zaman mm, ızgara biriminde de; saat yönünün tersine derece) · Boş alanda Enter şekli bitirir
 {}   {} m east, {} m north of the reference point	{}   referans noktasının {} m doğusu, {} m kuzeyi
 {}  (door)	{}  (kapı)
 {}  (free)	{}  (boş)
@@ -3232,6 +3275,9 @@ x y	x y
 {} objects pasted	{} nesne yapıştırıldı
 {} objects selected	{} nesne seçildi
 {} objects, {} pages	{} nesne, {} sayfa
+{} of the last session is gone.	Son oturumdaki {} artık yok.
+{} of the last session is gone; OpenECraft starts without a project.	Son oturumdaki {} artık yok; OpenECraft projesiz başlıyor.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Son oturumdaki {} artık yok; kaydedilmemiş değişiklikleri açık kalır, Kaydet nereye kaydedileceğini sorar.
 {} of {} approvals	{} / {} onay
 {} of {} connections numbered	{} / {} bağlantı numaralandırıldı
 {} of {} enclosures	{1} panodan {0}

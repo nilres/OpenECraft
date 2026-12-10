@@ -173,7 +173,13 @@ impl App {
                 if let Some(note) = note.or(up.note) {
                     self.notify_ok(ctx, note);
                 }
+                // A project reopened at the start shows its last page after the upgrade too;
+                // another project opened meanwhile does not.
+                let page = self.take_pending_page(&crate::startup::Target::File(up.name.clone()));
                 (up.open)(self, ctx);
+                if let Some(page) = page {
+                    self.show_last_page(page);
+                }
             }
             Err(e) => self.not_kept(ctx, up, e),
         }
@@ -897,7 +903,7 @@ impl App {
         let name = crate::io::short_name(&loaded.name).to_string();
         match openecraft_core::forms::picture(&name, &loaded.bytes) {
             Some(pic) if loaded.purpose == Purpose::Logo => self.session.edit(openecraft_core::engine::Origin::Editor, "set_logo", |prj| prj.info.logo = Some(pic)),
-            Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(pic.file),
+            Some(pic) if loaded.purpose == Purpose::SymbolPicture => self.symbol_picture_loaded(ctx, pic.file),
             Some(pic) => self.forms_ui.picture_loaded(pic),
             None => self.notify(ctx, tr_fmt!("{} is not a PNG or JPEG image", name)),
         }
@@ -1017,7 +1023,10 @@ impl App {
                         if target.is_some() {
                             app.session.file_name = Some(io::short_name(&name).to_string());
                             app.session.work_on_copy();
-                            app.session.mark_saved();
+                            // A step of the open (links of PLC parts) stays unsaved.
+                            if !app.session.can_undo() {
+                                app.session.mark_saved();
+                            }
                         }
                         app.web_target = target;
                     });

@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Ревизии, проверка и запросы на изменение
 8 · Control cabinets in a line-up	8 · Шкафы управления в ряд
 9 · Electrical room	9 · Электрощитовая
+A corner of the region is no finite number	Угол области не является конечным числом
+A corner of the region lies more than {} mm from the origin	Угол области лежит дальше {} мм от начала координат
 A device tag must not be empty	Обозначение устройства не может быть пустым
 A harness or a cable accessory shows a tag other than the name of its device	Жгут или принадлежность кабеля показывает обозначение, отличное от имени своего устройства
 A let line is a variable, not an element	Строка let — это переменная, а не элемент
@@ -30,6 +32,9 @@ A name expected instead of {}	Вместо {} ожидается имя
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
+A region cannot belong to a model option	Область не может принадлежать опции модели
+A region has at most {} corners	У области не более {} углов
+A region needs at least 3 corners	Области нужно не менее 3 углов
 A room goes before or after another room	Помещение перемещается только до или после другого помещения
 A room needs at least four walls	Помещению нужны минимум четыре стены
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Сохранение этого проекта было прервано до завершения. Откройте проект один раз в настольной программе, которая завершит сохранение, а затем снова откройте его здесь.
@@ -83,6 +88,7 @@ Ammeter	Амперметр
 Ammeter, reactive current	Амперметр реактивного тока
 Ampere	Ампер
 Ampere-hour meter	Счётчик ампер-часов
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клиента {}, у которого нет файла {} (число ID этого клиента в файлах: {})
 An address expected instead of {}	Вместо {} ожидается адрес
 An enclosure or panel item shows a tag other than the name of its device	Корпус или элемент компоновки показывает обозначение, отличное от имени своего устройства
 An option cannot hide all pages	Опция не может скрыть все листы
@@ -213,6 +219,7 @@ Cam profile switch NC	Выключатель с профильным кулач�
 Cam profile switch NO	Выключатель с профильным кулачком, замыкающий контакт
 Cam switch NC	Кулачковый выключатель, размыкающий контакт
 Cam switch NO	Кулачковый выключатель, замыкающий контакт
+Cannot be read at this line	Не читается в этой строке
 Cannot delete {}: {}	Не удалось удалить {}: {}
 Cannot read the DWG file: {}	Не удаётся прочитать файл DWG: {}
 Cannot read the position switch: {}	Не удаётся прочитать позиционный выключатель: {}
@@ -277,6 +284,7 @@ Clutch (electromagnetic)	Муфта (электромагнитная)
 Coil and timing	Катушка и временные характеристики
 Coil voltage type	Род тока катушки
 Coils / Relays	Катушки / реле
+Coils and contacts	Катушки и контакты
 Coils, valves, lamps, heaters and motors	Катушки, клапаны, лампы, нагреватели и двигатели
 Collision	Коллизия
 Column Segment is missing	Отсутствует столбец Segment
@@ -413,6 +421,7 @@ Data sheet	Технический паспорт
 Date of the approval of the last revision	Дата утверждения последнего изменения
 Date of the last revision	Дата последней ревизии
 Default {} ({})	По умолчанию {} ({})
+Definition	Определение
 Degree	Градус
 Degree Celsius	Градус Цельсия
 Degree Fahrenheit	Градус Фаренгейта
@@ -486,6 +495,7 @@ Document number	Номер документа
 Document reference	Ссылка на документ
 Documentation language	Язык документации
 Does not match	Не соответствует
+Does not parse as JSON: {}	Не является корректным JSON: {}
 Door (front view)	Дверь (вид спереди)
 Door and walls	Дверь и стенки
 Door handle and document holder	Ручка двери и карман для документации
@@ -761,6 +771,7 @@ Hinged right, opens outwards	Петли справа, открывается н�
 Hip roof	Вальмовая крыша
 Hold-up time	Время удержания при пропадании сети
 Holding power	Мощность удержания
+Holds both sides of a merge conflict of git	Содержит обе стороны конфликта слияния git
 Horizontal, above the floor	Горизонтальная, над полом
 Horizontal, below the ceiling	Горизонтальная, под потолком
 Horn (NFPA)	Гудок (NFPA)
@@ -837,6 +848,7 @@ Inspection and test report: data	Протокол осмотра и испыта
 Inspection and test report: summary	Протокол осмотра и испытаний: итоги
 Installation altitude	Высота установки над уровнем моря
 Installation date	Дата монтажа
+Installation device	Электроустановочное изделие
 Installation devices	Электроустановочные изделия
 Installation method	Способ прокладки
 Installation of {}	Электроустановка {}
@@ -866,6 +878,7 @@ Invalid property key: {}	Недопустимый ключ свойства: {}
 Inverter / charger	Инвертор / зарядное устройство
 Inverter DC/AC	Инвертор DC/AC
 Inverter, DC/DC converter, charge controller	Инвертор, преобразователь DC/DC, контроллер заряда
+Is UTF-16: save the file as UTF-8	В кодировке UTF-16: сохраните файл в UTF-8
 Isolating and switching devices in the right places	Устройства отключения и коммутации в нужных местах
 Item	Элемент
 Item ID	ID позиции
@@ -1012,6 +1025,7 @@ Measuring range start	Начало диапазона измерения
 Measuring transducer	Измерительный преобразователь
 Mechanical data	Механические характеристики
 Mechanical endurance (operating cycles)	Механическая износостойкость (циклы коммутации)
+Mechanics and panel layout	Механика и компоновка шкафа
 Medium temperature range	Диапазон температуры среды
 Medium voltage	Среднее напряжение
 Medium voltage switchgear	Распределительное устройство среднего напряжения
@@ -1076,6 +1090,7 @@ Motor starter star-delta	Пуск двигателя звезда-треугол
 Motor, electronically commutated (brushless DC)	Двигатель с электронной коммутацией (бесщеточный постоянного тока)
 Motors	Двигатели
 Motors / Loads	Двигатели / нагрузки
+Motors and drives	Двигатели и приводы
 Mounting arrangement	Монтажное исполнение
 Mounting clearance	Монтажный зазор
 Mounting diameter	Монтажный диаметр
@@ -1117,6 +1132,12 @@ NO contact, on-delay KT (GOST)	Замыкающий контакт с задер
 NO contact, on-delay TLR (JIS)	Замыкающий контакт с задержкой срабатывания TLR (JIS)
 NO contact, timed closing (NFPA)	Замыкающий контакт с выдержкой времени на замыкание (NFPA)
 Nailboard {}	Плаз {}
+Names building level {}, which the files do not have	Ссылается на этаж {}, которого нет в файлах
+Names enclosure {}, which the files do not have	Ссылается на корпус {}, которого нет в файлах
+Names panel item {}, which the files do not have	Ссылается на элемент шкафа {}, которого нет в файлах
+Names section {}, which the files do not have	Ссылается на раздел {}, которого нет в файлах
+Names structure identifier row {}, which the files do not have	Ссылается на строку {} обозначений структуры, которой нет в файлах
+Names {}, which the files do not have	Ссылается на {}, которого нет в файлах
 Network (m)	Сеть (м)
 Neutral (N)	Нейтральный проводник (N)
 Neutral and protective conductors identified	Нулевые и защитные проводники обозначены
@@ -1176,6 +1197,7 @@ Not actuated	Не задействовано
 Not an Excel workbook (.xlsx)	Не книга Excel (.xlsx)
 Not connected	Не подключён
 Not in the single-line diagram	Нет на однолинейной схеме
+Not of the form the reader takes: {}	Не той формы, которую принимает чтение: {}
 Number of NC contacts	Число размыкающих контактов
 Number of NO contacts	Число замыкающих контактов
 Number of changeover contacts	Число переключающих контактов
@@ -1296,7 +1318,6 @@ Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
 Page name	Имя листа
-Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
 Page number	Номер листа
 Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
@@ -1307,6 +1328,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Лист
 Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Лист {}: идентификатор структуры листа, рамки структуры или области ссылается на строку {}, которой нет в файле: задайте его заново
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
 Page {}: pages of the panel layout and of buildings stay in their project	Лист {}: листы компоновки шкафа и зданий остаются в своём проекте
@@ -1324,6 +1346,7 @@ Panel layout in 3D (glTF)	Компоновка шкафа в 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Компоновка шкафа в 3D для FreeCAD (макрос)
 Panel layout settings	Настройки компоновки шкафа
 Panel legend	Легенда шкафа
+Paper size	Формат бумаги
 Parallel to the roof on roof hooks	Параллельно крыше на кровельных крюках
 Part accessories	Принадлежности изделий
 Part description	Описание изделия
@@ -1546,6 +1569,14 @@ Redline	Красная правка
 Redundancy	Резервирование
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорный чертёж (имя или id): страница, которая содержит его в своих координатах, чтобы другая специальность приняла его как внешнюю ссылку
 Reference to another page	Ссылка на другой лист
+Region	Область
+Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} и рамка структуры {} на листе {} перекрываются, но ни одна не лежит внутри другой
+Region {} on page {} encloses no area	Область {} на листе {} не охватывает никакой площади
+Region {} on page {} has a corner more than {} mm from the origin	У области {} на листе {} есть угол дальше {} мм от начала координат
+Region {} on page {} has a corner that is no finite number	У области {} на листе {} есть угол, не являющийся конечным числом
+Region {} on page {} has fewer than 3 corners	У области {} на листе {} меньше 3 углов
+Region {} on page {} has more than {} corners	У области {} на листе {} больше {} углов
+Regions {} and {} on page {} overlap without one lying inside the other	Области {} и {} на листе {} перекрываются, но ни одна не лежит внутри другой
 Relay / contactor coil	Катушка реле / контактора
 Relay coil (NFPA)	Катушка реле (NFPA)
 Relay coil K (GOST)	Катушка реле K (ГОСТ)
@@ -1566,8 +1597,11 @@ Relays, contactors	Реле, контакторы
 Released pages cannot be deleted	Выпущенные листы нельзя удалить
 Remote I/O	Распределённый ввод-вывод
 Remote I/O {} has no controller	У распределённого ввода-вывода {} нет контроллера
+Reopen the last project at start	Снова открывать последний проект при запуске
 Replace needs the text to find	Для замены требуется искомый текст
 Replacement part number	Номер заменяющего изделия
+Report form	Форма отчёта
+Report kind	Вид отчёта
 Report pages	Листы отчётов
 Report {} is not available: the plugin that provides it is not loaded	Отчёт {} недоступен: плагин, который его предоставляет, не загружен
 Residual current device	Устройство защитного отключения
@@ -1775,6 +1809,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Дата начала
 Starting current ratio	Кратность пускового тока
 Starting torque	Пусковой момент
+Starts with a byte order mark: save the file as UTF-8 without one	Начинается с метки порядка байтов: сохраните файл в UTF-8 без неё
 State of the project: draft, in review, approved, released	Состояние проекта: черновик, на проверке, утверждено, выпущено
 Station 10: feeding	Станция 10: подача
 Station 20: assembly	Станция 20: сборка
@@ -1805,6 +1840,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ид�
 Structure identifiers	Идентификаторы структуры
 Structure overview	Обзор структуры
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Подклассы редакции 2009 года: -KF1 реле, -QA1 контактор, -SF1 кнопка
+Subgroup	Подгруппа
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
@@ -1886,6 +1922,7 @@ Texts of symbols that show a parameter of the placed symbol	Тексты сим�
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The DXF file contains nothing that can be imported	Файл DXF не содержит ничего, что можно импортировать
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) используется более одного раза
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
 The PDF has no pages that can be read	В PDF нет листов, которые можно прочитать
 The PLC has no input or output {}	У ПЛК нет входа или выхода {}
@@ -1918,6 +1955,7 @@ The embedded copy of the reference drawing is damaged	Встроенная ко�
 The embedded document {} is damaged	Встроенный документ {} повреждён
 The file is damaged or not a project of Elektroplanung	Файл повреждён или не является проектом Elektroplanung
 The file is empty	Файл пуст
+The file is named after client {}, which has no file {}	Файл назван по клиенту {}, у которого нет файла {}
 The first column must be Key	Первый столбец должен быть Key
 The first value of a variable has to be a constant	Начальное значение переменной должно быть константой
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже содержит проект {}: разделённому проекту нужна собственная папка
@@ -1927,6 +1965,8 @@ The formula ends too early	Формула заканчивается слишк�
 The function definition needs a key and a name	Для определения функции требуются ключ и имя
 The index of the project names no file layout: it was not written by OpenECraft	Индекс проекта не указывает структуру файлов: он записан не OpenECraft
 The item is no frame in an opening of a side wall	Элемент не является рамкой в проёме боковой стенки
+The key {} is no ID of the form client.counter	Ключ {} не является ID вида client.counter
+The key {} is written more than once	Ключ {} записан более одного раза
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид устройств, нарисованных на планах помещений как {}: они стоят в своих помещениях как коробки подключения устройств
 The last page cannot be deleted	Последний лист нельзя удалить
 The letter code scheme needs a name	Системе буквенных кодов нужно имя
@@ -1940,18 +1980,25 @@ The next free id is already in use	Следующий свободный иде�
 The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
 The operation journal stopped: its lines are not written	Журнал операций остановлен: его строки не записываются
 The option needs a name	Для опции требуется имя
+The outline of region {} on page {} crosses itself	Контур области {} на листе {} пересекает сам себя
+The outline of the region crosses itself	Контур области пересекает сам себя
+The outline of the region encloses no area	Контур области не охватывает площади
+The page has no ID	У страницы нет ID
 The page needs a number	Для листа требуется номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Страница {} заполнена: следующий выключатель его проходной схемы должен быть нарисован на той же странице
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон листа {} взят из стандарта {}: чтобы изменить шаблон проекта, удалите его из стандарта или уберите стандарт из списка
+The page {} belongs in {}	Страница {} должна быть в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Листы, нарисованные вручную, с их устройствами; без листов отчётов, схем сверления и видов модели
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
+The part {} belongs in {}	Изделие {} должно быть в {}
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
+The project does not open: {}	Проект не открывается: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Папка проекта слишком велика для ежедневной резервной копии (более {} МБ)
@@ -1965,6 +2012,8 @@ The project was written by a newer version (file layout {})	Проект зап�
 The property needs a name	Для свойства требуется имя
 The protective measure is SELV, PELV, electrical separation or none, not {}	Мера защиты: БСНН, ЗСНН, электрическое разделение или нет, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосная станция в двух соединённых напольных шкафах: система сборных шин, рейки и кабель-каналы, устройства на двери и ручки, вентилятор с фильтром, светильник, шина PE, кабельные вводы, кабельный проход, расчёт климата, заполнение кабель-каналов и 3D-трассировка.
+The record of the key {} has the ID {}	Запись ключа {} имеет ID {}
+The record {} belongs in {}	Запись {} должна быть в {}
 The reference drawing has no scale	У опорного чертежа нет масштаба
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейная схема уровня 2, встроенная в шкаф на двух монтажных уровнях: автоматический выключатель и клеммная колодка на монтажной панели, реле на панели на стойках перед ней с собственной монтажной рейкой и кабельным каналом, кнопки и лампы в двери; провода между двумя уровнями прокладываются в 3D вокруг панели и дают свои длины, у панели свой чертёж сверления, а её стойки сверлятся в монтажной панели.
 The result of a format needs at least one part	Результату формата нужна хотя бы одна часть
@@ -2034,6 +2083,7 @@ Total price	Общая стоимость
 Total weight	Общая масса
 Touch sensor, 2-wire	Датчик касания, 2-проводный
 Touch sensor, 3-wire	Датчик касания, 3-проводный
+Trade	Раздел
 Transformation ratio	Коэффициент трансформации
 Transformer (single-line)	Трансформатор (однолинейное изображение)
 Transformer 1	Трансформатор 1
@@ -2342,12 +2392,15 @@ yellow	жёлтый
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — настройка этого компьютера: задайте её в Настройки › При запуске или с помощью set_setting_level
 {} is above the last step	{} выше последней ступени
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку
 {} is damaged: {}	{} повреждён: {}
 {} is declared twice	{} объявлено дважды
 {} is defined twice	Имя {} определено дважды
+{} is inside the region {} but has another structure	{} находится в области {}, но имеет другую структуру
 {} is neither the protective device nor a device of the circuit of {}	{} не является ни защитным устройством, ни устройством цепи {}
+{} is no ID: an ID is a whole number of a client and a counter	{} не является ID: ID — целое число из клиента и счётчика
 {} is no cabinet: only cabinets have mounting planes	{} не является шкафом: монтажные плоскости есть только у шкафов
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустимое имя: буквы, цифры и _, не начиная с цифры
 {} is not a busbar machine	{} не является станком для обработки шин
@@ -2368,8 +2421,9 @@ yellow	жёлтый
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективен по отношению к {} только до {} A (ток короткого замыкания {} A)
 {} is used already	{} уже используется
 {} is used before it is defined	{} используется до определения
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} сохраняет свою структуру: его главные функции находятся в разных рамках структуры ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} сохраняет свою структуру: его главные функции находятся в разных рамках структуры или областях ({})
 {} keeps its structure: {} exists already	{} сохраняет свою структуру: {} уже существует
+{} lies on the common edge of the regions {} and {}, which give it different values	{} лежит на общей границе областей {} и {}, которые задают ему разные значения
 {} lies outside page {}	{} находится за пределами страницы {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	Отметок монтажа, относящихся к элементам, которых больше нет: {}
@@ -2382,6 +2436,7 @@ yellow	жёлтый
 {} planned devices are not in the schematic yet	Запланированных устройств, которых ещё нет на схеме: {}
 {} poles	Полюсов: {}
 {} protective devices of the mains have no breaking capacity data	Защитных устройств сети без данных об отключающей способности: {}
+{} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не может принадлежать опции модели
 {} report references converted to report names	Ссылок на отчёты преобразовано в имена отчётов: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Помещения, двери и устройства с планов, не нашедшие места в монтажном пространстве: {}
 {} s	{} s

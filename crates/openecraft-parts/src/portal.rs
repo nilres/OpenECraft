@@ -400,30 +400,143 @@ impl SearchResult {
 }
 
 const MAX_ATTRIBUTE_FACETS: usize = 12;
-const MAX_FACET_VALUES: usize = 50;
+const MAX_FACET_VALUES: usize = 150;
 
 /// Technical attributes of a part: voltage, current, power and the `Name: value`
 /// lines of the technical data.
 pub fn attributes(part: &Part) -> Vec<(String, String)> {
     let mut out: Vec<(String, String)> = [("Voltage", &part.voltage), ("Current", &part.current), ("Power", &part.power)]
         .into_iter()
-        .filter(|(_, v)| !v.trim().is_empty())
-        .map(|(k, v)| (k.to_string(), v.trim().to_string()))
+        .filter_map(|(k, v)| clean_value(v).map(|v| (k.to_string(), v)))
         .collect();
     for line in part.tech_data.lines() {
         if let Some((k, v)) = line.split_once(':') {
-            let (k, v) = (k.trim(), v.trim());
-            if !k.is_empty() && !v.is_empty() && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(k)) {
-                out.push((k.to_string(), v.to_string()));
+            let k = k.trim();
+            if let Some(v) = clean_value(v).filter(|_| !k.is_empty() && !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(k))) {
+                out.push((k.to_string(), v));
             }
         }
     }
     for key in crate::MOUNTING_KEYS {
         if let Some(v) = part.mounting_data.get(key).filter(|_| !out.iter().any(|(n, _)| n.eq_ignore_ascii_case(key))) {
-            out.push((key.to_string(), with_unit(key, v)));
+            if let Some(v) = clean_value(&with_unit(key, v)) {
+                out.push((key.to_string(), v));
+            }
         }
     }
     out
+}
+
+/// A technical value as a filter shows it, or `None` for one that says nothing: empty,
+/// a placeholder (`-`, `?`; `0` is a value) or a file path that an import put in the
+/// wrong field (`$(MD_MACROS)\…`). HTML entities of imported texts (`&le;`) are decoded.
+fn clean_value(value: &str) -> Option<String> {
+    let v = value.trim().trim_start_matches(':').trim();
+    let macro_file = v.len() >= 4 && v.as_bytes()[v.len() - 4..].eq_ignore_ascii_case(b".ema");
+    if v.is_empty() || matches!(v, "-" | "--" | "?") || v.starts_with("$(") || v.contains('\\') || macro_file {
+        return None;
+    }
+    let mut v = v.to_string();
+    if !v.contains('&') {
+        return Some(v);
+    }
+    for (entity, c) in [("&le;", "≤"), ("&ge;", "≥"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&nbsp;", " "), ("&deg;", "°"), ("&plusmn;", "±"), ("&amp;", "&")] {
+        if v.contains(entity) {
+            v = v.replace(entity, c);
+        }
+    }
+    Some(v)
+}
+
+/// What a part has that a slim copy of it (without models and files) cannot tell:
+/// the search offers these as yes/no filters ([`search_attributes`]).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Has {
+    pub model_3d: bool,
+    pub model_2d: bool,
+    pub datasheet: bool,
+    pub eplan_macro: bool,
+}
+
+impl Has {
+    /// What the whole part `p` has.
+    pub fn of(p: &Part) -> Has {
+        Has {
+            model_3d: p.model_3d.as_ref().is_some_and(|m| !m.triangles.is_empty()),
+            model_2d: p.model_2d.as_ref().is_some_and(|m| !m.prims.is_empty()),
+            datasheet: !p.datasheet_url().is_empty() || p.attachments.iter().any(|a| a.kind == AttachmentKind::Datasheet),
+            eplan_macro: !p.eplan_macro.trim().is_empty(),
+        }
+    }
+}
+
+/// Names of the filters the search adds to the technical data.
+pub const SERIES: &str = "Series";
+pub const HAS_3D: &str = "3D model";
+pub const HAS_2D: &str = "2D view";
+pub const HAS_DATASHEET: &str = "Datasheet";
+pub const HAS_MACRO: &str = "EPLAN macro";
+
+/// Value of the yes filters ([`HAS_3D`] …).
+pub const YES: &str = "yes";
+
+/// The technical data the search filters by: [`attributes`] after the product series
+/// ([`series`]) and, as `has` says, [`YES`] for a 3D model, a 2D view, a datasheet and
+/// an EPLAN macro the part has (a filter only for parts that have it: "no" for most
+/// parts of a large catalog would only take up room).
+pub fn search_attributes(part: &Part, has: Has) -> Vec<(String, String)> {
+    let own = attributes(part);
+    // A part's own Series line (the connectors of the bundled catalog) wins over the
+    // series read from its type number.
+    let own_series = own.iter().find(|(k, _)| k.eq_ignore_ascii_case(SERIES)).cloned();
+    let mut out: Vec<(String, String)> = own_series.or_else(|| series(&part.type_number).map(|s| (SERIES.to_string(), s))).into_iter().collect();
+    for (name, yes) in [(HAS_3D, has.model_3d), (HAS_2D, has.model_2d), (HAS_DATASHEET, has.datasheet), (HAS_MACRO, has.eplan_macro)] {
+        if yes {
+            out.push((name.to_string(), YES.to_string()));
+        }
+    }
+    // Technical data of the same name as a yes filter (a few parts have a "Datasheet"
+    // line) would mix with it: the filters win, whether the part has the thing or not.
+    let ours = [SERIES, HAS_3D, HAS_2D, HAS_DATASHEET, HAS_MACRO];
+    for (k, v) in own {
+        if !ours.iter().any(|n| n.eq_ignore_ascii_case(&k)) {
+            out.push((k, v));
+        }
+    }
+    out
+}
+
+/// The product series of a type number, in upper case: its first word (up to a space,
+/// `-`, `/`, `.` or a bracket), of a Siemens order number (`3RT2015-1BB41`) the first
+/// five characters (`3RT20`), of a longer code its first letters and number
+/// (`CL09D400MWJ` → `CL09`) or first number and letters (`140DAI35300` → `140DAI`).
+pub fn series(type_number: &str) -> Option<String> {
+    let word: String = type_number
+        .trim()
+        .chars()
+        .take_while(|c| !c.is_whitespace() && !matches!(c, '-' | '/' | '.' | '(' | '（' | ',' | '_'))
+        .filter(|c| !matches!(c, '®' | '™'))
+        .collect::<String>()
+        .to_uppercase();
+    let chars: Vec<char> = word.chars().collect();
+    if chars.is_empty() {
+        return None;
+    }
+    let siemens = chars.len() >= 7 && chars[0].is_ascii_digit() && chars[1].is_ascii_alphabetic() && chars[2].is_ascii_alphabetic() && chars[3..7].iter().all(char::is_ascii_digit);
+    if siemens {
+        return Some(chars[..5].iter().collect());
+    }
+    if chars.len() <= 6 {
+        return Some(word);
+    }
+    // Letters and the number after them (`CL09`), or a number and the letters after it
+    // (`140DAI35300` → `140DAI`).
+    let digits = chars.iter().take_while(|c| c.is_ascii_digit()).count();
+    let mut end = digits + chars[digits..].iter().take_while(|c| c.is_alphabetic()).count();
+    if digits == 0 {
+        end += chars[end..].iter().take_while(|c| c.is_ascii_digit()).count();
+    }
+    Some(chars[..end.max(1)].iter().collect())
 }
 
 /// A number of the mounting data with its unit, as the other technical data shows it.
@@ -497,7 +610,7 @@ impl PartQuery {
             return false;
         }
         if self.attributes.iter().any(|(k, _)| skip != Skip::Attribute(k)) {
-            let attrs = attributes(p);
+            let attrs = search_attributes(p, Has::of(p));
             for (k, v) in &self.attributes {
                 if skip == Skip::Attribute(k) {
                     continue;
@@ -510,14 +623,74 @@ impl PartQuery {
         true
     }
 
-    fn sort(&self, hits: &mut [&Part]) {
-        match self.sort {
-            Sort::Number => hits.sort_by(|a, b| natural_cmp(&a.number, &b.number)),
-            Sort::Manufacturer => hits.sort_by(|a, b| a.manufacturer.to_lowercase().cmp(&b.manufacturer.to_lowercase()).then(natural_cmp(&a.number, &b.number))),
-            Sort::Description => hits.sort_by(|a, b| a.description.to_lowercase().cmp(&b.description.to_lowercase()).then(natural_cmp(&a.number, &b.number))),
-            Sort::Price => hits.sort_by(|a, b| a.price.total_cmp(&b.price).then(natural_cmp(&a.number, &b.number))),
-            Sort::Modified => hits.sort_by(|a, b| a.modified.cmp(&b.modified).then(natural_cmp(&a.number, &b.number))),
+    /// The filters that do not belong to a facet: text, numbers, revision.
+    fn matches_base(&self, p: &Part) -> bool {
+        let text = self.q.as_deref().unwrap_or("");
+        text.split_whitespace().all(|w| p.matches_text(w))
+            && (self.numbers.is_empty() || self.numbers.contains(&p.number))
+            && self.changed_since.is_none_or(|r| p.revision > r)
+    }
+
+    /// The facet and attribute filters, with the attributes of the part already read:
+    /// together with [`Self::matches_base`] the same as [`Self::matches_except`].
+    fn matches_facets(&self, p: &Part, attrs: &[(String, String)], skip: Skip) -> bool {
+        let facet = |name: &str, value: &str, filter: &Option<String>| skip == Skip::Facet(name) || eq(value, filter);
+        if !(facet("group", &p.group, &self.group)
+            && facet("subgroup", &p.subgroup, &self.subgroup)
+            && facet("manufacturer", &p.manufacturer, &self.manufacturer)
+            && facet("catalog", &p.catalog, &self.catalog))
+        {
+            return false;
         }
+        if skip != Skip::Facet("top_group") && self.top_group.is_some_and(|t| t != p.top_group) {
+            return false;
+        }
+        if skip != Skip::Facet("lifecycle") && self.lifecycle.is_some_and(|l| l != p.lifecycle) {
+            return false;
+        }
+        self.attributes
+            .iter()
+            .filter(|(k, _)| skip != Skip::Attribute(k))
+            .all(|(k, v)| attrs.iter().any(|(n, x)| n.eq_ignore_ascii_case(k) && x.eq_ignore_ascii_case(v.trim())))
+    }
+
+    #[cfg(test)]
+    fn compare(&self, a: &Part, b: &Part) -> std::cmp::Ordering {
+        match self.sort {
+            Sort::Number => natural_cmp(&a.number, &b.number),
+            Sort::Manufacturer => a.manufacturer.to_lowercase().cmp(&b.manufacturer.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
+            Sort::Description => a.description.to_lowercase().cmp(&b.description.to_lowercase()).then(natural_cmp(&a.number, &b.number)),
+            Sort::Price => a.price.total_cmp(&b.price).then(natural_cmp(&a.number, &b.number)),
+            Sort::Modified => a.modified.cmp(&b.modified).then(natural_cmp(&a.number, &b.number)),
+        }
+    }
+
+    fn sort(&self, hits: &mut [&Part]) {
+        // The keys of every part once (a large database sorts many parts). The same
+        // order as `compare`; the natural key of the number is equal only for equal
+        // numbers, and part numbers are unique, so no two parts tie.
+        #[derive(PartialEq, Eq, PartialOrd, Ord)]
+        enum First {
+            None,
+            Text(String),
+            Price(i32),
+            Time(u64),
+        }
+        // `f32::total_cmp` as an integer order.
+        let price = |x: f32| {
+            let b = x.to_bits() as i32;
+            b ^ (((b >> 31) as u32) >> 1) as i32
+        };
+        hits.sort_by_cached_key(|p| {
+            let first = match self.sort {
+                Sort::Number => First::None,
+                Sort::Manufacturer => First::Text(p.manufacturer.to_lowercase()),
+                Sort::Description => First::Text(p.description.to_lowercase()),
+                Sort::Price => First::Price(price(p.price)),
+                Sort::Modified => First::Time(p.modified),
+            };
+            (first, crate::text::NaturalKey::new(&p.number))
+        });
         if self.descending {
             hits.reverse();
         }
@@ -534,7 +707,24 @@ impl PartQuery {
     /// Filters, sorts and pages `parts`. Returns the number of matches before paging
     /// and the requested page.
     pub fn apply(&self, parts: &[Part]) -> (usize, Vec<Part>) {
-        let mut hits: Vec<&Part> = parts.iter().filter(|p| self.matches(p)).collect();
+        self.apply_with(parts, |i| Has::of(&parts[i]))
+    }
+
+    /// [`Self::apply`] where `has(i)` tells what `parts[i]` has, as in
+    /// [`Self::search_with`].
+    pub fn apply_with(&self, parts: &[Part], has: impl Fn(usize) -> Has) -> (usize, Vec<Part>) {
+        let mut hits: Vec<&Part> = parts
+            .iter()
+            .enumerate()
+            .filter(|&(i, p)| {
+                // The attributes only of the parts the text and the numbers keep.
+                self.matches_base(p) && {
+                    let attrs = if self.attributes.is_empty() { Vec::new() } else { search_attributes(p, has(i)) };
+                    self.matches_facets(p, &attrs, Skip::None)
+                }
+            })
+            .map(|(_, p)| p)
+            .collect();
         self.sort(&mut hits);
         (hits.len(), self.page(hits))
     }
@@ -542,21 +732,36 @@ impl PartQuery {
     /// Search with facets. A facet counts the parts that match all other filters, so
     /// its values stay selectable while one of them is chosen.
     pub fn search(&self, parts: &[Part], revision: u64) -> SearchResult {
-        let mut hits: Vec<&Part> = parts.iter().filter(|p| self.matches(p)).collect();
+        self.search_with(parts, revision, |i| Has::of(&parts[i]))
+    }
+
+    /// [`Self::search`] where `has(i)` tells what `parts[i]` has ([`Has`]): for parts
+    /// without their models and files, as the parts server keeps them in memory.
+    pub fn search_with(&self, parts: &[Part], revision: u64, has: impl Fn(usize) -> Has) -> SearchResult {
+        // Text, numbers and attributes once per part: every facet below counts all parts
+        // again with one filter left out, and a large database has many parts. The
+        // attributes of every base-matching part stay alive for the whole search: for
+        // a search without filters that is every part.
+        let base: Vec<bool> = parts.iter().map(|p| self.matches_base(p)).collect();
+        let attrs: Vec<Vec<(String, String)>> = parts.iter().zip(&base).enumerate().map(|(i, (p, &b))| if b { search_attributes(p, has(i)) } else { Vec::new() }).collect();
+        let (base, attrs) = (&base, &attrs);
+        let matching = |skip: Skip| -> Vec<usize> { (0..parts.len()).filter(|&i| base[i] && self.matches_facets(&parts[i], &attrs[i], skip)).collect() };
+        let hit_index = matching(Skip::None);
+        let mut hits: Vec<&Part> = hit_index.iter().map(|&i| &parts[i]).collect();
         self.sort(&mut hits);
         let total = hits.len();
         let facets = FACETS
             .iter()
             .map(|name| {
-                let values = parts.iter().filter(|p| self.matches_except(p, Skip::Facet(name))).map(|p| facet_value(p, name));
+                let values = matching(Skip::Facet(name)).into_iter().map(|i| facet_value(&parts[i], name));
                 Facet { name: name.to_string(), values: count(values) }
             })
             .collect();
         // Attributes of the hits, most frequent first.
         let mut frequency: BTreeMap<String, (String, usize)> = BTreeMap::new();
-        for p in &hits {
-            for (k, _) in attributes(p) {
-                frequency.entry(k.to_lowercase()).or_insert((k, 0)).1 += 1;
+        for &i in &hit_index {
+            for (k, _) in &attrs[i] {
+                tally(&mut frequency, k, 1);
             }
         }
         for (k, _) in &self.attributes {
@@ -568,9 +773,9 @@ impl PartQuery {
             .into_iter()
             .take(MAX_ATTRIBUTE_FACETS)
             .map(|(name, _)| {
-                let values = count(parts.iter().filter(|p| self.matches_except(p, Skip::Attribute(&name))).filter_map(|p| {
-                    attributes(p).into_iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v)
-                }));
+                let values = count(
+                    matching(Skip::Attribute(&name)).into_iter().filter_map(|i| attrs[i].iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v.clone())),
+                );
                 Facet { name, values }
             })
             .collect();
@@ -578,15 +783,29 @@ impl PartQuery {
     }
 }
 
-/// Distinct non-empty values with their counts, in natural order.
+/// Counts a value under its lower case form; of the ways it is written, the first in
+/// sort order is shown, whatever the order of the parts.
+fn tally(map: &mut BTreeMap<String, (String, usize)>, value: &str, by: usize) {
+    let e = map.entry(value.to_lowercase()).or_insert_with(|| (value.to_string(), 0));
+    if value < e.0.as_str() {
+        e.0 = value.to_string();
+    }
+    e.1 = e.1.saturating_add(by);
+}
+
+/// Distinct non-empty values with their counts, in natural order; of more than
+/// [`MAX_FACET_VALUES`] values the most frequent are kept.
 fn count(values: impl Iterator<Item = String>) -> Vec<FacetValue> {
     let mut map: BTreeMap<String, (String, usize)> = BTreeMap::new();
     for v in values.filter(|v| !v.trim().is_empty()) {
-        map.entry(v.trim().to_lowercase()).or_insert((v.trim().to_string(), 0)).1 += 1;
+        tally(&mut map, v.trim(), 1);
     }
     let mut out: Vec<FacetValue> = map.into_values().map(|(value, count)| FacetValue { value, count }).collect();
+    if out.len() > MAX_FACET_VALUES {
+        out.sort_by(|a, b| b.count.cmp(&a.count).then_with(|| natural_cmp(&a.value, &b.value)));
+        out.truncate(MAX_FACET_VALUES);
+    }
     out.sort_by(|a, b| natural_cmp(&a.value, &b.value));
-    out.truncate(MAX_FACET_VALUES);
     out
 }
 

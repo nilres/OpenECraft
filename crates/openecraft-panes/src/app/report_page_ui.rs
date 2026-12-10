@@ -30,6 +30,7 @@ pub struct ReportInfo {
 }
 
 /// What the user asked for that changes more than the page.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReportAction {
     /// Continue on following pages; every group on pages of its own.
     Continue(bool),
@@ -249,8 +250,7 @@ pub fn board_overview_row(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Option
 /// following pages, switches every group onto pages of its own or back, or stops the
 /// block following the project. The settings of the page stay its own.
 /// Fails (with the message to show) e.g. for a locked page of the block.
-pub fn follow_page(prj: &mut Project, an: &Analysis, pi: usize, action: Option<ReportAction>) -> Result<(), String> {
-    let Some(action) = action else { return Ok(()) };
+pub fn follow_page(prj: &mut Project, an: &Analysis, pi: usize, action: ReportAction) -> Result<(), String> {
     let block = prj.pages.get(pi).and_then(|p| p.report.as_ref()).map(|r| r.block.clone()).unwrap_or_default();
     match action {
         ReportAction::Continue(per_group) => {

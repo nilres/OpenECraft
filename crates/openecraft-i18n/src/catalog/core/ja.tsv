@@ -18,6 +18,8 @@
 7 · Revisions, review and change requests	7 · リビジョン、レビュー、変更要求
 8 · Control cabinets in a line-up	8 · 列盤の制御盤
 9 · Electrical room	9 · 電気室
+A corner of the region is no finite number	領域の角が有限の数ではありません
+A corner of the region lies more than {} mm from the origin	領域の角が原点から {} mm より離れています
 A device tag must not be empty	機器タグは空にできません
 A harness or a cable accessory shows a tag other than the name of its device	ハーネスまたはケーブルの付属品に、そのデバイスの名前と異なるタグが表示されています
 A let line is a variable, not an element	let 行は変数であり、要素ではありません
@@ -27,6 +29,9 @@ A name expected instead of {}	{} ではなく名前が必要です
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
+A region cannot belong to a model option	領域はモデル オプションに属することができません
+A region has at most {} corners	領域の角は最大 {} 個です
+A region needs at least 3 corners	領域には少なくとも 3 つの角が必要です
 A room goes before or after another room	部屋は別の部屋の前か後ろにしか移動できません
 A room needs at least four walls	部屋には少なくとも4つの壁が必要です
 A section number consists of letters and digits and does not start with 0	セクション番号は英字と数字からなり、0 で始まりません
@@ -78,6 +83,7 @@ Ammeter	電流計
 Ammeter, reactive current	電流計 (無効電流)
 Ampere	アンペア
 Ampere-hour meter	アンペア時計
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	クライアント {} の ID ですが、ファイル {} がありません (ファイル内のこのクライアントの ID の数: {})
 An address expected instead of {}	{} ではなくアドレスが必要です
 An enclosure or panel item shows a tag other than the name of its device	エンクロージャーまたは盤アイテムに、そのデバイスの名前と異なるタグが表示されています
 An option cannot hide all pages	オプションですべてのページを非表示にすることはできません
@@ -202,6 +208,7 @@ Cam profile switch NC	カムプロファイルスイッチ b接点
 Cam profile switch NO	カムプロファイルスイッチ a接点
 Cam switch NC	カムスイッチ b接点
 Cam switch NO	カムスイッチ a接点
+Cannot be read at this line	この行で読み取れません
 Cannot delete {}: {}	{} を削除できません: {}
 Cannot read the DWG file: {}	DWG ファイルを読み取れません: {}
 Cannot read the position switch: {}	位置スイッチを読み取れません: {}
@@ -263,6 +270,7 @@ Clutch (electromagnetic)	クラッチ (電磁)
 Coil and timing	コイルとタイミング
 Coil voltage type	コイル電圧の種類
 Coils / Relays	コイル / リレー
+Coils and contacts	コイルと接点
 Coils, valves, lamps, heaters and motors	コイル、バルブ、ランプ、ヒーター、モーター
 Collision	干渉
 Column Segment is missing	列 Segment がありません
@@ -399,6 +407,7 @@ Data sheet	データシート
 Date of the approval of the last revision	最終リビジョンの承認日
 Date of the last revision	最終リビジョンの日付
 Default {} ({})	既定値 {} ({})
+Definition	定義
 Degree	度
 Degree Celsius	セルシウス度
 Degree Fahrenheit	ファーレンハイト度
@@ -472,6 +481,7 @@ Document number	ドキュメント番号
 Document reference	ドキュメント参照
 Documentation language	ドキュメントの言語
 Does not match	一致しません
+Does not parse as JSON: {}	有効な JSON ではありません: {}
 Door (front view)	扉 (正面図)
 Door and walls	扉と壁面
 Door handle and document holder	扉ハンドルと図面ポケット
@@ -740,6 +750,7 @@ Hinged right, opens outwards	右吊り元、外開き
 Hip roof	寄棟屋根
 Hold-up time	停電保持時間
 Holding power	保持電力
+Holds both sides of a merge conflict of git	git のマージ競合の両側を含んでいます
 Horizontal, above the floor	水平、床上
 Horizontal, below the ceiling	水平、天井下
 Horn (NFPA)	ホーン (NFPA)
@@ -815,6 +826,7 @@ Inspection and test report: data	点検・試験報告書：データ
 Inspection and test report: summary	点検・試験報告書：概要
 Installation altitude	設置高度
 Installation date	設置日
+Installation device	設置機器
 Installation devices	設置機器
 Installation method	敷設方法
 Installation plan (IEC 60617-11)	屋内配線図 (IEC 60617-11)
@@ -843,6 +855,7 @@ Invalid property key: {}	無効なプロパティキー: {}
 Inverter / charger	インバータ / 充電器
 Inverter DC/AC	インバーター DC/AC
 Inverter, DC/DC converter, charge controller	インバーター、DC/DC コンバーター、充電コントローラー
+Is UTF-16: save the file as UTF-8	UTF-16 です: ファイルを UTF-8 で保存してください
 Isolating and switching devices in the right places	断路器と開閉器の位置が正しい
 Item	アイテム
 Item ID	アイテム ID
@@ -985,6 +998,7 @@ Measuring range start	測定範囲の下限
 Measuring transducer	変換器
 Mechanical data	機械データ
 Mechanical endurance (operating cycles)	機械的寿命 (開閉回数)
+Mechanics and panel layout	機械と盤レイアウト
 Medium temperature range	媒体温度範囲
 Medium voltage	高圧
 Medium voltage switchgear	高圧開閉装置
@@ -1047,6 +1061,7 @@ Motor starter star-delta	モーター始動器 (スターデルタ)
 Motor, electronically commutated (brushless DC)	電子整流モーター (ブラシレス DC)
 Motors	モーター
 Motors / Loads	モーター / 負荷
+Motors and drives	モーターとドライブ
 Mounting arrangement	取付形式
 Mounting clearance	取付クリアランス
 Mounting diameter	取付穴径
@@ -1088,6 +1103,12 @@ NO contact, on-delay KT (GOST)	a接点 (オンディレー) KT (GOST)
 NO contact, on-delay TLR (JIS)	限時動作 a接点 TLR (JIS)
 NO contact, timed closing (NFPA)	a接点、限時閉路 (NFPA)
 Nailboard {}	布線板 {}
+Names building level {}, which the files do not have	ファイルにない階 {} を参照しています
+Names enclosure {}, which the files do not have	ファイルにないエンクロージャー {} を参照しています
+Names panel item {}, which the files do not have	ファイルにない盤内部品 {} を参照しています
+Names section {}, which the files do not have	ファイルにないセクション {} を参照しています
+Names structure identifier row {}, which the files do not have	ファイルにない構造識別子の行 {} を参照しています
+Names {}, which the files do not have	ファイルにない {} を参照しています
 Network (m)	ネットワーク (m)
 Neutral (N)	中性線 (N)
 Neutral and protective conductors identified	中性線と保護導体に表示あり
@@ -1140,6 +1161,7 @@ Not actuated	非操作
 Not an Excel workbook (.xlsx)	Excel ブック (.xlsx) ではありません
 Not connected	未接続
 Not in the single-line diagram	単線結線図にありません
+Not of the form the reader takes: {}	読み取りが受け付ける形式ではありません: {}
 Number of NC contacts	b接点の数
 Number of NO contacts	a接点の数
 Number of changeover contacts	c接点の数
@@ -1258,7 +1280,6 @@ Page / column (3.4.1)	ページ / 列 (3.4.1)
 Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page name	ページ名
-Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
 Page number	ページ番号
 Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
@@ -1269,6 +1290,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	ペー�
 Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	ページ {}: ページ、構造ボックスまたは領域の構造識別子が行 {} を指していますが、ファイルにありません: もう一度設定してください
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
 Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
@@ -1285,6 +1307,7 @@ Panel layout in 3D (SolidCraft)	盤レイアウト 3D (SolidCraft)
 Panel layout in 3D (glTF)	盤レイアウト 3D (glTF)
 Panel layout settings	盤レイアウトの設定
 Panel legend	盤凡例
+Paper size	用紙サイズ
 Parallel to the roof on roof hooks	屋根フックで屋根と平行
 Part accessories	部品アクセサリ
 Part description	部品の説明
@@ -1506,6 +1529,14 @@ Redline	レッドライン
 Redundancy	冗長性
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参照図面（名前または ID）：それを持つページを、そのページの座標で、他の工種が外部参照として取り込めるように
 Reference to another page	他のページへの参照
+Region	領域
+Region {} and structure box {} on page {} overlap without one lying inside the other	領域 {} と構造ボックス {} (ページ {}) が、一方が他方に含まれることなく重なっています
+Region {} on page {} encloses no area	ページ {1} の領域 {0} は面積を囲んでいません
+Region {} on page {} has a corner more than {} mm from the origin	ページ {1} の領域 {0} に原点から {2} mm より離れた角があります
+Region {} on page {} has a corner that is no finite number	ページ {1} の領域 {0} に有限の数値でない角があります
+Region {} on page {} has fewer than 3 corners	ページ {1} の領域 {0} の角が 3 個未満です
+Region {} on page {} has more than {} corners	ページ {1} の領域 {0} の角が {2} 個を超えています
+Regions {} and {} on page {} overlap without one lying inside the other	領域 {} と {}（ページ {}）が、一方が他方に含まれることなく重なっています
 Relay / contactor coil	リレー / 電磁接触器コイル
 Relay coil (NFPA)	リレーコイル (NFPA)
 Relay coil K (GOST)	リレーコイル K (GOST)
@@ -1526,8 +1557,11 @@ Relays, contactors	リレー、電磁接触器
 Released pages cannot be deleted	リリース済みのページは削除できません
 Remote I/O	リモート I/O
 Remote I/O {} has no controller	リモート I/O {} にコントローラーがありません
+Reopen the last project at start	起動時に前回のプロジェクトを再び開く
 Replace needs the text to find	置換には検索するテキストが必要です
 Replacement part number	代替部品番号
+Report form	レポートフォーム
+Report kind	レポートの種類
 Report pages	レポートページ
 Report {} is not available: the plugin that provides it is not loaded	レポート {} は使用できません：提供するプラグインが読み込まれていません
 Residual current device	漏電遮断器
@@ -1734,6 +1768,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	開始日
 Starting current ratio	始動電流比
 Starting torque	始動トルク
+Starts with a byte order mark: save the file as UTF-8 without one	バイト順マークで始まっています: マークなしの UTF-8 でファイルを保存してください
 State of the project: draft, in review, approved, released	プロジェクトの状態: ドラフト、レビュー中、承認済み、リリース済み
 Station 10: feeding	ステーション 10: 供給
 Station 20: assembly	ステーション 20: 組立
@@ -1764,6 +1799,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	構�
 Structure identifiers	構造識別子
 Structure overview	構造概要
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 年版のサブクラス: -KF1 リレー、-QA1 電磁接触器、-SF1 押しボタン
+Subgroup	サブグループ
 Subnet mask	サブネットマスク
 Subproject {} is already out	サブプロジェクト {} はすでに切り出されています
 Subproject {} is being edited outside (since {})	サブプロジェクト {} は外部で編集中です ({} 以降)
@@ -1843,6 +1879,7 @@ Text file	テキストファイル
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
+The ID {} ({}) is used more than once	ID {} ({}) が複数回使われています
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
 The answer is OK, Not OK or Not applicable, not {}	回答は OK、不合格、該当なしのいずれかです（{} ではありません）
@@ -1869,6 +1906,7 @@ The embedded copy of the reference drawing is damaged	参照図面の埋め込�
 The embedded document {} is damaged	埋め込みドキュメント {} が破損しています
 The file is damaged or not a project of Elektroplanung	ファイルが破損しているか、Elektroplanung のプロジェクトではありません
 The file is empty	ファイルが空です
+The file is named after client {}, which has no file {}	ファイルはクライアント {} にちなんで命名されていますが、ファイル {} がありません
 The first column must be Key	最初の列は Key である必要があります
 The first value of a variable has to be a constant	変数の初期値は定数である必要があります
 The folder {} already holds the project {}: a split project needs a folder of its own	フォルダー {} には既にプロジェクト {} があります。分割プロジェクトには専用のフォルダーが必要です
@@ -1876,6 +1914,8 @@ The format ended with an error	書式がエラーで終了しました
 The formula ends too early	数式が不完全です
 The function definition needs a key and a name	機能定義にはキーと名前が必要です
 The item is no frame in an opening of a side wall	この要素は側壁の開口部にあるフレームではありません
+The key {} is no ID of the form client.counter	キー {} は client.counter 形式の ID ではありません
+The key {} is written more than once	キー {} が複数回書かれています
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面図で {} として描かれた機器の種類: 部屋では機器接続ボックスとして配置されます
 The last page cannot be deleted	最後のページは削除できません
 The letter code scheme needs a name	英字コードのスキームには名前が必要です
@@ -1887,17 +1927,24 @@ The next free id is already in use	次の空き ID はすでに使用されて�
 The operation journal cannot be written ({}): {}	操作ジャーナルを書き込めません（{}）：{}
 The operation journal stopped: its lines are not written	操作ジャーナルが停止しました：その行は書き込まれていません
 The option needs a name	オプションには名前が必要です
+The outline of region {} on page {} crosses itself	ページ {1} の領域 {0} の輪郭が自己交差しています
+The outline of the region crosses itself	領域の輪郭が自己交差しています
+The outline of the region encloses no area	領域の輪郭が面積を囲んでいません
+The page has no ID	ページに ID がありません
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ページテンプレート {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The page {} belongs in {}	ページ {} は {} に属します
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
+The part {} belongs in {}	部品 {} は {} に属します
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The project does not open: {}	プロジェクトを開けません: {}
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
@@ -1909,6 +1956,8 @@ The project name must not start with a dot	プロジェクト名をピリオド�
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
+The record of the key {} has the ID {}	キー {} のレコードの ID は {} です
+The record {} belongs in {}	レコード {} は {} に属します
 The reference drawing has no scale	参照図面に尺度がありません
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	レベル 2 のリレー回路を、取付レベルが 2 つあるエンクロージャーに組み込んだ例: 取付板に遮断器と端子台、その前のスペーサー上の板にリレーと専用の取付レールおよび配線ダクト、扉に押しボタンとランプ。2 つのレベルの間の電線は板を回って 3D で配線され長さが得られ、板には専用の穴あけ図があり、スペーサーは取付板に穴あけされます。
 The result of a format needs at least one part	書式の結果には少なくとも 1 つの部分が必要です
@@ -1976,6 +2025,7 @@ Total price	合計価格
 Total weight	総重量
 Touch sensor, 2-wire	タッチセンサー (2 線式)
 Touch sensor, 3-wire	タッチセンサー (3 線式)
+Trade	分野
 Transformation ratio	変成比
 Transformer (single-line)	変圧器 (単線)
 Transformer 1	変圧器 1
@@ -2280,12 +2330,15 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}
 {} is declared twice	{} が 2 回定義されています
 {} is defined twice	{} が 2 回定義されています
+{} is inside the region {} but has another structure	{} は領域 {} の中にありますが、構造が異なります
 {} is neither the protective device nor a device of the circuit of {}	{} は保護機器でも {} の回路の機器でもありません
+{} is no ID: an ID is a whole number of a client and a counter	{} は ID ではありません: ID はクライアントとカウンターから成る整数です
 {} is no cabinet: only cabinets have mounting planes	{} はエンクロージャーではありません: 取付面があるのはエンクロージャーだけです
 {} is no valid name: letters, digits and _, not starting with a digit	{} は有効な名前ではありません: 英字、数字、_ のみ使用でき、数字で始めることはできません
 {} is not a busbar machine	{} はブスバー加工機ではありません
@@ -2306,8 +2359,9 @@ yellow	黄
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} は {} に対して {} A までしか選択遮断されません (短絡電流 {} A)
 {} is used already	{} は既に使用されています
 {} is used before it is defined	{} は定義される前に使用されています
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} は構造を保持します: 主機能が異なる構造ボックスにあります ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} は構造を保持します: 主機能が異なる構造ボックスまたは領域にあります ({})
 {} keeps its structure: {} exists already	{} は構造を保持します: {} は既に存在します
+{} lies on the common edge of the regions {} and {}, which give it different values	{} は領域 {} と {} の共通の辺上にあり、それらは異なる値を与えます
 {} lies outside page {}	{} はページ {} の外にあります
 {} min {} s	{} 分 {} 秒
 {} mounting marks belong to items that no longer exist	取付マーク {} 件は存在しなくなったアイテムのものです
@@ -2320,6 +2374,7 @@ yellow	黄
 {} planned devices are not in the schematic yet	{} 個の計画済みデバイスがまだ回路図にありません
 {} poles	{} 極
 {} protective devices of the mains have no breaking capacity data	電源系統の {} 個の保護機器に遮断容量データがありません
+{} regions were left out: a region cannot belong to a model option	{} 個の領域を除外しました: 領域はモデル オプションに属することができません
 {} report references converted to report names	レポート参照 {} 件をレポート名に変換しました
 {} rooms, doors and devices of floor plans that found no place in the layout	平面図の部屋、ドア、機器のうち {} 個はレイアウト空間に配置できませんでした
 {} s	{} 秒

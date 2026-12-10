@@ -260,7 +260,7 @@ fn the_standards_of_a_project_are_kept_in_the_index() {
     // In the index (no new layout), in the format older builds refuse: they would draw
     // General's items instead.
     assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
-    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
+    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
     let (back, _) = join(&files).unwrap();
     assert!(back == prj);
     assert_eq!(back.resolve("plot_frame", "Client").unwrap().standard, "general");

@@ -113,6 +113,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("frame", Kind::Str, tr_const!("Plot frame (list_frames); empty = the project default")),
             optional("title_block", Kind::Str, tr_const!("Title block (list_title_blocks); empty = the project default")),
             optional("scale", Kind::Num, tr_const!("Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)")),
+            optional("grid", Kind::Num, tr_const!("Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies")),
             optional("assignment", Kind::Str, tr_const!("Functional assignment aspect (==) of the page; the devices on the page move along")),
             optional("function", Kind::Str, tr_const!("Function aspect (=) of the page; the devices on the page move along")),
             optional("installation", Kind::Str, tr_const!("Installation site aspect (++) of the page; the devices on the page move along")),
@@ -335,6 +336,9 @@ fn get_page(prj: &Project, a: &Args) -> Result<Value, String> {
     if !pg.structure_boxes.is_empty() {
         v["structure_boxes"] = serde_json::to_value(&pg.structure_boxes).unwrap_or_default();
     }
+    if !pg.regions.is_empty() {
+        v["regions"] = serde_json::to_value(&pg.regions).unwrap_or_default();
+    }
     Ok(v)
 }
 
@@ -545,6 +549,17 @@ fn set_page(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     }
     if let Some(s) = num_in(a, "scale", 0.001, 100_000.0)? {
         ctx.set(id, PropRef::PageScale, Prop::Num(s))?;
+    }
+    // Only the sizes the editor offers (`Page::GRIDS`), on the pages it snaps on; 0 clears it anywhere.
+    if let Some(g) = a.num("grid") {
+        if g != 0.0 && !Page::GRIDS.contains(&g) {
+            let sizes = Page::GRIDS.map(|s| s.to_string()).join(", ");
+            return Err(tr_fmt!("{} must be 0 or one of {}", "grid", sizes));
+        }
+        if g != 0.0 && !ctx.project().pages[i].kind.is_drawing() {
+            return Err(tr("Only schematic, overview and graphics pages keep a grid size").to_string());
+        }
+        ctx.set(id, PropRef::PageGrid, Prop::Num(g))?;
     }
     if let Some(plan) = plan_of(ctx.project(), i, a)? {
         ctx.set(id, PropRef::PagePlan, Prop::Plan(Box::new(plan)))?;

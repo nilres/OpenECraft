@@ -64,8 +64,8 @@ fn add_page(needed: &mut Needed, pg: &Page) {
             add(needed, a, id);
         }
     }
-    for b in &pg.structure_boxes {
-        add_dt(needed, &b.structure);
+    for dt in pg.area_structures() {
+        add_dt(needed, dt);
     }
 }
 

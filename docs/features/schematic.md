@@ -78,6 +78,32 @@ from. Boxes are copied, pasted and saved in macros with their devices; the check
 devices inside a box whose tag has another value for an aspect the box sets.
 Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Regions** do the same with an outline of any shape: a polygon of at least three
+corners that does not cross itself. A device whose main function lies inside takes the
+aspects the region gives, as in a structure box; regions and boxes nest by their
+geometry, the innermost wins (of two of the same size the region; of two regions the one
+added first, of two boxes the one added later), and moving a device into or out of a
+region renames it in the same undo step. A region also gives property values: a user
+property of devices, functions, terminals or PLC points that allows a value per object
+and is defined with `inherit_from_region` takes, for an object without a value of its own, the
+value of the innermost region around it that has one (the properties show *From a region
+that contains it*); these values are not stored on the objects but follow from where
+they lie. Regions are copied, pasted and saved in macros and page templates with their
+devices. A region has a type, the `kind` given to `add_region` (`structure_box` by
+default); for now the type only groups regions for the overlap check, and every type
+gives structure identifiers like a structure box. The check *Structure identifiers*
+reports outlines that are no region (fewer than three or more than 1000 corners, a
+corner that is no number or lies more than 1000000 mm from the origin, no area, edges
+that cross, touch or run over each other); regions that overlap without one lying inside
+the other while they are of one type, give one aspect or give a value of one property;
+regions that overlap a structure box so while both set one aspect; devices on the common
+edge of two regions that give them different values; and devices inside a region whose
+tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
+outline; they cannot be clicked yet, a selection window across their outline selects
+them, and drawing them in the editor follows. A project with regions is written in file
+format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
+`get_regions_at`.
+
 **Aspects and levels.** Besides function and location, pages and structure boxes can
 carry a functional assignment (`==`), an installation site (`++`), another aspect
 (`#`) and a higher-level product (`-`), in the order of a tag
@@ -272,18 +298,42 @@ disconnect one end, select the wire and drag the square handle at that end: only
 end moves, it connects to what it is dropped on and the wire stays square. Commands:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View);
+Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View), which a schematic, overview or graphics page keeps as its own with *Keep on this page* or the *Grid* row of the page properties (`set_page --grid`); on such a page the *Grid size* menu changes the page's size, an edit that *Undo* takes back and that a released page refuses;
 connection points and wire ends off that grid (imported drawings, device boxes of any
 size) add invisible grid lines through them, so the pointer snaps to them where they
 are nearer than the grid, wires can start at such points and things can be connected
 to such wires; a symbol being placed or moved snaps from its own connection points
 (and a moved wire from its ends), so they land on such lines and auto-connect joins
 them; a
-coordinate field in the tool bar (`x y` absolute or `@dx dy` relative to the last
-point, `@length<angle` in degrees, Enter acts like a click of the current tool); *Home › Align* (edges or
+coordinate field in the status bar (`x y` from the base point or `@dx dy` relative to the last
+point, `@length<angle` in degrees, Enter acts like a click of the current tool, Enter on the empty field ends the shape); *Home › Align* (edges or
 centres), *Distribute* (evenly, horizontally or vertically), *Move selection by…*
 and *Multiple copy…* (n copies at a fixed distance, new tags and terminal numbers);
 attached wire ends follow. Commands: `align_items`, `distribute_items`, `copy_items`.
+
+**Coordinates** (*Edit › Coordinates*): *Enter coordinates…* (F8) opens a small
+window while a placing or drawing tool, or *Set base point*, waits for a point on the page
+worked in: `x y` and `length<angle` start from the base point, `@dx dy` and
+`@length<angle` from the last point and `!x y` from the page origin (always mm, also while
+the status bar counts in grid units; degrees counter-clockwise). A space, a comma or a
+semicolon separates x and y, so decimals take a point: `12.5 7.5`. Every point typed acts
+like a click, and the window stays open while the tool waits for the next one. Enter on
+its empty field ends a wire, polyline or polygon; Esc first cancels picking the base point
+or the wire or shape drawn, as on the page, and closes the window only when nothing is
+left to cancel. The window closes when the tool ends, after a base point typed with the
+Select tool and when another document is worked in. *Set base point* (on while it waits;
+choosing a tool or another document ends it) takes the next click or typed point as the
+base point of the page pane, marked on the page by a circled cross (a typed `x y` starts
+from the base point shown before, as the status bar counted; `!x y` is a page point). A
+page pane has one base point: setting it on another page moves it there, and a second
+page pane has its own. The status bar then shows the position of the cursor on that page
+relative to it, marked Δ, until *Reset base point*. *Coordinates in grid units* counts
+the coordinates of the status bar in steps of the grid, marked with × and the grid size.
+*Increment* is the step of the arrow keys that move the selection: the grid size unless
+another step is chosen. Base point, increment and grid units belong to the editor, like
+zoom, and are not saved in the project; opening or creating a project forgets the base
+point. F8 and the window work for a page in the main window and are off while the page
+worked in is in a window of its own; there, use the coordinate field of the status bar.
 
 ## Texts
 

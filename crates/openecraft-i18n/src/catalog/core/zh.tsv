@@ -18,6 +18,8 @@
 7 · Revisions, review and change requests	7 · 修订、审查和变更请求
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
+A corner of the region is no finite number	区域的一个角点不是有限数
+A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A device tag must not be empty	设备标识不能为空
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
@@ -27,6 +29,9 @@ A name expected instead of {}	此处应为名称，而不是 {}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
+A region cannot belong to a model option	区域不能属于模型选项
+A region has at most {} corners	区域最多有 {} 个角点
+A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
 A section number consists of letters and digits and does not start with 0	分节号由字母和数字组成，且不以 0 开头
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
@@ -77,6 +82,7 @@ Ammeter	电流表
 Ammeter, reactive current	电流表，无功电流
 Ampere	安
 Ampere-hour meter	安时计
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	客户端 {} 的 ID，但该客户端没有文件 {}（文件中该客户端的 ID 数：{}）
 An address expected instead of {}	此处应为地址，而不是 {}
 An enclosure or panel item shows a tag other than the name of its device	机柜或布局元件显示的标识符与其设备名称不同
 An option cannot hide all pages	选项不能隐藏所有页
@@ -201,6 +207,7 @@ Cam profile switch NC	曲线凸轮开关，常闭
 Cam profile switch NO	曲线凸轮开关，常开
 Cam switch NC	凸轮开关，常闭
 Cam switch NO	凸轮开关，常开
+Cannot be read at this line	此行无法读取
 Cannot delete {}: {}	无法删除 {}：{}
 Cannot read the DWG file: {}	无法读取 DWG 文件：{}
 Cannot read the position switch: {}	无法读取位置开关：{}
@@ -260,6 +267,7 @@ Clutch (electromagnetic)	离合器（电磁）
 Coil and timing	线圈和时间特性
 Coil voltage type	线圈电压类型
 Coils / Relays	线圈 / 继电器
+Coils and contacts	线圈和触点
 Coils, valves, lamps, heaters and motors	线圈、阀、指示灯、加热器和电机
 Collision	碰撞
 Column Segment is missing	缺少 Segment 列
@@ -396,6 +404,7 @@ Data sheet	数据表
 Date of the approval of the last revision	最新修订的批准日期
 Date of the last revision	最新修订的日期
 Default {} ({})	默认 {} ({})
+Definition	定义
 Degree	度
 Delete projects	删除项目
 Delivery date	交货日期
@@ -467,6 +476,7 @@ Document number	文档编号
 Document reference	文档引用
 Documentation language	文档语言
 Does not match	不匹配
+Does not parse as JSON: {}	不是有效的 JSON：{}
 Door (front view)	柜门（正视图）
 Door and walls	柜门和柜壁
 Door handle and document holder	门把手和图纸袋
@@ -734,6 +744,7 @@ Hinged right, opens outwards	右侧铰链，向外开
 Hip roof	四坡屋顶
 Hold-up time	掉电保持时间
 Holding power	保持功率
+Holds both sides of a merge conflict of git	包含 git 合并冲突的两侧内容
 Horizontal, above the floor	水平，地面以上
 Horizontal, below the ceiling	水平，顶棚以下
 Horn (NFPA)	报警喇叭 (NFPA)
@@ -810,6 +821,7 @@ Inspection and test report: data	检验和测试报告：数据
 Inspection and test report: summary	检验和测试报告：摘要
 Installation altitude	安装海拔
 Installation date	安装日期
+Installation device	安装电器
 Installation devices	安装电器
 Installation method	敷设方式
 Installation plan (IEC 60617-11)	安装平面图 (IEC 60617-11)
@@ -838,6 +850,7 @@ Invalid property key: {}	无效的属性键：{}
 Inverter / charger	逆变器 / 充电器
 Inverter DC/AC	逆变器 DC/AC
 Inverter, DC/DC converter, charge controller	逆变器、DC/DC 变换器、充电控制器
+Is UTF-16: save the file as UTF-8	是 UTF-16：请将文件保存为 UTF-8
 Isolating and switching devices in the right places	隔离和开关装置位置正确
 Item	元素
 Item ID	物料 ID
@@ -968,6 +981,7 @@ Measuring range start	测量范围下限
 Measuring transducer	测量变送器
 Mechanical data	机械数据
 Mechanical endurance (operating cycles)	机械寿命（操作循环次数）
+Mechanics and panel layout	机械和柜体布局
 Medium temperature range	介质温度范围
 Medium voltage	中压
 Medium voltage switchgear	中压开关设备
@@ -1025,6 +1039,7 @@ Motor starter star-delta	电机启动器（星三角）
 Motor, electronically commutated (brushless DC)	电机，电子换向（无刷直流）
 Motors	电机
 Motors / Loads	电机 / 负载
+Motors and drives	电机和驱动
 Mounting arrangement	安装形式
 Mounting clearance	安装间距
 Mounting diameter	安装直径
@@ -1066,6 +1081,12 @@ NO contact, on-delay KT (GOST)	常开触点，通电延时 KT (GOST)
 NO contact, on-delay TLR (JIS)	常开触点，通电延时 TLR (JIS)
 NO contact, timed closing (NFPA)	常开触点，延时闭合 (NFPA)
 Nailboard {}	钉板图 {}
+Names building level {}, which the files do not have	引用了文件中不存在的楼层 {}
+Names enclosure {}, which the files do not have	引用了文件中不存在的机柜 {}
+Names panel item {}, which the files do not have	引用了文件中不存在的机柜部件 {}
+Names section {}, which the files do not have	引用了文件中不存在的分节 {}
+Names structure identifier row {}, which the files do not have	引用了文件中不存在的结构标识行 {}
+Names {}, which the files do not have	引用了文件中不存在的 {}
 Network (m)	网络 (m)
 Neutral (N)	中性线 (N)
 Neutral and protective conductors identified	中性线和保护导体已标识
@@ -1118,6 +1139,7 @@ Not actuated	未动作
 Not an Excel workbook (.xlsx)	不是 Excel 工作簿 (.xlsx)
 Not connected	未连接
 Not in the single-line diagram	不在单线图中
+Not of the form the reader takes: {}	不是读取器接受的形式：{}
 Number of NC contacts	常闭触点数
 Number of NO contacts	常开触点数
 Number of changeover contacts	转换触点数
@@ -1236,7 +1258,6 @@ Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
-Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page number	页码
 Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
@@ -1247,6 +1268,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	页 {} �
 Page {} is released: it cannot be changed	页 {} 已发布：无法更改
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	页 {}：页、结构框或区域的结构标识符指向文件中缺少的行 {}：请重新设置
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
@@ -1263,6 +1285,7 @@ Panel layout in 3D (SolidCraft)	3D 安装板布局 (SolidCraft)
 Panel layout in 3D (glTF)	3D 安装板布局 (glTF)
 Panel layout settings	安装板布局设置
 Panel legend	机柜图例
+Paper size	纸张尺寸
 Parallel to the roof on roof hooks	平行于屋面，安装在屋面挂钩上
 Part accessories	部件附件
 Part description	部件描述
@@ -1481,6 +1504,14 @@ Redline	红线
 Redundancy	冗余
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参考图纸（名称或 ID）：包含它的页，使用该页的坐标，供其他专业作为外部参照引入
 Reference to another page	到其他页的引用
+Region	区域
+Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页 {}）重叠，但二者互不包含
+Region {} on page {} encloses no area	区域 {}（页 {}）不包围任何面积
+Region {} on page {} has a corner more than {} mm from the origin	区域 {}（页 {}）有一个角点距原点超过 {} mm
+Region {} on page {} has a corner that is no finite number	区域 {}（页 {}）有一个角点不是有限数
+Region {} on page {} has fewer than 3 corners	区域 {}（页 {}）少于 3 个角点
+Region {} on page {} has more than {} corners	区域 {}（页 {}）多于 {} 个角点
+Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
 Relay coil (NFPA)	继电器线圈 (NFPA)
 Relay coil K (GOST)	继电器线圈 K (GOST)
@@ -1501,8 +1532,11 @@ Relays, contactors	继电器、接触器
 Released pages cannot be deleted	无法删除已发布页
 Remote I/O	分布式 I/O
 Remote I/O {} has no controller	分布式 I/O {} 没有控制器
+Reopen the last project at start	启动时重新打开上一个项目
 Replace needs the text to find	替换需要提供要查找的文本
 Replacement part number	替换部件编号
+Report form	报表表单
+Report kind	报表类型
 Report pages	报表页
 Report {} is not available: the plugin that provides it is not loaded	报表 {} 不可用：提供它的插件未加载
 Residual current device	剩余电流保护装置
@@ -1708,6 +1742,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	开始日期
 Starting current ratio	启动电流比
 Starting torque	启动转矩
+Starts with a byte order mark: save the file as UTF-8 without one	以字节顺序标记开头：请将文件保存为不带该标记的 UTF-8
 State of the project: draft, in review, approved, released	项目状态：草稿、审阅中、已批准、已发布
 Station 10: feeding	工位 10：上料
 Station 20: assembly	工位 20：装配
@@ -1738,6 +1773,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	结�
 Structure identifiers	结构标识符
 Structure overview	结构标识符概览
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	2009 版的子类：-KF1 继电器、-QA1 接触器、-SF1 按钮
+Subgroup	子组
 Subnet mask	子网掩码
 Subproject {} is already out	子项目 {} 已移出
 Subproject {} is being edited outside (since {})	子项目 {} 正在外部编辑（自 {} 起）
@@ -1817,6 +1853,7 @@ Text file	文本文件
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
+The ID {} ({}) is used more than once	ID {}（{}）被多次使用
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
 The answer is OK, Not OK or Not applicable, not {}	答案应为 OK、不合格或不适用，而不是 {}
@@ -1843,6 +1880,7 @@ The embedded copy of the reference drawing is damaged	参考图纸的嵌入副�
 The embedded document {} is damaged	嵌入的文档 {} 已损坏
 The file is damaged or not a project of Elektroplanung	文件已损坏或不是 Elektroplanung 项目
 The file is empty	文件为空
+The file is named after client {}, which has no file {}	文件以客户端 {} 命名，但该客户端没有文件 {}
 The first column must be Key	第一列必须是 Key
 The first value of a variable has to be a constant	变量的初始值必须是常量
 The folder {} already holds the project {}: a split project needs a folder of its own	文件夹 {} 已包含项目 {}：拆分项目需要单独的文件夹
@@ -1850,6 +1888,8 @@ The format ended with an error	格式以错误结束
 The formula ends too early	公式提前结束
 The function definition needs a key and a name	功能定义需要键和名称
 The item is no frame in an opening of a side wall	该项目不是侧壁开口中的框架
+The key {} is no ID of the form client.counter	键 {} 不是 client.counter 形式的 ID
+The key {} is written more than once	键 {} 被写了多次
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	平面图中绘制为 {} 的设备的类型：它们在房间中作为设备接线盒
 The last page cannot be deleted	无法删除最后一页
 The letter code scheme needs a name	字母代码方案需要名称
@@ -1861,17 +1901,24 @@ The next free id is already in use	下一个空闲 ID 已被占用
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
+The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交
+The outline of the region crosses itself	区域的轮廓自相交
+The outline of the region encloses no area	区域的轮廓没有围成面积
+The page has no ID	页面没有 ID
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	页模板 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The page {} belongs in {}	页面 {} 应位于 {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手工绘制的页及其设备；无报表页、钻孔图或模型视图
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
+The part {} belongs in {}	部件 {} 应位于 {}
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The project does not open: {}	项目无法打开：{}
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局
@@ -1883,6 +1930,8 @@ The project name must not start with a dot	项目名称不得以点开头
 The property needs a name	属性需要名称
 The protective measure is SELV, PELV, electrical separation or none, not {}	保护措施应为 SELV、PELV、电气隔离或无，而不是 {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	安装在两台并柜落地柜中的泵站：母线系统、导轨和线槽、柜门设备和把手、过滤风扇、照明灯、PE 排、电缆密封接头、电缆通道、柜内温控计算、线槽填充率和三维布线。
+The record of the key {} has the ID {}	键 {} 的记录的 ID 为 {}
+The record {} belongs in {}	记录 {} 应位于 {}
 The reference drawing has no scale	参考图纸没有比例
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	第 2 级的继电器电路装入有两个安装层的机柜：断路器和端子排在安装板上，继电器在其前方支座上的板上，带有自己的安装导轨和线槽，按钮和指示灯在柜门上；两层之间的导线以 3D 方式绕板敷设并给出长度，该板有自己的钻孔图，其支座钻在安装板上。
 The result of a format needs at least one part	格式的结果至少需要一个部分
@@ -1949,6 +1998,7 @@ Total price	总价
 Total weight	总重量
 Touch sensor, 2-wire	触摸传感器，2 线制
 Touch sensor, 3-wire	触摸传感器，3 线制
+Trade	专业
 Transformation ratio	变比
 Transformer (single-line)	变压器（单线）
 Transformer 1	变压器 1
@@ -2251,12 +2301,15 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} 是此计算机的设置：请在 设置 › 启动时 中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
+{} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
+{} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
 {} is no valid name: letters, digits and _, not starting with a digit	{} 不是有效名称：只能使用字母、数字和 _，且不能以数字开头
 {} is not a busbar machine	{} 不是母线加工机
@@ -2277,8 +2330,9 @@ yellow	黄色
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
 {} is used already	{} 已被使用
 {} is used before it is defined	{} 在定义之前被使用
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} 保留其结构：其主功能位于不同的结构框中 ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} 保留其结构：其主功能位于不同的结构框或区域中 ({})
 {} keeps its structure: {} exists already	{} 保留其结构：{} 已存在
+{} lies on the common edge of the regions {} and {}, which give it different values	{} 位于区域 {} 和 {} 的公共边上，它们给出不同的值
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
@@ -2291,6 +2345,7 @@ yellow	黄色
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
+{} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s

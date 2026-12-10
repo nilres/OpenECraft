@@ -571,4 +571,6 @@ pub(super) const ROWS: &[Row] = &[
     r("device.bounce_time", tr_const!("Bounce time"), Device, Contacts, Real, "ms"),
     r("device.runup_time", tr_const!("Run-up time"), Device, Motor, Real, "s"),
     r("project.warn_moved", tr_const!("Warn about lines left by a move"), Project, General, Bool, "").setting(),
+    r("project.reopen_last_project", tr_const!("Reopen the last project at start"), Project, General, Bool, "").setting(),
+    r("project.reopen_last_page", tr_const!("Show the page that was open last in the reopened project"), Project, General, Bool, "").setting(),
 ];

@@ -31,6 +31,7 @@ Angle	Úhel
 Apply	Použít
 Approve	Schválit
 Approvers	Schvalovatelé
+Area	Oblast
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
 At rest	V klidu
@@ -68,7 +69,7 @@ Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
-Category, e.g. Motors	Kategorie, např. Motory
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -145,6 +146,7 @@ DXF drawing	Výkres DXF
 Dark	Tmavý
 Data portal	Datový portál
 Data type	Datový typ
+Datasheet	Katalogový list
 Date	Datum
 Default value	Výchozí hodnota
 Degree of protection	Stupeň krytí
@@ -190,6 +192,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Odpor uzemnění RA (Ω)
 Edit	Úpravy
 Editor	Editor
+Electrical engineering	Elektrotechnika
 Electrical separation	Elektrické oddělení
 Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
 Email	E-mail
@@ -415,6 +418,7 @@ No protection {}	Žádná ochrana {}
 No protective measure of its own	Žádné vlastní ochranné opatření
 No report block named {}	Žádný blok výkazů s názvem {}
 No report block {}	Žádný blok výkazů {}
+No routed wire {} – {}	Žádný vedený vodič {} – {}
 No rule {}	Žádné pravidlo {}
 No scenario named {}	Žádný scénář s názvem {}
 No segment {}	Žádný segment {}
@@ -427,6 +431,7 @@ No such roof	Taková střecha neexistuje
 No such section	Takový oddíl neexistuje
 No symbol with id {}	Žádný symbol s ID {}
 No terminal {} on strip {}	Žádná svorka {} na svorkovnici {}
+No title block named {}	Žádné rohové razítko s názvem {}
 No title block of the project named {}	Žádné rohové razítko projektu s názvem {}
 No user defined property {}	Žádná uživatelsky definovaná vlastnost {}
 No wire with id {}	Žádný vodič s ID {}
@@ -461,6 +466,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Provozní tlak
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
+Orientation	Orientace
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
@@ -483,6 +489,7 @@ Packaging quantity	Balicí jednotka
 Page	Stránka
 Page description	Popis stránky
 Page name as shown by list_pages	Název stránky, jak jej zobrazuje list_pages
+Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page names, separated by ','	Názvy stránek oddělené ','
 Page properties	Vlastnosti stránky
@@ -672,6 +679,7 @@ Short-circuit current	Zkratový proud
 Short-circuit voltage	Napětí nakrátko
 Show history	Zobrazit historii
 Show the logos of the catalogs	Zobrazit loga katalogů
+Show the page that was open last in the reopened project	Ve znovu otevřeném projektu zobrazit naposledy otevřenou stránku
 Show the row after the column	Zobrazit řádek za sloupcem
 Side	Strana
 Sign in	Přihlásit se
@@ -808,6 +816,7 @@ User name	Uživatelské jméno
 Users	Uživatelé
 VAT ID	DIČ
 Value	Hodnota
+Variant	Varianta
 Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze
 Viewer	Prohlížející

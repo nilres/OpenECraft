@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisies, review en wijzigingsverzoeken
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
+A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
+A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
@@ -30,6 +32,9 @@ A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A region cannot belong to a model option	Een gebied kan niet bij een modeloptie horen
+A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
+A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
@@ -83,6 +88,7 @@ Ammeter	Ampèremeter
 Ammeter, reactive current	Stroommeter, blindstroom
 Ampere	Ampère
 Ampere-hour meter	Ampère-uurmeter
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Een ID van client {}, die geen bestand {} heeft ({} ID's van deze client in de bestanden)
 An address expected instead of {}	In plaats van {} wordt een adres verwacht
 An enclosure or panel item shows a tag other than the name of its device	Een behuizing of element toont een andere aanduiding dan de naam van zijn apparaat
 An option cannot hide all pages	Een optie kan niet alle pagina's verbergen
@@ -213,6 +219,7 @@ Cam profile switch NC	Curveschakelaar verbreekcontact
 Cam profile switch NO	Curveschakelaar maakcontact
 Cam switch NC	Nokkenschakelaar verbreekcontact
 Cam switch NO	Nokkenschakelaar maakcontact
+Cannot be read at this line	Kan op deze regel niet gelezen worden
 Cannot delete {}: {}	Kan {} niet verwijderen: {}
 Cannot read the DWG file: {}	Kan het DWG-bestand niet lezen: {}
 Cannot read the position switch: {}	Kan de positieschakelaar niet lezen: {}
@@ -277,6 +284,7 @@ Clutch (electromagnetic)	Koppeling (elektromagnetisch)
 Coil and timing	Spoel en tijdgedrag
 Coil voltage type	Type spoelspanning
 Coils / Relays	Spoelen / relais
+Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
 Column Segment is missing	Kolom Segment ontbreekt
@@ -413,6 +421,7 @@ Data sheet	Gegevensblad
 Date of the approval of the last revision	Datum van de goedkeuring van de laatste revisie
 Date of the last revision	Datum van de laatste revisie
 Default {} ({})	Standaard {} ({})
+Definition	Definitie
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
@@ -486,6 +495,7 @@ Document number	Documentnummer
 Document reference	Documentverwijzing
 Documentation language	Documentatietaal
 Does not match	Komt niet overeen
+Does not parse as JSON: {}	Is geen geldige JSON: {}
 Door (front view)	Deur (vooraanzicht)
 Door and walls	Deur en wanden
 Door handle and document holder	Deurgreep en schemahouder
@@ -761,6 +771,7 @@ Hinged right, opens outwards	Scharnieren rechts, draait naar buiten
 Hip roof	Schilddak
 Hold-up time	Overbruggingstijd bij netuitval
 Holding power	Houdvermogen
+Holds both sides of a merge conflict of git	Bevat beide kanten van een mergeconflict van git
 Horizontal, above the floor	Horizontaal, boven de vloer
 Horizontal, below the ceiling	Horizontaal, onder het plafond
 Horn (NFPA)	Claxon (NFPA)
@@ -837,6 +848,7 @@ Inspection and test report: data	Inspectie- en testrapport: gegevens
 Inspection and test report: summary	Inspectie- en testrapport: samenvatting
 Installation altitude	Opstellingshoogte
 Installation date	Installatiedatum
+Installation device	Installatieapparaat
 Installation devices	Installatieapparaten
 Installation method	Installatiemethode
 Installation of {}	Installatie van {}
@@ -866,6 +878,7 @@ Invalid property key: {}	Ongeldige eigenschapssleutel: {}
 Inverter / charger	Omvormer / lader
 Inverter DC/AC	Omvormer DC/AC
 Inverter, DC/DC converter, charge controller	Omvormer, DC/DC-omvormer, laadregelaar
+Is UTF-16: save the file as UTF-8	Is UTF-16: sla het bestand op als UTF-8
 Isolating and switching devices in the right places	Scheidings- en schakelapparaten op de juiste plaatsen
 Item	Element
 Item ID	Item-ID
@@ -1012,6 +1025,7 @@ Measuring range start	Begin meetbereik
 Measuring transducer	Meetomvormer
 Mechanical data	Mechanische gegevens
 Mechanical endurance (operating cycles)	Mechanische levensduur (schakelcycli)
+Mechanics and panel layout	Mechanica en kastopbouw
 Medium temperature range	Temperatuurbereik medium
 Medium voltage	Middenspanning
 Medium voltage switchgear	Middenspanningsinstallatie
@@ -1075,6 +1089,7 @@ Motor starter star-delta	Motorstarter ster-driehoek
 Motor, electronically commutated (brushless DC)	Motor, elektronisch gecommuteerd (borstelloze gelijkstroommotor)
 Motors	Motoren
 Motors / Loads	Motoren / belastingen
+Motors and drives	Motoren en aandrijvingen
 Mounting arrangement	Bouwvorm
 Mounting clearance	Montageafstand
 Mounting diameter	Inbouwdiameter
@@ -1116,6 +1131,12 @@ NO contact, on-delay KT (GOST)	Maakcontact, opkomvertraagd KT (GOST)
 NO contact, on-delay TLR (JIS)	Maakcontact, opkomvertraagd TLR (JIS)
 NO contact, timed closing (NFPA)	Maakcontact, vertraagd sluitend (NFPA)
 Nailboard {}	Spijkerbord {}
+Names building level {}, which the files do not have	Noemt verdieping {}, die de bestanden niet hebben
+Names enclosure {}, which the files do not have	Noemt behuizing {}, die de bestanden niet hebben
+Names panel item {}, which the files do not have	Noemt kastonderdeel {}, dat de bestanden niet hebben
+Names section {}, which the files do not have	Noemt sectie {}, die de bestanden niet hebben
+Names structure identifier row {}, which the files do not have	Noemt rij {} van de structuuraanduidingen, die de bestanden niet hebben
+Names {}, which the files do not have	Noemt {}, dat de bestanden niet hebben
 Network (m)	Net (m)
 Neutral (N)	Neutrale geleider (N)
 Neutral and protective conductors identified	Nul- en beschermingsleidingen gemarkeerd
@@ -1177,6 +1198,7 @@ Not actuated	Niet bediend
 Not an Excel workbook (.xlsx)	Geen Excel-werkmap (.xlsx)
 Not connected	Niet aangesloten
 Not in the single-line diagram	Niet in het eenlijnschema
+Not of the form the reader takes: {}	Niet in de vorm die de lezer aanneemt: {}
 Number of NC contacts	Aantal verbreekcontacten
 Number of NO contacts	Aantal maakcontacten
 Number of changeover contacts	Aantal wisselcontacten
@@ -1297,7 +1319,6 @@ Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page name	Paginanaam
-Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page number	Paginanummer
 Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
@@ -1308,6 +1329,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Pagina {
 Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: een structuuraanduiding van de pagina, van een structuurkader of van een gebied verwijst naar rij {}, die in het bestand ontbreekt: stel deze opnieuw in
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
@@ -1325,6 +1347,7 @@ Panel layout in 3D (glTF)	Kastlay-out in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kastlay-out in 3D voor FreeCAD (macro)
 Panel layout settings	Instellingen kastlay-out
 Panel legend	Kastlegenda
+Paper size	Papierformaat
 Parallel to the roof on roof hooks	Parallel aan het dak op dakhaken
 Part accessories	Artikeltoebehoren
 Part description	Artikelbeschrijving
@@ -1547,6 +1570,14 @@ Redline	Redline
 Redundancy	Redundantie
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referentietekening (naam of id): de pagina die hem in haar coördinaten heeft, zodat het andere vakgebied hem als externe referentie overneemt
 Reference to another page	Verwijzing naar een andere pagina
+Region	Gebied
+Region {} and structure box {} on page {} overlap without one lying inside the other	Gebied {} en structuurkader {} op pagina {} overlappen zonder dat het ene in het andere ligt
+Region {} on page {} encloses no area	Gebied {} op pagina {} omsluit geen oppervlak
+Region {} on page {} has a corner more than {} mm from the origin	Gebied {} op pagina {} heeft een hoek meer dan {} mm van de oorsprong
+Region {} on page {} has a corner that is no finite number	Gebied {} op pagina {} heeft een hoek die geen eindig getal is
+Region {} on page {} has fewer than 3 corners	Gebied {} op pagina {} heeft minder dan 3 hoeken
+Region {} on page {} has more than {} corners	Gebied {} op pagina {} heeft meer dan {} hoeken
+Regions {} and {} on page {} overlap without one lying inside the other	De gebieden {} en {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Relay / contactor coil	Relais- / magneetschakelaarspoel
 Relay coil (NFPA)	Relaisspoel (NFPA)
 Relay coil K (GOST)	Relaisspoel K (GOST)
@@ -1567,8 +1598,11 @@ Relays, contactors	Relais, magneetschakelaars
 Released pages cannot be deleted	Vrijgegeven pagina's kunnen niet worden verwijderd
 Remote I/O	Decentrale I/O
 Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
+Reopen the last project at start	Het laatste project bij het starten opnieuw openen
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
+Report form	Rapportformulier
+Report kind	Rapportsoort
 Report pages	Rapportpagina's
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
 Residual current device	Aardlekschakelaar
@@ -1776,6 +1810,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Begindatum
 Starting current ratio	Verhouding aanloopstroom
 Starting torque	Aanloopkoppel
+Starts with a byte order mark: save the file as UTF-8 without one	Begint met een byte-ordermarkering: sla het bestand op als UTF-8 zonder
 State of the project: draft, in review, approved, released	Status van het project: concept, in beoordeling, goedgekeurd, vrijgegeven
 Station 10: feeding	Station 10: toevoer
 Station 20: assembly	Station 20: assemblage
@@ -1806,6 +1841,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struc
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
+Subgroup	Subgroep
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
 Subproject {} is being edited outside (since {})	Deelproject {} wordt extern bewerkt (sinds {})
@@ -1887,6 +1923,7 @@ Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
+The ID {} ({}) is used more than once	Het ID {} ({}) wordt meer dan eens gebruikt
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
 The PDF has no pages that can be read	De PDF heeft geen leesbare pagina's
 The PLC has no input or output {}	De PLC heeft geen ingang of uitgang {}
@@ -1919,6 +1956,7 @@ The embedded copy of the reference drawing is damaged	De ingesloten kopie van de
 The embedded document {} is damaged	Het ingesloten document {} is beschadigd
 The file is damaged or not a project of Elektroplanung	Het bestand is beschadigd of geen project van Elektroplanung
 The file is empty	Het bestand is leeg
+The file is named after client {}, which has no file {}	Het bestand is genoemd naar client {}, die geen bestand {} heeft
 The first column must be Key	De eerste kolom moet Key zijn
 The first value of a variable has to be a constant	De beginwaarde van een variabele moet een constante zijn
 The folder {} already holds the project {}: a split project needs a folder of its own	De map {} bevat al het project {}: een gesplitst project heeft een eigen map nodig
@@ -1928,6 +1966,8 @@ The formula ends too early	De formule eindigt te vroeg
 The function definition needs a key and a name	De functiedefinitie heeft een sleutel en een naam nodig
 The index of the project names no file layout: it was not written by OpenECraft	De index van het project noemt geen bestandsindeling: hij is niet door OpenECraft geschreven
 The item is no frame in an opening of a side wall	Het element is geen frame in een opening van een zijwand
+The key {} is no ID of the form client.counter	De sleutel {} is geen ID van de vorm client.counter
+The key {} is written more than once	De sleutel {} staat er meer dan eens
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Het soort van de apparaten die in plattegronden als {} zijn getekend: ze staan in hun ruimtes als apparaataansluitdozen
 The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
@@ -1941,18 +1981,25 @@ The next free id is already in use	De volgende vrije ID is al in gebruik
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
+The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf
+The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
+The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
+The page has no ID	De pagina heeft geen ID
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het paginasjabloon {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The page {} belongs in {}	De pagina {} hoort in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
+The part {} belongs in {}	Het artikel {} hoort in {}
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
+The project does not open: {}	Het project gaat niet open: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
 The project folder is too large for the daily backup (more than {} MB)	De projectmap is te groot voor de dagelijkse back-up (meer dan {} MB)
@@ -1966,6 +2013,8 @@ The project was written by a newer version (file layout {})	Het project is gesch
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Het pompstation ingebouwd in twee aaneengeschakelde vloerkasten: railsysteem, montagerails en kabelgoten, deurapparaten en grepen, filterventilator, verlichting, aardrail, kabelwartels, een kabeldoorvoer, klimaatberekening, gootvulling en 3D-routing.
+The record of the key {} has the ID {}	Het record van de sleutel {} heeft het ID {}
+The record {} belongs in {}	Het record {} hoort in {}
 The reference drawing has no scale	De referentietekening heeft geen schaal
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	De relaisschakeling van niveau 2 ingebouwd in een kast met twee montageniveaus: installatieautomaat en klemmenstrook op de montageplaat, het relais op een plaat op afstandsbouten ervoor met een eigen montagerail en kabelgoot, drukknoppen en lampen in de deur; de draden tussen de twee niveaus worden in 3D om de plaat heen gelegd en geven hun lengtes, de plaat heeft een eigen boorpatroon en de afstandsbouten worden in de montageplaat geboord.
 The result of a format needs at least one part	Het resultaat van een indeling heeft minstens één deel nodig
@@ -2035,6 +2084,7 @@ Total price	Totale prijs
 Total weight	Totaal gewicht
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
+Trade	Vakgebied
 Transformation ratio	Overzetverhouding
 Transformer (single-line)	Transformator (eenlijnig)
 Transformer 1	Transformator 1
@@ -2343,12 +2393,15 @@ yellow	geel
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}
 {} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
+{} is inside the region {} but has another structure	{} ligt in het gebied {} maar heeft een andere structuur
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
+{} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
 {} is no valid name: letters, digits and _, not starting with a digit	{} is geen geldige naam: letters, cijfers en _, niet beginnend met een cijfer
 {} is not a busbar machine	{} is geen railbewerkingsmachine
@@ -2369,8 +2422,9 @@ yellow	geel
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)
 {} is used already	{} is al in gebruik
 {} is used before it is defined	{} wordt gebruikt voordat het is gedefinieerd
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders of gebieden ({})
 {} keeps its structure: {} exists already	{} behoudt zijn structuur: {} bestaat al
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligt op de gemeenschappelijke rand van de gebieden {} en {}, die het verschillende waarden geven
 {} lies outside page {}	{} ligt buiten pagina {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} montagemarkeringen horen bij elementen die niet meer bestaan
@@ -2383,6 +2437,7 @@ yellow	geel
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
 {} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
+{} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} rooms, doors and devices of floor plans that found no place in the layout	{} ruimtes, deuren en apparaten van plattegronden die geen plaats in de montageruimte vonden
 {} s	{} s

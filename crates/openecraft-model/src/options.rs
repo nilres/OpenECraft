@@ -84,6 +84,7 @@ pub fn item_ids_with(pg: &Page, g: page_graphics::PageGraphics<'_>) -> Vec<u64> 
     ids.extend(pg.cable_defs.iter().map(|x| x.id));
     ids.extend(pg.junctions.iter().map(|x| x.id));
     ids.extend(pg.structure_boxes.iter().map(|x| x.id));
+    ids.extend(pg.regions.iter().map(|x| x.id));
     ids
 }
 
@@ -102,6 +103,7 @@ pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
     pg.cable_defs.iter_mut().for_each(|x| f(&mut x.id));
     pg.junctions.iter_mut().for_each(|x| f(&mut x.id));
     pg.structure_boxes.iter_mut().for_each(|x| f(&mut x.id));
+    pg.regions.iter_mut().for_each(|x| f(&mut x.id));
 }
 
 fn option_mut<'a>(prj: &'a mut Project, name: &str) -> Result<&'a mut ModelOption, String> {
@@ -150,6 +152,14 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
             return Err(tr_fmt!("No page or page item with id {}", id));
         }
     }
+    // A region gives structure and values to what lies in it: it stays in effect, so it is left
+    // out (it follows its page); a selection around devices often holds one.
+    let regions = regions_among(prj, ids);
+    let ids: Vec<u64> = ids.iter().copied().filter(|id| !regions.contains(id)).collect();
+    if ids.is_empty() && !regions.is_empty() {
+        return Err(tr("A region cannot belong to a model option").into());
+    }
+    let ids = &ids[..];
     for o in &mut prj.model_options.options {
         for id in ids {
             o.members.remove(id);
@@ -166,6 +176,17 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
         option_mut(prj, name)?.parked.extend(parked);
     }
     Ok(ids.len())
+}
+
+/// The ids among `ids` that are regions: [`assign`] leaves them out.
+pub fn regions_among(prj: &Project, ids: &[u64]) -> BTreeSet<u64> {
+    let all: BTreeSet<u64> = prj.pages.iter().flat_map(|pg| pg.regions.iter().map(|r| r.id)).collect();
+    ids.iter().copied().filter(|id| all.contains(id)).collect()
+}
+
+/// The note for regions [`assign`] left out (none for none).
+pub fn regions_left_out(n: usize) -> Option<String> {
+    (n > 0).then(|| tr_fmt!("{} regions were left out: a region cannot belong to a model option", n))
 }
 
 /// Content no longer belongs to an option; parked content is put back.
