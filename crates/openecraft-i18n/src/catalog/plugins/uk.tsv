@@ -742,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Лише для цього виду елементів бібліотеки (напр. plot_frame): лише general дає йому лише General, порожній порядок повертає його до списку проєкту
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
+Only meters and generic functions declare pairs of connection points the current passes through	Лише вимірювальні прилади та загальні функції задають пари точок підключення, через які проходить струм
 Only schematic, overview and graphics pages keep a grid size	Крок сітки зберігають лише сторінки схем, оглядові та графічні сторінки
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
 Only shows what would change	Лише показує, що буде змінено

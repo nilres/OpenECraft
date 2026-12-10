@@ -20,9 +20,9 @@ transformadores de una medida) solo secciona: no protege nada, no tiene selectiv
 propia y la corriente lo atraviesa; la carga de un cable es la corriente asignada
 del artículo que aporta la función en su extremo (el mando motorizado de un
 interruptor automático, no el interruptor). La corriente atraviesa el primario de
-los transformadores de corriente y los contadores de energía directos, por los pares
-de puntos de conexión que declara su definición de función (*Corriente pasante*,
-`1:2 3:4 5:6 N:N'`); un contador por transformadores no. El lado de red de un
+los transformadores de corriente, y los instrumentos de medida y las funciones
+genéricas por los pares de puntos de conexión que declara su definición de función
+(*Corriente pasante*, `1:2 3:4 5:6 N:N'`); un contador por transformadores no declara ninguno. El lado de red de un
 dispositivo es el que mira al suministro: las designaciones impares (1, 3, 5), las
 pares (2, 4, 6) de un dispositivo alimentado por ellas, como un
 interruptor-seccionador con fusibles montado al revés. Un conductor que termina en

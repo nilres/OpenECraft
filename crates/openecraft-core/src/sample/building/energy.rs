@@ -101,8 +101,7 @@ pub(super) fn dc(prj: &mut Project, section: u64) {
 pub(super) fn ac_input(prj: &mut Project, section: u64) {
     let page = sec_page(prj, section, "2", "Inverter / chargers AC input", PageKind::Schematic, "ESS", "ACD");
     let mut g = Pg { prj, page };
-    super::power::incoming(&mut g, "-X0", "W12", "fuse_swdisc3", "-Q1", "Main switch
-NH00 3 x 50 A");
+    super::power::incoming(&mut g, "-X0", "W12", "fuse_swdisc3", "-Q1", "Main switch\nNH00 3 x 50 A");
     g.link(400.0, 112.0, "ACD-PE");
     for (k, (x, rail)) in [(140.0, 80.0), (220.0, 88.0), (300.0, 96.0)].into_iter().enumerate() {
         let n = k + 1;

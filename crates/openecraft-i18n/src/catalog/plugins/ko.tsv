@@ -734,6 +734,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	이 라이브러리 항목 종류에만 해당 (예: plot_frame): general만 쓰면 General만, 빈 순서는 프로젝트 목록으로 되돌립니다
 Only lines without a translation into this language	이 언어로 번역되지 않은 줄만
 Only list the new tags, change nothing	새 태그만 나열하고 아무것도 변경하지 않음
+Only meters and generic functions declare pairs of connection points the current passes through	전류가 통과하는 연결 지점 쌍은 계측기와 일반 기능만 선언할 수 있습니다
 Only schematic, overview and graphics pages keep a grid size	회로도, 개요 및 그래픽 페이지만 그리드 크기를 유지합니다
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
 Only shows what would change	변경될 내용만 표시

@@ -19,10 +19,10 @@ le sectionnement avant et après les transformateurs d'un comptage) ne fait que
 sectionner : il ne protège rien, n'a pas de sélectivité propre et le courant le
 traverse ; la charge d'un câble est le courant assigné de l'article qui assure la
 fonction à son extrémité (la commande motorisée d'un disjoncteur, non le
-disjoncteur). Le courant traverse le primaire des transformateurs de courant et les
-compteurs d'énergie directs, par les paires de points de connexion que leur
-définition de fonction indique (*Courant traversant*, `1:2 3:4 5:6 N:N'`) ; il ne
-traverse pas un compteur sur transformateurs. Le côté réseau d'un appareil est celui
+disjoncteur). Le courant traverse le primaire des transformateurs de courant ; il
+traverse les appareils de mesure et les fonctions génériques par les paires de points
+de connexion que leur définition de fonction indique (*Courant traversant*,
+`1:2 3:4 5:6 N:N'`) ; un compteur sur transformateurs n'en indique aucune. Le côté réseau d'un appareil est celui
 tourné vers l'alimentation : les repères impairs (1, 3, 5), les pairs (2, 4, 6) d'un
 appareil alimenté par ceux-ci, comme un interrupteur-sectionneur à fusibles monté à
 l'envers. Un conducteur qui aboutit à un appareil de protection plus petit – une

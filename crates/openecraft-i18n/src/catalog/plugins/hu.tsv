@@ -742,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Csak ehhez a könyvtárelem-fajtához (pl. plot_frame): egyedül a general csak a General-t adja neki, az üres sorrend visszaviszi a projekt listájához
 Only lines without a translation into this language	Csak az erre a nyelvre le nem fordított sorok
 Only list the new tags, change nothing	Csak az új azonosítók listázása, semmi nem módosul
+Only meters and generic functions declare pairs of connection points the current passes through	Csak a mérőműszerek és az általános funkciók adhatnak meg csatlakozási pontpárokat, amelyeken át az áram folyik
 Only schematic, overview and graphics pages keep a grid size	Csak a kapcsolási rajz-, áttekintő és grafikus oldalak tartanak meg rácsméretet
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna

@@ -185,9 +185,14 @@ fn imported_pairs_are_normalised_and_invalid_ones_kept_as_written() {
 fn only_meters_and_generic_functions_declare_pairs() {
     let mut prj = Project::default();
     let breaker = derive(&prj, builtin_def("fn.cb3").unwrap());
-    let err = define(&mut prj, FunctionDef { through: Some("1:2 3:4 5:6".into()), ..breaker.clone() }).unwrap_err();
-    assert!(err.contains("Only meters"), "{err}");
-    define(&mut prj, FunctionDef { through: Some(String::new()), ..breaker.clone() }).unwrap();
+    // Pairs a kind that does not pass the current carries (its kind changed) are cleared.
+    define(&mut prj, FunctionDef { through: Some("1:2 3:4 5:6".into()), ..breaker.clone() }).unwrap();
+    assert_eq!(get(&prj, &breaker.key).unwrap().through.as_deref(), Some(""));
+    let meter = FunctionDef { kind: FnKind::Heater, ..derive(&prj, builtin_def("fn.energy_meter").unwrap()) };
+    assert_eq!(refit_through(&meter, &[]), Ok(Some(String::new())));
+    let mut moved = FunctionDef { symbol: "kwh3_ct".into(), ..meter.clone() };
+    follow_through(&prj, &meter, &mut moved).unwrap();
+    assert_eq!(moved.through_effective(), ("", false));
     // Pairs a breaker carries anyway (an older library) are not used.
     let carried = FunctionDef { through: Some("1:2".into()), ..breaker };
     assert_eq!((carried.through_pairs("cb3").count(), carried.through_effective()), (0, ("", false)));
@@ -197,7 +202,9 @@ fn only_meters_and_generic_functions_declare_pairs() {
 #[test]
 fn unlabelled_connection_points_can_be_any() {
     let prj = Project::default();
-    let d = FunctionDef { symbol: "sl_meter".into(), ..derive(&prj, builtin_def("fn.meter").unwrap()) };
+    let d = derive(&prj, default_for_symbol(&prj, "sl_meter"));
+    assert_eq!((d.key.as_str(), d.symbol.as_str()), ("user.energy_meter", "kwh3"));
+    let d = FunctionDef { symbol: "sl_meter".into(), ..d };
     assert!(through_points(&prj, &d).is_empty());
-    assert_eq!(default_for_symbol(&prj, "sl_meter").key, "fn.meter");
+    assert_eq!(refit_through(&d, &through_points(&prj, &d)), Ok(d.through.clone()));
 }

@@ -18,9 +18,9 @@ Sicherungslasttrennschalter, der mit Trennmessern bestückt ist (Artikel-Untergr
 Er schützt nichts, hat keine eigene Selektivität und der Strom fließt durch ihn hindurch;
 die Last eines Kabels ist der Bemessungsstrom des Artikels, der die Funktion an seinem
 Ende bereitstellt (der Motorantrieb an einem Leistungsschalter, nicht der Schalter). Der
-Strom fließt durch die Primärseite von Stromwandlern und durch direkt messende
-Energiezähler, über die Paare von Anschlusspunkten, die ihre Funktionsdefinition angibt
-(*Strom fließt durch*, `1:2 3:4 5:6 N:N'`); durch einen Wandlerzähler nicht. Die Netzseite
+Strom fließt durch die Primärseite von Stromwandlern; durch Messgeräte und generische
+Funktionen über die Paare von Anschlusspunkten, die ihre Funktionsdefinition angibt
+(*Strom fließt durch*, `1:2 3:4 5:6 N:N'`); ein Wandlerzähler gibt keine an. Die Netzseite
 eines Geräts ist die der Einspeisung zugewandte: die ungeraden Bezeichnungen (1, 3, 5),
 die geraden (2, 4, 6) eines Geräts, das an ihnen eingespeist wird, etwa eines umgedreht
 eingebauten Sicherungslasttrennschalters. Eine Leitung, die

@@ -184,9 +184,9 @@ const ROWS: &[Row] = {
         ("fn.soft_starter", tr_const!("Soft starter"), C::Drives, K::SoftStarter, "Q", &["softstarter"], "1.40.20.20.6.0"),
         ("fn.lamp", tr_const!("Indicator lamp"), C::Signal, K::Signal, "P", &["lamp", "nfpa_lamp"], "1.50.10.10.2.0"),
         ("fn.horn", tr_const!("Horn / buzzer"), C::Signal, K::Signal, "P", &["horn"], "1.50.10.10.2.10"),
-        ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter", "sl_meter"], "1.60.10.10.n.0"),
+        ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter"], "1.60.10.10.n.0"),
         ("fn.ct", tr_const!("Current transformer"), C::Measuring, K::CurrentTransformer, "T", &["ct"], "1.60.10.20.n.0"),
-        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "wh_meter"], "1.60.10.10.n.10"),
+        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "wh_meter", "sl_meter"], "1.60.10.10.n.10"),
         ("fn.energy_meter_ct", tr_const!("Energy meter, transformer-operated"), C::Measuring, K::Meter, "P", &["kwh3_ct"], "1.60.10.10.n.20"),
         ("fn.psu", tr_const!("Power supply"), C::PowerSupply, K::PowerSupply, "T", &["psu"], "1.70.10.10.n.0"),
         ("fn.transformer", tr_const!("Transformer"), C::PowerSupply, K::Transformer, "T", &["trafo", "sl_trafo"], "1.70.10.20.n.0"),
@@ -303,12 +303,13 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
     Ok(out.join(" "))
 }
 
-/// The pairs of a definition as they stand after its symbol or connection points changed:
-/// inherited ones (`None`) follow the symbol; explicit ones, none included, stay and are
-/// refused where they no longer fit `points` ([`through_points`]).
+/// The pairs of a definition as they stand after its symbol, connection points or kind
+/// changed: inherited ones (`None`) follow the symbol; explicit ones, none included, stay
+/// and are refused where they no longer fit `points` ([`through_points`]); a kind that does
+/// not pass the current ([`passes_through`]) clears them to none.
 pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String>, String> {
-    if d.through.as_deref().is_some_and(|t| !t.trim().is_empty()) && !passes_through(d.kind) {
-        return Err(tr("Only meters and generic functions declare pairs of connection points the current passes through").into());
+    if !passes_through(d.kind) {
+        return Ok(d.through.as_ref().map(|_| String::new()));
     }
     d.through.as_deref().map(|t| check_through(t, points)).transpose()
 }

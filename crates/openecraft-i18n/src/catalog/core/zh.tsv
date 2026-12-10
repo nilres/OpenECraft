@@ -1170,7 +1170,6 @@ One schematic page with +24V / 0V potentials, push buttons, a selector switch, l
 One schematic page, the potentials of IEC 60204-1	一个原理图页，IEC 60204-1 的电位
 One-way flow control valve	单向节流阀
 Only another enclosure can be bayed there	那里只能并接另一个机柜
-Only meters and generic functions declare pairs of connection points the current passes through	只有测量仪表和通用功能可以声明电流通过的连接点对
 Only revisions that are not released can be submitted	只能提交尚未发布的修订
 Only symbols of the symbol library can be scaled	只能缩放符号库中的符号
 Only {}	仅 {}

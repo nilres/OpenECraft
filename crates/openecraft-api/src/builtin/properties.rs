@@ -693,6 +693,9 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
     }
     // Without `through` the pairs of the base stay or follow the symbol (`functions::follow_through`).
     match a.str("through") {
+        Some(v) if !v.trim().is_empty() && !functions::passes_through(d.kind) => {
+            return Err(tr("Only meters and generic functions declare pairs of connection points the current passes through").into());
+        }
         Some(v) => d.through = Some(v.into()),
         None => functions::follow_through(prj, &base, &mut d)?,
     }

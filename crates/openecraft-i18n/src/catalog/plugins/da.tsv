@@ -742,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Kun for denne type bibliotekselement (f.eks. plot_frame): general alene giver den kun General, en tom rækkefølge fører den tilbage til projektets liste
 Only lines without a translation into this language	Kun linjer uden oversættelse til dette sprog
 Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
+Only meters and generic functions declare pairs of connection points the current passes through	Kun målere og generiske funktioner angiver par af tilslutningspunkter, som strømmen løber igennem
 Only schematic, overview and graphics pages keep a grid size	Kun diagram-, oversigts- og grafiksider beholder en gitterstørrelse
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret

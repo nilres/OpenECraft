@@ -86,6 +86,23 @@ fn rings_and_parts_with_two_unknowns_are_left_out() {
     assert_eq!(solve(5, &[(0, 1), (1, 2), (3, 4)], &mut feed), vec![None, None, amps(2.0)]);
 }
 
+/// A generic definition with pairs assigned to another symbol (a coil): the current passes
+/// it by the pairs, as the calculations read them, instead of the coil's load (#644).
+#[test]
+fn the_current_passes_a_generic_definition_assigned_to_another_symbol() {
+    let mut k = Kit::new();
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 140.0, "", "");
+    let x = k.sym("coil", 60.0, 40.0, "-X1", "");
+    let p1 = lamp(&mut k, "-P1", 60.0);
+    let wires = [k.wire((plus, ""), (x, "A1")), k.wire((x, "A2"), (p1, "X1")), k.wire((p1, "X2"), (minus, ""))];
+    let generic = crate::functions::FunctionDef { key: "user.link".into(), name: "Link".into(), kind: FnKind::Generic, symbol: "coil".into(), through: Some("A1:A2".into()), ..Default::default() };
+    crate::functions::define(&mut k.prj, generic).unwrap();
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.id == x).unwrap().function_def = "user.link".into();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}
+
 /// +24V → direct energy meter -P0 (1 → 2) → lamp -P1 → 0V; the meter's definition `function`.
 fn behind_a_meter(function: Option<&str>) -> (Kit, [u64; 3]) {
     let mut k = Kit::new();

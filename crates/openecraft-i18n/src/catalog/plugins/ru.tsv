@@ -742,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Только для этого вида элементов библиотеки (напр. plot_frame): только general даёт ему только General, пустой порядок возвращает его к списку проекта
 Only lines without a translation into this language	Только строки без перевода на этот язык
 Only list the new tags, change nothing	Только вывести новые обозначения, ничего не изменять
+Only meters and generic functions declare pairs of connection points the current passes through	Только измерительные приборы и общие функции задают пары точек подключения, через которые проходит ток
 Only schematic, overview and graphics pages keep a grid size	Шаг сетки сохраняют только листы схем, обзорные и графические листы
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится

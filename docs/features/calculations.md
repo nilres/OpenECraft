@@ -16,10 +16,10 @@ disconnector fitted with solid links (part subgroup `Solid link`, the isolation 
 and after the transformers of a metering) isolates only: it protects nothing, has no
 selectivity of its own and the current passes it; the load of a cable is the rated
 current of the part providing the function at its end (the motor operator on a circuit
-breaker, not the breaker). The current passes the primaries of current transformers
-and direct energy meters, by the pairs of connection points their function definition
-declares (*Current passes through*, `1:2 3:4 5:6 N:N'`); a transformer-operated meter
-does not. The line side of a device is the one facing the supply: the odd designations
+breaker, not the breaker). The current passes the primaries of current transformers,
+and meters and generic functions by the pairs of connection points their function
+definition declares (*Current passes through*, `1:2 3:4 5:6 N:N'`); a
+transformer-operated meter declares none. The line side of a device is the one facing the supply: the odd designations
 (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a fuse switch
 turned over. A conductor that ends at a smaller protective device – a tap from a
 busbar to a circuit breaker – is protected against overload by that device

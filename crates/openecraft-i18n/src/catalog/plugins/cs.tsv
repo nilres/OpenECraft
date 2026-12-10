@@ -742,6 +742,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Jen pro tento druh položky knihovny (např. plot_frame): samotné general mu dá jen General, prázdné pořadí jej vrátí k seznamu projektu
 Only lines without a translation into this language	Jen řádky bez překladu do tohoto jazyka
 Only list the new tags, change nothing	Pouze vypsat nová označení, nic neměnit
+Only meters and generic functions declare pairs of connection points the current passes through	Pouze měřicí přístroje a obecné funkce deklarují páry přípojných bodů, kterými prochází proud
 Only schematic, overview and graphics pages keep a grid size	Velikost mřížky si ponechávají jen stránky schématu, přehledu a grafiky
 Only shows the package, no job is recorded	Pouze zobrazí balíček, zakázka se nezaznamená
 Only shows what would change	Pouze zobrazí, co by se změnilo

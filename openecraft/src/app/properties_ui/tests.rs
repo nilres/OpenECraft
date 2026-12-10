@@ -398,6 +398,23 @@ fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_d
 }
 
 #[test]
+fn a_kind_that_does_not_pass_the_current_clears_the_pairs_and_derives_again() {
+    let (mut session, mut st) = (session(), PropertiesUi::default());
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));
+    let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+    assert_eq!(def.through.as_deref(), Some("1:2 3:4 5:6 N:N'"));
+    def.kind = openecraft_parts::FnKind::Heater;
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    let heater = st.function.clone();
+    assert_eq!(functions::get(&session.prj, &heater).unwrap().through.as_deref(), Some(""));
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction(heater.clone()));
+    let args = serde_json::json!({ "key": heater, "name": "Heater with a meter's symbol" });
+    openecraft_panes::app::plugins_ui::run_named(&mut session, &plugins(), "define_function", args).unwrap();
+    assert_eq!(functions::get(&session.prj, &heater).unwrap().name, "Heater with a meter's symbol");
+}
+
+#[test]
 fn connection_points_typed_over_explicit_pairs_are_kept_letter_by_letter() {
     let (mut session, mut st) = (session(), PropertiesUi::default());
     one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));

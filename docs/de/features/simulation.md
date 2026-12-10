@@ -19,6 +19,10 @@ Vorzubereiten ist nichts.
   oder Linkslauf drehen, Ventilspulen schalten. Ein Motor nimmt seinen Anlaufstrom
   auf, bis er seine Drehzahl erreicht hat. Dioden und LEDs leiten nur in einer
   Richtung.
+- **Messgeräte und generische Funktionen**: Der Strom fließt durch ein Messgerät oder
+  eine generische Funktion über die Paare von Anschlusspunkten, die ihre
+  Funktionsdefinition angibt (ein direkter Energiezähler: 1:2 3:4 5:6 N:N'); so werden
+  auch die Betriebsmittel dahinter gespeist.
 - **Kabel**: Die Ader eines Kabels mit Länge und Querschnitt verliert Spannung: Was
   sie versorgt, bekommt weniger, als eingespeist wird
   ([Kabel, Motoren und Kontakte](#kabel-motoren-und-kontakte)).

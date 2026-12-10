@@ -221,6 +221,8 @@ fn function_definitions_are_defined_and_assigned() {
     .unwrap();
     assert_eq!(d["defaults"]["device.rated_power"], "7.5");
     assert_eq!(d["letter"], "M");
+    let e = run(&mut s, "define_function", json!({ "key": "user.pump_motor", "through": "1:2" })).unwrap_err();
+    assert!(e.contains("Only meters"), "{e}");
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "scheme": "Nope" })).is_err());
     assert!(run(&mut s, "define_function", json!({ "key": "user.x", "defaults": { "device.ip": "IP99" } })).is_err());
     let m = run(&mut s, "define_function", json!({ "key": "user.meter", "from": "fn.energy_meter", "through": "1:2, 3:4;N:N'" })).unwrap();

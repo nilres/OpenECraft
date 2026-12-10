@@ -124,8 +124,8 @@ pub fn number(text: &str) -> Option<f32> {
 const GROUP: &[char] = &[' ', '\'', '\u{a0}', '\u{202f}', '\u{2009}'];
 
 /// A current in kA: the first number followed by `kA` (`EN 60898-1: 6 kA` → 6), else the
-/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the first
-/// number, in A from 1000.
+/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the last number
+/// that is not one of a standard (`EN 60898-1: 6000` → 6), in A from 1000.
 pub fn kilo_amps(text: &str) -> Option<f32> {
     let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
     let digits = |t: &str| t.chars().take_while(char::is_ascii_digit).count();
@@ -192,7 +192,16 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
             return amount(t).map(|a| a / 1000.0);
         }
     }
-    let n = amount(number(*starts.first()?)?)?;
+    // A bare number: not one of a standard (`EN 60898-1`, `IEC 60898`); of the others the last.
+    let standard = |i: usize| {
+        let before = text[..i].trim_end();
+        let word = before.rsplit(|c: char| !c.is_ascii_alphabetic()).next().unwrap_or("");
+        let after = &text[i + run(i).len()..];
+        ["EN", "IEC", "VDE", "DIN", "UL"].iter().any(|w| word.eq_ignore_ascii_case(w))
+            || before.len() == i && before.strip_suffix('-').is_some_and(|b| b.ends_with(|c: char| c.is_ascii_digit()))
+            || after.strip_prefix('-').is_some_and(|a| a.starts_with(|c: char| c.is_ascii_digit()))
+    };
+    let n = amount(number(*starts.iter().rfind(|&&i| !standard(i))?)?)?;
     Some(if n >= 1000.0 { n / 1000.0 } else { n })
 }
 
