@@ -6,7 +6,7 @@
 //! each atomically.
 
 use openecraft_core::collab::{name_key, stored_name, CopySource, ProjectMeta, ID_BLOCK};
-use openecraft_core::model::{Project, FORMAT};
+use openecraft_core::model::{Project, NEWEST_FORMAT};
 use openecraft_core::store::split_folder::{self as folder, Tracked};
 use openecraft_core::storage::INDEX_EXT;
 use serde::{Deserialize, Serialize};
@@ -219,6 +219,7 @@ impl Store {
         };
         let mut project = project;
         project.next_id = old.next_id;
+        project.format = project.file_format();
         if project == old.project {
             return Ok(old.revision);
         }
@@ -272,7 +273,7 @@ impl Store {
 /// neither opened nor accepted, this server would stamp what it cannot upgrade with its
 /// own format. The server names itself: the one to update.
 pub fn newer_refusal(format: u32) -> Option<String> {
-    (format > FORMAT).then(|| openecraft_i18n::tr_fmt!("The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.", env!("CARGO_PKG_VERSION"), FORMAT, format))
+    (format > NEWEST_FORMAT).then(|| openecraft_i18n::tr_fmt!("The project server ({}) accepts file formats up to {}; the project is in format {}. Update the server.", env!("CARGO_PKG_VERSION"), NEWEST_FORMAT, format))
 }
 
 fn refuse_newer(project: &Project) -> io::Result<()> {

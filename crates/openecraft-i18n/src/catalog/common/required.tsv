@@ -34,6 +34,7 @@ Applies to	Gilt für	S'applique à	Se aplica a
 Apply	Übernehmen	Appliquer	Aplicar
 Approve	Genehmigen	Approuver	Aprobar
 Approvers	Genehmiger	Approbateurs	Aprobadores
+Area	Bereich	Zone	Zona
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Wie bei jeder Website erhält der Server, der diese Seite ausliefert, die IP-Adresse Ihres Geräts, um antworten zu können.	Comme pour tout site web, le serveur qui délivre cette page reçoit l'adresse IP de votre appareil afin de pouvoir répondre.	Como en cualquier sitio web, el servidor que entrega esta página recibe la dirección IP de su dispositivo para poder responder.
 Aspect	Aspekt	Aspect	Aspecto
 Assembly ratings (IEC 61439)	Bemessungswerte der Schaltgerätekombination (IEC 61439)	Caractéristiques assignées de l'ensemble (IEC 61439)	Valores asignados del conjunto (IEC 61439)
@@ -76,7 +77,7 @@ Cannot write {}: {}	{} kann nicht geschrieben werden: {}	Impossible d'écrire {}
 Catalog	Katalog	Catalogue	Catálogo
 Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
-Category, e.g. Motors	Kategorie, z. B. Motoren	Catégorie, p. ex. Moteurs	Categoría, p. ej. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
@@ -196,6 +197,7 @@ Download	Herunterladen	Télécharger	Descargar
 Download the report as an Excel workbook	Das Protokoll als Excel-Arbeitsmappe herunterladen	Télécharger le rapport comme classeur Excel	Descargar el informe como libro de Excel
 Downloading {}…	{} wird heruntergeladen…	Téléchargement de {}…	Descargando {}…
 Drag to turn the model	Ziehen, um das Modell zu drehen	Faites glisser pour tourner le modèle	Arrastre para girar el modelo
+Drawing	Zeichnung	Dessin	Dibujo
 Drawings	Zeichnungen	Dessins	Dibujos
 Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drilling pattern {}	Bohrbild {}	Plan de perçage {}	Patrón de taladrado {}
@@ -204,6 +206,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
 Editor	Bearbeiter	Éditeur	Editor
+Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
 Electrical separation	Schutztrennung	Séparation électrique	Separación eléctrica
 Electro-fluid cross reference	Elektro-Fluid-Querverweise	Renvois électro-fluidiques	Referencias cruzadas electro-fluidos
 Email	E-Mail	E-mail	Correo electrónico
@@ -436,6 +439,7 @@ No circuits found	Keine Stromkreise gefunden	Aucun circuit trouvé	No se encontr
 No connection point {}	Kein Anschlusspunkt {}	Pas de point de connexion {}	No hay punto de conexión {}
 No device {}	Kein Betriebsmittel {}	Aucun appareil {}	No existe el equipo {}
 No enclosure {}	Kein Gehäuse {}	Aucune armoire {}	No hay armario {}
+No fixing {}	Keine Befestigung {}	Aucune fixation {}	Ninguna fijación {}
 No harness {}	Kein Kabelbaum {}	Aucun faisceau {}	Ningún mazo {}
 No item with id {}	Kein Element mit der ID {}	Aucun élément avec l'ID {}	Ningún elemento con el ID {}
 No items to save in {}	Keine Elemente zum Speichern in {}	Aucun élément à enregistrer dans {}	Ningún elemento que guardar en {}
@@ -444,6 +448,7 @@ No level {} in {}	Keine Ebene {} in {}	Pas de niveau {} dans {}	No hay nivel {} 
 No machine {}	Keine Maschine {}	Pas de machine {}	No hay máquina {}
 No macro named {}	Kein Makro namens {}	Aucune macro nommée {}	Ninguna macro llamada {}
 No page named {}	Keine Seite mit dem Namen {}	Aucune page nommée {}	No hay ninguna página llamada {}
+No page with id {}	Keine Seite mit der ID {}	Aucune page avec l'ID {}	No hay ninguna página con el ID {}
 No page {}	Keine Seite {}	Aucune page {}	No hay página {}
 No part {}	Kein Artikel {}	Pas d'article {}	No hay artículo {}
 No part {} in the project	Kein Artikel {} im Projekt	Pas d'article {} dans le projet	No hay ningún artículo {} en el proyecto
@@ -451,21 +456,28 @@ No parts found	Keine Artikel gefunden	Aucun article trouvé	No se encontraron ar
 No planned device {}	Kein geplantes Gerät {}	Aucun appareil planifié {}	No hay ningún equipo planificado {}
 No plug {}	Kein Stecker {}	Aucun connecteur {}	No hay conector {}
 No project is open: use open_project or new_project first	Kein Projekt geöffnet: zuerst open_project oder new_project verwenden	Aucun projet ouvert : utilisez d'abord open_project ou new_project	No hay ningún proyecto abierto: use primero open_project o new_project
+No protection {}	Kein Schutz {}	Aucune protection {}	Ninguna protección {}
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
 No report block named {}	Kein Auswertungsblock namens {}	Aucun bloc de rapports nommé {}	Ningún bloque de informes llamado {}
 No report block {}	Kein Auswertungsblock {}	Aucun bloc de rapports {}	Ningún bloque de informes {}
+No routed wire {} – {}	Kein verlegter Draht {} – {}	Aucun fil acheminé {} – {}	Ningún cable enrutado {} – {}
+No rule {}	Keine Regel {}	Aucune règle {}	No hay regla {}
 No scenario named {}	Kein Szenario mit dem Namen {}	Aucun scénario nommé {}	No hay ningún escenario llamado {}
 No segment {}	Kein Segment {}	Aucun segment {}	No hay ningún segmento {}
 No socket outlet, switch or light {}	Keine Steckdose, kein Schalter und keine Leuchte {}	Aucune prise, aucun interrupteur ni luminaire {}	Ninguna toma, interruptor ni luminaria {}
 No station {}	Keine Station {}	Pas de station {}	No hay estación {}
 No such PV array	Keine solche PV-Anlage	Pas de tel champ photovoltaïque	No existe tal campo fotovoltaico
+No such building	Kein solches Gebäude	Bâtiment introuvable	No existe ese edificio
 No such level	Keine solche Ebene	Niveau introuvable	No existe ese nivel
 No such page	Diese Seite gibt es nicht	Cette page n'existe pas	Esta página no existe
+No such roof	Kein solches Dach	Toit introuvable	No existe esa cubierta
 No such section	Abschnitt nicht vorhanden	Section introuvable	No existe esa sección
 No symbol with id {}	Kein Symbol mit der ID {}	Aucun symbole avec l'ID {}	Ningún símbolo con el ID {}
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
+No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
+No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
 Nominal size	Nennweite	Diamètre nominal	Diámetro nominal
 None	Keine	Aucun	Ninguno
 Not OK	Nicht OK	Non conforme	No conforme
@@ -499,6 +511,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
+Orientation	Ausrichtung	Orientation	Orientación
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
@@ -521,6 +534,8 @@ Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por
 Page	Seite	Page	Página
 Page description	Seitenbeschreibung	Description de la page	Descripción de la página
 Page name as shown by list_pages	Seitenname wie von list_pages angezeigt	Nom de page tel qu'affiché par list_pages	Nombre de página como lo muestra list_pages
+Page name as shown by list_pages (default: all pages)	Seitenname wie von list_pages angezeigt (Standard: alle Seiten)	Nom de la page tel qu'affiché par list_pages (par défaut : toutes les pages)	Nombre de la página como lo muestra list_pages (por defecto: todas las páginas)
+Page name {} is used more than once: cross references are ambiguous	Der Seitenname {} wird mehrfach verwendet: Querverweise sind nicht eindeutig	Le nom de page {} est utilisé plusieurs fois : les renvois sont ambigus	El nombre de página {} se usa más de una vez: las referencias cruzadas son ambiguas
 Page names, separated by ','	Seitennamen, durch ',' getrennt	Noms de page, séparés par ','	Nombres de página, separados por ','
 Page properties	Seiteneigenschaften	Propriétés de la page	Propiedades de la página
 Page templates	Seitenvorlagen	Modèles de page	Plantillas de página
@@ -635,6 +650,7 @@ Rectangle	Rechteck	Rectangle	Rectángulo
 Rectangle of the title block in drawing units: x1,y1,x2,y2 (default: the extents of what is read)	Rechteck des Schriftfelds in Zeichnungseinheiten: x1,y1,x2,y2 (Vorgabe: die Ausdehnung des Gelesenen)	Rectangle du cartouche en unités du dessin : x1,y1,x2,y2 (par défaut : l'étendue de ce qui est lu)	Rectángulo del cajetín en unidades del dibujo: x1,y1,x2,y2 (por defecto: la extensión de lo leído)
 Rectangular	Rechteckig	Rectangulaire	Rectangular
 Redo	Wiederholen	Rétablir	Rehacer
+Reference drawings	Referenzzeichnungen	Dessins de référence	Dibujos de referencia
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenzen (J1) oder Referenzpräfixe (J) der Bauteile, deren Pins Anschlusspunkte werden, durch Kommas getrennt (Standard: die Steckverbinder)	Références (J1) ou préfixes de référence (J) des composants dont les broches deviennent des points de connexion, séparés par des virgules (par défaut : les connecteurs)	Referencias (J1) o prefijos de referencia (J) de los componentes cuyos pines se convierten en puntos de conexión, separados por comas (por defecto: los conectores)
 Refresh	Aktualisieren	Actualiser	Actualizar
 Register entry	Registereintrag	Inscription au registre	Inscripción en el registro
@@ -746,6 +762,7 @@ Sort by	Sortieren nach	Trier par	Ordenar por
 Source	Quelle	Source	Origen
 Stand-offs	Abstandsbolzen	Entretoises	Separadores
 Standard	Norm	Norme	Norma
+Standards	Normen	Normes	Normas
 Start	Start	Départ	Inicio
 Start page	Startseite	Page d'accueil	Página de inicio
 Started	Begonnen	Commencé	Iniciado
@@ -799,9 +816,11 @@ The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identifi
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
+The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projets est désactivé	El plugin Gestión de proyectos está desactivado
 The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugin Feuilles est désactivé	El plugin Hojas está desactivado
 The project changed: the simulation starts at rest again	Das Projekt wurde geändert: Die Simulation beginnt wieder im Ruhezustand	Le projet a changé : la simulation reprend au repos	El proyecto ha cambiado: la simulación vuelve a empezar en reposo
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
+The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
 The reference drawing {} has no linked file	Die Referenzzeichnung {} hat keine verknüpfte Datei	Le dessin de référence {} n'a pas de fichier lié	El dibujo de referencia {} no tiene archivo vinculado
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
@@ -838,6 +857,7 @@ Unknown field: {}	Unbekanntes Feld: {}	Champ inconnu : {}	Campo desconocido: {}
 Unknown format: {}	Unbekanntes Format: {}	Format inconnu : {}	Formato desconocido: {}
 Unknown function definition: {}	Unbekannte Funktionsdefinition: {}	Définition de fonction inconnue : {}	Definición de función desconocida: {}
 Unknown language: {}	Unbekannte Sprache: {}	Langue inconnue : {}	Idioma desconocido: {}
+Unknown node: {}	Unbekannter Knoten: {}	Nœud inconnu : {}	Nodo desconocido: {}
 Unknown option {}	Unbekannte Option {}	Option inconnue {}	Opción desconocida {}
 Unknown page: {}	Unbekannte Seite: {}	Page inconnue : {}	Página desconocida: {}
 Unknown parameter: {}	Unbekannter Parameter: {}	Paramètre inconnu : {}	Parámetro desconocido: {}
@@ -847,6 +867,7 @@ Unknown report scheme: {}	Unbekanntes Auswertungsschema: {}	Schéma de rapport i
 Unknown report: {}	Unbekannte Auswertung: {}	Rapport inconnu : {}	Informe desconocido: {}
 Unknown scheme: {}	Unbekanntes Schema: {}	Schéma inconnu : {}	Esquema desconocido: {}
 Unknown segment	Unbekanntes Segment	Segment inconnu	Segmento desconocido
+Unknown segment: {}	Unbekannter Abschnitt: {}	Tronçon inconnu : {}	Tramo desconocido: {}
 Unknown setting: {}	Unbekannte Einstellung: {}	Réglage inconnu : {}	Ajuste desconocido: {}
 Unknown symbol {}	Unbekanntes Symbol {}	Symbole inconnu {}	Símbolo desconocido {}
 Unknown symbol: {}	Unbekanntes Symbol: {}	Symbole inconnu : {}	Símbolo desconocido: {}
@@ -857,6 +878,7 @@ User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
+Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
 Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión
@@ -922,6 +944,7 @@ yes	ja	oui	sí
 {} does not stand on the floor: choose a part marked for floor mounting	{} steht nicht auf dem Boden: einen für Bodenmontage gekennzeichneten Artikel wählen	{} ne se pose pas au sol : choisissez un article marqué pour le montage au sol	{} no se apoya en el suelo: elija un artículo marcado para montaje en suelo
 {} exists already	{} existiert bereits	{} existe déjà	{} ya existe
 {} exists already: pass overwrite to replace it	{} existiert bereits: overwrite angeben, um sie zu ersetzen	{} existe déjà : passez overwrite pour le remplacer	{} ya existe: indique overwrite para reemplazarlo
+{} is missing at this revision	{} fehlt in dieser Revision	{} manque dans cette révision	{} falta en esta revisión
 {} is no 19-inch rack	{} ist kein 19-Zoll-Rack	{} n'est pas une baie 19 pouces	{} no es un rack de 19 pulgadas
 {} is not a PNG or JPEG image	{} ist kein PNG- oder JPEG-Bild	{} n'est pas une image PNG ou JPEG	{} no es una imagen PNG o JPEG
 {} is not a room	{} ist kein Raum	{} n'est pas une salle	{} no es una sala

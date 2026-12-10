@@ -216,8 +216,12 @@ fn scaled_ema_channels_still_find_their_card() {
     prj.pages[0].symbols.push(SymbolInst { id: 2, sym: openecraft_core::symlib::scaled_key(&key, 0.5), tag: "-A3".into(), ..Default::default() });
     let mut card = Part { number: "BEC.EL3174".into(), width: 12., height: 100., depth: 68., ..Default::default() };
     card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
-    link_unassigned_plc_parts(&mut prj, &PartsDb { parts: vec![card] }, None);
+    let db = PartsDb { parts: vec![card] };
+    assert_eq!(unassigned_plc_links(&prj, &db, None), [("-A3".to_string(), "BEC.EL3174".to_string())]);
+    assert!(unassigned_plc_links(&prj, &db, Some("-A4")).is_empty());
+    link_unassigned_plc_parts(&mut prj, &db, None);
     assert_eq!(prj.devices["-A3"].parts[0].number, "BEC.EL3174");
+    assert!(unassigned_plc_links(&prj, &db, None).is_empty(), "nothing left to link");
 }
 
 #[test]

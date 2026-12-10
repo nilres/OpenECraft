@@ -51,7 +51,7 @@ impl App {
                 }
                 ui.separator();
                 if width > 800.0 {
-                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.editor.grid) } else { tr("Grid off").to_string() };
+                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.page_grid()) } else { tr("Grid off").to_string() };
                     let r = ui.add(egui::Button::new(grid).frame(false)).on_hover_text(tr("Grid size"));
                     egui::Popup::menu(&r).show(|ui| {
                         self.cmd_button(ui, Cmd::Grid);

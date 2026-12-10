@@ -109,3 +109,40 @@ fn kicad_files_are_imported_by_their_content() {
     assert!(run(&mut s, "import_kicad", json!({ "path": dir.join("missing.net").to_str().unwrap() })).is_err());
     std::fs::remove_dir_all(dir).ok();
 }
+
+#[test]
+fn the_integration_tools_are_named_steps() {
+    let mut s = demo();
+    let dir = temp_dir("integration-steps");
+    let csv = run(&mut s, "integration_export", json!({ "connector": "erp", "date": "2026-10-24" })).unwrap();
+    run(&mut s, "undo", json!({})).unwrap();
+    let part = csv.as_str().unwrap().lines().nth(1).unwrap().split(';').next().unwrap().to_string();
+    let csv = one_step(&mut s, "integration_export", json!({ "connector": "erp", "date": "2026-10-24" }), "integration_export");
+    assert!(csv.as_str().unwrap().contains(&part));
+    // The file that cannot be written takes the baseline of the export back.
+    refused(&mut s, "integration_export", json!({ "connector": "erp", "path": dir.join("none").join("erp.csv").to_str().unwrap() }));
+    refused(&mut s, "integration_export", json!({ "connector": "sap" }));
+    // The exchange file only reads.
+    let steps = s.steps();
+    run(&mut s, "integration_export", json!({ "connector": "exchange" })).unwrap();
+    assert_eq!(s.steps(), steps);
+
+    let text = format!("Material;ERP number\n{part};100-200\n");
+    let args = json!({ "connector": "erp", "text": text, "profile": "SAP" });
+    run(&mut s, "set_integration_profile", json!({ "name": "SAP", "connector": "erp", "mapping": { "erp_number": "ERP number" } })).unwrap();
+    let steps = s.steps();
+    let preview = run(&mut s, "integration_import", args.clone()).unwrap();
+    assert!(preview["applied"].is_null() && s.steps() == steps, "a preview records no step");
+    let mut apply = args;
+    apply["apply"] = json!(true);
+    let applied = one_step(&mut s, "integration_import", apply.clone(), "integration_import");
+    assert!(applied["applied"].as_u64().unwrap() > 0);
+    apply["profile"] = json!("Nope");
+    refused(&mut s, "integration_import", apply);
+
+    let net = dir.join("io.net");
+    std::fs::write(&net, "(export (version \"E\") (design (source \"io.kicad_sch\")) (components (comp (ref \"J1\") (value \"Conn\"))) (nets (net (code \"1\") (name \"+24V\") (node (ref \"J1\") (pin \"1\"))) (net (code \"2\") (name \"GND\") (node (ref \"J1\") (pin \"2\")))))").unwrap();
+    one_step(&mut s, "import_kicad", json!({ "path": net.to_str().unwrap(), "tag": "-A70" }), "import_kicad");
+    refused(&mut s, "import_kicad", json!({ "path": dir.join("missing.net").to_str().unwrap() }));
+    refused(&mut s, "import_kicad", json!({ "path": net.to_str().unwrap(), "after": "Nope" }));
+}

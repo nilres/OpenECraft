@@ -9,6 +9,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
+use crate::model::region::Region;
 use crate::model::{natural_cmp, CableDef, ConnDef, Dimension, ImageItem, Junction, Page, Project, Shape, SymbolInst, TextItem, Wire};
 use std::sync::Arc;
 pub use crate::model::revision::{Revision, Snapshot, State, Workflow};
@@ -57,7 +58,7 @@ impl ChangeKind {
 pub struct Change {
     pub kind: ChangeKind,
     /// "Symbol", "Wire", "Text", "Graphic", "Dimension", "Image", "Connection
-    /// definition point", "Cable definition" or "Page".
+    /// definition point", "Cable definition", "T-junction", "Region" or "Page".
     pub what: &'static str,
     pub id: u64,
     pub label: String,
@@ -201,7 +202,8 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
         let mut changes = Vec::new();
         match old.iter().find(|o| o.id == n.id) {
             None => changes.push(Change { kind: ChangeKind::Added, what: "Page", id: n.id, label: n.description.clone(), pos: p(0.0, 0.0), details: Vec::new() }),
-            Some(o) => {
+            // The drawn lists through `with_graphics`: a comparison of the whole project.
+            Some(o) => o.with_graphics(|og| n.with_graphics(|ng| {
                 let mut details = changed(&[
                     (tr_const!("Page name"), o.name.clone(), n.name.clone()),
                     (tr_const!("Description"), o.description.clone(), n.description.clone()),
@@ -215,7 +217,8 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 // Page data without a value to show: named only.
                 for (field, differs) in [
                     (tr_const!("Section"), o.section != n.section),
-                    (tr_const!("Document"), o.document != n.document),
+                    (tr_const!("Document"), og.document() != ng.document()),
+                    (tr_const!("Reference drawings"), og.ref_drawings() != ng.ref_drawings()),
                     (tr_const!("Page properties"), o.values != n.values),
                     (tr_const!("Macro"), o.macro_boxes != n.macro_boxes),
                     (tr_const!("Report"), o.report != n.report),
@@ -234,18 +237,20 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 let text = Kind { what: "Text", id: &|t: &TextItem| t.id, describe: &|t: &TextItem| (t.text.lines().next().unwrap_or("").to_string(), t.pos), details: &text_details };
                 diff(&o.texts, &n.texts, &text, &mut changes);
                 let shape = Kind { what: "Graphic", id: &|s: &Shape| s.id, describe: &|s: &Shape| (String::new(), mid(s.a, s.b)), details: &no_details };
-                diff(&o.shapes, &n.shapes, &shape, &mut changes);
+                diff(og.shapes(), ng.shapes(), &shape, &mut changes);
                 let dim = Kind { what: "Dimension", id: &|d: &Dimension| d.id, describe: &|d: &Dimension| (d.text.clone(), mid(d.a, d.b)), details: &no_details };
-                diff(&o.dimensions, &n.dimensions, &dim, &mut changes);
+                diff(og.dimensions(), ng.dimensions(), &dim, &mut changes);
                 let image = Kind { what: "Image", id: &|i: &ImageItem| i.id, describe: &|i: &ImageItem| (i.file.name.clone(), mid(i.a, i.b)), details: &no_details };
-                diff(&o.images, &n.images, &image, &mut changes);
+                diff(og.images(), ng.images(), &image, &mut changes);
                 let conn = Kind { what: "Connection definition point", id: &|c: &ConnDef| c.id, describe: &|c: &ConnDef| (String::new(), c.pos), details: &no_details };
                 diff(&o.conn_defs, &n.conn_defs, &conn, &mut changes);
                 let cable = Kind { what: "Cable definition", id: &|c: &CableDef| c.id, describe: &|c: &CableDef| (c.cable.clone(), mid(c.a, c.b)), details: &no_details };
                 diff(&o.cable_defs, &n.cable_defs, &cable, &mut changes);
                 let tee = Kind { what: "T-junction", id: &|j: &Junction| j.id, describe: &|j: &Junction| (String::new(), j.pos), details: &no_details };
                 diff(&o.junctions, &n.junctions, &tee, &mut changes);
-            }
+                let region = Kind { what: "Region", id: &|r: &Region| r.id, describe: &|r: &Region| (r.title(), r.label_pos()), details: &no_details };
+                diff(&o.regions, &n.regions, &region, &mut changes);
+            })),
         }
         if !changes.is_empty() {
             out.push(PageChanges { page_id: n.id, page: Some(i), name: n.name.clone(), changes });
