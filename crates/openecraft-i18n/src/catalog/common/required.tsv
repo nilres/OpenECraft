@@ -425,6 +425,7 @@ Name of the point, e.g. a survey point	Name des Punkts, z. B. ein Vermessungspun
 Name of the scheme	Name des Schemas	Nom du schéma	Nombre del esquema
 Name of the template	Name der Vorlage	Nom du modèle	Nombre de la plantilla
 Name of the title block (one of the project's own is replaced)	Name des Schriftfelds (ein eigenes des Projekts wird ersetzt)	Nom du cartouche (un cartouche propre au projet est remplacé)	Nombre del cajetín (uno propio del proyecto se sustituye)
+Names changed because the target does not accept them: {}	Namen geändert, weil das Ziel sie nicht annimmt: {}	Noms modifiés parce que la cible ne les accepte pas : {}	Nombres cambiados porque el destino no los acepta: {}
 Net	Netz	Réseau	Red
 Never	Nie	Jamais	Nunca
 New group	Neue Gruppe	Nouveau groupe	Nuevo grupo
