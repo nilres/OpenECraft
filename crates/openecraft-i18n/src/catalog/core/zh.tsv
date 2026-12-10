@@ -26,6 +26,7 @@ A let line is a variable, not an element	let 行是变量，不是元素
 A letter code has the letters A to Z only: {}	字母代码只能包含字母 A 到 Z：{}
 A name expected at the end of the program	程序末尾应有一个名称
 A name expected instead of {}	此处应为名称，而不是 {}
+A pair the current passes through joins connection point {} to itself	电流通过的一对连接点把连接点 {} 与自身相连
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
@@ -292,6 +293,7 @@ Connection definition point on page {} is not on a wire	页 {} 上的连接定�
 Connection definitions	连接定义
 Connection list	连接列表
 Connection point descriptions	连接点描述
+Connection point {} is in more than one pair the current passes through	连接点 {} 出现在多个电流通过的连接点对中
 Connection point {} is not on the {} mm grid.	连接点 {} 不在 {} mm 栅格上。
 Connection point {} lies on another one.	连接点 {} 与另一个连接点重叠。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	第 {} 页上的连接符号将其连接接成了环路：连接的符号给出的导线多于其设备所需
@@ -1915,6 +1917,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	页面 {} 应位于 {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手工绘制的页及其设备；无报表页、钻孔图或模型视图
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
+The pairs the current passes through name connection point {}, which the definition does not have	电流通过的连接点对中有定义没有的连接点 {}
 The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The part {} belongs in {}	部件 {} 应位于 {}
 The plot boundary crosses itself	场地边界自相交
@@ -1950,7 +1953,6 @@ The subproject needs a name	子项目需要名称
 The symbol has no connection points.	该符号没有连接点。
 The symbol has no name.	该符号没有名称。
 The workbook has no sheet	工作簿中没有工作表
-There is no connection point {}	没有连接点 {}
 There is no element at place {}	位置 {} 没有元素
 Thermal overload relay	热过载继电器
 Thermal overload relay 1-pole	热过载继电器，1 极

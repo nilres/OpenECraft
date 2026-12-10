@@ -697,7 +697,15 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
             return Err(tr("Only meters and generic functions declare pairs of connection points the current passes through").into());
         }
         Some(v) => d.through = Some(v.into()),
-        None => functions::follow_through(prj, &base, &mut d)?,
+        None => functions::follow_through(&base, &mut d),
+    }
+    // Refused where the call sets or moves the pairs; stored pairs that no longer fit stay.
+    if ["through", "symbol", "pins"].iter().any(|k| a.str(k).is_some()) {
+        d.through = functions::refit_through(&d, &functions::through_points(prj, &d))?;
+    }
+    // A new definition stores the pairs it shows as its own.
+    if functions::get(prj, &key).is_none_or(|x| x.builtin) {
+        d.through = Some(d.own_through());
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();

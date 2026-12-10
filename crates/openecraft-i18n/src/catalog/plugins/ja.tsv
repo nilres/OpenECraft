@@ -734,7 +734,7 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	このライブラリ項目の種類のみ (例: plot_frame)。general だけなら General のみ、空の順序ならプロジェクトのリストに戻ります
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
-Only meters and generic functions declare pairs of connection points the current passes through	電流が通過する接続点のペアを指定できるのは計測器と汎用機能のみです
+Only meters and generic functions declare pairs of connection points the current passes through	電流が通過する接続ポイントのペアを指定できるのは計測器と汎用機能のみです
 Only schematic, overview and graphics pages keep a grid size	グリッドサイズを保持するのは回路図ページ、概要ページ、図形ページのみです
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ

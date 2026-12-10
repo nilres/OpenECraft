@@ -29,6 +29,7 @@ A let line is a variable, not an element	Een let-regel is een variabele, geen el
 A letter code has the letters A to Z only: {}	Een lettercode bevat alleen de letters A tot en met Z: {}
 A name expected at the end of the program	Aan het einde van het programma wordt een naam verwacht
 A name expected instead of {}	In plaats van {} wordt een naam verwacht
+A pair the current passes through joins connection point {} to itself	Een paar waar de stroom doorheen gaat verbindt aansluitpunt {} met zichzelf
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Verbindingsdefinitiepunt
 Connection definitions	Verbindingsdefinities
 Connection list	Verbindingslijst
 Connection point descriptions	Beschrijvingen van aansluitpunten
+Connection point {} is in more than one pair the current passes through	Aansluitpunt {} staat in meer dan één paar waar de stroom doorheen gaat
 Connection point {} is not on the {} mm grid.	Aansluitpunt {} ligt niet op het raster van {} mm.
 Connection point {} lies on another one.	Aansluitpunt {} ligt op een ander aansluitpunt.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Het verbindingssymbool op pagina {} bedraadt zijn verbinding in een lus: de symbolen van de verbinding geven haar meer draden dan haar apparaten nodig hebben
@@ -1995,6 +1997,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	De pagina {} hoort in {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
+The pairs the current passes through name connection point {}, which the definition does not have	De paren waar de stroom doorheen gaat noemen aansluitpunt {}, dat de definitie niet heeft
 The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The part {} belongs in {}	Het artikel {} hoort in {}
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
@@ -2033,7 +2036,6 @@ The subproject needs a name	Het deelproject heeft een naam nodig
 The symbol has no connection points.	Het symbool heeft geen aansluitpunten.
 The symbol has no name.	Het symbool heeft geen naam.
 The workbook has no sheet	De werkmap heeft geen werkblad
-There is no connection point {}	Er is geen aansluitpunt {}
 There is no element at place {}	Er is geen element op positie {}
 Thermal overload relay	Thermisch overbelastingsrelais
 Thermal overload relay 1-pole	Thermisch overbelastingsrelais 1-polig

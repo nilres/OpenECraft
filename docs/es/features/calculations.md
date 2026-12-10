@@ -4,31 +4,32 @@ Dimensionado de conductores, cortocircuito y coordinación de protecciones, cál
 
 ## Dimensionado eléctrico
 
-**Dimensionado eléctrico** (IEC 60204-1): los hilos situados detrás de un
-dispositivo de protección – desde su lado de carga, a través de contactos
-principales y relés de sobrecarga – deben soportar su corriente asignada (`Current`
-del artículo, el valor superior de un rango de ajuste; intensidad admisible según la
-tabla 6, método B2); los cables reciben su caída de tensión hasta la carga con la
-mayor corriente asignada en sus extremos (√3 para tres conductores, cobre a
-temperatura de servicio), informe *Dimensionado de cables*; la comprobación notifica
-los hilos y cables demasiado delgados (errores) y las caídas de tensión superiores
-al 5 %. La intensidad admisible se corrige según la temperatura ambiente, la
-agrupación de circuitos (IEC 60364-5-52, B.52.17), el aluminio y el aislamiento de
-XLPE. Un interruptor-seccionador con fusibles equipado con cuchillas seccionadoras
-(subgrupo de artículos `Solid link`, el seccionamiento antes y después de los
-transformadores de una medida) solo secciona: no protege nada, no tiene selectividad
-propia y la corriente lo atraviesa; la carga de un cable es la corriente asignada
-del artículo que aporta la función en su extremo (el mando motorizado de un
-interruptor automático, no el interruptor). La corriente atraviesa el primario de
-los transformadores de corriente, y los instrumentos de medida y las funciones
-genéricas por los pares de puntos de conexión que declara su definición de función
-(*Corriente pasante*, `1:2 3:4 5:6 N:N'`); un contador por transformadores no declara ninguno. El lado de red de un
-dispositivo es el que mira al suministro: las designaciones impares (1, 3, 5), las
-pares (2, 4, 6) de un dispositivo alimentado por ellas, como un
-interruptor-seccionador con fusibles montado al revés. Un conductor que termina en
-un dispositivo de protección más pequeño – una derivación de un embarrado a un
-interruptor automático – queda protegido contra sobrecargas por ese dispositivo (IEC
-60364-4-43, 433.2.2), salvo que alimente también un contacto o un interruptor.
+**Dimensionado eléctrico** (IEC 60204-1): los hilos situados detrás de un dispositivo de
+protección – desde su lado de carga, a través de contactos principales y relés de
+sobrecarga – deben soportar su corriente asignada (`Current` del artículo, el valor
+superior de un rango de ajuste; intensidad admisible según la tabla 6, método B2); los
+cables reciben su caída de tensión hasta la carga con la mayor corriente asignada en sus
+extremos (√3 para tres conductores, cobre a temperatura de servicio), informe
+*Dimensionado de cables*; la comprobación notifica los hilos y cables demasiado delgados
+(errores) y las caídas de tensión superiores al 5 %. La intensidad admisible se corrige
+según la temperatura ambiente, la agrupación de circuitos (IEC 60364-5-52, B.52.17), el
+aluminio y el aislamiento de XLPE. Un interruptor-seccionador con fusibles equipado con
+cuchillas seccionadoras (subgrupo de artículos `Solid link`, el seccionamiento antes y
+después de los transformadores de una medida) solo secciona: no protege nada, no tiene
+selectividad propia y la corriente lo atraviesa; la carga de un cable es la corriente
+asignada del artículo que aporta la función en su extremo (el mando motorizado de un
+interruptor automático, no el interruptor). La corriente atraviesa el
+primario de los transformadores de corriente, y los instrumentos de medida
+y las funciones genéricas por los pares de puntos de conexión que declara
+su definición de función (*Corriente pasante*, `1:2 3:4 5:6 N:N'`); un
+contador por transformadores no declara ninguno. El lado de red de un
+dispositivo es el que mira al
+suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un dispositivo
+alimentado por ellas, como un interruptor-seccionador con fusibles montado al revés. Un
+conductor que termina en un dispositivo de protección
+más pequeño – una derivación de un embarrado a un interruptor automático – queda
+protegido contra sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que
+alimente también un contacto o un interruptor.
 
 ## Cálculos eléctricos y verificación
 
@@ -123,15 +124,15 @@ interruptor automático – queda protegido contra sobrecargas por ese dispositi
   en un dispositivo son demasiado altos, el comando `temperature_rise` da los factores;
 - *Cálculo de cargas*: motores, accionamientos, calefactores, fuentes de alimentación y
   transformadores de la red con potencia activa / aparente y corriente (`Power`,
-  `Current`, `Power factor`, `Efficiency`; una fuente de alimentación con potencia
-  en VA como potencia aparente), la carga de cada dispositivo de protección (su fase
-  más cargada, cada fase con el factor de simultaneidad de sus propias cargas; una
-  carga entre dos fases cuenta en ambas, con la tensión entre fases, también en las
-  corrientes de fase y el desequilibrio), la demanda con el factor de simultaneidad
-  asignado de IEC 61439-1 (tabla 101) o un factor fijado, corrientes de fase y
-  desequilibrio, y el balance de carga de cada fuente de alimentación de 24 V (`Coil
-  power`, `Current consumption`); informes *Cálculo de cargas*, *Balance de carga de
-  las fuentes de alimentación*;
+  `Current`, `Power factor`, `Efficiency`; una fuente de alimentación con
+  potencia en VA como potencia aparente), la carga de cada dispositivo de
+  protección (su fase más cargada, cada fase con el factor de simultaneidad de
+  sus propias cargas; una carga entre dos fases cuenta en ambas, con la tensión
+  entre fases, también en las corrientes de fase y el desequilibrio), la
+  demanda con el factor de simultaneidad asignado de IEC 61439-1 (tabla 101) o un factor
+  fijado, corrientes de fase y desequilibrio, y el balance de carga de cada fuente de
+  alimentación de 24 V (`Coil power`, `Current consumption`); informes *Cálculo de
+  cargas*, *Balance de carga de las fuentes de alimentación*;
 - *CEM*: cables de motor de los convertidores de frecuencia apantallados en ambos
   extremos, señales analógicas en cables apantallados, sin conductores de potencia y de
   señal en un mismo cable, protección contra sobretensiones;

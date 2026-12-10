@@ -26,6 +26,7 @@ A let line is a variable, not an element	let 行は変数であり、要素で�
 A letter code has the letters A to Z only: {}	英字コードに使えるのは A から Z の文字だけです: {}
 A name expected at the end of the program	プログラムの末尾に名前が必要です
 A name expected instead of {}	{} ではなく名前が必要です
+A pair the current passes through joins connection point {} to itself	電流が通過するペアが接続ポイント {} を同じ接続ポイントにつないでいます
 A pipe run turns at right angles	配管ルートは直角に曲がります
 A plot boundary has at least three corners	敷地境界には少なくとも3つの頂点が必要です
 A port cannot be connected to itself	ポートを自分自身に接続することはできません
@@ -295,6 +296,7 @@ Connection definition point on page {} is not on a wire	ページ {} の接続�
 Connection definitions	接続定義
 Connection list	接続リスト
 Connection point descriptions	接続ポイントの説明
+Connection point {} is in more than one pair the current passes through	接続ポイント {} は電流が通過する複数のペアにあります
 Connection point {} is not on the {} mm grid.	接続ポイント {} が {} mm グリッド上にありません。
 Connection point {} lies on another one.	接続ポイント {} が別の接続ポイントと重なっています。
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	ページ {} の接続シンボルがその接続をループ状に配線しています：接続のシンボルが機器に必要な数より多い電線を与えています
@@ -1941,6 +1943,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	ページ {} は {} に属します
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
+The pairs the current passes through name connection point {}, which the definition does not have	電流が通過するペアの接続ポイント {} は定義にありません
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The part {} belongs in {}	部品 {} は {} に属します
 The plot boundary crosses itself	敷地境界が自己交差しています
@@ -1976,7 +1979,6 @@ The subproject needs a name	サブプロジェクトには名前が必要です
 The symbol has no connection points.	シンボルに接続ポイントがありません。
 The symbol has no name.	シンボルに名前がありません。
 The workbook has no sheet	ブックにシートがありません
-There is no connection point {}	接続点 {} はありません
 There is no element at place {}	位置 {} に要素はありません
 Thermal overload relay	サーマルリレー
 Thermal overload relay 1-pole	熱動形過負荷継電器 1 極

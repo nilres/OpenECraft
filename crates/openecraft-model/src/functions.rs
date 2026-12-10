@@ -99,27 +99,32 @@ impl FunctionDef {
     }
 
     /// The pairs of connection points the current passes through ([`FunctionDef::through`])
-    /// on the placed symbol `symbol`: its own, else, for a definition stored before it
-    /// declared them, those of the built-in definition of the symbol.
+    /// on the placed symbol `symbol`: its own, else (a built-in definition, or one stored
+    /// before it declared them) those of the built-in definition of the placed symbol.
     pub fn through_pairs<'a>(&'a self, symbol: &str) -> impl Iterator<Item = (&'a str, &'a str)> {
         let text = match &self.through {
             _ if !passes_through(self.kind) => "",
             Some(own) => own.as_str(),
-            None if self.builtin => "",
             None => builtin_through(symbol),
         };
         through_tokens(text).filter_map(|p| p.split_once(':')).filter(|(a, b)| !a.is_empty() && !b.is_empty())
     }
 
-    /// The pairs that apply to the definition's own symbol and whether they are inherited
-    /// from its built-in definition (a definition stored before it declared them).
+    /// The pairs that apply to the definition's own symbol and whether they are inherited:
+    /// without pairs of its own (a built-in definition, or one stored before it declared
+    /// them) it takes those of the built-in definition of the symbol it is placed on.
     pub fn through_effective(&self) -> (&str, bool) {
         match &self.through {
             _ if !passes_through(self.kind) => ("", false),
             Some(own) => (own, false),
-            None if self.builtin => ("", false),
             None => (builtin_through(&self.symbol), true),
         }
+    }
+
+    /// The pairs to store as the definition's own: those it shows ([`FunctionDef::through_effective`]),
+    /// kept as written for a kind that does not pass the current.
+    pub fn own_through(&self) -> String {
+        self.through.clone().unwrap_or_else(|| self.through_effective().0.to_string())
     }
 }
 
@@ -253,7 +258,7 @@ const ROWS: &[Row] = {
 /// Pairs of connection points the current passes through ([`FunctionDef::through`]) of
 /// built-in definitions: a direct energy meter carries the current of its conductors, a
 /// transformer-rated one only takes the secondary currents of its transformers.
-const THROUGH: &[(&str, &str)] = &[("fn.energy_meter", "1:2 3:4 5:6 N:N'")];
+const THROUGH: &[(&str, &str)] = &[("fn.energy_meter", "1:2 3:4 5:6 N:N'"), ("fn.energy_meter_ct", "")];
 
 /// The pairs of the built-in definition of a symbol.
 fn builtin_through(symbol: &str) -> &'static str {
@@ -285,16 +290,24 @@ pub fn through_points(prj: &Project, d: &FunctionDef) -> Vec<String> {
 /// Pairs of connection points the current passes through as written by the user (`1:2 3:4`,
 /// separated by blanks, commas or semicolons) in the stored form `1:2 3:4`; refused: a
 /// pair that is not two designations joined by one `:`, a connection point not among
-/// `points` (any when empty).
+/// `points` (any when empty), a pair of one point and a point in two pairs.
 pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
     let mut out = Vec::new();
+    let mut seen = Vec::new();
     for t in through_tokens(text) {
         let mut sides = t.split(':');
         match (sides.next(), sides.next(), sides.next()) {
             (Some(a), Some(b), None) if !a.is_empty() && !b.is_empty() => {
                 if let Some(p) = [a, b].into_iter().find(|p| !points.is_empty() && !points.iter().any(|q| q == p)) {
-                    return Err(tr_fmt!("There is no connection point {}", p));
+                    return Err(tr_fmt!("The pairs the current passes through name connection point {}, which the definition does not have", p));
                 }
+                if a == b {
+                    return Err(tr_fmt!("A pair the current passes through joins connection point {} to itself", a));
+                }
+                if let Some(p) = [a, b].into_iter().find(|p| seen.contains(p)) {
+                    return Err(tr_fmt!("Connection point {} is in more than one pair the current passes through", p));
+                }
+                seen.extend([a, b]);
                 out.push(t);
             }
             _ => return Err(tr("Write each pair of connection points the current passes through as 1:2, the pairs separated by blanks").into()),
@@ -303,30 +316,26 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
     Ok(out.join(" "))
 }
 
-/// The pairs of a definition as they stand after its symbol, connection points or kind
-/// changed: inherited ones (`None`) follow the symbol; explicit ones, none included, stay
-/// and are refused where they no longer fit `points` ([`through_points`]); a kind that does
-/// not pass the current ([`passes_through`]) clears them to none.
+/// The pairs of a definition in their stored form, refused where they no longer fit `points`
+/// ([`through_points`]); inherited ones (`None`) follow the symbol it is placed on. A kind
+/// that does not pass the current ([`passes_through`]) keeps them as written, unused.
 pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String>, String> {
     if !passes_through(d.kind) {
-        return Ok(d.through.as_ref().map(|_| String::new()));
+        return Ok(d.through.clone());
     }
     d.through.as_deref().map(|t| check_through(t, points)).transpose()
 }
 
 /// The pairs of `d`, edited from `base` (the definition it was, or the one it is derived from):
 /// pairs left as `base` had them, those of the built-in definition of its symbol, follow a
-/// new symbol or new connection points (inherited); then [`refit_through`] refuses explicit
-/// pairs that no longer fit.
-pub fn follow_through(prj: &Project, base: &FunctionDef, d: &mut FunctionDef) -> Result<(), String> {
+/// new symbol or new connection points as that symbol's built-in pairs. Pairs that no
+/// longer fit are left to the caller ([`refit_through`]).
+pub fn follow_through(base: &FunctionDef, d: &mut FunctionDef) {
     let moved = d.symbol != base.symbol || d.pins != base.pins;
-    let builtin_pairs = base.through.as_deref().is_some_and(|t| !t.is_empty() && t == builtin_through(&base.symbol));
+    let builtin_pairs = base.through.as_deref().is_none_or(|t| t == builtin_through(&base.symbol));
     if moved && builtin_pairs && d.through == base.through {
-        d.through = None;
+        d.through = Some(builtin_through(&d.symbol).into());
     }
-    // Refused pairs stay as written: the caller refuses the edit or marks them.
-    d.through = refit_through(d, &through_points(prj, d))?;
-    Ok(())
 }
 
 /// The built-in function definitions.
@@ -426,7 +435,11 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
-    d.through = refit_through(&d, &through_points(prj, &d))?;
+    // Pairs that no longer fit stay as written, marked where shown; the command refuses an
+    // edit that sets or moves them (`define_function`).
+    if let Ok(t) = refit_through(&d, &through_points(prj, &d)) {
+        d.through = t;
+    }
     let old = prj.property_db.functions.iter().find(|x| x.key == d.key).map(|x| &x.defaults);
     for k in d.defaults.keys() {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
@@ -463,7 +476,7 @@ pub fn derive(prj: &Project, from: &FunctionDef) -> FunctionDef {
         n += 1;
         key = format!("{base}_{n}");
     }
-    FunctionDef { key, name: from.title(), builtin: false, ..from.clone() }
+    FunctionDef { key, name: from.title(), builtin: false, through: Some(from.own_through()), ..from.clone() }
 }
 
 /// Removes a project definition; symbols using it go back to their default one.

@@ -29,6 +29,7 @@ A let line is a variable, not an element	O linie let este o variabilă, nu un el
 A letter code has the letters A to Z only: {}	Un cod de litere conține doar literele de la A la Z: {}
 A name expected at the end of the program	Se așteaptă un nume la sfârșitul programului
 A name expected instead of {}	Se așteaptă un nume în loc de {}
+A pair the current passes through joins connection point {} to itself	O pereche prin care trece curentul leagă punctul de conexiune {} de el însuși
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Punctul de definire a co
 Connection definitions	Definiții de conexiune
 Connection list	Listă de conexiuni
 Connection point descriptions	Descrieri ale punctelor de conexiune
+Connection point {} is in more than one pair the current passes through	Punctul de conexiune {} apare în mai multe perechi prin care trece curentul
 Connection point {} is not on the {} mm grid.	Punctul de conexiune {} nu se află pe grila de {} mm.
 Connection point {} lies on another one.	Punctul de conexiune {} se suprapune peste altul.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Simbolul de conexiune de pe pagina {} cablează conexiunea sa în buclă: simbolurile conexiunii îi dau mai multe fire decât au nevoie aparatele sale
@@ -1994,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Pagina {} trebuie să fie în {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Paginile desenate manual cu dispozitivele lor; fără pagini de raport, modele de găurire sau vederi de model
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
+The pairs the current passes through name connection point {}, which the definition does not have	Perechile prin care trece curentul numesc punctul de conexiune {}, pe care definiția nu îl are
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
@@ -2032,7 +2035,6 @@ The subproject needs a name	Subproiectul necesită un nume
 The symbol has no connection points.	Simbolul nu are puncte de conexiune.
 The symbol has no name.	Simbolul nu are nume.
 The workbook has no sheet	Registrul de lucru nu are nicio foaie
-There is no connection point {}	Nu există punctul de conectare {}
 There is no element at place {}	Nu există niciun element la poziția {}
 Thermal overload relay	Releu termic de suprasarcină
 Thermal overload relay 1-pole	Releu termic de suprasarcină monopolar

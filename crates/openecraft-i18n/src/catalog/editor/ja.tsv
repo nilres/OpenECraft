@@ -3028,6 +3028,7 @@ inherited	継承
 inherited from region {}	領域 {} から継承
 inherited from structure box {}	構造ボックス {} から継承
 inherited from the page	ページから継承
+inherited from the symbol	シンボルから継承
 inherited: {}	継承: {}
 kW	kW
 known	既知

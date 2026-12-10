@@ -3075,6 +3075,7 @@ inherited	zděděno
 inherited from region {}	zděděno z oblasti {}
 inherited from structure box {}	zděděno z rámečku struktury {}
 inherited from the page	zděděno ze stránky
+inherited from the symbol	zděděno ze symbolu
 inherited: {}	zděděno: {}
 kW	kW
 known	známá

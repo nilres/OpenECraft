@@ -3751,6 +3751,7 @@ inherited	geerbt	hérité	heredado
 inherited from region {}	von der Region {} geerbt	hérité de la région {}	heredado de la región {}
 inherited from structure box {}	vom Strukturkasten {} geerbt	hérité du cadre de structure {}	heredado del recuadro de estructura {}
 inherited from the page	von der Seite geerbt	hérité de la page	heredado de la página
+inherited from the symbol	vom Symbol geerbt	hérité du symbole	heredado del símbolo
 inherited: {}	geerbt: {}	hérité : {}	heredado: {}
 kW	kW	kW	kW
 kWp	kWp	kWc	kWp

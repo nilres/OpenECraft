@@ -29,6 +29,7 @@ A let line is a variable, not an element	Bir let satırı bir değişkendir, ö�
 A letter code has the letters A to Z only: {}	Bir harf kodu yalnızca A ile Z arasındaki harflerden oluşur: {}
 A name expected at the end of the program	Programın sonunda bir ad bekleniyor
 A name expected instead of {}	{} yerine bir ad bekleniyor
+A pair the current passes through joins connection point {} to itself	Akımın geçtiği bir çift, {} bağlantı noktasını kendisine bağlıyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	{} sayfasındaki bağlan
 Connection definitions	Bağlantı tanımları
 Connection list	Bağlantı listesi
 Connection point descriptions	Bağlantı noktası açıklamaları
+Connection point {} is in more than one pair the current passes through	{} bağlantı noktası, akımın geçtiği birden fazla çiftte yer alıyor
 Connection point {} is not on the {} mm grid.	Bağlantı noktası {}, {} mm ızgarasında değil.
 Connection point {} lies on another one.	Bağlantı noktası {} başka bir noktanın üzerinde.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sayfa {} üzerindeki bağlantı sembolü bağlantısını döngü halinde bağlıyor: bağlantının sembolleri ona cihazlarının gerektirdiğinden fazla tel veriyor
@@ -1993,6 +1995,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	{} sayfası {} dosyasına aittir
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Elle çizilen sayfalar ve cihazları; rapor sayfaları, delik desenleri veya model görünümleri yok
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
+The pairs the current passes through name connection point {}, which the definition does not have	Akımın geçtiği çiftler, tanımda olmayan {} bağlantı noktasını içeriyor
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
 The part {} belongs in {}	{} parçası {} dosyasına aittir
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
@@ -2031,7 +2034,6 @@ The subproject needs a name	Alt proje için bir ad gerekli
 The symbol has no connection points.	Sembolün bağlantı noktası yok.
 The symbol has no name.	Sembolün adı yok.
 The workbook has no sheet	Çalışma kitabında sayfa yok
-There is no connection point {}	{} bağlantı noktası mevcut değil
 There is no element at place {}	{} konumunda öğe yok
 Thermal overload relay	Termik aşırı yük rölesi
 Thermal overload relay 1-pole	Termik aşırı yük rölesi 1 kutuplu

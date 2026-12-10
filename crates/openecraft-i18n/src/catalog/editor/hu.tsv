@@ -3074,6 +3074,7 @@ inherited	öröklött
 inherited from region {}	a(z) {} tartománytól öröklött
 inherited from structure box {}	a(z) {} struktúrakerettől öröklött
 inherited from the page	az oldaltól öröklött
+inherited from the symbol	a szimbólumtól öröklött
 inherited: {}	öröklött: {}
 kW	kW
 known	ismert

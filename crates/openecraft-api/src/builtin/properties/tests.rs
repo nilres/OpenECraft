@@ -228,17 +228,26 @@ fn function_definitions_are_defined_and_assigned() {
     let m = run(&mut s, "define_function", json!({ "key": "user.meter", "from": "fn.energy_meter", "through": "1:2, 3:4;N:N'" })).unwrap();
     assert_eq!(m["through"], "1:2 3:4 N:N'");
     assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "through": "1:2:3" })).is_err());
-    // Another symbol without pairs passed: those of its built-in definition, inherited.
+    // Another symbol without pairs passed: those of its built-in definition, stored as its own.
     let sl = run(&mut s, "define_function", json!({ "key": "user.sl", "from": "fn.energy_meter", "symbol": "sl_meter" })).unwrap();
-    assert_eq!(sl["through_inherited"], true, "{sl}");
+    assert_eq!((sl["through"].as_str(), sl["through_inherited"].as_bool()), (Some("1:2 3:4 5:6 N:N'"), Some(false)), "{sl}");
     let ct = run(&mut s, "define_function", json!({ "key": "user.ct", "from": "fn.energy_meter", "symbol": "kwh3_ct" })).unwrap();
-    assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(true)), "{ct}");
+    assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(false)), "{ct}");
     assert!(run(&mut s, "define_function", json!({ "key": "user.ct", "through": "1:2" })).is_err(), "kwh3_ct has no 1 and 2");
+    // A new definition without a base stores none of its own.
+    let fresh = run(&mut s, "define_function", json!({ "key": "user.fresh", "name": "Fresh" })).unwrap();
+    assert_eq!((fresh["through"].as_str(), fresh["through_inherited"].as_bool()), (Some(""), Some(false)), "{fresh}");
     // Pairs of a project definition stay with another symbol: none too, refused where they no longer fit.
     run(&mut s, "define_function", json!({ "key": "user.none", "from": "fn.energy_meter", "through": "" })).unwrap();
     let none = run(&mut s, "define_function", json!({ "key": "user.none", "symbol": "kwh3_ct" })).unwrap();
     assert_eq!((none["through"].as_str(), none["through_inherited"].as_bool()), (Some(""), Some(false)), "{none}");
-    assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "symbol": "kwh3_ct" })).unwrap_err().contains("no connection point"));
+    let e = run(&mut s, "define_function", json!({ "key": "user.meter", "symbol": "kwh3_ct" })).unwrap_err();
+    assert!(e.contains("passes through") && e.contains("connection point 1"), "{e}");
+    // Pairs stored before that no longer fit stay through other edits and a copy.
+    s.project_mut().unwrap().property_db.functions.iter_mut().find(|d| d.key == "user.meter").unwrap().pins = "L1 L1' N N'".into();
+    run(&mut s, "define_function", json!({ "key": "user.meter", "description": "x" })).unwrap();
+    let copy = run(&mut s, "define_function", json!({ "key": "user.meter_copy", "from": "user.meter" })).unwrap();
+    assert_eq!(copy["through"], "1:2 3:4 N:N'");
 
     let a = run(&mut s, "assign_function_definition", json!({ "id": id, "function": "user.pump_motor" })).unwrap();
     assert_eq!((a["function"].as_str(), a["scheme"].as_str()), (Some("user.pump_motor"), Some("Motor data")));

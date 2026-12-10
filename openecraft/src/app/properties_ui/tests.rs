@@ -375,14 +375,14 @@ fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_d
     let pane = functions::get(&session.prj, &st.function).unwrap();
     let command = functions::get(&session.prj, "user.by_command").unwrap();
     assert_eq!((pane.through.as_deref(), pane.through_effective()), (command.through.as_deref(), command.through_effective()));
-    assert_eq!(pane.through_effective(), ("1:2 3:4 5:6 N:N'", true));
+    assert_eq!(pane.through_effective(), ("1:2 3:4 5:6 N:N'", false));
     // Pairs of the built-in definition follow the new symbol in the pane too; pairs that no longer fit are refused.
     one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));
     let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
     def.symbol = "kwh3_ct".into();
     open_edit(&mut session, Edit::Function(def.clone())).unwrap();
     session.commit(true);
-    assert_eq!(functions::get(&session.prj, &st.function).unwrap().through_effective(), ("", true));
+    assert_eq!(functions::get(&session.prj, &st.function).unwrap().through_effective(), ("", false));
     let mut own = functions::get(&session.prj, &st.function).unwrap().clone();
     own.symbol = "kwh3".into();
     own.through = Some("1:2".into());
@@ -398,7 +398,7 @@ fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_d
 }
 
 #[test]
-fn a_kind_that_does_not_pass_the_current_clears_the_pairs_and_derives_again() {
+fn a_kind_that_does_not_pass_the_current_keeps_the_pairs_unused_until_it_passes_again() {
     let (mut session, mut st) = (session(), PropertiesUi::default());
     one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));
     let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
@@ -407,11 +407,17 @@ fn a_kind_that_does_not_pass_the_current_clears_the_pairs_and_derives_again() {
     open_edit(&mut session, Edit::Function(def)).unwrap();
     session.commit(true);
     let heater = st.function.clone();
-    assert_eq!(functions::get(&session.prj, &heater).unwrap().through.as_deref(), Some(""));
+    let stored = functions::get(&session.prj, &heater).unwrap().clone();
+    assert_eq!((stored.through.as_deref(), stored.through_pairs("kwh3").count()), (Some("1:2 3:4 5:6 N:N'"), 0));
     one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction(heater.clone()));
     let args = serde_json::json!({ "key": heater, "name": "Heater with a meter's symbol" });
     openecraft_panes::app::plugins_ui::run_named(&mut session, &plugins(), "define_function", args).unwrap();
-    assert_eq!(functions::get(&session.prj, &heater).unwrap().name, "Heater with a meter's symbol");
+    // Back to a meter: the pairs apply again.
+    let mut def = functions::get(&session.prj, &heater).unwrap().clone();
+    def.kind = openecraft_parts::FnKind::Meter;
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    assert_eq!(functions::get(&session.prj, &heater).unwrap().through_pairs("kwh3").count(), 4);
 }
 
 #[test]
@@ -432,6 +438,11 @@ fn connection_points_typed_over_explicit_pairs_are_kept_letter_by_letter() {
     let def = functions::get(&session.prj, &st.function).unwrap().clone();
     assert_eq!((def.pins.as_str(), def.through.as_deref()), (typed, Some("1:2 N:N'")));
     assert!(functions::refit_through(&def, &functions::through_points(&session.prj, &def)).is_err(), "marked by the field");
+    // Pairs that no longer fit do not stop a copy.
+    let stale = st.function.clone();
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction(stale.clone()));
+    assert_eq!(functions::get(&session.prj, &st.function).unwrap().through.as_deref(), Some("1:2 N:N'"));
+    st.function = stale;
     // Rewritten for the new points: valid again.
     let mut def = def;
     def.through = Some("L:L' N:N'".into());

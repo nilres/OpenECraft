@@ -29,6 +29,7 @@ A let line is a variable, not an element	Wiersz let to zmienna, a nie element
 A letter code has the letters A to Z only: {}	Kod literowy zawiera tylko litery od A do Z: {}
 A name expected at the end of the program	Na końcu programu oczekiwano nazwy
 A name expected instead of {}	Oczekiwano nazwy zamiast {}
+A pair the current passes through joins connection point {} to itself	Para, przez którą przepływa prąd, łączy punkt połączenia {} z nim samym
 A pipe run turns at right angles	Trasa rurociągu skręca pod kątem prostym
 A plot boundary has at least three corners	Granica działki ma co najmniej trzy narożniki
 A port cannot be connected to itself	Portu nie można połączyć z nim samym
@@ -312,6 +313,7 @@ Connection definition point on page {} is not on a wire	Punkt definicji połącz
 Connection definitions	Definicje połączeń
 Connection list	Lista połączeń
 Connection point descriptions	Opisy punktów połączeń
+Connection point {} is in more than one pair the current passes through	Punkt połączenia {} występuje w więcej niż jednej parze, przez którą przepływa prąd
 Connection point {} is not on the {} mm grid.	Punkt połączenia {} nie leży na siatce {} mm.
 Connection point {} lies on another one.	Punkt połączenia {} leży na innym.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol połączenia na stronie {} łączy swoje połączenie w pętlę: symbole połączenia dają mu więcej przewodów, niż potrzebują jego urządzenia
@@ -2011,6 +2013,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Strona {} należy do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
+The pairs the current passes through name connection point {}, which the definition does not have	Pary, przez które przepływa prąd, wskazują punkt połączenia {}, którego definicja nie ma
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The part {} belongs in {}	Artykuł {} należy do {}
 The plot boundary crosses itself	Granica działki przecina samą siebie
@@ -2049,7 +2052,6 @@ The subproject needs a name	Podprojekt wymaga nazwy
 The symbol has no connection points.	Symbol nie ma punktów połączeń.
 The symbol has no name.	Symbol nie ma nazwy.
 The workbook has no sheet	Skoroszyt nie ma arkusza
-There is no connection point {}	Nie ma punktu przyłączeniowego {}
 There is no element at place {}	Na pozycji {} nie ma elementu
 Thermal overload relay	Przekaźnik termiczny
 Thermal overload relay 1-pole	Przekaźnik przeciążeniowy termiczny 1-biegunowy

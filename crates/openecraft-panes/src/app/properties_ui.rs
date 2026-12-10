@@ -541,7 +541,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
             ui.label(tr("Symbol"));
             ui.label(prj.symbol(&d.symbol).map(|s| tr(s.name)).unwrap_or(""));
             ui.end_row();
-            if !d.through_effective().0.is_empty() {
+            if functions::passes_through(d.kind) {
                 ui.label(tr("Current passes through"));
                 through_label(ui, &d);
                 ui.end_row();
@@ -591,10 +591,14 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
         ui.label(tr("Connection points"));
         ui.text_edit_singleline(&mut def.pins).on_hover_text(tr("Designations separated by blanks; empty: those of the symbol"));
         ui.end_row();
-        ui.label(tr("Current passes through"));
-        let points = functions::through_points(prj, &def);
-        ui.horizontal(|ui| through_field(ui, &mut def, &points));
-        ui.end_row();
+        // Only meters and generic functions pass the current (`functions::passes_through`);
+        // pairs of another kind stay stored, unused, until the kind passes it again.
+        if functions::passes_through(def.kind) {
+            ui.label(tr("Current passes through"));
+            let points = functions::through_points(prj, &def);
+            ui.horizontal(|ui| through_field(ui, &mut def, &points));
+            ui.end_row();
+        }
         ui.label(tr("Placement scheme"));
         let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
         egui::ComboBox::from_id_salt("fn_scheme").selected_text(shown).show_ui(ui, |ui| {
@@ -1116,7 +1120,10 @@ pub fn open_edit(session: &mut Session, edit: Edit) -> Result<(), String> {
             let at = after.functions.iter().position(|d| d.key == def.key).ok_or_else(stale)?;
             // The rules of `define_function`, but pairs that no longer fit stay while the symbol or
             // the points are typed: the field marks them.
-            functions::follow_through(&session.prj, &after.functions[at], &mut def).ok();
+            functions::follow_through(&after.functions[at], &mut def);
+            if let Ok(t) = functions::refit_through(&def, &functions::through_points(&session.prj, &def)) {
+                def.through = t;
+            }
             after.functions[at] = def;
         }
         Edit::Scheme(scheme) => {
@@ -1300,18 +1307,18 @@ fn through_field(ui: &mut egui::Ui, def: &mut FunctionDef, points: &[String]) {
         r.on_hover_text(e);
     }
     if inherited {
-        ui.weak(tr("inherited"));
+        ui.weak(tr("inherited from the symbol"));
     }
 }
 
 /// The pairs a definition's current passes through, marked where inherited from the
-/// built-in definition of its symbol.
+/// built-in definition of the symbol it is placed on.
 fn through_label(ui: &mut egui::Ui, d: &FunctionDef) {
     let (text, inherited) = d.through_effective();
     ui.horizontal(|ui| {
         ui.label(text);
         if inherited {
-            ui.weak(tr("inherited"));
+            ui.weak(tr("inherited from the symbol"));
         }
     });
 }

@@ -26,6 +26,7 @@ A let line is a variable, not an element	let 줄은 요소가 아니라 변수�
 A letter code has the letters A to Z only: {}	문자 코드에는 A부터 Z까지의 문자만 쓸 수 있습니다: {}
 A name expected at the end of the program	프로그램 끝에 이름이 필요합니다
 A name expected instead of {}	{} 대신 이름이 필요합니다
+A pair the current passes through joins connection point {} to itself	전류가 통과하는 쌍이 연결 지점 {}을(를) 자기 자신과 연결합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
@@ -295,6 +296,7 @@ Connection definition point on page {} is not on a wire	페이지 {}의 연결 �
 Connection definitions	연결 정의
 Connection list	연결 목록
 Connection point descriptions	연결 지점 설명
+Connection point {} is in more than one pair the current passes through	연결 지점 {}이(가) 전류가 통과하는 둘 이상의 쌍에 있습니다
 Connection point {} is not on the {} mm grid.	연결 지점 {0}이(가) {1}mm 그리드에 있지 않습니다.
 Connection point {} lies on another one.	연결 지점 {}이(가) 다른 연결 지점과 겹칩니다.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	페이지 {}의 연결 기호가 연결을 고리 모양으로 배선합니다: 연결의 기호가 장치에 필요한 것보다 많은 전선을 만듭니다
@@ -1921,6 +1923,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	페이지 {}은(는) {}에 있어야 합니다
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	직접 그린 페이지와 해당 장치. 보고서 페이지, 드릴 패턴, 모델 뷰 없음
 The pages were changed after the submission; submit the revision again	제출 후 페이지가 변경되었습니다. 개정을 다시 제출하세요
+The pairs the current passes through name connection point {}, which the definition does not have	전류가 통과하는 쌍에 정의에 없는 연결 지점 {}이(가) 있습니다
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
 The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
@@ -1956,7 +1959,6 @@ The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
 The symbol has no connection points.	심볼에 연결 지점이 없습니다.
 The symbol has no name.	심볼에 이름이 없습니다.
 The workbook has no sheet	통합 문서에 시트가 없습니다
-There is no connection point {}	연결 지점 {}이(가) 없습니다
 There is no element at place {}	위치 {}에 요소가 없습니다
 Thermal overload relay	열동형 과부하 계전기
 Thermal overload relay 1-pole	열동형 과부하 릴레이 1극

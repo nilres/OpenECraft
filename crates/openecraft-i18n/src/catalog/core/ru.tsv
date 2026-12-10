@@ -29,6 +29,7 @@ A let line is a variable, not an element	Строка let — это перем�
 A letter code has the letters A to Z only: {}	Буквенный код содержит только буквы от A до Z: {}
 A name expected at the end of the program	В конце программы ожидается имя
 A name expected instead of {}	Вместо {} ожидается имя
+A pair the current passes through joins connection point {} to itself	Пара, через которую проходит ток, соединяет точку подключения {} саму с собой
 A pipe run turns at right angles	Трасса трубопровода поворачивает под прямым углом
 A plot boundary has at least three corners	Граница участка имеет не менее трёх углов
 A port cannot be connected to itself	Порт нельзя соединить с самим собой
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Точка опреде�
 Connection definitions	Определения соединений
 Connection list	Список соединений
 Connection point descriptions	Описания точек подключения
+Connection point {} is in more than one pair the current passes through	Точка подключения {} входит более чем в одну пару, через которую проходит ток
 Connection point {} is not on the {} mm grid.	Точка подключения {} не лежит на сетке {} мм.
 Connection point {} lies on another one.	Точка подключения {} лежит на другой.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Символ соединения на странице {} соединяет своё соединение в петлю: символы соединения дают ему больше проводов, чем нужно его устройствам
@@ -1994,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Страница {} должна быть в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Листы, нарисованные вручную, с их устройствами; без листов отчётов, схем сверления и видов модели
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
+The pairs the current passes through name connection point {}, which the definition does not have	Пары, через которые проходит ток, называют точку подключения {}, которой нет в определении
 The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The part {} belongs in {}	Изделие {} должно быть в {}
 The plot boundary crosses itself	Граница участка пересекает сама себя
@@ -2032,7 +2035,6 @@ The subproject needs a name	Для подпроекта требуется им�
 The symbol has no connection points.	У символа нет точек подключения.
 The symbol has no name.	У символа нет имени.
 The workbook has no sheet	В книге нет листа
-There is no connection point {}	Точки подключения {} нет
 There is no element at place {}	На позиции {} нет элемента
 Thermal overload relay	Тепловое реле перегрузки
 Thermal overload relay 1-pole	Тепловое реле перегрузки 1-полюсное

@@ -29,6 +29,7 @@ A let line is a variable, not an element	Řádek let je proměnná, ne prvek
 A letter code has the letters A to Z only: {}	Písmenný kód obsahuje jen písmena A až Z: {}
 A name expected at the end of the program	Na konci programu se očekává název
 A name expected instead of {}	Místo {} se očekává název
+A pair the current passes through joins connection point {} to itself	Pár, kterým prochází proud, spojuje přípojný bod {} se sebou samým
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Bod definice spojení na
 Connection definitions	Definice spojení
 Connection list	Seznam spojení
 Connection point descriptions	Popisy přípojných bodů
+Connection point {} is in more than one pair the current passes through	Přípojný bod {} je ve více než jednom páru, kterým prochází proud
 Connection point {} is not on the {} mm grid.	Přípojný bod {} neleží na rastru {} mm.
 Connection point {} lies on another one.	Přípojný bod {} leží na jiném.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Symbol spojení na straně {} zapojuje své spojení ve smyčce: symboly spojení mu dávají více vodičů, než jeho přístroje potřebují
@@ -1041,7 +1043,7 @@ Megawatt	Megawatt
 Megawatt-hour	Megawatthodina
 Message levels	Úrovně hlášení
 Metal cable carrier	Kovová kabelová nosná konstrukce
-Meter	Elektroměr
+Meter	Měřidlo
 Meters, current transformers and drives in the main circuit	Měřicí přístroje, transformátory proudu a pohony v silovém obvodu
 Metre	Metr
 Metric horsepower	Koňská síla (metrická)
@@ -1994,6 +1996,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Stránka {} patří do {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
+The pairs the current passes through name connection point {}, which the definition does not have	Páry, kterými prochází proud, uvádějí přípojný bod {}, který definice nemá
 The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The part {} belongs in {}	Artikl {} patří do {}
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
@@ -2032,7 +2035,6 @@ The subproject needs a name	Podprojekt potřebuje název
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
 The symbol has no name.	Symbol nemá název.
 The workbook has no sheet	Sešit nemá žádný list
-There is no connection point {}	Přípojný bod {} neexistuje
 There is no element at place {}	Na pozici {} není žádný prvek
 Thermal overload relay	Tepelné nadproudové relé
 Thermal overload relay 1-pole	Tepelné nadproudové relé 1pólové

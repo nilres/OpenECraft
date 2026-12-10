@@ -3024,6 +3024,7 @@ inherited	상속됨
 inherited from region {}	영역 {}에서 상속됨
 inherited from structure box {}	구조 박스 {}에서 상속됨
 inherited from the page	페이지에서 상속됨
+inherited from the symbol	심볼에서 상속됨
 inherited: {}	상속됨: {}
 kW	kW
 known	알려짐

@@ -29,6 +29,7 @@ A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
 A letter code has the letters A to Z only: {}	Kirjaintunnus sisältää vain kirjaimia A:sta Z:aan: {}
 A name expected at the end of the program	Ohjelman lopussa odotetaan nimeä
 A name expected instead of {}	Odotetaan nimeä eikä {}
+A pair the current passes through joins connection point {} to itself	Pari, jonka läpi virta kulkee, yhdistää liitäntäpisteen {} itseensä
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
@@ -309,6 +310,7 @@ Connection definition point on page {} is not on a wire	Yhteyden määrityspiste
 Connection definitions	Yhteysmäärittelyt
 Connection list	Yhteysluettelo
 Connection point descriptions	Liitäntäpisteiden kuvaukset
+Connection point {} is in more than one pair the current passes through	Liitäntäpiste {} on useammassa kuin yhdessä parissa, jonka läpi virta kulkee
 Connection point {} is not on the {} mm grid.	Liitäntäpiste {} ei ole {} mm:n ruudukossa.
 Connection point {} lies on another one.	Liitäntäpiste {} on toisen päällä.
 Connection symbol on page {} wires its connection in a loop: the symbols of the connection give it more wires than its devices need	Sivun {} liitossymboli johdottaa liitoksensa silmukaksi: liitoksen symbolit antavat sille enemmän johtimia kuin sen laitteet tarvitsevat
@@ -1996,6 +1998,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Sivu {} kuuluu tiedostoon {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Käsin piirretyt sivut laitteineen; ei raporttisivuja, porauskuvioita eikä mallinäkymiä
 The pages were changed after the submission; submit the revision again	Sivuja muutettiin lähettämisen jälkeen; lähetä revisio uudelleen
+The pairs the current passes through name connection point {}, which the definition does not have	Parit, joiden läpi virta kulkee, nimeävät liitäntäpisteen {}, jota määrittelyllä ei ole
 The part numbers {} differ only in case	Osanumerot {} eroavat vain kirjainkoolta
 The part {} belongs in {}	Osa {} kuuluu tiedostoon {}
 The plot boundary crosses itself	Tontin raja leikkaa itsensä
@@ -2034,7 +2037,6 @@ The subproject needs a name	Aliprojekti tarvitsee nimen
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no name.	Symbolilla ei ole nimeä.
 The workbook has no sheet	Työkirjassa ei ole taulukkoa
-There is no connection point {}	Liitäntäpistettä {} ei ole
 There is no element at place {}	Kohdassa {} ei ole elementtiä
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen

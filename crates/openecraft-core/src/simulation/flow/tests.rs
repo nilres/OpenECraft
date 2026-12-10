@@ -134,6 +134,14 @@ fn the_current_passes_a_meter_of_an_older_derived_definition() {
     assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
 }
 
+/// A kwh3 given the built-in measuring instrument: the pairs of the kwh3 apply (#644).
+#[test]
+fn the_current_passes_a_kwh3_given_another_built_in_meter_definition() {
+    let (k, wires) = behind_a_meter(Some("fn.meter"));
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}
+
 /// Renamed designations of the meter: the pairs still name its connection points.
 #[test]
 fn the_current_passes_a_meter_with_renamed_designations() {

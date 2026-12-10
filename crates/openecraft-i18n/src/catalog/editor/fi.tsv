@@ -3118,6 +3118,7 @@ inherited	peritty
 inherited from region {}	peritty alueelta {}
 inherited from structure box {}	peritty rakennelaatikosta {}
 inherited from the page	peritty sivulta
+inherited from the symbol	peritty symbolista
 inherited: {}	peritty: {}
 kW	kW
 known	tunnettu

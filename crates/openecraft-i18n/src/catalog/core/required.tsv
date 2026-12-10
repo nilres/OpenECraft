@@ -50,6 +50,7 @@ A link joins building entries of two different rooms	Eine Verbindung verbindet G
 A link joins two building entries	Eine Verbindung verbindet zwei Gebäudeeinführungen	Une liaison relie deux entrées de bâtiment	Un enlace une dos entradas de edificio
 A name expected at the end of the program	Am Ende des Programms wird ein Name erwartet	Un nom est attendu à la fin du programme	Se espera un nombre al final del programa
 A name expected instead of {}	Statt {} wird ein Name erwartet	Un nom est attendu à la place de {}	Se espera un nombre en lugar de {}
+A pair the current passes through joins connection point {} to itself	Ein Paar, durch das der Strom fließt, verbindet den Anschlusspunkt {} mit sich selbst	Une paire que le courant traverse relie le point de connexion {} à lui-même	Un par que atraviesa la corriente une el punto de conexión {} consigo mismo
 A paper space layout per page (AutoCAD 2004) instead of the pages side by side in model space	Ein Papierbereichs-Layout je Seite (AutoCAD 2004) statt der Seiten nebeneinander im Modellbereich	Une présentation de l'espace papier par page (AutoCAD 2004) au lieu des pages côte à côte dans l'espace objet	Una presentación del espacio papel por página (AutoCAD 2004) en lugar de las páginas una junto a otra en el espacio modelo
 A pipe run turns at right angles	Eine Rohrtrasse knickt im rechten Winkel ab	Un chemin de tuyauterie tourne à angle droit	Un recorrido de tuberías gira en ángulo recto
 A plot boundary has at least three corners	Eine Grundstücksgrenze hat mindestens drei Ecken	Une limite de terrain a au moins trois sommets	Un límite de parcela tiene al menos tres esquinas
@@ -400,6 +401,7 @@ Connection definition point on page {} is not on a wire	Verbindungsdefinitionspu
 Connection definitions	Verbindungsdefinitionen	Définitions de connexion	Definiciones de conexión
 Connection list	Verbindungsliste	Liste des liaisons	Lista de conexiones
 Connection point descriptions	Anschlussbeschreibungen	Descriptions des points de connexion	Descripciones de los puntos de conexión
+Connection point {} is in more than one pair the current passes through	Der Anschlusspunkt {} steht in mehr als einem Paar, durch das der Strom fließt	Le point de connexion {} figure dans plus d'une paire que le courant traverse	El punto de conexión {} está en más de un par que atraviesa la corriente
 Connection point {} is not on the {} mm grid.	Anschlusspunkt {} liegt nicht auf dem {}-mm-Raster.	Le point de connexion {} n'est pas sur la grille de {} mm.	El punto de conexión {} no está en la cuadrícula de {} mm.
 Connection point {} lies on another one.	Anschlusspunkt {} liegt auf einem anderen.	Le point de connexion {} est superposé à un autre.	El punto de conexión {} coincide con otro.
 Connection scope	Verbindungsbereich	Portée de connexion	Ámbito de conexión
@@ -2380,6 +2382,7 @@ The page template {} comes from the standard {}: to change the project's own, re
 The page {} belongs in {}	Die Seite {} gehört in {}	La page {} va dans {}	La página {} va en {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Die von Hand gezeichneten Seiten mit ihren Betriebsmitteln; keine Auswertungsseiten, Bohrbilder oder Modellansichten	Les pages dessinées à la main avec leurs appareils ; ni pages de rapport, ni plans de perçage, ni vues du modèle	Las páginas dibujadas a mano con sus dispositivos; sin páginas de informe, patrones de taladrado ni vistas de modelo
 The pages were changed after the submission; submit the revision again	Die Seiten wurden nach dem Einreichen geändert; reichen Sie die Revision erneut ein	Les pages ont été modifiées après la soumission ; soumettez à nouveau la révision	Las páginas se cambiaron tras el envío; envíe la revisión de nuevo
+The pairs the current passes through name connection point {}, which the definition does not have	Die Paare, durch die der Strom fließt, nennen den Anschlusspunkt {}, den die Definition nicht hat	Les paires que le courant traverse nomment le point de connexion {}, que la définition n'a pas	Los pares que atraviesa la corriente nombran el punto de conexión {}, que la definición no tiene
 The part numbers {} differ only in case	Die Artikelnummern {} unterscheiden sich nur in der Groß-/Kleinschreibung	Les numéros d'article {} ne diffèrent que par la casse	Los números de artículo {} solo difieren en mayúsculas y minúsculas
 The part {} belongs in {}	Der Artikel {} gehört in {}	L'article {} va dans {}	El artículo {} va en {}
 The pattern of a property cannot use the flag x: {}	Das Muster einer Eigenschaft kann das Flag x nicht verwenden: {}	Le modèle d'une propriété ne peut pas utiliser l'indicateur x : {}	El patrón de una propiedad no puede usar el indicador x: {}
@@ -2442,7 +2445,6 @@ The table must be the name of a table or a list of pairs	Die Tabelle muss der Na
 The value is longer than {} characters	Der Wert ist länger als {} Zeichen	La valeur est plus longue que {} caractères	El valor es más largo que {} caracteres
 The value {} is in the replacement table {} twice	Der Wert {} steht zweimal in der Ersetzungstabelle {}	La valeur {} figure deux fois dans la table de remplacement {}	El valor {} aparece dos veces en la tabla de sustitución {}
 The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de feuille	El libro no tiene ninguna hoja
-There is no connection point {}	Es gibt keinen Anschlusspunkt {}	Il n'y a pas de point de connexion {}	No existe el punto de conexión {}
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja

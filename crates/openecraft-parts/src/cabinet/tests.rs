@@ -70,6 +70,17 @@ fn modules_come_from_the_part_data_or_the_width() {
 }
 
 #[test]
+fn breaking_capacities_are_read_in_ka_or_a() {
+    for (text, ka) in [("10 kA", 10.0), ("6 kA", 6.0), ("4.5 kA", 4.5), ("EN 60898-1: 6 kA", 6.0), ("230/400 V 10 kA", 10.0), ("6000 A", 6.0), ("6,000 A", 6.0), ("10.000 A", 10.0), ("4 500 A", 4.5), ("6'000 A", 6.0), ("6\u{a0}000 A", 6.0), ("4\u{202f}500 A", 4.5), ("10\u{2009}000 A", 10.0), ("6000", 6.0), ("1000", 1.0), ("999", 999.0), ("6", 6.0), ("4 500", 4.5), ("4'500", 4.5), ("4.5", 4.5), ("IEC 60947-2 25 kA", 25.0), ("EN 60898 6 kA", 6.0), ("IEC 60898 4 500 A", 4.5), ("EN 60898-1: 6000", 6.0), ("IEC 60898 6000", 6.0), ("VDE 0641-11 4500", 4.5)] {
+        assert_eq!(kilo_amps(text), Some(ka), "{text}");
+    }
+    // A group after a thousands separator that is not three digits: no value.
+    for text in ["4'5000", "4'50 A", "6\u{a0}00 A"] {
+        assert_eq!(kilo_amps(text), None, "{text}");
+    }
+}
+
+#[test]
 fn the_best_part_of_a_manufacturer_fills_a_role() {
     let mut parts = default_catalog();
     for id in ["hager", "abb", "siemens", "dehn"] {
@@ -87,13 +98,6 @@ fn the_best_part_of_a_manufacturer_fills_a_role() {
     in_amps.tech_data = in_amps.tech_data.replace("Breaking capacity: 6 kA", "Breaking capacity: 6000 A");
     assert!(in_amps.tech_data.contains("6000 A"), "{}", in_amps.tech_data);
     assert!(fills(&in_amps, &b16_10ka).is_none() && fills(&in_amps, &b16).is_some());
-    for (text, ka) in [("10 kA", 10.0), ("6 kA", 6.0), ("4.5 kA", 4.5), ("EN 60898-1: 6 kA", 6.0), ("230/400 V 10 kA", 10.0), ("6000 A", 6.0), ("6,000 A", 6.0), ("10.000 A", 10.0), ("4 500 A", 4.5), ("6'000 A", 6.0), ("6\u{a0}000 A", 6.0), ("4\u{202f}500 A", 4.5), ("10\u{2009}000 A", 10.0), ("6000", 6.0), ("1000", 1.0), ("999", 999.0), ("6", 6.0), ("4 500", 4.5), ("4'500", 4.5), ("4.5", 4.5), ("IEC 60947-2 25 kA", 25.0), ("EN 60898 6 kA", 6.0), ("IEC 60898 4 500 A", 4.5), ("EN 60898-1: 6000", 6.0), ("IEC 60898 6000", 6.0), ("VDE 0641-11 4500", 4.5)] {
-        assert_eq!(kilo_amps(text), Some(ka), "{text}");
-    }
-    // A group after a thousands separator that is not three digits: no value.
-    for text in ["4'5000", "4'50 A", "6\u{a0}00 A"] {
-        assert_eq!(kilo_amps(text), None, "{text}");
-    }
     // ABB has no B10: its C10 takes the place.
     let b10 = Need::new(Role::Breaker, 1, 10.0).characteristics("BC");
     assert_eq!(characteristic(best(&parts, "ABB", &b10).unwrap()), Some('C'));

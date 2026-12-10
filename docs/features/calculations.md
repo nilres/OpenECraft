@@ -15,13 +15,15 @@ circuits (IEC 60364-5-52, B.52.17), aluminium and XLPE insulation. A fuse switch
 disconnector fitted with solid links (part subgroup `Solid link`, the isolation before
 and after the transformers of a metering) isolates only: it protects nothing, has no
 selectivity of its own and the current passes it; the load of a cable is the rated
-current of the part providing the function at its end (the motor operator on a circuit
-breaker, not the breaker). The current passes the primaries of current transformers,
-and meters and generic functions by the pairs of connection points their function
-definition declares (*Current passes through*, `1:2 3:4 5:6 N:N'`); a
-transformer-operated meter declares none. The line side of a device is the one facing the supply: the odd designations
-(1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a fuse switch
-turned over. A conductor that ends at a smaller protective device – a tap from a
+current of the part providing the function at its end (the motor operator on a
+circuit breaker, not the breaker). The current passes the primaries of
+current transformers, and meters and generic functions by the pairs of
+connection points their function definition declares (*Current passes
+through*, `1:2 3:4 5:6 N:N'`); a transformer-operated meter declares none.
+The line side of a device is the one facing the supply: the odd
+designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them, such as a
+fuse switch turned over. A conductor that ends at a smaller protective device – a tap
+from a
 busbar to a circuit breaker – is protected against overload by that device
 (IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
 
@@ -30,13 +32,14 @@ busbar to a circuit breaker – is protected against overload by that device
 **Electrical calculations and verification** (*Tools › Electrical calculations…*):
 - *Supply*: voltage, earthing system (TN-S, TN-C, TN-C-S, TT, IT), highest and lowest
   short-circuit current at the supply point, rated current;
-- *Short circuit and protection coordination* (IEC 60909-0 for radial networks, IEC
-  60364-4-41, -4-43): the source from the short-circuit currents at the supply point
-  (with its R/X) or from a transformer (rated power, uk, load losses, correction factor
-  KT) and the network upstream (S''kQ); the cables from the supply to each protective
-  device and on to the end of its circuit (through fuse switch disconnectors, the
-  primaries of current transformers and direct energy meters); asynchronous motors on
-  the mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
+- *Short circuit and protection coordination* (IEC 60909-0 for radial networks,
+  IEC 60364-4-41, -4-43): the source from the short-circuit currents at the supply
+  point (with its R/X) or from a transformer (rated power, uk, load losses, correction
+  factor KT) and the network upstream (S''kQ); the cables from the supply to each
+  protective device and on to the end of its circuit (through fuse switch
+  disconnectors, the primaries of current transformers and direct energy
+  meters); asynchronous motors on the
+  mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
   supply's current. The protective devices of the mains with their time-current bands
   (IEC 60898-1 B / C / D / K / Z, motor protection class 10, gG / aM fuses, electronic
   LSI trip units with `Long-time delay`, `Short-time pickup`, `Short-time delay`; part
@@ -47,17 +50,17 @@ busbar to a circuit breaker – is protected against overload by that device
   fuses end at 4 ms, a manufacturer's curve at its last time: a fault current beyond
   them disconnects faster (`< 0.004` s), the let-through energy is taken at that time.
   Checked: breaking capacity against the short-circuit current and making capacity
-  against its peak (κ from R/X), disconnection at the lowest fault current at the end
-  of each circuit within the times of table 41.1 by U0 (TN 0.8 / 0.4 / 0.2 / 0.1 s, TT
-  0.3 / 0.2 / 0.07 / 0.04 s, distribution circuits 5 s / 1 s; TT: residual current
-  device needed; IT: the second fault, at U or with a distributed neutral at U0), k²S²
-  withstand of the cables, selectivity with the device upstream (total / partial up to
-  a current) from the manufacturer's coordination table, gG fuses at a ratio of 1.6,
-  the pre-arcing energy of a fuse upstream or the time-current bands; back-up
-  protection from the coordination table covers a too low breaking capacity. The
-  coordination tables (selectivity and back-up limits in kA by part number) are edited
-  in the window and with `coordination_table`. Reports *Short circuit and
-  disconnection*, *Selectivity* (with its basis);
+  against its peak (κ from R/X), disconnection at the lowest fault current at the end of
+  each circuit within the times of table 41.1 by U0 (TN 0.8 / 0.4 / 0.2 / 0.1 s, TT 0.3
+  / 0.2 / 0.07 / 0.04 s, distribution circuits 5 s / 1 s; TT: residual current device
+  needed; IT: the second fault, at U or with a distributed neutral at U0), k²S²
+  withstand of the cables, selectivity with the device upstream (total / partial up to a
+  current) from the manufacturer's coordination table, gG fuses at a ratio of 1.6, the
+  pre-arcing energy of a fuse upstream or the time-current bands; back-up protection
+  from the coordination table covers a too low breaking capacity. The coordination
+  tables (selectivity and back-up limits in kA by part number) are edited in the window
+  and with `coordination_table`. Reports *Short circuit and disconnection*,
+  *Selectivity* (with its basis);
 - *Busbar ratings* (IEC 61439-1): each busbar system of the panel layout against the
   short-circuit currents at its bars (those at the devices fed from them, otherwise
   those at the device upstream or of the supply) with its `Rated short-time withstand
@@ -107,15 +110,15 @@ busbar to a circuit breaker – is protected against overload by that device
   *Temperature-rise verification (IEC 61439-1)*; the check warns when the loss or a
   device's air is too high, the command `temperature_rise` gives the factors;
 - *Load calculation*: motors, drives, heaters, power supplies and transformers of the
-  mains with active / apparent power and current (`Power`, `Current`, `Power
-  factor`, `Efficiency`; a power supply rated in VA as apparent power), the load of
-  each protective device (its most loaded phase, each phase with the diversity
-  factor of its own loads; a load between two phases counts on both, at the
-  line-to-line voltage, also in the phase currents and the unbalance), demand with
-  the rated diversity factor of IEC 61439-1 (table 101) or a set factor, phase
-  currents and unbalance, and the load budget of each 24 V power supply (`Coil
-  power`, `Current consumption`); reports *Load calculation*, *Power supply load
-  budget*;
+  mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
+  `Efficiency`; a power supply rated in VA as apparent power), the load of
+  each protective device (its most loaded phase, each phase with the
+  diversity factor of its own loads; a load between two phases counts on
+  both, at the line-to-line voltage, also in the phase currents and the
+  unbalance), demand with the rated diversity
+  factor of IEC 61439-1 (table 101) or a set factor, phase currents and unbalance, and
+  the load budget of each 24 V power supply (`Coil power`, `Current consumption`);
+  reports *Load calculation*, *Power supply load budget*;
 - *EMC*: motor cables of frequency converters shielded at both ends, analogue signals
   in shielded cables, no power and signal conductors in one cable, surge protection;
 - *Functional safety* (ISO 13849-1): safety functions of subsystems with their devices,

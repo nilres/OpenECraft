@@ -3027,6 +3027,7 @@ inherited	继承
 inherited from region {}	继承自区域 {}
 inherited from structure box {}	继承自结构框 {}
 inherited from the page	继承自页
+inherited from the symbol	继承自符号
 inherited: {}	继承：{}
 kW	kW
 known	已知

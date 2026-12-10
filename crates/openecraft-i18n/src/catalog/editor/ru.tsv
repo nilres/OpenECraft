@@ -3074,6 +3074,7 @@ inherited	наследуется
 inherited from region {}	унаследовано от области {}
 inherited from structure box {}	унаследовано от рамки структуры {}
 inherited from the page	унаследовано от листа
+inherited from the symbol	наследуется от символа
 inherited: {}	наследуется: {}
 kW	kW
 known	известна
