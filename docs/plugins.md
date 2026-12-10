@@ -9,7 +9,7 @@ OpenECraft is extended through the `openecraft-api` crate. A plugin adds
 | Report | table generated from the project | *Reports* pane, report pages and report blocks | `report --kind <name>` |
 | Exporter | file generated from the project | *File › Export* | `export --format <name>` |
 | Importer | project file of another program, read as a new project | *File › Import › Import project of another program…* and *File › Open* | `import_project` |
-| Merger | file of another system whose records are imported into the open project, shown as a proposal first | – (the diff pane follows) | `import_into` |
+| Merger | file of another system whose records are imported into the open project, shown as a proposal first | *File › Import › Import into open project* | `import_into` |
 | Prompt | task for an AI assistant, written from the project and its parameters | `/name` in the *AI assistant* pane | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
 
 An importer reads the bytes of a file and answers with a project of its own and, in
