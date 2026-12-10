@@ -3,9 +3,9 @@
   the language, so the page keeps answering while it runs, and *Cancel* beside
   *Checking the project* in the status bar stops it at once; the results shown stay
   those of the state before until the next change; after pages, devices or wires were
-  added or deleted, messages that point at a place are hidden until the worker ends;
-  after *Cancel* the counts of the status bar are marked as those of an earlier state,
-  with *Check again* beside them
+  added or deleted, messages that point at a place are hidden until the project is
+  checked again; after *Cancel* the counts of the status bar are marked as those of an
+  earlier state, with *Check again* beside them
   ([#771](https://github.com/nilres/OpenECraft/issues/771)).
 - **Accepted messages while checking:** while the project is being checked (on every
   platform), *Check settings* no longer offers to remove accepted messages that the

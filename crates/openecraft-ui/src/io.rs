@@ -1559,13 +1559,19 @@ struct Job {
     input: String,
 }
 
+/// How long a job of an earlier state may run on while a newer one waits, in seconds:
+/// shorter jobs end, longer ones are stopped with the worker, which starts again.
+const GRACE: f64 = 1.0;
+
 /// What a [`JobWorker`] was sent and what came back, shared with the handlers of its messages.
 #[derive(Default)]
 struct Jobs {
-    /// The job the worker runs.
-    running: Option<u64>,
-    /// The job to send once the worker answered the one it runs: the newest, one at most.
+    /// The job the worker runs and when it was sent.
+    running: Option<(u64, f64)>,
+    /// The job to send next: the newest, one at most.
     queued: Option<Job>,
+    /// The job waiting is of another project: the one running is stopped at once.
+    urgent: bool,
     answers: std::collections::HashMap<u64, Answer>,
     failed: bool,
     /// A job trapped there: the module is broken (a panic stops it), so the next job starts
@@ -1574,43 +1580,51 @@ struct Jobs {
 }
 
 impl Jobs {
-    /// `job` to send now, or none while the worker runs another: then it waits in place of
-    /// the one that waited.
-    fn submit(&mut self, job: Job) -> Option<Job> {
-        if self.running.is_some() {
-            self.queued = Some(job);
-            return None;
-        }
-        self.running = Some(job.id);
-        Some(job)
+    /// `job` is to run next, in place of the one that waited; `replaced`: it is of another
+    /// project than the job running.
+    fn submit(&mut self, job: Job, replaced: bool) {
+        self.queued = Some(job);
+        self.urgent |= replaced;
     }
 
     /// The worker answered job `id`; an answer of a worker stopped since is not kept.
     #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
     fn answer(&mut self, id: u64, answer: Answer) {
-        if self.running == Some(id) {
+        if self.running.is_some_and(|(r, _)| r == id) {
             self.running = None;
             self.answers.insert(id, answer);
         }
     }
 
-    /// The job that waited, to send now that the worker is free.
-    fn next(&mut self) -> Option<Job> {
-        if self.running.is_some() {
-            return None;
-        }
+    /// The job to send at `now` (seconds), and whether the worker is stopped first: when
+    /// it is free at once; while it runs a job of an earlier state, once that ran for
+    /// [`GRACE`] or at once for another project.
+    fn next(&mut self, now: f64) -> Option<(Job, bool)> {
+        self.queued.as_ref()?;
+        let stop = match self.running {
+            None => false,
+            Some((_, sent)) if std::mem::take(&mut self.urgent) || now - sent >= GRACE => true,
+            Some(_) => return None,
+        };
         let job = self.queued.take()?;
-        self.running = Some(job.id);
-        Some(job)
+        self.urgent = false;
+        self.running = Some((job.id, now));
+        Some((job, stop))
+    }
+
+    /// A job waits for the worker.
+    fn waiting(&self) -> bool {
+        self.queued.is_some()
     }
 
     fn knows(&self, id: u64) -> bool {
-        self.running == Some(id) || self.queued.as_ref().is_some_and(|j| j.id == id) || self.answers.contains_key(&id)
+        self.running.is_some_and(|(r, _)| r == id) || self.queued.as_ref().is_some_and(|j| j.id == id) || self.answers.contains_key(&id)
     }
 
     fn clear(&mut self) {
         self.running = None;
         self.queued = None;
+        self.urgent = false;
         self.answers.clear();
         self.restart = false;
     }
@@ -1620,9 +1634,10 @@ impl Jobs {
 /// page) that runs jobs of a named kind on a text input (`openecraft_session::worker`):
 /// the checks of the project, which would stop the page, as a page has one thread. It
 /// runs one job at a time and keeps its module from job to job: a job sent while another
-/// runs waits for its answer, and a newer one takes its place. It is started by the first
-/// job; [`JobWorker::cancel`] and a trap stop it, and the next job starts a new one. None
-/// on the desktop, which has threads.
+/// runs waits, a newer one in its place; a job of an earlier state that runs on longer
+/// than [`GRACE`], or one of another project, is stopped with the worker, and a new one
+/// (its module from the cache) runs the job waiting. It is started by the first job;
+/// [`JobWorker::cancel`] and a trap stop it too. None on the desktop, which has threads.
 pub struct JobWorker {
     jobs: Arc<Mutex<Jobs>>,
     #[cfg(target_arch = "wasm32")]
@@ -1645,31 +1660,38 @@ impl JobWorker {
         }
     }
 
-    /// Sends job number `job` of kind `kind` with its input; `lang`: the code of the
-    /// language of its texts, whose catalog the worker fetches if its module lacks it. While
-    /// the worker runs another job (of an earlier state) it waits for its answer.
-    pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str) {
+    /// Sends job number `job` of kind `kind` with its input at `now` (seconds); `lang`: the
+    /// code of the language of its texts, whose catalog the worker fetches if its module
+    /// lacks it; `replaced`: the job is of another project than the jobs before. While the
+    /// worker runs another job (of an earlier state) it waits ([`JobWorker::poll`]).
+    pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str, now: f64, replaced: bool) {
         let job = Job { id: job, kind: kind.into(), lang: lang.into(), input: input.into() };
-        let now = self.jobs.lock().ok().and_then(|mut j| j.submit(job));
-        if let Some(job) = now {
-            self.post(job);
+        if let Ok(mut j) = self.jobs.lock() {
+            j.submit(job, replaced);
+        }
+        self.poll(now);
+    }
+
+    /// Sends the job that waited once the worker is free or the job it runs is to stop.
+    pub fn poll(&mut self, now: f64) {
+        let next = self.jobs.lock().ok().and_then(|mut j| j.next(now));
+        if let Some((job, stop)) = next {
+            self.post(job, stop);
         }
     }
 
-    /// Sends the job that waited once the worker answered the one before.
-    pub fn poll(&mut self) {
-        let next = self.jobs.lock().ok().and_then(|mut j| j.next());
-        if let Some(job) = next {
-            self.post(job);
-        }
+    /// A job waits for the worker: the front end polls again soon.
+    pub fn waiting(&self) -> bool {
+        self.jobs.lock().is_ok_and(|j| j.waiting())
     }
 
-    fn post(&mut self, job: Job) {
+    fn post(&mut self, job: Job, stop: bool) {
         #[cfg(not(target_arch = "wasm32"))]
-        let _ = job;
+        let _ = (job, stop);
         #[cfg(target_arch = "wasm32")]
         {
-            if self.jobs.lock().is_ok_and(|mut j| std::mem::take(&mut j.restart)) {
+            if self.jobs.lock().is_ok_and(|mut j| std::mem::take(&mut j.restart)) || stop {
+                // Dropping the handle terminates the worker.
                 self.web = None;
             }
             if self.web.is_none() {
@@ -1708,7 +1730,6 @@ impl JobWorker {
         }
         #[cfg(target_arch = "wasm32")]
         {
-            // Dropping the handle terminates the worker.
             self.web = None;
         }
     }

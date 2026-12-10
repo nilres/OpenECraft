@@ -160,17 +160,37 @@ fn job(id: u64) -> Job {
 #[test]
 fn a_job_sent_while_the_worker_runs_waits_and_a_newer_one_takes_its_place() {
     let mut jobs = Jobs::default();
-    assert_eq!(jobs.submit(job(1)).map(|j| j.id), Some(1), "a free worker runs it at once");
-    assert!(jobs.submit(job(2)).is_none() && jobs.next().is_none(), "it waits while the worker runs job 1");
-    assert!(jobs.submit(job(3)).is_none());
+    jobs.submit(job(1), false);
+    assert_eq!(jobs.next(0.0).map(|(j, stop)| (j.id, stop)), Some((1, false)), "a free worker runs it at once");
+    jobs.submit(job(2), false);
+    assert!(jobs.next(0.5).is_none() && jobs.waiting(), "it waits while the worker runs job 1");
+    jobs.submit(job(3), false);
     assert!(jobs.knows(1) && !jobs.knows(2) && jobs.knows(3), "the newer job took the place of the one that waited");
     jobs.answer(1, Ok("old".into()));
-    assert_eq!(jobs.next().map(|j| j.id), Some(3));
-    assert!(jobs.next().is_none());
+    assert_eq!(jobs.next(0.6).map(|(j, stop)| (j.id, stop)), Some((3, false)), "the worker is free: no new worker");
+    assert!(jobs.next(0.7).is_none() && !jobs.waiting());
     jobs.answer(7, Ok("of a worker stopped since".into()));
     assert!(!jobs.knows(7));
     jobs.answer(3, Err("failed".into()));
     assert!(jobs.knows(1) && jobs.knows(3));
     jobs.clear();
-    assert!(!jobs.knows(3) && jobs.submit(job(4)).is_some(), "cancelled: the next job runs at once");
+    assert!(!jobs.knows(3));
+    jobs.submit(job(4), false);
+    assert!(jobs.next(1.0).is_some_and(|(j, stop)| j.id == 4 && !stop), "cancelled: the next job runs at once");
+}
+
+#[test]
+fn a_job_of_an_earlier_state_that_runs_long_or_of_another_project_is_stopped() {
+    let mut jobs = Jobs::default();
+    jobs.submit(job(1), false);
+    jobs.next(10.0);
+    jobs.submit(job(2), false);
+    assert!(jobs.next(10.0 + GRACE / 2.0).is_none(), "a short job ends: no new worker for every key typed");
+    assert_eq!(jobs.next(10.0 + GRACE).map(|(j, stop)| (j.id, stop)), Some((2, true)), "a long one is stopped with its worker");
+    jobs.answer(1, Ok("of the stopped worker".into()));
+    assert!(!jobs.knows(1));
+    jobs.submit(job(3), true);
+    assert_eq!(jobs.next(11.0 + GRACE / 2.0).map(|(j, stop)| (j.id, stop)), Some((3, true)), "another project: at once");
+    jobs.answer(3, Ok("new".into()));
+    assert!(jobs.knows(3));
 }

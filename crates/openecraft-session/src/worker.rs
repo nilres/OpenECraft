@@ -34,11 +34,11 @@ const OTHER_CHECKS: &str = "the checks of the worker are not those of the editor
 /// has no number that is not finite: such a coordinate arrives as `null`).
 const UNREADABLE: &str = "the worker cannot read the project: ";
 
-/// An error of a job that says the worker cannot check this project for this editor (it
-/// lacks the kind, has other checks or cannot read the project): the editor checks it
-/// itself from then on. Other errors (a check that failed there) are of the one job.
+/// An error of a job that says the worker cannot check for this editor (it lacks the kind
+/// or has other checks): the editor checks the project itself from then on. Other errors
+/// (a project it cannot read, a check that failed there) are of the one job.
 pub fn refused(error: &str) -> bool {
-    error.starts_with(openecraft_jobs::remote::UNKNOWN_KIND) || error == OTHER_CHECKS || error.starts_with(UNREADABLE)
+    error.starts_with(openecraft_jobs::remote::UNKNOWN_KIND) || error == OTHER_CHECKS
 }
 
 /// The plugins of the editor before it loads plugin folders and switches plugins off: the

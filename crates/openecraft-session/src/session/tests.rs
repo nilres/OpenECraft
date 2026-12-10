@@ -2459,7 +2459,7 @@ fn a_job_that_failed_in_the_worker_is_checked_here_once_and_the_worker_stays() {
 }
 
 #[test]
-fn a_project_with_a_number_json_does_not_have_is_refused_and_checked_here() {
+fn a_project_with_a_number_json_does_not_have_is_checked_here_and_the_next_change_in_the_worker() {
     let (mut s, plugins) = checked_elsewhere();
     s.edit(openecraft_core::engine::Origin::default(), "nan", |p| {
         let page = p.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
@@ -2468,11 +2468,12 @@ fn a_project_with_a_number_json_does_not_have_is_refused_and_checked_here() {
     s.refresh(&plugins, false);
     let (job, input) = s.check_request(&plugins).unwrap();
     s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
-    assert!(!s.checking() && s.analysis_current());
-    rename(&mut s, "After");
+    assert!(!s.checking() && s.issues_current(), "checked here");
+    assert!(s.checks_elsewhere && !s.checks_refused, "the worker stays on");
+    // The next build (a change of the plugins here) goes to the worker again.
+    s.plugins_changed();
     s.refresh(&plugins, false);
-    assert!(s.check_request(&plugins).is_none(), "not sent again on every edit");
-    assert_eq!(s.analysis.issues, found_here(&s, &plugins), "checked here");
+    assert!(s.check_request(&plugins).is_some(), "not latched as a refusal");
 }
 
 #[test]
@@ -2580,6 +2581,46 @@ fn a_plugin_switched_off_or_check_again_after_cancel_checks_in_the_worker() {
     let (job, input) = s.check_request(&plugins).expect("Check again sends the checks");
     s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
     assert!(s.issues_current());
+}
+
+#[test]
+fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_the_window() {
+    let plugins = crate::worker::plugins(None);
+    let mut s = Session::new(crate::testing::with_errors(), None);
+    s.refresh(&plugins, false);
+    opened(&mut s, &plugins);
+    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().fingerprint();
+    s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+    });
+    s.refresh(&plugins, false);
+    assert!(s.issues_current() && s.stale_accepted().is_empty());
+    let (runner, queue) = queued();
+    s.set_runner(Some(runner));
+    s.threaded = true;
+    // A text added changes the places: the analysis shown is the empty one until the build is adopted.
+    s.edit(openecraft_core::engine::Origin::default(), "text", |p| p.pages[0].texts.push(Default::default()));
+    s.refresh(&plugins, false);
+    assert_eq!(s.analysis.id, 0);
+    assert!(!s.issues_current() && s.stale_accepted().is_empty(), "the accepted message is not offered for removal");
+    drop(queue);
+}
+
+#[test]
+fn report_blocks_that_follow_without_a_change_do_not_hold_back_the_checks() {
+    use openecraft_core::model::ReportKind;
+    let (mut s, plugins) = checked_elsewhere();
+    let at = s.prj.pages.len();
+    openecraft_core::ops::add_page(s.prj.legacy_mut(), PageKind::Report(ReportKind::DeviceList.into()), at);
+    openecraft_core::report_blocks::continue_page(s.prj.legacy_mut(), &s.analysis, at, true).unwrap();
+    s.commit(true);
+    s.refresh(&plugins, false);
+    s.commit(true);
+    s.refresh(&plugins, false);
+    assert!(s.prj.report_blocks.iter().any(|b| b.auto));
+    rename(&mut s, "Renamed");
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_some(), "the block changed nothing: no write waits for a commit");
 }
 
 #[test]
@@ -2801,4 +2842,13 @@ fn typed_ops_on_a_protected_page_give_the_refusal_as_their_error() {
     assert_eq!(s.prj.pages[page], before);
     assert!(s.refused.is_empty() && s.structure_kept.is_empty(), "the caller shows the error, no note of a step taken back");
     assert!(!s.history.can_undo());
+}
+
+#[test]
+fn the_first_job_of_a_project_opened_says_so_once() {
+    let (mut s, _) = checked_elsewhere();
+    assert!(!s.checks_of_another_project());
+    s.replace(demo_project(), None, None);
+    assert!(s.checks_of_another_project(), "the worker stops the job of the project before at once");
+    assert!(!s.checks_of_another_project());
 }

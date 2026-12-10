@@ -197,6 +197,8 @@ pub struct Session {
     /// The history revision and language whose checks were cancelled ([`Session::cancel_checks`]):
     /// a build of the same state (the routing came) does not send them again.
     checks_cancelled: Option<(u64, openecraft_i18n::Lang)>,
+    /// The project was replaced since the last job for the worker ([`Session::checks_of_another_project`]).
+    checks_replaced: bool,
     /// The history revision and language the issues shown were found for ([`Session::issues_current`]).
     issues_of: Option<(u64, openecraft_i18n::Lang)>,
     /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
@@ -364,6 +366,7 @@ impl Session {
             checks_wanted: None,
             checks_asked: None,
             checks_cancelled: None,
+            checks_replaced: false,
             issues_of: None,
             parts_index: None,
             parts_narrowing: None,
@@ -400,6 +403,7 @@ impl Session {
         self.checks_wanted = None;
         self.checks_asked = None;
         self.checks_cancelled = None;
+        self.checks_replaced = true;
         // A refusal of the worker was of the project before.
         self.checks_refused = false;
         self.checks_elsewhere = self.checks_offered;
@@ -1182,6 +1186,7 @@ impl Session {
             let old = std::mem::replace(&mut self.analysis, empty);
             self.discard(old);
             self.shown_shape = None;
+            self.issues_of = None;
         }
         self.stale = false;
         // The checks of the analysis before read a state that is gone.
@@ -1296,9 +1301,15 @@ impl Session {
     /// the change (or the undo) that moved the rows: a step of their own would come back after every undo.
     fn follow_report_blocks(&mut self) {
         if self.prj.report_blocks.iter().any(|b| b.auto) {
-            let clean = self.prj == *self.history.committed();
-            if openecraft_core::report_blocks::follow(self.prj.legacy_mut(), &self.analysis) > 0 && clean {
-                self.history.amend(&self.prj);
+            // On a copy: a write that changes nothing would hold back the checks in a worker
+            // until a commit ([`Session::check_request`]).
+            let mut prj = self.prj.project.clone();
+            if openecraft_core::report_blocks::follow(&mut prj, &self.analysis) > 0 || prj != self.prj.project {
+                let clean = self.prj == *self.history.committed();
+                *self.prj.legacy_mut() = prj;
+                if clean {
+                    self.history.amend(&self.prj);
+                }
             }
         }
     }
@@ -1372,6 +1383,12 @@ impl Session {
         let job = JOBS.fetch_add(1, Ordering::Relaxed) + 1;
         self.checks_asked = Some((job, rev, lang));
         Some((job, input))
+    }
+
+    /// The job of [`Session::check_request`] is of another project than the one before
+    /// (opened since): the worker stops the one it runs at once. Once per project.
+    pub fn checks_of_another_project(&mut self) -> bool {
+        std::mem::take(&mut self.checks_replaced)
     }
 
     /// The number of the job checking in the worker ([`Session::check_request`]).

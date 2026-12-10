@@ -1245,10 +1245,14 @@ impl App {
         }
         worker.keep_only(self.session.checks_asked());
         if let Some((job, input)) = self.session.check_request(&self.plugins) {
-            worker.run(job, openecraft_session::worker::CHECK, openecraft_i18n::lang().code(), &input);
+            let replaced = self.session.checks_of_another_project();
+            worker.run(job, openecraft_session::worker::CHECK, openecraft_i18n::lang().code(), &input, ctx.input(|i| i.time), replaced);
         }
-        // A job that waited for the one before goes once the worker answered it.
-        worker.poll();
+        // A job that waited for the one before goes once the worker answered it or stops it.
+        worker.poll(ctx.input(|i| i.time));
+        if worker.waiting() {
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
+        }
     }
 
     /// Builds what the edits changed: the routing and the checks go to the workers of the

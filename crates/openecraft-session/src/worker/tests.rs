@@ -77,11 +77,11 @@ fn the_worker_refuses_checks_it_does_not_have() {
 }
 
 #[test]
-fn a_project_with_a_number_json_does_not_have_is_refused() {
+fn a_project_with_a_number_json_does_not_have_cannot_be_read_there() {
     let plugins = plugins(None);
     let mut prj = demo_project();
     let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
     prj.pages[page].symbols[0].pos.x = f32::NAN;
     let input = check_input(&prj, &plugins, &QueryDb::default(), Lang::En).unwrap();
-    assert!(run(CHECK, &input).is_err_and(|e| e.starts_with(UNREADABLE) && refused(&e)), "the coordinate arrives as null: the editor checks the project itself");
+    assert!(run(CHECK, &input).is_err_and(|e| e.starts_with(UNREADABLE) && !refused(&e)), "the coordinate arrives as null: the editor checks this state itself");
 }

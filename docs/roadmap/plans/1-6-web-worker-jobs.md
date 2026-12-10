@@ -51,18 +51,24 @@ Stable Rust only: no WASM threads (they need nightly `-Z build-std` and a cross-
   hands the answer to `checks_found`, which shows the issues if they are of the analysis shown and ignores them
   otherwise. While the 3D routing is searched elsewhere (`routes_pending`, a search asked or awaited) the request waits
   for the analysis built with it, so that the worker does not search the routing too. `checks_lost` sends again a job
-  the worker lost; `cancel_checks` drops the wanted and the sent job, and nothing is sent again until the next change.
+  the worker lost; `cancel_checks` drops the wanted and the sent job, and nothing is sent again until the next change,
+  a change of the plugins or *Check again* in the status bar (`plugins_changed`). `issues_current()` tells whether the
+  issues shown are of the analysis shown; while they are not, the counts of the status bar are marked and Check
+  settings offers no accepted message for removal (`stale_accepted`).
   The request also waits while the project has writes not committed yet (a drag, a field being typed in), so that the
-  worker checks the state the analysis was built of. A job that fails in the worker (a check that panicked) runs here
-  once; only a trap starts the worker anew for the next one. A job the worker refuses (`worker::refused`: it lacks the
-  kind, has other checks or cannot read the project, as JSON writes a number that is not finite as `null`) runs here,
-  and so do the checks of that project until another one is opened. `checking()` is true while the worker checks.
+  worker checks the state the analysis was built of. A job that fails in the worker (a check that panicked, a project
+  it cannot read, as JSON writes a number that is not finite as `null`) runs here once, and the next change goes to
+  the worker again; only a trap starts the worker anew. A job the worker refuses (`worker::refused`: it lacks the kind
+  or has other checks) runs here, and so do the checks of that project until another one is opened. `checking()` is true while the worker checks.
 - **The worker** `openecraft_ui::io::JobWorker` (the only platform code, with `#[wasm_bindgen] run_job` in
   `openecraft/src/main.rs`): another instance of `worker.js`, so that stopping it leaves the routing worker alone. It
-  keeps the jobs sent and the answers by number. A job sent while another runs stops the worker and starts a new one
-  (the older job is of an earlier state: cancelled by revision, as on the desktop). **Cancel** terminates the worker
-  (`Worker::terminate`), which stops the check at once whatever it is doing, so the 100 ms of the done-when hold without
-  a cancel check inside the checks; the next job starts a new worker.
+  is started by the first job and keeps its module from job to job, with the jobs sent and the answers by number. A job
+  sent while another runs (of an earlier state) waits, a newer one in its place, so that typing does not load the
+  module again for every key; once the job running ran for a second (`GRACE`), or at once when the job waiting is of
+  another project (`Session::checks_of_another_project`), the worker is stopped and a new one, its module from the
+  cache of the browser, runs the job waiting. **Cancel** terminates the worker (`Worker::terminate`), which stops the
+  check at once whatever it is doing, so the 100 ms of the done-when hold without a cancel check inside the checks; the
+  next job starts a new worker.
 - **The editor** `App::check_elsewhere` runs each frame before `Session::refresh` (like `route_elsewhere`); the status
   bar shows Cancel beside *Checking the project* while the worker checks. A project in a pane of another project's
   window is checked here as before. The desktop keeps its threads: with a runner the worker is not used.
@@ -88,7 +94,6 @@ Stable Rust only: no WASM threads (they need nightly `-Z build-std` and a cross-
   bar.
 - **A warm pool:** a stopped worker loads and compiles the module again; passing the compiled `WebAssembly.Module` to the
   new worker, or keeping a spare one, shortens that.
-- **A run of the checks by command** after a cancel (today the next change runs them).
 - **Measurement in the browser:** a test in a headless browser (`wasm-bindgen-test` or a Playwright script) that edits a
   2,000-page project, measures the frame times while the worker checks and the time from Cancel to the terminated
   worker. `cargo test` runs no browser: the unit tests cover the platform-free parts (the job kinds, the input and output
