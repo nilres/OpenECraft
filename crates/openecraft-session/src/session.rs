@@ -1510,21 +1510,25 @@ impl Session {
     }
 
     /// Takes back the last step and drops the edit still open. With no step to take back the open
-    /// edit alone is dropped: the project goes back to the committed one.
+    /// edit alone is dropped: the project goes back to the committed one. The current page stays
+    /// inside the project: the panes drawn later in the frame read it (a page added by the step is gone).
     pub fn undo(&mut self) {
         if !self.open.is_empty() && !self.history.can_undo() {
             self.open.clear();
             self.history.drop_uncommitted(&mut self.prj.project);
-            return;
+        } else {
+            self.open.clear();
+            // The history applies the step: not a write to compare at the next commit.
+            self.refused.extend(self.history.undo(&mut self.prj.project));
         }
-        self.open.clear();
-        // The history applies the step: not a write to compare at the next commit.
-        self.refused.extend(self.history.undo(&mut self.prj.project));
+        self.clamp_page();
     }
 
+    /// Applies the step taken back last again; the current page stays inside the project as in [`Self::undo`].
     pub fn redo(&mut self) {
         self.open.clear();
         self.refused.extend(self.history.redo(&mut self.prj.project));
+        self.clamp_page();
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated
