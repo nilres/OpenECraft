@@ -756,6 +756,31 @@ fn edit_commits_one_named_undo_step_from_its_origin() {
     assert_eq!(s.prj.info.name, Project::default().info.name);
 }
 
+#[test]
+fn undo_and_redo_keep_the_current_page_inside_the_project() {
+    // Issue 785: a new section with its page at the end, shown, then undone from the ribbon: the panes
+    // drawn later in the frame read the current page, which was one past the last.
+    let mut s = Session::new(demo_project(), None);
+    let pages = s.prj.pages.len();
+    s.edit(openecraft_core::engine::Origin::default(), "new_section", |prj| {
+        let id = openecraft_core::sections::add(prj, 0, "");
+        openecraft_core::ops::add_page_in(prj, openecraft_core::model::PageKind::Schematic, id)
+    });
+    s.page = s.prj.pages.len() - 1;
+    assert_eq!(s.page, pages, "the new page is the last");
+    s.undo();
+    assert_eq!(s.prj.pages.len(), pages);
+    assert!(s.page < s.prj.pages.len());
+    // Redo of a step that removed the last page.
+    s.edit(openecraft_core::engine::Origin::default(), "delete_page", |prj| {
+        prj.pages.pop();
+    });
+    s.undo();
+    s.page = s.prj.pages.len() - 1;
+    s.redo();
+    assert!(s.page < s.prj.pages.len());
+}
+
 mod typed {
     use super::*;
     use openecraft_core::engine::{Op, Origin, PropRef, TypedOp, Value};
