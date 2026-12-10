@@ -88,7 +88,7 @@ almacenamiento de la aplicación (escritorio) / almacenamiento local (navegador)
 Vista frontal 2D (SVG) y modelo 3D por artículo:
 
 - **STL**, **OBJ**;
-- **STEP**: sólidos y modelos de superficies de archivos AP203 / AP214 / AP242,
+- **STEP**: sólidos y modelos de superficies de archivos AP203 / AP214 / AP242, leídos por el lector STEP nativo de Monstertruck (incluidas elipses, polilíneas y colores RGB de las superficies; las representaciones mapeadas conservan el lector cadmpeg existente),
   colocados según su estructura de ensamblaje (también cuando los cuerpos de una pieza
   dependen de otra representación, como en los modelos CAD de CADENAS, p. ej. los de
   Rittal), teselados y convertidos a mm;
@@ -124,8 +124,8 @@ las baterías de rack Pylontech con asas y bornes, los interruptores-seccionador
 fusibles, contadores y aparatos modulares Hager, los descargadores DEHN con sus módulos
 enchufables, los terminales EtherCAT de Beckhoff, las fuentes de alimentación Phoenix
 Contact, los guardamotores y contactores Siemens. Los modelos generados están pintados
-(un color por triángulo, `colors` de la malla); los importados toman el color que la
-vista 3D da al dispositivo. Los artículos de pie se apoyan en vertical sobre el suelo de
+(un color por triángulo, `colors` de la malla). La importación STEP nativa también conserva los colores RGB de las superficies;
+los modelos sin colores importados toman el color que la vista 3D da al dispositivo. Los artículos de pie se apoyan en vertical sobre el suelo de
 una sala.
 
 ## Artículos en el proyecto

@@ -88,7 +88,7 @@ enregistrée dans le stockage de l'application (bureau) / le stockage local (nav
 Vue de face 2D (SVG) et modèle 3D par article :
 
 - **STL**, **OBJ** ;
-- **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, placés
+- **STEP** : solides et modèles surfaciques des fichiers AP203 / AP214 / AP242, lus par le lecteur STEP natif de Monstertruck (y compris les ellipses, les polylignes et les couleurs RVB des surfaces ; les représentations mappées conservent le lecteur cadmpeg existant), placés
   selon leur structure d'assemblage (aussi lorsque les corps d'une pièce dépendent d'une
   autre représentation, comme dans les modèles CAO de CADENAS, par exemple ceux de
   Rittal), tessellés et convertis en mm ;
@@ -125,8 +125,8 @@ bornes, les interrupteurs-sectionneurs à fusibles, compteurs et appareils modul
 Hager, les parafoudres DEHN avec leurs modules enfichables, les bornes EtherCAT
 Beckhoff, les alimentations Phoenix Contact, les disjoncteurs-moteurs et contacteurs
 Siemens. Les modèles générés sont peints (une couleur
-par triangle, `colors` du maillage) ; les modèles importés prennent la couleur que la vue
-3D donne à l'appareil. Les articles posés au sol se tiennent debout sur le sol d'une
+par triangle, `colors` du maillage). L'importation STEP native conserve aussi les couleurs RVB des surfaces ;
+les modèles sans couleurs importées prennent la couleur que la vue 3D donne à l'appareil. Les articles posés au sol se tiennent debout sur le sol d'une
 pièce.
 
 ## Articles dans le projet
