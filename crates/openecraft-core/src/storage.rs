@@ -926,7 +926,7 @@ fn current_index(content: &[u8]) -> Option<Index> {
 /// whose files can be taken one by one ([`current_index`]).
 pub(crate) fn page_order<'a>(index: &[u8], names: impl IntoIterator<Item = &'a String>) -> Option<Vec<String>> {
     let index = current_index(index)?;
-    Some(list_paths_of(names, PAGES, &index.pages))
+    Some(list_paths_of(names, PAGES, &index.pages, false))
 }
 
 /// The project of `files` without its pages, as one JSON text in the store form that
@@ -1240,15 +1240,13 @@ fn part_number(content: &[u8]) -> Option<String> {
 
 /// The paths of the records of [`join_list`].
 fn list_paths(files: &Files, folder: &str, order: &[String], spread: bool) -> Vec<String> {
-    let ordered: Vec<String> = order.iter().map(|stem| list_path(folder, stem, spread)).collect();
-    let listed: BTreeSet<&String> = ordered.iter().collect();
-    let other: Vec<String> = records(files, folder).filter(|path| !listed.contains(path)).cloned().collect();
-    ordered.into_iter().chain(other).collect()
+    list_paths_of(files.keys(), folder, order, spread)
 }
 
-/// [`list_paths`] of a folder whose files are not spread, of the files named `names`.
-fn list_paths_of<'a>(names: impl IntoIterator<Item = &'a String>, folder: &str, order: &[String]) -> Vec<String> {
-    let ordered: Vec<String> = order.iter().map(|stem| list_path(folder, stem, false)).collect();
+/// [`list_paths`] of the files named `names`: the paths of `order`, then the other record
+/// files of the folder among `names` ([`is_record`]) in the order of their names.
+fn list_paths_of<'a>(names: impl IntoIterator<Item = &'a String>, folder: &str, order: &[String], spread: bool) -> Vec<String> {
+    let ordered: Vec<String> = order.iter().map(|stem| list_path(folder, stem, spread)).collect();
     let listed: BTreeSet<&String> = ordered.iter().collect();
     let other: BTreeSet<&String> = names.into_iter().filter(|path| is_record(folder, path) && !listed.contains(path)).collect();
     ordered.iter().cloned().chain(other.into_iter().cloned()).collect()

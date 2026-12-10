@@ -700,8 +700,9 @@ impl ProjectFolder {
     /// (added, changed or removed; `now` the stamps of the files there now) read alone (plan
     /// 3.27, section 3): a page file gives the section of its page, a graphics file the
     /// drawing of its page; any other file (the index, `data/`, the library) the section of
-    /// the rest, read from all of those files but never from the pages. The pages are in the
-    /// order of the index. A file with merge markers, or one that cannot be taken alone
+    /// the rest, read from all of those files but never from the pages; a file below `pages/`
+    /// or `data/` that is not `.json` is never read and only gets its stamp. The pages are in
+    /// the order of the index. A file with merge markers, or one that cannot be taken alone
     /// (another layout or format, a page file with its graphics or not named by its page, an
     /// embedded file of another name), is an error: the files are read as without a cache,
     /// which refuses the markers as before. With the time `taken` (`write`) the cache is
@@ -712,6 +713,10 @@ impl ProjectFolder {
         if cached.codec() != Codec::Json {
             return Err("the sections are not in the form of the files".into());
         }
+        // Files below `pages/` and `data/` that are not `.json` (`.DS_Store`, `*.orig` of a
+        // merge tool, editor backups) are never read: they keep their stamps, nothing more.
+        let sha256 = cached.files.sha256.iter().filter(|(rel, _)| now.contains_key(*rel) && !changed.contains(*rel)).map(|(rel, h)| (rel.clone(), h.clone())).collect();
+        let changed: BTreeSet<&String> = changed.iter().filter(|rel| rel.ends_with(".json") || !(rel.starts_with(PAGES) || rel.starts_with("data/"))).collect();
         let page_of = |rel: &str| sections::page_id(rel).or_else(|| graphics::page_file(rel).as_deref().and_then(sections::page_id));
         if let Some(other) = changed.iter().find(|rel| rel.starts_with(PAGES) && page_of(rel).is_none()) {
             return Err(format!("{other} is no file of a page"));
@@ -729,8 +734,7 @@ impl ProjectFolder {
             });
             read.into_iter().collect()
         };
-        let sha256 = cached.files.sha256.iter().filter(|(rel, _)| now.contains_key(*rel) && !changed.contains(*rel)).map(|(rel, h)| (rel.clone(), h.clone())).collect();
-        let present: Vec<&String> = changed.iter().filter(|rel| now.contains_key(*rel)).collect();
+        let present: Vec<&String> = changed.iter().copied().filter(|rel| now.contains_key(*rel)).collect();
         let read = read_all(&present, &now)?;
         let mut seen = Seen { stamps: now, sha256 };
         for (rel, content) in &read {

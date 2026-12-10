@@ -962,3 +962,48 @@ fn a_read_only_open_patches_the_cache_without_writing_it() {
     assert!(loaded.project == from_files(&folder));
     assert_eq!(fs.read(&cache_path()).unwrap(), before, "a read-only open writes no cache");
 }
+
+#[test]
+fn files_left_by_the_system_or_a_merge_tool_do_not_turn_off_the_patched_open() {
+    let watched = Arc::new(Watched::default());
+    let fs: Fs = watched.clone();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    let mut prj = folder.load().unwrap().project;
+    clean(&folder, &fs);
+    prj.pages[0].name.push_str(" (checked out)");
+    checkout(&folder, &prj);
+    let page = sections::page_section(prj.pages[0].id);
+    fs.write(&dir().join("pages/.DS_Store"), b"\0\0\0\x01Bud1").unwrap();
+    fs.write(&dir().join(format!("{page}.orig")), b"<<<<<<< ours\n").unwrap();
+    fs.write(&dir().join("data/x.json.orig"), b"<<<<<<< ours\n").unwrap();
+    watched.reads.lock().unwrap().clear();
+    let (loaded, opened) = folder.open_project(true).unwrap();
+    assert_eq!(opened, Opened::Patched);
+    assert_eq!(page_files_read(&watched), BTreeSet::from([page]));
+    assert!(loaded.project.pages[0].name.ends_with(" (checked out)"));
+    assert!(loaded.project == from_files(&folder));
+    assert_eq!(folder.open_project(true).unwrap().1, Opened::Cache);
+    // Only such files changed: the cache is taken with their stamps.
+    fs.write(&dir().join("data/x.json.orig"), b"changed").unwrap();
+    patched(&folder);
+}
+
+#[test]
+fn page_files_the_index_does_not_list_take_the_same_place_as_in_a_full_open() {
+    let fs: Fs = MemoryFs::shared();
+    let folder = folder_at(&fs, MANIFEST, &demo_project());
+    folder.load().unwrap();
+    let index = dir().join("project.json");
+    let mut value: serde_json::Value = serde_json::from_slice(&fs.read(&index).unwrap()).unwrap();
+    let pages = value["pages"].as_array_mut().unwrap();
+    assert!(pages.len() > 3);
+    // Two pages a merge left out of the order, as files of their own still there.
+    let (first, third) = (pages[0].clone(), pages[2].clone());
+    pages.retain(|stem| *stem != first && *stem != third);
+    fs.write(&index, serde_json::to_string_pretty(&value).unwrap().as_bytes()).unwrap();
+    let opened = patched(&folder);
+    let ids = |prj: &Project| prj.pages.iter().map(|pg| pg.id).collect::<Vec<_>>();
+    assert_eq!(ids(&opened), ids(&from_files(&folder)));
+    let last: BTreeSet<String> = opened.pages[opened.pages.len() - 2..].iter().map(|pg| pg.id.to_string()).collect();
+    assert_eq!(last, BTreeSet::from([first.as_str().unwrap().to_string(), third.as_str().unwrap().to_string()]), "the unlisted pages come last");
+}

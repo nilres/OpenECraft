@@ -1,7 +1,8 @@
 //! The open cache of a project folder (plan 3.27, section 2): `.cache/open-<key>.bin`, the project
 //! as its files gave it, in sections (`storage::sections`), with the stamps of the files it
 //! was read from. An open whose files all hold their stamps decodes the sections on all
-//! threads instead of reading and converting every file; any other reads the files.
+//! threads instead of reading and converting every file; any other reads the files changed
+//! since alone into their sections, or every file when they cannot be taken alone.
 //!
 //! ```text
 //! OECOPEN\0                magic
@@ -26,14 +27,15 @@
 //!   cache that is written. A build without a build ID writes and reads none ([`build_id`]).
 //! - Not in the cache: the graphics of the pages (their files are read with the sections)
 //!   and the embedded files (read from `documents/`).
-//!
-//! shortcut: written synchronously after an open from files and after a save; in the background at most once a minute is PR 4
 //! - Files changed since the cache was written (a checkout, a merge, another program) are
 //!   read alone and replace their sections (`layout::ProjectFolder`, plan 3.27 section 3):
 //!   a page file its page, a graphics file the drawing of its page; any other file (the
 //!   index, `data/`, the library) the section of the rest, read from those files. A file
 //!   that cannot be taken alone (another layout or format, a page with its graphics, an
-//!   embedded file of another name) reads every file.
+//!   embedded file of another name) reads every file. A file below `pages/` or `data/`
+//!   that is not `.json` (`.DS_Store`, the `*.orig` of a merge tool) is never read.
+//!
+//! shortcut: written synchronously after an open from files and after a save; in the background at most once a minute is PR 4
 //!
 //! shortcut: the rest of the project is one section: a changed record or library file reads all of them (never the pages); a section per file is left for later
 
@@ -217,11 +219,6 @@ impl Cached {
     /// The sections of this cache, by name, in their order: [`sections::REST`], then the pages.
     pub fn sections(&self) -> impl Iterator<Item = (&str, &[u8])> {
         self.sections.iter().map(|(name, range)| (name.as_str(), &self.bytes[range.clone()]))
-    }
-
-    /// The section `name` of this cache.
-    pub fn section(&self, name: &str) -> Option<&[u8]> {
-        self.sections().find_map(|(n, bytes)| (n == name).then_some(bytes))
     }
 
     /// The codec of the sections.
