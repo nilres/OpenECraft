@@ -154,3 +154,64 @@ fn a_build_tells_its_steps_and_the_routes() {
     assert!(routes.windows(2).all(|w| w[0].done < w[1].done && w[1].done < w[1].total));
     assert!(!an.routing.items.is_empty());
 }
+
+/// A report that reads the connections only and counts them.
+fn counting_connections() -> Report {
+    Report {
+        name: "counting".into(),
+        title: crate::params::Text::Borrowed("Counting"),
+        keywords: Vec::new(),
+        run: Arc::new(|_, an| Ok(Table { rows: vec![vec![an.connections.len().to_string()]], ..Default::default() })),
+        reads: Some(Arc::new(|rd| Ok(Table { rows: vec![vec![rd.connections().len().to_string()]], ..Default::default() }))),
+        areas: vec![crate::report_queries::Area::Connections],
+        stamp: None,
+    }
+}
+
+fn analysed(prj: &Project, cache: &mut QueryDb, report: &Report) -> Analysis {
+    let mut an = cache.analyse(prj);
+    an.set_reports([report.clone()]);
+    an
+}
+
+#[test]
+fn the_connections_stay_the_same_arc_while_they_are_equal_and_a_report_that_reads_them_is_kept() {
+    let (mut prj, report) = (crate::sample::demo_project(), counting_connections());
+    let mut cache = QueryDb::default();
+    let first = analysed(&prj, &mut cache, &report);
+    let table = first.report(&prj, ReportId::new("counting")).unwrap();
+    assert!(!first.connections.is_empty());
+
+    // The project unchanged: the same connections, the table kept.
+    let again = analysed(&prj, &mut cache, &report);
+    assert!(Arc::ptr_eq(&first.connections, &again.connections));
+    assert!(Arc::ptr_eq(&table, &again.report(&prj, ReportId::new("counting")).unwrap()));
+    assert_eq!(again.reports_computed(), 1);
+
+    // A page edit the connections do not see: they are collected again, come out equal and stay the same `Arc`.
+    let runs = cache.recomputed("connections");
+    let page = prj.pages.iter().position(|p| p.kind == PageKind::Schematic).unwrap();
+    prj.pages[page].description.push('x');
+    let equal = analysed(&prj, &mut cache, &report);
+    assert!(cache.recomputed("connections") > runs, "the edit makes the query run");
+    assert!(Arc::ptr_eq(&first.connections, &equal.connections));
+    assert!(Arc::ptr_eq(&table, &equal.report(&prj, ReportId::new("counting")).unwrap()));
+    assert_eq!(equal.reports_computed(), 1);
+}
+
+#[test]
+fn a_removed_wire_changes_the_connections_and_the_report_that_reads_them() {
+    let (mut prj, report) = (crate::sample::demo_project(), counting_connections());
+    let mut cache = QueryDb::default();
+    let first = analysed(&prj, &mut cache, &report);
+    let before = first.report(&prj, ReportId::new("counting")).unwrap();
+    let page = prj.pages.iter().position(|p| p.wires.len() > 1).expect("a page with wires");
+    prj.pages[page].wires.pop();
+    let an = analysed(&prj, &mut cache, &report);
+    assert!(!Arc::ptr_eq(&first.connections, &an.connections));
+    assert_eq!(*an.connections, crate::netlist::connections(&prj, &Netlist::build(&prj, true), &Netlist::build(&prj, false)));
+    assert_ne!(*first.connections, *an.connections);
+    let after = an.report(&prj, ReportId::new("counting")).unwrap();
+    assert_eq!(an.reports_computed(), 2);
+    assert_ne!(before.rows, after.rows);
+}

@@ -2084,3 +2084,107 @@ fn symbols_of_the_devices_selected_elsewhere_are_drawn_highlighted() {
     frame(&mut ed, &ctx, &mut prj, page, Vec::new());
     assert!(ed.linked.contains(&id) && ed.selection.is_empty(), "drawn without selecting it");
 }
+
+#[test]
+fn drawn_items_are_hit_framed_and_found_in_a_clip_through_the_graphics_accessors() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 2, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.texts.push(TextItem { id: 4, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.symbols.push(coil(5, p(250., 100.), "-K1"));
+    let ed = Editor { zoom: 8., ..Default::default() };
+    let line = graphics::dim_geom(&prj.pages[0].graphics().dimensions()[0]).line;
+    for (at, id, what) in [(p(10., 15.), 1, "shape outline"), ((line.0 + line.1) * 0.5, 2, "dimension line"), (p(120., 115.), 3, "image"), (p(250., 100.), 5, "symbol")] {
+        assert_eq!(ed.hit(&prj, 0, at), Some(id), "hover hit: {what}");
+        assert_eq!(ed.hit_for_action(&prj, 0, at), Some(id), "action hit: {what}");
+    }
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    assert_eq!(ready_bounds(&symbols, page, 1), Some(R::from_points(p(10., 10.), p(30., 20.))), "frame of the shape");
+    let dim = ready_bounds(&symbols, page, 2).expect("frame of the dimension");
+    for q in [p(10., 60.), p(50., 60.), line.0, line.1] {
+        assert!(dim.expand(0.001).contains(q), "the frame of the dimension holds its ends and its line");
+    }
+    assert_eq!(ready_bounds(&symbols, page, 3), Some(R::from_points(p(100., 100.), p(140., 130.))), "frame of the image");
+    for id in [4, 5] {
+        assert!(ready_bounds(&symbols, page, id).is_some(), "item {id} is framed");
+        assert_eq!(ready_bounds(&symbols, page, id), ops::item_bounds(&symbols, page, id), "item {id} is framed as ops frames it");
+    }
+    assert_eq!(ready_bounds(&symbols, page, 99), None, "no item, no frame");
+    let drawn = ops::copy(page, &BTreeSet::from([1, 3]));
+    assert!(holds_copy(page, &drawn) && holds_drawn_copy(page, &drawn), "a clip of drawn items on the page holds a drawn copy");
+    let text = ops::copy(page, &BTreeSet::from([4]));
+    assert!(holds_copy(page, &text), "the text is on the page");
+    assert!(!holds_drawn_copy(page, &text), "a clip without drawn items holds no drawn copy");
+}
+
+// While the drawn fields of a page are loaded (always, until a later part of PR 7 can keep
+// them on disk), `ready_bounds` is `ops::item_bounds`; its branch for fields that are not
+// loaded cannot be reached by a test yet, as `graphics_ready` never returns none. The hit
+// test is covered for that state through `hit_with`.
+
+/// Each kind of item known today, framed as ops frames it (a new kind is not seen here).
+#[test]
+fn ready_bounds_frames_each_kind_of_item_of_today_as_ops_does() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.symbols.push(coil(1, p(250., 100.), "-K1"));
+    pg.wires.push(Wire { id: 2, a: p(10., 150.), b: p(60., 150.), ..Default::default() });
+    pg.texts.push(TextItem { id: 3, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.junctions.push(Junction { id: 4, pos: p(30., 150.), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 5, pos: p(50., 150.), ..Default::default() });
+    pg.structure_boxes.push(StructureBox { id: 6, a: p(300., 10.), b: p(380., 60.), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 7, a: p(100., 180.), b: p(140., 180.), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: 8, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 9, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 10, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    let ids = ops::all_ids(page);
+    assert_eq!(ids.iter().copied().collect::<BTreeSet<_>>(), (1..=10).collect(), "the page holds an item of every kind ops knows");
+    for id in ids {
+        let bounds = ops::item_bounds(&symbols, page, id);
+        assert!(bounds.is_some(), "ops frames item {id}");
+        assert_eq!(ready_bounds(&symbols, page, id), bounds, "item {id} is framed as ops frames it");
+    }
+}
+
+#[test]
+fn ready_bounds_frames_an_id_shared_by_a_shape_and_a_connection_definition_as_ops_does() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 5, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 5, pos: p(200., 150.), ..Default::default() });
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    assert_eq!(ready_bounds(&symbols, page, 5), ops::item_bounds(&symbols, page, 5));
+    assert_eq!(ready_bounds(&symbols, page, 5), Some(R::from_points(p(10., 10.), p(30., 20.))), "the shape is framed, as before Verify renumbers");
+}
+
+#[test]
+fn without_the_drawn_fields_the_hit_test_skips_drawn_items_and_finds_the_others() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.symbols.push(coil(5, p(250., 100.), "-K1"));
+    let ed = Editor { zoom: 8., ..Default::default() };
+    let drawn = Some(prj.pages[0].graphics());
+    for (at, id) in [(p(10., 15.), 1), (p(120., 115.), 3)] {
+        assert_eq!(ed.hit_with(&prj, 0, at, drawn), Some(id), "item {id} with the drawn fields");
+        assert_eq!(ed.hit_with(&prj, 0, at, None), None, "item {id} without the drawn fields");
+    }
+    assert_eq!(ed.hit_with(&prj, 0, p(250., 100.), None), Some(5), "a symbol is hit without the drawn fields");
+}
+
+#[test]
+fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
+    let mut ed = Editor { tool: Tool::Wire, wire_start: Some(p(10., 10.)), pts: vec![p(20., 20.)], ..Default::default() };
+    ed.selection.insert(7);
+    assert!(ed.busy());
+    ed.leave_page();
+    assert!(!ed.busy() && ed.selection.is_empty());
+    assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
+}

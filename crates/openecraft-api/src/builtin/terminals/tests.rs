@@ -327,7 +327,7 @@ fn only_terminals_answer_a_level() {
 fn the_terminal_commands_make_typed_steps_that_undo() {
     use crate::builtin::step_testing::{setup, step};
     let (p, prj) = setup();
-    for name in ["set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip"] {
+    for name in ["list_strips", "get_strip", "set_terminal", "set_jumper_kind", "set_strip", "move_terminal", "renumber_strip", "renumber_jumpers"] {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
     let jumpered = step(&p, &prj, "set_terminal", json!({ "strip": "-X1", "terminal": "1", "jumper": 5 }), true, &[]);
@@ -396,4 +396,18 @@ fn terminals_without_designation_or_with_blanks_are_moved_as_written() {
     assert_eq!(order(&strip)[0], " 5");
     let strip = run(&mut s, "move_terminal", json!({ "strip": "-X1", "terminal": "5" })).unwrap();
     assert_eq!(order(&strip).last().map(String::as_str), Some(" 5"));
+}
+
+#[test]
+fn the_strip_reads_run_through_a_context_and_change_nothing() {
+    use crate::builtin::step_testing::{attempt, refused, Chain};
+    let c = Chain::new(openecraft_core::sample::demo_project());
+    c.reads(CTX_COMMANDS, &[("list_strips", json!({})), ("get_strip", json!({ "strip": "-X1" }))]);
+    let read = |name: &str, args| attempt(&c.plugins, &c.prj, name, args).0.unwrap();
+    let list = read("list_strips", json!({}));
+    assert_eq!((list[0]["strip"].as_str(), list[0]["terminals"].as_u64()), (Some("-X1"), Some(4)));
+    let strip = read("get_strip", json!({ "strip": "-X1" }));
+    assert_eq!((strip["strip"].as_str(), strip["terminals"].as_array().unwrap().len()), (Some("-X1"), 4));
+    // A failing read changes nothing and makes no step.
+    assert!(refused(&c.plugins, &c.prj, "get_strip", json!({ "strip": "-X9" })).contains("-X9"));
 }

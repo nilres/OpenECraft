@@ -82,6 +82,11 @@ impl Plugins {
                 }
             }
         }
+        // Without a project a command runs on an empty one that is thrown away: only one that
+        // reads may say it needs none, so that no change is lost without a word.
+        if let Some(c) = registry.commands.iter().find(|c| !c.needs_project && c.effect != crate::Effect::Read) {
+            return Err(tr_fmt!("Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project", info.id, c.name));
+        }
         let mut seen: Vec<(&str, &str)> = Vec::new();
         for (kind, name) in registry.names() {
             let taken = seen.contains(&(kind, name))
@@ -246,6 +251,15 @@ impl Plugins {
             *prj = before;
         }
         result.map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
+    }
+
+    /// Like [`Plugins::run`] for a command that only reads: it runs on one copy of `prj`,
+    /// which stays as it is whatever the command does.
+    pub fn run_read(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Result<Value, String> {
+        let args = crate::builtin::current_names(&command.name, args);
+        params::check(&command.params, &args)?;
+        openecraft_core::model::released::clear();
+        (command.run)(&mut prj.clone(), &Args(&args)).map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
     }
 
     /// Like [`Plugins::run`], as one transaction of `history` named after the command and

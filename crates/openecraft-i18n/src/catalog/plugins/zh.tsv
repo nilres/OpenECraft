@@ -9,6 +9,7 @@ A page named {} already exists	名为 {} 的页已存在
 A page needs a name	页面需要名称
 A segment cannot be moved below itself	规划段不能移动到其自身下方
 A segment needs two different nodes	布线段需要两个不同的节点
+A standard cannot hold {} yet: only {}	标准目前还不能包含 {}：仅限 {}
 A wire needs at least two points	导线至少需要两个点
 A {} has no {}; it takes {}	{}没有 {}；可用：{}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid 或 custom
@@ -155,6 +156,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	接口 ID（除删除外必填）
 Connects two connection points with wires routed around symbols and other wires	用绕开符号和其他导线的导线连接两个连接点
 Connects two ports of stations with a network cable; connections already on these ports are replaced	用网线连接两个站的端口；这些端口上已有的连接将被替换
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	将库项复制到 General 以外的标准中，取项目当前解析到的版本或另一标准中的版本
 Copies function texts between the single-line diagram and the schematic where one side is empty	在单线图和原理图之间复制功能文本（仅当一侧为空时）
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	以固定距离多次复制元素；设备获得新标识符，端子获得新编号
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	将元素连同安装在其上的元素复制到某个面的 x / y 处，也可复制到其他机柜；设备会被省略（设备只放置一次）
@@ -270,7 +272,6 @@ Draw the contact image of coils and overload relays (default true)	绘制线圈�
 Draw the junction as a connection dot; its routing stays	将节点绘制为连接点；其走向保持不变
 Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
-Drawing	图纸
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
 Draws a circuit from a description on a new page	根据描述在新页上绘制回路
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	在两个连接点之间绘制导线，例如从 -K1:A1 到 -S1:14（不明确的使用 #id:pin，电位使用名称，无标识的连接点使用 1、2…）
@@ -286,7 +287,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	旋转框架
 Edge length of the routing grid in mm	布线栅格的边长 (mm)
 Edge the door is hinged at, seen from the front: left or right	从正面看柜门铰链所在的边：left 或 right
 Electrical device tags separated by commas or blanks (empty = remove the links)	电气设备标识符，以逗号或空格分隔（空 = 移除关联）
-Electrical engineering	电气工程
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	元素（Line、Rect、Text、Image），以毫米为单位，从标题栏区域左上角起，放在 items 数组中
 Enclosure (location, e.g. +CAB1)	机柜（位置，例如 +CAB1）
 Enclosure (location, e.g. +CAB1) whose settings change	要更改设置的机柜（位置，例如 +CAB1）
@@ -358,6 +358,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	熔断器一览
 Gap between devices side by side	并排设备之间的间距
 Gap between the devices on the rail in mm	导轨上设备之间的间隙 (mm)
+General always comes last: {}	General 始终排在最后：{}
 Generates a report as table	以表格形式生成报表
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	为原理图中尚无单线表示的动力设备生成单线图，放在指定页之后的新概览页上
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	为面的机器生成其 CNC 程序（ISO G 代码、Heidenhain、冲压代码或 CSV）
@@ -398,6 +399,7 @@ Hyperlink (URL)	超链接 (URL)
 IP address or bus address	IP 地址或总线地址
 IT system with distributed neutral	带中性线的 IT 系统
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	单个端子符号的 ID（见 get_strip）：层只设在该符号上，因此同一代号在多个层上的端子可以不同；跳线属于端子的键（代号@层）
+Id of the cable, for cables that share the tag (old files)	电缆的 ID，用于共用标识的电缆（旧文件）
 Id of the door or window (as listed by list_rooms)	门或窗的 Id（如 list_rooms 所列）
 Id of the panel item (from mounting_list)	布局元件的 ID（来自 mounting_list）
 Id of the path or reservation	路径或预留的 ID
@@ -420,22 +422,27 @@ Integration profiles and status	集成配置文件和状态
 Interruption point {} is not vertical: its texts already run along the conductor	中断点 {} 不是垂直的：其文本已沿导线排列
 Interruption points refer to: all (default), star, pairs or chain	中断点引用：all（默认）、star、pairs 或 chain
 Invalid answer of the plugin: {}	插件的应答无效：{}
+Invalid item number: {}	无效的条目编号：{}
 Invalid segment name: {}	无效的规划段名称：{}
 Invalid title block elements: {}	无效的标题栏元素：{}
 It goes back by itself while nothing moves it forward	没有设备使其前进时，它会自行返回
 Item id	元素 ID
 Item id of the frame	框架的项目 ID
 Item ids	元素 ID
+Item numbers	条目编号
 Jumper number	跳线编号
 Jumper number (terminals with the same number are bridged); 0 removes it	跳线编号（编号相同的端子相互桥接）；0 表示删除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	保持连接（默认）：相连的导线会随之伸缩，移动的导线保留在其端点所在的连接点和导线上；false 则断开它们
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保持防护等级：使用换热器或冷却装置代替过滤风扇
 Key figures of the project and a list of its device tags	项目的关键指标及其设备标识符列表
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	项目的关键指标：页、符号、导线、设备、部件、电缆和检查结果
+Key of the item: its name; project for the plot style table	项的键：其名称；打印样式表用 project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	已布线项目的键：电缆标识，管子为 hose:起点|终点，导线为 起点|终点
 Key, e.g. user.coupling_relay	键，例如 user.coupling_relay
 Key, e.g. user.customer_code	键，例如 user.customer_code
 Keys of the routes, comma separated (all if missing)	布线的键，以逗号分隔（未指定时为全部）
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	标准可包含的库项类型：plot_frame、macro、page_template 或 plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes 所称的库条目类型，例如 symbol, function_definition, part, plot_frame（宏库文件中宏的编号：list_macros）
 Kind: machining, punching or busbar	类型：machining, punching 或 busbar
 Known length of the cable in m (taken instead of the 3D route)	电缆的已知长度，单位 m（代替 3D 路径）
 Label shown when the value is asked for	询问该值时显示的标签
@@ -468,6 +475,7 @@ Length of a shield pigtail in mm	屏蔽辫线的长度 (mm)
 Letter-code class (list_letter_codes), e.g. relay	字母代码类别（list_letter_codes），例如 relay
 Library id or customer rule set name to no longer verify against	不再据以验证的库 ID 或客户规则集名称
 Library id or customer rule set name to verify against	要据以验证的库 ID 或客户规则集名称
+Library items	库条目
 Line in the source language	源语言中的行
 Line-to-line voltage in V	线电压 (V)
 Linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
@@ -500,7 +508,9 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	按安装顺序列出安装板布局的元件，包括位置、尺寸、部件和安装状态
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	列出用于标记程序的标记方案（内置和项目中的）以及所选方案
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	列出字母代码类别及其符号的字母和在项目方案中的代码
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	列出项目的库条目及其类型、键、ID 和内容散列；条目的每次更改（若条目包含其名称，则包括重命名）都会改变散列
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	列出机柜的安装平面及其面、板和支座
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	列出库条目的编号方案：类型、分段和树的层级
 Lists the page templates (built-in and the project's own)	列出页模板（内置的和项目自己的）
 Lists the pages of the project	列出项目的页
 Lists the placement schemes with their properties and the number of symbols using them	列出放置方案及其属性和使用它们的符号数
@@ -518,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	列出报
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	以接线检查清单的形式列出安装板布局中已布线的导线，包括线端处理、状态和进度
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	按树形顺序列出规划段及其结构、规划功率，以及已规划设备及其在原理图中的状态
 Lists the settings with their value and the level it comes from	列出设置及其值和值所来自的级别
+Lists the shipped library items of a kind with their item numbers, in number order	按编号顺序列出某一类型的随附库条目及其条目编号
 Lists the simulation scenarios of the project with their steps	列出项目的仿真场景及其步骤
 Lists the source and target languages of the project texts with the number of untranslated lines	列出项目文本的源语言和目标语言以及未翻译的行数
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	列出结构标识符管理：页的方面、已定义和已使用的标识符、工作区
@@ -653,22 +664,20 @@ No potential definition {}	没有电位定义 {}
 No project function definition {}	项目功能定义 {} 不存在
 No reference drawing {}	没有参考图纸 {}
 No routed item {}	没有已布线的元素 {}
-No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则
 No rule library or rule set {}	没有规则库或规则集 {}
-No rule {}	没有规则 {}
 No safety function {}	没有安全功能 {}
 No source {}	没有电源 {}
+No standard of the project has {} {}	项目的标准中都没有 {} {}
 No standard size of {} holds the layout of {}	{} 的任何标准尺寸都无法容纳 {} 的布局
 No terminal strip {}	端子排 {} 不存在
 No text with id {}	不存在 ID 为 {} 的文本
 No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm 处没有三条连接线相交：请给出主干方向
-No title block named {}	没有名为 {} 的标题栏
 No transformer: set {} first	无变压器：请先设置 {}
 No wire at {} / {} mm	{} / {} mm 处没有导线
-No wire with id {}	没有 ID 为 {} 的导线
 No work area named {}	没有名为 {} 的工作区
+No {} {} is pinned	没有固定的 {} {}
 Node name or id	节点名称或 ID
 Node {} exists already	节点 {} 已存在
 Nodes to pass in this order, comma separated	按此顺序经过的节点，以逗号分隔
@@ -676,6 +685,7 @@ Nominal size, e.g. 8 mm or DN25	公称尺寸，例如 8 mm 或 DN25
 None of the items is an interruption point	没有一个元素是中断点
 Not a colour (#RRGGBB): {}	不是颜色（#RRGGBB）：{}
 Not a cross-section: {} (e.g. 1.5 mm²)	不是截面积：{}（例如 1.5 mm²）
+Not a name of a standard: {} (letters, digits, _ - . only)	不是标准名称：{}（仅限字母、数字、_ - .）
 Not a valid safety function: {}	不是有效的安全功能：{}
 Note, e.g. what the problem is	注释，例如问题是什么
 Nothing to copy: devices are placed once	没有可复制的内容：设备只放置一次
@@ -688,6 +698,7 @@ Number of indexed values (0 = a single value)	索引值数量（0 = 单个值）
 Number of rows	行数
 Number of the control point along the route, from 1	控制点沿布线的编号，从 1 开始
 Number of the control point along the route, from 1 (all if missing)	控制点沿布线的编号，从 1 开始（缺省时为全部）
+Numbering schemes of the library items and the shipped items in number order	库条目的编号方案以及按编号排序的随附条目
 Numbers the pages with a start value and step; released pages keep their name	以起始值和步长对页编号；已发布页保留其名称
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	按端子排顺序将端子编号为 1 … n；PE 等非数字代号保持不变
 Numbers the wires by the numbering scheme of the project	按项目的编号方案为导线编号
@@ -702,10 +713,13 @@ One row per printed label instead of a count	每个打印的标签一行，而�
 Only devices on these pages (names separated by commas)	仅限这些页上的设备（名称以逗号分隔）
 Only doors and windows open	只有门和窗可以开启
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	仅用于此类型的页：schematic、cover、report、mounting、overview、graphic 或 document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	仅针对此类库项（如 plot_frame）：只写 general 则仅用 General，留空则恢复使用项目的列表
 Only lines without a translation into this language	仅限未翻译为此语言的行
 Only list the new tags, change nothing	仅列出新标识符，不做任何更改
 Only shows the package, no job is recorded	仅显示包，不记录作业
 Only shows what would change	仅显示将要更改的内容
+Only the items of this kind, e.g. part, symbol or title_block	仅此类型的条目，例如 part、symbol 或 title_block
+Only the items whose number starts with these segments, e.g. 1.10	仅限编号以这些分段开头的条目，例如 1.10
 Only the pages of this work area (list_structure)	仅限此工作区的页 (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	仅来自此级别的设置：default、company、workstation、user 或 project
 Only these identifying letters (separated by commas, e.g. K,Q)	仅限这些标识字母（以逗号分隔，例如 K,Q）
@@ -775,6 +789,7 @@ Pass ids or pages	请指定 ID 或页
 Path function text: function text of the functions in its column that have none	路径功能文本：其所在列中没有功能文本的功能所使用的功能文本
 Pin designation	引脚标识
 Pin designation to put it before; without it: at the end	要放在其前面的引脚标识；省略：放在末尾
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	将库项固定到其类型列表中的某个标准，使其键无论前面有什么都从该标准解析
 Placed by hand: X offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 X 偏移（mm）
 Placed by hand: Y offset of its first contact from the insertion point in mm	手动放置：第一个触点相对插入点的 Y 偏移（mm）
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	占位符值 KEY=值; KEY2=值（可使用 {OPTION}）
@@ -808,6 +823,7 @@ Plug tag, e.g. -X10	插头标识符，例如 -X10
 Plugin id '{}' is not snake_case	插件 ID '{}' 不是 snake_case
 Plugin {} is loaded twice	插件 {} 被加载了两次
 Plugin {} needs a newer OpenECraft (API {})	插件 {} 需要更新版本的 OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	插件 {}：命令 {} 不需要项目，但可能会更改项目；只有效果为 read 的命令才能在没有项目时运行
 Plugin {}: the name '{}' is invalid or already taken	插件 {}：名称 '{}' 无效或已被占用
 Plugin {}: {}	插件 {}：{}
 Plugs and their pins	插头及其插针
@@ -872,6 +888,7 @@ Remove unused definitions (default: false)	移除未使用的定义（默认：f
 Removes a control point of the route of a wire, cable or tube, or all of them	删除导线、电缆或管子布线的一个或所有控制点
 Removes a copper bar	删除铜排
 Removes a layer; its items move to the default layer	移除图层；其元素将移到默认图层
+Removes a library item from a standard other than General	从 General 以外的标准中移除库项
 Removes a mounting plane with everything mounted on it	删除安装平面及其上安装的所有内容
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	删除节点（连同其布线段和放置）、布线段、放置、轮廓、等电位联结导体或附件
 Removes a parameter or formula of the template	删除模板的参数或公式
@@ -888,6 +905,7 @@ Removes the bus connection of a port	移除端口的总线连接
 Removes the bus system with its connections	移除总线系统及其连接
 Removes the definition of a structure identifier (pages and devices keep it)	移除结构标识符的定义（页和设备保留该标识符）
 Removes the machine from the project	从项目中删除该机器
+Removes the mounting marks of panel items that no longer exist	移除已不存在的布局元件的安装标记
 Removes the project's value, so the setting resolves from the level above	删除项目的值，使设置来自上一级别
 Removes the rule	删除该规则
 Removes the wiring marks of wires that no longer exist	移除已不存在的导线的接线标记
@@ -963,6 +981,7 @@ Sets the shield and the outer diameter of a cable	设置电缆的屏蔽和外径
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	设置项目文本的源语言和目标语言（ISO 639-1 代码）
 Sets the spare terminals of a strip and whether its accessories are added automatically	设置端子排的备用端子以及是否自动添加其附件
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	设置按修订流程状态在所有页上绘制的水印（例如“草稿”）；无参数时显示水印
+Sets the standards of the project in their order; General always comes last and may only be named there	按顺序设置项目的标准；General 始终在最后，且只能写在那里
 Sets the title block of all pages that do not choose one, or of the pages of one type	设置所有未选择标题栏的页或某一类型页的标题栏
 Sets the translation of a line of the project texts (empty removes it)	设置项目文本某一行的翻译（空则将其移除）
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	设置没有定义电位的网络的导线颜色和截面积（空 = 无）
@@ -999,6 +1018,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	显示 3D 布线的规则并更改指定的规则：栅格、间距、自由布线系数、隔离、弯曲半径、下料长度、余量
 Shows the rules of the field cable planning and changes those given	显示现场电缆规划规则并更改给定的规则
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	显示项目检查的设置：已关闭的检查、已更改的消息级别和已接受的消息
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	按顺序显示项目的标准、单独类型的列表、固定的项以及每个标准包含的项数
+Shows which standard a key of a library item resolves from and which standards have it	显示库项的键从哪个标准解析，以及哪些标准包含它
 Side of the plug the cable leaves: socket or pin (default: socket)	电缆引出的插头侧：socket 或 pin（默认：socket）
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部件从机架的哪一侧安装：front（默认）或 rear（安装在后导轨上）
 Side the connection comes from: left, right, up or down (default up)	连接进入的一侧：left、right、up 或 down（默认 up）
@@ -1028,6 +1049,7 @@ Smallest web between holes	孔间最小筋宽
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	在分节内按标识对页排序：按页树的层级（无层级时按所有方面）、按页方面代码的定义顺序，然后按页码
 Spare terminals at the end of the strip	端子排末端的备用端子
 Springback in percent of the angle	回弹量，以角度的百分比表示
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	以逗号分隔的标准，先匹配者优先，如 acme, nfpa；留空：仅 General；名称以小写书写，仅含字母、数字、_ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	在标识（结构和文档类型）与前一页不同的每一页重新开始
 Start and end are the same connection point	起点和终点是同一个连接点
 Start and end point of the line	线的起点和终点
@@ -1101,23 +1123,33 @@ The feedback (CSV with header or JSON)	反馈（带标题行的 CSV 或 JSON）
 The file the new revision was read from, to link instead (default: the linked file stays)	读取新版本所用的文件，改为关联该文件（默认：保持关联文件不变）
 The first page number must not be negative	起始页码不能为负数
 The format xlsx needs a path	xlsx 格式需要路径
+The items of General are the project's own: edit them where they are	General 的项是项目自己的：请在其所在处编辑
 The items would leave the page	这些元素将移出页面
 The length must not be negative	长度不能为负数
+The library items of the project with their IDs and content hashes	项目的库条目及其 ID 和内容散列
 The line of a crossing is vertical or horizontal, not {}	交叉的直线为 vertical 或 horizontal，而不是 {}
 The linked file, relative to the project folder or absolute	关联文件，相对于项目文件夹或绝对路径
 The message text, kept for the list of accepted messages	消息文本，保留用于已接受消息列表
 The name must not be empty	名称不能为空
 The number of copies must be between 1 and 100	副本数必须介于 1 和 100 之间
 The number of cores must be from 1 to 60	芯数必须在 1 到 60 之间
+The ordered standards of the project that library items are looked up in, first match down to General	项目中查找库项的有序标准，从第一个匹配直到 General
 The page is released	该页已发布
 The plinth height must not be negative	底座高度不能为负数
 The plot frame {} is in use	图框 {} 正在使用中
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	图框 {} 被页 {} 使用：此更改后项目的标准中将不再有它
 The plugin program did not answer within {} s and was stopped	插件程序在 {} 秒内没有响应，已被停止
 The plugin program failed: {}	插件程序失败：{}
 The program as Structured Text	结构化文本形式的程序
 The project has no letter codes: choose a scheme or set the codes of the classes	项目没有字母代码：请选择方案或设定各类别的代码
 The reference drawing {} has no layer {}	参考图纸 {} 没有图层 {}
 The rotation must be 0, 90, 180 or 270	旋转角度必须为 0、90、180 或 270
+The standard to copy it from (default: the one it resolves from)	从哪个标准复制（默认：其解析来源的标准）
+The standard to copy it into	复制到哪个标准
+The standard to remove it from	从哪个标准移除
+The standard {} has no {} {}	标准 {} 没有 {} {}
+The standard {} is not in the list of {}: {}	标准 {} 不在 {} 的列表中：{}
+The standard; empty takes the pin back	标准；留空则取消固定
 The straight line of a crossing: vertical or horizontal (default vertical)	交叉的直线：vertical 或 horizontal（默认 vertical）
 The text height must be at least 0.5 mm	文字高度必须至少为 0.5 mm
 The time of a motion has to be between 0.01 and 3600 s	运动的时间必须在 0.01 到 3600 s 之间
@@ -1177,6 +1209,9 @@ Unknown insulation: {}	未知绝缘：{}
 Unknown jump style: {}	未知的跳线样式：{}
 Unknown jumper kind: {}	未知跳线类型：{}
 Unknown jumping wire: {}	未知的跳线导线：{}
+Unknown kind of library item: {}	未知的库条目类型：{}
+Unknown kind of library item: {} (kinds: {})	未知的库条目类型: {}（类型: {}）
+Unknown kind of library item: {} (one of {})	未知的库项类型：{}（应为 {} 之一）
 Unknown kind of mounting plane: {}	未知的安装平面类型：{}
 Unknown kind: {}	未知类型：{}
 Unknown labels: {}	未知标签：{}
@@ -1187,7 +1222,6 @@ Unknown marker category: {}	未知标记类别：{}
 Unknown material: {}	未知材料：{}
 Unknown medium: {}	未知介质：{}
 Unknown method {}	未知方法 {}
-Unknown node: {}	未知节点：{}
 Unknown numbering scheme: {}	未知编号方案：{}
 Unknown object class: {}	未知对象类别：{}
 Unknown order: {}	未知顺序：{}
@@ -1201,7 +1235,6 @@ Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
 Unknown segment kind: {}	未知布线段类型：{}
-Unknown segment: {}	未知布线段：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shield ends: {}	未知屏蔽端：{}
 Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）

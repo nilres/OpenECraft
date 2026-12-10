@@ -3,6 +3,12 @@
 //! keyboard shortcuts.
 
 use super::*;
+use super::report_page_ui::ReportAction;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::grid::Grid;
+use openecraft_core::ops;
+use openecraft_core::model::report_blocks::ReportPart;
+use openecraft_core::structure::PageAspectKind;
 
 /// Least width of the name and value fields of a project property.
 pub const PROPERTY_NAME_WIDTH: f32 = 120.0;
@@ -59,12 +65,50 @@ pub fn info_rows(ui: &mut egui::Ui, info: &mut openecraft_core::model::ProjectIn
     ui.end_row();
 }
 
+/// What the user did to the free project properties besides typing a value.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PropertyAction {
+    /// A new property with a free name (`Property1`, `Property2`, ...).
+    Add,
+    Remove(String),
+    /// Renames the property `old` (the first) to `new`.
+    Rename(String, String),
+}
+
+impl PropertyAction {
+    /// Makes the action on `props`. A rename onto a name that is taken and a property that is gone are refused
+    /// and change nothing.
+    pub fn apply(&self, props: &mut std::collections::BTreeMap<String, String>) -> Result<(), String> {
+        match self {
+            PropertyAction::Add => {
+                let mut n = props.len() + 1;
+                while props.contains_key(&format!("Property{n}")) {
+                    n += 1;
+                }
+                props.insert(format!("Property{n}"), String::new());
+            }
+            PropertyAction::Remove(k) => {
+                props.remove(k).ok_or_else(|| tr_fmt!("Unknown property: {}", k))?;
+            }
+            PropertyAction::Rename(old, new) => {
+                if !props.contains_key(old) {
+                    return Err(tr_fmt!("Unknown property: {}", old));
+                }
+                if !rename_property(props, old, new.clone()) {
+                    return Err(tr_fmt!("{} exists already", new));
+                }
+            }
+        }
+        Ok(())
+    }
+}
+
 /// The free project properties: a list at most `height` high that scrolls, and the
-/// button that adds one.
-pub fn property_list(ui: &mut egui::Ui, props: &mut std::collections::BTreeMap<String, String>, height: f32) {
+/// button that adds one. Values are typed into `props`; adding, removing and renaming
+/// are given back to be made after the frame.
+pub fn property_list(ui: &mut egui::Ui, props: &mut std::collections::BTreeMap<String, String>, height: f32) -> Vec<PropertyAction> {
     ui.label(RichText::new(tr("Project properties")).strong()).on_hover_text(tr("Shown in title blocks with {prop:Name}"));
-    let mut remove = None;
-    let mut rename = None;
+    let mut actions = Vec::new();
     egui::ScrollArea::vertical().id_salt("prjprops").max_height(height).auto_shrink([false, true]).show(ui, |ui| {
         let gap = ui.spacing().item_spacing.x;
         // A floating scroll bar is drawn over the rows: keep the remove buttons clear of it.
@@ -75,12 +119,12 @@ pub fn property_list(ui: &mut egui::Ui, props: &mut std::collections::BTreeMap<S
             ui.horizontal(|ui| {
                 // The name is applied when the field loses focus: renaming
                 // re-sorts the rows, so a rename per key stroke would move the
-                // text cursor to another property.
+                // text cursor to another property. An empty name keeps the old one.
                 let id = ui.make_persistent_id(("prjprop", k.as_str()));
                 let mut name = ui.data_mut(|d| d.get_temp::<String>(id)).unwrap_or_else(|| k.clone());
                 let r = ui.add(egui::TextEdit::singleline(&mut name).id(id.with("edit")).desired_width(name_w));
-                if r.lost_focus() && !ui.input(|i| i.key_pressed(egui::Key::Escape)) {
-                    rename = Some((k.clone(), name.clone()));
+                if r.lost_focus() && !ui.input(|i| i.key_pressed(egui::Key::Escape)) && !name.is_empty() && name != *k {
+                    actions.push(PropertyAction::Rename(k.clone(), name.clone()));
                 }
                 if r.has_focus() {
                     ui.data_mut(|d| d.insert_temp(id, name));
@@ -89,24 +133,15 @@ pub fn property_list(ui: &mut egui::Ui, props: &mut std::collections::BTreeMap<S
                 }
                 ui.add(egui::TextEdit::singleline(v).desired_width(value_w));
                 if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                    remove = Some(k.clone());
+                    actions.push(PropertyAction::Remove(k.clone()));
                 }
             });
         }
     });
-    if let Some((old, new)) = rename {
-        rename_property(props, &old, new);
-    }
-    if let Some(k) = remove {
-        props.remove(&k);
-    }
     if icons::text_button(ui, Icon::Plus, tr("Property")).clicked() {
-        let mut n = props.len() + 1;
-        while props.contains_key(&format!("Property{n}")) {
-            n += 1;
-        }
-        props.insert(format!("Property{n}"), String::new());
+        actions.push(PropertyAction::Add);
     }
+    actions
 }
 
 /// The structure section of the page properties: the identifiers per aspect, checked
@@ -413,4 +448,291 @@ pub fn plan_page_options(ui: &mut egui::Ui, pg: &mut openecraft_core::model::Pag
             });
         });
     });
+}
+
+/// Whether `a` and `b` hold the same value, a number that is not a number too (`==` never finds such a value equal
+/// to itself, its JSON is `null` for both).
+fn same_value<T: PartialEq + serde::Serialize>(a: &T, b: &T) -> bool {
+    a == b || serde_json::to_value(a).ok() == serde_json::to_value(b).ok()
+}
+
+/// Refuses an edit that stays open on a project whose fields beside the pages hold a value that is not equal to
+/// itself (a number that is not a number an import left): the commit after it would find that field changed and the
+/// edit would stay in the project without a step. A step is refused by its ops alone.
+fn fits(session: &Session) -> Result<(), String> {
+    match openecraft_core::engine::op::changed_beside_objects(&session.prj, &session.prj).first() {
+        Some(c) => Err(openecraft_core::engine::EngineError::Stale(c.field().to_string()).to_string()),
+        None => Ok(()),
+    }
+}
+
+/// The project info (name to revision, the cover logo's place, the values of the free properties) as the controls
+/// leave it `after`, as an edit that stays open while the user types or drags; the editor commits it when its main
+/// window sees no gesture.
+pub fn open_info(session: &mut Session, after: ProjectInfo) -> Result<(), String> {
+    if same_value(&session.prj.info, &after) {
+        return Ok(());
+    }
+    fits(session)?;
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::info(session.prj.info.clone()), FieldValue::info(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// The grid connection as the fields leave it `after` (site, reserve), as an edit that stays open like [`open_info`].
+pub fn open_grid(session: &mut Session, after: Grid) -> Result<(), String> {
+    if same_value(&session.prj.grid, &after) {
+        return Ok(());
+    }
+    fits(session)?;
+    let op = TypedOp::set_field(FieldValue::grid(session.prj.grid.clone()), FieldValue::grid(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// A click or a choice of the project properties, run by [`project_step`] as one undo step named by its command.
+/// None runs a command of the sheets plugin (`set_cover_logo`, `set_default_title_block`): the window works with
+/// that plugin switched off, as it did.
+#[derive(Clone, Debug, PartialEq)]
+pub enum ProjectStep {
+    RemoveLogo,
+    /// The logo on the cover page above the project name (none) or at a place of its own (the place it has there
+    /// now).
+    CoverLogo(Option<CoverLogo>),
+    /// The title block of the pages that choose none (the standard one by its name).
+    TitleBlock(String),
+    /// A country or grid operator chosen: the grid connection as the choice leaves it.
+    Grid(Box<Grid>),
+    Property(PropertyAction),
+}
+
+/// Runs the click `step` as one undo step, an edit still open committed first. A step that is refused gives the
+/// reason and changes nothing.
+pub fn project_step(session: &mut Session, step: ProjectStep) -> Result<(), String> {
+    match step {
+        ProjectStep::RemoveLogo => edit_copy(session, "remove_project_logo", |prj| {
+            prj.info.logo = None;
+            Ok(())
+        }),
+        ProjectStep::CoverLogo(place) => edit_copy(session, "place_cover_logo", |prj| {
+            prj.info.cover_logo = place;
+            Ok(())
+        }),
+        ProjectStep::TitleBlock(name) => edit_copy(session, "choose_default_title_block", |prj| openecraft_core::forms::set_default_title_block(prj, &name)),
+        ProjectStep::Grid(grid) => edit_copy(session, "set_grid_connection", |prj| {
+            prj.grid = *grid;
+            Ok(())
+        }),
+        ProjectStep::Property(action) => {
+            let command = match action {
+                PropertyAction::Add => "add_project_property",
+                PropertyAction::Remove(_) => "remove_project_property",
+                PropertyAction::Rename(..) => "rename_project_property",
+            };
+            edit_copy(session, command, |prj| action.apply(&mut prj.info.properties))
+        }
+    }
+}
+
+/// A page as the page properties drew it: its row and its id. Old files repeat page ids, so an edit is refused
+/// where the page of the row has another id, never made on another page.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct PageAt {
+    pub index: usize,
+    pub id: u64,
+}
+
+impl PageAt {
+    pub fn of(prj: &Project, index: usize) -> PageAt {
+        PageAt { index, id: prj.pages[index].id }
+    }
+
+    /// The row of the page in `prj`: refused when it holds another page.
+    pub fn find(self, prj: &Project) -> Result<usize, String> {
+        prj.pages.get(self.index).filter(|p| p.id == self.id).map(|_| self.index).ok_or_else(|| tr_fmt!("No page with id {}", self.id))
+    }
+}
+
+/// The fields of a page the page properties edit by typing and dragging, and those the options of report, model
+/// view and installation plan pages change.
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+pub struct PageFields {
+    pub name: String,
+    pub description: String,
+    pub kind: PageKind,
+    pub title_block: String,
+    pub frame: String,
+    pub scale: f32,
+    pub generated: bool,
+    pub plan: PlanView,
+    pub model: ModelView,
+    pub report: Option<ReportPart>,
+}
+
+impl PageFields {
+    pub fn of(pg: &Page) -> PageFields {
+        PageFields {
+            name: pg.name.clone(),
+            description: pg.description.clone(),
+            kind: pg.kind,
+            title_block: pg.title_block.clone(),
+            frame: pg.frame.clone(),
+            scale: pg.scale,
+            generated: pg.generated,
+            plan: pg.plan.clone(),
+            model: pg.model.clone(),
+            report: pg.report.clone(),
+        }
+    }
+
+    /// A page to draw the controls on: these fields, and the structure, page aspects and lock of `pg` they show;
+    /// nothing of its contents.
+    pub fn page(&self, pg: &Page) -> Page {
+        Page {
+            id: pg.id,
+            name: self.name.clone(),
+            description: self.description.clone(),
+            kind: self.kind,
+            title_block: self.title_block.clone(),
+            frame: self.frame.clone(),
+            scale: self.scale,
+            generated: self.generated,
+            plan: self.plan.clone(),
+            model: self.model.clone(),
+            report: self.report.clone(),
+            assignment: pg.assignment.clone(),
+            function: pg.function.clone(),
+            installation: pg.installation.clone(),
+            location: pg.location.clone(),
+            other: pg.other.clone(),
+            product: pg.product.clone(),
+            designation: pg.designation.clone(),
+            locked: pg.locked,
+            ..Page::default()
+        }
+    }
+
+    /// Equal, a number that is not a number too.
+    pub fn same(&self, other: &PageFields) -> bool {
+        same_value(self, other)
+    }
+
+    /// Writes into `pg` the fields that differ between `before` and `self`: a field the user did not touch stays as
+    /// the page has it.
+    fn put_changed(&self, before: &PageFields, pg: &mut Page) {
+        macro_rules! put {
+            ($($f:ident),*) => {$(if !same_value(&self.$f, &before.$f) {
+                pg.$f = self.$f.clone();
+            })*};
+        }
+        put!(name, description, kind, title_block, frame, scale, generated, plan, model, report);
+    }
+}
+
+/// The fields of the page as the controls leave them `after` (drawn from `before`), as an edit that stays open
+/// while the user types or drags; the editor commits it when its main window sees no gesture.
+pub fn open_page(session: &mut Session, page: PageAt, before: &PageFields, after: &PageFields) -> Result<(), String> {
+    if after.same(before) {
+        return Ok(());
+    }
+    let pi = page.find(&session.prj)?;
+    fits(session)?;
+    let was = session.prj.pages[pi].clone();
+    let mut now = was.clone();
+    after.put_changed(before, &mut now);
+    let ops = if session.prj.pages.iter().filter(|p| p.id == page.id).count() > 1 {
+        // Old files repeat page ids: an op by id would land on the first page that holds it, so the project is
+        // compared, which sets the pages whole where ids repeat.
+        let mut next = Project::clone(&session.prj);
+        next.pages[pi] = now;
+        openecraft_core::engine::diff(&session.prj, &next)
+    } else {
+        // The ops of the page alone, found on projects of that page: the project is not copied.
+        let one = |pg: Page| Project { pages: vec![pg], ..Project::default() };
+        openecraft_core::engine::ctx::page_set_ops(&one(was), &one(now), &[page.id]).ok_or_else(|| tr_fmt!("No page with id {}", page.id))?
+    };
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
+/// A click or a choice of the page properties, run by [`page_step`] as one undo step named by its command. The
+/// command `set_page` addresses the page by its name, which old files repeat: these steps address it by its row and
+/// id.
+#[derive(Clone, Debug)]
+pub enum PageStep {
+    Kind(PageKind),
+    /// The title block of the page (empty: the project default).
+    TitleBlock(String),
+    /// The plot frame of the page (empty: the project default).
+    Frame(String),
+    /// A scale picked from the list.
+    Scale(f32),
+    /// Generated by the configurator or kept (off).
+    Generated(bool),
+    /// The structure of the page; with true the devices of the page move into it.
+    Structure(Dt, bool),
+    /// The code of a page aspect (checked first; empty: none).
+    Aspect(&'static PageAspectKind, String),
+    /// What the report page options ask for beyond the page, with the page's report part as the options left it
+    /// (`after`, drawn from `before`): both are one step.
+    Report { action: ReportAction, before: Box<Option<ReportPart>>, after: Box<Option<ReportPart>> },
+}
+
+/// Runs the click `step` on `page` as one undo step, an edit still open committed first (a report action takes it
+/// into its step). A page that is gone or
+/// another one at its row, a code that is not valid and a report action that fails are refused and change nothing.
+pub fn page_step(session: &mut Session, page: PageAt, step: PageStep) -> Result<(), String> {
+    let set = |session: &mut Session, command: &str, f: &dyn Fn(&mut Page)| {
+        edit_copy(session, command, |prj| {
+            let pi = page.find(prj)?;
+            f(&mut prj.pages[pi]);
+            Ok(())
+        })
+    };
+    match step {
+        PageStep::Kind(kind) => set(session, "set_page_type", &|pg| pg.kind = kind),
+        PageStep::TitleBlock(name) => set(session, "set_page_title_block", &|pg| pg.title_block.clone_from(&name)),
+        PageStep::Frame(name) => set(session, "set_page_frame", &|pg| pg.frame.clone_from(&name)),
+        PageStep::Scale(scale) => set(session, "set_page_scale", &|pg| pg.scale = scale),
+        PageStep::Generated(on) => set(session, "set_page_generated", &|pg| pg.generated = on),
+        PageStep::Structure(dt, move_devices) => edit_copy(session, "set_page_structure", |prj| {
+            let pi = page.find(prj)?;
+            ops::set_page_structure(prj, pi, &dt, move_devices);
+            Ok(())
+        }),
+        PageStep::Aspect(kind, code) => edit_copy(session, "set_page_aspect", |prj| {
+            let pi = page.find(prj)?;
+            let code = openecraft_core::structure::check_code(kind, &code)?;
+            openecraft_core::structure::set_page_aspect(prj, pi, kind, &code);
+            Ok(())
+        }),
+        PageStep::Report { action, before, after } => {
+            let command = match action {
+                ReportAction::Continue(_) => "continue_report_on_pages",
+                ReportAction::Block { .. } => "set_report_block_pages",
+                ReportAction::Groups(_) => "set_report_block_groups",
+            };
+            // The analysis is read while the copy of the project is written: it is put back whatever the step does.
+            let an = std::mem::take(&mut session.analysis);
+            let next = (|| {
+                let mut next = Project::clone(&session.prj);
+                let pi = page.find(&next)?;
+                if !same_value(&before, &after) {
+                    next.pages[pi].report = *after;
+                }
+                super::report_page_ui::follow_page(&mut next, &an, pi, action)?;
+                next.follow_library_ids(&session.prj);
+                Ok::<_, String>(next)
+            })();
+            session.analysis = an;
+            let ops = openecraft_core::engine::diff(&session.prj, &next?);
+            if ops.is_empty() {
+                return Ok(());
+            }
+            // Not committed first: the page's report typed before (the groups) is part of this step, so one undo takes
+            // back the page and its block together.
+            session.edit_ops(openecraft_core::engine::Origin::Editor, command, ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+        }
+    }
 }

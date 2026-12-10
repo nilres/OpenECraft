@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS parts (
     models TEXT
 );
 CREATE INDEX IF NOT EXISTS parts_catalog ON parts(catalog);
+CREATE INDEX IF NOT EXISTS parts_number_lower ON parts(lower(number));
 CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     number TEXT NOT NULL,
@@ -289,7 +290,7 @@ impl Backend for SqliteBackend {
     }
 
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
-        let mut stmt = self.conn.prepare("SELECT data, models FROM parts WHERE number = ?").map_err(err)?;
+        let mut stmt = self.conn.prepare_cached("SELECT data, models FROM parts WHERE number = ?").map_err(err)?;
         let mut rows = stmt.query([number]).map_err(err)?;
         rows.next().map_err(err)?.map(read_part).transpose()
     }
@@ -301,6 +302,18 @@ impl Backend for SqliteBackend {
             f(&read_part(r)?);
         }
         Ok(())
+    }
+
+    fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
+        // SQLite's lower() folds ASCII letters only: other numbers keep the full search.
+        // Accepted edge case: a stored non-ASCII number that Rust lowercases to this
+        // ASCII one (e.g. "\u{212A}-1", KELVIN SIGN, to "k-1") is not found here.
+        if !number.is_ascii() {
+            return super::numbers_found_by_search(self, number);
+        }
+        let mut stmt = self.conn.prepare_cached("SELECT number FROM parts WHERE lower(number) = lower(?1)").map_err(err)?;
+        let rows = stmt.query_map([number], |r| r.get::<_, String>(0)).map_err(err)?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(err)
     }
 
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {

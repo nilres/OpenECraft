@@ -2,6 +2,8 @@ use super::*;
 // uses of the module
 use crate::session::Session;
 use openecraft_core::model::Project;
+use openecraft_core::translation;
+use openecraft_i18n::tr_fmt;
 
 fn frame(session: &mut Session, st: &mut LanguagesUi) -> LanguagesOut {
     let ctx = egui::Context::default();
@@ -24,4 +26,102 @@ fn drawing_the_languages_of_a_session_asks_for_nothing_and_changes_nothing() {
     assert_eq!(frame(&mut session, &mut st), LanguagesOut::default());
     assert_eq!(session.history.rev, rev);
     assert_eq!(session.prj.languages, langs);
+}
+
+fn project(session: &Session) -> Project {
+    Project::clone(&session.prj)
+}
+
+fn session_with_dictionary() -> Session {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.languages.targets.push("de".into());
+    prj.languages.dictionary.insert("Unused line".into(), [("de".to_string(), "Unbenutzt".to_string())].into());
+    Session::new(prj, None)
+}
+
+/// Runs `f`, checks that it wrote one undo step that takes the project back exactly, and redoes it.
+fn one_step<R>(session: &mut Session, f: impl FnOnce(&mut Session) -> R) -> R {
+    let (before, rev) = (project(session), session.history.rev);
+    let r = f(session);
+    let after = project(session);
+    assert_ne!(after, before, "the step changed the project");
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.prj.legacy_writes(), 0, "written through operations");
+    session.undo();
+    assert_eq!(project(session), before);
+    session.redo();
+    assert_eq!(project(session), after);
+    r
+}
+
+#[test]
+fn drawing_twice_writes_nothing() {
+    let mut session = session_with_dictionary();
+    let (rev, before) = (session.history.rev, project(&session));
+    let mut st = LanguagesUi::default();
+    frame(&mut session, &mut st);
+    frame(&mut session, &mut st);
+    assert_eq!((session.history.rev, session.prj.writes()), (rev, 0));
+    assert_eq!(project(&session), before);
+    assert!(!session.has_open_ops());
+}
+
+#[test]
+fn a_target_language_is_added_and_removed_in_one_step_each() {
+    let mut session = session_with_dictionary();
+    let mut st = LanguagesUi { new_lang: "fr".into(), ..Default::default() };
+    assert_eq!(one_step(&mut session, |s| languages_step(s, &mut st, Step::AddTarget("fr".into()))), Ok(None));
+    assert_eq!(session.prj.languages.targets, ["de", "fr"]);
+    assert!(st.new_lang.is_empty(), "the field is emptied once the language is in");
+    one_step(&mut session, |s| languages_step(s, &mut st, Step::RemoveTarget("de".into()))).unwrap();
+    assert_eq!(session.prj.languages.targets, ["fr"]);
+    assert!(session.prj.languages.dictionary.contains_key("Unused line"), "the translations stay");
+}
+
+#[test]
+fn a_language_added_or_removed_meanwhile_is_refused_and_keeps_the_field() {
+    let mut session = session_with_dictionary();
+    let (before, rev) = (project(&session), session.history.rev);
+    let mut st = LanguagesUi { new_lang: "de".into(), ..Default::default() };
+    for step in [Step::AddTarget("de".into()), Step::AddTarget(session.prj.languages.source.clone()), Step::RemoveTarget("it".into())] {
+        assert!(languages_step(&mut session, &mut st, step).is_err());
+        assert_eq!(project(&session), before);
+        assert_eq!(session.history.rev, rev, "no step recorded");
+    }
+    assert_eq!(st.new_lang, "de");
+}
+
+#[test]
+fn collecting_and_cleaning_the_dictionary_are_one_step_each_with_their_counts() {
+    let mut session = session_with_dictionary();
+    let mut st = LanguagesUi::default();
+    let n = translation::source_lines(&session.prj).len();
+    let new = one_step(&mut session, |s| languages_step(s, &mut st, Step::Collect)).unwrap();
+    assert_eq!(new, Some(tr_fmt!("{} new texts in the dictionary", n)));
+    assert!(n > 0 && session.prj.languages.dictionary.contains_key("Unused line"));
+    let cleaned = one_step(&mut session, |s| languages_step(s, &mut st, Step::RemoveUnused)).unwrap();
+    assert_eq!(cleaned, Some(tr_fmt!("{} unused entries removed", 1)));
+    assert!(!session.prj.languages.dictionary.contains_key("Unused line"));
+    // Nothing left to do: the message says so and no step is recorded.
+    let rev = session.history.rev;
+    assert_eq!(languages_step(&mut session, &mut st, Step::RemoveUnused), Ok(Some(tr_fmt!("{} unused entries removed", 0))));
+    assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn typing_in_the_dictionary_is_one_step_when_the_typing_ends() {
+    let mut session = session_with_dictionary();
+    let (before, rev) = (project(&session), session.history.rev);
+    for text in ["Un", "Unbenutzte Zeile"] {
+        let mut langs = session.prj.languages.clone();
+        langs.dictionary.get_mut("Unused line").unwrap().insert("de".into(), text.into());
+        open_languages(&mut session, langs).unwrap();
+    }
+    assert_eq!(session.history.rev, rev, "still open");
+    session.commit(true);
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.prj.languages.dictionary["Unused line"]["de"], "Unbenutzte Zeile");
+    assert_eq!(session.prj.legacy_writes(), 0);
+    session.undo();
+    assert_eq!(project(&session), before);
 }
