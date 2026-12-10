@@ -158,7 +158,9 @@ impl Session {
         self.path.as_deref().is_some_and(layout::is_manifest)
     }
 
-    /// Changes the project by `f` and commits it at once as one undo step named `command`.
+    /// Changes the project by `f` and commits it at once as one undo step named `command`. The tools change the project
+    /// through [`Session::edit_typed`]; the tests write as a plain edit.
+    #[cfg(test)]
     pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
         let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
@@ -254,7 +256,7 @@ impl Session {
         }
         // Another project: a writer of its own (the lines of the one before are written as it goes).
         if path != self.path {
-            self.writer = Writer::cli();
+            self.writer.replace(Writer::cli());
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -548,10 +550,18 @@ impl Session {
         }
     }
 
+    /// Adds a warning to the answer of the tool that runs.
+    pub fn warn(&mut self, warning: String) {
+        self.warnings.push(warning);
+    }
+
     /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
-    /// written, or pages of report blocks that could not follow a command.
+    /// written, pages of report blocks that could not follow a command, or what the writer of the revision lines has to
+    /// tell (a lock taken over, lines given up).
     pub fn take_warnings(&mut self) -> Vec<String> {
-        std::mem::take(&mut self.warnings)
+        let mut warnings = std::mem::take(&mut self.warnings);
+        warnings.extend(self.writer.take_notes().iter().map(|n| n.message()));
+        warnings
     }
 
     /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with

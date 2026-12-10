@@ -4,6 +4,7 @@
 pub use openecraft_ui::io::short_name;
 use openecraft_core::archive::{self, Conversion};
 use openecraft_core::model::Project;
+use openecraft_core::engine::Origin;
 use openecraft_core::store::history::Writer;
 use openecraft_core::store::layout::{self, ProjectFolderStore};
 use openecraft_core::store::ProjectStore as _;
@@ -405,7 +406,10 @@ pub fn write_project(io: &FileIo, path: &str, prj: &Project, tracked: &mut Optio
     if layout::is_manifest(Path::new(path)) {
         let file = Path::new(path);
         let mut writer = writer;
+        // Save and Save as are the user's: named `editor` whatever the last step was (the lines
+        // of the steps are written by their commits, with their own front end).
         if let Some(w) = writer.as_deref_mut() {
+            w.set_origin(Origin::Editor);
             w.command = "save".into();
         }
         // A manifest that is not there yet makes a project folder.

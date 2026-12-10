@@ -363,3 +363,29 @@ fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
         assert!(cache.is_dir(), "an open to edit writes the open cache");
     });
 }
+
+#[test]
+fn a_save_in_the_editor_names_the_editor_whatever_the_last_step_was() {
+    let dir = temp_dir("io-save-writer");
+    let mut prj = demo_project();
+    prj.symbols.push(openecraft_core::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let manifest = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    // The last step came from the assistant; the user then saves over the folder.
+    let mut writer = Writer::editor();
+    writer.set_origin(Origin::Mcp);
+    writer.command = "rename_symbol".into();
+    let mut ours = prj.clone();
+    ours.symbols[prj.symbols.len() - 1].name = "X saved".into();
+    assert_eq!(write_project(&FileIo::default(), &manifest.display().to_string(), &ours, &mut None, Some(&mut writer)), Ok(0));
+    let mut found = Vec::new();
+    for client in std::fs::read_dir(dir.join("plant/history")).unwrap().flatten() {
+        for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
+            for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+                let line: openecraft_core::store::history::Line = serde_json::from_str(text).unwrap();
+                found.push((line.front_end, line.command));
+            }
+        }
+    }
+    assert_eq!(found, [("editor".to_string(), "save".to_string())]);
+}

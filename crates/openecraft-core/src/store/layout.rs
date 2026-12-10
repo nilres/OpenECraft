@@ -873,7 +873,29 @@ impl ProjectFolder {
 
     /// [`ProjectFolder::save`] that gives the library items it added, changed, renamed or
     /// removed to `writer` as a revision line (`store::history`); none writes no line.
+    /// A save that fails after writing item files still gives their line, kept pending.
     pub fn save_with(&self, prj: &Project, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let mut touched = Touched::new(writer.is_some());
+        let result = self.save_touching(prj, &mut touched);
+        if let Some(writer) = writer {
+            writer.client = prj.client;
+            self.give(writer, &touched, result.is_ok());
+        }
+        result
+    }
+
+    /// Gives the library items a save or commit touched to `writer`: written at once after a
+    /// save that `succeeded`, else kept pending for the next one.
+    fn give(&self, writer: &mut Writer, touched: &Touched, succeeded: bool) {
+        let entries = touched.entries();
+        if succeeded {
+            writer.record(&self.fs, self.dir(), &self.manifest.id, entries);
+        } else if !entries.is_empty() {
+            writer.hold(&self.fs, self.dir(), &self.manifest.id, entries);
+        }
+    }
+
+    fn save_touching(&self, prj: &Project, touched: &mut Touched) -> Result<Saved, String> {
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let mut prj = prj.clone();
         prj.sync_device_ids();
@@ -897,7 +919,6 @@ impl ProjectFolder {
         // shortcut: a folder this process did not read is taken as it is now, so a save over it keeps nothing of others
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
-        let mut touched = Touched::new(writer.is_some());
         let (held, same) = ungrouped_foreign(fs, dir, &seen, data.iter().chain(&items), &files, &mut saved);
         files.retain(|name, _| !held_kind(name).is_some_and(|kind| held.contains(kind)));
         let marked = index_marked(fs, dir);
@@ -911,8 +932,8 @@ impl ProjectFolder {
                 continue;
             }
             match index_as_written(name, content, marked, saved.foreign == 0)? {
-                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, &mut touched)?,
-                None => write_file(fs, dir, name, content, &mut seen, &mut saved, &mut touched)?,
+                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, touched)?,
+                None => write_file(fs, dir, name, content, &mut seen, &mut saved, touched)?,
             }
         }
         // Pages and records the project dropped, and embedded files it replaced: only
@@ -939,7 +960,7 @@ impl ProjectFolder {
                             }
                             None => false,
                         };
-                    if top == LIBRARY && known && old.is_none() {
+                    if known && old.is_none() && touched.wants(&rel) {
                         old = fs.read(&path).ok();
                     }
                     if known && fs.remove_file(&path).is_ok() {
@@ -973,10 +994,6 @@ impl ProjectFolder {
         }
         // The record is a cache: a failure to write it does not fail the save.
         let _ = self.record(&seen);
-        if let Some(writer) = writer {
-            writer.client = prj.client;
-            writer.record(&self.fs, dir, &self.manifest.id, touched.entries());
-        }
         // The open cache shows the folder as this save left it: not when files of another
         // program stayed, nor a file of the project that could not be removed.
         if let Some(ctx) = self.cache.context().filter(|_| saved.foreign == 0 && !stayed) {
@@ -1008,13 +1025,22 @@ impl ProjectFolder {
     /// [`ProjectFolder::commit`] that gives the library items it added, changed, renamed or
     /// removed to `writer` as a revision line (`store::history`), under the client number the
     /// writer has; none writes no line.
+    /// A commit that fails after writing item files still gives their line, kept pending.
     pub fn commit_with(&self, changes: &Changeset, writer: Option<&mut Writer>) -> Result<Saved, String> {
+        let mut touched = Touched::new(writer.is_some());
+        let result = self.commit_touching(changes, &mut touched);
+        if let Some(writer) = writer {
+            self.give(writer, &touched, result.is_ok());
+        }
+        result
+    }
+
+    fn commit_touching(&self, changes: &Changeset, touched: &mut Touched) -> Result<Saved, String> {
         storage::refuse_newer_index(self.fs.read(&self.dir().join(INDEX_FILE)).ok().as_deref())?;
         let _ = self.backup_at(now());
         let (dir, fs) = (self.dir(), &*self.fs);
         let mut seen = SEEN.lock().ok().and_then(|all| all.get(&self.key()).cloned()).unwrap_or_else(|| hash_disk(fs, dir));
         let mut saved = Saved::default();
-        let mut touched = Touched::new(writer.is_some());
         // The items of the library go to their own files; their record files in `data/`
         // (a folder written before) go with them.
         let mut records = changes.records.clone();
@@ -1052,15 +1078,17 @@ impl ProjectFolder {
                 continue;
             }
             match index_as_written(name, content, marked, complete && saved.foreign == 0)? {
-                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, &mut touched)?,
-                None => write_file(fs, dir, name, content, &mut seen, &mut saved, &mut touched)?,
+                Some(index) => write_file(fs, dir, name, &index, &mut seen, &mut saved, touched)?,
+                None => write_file(fs, dir, name, content, &mut seen, &mut saved, touched)?,
             }
         }
         for name in &removed {
             let rel = disk_name(name);
             let path = dir.join(&rel);
-            let old = fs.read(&path).ok();
-            let known = same.contains(&rel) || old.as_ref().is_some_and(|old| seen.holds(&rel, old));
+            // The old content is read for the writer only (a library file).
+            let wanted = touched.wants(&rel);
+            let old = if wanted { fs.read(&path).ok() } else { None };
+            let known = same.contains(&rel) || if wanted { old.as_ref().is_some_and(|old| seen.holds(&rel, old)) } else { fs.read(&path).is_ok_and(|old| seen.holds(&rel, &old)) };
             if known && fs.remove_file(&path).is_ok() {
                 touched.file(&rel, old.as_deref(), None);
                 seen.remove(&rel);
@@ -1086,9 +1114,6 @@ impl ProjectFolder {
             }
         }
         let _ = self.record(&seen);
-        if let Some(writer) = writer {
-            writer.record(&self.fs, dir, &self.manifest.id, touched.entries());
-        }
         remember(self.key(), seen);
         Ok(saved)
     }

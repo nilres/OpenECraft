@@ -2438,6 +2438,7 @@ yellow	amarelo
 {} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
 {} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} linhas de revisão de itens da biblioteca não puderam ser gravadas no histórico da pasta do projeto e foram descartadas
 {} rooms, doors and devices of floor plans that found no place in the layout	{} salas, portas e aparelhos de plantas baixas que não encontraram lugar no espaço de montagem
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	{} folhas são plantas baixas com {} salas, {} portas e {} aparelhos

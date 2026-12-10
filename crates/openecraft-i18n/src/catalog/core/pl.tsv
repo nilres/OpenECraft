@@ -2456,6 +2456,7 @@ yellow	żółty
 {} protective devices of the mains have no breaking capacity data	Urządzenia zabezpieczające sieci bez danych o zdolności wyłączania: {}
 {} regions were left out: a region cannot belong to a model option	Pominięto obszary ({}): obszar nie może należeć do opcji modelu
 {} report references converted to report names	Przekonwertowano odwołania do raportów na nazwy raportów: {}
+{} revision lines of library items could not be written to the history of the project folder and were given up	{} wierszy wersji elementów biblioteki nie udało się zapisać w historii folderu projektu i zostały porzucone
 {} rooms, doors and devices of floor plans that found no place in the layout	Pomieszczenia, drzwi i urządzenia z rzutów, które nie znalazły miejsca w przestrzeni montażowej: {}
 {} s	{} s
 {} sheets are floor plans with {} rooms, {} doors and {} devices in them	Arkusze z rzutami: {}; pomieszczenia: {}, drzwi: {}, urządzenia: {}

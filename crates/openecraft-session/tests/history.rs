@@ -83,3 +83,30 @@ fn the_edits_of_a_session_write_lines_of_their_front_end_and_another_open_a_segm
     assert_eq!(found[3].1.copy, found[0].1.copy, "the same working copy");
     let _ = std::fs::remove_dir_all(&dir);
 }
+
+/// A lock of the history left by a program that was killed a minute ago.
+fn leave_stale_lock(dir: &Path) {
+    let lock = dir.join(openecraft_core::store::history::LOCK);
+    std::fs::create_dir_all(lock.parent().unwrap()).unwrap();
+    std::fs::write(&lock, b"killed").unwrap();
+    let file = std::fs::File::options().write(true).open(&lock).unwrap();
+    file.set_modified(std::time::SystemTime::now() - std::time::Duration::from_secs(60)).unwrap();
+}
+
+#[test]
+fn a_lock_taken_over_is_told_with_the_notes_of_the_session() {
+    install();
+    let dir = temp_dir("stale");
+    let mut prj = demo_project();
+    prj.symbols.push(UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolder::create(&dir, &prj).unwrap();
+    let manifest = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let mut s = open(&manifest);
+    leave_stale_lock(&dir);
+    rename_symbol(&mut s, Origin::Editor, "X 1");
+    assert_eq!(lines(&dir).len(), 1);
+    let notes = s.take_notes();
+    assert!(notes.iter().any(|n| n.contains("history.lock")), "{notes:?}");
+    assert!(s.take_notes().is_empty(), "told once");
+    let _ = std::fs::remove_dir_all(&dir);
+}

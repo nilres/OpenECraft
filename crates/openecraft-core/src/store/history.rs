@@ -10,20 +10,27 @@
 //! project ID and folder ([`working_copy::Computer::copies`]) with the sequence number of its
 //! last line, so that no two working copies write the same file and git merges of `history/`
 //! never conflict. The editor's session is a random name per open; the command line and MCP
-//! use `cli-<branch>`, so that their runs of one day and branch share one segment. Before the
-//! first line of a [`Writer`] the number is raised to the highest one of the working copy's
-//! segments: a record lost or set back never gives a number twice.
+//! use `cli-<branch>`, so that their runs of one day and branch share one segment. The branch
+//! is read from the git `HEAD` at every write: a program that stays open across a `git switch`
+//! writes the lines after it to the segment of the new branch (the editor to a new session
+//! name), so that no segment file is written on two branches. A reftable repository keeps no
+//! branch in its `HEAD` file: its lines go to `cli` as outside git. Before the first line of a
+//! [`Writer`] the number is raised to the highest one of the working copy's newest segments: a
+//! record lost or set back never gives a number twice.
 //!
 //! A line is appended under the lock file [`LOCK`] (not in git). A lock held longer than
 //! [`Writer::wait`] is waited for no longer: the line stays in memory and goes with the next
-//! save, or when the writer is closed. A lock file older than [`STALE`] was left by a killed
-//! program: it is taken over and reported once ([`Writer::take_notes`]). A line that cannot
-//! be written never fails the save.
+//! save, which tries the lock once without waiting while lines are pending, or when the writer
+//! is closed. A save that fails after writing item files keeps their line pending the same
+//! way. A lock file older than [`STALE`] was left by a killed program: it is taken over and
+//! reported once ([`Writer::take_notes`], shown by the front ends with their other notes), as
+//! are the lines given up when the writer closes. A line that cannot be written never fails the
+//! save.
 //! shortcut: a writer of its own until the operation journal writes the history (plan 3.26 PR 4 takes the entries over)
 
 use crate::engine::journal::utc_time;
 use crate::engine::Origin;
-use crate::fsys::{FileSystem, Fs, Lock};
+use crate::fsys::{self, FileSystem, Fs, Lock};
 use crate::storage::library::{self, Item};
 use crate::working_copy::{self, Computer, CopyRecord};
 use openecraft_i18n::tr_fmt;
@@ -122,8 +129,31 @@ impl Touched {
         self.new.extend(new.and_then(|n| library::item_of_file(rel, n)));
     }
 
+    /// Whether the old content of the file `rel` is looked at: a library file of a save with a writer.
+    pub(crate) fn wants(&self, rel: &str) -> bool {
+        self.on && rel.strip_prefix(library::DIR).is_some_and(|rest| rest.starts_with('/'))
+    }
+
     pub(crate) fn entries(&self) -> Vec<Entry> {
         revisions(&self.old, &self.new)
+    }
+}
+
+/// What a writer has to tell the user once, translated where it is shown ([`Note::message`]).
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Note {
+    /// The lock file was left by a program that stopped and was taken over.
+    LockTakenOver(PathBuf),
+    /// Lines that could not be written when the writer was closed, given up.
+    Dropped(usize),
+}
+
+impl Note {
+    pub fn message(&self) -> String {
+        match self {
+            Note::LockTakenOver(path) => tr_fmt!("The lock {} was left by a program that stopped and was taken over", path.display()),
+            Note::Dropped(n) => tr_fmt!("{} revision lines of library items could not be written to the history of the project folder and were given up", n),
+        }
     }
 }
 
@@ -183,6 +213,8 @@ struct Bound {
     copy: String,
     /// `<copy>-<name>`.
     session: String,
+    /// The branch of the work tree when the session name was given ([`branch_name`]).
+    head: String,
     seq: u64,
 }
 
@@ -210,7 +242,7 @@ pub struct Writer {
     target: Option<(Fs, PathBuf, String)>,
     bound: Option<Bound>,
     pending: Vec<Line>,
-    notes: Vec<String>,
+    notes: Vec<Note>,
     dropped: usize,
 }
 
@@ -272,9 +304,17 @@ impl Writer {
         self.dropped
     }
 
-    /// What to tell the user once (a lock taken over).
-    pub fn take_notes(&mut self) -> Vec<String> {
+    /// What to tell the user once: a lock taken over, lines given up.
+    pub fn take_notes(&mut self) -> Vec<Note> {
         std::mem::take(&mut self.notes)
+    }
+
+    /// Puts `next` in place of this writer (another project opened): the lines still pending
+    /// are written first, and what is still to be told goes on with `next`.
+    pub fn replace(&mut self, next: Writer) {
+        let mut old = std::mem::replace(self, next);
+        old.close();
+        self.notes.append(&mut old.notes);
     }
 
     /// The working copy's ID once the first line of the folder was written.
@@ -289,6 +329,16 @@ impl Writer {
         if entries.is_empty() && self.pending.is_empty() {
             return;
         }
+        // Lines pending from before: the lock is tried once without waiting, so that a lock left
+        // held does not hold up every save (the editor saves on its thread).
+        let wait = if self.pending.is_empty() { self.wait } else { Duration::ZERO };
+        self.hold(fs, dir, project, entries);
+        self.write(fs, dir, project, wait);
+    }
+
+    /// Keeps `entries` as a line for the folder without writing it: a save that failed after
+    /// writing item files. The next save with this writer, or its close, writes it.
+    pub(crate) fn hold(&mut self, fs: &Fs, dir: &Path, project: &str, entries: Vec<Entry>) {
         // Another folder: the lines of the one before go there first.
         if self.target.as_ref().is_some_and(|(f, d, p)| f.id() != fs.id() || d != dir || p != project) {
             self.close();
@@ -300,7 +350,6 @@ impl Writer {
             let line = Line { v: VERSION, copy: String::new(), seq: 0, client: self.client.to_string(), session: String::new(), time: utc_time((self.now_ms)()), front_end: self.front_end.clone(), author: self.author.clone(), command, library: entries };
             self.pending.push(line);
         }
-        self.write(fs, dir, project);
     }
 
     /// Writes the lines still pending into the folder of the last line; those that cannot be
@@ -310,18 +359,38 @@ impl Writer {
             return;
         }
         if let Some((fs, dir, project)) = self.target.clone() {
-            self.write(&fs, &dir, &project);
+            self.write(&fs, &dir, &project, self.wait);
         }
-        self.dropped += self.pending.len();
-        self.pending.clear();
+        if !self.pending.is_empty() {
+            self.dropped += self.pending.len();
+            self.notes.push(Note::Dropped(self.pending.len()));
+            self.pending.clear();
+        }
     }
 
-    fn write(&mut self, fs: &Fs, dir: &Path, project: &str) {
-        let Some(_lock) = self.lock(fs, dir) else { return };
-        if self.bound.is_none() {
-            self.bound = Some(self.bind(fs, dir, project));
+    fn write(&mut self, fs: &Fs, dir: &Path, project: &str, wait: Duration) {
+        if self.pending.is_empty() {
+            return;
         }
-        let Some(mut b) = self.bound.clone() else { return };
+        let Some(_lock) = self.lock(fs, dir, wait) else { return };
+        // The branch as it is now: a program open across a `git switch` follows it.
+        let head = branch_name(&**fs, dir);
+        let mut b = match self.bound.take() {
+            Some(b) => b,
+            None => self.bind(fs, dir, project, &head),
+        };
+        if b.head != head {
+            let name = match &mut self.name {
+                Name::Branch => head.clone(),
+                // The session's segment stays on the branch it was written on: a new name.
+                Name::Session(name) => {
+                    *name = random_name();
+                    name.clone()
+                }
+            };
+            b.session = format!("{}-{name}", b.copy);
+            b.head = head;
+        }
         while let Some(line) = self.pending.first_mut() {
             if line.seq == 0 {
                 let kept = self.record.get(&b.project, &b.place).filter(|c| c.id == b.copy).map_or(0, |c| c.seq);
@@ -343,29 +412,29 @@ impl Writer {
     }
 
     /// The working copy of the folder: its ID from the record (a new one drawn), its number
-    /// raised to the highest of its segments.
-    fn bind(&self, fs: &Fs, dir: &Path, project: &str) -> Bound {
+    /// raised to the highest of its segments; `head` the branch of its work tree now.
+    fn bind(&self, fs: &Fs, dir: &Path, project: &str, head: &str) -> Bound {
         let place = fs.canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf()).display().to_string();
         let kept = self.record.get(project, &place);
         let copy = kept.as_ref().map_or_else(random_name, |c| c.id.clone());
         let seq = kept.map_or(0, |c| c.seq).max(highest_seq(&**fs, dir, &copy));
         let name = match &self.name {
             Name::Session(name) => name.clone(),
-            Name::Branch => branch_name(&**fs, dir),
+            Name::Branch => head.to_string(),
         };
-        let bound = Bound { project: project.into(), place, session: format!("{copy}-{name}"), copy, seq };
+        let bound = Bound { project: project.into(), place, session: format!("{copy}-{name}"), head: head.to_string(), copy, seq };
         self.record.put(&bound.project, &bound.place, &CopyRecord { id: bound.copy.clone(), seq: bound.seq });
         bound
     }
 
-    /// Takes the lock of the history, waiting up to [`Writer::wait`] for another writer; a lock
-    /// older than [`STALE`] is taken over and noted.
-    fn lock(&mut self, fs: &Fs, dir: &Path) -> Option<Lock> {
+    /// Takes the lock of the history, waiting up to `wait` for another writer (none: one try);
+    /// a lock older than [`STALE`] is taken over and noted.
+    fn lock(&mut self, fs: &Fs, dir: &Path, wait: Duration) -> Option<Lock> {
         let path = dir.join(LOCK);
         fs.create_dir_all(path.parent()?).ok()?;
-        let tries = self.wait.as_millis() / STEP.as_millis();
-        let mut taken_over = false;
-        for tried in 0..=tries {
+        let tries = wait.as_millis() / STEP.as_millis();
+        let (mut tried, mut taken_over) = (0, false);
+        loop {
             match Lock::take(fs, &path, "history") {
                 Ok(lock) => return Some(lock),
                 Err(e) if e.kind() == ErrorKind::AlreadyExists => {
@@ -374,18 +443,19 @@ impl Writer {
                     if !taken_over && age.is_some_and(|age| age > STALE.as_millis() as u64) {
                         taken_over = true;
                         if fs.remove_file(&path).is_ok() {
-                            self.notes.push(tr_fmt!("The lock {} was left by a program that stopped and was taken over", path.display()));
+                            self.notes.push(Note::LockTakenOver(fsys::display_path(&path).into()));
                         }
                         continue;
                     }
-                    if tried < tries {
-                        std::thread::sleep(STEP);
+                    if tried >= tries {
+                        return None;
                     }
+                    tried += 1;
+                    std::thread::sleep(STEP);
                 }
                 Err(_) => return None,
             }
         }
-        None
     }
 }
 
@@ -417,35 +487,39 @@ fn random_name() -> String {
 }
 
 /// The highest sequence number of the lines of the working copy `copy` in the segments of
-/// `dir` it wrote.
+/// `dir` it wrote: the last lines of its segments of the newest day (a segment is appended
+/// to in the order of the numbers, which grow with the time).
 fn highest_seq(fs: &dyn FileSystem, dir: &Path, copy: &str) -> u64 {
     let mine = format!("-{copy}-");
-    let mut highest = 0;
+    let mut segments = Vec::new();
     for client in fs.list(&dir.join(DIR)).unwrap_or_default().into_iter().filter(|e| e.stat.is_dir) {
-        for segment in fs.list(&client.path).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir && e.name.contains(&mine) && e.name.ends_with(".jsonl")) {
-            let Ok(bytes) = fs.read(&segment.path) else { continue };
-            for text in bytes.split(|b| *b == b'\n') {
-                #[derive(Deserialize)]
-                struct Head {
-                    copy: String,
-                    seq: u64,
-                }
-                if let Ok(head) = serde_json::from_slice::<Head>(text) {
-                    if head.copy == copy {
-                        highest = highest.max(head.seq);
-                    }
-                }
-            }
+        segments.extend(fs.list(&client.path).unwrap_or_default().into_iter().filter(|e| !e.stat.is_dir && e.name.contains(&mine) && e.name.ends_with(".jsonl")));
+    }
+    let day = |name: &str| name.get(..10).unwrap_or_default().to_string();
+    let Some(newest) = segments.iter().map(|e| day(&e.name)).max() else { return 0 };
+    let mut highest = 0;
+    for segment in segments.iter().filter(|e| day(&e.name) == newest) {
+        let Ok(bytes) = fs.read(&segment.path) else { continue };
+        #[derive(Deserialize)]
+        struct Head {
+            copy: String,
+            seq: u64,
         }
+        // The last line that reads (one cut off by a crash does not).
+        let last = bytes.split(|b| *b == b'\n').rev().filter_map(|text| serde_json::from_slice::<Head>(text).ok()).find(|head| head.copy == copy);
+        highest = highest.max(last.map_or(0, |head| head.seq));
     }
     highest
 }
 
 /// `cli-<branch>` of the git work tree `dir` is in: the branch of its `HEAD` (a `.git` file's
-/// `gitdir:` followed, as in a worktree or submodule), `cli-detached` for a detached head,
-/// `cli` outside git. Characters a file name cannot hold become `_`, a `/` `+`.
+/// `gitdir:` followed, as in a worktree or submodule, also relative to it), `cli-detached` for
+/// a detached head, `cli` outside git and in a reftable repository, whose `HEAD` file names no
+/// branch (`refs/heads/.invalid`). Characters a file name cannot hold become `_`, a `/` `+`.
 fn branch_name(fs: &dyn FileSystem, dir: &Path) -> String {
-    let mut at = fs.canonicalize(dir).unwrap_or_else(|_| dir.to_path_buf());
+    // Without the verbatim prefix of Windows, under which a relative `gitdir:` (`..`) does not resolve.
+    let plain = |path: &Path| fs.canonicalize(path).map(|c| PathBuf::from(fsys::display_path(&c)));
+    let mut at = plain(dir).unwrap_or_else(|_| dir.to_path_buf());
     loop {
         let git = at.join(".git");
         if let Ok(stat) = fs.stat(&git) {
@@ -453,12 +527,15 @@ fn branch_name(fs: &dyn FileSystem, dir: &Path) -> String {
                 Some(git)
             } else {
                 let text = fs.read(&git).ok().map(|b| String::from_utf8_lossy(&b).into_owned()).unwrap_or_default();
-                text.lines().next().and_then(|l| l.strip_prefix("gitdir:")).map(|p| at.join(p.trim()))
+                text.lines().next().and_then(|l| l.strip_prefix("gitdir:")).map(|p| at.join(p.trim())).map(|g| plain(&g).unwrap_or(g))
             };
             let head = gitdir.and_then(|g| fs.read(&g.join("HEAD")).ok()).map(|h| String::from_utf8_lossy(&h).trim().to_string()).unwrap_or_default();
             return match head.strip_prefix("ref:").map(str::trim) {
                 Some(reference) => {
                     let branch = reference.strip_prefix("refs/heads/").unwrap_or(reference);
+                    if branch == ".invalid" {
+                        return "cli".into();
+                    }
                     let safe: String = branch.chars().map(|c| if c == '/' { '+' } else if c.is_ascii_alphanumeric() || "._-".contains(c) { c } else { '_' }).collect();
                     format!("cli-{safe}")
                 }

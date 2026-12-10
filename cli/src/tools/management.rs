@@ -382,7 +382,12 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
             let mut writer = Writer::cli();
             writer.set_origin(s.origin);
             writer.command = "convert_project".into();
-            ProjectFolderStore::save_to(&output, &prj, Some(&mut writer))?;
+            let saved = ProjectFolderStore::save_to(&output, &prj, Some(&mut writer));
+            writer.close();
+            for note in writer.take_notes() {
+                s.warn(note.message());
+            }
+            saved?;
         }
         layout::EXT => {
             ProjectFolderStore::create(&output, &prj)?;
