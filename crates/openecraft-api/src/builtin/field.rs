@@ -149,7 +149,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 const NODE: &str = tr_const!("Node name or id");
 
 /// Node by name, `N<id>` or id.
-fn node_id(f: &Field, key: &str) -> Result<u64, String> {
+pub fn node_id(f: &Field, key: &str) -> Result<u64, String> {
     let key = key.trim();
     f.nodes
         .iter()
@@ -159,7 +159,7 @@ fn node_id(f: &Field, key: &str) -> Result<u64, String> {
 }
 
 /// Segment by name, `S<id>` or id.
-fn segment_id(f: &Field, key: &str) -> Result<u64, String> {
+pub fn segment_id(f: &Field, key: &str) -> Result<u64, String> {
     let key = key.trim();
     f.segments
         .iter()
@@ -335,12 +335,18 @@ fn remove(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             }
             "place" => {
                 let n = f.places.len();
-                f.places.retain(|p| p.tag != key);
+                // A tag typed in the table may have blanks around it.
+                f.places.retain(|p| p.tag.trim() != key);
                 f.places.len() != n
             }
             "outline" => {
                 let n = f.outlines.len();
-                f.outlines.retain(|o| o.id != id && o.name != key);
+                // A key that is the id of an outline names that outline alone, otherwise the name is meant.
+                if id != 0 && f.outlines.iter().any(|o| o.id == id) {
+                    f.outlines.retain(|o| o.id != id);
+                } else {
+                    f.outlines.retain(|o| o.name != key);
+                }
                 f.outlines.len() != n
             }
             "bond" => {

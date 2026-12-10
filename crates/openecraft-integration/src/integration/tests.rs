@@ -85,7 +85,8 @@ fn pdm_links_belong_to_the_page_id() {
     assert!(p.changes.is_empty() && p.unmatched == ["1"], "{p:?}");
     assert_eq!(prj.file_format(), crate::model::FORMAT, "older versions would lose the links");
     // Links of deleted pages are not kept.
-    prj.pages.remove(1);
+    prj.pages.remove(1);
+
     export(&mut prj, &an, c, "");
     assert!(prj.integration.page_links.is_empty());
 }
@@ -117,7 +118,8 @@ fn links_of_older_files_belong_to_the_one_page_with_their_name() {
     let text = v.to_string();
     let mut prj = Project::from_json(&text).unwrap();
     // Opening the file changes nothing: the one page named 5 shows its link.
-    assert!(prj.integration.page_links.is_empty() && prj.integration.documents.len() == 3);
+    assert!(prj.integration.page_links.is_empty() && prj.integration.documents.len() == 3);
+
     let an = Analysis::build(&prj);
     let c = connector("pdm").unwrap();
     assert_eq!(current(&prj, &an, Target::Document, "5", Field::DocumentNumber).as_deref(), Some("DOC-5"));
@@ -218,4 +220,10 @@ fn integration_data_survives_saving() {
     let back = Project::from_json(&prj.to_json()).unwrap();
     assert_eq!(back.integration, prj.integration);
     assert!(Project::default().integration.is_empty());
+}
+
+#[test]
+fn a_connector_names_its_file_after_the_project_with_its_dots() {
+    let erp = CONNECTORS.iter().find(|c| c.id == "erp").unwrap();
+    assert_eq!(erp.file_name("Plant 1.2"), "Plant 1.2_erp.csv");
 }
