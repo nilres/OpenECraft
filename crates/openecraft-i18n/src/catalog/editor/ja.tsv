@@ -8,6 +8,7 @@
 (empty)	(空)
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
+(no category)	(カテゴリなし)
 (no part)	(部品なし)
 (none)	(なし)
 (project default)	(プロジェクトの既定値)
@@ -38,8 +39,15 @@
 1 connection drawn automatically	1 件の接続を自動的に描画しました
 1 device	デバイス 1
 1 door	ドア 1
+1 object copied to {}	1 個のオブジェクトを {} にコピーしました
+1 object copied to {}, with 1 definition it lacked	1 個のオブジェクトを {} にコピーし、不足していた定義を 1 個追加しました
+1 object copied to {}, with {} definitions it lacked	1 個のオブジェクトを {} にコピーし、不足していた定義を {} 個追加しました
+1 page copied to {}	1 ページを {} にコピーしました
+1 page copied to {}, with 1 definition it lacked	1 ページを {} にコピーし、不足していた定義を 1 個追加しました
+1 page copied to {}, with {} definitions it lacked	1 ページを {} にコピーし、不足していた定義を {} 個追加しました
 1 project on the server	サーバー上のプロジェクト: 1 件
 1 rail	レール 1
+1 reference drawing lost the link to its file: link it again.	1 件の参照図面がファイルへのリンクを失いました。もう一度リンクしてください。
 1 window	ウインドウ 1
 1. File › New creates a project (or open the demo from File › Start).	1. ファイル › 新規でプロジェクトを作成します（またはファイル › 開始からデモを開きます）。
 3D macro	3D マクロ
@@ -49,6 +57,7 @@
 =A1+CAB1	=A1+CAB1
 ? = not in the schematic yet	? = まだ回路図にありません
 A DXF or DWG of another trade under the drawing: linked to its file, kept as an embedded copy, placed by its origin	図面の下に置く他の工種の DXF または DWG：ファイルにリンクし、埋め込みコピーとして保存し、原点で配置
+A baseline needs a name	ベースラインには名前が必要です
 A baseline stores the whole project (pages, devices, parts, settings). Releasing a revision stores one.	ベースラインはプロジェクト全体 (ページ、デバイス、部品、設定) を保存します。リビジョンをリリースするとベースラインが 1 つ保存されます。
 A bug report takes along what the import knows about the file; the file itself is not sent.	不具合の報告には、インポートで分かったファイルの情報が含まれます。ファイル自体は送信されません。
 A cable gland for every cable that leaves an enclosure and finds no free gland that takes it	盤から出て、収まる空きグランドが見つからないケーブルごとにケーブルグランドを追加
@@ -80,6 +89,7 @@ A numbered section that holds pages like a directory; the page names start with 
 A page for every level that has none yet	まだページがないレベルごとに 1 ページ
 A picture kept in the form, e.g. the company logo	フォームに保存される画像（例: 会社のロゴ）
 A profile maps the neutral fields to the column names of a particular system (e.g. MATNR for the ERP number in SAP). Without a mapping, common names in English and German are recognized.	プロファイルは、ニュートラルフィールドを特定のシステムの列名に対応付けます (例: SAP の ERP 番号には MATNR)。マッピングがない場合は、一般的な英語名とドイツ語名が認識されます。
+A profile needs a name that no other profile has	プロファイルには、他のプロファイルにない名前が必要です
 A project definition based on this one, with its own defaults and scheme	これを基にした、独自の既定値とスキームを持つプロジェクト定義
 A project file opened from the file manager opens instead. Unsaved changes of the last session are never dropped without asking.	代わりにファイルマネージャーから開いたプロジェクトファイルが開きます。前回のセッションの未保存の変更は、確認なしに破棄されることはありません。
 A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.	プロジェクトフォルダーはファイルのフォルダーです。ブラウザーでは開けません。先にプロジェクトファイル（.oec）に変換してください。
@@ -193,6 +203,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 の考え方に基づくオープンな電気 CAE エディター。
 Another gesture for the same function	同じ機能の別のジェスチャー
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	この名前の既存マクロの別バリアント (例: B)。挿入時に選択します
+Answer the open question first, then drop the project again	先に未回答の質問に答えてから、プロジェクトをもう一度ドロップしてください
 Any project file: its settings, forms, structure, potentials and pages start the new project	任意のプロジェクトファイル: その設定、フォーム、構造、電位、ページが新しいプロジェクトの初期内容になります
 Appearance	外観
 Applies to all wires of this connection; automatic numbering keeps manual numbers	この接続のすべての電線に適用されます。自動番号付けでは手動の番号が保持されます
@@ -209,6 +220,7 @@ Approvals needed	必要な承認数
 Approved	承認済み
 Approving needs an approver; you are \"{}\".	承認できるのは承認者のみです。あなたは \"{}\" です。
 Arc	円弧
+Archive	アーカイブ
 Archive and version	アーカイブとバージョン
 Archive project…	プロジェクトをアーカイブ…
 Arms	側
@@ -293,6 +305,7 @@ Boxes	ボックス
 Breaking capacity against the short-circuit current at each protective device of the mains, disconnection at the lowest fault current at the end of its circuit, short-circuit withstand of the cables and selectivity with the device upstream.	電源系統の各保護機器における短絡電流に対する遮断容量、回路末端の最小故障電流での遮断、ケーブルの短絡耐量、上位機器との選択遮断。
 Bridge: four wires; the connection comes in at one side and goes to the three others, the opposite side first	ブリッジ：4本の接続線。接続は一方の側から入り、他の3方向へ、まず反対側へ向かいます
 Brings the windows of the panes onto the monitor of the main window (after a monitor was disconnected)	ペインのウィンドウをメインウィンドウのモニターに集めます（モニターを外した後）
+Build {}	ビルド {}
 Building {} added with a level at ground level	地上階 1 つで建物 {} を追加しました
 Building {} at x {} m, z {} m	建物 {} の位置 x {} m、z {} m
 Building {} at x {} m, z {} m, turned {}°	建物 {} の位置 x {} m、z {} m、回転 {}°
@@ -522,11 +535,15 @@ Control points: {}	経由点: {}
 Cooling estimate (IEC 60890)	冷却の概算 (IEC 60890)
 Coordinate reference system	座標参照系
 Copied project folder	コピーされたプロジェクトフォルダー
+Copied the project to {}	プロジェクトを {} にコピーしました
 Copies	コピー数
 Copies function texts between both representations where one is empty	一方が空の場合、両方の表現の間で機能テキストをコピーします
 Copies in rows and columns	行と列にコピー
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	レポートページを固定ページとして別のプロジェクトファイルにコピーします。以前にこのプロジェクトから出力したページは置き換えられます
+Copies the selected projects into a folder, each stored as its original	選択したプロジェクトをフォルダーにコピーし、それぞれを元と同じ形式で保存します
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	ページの選択範囲（選択がない場合は現在のページ）を新しい ID で別の開いているプロジェクトへコピーし、そのプロジェクトの規格で描画します。選択範囲は、別のプロジェクトのウィンドウに表示されているページ（回路図、概要、図形のいずれかのページ）の、元のページと同じ位置に置かれます。ページ一覧からページを別のプロジェクトのウィンドウへドラッグすることもできます。2 つ目のプロジェクトを専用のウィンドウで開いておく必要があります（表示 › ウィンドウ › 新しいウィンドウでプロジェクトを開く…）
 Copies the selection several times; devices get new tags, terminals new numbers.	選択内容を複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます。
+Copies to {}	{} へコピーします
 Copper busbar system: click start and end point	銅ブスバーシステム: 始点と終点をクリック
 Copy	コピー
 Copy / cut / paste (devices get new tags)	コピー / 切り取り / 貼り付け (デバイスには新しいタグが付きます)
@@ -535,6 +552,10 @@ Copy built-in…	組み込みをコピー…
 Copy of	コピー元
 Copy project	プロジェクトをコピー
 Copy project…	プロジェクトをコピー…
+Copy selected…	選択項目をコピー…
+Copy to project	プロジェクトへコピー
+Copying failed: {}	コピーに失敗しました: {}
+Copy…	コピー…
 Core designations separated by blanks	スペース区切りの心線名称
 Core labels placed by hand	手動で配置した心線ラベル
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	横切った電線に心線 1、2、3 …、さらに GNYE
@@ -840,11 +861,11 @@ Enter a user name: other users see it on your locks.	ユーザー名を入力し
 Entry	エントリ
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	取付板前面の推定空気温度 (デバイスの損失電力、気候)
+Every change of the assistant is an undo step of its own	アシスタントの各変更はそれぞれ 1 つの元に戻すステップです
 Every command of the editor and of the plugins by name	エディターとプラグインのすべてのコマンドを名前で
 Every connection gets one number for all its wires; the two sides of a terminal are separate connections.	各接続には、そのすべての電線に対して 1 つの番号が付きます。端子の両側は別々の接続です。
 Every item of the scope that meets the conditions must meet the requirement.	条件を満たす対象範囲内のすべての項目は、要件を満たす必要があります。
 Every project without a value of its own takes this one	独自の値を持たないすべてのプロジェクトがこの値を使います
-Every request of the assistant is one undo step	アシスタントの各リクエストは 1 つの元に戻すステップです
 Every tool is a pane: drag its tab beside the page, into the navigators or out as a window.	すべてのツールはペインです。タブをページの横、ナビゲーター、またはウィンドウとして外へドラッグします。
 Every wire between two connection points gets its own number, e.g. for pre-cut wires: a connection looped from A over B to C gets two.	2 つの接続ポイント間の各電線に固有の番号が付きます。例：プレカット電線の場合、A から B を経て C へ渡り配線された接続には 2 つの番号が付きます。
 Everything	すべて
@@ -941,6 +962,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 部品管理へのインポート用 (P_ARTICLE_* 属性、テキストは en_US)
+Form	形式
 Format of cross references, structure of the target page, interruption points, contact images	相互参照の書式、参照先ページの構造、中断ポイント、接点イメージ
 Format…	書式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	分岐長とコネクターのピン表を含む、縮尺どおりのハーネス布線板図
@@ -969,6 +991,7 @@ From row to row; 0: free of shade in winter	列から列まで。0：冬に影�
 From the function definition	機能定義から
 From the left end	左端から
 From the part data	部品データから
+From the standard {}: copy it to change it	規格 {} から: 変更するにはコピーしてください
 From the top left corner of the drawing area	図面領域の左上隅から
 From – to	から – まで
 From: {}	取得元: {}
@@ -1027,6 +1050,8 @@ Group the devices by their type (%, the type number of their part)	デバイス�
 Groups shown	表示するグループ
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	TIA Portal やその他の PLC ツール用のハードウェア構成と PLC タグ
+Harness {} cannot be told from another one by its tag: rename it	ハーネス {} はタグでほかのハーネスと区別できません。名前を変更してください
+Harness {} has blanks around its tag: remove them	ハーネス {} のタグの前後に空白があります。削除してください
 Head (CPU / coupler)	ヘッド (CPU / カプラー)
 Header row	ヘッダー行
 Heat map	ヒートマップ
@@ -1419,6 +1444,7 @@ NC data of this face (DWG)	この面の NC データ (DWG)
 NC data of this face (DXF)	この面の NC データ (DXF)
 Nailboard (SVG)…	布線板 (SVG)…
 Name and cross reference	名前と相互参照
+Name of the copy	コピーの名前
 Name on the server	サーバー上の名前
 Name the inspector in the report data first.	先にレポートのデータに点検者を入力してください。
 Name, parameters, formulas and page conditions of the project as a template	テンプレートとしてのプロジェクトの名前、パラメーター、数式、ページ条件
@@ -1458,6 +1484,7 @@ New project	新しいプロジェクト
 New project ID	新しいプロジェクト ID
 New project from template	テンプレートから新規プロジェクト
 New project from {}	{} から新規プロジェクト
+New project in new window	新しいウィンドウで新しいプロジェクト
 New project scheme from the selected one	選択したスキームから新しいプロジェクトスキームを作成
 New project, not saved yet	新しいプロジェクト、未保存
 New report page	新しいレポートページ
@@ -1559,6 +1586,7 @@ Not changed: {}	変更されていません: {}
 Not changed: {}. Your version is kept in the Project server pane.	変更されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	まだ接続されていません：機器もケーブルもありません。回路の保護機器を選んでください。
 Not found: {}	見つかりません: {}
+Not imported, as a standard of the project has them: {}	プロジェクトの規格にあるため、インポートしませんでした: {}
 Not in the project parts – synchronize in parts management	プロジェクト部品にありません – 部品管理で同期してください
 Not led through its control points: see the messages	経由点を通っていません: メッセージを確認してください
 Not on a wire	電線上にありません
@@ -1620,6 +1648,7 @@ Open link	リンクを開く
 Open local recovery copy	ローカル復元コピーを開く
 Open or create a project first	先にプロジェクトを開くか作成してください
 Open project	プロジェクトを開く
+Open project in new window…	新しいウィンドウでプロジェクトを開く…
 Open project server	プロジェクトサーバーを開く
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Autodesk Vault からプロジェクトとファイルを開き、プロジェクト、エクスポート、3D モデルを Vault に格納します
 Open the disk image	ディスクイメージを開く
@@ -1677,7 +1706,6 @@ Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Ordinary cable	通常のケーブル
-Orientation	向き
 Origin	発生元
 Origin of the plant	設備の原点
 Origin x	原点 x
@@ -1737,11 +1765,14 @@ Page templates (JSON) from another project	別のプロジェクトのページ�
 Page tree	ページツリー
 Page {} (deleted)	ページ {} (削除済み)
 Page {} ({})	ページ {} ({})
+Page {} cannot be told apart by its name, rename it first	ページ {} は名前で区別できません。先に名前を変更してください
+Page {} is locked by {}: nothing can be copied onto it.	ページ {} は {} によってロックされています。ここには何もコピーできません。
 Page {} is now page {}	ページ {} はページ {} になりました
 Page {} locked	ページ {} はロックされています
 Page {} – {}	ページ {} – {}
 Pages and templates using the frame follow	この図枠を使用しているページとテンプレートも変更されます
 Pages of revision {}	リビジョン {} のページ
+Pages of the panel layout and of buildings stay in their project	盤レイアウトと建物のページはそのプロジェクトに残ります
 Pages of the selected block	選択したブロックのページ
 Pages sorted by designation	識別子順に並べ替えたページ
 Pages, panel layout and plans	ページ、盤レイアウト、図面
@@ -1787,6 +1818,7 @@ Pause	一時停止
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
 Picture of	画像の元
+Pin to the top of the list	リストの先頭に固定
 Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
@@ -1896,6 +1928,7 @@ Project default: {}	プロジェクトの既定値: {}
 Project default; pages can choose their own in the page properties	プロジェクトの既定値。ページプロパティでページごとに選択できます
 Project file	プロジェクトファイル
 Project file…	プロジェクトファイル…
+Project folder	プロジェクトフォルダー
 Project information	プロジェクト情報
 Project of another program	他のプログラムのプロジェクト
 Project on the project server	プロジェクトサーバー上のプロジェクト
@@ -1959,7 +1992,6 @@ Reference drawing {} placed: {} drawing elements	参照図面 {} を配置しま
 Reference drawing {} placed: {} drawing elements (not shown: {})	参照図面 {} を配置しました：図面要素 {} 個（非表示：{}）
 Reference drawing {} read again: {} drawing elements	参照図面 {} を再読み込みしました：図面要素 {} 個
 Reference drawing {} read again: {} drawing elements (not shown: {})	参照図面 {} を再読み込みしました：図面要素 {} 個（非表示：{}）
-Reference drawings	参照図面
 Reference drawing…	参照図面…
 Reference point	基準点
 Reference point placed at x {} m, z {} m; enter its coordinates in the Buildings pane	基準点を x {} m、z {} m に配置しました。建物ペインで座標を入力してください
@@ -2188,6 +2220,7 @@ Saved the properties of {} (revision {})	{} のプロパティを保存しまし
 Saved to	保存先
 Saved to the project server (revision {})	プロジェクトサーバーに保存しました (リビジョン {})
 Saved workspaces	保存されたワークスペース
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	プロジェクトのコピーを別の名前で保存します: プロジェクト全体、レポートなし、ヘッダーデータのみ、またはヘッダーデータとインタラクティブページ
 Saves the layers with their settings as a settings scheme for other projects	レイヤーとその設定を他のプロジェクト用の設定スキームとして保存します
 Saves the pages in the simulated state, the timing diagram or the recorded values	シミュレーション状態のページ、タイムチャート、または記録した値を保存します
 Saves the placed properties as a placement scheme of the project	配置されたプロパティをプロジェクトの配置スキームとして保存します
@@ -2278,6 +2311,7 @@ Settings scheme	設定スキーム
 Settings scheme (JSON)	設定スキーム (JSON)
 Settings taken over: {}	設定を取り込みました: {}
 Settings…	設定…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	ポインターの下に複数のウィンドウがあります。ページをドロップするウィンドウをクリックしてから、もう一度ページをドラッグしてください。
 Shade every second row	1 行おきに色を付ける
 Share of the capacity kept free for later additions	将来の追加用に空けておく容量の割合
 Shared project {} – revision {}, user {}	共有プロジェクト {} – リビジョン {}、ユーザー {}
@@ -2382,11 +2416,13 @@ Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます
 Speed: {} %	速度: {} %
 Split down	下に分割
+Split project	分割プロジェクト
 Split right	右に分割
 Stairs	階段
 Stamp	印
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ
+Standard symbols	標準シンボル
 Standard workspaces	標準のワークスペース
 Standoff height	スタンドオフの高さ
 Star a command in Plugin commands to pin it here	プラグインコマンドで星を付けるとここに固定されます
@@ -2513,10 +2549,13 @@ The assistant reads the project and answers; it changes nothing	アシスタン�
 The assistant sends your requests, what goes along with them (page, selection, messages of the check) and the results of its tools to the AI service you chose. Its terms decide what happens with them.	アシスタントは、リクエスト、それと一緒に送る情報 (ページ、選択、チェックのメッセージ)、ツールの結果を選択した AI サービスに送信します。そのデータがどうなるかはサービスの規約によって決まります。
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	アシスタントは、接続した AI サービスをご自身のキーで使用します。キーはシステムの資格情報ストア (Windows) に保存されるか、このセッションの間だけ保持されます。設定やプロジェクトには保存されません。
 The assistant wants to change the project: {}	アシスタントがプロジェクトを変更しようとしています: {}
+The baselines changed meanwhile	その間にベースラインが変更されました
+The change request is gone	変更依頼はもうありません
 The changes are written in English.	変更内容は英語で書かれています。
 The check warns about cable ducts filled above this level	この充填率を超えた配線ダクトについてチェックで警告します
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	すべてのプラグインのコマンドをプラグインごとに検索付きで表示します。星を付けるとコマンドがプラグインタブに固定されます
+The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	コピーはプロジェクトサーバーに保存されている状態から作成されます。他のユーザーがまだ保存していない変更は含まれません。セッション、ロック、アクセス権はコピーされません。元のプロジェクトはそのままです。
 The crossed wires get free cores of the cable in order	横切った電線にケーブルの空き心線が順番に割り当てられます
 The current page belongs to option {}.	現在のページはオプション {} に属しています。
@@ -2524,7 +2563,9 @@ The device or junction box of the circuit the cable of the next device comes fro
 The devices do not fit onto the rail	デバイスがレールに収まりません
 The devices of the simulation with their state, voltage and current, and the scenarios of the project	シミュレーションのデバイスとその状態、電圧、電流、およびプロジェクトのシナリオ
 The dictionary is empty: collect the texts from the project.	辞書が空です: プロジェクトからテキストを収集してください。
+The differences changed meanwhile	その間に相違点が変更されました
 The disk image could not be opened	ディスクイメージを開けませんでした
+The distance must be a finite number	距離は有限の数値でなければなりません
 The door seen from the front: door devices and cutouts	前面から見た扉: 扉取付機器と切り欠き
 The door seen from the inside (mirrored): cable ducts and the wiring behind the door	内側から見た扉 (左右反転): 配線ダクトと扉裏の配線
 The element is drawn only when this text with its placeholders is not empty, e.g. the rows of a revision table	このプレースホルダー付きの文字が空でないときだけ要素を描きます（例: リビジョン表の行）
@@ -2546,25 +2587,34 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	構造でグループ化したページのレベル: ナビゲーター、PDF ブックマーク、目次、並べ替え。レベルがない場合、ページは識別子全体でグループ化されます。
 The linked file changed since it was read	リンクされたファイルは読み込み後に変更されました
 The linked file is not found; the embedded copy is drawn	リンクされたファイルが見つかりません。埋め込みコピーを描画します
+The list changed since it was shown	一覧は表示後に変更されました
+The list changed since it was shown. Try again.	表示後に一覧が変更されました。もう一度お試しください。
+The list changed since it was shown; nothing was changed.	表示してからリストが変更されました。何も変更していません。
 The local recovery copy is of {}: your latest changes are not in it yet	ローカル復元コピーは {} のものです: 最新の変更はまだ含まれていません
 The lock was refused	ロックが拒否されました
 The logo is fitted into this area keeping its aspect ratio	ロゴは縦横比を保ってこの領域に収まります
 The logo of the project properties, e.g. the customer's	プロジェクトのプロパティのロゴ（例: 顧客のロゴ）
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部品サーバーにあるメーカーのカタログのロゴを、部品の詳細の横に表示します
 The macro library has no page macros (Macros › Save page as macro…).	マクロライブラリにページマクロがありません (マクロ › ページをマクロとして保存…)。
+The macro {} is not a page macro	マクロ {} はページマクロではありません
+The main project is closed: nothing can be copied into it.	メインプロジェクトは閉じています。ここには何もコピーできません。
 The messages of the project check go along with the request	プロジェクトチェックのメッセージがリクエストに添付されます
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	図面領域の左上隅からのページ上のビュー中心（mm）。指定しない場合は他のビューの横
 The model declined the request.	モデルがリクエストを拒否しました。
 The model gave no answer.	モデルから回答がありませんでした。
 The modifiers that turn the wheel sideways or make it zoom are set under Modifier keys.	ホイールで横にパンまたはズームするモディファイアキーは「モディファイアキー」で設定します。
 The modules no string takes yet in series, on the first inverter	まだどのストリングにも属さないモジュールを直列に、最初のインバーターへ
+The name is empty or used by another report block	名前が空か、別のレポートブロックで使われています
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	サーバー上の名前には、文字、数字、スペース、- _ . を使用します (最大 64 文字)。
+The name {} is used twice: rename one of them	名前 {} が重複しています。どちらかの名前を変更してください
 The names of its pages follow	そのページの名前も変わります
 The new features of every version of OpenECraft, one page per version	OpenECraft の各バージョンの新機能（バージョンごとに 1 ページ）
+The object has changed in the meantime	オブジェクトはその間に変更されました
 The open project already has your version	開いているプロジェクトには既にあなたの版があります
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	開いているプロジェクトには、まだプロジェクトサーバーに保存されていない変更があります。先に保存するかどうかを確認します。コピーに含まれるのは保存済みの変更だけです。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	開いているプロジェクトは、このプロジェクトのローカル復元コピーです。その変更はプロジェクトサーバーになく、コピーにも含まれません。
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	開いているプロジェクトはローカル復元コピーです。その変更はプロジェクトサーバーに保存されていません。共有プロジェクトを開く前に、ローカルに保存するか破棄するかを決めます。
+The page has changed	ページが変更されました
 The page name gets the section number	ページ名にセクション番号が付きます
 The page shown goes along with the request	表示中のページがリクエストに添付されます
 The page type, plot frame, title block, structure, description and the whole content are saved.	ページタイプ、図枠、表題欄、構造、説明、すべての内容が保存されます。
@@ -2575,17 +2625,28 @@ The parts database is shared by all projects. Parts are copied into a project wh
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
 The plastic covers of all panels of the field grid of this enclosure	この筐体のフィールドグリッドの全パネルの樹脂カバー
 The plastic covers of all panels of the field grids of every enclosure	すべての筐体のフィールドグリッドの全パネルの樹脂カバー
-The plugin Properties is switched off	プラグイン プロパティはオフです
+The plugin Buildings is switched off	プラグイン 建物はオフです
+The plugin Devices is switched off	プラグイン「デバイス」はオフです
+The plugin Field wiring is switched off	フィールド配線のプラグインがオフになっています
+The plugin Harnesses is switched off	ハーネスのプラグインはオフです
+The plugin Properties is switched off	プラグイン「プロパティ」はオフです
+The plugin of integration is switched off	統合のプラグインがオフになっています
 The plugin of process engineering is switched off	プロセス工学のプラグインがオフになっています
+The plugin of properties is switched off	プロパティのプラグインがオフになっています
 The plugin of the simulation is switched off	シミュレーションのプラグインがオフになっています
+The plugin of this command is switched off	このコマンドのプラグインはオフです
 The plugin of wiring is switched off	配線作業のプラグインがオフになっています
+The plugin {} is switched off	プラグイン {} はオフです
 The point's coordinates in the coordinate reference system	座標参照系での点の座標
 The post; its accessories are the table beams, rails and clamps	杭。付属品は架台の梁、レール、クランプです
 The pre-planning plugin is switched off	事前計画のプラグインがオフになっています
+The profile is not there any more	プロファイルはもう存在しません
 The program the PLC runs in the simulation (Structured Text) and its inputs, outputs and variables to watch and to set by hand	シミュレーションで PLC が実行するプログラム (ストラクチャードテキスト) と、監視および手動設定できる入力、出力、変数
 The project changed since the search.	検索後にプロジェクトが変更されました。
 The project check	プロジェクトのチェック
+The project could not be restored to before this request: {}	プロジェクトをこのリクエストの前の状態に復元できませんでした: {}
 The project data is locked by {}: the properties cannot be changed now.	プロジェクトデータは {} によってロックされています: 現在プロパティは変更できません。
+The project data of {} is locked by {}: nothing can be copied into it.	{} のプロジェクトデータは {} によってロックされています。ここには何もコピーできません。
 The project database needs the desktop version: the browser cannot search folders.	プロジェクトデータベースにはデスクトップ版が必要です。ブラウザーではフォルダーを検索できません。
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
 The project has no reference drawings	プロジェクトに参照図面はありません
@@ -2603,6 +2664,7 @@ The recalculation keeps frozen routes as long as they are still possible	再計�
 The recovery copy of the last session could not be opened; it is kept until the open project changes.	前回のセッションの復元コピーを開けませんでした。開いているプロジェクトが変更されるまで保持されます。
 The report Duct and rail totals (stock bars) lists the bars of the busbar systems too	レポート ダクトとレールの合計 (定尺本数) にブスバーシステムのバーも記載します
 The report as tables and report pages	表とレポートページとしてのレポート
+The report block has changed	レポートブロックが変更されました
 The ribbon with the File tab replaces the menus; Ctrl+Shift+P finds any command.	ファイルタブ付きのリボンがメニューに代わります。Ctrl+Shift+P で任意のコマンドを検索できます。
 The rooms of the level side by side; click the level again for all of the plant	階の部屋を並べて表示。もう一度階をクリックすると設備全体
 The second fault is checked at the line-to-earth voltage	二重地絡は対地電圧でチェックされます
@@ -2614,9 +2676,12 @@ The service cannot be reached: {}	サービスに接続できません: {}
 The service is busy or the limit of the account is reached ({}): {}	サービスが混み合っているか、アカウントの上限に達しました ({}): {}
 The service refused the key ({}): {}	サービスがキーを拒否しました ({}): {}
 The side of {} is open	{} の側面は開放されています
+The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	システムがウィンドウの位置を通知しません。ページの右クリック メニュー › プロジェクトへコピー でコピーしてください。
+The target languages changed meanwhile	その間にターゲット言語が変更されました
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部品にエンドクランプまたはエンドカバーの指定がありません (技術データ End bracket、End plate)。
 The text has an error: correct it on the Text tab to edit its elements.	テキストにエラーがあります。要素を編集するには「テキスト」タブで修正してください。
 The timing diagram follows this value now	タイムチャートでこの値の追跡を開始しました
@@ -2630,6 +2695,7 @@ Their places, sizes and busbars are set in the Buildings pane.	位置、寸法�
 Theme	テーマ
 There are several planned devices {} in the segment: change the tag of one of them	セグメントに計画済みデバイス {} が複数あります。いずれかのタグを変更してください
 There are several segments {}: rename one of them	セグメント {} が複数あります。いずれかの名前を変更してください
+These options came along without their configurator condition, which the target does not have or does not meet: {}	これらのオプションは構成条件なしでコピーされました。コピー先にその条件がないか、条件を満たしていません: {}
 These settings are edited in their panes:	これらの設定は各ペインで編集します:
 Thickness	厚さ
 Thinner air needs more air flow	空気が薄いほど多くの風量が必要です
@@ -2643,6 +2709,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	このプ
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	このプロジェクトは {1} のサブプロジェクト {0} です ({2} に切り出し)。作業が完了したら保存して、メインプロジェクトに挿入してください。
 This value is no longer followed	この値は追跡されなくなりました
 This value is set by hand	この値は手動で設定されています
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	このウィンドウには複数のプロジェクトのペインが表示されています: プロジェクトをメインウィンドウまたはプロジェクトのウィンドウにドロップしてください
 Three fingers	3 本指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	ここで3本の接続線が交わる必要があります：1本はその方向に、2本は横方向に。それまでは接続は回路図の順序でつながれます。
 Three-phase short-circuit current at the supply point	電源供給点での三相短絡電流
@@ -2690,7 +2757,10 @@ Undo list	元に戻す一覧
 Undo {} steps	{} ステップ元に戻す
 Unexpected answer of the service: {}	サービスからの予期しない回答: {}
 Ungroup	グループ解除
+Unknown connection	不明な接続
+Unknown harness	不明なハーネス
 Unlock all	すべてロック解除
+Unpin from the top of the list	リストの先頭への固定を解除
 Unplaced	未配置
 Unplaced ({})	未配置 ({})
 Update all	すべて更新
@@ -2730,7 +2800,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	変数
 Variable of the program	プログラムの変数
 Variables	変数一覧
-Variant	バリアント
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました
 Vault	Vault
@@ -2775,6 +2844,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	回路図で選択したものは盤レイアウトと3Dビューでも選択され、その逆も同様です：デバイス、端子、電線、ケーブル
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	そのデバイスの目的（IEC 81346-2）：プロジェクトの方式の英字を割り当て、チェックでタグを比較できるようにします
 What should be checked or changed?	何をチェックまたは変更しますか?
+What the copy holds	コピーの内容
 What's new in OpenECraft {}	OpenECraft {} の新機能
 Wheel and touch	ホイールとタッチ
 Wheel: zoom · drag: move · click on a room: its floor plan	ホイール：ズーム · ドラッグ：移動 · 部屋をクリック：その平面図
@@ -2856,6 +2926,7 @@ Writing…	書き込み中…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	このプロジェクトは閲覧のみ可能です。
+You may only view {}: nothing can be copied into it.	{} は閲覧のみ可能です。ここには何もコピーできません。
 You may review this project: comments, markup and approvals, no other changes.	このプロジェクトはレビューのみ可能です: コメント、マークアップ、承認のみで、その他の変更はできません。
 You use OpenECraft {}. Each version has a page with its changes.	OpenECraft {} を使用しています。各バージョンにその変更内容のページがあります。
 Your unsaved changes of it are taken back	未保存の変更は取り消されます
@@ -2891,7 +2962,7 @@ e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
-e.g. Motors	例: モーター
+e.g. Motors / Star-delta	例: モーター / スターデルタ
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
 e.g. S1, OPT2	例: S1、OPT2
@@ -2972,6 +3043,7 @@ x y	x y
 {} (archive)	{} (アーカイブ)
 {} (built-in)	{} (組み込み)
 {} (class {})	{} (クラス {})
+{} (copy {})	{} (コピー {})
 {} (copy)	{} (コピー)
 {} (default)	{} (既定)
 {} (first column)	{} (最初の列)
@@ -2982,6 +3054,7 @@ x y	x y
 {} (project server, revision {})	{} (プロジェクトサーバー、リビジョン {})
 {} (revision {})	{} (リビジョン {})
 {} (spare)	{} (予備)
+{} (standard {})	{}（規格 {}）
 {} (subproject of {})	{} ({} のサブプロジェクト)
 {} (template of the user)	{} (ユーザーテンプレート)
 {} (unused)	{} (未使用)
@@ -2997,6 +3070,8 @@ x y	x y
 {} addresses changed	{} 個のアドレスを変更しました
 {} air-termination rods	突針 {} 本
 {} already exists on the project server.	{} はプロジェクトサーバーに既に存在します。
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} はいずれもプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
+{} are not projects: drop a project file or folder to open one	{} はいずれもプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} attached to {}	{} を {} に連結しました
 {} bundles, {} branch points	束 {} 個、分岐点 {} 個
 {} bundles, {} branch points, {} cable ties	束 {} 個、分岐点 {} 個、結束バンド {} 本
@@ -3026,6 +3101,7 @@ x y	x y
 {} connections numbered	{} 件の接続に番号を付けました
 {} connections removed from their harness	{} 件の接続をハーネスから外しました
 {} copies placed	{} 個のコピーを配置しました
+{} copy	{} - コピー
 {} corner points	{} 個のコーナー点
 {} corners	頂点 {} 個
 {} corners, {} m², {} m round	頂点 {} 個、{} m²、周長 {} m
@@ -3058,6 +3134,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	プロジェクト内の生成されたページ {} 件 (ページ上の変更は置き換えられます)
 {} grants on the project	プロジェクトに対する付与 {} 件
 {} has no function with a symbol; assign it to a device in its properties	{} にはシンボル付きの機能がありません。デバイスのプロパティでデバイスに割り当ててください
+{} has no page to copy the objects onto.	{} にはオブジェクトのコピー先となるページがありません。
 {} has tripped at {} A	{} が {} A でトリップしました
 {} has unsaved changes. Discard them?	{} には未保存の変更があります。破棄しますか?
 {} imported into the parts database and added as enclosure {}	{0} を部品データベースにインポートし、エンクロージャー {1} として追加しました
@@ -3066,6 +3143,8 @@ x y	x y
 {} installation plan pages added	設置図ページを {} 件追加しました
 {} is in the schematic: cable {} from {}	{} は回路図にあります：ケーブル {}、接続元 {}
 {} is neither in the parts database nor on the parts server	{} は部品データベースにも部品サーバーにもありません
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} はプロジェクトファイルではありません: プロジェクトファイル (.oec, .oecz) をドロップすると開きます。フォルダーはファイル › 開く で開きます
+{} is not a project: drop a project file or folder to open it	{} はプロジェクトではありません: プロジェクトファイルまたはフォルダーをドロップすると開きます
 {} is not an enclosure: only enclosures can be dropped here	{} はエンクロージャーではありません。ここにはエンクロージャーのみドロップできます
 {} is not available now	{} は現在使用できません
 {} is not in the disk image	ディスクイメージに {} がありません
@@ -3090,8 +3169,12 @@ x y	x y
 {} modules	{} 枚のモジュール
 {} modules, {} kWp	{} 枚のモジュール、{} kWp
 {} moved	{} を移動しました
+{} names were taken there and were given new ones.	{} 個の名前がコピー先で使われていたため、新しい名前になりました。
 {} new texts in the dictionary	辞書に {} 件の新しいテキスト
 {} notes	{} 件の注記
+{} objects copied to {}	{} 個のオブジェクトを {} にコピーしました
+{} objects copied to {}, with 1 definition it lacked	{} 個のオブジェクトを {} にコピーし、不足していた定義を 1 個追加しました
+{} objects copied to {}, with {} definitions it lacked	{} 個のオブジェクトを {} にコピーし、不足していた定義を {} 個追加しました
 {} objects pasted	{} 個のオブジェクトを貼り付けました
 {} objects selected	{} 個のオブジェクトを選択
 {} objects, {} pages	オブジェクト {} 個、ページ {} 個
@@ -3110,6 +3193,9 @@ x y	x y
 {} on released pages were left as they are	リリース済みページ上の {} 個は変更されませんでした
 {} on {}	{} ({})
 {} options switched	{} 個のオプションを切り替えました
+{} pages copied to {}	{} ページを {} にコピーしました
+{} pages copied to {}, with 1 definition it lacked	{} ページを {} にコピーし、不足していた定義を 1 個追加しました
+{} pages copied to {}, with {} definitions it lacked	{} ページを {} にコピーし、不足していた定義を {} 個追加しました
 {} pages generated	{} ページを生成しました
 {} pages generated; page macros not found: {}	{} ページを生成しました。見つからなかったページマクロ: {}
 {} pages get a new name	{} ページに新しい名前が付きます
@@ -3134,6 +3220,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	プロパティ定義 {} 件、値 {} 件 (インデックス付きの値を含む)
 {} rails	レール {}
 {} records, {} changes, {} conflicts, {} not found in the project	レコード {} 件、変更 {} 件、競合 {} 件、プロジェクトに見つからないもの {} 件
+{} reference drawings lost the link to their files: link them again.	{} 件の参照図面がファイルへのリンクを失いました。もう一度リンクしてください。
 {} removed	{} を削除しました
 {} renamed: {} pages and devices	{} の名前を変更しました: {} 個のページとデバイス
 {} report pages output to {}	{} ページのレポートページを {} に出力しました
@@ -3156,6 +3243,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	その間に {} がプロジェクトサーバーで変更されました。入力した内容は保持されます。現在保存されている状態をコピーするには、もう一度コピーを作成してください。
 {} was imported into the parts database; its page no longer exists	{} を部品データベースにインポートしました。ページはもう存在しません
 {} was not opened: the original could not be kept.	{} は開かれませんでした: 元のファイルを保持できませんでした。
+{} was taken there and is now {}.	{} はコピー先で使われていたため {} になりました。
 {} windows	ウィンドウ {} 個
 {} wire pieces joined	{} 個の電線部分を結合しました
 {} wires are cores of the cable	{} 本の電線がケーブルの心線です
@@ -3176,6 +3264,7 @@ x y	x y
 {}, freestanding	{}、野立て
 {}, {} (copy of {}, revision {})	{}、{} ({} のコピー、リビジョン {})
 {}: click to show its floor plan	{}：クリックで平面図を表示
+{}: copied to {}	{}: {} にコピーしました
 {}: crimp together with the wire to {}	{}: {} への電線と一緒に圧着
 {}: drag to move it, R turns it, a double-click opens it	{}: ドラッグで移動、R で回転、ダブルクリックで開く
 {}: drag to move it, a double-click shows the floor	{}: ドラッグで移動、ダブルクリックで床を表示

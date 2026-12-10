@@ -1,15 +1,20 @@
 use super::*;
-use openecraft_core::{device_boxes, routing};
+use openecraft_core::device_boxes;
 use openecraft_core::model::PinLabel;
 use openecraft_core::symbols::Anchor;
 pub(crate) use openecraft_panes::app::properties_panel::*;
+use openecraft_panes::app::properties_panel::steps::{self, BoxEdit, Edits, Open, PageRef, Step, SymbolFields, WireFields};
 
 impl App {
     /// F2 and a double click: the Properties pane when it is shown in the workspace
     /// (with a frame until the next click), otherwise a window beside the pointer.
     pub(super) fn open_properties(&mut self, ctx: &egui::Context) {
-        if crate::dock::visible(&self.dock).contains(&Pane::Properties) {
+        if crate::dock::visible(&self.dock).contains(&Pane::Properties) || self.floating.contains(&Pane::Properties) {
             self.focus_pane = Some(Pane::Properties);
+            return;
+        }
+        if self.shell.hidden.contains(Pane::Properties) {
+            self.show_pane(Pane::Properties);
             return;
         }
         if !self.props_window {
@@ -82,7 +87,7 @@ impl App {
     }
 
     /// The fields the selected symbols share: a value that differs shows "(several)".
-    fn common_symbol_fields(&mut self, ui: &mut egui::Ui, pi: usize) {
+    fn common_symbol_fields(&mut self, ui: &mut egui::Ui, pi: usize, out: &mut Edits) {
         let syms: Vec<usize> = self.session.prj.pages[pi].symbols.iter().enumerate().filter(|(_, s)| self.editor.selection.contains(&s.id)).map(|(i, _)| i).collect();
         if syms.len() < 2 {
             return;
@@ -90,6 +95,7 @@ impl App {
         ui.separator();
         ui.label(tr_fmt!("{} symbols", syms.len()));
         let page = &self.session.prj.pages[pi];
+        let (page_id, ids): (PageRef, Vec<u64>) = (PageRef { index: pi, id: page.id }, syms.iter().map(|&i| page.symbols[i].id).collect());
         let first = page.symbols[syms[0]].function_text.clone();
         let same = syms.iter().all(|&i| page.symbols[i].function_text == first);
         let key = ui.scope_id().with("common_function_text");
@@ -99,17 +105,13 @@ impl App {
             ui.label(tr("Function text"));
             let r = ui.add(egui::TextEdit::multiline(&mut text).desired_rows(2).desired_width(160.0).hint_text(if same { "" } else { tr("(several)") }));
             if r.changed() {
-                for &i in &syms {
-                    self.session.prj.legacy_mut().pages[pi].symbols[i].function_text = text.clone();
-                }
+                out.opens.push(Open::FunctionText { page: page_id, symbols: ids.clone(), text: text.clone() });
             }
             ui.end_row();
             ui.label(tr("Mirror"));
             let mut m = mirror_all;
             if ui.checkbox(&mut m, if mirror_all || syms.iter().all(|&i| !self.session.prj.pages[pi].symbols[i].mirror) { "" } else { tr("(several)") }).changed() {
-                for &i in &syms {
-                    self.session.prj.legacy_mut().pages[pi].symbols[i].mirror = m;
-                }
+                out.opens.push(Open::Mirror { page: page_id, symbols: ids.clone(), mirror: m });
             }
             ui.end_row();
         });
@@ -120,8 +122,27 @@ impl App {
         }
     }
 
-    #[allow(clippy::too_many_lines)]
+    /// The properties of the selection: drawn without writing, then what the user did is written as
+    /// open edits and named steps (`steps::apply`).
     pub(super) fn properties(&mut self, ui: &mut egui::Ui, idx: &Index) {
+        let mut edits = Edits::default();
+        self.properties_draw(ui, idx, &mut edits);
+        let done = steps::apply(&mut self.session, &self.plugins, &self.parts_db, edits);
+        let ctx = ui.ctx().clone();
+        for notice in done.notices {
+            self.notify(&ctx, notice);
+        }
+        // A refusal that stays while the user drags (a size) is told once, not at every frame.
+        let told = ui.scope_id().with("properties_error_told");
+        let last: Vec<String> = ctx.data(|d| d.get_temp(told)).unwrap_or_default();
+        for error in done.errors.iter().filter(|e| !last.contains(e)) {
+            self.notify_error(&ctx, error.clone());
+        }
+        ctx.data_mut(|d| d.insert_temp(told, done.errors));
+    }
+
+    #[allow(clippy::too_many_lines)]
+    fn properties_draw(&mut self, ui: &mut egui::Ui, idx: &Index, out: &mut Edits) {
         // The pane's tab and the window are titled Properties already.
         let sel: Vec<u64> = self.editor.selection.iter().copied().collect();
         let pi = self.session.page;
@@ -138,10 +159,14 @@ impl App {
             ui.disable();
         }
         if sel.is_empty() {
-            let pg = &mut self.session.prj.legacy_mut().pages[pi];
+            let pg = &self.session.prj.pages[pi];
             ui.label(RichText::new(tr_fmt!("Page {} – {}", structure::page_full_name(pg), pg.kind.label())).strong());
             ui.label(tr("Description"));
-            ui.text_edit_singleline(&mut pg.description);
+            let mut description = pg.description.clone();
+            ui.text_edit_singleline(&mut description);
+            if description != pg.description {
+                out.opens.push(Open::PageDescription { page: PageRef { index: pi, id: pg.id }, text: description });
+            }
             if ui.link(tr("Structure (function / location)…")).on_hover_text(tr("Page properties")).clicked() {
                 self.page_props = Some(pi);
             }
@@ -166,7 +191,8 @@ impl App {
                     }
                 }
             });
-            self.common_symbol_fields(ui, pi);
+            self.common_symbol_fields(ui, pi, out);
+            let page_id = PageRef::of(&self.session.prj, pi);
             let wires: Vec<u64> = self.session.prj.pages[pi].wires.iter().filter(|w| self.editor.selection.contains(&w.id)).map(|w| w.id).collect();
             if !wires.is_empty() {
                 ui.separator();
@@ -182,11 +208,7 @@ impl App {
                     ui.end_row();
                 });
                 if color != first.color || cs != first.cross_section || wire_type != first.wire_type {
-                    for w in self.session.prj.legacy_mut().pages[pi].wires.iter_mut().filter(|w| wires.contains(&w.id)) {
-                        w.color = color.clone();
-                        w.cross_section = cs.clone();
-                        w.wire_type = wire_type.clone();
-                    }
+                    out.opens.push(Open::Wires { page: page_id, wires: wires.clone(), color, cross_section: cs, wire_type });
                 }
                 let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
                 let mut assign = None;
@@ -204,10 +226,7 @@ impl App {
                     .response
                     .on_hover_text(tr("The wires get the free cores of the cable in order (left to right)"));
                     if ui.button(tr("Remove from cable")).clicked() {
-                        for w in self.session.prj.legacy_mut().pages[pi].wires.iter_mut().filter(|w| wires.contains(&w.id)) {
-                            w.set_cable("");
-                            w.core.clear();
-                        }
+                        out.steps.push(Step::LeaveCable { page: page_id, wires: wires.clone() });
                     }
                 });
                 let harnesses: Vec<String> = self.session.prj.harnesses.iter().map(|h| h.tag.clone()).collect();
@@ -239,17 +258,10 @@ impl App {
                             (pin_designation(&self.session.prj, c.a), pin_designation(&self.session.prj, c.b))
                         })
                         .collect();
-                    for (a, b) in &ends {
-                        openecraft_core::harness::assign(self.session.prj.legacy_mut(), a, b, &tag);
-                    }
-                    let ctx = ui.ctx().clone();
-                    self.notify(&ctx, if tag.is_empty() { tr_fmt!("{} connections removed from their harness", ends.len()) } else { tr_fmt!("{} connections assigned to {}", ends.len(), tag) });
+                    out.steps.push(Step::Harness { ends, tag });
                 }
                 if let Some(c) = assign {
-                    let sel: std::collections::BTreeSet<u64> = wires.iter().copied().collect();
-                    let n = ops::assign_cores(self.session.prj.legacy_mut(), pi, &sel, &c);
-                    let ctx = ui.ctx().clone();
-                    self.notify(&ctx, tr_fmt!("{} of {} wires assigned to cores of {}", n, wires.len(), c));
+                    out.steps.push(Step::AssignCores { page: page_id, wires: wires.clone(), cable: c });
                 }
             }
             return;
@@ -257,7 +269,7 @@ impl App {
         let id = sel[0];
         let page = &self.session.prj.pages[pi];
         if let Some(si) = page.symbols.iter().position(|s| s.id == id) {
-            self.symbol_properties(ui, idx, pi, si);
+            self.symbol_properties(ui, idx, pi, si, out);
         } else if self.session.analysis.open.net_of_wire(id).is_some_and(|n| n.fluid && !n.mixed) && page.wires.iter().any(|w| w.id == id) {
             self.hose_properties(ui, id);
         } else if let Some(wi) = page.wires.iter().position(|w| w.id == id) {
@@ -303,7 +315,11 @@ impl App {
                 .collect();
             let mut harness_change = None;
             let auto = potentials::props_of_wire(&self.session.prj, &self.session.analysis.netlist, &self.session.analysis.open, id);
-            let w = &mut self.session.prj.legacy_mut().pages[pi].wires[wi];
+            let page_id = PageRef::of(&self.session.prj, pi);
+            // Drawn on a copy of the wire; what the fields changed is written after the frame.
+            let mut w = self.session.prj.pages[pi].wires[wi].clone();
+            let w_before = WireFields::of(&w);
+            let w = &mut w;
             egui::Grid::new("wprops1").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Wire number"));
                 ui.horizontal(|ui| {
@@ -369,8 +385,7 @@ impl App {
                     if w.core_offset.is_some() || w.cable_offset.is_some() {
                         ui.weak(tr("Core labels placed by hand"));
                         if ui.small_button(tr("Reset")).clicked() {
-                            w.core_offset = None;
-                            w.cable_offset = None;
+                            out.steps.push(Step::ResetCoreLabels { page: page_id, wire: id });
                         }
                     } else {
                         ui.weak(tr("Drag a core designation or cable tag directly to move only the text; no prior wire selection is needed."));
@@ -378,9 +393,14 @@ impl App {
                 });
             }
             wire_labels_ui(ui, &mut w.labels);
+            let w_after = WireFields::of(w);
+            if !w_after.same(&w_before) {
+                out.opens.push(Open::Wire { page: page_id, wire: id, before: Box::new(w_before), after: Box::new(w_after) });
+            }
             if number != number_now {
                 if let Some(net) = &numbered {
-                    wirenum::set(self.session.prj.legacy_mut(), net, number.trim(), true);
+                    let wires = net.wires.iter().filter_map(|&(page, wire)| self.session.prj.pages.get(page).map(|_| (PageRef::of(&self.session.prj, page), wire))).collect();
+                    out.opens.push(Open::WireNumber { wires, number: number.trim().to_string() });
                 }
             }
             if !conns.is_empty() {
@@ -405,7 +425,7 @@ impl App {
                 });
             }
             if let Some((a, b, tag)) = harness_change {
-                openecraft_core::harness::assign(self.session.prj.legacy_mut(), &a, &b, &tag);
+                out.opens.push(Open::ConnectionHarness { a, b, tag });
             }
         } else {
             self.graphic_properties(ui, idx, id);
@@ -413,9 +433,10 @@ impl App {
     }
 
     /// Outline of a device box; its connection points are placed with the tool.
-    fn device_box_fields(&mut self, ui: &mut egui::Ui, pi: usize, s: &SymbolInst, points: usize) {
+    fn device_box_fields(&mut self, ui: &mut egui::Ui, pi: usize, s: &SymbolInst, points: usize, out: &mut Edits) {
         use openecraft_core::model::DeviceBoxRole as Role;
         let Some(r) = device_boxes::rect(&self.session.prj, s) else { return };
+        let page = PageRef::of(&self.session.prj, pi);
         let (mut w, mut h) = (r.width(), r.height());
         let title = |role| match role {
             Role::Device => tr("Device"),
@@ -457,12 +478,10 @@ impl App {
             }
         });
         if role != s.box_role {
-            if let Err(e) = device_boxes::set_role(self.session.prj.legacy_mut(), pi, s.id, role) {
-                ui.colored_label(crate::style::error(), e);
-            }
+            out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Role(role) });
         }
         if let Some(tag) = device {
-            device_boxes::set_tag(self.session.prj.legacy_mut(), pi, s.id, &tag);
+            out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Tag(tag) });
         }
         if s.box_role == Role::View {
             let prj = &self.session.prj;
@@ -485,16 +504,12 @@ impl App {
                 }
             });
             if wanted != shown {
-                if let Err(e) = device_boxes::show_pins(self.session.prj.legacy_mut(), pi, s.id, &wanted) {
-                    ui.colored_label(crate::style::error(), e);
-                }
+                out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Pins(wanted) });
             }
         }
         if (w - r.width()).abs() > 0.01 || (h - r.height()).abs() > 0.01 {
             let to = openecraft_core::geom::R::from_points(r.min, r.min + openecraft_core::geom::p(w, h));
-            if let Err(e) = device_boxes::resize(self.session.prj.legacy_mut(), pi, s.id, to) {
-                ui.colored_label(crate::style::error(), e);
-            }
+            out.opens.push(Open::DeviceBox { page, id: s.id, edit: BoxEdit::Resize(to) });
         }
         if icons::text_button(ui, Icon::DeviceConnection, tr("Place connection points"))
             .on_hover_text(tr("Click on the outline of the box: each point is a connection of its device, numbered on"))
@@ -505,7 +520,8 @@ impl App {
     }
 
     /// The device box a connection point belongs to and the place of its designation.
-    fn device_point_fields(&mut self, ui: &mut egui::Ui, pi: usize, s: &SymbolInst) {
+    fn device_point_fields(&mut self, ui: &mut egui::Ui, pi: usize, edited: &mut SymbolInst, out: &mut Edits) {
+        let s = &edited.clone();
         let prj = &self.session.prj;
         let page = &prj.pages[pi];
         let boxes = device_boxes::boxes(page);
@@ -551,19 +567,14 @@ impl App {
             ui.end_row();
         });
         if let Some(b) = chosen {
-            if let Err(e) = device_boxes::assign(self.session.prj.legacy_mut(), pi, s.id, b) {
-                ui.colored_label(crate::style::error(), e);
-            }
+            out.opens.push(Open::PointBox { page: PageRef::of(&self.session.prj, pi), id: s.id, device_box: b });
         }
-        if label != s.pin_label {
-            if let Some(p) = self.session.prj.legacy_mut().pages[pi].symbols.iter_mut().find(|p| p.id == s.id) {
-                p.pin_label = label;
-            }
-        }
+        // Written with the other fields of the symbol.
+        edited.pin_label = label;
     }
 
     #[allow(clippy::too_many_lines)]
-    pub(super) fn symbol_properties(&mut self, ui: &mut egui::Ui, idx: &Index, pi: usize, si: usize) {
+    pub(super) fn symbol_properties(&mut self, ui: &mut egui::Ui, idx: &Index, pi: usize, si: usize, out: &mut Edits) {
         let s = self.session.prj.pages[pi].symbols[si].clone();
         let Some(def) = self.session.prj.symbol(&s.sym) else {
             ui.label(tr_fmt!("Unknown symbol {}", s.sym));
@@ -573,6 +584,7 @@ impl App {
         let device = def.func.has_tag() && !s.tag.is_empty();
         let intr = def.func == Func::Interruption;
         let tab = self.props_tab_bar(ui, device, !def.pins.is_empty(), def.show_tag || intr);
+        let page_id = PageRef::of(&self.session.prj, pi);
         let mut edited = s.clone();
         let mut scale = None;
         // Terminals: the level of the symbol (that of the strip where it has none).
@@ -584,9 +596,9 @@ impl App {
         let mut typed: Option<String> = None;
         // A number left typed for another symbol goes to it first, not lost.
         if let Some((id, text)) = super::engineering::pending_number(ui, egui::Id::unique("terminal_number"), |id| id == s.id) {
-            let tag = self.session.prj.pages.iter().flat_map(|p| &p.symbols).find(|x| x.id == id).map(|x| x.tag.clone());
-            if let Some(Err(e)) = tag.map(|tag| openecraft_core::panel::set_terminal_key(self.session.prj.legacy_mut(), &tag, id, &text)) {
-                self.notify_error(&ui.ctx().clone(), e);
+            let at = self.session.prj.pages.iter().enumerate().find_map(|(i, p)| p.symbols.iter().find(|x| x.id == id).map(|x| (i, x.tag.clone())));
+            if let Some((i, tag)) = at {
+                out.opens.push(Open::TerminalKey { page: PageRef::of(&self.session.prj, i), symbol: id, tag, key: text });
             }
         }
         // The structure in effect where the symbol is: the page's or a structure box's.
@@ -760,66 +772,64 @@ impl App {
             ui.label(tr_fmt!("{} / {} mm  (column {})", format!("{:.0}", s.pos.x), format!("{:.0}", s.pos.y), openecraft_core::frame::of_page(&self.session.prj, pi).column_of(s.pos)));
             ui.end_row();
         });
-        if let Func::Aux(kind) = def.func {
+        if let Func::Aux(_) = def.func {
             if def.auto_number && ui.button(tr("Renumber contact")).on_hover_text(tr("Next free contact numbers on this device")).clicked() {
-                edited.pins = ops::next_contact_pins(&self.session.prj, &edited.tag, kind, Some(s.id));
+                out.steps.push(Step::RenumberContact { page: page_id, symbol: s.id });
             }
         }
         }
         // A device box takes its connection points to another device.
         let box_points = if device_boxes::is_box(&s) { device_boxes::points_of(&self.session.prj, &self.session.prj.pages[pi], s.id) } else { Vec::new() };
-        let mut refused = None;
-        // The key of a terminal as typed, with or without a level, goes through the checked
-        // step: every change of it can change the blocks of the strip.
-        let typed_key = typed.clone();
         // A terminal with a level of its own moves to another strip only where its level is
         // free there.
         if def.func == Func::Terminal && edited.tag != s.tag {
             if let Err(e) = openecraft_core::strips::check_strip_change(&self.session.prj, pi, si, &edited.tag) {
                 edited.tag.clone_from(&s.tag);
-                refused = Some(e);
+                self.notify_error(&ui.ctx().clone(), e);
             }
         }
-        if edited != s {
-            // Turned and mirrored with its wires.
-            self.session.prj.legacy_mut().pages[pi].symbols[si] = SymbolInst { rot: s.rot, mirror: s.mirror, ..edited.clone() };
-            if edited.tag != s.tag {
-                for p in self.session.prj.legacy_mut().pages[pi].symbols.iter_mut().filter(|p| box_points.contains(&p.id)) {
-                    p.tag.clone_from(&edited.tag);
-                }
-            }
-            routing::orient(self.session.prj.legacy_mut(), pi, s.id, edited.rot, edited.mirror);
-        }
-        // On the strip of its tag, also one changed just now; a placed strip takes the length
-        // of its blocks after it.
-        if let Some(key) = typed_key {
-            refused = openecraft_core::panel::set_terminal_key(self.session.prj.legacy_mut(), &edited.tag, s.id, &key).err().or(refused);
+        // The key of a terminal as typed, with or without a level, goes through the checked
+        // step: every change of it can change the blocks of the strip.
+        if let Some(key) = typed {
+            out.opens.push(Open::TerminalKey { page: page_id, symbol: s.id, tag: s.tag.clone(), key });
         }
         if let Some(level) = level_set {
-            let t = openecraft_core::strips::terminals(&self.session.prj, &s.tag).into_iter().find(|t| t.id == s.id);
-            if let Some(t) = t {
-                let done = openecraft_core::panel::refitting(self.session.prj.legacy_mut(), &s.tag, |prj| openecraft_core::strips::set_level(prj, &s.tag, &t, level));
-                refused = done.err().or(refused);
-            }
-        }
-        if let Some(e) = refused {
-            self.notify_error(&ui.ctx().clone(), e);
+            out.opens.push(Open::TerminalLevel { page: page_id, symbol: s.id, tag: s.tag.clone(), level });
         }
         if let Some(factor) = scale {
-            if let Err(e) = ops::set_symbol_scale(self.session.prj.legacy_mut(), pi, s.id, factor) {
-                log::warn!("{e}");
-            }
+            out.opens.push(Open::Scale { page: page_id, symbol: s.id, factor });
         }
         if tab == PropTab::Device {
             if device_boxes::is_box(&edited) {
-                self.device_box_fields(ui, pi, &edited, box_points.len());
+                self.device_box_fields(ui, pi, &edited, box_points.len(), out);
             } else if def.func == Func::Connection {
-                self.device_point_fields(ui, pi, &edited);
+                self.device_point_fields(ui, pi, &mut edited, out);
             }
+            let can_assign = self.plugins.command("assign_function_definition").is_some();
             ui.horizontal(|ui| {
                 ui.label(tr("Function definition"));
-                properties_ui::function_def_combo(ui, self.session.prj.legacy_mut(), s.id);
+                let picked = ui.add_enabled_ui(can_assign, |ui| properties_ui::function_def_combo(ui, &self.session.prj, s.id));
+                if !can_assign {
+                    picked.response.on_disabled_hover_text(tr("The plugin Properties is switched off"));
+                }
+                if let Some(key) = picked.inner {
+                    out.steps.push(Step::FunctionDefinition { symbol: s.id, key });
+                }
             });
+        }
+        // Turned and mirrored with its wires; the tag moves the function to another device.
+        if edited.tag != s.tag {
+            out.steps.push(Step::MoveToDevice { page: page_id, symbol: s.id, tag: edited.tag.clone() });
+        }
+        if edited.rot != s.rot {
+            out.steps.push(Step::Rotate { page: page_id, symbol: s.id, rot: edited.rot });
+        }
+        if edited.mirror != s.mirror {
+            out.opens.push(Open::Orient { page: page_id, symbol: s.id, mirror: edited.mirror });
+        }
+        let (fields_before, fields_after) = (SymbolFields::of(&s), SymbolFields::of(&edited));
+        if !fields_before.same(&fields_after) {
+            out.opens.push(Open::Symbol { page: page_id, symbol: s.id, before: Box::new(fields_before), after: Box::new(fields_after) });
         }
 
         // Device data
@@ -870,7 +880,7 @@ impl App {
                 }
             });
             if let Some(i) = remove {
-                data.parts.remove(i);
+                out.steps.push(Step::RemovePart { tag: edited.tag.clone(), index: i, number: data.parts[i].number.clone() });
             }
             let mut add_accessory: Option<String> = None;
             if let Some(n) = show_part {
@@ -897,26 +907,26 @@ impl App {
                         .on_hover_text(tr("Takes the connection point designations of all functions of this device from the function templates of its parts"))
                         .clicked()
                 {
-                    parts::apply_designations(self.session.prj.legacy_mut(), Some(&self.parts_db), &edited.tag);
+                    out.steps.push(Step::ApplyDesignations { tag: edited.tag.clone() });
                 }
             });
             if let Some(n) = add_accessory {
-                // Added to the edited copy, which is stored below.
-                self.session.prj.legacy_mut().devices.insert(edited.tag.clone(), data.clone());
-                if parts::add_accessory(self.session.prj.legacy_mut(), &self.parts_db, &edited.tag, &n, 1).is_ok() {
-                    data = self.session.prj.devices.get(&edited.tag).cloned().unwrap_or_default();
-                }
+                out.steps.push(Step::AddAccessory { tag: edited.tag.clone(), number: n });
             }
             }
             if data != before {
-                self.session.prj.legacy_mut().devices.insert(edited.tag.clone(), data.clone());
+                out.opens.push(Open::DeviceData { tag: edited.tag.clone(), before: Box::new(before), after: Box::new(data) });
             }
             if tab == PropTab::Properties {
                 ui.label(RichText::new(tr("Device properties")).strong());
-                properties_ui::property_grid(ui, self.session.prj.legacy_mut(), &properties::Object::Device(edited.tag.clone()), &mut self.properties_ui.device_grid, "devgrid");
+                let object = properties::Object::Device(edited.tag.clone());
+                let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.device_grid, "devgrid");
+                out.opens.extend(grid_edits(&object, edits));
             }
             if tab == PropTab::Device {
-                super::report_page_ui::board_overview_row(ui, self.session.prj.legacy_mut(), &edited.tag);
+                if let Some(value) = super::report_page_ui::board_overview_row(ui, &self.session.prj, &edited.tag) {
+                    out.opens.push(Open::Property { object: properties::Object::Device(edited.tag.clone()), key: "device.board_overview".to_string(), value });
+                }
                 if let Some((ei, _)) = openecraft_core::panel::locate(&self.session.prj, &edited.tag) {
                     let enc = self.session.prj.layout.enclosures[ei].name.clone();
                     if icons::text_button(ui, Icon::Database, &tr_fmt!("Show in panel layout ({})", enc)).clicked() {
@@ -948,14 +958,17 @@ impl App {
             let rename_id = ui.scope_id().with(("rename", &edited.tag));
             let mut new_tag: String = ui.data_mut(|d| d.get_temp(rename_id)).unwrap_or_else(|| edited.tag.clone());
             let problem = ops::symbol_rename_problem(&self.session.prj, edited.id, new_tag.trim());
+            let can_rename = self.plugins.command("rename_symbol_device").is_some();
             let cable_rename=edited.values.get("function.cable")==Some(&edited.tag) && self.session.prj.cable(&edited.tag).is_some();
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut new_tag).desired_width(90.0));
                 let ok = problem.is_none() && new_tag.trim() != edited.tag;
                 let title=if cable_rename {tr("Rename cable")} else {tr("Rename device")};
                 let hint=if cable_rename {tr("Changes the cable tag and its references")} else {tr("Changes the tag of all functions of this device")};
-                if ui.add_enabled(ok, egui::Button::new(title)).on_hover_text(hint).clicked() {
-                    if let Err(error)=ops::rename_symbol_device(self.session.prj.legacy_mut(),edited.id,new_tag.trim()) {self.notify_error(ui.ctx(),error);}
+                let button = ui.add_enabled(ok && can_rename, egui::Button::new(title)).on_hover_text(hint);
+                let button = if can_rename { button } else { button.on_disabled_hover_text(tr("The plugin Devices is switched off")) };
+                if button.clicked() {
+                    out.steps.push(Step::RenameDevice { symbol: edited.id, tag: new_tag.trim().to_string() });
                 }
             });
             if let Some(p) = problem {
@@ -990,7 +1003,9 @@ impl App {
         if tab == PropTab::Properties {
             ui.separator();
             ui.label(RichText::new(tr("Function properties")).strong());
-            properties_ui::property_grid(ui, self.session.prj.legacy_mut(), &properties::Object::Function(s.id), &mut self.properties_ui.function_grid, "fngrid");
+            let object = properties::Object::Function(s.id);
+            let edits = properties_ui::property_grid_edits(ui, &self.session.prj, &object, &mut self.properties_ui.function_grid, "fngrid");
+            out.opens.extend(grid_edits(&object, edits));
         }
 
         // Potentials at the connection points
@@ -1021,6 +1036,17 @@ impl App {
             }
         }
     }
+}
+
+/// The open edits for what the user did in a property grid.
+fn grid_edits(object: &properties::Object, edits: Vec<properties_ui::GridEdit>) -> Vec<Open> {
+    edits
+        .into_iter()
+        .map(|edit| match edit {
+            properties_ui::GridEdit::Set(key, value) => Open::Property { object: object.clone(), key, value },
+            properties_ui::GridEdit::Freeze(key) => Open::Freeze { object: object.clone(), key },
+        })
+        .collect()
 }
 
 #[cfg(test)]

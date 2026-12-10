@@ -617,7 +617,7 @@ fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
         assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
     }
     let before = s.project().unwrap().clone();
-    // A value no f32 holds is refused as too large, not reported as the lower end of the f32 range.
+    // The error names the value too large for an offset, not the lower end of the f32 range (`common::num_in`, #607).
     let err = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).unwrap_err();
     assert!(err.contains("dx: 1e+39 is too large"), "{err}");
     assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());

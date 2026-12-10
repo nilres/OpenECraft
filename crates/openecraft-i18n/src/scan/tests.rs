@@ -53,6 +53,7 @@ fn symbol_names_are_found_in_symbol_files() {
 fn unescapes_rust_escapes() {
     assert_eq!(unescape(r#"a\nb\t\"c\"\\"#), "a\nb\t\"c\"\\");
     assert_eq!(unescape("plain"), "plain");
+    assert_eq!(unescape("a:\r\nb\rc"), "a:\nb\rc");
 }
 
 #[test]
