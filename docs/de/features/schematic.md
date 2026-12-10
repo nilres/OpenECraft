@@ -119,7 +119,7 @@ geben; und Betriebsmittel in einer Region, deren Kennzeichen für einen Aspekt, 
 Region gibt, einen anderen Wert hat. Regionen werden strichpunktiert umrandet
 gezeichnet; sie lassen sich noch nicht anklicken, ein Auswahlrahmen über ihren Umriss
 wählt sie aus, und das Zeichnen im Editor folgt. Ein Projekt mit Regionen wird im
-Dateiformat 9 geschrieben. Befehle `add_region`, `update_region`, `delete_region`,
+Dateiformat 10 geschrieben. Befehle `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
 **Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine

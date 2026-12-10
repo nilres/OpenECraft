@@ -312,3 +312,119 @@ fn the_selected_device_is_highlighted_on_every_page() {
     app.enter_page_view(Pane::Page, false);
     assert!(app.editor.linked.is_empty());
 }
+
+fn project(app: &App) -> openecraft_core::model::Project {
+    openecraft_core::model::Project::clone(&app.session.prj)
+}
+
+fn command(app: &App) -> String {
+    app.session.history.log().entries().last().unwrap().txn.command.clone()
+}
+
+/// Checks that the step since `before` is the one named `name` and undoes and redoes exactly.
+fn exact_step(app: &mut App, before: &openecraft_core::model::Project, rev: u64, name: &str) {
+    assert_ne!(&project(app), before, "the deletion changed the project");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(command(app), name);
+    let after = project(app);
+    app.session.undo();
+    assert_eq!(&project(app), before);
+    app.session.redo();
+    assert_eq!(project(app), after);
+}
+
+#[test]
+fn the_frame_that_keeps_the_selections_in_step_writes_nothing() {
+    let (mut app, _ctx) = app();
+    let (page, sym, _) = placed_main(&app);
+    app.session.page = page;
+    app.editor.selection = [sym].into_iter().collect();
+    app.shell.cross_select = true;
+    let (before, writes) = (project(&app), app.session.prj.writes());
+    for _ in 0..2 {
+        app.cross_select_frame();
+    }
+    assert_eq!(app.session.prj.writes(), writes);
+    assert!(!app.session.has_open_ops());
+    assert_eq!(project(&app), before);
+}
+
+#[test]
+fn delete_completely_from_the_page_is_one_named_step_and_skips_an_id_that_is_gone() {
+    let (mut app, ctx) = app();
+    let (page, sym, item) = placed_main(&app);
+    app.session.page = page;
+    // The selection holds a symbol that no longer exists too: the device is deleted all the same.
+    app.editor.selection = [sym, u64::MAX].into_iter().collect();
+    let (before, rev) = (project(&app), app.session.history.rev);
+    app.run(&ctx, Cmd::DeleteCompletely);
+    assert!(app.editor.selection.is_empty());
+    assert!(app.session.prj.layout.enclosures[item.0].item(item.1).is_none());
+    exact_step(&mut app, &before, rev, "delete_page_items_completely");
+}
+
+#[test]
+fn delete_completely_from_the_layout_is_one_named_step() {
+    let (mut app, ctx) = app();
+    let (_, _, item) = placed_main(&app);
+    app.active_doc = Pane::LayoutView;
+    app.panel_ui.view = View::ThreeD;
+    app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick { items: vec![item], ..Default::default() });
+    let (before, rev) = (project(&app), app.session.history.rev);
+    app.run(&ctx, Cmd::DeleteCompletely);
+    assert!(app.panel_ui.selection.is_empty());
+    exact_step(&mut app, &before, rev, "delete_layout_completely");
+}
+
+#[test]
+fn the_symbols_and_the_items_of_the_page_go_in_the_same_step() {
+    let (mut app, _ctx) = app();
+    let (page, sym, _) = placed_main(&app);
+    let id = app.session.prj.pages[page].id;
+    let wire = app.session.prj.pages[page].wires.first().expect("a wire").id;
+    let (before, rev) = (project(&app), app.session.history.rev);
+    let step = Step::Page { page, id, selected: vec![sym], items: [sym, wire].into_iter().collect(), editable: true };
+    let done = delete_step(&mut app.session, step).unwrap();
+    assert!(done.symbols > 0);
+    assert!(app.session.prj.pages[page].wires.iter().all(|w| w.id != wire));
+    exact_step(&mut app, &before, rev, "delete_page_items_completely");
+    // A page that cannot be edited keeps what Delete takes off the page.
+    let kept = project(&app);
+    let step = Step::Page { page, id, selected: vec![], items: [wire].into_iter().collect(), editable: false };
+    delete_step(&mut app.session, step).unwrap();
+    assert_eq!(project(&app), kept);
+}
+
+#[test]
+fn a_deletion_of_a_page_or_layout_that_is_not_the_one_shown_is_refused() {
+    let (mut app, _ctx) = app();
+    let (page, sym, item) = placed_main(&app);
+    let (before, rev) = (project(&app), app.session.history.rev);
+    let id = app.session.prj.pages[page].id;
+    let step = Step::Page { page, id: id + 1, selected: vec![sym], items: [sym].into_iter().collect(), editable: true };
+    assert!(delete_step(&mut app.session, step).is_err());
+    let step = Step::Page { page: usize::MAX, id, selected: vec![sym], items: Default::default(), editable: true };
+    assert!(delete_step(&mut app.session, step).is_err());
+    let enclosure = app.session.prj.layout.enclosures[item.0].id;
+    assert!(delete_step(&mut app.session, Step::Layout(vec![(item.0, enclosure + 1, item.1)])).is_err());
+    assert_eq!(project(&app), before);
+    assert_eq!(app.session.history.rev, rev);
+    assert!(!app.session.has_open_ops());
+}
+
+#[test]
+fn the_context_menus_of_the_layout_run_the_same_step_as_the_command() {
+    let (mut app, ctx) = app();
+    let (_, _, item) = placed_main(&app);
+    // The page is the document worked in: the menu of the layout still deletes in the layout.
+    app.panel_ui.cross_select(&app.session.prj, &app.session.analysis, &LayoutPick { items: vec![item], ..Default::default() });
+    let (before, rev) = (project(&app), app.session.history.rev);
+    app.panel_ui.request_delete();
+    app.run_delete_request(&ctx);
+    assert!(app.panel_ui.selection.is_empty());
+    exact_step(&mut app, &before, rev, "delete_layout_completely");
+    // A request is run once.
+    let rev = app.session.history.rev;
+    app.run_delete_request(&ctx);
+    assert_eq!(app.session.history.rev, rev);
+}

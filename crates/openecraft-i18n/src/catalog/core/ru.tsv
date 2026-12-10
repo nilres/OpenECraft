@@ -62,6 +62,7 @@ Accuracy	Точность
 Accuracy class	Класс точности
 Activate option {} first: it hides content of these pages	Сначала активируйте опцию {}: она скрывает содержимое этих листов
 Activate option {} in the subproject first	Сначала активируйте опцию {} в подпроекте
+Activate option {} in the target project first	Сначала активируйте опцию {} в целевом проекте
 Actuated by	Приводится в действие
 Actuation	Привод
 Actuator type	Тип привода
@@ -247,7 +248,9 @@ Changeover switch, roller operated	Перекидной выключатель �
 Check valve	Обратный клапан
 Checked	Проверено
 Checked by	Проверил
+Choose the objects to copy	Выберите объекты для копирования
 Choose the pages of the subproject	Выберите листы подпроекта
+Choose the pages to copy	Выберите листы для копирования
 Circuit breaker (single-line)	Силовой выключатель (однолинейное изображение)
 Circuit breaker 1-pole	Автоматический выключатель 1-полюсный
 Circuit breaker 1-pole (NFPA)	Автоматический выключатель 1-полюсный (NFPA)
@@ -269,6 +272,8 @@ Circuit diagrams	Принципиальные схемы
 Circuits, protective devices, switches and terminals labelled	Цепи, защитные устройства, выключатели и клеммы промаркированы
 Circular milling	Круговое фрезерование
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Классы редакции 2019 года по присущей функции: -KF1 реле, -QA1 контактор, -SJ1 кнопка
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Номер клиента {} закреплён за компьютером {} на этой стороне и за компьютером {} на другой: копия одной из этих двух веток должна выполнить resolve_client_clash перед слиянием
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Номер клиента {} этой рабочей копии был отдан при разрешении конфликта: откройте проект заново
 Clip / snap-on	Защёлка
 Clockwise	Вращение вправо
 Cloud	Облако
@@ -862,6 +867,7 @@ Isolating and switching devices in the right places	Устройства отк�
 Item	Элемент
 Item ID	ID позиции
 Items	Элементы
+Items from standards further down the list	Элементы из стандартов ниже по списку
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Джоуль
 Jumpers	Перемычки
@@ -1114,6 +1120,7 @@ Neutral and protective conductors identified	Нулевые и защитные 
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Нейтральные проводники должны быть голубыми (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Новый собственный пункт осмотра
 Nibbling	Высечка
+No client number is left for this working copy	Для этой рабочей копии не осталось свободного номера клиента
 No connection {}	Нет соединения {}
 No core {} on cable {}	Нет жилы {} в кабеле {}
 No devices to add to the single-line diagram	Нет устройств для добавления на однолинейную схему
@@ -1124,7 +1131,6 @@ No known column in the header row	В строке заголовка нет из
 No layer {}	Нет слоя {}
 No option {}	Нет опции {}
 No page or page item with id {}	Нет листа или элемента листа с идентификатором {}
-No page with id {}	Нет листа с идентификатором {}
 No pin {} on plug {}	Нет контакта {} на штекере {}
 No plugs	Нет разъёмов
 No reference drawing {} on the page	Нет опорного чертежа {} на странице
@@ -1183,6 +1189,7 @@ Number of switch positions	Число положений переключате�
 Number of symbols	Число символов
 Numbers (1, 2, 3)	Цифры (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK или Не применимо
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Объекты копируются только на лист схемы, обзора или графики; лист {} не относится ни к одному из них
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Маслостойкий
@@ -1286,7 +1293,6 @@ Page / column (3.4.1)	Лист / столбец (3.4.1)
 Page designation	Обозначение листа
 Page designation (=A1+CAB1&EFS)	Обозначение листа (=A1+CAB1&EFS)
 Page name	Имя листа
-Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
 Page number	Номер листа
 Page order	Порядок листов
 Page property of the property database (by key)	Свойство листа из базы данных свойств (по ключу)
@@ -1294,11 +1300,13 @@ Page structure (=A1+CAB1)	Структура листа (=A1+CAB1)
 Page {} has no single-line symbols	На листе {} нет однолинейных символов
 Page {} is locked	Лист {} заблокирован
 Page {} is out in subproject {}: insert or discard the subproject first	Лист {} вынесен в подпроект {}: сначала вставьте подпроект обратно или отмените его
+Page {} is released: it cannot be changed	Лист {} выпущен: его нельзя изменить
 Page {} is released: unlock it to rename its devices	Лист {} выпущен: разблокируйте его, чтобы переименовать его устройства
 Page {} shows an enclosure that no longer exists	На листе {} показан корпус, которого больше нет
 Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Лист {}: идентификатор структуры листа, рамки структуры или области ссылается на строку {}, которой нет в файле: задайте его заново
 Page {}: its enclosure no longer exists	Лист {}: его корпус больше не существует
 Page {}: mounting layout pages stay in the main project	Лист {}: листы монтажного плана остаются в основном проекте
+Page {}: pages of the panel layout and of buildings stay in their project	Лист {}: листы компоновки шкафа и зданий остаются в своём проекте
 Page {}: unknown symbol {}	Страница {}: неизвестный символ {}
 Pages of subproject {} cannot be taken out again	Листы подпроекта {} нельзя вынести повторно
 Panel 1	Шкаф 1
@@ -1319,6 +1327,7 @@ Part description	Описание изделия
 Part differs	Изделие отличается
 Part note	Примечание к изделию
 Part numbers	Номера изделий
+Part numbers that differ only in case	Номера изделий, различающиеся только регистром
 Part {} is {} in the PLM system (used by {})	Изделие {} в системе PLM имеет состояние {} (используется: {})
 Partial	Частично
 Partition {}	Перегородка {}
@@ -1359,6 +1368,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Пластик
 Plastic enclosure	Пластиковый корпус
 Plate {}	Панель {}
+Plot frame {} comes from standard {}, further down the list than {}	Рамка листа {} взята из стандарта {}, ниже по списку, чем {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Разъёмы с их изделиями: датчик на M12 и клапан на M8, вентилятор и его термостат на авиационных разъёмах GX16 и GX12, зуммер на D-sub 9 и пульт оператора на плоском шлейфе между двумя разъёмами IDC; окно разъёмов показывает распиновку каждого разъёма на его сторонах сочленения с цветами проводов и жил.
 Plug data of {} without pins	Данные штекера {} без контактов
 Plug female socket	Гнездо штекера
@@ -1802,6 +1812,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Маска подсети
 Subproject {} is already out	Подпроект {} уже вынесен
 Subproject {} is being edited outside (since {})	Подпроект {} редактируется отдельно (с {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Подпроект {} извлечён с ID конфликтующего номера клиента: сначала вставьте его, затем разрешите конфликт
 Subproject {} was not taken out of this project	Подпроект {} не выносился из этого проекта
 Subproject {}: {} of its pages no longer exist	Подпроект {}: его листов больше не существует: {}
 Substation 1	Подстанция 1
@@ -1876,6 +1887,7 @@ Termination (from)	Оконцевание (от)
 Termination (to)	Оконцевание (до)
 Text file	Текстовый файл
 Texts of symbols that show a parameter of the placed symbol	Тексты символов, показывающие параметр размещённого символа
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} взят из стандарта {}: чтобы изменить макрос проекта, удалите его из стандарта или уберите стандарт из списка
 The DXF file contains nothing that can be imported	Файл DXF не содержит ничего, что можно импортировать
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	В документе FreeCAD нет устройств OpenECraft (объектов со свойством OEC_Tag)
 The KiCad symbol library has no symbols	В библиотеке символов KiCad нет символов
@@ -1897,6 +1909,7 @@ The cable of {} needs at least {} cores	Кабелю {} нужно не мене
 The change would change what {} stands for in another element	Изменение изменило бы значение {} в другом элементе
 The codes set class by class for this project; a project template passes them on	Коды, заданные по классам для этого проекта; шаблон проекта передаёт их дальше
 The comment does not end	Комментарий не закрыт
+The computer ID does not belong to project {}	ID компьютера не относится к проекту {}
 The configuration is not a JSON object	Конфигурация не является объектом JSON
 The connection point at {} has no name.	У точки подключения в {} нет имени.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Конвейер после первого выпуска: выпущенная и заблокированная ревизия, отмеченные с тех пор изменения, комментарии проверки с красными пометками, запрос на изменение, ревизия B в процессе согласования и базовая версия для сравнения.
@@ -1928,16 +1941,22 @@ The macro box has no items left	В рамке макроса не осталос
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	В списке цепей нет разъёмов (обозначения J, P, X, CN, TB): укажите компоненты, контакты которых являются подключениями платы
 The next free id is already in use	Следующий свободный идентификатор уже занят
+The operation journal cannot be written ({}): {}	Не удаётся записать журнал операций ({}): {}
+The operation journal stopped: its lines are not written	Журнал операций остановлен: его строки не записываются
 The option needs a name	Для опции требуется имя
 The outline of region {} on page {} crosses itself	Контур области {} на листе {} пересекает сам себя
 The outline of the region crosses itself	Контур области пересекает сам себя
 The outline of the region encloses no area	Контур области не охватывает площади
 The page needs a number	Для листа требуется номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Страница {} заполнена: следующий выключатель его проходной схемы должен быть нарисован на той же странице
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон листа {} взят из стандарта {}: чтобы изменить шаблон проекта, удалите его из стандарта или уберите стандарт из списка
 The pages were changed after the submission; submit the revision again	Листы были изменены после отправки; отправьте ревизию снова
+The part numbers {} differ only in case	Номера изделий {} различаются только регистром
 The plot boundary crosses itself	Граница участка пересекает сама себя
 The plot boundary encloses no area	Граница участка не охватывает площади
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Граница участка не является многоугольником: она пересекает сама себя или имеет менее трёх углов
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка листа {} взята из стандарта {}: чтобы изменить рамку проекта, удалите её из стандарта или уберите стандарт из списка
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблица стилей печати взята из стандарта {}: чтобы изменить таблицу проекта, удалите её из стандарта или уберите стандарт из списка
 The project cannot be written as files: {}	Проект нельзя записать в виде файлов: {}
 The project file {} is missing	Файл проекта {} отсутствует
 The project folder holds a backup of {}: {}	В папке проекта есть резервная копия от {}: {}
@@ -1978,6 +1997,8 @@ Thermistor (PTC)	Термистор (PTC)
 Thermistor NTC	Термистор NTC
 Thermistor PTC	Термистор PTC
 Thermometer / pyrometer	Термометр / пирометр
+This computer has no ID in the project	У этого компьютера нет ID в проекте
+This computer is registered in the client table of neither side	Этот компьютер не зарегистрирован в таблице клиентов ни одной из сторон
 This format needs a page	Для этого формата нужен лист
 This is subproject {} of {}	Это подпроект {} проекта {}
 This project is not a subproject	Этот проект не является подпроектом
@@ -2314,6 +2335,7 @@ yellow	жёлтый
 {} has no input {}	У {} нет входа {}
 {} has nothing to manufacture	{}: нечего изготавливать
 {} has three phases: it needs a three-phase protective device	{} имеет три фазы: ему нужно трёхполюсное защитное устройство
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} содержит конфликт слияния git: две рабочие копии взяли один и тот же номер клиента. Прервите слияние (git merge --abort), выполните resolve_client_clash в копии одной из двух веток, сделайте коммит и выполните слияние снова (слияние, а не rebase: git pull --no-rebase); настройте драйвер слияния; выбор одной версии оставит дважды использованные ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} содержит неразрешённый конфликт слияния git: файл был объединён как текст. Возьмите одну версию файла (git checkout --ours или --theirs), затем настройте драйвер слияния для разделённых проектов (merge_project_file) перед повторным слиянием
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} содержит обе стороны конфликта слияния: разрешите конфликт в git, затем снова откройте проект
 {} is a built-in function definition	{} – встроенное определение функции

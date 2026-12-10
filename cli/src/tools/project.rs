@@ -1,6 +1,6 @@
 //! Project tools: files, project properties, undo / redo.
 
-use super::{optional, param, Args, Kind, Param, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -298,53 +298,58 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let prj = s.legacy_mut()?;
-    let info = &mut prj.info;
-    for (name, field) in [
-        ("name", &mut info.name),
-        ("description", &mut info.description),
-        ("company", &mut info.company),
-        ("creator", &mut info.creator),
-        ("date", &mut info.date),
-        ("revision", &mut info.revision),
-    ] {
-        if let Some(v) = a.str(name) {
-            *field = v.into();
-        }
-    }
-    if let Some(Value::Object(props)) = a.value("properties") {
-        let mut values = Vec::new();
-        for (k, v) in props {
-            let text = match v {
-                Value::String(s) => s.clone(),
-                Value::Number(n) => n.to_string(),
-                Value::Bool(b) => b.to_string(),
-                Value::Null => String::new(),
-                _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
-            };
-            // A setting is checked as `set_setting` checks it, before a property is written.
-            if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
-                d.check(&text)?;
+    let logo = match a.str("logo") {
+        Some("") => Some(None),
+        Some(path) => Some(Some(super::sheets::read_picture(path)?)),
+        None => None,
+    };
+    edit_copy(s, "set_project_info", |prj| {
+        let info = &mut prj.info;
+        for (name, field) in [
+            ("name", &mut info.name),
+            ("description", &mut info.description),
+            ("company", &mut info.company),
+            ("creator", &mut info.creator),
+            ("date", &mut info.date),
+            ("revision", &mut info.revision),
+        ] {
+            if let Some(v) = a.str(name) {
+                *field = v.into();
             }
-            values.push((k.clone(), text));
         }
-        for (k, v) in values {
-            if openecraft_core::settings::defs().any(|d| d.key == k) {
-                openecraft_core::settings::set(prj, &k, &v)?;
-                continue;
+        if let Some(Value::Object(props)) = a.value("properties") {
+            let mut values = Vec::new();
+            for (k, v) in props {
+                let text = match v {
+                    Value::String(s) => s.clone(),
+                    Value::Number(n) => n.to_string(),
+                    Value::Bool(b) => b.to_string(),
+                    Value::Null => String::new(),
+                    _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
+                };
+                // A setting is checked as `set_setting` checks it, before a property is written.
+                if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
+                    d.check(&text)?;
+                }
+                values.push((k.clone(), text));
             }
-            let info = &mut prj.info;
-            match v.trim() {
-                "" => info.properties.remove(&k),
-                _ => info.properties.insert(k, v),
-            };
+            for (k, v) in values {
+                if openecraft_core::settings::defs().any(|d| d.key == k) {
+                    openecraft_core::settings::set(prj, &k, &v)?;
+                    continue;
+                }
+                let info = &mut prj.info;
+                match v.trim() {
+                    "" => info.properties.remove(&k),
+                    _ => info.properties.insert(k, v),
+                };
+            }
         }
-    }
-    match a.str("logo") {
-        Some("") => s.legacy_mut()?.info.logo = None,
-        Some(path) => s.legacy_mut()?.info.logo = Some(super::sheets::read_picture(path)?),
-        None => {}
-    }
+        if let Some(logo) = logo {
+            prj.info.logo = logo;
+        }
+        Ok(())
+    })?;
     summary(s)
 }
 

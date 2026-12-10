@@ -1288,3 +1288,27 @@ async fn a_save_is_refused_before_its_body_is_sent() {
     // A save the server takes is asked for.
     assert!(ask(TOKEN, 10).await.unwrap().starts_with("HTTP/1.1 100 Continue"));
 }
+
+#[tokio::test]
+async fn a_save_that_raises_the_file_format_waits_until_no_other_session_is_open() {
+    let app = app(None);
+    let anna = create(&app, "anna").await;
+    let ben = open(&app, "ben").await;
+    let path = "/api/v1/projects/Plant%201";
+    let _: Status = ok(&app, "POST", &format!("{path}/lock"), &LockRequest { session: anna.session.clone(), targets: vec![Target::Project] }).await;
+    let mut a = anna.snapshot.project.clone();
+    a.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    a.standards.order = vec!["iec".into()];
+    let req = SaveRequest { session: anna.session.clone(), project: a, base_revision: anna.snapshot.revision, ..Default::default() };
+    let (code, msg) = error(&app, "PUT", path, &req).await;
+    assert_eq!(code, StatusCode::CONFLICT);
+    assert!(msg.contains("file format") && msg.contains("1 other open sessions"), "{msg}");
+    let snap: Snapshot = ok(&app, "GET", path, &()).await;
+    assert!(snap.project.standards.libraries.is_empty() && snap.project.format == openecraft_core::model::FORMAT);
+    // Ben closes: the save goes through in the newer format.
+    let (code, _) = call(&app, "POST", &format!("{path}/close"), None, serde_json::to_string(&ben.session).unwrap()).await;
+    assert!(code.is_success());
+    let saved: Snapshot = ok(&app, "PUT", path, &req).await;
+    assert_eq!(saved.project.format, openecraft_core::model::STANDARDS_FORMAT);
+    assert!(!saved.project.standards.libraries.is_empty());
+}

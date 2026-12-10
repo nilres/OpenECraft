@@ -440,7 +440,7 @@ fn file_format_reads_the_top_level_format() {
 
 #[test]
 fn only_a_project_with_regions_is_written_in_the_newest_format() {
-    use crate::model::NEWEST_FORMAT;
+    use crate::model::{NEWEST_FORMAT, STANDARDS_FORMAT};
     let region = || crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() };
     // Without regions: the format before, opened without a conversion.
     let mut prj = crate::model::Project::default();
@@ -464,4 +464,13 @@ fn only_a_project_with_regions_is_written_in_the_newest_format() {
     page.regions.push(region());
     parked.model_options.options.push(crate::model::options::ModelOption { name: "Off".into(), parked: vec![crate::model::options::Parked { page: page.id, index: 0, item: crate::model::options::Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
     assert_eq!(parked.file_format(), NEWEST_FORMAT);
+    // Standards alone keep format 9, which the builds of that format open and this one reads;
+    // with a region besides, the newest.
+    let mut standards = prj.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(standards.file_format(), STANDARDS_FORMAT);
+    let (back, conv) = convert(&standards.to_json()).unwrap();
+    assert!(!conv.converted() && !back.standards.libraries.is_empty());
+    standards.pages[0].regions.push(region());
+    assert_eq!(standards.file_format(), NEWEST_FORMAT);
 }

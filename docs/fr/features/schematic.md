@@ -117,7 +117,7 @@ différentes ; et les appareils à l'intérieur d'une région dont le repère a 
 valeur pour un aspect que la région donne. Les régions sont dessinées avec un contour en
 trait mixte ; on ne peut pas encore cliquer dessus, un cadre de sélection qui traverse
 leur contour les sélectionne, et leur dessin dans l'éditeur suivra. Un projet avec des
-régions est écrit au format de fichier 9. Commandes `add_region`, `update_region`,
+régions est écrit au format de fichier 10. Commandes `add_region`, `update_region`,
 `delete_region`, `list_regions`, `get_regions_at`.
 
 **Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de

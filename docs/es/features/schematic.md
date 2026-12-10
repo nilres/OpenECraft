@@ -117,7 +117,7 @@ distintos; y los dispositivos dentro de una región cuyo identificador tiene otr
 para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
 punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
 selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
-en el formato de archivo 9. Comandos `add_region`, `update_region`, `delete_region`,
+en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
 `list_regions`, `get_regions_at`.
 
 **Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de

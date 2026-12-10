@@ -174,6 +174,15 @@ pub(crate) fn reading<T>(read: impl FnOnce() -> Result<T, String>, finish: impl 
     Ok(value)
 }
 
+/// Reads a part of a project file on this thread as [`reading`] reads a whole one (the open
+/// cache reads its pages on all threads): ids of rows in the holders of its pages wait for
+/// [`Project::resolve_parts`]. Returns the part and the number of them.
+pub fn reading_part<T>(read: impl FnOnce() -> Result<T, String>) -> Result<(T, usize), String> {
+    let mut waiting = 0;
+    let value = reading(read, |_| waiting = PENDING.with(Cell::get))?;
+    Ok((value, waiting))
+}
+
 fn active() -> bool {
     SCOPE.with(Cell::get) > 0 && STORE.with(|s| s.borrow().is_some())
 }
@@ -398,6 +407,15 @@ pub mod box_structure {
 }
 
 impl Project {
+    /// Resolves a project assembled from parts read with [`reading_part`], `waiting` the sum of
+    /// the numbers they returned: what [`Project::read_json`] does at the end of a file.
+    pub fn resolve_parts(&mut self, waiting: usize) {
+        let before = PENDING.with(|p| p.replace(waiting));
+        self.resolve_structure_refs();
+        PENDING.with(|p| p.set(before));
+        self.resolve_names();
+    }
+
     /// Replaces what stands for a row in the pages of the project by the identifier of the row;
     /// a row the project lacks gives [`missing_row_text`]. Nothing to do (and no cost) for a
     /// file whose pages hold texts.

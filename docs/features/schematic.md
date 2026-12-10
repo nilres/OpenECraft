@@ -101,7 +101,7 @@ edge of two regions that give them different values; and devices inside a region
 tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
 outline; they cannot be clicked yet, a selection window across their outline selects
 them, and drawing them in the editor follows. A project with regions is written in file
-format 9. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
+format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
 `get_regions_at`.
 
 **Aspects and levels.** Besides function and location, pages and structure boxes can

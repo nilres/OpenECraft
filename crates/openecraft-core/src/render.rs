@@ -114,7 +114,7 @@ pub fn draw_page(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, pa
 pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, an: &Analysis, page_i: usize, opts: &Opts, labels: &[CoreLabel]) {
     let page = &prj.pages[page_i];
     if !opts.hide_ref_drawings {
-        for r in &page.ref_drawings {
+        for r in page.graphics().ref_drawings() {
             ref_drawing::draw(d, r, &ref_drawing::Affine::of(r), !opts.screen);
         }
     }
@@ -139,7 +139,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         PageKind::Drilling(id) => drilling::draw_page(d, prj, id, &frame),
         PageKind::Model(id) => model_view::draw_page(d, prj, id, page, &frame),
         PageKind::InstallationPlan(level) => installation_plan::draw_page(d, prj, an, page, level, &frame, (!opts.hide_ref_drawings).then_some(!opts.screen)),
-        PageKind::Document => crate::document::draw(d, &frame, page.document.as_ref()),
+        PageKind::Document => crate::document::draw(d, &frame, page.graphics().document()),
         PageKind::Schematic | PageKind::Overview | PageKind::Graphic => {}
     }
     let shown = |layer: &str| graphics::shown(prj, layer, !opts.screen);
@@ -155,7 +155,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
             _ => normal,
         }
     };
-    for img in page.images.iter().filter(|i| shown(&i.layer)) {
+    for img in page.graphics().images().iter().filter(|i| shown(&i.layer)) {
         d.layer(Some(&img.layer));
         if img.angle == 0.0 {
             d.image(img);
@@ -166,12 +166,12 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
             d.poly(&graphics::image_corners(img), true, SYMBOL_W, Ink::Selected, false);
         }
     }
-    for s in page.shapes.iter().filter(|s| shown(&s.layer)) {
+    for s in page.graphics().shapes().iter().filter(|s| shown(&s.layer)) {
         d.layer(Some(&s.layer));
         let look = graphics::Look::of(prj, &s.layer);
         draw_shape_on_layer(d, s, item_ink(s.id, s.color, &s.layer, Ink::Line), look);
     }
-    for dm in page.dimensions.iter().filter(|x| shown(&x.layer)) {
+    for dm in page.graphics().dimensions().iter().filter(|x| shown(&x.layer)) {
         d.layer(Some(&dm.layer));
         let look = graphics::Look::of(prj, &dm.layer);
         draw_dimension_on_layer(d, dm, item_ink(dm.id, None, &dm.layer, Ink::Line), look);

@@ -120,6 +120,8 @@ the device. Floor-standing parts stand upright on the floor of a room.
 - Function templates drive **reserve contacts** in the contact image, "Apply
   designations" (connection point numbers from the part) and the project check (more
   functions placed than the parts provide, parts missing in the project).
+- **Part numbers that differ only in case** (`SIE.3RT2015` and `Sie.3rt2015`): the check
+  `part_number_case` warns about them.
 
 ## Import and export
 

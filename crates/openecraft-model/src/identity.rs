@@ -18,6 +18,13 @@ impl Project {
             ids.push(pg.id);
             ids.extend(crate::options::item_ids(pg));
         }
+        ids.extend(self.ids_off_pages());
+        ids
+    }
+
+    /// The ids of [`Self::object_ids`] after those of the pages and their items.
+    pub fn ids_off_pages(&self) -> Vec<u64> {
+        let mut ids = Vec::new();
         for e in &self.layout.enclosures {
             ids.push(e.id);
             ids.extend(e.items.iter().map(|i| i.id));
@@ -107,8 +114,9 @@ impl Project {
 
     /// The keys of the library items by kind, as the library files of a project folder
     /// name them (`storage::library`): one item of a kind per key. A report form is keyed by
-    /// its report; the plot style table and the dictionary are one item each, keyed `project`.
-    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 16] {
+    /// its report; the plot style table and the dictionary are one item each, keyed `project`; a
+    /// labeling scheme by its name.
+    pub fn library_keys(&self) -> [(&'static str, Vec<&str>); 17] {
         fn names<T>(list: &[T], key: impl Fn(&T) -> &str) -> Vec<&str> {
             list.iter().map(key).filter(|k| !k.is_empty()).collect()
         }
@@ -130,6 +138,7 @@ impl Project {
             ("rule_set", names(&self.electrical.rule_sets, |r| &r.name)),
             ("plot_style_table", self.plot_table.iter().map(|_| "project").collect()),
             ("dictionary", (!self.languages.dictionary.is_empty()).then_some("project").into_iter().collect()),
+            ("labeling_scheme", names(&self.marking.schemes, |s| &s.name)),
         ]
     }
 

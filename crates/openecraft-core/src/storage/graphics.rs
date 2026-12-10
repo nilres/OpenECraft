@@ -68,6 +68,30 @@ impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
     }
 }
 
+/// Gives `pg` the graphics of its graphics file `content` (the open cache: a page section
+/// holds the engineering only).
+pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
+    let Graphics { document, shapes, dimensions, images, ref_drawings } = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    *pg.graphics_mut().document_mut() = document.map(Cow::into_owned);
+    *pg.graphics_mut().shapes_mut() = shapes.into_owned();
+    *pg.graphics_mut().dimensions_mut() = dimensions.into_owned();
+    *pg.graphics_mut().images_mut() = images.into_owned();
+    *pg.graphics_mut().ref_drawings_mut() = ref_drawings.into_owned();
+    Ok(())
+}
+
+/// The id of the page of the page file `content` when the file holds its engineering only:
+/// none for one that is no page or still holds a field of the graphics
+/// ([`PageGraphics::FIELDS`]: a page file of layout 3, or the merge of one, whose reading
+/// joins it with the graphics file, [`join_into`]).
+pub(crate) fn engineering_only(content: &[u8]) -> Option<u64> {
+    let fields: Fields = serde_json::from_slice(content).ok()?;
+    if PageGraphics::FIELDS.iter().any(|field| fields.contains_key(*field)) {
+        return None;
+    }
+    serde_json::from_str(fields.get("id")?.get()).ok()
+}
+
 /// The graphics file of a page without drawn content.
 pub(crate) fn empty_file() -> Vec<u8> {
     crate::model::split_form(|| super::canonical(&Graphics::default())).unwrap_or_default()

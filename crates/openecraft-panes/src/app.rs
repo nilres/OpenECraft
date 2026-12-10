@@ -341,7 +341,12 @@ pub struct ImportForm {
 /// removed or renamed keeping their ids; an edit still open is committed first. When `f` fails or the ops do not fit
 /// nothing changes and the error is given.
 pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
+    edit_copy_as(session, openecraft_core::engine::Origin::Editor, command, f)
+}
+
+/// Like [`edit_copy`] for a change made by `origin` (an AI agent: `Origin::Mcp`).
+pub fn edit_copy_as(session: &mut Session, origin: openecraft_core::engine::Origin, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    session.edit_typed(origin, command, |prj| {
         let mut next = prj.clone();
         f(&mut next)?;
         next.follow_library_ids(prj);
