@@ -824,6 +824,9 @@ pub struct Enclosure {
     /// Installation and temperatures for the climate calculation.
     #[serde(skip_serializing_if = "super::climate::Climate::is_default")]
     pub climate: super::climate::Climate,
+    /// Rooms: use, working plane and reflectances for the lighting calculation.
+    #[serde(skip_serializing_if = "super::lighting::RoomLighting::is_default")]
+    pub lighting: super::lighting::RoomLighting,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1631,6 +1634,7 @@ impl Default for Enclosure {
             door_leaves: Vec::new(),
             items: Vec::new(),
             climate: Default::default(),
+            lighting: Default::default(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

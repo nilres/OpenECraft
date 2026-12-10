@@ -31,6 +31,7 @@ Angle	Vinkel
 Apply	Anvend
 Approve	Godkend
 Approvers	Godkendere
+Archive	Arkiv
 Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alle websteder modtager serveren, der leverer denne side, din enheds IP-adresse for at kunne svare.
 Aspect	Aspekt
@@ -322,6 +323,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Niveau
 Lifecycle	Livscyklus
 Light	Lys
+Lighting	Belysning
 Limit (%)	Grænse (%)
 Limits	Grænser
 Line	Linje
@@ -401,6 +403,7 @@ No device {}	Ingen enhed {}
 No enclosure {}	Ingen kapsling {}
 No fixing {}	Ingen fastgørelse {}
 No item with id {}	Intet element med id {}
+No item {}	Intet element {}
 No items to save in {}	Ingen elementer at gemme i {}
 No labeling scheme named {}	Intet mærkningsskema med navnet {}
 No machine {}	Ingen maskine {}
@@ -707,6 +710,7 @@ Socket side	Bøsningsside
 Solenoid not linked	Magnetspole ikke tilknyttet
 Sort by	Sortér efter
 Source	Kilde
+Stairs	Trapper
 Stand-offs	Afstandsbolte
 Standard	Standard
 Standards	Standarder

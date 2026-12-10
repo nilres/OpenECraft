@@ -222,7 +222,6 @@ Approvals needed	所需审批数
 Approved	已批准
 Approving needs an approver; you are \"{}\".	只有审批人才能批准；你是 \"{}\"。
 Arc	圆弧
-Archive	归档
 Archive and version	归档和版本
 Archive project…	归档项目…
 Arms	分支
@@ -2446,7 +2445,6 @@ Speed: {} %	转速：{} %
 Split down	向下拆分
 Split project	拆分项目
 Split right	向右拆分
-Stairs	楼梯
 Stamp	水印
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸

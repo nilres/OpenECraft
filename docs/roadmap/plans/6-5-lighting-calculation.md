@@ -147,7 +147,9 @@ working plane of the room, on task areas, on the floor (emergency), along escape
 - **Room:** `Enclosure.lighting: RoomLighting` (`skip_serializing_if` default, as `climate`): use (a row of the
   requirements table), required lx and uniformity (from the use or typed), working plane (750 mm), wall zone
   (500 mm), reflectances of ceiling, walls and floor (0.7 / 0.5 / 0.2), maintenance factor (0.8), grid (automatic).
-- **Luminaire:** `PanelItem.drop` (suspension below the ceiling, mm). The C0 plane follows `rotation`.
+- **Luminaire:** no data of its own. An item on the ceiling already has its height above that face (`z`): that
+  is how far a luminaire hangs below the ceiling, and the 3D view and the plan draw it there. The C0 plane
+  follows `rotation`, which turns in quarters; a free angle waits until items have one.
 - **Requirements:** a table of uses as data rows with `tr_const!` names: required lx, uniformity, UGR limit,
   daylight factor, hours of use ([decision 2](#decisions-for-the-maintainer)); a file once rule sets are data
   ([6.3](../phase-6-beyond.md#6-3)).
@@ -179,8 +181,10 @@ working plane of the room, on task areas, on the floor (emergency), along escape
 
 ### Engine
 
-`openecraft-core/src/lighting/` (feature layer, an entry in `CORE_RULES`; may use `geom`, `parallel`, `issue`,
-`table`, `model`, `panel`, `installation`, `parts`; not `analysis`, `render`, `svg`):
+`openecraft-design/src/lighting.rs` and `lighting/` (beside `climate` and `installation`, re-exported as
+`openecraft_core::lighting`; an entry in `CORE_RULES`; may use `geom`, `parallel`, `issue`, `table`, `model`,
+`panel`, `installation`, `loads`, `parts`; not `analysis`, `render`, `svg`). Since commit 3 it holds the inputs:
+the uses with their requirements, the luminaires of a room, the check. The calculation follows as modules:
 
 - `scene`: one room as surfaces (floor, ceiling, walls from the outline, inner walls as occluders, windows dark),
   luminaires with position, direction and photometry. The only reader of the room model, so
@@ -249,7 +253,8 @@ place it may be needed).
 ### Plugin `lighting`
 
 `crates/openecraft-api/src/builtin/lighting.rs`, `CtxSpec` commands: `list_lighting` (rooms with inputs),
-`set_room_lighting`, `set_luminaire`, `calculate_lighting` (room or level, scene with date, time and sky,
+`list_lighting_uses`, `set_room_lighting`, `set_luminaire`, `set_part_photometry` (with the tool
+`import_photometry` of the command line, which reads the file), `calculate_lighting` (room or level, scene with date, time and sky,
 quality; returns the results, optionally the grid), `estimate_luminaires`, `arrange_luminaires`; stage 2:
 `add_obstruction` / `set_obstruction`, `add_task_area` / `set_task_area`, `add_observer` / `set_observer`,
 `add_escape_route` / `set_escape_route`, `set_glazing`, each with its delete; stage 3: `set_time_zone`,
@@ -270,8 +275,8 @@ usable, so the pull request is reviewed commit by commit. The full gates (`cargo
 runs of the workspace and of the web target) run in the last stage, before the pull request leaves its draft
 ([decided](#decided-2026-12-06)); what they find then is fixed in commits of its own. `master` is merged in at
 least weekly (the catalogs by `tidy`). One fragment `changelog.d/278-lighting.md` and one `docs/features/lighting.md` in four languages grow with the
-commits; every commit adds its texts to the catalogs of the four languages and, where possible, the 16 others
-(then `subset.py` for Chinese, Japanese and Korean). The description of the pull request lists per commit what
+commits; every commit adds its texts to the catalogs of the four languages; the 16 others follow at the end of
+each stage, when the texts have settled (then `subset.py` for Chinese, Japanese and Korean). The description of the pull request lists per commit what
 was tested.
 
 ### Stage 1: artificial light in empty rooms
@@ -289,10 +294,12 @@ round trip with photometry, the server keeps and returns it with the models, mod
 The command line assigns a file in commit 3: as a tool of its own it would write the project past the typed ops.
 
 #### Commit 3: Rooms, luminaires and the plugin
-`RoomLighting`, `PanelItem.drop` (drawn in 3D and on the plan), the requirements table, plugin `lighting` with
-`list_lighting`, `set_room_lighting`, `set_luminaire` and `set_part_photometry` (the light distribution of a part
-of the project; a tool of the command line reads the LDT or IES file for it) as typed ops, the check on inputs.
-Tests through `Plugins`; the check stays off `reads_everything.txt`; samples stay free of warnings.
+`RoomLighting` on rooms, the requirements table (`lighting::USES`), the luminaires of a room with their place,
+suspension, turn and light, plugin `lighting` with `list_lighting`, `list_lighting_uses`, `set_room_lighting`,
+`set_luminaire` and `set_part_photometry` as typed ops, the tool `import_photometry` of the command line, the
+check on inputs. The check reports only once a room of the project says what its light has to reach: projects
+that are not lit by calculation stay free of its messages. Tests through `Plugins`; the check stays off
+`reads_everything.txt`; samples stay free of warnings.
 
 #### Commit 4: Direct light
 `lighting/{scene,grid,direct,result}` and `calculate_lighting`, with the indirect part as one average value

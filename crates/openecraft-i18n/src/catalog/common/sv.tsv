@@ -31,6 +31,7 @@ Angle	Vinkel
 Apply	Verkställ
 Approve	Godkänn
 Approvers	Godkännare
+Archive	Arkiv
 Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
@@ -322,6 +323,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nivå
 Lifecycle	Livscykel
 Light	Ljust
+Lighting	Belysning
 Limit (%)	Gräns (%)
 Limits	Gränsvärden
 Line	Linje
@@ -401,6 +403,7 @@ No device {}	Ingen apparat {}
 No enclosure {}	Ingen kapsling {}
 No fixing {}	Ingen fästning {}
 No item with id {}	Inget objekt med ID {}
+No item {}	Inget objekt {}
 No items to save in {}	Inga objekt att spara i {}
 No labeling scheme named {}	Inget märkningsschema med namnet {}
 No machine {}	Ingen maskin {}
@@ -707,6 +710,7 @@ Socket side	Hylssida
 Solenoid not linked	Magnetspole inte länkad
 Sort by	Sortera efter
 Source	Källa
+Stairs	Trappor
 Stand-offs	Distanser
 Standard	Standard
 Standards	Standarder

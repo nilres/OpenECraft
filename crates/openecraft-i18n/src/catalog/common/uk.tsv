@@ -31,6 +31,7 @@ Angle	Кут
 Apply	Застосувати
 Approve	Погодити
 Approvers	Погоджувачі
+Archive	Архів
 Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Як і на будь-якому сайті, сервер, що віддає цю сторінку, отримує IP-адресу вашого пристрою, щоб відповісти.
 Aspect	Аспект
@@ -322,6 +323,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Рівень
 Lifecycle	Життєвий цикл
 Light	Світла
+Lighting	Освітлення
 Limit (%)	Межа (%)
 Limits	Граничні значення
 Line	Лінія
@@ -401,6 +403,7 @@ No device {}	Немає пристрою {}
 No enclosure {}	Немає корпусу {}
 No fixing {}	Немає кріплення {}
 No item with id {}	Немає елемента з ідентифікатором {}
+No item {}	Немає елемента {}
 No items to save in {}	Немає елементів для збереження в {}
 No labeling scheme named {}	Немає схеми маркування з назвою {}
 No machine {}	Немає верстата {}
@@ -707,6 +710,7 @@ Socket side	Сторона гнізд
 Solenoid not linked	Котушку не пов’язано
 Sort by	Сортувати за
 Source	Джерело
+Stairs	Сходи
 Stand-offs	Дистанційні стійки
 Standard	Стандарт
 Standards	Стандарти

@@ -1,0 +1,153 @@
+use super::*;
+use crate::builtin::testing::*;
+use openecraft_core::analysis::Analysis;
+use openecraft_core::issue::Severity;
+
+const IES: &str = "IESNA:LM-63-2002\n[LUMINAIRE] Test downlight\nTILT=NONE\n1 1000 1 3 1 1 2 0.1 0.1 0\n1 1 10\n0 45 90\n0\n300 200 0\n";
+
+/// A new project with the room +R1 (4 × 3 m, 2.8 m high) and a generic ceiling light in
+/// its middle; gives the light's item.
+fn lit_room() -> (Session, u64) {
+    let mut s = new_session();
+    run(&mut s, "add_room", json!({ "name": "+R1", "width": 4000, "depth": 3000, "height": 2800 })).unwrap();
+    let item = place(&mut s, "+R1", "GEN.LAMP-CEILING-LED", [2000.0, 1500.0]);
+    (s, item)
+}
+
+/// Puts part `part` at point `at` of the floor plan of a room.
+fn place(s: &mut Session, room: &str, part: &str, at: [f32; 2]) -> u64 {
+    let prj = s.project_mut().unwrap();
+    let ri = room_index(prj, room).unwrap();
+    let q = panel::site_poses(prj)[ri].apply([at[0], 0.0, at[1]]);
+    openecraft_core::installation::place(prj, ri, part, [q[0], q[2]]).unwrap()
+}
+
+fn lighting_issues(s: &Session) -> Vec<(Severity, String)> {
+    let prj = s.project().unwrap();
+    s.plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == "lighting").map(|i| (i.severity, i.message())).collect()
+}
+
+#[test]
+fn the_rooms_are_listed_with_their_inputs_and_luminaires() {
+    let (mut s, item) = lit_room();
+    let list = run(&mut s, "list_lighting", json!({})).unwrap();
+    let r = &list[0];
+    assert_eq!((r["room"].as_str(), r["area"].as_f64(), r["height"].as_f64()), (Some("+R1"), Some(12.0), Some(2800.0)));
+    assert_eq!((r["use"].as_str(), &r["use_name"], &r["required"], &r["ugr_limit"]), (Some(""), &Value::Null, &Value::Null, &Value::Null));
+    assert_eq!((r["plane"].as_f64(), r["wall_zone"].as_f64(), r["grid"].as_f64()), (Some(750.0), Some(500.0), Some(0.0)));
+    let close = |v: &Value, want: f64| (v.as_f64().unwrap() - want).abs() < 1e-6;
+    assert!(close(&r["reflectances"]["ceiling"], 0.7) && close(&r["reflectances"]["walls"], 0.5) && close(&r["reflectances"]["floor"], 0.2) && close(&r["maintenance"], 0.8), "{r}");
+    let l = &r["luminaires"][0];
+    assert_eq!((l["item"].as_u64(), l["part"].as_str(), l["light"].as_str()), (Some(item), Some("GEN.LAMP-CEILING-LED"), Some("file")));
+    assert_eq!((l["height"].as_f64(), l["suspension"].as_f64(), l["turn"].as_f64(), l["power"].as_f64()), (Some(2720.0), Some(0.0), Some(0.0), Some(18.0)));
+    assert!((l["x"].as_f64().unwrap() - 2000.0).abs() < 0.5 && (l["z"].as_f64().unwrap() - 1500.0).abs() < 0.5, "{l}");
+    assert!((l["flux"].as_f64().unwrap() - 2000.0).abs() < 20.0 && r["flux"] == l["flux"] && r["power"].as_f64() == Some(18.0), "{r}");
+    // One room by its name; a cabinet is no room.
+    run(&mut s, "add_room", json!({ "name": "+R2" })).unwrap();
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap().as_array().unwrap().len(), 2);
+    let one = run(&mut s, "list_lighting", json!({ "room": "+R2" })).unwrap();
+    assert_eq!((one.as_array().unwrap().len(), one[0]["room"].as_str(), one[0]["luminaires"].as_array().unwrap().len()), (1, Some("+R2"), 0));
+    assert!(run(&mut s, "list_lighting", json!({ "room": "+NONE" })).is_err());
+}
+
+#[test]
+fn the_uses_are_listed_with_what_they_ask_for() {
+    let mut s = new_session();
+    let uses = run(&mut s, "list_lighting_uses", json!({})).unwrap();
+    let uses = uses.as_array().unwrap();
+    assert_eq!(uses.len(), lighting::USES.len());
+    let office = uses.iter().find(|u| u["use"] == "office").unwrap();
+    assert_eq!((office["required"].as_f64(), office["ugr_limit"].as_f64()), (Some(500.0), Some(19.0)));
+    assert!((office["uniformity"].as_f64().unwrap() - 0.6).abs() < 1e-6 && !office["name"].as_str().unwrap().is_empty());
+    assert_eq!(uses.iter().find(|u| u["use"] == "living").unwrap()["ugr_limit"], Value::Null);
+}
+
+#[test]
+fn a_room_gets_its_use_and_values_and_bad_ones_are_refused() {
+    let (mut s, _) = lit_room();
+    let r = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "Office", "walls": 0.3, "plane": 850 })).unwrap();
+    assert_eq!((r["use"].as_str(), r["required"].as_f64(), r["ugr_limit"].as_f64(), r["plane"].as_f64()), (Some("office"), Some(500.0), Some(19.0), Some(850.0)));
+    assert!((r["reflectances"]["walls"].as_f64().unwrap() - 0.3).abs() < 1e-6 && (r["uniformity"].as_f64().unwrap() - 0.6).abs() < 1e-6);
+    // A typed illuminance goes before the use; other values stay.
+    let r = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "required": 300 })).unwrap();
+    assert_eq!((r["use"].as_str(), r["required"].as_f64(), r["plane"].as_f64()), (Some("office"), Some(300.0), Some(850.0)));
+    for bad in [
+        json!({ "room": "+R1", "use": "ballroom" }),
+        json!({ "room": "+R1", "walls": 1.5 }),
+        json!({ "room": "+R1", "required": -5 }),
+        json!({ "room": "+R1", "maintenance": 0 }),
+        json!({ "room": "+R1", "plane": 2800 }),
+        json!({ "room": "+R1", "grid": 1e60 }),
+        json!({ "room": "+NONE", "use": "office" }),
+    ] {
+        assert!(run(&mut s, "set_room_lighting", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(s.project().unwrap().layout.enclosures.iter().find(|e| e.name == "+R1").unwrap().lighting, RoomLighting { usage: "office".into(), required: 300.0, walls: 0.3, plane: 850.0, ..Default::default() });
+    // Back to the defaults, with a new value at once; an empty use is none.
+    let r = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "reset": true, "floor": 0.1 })).unwrap();
+    assert_eq!((r["use"].as_str(), &r["required"], r["plane"].as_f64()), (Some(""), &Value::Null, Some(750.0)));
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "corridor" })).unwrap();
+    let r = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "" })).unwrap();
+    assert_eq!((r["use"].as_str(), &r["required"]), (Some(""), &Value::Null));
+}
+
+#[test]
+fn a_luminaire_hangs_below_the_ceiling_and_turns() {
+    let (mut s, item) = lit_room();
+    let r = run(&mut s, "set_luminaire", json!({ "item": item, "suspension": 500, "turn": 90 })).unwrap();
+    let l = &r["luminaires"][0];
+    assert_eq!((l["height"].as_f64(), l["suspension"].as_f64(), l["turn"].as_f64()), (Some(2220.0), Some(500.0), Some(90.0)));
+    assert!((l["x"].as_f64().unwrap() - 2000.0).abs() < 0.5 && (l["z"].as_f64().unwrap() - 1500.0).abs() < 0.5, "{l}");
+    for bad in [json!({ "item": item, "suspension": 5000 }), json!({ "item": item, "suspension": -1 }), json!({ "item": item, "turn": 30 }), json!({ "item": 999_999, "turn": 90 })] {
+        assert!(run(&mut s, "set_luminaire", bad.clone()).is_err(), "{bad}");
+    }
+    // A socket outlet is no luminaire.
+    let socket = place(&mut s, "+R1", "GEN.SOCKET-F-2X-UP", [1000.0, 20.0]);
+    assert!(run(&mut s, "set_luminaire", json!({ "item": socket, "turn": 90 })).unwrap_err().contains("No luminaire"));
+    let l = &run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap()[0]["luminaires"][0];
+    assert_eq!((l["suspension"].as_f64(), l["turn"].as_f64()), (Some(500.0), Some(90.0)));
+}
+
+#[test]
+fn a_part_takes_the_light_distribution_of_a_file() {
+    let (mut s, _) = lit_room();
+    let r = run(&mut s, "set_part_photometry", json!({ "part": "GEN.LAMP-CEILING-LED", "name": "downlight.ies", "content": IES })).unwrap();
+    assert_eq!((r["part"].as_str(), r["light"].as_str(), r["photometry"]["name"].as_str(), r["photometry"]["peak"].as_f64()), (Some("GEN.LAMP-CEILING-LED"), Some("file"), Some("Test downlight"), Some(300.0)));
+    assert_eq!((r["photometry"]["planes"].as_u64(), r["photometry"]["angles"].as_u64()), (Some(1), Some(3)));
+    // The luminaires with the part shine with it.
+    let l = &run(&mut s, "list_lighting", json!({})).unwrap()[0]["luminaires"][0];
+    assert_eq!((l["flux"].as_f64(), l["power"].as_f64(), l["light"].as_str()), (r["flux"].as_f64(), Some(10.0), Some("file")));
+    assert!(l["flux"].as_f64().unwrap() < 1900.0);
+    for bad in [
+        json!({ "part": "GEN.LAMP-CEILING-LED", "name": "downlight.txt", "content": IES }),
+        json!({ "part": "GEN.LAMP-CEILING-LED", "name": "downlight.ldt", "content": IES }),
+        json!({ "part": "GEN.LAMP-CEILING-LED", "name": "downlight.ies" }),
+        json!({ "part": "NO.SUCH-PART", "name": "downlight.ies", "content": IES }),
+    ] {
+        assert!(run(&mut s, "set_part_photometry", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "list_lighting", json!({})).unwrap()[0]["luminaires"][0]["light"], "file");
+    // Taken away, the part is left with its luminous flux.
+    let r = run(&mut s, "set_part_photometry", json!({ "part": "GEN.LAMP-CEILING-LED", "remove": true })).unwrap();
+    assert_eq!((r["light"].as_str(), r["flux"].as_f64(), &r["photometry"]), (Some("flux"), Some(2000.0), &Value::Null));
+    // A part of the generic catalog that the project did not hold gets its copy there.
+    let r = run(&mut s, "set_part_photometry", json!({ "part": "GEN.LAMP-WALL-LED", "name": "WALL.IES", "content": IES })).unwrap();
+    assert_eq!(r["photometry"]["name"], "Test downlight");
+    assert!(s.project().unwrap().parts.iter().any(|p| p.number == "GEN.LAMP-WALL-LED" && p.photometry.is_some()));
+}
+
+#[test]
+fn the_check_reports_the_inputs_of_rooms_set_up_for_the_calculation() {
+    let (mut s, _) = lit_room();
+    assert_eq!(lighting_issues(&s), []);
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    assert_eq!(lighting_issues(&s), [], "the generic lamp has a light distribution");
+    run(&mut s, "set_part_photometry", json!({ "part": "GEN.LAMP-CEILING-LED", "remove": true })).unwrap();
+    let found = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting_issues(&s));
+    assert_eq!(found.len(), 1);
+    assert_eq!(found[0].0, Severity::Info);
+    assert!(found[0].1.starts_with("Room +R1: GEN.LAMP-CEILING-LED has no light distribution"), "{}", found[0].1);
+    // The check declares what it reads: it is no check that reads everything.
+    let check = s.plugins.checks().find(|c| c.name == "lighting").unwrap();
+    assert!(matches!(check.reads, openecraft_core::ext::Reads::Declared(_)));
+}

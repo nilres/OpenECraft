@@ -31,6 +31,7 @@ Angle	Unghi
 Apply	Aplicare
 Approve	Avizare
 Approvers	Avizatori
+Archive	Arhivă
 Area	Zonă
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
@@ -322,6 +323,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nivel
 Lifecycle	Ciclu de viață
 Light	Luminos
+Lighting	Iluminat
 Limit (%)	Limită (%)
 Limits	Limite
 Line	Linie
@@ -401,6 +403,7 @@ No device {}	Niciun dispozitiv {}
 No enclosure {}	Nicio carcasă {}
 No fixing {}	Nicio fixare {}
 No item with id {}	Niciun element cu ID-ul {}
+No item {}	Niciun element {}
 No items to save in {}	Niciun element de salvat în {}
 No labeling scheme named {}	Nicio schemă de marcare cu numele {}
 No machine {}	Nu există mașina {}
@@ -707,6 +710,7 @@ Socket side	Partea mufei
 Solenoid not linked	Bobină nelegată
 Sort by	Sortare după
 Source	Sursă
+Stairs	Scări
 Stand-offs	Distanțiere
 Standard	Standard
 Standards	Standarde

@@ -222,7 +222,6 @@ Approvals needed	必要な承認数
 Approved	承認済み
 Approving needs an approver; you are \"{}\".	承認できるのは承認者のみです。あなたは \"{}\" です。
 Arc	円弧
-Archive	アーカイブ
 Archive and version	アーカイブとバージョン
 Archive project…	プロジェクトをアーカイブ…
 Arms	側
@@ -2446,7 +2445,6 @@ Speed: {} %	速度: {} %
 Split down	下に分割
 Split project	分割プロジェクト
 Split right	右に分割
-Stairs	階段
 Stamp	印
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ

@@ -31,6 +31,7 @@ Angle	각도
 Apply	적용
 Approve	승인
 Approvers	승인자
+Archive	아카이브
 Area	영역
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	모든 웹사이트와 마찬가지로, 이 페이지를 제공하는 서버는 응답하기 위해 사용자 기기의 IP 주소를 받습니다.
 Aspect	측면
@@ -317,6 +318,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	레벨
 Lifecycle	수명 주기
 Light	밝게
+Lighting	조명
 Limit (%)	한계(%)
 Limits	한계값
 Line	선
@@ -396,6 +398,7 @@ No device {}	장치 {} 없음
 No enclosure {}	외함 {} 없음
 No fixing {}	고정 부품 {} 없음
 No item with id {}	ID가 {}인 항목 없음
+No item {}	항목 {} 없음
 No items to save in {}	{}에 저장할 항목이 없습니다
 No labeling scheme named {}	이름이 {}인 라벨링 스키마가 없습니다
 No machine {}	기계 {}이(가) 없습니다
@@ -701,6 +704,7 @@ Socket side	소켓 측
 Solenoid not linked	솔레노이드 연결되지 않음
 Sort by	정렬 기준
 Source	원본
+Stairs	계단
 Stand-offs	스페이서
 Standard	표준
 Standards	표준

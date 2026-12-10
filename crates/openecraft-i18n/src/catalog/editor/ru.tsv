@@ -224,7 +224,6 @@ Approvals needed	Требуется утверждений
 Approved	Утверждено
 Approving needs an approver; you are \"{}\".	Утверждать может только утверждающий; вы – \"{}\".
 Arc	Дуга
-Archive	Архив
 Archive and version	Архив и версия
 Archive project…	Архивировать проект…
 Arms	Плечи
@@ -2487,7 +2486,6 @@ Speed: {} %	Частота вращения: {} %
 Split down	Разделить вниз
 Split project	Разделённый проект
 Split right	Разделить вправо
-Stairs	Лестницы
 Stamp	Штамп
 Standard form of the report	Стандартная форма отчёта
 Standard size	Стандартный размер

@@ -31,6 +31,7 @@ Angle	Ângulo
 Apply	Aplicar
 Approve	Aprovar
 Approvers	Aprovadores
+Archive	Arquivo compactado
 Area	Área
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Como em todo site, o servidor que entrega esta página recebe o endereço IP do seu dispositivo para poder responder.
 Aspect	Aspecto
@@ -322,6 +323,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nível
 Lifecycle	Ciclo de vida
 Light	Claro
+Lighting	Iluminação
 Limit (%)	Limite (%)
 Limits	Limites
 Line	Linha
@@ -401,6 +403,7 @@ No device {}	Nenhum dispositivo {}
 No enclosure {}	Nenhum gabinete {}
 No fixing {}	Nenhuma fixação {}
 No item with id {}	Nenhum item com o ID {}
+No item {}	Nenhum item {}
 No items to save in {}	Nenhum item a salvar em {}
 No labeling scheme named {}	Nenhum esquema de etiquetagem com o nome {}
 No machine {}	Nenhuma máquina {}
@@ -707,6 +710,7 @@ Socket side	Lado do soquete
 Solenoid not linked	Solenoide não vinculado
 Sort by	Classificar por
 Source	Origem
+Stairs	Escadas
 Stand-offs	Espaçadores
 Standard	Norma
 Standards	Normas

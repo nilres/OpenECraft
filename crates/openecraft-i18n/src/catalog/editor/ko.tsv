@@ -222,7 +222,6 @@ Approvals needed	필요한 승인 수
 Approved	승인됨
 Approving needs an approver; you are \"{}\".	승인자만 승인할 수 있습니다. 현재 사용자는 \"{}\"입니다.
 Arc	호
-Archive	아카이브
 Archive and version	아카이브 및 버전
 Archive project…	프로젝트 아카이브…
 Arms	가지
@@ -2443,7 +2442,6 @@ Speed: {} %	속도: {} %
 Split down	아래로 분할
 Split project	분할 프로젝트
 Split right	오른쪽으로 분할
-Stairs	계단
 Stamp	도장
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기

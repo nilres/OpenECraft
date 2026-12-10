@@ -75,6 +75,7 @@ pub mod electrofluid;
 pub mod frame;
 pub mod manufacturing;
 pub mod climate;
+pub mod lighting;
 pub mod props;
 pub mod arrangement;
 pub mod standards;

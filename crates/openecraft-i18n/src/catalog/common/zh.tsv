@@ -31,6 +31,7 @@ Angle	角度
 Apply	应用
 Approve	批准
 Approvers	审批人
+Archive	归档
 Area	区域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	与所有网站一样，提供本页面的服务器会收到您设备的 IP 地址以便作出响应。
 Aspect	方面
@@ -317,6 +318,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	液位
 Lifecycle	生命周期
 Light	浅色
+Lighting	照明
 Limit (%)	限值 (%)
 Limits	限值
 Line	线
@@ -396,6 +398,7 @@ No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
 No fixing {}	没有固定件 {}
 No item with id {}	没有 ID 为 {} 的元素
+No item {}	没有元素 {}
 No items to save in {}	{} 中没有要保存的元素
 No labeling scheme named {}	没有名为 {} 的标记方案
 No machine {}	机器 {} 不存在
@@ -701,6 +704,7 @@ Socket side	插孔侧
 Solenoid not linked	电磁线圈未关联
 Sort by	排序方式
 Source	来源
+Stairs	楼梯
 Stand-offs	支座
 Standard	标准
 Standards	标准

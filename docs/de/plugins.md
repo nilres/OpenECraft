@@ -65,7 +65,7 @@ Projektprüfungen, Berichte und Exporte von `openecraft-core`, Projektstatistik,
 Schaltschrankaufbau-Prüfungen, Schaltschrankfertigung, Artikel-Lebenszyklus und ein
 Plugin je Bereich von Projektbefehlen (Seiten, Blätter, Zeichnung, Geräteboxen,
 Betriebsmittel, Stecker, SPS, Potenziale, Verfahrenstechnik, Übersichtsschaltpläne,
-Tabellen, Engineering, Elektrotechnik, Schaltschrankaufbau, Räume, Gebäude,
+Tabellen, Engineering, Elektrotechnik, Schaltschrankaufbau, Räume, Gebäude, Beleuchtung,
 19-Zoll-Racks, Verlegung, Feldverdrahtung, Verdrahtung, Kabelbäume, Integration,
 Sprachen, Bibliothekselemente, Struktur, Regionen, Eigenschaften, Konfigurator, Auswertungsblöcke, Projektverwaltung).
 Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
