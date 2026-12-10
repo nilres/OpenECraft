@@ -65,7 +65,7 @@ appareils, connecteurs, automates, potentiels, génie des procédés, schémas u
 tableaux, ingénierie, électrotechnique, implantation d'armoire, salles, bâtiments, baies
 19 pouces, cheminement, câblage de terrain, câblage, faisceaux, intégration, langues,
 éléments de bibliothèque, structure, propriétés, configurateur, blocs de rapports, gestion de projets). Un domaine
-liste ses commandes dans une table `COMMANDS` de `Spec` (`builtin/<area>.rs`) ; la ligne de
+liste ses commandes dans une table `CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), des corps qui passent par un `Ctx` ; la ligne de
 commande et le serveur MCP les proposent comme outils à côté des outils de session de
 `cli/`. Les contrôles de projet eux-mêmes sont des entrées de registre de
 `openecraft_core::checks` (un `Check` par domaine, avec un nom en snake_case), et les types

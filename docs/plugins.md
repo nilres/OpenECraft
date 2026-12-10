@@ -59,8 +59,8 @@ manufacturing, part lifecycle, and one plugin per area of project commands (page
 sheets, drawing, device boxes, devices, plugs, PLC, potentials, process engineering, single-line
 diagrams, tables, engineering, electrical engineering, panel layout, rooms, buildings, 19-inch racks, routing, field
 wiring, wiring, harnesses, integration, languages, library items, structure, properties, configurator, report
-blocks, project management). An area lists its commands in a `COMMANDS` table of
-`Spec`s (`builtin/<area>.rs`); the command line and the MCP server offer them as tools
+blocks, project management). An area lists its commands in a `CTX_COMMANDS` table of
+`CtxSpec`s (`builtin/<area>.rs`), bodies that run through a `Ctx`; the command line and the MCP server offer them as tools
 next to the session tools of `cli/`. The project checks themselves are registry
 entries of `openecraft_core::checks` (one `Check` per area, with a snake_case name),
 and the registry kinds, parameters and tables are defined in

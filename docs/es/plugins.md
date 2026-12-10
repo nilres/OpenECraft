@@ -63,7 +63,7 @@ dispositivo, dispositivos, conectores, PLC, potenciales, ingeniería de procesos
 unifilares, tablas, ingeniería, electrotecnia, diseño del armario, salas, edificios, bastidores de 19 pulgadas, tendido, cableado
 de campo, cableado, mazos, integración, idiomas, elementos de biblioteca, estructura, propiedades, configurador,
 bloques de informes, gestión del proyecto). Un área lista sus comandos en una tabla
-`COMMANDS` de `Spec` (`builtin/<area>.rs`); la línea de comandos y el servidor MCP los
+`CTX_COMMANDS` de `CtxSpec` (`builtin/<area>.rs`), cuerpos que pasan por un `Ctx`; la línea de comandos y el servidor MCP los
 ofrecen como herramientas junto a las herramientas de sesión de `cli/`. Las propias
 comprobaciones del proyecto son entradas del registro de `openecraft_core::checks` (un
 `Check` por área, con un nombre en snake_case), y las clases del registro, los parámetros y

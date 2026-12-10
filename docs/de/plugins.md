@@ -65,8 +65,8 @@ Betriebsmittel, Stecker, SPS, Potenziale, Verfahrenstechnik, Übersichtsschaltpl
 Tabellen, Engineering, Elektrotechnik, Schaltschrankaufbau, Räume, Gebäude,
 19-Zoll-Racks, Verlegung, Feldverdrahtung, Verdrahtung, Kabelbäume, Integration,
 Sprachen, Bibliothekselemente, Struktur, Eigenschaften, Konfigurator, Auswertungsblöcke, Projektverwaltung).
-Ein Bereich listet seine Befehle in einer Tabelle `COMMANDS` von `Spec`s
-(`builtin/<area>.rs`); die Kommandozeile und der MCP-Server bieten sie als Werkzeuge
+Ein Bereich listet seine Befehle in einer Tabelle `CTX_COMMANDS` von `CtxSpec`s
+(`builtin/<area>.rs`), Rümpfen, die über einen `Ctx` laufen; die Kommandozeile und der MCP-Server bieten sie als Werkzeuge
 neben den Sitzungswerkzeugen von `cli/` an. Die Projektprüfungen selbst sind
 Registry-Einträge von `openecraft_core::checks` (ein `Check` je Bereich, mit einem
 snake_case-Namen), und die Arten, Parameter und Tabellen der Registry sind in

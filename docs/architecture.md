@@ -427,9 +427,11 @@ refer to each other (the registry kinds take an `&Analysis`).
    a built-in report into `openecraft_analysis::reports::builtin` (one `ReportKind` with a name and title
    key), a built-in export into `exporters::builtin`; the built-in plugins of
    `openecraft-api` publish these lists. A command on the project is an entry of the
-   `COMMANDS` table of its area in `crates/openecraft-api/src/builtin/<area>.rs`
-   (`fn(&mut Project, &Args) -> Result<Value, String>`, tested through the
-   `builtin::testing` session). Only tools that need the session or the machine
+   `CTX_COMMANDS` table of its area in `crates/openecraft-api/src/builtin/<area>.rs`
+   (a `CtxSpec`: `fn(&mut Ctx, &Args) -> Result<Value, String>` that reads through
+   `ctx.project()` and writes through `ctx.set` / `create` / `delete` / `ctx.edit`, its
+   name in `builtin::TYPED`, tested through the `builtin::testing` session and
+   `step_testing`). Only tools that need the session or the machine
    (project files, undo, exports to files, the parts server) stay `Tool`s in
    `cli/src/tools/`. Front ends never special-case one of them: they enumerate
    `Plugins`.
