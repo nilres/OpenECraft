@@ -1,8 +1,10 @@
 //! UUIDs of version 7 (RFC 9562): 48 bits of Unix time in milliseconds, then random
 //! bits, written as 36 lowercase characters (`0190c5d2-…`). The hidden IDs of library
 //! items. No dependency: the time is the system's and the random bits come from the
-//! hash seeds of std and a counter. A program in the browser, where std has no clock
-//! (it panics there) and fixed hash seeds, must install both with [`set_source`].
+//! hash seeds of std and a counter. The clock and the random numbers are also offered on
+//! their own ([`now_ms`], [`random`]): the operation journal takes its session names and
+//! times from them. A program in the browser, where std has no clock (it panics there) and
+//! fixed hash seeds, must install both with [`set_source`].
 
 use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -18,14 +20,28 @@ struct Source {
 static SOURCE: OnceLock<Source> = OnceLock::new();
 static COUNTER: AtomicU64 = AtomicU64::new(0);
 
-/// Makes [`v7`] take its time and random bits from these functions (the browser's
-/// clock and random numbers); the first call wins.
+/// Makes [`v7`], [`now_ms`] and [`random`] (library item IDs, the operation journal) take
+/// their time and random bits from these functions (the browser's clock and random
+/// numbers); the first call wins.
 pub fn set_source(now_ms: fn() -> u64, random: fn() -> u64) {
     let _ = SOURCE.set(Source { now_ms, random });
 }
 
 fn system_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64)
+}
+
+/// Milliseconds since 1970 by the clock of [`set_source`], else the system's.
+pub fn now_ms() -> u64 {
+    SOURCE.get().map_or_else(system_ms, |s| (s.now_ms)())
+}
+
+/// A random number of [`set_source`], else from the hash seeds of std and a counter (never
+/// the same twice in a run).
+pub fn random() -> u64 {
+    let count = COUNTER.fetch_add(1, Ordering::Relaxed);
+    let extra = SOURCE.get().map_or(0, |s| (s.random)());
+    hashed(count, now_ms(), extra) ^ extra
 }
 
 fn hashed(count: u64, ms: u64, salt: u64) -> u64 {
@@ -39,7 +55,7 @@ fn hashed(count: u64, ms: u64, salt: u64) -> u64 {
 /// A new UUID of version 7.
 pub fn v7() -> String {
     let source = SOURCE.get().copied();
-    let ms = source.map_or_else(system_ms, |s| (s.now_ms)());
+    let ms = now_ms();
     let count = COUNTER.fetch_add(1, Ordering::Relaxed);
     let extra = source.map_or(0, |s| (s.random)() ^ (s.random)().rotate_left(29));
     // The counter in the first random bits keeps IDs of one run apart even with fixed hash seeds.

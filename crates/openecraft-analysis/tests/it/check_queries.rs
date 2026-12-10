@@ -56,6 +56,25 @@ fn integration_reports_a_blocked_part_until_it_is_released() {
 }
 
 #[test]
+fn part_numbers_differing_only_in_case_follow_the_parts_and_ignore_the_rest() {
+    let (check, mut q, mut prj) = (declared("part_number_case"), CheckQueries::default(), Project::default());
+    let part = |number: &str| openecraft_core::model::Part { number: number.into(), ..Default::default() };
+    prj.parts = vec![part("SIE.3RT"), part("PX.1")];
+    prj.pages.push(openecraft_core::model::Page::new(1, "1", "", openecraft_core::model::PageKind::Schematic));
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    let first = q.recomputed();
+    prj.pages[0].name = "Renamed".into();
+    prj.parts[1].description = "Not a number".into();
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    assert_eq!(q.recomputed(), first, "only the numbers are read");
+    prj.parts[1].number = "sie.3rt".into();
+    let found = q.issues(&check, &prj, &Analysis::default()).unwrap();
+    assert_eq!(found.len(), 1);
+    assert_eq!(q.recomputed(), first + 1);
+    assert_eq!(found, (check.run)(&prj, &Analysis::default()).unwrap(), "the query gives what the function gives");
+}
+
+#[test]
 fn a_changed_language_recomputes_the_texts() {
     let (check, mut q, mut prj) = (declared("mounting_marks"), CheckQueries::default(), Project::default());
     prj.mounting_marks.push(stale_mark());
@@ -71,7 +90,7 @@ fn a_changed_language_recomputes_the_texts() {
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
     let mut q = CheckQueries::default();
     let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "wires").unwrap();
+    let wrapped = all.iter().find(|c| c.name == "clamp_wires").unwrap();
     assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
@@ -82,12 +101,37 @@ fn declared_checks_give_the_same_issues_as_their_function_on_the_examples() {
     let mut q = CheckQueries::default();
     for e in EXAMPLES {
         let prj = (e.build)();
-        for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models"] {
+        for name in ["mounting_marks", "integration", "irregular_tags", "enclosure_models", "part_number_case"] {
             let check = declared(name);
             let direct = (check.run)(&prj, &Analysis::default()).unwrap();
             assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct, "{} on {}", name, e.key);
         }
     }
+}
+
+#[test]
+fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pages() {
+    let mut prj = example("conveyor");
+    let used = openecraft_core::frame::page_frame_name(&prj, 0).to_string();
+    let frame = |name: &str| openecraft_core::model::standards::Library { plot_frame: vec![openecraft_core::frame::PlotFrame { name: name.into(), ..Default::default() }], ..Default::default() };
+    prj.standards.libraries.insert("nfpa".into(), frame("NFPA sheet"));
+    prj.standards.libraries.insert("iec".into(), frame(&used));
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    let (check, mut q) = (declared("standards"), CheckQueries::default());
+    let direct = (check.run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(direct.len(), 1, "{direct:?}");
+    assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct);
+    // The Turkish text names the standards in its own order: the frame comes from IEC, below NFPA.
+    let turkish = openecraft_i18n::with_lang(openecraft_i18n::Lang::Tr, || direct[0].message());
+    assert!(turkish.contains("listede nfpa standardından daha aşağıdaki iec standardından"), "{turkish}");
+    // The list and the frames of the pages are what it reads.
+    prj.standards.order = vec!["iec".into(), "nfpa".into()];
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    for page in &mut prj.pages {
+        page.frame = "NFPA sheet".into();
+    }
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
 }
 
 fn example(key: &str) -> Project {
@@ -202,4 +246,68 @@ fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
     assert_ne!(seen[0], seen[1], "the issues of the other analysis, not the ones kept");
     assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
     assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
+}
+
+#[test]
+fn the_fluid_and_process_check_is_kept_by_what_it_does_not_read_and_runs_again_after_its_own() {
+    let check = declared("fluid_and_process");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Index, Area::Open]));
+    let mut prj = example("pneumatic_press");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The info, the revisions, the report blocks and the counter of ids are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.next_id += 10;
+    assert_eq!(ask(&mut cache, &check, &prj), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran);
+    // A loop of the pre-planning without an instrument is read: a new issue.
+    prj.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
+    let with_loop = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert_eq!(with_loop.len(), first.len() + 1);
+    // So is a link to a fluid device that is not in the schematic.
+    prj.fluid.links.insert("-QM999".into(), Vec::new());
+    assert_eq!(ask(&mut cache, &check, &prj).len(), with_loop.len() + 1);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    // A page is read.
+    prj.pages[0].description.push('x');
+    ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 3);
+}
+
+#[test]
+fn open_wire_ends_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_a_page_or_a_frame() {
+    let check = declared("open_wire_ends");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest]));
+    let mut prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The project info, the revisions and another analysis of the same project are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    for _ in 0..2 {
+        assert_eq!(ask(&mut cache, &check, &prj), first);
+        assert_eq!(cache.checks_mut().recomputed(), ran);
+    }
+    // A wire that ends in the middle of a page is found.
+    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic");
+    let id = prj.new_id();
+    let (a, b) = (openecraft_core::geom::P { x: 200.0, y: 271.0 }, openecraft_core::geom::P { x: 208.0, y: 271.0 });
+    prj.pages[page].wires.push(openecraft_core::model::Wire { id, a, b, ..Default::default() });
+    let open = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert!(open.len() > first.len(), "{open:?}");
+    assert_eq!(open, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+    // The frame of the page places the issue: other columns, another text.
+    let mut frame = openecraft_core::frame::of_page(&prj, page);
+    frame.columns += 3;
+    openecraft_core::frame::set(&mut prj, frame).expect("the frame of the project");
+    let moved = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    assert_ne!(moved, open);
+    assert_eq!(moved, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
 }

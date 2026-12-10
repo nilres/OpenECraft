@@ -31,6 +31,7 @@ Angle	Kulma
 Apply	Käytä
 Approve	Hyväksy
 Approvers	Hyväksyjät
+Area	Alue
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Kuten kaikilla verkkosivustoilla, tämän sivun toimittava palvelin saa laitteesi IP-osoitteen voidakseen vastata.
 Aspect	Aspekti
 At rest	Lepotilassa
@@ -68,7 +69,7 @@ Cannot write {}: {}	Ei voi kirjoittaa kohdetta {}: {}
 Catalog	Luettelo
 Catalog id	Luettelon ID
 Category	Luokka
-Category, e.g. Motors	Luokka, esim. Moottorit
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Luokka; \" / \" erottaa sen tasot, esim. Moottorit / Tähti-kolmio
 Centre point	Keskipiste
 Centred	Keskitetty
 Certificates	Sertifikaatit
@@ -145,6 +146,7 @@ DXF drawing	DXF-piirustus
 Dark	Tumma
 Data portal	Dataportaali
 Data type	Tietotyyppi
+Datasheet	Tietolehti
 Date	Päivämäärä
 Default value	Oletusarvo
 Degree of protection	Kotelointiluokka
@@ -183,12 +185,14 @@ Download	Lataa
 Download the report as an Excel workbook	Lataa pöytäkirja Excel-työkirjana
 Downloading {}…	Ladataan {}…
 Drag to turn the model	Käännä mallia vetämällä
+Drawing	Piirustus
 Drawings	Piirustukset
 EMC clearance	EMC-etäisyys
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
 Earth electrode resistance RA (Ω)	Maadoituselektrodin resistanssi RA (Ω)
 Edit	Muokkaa
 Editor	Muokkaaja
+Electrical engineering	Sähkötekniikka
 Electrical separation	Sähköinen erotus
 Electro-fluid cross reference	Sähkö-fluidi-ristiviittaukset
 Email	Sähköposti
@@ -395,12 +399,14 @@ No circuits found	Virtapiirejä ei löytynyt
 No connection point {}	Ei liitäntäpistettä {}
 No device {}	Ei laitetta {}
 No enclosure {}	Ei koteloa {}
+No fixing {}	Ei kiinnitystä {}
 No item with id {}	Ei kohdetta tunnisteella {}
 No items to save in {}	Ei tallennettavia kohteita kohteessa {}
 No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
 No page named {}	Ei sivua nimeltä {}
+No page with id {}	Sivua tunnuksella {} ei ole
 No page {}	Sivua {} ei ole
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
@@ -408,19 +414,27 @@ No parts found	Osia ei löytynyt
 No planned device {}	Suunniteltua laitetta {} ei ole
 No plug {}	Ei pistoliitintä {}
 No project is open: use open_project or new_project first	Projektia ei ole avattu: käytä ensin komentoa open_project tai new_project
+No protection {}	Ei suojausta {}
 No protective measure of its own	Ei omaa suojausta
 No report block named {}	Ei raporttilohkoa nimeltä {}
 No report block {}	Ei raporttilohkoa {}
+No routed wire {} – {}	Ei reititettyä johtoa {} – {}
+No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment {}	Segmenttiä {} ei ole
 No station {}	Ei asemaa {}
 No such PV array	Ei tällaista aurinkopaneelikenttää
+No such building	Ei tällaista rakennusta
+No such level	Ei tällaista kerrosta
 No such page	Sivua ei ole
+No such roof	Ei tällaista kattoa
 No such section	Osiota ei ole
 No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
+No title block named {}	Nimiötä {} ei ole
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
+No wire with id {}	Ei johtoa tunnisteella {}
 Nominal size	Nimelliskoko
 None	Ei mitään
 Not OK	Ei OK
@@ -452,6 +466,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Käyttöpaine
 Option {}: {} is not one of its choices	Vaihtoehto {}: {} ei ole sen valinnoissa
 Order number	Tilausnumero
+Orientation	Suunta
 Other	Muu
 Other aspect	Muu aspekti
 Outer diameter	Ulkohalkaisija
@@ -474,6 +489,8 @@ Packaging quantity	Pakkauskoko
 Page	Sivu
 Page description	Sivun kuvaus
 Page name as shown by list_pages	Sivun nimi list_pages-komennon näyttämässä muodossa
+Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
+Page name {} is used more than once: cross references are ambiguous	Sivun nimeä {} käytetään useammin kuin kerran: ristiviittaukset ovat moniselitteisiä
 Page names, separated by ','	Sivujen nimet merkillä ',' erotettuina
 Page properties	Sivun ominaisuudet
 Page templates	Sivumallit
@@ -583,6 +600,7 @@ Reason for the test	Testauksen syy
 Rectangle	Suorakulmio
 Rectangular	Suorakulmainen
 Redo	Tee uudelleen
+Reference drawings	Viitepiirustukset
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Niiden komponenttien viitteet (J1) tai viitteiden etuliitteet (J), joiden nastoista tulee liitäntäpisteitä, pilkuin erotettuina (oletus: liittimet)
 Refresh	Päivitä
 Register entry	Rekisterimerkintä
@@ -689,6 +707,7 @@ Sort by	Lajitteluperuste
 Source	Lähde
 Stand-offs	Välitapit
 Standard	Standardi
+Standards	Standardit
 Start	Aloitus
 Start page	Aloitussivu
 Started	Aloitettu
@@ -738,9 +757,11 @@ The identifier must not be empty	Tunnus ei saa olla tyhjä
 The long side of the modules along the rows	Moduulien pitkä sivu rivien suuntaisesti
 The macro needs a name	Makro tarvitsee nimen
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Kokonaisleveys ja -korkeus mitoitettuina (syvyys ylhäältä katsottuna; ei isometrisessä näkymässä)
+The plugin Project management is switched off	Liitännäinen Projektinhallinta on poistettu käytöstä
 The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The project name is empty	Projektin nimi on tyhjä
 The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
 The scheme needs a name	Skeema tarvitsee nimen
 The sign-in was cancelled	Kirjautuminen peruttiin
@@ -775,6 +796,7 @@ Unknown field: {}	Tuntematon kenttä: {}
 Unknown format: {}	Tuntematon muoto: {}
 Unknown function definition: {}	Tuntematon toimintomäärittely: {}
 Unknown language: {}	Tuntematon kieli: {}
+Unknown node: {}	Tuntematon solmu: {}
 Unknown option {}	Tuntematon vaihtoehto {}
 Unknown parameter: {}	Tuntematon parametri: {}
 Unknown part: {}	Tuntematon osa: {}
@@ -783,6 +805,7 @@ Unknown report scheme: {}	Tuntematon raporttimalli: {}
 Unknown report: {}	Tuntematon raportti: {}
 Unknown scheme: {}	Tuntematon skeema: {}
 Unknown segment	Tuntematon segmentti
+Unknown segment: {}	Tuntematon osuus: {}
 Unknown setting: {}	Tuntematon asetus: {}
 Unknown symbol {}	Tuntematon symboli {}
 Unknown symbol: {}	Tuntematon symboli: {}
@@ -793,6 +816,7 @@ User name	Käyttäjänimi
 Users	Käyttäjät
 VAT ID	ALV-tunniste
 Value	Arvo
+Variant	Muunnelma
 Variant of the macro (default: its first)	Makron muunnelma (oletus: ensimmäinen)
 Version	Versio
 Viewer	Katselija
@@ -851,6 +875,7 @@ yes	kyllä
 {} does not stand on the floor: choose a part marked for floor mounting	{} ei seiso lattialla: valitse lattia-asennukseen merkitty osa
 {} exists already	{} on jo olemassa
 {} exists already: pass overwrite to replace it	{} on jo olemassa: korvaa antamalla overwrite
+{} is missing at this revision	{} puuttuu tästä revisiosta
 {} is not a PNG or JPEG image	{} ei ole PNG- tai JPEG-kuva
 {} is not defined	{} ei ole määritetty
 {} mm	{} mm

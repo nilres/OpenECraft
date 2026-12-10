@@ -56,6 +56,8 @@ impl App {
             let mut projects = self.shell.windows.take_projects();
             crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
             self.shell.windows.adopt(projects);
+            // The windows got new ids: the focus orders them again.
+            self.projects.forget_raised();
         }
         self.shell.windows.clamp(monitors);
         let Some(place) = layout.main_window else { return Vec::new() };

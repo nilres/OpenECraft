@@ -63,9 +63,9 @@ fn visit_page(pg: &mut Page, f: &mut dyn FnMut(Held, Aspect, &mut String)) {
     for a in Aspect::ALL {
         f(Held::Level, a, page_aspect_mut(pg, a));
     }
-    for b in &mut pg.structure_boxes {
+    for dt in pg.area_structures_mut() {
         for a in Aspect::ALL {
-            f(Held::Level, a, b.structure.get_mut(a));
+            f(Held::Level, a, dt.get_mut(a));
         }
     }
 }

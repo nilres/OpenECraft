@@ -48,13 +48,18 @@ fn form_texts_become_typed_arguments() {
 fn plugin_commands_wait_for_a_project() {
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    let command = app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.params.is_empty()).expect("a built-in command without parameters");
+    let command = app.plugin_groups().into_iter().flat_map(|(_, c)| c).find(|c| c.params.is_empty() && c.needs_project).expect("a built-in command without parameters");
     app.closed = true;
-    assert!(!app.plugin_commands_enabled());
+    assert!(!app.plugin_command_enabled(&command));
     app.start_plugin_command(command.clone());
     assert!(app.plugins_ui.command.is_none() && app.plugins_ui.result.is_none(), "nothing runs on the empty project behind File › Start");
+    // A command that needs no project runs behind File › Start too.
+    let free = app.plugins.command("list_numbering_schemes").cloned().expect("a command without a project");
+    assert!(app.plugin_command_enabled(&free));
+    app.start_plugin_command(free);
+    assert!(app.plugins_ui.result.as_ref().is_some_and(|r| r.as_ref().is_ok_and(|t| t.contains("schemes"))), "{:?}", app.plugins_ui.result);
     app.closed = false;
-    assert!(app.plugin_commands_enabled());
+    assert!(app.plugin_command_enabled(&command));
     app.start_plugin_command(command);
     assert!(app.plugins_ui.command.is_some());
 }

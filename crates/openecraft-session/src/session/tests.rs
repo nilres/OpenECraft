@@ -196,6 +196,9 @@ fn pages_with_contents_ask_and_released_or_locked_ones_cannot_be_deleted() {
     let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
     let s = Session::new(empty, None);
     assert_eq!(s.page_items(1), 0, "an empty page is deleted without asking");
+    let mut regions = s.prj.clone();
+    regions.pages[1].regions.push(openecraft_core::model::region::Region { id: 50, ..Default::default() });
+    assert_eq!(Session::new(regions, None).page_items(1), 1, "a page with a region asks");
     assert!(s.may_delete_page(1, false));
     let mut one = s.prj.clone();
     one.pages.truncate(1);
@@ -214,6 +217,28 @@ fn the_guard_asks_only_with_unsaved_changes() {
     g.request(true, "close");
     assert_eq!(g.discard(), Some("close"));
     assert_eq!(g.pending(), None);
+}
+
+#[test]
+fn deleting_a_page_counts_its_drawn_items_and_its_document() {
+    use openecraft_core::document::Document;
+    use openecraft_core::model::{Dimension, ImageItem, RefDrawing, Shape};
+    let mut pg = Page::new(1, "1", "", PageKind::Document);
+    pg.graphics_mut().shapes_mut().push(Shape { id: 2, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 3, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 4, ..Default::default() });
+    pg.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 6, ..Default::default() });
+    *pg.graphics_mut().document_mut() = Some(Document::new("a.txt", b"a"));
+    let mut only_drawing = Page::new(5, "2", "", PageKind::Schematic);
+    only_drawing.graphics_mut().ref_drawings_mut().push(RefDrawing { id: 7, ..Default::default() });
+    let s = Session::new(Project { pages: vec![pg, only_drawing, Page::new(8, "3", "", PageKind::Schematic)], ..Default::default() }, None);
+    assert_eq!(s.page_items(0), 5, "a shape, a dimension, an image, a reference drawing and the document");
+    assert_eq!(s.page_items(1), 1, "a page holding only a reference drawing asks");
+    assert_eq!(s.page_items(2), 0);
+    for page in 0..3 {
+        assert_eq!(s.page_items_ready(page), Some(s.page_items(page)), "loaded fields are counted for the confirmation too");
+    }
+    assert_eq!(s.page_items_ready(9), None, "no page");
 }
 
 #[test]
@@ -364,6 +389,18 @@ fn without_threads_the_opened_project_is_analysed_once_its_loading_screen_was_sh
     s.opening_shown();
     s.refresh(&plugins, false);
     assert!(s.opening().is_none() && !s.analysis.index.devices.is_empty());
+}
+
+#[test]
+fn waiting_for_the_opened_project_leaves_it_analysed() {
+    let plugins = Plugins::new(Vec::<String>::new());
+    for threaded in [true, false] {
+        let mut s = Session::new(demo_project(), None);
+        s.threaded = threaded;
+        s.wait_opened(&plugins);
+        assert!(s.opening().is_none());
+        assert!(!s.analysis.index.devices.is_empty());
+    }
 }
 
 #[test]
@@ -736,6 +773,31 @@ mod typed {
 
     fn set_pos(s: &Session, id: u64, x: f32) -> Op {
         Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, 7.0))).unwrap())
+    }
+
+    #[test]
+    fn a_region_with_values_only_keeps_the_commit_of_typed_ops_to_their_pages() {
+        use openecraft_core::model::region::Region;
+        let (mut s, id) = session();
+        assert!(!s.prj.pages.iter().any(openecraft_core::structure::has_givers));
+        let pi = s.prj.pages.iter().position(|pg| pg.symbols.iter().any(|x| x.id == id)).unwrap();
+        let square = vec![p(0.0, 0.0), p(1000.0, 0.0), p(1000.0, 1000.0), p(0.0, 1000.0)];
+        let region = Region { id: 9_000_001, polygon: square, values: [("user.zone".to_string(), "Z1".to_string())].into(), ..Default::default() };
+        s.prj.legacy_mut().pages[pi].regions.push(region);
+        s.commit(true);
+        let before = s.prj.legacy_writes();
+        let op = set_pos(&s, id, 42.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.commit(true);
+        assert_eq!(s.prj.legacy_writes(), before, "the typed ops name their page: no whole-project commit");
+        // A region that gives an identifier renames devices: the project is compared whole.
+        s.prj.legacy_mut().pages[pi].regions[0].assigns.location = "FIELD".into();
+        s.commit(true);
+        let before = s.prj.legacy_writes();
+        let op = set_pos(&s, id, 44.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.commit(true);
+        assert_eq!(s.prj.legacy_writes(), before + 1);
     }
 
     #[test]
@@ -2252,6 +2314,93 @@ fn a_frame_value_changed_and_back_in_one_gesture_is_no_step_with_a_measure_that_
         let mut next = s.prj.forms.clone();
         next.frames[0].columns = columns;
         let op = TypedOp::set_field(FieldValue::forms(s.prj.forms.clone()), FieldValue::forms(next));
+        s.apply_ops(vec![Op::Typed(op)]).unwrap();
+    }
+    assert!(!s.has_open_ops());
+    s.commit(true);
+    assert_eq!(s.history.rev, rev);
+    assert!(!s.dirty());
+}
+
+#[test]
+fn a_part_file_another_program_changed_keeps_the_part_in_memory_in_the_parts_filter() {
+    let (_dir, manifest) = project_folder("parts-index");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let (number, old) = s.prj.parts.iter().find(|p| !p.description.is_empty()).map(|p| (p.number.clone(), p.description.clone())).unwrap();
+    // Another program (a pull) changes the part file behind the session.
+    let mut theirs = ProjectFolder::open(&manifest).unwrap().load().unwrap().project;
+    theirs.parts.iter_mut().find(|p| p.number == number).unwrap().description = "Kiwi".into();
+    ProjectFolder::open(&manifest).unwrap().save(&theirs).unwrap();
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    s.commit(true);
+    let index = s.parts_index().expect("a folder has an index");
+    let narrowing = index.narrowing(&s.prj.parts);
+    let kept: Vec<&str> = narrowing.filter_text(&old, &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+    assert!(kept.len() < s.prj.parts.len(), "the index narrows the other parts");
+    let plain: Vec<&str> = s.prj.parts.iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect();
+    assert_eq!(narrowing.filter_text(&old, &s.prj.parts).into_iter().filter(|p| p.matches_text(&old)).map(|p| p.number.as_str()).collect::<Vec<_>>(), plain);
+    assert!(Session::new(demo_project(), None).parts_index().is_none(), "no folder, no index");
+}
+
+#[test]
+fn a_part_edited_before_a_commit_is_filtered_by_its_text_in_memory() {
+    let (_dir, manifest) = project_folder("parts-index-uncommitted");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let index = s.parts_index().expect("a folder has an index");
+    let number = s.prj.parts[0].number.clone();
+    // The parts pane edits a part between commits: the index of this state still has the old text.
+    s.prj.legacy_mut().parts[0].description = "Dingo".into();
+    let again = s.parts_index().unwrap();
+    assert!(Arc::ptr_eq(&index, &again), "the disk index is kept for the state");
+    let kept: Vec<&str> = again.narrowing(&s.prj.parts).filter_text("dingo", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+    let narrowing = s.parts_narrowing().unwrap();
+    let kept: Vec<&str> = narrowing.filter_text("dingo", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+}
+
+#[test]
+fn the_narrowing_of_the_parts_is_kept_until_an_edit_changes_their_searched_text() {
+    let (_dir, manifest) = project_folder("parts-narrowing");
+    let mut s = open_folder(&manifest);
+    s.attach_store();
+    let first = s.parts_narrowing().expect("a folder has an index");
+    // Frames without an edit, or with one outside the searched fields, keep it.
+    assert!(Arc::ptr_eq(&first, &s.parts_narrowing().unwrap()));
+    s.prj.legacy_mut().parts[0].picture = "other".into();
+    assert!(Arc::ptr_eq(&first, &s.parts_narrowing().unwrap()));
+    // An edit of the pane before a commit builds it again.
+    let number = s.prj.parts[0].number.clone();
+    s.prj.legacy_mut().parts[0].description = "Numbat".into();
+    let second = s.parts_narrowing().unwrap();
+    assert!(!Arc::ptr_eq(&first, &second));
+    assert!(second.fits(&s.prj.parts));
+    let kept: Vec<&str> = second.filter_text("numbat", &s.prj.parts).into_iter().map(|p| p.number.as_str()).collect();
+    assert!(kept.contains(&number.as_str()), "{kept:?}");
+    assert!(Arc::ptr_eq(&second, &s.parts_narrowing().unwrap()));
+    // A committed edit (another state) builds it again too.
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    s.commit(true);
+    assert!(!Arc::ptr_eq(&second, &s.parts_narrowing().unwrap()));
+    assert!(Session::new(demo_project(), None).parts_narrowing().is_none(), "no folder, no narrowing");
+}
+
+#[test]
+fn a_review_value_changed_and_back_in_one_gesture_is_no_step_with_a_position_that_is_not_a_number() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = demo_project();
+    let page = prj.pages[0].id;
+    let id = openecraft_core::review::add_comment(&mut prj, page, openecraft_core::geom::p(f32::NAN, 1.0), "a", "d", "");
+    let mut s = Session::new(prj, None);
+    s.mark_saved();
+    let rev = s.history.rev;
+    for text in ["x", ""] {
+        let mut next = s.prj.review.clone();
+        next.comments.iter_mut().find(|c| c.id == id).unwrap().text = text.into();
+        let op = TypedOp::set_field(FieldValue::review(s.prj.review.clone()), FieldValue::review(next));
         s.apply_ops(vec![Op::Typed(op)]).unwrap();
     }
     assert!(!s.has_open_ops());

@@ -19,6 +19,10 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   with an error over a limit (`-- all` or `-- 5000` adds the 5,000-page one, minutes and several
   GB of memory); CI's job `bench` runs the 1,000-page one, `bench.yml` both nightly and on the
   label `bench-5000` (`docs/architecture.md`, "Benchmarks")
+- Frame budgets: `cargo bench -p openecraft-canvas --bench frame` measures a frame of the page editor
+  (`Editor::ui` and egui's tessellation; pan, zoom, drag and two scales) on a page of the 1,000-page
+  project and exits with an error over a limit (`-- 5000`, `-- big`: the page of 100,000 entities,
+  `-- all`); CI's job `bench` runs the 1,000-page one, `bench.yml` all three nightly
 - `cargo bench -p openecraft-analysis --bench reads` times every built-in check and report that still reads
   everything on the 2,000-page project: the lines of `openecraft/src/conventions/reads_everything.txt`,
   slowest first
@@ -71,7 +75,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
   the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
 - Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
-  `CHANGELOG.md` gets an entry for user-visible changes
+  user-visible changes reach `CHANGELOG.md` through `changelog.d` fragments (see Commits)
 - The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.
 
 ## Workspace layout
@@ -79,7 +83,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | Crate | Path | Purpose |
 | --- | --- | --- |
 | `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`): `App`, its `impl App` items and the composition of the crates below |
-| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, uuid, raster, wallscan, fsys, sort_key), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
+| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, uuid, raster, wallscan, fsys, sort_key, item_number), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
 | `openecraft-model` | `crates/openecraft-model` | The data model of a project below core: the project and its pages, symbols and symbol libraries, object ids, operations engine and undo history, structure, identity and names of devices, graphics, documents, properties and their schema, block formats, translation, the working copy; core re-exports its modules (`openecraft_core::model`); no UI |
 | `openecraft-design` | `crates/openecraft-design` | The design functions below core: netlist and device index, potentials and wire numbers, edits (`ops`, macros, wire routing, boxes), electrical sizing, protection and short circuit, PLC, fluid, plugs and terminal strips, harnesses, panel layout, production and manufacturing, 3D routing, climate, building installation; feature methods on model types are extension traits (`panel::LayoutExt`); core re-exports its modules; no UI |
 | `openecraft-core` | `crates/openecraft-core` | Headless project model on top of `openecraft-model` and `openecraft-design` (re-exported under their old paths): the analysis and the registry kinds of checks, reports and exports, rendering, SVG and 3D exports, report blocks, reviews and revisions, storage and the project store, sample and example projects, templates, simulation, the storage benchmark of the file formats (`benches/storage.rs`) |
@@ -112,7 +116,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | `openecraft-shell` | `crates/openecraft-shell` | The shell of the editor as tables without UI code: commands, ribbon, panes (`dock`), workspaces, keys, mouse gestures, state colours; read by the editor and by the views of `openecraft-canvas` |
 | `openecraft-assistant` | `crates/openecraft-assistant` | The AI assistant without UI: model providers (Anthropic, OpenAI and compatible services) and their streamed answers, the agent loop with approvals, the tools a host offers AI agents (`Host`; the editor's open project, the command line's file) and the MCP protocol of both; the editor's MCP endpoint for agents on this computer (`endpoint`); the agent programs of subscriptions (Claude Code, Codex, Gemini CLI) that run a request with the editor's tools (`program`) |
 | `openecraft-session` | `crates/openecraft-session` | The open project of an application (`Session`): undo history, analysis with the checks and reports of the plugins, device index, saved state; no UI |
-| `openecraft-canvas` | `crates/openecraft-canvas` | The drawing views of the editor: page editor (`editor`), panel layout in 2D and 3D (`panel_ui`), background jobs; shared by the editor and the website |
+| `openecraft-canvas` | `crates/openecraft-canvas` | The drawing views of the editor: page editor (`editor`), panel layout in 2D and 3D (`panel_ui`), background jobs; shared by the editor and the website; the frame benchmark (`benches/frame.rs`) and the picture tests' rasteriser (`raster`, test-only) |
 | `openecraft-remote` | `crates/openecraft-remote` | The editor's link to a project server: the shared project, its sign-in and saves (`remote`, `server_save`), the projects to open at the start (`startup`); no window |
 | `openecraft-panes` | `crates/openecraft-panes` | The panes, dialogs and tools of the editor outside its `App`: their state, drawing and helpers (`app::<pane>`, the counterpart of the editor's `app/<pane>.rs`, which keeps the `impl App` items), file io (`io`), the parts, mounting and wiring windows, insert center, vault, assistant, updater, autosave |
 | `openecraft-site` | `crates/openecraft-site` | The pages of the website its build writes: symbol library with a page for every symbol, example projects with their sheets, documentation (Markdown of `docs/` and its translations), release notes with their feed, the content files of `website/content` (questions, guides, tools, reference tables, videos, comparisons), each in the frame of the site and in its languages, the pictures of links to the pages of the symbols and the examples, the page for a missing address, `llms.txt` and the days the pages last changed (`pages.tsv`); no UI (`docs/website.md`) |
@@ -340,23 +344,22 @@ violations. Do not weaken or delete that test to make a change pass.
   `parts-manager/src/session.rs` (no UI code, unit tested); `app.rs` only draws.
 - **Style:** match the surrounding code; keep comments as sparse as the existing ones.
 
-## Working on develop
+## Working on master
 
-- Start from `develop`. Claim an item on the board (https://github.com/users/nilres/projects/1)
+- Start from `master`. Claim an item on the board (https://github.com/users/nilres/projects/1)
   by a comment or by assigning it, before the work begins.
-- Open a draft pull request into `develop` with the label `agent` on the first day: one roadmap
+- Open a draft pull request into `master` with the label `agent` on the first day: one roadmap
   item per pull request, its description saying what was tested.
 - Request the review of another contributor, a different one in turn.
 - Approved pull requests labelled `ready` are merged in batches, after the full checks above
   pass on Windows and Linux.
-- `master` is merged into `develop` once a week.
 
 ## Commits
 
 - Commit only when asked. Use an imperative summary line and a short body listing
   the changes.
 - Never commit IDE folders (`.idea/` is ignored) or build output (`target/`, `dist/`).
-- On `develop`, a user-visible change adds a fragment
+- A user-visible change adds a fragment
   `changelog.d/<branch-key>.md` instead of editing `CHANGELOG.md`;
   `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md` before a
   release (`changelog.d/README.md`).

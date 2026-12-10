@@ -125,3 +125,10 @@ fn the_base_path_comes_from_the_options_or_the_file() {
 ")).unwrap().base_path.as_deref(), Some("/oec"));
     assert!(Settings::checked(args(&["--base-path", "parts"]), File::default()).is_err());
 }
+
+#[test]
+fn the_search_index_is_kept_unless_switched_off() {
+    assert!(Settings::merge(args(&[]), File::default()).search_index, "kept by default");
+    assert!(!Settings::merge(args(&[]), file("search_index = false\n")).search_index);
+    assert!(Settings::merge(args(&["--search-index", "true"]), file("search_index = false\n")).search_index, "the command line wins");
+}

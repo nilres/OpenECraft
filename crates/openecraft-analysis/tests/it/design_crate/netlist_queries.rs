@@ -22,7 +22,7 @@ use openecraft_core::geom::p;
 fn queried(q: &mut NetQueries, prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
     q.sync(prj);
     let (nl, open) = q.netlists(prj);
-    let conns = q.connections(prj, &nl, &open);
+    let conns = Vec::clone(&q.connections(prj, &nl, &open));
     (nl, open, conns)
 }
 

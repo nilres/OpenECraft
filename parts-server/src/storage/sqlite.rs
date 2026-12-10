@@ -4,11 +4,12 @@
 
 mod packed;
 
-use super::{join_models, search_text, split_models, Backend, Change, HistoryLimit, Snapshot, StoredFile, Trimmed};
+use super::{join_models, model_flags, model_flags_of_json, search_text, split_models, Backend, Change, HistoryLimit, Snapshot, StoredFile, Trimmed};
 use crate::auth::Account;
 use openecraft_parts::portal::{Catalog, HistoryEntry};
 use openecraft_parts::Part;
 use packed::{pack, pack_file, unpack, unpack_file, unpack_optional};
+use rusqlite::types::{Value, ValueRef};
 use rusqlite::{params, params_from_iter, Connection, OptionalExtension};
 use serde::de::DeserializeOwned;
 use std::collections::{HashMap, HashSet};
@@ -25,6 +26,7 @@ CREATE TABLE IF NOT EXISTS parts (
     models TEXT
 );
 CREATE INDEX IF NOT EXISTS parts_catalog ON parts(catalog);
+CREATE INDEX IF NOT EXISTS parts_number_lower ON parts(lower(number));
 CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     number TEXT NOT NULL,
@@ -37,6 +39,7 @@ CREATE TABLE IF NOT EXISTS accounts (name TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS favorites (user TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS libraries (name TEXT PRIMARY KEY, data TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS files (id TEXT PRIMARY KEY, name TEXT NOT NULL, data BLOB NOT NULL, packed INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS part_models (number TEXT PRIMARY KEY, flags INTEGER NOT NULL);
 ";
 
 /// Removes the entries of one part (`?1`) the limit (`?2` kept, `?3` time) removes;
@@ -289,18 +292,58 @@ impl Backend for SqliteBackend {
     }
 
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
-        let mut stmt = self.conn.prepare("SELECT data, models FROM parts WHERE number = ?").map_err(err)?;
+        let mut stmt = self.conn.prepare_cached("SELECT data, models FROM parts WHERE number = ?").map_err(err)?;
         let mut rows = stmt.query([number]).map_err(err)?;
         rows.next().map_err(err)?.map(read_part).transpose()
     }
 
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
-        let mut stmt = self.conn.prepare("SELECT data, models FROM parts").map_err(err)?;
+    fn each_brief(&self, f: &mut dyn FnMut(Part, u8)) -> io::Result<()> {
+        let mut stmt = self.conn.prepare("SELECT p.data, NULL, m.flags FROM parts p LEFT JOIN part_models m ON m.number = p.number").map_err(err)?;
         let mut rows = stmt.query([]).map_err(err)?;
         while let Some(r) = rows.next().map_err(err)? {
-            f(&read_part(r)?);
+            let flags: Option<u8> = r.get(2).map_err(err)?;
+            f(read_part(r)?, flags.unwrap_or(0));
         }
         Ok(())
+    }
+
+    /// The models of a part are only read here, once per part stored by an earlier
+    /// version; `commit` notes them from then on.
+    fn fill_model_flags(&mut self) -> io::Result<usize> {
+        let sql = "SELECT p.number, p.models FROM parts p WHERE NOT EXISTS (SELECT 1 FROM part_models m WHERE m.number = p.number)";
+        let found: Vec<(String, u8)> = on_all_cores(&self.conn, sql, 2, Vec::new, |found, mut row| {
+            let Value::Text(number) = std::mem::replace(&mut row[0], Value::Null) else { return Err(err("a part without a number")) };
+            let models = unpack_optional(ValueRef::from(&row[1]))?;
+            found.push((number, models.as_deref().map_or(0, model_flags_of_json)));
+            Ok(())
+        })?
+        .into_iter()
+        .flatten()
+        .collect();
+        if found.is_empty() {
+            return Ok(0);
+        }
+        let tx = self.conn.transaction().map_err(err)?;
+        {
+            let mut insert = tx.prepare("INSERT OR REPLACE INTO part_models (number, flags) VALUES (?, ?)").map_err(err)?;
+            for (number, flags) in &found {
+                insert.execute(params![number, flags]).map_err(err)?;
+            }
+        }
+        tx.commit().map_err(err)?;
+        Ok(found.len())
+    }
+
+    fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
+        // SQLite's lower() folds ASCII letters only: other numbers keep the full search.
+        // Accepted edge case: a stored non-ASCII number that Rust lowercases to this
+        // ASCII one (e.g. "\u{212A}-1", KELVIN SIGN, to "k-1") is not found here.
+        if !number.is_ascii() {
+            return super::numbers_found_by_search(self, number);
+        }
+        let mut stmt = self.conn.prepare_cached("SELECT number FROM parts WHERE lower(number) = lower(?1)").map_err(err)?;
+        let rows = stmt.query_map([number], |r| r.get::<_, String>(0)).map_err(err)?;
+        rows.collect::<Result<Vec<_>, _>>().map_err(err)
     }
 
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
@@ -354,6 +397,14 @@ impl Backend for SqliteBackend {
         row.map(|(name, data, packed)| Ok(StoredFile { id: id.into(), name, data: unpack_file(data, packed)? })).transpose()
     }
 
+    fn note(&self, key: &str) -> io::Result<Option<String>> {
+        self.conn.query_row("SELECT value FROM meta WHERE key = ?", [key], |r| r.get(0)).optional().map_err(err)
+    }
+
+    fn set_note(&mut self, key: &str, value: &str) -> io::Result<()> {
+        self.set_meta(key, value)
+    }
+
     fn file_ids(&self) -> io::Result<Vec<String>> {
         let mut stmt = self.conn.prepare("SELECT id FROM files").map_err(err)?;
         let ids = stmt.query_map([], |r| r.get(0)).map_err(err)?.collect::<Result<Vec<String>, _>>();
@@ -367,15 +418,16 @@ impl Backend for SqliteBackend {
     /// is kept, so a file still needed is never deleted, whatever field of the part
     /// names it.
     fn unused_files(&self, ids: &[String]) -> io::Result<Vec<String>> {
-        let mut found = Found::new(ids);
+        let found = Found::new(ids);
+        let mut used: HashSet<&str> = HashSet::new();
         for sql in ["SELECT data FROM parts", "SELECT part FROM history WHERE part IS NOT NULL"] {
-            let mut stmt = self.conn.prepare(sql).map_err(err)?;
-            let mut rows = stmt.query([]).map_err(err)?;
-            while let Some(row) = rows.next().map_err(err)? {
-                found.scan(&unpack(row.get_ref(0).map_err(err)?)?);
-            }
+            let parts = on_all_cores(&self.conn, sql, 1, HashSet::new, |used, row| {
+                found.scan(&unpack(ValueRef::from(&row[0]))?, used);
+                Ok(())
+            })?;
+            used.extend(parts.into_iter().flatten());
         }
-        Ok(ids.iter().filter(|id| !found.used.contains(id.as_str())).cloned().collect())
+        Ok(ids.iter().filter(|id| !used.contains(id.as_str())).cloned().collect())
     }
 
     fn commit(&mut self, change: Change) -> io::Result<()> {
@@ -399,9 +451,11 @@ impl Backend for SqliteBackend {
         for (p, (data, models)) in change.parts.iter().zip(parts) {
             tx.execute("INSERT OR REPLACE INTO parts (number, search, catalog, data, models) VALUES (?, ?, ?, ?, ?)", params![p.number, search_text(p), p.catalog, data, models])
                 .map_err(err)?;
+            tx.execute("INSERT OR REPLACE INTO part_models (number, flags) VALUES (?, ?)", params![p.number, model_flags(p)]).map_err(err)?;
         }
         for n in &change.deleted {
             tx.execute("DELETE FROM parts WHERE number = ?", [n]).map_err(err)?;
+            tx.execute("DELETE FROM part_models WHERE number = ?", [n]).map_err(err)?;
         }
         for (s, part) in change.history.iter().zip(history) {
             tx.execute("INSERT INTO history (number, entry, part) VALUES (?, ?, ?)", params![s.number, json(&s.entry)?, part]).map_err(err)?;
@@ -518,12 +572,96 @@ fn read_part(row: &rusqlite::Row<'_>) -> io::Result<Part> {
     Ok(join_models(parse(&data)?, models.as_deref()))
 }
 
+/// Rows sent to a worker at once by [`on_all_cores`].
+const BATCH: usize = 16;
+
+/// Reads the rows of `sql` (their first `columns` values) on this thread, as SQLite
+/// reads them one at a time, and lets one worker per core (at most 16) run `work` on
+/// them, each with a state of its own made by `init`; returns the states, in no
+/// particular order. For the passes that decompress and read every part (and its
+/// history): on one core they took many minutes on a large database, while the disk
+/// had time to spare. At most two batches per worker wait, so memory stays bounded.
+fn on_all_cores<S: Send>(
+    conn: &Connection,
+    sql: &str,
+    columns: usize,
+    init: impl Fn() -> S + Sync,
+    work: impl Fn(&mut S, Vec<Value>) -> io::Result<()> + Sync,
+) -> io::Result<Vec<S>> {
+    let workers = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 16);
+    let (send, receive) = std::sync::mpsc::sync_channel::<Vec<Vec<Value>>>(workers * 2);
+    // The workers own the receiver: when the last one ends, even by a panic, the
+    // channel closes and the reader's next send fails instead of waiting forever.
+    let receive = std::sync::Arc::new(std::sync::Mutex::new(receive));
+    // Set by the first worker whose work fails: the reader then stops reading.
+    let failed = std::sync::atomic::AtomicBool::new(false);
+    let (init, work, failed) = (&init, &work, &failed);
+    std::thread::scope(|s| {
+        let handles: Vec<_> = (0..workers)
+            .map(|_| {
+                let receive = std::sync::Arc::clone(&receive);
+                s.spawn(move || -> io::Result<S> {
+                    let mut state = init();
+                    let mut error = None;
+                    loop {
+                        // The lock is held only while waiting for the next batch.
+                        let next = receive.lock().unwrap_or_else(|e| e.into_inner()).recv();
+                        let Ok(batch) = next else { break };
+                        // A worker that failed keeps taking batches until the reader
+                        // stops, so that the reader never waits for a full channel.
+                        if error.is_some() {
+                            continue;
+                        }
+                        for row in batch {
+                            if let Err(e) = work(&mut state, row) {
+                                failed.store(true, std::sync::atomic::Ordering::Relaxed);
+                                error = Some(e);
+                                break;
+                            }
+                        }
+                    }
+                    error.map_or(Ok(state), Err)
+                })
+            })
+            .collect();
+        drop(receive);
+        let read = (|| -> io::Result<()> {
+            let mut stmt = conn.prepare(sql).map_err(err)?;
+            let mut rows = stmt.query([]).map_err(err)?;
+            let mut batch = Vec::with_capacity(BATCH);
+            while let Some(r) = rows.next().map_err(err)? {
+                batch.push((0..columns).map(|i| r.get::<_, Value>(i)).collect::<Result<Vec<_>, _>>().map_err(err)?);
+                if batch.len() == BATCH {
+                    if failed.load(std::sync::atomic::Ordering::Relaxed) {
+                        // A worker failed: its error is returned below.
+                        return Ok(());
+                    }
+                    if send.send(std::mem::replace(&mut batch, Vec::with_capacity(BATCH))).is_err() {
+                        // Every worker stopped unexpectedly (returned below).
+                        return Ok(());
+                    }
+                }
+            }
+            if !batch.is_empty() {
+                let _ = send.send(batch);
+            }
+            Ok(())
+        })();
+        drop(send);
+        // Every worker is joined before an error is returned: the scope would panic for
+        // a panicked worker left to it.
+        let joined: Vec<io::Result<S>> = handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err(err("a worker stopped unexpectedly")))).collect();
+        read?;
+        joined.into_iter().collect::<io::Result<Vec<S>>>()
+    })
+}
+
 /// File ids found in texts: content hashes (64 lowercase hex digits) are picked
-/// from the hex runs of the text, other ids searched for as they are.
+/// from the hex runs of the text, other ids searched for as they are. The ids to look
+/// for; what is found goes to a set of each worker's own (see [`on_all_cores`]).
 struct Found<'a> {
     hashes: HashSet<&'a str>,
     others: Vec<&'a str>,
-    used: HashSet<&'a str>,
 }
 
 const HASH_LEN: usize = 64;
@@ -536,10 +674,10 @@ impl<'a> Found<'a> {
     fn new(ids: &'a [String]) -> Self {
         let is_hash = |id: &str| id.len() == HASH_LEN && id.bytes().all(is_lower_hex);
         let (hashes, others): (Vec<&str>, Vec<&str>) = ids.iter().map(String::as_str).partition(|id| is_hash(id));
-        Found { hashes: hashes.into_iter().collect(), others, used: HashSet::new() }
+        Found { hashes: hashes.into_iter().collect(), others }
     }
 
-    fn scan(&mut self, text: &str) {
+    fn scan(&self, text: &str, used: &mut HashSet<&'a str>) {
         let bytes = text.as_bytes();
         let mut start = 0;
         while start < bytes.len() {
@@ -548,7 +686,7 @@ impl<'a> Found<'a> {
             if end - begin >= HASH_LEN {
                 for at in begin..=end - HASH_LEN {
                     if let Some(id) = self.hashes.get(&text[at..at + HASH_LEN]) {
-                        self.used.insert(id);
+                        used.insert(id);
                     }
                 }
             }
@@ -556,7 +694,7 @@ impl<'a> Found<'a> {
         }
         for id in &self.others {
             if text.contains(id) {
-                self.used.insert(id);
+                used.insert(id);
             }
         }
     }

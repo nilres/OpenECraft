@@ -74,6 +74,7 @@ mod integration_ui;
 mod languages_ui;
 mod config_ui;
 mod templates_ui;
+mod transfer_ui;
 mod wizard_ui;
 mod drawing_ui;
 mod electrical_ui;
@@ -213,8 +214,8 @@ pub struct App {
     /// panes until a project is opened or started.
     closed: bool,
     shutdown: Option<crate::shutdown::Shutdown>,
-    /// Page (id) whose deletion waits for the confirmation.
-    confirm_delete_page: Option<u64>,
+    /// Page (id) whose deletion waits for the confirmation, with its items counted when the command ran.
+    confirm_delete_page: Option<(u64, usize)>,
     /// The index of a split project picked in the browser: its folder is asked for.
     pick_folder: Option<(String, Option<openecraft_ui::io::Handle>)>,
     /// The file or folder the browser opened the project from: Save writes there.
@@ -327,8 +328,12 @@ pub struct App {
     ribbon: ribbon_ui::RibbonUi,
     /// Open page of the backstage (File tab).
     backstage: Option<crate::ribbon::Page>,
-    /// Project files opened or saved lately (desktop).
-    recent: Vec<String>,
+    /// Project files opened or saved lately (desktop), pinned ones first.
+    recent: Vec<crate::recent::Recent>,
+    /// File › Copy project: the number of the project it copies and the dialog.
+    copy_project: Option<(u32, files::CopyProject)>,
+    /// Files dropped onto a window of panes, opened after the frame (`App::open_dropped`).
+    window_drops: Vec<(u32, Vec<egui::DroppedFileHandle>)>,
     settings: settings_ui::SettingsUi,
     search: command_search::SearchUi,
     insert_center: crate::insert_center::InsertCenter,
@@ -408,7 +413,8 @@ impl App {
         let mut layouts: Vec<crate::workspaces::Layout> = Vec::new();
         let mut projects_ui = projects_ui::ProjectsUi::default();
         let mut dock = None;
-        let mut recent: Vec<String> = Vec::new();
+        let mut recent: Vec<crate::recent::Recent> = Vec::new();
+        let mut recent_templates: Vec<String> = Vec::new();
         let mut shell = ShellState::default();
         let mut ribbon = ribbon_ui::RibbonUi::default();
         let mut insert_center = crate::insert_center::InsertCenter::default();
@@ -439,6 +445,7 @@ impl App {
             server_kind = stored::get(storage, "parts_server_kind");
             macro_lib = stored::get_as(storage, "macros", |text| openecraft_core::macros::MacroLibrary::from_json(text).ok());
             stored_templates = stored::get_as(storage, templates_ui::STORAGE_KEY, |text| serde_json::from_str(text).ok()).unwrap_or_default();
+            recent_templates = stored::get(storage, crate::recent::TEMPLATES_KEY).unwrap_or_default();
             if let Some(db) = stored::get_as(storage, "project_database", |text| openecraft_core::projects::Database::from_json(text).ok()) {
                 projects_ui.db = db;
             }
@@ -452,7 +459,7 @@ impl App {
             }
             layouts = stored::get(storage, crate::workspaces::STORAGE_KEY).unwrap_or_default();
             dock = storage.get_string(crate::dock::STORAGE_KEY).and_then(|s| crate::dock::from_json(&s));
-            recent = stored::get(storage, RECENT_KEY).unwrap_or_default();
+            recent = crate::recent::load(stored::get(storage, crate::recent::KEY), stored::get(storage, RECENT_KEY));
             shell = stored::get(storage, UI_KEY).unwrap_or_default();
             if let Some(c) = storage.get_string(crate::ribbon::STORAGE_KEY).and_then(|s| crate::ribbon::Custom::from_json(&s).ok()) {
                 ribbon.custom = c;
@@ -631,7 +638,7 @@ impl App {
             languages_ui: Default::default(),
             tables_ui: Default::default(),
             config_ui: Default::default(),
-            templates_ui: templates_ui::TemplatesUi::new(stored_templates),
+            templates_ui: templates_ui::TemplatesUi { recent: recent_templates, ..templates_ui::TemplatesUi::new(stored_templates) },
             wizard_ui: Default::default(),
             numbering_overwrite: false,
             page_props: None,
@@ -658,6 +665,8 @@ impl App {
             ribbon,
             backstage: None,
             recent,
+            copy_project: None,
+            window_drops: Vec::new(),
             settings: Default::default(),
             search: Default::default(),
             insert_center,
@@ -975,8 +984,20 @@ impl App {
         match r {
             Replace::Cmd(cmd) => self.exec(ctx, cmd),
             Replace::Project(prj, file) => self.replace_project(*prj, file),
+            Replace::Template(prj, template) => {
+                crate::recent::remember_template(&mut self.templates_ui.recent, &template);
+                self.replace_project(*prj, None);
+            }
             Replace::Path(path) => {
                 self.open_path(ctx, &path);
+                self.backstage = None;
+            }
+            Replace::Dropped(project, path, file) => {
+                // The project of the window it was dropped onto, whichever is in front when
+                // the file has been read.
+                if let Err(e) = self.io.open_dropped(ctx, &path, file, Purpose::Dropped(project)) {
+                    self.notify_failure(ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
+                }
                 self.backstage = None;
             }
             Replace::Shared(name) => self.remote.open(&name),
@@ -1020,6 +1041,7 @@ impl App {
     fn replace_project(&mut self, prj: Project, file_name: Option<String>) {
         self.rename_cable = None;
         self.forms_ui.forget_typed(self.current);
+        self.review_ui.forget_project();
         self.close_format(self.current);
         self.views_reset();
         // The server, the vault and the reconnect offer belong to the main project.
@@ -1038,6 +1060,10 @@ impl App {
         let tracked = self.opened.take();
         self.web_target = None;
         self.web_saving = None;
+        // The copy dialog of the project replaced copies no other.
+        if self.copy_project.as_ref().is_some_and(|(n, _)| *n == self.current) {
+            self.copy_project = None;
+        }
         self.session.replace(prj, file_name, tracked);
         if std::mem::take(&mut self.closed) {
             // Opened from File › Start that stood alone: the project comes to the front.
@@ -1045,7 +1071,16 @@ impl App {
         }
         self.example = None;
         self.find_ui.clear_results();
-        parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
+        // One step when it links something (then the project is unsaved and a project folder writes the links): `can_undo` tells callers that mark it saved afterwards.
+        // Looked for first, so that opening a project with nothing to link copies and compares nothing.
+        if !parts::unassigned_plc_links(&self.session.prj, &self.parts_db, None).is_empty() {
+            let parts_db = &self.parts_db;
+            // A file the engine refuses to diff (a number that is no number, written by hand) opens as it is.
+            let _ = edit_copy(&mut self.session, "link_unassigned_plc_parts", |prj| {
+                parts::link_unassigned_plc_parts(prj, parts_db, None);
+                Ok(())
+            });
+        }
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();
@@ -1095,11 +1130,9 @@ impl App {
         }
     }
 
-    /// Puts a project file at the top of the recent files.
+    /// Puts a project file at the top of the recent files, dated today.
     fn remember_recent(&mut self, path: &str) {
-        self.recent.retain(|p| p != path);
-        self.recent.insert(0, path.to_string());
-        self.recent.truncate(12);
+        crate::recent::remember(&mut self.recent, path, &openecraft_ui::io::local_today());
     }
 
     /// Shows item `id` (0: the page only) of page `page`, reached by a reference: in the
@@ -1133,8 +1166,7 @@ impl App {
             return;
         }
         self.session.page = page;
-        self.editor.cancel();
-        self.editor.selection.clear();
+        self.editor.leave_page();
         let pane = self.page_pane_id();
         if self.workspace.is_workshop() || !self.pane_shown(pane) {
             self.set_workspace(Workspace::Schematic);
@@ -1152,16 +1184,32 @@ impl App {
 
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        self.session.page = ops::add_page(self.session.prj.legacy_mut(), kind, at);
-        self.editor.selection.clear();
-        self.show_pane(self.page_pane_id());
+        let mut page = at;
+        match edit_copy(&mut self.session, "add_page", |prj| {
+            page = ops::add_page(prj, kind, at);
+            Ok(())
+        }) {
+            Ok(()) => {
+                self.session.page = page;
+                self.editor.selection.clear();
+                self.show_pane(self.page_pane_id());
+            }
+            // The callers have no frame context: the refusal goes to the message log.
+            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+        }
     }
 
     /// The installation plan pages of the levels of a building that have none yet,
     /// after the page shown; the first of them is shown.
     fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        match openecraft_core::installation::add_plan_pages(self.session.prj.legacy_mut(), Some(building), Some(at)) {
+        let mut added = Vec::new();
+        match edit_copy(&mut self.session, "add_plan_pages", |prj| {
+            added = openecraft_core::installation::add_plan_pages(prj, Some(building), Some(at))?;
+            Ok(())
+        })
+        .map(|()| added)
+        {
             Ok(pages) => {
                 if let Some(first) = pages.first() {
                     self.session.page = *first;
@@ -1275,6 +1323,8 @@ impl App {
         self.shell.sides.switch(self.workspace, w, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        // The windows got new ids: the focus orders them again.
+        self.projects.forget_raised();
         self.workspace = w;
         self.ribbon.follow_workspace(w);
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
@@ -1289,6 +1339,7 @@ impl App {
         crate::dock::reset(self.workspace, &mut self.dock, &mut side);
         self.put_side(side);
         self.shell.windows.adopt(projects);
+        self.projects.forget_raised();
         self.active_doc = crate::dock::panes(&self.dock).into_iter().find(|p| p.is_document()).unwrap_or(Pane::Page);
     }
 
@@ -1491,6 +1542,11 @@ impl eframe::App for App {
         }
         self.follow_focused_window(&ctx);
         self.follow_front_window(&ctx);
+        let dropped = ctx.input(|i| i.raw.dropped_files.clone());
+        self.open_dropped(&ctx, dropped, None);
+        for (window, dropped) in std::mem::take(&mut self.window_drops) {
+            self.open_dropped(&ctx, dropped, Some(window));
+        }
         self.poll_loaded(&ctx);
         self.poll_written(&ctx);
         self.poll_jobs(&ctx);
@@ -1578,6 +1634,7 @@ impl eframe::App for App {
         }
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
+        self.run_delete_request(&ctx);
         self.cross_select_frame();
         self.session.index = idx;
         self.windows(&ctx);
@@ -1680,7 +1737,9 @@ impl eframe::App for App {
         stored::set(storage, crate::insert_center::STORAGE_KEY, &self.insert_center);
         stored::set(storage, crate::plugin_commands::STORAGE_KEY, &self.plugin_cmds);
         stored::set(storage, crate::assistant::STORAGE_KEY, &self.assistant.settings);
-        stored::set(storage, RECENT_KEY, &self.recent);
+        stored::set(storage, crate::recent::KEY, &self.recent);
+        stored::set(storage, RECENT_KEY, &crate::recent::plain_paths(&self.recent));
+        stored::set(storage, crate::recent::TEMPLATES_KEY, &self.templates_ui.recent);
         let mut shell = self.shell.clone();
         shell.update_check = shell.updates.looks_at_start();
         shell.dirty = self.session.dirty();
@@ -1715,5 +1774,7 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
     archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
 }
 
+#[cfg(test)]
+mod test_steps;
 #[cfg(test)]
 mod tests;
