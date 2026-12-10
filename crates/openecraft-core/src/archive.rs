@@ -308,7 +308,7 @@ pub fn archive_with(prj: &Project, opts: &ArchiveOptions, reports: Vec<crate::ex
     let manifest = Manifest {
         generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
         version,
-        format: prj.format,
+        format: prj.file_format(),
         name: prj.info.name.clone(),
         description: prj.info.description.clone(),
         revision: prj.info.revision.clone(),

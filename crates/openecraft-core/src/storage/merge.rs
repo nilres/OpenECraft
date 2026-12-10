@@ -212,12 +212,12 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
         }
     }
     // The labeling schemes one side removed while the other moved them into files (`lost_schemes`).
-    // The file format of the merged index: the newer of the two sides, and the newest when the
+    // The file format of the merged index: the newer of the two sides, and the standards format when the
     // merged standards hold items (one side added them, the other wrote the older format).
     if m.index || name == "project.json" {
         lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
         let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
-        let content = holds_standards(&merged).then_some(crate::model::NEWEST_FORMAT);
+        let content = holds_standards(&merged).then_some(crate::model::STANDARDS_FORMAT);
         if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
             if let Some((_, Node::Map(project))) = fields.iter_mut().find(|(key, _)| key == "project") {
                 if let Some((_, value)) = project.iter_mut().find(|(key, _)| key == "format") {

@@ -181,7 +181,10 @@ of **Siemens STEP 7 classic** (SDF), a global variable list for **Beckhoff TwinC
 with topological addresses), variables for **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), device comments for **Mitsubishi GX Works** (CSV, `X` / `Y`
 in octal) and IEC 61131-3 global variables (CODESYS); addresses
-used on several cards are reported.
+used on several cards are reported. Each export writes the tag names in the characters and
+length its tool accepts (`ä` as `ae`, a space as `_`; at most 24 characters for STEP 7, 32 for
+Control Expert, 40 for Studio 5000, 128 for TIA Portal), keeps them unique and lists every
+symbolic name it changed after the export.
 
 ## Marking
 

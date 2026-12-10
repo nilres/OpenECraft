@@ -134,6 +134,9 @@ pub struct ShellState {
     pub placement: crate::dock::Placement,
     /// The pages of the second pages (number, page id).
     pub page_views: Vec<(u32, u64)>,
+    /// The id of the page shown when the editor ended (0: none), shown again at the start
+    /// with the setting `project.reopen_last_page` on.
+    pub last_page: u64,
     /// Placement and floating panes of the other workspaces.
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -185,6 +188,10 @@ pub struct ShellState {
     pub startup: crate::startup::Startup,
     /// Reopen last project, the default of earlier versions, became File › Start.
     pub startup_migrated: bool,
+    /// The user picked a choice of Settings › On startup: it wins over a workstation or
+    /// company value of `project.reopen_last_project`, also the start page. Stores of
+    /// earlier versions have none; there a choice other than the start page counts as made.
+    pub startup_chosen: bool,
     /// The version that was started last (What's new shows what came since).
     pub seen_version: String,
     /// Automatic saving of shared projects to the project server.
@@ -206,6 +213,7 @@ impl Default for ShellState {
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
             page_views: Vec::new(),
+            last_page: 0,
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             hidden: crate::dock::Hidden::default(),
@@ -229,6 +237,7 @@ impl Default for ShellState {
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
             startup_migrated: false,
+            startup_chosen: false,
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
         }

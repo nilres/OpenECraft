@@ -295,6 +295,20 @@ fn facet_title(name: &str) -> String {
         "Rated current" => tr("Rated current").into(),
         "Characteristic" => tr("Characteristic").into(),
         "Coil voltage" => tr("Coil voltage").into(),
+        // Filters the parts server derives from what a part has
+        "Series" => tr("Series").into(),
+        "3D model" => tr("3D model").into(),
+        "2D view" => tr("2D view").into(),
+        "Datasheet" => tr("Datasheet").into(),
+        "EPLAN macro" => tr("EPLAN macro").into(),
+        other => other.to_string(),
+    }
+}
+
+/// Text of a technical value: the "yes" of the derived filters is shown translated.
+fn attribute_value_text(value: &str) -> String {
+    match value {
+        "yes" => tr("yes").into(),
         other => other.to_string(),
     }
 }
@@ -535,7 +549,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                 }
                 for f in &r.attributes {
                     let selected = b.attribute_filter(&f.name).map(str::to_string);
-                    if let Some(v) = facet_list(ui, f, facet_title(&f.name), selected.as_deref(), str::to_string) {
+                    if let Some(v) = facet_list(ui, f, facet_title(&f.name), selected.as_deref(), attribute_value_text) {
                         b.toggle_attribute(&f.name, &v);
                     }
                 }

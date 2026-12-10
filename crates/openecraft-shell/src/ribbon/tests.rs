@@ -144,3 +144,20 @@ fn arrow_keys_reach_every_tab_and_wrap() {
     assert_eq!(step_tab(&[TabId::Home, TabId::Insert], TabId::Wiring, 1), Some(TabId::Home));
     assert_eq!(step_tab(&[], TabId::Home, 1), None);
 }
+
+/// The key tips of the View tab before View back and View forward came, in tab order
+/// (English titles).
+const VIEW_TIPS: &str = "FZOMPNECSDARGITVBWHJXUKLQY1234567890000000000000000";
+
+#[test]
+fn view_back_and_forward_leave_the_key_tips_of_the_view_tab_as_they_were() {
+    let view = tab(TabId::View);
+    let last = view.groups.last().unwrap();
+    assert_eq!(last.id, "history");
+    assert_eq!(last.items.iter().map(|i| i.cmd()).collect::<Vec<_>>(), [Cmd::ViewBack, Cmd::ViewForward]);
+    let titles: Vec<String> = view.groups.iter().flat_map(|g| g.items.iter().map(|i| commands::def(i.cmd()).title.to_string())).collect();
+    let tips: String = key_tips(&titles, &[]).into_iter().collect();
+    assert_eq!(tips.len(), VIEW_TIPS.len() + 2);
+    assert_eq!(&tips[..VIEW_TIPS.len()], VIEW_TIPS);
+    assert_eq!(&tips[VIEW_TIPS.len()..], "00", "no letter or digit is left for them");
+}

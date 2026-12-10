@@ -551,51 +551,111 @@ impl StructureBox {
         self.structure.structure()
     }
 
-    fn area(&self) -> f32 {
+    pub fn area(&self) -> f32 {
         let r = self.rect();
         r.width() * r.height()
     }
+
+    /// The corners of the rectangle as an outline.
+    pub fn outline(&self) -> [Pt; 4] {
+        self.rect().corners()
+    }
 }
 
-/// The structure boxes of a page that contain `q`, outermost (largest) first.
-pub fn boxes_at(page: &Page, q: Pt) -> Vec<&StructureBox> {
-    let mut v: Vec<&StructureBox> = page.structure_boxes.iter().filter(|b| b.contains(q)).collect();
-    v.sort_by(|a, b| b.area().total_cmp(&a.area()));
-    v
+/// A structure box or a region (its id): what gives structure identifiers to a place.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Giver {
+    Box(u64),
+    Region(u64),
+}
+
+/// The structure boxes and regions containing `q` with the identifiers they give, innermost
+/// first. One order for every reader: by area; of equal ones a region before a box, regions by
+/// the lower id ([`Page::regions_at`] orders them alike) and boxes, as before regions existed, the
+/// later in the page's list first.
+pub fn givers_at(page: &Page, q: Pt) -> Vec<(Giver, &Dt)> {
+    let boxes = page.structure_boxes.iter().enumerate().filter(|(_, b)| b.contains(q)).map(|(i, b)| (b.area(), 1, -(i as i128), Giver::Box(b.id), &b.structure));
+    let regions = page.regions_at(q).into_iter().map(|r| (r.area(), 0, r.id as i128, Giver::Region(r.id), &r.assigns));
+    let mut v: Vec<_> = boxes.chain(regions).collect();
+    v.sort_by(|a, b| a.0.total_cmp(&b.0).then(a.1.cmp(&b.1)).then(a.2.cmp(&b.2)));
+    v.into_iter().map(|(_, _, _, g, dt)| (g, dt)).collect()
+}
+
+/// What [`givers_at`] gives for a place, collected once: the structure in effect and, per
+/// aspect, the innermost giver that sets it.
+pub struct Here<'a> {
+    pub scope: Dt,
+    givers: Vec<(Giver, &'a Dt)>,
+}
+
+impl<'a> Here<'a> {
+    pub fn at(page: &'a Page, q: Pt) -> Self {
+        let givers = givers_at(page, q);
+        let mut scope = Dt::of_page(page);
+        for (_, given) in givers.iter().rev() {
+            for a in Aspect::ALL {
+                if !given.get(a).is_empty() {
+                    *scope.get_mut(a) = given.get(a).to_string();
+                }
+            }
+        }
+        Here { scope, givers }
+    }
+
+    /// The innermost giver that sets `aspect`, with its value.
+    pub fn giver_of(&self, aspect: Aspect) -> Option<(Giver, &'a str)> {
+        self.givers.iter().map(|(g, dt)| (*g, dt.get(aspect))).find(|(_, v)| !v.is_empty())
+    }
 }
 
 /// Structure in effect at `q`: the page's, with the aspects set by the structure
-/// boxes containing `q`; of nested boxes the innermost wins.
+/// boxes and regions containing `q`; of nested ones the innermost wins.
 pub fn scope(page: &Page, q: Pt) -> Dt {
-    let mut dt = Dt::of_page(page);
-    for b in boxes_at(page, q) {
-        for a in Aspect::ALL {
-            if !b.structure.get(a).is_empty() {
-                *dt.get_mut(a) = b.structure.get(a).to_string();
-            }
-        }
-    }
-    dt
+    Here::at(page, q).scope
+}
+
+/// The innermost structure box or region at `q` that gives a structure identifier: the one a
+/// device whose main function lies at `q` belongs to.
+pub fn innermost_giver(page: &Page, q: Pt) -> Option<Giver> {
+    givers_at(page, q).into_iter().find(|(_, dt)| !dt.structure().is_empty()).map(|(g, _)| g)
+}
+
+/// The innermost structure box or region at `q` a device whose main function lies there is listed
+/// under: [`innermost_giver`], except that a box counts before it gives identifiers (a new box
+/// lists what it will take in while its identifiers are still to be set).
+pub fn listed_under(page: &Page, q: Pt) -> Option<Giver> {
+    givers_at(page, q).into_iter().find(|(g, dt)| matches!(g, Giver::Box(_)) || !dt.structure().is_empty()).map(|(g, _)| g)
+}
+
+/// Whether structure boxes or regions on the page give structure identifiers. A region with
+/// property values only gives none: it never renames a device.
+pub fn has_givers(page: &Page) -> bool {
+    !page.structure_boxes.is_empty() || page.regions.iter().any(|r| r.gives_structure())
+}
+
+/// The page with only the regions that enclose the box. Of those, [`givers_at`] decides which
+/// lies inside which, also for a region traced over the box, so that the box and a device at its
+/// centre get the same structure.
+fn with_regions_around(page: &Page, b: &StructureBox) -> Page {
+    let corners = b.outline();
+    let mut around = page.clone();
+    around.regions.retain(|o| o.encloses(&corners));
+    around
 }
 
 /// Structure inside a box (not counting the boxes nested in it): the page's with the
-/// aspects of the boxes enclosing it and its own.
+/// aspects of the boxes and regions enclosing it and its own.
 pub fn box_scope(page: &Page, b: &StructureBox) -> Dt {
-    let mut around = page.clone();
+    let mut around = with_regions_around(page, b);
     around.structure_boxes.retain(|o| o.id == b.id || (o.rect().contains_rect(&b.rect()) && o.area() > b.area()));
     scope(&around, b.rect().center())
 }
 
 /// Structure around a box: [`box_scope`] without the box's own aspects.
 pub fn around_box(page: &Page, b: &StructureBox) -> Dt {
-    let mut around = page.clone();
+    let mut around = with_regions_around(page, b);
     around.structure_boxes.retain(|o| o.id != b.id && o.rect().contains_rect(&b.rect()) && o.area() > b.area());
     scope(&around, b.rect().center())
-}
-
-/// The innermost structure box at `q` that sets `aspect`.
-pub fn box_for(page: &Page, q: Pt, aspect: Aspect) -> Option<&StructureBox> {
-    boxes_at(page, q).into_iter().rev().find(|b| !b.structure.get(aspect).is_empty())
 }
 
 /// Complete tag of a tag entered at `q` on a page (see [`scope`]).
@@ -616,6 +676,8 @@ pub enum Source {
     Page,
     /// Inherited from a structure box (its id).
     Box(u64),
+    /// Inherited from a region (its id).
+    Region(u64),
     /// Set on the device itself, differing from the structure around it.
     Device,
 }
@@ -624,15 +686,19 @@ pub enum Source {
 /// an aspect equal to the structure in effect there is inherited, any other is the
 /// device's own.
 pub fn sources(page: &Page, q: Pt, tag: &str) -> Vec<(Aspect, String, Source)> {
-    let (dt, here) = (Dt::parse(tag), scope(page, q));
+    let (dt, here) = (Dt::parse(tag), Here::at(page, q));
     Aspect::ALL
         .into_iter()
         .filter(|a| !dt.get(*a).is_empty())
         .map(|a| {
-            let source = if dt.get(a) != here.get(a) {
+            let source = if dt.get(a) != here.scope.get(a) {
                 Source::Device
             } else {
-                box_for(page, q, a).map_or(Source::Page, |b| Source::Box(b.id))
+                match here.giver_of(a) {
+                    Some((Giver::Box(id), _)) => Source::Box(id),
+                    Some((Giver::Region(id), _)) => Source::Region(id),
+                    None => Source::Page,
+                }
             };
             (a, dt.get(a).to_string(), source)
         })
@@ -1194,7 +1260,7 @@ pub fn overview(prj: &Project) -> Vec<Usage> {
     };
     let mut counts = Vec::new();
     for pg in &prj.pages {
-        for dt in std::iter::once(Dt::of_page(pg)).chain(pg.structure_boxes.iter().map(|b| b.structure.clone())) {
+        for dt in std::iter::once(Dt::of_page(pg)).chain(pg.area_structures().cloned()) {
             for a in Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()) {
                 counts.push((row(a, dt.get(a)), true));
             }

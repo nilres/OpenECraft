@@ -407,6 +407,16 @@ fn set_project_info_writes_a_setting_as_set_setting_does() {
 }
 
 #[test]
+fn set_project_info_refuses_a_setting_of_this_computer_before_writing() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "name": "Plant" })).unwrap();
+    let before = run(&mut s, "project_info", json!({})).unwrap();
+    let e = run(&mut s, "set_project_info", json!({ "name": "Plant B", "properties": { "cabinet": "=A1", "project.reopen_last_project": "true" } })).unwrap_err();
+    assert!(e.contains("set_setting_level"), "{e}");
+    assert_eq!(run(&mut s, "project_info", json!({})).unwrap(), before, "nothing written");
+}
+
+#[test]
 fn the_project_info_is_one_named_step() {
     let mut s = new_session();
     let dir = temp_dir("project-info-step");
