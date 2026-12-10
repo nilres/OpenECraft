@@ -6,7 +6,6 @@ impl App {
     /// One navigator tab (a docked pane), with the work area chooser above it.
     pub(super) fn navigator(&mut self, ui: &mut egui::Ui, idx: &Index, tab: LeftTab) {
         let area = self.session.prj.structures.work_area(&self.work_area).cloned();
-        self.navigator_header(ui, tab);
         match tab {
             LeftTab::Pages => {
                 ui.horizontal(|ui| {
@@ -187,9 +186,10 @@ impl App {
 
 impl App {
     /// Title of a navigator with its Edit in table and help buttons.
-    fn navigator_header(&mut self, ui: &mut egui::Ui, tab: LeftTab) {
+    /// The table of Edit in table a navigator tab lists (its button is in the tab bar).
+    pub(super) fn navigator_table(tab: LeftTab) -> Option<openecraft_core::tables::TableKind> {
         use openecraft_core::tables::TableKind;
-        let table = match tab {
+        match tab {
             LeftTab::Pages => Some(TableKind::Pages),
             LeftTab::Devices => Some(TableKind::Devices),
             LeftTab::Connections => Some(TableKind::Connections),
@@ -197,21 +197,7 @@ impl App {
             LeftTab::Plc => Some(TableKind::Plc),
             LeftTab::Strips => Some(TableKind::Terminals),
             _ => None,
-        };
-        ui.horizontal(|ui| {
-            ui.label(RichText::new(self.pane_title(Pane::Navigator(tab)).text()).strong());
-            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-                if icons::button(ui, Icon::Help, tr("Help")).clicked() {
-                    self.help_for(Pane::Navigator(tab));
-                }
-                if let Some(k) = table {
-                    if icons::button(ui, Icon::Table, tr("Edit in table…")).clicked() {
-                        self.open_table(k, "");
-                    }
-                }
-            });
-        });
-        ui.separator();
+        }
     }
 
     /// Opens Edit in table with a kind of rows (and a filter).

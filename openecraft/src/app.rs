@@ -1144,6 +1144,25 @@ impl App {
 
     /// The page of the File tab shown: the one chosen, File › Start while no project is
     /// open.
+    /// The ribbon, the status bar and between them File or the panes of the workspace.
+    fn main_panels(&mut self, ui: &mut egui::Ui, idx: &Index) {
+        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
+        egui::Panel::top("ribbon").show_separator_line(false).show(ui, |ui| self.ribbon_bar(ui));
+        self.drawing_window = None;
+        let status = egui::Frame::side_top_panel(ui.style()).fill(crate::style::tones(ui.visuals()).header);
+        egui::Panel::bottom("status").frame(status).show_separator_line(false).show(ui, |ui| self.status_bar(ui));
+        match self.backstage_page() {
+            Some(page) => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.backstage_ui(ui, page));
+            }
+            None => {
+                let fill = ui.visuals().panel_fill;
+                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, idx));
+            }
+        }
+    }
+
     fn backstage_page(&self) -> Option<crate::ribbon::Page> {
         self.backstage.or(self.closed.then_some(crate::ribbon::Page::Start))
     }
@@ -1724,19 +1743,7 @@ impl eframe::App for App {
         self.layout_frame();
         // Show in panel layout and Show in 3D view in the ribbon follow the selection.
         self.page_pick();
-        self.drawing_window = Some(crate::pane_windows::MAIN_WINDOW);
-        egui::Panel::top("ribbon").show(ui, |ui| self.ribbon_bar(ui));
-        self.drawing_window = None;
-        egui::Panel::bottom("status").show(ui, |ui| self.status_bar(ui));
-        match self.backstage_page() {
-            Some(page) => {
-                egui::CentralPanel::default().show(ui, |ui| self.backstage_ui(ui, page));
-            }
-            None => {
-                let fill = ui.visuals().panel_fill;
-                egui::CentralPanel::default().frame(egui::Frame::NONE.fill(fill)).show(ui, |ui| self.docked(ui, &idx));
-            }
-        }
+        self.main_panels(ui, &idx);
         if !self.closed {
             self.pane_windows(&ctx, &idx);
         }

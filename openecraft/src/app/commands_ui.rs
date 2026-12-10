@@ -322,7 +322,11 @@ impl App {
         let page = self.session.page;
         match cmd {
             // ------------------------------------------------------------ file
-            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(crate::ribbon::Page::Start) },
+            Cmd::Backstage => {
+                // With a project File opens on what it is, without one on where to begin.
+                let first = if self.closed { crate::ribbon::Page::Start } else { crate::ribbon::Page::Info };
+                self.backstage = if self.backstage.is_some() { None } else { Some(first) };
+            }
             Cmd::StartPage => self.backstage = Some(crate::ribbon::Page::Start),
             Cmd::NewProject => self.replace_project(self.new_project(), None),
             Cmd::CloseProject => self.close_project(),
