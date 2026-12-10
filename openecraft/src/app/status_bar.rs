@@ -38,7 +38,7 @@ impl App {
             if on_page {
                 // Relative to the base point (marked Δ), in mm or in steps of the grid.
                 let page_id = self.page_id().unwrap_or_default();
-                let (coords, grid) = (&self.editor.coords, self.editor.grid);
+                let (coords, grid) = (&self.editor.coords, self.page_grid());
                 let pos = coords.readout(page_id, self.editor.hover, grid, width > 900.0);
                 let tip = match (coords.base_on(page_id).is_some(), coords.grid_units && grid > 0.0) {
                     (true, true) => tr_fmt!("Position of the cursor from the base point, in steps of the grid ({} mm)", grid),

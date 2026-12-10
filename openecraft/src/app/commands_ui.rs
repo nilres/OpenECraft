@@ -947,7 +947,7 @@ impl App {
                 }
             }
             Cmd::Increment => {
-                let grid = self.editor.grid;
+                let grid = self.page_grid();
                 ui.selectable_value(&mut self.editor.coords.increment, None, tr_fmt!("Grid size ({} mm)", grid));
                 for i in openecraft_canvas::coords::INCREMENTS {
                     ui.selectable_value(&mut self.editor.coords.increment, Some(i), format!("{i} mm"));
