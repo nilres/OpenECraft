@@ -160,7 +160,7 @@ impl App {
                 }
                 if self.session.checking() {
                     let why = if self.session.checks_in_worker() {
-                        tr("The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends.")
+                        tr("The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until then.")
                     } else {
                         tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.")
                     };

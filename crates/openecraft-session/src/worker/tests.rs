@@ -69,19 +69,19 @@ fn the_worker_refuses_checks_it_does_not_have() {
     let mut plugins = plugins(None);
     let input = check_input(&demo_project(), &plugins, &QueryDb::default(), Lang::En).unwrap();
     assert!(run(CHECK, &input).is_ok());
-    struct Extra;
-    impl openecraft_api::Plugin for Extra {
-        fn info(&self) -> openecraft_api::Info {
-            openecraft_api::Info { id: "extra".into(), name: openecraft_api::Text::Borrowed("Extra"), version: "1".into(), description: openecraft_api::Text::Borrowed("") }
-        }
-        fn register(&self, reg: &mut openecraft_api::Registry) -> Result<(), String> {
-            reg.check("extra_check", "Extra", |_, _| Ok(Vec::new()));
-            Ok(())
-        }
-    }
-    plugins.add(&Extra, openecraft_api::Origin::BuiltIn).unwrap();
+    plugins.add(&crate::testing::Extra, openecraft_api::Origin::BuiltIn).unwrap();
     let input = check_input(&demo_project(), &plugins, &QueryDb::default(), Lang::En).unwrap();
-    assert!(run(CHECK, &input).is_err(), "a check of the editor the worker lacks: the editor runs them itself");
-    assert!(run("export", &input).is_err(), "an unknown kind");
-    assert!(run(CHECK, "{}").is_err(), "an input that cannot be read");
+    assert!(run(CHECK, &input).is_err_and(|e| refused(&e)), "a check of the editor the worker lacks: the editor runs them itself");
+    assert!(run("export", &input).is_err_and(|e| refused(&e)), "an unknown kind");
+    assert!(run(CHECK, "{}").is_err_and(|e| !refused(&e)), "an input that cannot be read is of the one job");
+}
+
+#[test]
+fn a_project_with_a_number_json_does_not_have_is_refused() {
+    let plugins = plugins(None);
+    let mut prj = demo_project();
+    let page = prj.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+    prj.pages[page].symbols[0].pos.x = f32::NAN;
+    let input = check_input(&prj, &plugins, &QueryDb::default(), Lang::En).unwrap();
+    assert!(run(CHECK, &input).is_err_and(|e| e.starts_with(UNREADABLE) && refused(&e)), "the coordinate arrives as null: the editor checks the project itself");
 }

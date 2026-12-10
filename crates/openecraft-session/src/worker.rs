@@ -15,8 +15,6 @@ use openecraft_core::issue::{Issue, IssueText, Severity};
 use openecraft_core::model::Project;
 use openecraft_jobs::remote::Kind;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
-use std::sync::OnceLock;
 
 /// The kind of job that checks the project.
 pub const CHECK: &str = "check";
@@ -32,11 +30,15 @@ pub fn run(kind: &str, input: &str) -> Result<String, String> {
 /// The error of a [`CHECK`] job whose worker has other checks than the editor.
 const OTHER_CHECKS: &str = "the checks of the worker are not those of the editor";
 
-/// An error of a job that says the worker cannot do the jobs of this editor (it lacks the
-/// kind or has other checks): the editor runs them itself from then on. Other errors (a
-/// project the worker cannot read, a check that failed there) are of the one job.
+/// The start of the error of a [`CHECK`] job whose project the worker cannot read (JSON
+/// has no number that is not finite: such a coordinate arrives as `null`).
+const UNREADABLE: &str = "the worker cannot read the project: ";
+
+/// An error of a job that says the worker cannot check this project for this editor (it
+/// lacks the kind, has other checks or cannot read the project): the editor checks it
+/// itself from then on. Other errors (a check that failed there) are of the one job.
 pub fn refused(error: &str) -> bool {
-    error.starts_with(openecraft_jobs::remote::UNKNOWN_KIND) || error == OTHER_CHECKS
+    error.starts_with(openecraft_jobs::remote::UNKNOWN_KIND) || error == OTHER_CHECKS || error.starts_with(UNREADABLE)
 }
 
 /// The plugins of the editor before it loads plugin folders and switches plugins off: the
@@ -82,7 +84,7 @@ pub fn check_input(prj: &Project, plugins: &Plugins, queries: &QueryDb, lang: op
 pub fn check(input: &str) -> Result<String, String> {
     let input: CheckInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
     let lang = openecraft_i18n::Lang::from_code(input.lang).ok_or_else(|| format!("unknown language: {}", input.lang))?;
-    let prj = Project::read_json(input.project.get())?;
+    let prj = Project::read_json(input.project.get()).map_err(|e| format!("{UNREADABLE}{e}"))?;
     let mut plugins = plugins(None);
     for id in &input.disabled {
         plugins.set_enabled(id, false);
@@ -136,32 +138,18 @@ pub fn read_issues(text: &str) -> Result<Vec<Issue>, String> {
         .map(|s| {
             let severity = Severity::from_key(&s.severity).ok_or_else(|| format!("unknown severity: {}", s.severity))?;
             let text = match s.key {
-                Some(key) => match template(&key) {
+                Some(key) => match openecraft_i18n::catalog_key(&key) {
                     Some(key) => IssueText::Template { key, args: s.args },
-                    None => IssueText::Plain(fill(&key, &s.args)),
+                    None => {
+                        let args: Vec<&dyn std::fmt::Display> = s.args.iter().map(|a| a as &dyn std::fmt::Display).collect();
+                        IssueText::Plain(openecraft_i18n::fill(&key, &args))
+                    }
                 },
                 None => IssueText::Plain(s.args.into_iter().next().unwrap_or_default()),
             };
             Ok(Issue { severity, text, target: s.target, check: s.check, accepted: s.accepted })
         })
         .collect()
-}
-
-/// The English text of the catalog that is `key`.
-fn template(key: &str) -> Option<&'static str> {
-    static ENGLISH: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
-    ENGLISH.get_or_init(|| openecraft_i18n::catalog_entries().into_iter().map(|[en, ..]| (en, en)).collect()).get(key).copied()
-}
-
-/// A template that is not in the catalog with its arguments, in English.
-fn fill(key: &str, args: &[String]) -> String {
-    let mut parts = key.split("{}");
-    let mut out = parts.next().unwrap_or_default().to_string();
-    for (i, part) in parts.enumerate() {
-        out.push_str(args.get(i).map_or("", String::as_str));
-        out.push_str(part);
-    }
-    out
 }
 
 #[cfg(test)]

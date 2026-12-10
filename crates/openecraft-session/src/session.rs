@@ -1236,7 +1236,8 @@ impl Session {
     /// is built here without them, the issues before stay, and the front end sends
     /// [`Session::check_request`] to the worker and hands its answer to
     /// [`Session::checks_found`]. Switched off (the worker failed), a job not answered yet
-    /// runs here. Ignored after a job failed in the worker.
+    /// runs here. Ignored after the worker refused a job of this project
+    /// ([`crate::worker::refused`]).
     pub fn check_elsewhere(&mut self, on: bool) {
         self.checks_offered = on;
         let on = on && !self.checks_refused;
@@ -1259,10 +1260,15 @@ impl Session {
     /// and its input ([`crate::worker::check_input`]) to send there, for the plugins and the
     /// language of now. A job sent before is of an earlier state: its answer is ignored.
     /// While the 3D routing is searched elsewhere the checks wait for the analysis built
-    /// with it ([`Session::routing_found`]), so that the worker does not search it too.
+    /// with it ([`Session::routing_found`]), so that the worker does not search it too, and
+    /// while the project has writes not committed yet (a drag, a field being typed in), so
+    /// that the worker checks the project the analysis was built of.
     pub fn check_request(&mut self, plugins: &Plugins) -> Option<(u64, String)> {
         let (rev, lang) = self.checks_wanted?;
         if !self.checks_elsewhere || self.awaiting || (self.elsewhere && (self.analysis.routes_pending || self.asked.is_some())) {
+            return None;
+        }
+        if self.prj.writes() != self.committed_writes || !self.open.is_empty() {
             return None;
         }
         self.checks_wanted = None;

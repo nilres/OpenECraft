@@ -2395,17 +2395,62 @@ fn a_job_the_worker_refused_runs_here_and_so_do_the_checks_of_the_project_after_
 }
 
 #[test]
-fn a_project_the_worker_cannot_read_is_checked_here_once_and_the_worker_stays() {
+fn a_job_that_failed_in_the_worker_is_checked_here_once_and_the_worker_stays() {
     let (mut s, plugins) = checked_elsewhere();
     place_twice(&mut s);
     s.refresh(&plugins, false);
     let (job, _) = s.check_request(&plugins).unwrap();
-    s.checks_found(job, Err("missing field `pages`".into()), &plugins);
+    s.checks_found(job, Err("RuntimeError: unreachable".into()), &plugins);
     assert_eq!(s.analysis.issues, found_here(&s, &plugins), "checked here");
     assert!(!s.checking());
     rename(&mut s, "After");
     s.refresh(&plugins, false);
     assert!(s.check_request(&plugins).is_some(), "the next change goes to the worker");
+}
+
+#[test]
+fn a_project_with_a_number_json_does_not_have_is_refused_and_checked_here() {
+    let (mut s, plugins) = checked_elsewhere();
+    s.edit(openecraft_core::engine::Origin::default(), "nan", |p| {
+        let page = p.pages.iter().position(|p| !p.symbols.is_empty()).unwrap();
+        p.pages[page].symbols[0].pos.x = f32::NAN;
+    });
+    s.refresh(&plugins, false);
+    let (job, input) = s.check_request(&plugins).unwrap();
+    s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
+    assert!(!s.checking() && s.analysis_current());
+    rename(&mut s, "After");
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_none(), "not sent again on every edit");
+    assert_eq!(s.analysis.issues, found_here(&s, &plugins), "checked here");
+}
+
+#[test]
+fn a_worker_with_other_checks_than_the_editor_is_refused() {
+    let (mut s, mut plugins) = checked_elsewhere();
+    plugins.add(&crate::testing::Extra, openecraft_api::Origin::BuiltIn).unwrap();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    let (job, input) = s.check_request(&plugins).unwrap();
+    s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
+    assert_eq!(s.analysis.issues, found_here(&s, &plugins), "checked here");
+    rename(&mut s, "After");
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_none() && !s.checking(), "the editor checks the project itself from then on");
+}
+
+#[test]
+fn a_write_not_committed_yet_waits_and_never_reaches_the_worker() {
+    let (mut s, plugins) = checked_elsewhere();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    s.prj.legacy_mut().info.name = "Uncommitted".into();
+    assert!(s.check_request(&plugins).is_none(), "a drag or a field being typed in is not checked");
+    assert!(s.checks_in_worker(), "the check still waits");
+    s.commit(true);
+    s.refresh(&plugins, false);
+    let (_, input) = s.check_request(&plugins).unwrap();
+    assert!(input.contains("Uncommitted"), "the committed state is sent");
 }
 
 #[test]

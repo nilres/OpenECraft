@@ -52,8 +52,10 @@ Stable Rust only: no WASM threads (they need nightly `-Z build-std` and a cross-
   otherwise. While the 3D routing is searched elsewhere (`routes_pending`, a search asked or awaited) the request waits
   for the analysis built with it, so that the worker does not search the routing too. `checks_lost` sends again a job
   the worker lost; `cancel_checks` drops the wanted and the sent job, and nothing is sent again until the next change.
-  A job that fails in the worker (a project it cannot read, a check that panicked) runs here once and the worker starts
-  anew for the next one; a job the worker refuses (`worker::refused`: it lacks the kind or has other checks) runs here,
+  The request also waits while the project has writes not committed yet (a drag, a field being typed in), so that the
+  worker checks the state the analysis was built of. A job that fails in the worker (a check that panicked) runs here
+  once; only a trap starts the worker anew for the next one. A job the worker refuses (`worker::refused`: it lacks the
+  kind, has other checks or cannot read the project, as JSON writes a number that is not finite as `null`) runs here,
   and so do the checks of that project until another one is opened. `checking()` is true while the worker checks.
 - **The worker** `openecraft_ui::io::JobWorker` (the only platform code, with `#[wasm_bindgen] run_job` in
   `openecraft/src/main.rs`): another instance of `worker.js`, so that stopping it leaves the routing worker alone. It

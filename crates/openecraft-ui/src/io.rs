@@ -1403,20 +1403,13 @@ mod web_worker {
         js_sys::Reflect::set(target, &JsValue::from_str(key), value).map(|_| ())
     }
 
-    pub fn start(ctx: &egui::Context, answers: Arc<Mutex<Vec<Routed>>>, failed: Arc<Mutex<bool>>) -> Option<Handle> {
+    /// A worker with the module of the page: `answer` reads each message with the value of
+    /// a key; `fail` runs when the worker cannot load the module or stops on an error.
+    fn spawn(ctx: &egui::Context, fail: impl Fn() + Clone + 'static, mut answer: impl FnMut(&dyn Fn(&str) -> JsValue) + 'static) -> Option<Handle> {
         let (module, wasm) = module()?;
         let options = web_sys::WorkerOptions::new();
         options.set_type(web_sys::WorkerType::Module);
         let worker = web_sys::Worker::new_with_options("worker.js", &options).ok()?;
-        let fail = {
-            let (failed, ctx) = (Arc::clone(&failed), ctx.clone());
-            move || {
-                if let Ok(mut f) = failed.lock() {
-                    *f = true;
-                }
-                ctx.request_repaint();
-            }
-        };
         let message = {
             let (ctx, fail) = (ctx.clone(), fail.clone());
             Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
@@ -1426,11 +1419,7 @@ mod web_worker {
                     fail();
                     return;
                 }
-                let Some(search) = get("search").as_f64() else { return };
-                let routing = get("routing").as_string().filter(|r| !r.is_empty());
-                if let Ok(mut a) = answers.lock() {
-                    a.push((search as u64, routing));
-                }
+                answer(&get);
                 ctx.request_repaint();
             })
         };
@@ -1444,13 +1433,28 @@ mod web_worker {
         Some(Handle { worker, _message: message, _error: error })
     }
 
+    pub fn start(ctx: &egui::Context, answers: Arc<Mutex<Vec<Routed>>>, failed: Arc<Mutex<bool>>) -> Option<Handle> {
+        let fail = {
+            let ctx = ctx.clone();
+            move || {
+                if let Ok(mut f) = failed.lock() {
+                    *f = true;
+                }
+                ctx.request_repaint();
+            }
+        };
+        spawn(ctx, fail, move |get| {
+            let Some(search) = get("search").as_f64() else { return };
+            let routing = get("routing").as_string().filter(|r| !r.is_empty());
+            if let Ok(mut a) = answers.lock() {
+                a.push((search as u64, routing));
+            }
+        })
+    }
+
     /// A worker for the jobs of a `JobWorker`: the module of the page, then the jobs; each
     /// answer is kept in `jobs` by its number.
     pub fn start_jobs(ctx: &egui::Context, jobs: Arc<Mutex<Jobs>>) -> Option<Handle> {
-        let (module, wasm) = module()?;
-        let options = web_sys::WorkerOptions::new();
-        options.set_type(web_sys::WorkerType::Module);
-        let worker = web_sys::Worker::new_with_options("worker.js", &options).ok()?;
         let fail = {
             let (jobs, ctx) = (Arc::clone(&jobs), ctx.clone());
             move || {
@@ -1460,38 +1464,20 @@ mod web_worker {
                 ctx.request_repaint();
             }
         };
-        let message = {
-            let (ctx, fail) = (ctx.clone(), fail.clone());
-            Closure::<dyn FnMut(web_sys::MessageEvent)>::new(move |event: web_sys::MessageEvent| {
-                let data = event.data();
-                let get = |key: &str| js_sys::Reflect::get(&data, &JsValue::from_str(key)).unwrap_or(JsValue::UNDEFINED);
-                if get("failed").is_truthy() {
-                    fail();
-                    return;
+        spawn(ctx, fail, move |get| {
+            let Some(job) = get("job").as_f64().map(|j| j as u64) else { return };
+            let answer = match get("output").as_string() {
+                Some(output) => Ok(output),
+                None => Err(get("error").as_string().unwrap_or_default()),
+            };
+            if let Ok(mut j) = jobs.lock() {
+                j.restart |= get("trap").is_truthy();
+                // An answer to a job of a worker stopped since is not kept.
+                if j.sent.remove(&job) {
+                    j.answers.insert(job, answer);
                 }
-                let Some(job) = get("job").as_f64().map(|j| j as u64) else { return };
-                let answer = match get("output").as_string() {
-                    Some(output) => Ok(output),
-                    None => Err(get("error").as_string().unwrap_or_default()),
-                };
-                if let Ok(mut j) = jobs.lock() {
-                    j.restart |= answer.is_err();
-                    // An answer to a job of a worker stopped since is not kept.
-                    if j.sent.remove(&job) {
-                        j.answers.insert(job, answer);
-                    }
-                }
-                ctx.request_repaint();
-            })
-        };
-        let error = Closure::<dyn FnMut(web_sys::Event)>::new(move |_: web_sys::Event| fail());
-        worker.set_onmessage(Some(message.as_ref().unchecked_ref()));
-        worker.set_onerror(Some(error.as_ref().unchecked_ref()));
-        let init = js_sys::Object::new();
-        set(&init, "module", &JsValue::from_str(&module)).ok()?;
-        set(&init, "wasm", &JsValue::from_str(&wasm)).ok()?;
-        worker.post_message(&init).ok()?;
-        Some(Handle { worker, _message: message, _error: error })
+            }
+        })
     }
 
     impl Handle {
@@ -1534,8 +1520,8 @@ struct Jobs {
     sent: std::collections::BTreeSet<u64>,
     answers: std::collections::HashMap<u64, Answer>,
     failed: bool,
-    /// A job failed there: the module may be broken (a panic stops it), so the next job
-    /// starts a new worker.
+    /// A job trapped there: the module is broken (a panic stops it), so the next job starts
+    /// a new worker. A job that returned an error leaves it as it is.
     restart: bool,
 }
 

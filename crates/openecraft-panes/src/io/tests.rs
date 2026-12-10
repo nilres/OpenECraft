@@ -112,7 +112,7 @@ fn the_worker_of_the_web_page_runs_jobs_with_the_module() {
     // takes the output or the error back under the number of the job.
     let worker = read("worker.js");
     assert!(worker.contains("await language(api, job.lang);\n            postMessage({ job: job.job, output: api.run_job(job.kind, job.input) });"));
-    assert!(worker.contains("postMessage({ job: job.job, error: String(error) });"));
+    assert!(worker.contains("postMessage({ job: job.job, error: String(error), trap: typeof error !== \"string\" });"));
     let module = read("src/main.rs");
     assert!(module.contains("#[wasm_bindgen::prelude::wasm_bindgen]\npub fn run_job(kind: &str, input: &str)"));
     assert!(module.contains("openecraft_session::worker::run(kind, input)"));

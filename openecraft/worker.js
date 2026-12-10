@@ -56,7 +56,9 @@ onmessage = async event => {
             await language(api, job.lang);
             postMessage({ job: job.job, output: api.run_job(job.kind, job.input) });
         } catch (error) {
-            postMessage({ job: job.job, error: String(error) });
+            // An error the job returned is a string; anything else (a panic traps the
+            // module) leaves the module broken, and the editor starts a new worker.
+            postMessage({ job: job.job, error: String(error), trap: typeof error !== "string" });
         }
         return;
     }
