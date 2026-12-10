@@ -1,0 +1,99 @@
+//! Direct light, point by point: the illuminance a luminaire gives at a point of a
+//! horizontal plane is E = I(C, γ) · cos γ / d², with I its luminous intensity towards
+//! the point, γ the angle from straight down and d the distance.
+//!
+//! That law holds for a source that is small against its distance. A luminaire nearer
+//! than [`FAR`] times its size is split into pieces that each send their share of the
+//! same distribution ([`pieces`]). A point sees a luminaire while the line between them
+//! crosses no wall: inner walls, and the walls of the room itself around a corner.
+
+use super::grid::Grid;
+use super::scene::{Light, Scene, V2};
+
+/// A luminaire counts as a point from this many times its size away.
+pub const FAR: f64 = 5.0;
+/// Most pieces along one side of a luminaire.
+const MAX_PIECES: usize = 12;
+
+/// Where the pieces of a luminaire sit for a point `distance` metres away: offsets from
+/// its middle along C0 and C90, each piece with the same share of the light.
+pub fn pieces(light: &Light, distance: f64) -> Vec<V2> {
+    let size = light.size[0].max(light.size[1]);
+    if size <= 0.0 || distance >= FAR * size {
+        return vec![[0.0; 2]];
+    }
+    let n = ((FAR * size / distance.max(1e-6)).ceil() as usize).clamp(2, MAX_PIECES);
+    if light.round {
+        // Rings of equal area, eight pieces each, half a piece turned from ring to ring.
+        let radius = light.size[0] / 2.0;
+        return (0..n)
+            .flat_map(|ring| {
+                let r = radius * ((ring as f64 + 0.5) / n as f64).sqrt();
+                (0..8).map(move |k| {
+                    let a = (k as f64 + 0.5 * (ring % 2) as f64) * std::f64::consts::FRAC_PI_4;
+                    [r * a.cos(), r * a.sin()]
+                })
+            })
+            .collect();
+    }
+    let along = |len: f64, count: usize, i: usize| len * ((i as f64 + 0.5) / count as f64 - 0.5);
+    // Fewer pieces across a narrow luminaire.
+    let across = |len: f64| if len > 0.0 { ((n as f64 * len / size - 1e-9).ceil() as usize).clamp(1, n) } else { 1 };
+    let (n0, n90) = (across(light.size[0]), across(light.size[1]));
+    (0..n0).flat_map(|i| (0..n90).map(move |j| [along(light.size[0], n0, i), along(light.size[1], n90, j)])).collect()
+}
+
+fn crosses(a: V2, b: V2, c: V2, d: V2) -> bool {
+    let side = |p: V2, q: V2, r: V2| (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+    let (s1, s2, s3, s4) = (side(a, b, c), side(a, b, d), side(c, d, a), side(c, d, b));
+    // Touching an end is no crossing: a luminaire on a wall still shines into its room.
+    const EPS: f64 = 1e-9;
+    ((s1 > EPS && s2 < -EPS) || (s1 < -EPS && s2 > EPS)) && ((s3 > EPS && s4 < -EPS) || (s3 < -EPS && s4 > EPS))
+}
+
+/// Nothing stands between the points `a` and `b` of the floor plan.
+pub fn visible(scene: &Scene, a: V2, b: V2) -> bool {
+    let ring = |poly: &[V2]| (0..poly.len()).any(|i| crosses(a, b, poly[i], poly[(i + 1) % poly.len()]));
+    // The diagonals too: a line through two opposite corners of a wall crosses no side of it.
+    !ring(&scene.outline) && !scene.blockers.iter().any(|w| ring(w) || crosses(a, b, w[0], w[2]) || crosses(a, b, w[1], w[3]))
+}
+
+/// Illuminance in lux that `light` gives at point `p` (x, z, height above the floor, m)
+/// of a horizontal plane seen from above, as new (without the maintenance factor).
+pub fn illuminance(scene: &Scene, light: &Light, p: [f64; 3]) -> f64 {
+    let c90 = [light.c0[1], -light.c0[0]];
+    let middle = ((p[0] - light.at[0]).hypot(p[1] - light.at[1])).hypot(light.at[2] - p[2]);
+    let parts = pieces(light, middle);
+    let share = 1.0 / parts.len() as f64;
+    parts
+        .iter()
+        .map(|o| {
+            let at = [light.at[0] + o[0] * light.c0[0] + o[1] * c90[0], light.at[1] + o[0] * light.c0[1] + o[1] * c90[1]];
+            let (dx, dz, down) = (p[0] - at[0], p[1] - at[1], light.at[2] - p[2]);
+            let d2 = dx * dx + dz * dz + down * down;
+            if down <= 0.0 || d2 <= 0.0 || !visible(scene, at, [p[0], p[1]]) {
+                return 0.0;
+            }
+            let d = d2.sqrt();
+            let gamma = (down / d).clamp(-1.0, 1.0).acos().to_degrees();
+            let c = (dx * c90[0] + dz * c90[1]).atan2(dx * light.c0[0] + dz * light.c0[1]).to_degrees().rem_euclid(360.0);
+            share * f64::from(light.light.intensity(c as f32, gamma as f32)) * (down / d) / d2
+        })
+        .sum()
+}
+
+/// Direct illuminance of every luminaire at the points of the grid, lux as new; 0 at
+/// the points that are no part of the working plane.
+pub fn direct(scene: &Scene, grid: &Grid) -> Vec<f64> {
+    let points: Vec<usize> = (0..grid.inside.len()).collect();
+    crate::parallel::par_map(&points, |&i| {
+        if !grid.inside[i] {
+            return 0.0;
+        }
+        let q = grid.point(i);
+        scene.lights.iter().map(|l| illuminance(scene, l, [q[0], q[1], scene.plane])).sum()
+    })
+}
+
+#[cfg(test)]
+mod tests;

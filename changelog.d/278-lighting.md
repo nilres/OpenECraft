@@ -11,3 +11,9 @@
   `set_part_photometry`, and `import_photometry` for an LDT or IES file). Once a room
   is set up, the check *Lighting: rooms and luminaires* names luminaires without a
   light distribution or outside their room.
+- **Lighting of rooms, the calculation:** `calculate_lighting` gives the maintained
+  illuminance on the working plane of a room – on average, at the darkest and at the
+  brightest point – with its uniformity, whether the room reaches what its use asks
+  for, the power per area and, if asked, the value at every point of the grid. The
+  light of each luminaire is calculated point by point from its light distribution,
+  walls shade it; the reflected light is one average value for the room so far.

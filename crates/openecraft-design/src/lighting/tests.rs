@@ -5,7 +5,7 @@ const CEILING: &str = "GEN.LAMP-CEILING-LED";
 const WALL: &str = "GEN.LAMP-WALL-LED";
 
 /// A project with one room of 4 × 3 m, 2.8 m high.
-fn room() -> (Project, usize) {
+pub(super) fn room() -> (Project, usize) {
     let mut prj = Project::default();
     let room = panel::new_room(&mut prj, "+R1", 4000.0, 3000.0, 2800.0);
     prj.layout.enclosures.push(room);
@@ -14,13 +14,13 @@ fn room() -> (Project, usize) {
 }
 
 /// Puts part `part` at point `at` of the floor plan of room `ri`.
-fn place(prj: &mut Project, ri: usize, part: &str, at: [f32; 2]) -> u64 {
+pub(super) fn place(prj: &mut Project, ri: usize, part: &str, at: [f32; 2]) -> u64 {
     let q = panel::site_poses(prj)[ri].apply([at[0], 0.0, at[1]]);
     installation::place(prj, ri, part, [q[0], q[2]]).unwrap()
 }
 
 /// A copy of the generic ceiling light under another number, changed by `change`.
-fn lamp(prj: &mut Project, number: &str, change: impl FnOnce(&mut Part)) {
+pub(super) fn lamp(prj: &mut Project, number: &str, change: impl FnOnce(&mut Part)) {
     let mut part = crate::parts::catalog().iter().find(|p| p.number == CEILING).unwrap().clone();
     part.number = number.into();
     change(&mut part);

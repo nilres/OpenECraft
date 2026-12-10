@@ -303,8 +303,16 @@ that are not lit by calculation stay free of its messages. Tests through `Plugin
 
 #### Commit 4: Direct light
 `lighting/{scene,grid,direct,result}` and `calculate_lighting`, with the indirect part as one average value
-(reflected flux spread over the room). Tests against closed forms: a point source over a plane, a diffuse disc on
-its axis, a wall that shades half a room, the grid of an L-shaped room. Tolerance 1 %.
+(reflected flux spread over the room). Tests against closed forms: a point source over a plane, a diffuse disc
+and a diffuse square on their axis, the flux that lands on a plane, a wall and the corner of an L-shaped room that
+shade, the grid of an L-shaped room. Tolerance 1 %.
+
+As built: the points follow the grid rule of EN 12464-1 (p = 0.2 · 5^log10(d), at most 200 along a side) inside
+the wall zone, or the distance set for the room; a luminaire nearer than five times its size is split into up to
+12 pieces along a side, each with its share of the same distribution; a luminaire on a wall is a point; a point
+sees a luminaire while the line between them on the plan crosses no wall, inner walls standing from floor to
+ceiling. The check on results (a room that misses what its use asks for) comes with the reports of stage 1, when
+the reflected light is calculated: one average value is too coarse to warn by.
 
 #### Commit 5: The Lighting area
 `Workspace::Lighting`, dock tree, context tab, commands, the two panes in their section of View › Panes,

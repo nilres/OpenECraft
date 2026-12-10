@@ -1,7 +1,9 @@
-//! Lighting of rooms (roadmap 6.5). So far the inputs of the calculation: what a room is
-//! used for and the light that use asks for ([`USES`], [`target`]), the luminaires of a
-//! room with their place and the light they send ([`luminaires`]), and what is missing
-//! or wrong in them ([`problems`]).
+//! Lighting of rooms (roadmap 6.5). The inputs of the calculation: what a room is used
+//! for and the light that use asks for ([`USES`], [`target`]), the luminaires of a room
+//! with their place and the light they send ([`luminaires`]), and what is missing or
+//! wrong in them ([`problems`]). The calculation ([`calculate`]): a room becomes a
+//! [`scene::Scene`], its working plane a [`grid::Grid`] of points, the light of the
+//! luminaires reaches them directly ([`direct`]) and reflected ([`result`]).
 //!
 //! **Requirements** ([`USES`]): for workplaces the values commonly published from
 //! EN 12464-1 (maintained illuminance on the working plane, uniformity, limit of the
@@ -22,6 +24,18 @@ use crate::parts::{Part, Photometry, Shared};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 pub use crate::model::lighting::RoomLighting;
+
+pub mod direct;
+pub mod grid;
+pub mod result;
+pub mod scene;
+
+pub use result::Calculation;
+
+/// Calculates the light of room `ri`; `None` if it is no room.
+pub fn calculate(prj: &Project, ri: usize) -> Option<Calculation> {
+    scene::scene(prj, ri).map(|s| result::calculate(&s))
+}
 
 /// A use of a room and the light it asks for.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -186,6 +200,10 @@ pub struct Luminaire {
     pub suspension: Option<f32>,
     /// Turn of its C0 plane about the vertical, degrees.
     pub turn: f32,
+    /// Into the room from the wall it is on (x, z of the floor plan); `None` on the ceiling.
+    pub facing: Option<[f32; 2]>,
+    /// Its footprint in the floor plan along x and z, mm.
+    pub size: [f32; 2],
     pub light: Option<Shared<Photometry>>,
     pub source: Source,
     /// Luminous flux of its light, lm; 0: unknown.
@@ -220,6 +238,8 @@ fn luminaire(prj: &Project, e: &Enclosure, it: &PanelItem) -> Option<Luminaire> 
         height: (e.height - below).clamp(0.0, e.height),
         suspension: on_ceiling.then_some(it.z.max(0.0)),
         turn: panel::device_rotation(prj, it).degrees() as f32,
+        facing: panel::side(e, it.face).map(|w| w.normal),
+        size: [hi[0] - lo[0], hi[2] - lo[2]],
         flux: light.as_ref().map_or(0.0, |l| l.flux()),
         light,
         source,

@@ -1,7 +1,7 @@
 //! Lighting commands: what the lighting calculation knows of the rooms – their use, the
 //! light that use asks for, working plane and reflectances – and of their luminaires
-//! with their light distributions, and a check of these inputs
-//! ([`openecraft_core::lighting`]).
+//! with their light distributions, a check of these inputs and the calculation of the
+//! light on the working plane ([`openecraft_core::lighting`]).
 
 use super::rooms::room_index;
 use super::{add_ctx_commands, info, CtxSpec};
@@ -41,6 +41,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Lists what the lighting calculation knows of the rooms: use, required illuminance (lx), uniformity, working plane, reflectances, and the luminaires with their place in the floor plan of the room (x, z in mm), height above the floor, luminous flux (lm), power (W) and where their light distribution comes from (file, flux: only the luminous flux is known, none)"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room"))],
         run: |ctx, a| list_lighting(ctx.project(), a),
+    },
+    CtxSpec {
+        name: "calculate_lighting",
+        help: tr_const!("Calculates the light of the luminaires in the rooms: the maintained illuminance on the working plane on average, at its darkest and at its brightest point (lx), the uniformity (darkest over average), whether the room reaches what its use asks for, the reflected light in these values (lx, one average value for the room), luminous flux (lm) and power (W, W/m²), and the grid of the points (mm). With points: the illuminance at every point, row by row along x, null outside the working plane"),
+        params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid"))],
+        run: |ctx, a| calculate_lighting(ctx.project(), a),
     },
     CtxSpec {
         name: "list_lighting_uses",
@@ -123,12 +129,68 @@ fn room_json(prj: &Project, ri: usize) -> Value {
     })
 }
 
-fn list_lighting(prj: &Project, a: &Args) -> Result<Value, String> {
-    let rooms = match a.str("room").filter(|r| !r.trim().is_empty()) {
+/// The room asked for, or every room of the project.
+fn rooms_of(prj: &Project, a: &Args) -> Result<Vec<usize>, String> {
+    Ok(match a.str("room").filter(|r| !r.trim().is_empty()) {
         Some(name) => vec![room_index(prj, name)?],
         None => panel::rooms(&prj.layout),
-    };
-    Ok(Value::Array(rooms.into_iter().map(|ri| room_json(prj, ri)).collect()))
+    })
+}
+
+fn list_lighting(prj: &Project, a: &Args) -> Result<Value, String> {
+    Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| room_json(prj, ri)).collect()))
+}
+
+fn rounded(v: f64, digits: i32) -> f64 {
+    let k = 10f64.powi(digits);
+    (v * k).round() / k
+}
+
+/// The calculated light of room `ri`; with `points` the value at every point of its grid.
+pub fn calculation_json(prj: &Project, ri: usize, points: bool) -> Value {
+    let Some(c) = lighting::calculate(prj, ri) else { return Value::Null };
+    let e = &prj.layout.enclosures[ri];
+    let target = lighting::target(&e.lighting);
+    let g = &c.grid;
+    let mut out = json!({
+        "room": e.name,
+        "area": rounded(c.area, 2),
+        "luminaires": c.lights,
+        "without_light": c.dark,
+        "estimated": c.estimated,
+        "average": rounded(c.average, 1),
+        "minimum": rounded(c.minimum, 1),
+        "maximum": rounded(c.maximum, 1),
+        "uniformity": rounded(c.uniformity, 2),
+        "reflected": rounded(c.reflected, 1),
+        "required": target.map(|t| rounded(f64::from(t.lux), 1)),
+        "required_uniformity": target.map(|t| rounded(f64::from(t.uniformity), 2)).filter(|u| *u > 0.0),
+        "reached": target.map(|t| c.meets(&t)),
+        "flux": c.flux.round(),
+        "power": rounded(c.power, 1),
+        "power_density": rounded(c.power_density(), 2),
+        "plane": e.lighting.plane,
+        "maintenance": e.lighting.maintenance,
+        "grid": {
+            "x": rounded(g.origin[0] * 1000.0, 1),
+            "z": rounded(g.origin[1] * 1000.0, 1),
+            "step_x": rounded(g.step[0] * 1000.0, 1),
+            "step_z": rounded(g.step[1] * 1000.0, 1),
+            "columns": g.nx,
+            "rows": g.nz,
+            "points": g.points().len(),
+        },
+    });
+    if points {
+        let row = |r: usize| (0..g.nx).map(|k| r * g.nx + k).map(|i| g.inside[i].then(|| rounded(f64::from(c.values[i]), 1))).collect::<Vec<_>>();
+        out["values"] = json!((0..g.nz).map(row).collect::<Vec<_>>());
+    }
+    out
+}
+
+fn calculate_lighting(prj: &Project, a: &Args) -> Result<Value, String> {
+    let points = a.flag("points");
+    Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| calculation_json(prj, ri, points)).collect()))
 }
 
 fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

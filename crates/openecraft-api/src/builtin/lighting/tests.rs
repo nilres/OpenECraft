@@ -151,3 +151,48 @@ fn the_check_reports_the_inputs_of_rooms_set_up_for_the_calculation() {
     let check = s.plugins.checks().find(|c| c.name == "lighting").unwrap();
     assert!(matches!(check.reads, openecraft_core::ext::Reads::Declared(_)));
 }
+
+#[test]
+fn the_light_of_a_room_is_calculated() {
+    let mut s = new_session();
+    assert_eq!(run(&mut s, "calculate_lighting", json!({})).unwrap(), json!([]));
+    let (mut s, _) = lit_room();
+    let out = run(&mut s, "calculate_lighting", json!({})).unwrap();
+    let r = &out[0];
+    assert_eq!((r["room"].as_str(), r["luminaires"].as_u64(), r["without_light"].as_u64(), r["estimated"].as_bool()), (Some("+R1"), Some(1), Some(0), Some(false)));
+    assert_eq!((r["area"].as_f64(), r["flux"].as_f64(), r["power"].as_f64(), r["power_density"].as_f64()), (Some(12.0), Some(2000.0), Some(18.0), Some(1.5)));
+    let value = |r: &Value, key: &str| r[key].as_f64().unwrap();
+    let (average, least, most) = (value(r, "average"), value(r, "minimum"), value(r, "maximum"));
+    // 2000 lm in 12 m², of which 8 of 10 are maintained: 133 lx at the very best.
+    assert!(least > 20.0 && least < average && average < most && average < 133.0, "{r}");
+    assert!((value(r, "uniformity") - least / average).abs() < 0.01 && value(r, "reflected") > 5.0 && value(r, "reflected") < least);
+    // No use yet: nothing to reach.
+    assert!(r["required"].is_null() && r["reached"].is_null() && r.get("values").is_none());
+    assert_eq!(r["grid"], json!({ "x": 714.3, "z": 700.0, "step_x": 428.6, "step_z": 400.0, "columns": 7, "rows": 5, "points": 35 }));
+    // The points row by row; the brightest lies under the luminaire in the middle.
+    let out = run(&mut s, "calculate_lighting", json!({ "room": "+R1", "points": true })).unwrap();
+    let rows = out[0]["values"].as_array().unwrap();
+    assert_eq!((rows.len(), rows[0].as_array().unwrap().len()), (5, 7));
+    assert_eq!(rows[2][3].as_f64(), Some(most));
+    assert_eq!(rows[0][0].as_f64(), Some(least));
+    assert_eq!(rows[0][0], rows[4][6]);
+    // Held against what the room asks for.
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "required": least, "uniformity": 0.2 })).unwrap();
+    let r = &run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap()[0];
+    assert_eq!((r["required"].as_f64(), r["reached"].as_bool()), (Some(least), Some(true)));
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office", "required": 0, "uniformity": 0 })).unwrap();
+    let r = &run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap()[0];
+    assert_eq!((r["required"].as_f64(), r["reached"].as_bool()), (Some(500.0), Some(false)));
+    assert!((value(r, "required_uniformity") - 0.6).abs() < 1e-6);
+    // An inner wall is no part of the working plane: null at its points.
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "grid": 250 })).unwrap();
+    let prj = s.project_mut().unwrap();
+    let ri = room_index(prj, "+R1").unwrap();
+    panel::add_inner_wall(prj, ri, [1000.0, 0.0], [1000.0, 3000.0], 300.0).unwrap();
+    let r = &run(&mut s, "calculate_lighting", json!({ "room": "+R1", "points": true })).unwrap()[0];
+    let row = r["values"][0].as_array().unwrap();
+    assert!(row.iter().any(Value::is_null) && row.iter().any(Value::is_number), "{r}");
+    assert!(r["grid"]["points"].as_u64().unwrap() < 12 * 8);
+    // It reads only: nothing to undo, and an unknown room is refused.
+    assert!(run(&mut s, "calculate_lighting", json!({ "room": "+NONE" })).is_err());
+}
