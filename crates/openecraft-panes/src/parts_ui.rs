@@ -476,7 +476,10 @@ impl PartsUi {
         // The list takes the room left between the rows above and below it: sized from the
         // available height, the window grew by those rows every frame up to the screen.
         let window = egui::Window::new(tr_fmt!("Part selection – {}", tag)).id(egui::Id::unique(SELECTOR));
-        window.open(&mut open).default_size([760.0, 480.0]).collapsible(false).show(ctx, |ui| {
+        // Bounded like the floating panes, so that its title bar and close button stay on screen.
+        let screen = ctx.content_rect();
+        let max = vec2(screen.width() * 0.95, screen.height() * 0.9);
+        window.open(&mut open).default_size([760.0, 480.0]).max_size(max).constrain(true).collapsible(false).show(ctx, |ui| {
             egui::Panel::top("sel_options").show(ui, |ui| {
                 ui.checkbox(&mut self.sel_matching, tr("Device selection"))
                     .on_hover_text(tr("Only parts whose function template provides the device's main function"));

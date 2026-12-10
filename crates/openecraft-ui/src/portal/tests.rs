@@ -167,6 +167,36 @@ fn the_browser_fits_its_window_instead_of_growing_it() {
 }
 
 #[test]
+fn long_details_wrap_instead_of_widening_the_window() {
+    // An EPLAN contactor: long values, many accessories with long descriptions and a
+    // failed connection. Laid out without wrapping, they widened the window frame by
+    // frame up to the screen (#774).
+    let ctx = egui::Context::default();
+    let long = "Contactor, 3 main contacts, 1 auxiliary contact, coil 24 V DC, screw terminals, 4 kW at 400 V, AC-3, suppressor diode, for mounting rail".repeat(2);
+    let mut b = Browser { result: Some(result(2, &["SIE.3RT2015", "A.2"])), ..Default::default() };
+    b.selected = Some("SIE.3RT2015".into());
+    let part = Part { number: "SIE.3RT2015".into(), description: long.clone(), mounting: long.clone(), accessories: vec![long.clone()], ..Default::default() };
+    b.apply(&Reply::Detail(part.number.clone(), Ok(Some(Box::new(part.clone())))), &[]);
+    let accessories = (0..20).map(|i| Part { number: format!("SIE.3RT29{i:02}"), description: long.clone(), ..Default::default() }).collect();
+    b.apply(&Reply::Accessories(part.number.clone(), Ok(Accessories { accessories, fits: Vec::new() })), &[]);
+    let mut client = ServerClient::default();
+    client.status = format!("Parts server: connection error: server name unknown {long}");
+    let mut widths = Vec::new();
+    for _ in 0..6 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1706.0, 928.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            let r = egui::Window::new("portal").default_size([900.0, 420.0]).max_size([1500.0, 1100.0]).show(ui.ctx(), |ui| {
+                browser(ui, &mut b, &mut client, &[]);
+            });
+            widths.push(r.map(|r| r.response.rect.width()).unwrap_or_default());
+        });
+        out.textures_delta.clear();
+    }
+    let (first, last) = (widths[1], *widths.last().unwrap());
+    assert!(last <= first + 1.0 && last < 1200.0, "the window grew: {widths:?}");
+}
+
+#[test]
 fn catalogs_and_logos_load_while_logos_are_shown() {
     use openecraft_parts::portal::{Attachment, Catalog};
     let mut b = Browser::new();

@@ -181,3 +181,22 @@ fn the_preview_shows_the_front_cutouts() {
     assert_eq!(front.0, part.mounting_data.front_cutouts);
     assert_ne!(FRONT_CUTOUT, DOOR_CUTOUT);
 }
+
+#[test]
+fn a_summary_wraps_long_values_to_its_width() {
+    // Values in the grid were laid out on one line and widened every window showing
+    // the summary (data portal, part selection) beyond the screen (#774).
+    let long = "Contactor, 3 main contacts, 1 auxiliary contact, coil 24 V DC, screw terminals, AC-3".repeat(4);
+    let part = Part { number: "SIE.3RT2015".into(), mounting: long.clone(), accessories: vec![long], ..Default::default() };
+    let ctx = egui::Context::default();
+    let mut width = 0.0;
+    for _ in 0..3 {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1600.0, 900.0))), ..Default::default() };
+        let mut out = ctx.run_ui(input, |ui| {
+            ui.allocate_ui(egui::vec2(400.0, 800.0), |ui| part_summary(ui, &part));
+            width = ui.min_rect().width();
+        });
+        out.textures_delta.clear();
+    }
+    assert!(width <= 401.0, "the summary is {width} wide");
+}

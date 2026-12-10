@@ -657,7 +657,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                             if ui.link(RichText::new(&a.number).monospace()).clicked() {
                                 b.show_part(&a.number);
                             }
-                            ui.label(RichText::new(&a.description).weak());
+                            ui.add(egui::Label::new(RichText::new(&a.description).weak()).truncate());
                         });
                     }
                 }
@@ -681,7 +681,7 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                     for a in &p.attachments {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(tr(a.kind.title())).weak());
-                            ui.label(&a.name);
+                            ui.add(egui::Label::new(&a.name).truncate());
                             if a.size > 0 {
                                 ui.label(RichText::new(size_text(a.size)).weak());
                             }

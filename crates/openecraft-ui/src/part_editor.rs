@@ -1659,7 +1659,8 @@ pub fn part_summary(ui: &mut egui::Ui, p: &Part) {
         ] {
             if !v.trim().is_empty() && v.trim() != "/" {
                 ui.label(RichText::new(k).weak());
-                ui.label(v);
+                // A grid lays text out on one line: long values widened the window (#774).
+                ui.add(egui::Label::new(v).wrap());
                 ui.end_row();
             }
         }
