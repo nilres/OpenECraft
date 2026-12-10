@@ -7,9 +7,69 @@
 //! - `R x y w h` rectangle, `A cx cy r a0 a1` arc, `B cx cy rx ry a0 a1` elliptic arc
 //!   (degrees, 0 = right, increasing clockwise on screen)
 //!
-//! Shapes are separated by `;`.
+//! Shapes are separated by `;`. A lower-case letter draws a stroke thinner (details inside
+//! an outline: `m`, `p`, `c`, `e`, `r`, `a`, `b`). A letter after it sets the colour of the
+//! shape instead of the text colour: `s` the text colour faint (paper), `w` the background
+//! (a hole cut for a badge), `k` white, and the accents `b` blue, `g` green, `r` red,
+//! `y` amber, `p` purple and `o` orange (`Fy`, `Mb`, `cb`). Disabled icons draw the accents
+//! in the text colour. The stroke is about 1 point wide at 16 points, a little wider at
+//! larger sizes.
 
 use egui::{pos2, vec2, Color32, Id, Mesh, Painter, Pos2, Rect, Response, Sense, Shape, Stroke, Ui, Vec2, WidgetInfo, Role};
+
+// Parts the icons share, joined with `concat!`: a sheet of paper, a folder and the badges
+// in the lower right corner that say what a command does with it (each cuts a hole into
+// the shapes below).
+macro_rules! page {
+    () => {
+        "Fw 3 1.5 9.5 1.5 13 5 13 14.5 3 14.5 ; Fs 3 1.5 9.5 1.5 13 5 13 14.5 3 14.5 ; P 3 1.5 9.5 1.5 13 5 13 14.5 3 14.5 ; m 9.5 1.5 9.5 5 13 5"
+    };
+}
+macro_rules! folder {
+    () => {
+        "Fy 1.5 3 6 3 7.5 4.5 14.5 4.5 14.5 13.5 1.5 13.5 ; P 1.5 3 6 3 7.5 4.5 14.5 4.5 14.5 13.5 1.5 13.5 ; m 1.5 6.5 14.5 6.5"
+    };
+}
+macro_rules! template {
+    () => {
+        "Fw 2 2 14 2 14 14 2 14 ; Fs 2 2 14 2 14 5.5 2 5.5 ; R 2 2 12 12 ; m 2 5.5 14 5.5 ; m 6 5.5 6 14 ; mb 8 8 11.5 8 ; mb 8 10.5 10.5 10.5"
+    };
+}
+macro_rules! drawing {
+    () => {
+        "mp 5 4.5 8.5 4.5 8.5 7 ; mp 5 4.5 5 9.5 ; cp 7 8 1.4"
+    };
+}
+macro_rules! badge_new {
+    () => {
+        "Dw 12.3 12.3 4 ; Dg 12.3 12.3 3.4 ; Mk 12.3 10.4 12.3 14.2 ; Mk 10.4 12.3 14.2 12.3"
+    };
+}
+macro_rules! badge_import {
+    () => {
+        "Dw 12.3 12.3 4 ; Db 12.3 12.3 3.4 ; Mk 12.3 10.2 12.3 14.2 ; Mk 10.6 12.6 12.3 14.3 14 12.6"
+    };
+}
+macro_rules! badge_export {
+    () => {
+        "Dw 12.3 12.3 4 ; Db 12.3 12.3 3.4 ; Mk 12.3 14.2 12.3 10.2 ; Mk 10.6 11.9 12.3 10.1 14 11.9"
+    };
+}
+macro_rules! badge_delete {
+    () => {
+        "Dw 12.3 12.3 4 ; Dr 12.3 12.3 3.4 ; Mk 11 11 13.6 13.6 ; Mk 13.6 11 11 13.6"
+    };
+}
+macro_rules! badge_save {
+    () => {
+        "Fw 8 8 16 8 16 16 8 16 ; Fb 9 9 14 9 15 10 15 15 9 15 ; Fk 10.5 9 13 9 13 11 10.5 11 ; Fk 10.3 12.8 13.7 12.8 13.7 15 10.3 15"
+    };
+}
+macro_rules! badge_reload {
+    () => {
+        "Dw 12.3 12.3 4 ; Db 12.3 12.3 3.4 ; ak 12.3 12.3 1.9 -40 230 ; Fk 13.2 9.6 15 10.6 13.2 12"
+    };
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
 pub enum Icon {
@@ -196,11 +256,49 @@ pub enum Icon {
     Pause,
     StepForward,
     Timing,
+    SchematicPage,
+    SchematicPageNew,
+    SubPageNew,
+    MountingPageNew,
+    DrillingPageNew,
+    ModelViewPageNew,
+    DocumentPageNew,
+    Pages,
+    ProjectNew,
+    ProjectNewWindow,
+    ProjectImport,
+    ProjectCopy,
+    DrawingImport,
+    DrawingReload,
+    BoardImport,
+    SettingsImport,
+    SettingsExport,
+    PlotStylesImport,
+    UpdateCheck,
+    UpdateRestart,
+    UpdateInstall,
+    BuildingEntry,
+    TableExport,
+    SimulationExport,
+    VaultCheckIn,
+    Wizard,
+    TemplateNew,
+    TemplateImport,
+    ProjectTemplateSave,
+    PageTemplateSave,
+    MacroSave,
+    PageMacroSave,
+    WorkspaceSave,
+    Link,
+    CopyToProject,
+    PageDelete,
+    DeleteCompletely,
+    SaveAsSplit,
 }
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 183] = [
+    pub const ALL: [Icon; 221] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
@@ -240,20 +338,58 @@ impl Icon {
         Icon::Pause,
         Icon::StepForward,
         Icon::Timing,
+        Icon::SchematicPage,
+        Icon::SchematicPageNew,
+        Icon::SubPageNew,
+        Icon::MountingPageNew,
+        Icon::DrillingPageNew,
+        Icon::ModelViewPageNew,
+        Icon::DocumentPageNew,
+        Icon::Pages,
+        Icon::ProjectNew,
+        Icon::ProjectNewWindow,
+        Icon::ProjectImport,
+        Icon::ProjectCopy,
+        Icon::DrawingImport,
+        Icon::DrawingReload,
+        Icon::BoardImport,
+        Icon::SettingsImport,
+        Icon::SettingsExport,
+        Icon::PlotStylesImport,
+        Icon::UpdateCheck,
+        Icon::UpdateRestart,
+        Icon::UpdateInstall,
+        Icon::BuildingEntry,
+        Icon::TableExport,
+        Icon::SimulationExport,
+        Icon::VaultCheckIn,
+        Icon::Wizard,
+        Icon::TemplateNew,
+        Icon::TemplateImport,
+        Icon::ProjectTemplateSave,
+        Icon::PageTemplateSave,
+        Icon::MacroSave,
+        Icon::PageMacroSave,
+        Icon::WorkspaceSave,
+        Icon::Link,
+        Icon::CopyToProject,
+        Icon::PageDelete,
+        Icon::DeleteCompletely,
+        Icon::SaveAsSplit,
     ];
 
     /// The path of the icon (see the module documentation).
     pub fn path(self) -> &'static str {
         match self {
             Icon::File => "P 4 1.5 10 1.5 13 4.5 13 14.5 4 14.5 ; M 10 1.5 10 4.5 13 4.5",
-            Icon::FileNew => "P 3 1.5 9 1.5 12 4.5 12 9 ; M 12 9 12 14.5 3 14.5 3 1.5 ; M 9 1.5 9 4.5 12 4.5 ; M 7.5 7 7.5 12 ; M 5 9.5 10 9.5",
+            Icon::FileNew => concat!(page!(), " ; ", badge_new!()),
             Icon::FolderOpen => "P 1.5 3 6 3 7.5 4.5 14.5 4.5 14.5 13.5 1.5 13.5 ; M 1.5 7 14.5 7",
-            Icon::Save => "P 2 2 12 2 14 4 14 14 2 14 ; R 5 2 6 4 ; R 4.5 9 7 5",
-            Icon::SaveAs => "M 9 14 2 14 2 2 11 2 13 4 13 7 ; R 4.5 2 5 3.5 ; M 4.5 14 4.5 9 9 9 ; P 9.5 15 10 12.5 14 8.5 15.5 10 11.5 14",
+            Icon::Save => "Fw 2 2 12 2 14 4 14 14 2 14 ; Fs 2 2 12 2 14 4 14 14 2 14 ; P 2 2 12 2 14 4 14 14 2 14 ; Fb 5 2 11 2 11 5.5 5 5.5 ; r 4.5 9 7 5",
+            Icon::SaveAs => "M 9 14 2 14 2 2 11 2 13 4 13 7 ; Fb 4.5 2 9.5 2 9.5 5.5 4.5 5.5 ; m 4.5 14 4.5 9 9 9 ; Fy 9.5 15 10 12.5 14 8.5 15.5 10 11.5 14 ; P 9.5 15 10 12.5 14 8.5 15.5 10 11.5 14",
             Icon::Download => "M 8 2 8 11 ; M 4.5 7.5 8 11 11.5 7.5 ; M 2.5 14 13.5 14",
             Icon::Upload => "M 8 11 8 2 ; M 4.5 5.5 8 2 11.5 5.5 ; M 2.5 14 13.5 14",
             Icon::Print => "R 4 1.5 8 4.5 ; R 2 6 12 6 ; R 4.5 10 7 4.5",
-            Icon::Template => "R 2 2 12 12 ; M 2 5.5 14 5.5 ; M 6 5.5 6 14",
+            Icon::Template => template!(),
             Icon::Info => "C 8 8 6.5 ; M 8 7 8 11.5 ; D 8 4.8 0.9",
             Icon::Settings => "C 8 8 2.3 ; C 8 8 4.8 ; M 8 1.5 8 3.2 ; M 8 12.8 8 14.5 ; M 1.5 8 3.2 8 ; M 12.8 8 14.5 8 ; M 3.4 3.4 4.6 4.6 ; M 11.4 11.4 12.6 12.6 ; M 3.4 12.6 4.6 11.4 ; M 11.4 4.6 12.6 3.4",
             Icon::SplitRight => "R 1.5 2.5 13 11 ; M 8 2.5 8 13.5",
@@ -277,10 +413,10 @@ impl Icon {
             Icon::Home => "M 1.5 8 8 2 14.5 8 ; M 3.5 6.5 3.5 14 12.5 14 12.5 6.5 ; R 6.5 9.5 3 4.5",
             Icon::Undo => "M 3.5 7 10 7 12 8 13 10 13 13 ; M 6.5 4 3.5 7 6.5 10",
             Icon::Redo => "M 12.5 7 6 7 4 8 3 10 3 13 ; M 9.5 4 12.5 7 9.5 10",
-            Icon::Cut => "C 4.5 12 2 ; C 11.5 12 2 ; M 5.8 10.4 11.5 2 ; M 10.2 10.4 4.5 2",
-            Icon::Copy => "R 5 5 9 9 ; M 2 11 2 2 11 2",
-            Icon::Paste => "R 3 3 10 11.5 ; R 5.5 1.5 5 3",
-            Icon::Delete => "M 2.5 4 13.5 4 ; M 6 4 6 2 10 2 10 4 ; P 4 4 12 4 11 14.5 5 14.5 ; M 7 7 7 12 ; M 9 7 9 12",
+            Icon::Cut => "Cr 4.5 12 2 ; Cr 11.5 12 2 ; M 5.8 10.4 11.5 2 ; M 10.2 10.4 4.5 2",
+            Icon::Copy => "P 2 1.5 9.5 1.5 9.5 10.5 2 10.5 ; Fw 6.5 5.5 14 5.5 14 14.5 6.5 14.5 ; Fs 6.5 5.5 14 5.5 14 14.5 6.5 14.5 ; P 6.5 5.5 14 5.5 14 14.5 6.5 14.5 ; mb 8.5 8.5 12 8.5 ; mb 8.5 11.5 12 11.5",
+            Icon::Paste => "Fy 2 3 11 3 11 14.5 2 14.5 ; R 2 3 9 11.5 ; F 4.5 1.5 8.5 1.5 8.5 4 4.5 4 ; Fw 7 7 14.5 7 14.5 15 7 15 ; P 7 7 14.5 7 14.5 15 7 15 ; mb 9 9.8 12.5 9.8 ; mb 9 12.2 12.5 12.2",
+            Icon::Delete => "M 2.5 4 13.5 4 ; m 6 4 6 2 10 2 10 4 ; P 4 4 12 4 11 14.5 5 14.5 ; mr 7 7 7 12 ; mr 9 7 9 12",
             Icon::Rotate => "A 8 8 5.5 -60 200 ; M 10.6 0.8 10.75 3.24 13.2 3.6",
             Icon::Mirror => "M 8 1.5 8 3.5 ; M 8 5.5 8 7.5 ; M 8 9.5 8 11.5 ; M 8 13 8 14.5 ; P 6 4 2 12 6 12 ; P 10 4 14 12 10 12",
             Icon::Align => "M 2 2 2 14 ; R 4 3.5 9 3 ; R 4 9.5 6 3",
@@ -429,6 +565,44 @@ impl Icon {
             Icon::StructureBox => "M 1.5 1.5 6 1.5 ; M 7.5 1.5 8.5 1.5 ; M 10 1.5 14.5 1.5 14.5 6 ; M 14.5 7.5 14.5 8.5 ; M 14.5 10 14.5 14.5 10 14.5 ; M 8.5 14.5 7.5 14.5 ; M 6 14.5 1.5 14.5 1.5 10 ; M 1.5 8.5 1.5 7.5 ; M 1.5 6 1.5 1.5 ; M 4 4.5 7.5 4.5 ; M 4 6.5 7.5 6.5 ; R 8 9 4 3",
             Icon::TurnLeft => "A 8 9 5.5 200 340 ; M 5.6 5.4 2.8 7.1 1.8 4",
             Icon::TurnRight => "A 8 9 5.5 200 340 ; M 10.4 5.4 13.2 7.1 14.2 4",
+            Icon::SchematicPage => concat!(page!(), " ; mb 8 4 8 6.5 ; Mb 8 6.5 10.6 9.8 ; mb 8 10.3 8 13"),
+            Icon::SchematicPageNew => concat!(page!(), " ; mb 6 3.5 6 5.5 ; Mb 6 5.5 8.2 8.4 ; mb 6 8.8 6 11.5 ; ", badge_new!()),
+            Icon::SubPageNew => concat!("P 1.5 1 8 1 8 9 1.5 9 ; Fw 4.5 4 11.5 4 11.5 13.5 4.5 13.5 ; Fs 4.5 4 11.5 4 11.5 13.5 4.5 13.5 ; P 4.5 4 11.5 4 11.5 13.5 4.5 13.5 ; mb 6.5 6.5 9.5 6.5 ; mb 6.5 8.5 8.5 8.5 ; ", badge_new!()),
+            Icon::MountingPageNew => concat!(page!(), " ; m 4.5 8 11.5 8 ; Fb 5 4.5 7 4.5 7 7 5 7 ; Fb 7.5 4.5 9.5 4.5 9.5 7 7.5 7 ; ", badge_new!()),
+            Icon::DrillingPageNew => concat!(page!(), " ; cb 5.8 5.2 0.9 ; cb 8.4 5.2 0.9 ; cb 5.8 8 0.9 ; m 4.5 10.6 7.5 10.6 ; ", badge_new!()),
+            Icon::ModelViewPageNew => concat!(page!(), " ; pb 4.5 5.5 6.5 4.5 8.5 5.5 8.5 8 6.5 9 4.5 8 ; mb 4.5 5.5 6.5 6.5 8.5 5.5 ; mb 6.5 6.5 6.5 9 ; ", badge_new!()),
+            Icon::DocumentPageNew => concat!(page!(), " ; m 5 5 8 5 ; m 5 7 9.5 7 ; m 5 9 8 9 ; ", badge_new!()),
+            Icon::Pages => "m 5.5 1.5 13.5 1.5 13.5 11.5 ; Fw 2.5 4.5 10.5 4.5 10.5 14.5 2.5 14.5 ; Fs 2.5 4.5 10.5 4.5 10.5 14.5 2.5 14.5 ; P 2.5 4.5 10.5 4.5 10.5 14.5 2.5 14.5 ; m 4.5 7.5 8.5 7.5 ; m 4.5 9.5 8.5 9.5 ; m 4.5 11.5 7 11.5",
+            Icon::ProjectNew => concat!(folder!(), " ; ", badge_new!()),
+            Icon::ProjectNewWindow => concat!("Fs 1.5 2 14.5 2 14.5 4.5 1.5 4.5 ; R 1.5 2 13 11 ; m 1.5 4.5 14.5 4.5 ; ", badge_new!()),
+            Icon::ProjectImport => concat!(folder!(), " ; ", badge_import!()),
+            Icon::ProjectCopy => "m 3.5 3 3.5 1.5 7 1.5 8 2.5 14.5 2.5 14.5 10.5 13 10.5 ; Fy 1.5 4 5.5 4 7 5.5 13 5.5 13 14.5 1.5 14.5 ; P 1.5 4 5.5 4 7 5.5 13 5.5 13 14.5 1.5 14.5 ; m 1.5 7.5 13 7.5",
+            Icon::DrawingImport => concat!(page!(), " ; ", drawing!(), " ; ", badge_import!()),
+            Icon::DrawingReload => concat!(page!(), " ; ", drawing!(), " ; ", badge_reload!()),
+            Icon::BoardImport => concat!("Fs 1.5 2.5 12.5 2.5 12.5 11.5 1.5 11.5 ; P 1.5 2.5 12.5 2.5 12.5 11.5 1.5 11.5 ; mg 3.5 5 6 5 7.5 6.5 ; mg 3.5 9 7 9 ; Dg 3.5 5 0.8 ; Dg 3.5 9 0.8 ; F 8 4 11 4 11 7.5 8 7.5 ; ", badge_import!()),
+            Icon::SettingsImport => concat!("C 7 7 3.4 ; c 7 7 1.3 ; M 7 1.5 7 3.6 ; M 7 10.4 7 12.5 ; M 1.5 7 3.6 7 ; M 10.4 7 12.5 7 ; M 3.1 3.1 4.6 4.6 ; M 9.4 9.4 10.9 10.9 ; M 3.1 10.9 4.6 9.4 ; M 9.4 4.6 10.9 3.1 ; ", badge_import!()),
+            Icon::SettingsExport => concat!("C 7 7 3.4 ; c 7 7 1.3 ; M 7 1.5 7 3.6 ; M 7 10.4 7 12.5 ; M 1.5 7 3.6 7 ; M 10.4 7 12.5 7 ; M 3.1 3.1 4.6 4.6 ; M 9.4 9.4 10.9 10.9 ; M 3.1 10.9 4.6 9.4 ; M 9.4 4.6 10.9 3.1 ; ", badge_export!()),
+            Icon::PlotStylesImport => concat!("Fy 3 10 9.5 3.5 11.5 5.5 5 12 ; P 3 10 9.5 3.5 11.5 5.5 5 12 2.3 12.7 ; m 8.5 4.5 10.5 6.5 ; mb 1.5 14.5 7 14.5 ; ", badge_import!()),
+            Icon::UpdateCheck => "Ab 8 8 5.5 200 330 ; Fb 13.8 4.6 14.4 9 10.4 7.4 ; Ab 8 8 5.5 20 150 ; Fb 2.2 11.4 1.6 7 5.6 8.6",
+            Icon::UpdateRestart => "A 8 8.5 5.5 -55 235 ; Mg 8 1.5 8 9 ; Mg 5.6 6.6 8 9 10.4 6.6",
+            Icon::UpdateInstall => "M 2 10 2 14 14 14 14 10 ; Mg 8 2 8 10.5 ; Mg 4.8 7.3 8 10.5 11.2 7.3",
+            Icon::BuildingEntry => "P 4 7 8.5 3 13 7 13 14 4 14 ; Mb 0.8 10.5 8.5 10.5 ; Mb 6.3 8.3 8.5 10.5 6.3 12.7",
+            Icon::TableExport => concat!("Fw 1.5 2.5 13.5 2.5 13.5 13.5 1.5 13.5 ; Fs 1.5 2.5 13.5 2.5 13.5 5.5 1.5 5.5 ; R 1.5 2.5 12 11 ; m 1.5 5.5 13.5 5.5 ; m 1.5 9 13.5 9 ; m 6 2.5 6 13.5 ; ", badge_export!()),
+            Icon::SimulationExport => concat!("Mb 1.5 11 4 11 4 4.5 8 4.5 8 11 11 11 11 4.5 13.5 4.5 ; ", badge_export!()),
+            Icon::VaultCheckIn => concat!("R 2 2 12 12 ; C 8 8 3 ; m 8 5 8 6.5 ; m 8 9.5 8 11 ; m 5 8 6.5 8 ; m 9.5 8 11 8 ; ", badge_export!()),
+            Icon::Wizard => "M 2 14 9.5 6.5 ; m 8.5 5.5 10.5 7.5 ; Fy 11.5 1.5 12.3 3.7 14.5 4.5 12.3 5.3 11.5 7.5 10.7 5.3 8.5 4.5 10.7 3.7 ; Dy 4.5 3.5 0.8 ; Dy 13.5 11 0.8",
+            Icon::TemplateNew => concat!(template!(), " ; ", badge_new!()),
+            Icon::TemplateImport => concat!(template!(), " ; ", badge_import!()),
+            Icon::ProjectTemplateSave => concat!(template!(), " ; ", badge_save!()),
+            Icon::PageTemplateSave => concat!(page!(), " ; m 3 10.5 13 10.5 ; m 8 10.5 8 14.5 ; ", badge_save!()),
+            Icon::MacroSave => concat!("R 1.5 4.5 9 9 ; m 4.5 4.5 4.5 1.5 14.5 1.5 14.5 11.5 10.5 11.5 ; ", badge_save!()),
+            Icon::PageMacroSave => concat!(page!(), " ; pb 4.5 4 8.5 4 8.5 8 4.5 8 ; ", badge_save!()),
+            Icon::WorkspaceSave => concat!("R 1.5 2 6 5 ; R 9 2 5.5 5 ; R 1.5 9 6 5 ; ", badge_save!()),
+            Icon::Link => "Ab 4.5 8 3 90 270 ; Mb 4.5 5 7 5 ; Mb 4.5 11 7 11 ; Ab 11.5 8 3 -90 90 ; Mb 9 5 11.5 5 ; Mb 9 11 11.5 11 ; M 5.5 8 10.5 8",
+            Icon::CopyToProject => "Fw 2 1.5 8.5 1.5 8.5 10 2 10 ; Fs 2 1.5 8.5 1.5 8.5 10 2 10 ; P 2 1.5 8.5 1.5 8.5 10 2 10 ; m 3.8 4.5 6.8 4.5 ; m 3.8 6.8 6.8 6.8 ; Fy 7 9 10 9 11 10 15 10 15 14.5 7 14.5 ; P 7 9 10 9 11 10 15 10 15 14.5 7 14.5 ; Mb 9.5 3.5 12.5 3.5 12.5 7.5 ; Mb 11 6 12.5 7.6 14 6",
+            Icon::PageDelete => concat!(page!(), " ; ", badge_delete!()),
+            Icon::SaveAsSplit => concat!("Fs 1.5 1.5 6.5 1.5 6.5 13 1.5 13 ; P 1.5 1.5 6.5 1.5 6.5 13 1.5 13 ; Fs 8.5 1.5 13.5 1.5 13.5 6.5 8.5 6.5 ; P 8.5 1.5 13.5 1.5 13.5 6.5 8.5 6.5 ; mb 3 4 5 4 ; mb 3 6.5 5 6.5 ; mb 3 9 5 9 ; mb 10 4 12 4 ; ", badge_save!()),
+            Icon::DeleteCompletely => concat!("M 1.5 4 12.5 4 ; m 5 4 5 2 9 2 9 4 ; P 3 4 11 4 10.2 14.5 3.8 14.5 ; mr 5.7 7 5.7 12 ; mr 8.3 7 8.3 12 ; ", badge_delete!()),
         }
     }
 }
@@ -439,6 +613,72 @@ pub enum Prim {
     Lines(Vec<Pos2>, bool),
     Fill(Vec<Pos2>),
     Circle(Pos2, f32, bool),
+}
+
+/// The colour of a shape of an icon (see the module documentation).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Tone {
+    Text,
+    Faint,
+    Background,
+    White,
+    Blue,
+    Green,
+    Red,
+    Amber,
+    Purple,
+    Orange,
+}
+
+impl Tone {
+    fn read(c: &str) -> Option<Tone> {
+        Some(match c {
+            "" => Tone::Text,
+            "s" => Tone::Faint,
+            "w" => Tone::Background,
+            "k" => Tone::White,
+            "b" => Tone::Blue,
+            "g" => Tone::Green,
+            "r" => Tone::Red,
+            "y" => Tone::Amber,
+            "p" => Tone::Purple,
+            "o" => Tone::Orange,
+            _ => return None,
+        })
+    }
+
+    /// The colour of the tone; without `accents` (a disabled icon) in `color` only.
+    pub fn color(self, ink: &Ink) -> Color32 {
+        let accent = |c: Color32| if ink.accents { c } else { ink.color };
+        match self {
+            Tone::Text => ink.color,
+            Tone::Faint => ink.color.gamma_multiply(0.09),
+            Tone::Background => ink.background,
+            Tone::White => if ink.accents { Color32::WHITE } else { ink.background },
+            Tone::Blue => accent(Color32::from_rgb(0x3A, 0x8E, 0xE6)),
+            Tone::Green => accent(Color32::from_rgb(0x35, 0xA8, 0x52)),
+            Tone::Red => accent(Color32::from_rgb(0xE0, 0x45, 0x3F)),
+            Tone::Amber => accent(Color32::from_rgb(0xE8, 0xA9, 0x20)),
+            Tone::Purple => accent(Color32::from_rgb(0x9B, 0x6F, 0xE0)),
+            Tone::Orange => accent(Color32::from_rgb(0xF0, 0x7A, 0x1A)),
+        }
+    }
+}
+
+/// How a shape is drawn: its colour and whether its stroke is thin.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Pen {
+    pub tone: Tone,
+    pub thin: bool,
+}
+
+/// The colours an icon is drawn with: `color` for its lines, `background` behind it (the
+/// holes cut for badges) and the accent colours unless it is disabled.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Ink {
+    pub color: Color32,
+    pub background: Color32,
+    pub accents: bool,
 }
 
 fn arc(c: Pos2, rx: f32, ry: f32, a0: f32, a1: f32) -> Vec<Pos2> {
@@ -453,14 +693,26 @@ fn arc(c: Pos2, rx: f32, ry: f32, a0: f32, a1: f32) -> Vec<Pos2> {
 
 /// The shapes of a path; `None` if it cannot be read.
 pub fn parse(path: &str) -> Option<Vec<Prim>> {
+    Some(parse_pens(path)?.into_iter().map(|(prim, _)| prim).collect())
+}
+
+/// The shapes of a path with their pens; `None` if it cannot be read.
+pub fn parse_pens(path: &str) -> Option<Vec<(Prim, Pen)>> {
     let mut out = Vec::new();
     for part in path.split(';') {
         let mut it = part.split_whitespace();
-        let Some(op) = it.next() else { continue };
+        let Some(word) = it.next() else { continue };
+        let (op, tone) = word.split_at(word.chars().next()?.len_utf8());
+        let thin = op.chars().all(|c| c.is_ascii_lowercase());
+        let pen = Pen { tone: Tone::read(tone)?, thin };
+        let op = op.to_ascii_uppercase();
+        if thin && matches!(op.as_str(), "F" | "D") {
+            return None;
+        }
         let nums: Vec<f32> = it.map(|n| n.parse::<f32>().ok()).collect::<Option<_>>()?;
         let pts = || nums.chunks(2).map(|c| pos2(c[0], c[1])).collect::<Vec<_>>();
-        let prim = match op {
-            "M" | "P" | "F" if nums.len() >= 4 && nums.len().is_multiple_of(2) => match op {
+        let prim = match op.as_str() {
+            "M" | "P" | "F" if nums.len() >= 4 && nums.len().is_multiple_of(2) => match op.as_str() {
                 "M" => Prim::Lines(pts(), false),
                 "P" => Prim::Lines(pts(), true),
                 _ => Prim::Fill(pts()),
@@ -481,25 +733,50 @@ pub fn parse(path: &str) -> Option<Vec<Prim>> {
             "B" if nums.len() == 6 => Prim::Lines(arc(pos2(nums[0], nums[1]), nums[2], nums[3], nums[4], nums[5]), false),
             _ => return None,
         };
-        out.push(prim);
+        out.push((prim, pen));
     }
     (!out.is_empty()).then_some(out)
 }
 
-/// Paints an icon into `rect` (square) in `color`.
-pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
-    painter.extend(shapes(rect, icon, color));
+/// The ink of an icon in `color` on the panels of `painter`, with its accent colours.
+fn ink_of(painter: &Painter, color: Color32, accents: bool) -> Ink {
+    Ink { color, background: painter.ctx().global_style().visuals.panel_fill, accents }
 }
 
-/// The shapes of an icon drawn into `rect` (square) in `color`.
+/// Paints an icon into `rect` (square) in `color`, with its accent colours.
+pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
+    paint_with(painter, rect, icon, color, true);
+}
+
+/// Paints an icon into `rect` (square) in `color`; a disabled one (`accents` false)
+/// without its accent colours.
+pub fn paint_with(painter: &Painter, rect: Rect, icon: Icon, color: Color32, accents: bool) {
+    painter.extend(shapes_in(rect, icon, ink_of(painter, color, accents)));
+}
+
+/// The shapes of an icon drawn into `rect` (square) in `color` on a black background.
 pub fn shapes(rect: Rect, icon: Icon, color: Color32) -> Vec<Shape> {
-    let Some(prims) = parse(icon.path()) else { return Vec::new() };
-    let s = rect.width().min(rect.height()) / 16.0;
+    shapes_in(rect, icon, Ink { color, background: Color32::BLACK, accents: true })
+}
+
+/// The width of a stroke of an icon `side` points wide: about a point at 16 points, so
+/// that small icons stay sharp and large ones do not turn heavy.
+pub fn stroke_width(side: f32, thin: bool) -> f32 {
+    let w = (0.06 * side).max(1.0);
+    if thin { (w * 0.7).max(0.75) } else { w }
+}
+
+/// The shapes of an icon drawn into `rect` (square) with `ink`.
+pub fn shapes_in(rect: Rect, icon: Icon, ink: Ink) -> Vec<Shape> {
+    let Some(prims) = parse_pens(icon.path()) else { return Vec::new() };
+    let side = rect.width().min(rect.height());
+    let s = side / 16.0;
     let o = rect.center() - vec2(8.0, 8.0) * s;
     let at = |p: Pos2| o + p.to_vec2() * s;
-    let stroke = Stroke::new((1.25 * s).max(1.0), color);
     let mut out = Vec::new();
-    for prim in prims {
+    for (prim, pen) in prims {
+        let color = pen.tone.color(&ink);
+        let stroke = Stroke::new(stroke_width(side, pen.thin), color);
         match prim {
             Prim::Lines(pts, closed) => {
                 let pts: Vec<Pos2> = pts.into_iter().map(at).collect();
@@ -559,7 +836,7 @@ pub fn toggle_button(ui: &mut Ui, icon: Icon, label: &str, on: bool) -> Response
         ui.painter().rect(rect, visuals.corner_radius, visuals.weak_bg_fill, visuals.bg_stroke, egui::StrokeKind::Inside);
     }
     let color = if enabled { visuals.fg_stroke.color } else { ui.visuals().weak_text_color() };
-    paint(ui.painter(), rect.shrink(3.0), icon, color);
+    paint_with(ui.painter(), rect.shrink(3.0), icon, color, enabled);
     if label.is_empty() {
         resp
     } else {
@@ -581,7 +858,7 @@ pub fn text_button(ui: &mut Ui, icon: Icon, text: &str) -> Response {
     }
     let color = if enabled { visuals.fg_stroke.color } else { ui.visuals().weak_text_color() };
     let icon_rect = Rect::from_min_size(rect.min, Vec2::splat(h)).shrink(3.0);
-    paint(ui.painter(), icon_rect, icon, color);
+    paint_with(ui.painter(), icon_rect, icon, color, enabled);
     let text_pos = pos2(rect.min.x + h + ui.spacing().button_padding.x * 0.5, rect.center().y - galley.size().y / 2.0);
     ui.painter().galley_with_override_text_color(text_pos, galley, color);
     resp

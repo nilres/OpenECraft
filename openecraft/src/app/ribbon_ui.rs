@@ -321,7 +321,7 @@ impl App {
         self.paint_cmd_frame(ui, &resp, rect, on, enabled);
         let color = if enabled { ui.visuals().text_color() } else { ui.visuals().weak_text_color() };
         let icon_rect = egui::Rect::from_center_size(egui::pos2(rect.center().x, rect.min.y + 15.0), egui::Vec2::splat(24.0));
-        icons::paint(ui.painter(), icon_rect, icon, color);
+        icons::paint_with(ui.painter(), icon_rect, icon, color, enabled);
         let text_pos = egui::pos2(rect.center().x - galley.size().x / 2.0, rect.min.y + 31.0);
         ui.painter().galley_with_override_text_color(text_pos, galley, color);
         if menu {
@@ -343,7 +343,7 @@ impl App {
         let on = self.cmd_checked(cmd).unwrap_or(false);
         self.paint_cmd_frame(ui, &resp, rect, on, enabled);
         let color = if enabled { ui.visuals().text_color() } else { ui.visuals().weak_text_color() };
-        icons::paint(ui.painter(), egui::Rect::from_min_size(rect.min, egui::Vec2::splat(ROW)).shrink(3.5), def.icon, color);
+        icons::paint_with(ui.painter(), egui::Rect::from_min_size(rect.min, egui::Vec2::splat(ROW)).shrink(3.5), def.icon, color, enabled);
         let text_pos = egui::pos2(rect.min.x + ROW + 2.0, rect.center().y - galley.size().y / 2.0);
         ui.painter().galley_with_override_text_color(text_pos, galley, color);
         if menu {

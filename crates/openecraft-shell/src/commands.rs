@@ -539,10 +539,10 @@ pub static ALL: &[Def] = &[
     // ---------------------------------------------------------------- file
     d(C::Backstage, "file", tr_const!("File"), I::File).tip(tr_const!("Open, save, import, export, print and the settings")),
     d(C::StartPage, "start_page", tr_const!("Start page"), I::Home).tip(tr_const!("File › Start: new, recent, demo and example projects and the tutorial")),
-    d(C::NewProject, "new_project", tr_const!("New project"), I::FileNew).keys("Ctrl+N"),
-    d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Template)
+    d(C::NewProject, "new_project", tr_const!("New project"), I::ProjectNew).keys("Ctrl+N"),
+    d(C::ProjectWizard, "project_wizard", tr_const!("Meter cabinet wizard…"), I::Wizard)
         .tip(tr_const!("A meter cabinet and its distribution from a few answers: site and grid operator, building and loads, the manufacturers of the parts")),
-    d(C::NewFromTemplateFile, "new_from_template_file", tr_const!("From a template file…"), I::Template)
+    d(C::NewFromTemplateFile, "new_from_template_file", tr_const!("From a template file…"), I::TemplateNew)
         .tip(tr_const!("Any project file: its settings, forms, structure, potentials and pages start the new project")),
     d(C::OpenDemo, "open_demo", tr_const!("Open demo project"), I::Book),
     d(C::OpenExample, "open_example", tr_const!("Example projects"), I::Book)
@@ -550,37 +550,37 @@ pub static ALL: &[Def] = &[
     d(C::Open, "open", tr_const!("Open…"), I::FolderOpen).keys("Ctrl+O"),
     d(C::Save, "save", tr_const!("Save"), I::Save).keys("Ctrl+S"),
     d(C::SaveAs, "save_as", tr_const!("Save as…"), I::SaveAs).keys("Ctrl+Shift+S"),
-    d(C::SaveAsSplit, "save_as_split", tr_const!("Save as split project…"), I::SaveAs)
+    d(C::SaveAsSplit, "save_as_split", tr_const!("Save as split project…"), I::SaveAsSplit)
         .tip(tr_const!("A folder with one small file per page, device and part instead of one project file, for version control such as git")),
-    d(C::SaveAsProjectTemplate, "save_as_project_template", tr_const!("Save as project template…"), I::Template)
+    d(C::SaveAsProjectTemplate, "save_as_project_template", tr_const!("Save as project template…"), I::ProjectTemplateSave)
         .tip(tr_const!("Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
-    d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
+    d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::ProjectCopy)
         .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
-    d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
+    d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Link)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
         .tip(tr_const!("Closes the project, asking to save unsaved changes, and shows the start page")),
     d(C::ProjectTemplate, "project_template", tr_const!("Template parameters"), I::Template).tool(ToolPane::ProjectTemplate)
         .tip(tr_const!("Name, parameters, formulas and page conditions of the project as a template")),
-    d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::Upload),
-    d(C::ImportProject, "import_project", tr_const!("Import project of another program…"), I::Download)
+    d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::VaultCheckIn),
+    d(C::ImportProject, "import_project", tr_const!("Import project of another program…"), I::ProjectImport)
         .tip(tr_const!("Opens the project file of another program, such as Elektroplanung (.epr), as a new project")),
-    d(C::ImportDrawing, "import_drawing", tr_const!("Import DXF / DWG as page…"), I::Download)
+    d(C::ImportDrawing, "import_drawing", tr_const!("Import DXF / DWG as page…"), I::DrawingImport)
         .tip(tr_const!("An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)")),
     d(C::InsertRefDrawing, "insert_ref_drawing", tr_const!("Reference drawing…"), I::Layer)
         .tip(tr_const!("Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited")),
-    d(C::ReloadRefDrawings, "reload_ref_drawings", tr_const!("Reload reference drawings"), I::Download)
+    d(C::ReloadRefDrawings, "reload_ref_drawings", tr_const!("Reload reference drawings"), I::DrawingReload)
         .tip(tr_const!("Reads the linked files of the reference drawings again; placement and the layers switched stay")),
-    d(C::ImportKicadBoard, "import_kicad_board", tr_const!("Import KiCad board as device…"), I::Download)
+    d(C::ImportKicadBoard, "import_kicad_board", tr_const!("Import KiCad board as device…"), I::BoardImport)
         .tip(tr_const!("A board designed in KiCad as a device box with a connection point for every pin of its connectors, from its netlist")),
-    d(C::ImportSettings, "import_settings", tr_const!("Import settings…"), I::Download),
-    d(C::ImportPlotStyles, "import_plot_styles", tr_const!("Import plot styles…"), I::Download),
-    d(C::ExportSettings, "export_settings", tr_const!("Export settings…"), I::Upload)
+    d(C::ImportSettings, "import_settings", tr_const!("Import settings…"), I::SettingsImport),
+    d(C::ImportPlotStyles, "import_plot_styles", tr_const!("Import plot styles…"), I::PlotStylesImport),
+    d(C::ExportSettings, "export_settings", tr_const!("Export settings…"), I::SettingsExport)
         .tip(tr_const!("Wire numbering, potentials, wire defaults and colours, marking, hose defaults, cross references and the check scheme as one file")),
     d(C::ImportParts, "import_parts", tr_const!("Import parts…"), I::Parts),
     d(C::ImportMacros, "import_macros", tr_const!("Import macros…"), I::Macro),
     d(C::ImportSymbols, "import_symbols", tr_const!("Import symbol library…"), I::Symbol),
-    d(C::ImportPageTemplates, "import_page_templates", tr_const!("Import page templates…"), I::Template),
+    d(C::ImportPageTemplates, "import_page_templates", tr_const!("Import page templates…"), I::TemplateImport),
     d(C::PrintAll, "print_all", tr_const!("Print all pages…"), I::Print).keys("Ctrl+P").tip(tr_const!("Opens the pages for printing in the browser with its print dialog")),
     d(C::PrintPage, "print_page", tr_const!("Print current page…"), I::Print),
     d(C::ProjectProperties, "project_properties", tr_const!("Project properties…"), I::Info),
@@ -593,27 +593,27 @@ pub static ALL: &[Def] = &[
     d(C::Copy, "copy", tr_const!("Copy"), I::Copy),
     d(C::Paste, "paste", tr_const!("Paste"), I::Paste).tip(tr_const!("Copy / cut / paste (devices get new tags)")),
     d(C::MultipleCopy, "multiple_copy", tr_const!("Multiple copy…"), I::MultiCopy),
-    d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::Copy).menu()
+    d(C::CopyToProject, "copy_to_project", tr_const!("Copy to project"), I::CopyToProject).menu()
         .tip(tr_const!("Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)")),
-    d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::FileNew),
+    d(C::NewSchematicPage, "new_schematic_page", tr_const!("New schematic page"), I::SchematicPageNew),
     d(C::NewPage, "new_page", tr_const!("New page"), I::FileNew).menu().tip(tr_const!("Cover sheet, overview, graphics, report, mounting layout or a page template")),
-    d(C::NewSubPage, "new_sub_page", tr_const!("New sub-page"), I::FileNew)
+    d(C::NewSubPage, "new_sub_page", tr_const!("New sub-page"), I::SubPageNew)
         .tip(tr_const!("A schematic page 3.1, 3.2, … after the current page, kept as sub-page when renumbering")),
     d(C::NewSection, "new_section", tr_const!("New section"), I::FolderOpen)
         .tip(tr_const!("A numbered section that holds pages like a directory; the page names start with its number (2.3.1)")),
-    d(C::NewDocumentPage, "new_document_page", tr_const!("New document page…"), I::File).tip(tr_const!("Embeds a file (PDF, Word, Excel, image …) as a page")),
+    d(C::NewDocumentPage, "new_document_page", tr_const!("New document page…"), I::DocumentPageNew).tip(tr_const!("Embeds a file (PDF, Word, Excel, image …) as a page")),
     d(C::PageProperties, "page_properties", tr_const!("Page properties"), I::PageProperties).tool(ToolPane::PageProperties),
     d(C::RenumberPages, "renumber_pages", tr_const!("Renumber pages…"), I::Renumber),
     d(C::SortPages, "sort_pages", tr_const!("Sort pages by designation"), I::Structure)
         .tip(tr_const!("Sorts the pages within their sections by their designation: the levels of the page tree and the order of the document kinds (structure management)")),
     d(C::MovePageUp, "move_page_up", tr_const!("Move page up"), I::ChevronUp),
     d(C::MovePageDown, "move_page_down", tr_const!("Move page down"), I::ChevronDown),
-    d(C::DeletePage, "delete_page", tr_const!("Delete page"), I::Delete),
-    d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::Template),
+    d(C::DeletePage, "delete_page", tr_const!("Delete page"), I::PageDelete),
+    d(C::SavePageAsTemplate, "save_page_as_template", tr_const!("Save page as template…"), I::PageTemplateSave),
     d(C::Undo, "undo", tr_const!("Undo"), I::Undo).keys("Ctrl+Z"),
     d(C::Redo, "redo", tr_const!("Redo"), I::Redo).keys("Ctrl+Y|Ctrl+Shift+Z"),
     d(C::Delete, "delete", tr_const!("Delete"), I::Delete).keys("Delete|Backspace").canvas(),
-    d(C::DeleteCompletely, "delete_completely", tr_const!("Delete completely"), I::Delete)
+    d(C::DeleteCompletely, "delete_completely", tr_const!("Delete completely"), I::DeleteCompletely)
         .keys("Ctrl+Delete")
         .tip(tr_const!("Deletes the selected devices from the whole project: their functions on all pages, their places in the panel layout and the 3D view, their device data; a selected terminal goes alone")),
     d(C::Rotate, "rotate", tr_const!("Rotate"), I::Rotate).keys("R").canvas().tip(tr_const!("Rotate (selection or symbol being placed)")),
@@ -656,8 +656,8 @@ pub static ALL: &[Def] = &[
     d(C::DeviceConnectionTool, "device_connection_point", tr_const!("Device connection point"), I::DeviceConnection)
         .tip(tr_const!("Device connection point: placed on a device box it is a connection of its device, numbered on")),
     d(C::InsertMacro, "insert_macro", tr_const!("Macro…"), I::Macro),
-    d(C::SaveSelectionAsMacro, "save_selection_as_macro", tr_const!("Save selection as macro…"), I::Save),
-    d(C::SavePageAsMacro, "save_page_as_macro", tr_const!("Save page as macro…"), I::Save),
+    d(C::SaveSelectionAsMacro, "save_selection_as_macro", tr_const!("Save selection as macro…"), I::MacroSave),
+    d(C::SavePageAsMacro, "save_page_as_macro", tr_const!("Save page as macro…"), I::PageMacroSave),
     d(C::LineTool, "line_tool", tr_const!("Line"), I::Line),
     d(C::RectTool, "rectangle_tool", tr_const!("Rectangle"), I::Rect),
     d(C::CircleTool, "circle_tool", tr_const!("Circle"), I::Circle),
@@ -748,7 +748,7 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("The selected device is highlighted on every page: a coil with all its contacts, the other functions of the device")),
     d(C::Panes, "panes", tr_const!("Panes"), I::Panes).menu().tip(tr_const!("Show or hide panes; drag a tab to dock it elsewhere")),
-    d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::File).toggle(),
+    d(C::WorkspaceSchematic, "workspace_schematic", tr_const!("Schematic"), I::SchematicPage).toggle(),
     d(C::WorkspacePanel, "workspace_panel", tr_const!("Panel layout"), I::Enclosure).toggle(),
     d(C::WorkspaceWiring, "workspace_wiring", tr_const!("Wiring"), I::Wiring)
         .toggle()
@@ -760,7 +760,7 @@ pub static ALL: &[Def] = &[
         .toggle()
         .tip(tr_const!("Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays")),
     d(C::SavedWorkspaces, "saved_workspaces", tr_const!("Workspaces"), I::Workspace).menu(),
-    d(C::SaveWorkspace, "save_workspace", tr_const!("Save workspace…"), I::Save)
+    d(C::SaveWorkspace, "save_workspace", tr_const!("Save workspace…"), I::WorkspaceSave)
         .tip(tr_const!("Saves the workspace, the arrangement of the panels and the open windows")),
     d(C::ResetLayout, "reset_layout", tr_const!("Reset pane layout"), I::Panes).tip(tr_const!("Puts the panes of this workspace back at their default places and closes its floating panes")),
     d(C::View3dInWindow, "view_3d_in_window", tr_const!("3D view in new window"), I::Float)
@@ -769,7 +769,7 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window")),
     d(C::OpenInNewWindow, "open_in_new_window", tr_const!("Open project in new window…"), I::FolderOpen)
         .tip(tr_const!("Opens a project in a window of its own beside the open ones; the panes follow the window in front")),
-    d(C::NewInNewWindow, "new_in_new_window", tr_const!("New project in new window"), I::FileNew)
+    d(C::NewInNewWindow, "new_in_new_window", tr_const!("New project in new window"), I::ProjectNewWindow)
         .tip(tr_const!("Starts a project in a window of its own beside the open ones; the panes follow the window in front")),
     d(C::PageToMainWindow, "page_to_main_window", tr_const!("Page back to main window"), I::Panes).tip(tr_const!("Puts the page back into the main window")),
     d(C::MainWorkingWindow, "main_working_window", tr_const!("Main working window"), I::Pin)
@@ -804,7 +804,7 @@ pub static ALL: &[Def] = &[
     d(C::Shortcuts, "shortcuts", tr_const!("Keyboard shortcuts…"), I::Keyboard),
     d(C::CustomizeRibbon, "customize_ribbon", tr_const!("Customize the ribbon…"), I::Settings),
     // ---------------------------------------------------------------- panes
-    d(C::PagesPane, "pages_pane", tr_const!("Pages"), I::File).nav(LeftTab::Pages),
+    d(C::PagesPane, "pages_pane", tr_const!("Pages"), I::Pages).nav(LeftTab::Pages),
     d(C::DevicesPane, "devices_pane", tr_const!("Devices"), I::Device).nav(LeftTab::Devices),
     d(C::ConnectionsPane, "connections_pane", tr_const!("Connections"), I::Wire).nav(LeftTab::Connections),
     d(C::CablesPane, "cables_pane", tr_const!("Cables"), I::Cable).nav(LeftTab::Cables),
@@ -907,11 +907,11 @@ pub static ALL: &[Def] = &[
     d(C::Legal, "legal", tr_const!("Legal and privacy"), I::Info).tip(tr_const!("Legal notice of the operator, disclaimer and privacy notice")),
     d(C::ReportBug, "report_bug", tr_const!("Report a bug…"), I::Bug)
         .tip(tr_const!("Describe a problem with a screenshot and the technical details and open it as a new issue on GitHub")),
-    d(C::CheckForUpdates, "check_for_updates", tr_const!("Check for updates"), I::Download)
+    d(C::CheckForUpdates, "check_for_updates", tr_const!("Check for updates"), I::UpdateCheck)
         .tip(tr_const!("Looks for a new release of OpenECraft on GitHub; Settings › Updates decides whether it is installed in the background")),
-    d(C::InstallUpdate, "install_update", tr_const!("Restart and update"), I::Download)
+    d(C::InstallUpdate, "install_update", tr_const!("Restart and update"), I::UpdateRestart)
         .tip(tr_const!("Closes OpenECraft, installs the downloaded update and starts it again")),
-    d(C::DownloadUpdate, "download_update", tr_const!("Install update"), I::Download)
+    d(C::DownloadUpdate, "download_update", tr_const!("Install update"), I::UpdateInstall)
         .tip(tr_const!("Downloads the new release of OpenECraft, checks it and installs it")),
     d(C::SkipUpdate, "skip_update", tr_const!("Skip this version"), I::Close)
         .tip(tr_const!("Does not offer this release of OpenECraft again; a newer one is offered as before")),
@@ -992,7 +992,7 @@ pub static ALL: &[Def] = &[
     d(C::LayoutRoomPenetration, "layout_room_penetration", tr_const!("Wall penetration"), I::Circle)
         .toggle()
         .tip(tr_const!("Wall penetration: cables, tubes and pipes pass through it into the room behind the wall; click on an outer wall in the floor plan or in the view of the wall")),
-    d(C::LayoutRoomEntry, "layout_room_entry", tr_const!("Building entry"), I::Download)
+    d(C::LayoutRoomEntry, "layout_room_entry", tr_const!("Building entry"), I::BuildingEntry)
         .toggle()
         .tip(tr_const!("Building entry: the supply cable, the water main and other lines from outside come into the building through it; click on an outer wall in the floor plan or in the view of the wall")),
     d(C::LayoutRackPart, "layout_rack_part", tr_const!("19-inch part"), I::Device)
@@ -1066,15 +1066,15 @@ pub static ALL: &[Def] = &[
     d(C::LayoutFit, "layout_fit", tr_const!("Fit"), I::Fit),
     d(C::LayoutNcData, "layout_nc_data", tr_const!("NC data"), I::Drill).menu().tip(tr_const!("Drilling pattern of the face shown as DXF, DWG or CSV")),
     d(C::LayoutReports, "layout_reports", tr_const!("Panel wiring report"), I::Report),
-    d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::FileNew),
-    d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::FileNew),
-    d(C::LayoutModelViewPage, "layout_model_view_page", tr_const!("New model view page"), I::FileNew),
+    d(C::LayoutMountingPage, "layout_mounting_page", tr_const!("New mounting layout page"), I::MountingPageNew),
+    d(C::LayoutDrillingPage, "layout_drilling_page", tr_const!("New drilling pattern page"), I::DrillingPageNew),
+    d(C::LayoutModelViewPage, "layout_model_view_page", tr_const!("New model view page"), I::ModelViewPageNew),
     d(C::ModelViewSection, "model_view_section", tr_const!("Section view on or off"), I::Cut).toggle(),
     d(C::ModelViewExplode, "model_view_explode", tr_const!("Exploded view on or off"), I::Distribute).toggle(),
     // ---------------------------------------------------------------- wiring
     d(C::WiringMode, "wiring_mode", tr_const!("Wiring"), I::Wiring).toggle(),
     d(C::MountingMode, "mounting_mode", tr_const!("Mounting"), I::Mounting).toggle(),
-    d(C::WiringExport, "wiring_export", tr_const!("Export CSV"), I::Download),
+    d(C::WiringExport, "wiring_export", tr_const!("Export CSV"), I::TableExport),
     d(C::TabletMode, "tablet_mode", tr_const!("Tablet mode"), I::Tablet).toggle().tip(tr_const!("Larger texts and buttons for a touch screen at the workbench")),
     // ---------------------------------------------------------------- simulation
     d(C::SimulationRun, "simulation_run", tr_const!("Run"), I::Play)
@@ -1087,7 +1087,7 @@ pub static ALL: &[Def] = &[
     d(C::SimulationSpeed, "simulation_speed", tr_const!("Simulation speed"), I::Clock)
         .menu()
         .tip(tr_const!("How fast the time of the simulation runs: slower to watch relays and timers")),
-    d(C::SimulationExport, "simulation_export", tr_const!("Export"), I::Download)
+    d(C::SimulationExport, "simulation_export", tr_const!("Export"), I::SimulationExport)
         .menu()
         .tip(tr_const!("Saves the pages in the simulated state, the timing diagram or the recorded values")),
 ];

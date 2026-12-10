@@ -143,3 +143,19 @@ fn without_a_project_only_files_settings_and_help_run() {
     assert!(!pane_needs_project(Pane::Tool(ToolPane::Help)));
     assert!(!pane_needs_project(Pane::Tool(ToolPane::ProjectServer)));
 }
+
+#[test]
+fn commands_that_make_open_save_or_remove_something_have_their_own_icon() {
+    // A new page, an import or a save of one kind must not look like another kind.
+    let verbs = ["new_", "import_", "export_", "save", "delete", "copy", "check_for_updates", "install_update", "download_update"];
+    let mut seen: std::collections::HashMap<Icon, &Def> = Default::default();
+    let mut shared = Vec::new();
+    for d in ALL.iter().filter(|d| verbs.iter().any(|v| d.id.starts_with(v))) {
+        if let Some(other) = seen.insert(d.icon, d) {
+            if other.title != d.title {
+                shared.push(format!("{} and {} ({:?})", other.id, d.id, d.icon));
+            }
+        }
+    }
+    assert!(shared.is_empty(), "commands sharing an icon: {shared:#?}");
+}

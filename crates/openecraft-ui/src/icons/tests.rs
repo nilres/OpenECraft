@@ -84,3 +84,64 @@ fn the_close_button_reaches_the_corner_of_the_window() {
     assert_eq!(minimize.top(), 0.0);
     assert!(minimize.right() <= close.left() + 0.5, "{minimize:?} {close:?}");
 }
+
+#[test]
+fn pens_are_read() {
+    let pens = parse_pens("Fy 0 0 1 1 2 2 ; m 0 0 1 1 ; Mb 0 0 1 1 ; Dw 8 8 2 ; ck 8 8 2").unwrap();
+    let pens: Vec<Pen> = pens.into_iter().map(|(_, pen)| pen).collect();
+    assert_eq!(
+        pens,
+        [
+            Pen { tone: Tone::Amber, thin: false },
+            Pen { tone: Tone::Text, thin: true },
+            Pen { tone: Tone::Blue, thin: false },
+            Pen { tone: Tone::Background, thin: false },
+            Pen { tone: Tone::White, thin: true },
+        ]
+    );
+    // Fills have no stroke to thin, and unknown colours are refused.
+    assert_eq!(parse_pens("f 0 0 1 1 2 2"), None);
+    assert_eq!(parse_pens("d 8 8 2"), None);
+    assert_eq!(parse_pens("Mz 0 0 1 1"), None);
+}
+
+#[test]
+fn disabled_icons_have_no_accent_colours() {
+    let color = Color32::from_gray(120);
+    let background = Color32::from_gray(30);
+    let rect = Rect::from_min_size(Pos2::ZERO, Vec2::splat(24.0));
+    let colors = |accents| {
+        let mut out = std::collections::BTreeSet::new();
+        for shape in shapes_in(rect, Icon::PageDelete, Ink { color, background, accents }) {
+            match shape {
+                Shape::Path(p) => {
+                    if let egui::epaint::ColorMode::Solid(c) = p.stroke.color {
+                        out.insert(c.to_array());
+                    }
+                    out.insert(p.fill.to_array());
+                }
+                Shape::Circle(c) => {
+                    out.insert(c.fill.to_array());
+                    out.insert(c.stroke.color.to_array());
+                }
+                Shape::Mesh(m) => {
+                    out.extend(m.vertices.iter().map(|v| v.color.to_array()));
+                }
+                _ => {}
+            }
+        }
+        out.remove(&Color32::TRANSPARENT.to_array());
+        out
+    };
+    assert!(colors(true).contains(&Color32::from_rgb(0xE0, 0x45, 0x3F).to_array()), "the badge of delete is red");
+    let allowed = [color, color.gamma_multiply(0.09), background].map(|c| c.to_array());
+    assert!(colors(false).iter().all(|c| allowed.contains(c)), "{:?}", colors(false));
+}
+
+#[test]
+fn strokes_stay_about_a_point_wide() {
+    assert_eq!(stroke_width(15.0, false), 1.0);
+    assert!(stroke_width(15.0, true) < 1.0);
+    let large = stroke_width(24.0, false);
+    assert!(large > 1.0 && large < 1.5, "{large}");
+}
