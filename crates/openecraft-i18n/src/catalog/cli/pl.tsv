@@ -2,6 +2,7 @@
 (MCP server only)	(tylko serwer MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Trwa scalanie, rebase lub cherry-pick: najpierw je przerwij (git merge --abort, git rebase --abort lub git cherry-pick --abort), potem uruchom resolve_client_clash
 A name is given to the copy of one project only	Nazwę nadaje się tylko kopii jednego projektu
+A save of the project was stopped: the next open finishes it, check the files after that	Zapis projektu został przerwany: następne otwarcie go dokończy, sprawdź pliki potem
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Trwa scalanie squash, revert lub są jeszcze nie scalone pliki: najpierw to cofnij (git reset --merge lub git revert --abort), potem uruchom resolve_client_clash
 A template needs a name	Szablon musi mieć nazwę
 Access token for changes	Token dostępu do zmian
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Zmienia numer artykułu na serwerze artykułów
 Check scheme file (JSON)	Plik schematu kontroli (JSON)
 Check-in comment	Komentarz do zaewidencjonowania
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Sprawdza pliki folderu projektu lub projektu podzielonego i podaje każdy problem z plikiem i wierszem: pliki, które nie są poprawnym JSON lub zawierają obie strony konfliktu scalania git, ID błędne lub użyte dwa razy, klucze występujące więcej niż raz, odwołania do obiektów, których nie ma w plikach, ID numeru klienta bez jego pliku w data/clients/ oraz rekordy w innym pliku niż ten, który wskazuje ich klucz lub ID. Kończy się błędem, jeśli jakieś są, i podaje je jako JSON w ostatnim wierszu
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Numer klienta {} wzięły dwie kopie robocze, komputerów {} i {}: przerwij scalanie, uruchom resolve_client_clash w kopii jednej z tych dwóch gałęzi i zatwierdź, potem scal ponownie (scalanie, nie rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stoi tylko przed serwerem części OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapowanie kolumn {field code: column name} (dodawane do mapowania profilu)
@@ -217,6 +219,7 @@ Password of the Vault user	Hasło użytkownika Vault
 Password of the user	Hasło użytkownika
 Path of the file in the project (%P of git): its name says how it is merged	Ścieżka pliku w projekcie (%P w git): jego nazwa określa sposób scalania
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Odtwarza kroki w symulacji otwartego projektu i zwraca ich wyniki oraz stan po nich. Pierwsze wywołanie uruchamia symulację w stanie spoczynku, każde kolejne kontynuuje od miejsca, w którym zakończyło się poprzednie; zmiany w projekcie są widoczne, gdy symulacja zostanie uruchomiona od nowa
+Problems in the files of the project ({}):\n{}	Problemy w plikach projektu ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Główna grupa produktów: Electrical, Fluid, Mechanics lub Process
 Profile whose column mapping is used	Profil, którego mapowanie kolumn jest używane
 Project database file (JSON)	Plik bazy danych projektów (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Terminy wyszukiwania, 
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Przeszukuje elementy magazynu Vault (numer, tytuł, rewizja, stan cyklu życia, numer artykułu)
 Segment path (default: all segments)	Ścieżka segmentu (domyślnie: wszystkie segmenty)
 Server URL, e.g. http://127.0.0.1:8090	Adres URL serwera, np. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Ustawia ustawienie dla każdego projektu na tym komputerze: w pliku ustawień użytkownika, stanowiska lub firmy (OPENECRAFT_COMPANY_SETTINGS); własna wartość projektu ma pierwszeństwo
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Ustawia ustawienie dla każdego projektu na tym komputerze: w pliku ustawień użytkownika, stanowiska lub firmy (OPENECRAFT_COMPANY_SETTINGS); własna wartość projektu ma pierwszeństwo, z wyjątkiem ustawień tego komputera
 Sets the parts server (URL and access token, or user and password) and shows its state	Ustawia serwer artykułów (URL i token dostępu lub użytkownik i hasło) i wyświetla jego stan
 Settings scheme file (JSON)	Plik schematu ustawień (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Pokazuje plik folderu projektu lub projektu podzielonego z nazwą po każdym ID obiektu (oznaczenie urządzenia i kabla, nazwa strony, numer przewodu, oznaczenie struktury)
@@ -375,5 +378,6 @@ wire {} on page {}	przewód {} na stronie {}
 {} is no project folder or split project	{} nie jest folderem projektu ani projektem podzielonym
 {} is not a device of the circuit	{} nie jest urządzeniem obwodu
 {} on page {}	{} na stronie {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} został zapisany przez starszą wersję: otwórz go w edytorze lub wierszu poleceń, zapisz raz, a potem sprawdź jego pliki
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} został zapisany przez starszą wersję: otwórz go w edytorze lub wierszu poleceń i zapisz raz, a następnie uruchom fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktów, zachowano wartości tej strony: {}

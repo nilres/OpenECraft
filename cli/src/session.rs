@@ -5,6 +5,8 @@
 use crate::parts_server::{Http, Server};
 use crate::vault::Vault;
 use openecraft_core::archive::{self, Conversion};
+use openecraft_api::output::Files;
+use openecraft_api::params::Args;
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
 use openecraft_core::engine::{self, Op};
@@ -67,6 +69,8 @@ pub struct Session {
     /// or a save that met changes of another program found them (a git merge or pull): the
     /// project data is to be checked.
     pub changed: Vec<String>,
+    /// Warnings for the answer of the tool that runs ([`Session::take_warnings`]).
+    warnings: Vec<String>,
     pub server: Server,
     pub vault: Vault,
     /// Built-in plugins; the command line adds the external ones (see `main`).
@@ -111,6 +115,7 @@ impl Session {
             queries: QueryDb::default(),
             older: None,
             changed: Vec::new(),
+            warnings: Vec::new(),
             server,
             vault,
             plugins,
@@ -160,6 +165,9 @@ impl Session {
         let r = f(prj);
         fixups(prj, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
+            if let Some(reason) = refused(h, prj, command) {
+                return Err(reason);
+            }
             with_origin(h, origin, |h| h.track_as(prj, true, command));
         }
         Ok(r)
@@ -174,6 +182,9 @@ impl Session {
         let (mut next, r) = build(prj)?;
         fixups(&mut next, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
+                return Err(reason);
+            }
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
             // The ops are all that differs from the committed project.
             let done = ops.is_empty() || with_origin(h, origin, |h| {
@@ -194,10 +205,24 @@ impl Session {
         self.history.iter().flat_map(|h| h.log().entries()).filter(|e| e.kind == engine::Kind::Do).map(|e| (e.txn.origin, e.txn.command.clone())).collect()
     }
 
-    /// The plugins and the open project, for the tools of `openecraft_api::output`;
-    /// their writes are found by comparison like those of `legacy_mut`.
-    pub fn plugins_and_project(&mut self) -> (&Plugins, Option<&mut Project>) {
-        (&self.plugins, self.project.as_mut())
+    /// Runs a tool of `openecraft_api::output` on a copy of the open project: what it changed is one undo step named
+    /// after it ([`Session::edit_typed`]), a failure changes nothing. A tool that only reads makes no step; without a
+    /// project the tool gets none.
+    pub fn run_output(&mut self, tool: &openecraft_api::output::Tool, args: &Args, files: &mut dyn Files) -> Result<serde_json::Value, String> {
+        // A tool that only reads gets the project itself, no copy.
+        if openecraft_api::output::effect_of(tool, args.0) == openecraft_api::Effect::Read {
+            return (tool.run)(&self.plugins, self.project.as_mut(), args, files);
+        }
+        let Some(prj) = &self.project else { return (tool.run)(&self.plugins, None, args, files) };
+        let mut next = prj.clone();
+        let value = (tool.run)(&self.plugins, Some(&mut next), args, files)?;
+        // A file the tool wrote stays written: a step that cannot be recorded is a warning then, not a failure.
+        let wrote = tool.params.iter().any(|p| p.name == "path");
+        match self.edit_typed(tool.name, |_| Ok((next, ()))) {
+            Err(e) if wrote => self.warnings.push(e),
+            done => done?,
+        }
+        Ok(value)
     }
 
     /// Replaces the project. `path` is the file it was read from (counts as saved).
@@ -327,16 +352,21 @@ impl Session {
     /// Saves to `path`, or to the file of the project. Returns the file.
     pub fn save(&mut self, path: Option<&str>) -> Result<PathBuf, String> {
         self.forget_parts_index();
-        self.legacy_mut()?.sync_device_ids();
+        // Devices placed in any way get their hidden id in the file: on a copy, which becomes the project once it is
+        // written. A project whose devices all have their ids is written as it is.
+        let synced = match self.project()?.complete() {
+            std::borrow::Cow::Owned(prj) => Some(prj),
+            std::borrow::Cow::Borrowed(_) => None,
+        };
         let no_file = || match &self.archive {
             Some(a) => tr_fmt!("{} is an archive: pass a path to save the project as a project file", a.display()),
             None => tr("The project has no file yet: pass a path").to_string(),
         };
         let path = path.map(PathBuf::from).or_else(|| self.path.clone()).ok_or_else(no_file)?;
         self.keep_original(&path)?;
-        let prj = self.project.as_ref().ok_or_else(no_project)?;
+        let prj = synced.as_ref().or(self.project.as_ref()).ok_or_else(no_project)?;
         // The record of the counter before the files that hold the new ids: without it they are not written.
-        self.keep_counter()?;
+        self.keep_counter_of(prj)?;
         if layout::is_manifest(&path) {
             // A new manifest makes a folder of its own: `create` refuses one with other files in it.
             let (path, saved) = if path.is_file() {
@@ -356,8 +386,8 @@ impl Session {
                 self.replace_tracked(project, Some(path.clone()), None);
                 self.changed = changed;
             } else {
+                self.written(synced);
                 self.changed.clear();
-                self.saved = self.project.clone();
                 self.path = Some(path.clone());
                 self.work_on_copy();
             }
@@ -369,25 +399,31 @@ impl Session {
                 archive::refuse_newer_file(&bytes)?;
             }
             std::fs::write(&path, prj.to_json()).map_err(|e| tr_fmt!("Cannot write {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-            self.saved = Some(prj.clone());
+            self.written(synced);
             self.path = Some(path.clone());
             // A project file: no folder that could be a copy.
             self.copies.check(Some(&path));
             return Ok(path);
         }
         let saved = folder::save_tracked(&path, prj, &mut self.tracked)?;
-        if saved.foreign > 0 {
-            // Another program changed files of the folder meanwhile (git): they were
-            // kept and are taken over into the project and its undo steps, which
-            // must not take back the changes of others.
+        // Another program changed files of the folder meanwhile (git): they were
+        // kept and are taken over into the project and its undo steps, which
+        // must not take back the changes of others. Read before the ids are a step: a failure records none.
+        let foreign = if saved.foreign > 0 {
             let names = self.tracked.as_ref().map(|t| t.foreign().clone()).unwrap_or_default();
             let (disk, _, tracked) = folder::open_tracked(&path)?;
+            Some((names, disk, tracked))
+        } else {
+            None
+        };
+        self.written(synced);
+        if let Some((names, disk, tracked)) = foreign {
             if let (Some(history), Some(prj)) = (&mut self.history, &mut self.project) {
                 history.rebase(prj, |p| openecraft_core::storage::take_over(p, &disk, &names));
             }
             self.tracked = Some(tracked);
+            self.saved = self.project.clone();
         }
-        self.saved = self.project.clone();
         self.path = Some(path.clone());
         self.work_on_copy();
         Ok(path)
@@ -487,10 +523,35 @@ impl Session {
 
     /// Keeps the counter of a working copy in the computer's record.
     fn keep_counter(&self) -> Result<(), String> {
-        match (&self.working, &self.project) {
-            (Some((key, _)), Some(prj)) => working_copy::keep_here(prj, key),
-            _ => Ok(()),
+        self.project.as_ref().map_or(Ok(()), |prj| self.keep_counter_of(prj))
+    }
+
+    /// Keeps the counter of `prj`, the open project as it is to be written, in the computer's record.
+    fn keep_counter_of(&self, prj: &Project) -> Result<(), String> {
+        match &self.working {
+            Some((key, _)) => working_copy::keep_here(prj, key),
+            None => Ok(()),
         }
+    }
+
+    /// The project was written: as `synced`, the open project with the ids its devices got for the file, or as it is
+    /// (`None`). The ids are a step of their own, which undo takes back alone; a step that cannot be recorded leaves
+    /// the save standing, with a warning. Keeps what was written as saved.
+    fn written(&mut self, synced: Option<Project>) {
+        let Some(prj) = synced else {
+            self.saved = self.project.clone();
+            return;
+        };
+        self.saved = Some(prj.clone());
+        if let Err(e) = self.edit_typed("sync_device_ids", |_| Ok((prj, ()))) {
+            self.warnings.push(e);
+        }
+    }
+
+    /// The warnings of the last tool for its answer: a change of the project that could not be recorded after a file was
+    /// written, or pages of report blocks that could not follow a command.
+    pub fn take_warnings(&mut self) -> Vec<String> {
+        std::mem::take(&mut self.warnings)
     }
 
     /// [`PartQuery::search`] of the parts of the open project and the built-in catalog, with
@@ -540,31 +601,42 @@ impl Session {
 
     /// Runs a command of a plugin on the open project as one transaction of the history
     /// (see [`Plugins::run_txn`]): the change is one undo step, a failure changes nothing.
-    /// A command that needs no project runs on an empty one while none is open.
+    /// A command that needs no project runs on an empty one while none is open. Report blocks that follow the project get
+    /// pages for the rows the command added or removed, in its undo step.
     pub fn run_command(&mut self, command: &openecraft_api::Command, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
-        let sync_ids = self.path.as_deref().is_some_and(layout::is_manifest);
+        let sync_ids = self.is_folder();
         let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else {
             if command.needs_project {
                 return Err(no_project());
             }
             return (command.run)(&mut Project::default(), &openecraft_api::params::Args(args));
         };
+        let before = h.state();
         let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
+        let after = self.history.as_ref().map(History::state);
+        // A follow that cannot be a step leaves the command's step as it is; the answer warns.
+        if let Err(e) = self.follow_report_blocks() {
+            self.warnings.push(e);
+        }
+        // The pages that follow join the step of the command; after a command that changed nothing they stay a step of their own.
+        if let Some(h) = self.history.as_mut().filter(|h| after != Some(before) && Some(h.state()) != after) {
+            h.join_last();
+        }
         Ok(value)
     }
 
-    /// Report blocks that follow the project get pages for the rows added or removed, in
-    /// the undo step of the command that moved the rows.
-    pub fn follow_report_blocks(&mut self) -> Result<(), String> {
+    /// Report blocks that follow the project get pages for the rows added or removed: a step of their own, which
+    /// [`Session::run_command`] joins to the command's.
+    fn follow_report_blocks(&mut self) -> Result<(), String> {
         if !self.project()?.report_blocks.iter().any(|b| b.auto) {
             return Ok(());
         }
         let an = self.analysis()?;
-        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
-        if openecraft_core::report_blocks::follow(prj, &an) > 0 {
-            h.amend(prj);
-        }
-        Ok(())
+        self.edit_typed("follow_report_blocks", |prj| {
+            let mut next = prj.clone();
+            openecraft_core::report_blocks::follow(&mut next, &an);
+            Ok((next, ()))
+        })
     }
 
     /// Puts back the project as it was before a failed tool (no undo step).
@@ -574,16 +646,22 @@ impl Session {
         }
     }
 
-    /// Makes the changes of a tool one undo step.
-    pub fn commit(&mut self) {
+    /// Makes the changes of the tool `command` one undo step; a change of a protected object or device
+    /// (roadmap 2.36) is taken back and its reason given.
+    pub fn commit(&mut self, command: &str) -> Result<(), String> {
         let folder = self.is_folder();
         if let Some(prj) = &mut self.project {
             fixups(prj, folder, self.history.as_ref());
         }
-        if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
-            h.track(prj, true);
+        let mut result = Ok(());
+        if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
+            match refused(h, prj, command) {
+                Some(reason) => result = Err(reason),
+                None => _ = h.track(prj, true),
+            }
         }
         self.write_folder();
+        result
     }
 
     pub fn can_undo(&self) -> bool {
@@ -598,18 +676,25 @@ impl Session {
     pub fn undo(&mut self) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
-        h.undo(prj);
+        let refused = h.undo(prj);
         self.write_folder();
-        Ok(can)
+        refused.map_or(Ok(can), Err)
     }
 
     pub fn redo(&mut self) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_redo();
-        h.redo(prj);
+        let refused = h.redo(prj);
         self.write_folder();
-        Ok(can)
+        refused.map_or(Ok(can), Err)
     }
+}
+
+/// Why the change of `prj` since the last step, made by `command`, is refused; `prj` is then put back to the committed project.
+fn refused(h: &History, prj: &mut Project, command: &str) -> Option<String> {
+    let reason = openecraft_core::model::protection::refused(h.committed(), prj, command)?;
+    *prj = h.committed().clone();
+    Some(reason)
 }
 
 /// Reads a project file, the index of a split project or an archive (`true`), only to read

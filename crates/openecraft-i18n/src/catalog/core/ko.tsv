@@ -18,6 +18,8 @@
 7 · Revisions, review and change requests	7 · 개정, 검토 및 변경 요청
 8 · Control cabinets in a line-up	8 · 나란히 배치된 제어반
 9 · Electrical room	9 · 전기실
+A corner of the region is no finite number	영역의 꼭짓점이 유한한 수가 아닙니다
+A corner of the region lies more than {} mm from the origin	영역의 꼭짓점이 원점에서 {} mm를 넘게 떨어져 있습니다
 A device tag must not be empty	장치 태그는 비워 둘 수 없습니다
 A harness or a cable accessory shows a tag other than the name of its device	하네스 또는 케이블 부속품이 장치 이름과 다른 태그를 표시합니다
 A let line is a variable, not an element	let 줄은 요소가 아니라 변수입니다
@@ -27,6 +29,9 @@ A name expected instead of {}	{} 대신 이름이 필요합니다
 A pipe run turns at right angles	배관 경로는 직각으로 꺾입니다
 A plot boundary has at least three corners	부지 경계에는 꼭짓점이 3개 이상 있어야 합니다
 A port cannot be connected to itself	포트는 자신에게 연결할 수 없습니다
+A region cannot belong to a model option	영역은 모델 옵션에 속할 수 없습니다
+A region has at most {} corners	영역의 꼭짓점은 최대 {}개입니다
+A region needs at least 3 corners	영역에는 최소 3개의 꼭짓점이 필요합니다
 A room goes before or after another room	방은 다른 방의 앞이나 뒤로만 이동할 수 있습니다
 A room needs at least four walls	방에는 벽이 4개 이상 필요합니다
 A section number consists of letters and digits and does not start with 0	구역 번호는 문자와 숫자로 이루어지며 0으로 시작하지 않습니다
@@ -78,6 +83,7 @@ Ammeter	전류계
 Ammeter, reactive current	전류계, 무효 전류
 Ampere	암페어
 Ampere-hour meter	암페어시 계량기
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	클라이언트 {}의 ID이지만 파일 {}이(가) 없습니다 (파일에 있는 이 클라이언트의 ID 수: {})
 An address expected instead of {}	{} 대신 주소가 필요합니다
 An enclosure or panel item shows a tag other than the name of its device	외함 또는 패널 항목이 장치 이름과 다른 태그를 표시합니다
 An option cannot hide all pages	옵션으로 모든 페이지를 숨길 수는 없습니다
@@ -203,6 +209,7 @@ Cam profile switch NC	캠 프로파일 스위치 b접점
 Cam profile switch NO	캠 프로파일 스위치 a접점
 Cam switch NC	캠 스위치 b접점
 Cam switch NO	캠 스위치 a접점
+Cannot be read at this line	이 줄에서 읽을 수 없습니다
 Cannot delete {}: {}	{}을(를) 삭제할 수 없음: {}
 Cannot read the DWG file: {}	DWG 파일을 읽을 수 없습니다: {}
 Cannot read the position switch: {}	위치 스위치를 읽을 수 없습니다: {}
@@ -470,6 +477,7 @@ Document number	문서 번호
 Document reference	문서 참조
 Documentation language	문서 언어
 Does not match	일치하지 않음
+Does not parse as JSON: {}	올바른 JSON이 아닙니다: {}
 Door (front view)	도어(정면도)
 Door and walls	도어 및 벽
 Door handle and document holder	도어 손잡이 및 도면 보관함
@@ -738,6 +746,7 @@ Hinged right, opens outwards	오른쪽 경첩, 바깥쪽으로 열림
 Hip roof	모임지붕
 Hold-up time	정전 유지 시간
 Holding power	유지 전력
+Holds both sides of a merge conflict of git	git 병합 충돌의 양쪽 내용을 담고 있습니다
 Horizontal, above the floor	수평, 바닥 위
 Horizontal, below the ceiling	수평, 천장 아래
 Horn (NFPA)	경음기(NFPA)
@@ -843,6 +852,7 @@ Invalid property key: {}	잘못된 속성 키: {}
 Inverter / charger	인버터 / 충전기
 Inverter DC/AC	인버터 DC/AC
 Inverter, DC/DC converter, charge controller	인버터, DC/DC 컨버터, 충전 컨트롤러
+Is UTF-16: save the file as UTF-8	UTF-16입니다: 파일을 UTF-8로 저장하십시오
 Isolating and switching devices in the right places	분리 및 개폐 장치가 올바른 위치에 있음
 Item	항목
 Item ID	품목 ID
@@ -1078,6 +1088,12 @@ NO contact, on-delay KT (GOST)	a접점, 온 딜레이 KT(GOST)
 NO contact, on-delay TLR (JIS)	a접점, 온 딜레이 TLR(JIS)
 NO contact, timed closing (NFPA)	a접점, 지연 닫힘(NFPA)
 Nailboard {}	네일보드 {}
+Names building level {}, which the files do not have	파일에 없는 층 {}을(를) 가리킵니다
+Names enclosure {}, which the files do not have	파일에 없는 외함 {}을(를) 가리킵니다
+Names panel item {}, which the files do not have	파일에 없는 패널 항목 {}을(를) 가리킵니다
+Names section {}, which the files do not have	파일에 없는 구역 {}을(를) 가리킵니다
+Names structure identifier row {}, which the files do not have	파일에 없는 구조 식별자 행 {}을(를) 가리킵니다
+Names {}, which the files do not have	파일에 없는 {}을(를) 가리킵니다
 Network (m)	네트워크(m)
 Neutral (N)	중성선(N)
 Neutral and protective conductors identified	중성선과 보호 도체 표시됨
@@ -1100,7 +1116,6 @@ No reference drawing {} on the page	페이지에 참조 도면 {}이(가) 없습
 No routed wire, cable or tube {}	배선된 전선, 케이블 또는 튜브 {} 없음
 No segment template named {}	이름이 {}인 세그먼트 템플릿이 없습니다
 No subproject {}	하위 프로젝트 {}이(가) 없습니다
-No such object: {}	해당 개체가 없습니다: {}
 No such page or level	해당 페이지 또는 층이 없습니다
 No such reference drawing on the page	페이지에 해당 참조 도면이 없습니다
 No surge protective device at the supply (IEC 60364-4-44)	전원 공급부에 서지 보호 장치가 없습니다(IEC 60364-4-44)
@@ -1130,6 +1145,7 @@ Not actuated	작동 안 됨
 Not an Excel workbook (.xlsx)	Excel 통합 문서(.xlsx)가 아닙니다
 Not connected	연결되지 않음
 Not in the single-line diagram	단선도에 없음
+Not of the form the reader takes: {}	읽기가 받아들이는 형식이 아닙니다: {}
 Number of NC contacts	b접점 수
 Number of NO contacts	a접점 수
 Number of changeover contacts	c접점 수
@@ -1248,7 +1264,6 @@ Page / column (3.4.1)	페이지 / 열(3.4.1)
 Page designation	페이지 식별자
 Page designation (=A1+CAB1&EFS)	페이지 식별자(=A1+CAB1&EFS)
 Page name	페이지 이름
-Page name as shown by list_pages (default: all pages)	list_pages에 표시되는 페이지 이름(기본값: 모든 페이지)
 Page number	페이지 번호
 Page order	페이지 순서
 Page property of the property database (by key)	속성 데이터베이스의 페이지 속성(키 기준)
@@ -1259,6 +1274,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	페이�
 Page {} is released: it cannot be changed	페이지 {}이(가) 릴리스되었습니다. 변경할 수 없습니다
 Page {} is released: unlock it to rename its devices	페이지 {}이(가) 릴리스되었습니다. 장치 이름을 바꾸려면 잠금을 해제하십시오
 Page {} shows an enclosure that no longer exists	{} 페이지에 더 이상 존재하지 않는 외함이 표시됩니다
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	페이지 {}: 페이지, 구조 박스 또는 영역의 구조 식별자가 행 {}을(를) 가리키지만 파일에 없습니다: 다시 설정하십시오
 Page {}: its enclosure no longer exists	페이지 {}: 해당 외함이 더 이상 없습니다
 Page {}: mounting layout pages stay in the main project	{} 페이지: 패널 레이아웃 페이지는 주 프로젝트에 남습니다
 Page {}: pages of the panel layout and of buildings stay in their project	{} 페이지: 패널 레이아웃 및 건물 페이지는 해당 프로젝트에 남습니다
@@ -1495,6 +1511,14 @@ Redline	레드라인
 Redundancy	이중화
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	참조 도면(이름 또는 ID): 그것을 가진 페이지를 해당 페이지의 좌표로, 다른 공종이 외부 참조로 가져갈 수 있도록
 Reference to another page	다른 페이지에 대한 참조
+Region	영역
+Region {} and structure box {} on page {} overlap without one lying inside the other	영역 {}과(와) 구조 박스 {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
+Region {} on page {} encloses no area	페이지 {1}의 영역 {0}이(가) 면적을 둘러싸지 않습니다
+Region {} on page {} has a corner more than {} mm from the origin	페이지 {1}의 영역 {0}에 원점에서 {2} mm를 넘게 떨어진 꼭짓점이 있습니다
+Region {} on page {} has a corner that is no finite number	페이지 {1}의 영역 {0}에 유한한 수가 아닌 꼭짓점이 있습니다
+Region {} on page {} has fewer than 3 corners	페이지 {1}의 영역 {0}의 꼭짓점이 3개 미만입니다
+Region {} on page {} has more than {} corners	페이지 {1}의 영역 {0}의 꼭짓점이 {2}개를 넘습니다
+Regions {} and {} on page {} overlap without one lying inside the other	영역 {}과(와) {}(페이지 {})이(가) 서로 포함하지 않고 겹칩니다
 Relay / contactor coil	릴레이 / 접촉기 코일
 Relay coil (NFPA)	릴레이 코일(NFPA)
 Relay coil K (GOST)	릴레이 코일 K(GOST)
@@ -1515,6 +1539,7 @@ Relays, contactors	릴레이, 접촉기
 Released pages cannot be deleted	릴리스된 페이지는 삭제할 수 없습니다
 Remote I/O	원격 I/O
 Remote I/O {} has no controller	원격 I/O {}에 컨트롤러가 없습니다
+Reopen the last project at start	시작할 때 마지막 프로젝트 다시 열기
 Replace needs the text to find	바꾸기에는 찾을 텍스트가 필요합니다
 Replacement part number	대체 부품 번호
 Report form	보고서 양식
@@ -1722,6 +1747,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	시작일
 Starting current ratio	기동 전류비
 Starting torque	기동 토크
+Starts with a byte order mark: save the file as UTF-8 without one	바이트 순서 표시로 시작합니다: 표시 없는 UTF-8로 파일을 저장하십시오
 State of the project: draft, in review, approved, released	프로젝트 상태: 초안, 검토 중, 승인됨, 릴리스됨
 Station 10: feeding	스테이션 10: 공급
 Station 20: assembly	스테이션 20: 조립
@@ -1832,6 +1858,7 @@ Text file	텍스트 파일
 Texts of symbols that show a parameter of the placed symbol	배치된 심볼의 매개 변수를 표시하는 심볼 텍스트
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 매크로 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The DXF file contains nothing that can be imported	DXF 파일에 가져올 수 있는 내용이 없습니다
+The ID {} ({}) is used more than once	ID {} ({})이(가) 두 번 이상 사용되었습니다
 The PDF has no pages that can be read	PDF에 읽을 수 있는 페이지가 없습니다
 The PLC has no input or output {}	PLC에 입력 또는 출력 {}이(가) 없습니다
 The answer is OK, Not OK or Not applicable, not {}	답은 OK, 불합격 또는 해당 없음이어야 합니다. {}은(는) 아닙니다
@@ -1858,6 +1885,7 @@ The embedded copy of the reference drawing is damaged	참조 도면의 포함된
 The embedded document {} is damaged	포함된 문서 {}이(가) 손상되었습니다
 The file is damaged or not a project of Elektroplanung	파일이 손상되었거나 Elektroplanung 프로젝트가 아닙니다
 The file is empty	파일이 비어 있습니다
+The file is named after client {}, which has no file {}	파일 이름은 클라이언트 {}을(를) 따르지만 파일 {}이(가) 없습니다
 The first column must be Key	첫 번째 열은 Key여야 합니다
 The first value of a variable has to be a constant	변수의 초기값은 상수여야 합니다
 The folder {} already holds the project {}: a split project needs a folder of its own	폴더 {}에 이미 프로젝트 {}이(가) 있습니다. 분할 프로젝트에는 전용 폴더가 필요합니다
@@ -1865,6 +1893,8 @@ The format ended with an error	형식이 오류로 종료되었습니다
 The formula ends too early	수식이 너무 일찍 끝납니다
 The function definition needs a key and a name	기능 정의에는 키와 이름이 필요합니다
 The item is no frame in an opening of a side wall	이 항목은 측벽 개구부에 있는 프레임이 아닙니다
+The key {} is no ID of the form client.counter	키 {}은(는) client.counter 형식의 ID가 아닙니다
+The key {} is written more than once	키 {}이(가) 두 번 이상 있습니다
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	평면도에서 {}(으)로 그려진 장치의 종류: 방에서는 장치 연결 상자로 배치됩니다
 The last page cannot be deleted	마지막 페이지는 삭제할 수 없습니다
 The letter code scheme needs a name	문자 코드 스키마에 이름이 필요합니다
@@ -1877,17 +1907,24 @@ The next free id is already in use	다음 사용 가능한 ID가 이미 사용 �
 The operation journal cannot be written ({}): {}	작업 저널을 쓸 수 없습니다({}): {}
 The operation journal stopped: its lines are not written	작업 저널이 중지되었습니다: 해당 줄이 기록되지 않았습니다
 The option needs a name	옵션에는 이름이 필요합니다
+The outline of region {} on page {} crosses itself	페이지 {1}의 영역 {0}의 윤곽이 자기 자신과 교차합니다
+The outline of the region crosses itself	영역의 윤곽이 자기 자신과 교차합니다
+The outline of the region encloses no area	영역의 윤곽이 면적을 둘러싸지 않습니다
+The page has no ID	페이지에 ID가 없습니다
 The page needs a number	페이지에는 번호가 필요합니다
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{}의 페이지가 가득 찼습니다: 3로 회로의 다음 스위치는 같은 페이지에 그려야 합니다
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	페이지 템플릿 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The page {} belongs in {}	페이지 {}은(는) {}에 있어야 합니다
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	직접 그린 페이지와 해당 장치. 보고서 페이지, 드릴 패턴, 모델 뷰 없음
 The pages were changed after the submission; submit the revision again	제출 후 페이지가 변경되었습니다. 개정을 다시 제출하세요
 The part numbers {} differ only in case	부품 번호 {}은(는) 대소문자만 다릅니다
+The part {} belongs in {}	부품 {}은(는) {}에 있어야 합니다
 The plot boundary crosses itself	부지 경계가 자기 자신과 교차합니다
 The plot boundary encloses no area	부지 경계가 면적을 둘러싸지 않습니다
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	부지 경계가 다각형이 아닙니다: 자기 교차하거나 꼭짓점이 3개 미만입니다
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 프레임 {}은(는) 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	플롯 스타일 테이블은 표준 {}에서 왔습니다. 프로젝트 자체의 것을 변경하려면 표준에서 제거하거나 표준을 목록에서 제외하십시오
+The project does not open: {}	프로젝트를 열 수 없습니다: {}
 The project folder holds a backup of {}: {}	프로젝트 폴더에 {}의 백업이 있습니다: {}
 The project folder is too large for the daily backup (more than {} MB)	프로젝트 폴더가 너무 커서 일일 백업을 만들 수 없습니다({} MB 초과)
 The project has no panel layout	프로젝트에 패널 레이아웃이 없습니다
@@ -1899,6 +1936,8 @@ The project name must not start with a dot	프로젝트 이름은 마침표로 �
 The property needs a name	속성에는 이름이 필요합니다
 The protective measure is SELV, PELV, electrical separation or none, not {}	보호 조치는 SELV, PELV, 전기적 분리 또는 없음이어야 합니다. {}은(는) 아닙니다
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	나란히 연결된 두 개의 자립형 외함에 설치된 펌프장: 부스바 시스템, 레일과 덕트, 도어 장치와 손잡이, 필터 팬, 조명, PE 바, 케이블 글랜드, 케이블 통로, 외함 기후 계산, 덕트 충전율 및 3D 라우팅.
+The record of the key {} has the ID {}	키 {}의 레코드 ID는 {}입니다
+The record {} belongs in {}	레코드 {}은(는) {}에 있어야 합니다
 The reference drawing has no scale	참조 도면에 배율이 없습니다
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	레벨 2의 릴레이 회로를 장착 레벨이 두 개인 외함에 넣은 예: 장착 플레이트에 차단기와 단자대, 그 앞 스페이서 위의 판에 릴레이와 전용 장착 레일 및 케이블 덕트, 도어에 누름 버튼과 램프. 두 레벨 사이의 전선은 판을 돌아 3D로 배선되어 길이를 제공하고, 판에는 전용 드릴링 패턴이 있으며 스페이서는 장착 플레이트에 드릴링됩니다.
 The result of a format needs at least one part	형식의 결과에는 부분이 하나 이상 필요합니다
@@ -2271,12 +2310,15 @@ yellow	노랑
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}
 {} is declared twice	{}이(가) 두 번 선언되었습니다
 {} is defined twice	{}이(가) 두 번 정의됨
+{} is inside the region {} but has another structure	{}은(는) 영역 {} 안에 있지만 구조가 다릅니다
 {} is neither the protective device nor a device of the circuit of {}	{}은(는) 보호 장치도 아니고 {} 회로의 장치도 아닙니다
+{} is no ID: an ID is a whole number of a client and a counter	{}은(는) ID가 아닙니다: ID는 클라이언트와 카운터로 이루어진 정수입니다
 {} is no cabinet: only cabinets have mounting planes	{}은(는) 외함이 아님: 외함에만 장착면이 있음
 {} is no valid name: letters, digits and _, not starting with a digit	{}은(는) 올바른 이름이 아닙니다: 문자, 숫자 및 _만 사용할 수 있으며 숫자로 시작할 수 없습니다
 {} is not a busbar machine	{}은(는) 부스바 가공기가 아닙니다
@@ -2297,8 +2339,9 @@ yellow	노랑
 {} is selective to {} only up to {} A (short-circuit current {} A)	{0}은(는) {1}에 대해 {2} A까지만 선택 차단됩니다(단락 전류 {3} A)
 {} is used already	{}은(는) 이미 사용 중입니다
 {} is used before it is defined	{}이(가) 정의되기 전에 사용됩니다
-{} keeps its structure: its main functions lie in different structure boxes ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스에 있습니다({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{}의 구조가 유지됩니다: 주 기능이 서로 다른 구조 박스 또는 영역에 있습니다({})
 {} keeps its structure: {} exists already	{}의 구조가 유지됩니다: {}이(가) 이미 있습니다
+{} lies on the common edge of the regions {} and {}, which give it different values	{}이(가) 영역 {}과(와) {}의 공통 가장자리에 있으며, 두 영역이 서로 다른 값을 줍니다
 {} lies outside page {}	{}이(가) 페이지 {} 밖에 있습니다
 {} min {} s	{}분 {}초
 {} mounting marks belong to items that no longer exist	장착 표시 {}개가 더 이상 존재하지 않는 항목에 속합니다
@@ -2311,6 +2354,7 @@ yellow	노랑
 {} planned devices are not in the schematic yet	계획된 장치 {}개가 아직 회로도에 없습니다
 {} poles	{}극
 {} protective devices of the mains have no breaking capacity data	전원의 보호 장치 {}개에 차단 용량 데이터가 없습니다
+{} regions were left out: a region cannot belong to a model option	영역 {}개를 제외했습니다: 영역은 모델 옵션에 속할 수 없습니다
 {} report references converted to report names	보고서 참조 {}개를 보고서 이름으로 변환했습니다
 {} rooms, doors and devices of floor plans that found no place in the layout	평면도의 방, 문, 장치 {}개가 레이아웃 공간에서 자리를 찾지 못했습니다
 {} s	{}초

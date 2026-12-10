@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revizii, verificare și cereri de modificare
 8 · Control cabinets in a line-up	8 · Dulapuri de comandă alăturate
 9 · Electrical room	9 · Cameră electrică
+A corner of the region is no finite number	Un colț al regiunii nu este un număr finit
+A corner of the region lies more than {} mm from the origin	Un colț al regiunii se află la mai mult de {} mm de origine
 A device tag must not be empty	Marcajul echipamentului nu poate fi gol
 A harness or a cable accessory shows a tag other than the name of its device	Un cablaj sau un accesoriu de cablu afișează un identificator diferit de numele dispozitivului său
 A let line is a variable, not an element	O linie let este o variabilă, nu un element
@@ -30,6 +32,9 @@ A name expected instead of {}	Se așteaptă un nume în loc de {}
 A pipe run turns at right angles	Un traseu de conducte se întoarce în unghi drept
 A plot boundary has at least three corners	O limită de teren are cel puțin trei colțuri
 A port cannot be connected to itself	Un port nu poate fi conectat la el însuși
+A region cannot belong to a model option	O regiune nu poate aparține unei opțiuni de model
+A region has at most {} corners	O regiune are cel mult {} colțuri
+A region needs at least 3 corners	O regiune are nevoie de cel puțin 3 colțuri
 A room goes before or after another room	O încăpere se mută înainte sau după altă încăpere
 A room needs at least four walls	O încăpere are nevoie de cel puțin patru pereți
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	O salvare a acestui proiect a fost întreruptă înainte de a se termina. Deschideți proiectul o dată în programul desktop, care finalizează salvarea, apoi deschideți-l din nou aici.
@@ -83,6 +88,7 @@ Ammeter	Ampermetru
 Ammeter, reactive current	Ampermetru, curent reactiv
 Ampere	Amper
 Ampere-hour meter	Contor de amperi-oră
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Un ID al clientului {}, care nu are fișierul {} ({} ID-uri ale acestui client în fișiere)
 An address expected instead of {}	Se așteaptă o adresă în loc de {}
 An enclosure or panel item shows a tag other than the name of its device	O carcasă sau un element de tablou afișează un identificator diferit de numele dispozitivului său
 An option cannot hide all pages	O opțiune nu poate ascunde toate paginile
@@ -213,6 +219,7 @@ Cam profile switch NC	Comutator cu profil de camă NÎ
 Cam profile switch NO	Comutator cu profil de camă ND
 Cam switch NC	Comutator cu camă NÎ
 Cam switch NO	Comutator cu camă ND
+Cannot be read at this line	Nu poate fi citit la acest rând
 Cannot delete {}: {}	{} nu poate fi șters: {}
 Cannot read the DWG file: {}	Fișierul DWG nu poate fi citit: {}
 Cannot read the position switch: {}	Limitatorul de cursă nu poate fi citit: {}
@@ -488,6 +495,7 @@ Document number	Număr document
 Document reference	Referință document
 Documentation language	Limba documentației
 Does not match	Nu corespunde
+Does not parse as JSON: {}	Nu este JSON valid: {}
 Door (front view)	Ușă (vedere frontală)
 Door and walls	Ușă și pereți
 Door handle and document holder	Mâner de ușă și buzunar pentru documente
@@ -763,6 +771,7 @@ Hinged right, opens outwards	Balamale în dreapta, se deschide spre exterior
 Hip roof	Acoperiș în patru ape
 Hold-up time	Timp de menținere la căderea rețelei
 Holding power	Putere de menținere
+Holds both sides of a merge conflict of git	Conține ambele părți ale unui conflict de îmbinare git
 Horizontal, above the floor	Orizontală, deasupra pardoselii
 Horizontal, below the ceiling	Orizontală, sub tavan
 Horn (NFPA)	Claxon (NFPA)
@@ -869,6 +878,7 @@ Invalid property key: {}	Cheie de proprietate nevalidă: {}
 Inverter / charger	Invertor / încărcător
 Inverter DC/AC	Invertor c.c./c.a.
 Inverter, DC/DC converter, charge controller	Invertor, convertor c.c./c.c., regulator de încărcare
+Is UTF-16: save the file as UTF-8	Este în UTF-16: salvați fișierul ca UTF-8
 Isolating and switching devices in the right places	Dispozitive de separare și comutare în locurile potrivite
 Item	Element
 Item ID	ID articol
@@ -1122,6 +1132,12 @@ NO contact, on-delay KT (GOST)	Contact ND, temporizare la anclanșare KT (GOST)
 NO contact, on-delay TLR (JIS)	Contact ND, temporizare la anclanșare TLR (JIS)
 NO contact, timed closing (NFPA)	Contact ND, închidere temporizată (NFPA)
 Nailboard {}	Planșetă {}
+Names building level {}, which the files do not have	Numește nivelul {}, pe care fișierele nu îl au
+Names enclosure {}, which the files do not have	Numește carcasa {}, pe care fișierele nu o au
+Names panel item {}, which the files do not have	Numește elementul de dulap {}, pe care fișierele nu îl au
+Names section {}, which the files do not have	Numește secțiunea {}, pe care fișierele nu o au
+Names structure identifier row {}, which the files do not have	Numește rândul {} al identificatorilor de structură, pe care fișierele nu îl au
+Names {}, which the files do not have	Numește {}, pe care fișierele nu îl au
 Network (m)	Rețea (m)
 Neutral (N)	Neutru (N)
 Neutral and protective conductors identified	Conductoare de nul și de protecție marcate
@@ -1145,7 +1161,6 @@ No reference drawing {} on the page	Niciun desen de referință {} pe pagină
 No routed wire, cable or tube {}	Niciun conductor, cablu sau tub pozat {}
 No segment template named {}	Niciun șablon de segment cu numele {}
 No subproject {}	Nu există subproiectul {}
-No such object: {}	Nu există obiectul: {}
 No such page or level	Nu există o astfel de pagină sau un astfel de nivel
 No such reference drawing on the page	Nu există un astfel de desen de referință pe pagină
 No surge protective device at the supply (IEC 60364-4-44)	Niciun dispozitiv de protecție la supratensiune la alimentare (IEC 60364-4-44)
@@ -1181,6 +1196,7 @@ Not actuated	Neacționat
 Not an Excel workbook (.xlsx)	Nu este un registru de lucru Excel (.xlsx)
 Not connected	Neconectat
 Not in the single-line diagram	Nu este în schema monofilară
+Not of the form the reader takes: {}	Nu are forma pe care o acceptă cititorul: {}
 Number of NC contacts	Număr de contacte NÎ
 Number of NO contacts	Număr de contacte ND
 Number of changeover contacts	Număr de contacte comutatoare
@@ -1301,7 +1317,6 @@ Page / column (3.4.1)	Pagină / coloană (3.4.1)
 Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
 Page name	Nume pagină
-Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
 Page number	Număr pagină
 Page order	Ordinea paginilor
 Page property of the property database (by key)	Proprietate de pagină din baza de date de proprietăți (după cheie)
@@ -1312,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Pagina {
 Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: un identificator de structură al paginii, al unei casete de structură sau al unei regiuni indică rândul {}, care lipsește din fișier: setați-l din nou
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
@@ -1552,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundanță
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desen de referință (nume sau id): pagina care îl are, în coordonatele ei, pentru ca cealaltă specialitate să îl preia ca referință externă
 Reference to another page	Trimitere la altă pagină
+Region	Regiune
+Region {} and structure box {} on page {} overlap without one lying inside the other	Regiunea {} și caseta de structură {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
+Region {} on page {} encloses no area	Regiunea {} de pe pagina {} nu delimitează nicio suprafață
+Region {} on page {} has a corner more than {} mm from the origin	Regiunea {} de pe pagina {} are un colț la mai mult de {} mm de origine
+Region {} on page {} has a corner that is no finite number	Regiunea {} de pe pagina {} are un colț care nu este un număr finit
+Region {} on page {} has fewer than 3 corners	Regiunea {} de pe pagina {} are mai puțin de 3 colțuri
+Region {} on page {} has more than {} corners	Regiunea {} de pe pagina {} are mai mult de {} colțuri
+Regions {} and {} on page {} overlap without one lying inside the other	Regiunile {} și {} de pe pagina {} se suprapun fără ca una să fie în cealaltă
 Relay / contactor coil	Bobină de releu / contactor
 Relay coil (NFPA)	Bobină de releu (NFPA)
 Relay coil K (GOST)	Bobină de releu K (GOST)
@@ -1572,6 +1596,7 @@ Relays, contactors	Relee, contactoare
 Released pages cannot be deleted	Paginile aprobate nu pot fi șterse
 Remote I/O	I/O descentralizate
 Remote I/O {} has no controller	I/O descentralizate {} nu au controler
+Reopen the last project at start	Redeschide ultimul proiect la pornire
 Replace needs the text to find	Înlocuirea necesită textul de căutat
 Replacement part number	Număr articol de înlocuire
 Report form	Formular de raport
@@ -1783,6 +1808,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Data de început
 Starting current ratio	Raportul curentului de pornire
 Starting torque	Cuplu de pornire
+Starts with a byte order mark: save the file as UTF-8 without one	Începe cu un marcaj de ordine a octeților: salvați fișierul ca UTF-8 fără el
 State of the project: draft, in review, approved, released	Starea proiectului: ciornă, în verificare, aprobat, eliberat
 Station 10: feeding	Stația 10: alimentare
 Station 20: assembly	Stația 20: asamblare
@@ -1895,6 +1921,7 @@ Texts of symbols that show a parameter of the placed symbol	Texte ale simboluril
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The DXF file contains nothing that can be imported	Fișierul DXF nu conține nimic ce poate fi importat
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
+The ID {} ({}) is used more than once	ID-ul {} ({}) este folosit de mai multe ori
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
 The PDF has no pages that can be read	PDF-ul nu are pagini care pot fi citite
 The PLC has no input or output {}	PLC-ul nu are nicio intrare sau ieșire {}
@@ -1927,6 +1954,7 @@ The embedded copy of the reference drawing is damaged	Copia încorporată a dese
 The embedded document {} is damaged	Documentul încorporat {} este deteriorat
 The file is damaged or not a project of Elektroplanung	Fișierul este deteriorat sau nu este un proiect Elektroplanung
 The file is empty	Fișierul este gol
+The file is named after client {}, which has no file {}	Fișierul poartă numele clientului {}, care nu are fișierul {}
 The first column must be Key	Prima coloană trebuie să fie Key
 The first value of a variable has to be a constant	Valoarea inițială a unei variabile trebuie să fie o constantă
 The folder {} already holds the project {}: a split project needs a folder of its own	Dosarul {} conține deja proiectul {}: un proiect divizat are nevoie de un dosar propriu
@@ -1936,6 +1964,8 @@ The formula ends too early	Formula se termină prea devreme
 The function definition needs a key and a name	Definiția de funcție necesită o cheie și un nume
 The index of the project names no file layout: it was not written by OpenECraft	Indexul proiectului nu indică nicio structură a fișierelor: nu a fost scris de OpenECraft
 The item is no frame in an opening of a side wall	Elementul nu este un cadru într-o deschidere a unui perete lateral
+The key {} is no ID of the form client.counter	Cheia {} nu este un ID de forma client.counter
+The key {} is written more than once	Cheia {} este scrisă de mai multe ori
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Tipul aparatelor desenate ca {} în planuri: stau în încăperile lor ca doze de conectare pentru aparate
 The last page cannot be deleted	Ultima pagină nu poate fi ștearsă
 The letter code scheme needs a name	Schema de coduri de litere are nevoie de un nume
@@ -1950,18 +1980,25 @@ The next free id is already in use	Următorul ID liber este deja utilizat
 The operation journal cannot be written ({}): {}	Jurnalul operațiilor nu poate fi scris ({}): {}
 The operation journal stopped: its lines are not written	Jurnalul operațiilor s-a oprit: liniile sale nu sunt scrise
 The option needs a name	Opțiunea necesită un nume
+The outline of region {} on page {} crosses itself	Conturul regiunii {} de pe pagina {} se intersectează cu el însuși
+The outline of the region crosses itself	Conturul regiunii se intersectează cu el însuși
+The outline of the region encloses no area	Conturul regiunii nu închide nicio suprafață
+The page has no ID	Pagina nu are ID
 The page needs a number	Pagina necesită un număr
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Pagina lui {} este plină: următorul întrerupător al circuitului său cap-scară trebuie desenat pe aceeași pagină
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Șablonul de pagină {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The page {} belongs in {}	Pagina {} trebuie să fie în {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Paginile desenate manual cu dispozitivele lor; fără pagini de raport, modele de găurire sau vederi de model
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
+The part {} belongs in {}	Articolul {} trebuie să fie în {}
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
+The project does not open: {}	Proiectul nu se deschide: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Folderul proiectului este prea mare pentru copia de rezervă zilnică (peste {} MB)
@@ -1975,6 +2012,8 @@ The project was written by a newer version (file layout {})	Proiectul a fost scr
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Stația de pompare montată în două dulapuri de podea alăturate: sistem de bare, șine și canale de cablu, aparate pe ușă și mânere, ventilator cu filtru, iluminat, bară PE, presetupe, o trecere de cabluri, calculul climatizării, gradul de umplere al canalelor și rutare 3D.
+The record of the key {} has the ID {}	Înregistrarea cheii {} are ID-ul {}
+The record {} belongs in {}	Înregistrarea {} trebuie să fie în {}
 The reference drawing has no scale	Desenul de referință nu are scară
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Circuitul cu releu de la nivelul 2 montat într-un dulap pe două niveluri de montaj: întrerupător automat și șir de cleme pe placa de montaj, releul pe o placă pe distanțiere în fața ei, cu propria șină de montaj și propriul canal de cablu, butoane și lămpi în ușă; firele dintre cele două niveluri sunt rutate în 3D în jurul plăcii și își dau lungimile, placa are propriul plan de găurire, iar distanțierele ei sunt găurite în placa de montaj.
 The result of a format needs at least one part	Rezultatul unui format are nevoie de cel puțin o parte
@@ -2353,12 +2392,15 @@ yellow	galben
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
 {} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} este o setare a acestui computer: setați-o în Setări › La pornire sau cu set_setting_level
 {} is above the last step	{} este peste ultima treaptă
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
 {} is declared twice	{} este declarat de două ori
 {} is defined twice	{} este definit de două ori
+{} is inside the region {} but has another structure	{} se află în regiunea {}, dar are altă structură
 {} is neither the protective device nor a device of the circuit of {}	{} nu este nici dispozitivul de protecție, nici un aparat al circuitului lui {}
+{} is no ID: an ID is a whole number of a client and a counter	{} nu este un ID: un ID este un număr întreg format dintr-un client și un contor
 {} is no cabinet: only cabinets have mounting planes	{} nu este un dulap: numai dulapurile au planuri de montaj
 {} is no valid name: letters, digits and _, not starting with a digit	{} nu este un nume valid: litere, cifre și _, fără a începe cu o cifră
 {} is not a busbar machine	{} nu este o mașină de prelucrare a barelor
@@ -2379,8 +2421,9 @@ yellow	galben
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} este selectiv față de {} doar până la {} A (curent de scurtcircuit {} A)
 {} is used already	{} este deja folosit
 {} is used before it is defined	{} este folosit înainte de a fi definit
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} își păstrează structura: funcțiile sale principale se află în casete de structură diferite ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} își păstrează structura: funcțiile sale principale se află în casete de structură sau regiuni diferite ({})
 {} keeps its structure: {} exists already	{} își păstrează structura: {} există deja
+{} lies on the common edge of the regions {} and {}, which give it different values	{} se află pe marginea comună a regiunilor {} și {}, care îi dau valori diferite
 {} lies outside page {}	{} se află în afara paginii {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcaje de montaj aparțin unor elemente care nu mai există
@@ -2393,6 +2436,7 @@ yellow	galben
 {} planned devices are not in the schematic yet	{} dispozitive planificate nu sunt încă în schemă
 {} poles	{} poli
 {} protective devices of the mains have no breaking capacity data	{} dispozitive de protecție ale rețelei nu au date despre capacitatea de rupere
+{} regions were left out: a region cannot belong to a model option	Regiuni omise: {}; o regiune nu poate aparține unei opțiuni de model
 {} report references converted to report names	{} referințe de raport convertite în nume de raport
 {} rooms, doors and devices of floor plans that found no place in the layout	{} încăperi, uși și aparate din planuri care nu și-au găsit loc în spațiul de montaj
 {} s	{} s

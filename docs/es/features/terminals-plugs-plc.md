@@ -196,7 +196,11 @@ TwinCAT 3** (TcGVL, `AT %I*` / `AT %Q*`), variables para **Schneider Control Exp
 (XSY, `EBOOL` con direcciones topológicas), variables para **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), comentarios de dispositivo para **Mitsubishi
 GX Works** (CSV, `X` / `Y` en octal) y variables globales IEC 61131-3 (CODESYS); se
-notifican las direcciones usadas en varias tarjetas.
+notifican las direcciones usadas en varias tarjetas. Cada exportación escribe los nombres de
+las variables en los caracteres y la longitud que acepta su herramienta (`ä` como `ae`, un
+espacio como `_`; como máximo 24 caracteres para STEP 7, 32 para Control Expert, 40 para
+Studio 5000, 128 para TIA Portal), los mantiene únicos y lista tras la exportación cada nombre
+simbólico que cambió.
 
 ## Marcado
 

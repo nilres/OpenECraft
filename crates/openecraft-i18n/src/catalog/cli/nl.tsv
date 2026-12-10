@@ -2,6 +2,7 @@
 (MCP server only)	(alleen MCP-server)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Er is een merge, rebase of cherry-pick bezig: breek die eerst af (git merge --abort, git rebase --abort of git cherry-pick --abort) en voer dan resolve_client_clash uit
 A name is given to the copy of one project only	Een naam wordt alleen aan de kopie van één project gegeven
+A save of the project was stopped: the next open finishes it, check the files after that	Een opslag van het project is afgebroken: de volgende keer openen maakt hem af, controleer de bestanden daarna
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Er is een squash-merge, een revert of nog niet gemergede bestanden bezig: maak dat eerst ongedaan (git reset --merge of git revert --abort) en voer dan resolve_client_clash uit
 A template needs a name	Een sjabloon heeft een naam nodig
 Access token for changes	Toegangstoken voor wijzigingen
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Wijzigt het nummer van een artikel op de artikelserver
 Check scheme file (JSON)	Controleschemabestand (JSON)
 Check-in comment	Opmerking bij inchecken
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Controleert de bestanden van een projectmap of gesplitst project en noemt elk probleem met zijn bestand en regel: bestanden die geen geldige JSON zijn of beide kanten van een mergeconflict van git bevatten, ID's die misvormd zijn of twee keer gebruikt worden, sleutels die er meer dan eens staan, verwijzingen naar objecten die de bestanden niet hebben, ID's van een clientnummer zonder zijn bestand in data/clients/ en records in een ander bestand dan het bestand dat hun sleutel of ID noemt. Mislukt als die er zijn, met de problemen als JSON op de laatste regel
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Clientnummer {} is door twee werkkopieën genomen, van de computers {} en {}: breek de merge af, voer resolve_client_clash uit in een kopie van een van die twee branches en commit, merge dan opnieuw (een merge, geen rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access staat alleen voor een OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolomtoewijzing {veldcode: kolomnaam} (aanvulling op die van het profiel)
@@ -217,6 +219,7 @@ Password of the Vault user	Wachtwoord van de Vault-gebruiker
 Password of the user	Wachtwoord van de gebruiker
 Path of the file in the project (%P of git): its name says how it is merged	Pad van het bestand in het project (%P van git): de naam bepaalt hoe het wordt samengevoegd
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Speelt stappen af op de simulatie van het geopende project en retourneert wat ze opleverden en de toestand daarna. De eerste aanroep start de simulatie in rust, elke volgende gaat verder waar de vorige eindigde; wijzigingen van het project worden zichtbaar wanneer de simulatie opnieuw start
+Problems in the files of the project ({}):\n{}	Problemen in de bestanden van het project ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: Electrical, Fluid, Mechanics of Process
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Zoektermen, bijv. comp
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Doorzoekt de items van de vault (nummer, titel, revisie, levenscyclusstatus, artikelnummer)
 Segment path (default: all segments)	Segmentpad (standaard: alle segmenten)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, bijv. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Stelt een instelling in voor elk project op deze computer: in het instellingenbestand van de gebruiker, de werkplek of het bedrijf (OPENECRAFT_COMPANY_SETTINGS); een eigen waarde van het project gaat voor
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Stelt een instelling in voor elk project op deze computer: in het instellingenbestand van de gebruiker, de werkplek of het bedrijf (OPENECRAFT_COMPANY_SETTINGS); een eigen waarde van het project gaat voor, behalve bij instellingen van deze computer
 Sets the parts server (URL and access token, or user and password) and shows its state	Stelt de artikelserver in (URL en toegangstoken, of gebruiker en wachtwoord) en toont de status ervan
 Settings scheme file (JSON)	Instellingenschemabestand (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Toont een bestand van een projectmap of gesplitst project met de naam achter elke object-ID (apparaat- en kabelaanduiding, paginanaam, draadnummer, structuuraanduiding)
@@ -375,5 +378,6 @@ wire {} on page {}	draad {} op pagina {}
 {} is no project folder or split project	{} is geen projectmap en geen gesplitst project
 {} is not a device of the circuit	{} is geen apparaat van de schakeling
 {} on page {}	{} op pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel, sla het één keer op en controleer daarna de bestanden
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel en sla het eenmaal op, voer daarna fmt uit
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

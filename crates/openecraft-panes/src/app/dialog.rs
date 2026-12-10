@@ -66,4 +66,13 @@ impl Dialogs {
         };
         (w, esc)
     }
+
+    /// Dialog `id_source` used the Esc it was given for a step of its own and stays open:
+    /// it is on top for the next Esc again.
+    pub fn stays(&mut self, id_source: &str) {
+        let id = egui::Id::unique(("dialog", id_source));
+        if !self.shown.contains(&id) {
+            self.shown.push(id);
+        }
+    }
 }

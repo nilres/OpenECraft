@@ -18,6 +18,7 @@
 (standard columns)	（标准列）
 (top level)	（顶层）
 (whole project)	（整个项目）
+(your grid size)	（您的栅格大小）
 * (all)	*（全部）
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = 单个值；否则为值 [1] … [n]
@@ -73,6 +74,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	一个文件夹，每个页面、设备和部件各有一个小文件，而不是单个项目文件，用于 git 等版本控制
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	门后可绕铰链转出的框架：在 3D 视图中单击机柜（或当前显示的面）将其装入，然后拖动夹点移动
 A further view of the model beside the others, at the same scale	在其他视图旁边以相同比例添加模型的另一个视图
+A grid size the page keeps as its own; (your grid size): the page uses yours	页面作为自身保留的栅格大小；（您的栅格大小）：页面使用您的栅格大小
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	每页上的大号文字，例如准备修订时的“草稿”；文字可含占位符，空 = 无水印。
 A level on top of the highest one	在最高楼层之上添加一层
 A local file opens locally, a server project is opened on the project server again	本地文件在本地打开，服务器项目在项目服务器上重新打开
@@ -275,6 +277,8 @@ Back-up up to (kA)	后备保护至 (kA)
 Background	背景
 Ballast	压载
 Ballast per module	每块组件的压载
+Base point: page origin	基点：页面原点
+Base point: {} / {} mm	基点：{} / {} mm
 Baseline {}	基线 {}
 Baseline {} created	已创建基线 {}
 Baseline {} {}	基线 {} {}
@@ -420,8 +424,10 @@ Click on the 4 mm grid	在 4 mm 栅格上单击
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	单击机柜的安装板、侧壁、顶板或底板
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	单击安装板、侧壁、顶板或底板：在其前方放置安装平面 · Esc：结束 · 拖动：环绕 · 滚轮：缩放
 Click on the wall: the part goes there at its mounting height	单击墙壁：部件以其安装高度放在该处
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	单击或输入坐标所参照的基点（输入的 x y 相对当前基点，!x y 为页面上的点） · Esc 取消
 Click or window: add to the selection or take out of it	单击或窗口：添加到所选内容或从中移除
 Click start and end point	单击起点和终点
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	点击扇形的圆心、起点和终点（逆时针） · Esc 或右键结束
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。
@@ -534,6 +540,8 @@ Control point {} of {} moved: routing again…	已移动控制点 {}（{}）：�
 Control points: {}	控制点：{}
 Cooling estimate (IEC 60890)	冷却估算 (IEC 60890)
 Coordinate reference system	坐标参考系
+Coordinates	坐标
+Coordinates in grid units	以栅格单位显示坐标
 Copied project folder	已复制的项目文件夹
 Copied the project to {}	已将项目复制到 {}
 Copies	副本数
@@ -859,6 +867,8 @@ Enclosures, devices to place and placed devices	机柜、待放置和已放置�
 End	结束
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	来自端子部件技术数据（End bracket、End plate）的终端固定件和终端盖板
 Enter a user name: other users see it on your locks.	输入用户名：其他用户会在你的锁定上看到该用户名。
+Enter coordinates	输入坐标
+Enter coordinates…	输入坐标…
 Entry	条目
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	安装板前方的估算空气温度（设备功率损耗、温控）
@@ -987,6 +997,7 @@ Freeze page	冻结页
 Freeze page: cross references and jumps from the navigators open their target in a second page	冻结页：交叉引用和导航器中的跳转在第二页中打开其目标
 Freeze route	冻结布线
 From / to	从 / 到
+From a region that contains it	来自包含它的区域
 From a template file…	来自模板文件…
 From row to row; 0: free of shade in winter	行与行之间；0：冬季无遮挡
 From the function definition	来自功能定义
@@ -1033,6 +1044,8 @@ Go back to before this request: the project and the chat	回到此请求之前�
 Go on working locally; Save saves to a local file	继续在本地工作；“保存”会保存到本地文件
 Go to page	转到页
 Goes back by itself while nothing moves it forward	没有设备使其前进时自行返回
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	返回之前的视图：适合页面、跳转到其他页面或元素、或缩放和平移之前显示的页面和缩放
+Goes forward to the view left by View back	前往上一视图离开的视图
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	转到所有打开窗格中的下一个：其他选项卡后面的选项卡、浮动窗格、单独窗口中的窗格以及隐藏到边缘的窗格
 Graphic line	图形线
 Graphic rectangle	图形矩形
@@ -1043,6 +1056,7 @@ Greatest distance of the roof hooks along a rail	沿导轨的屋面挂钩最大�
 Grid	栅格
 Grid north	坐标北
 Grid size	栅格大小
+Grid size ({} mm)	栅格大小（{} mm）
 Grid {} mm	栅格 {} mm
 Group as assembly	组合为组件
 Group column	分组列
@@ -1161,6 +1175,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	项目中
 In the structure of the current page	在当前页的结构中
 Include manually set numbers	包括手动设置的编号
+Increment	步长
 Index	索引
 Indices	索引
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	初始检验（IEC 60364-6、DIN VDE 0100-600）：根据原理图填写，结果在此输入
@@ -1218,6 +1233,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	接
 K, Q, MM …	K、Q、MM …
 Keep	保留
 Keep connections	保持连接
+Keep on this page	保留在此页
 Keep sub-pages (3.a, 3.1) with the page before	子页 (3.a, 3.1) 保持在前一页之下
 Keep the degree of protection	保持防护等级
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	将密钥保存在系统的安全存储中；否则在编辑器关闭前有效
@@ -1419,6 +1435,10 @@ Move right	右移
 Move right in the 3D view (held)	在 3D 视图中向右移动（按住）
 Move selection by	按偏移移动所选内容
 Move selection by…	按偏移移动所选内容…
+Move selection down by one increment	将所选内容向下移动一个步长
+Move selection left by one increment	将所选内容向左移动一个步长
+Move selection right by one increment	将所选内容向右移动一个步长
+Move selection up by one increment	将所选内容向上移动一个步长
 Move the devices of this page into the new structure	将此页的设备移动到新结构中
 Move to section	移到分节
 Move to window	移到窗口
@@ -1580,7 +1600,7 @@ Node	节点
 None – draw it with the redline / greenline tools of the toolbar.	无 – 使用工具栏中的红线 / 绿线工具绘制。
 None – editing a page or the project data locks it.	无 – 编辑页或项目数据时会将其锁定。
 Not a page template file: {}	不是页模板文件：{}
-Not a point: type x y, @dx dy or @length<angle	不是点：请输入 x y、@dx dy 或 @长度<角度
+Not a point: type x y, @dx dy, @length<angle or !x y	不是点：请输入 x y、@dx dy、@长度<角度 或 !x y
 Not a symbol library: {}	不是符号库：{}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	未更改，锁定被拒绝：{}。你的版本保留在项目服务器窗格中。
 Not changed: {}	未更改：{}
@@ -1819,6 +1839,7 @@ Pause	挂起
 Peak power	峰值功率
 Pick a part in the list.	请在列表中选择部件。
 Picture of	图片来源
+Pie of a circle: centre, start point and end point	扇形：圆心、起点和终点
 Pin to the top of the list	固定到列表顶部
 Pin-out	引脚分配
 Pipe run	管道走线
@@ -1888,6 +1909,9 @@ Portrait	纵向
 Position X {} mm, Y {} mm	位置 X {} mm，Y {} mm
 Position in the parts list	在部件清单中的位置
 Position of the cursor	光标位置
+Position of the cursor from the base point	光标相对基点的位置
+Position of the cursor from the base point, in steps of the grid ({} mm)	光标相对基点的位置，以栅格步数计 ({} mm)
+Position of the cursor in steps of the grid ({} mm)	光标位置，以栅格步数计 ({} mm)
 Position of the device tag (instead of the tag block)	设备标识符的位置（代替标识符块）
 Position of the label (terminal number, address …)	标签的位置（端子号、地址 …）
 Position: {} %	位置：{} %
@@ -2092,6 +2116,7 @@ Reservations	预留
 Reserve per cable end	每个电缆端的余量
 Reset	重置
 Reset all to the defaults	全部恢复为默认值
+Reset base point	重置基点
 Reset pane layout	重置窗口布局
 Reset the ribbon	重置功能区
 Reset to automatic placement	恢复自动放置
@@ -2261,6 +2286,7 @@ Section properties	分节属性
 Section properties…	分节属性…
 Section {} is now section {}	分节 {} 现在是分节 {}
 Section, exploded view and dimensions below belong to view 1.	下方的截面、分解视图和尺寸属于视图 1。
+Sector	扇形
 See-through PV modules	透明光伏组件
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	从插合面看；颜色为引脚上导线和电缆芯线的颜色。
 Segment {}	规划段 {}
@@ -2302,6 +2328,7 @@ Server project properties	服务器项目属性
 Server type	服务器类型
 Servers	服务器
 Service space in front	前方维护空间
+Set base point	设置基点
 Set by hand	手动设置
 Set the cable lengths to the planned cut lengths	将电缆长度设置为规划的下料长度
 Set value	设置值
@@ -2476,6 +2503,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	打开或关闭机柜门（门上设备及其导线随之移动）；角度在右键菜单中
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	将旋转框架从打开的机柜中转出或转回：安装在框架上的内容随之转动，其导线到铰链为止
 Switch off the check \"{}\"	关闭检查 \"{}\"
+Switched off for this installation ({})	已为此安装关闭（{}）
 Switched off on this computer ({})	已在此计算机上关闭（{}）
 Switches	开关
 Switches the options with a condition by the configurator options	根据配置器选项切换带条件的选项
@@ -2556,6 +2584,7 @@ The check warns about cable ducts filled above this level	线槽填充率超过�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	检查会保持类别之间的距离，并按“布局检查”中的设置允许类别重叠
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	按插件列出所有插件的命令并可搜索；点击星标可将命令固定到插件选项卡
 The comment or markup is no longer in the project	批注或标记已不在项目中
+The coordinates start from the page origin again	坐标重新从页面原点开始
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	副本根据项目服务器上保存的状态创建。其他用户尚未保存的更改不包含在内。会话、锁定和访问权限不会被复制；原项目保持不变。
 The crossed wires get free cores of the cable in order	穿过的导线按顺序获得电缆的空闲芯线
 The current page belongs to option {}.	当前页属于选项 {}。
@@ -2580,6 +2609,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	此
 The format is empty: add its first part.	格式为空：请添加第一部分。
 The horizontal wire	水平导线
 The input reads its connection again, the output follows the program	输入重新读取其连接，输出跟随程序
+The installation file {} could not be read and switches nothing	无法读取安装文件 {}，它不会更改任何设置
+The installation file {} has a value of update_check OpenECraft does not know: {}	安装文件 {} 的 update_check 值 OpenECraft 不认识：{}
+The installation file {} has settings OpenECraft does not know: {}	安装文件 {} 含有 OpenECraft 不认识的设置：{}
 The items are selected and moved together	这些元素将一起被选择和移动
 The items selected on the page go along with the request	页上所选对象随请求一起发送
 The key {} cannot be written in a format.	键 {} 无法写入格式。
@@ -2609,18 +2641,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	名称 {} 被使用了两次：请重命名其中一个
 The names of its pages follow	其页的名称随之改变
 The new features of every version of OpenECraft, one page per version	OpenECraft 每个版本的新功能，每个版本一页
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	下一次单击或输入的点成为本页的基点：状态栏显示相对于它的坐标，输入的 x y 从它开始；!x y 输入页面上的点
 The object has changed in the meantime	对象在此期间已更改
 The open project already has your version	打开的项目已包含你的版本
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	打开的项目有尚未保存到项目服务器的更改。系统会询问是否先保存；只有已保存的更改才包含在副本中。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	打开的项目是此项目的本地恢复副本。其更改不在项目服务器上，也不包含在副本中。
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	打开的项目是本地恢复副本。其更改未保存在项目服务器上；在打开共享项目之前，由您决定将其保存到本地还是放弃。
 The page has changed	页面已更改
+The page keeps this grid size; the other pages use yours	此页保留该栅格大小；其他页使用您的栅格大小
 The page name gets the section number	页名称获得分节号
 The page shown goes along with the request	显示的页随请求一起发送
 The page type, plot frame, title block, structure, description and the whole content are saved.	将保存页类型、图框、标题栏、结构、描述和全部内容。
 The pages are already in the order of their designation	页已按其标识排序
 The pages it generated stay	其生成的页保留
 The pages, page templates, plot frames and page types that chose it get the default	选择它的页、页模板、图框和页类型改用默认标题栏
+The part of the placed symbol could not be assigned.	无法分配已放置符号的部件。
+The part picture is no longer in the symbol	部件图片已不在符号中
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部件数据库由所有项目共享。将部件分配给设备时，部件会被复制到项目中。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	面板的塑料盖板；去掉后可看到框架、导轨及其后面的接线
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
@@ -2679,6 +2715,9 @@ The side of {} is open	{} 的侧面是开放的
 The standard {} has a template of this name: choose another name	标准 {} 已有同名模板：请换一个名称
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
+The status bar counts the coordinates in steps of the grid instead of mm	状态栏以栅格步数而非毫米计算坐标
+The step of the arrow keys that move the selection: the grid size or a step of its own	移动所选内容的方向键步长：栅格大小或单独的步长
+The symbol is no longer in the library	符号已不在库中
 The symbol is placed in the project	该符号已在项目中使用
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	系统未提供窗口的位置：请通过页的右键菜单 › 复制到项目 复制该页。
 The target languages changed meanwhile	目标语言在此期间已更改
@@ -2748,7 +2787,7 @@ Two fingers	双指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	两扇门扇，各自在外侧边缘铰接；门上的设备随其中心下方的门扇一起转动
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	此处必须有两条连接线直角相交。开启自动连接时，正对其分支的连接点会接到它上。
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	在状态栏中按名称或短别名（l 直线，rec 矩形，sa 保存）输入编辑器或插件的命令，然后按 Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	输入点并按 Enter：x y（单位 mm），@dx dy 表示相对于上一个点，或 @长度<角度（度）；其作用与当前工具的单击相同
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	输入一个点并按 Enter：相对基点的 x y（mm）、相对上一点的 @dx dy、@长度<角度（度）或页面上的 !x y；效果同当前工具的单击
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V，I {} A，{} kWp
 UI scale	界面缩放
 Understood	知道了
@@ -2768,6 +2807,7 @@ Update part links from Vault items	从 Vault 项更新部件链接
 Update report blocks	更新报表块
 Update {} changed macros	更新 {} 个已更改的宏
 Updates	更新
+Updates are looked for at every start of this installation ({})	此安装每次启动时都会检查更新（{}）
 Updates the project parts with the current database data	用当前数据库数据更新项目部件
 Upgrade	转换
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	将 {} 从文件格式 {} 转换为 {}？保存会覆盖原文件：不保留备份。
@@ -2820,7 +2860,9 @@ Vertical position	垂直位置
 Vertically	垂直
 Via:	经过：
 View	视图
+View back	上一视图
 View buttons	视图按钮
+View forward	下一视图
 View {}	视图 {}
 Visible	可见
 Voltage (line to line)	电压（线电压）
@@ -2858,6 +2900,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	在 3D 视图中单击屋顶的位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	设备结构的来源：与符号周围结构相同的结构部分为继承，符号移入或移出结构框时随之改变；其他结构部分属于设备本身，保持不变。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	导线的起点和终点：部件数据中的连接点、由功能模板生成的连接点，或在没有匹配的连接点时使用设备中心
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	工具等待点时：以 mm 输入相对基点的 x y、相对上一点的 @dx dy 或 @长度<角度，或页面上的 !x y；效果同单击
 Who created the project on the project server and when; not the drawing author below	谁在何时在项目服务器上创建了该项目；不是下方的图纸作者
 Whole building	整个建筑
 Whole line-up	整排
@@ -2980,6 +3023,7 @@ from the parts	取自部件
 horizontal	水平
 if	如果
 inherited	继承
+inherited from region {}	继承自区域 {}
 inherited from structure box {}	继承自结构框 {}
 inherited from the page	继承自页
 inherited: {}	继承：{}
@@ -3029,6 +3073,7 @@ value set…	值集…
 vertical	垂直
 with bus cables	带总线电缆
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	相对基点的 x y · 相对上一点的 @dx dy 或 @长度<角度 · 页面上的 !x y（始终为 mm，栅格单位下也是；逆时针角度） · 在空字段中按 Enter 结束图形
 {}   {} m east, {} m north of the reference point	{}   参考点以东 {} m、以北 {} m
 {}  (door)	{}  （柜门）
 {}  (free)	{}  （空闲）
@@ -3177,6 +3222,9 @@ x y	x y
 {} objects pasted	已粘贴 {} 个对象
 {} objects selected	已选择 {} 个对象
 {} objects, {} pages	{} 个对象，{} 页
+{} of the last session is gone.	上次会话的 {} 已不存在。
+{} of the last session is gone; OpenECraft starts without a project.	上次会话的 {} 已不存在；OpenECraft 将在不打开项目的情况下启动。
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	上次会话的 {} 已不存在；其未保存的更改保持打开，保存时会询问保存位置。
 {} of {} approvals	{} / {} 个审批
 {} of {} connections numbered	已为 {} / {} 个连接编号
 {} of {} enclosures	{1} 个机柜中的 {0} 个

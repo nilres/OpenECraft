@@ -265,6 +265,18 @@ fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl F
     true
 }
 
+/// Like [`keep`] for an area the analysis holds in an `Arc` it keeps while the area stays equal: the same `Arc` is
+/// the same area, without a comparison; an equal one is taken without a copy, so the next comparison is by pointer.
+fn keep_shared<V: PartialEq>(held: &mut Option<Arc<V>>, now: &Arc<V>) -> bool {
+    let changed = match held {
+        Some(h) if Arc::ptr_eq(h, now) => return false,
+        Some(h) => **h != **now,
+        None => true,
+    };
+    *held = Some(now.clone());
+    changed
+}
+
 /// The areas of a project and its analysis as inputs of a query database: each area is the input
 /// `area(n)`, a number raised whenever the area differs from the copy compared last.
 #[derive(Clone, Default)]
@@ -299,7 +311,7 @@ impl Areas {
                 Area::Template => keep(&mut c.template, |t| *t == prj.template, || prj.template.clone()),
                 Area::Netlist => keep(&mut c.netlist, |v| *v == an.netlist, || an.netlist.clone()),
                 Area::Open => keep(&mut c.open, |v| *v == an.open, || an.open.clone()),
-                Area::Connections => keep(&mut c.connections, |v| *v == an.connections, || an.connections.clone()),
+                Area::Connections => keep_shared(&mut c.connections, &an.connections),
                 Area::Index => keep(&mut c.index, |v| *v == an.index, || an.index.clone()),
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
                 Area::Info => keep(&mut c.info, |i| *i == prj.info, || prj.info.clone()),

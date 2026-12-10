@@ -9,6 +9,7 @@
 
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use crate::geom::{p, P};
+use crate::model::region::Region;
 use crate::model::{natural_cmp, CableDef, ConnDef, Dimension, ImageItem, Junction, Page, Project, Shape, SymbolInst, TextItem, Wire};
 use std::sync::Arc;
 pub use crate::model::revision::{Revision, Snapshot, State, Workflow};
@@ -57,7 +58,7 @@ impl ChangeKind {
 pub struct Change {
     pub kind: ChangeKind,
     /// "Symbol", "Wire", "Text", "Graphic", "Dimension", "Image", "Connection
-    /// definition point", "Cable definition" or "Page".
+    /// definition point", "Cable definition", "T-junction", "Region" or "Page".
     pub what: &'static str,
     pub id: u64,
     pub label: String,
@@ -247,6 +248,8 @@ pub fn compare(old: &[Page], new: &[Page]) -> Vec<PageChanges> {
                 diff(&o.cable_defs, &n.cable_defs, &cable, &mut changes);
                 let tee = Kind { what: "T-junction", id: &|j: &Junction| j.id, describe: &|j: &Junction| (String::new(), j.pos), details: &no_details };
                 diff(&o.junctions, &n.junctions, &tee, &mut changes);
+                let region = Kind { what: "Region", id: &|r: &Region| r.id, describe: &|r: &Region| (r.title(), r.label_pos()), details: &no_details };
+                diff(&o.regions, &n.regions, &region, &mut changes);
             })),
         }
         if !changes.is_empty() {

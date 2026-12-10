@@ -6,6 +6,7 @@
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
 use super::{add_ctx_commands, info, CtxSpec};
+use openecraft_core::engine::TypedOp;
 use openecraft_integration::integration::{self, Profile, Unplaced};
 use openecraft_kicad::kicad;
 use openecraft_core::model::Project;
@@ -66,6 +67,31 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         ],
         run: set_profile,
     },
+    CtxSpec {
+        name: "list_foreign_keys",
+        help: tr_const!("Lists the IDs other systems gave the objects of the project (foreign keys), by system"),
+        params: &[
+            optional("system", Kind::Str, tr_const!("Only the keys of this system, e.g. eplan")),
+            optional("object", Kind::Int, tr_const!("Only the keys of this object (hidden id)")),
+        ],
+        run: list_foreign_keys,
+    },
+    CtxSpec {
+        name: "set_foreign_key",
+        help: tr_const!("Gives an object the ID another system knows it by (foreign key); a key of that system the object had before is replaced"),
+        params: &[
+            param("system", Kind::Str, tr_const!("Name of the other system, e.g. eplan")),
+            param("foreign", Kind::Str, tr_const!("ID of the object in the other system")),
+            param("object", Kind::Int, tr_const!("Hidden id of the object")),
+        ],
+        run: set_foreign_key,
+    },
+    CtxSpec {
+        name: "remove_foreign_key",
+        help: tr_const!("Removes the ID another system knows an object by (foreign key)"),
+        params: &[param("system", Kind::Str, tr_const!("Name of the other system, e.g. eplan")), param("foreign", Kind::Str, tr_const!("ID of the object in the other system"))],
+        run: remove_foreign_key,
+    },
 ];
 
 pub fn connector(a: &Args) -> Result<&'static integration::Connector, String> {
@@ -99,6 +125,55 @@ fn set_profile(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         Ok(json!({ "profiles": profiles.len() }))
     })
+}
+
+fn list_foreign_keys(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let object = a.int("object").map(|i| i as u64);
+    let keys: Vec<Value> = ctx
+        .project()
+        .foreign_keys
+        .iter()
+        .filter(|k| a.str("system").is_none_or(|s| s == k.system) && object.is_none_or(|o| o == k.object))
+        .map(|k| json!({ "system": k.system, "foreign": k.foreign, "object": k.object }))
+        .collect();
+    Ok(json!({ "keys": keys }))
+}
+
+/// The system and foreign ID of a command, trimmed and not empty.
+fn key_args(a: &Args) -> Result<(String, String), String> {
+    let (system, foreign) = (a.req("system").trim(), a.req("foreign").trim());
+    if system.is_empty() || foreign.is_empty() {
+        return Err(tr_fmt!("Missing parameter: {}", if system.is_empty() { "system" } else { "foreign" }));
+    }
+    Ok((system.to_string(), foreign.to_string()))
+}
+
+fn set_foreign_key(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (system, foreign) = key_args(a)?;
+    let object = a.int("object").filter(|i| *i > 0).map(|i| i as u64).ok_or_else(|| tr_fmt!("Missing parameter: {}", "object"))?;
+    let keys = &ctx.project().foreign_keys;
+    let (now, old) = (keys.object(&system, &foreign), keys.foreign(&system, object).map(str::to_string));
+    if now == Some(object) {
+        return Ok(json!({ "changed": false }));
+    }
+    if !ctx.project().object_ids().contains(&object) {
+        return Err(tr_fmt!("No object has the id {}", object));
+    }
+    let op = |foreign: &str, before, after| TypedOp::ForeignKey { system: system.clone(), foreign: foreign.to_string(), before, after };
+    if let Some(old) = &old {
+        ctx.apply(op(old, Some(object), None))?;
+    }
+    ctx.apply(op(&foreign, now, Some(object)))?;
+    Ok(json!({ "changed": true, "replaced": old, "moved_from": now }))
+}
+
+fn remove_foreign_key(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    let (system, foreign) = key_args(a)?;
+    let Some(object) = ctx.project().foreign_keys.object(&system, &foreign) else {
+        return Ok(json!({ "removed": false }));
+    };
+    ctx.apply(TypedOp::ForeignKey { system, foreign, before: Some(object), after: None })?;
+    Ok(json!({ "removed": true, "object": object }))
 }
 
 fn status(prj: &Project, _: &Args) -> Result<Value, String> {

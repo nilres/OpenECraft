@@ -50,9 +50,11 @@ impl App {
     pub(super) fn wiring_checklist_pane(&mut self, ui: &mut egui::Ui) {
         self.mounting_ui.mode_switch(ui);
         if self.mounting_ui.active {
-            self.mounting_ui.checklist(ui, self.session.prj.legacy_mut(), &mut self.panel_ui);
+            let actions = self.mounting_ui.checklist(ui, &self.session.prj, &mut self.panel_ui);
+            self.mounting_actions(ui.ctx(), actions);
         } else {
-            self.wiring_ui.checklist(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.wiring_ui.checklist(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_actions(ui.ctx(), actions);
         }
     }
 
@@ -66,9 +68,11 @@ impl App {
 
     fn workbench(&mut self, ui: &mut egui::Ui) {
         if self.mounting_ui.active {
-            self.mounting_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.mounting_ui.workbench(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.mounting_actions(ui.ctx(), actions);
         } else {
-            self.wiring_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.wiring_ui.workbench(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_actions(ui.ctx(), actions);
         }
     }
 
@@ -131,6 +135,24 @@ impl App {
         if let Some(id) = self.panel_ui.add_page.take() {
             self.add_page(PageKind::Mounting(id));
             self.set_workspace(Workspace::Schematic);
+        }
+    }
+
+    /// Runs the clicks of the mounting assistant, one undo step each; a refused one is told.
+    fn mounting_actions(&mut self, ctx: &egui::Context, actions: Vec<openecraft_panes::mounting_ui::Action>) {
+        for action in actions {
+            if let Err(e) = self.mounting_ui.apply(&mut self.session, &self.plugins, &mut self.panel_ui, action) {
+                self.notify_error(ctx, e);
+            }
+        }
+    }
+
+    /// Runs the clicks of the wiring assistant, one undo step each; a refused one is told.
+    fn wiring_actions(&mut self, ctx: &egui::Context, actions: Vec<openecraft_panes::wiring_ui::Action>) {
+        for action in actions {
+            if let Err(e) = self.wiring_ui.apply(&mut self.session, &mut self.panel_ui, action) {
+                self.notify_error(ctx, e);
+            }
         }
     }
 }

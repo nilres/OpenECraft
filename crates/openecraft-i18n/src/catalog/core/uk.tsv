@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Ревізії, перевірка та запити на зміну
 8 · Control cabinets in a line-up	8 · Шафи керування в ряд
 9 · Electrical room	9 · Електрощитова
+A corner of the region is no finite number	Кут області не є скінченним числом
+A corner of the region lies more than {} mm from the origin	Кут області лежить далі ніж {} мм від початку координат
 A device tag must not be empty	Позначення пристрою не може бути порожнім
 A harness or a cable accessory shows a tag other than the name of its device	Джгут або аксесуар кабелю показує позначення, відмінне від імені свого пристрою
 A let line is a variable, not an element	Рядок let — це змінна, а не елемент
@@ -30,6 +32,9 @@ A name expected instead of {}	Замість {} очікується ім’я
 A pipe run turns at right angles	Траса трубопроводу повертає під прямим кутом
 A plot boundary has at least three corners	Межа ділянки має щонайменше три кути
 A port cannot be connected to itself	Порт не можна з’єднати із самим собою
+A region cannot belong to a model option	Область не може належати до опції моделі
+A region has at most {} corners	Область має щонайбільше {} кутів
+A region needs at least 3 corners	Області потрібно щонайменше 3 кути
 A room goes before or after another room	Приміщення переміщується лише перед іншим приміщенням або після нього
 A room needs at least four walls	Приміщенню потрібні щонайменше чотири стіни
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Збереження цього проєкту було перервано до завершення. Відкрийте проєкт один раз у настільній програмі, яка завершить збереження, а потім знову відкрийте його тут.
@@ -83,6 +88,7 @@ Ammeter	Амперметр
 Ammeter, reactive current	Амперметр, реактивний струм
 Ampere	Ампер
 Ampere-hour meter	Лічильник ампер-годин
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	ID клієнта {}, у якого немає файлу {} (кількість ID цього клієнта у файлах: {})
 An address expected instead of {}	Замість {} очікується адреса
 An enclosure or panel item shows a tag other than the name of its device	Корпус або елемент компонування показує позначення, відмінне від імені свого пристрою
 An option cannot hide all pages	Опція не може приховати всі сторінки
@@ -213,6 +219,7 @@ Cam profile switch NC	Копірний вимикач, розмикальний
 Cam profile switch NO	Копірний вимикач, замикальний
 Cam switch NC	Кулачковий вимикач, розмикальний
 Cam switch NO	Кулачковий вимикач, замикальний
+Cannot be read at this line	Не читається в цьому рядку
 Cannot delete {}: {}	Не вдалося видалити {}: {}
 Cannot read the DWG file: {}	Не вдається прочитати файл DWG: {}
 Cannot read the position switch: {}	Не вдається прочитати кінцевий вимикач: {}
@@ -488,6 +495,7 @@ Document number	Номер документа
 Document reference	Посилання на документ
 Documentation language	Мова документації
 Does not match	Не відповідає
+Does not parse as JSON: {}	Не є коректним JSON: {}
 Door (front view)	Двері (фронтальний вигляд)
 Door and walls	Дверцята та стінки
 Door handle and document holder	Ручка дверей і кишеня для документації
@@ -763,6 +771,7 @@ Hinged right, opens outwards	Петлі справа, відчиняється �
 Hip roof	Вальмовий дах
 Hold-up time	Час утримання при збої мережі
 Holding power	Потужність утримання
+Holds both sides of a merge conflict of git	Містить обидві сторони конфлікту злиття git
 Horizontal, above the floor	Горизонтальна, над підлогою
 Horizontal, below the ceiling	Горизонтальна, під стелею
 Horn (NFPA)	Сирена (NFPA)
@@ -869,6 +878,7 @@ Invalid property key: {}	Недійсний ключ властивості: {}
 Inverter / charger	Інвертор / зарядний пристрій
 Inverter DC/AC	Інвертор DC/AC
 Inverter, DC/DC converter, charge controller	Інвертор, перетворювач DC/DC, контролер заряду
+Is UTF-16: save the file as UTF-8	У кодуванні UTF-16: збережіть файл в UTF-8
 Isolating and switching devices in the right places	Пристрої відключення та комутації в потрібних місцях
 Item	Елемент
 Item ID	Ідентифікатор позиції
@@ -1122,6 +1132,12 @@ NO contact, on-delay KT (GOST)	Замикальний контакт, із за�
 NO contact, on-delay TLR (JIS)	Замикальний контакт, із затримкою ввімкнення TLR (JIS)
 NO contact, timed closing (NFPA)	Замикальний контакт із затримкою замикання (NFPA)
 Nailboard {}	Шаблон джгута {}
+Names building level {}, which the files do not have	Посилається на поверх {}, якого немає у файлах
+Names enclosure {}, which the files do not have	Посилається на корпус {}, якого немає у файлах
+Names panel item {}, which the files do not have	Посилається на елемент шафи {}, якого немає у файлах
+Names section {}, which the files do not have	Посилається на розділ {}, якого немає у файлах
+Names structure identifier row {}, which the files do not have	Посилається на рядок {} позначень структури, якого немає у файлах
+Names {}, which the files do not have	Посилається на {}, якого немає у файлах
 Network (m)	Мережа (м)
 Neutral (N)	Нейтральний провідник (N)
 Neutral and protective conductors identified	Нульові та захисні провідники позначені
@@ -1145,7 +1161,6 @@ No reference drawing {} on the page	Немає опорного кресленн
 No routed wire, cable or tube {}	Немає прокладеного проводу, кабелю чи трубки {}
 No segment template named {}	Немає шаблону сегмента з назвою {}
 No subproject {}	Немає підпроєкту {}
-No such object: {}	Немає такого об’єкта: {}
 No such page or level	Немає такої сторінки або такого поверху
 No such reference drawing on the page	Немає такого опорного креслення на сторінці
 No surge protective device at the supply (IEC 60364-4-44)	На вводі живлення немає пристрою захисту від перенапруг (IEC 60364-4-44)
@@ -1181,6 +1196,7 @@ Not actuated	Не задіяно
 Not an Excel workbook (.xlsx)	Не є книгою Excel (.xlsx)
 Not connected	Не підключено
 Not in the single-line diagram	Немає в однолінійній схемі
+Not of the form the reader takes: {}	Не тієї форми, яку приймає читання: {}
 Number of NC contacts	Кількість розмикальних контактів
 Number of NO contacts	Кількість замикальних контактів
 Number of changeover contacts	Кількість перемикальних контактів
@@ -1301,7 +1317,6 @@ Page / column (3.4.1)	Сторінка / стовпець (3.4.1)
 Page designation	Позначення сторінки
 Page designation (=A1+CAB1&EFS)	Позначення сторінки (=A1+CAB1&EFS)
 Page name	Назва сторінки
-Page name as shown by list_pages (default: all pages)	Назва сторінки, як її показує list_pages (за замовчуванням: усі сторінки)
 Page number	Номер сторінки
 Page order	Порядок сторінок
 Page property of the property database (by key)	Властивість сторінки з бази даних властивостей (за ключем)
@@ -1312,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Стор
 Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Сторінка {}: ідентифікатор структури сторінки, рамки структури або області посилається на рядок {}, якого немає у файлі: задайте його знову
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
 Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
@@ -1552,6 +1568,14 @@ Redline	Червона розмітка
 Redundancy	Резервування
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Опорне креслення (назва або id): сторінка, що містить його у своїх координатах, щоб інший фах прийняв його як зовнішнє посилання
 Reference to another page	Посилання на іншу сторінку
+Region	Область
+Region {} and structure box {} on page {} overlap without one lying inside the other	Область {} і рамка структури {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
+Region {} on page {} encloses no area	Область {} на сторінці {} не охоплює жодної площі
+Region {} on page {} has a corner more than {} mm from the origin	Область {} на сторінці {} має кут далі ніж {} мм від початку координат
+Region {} on page {} has a corner that is no finite number	Область {} на сторінці {} має кут, що не є скінченним числом
+Region {} on page {} has fewer than 3 corners	Область {} на сторінці {} має менше 3 кутів
+Region {} on page {} has more than {} corners	Область {} на сторінці {} має більше {} кутів
+Regions {} and {} on page {} overlap without one lying inside the other	Області {} і {} на сторінці {} перекриваються, але жодна не лежить усередині іншої
 Relay / contactor coil	Котушка реле / контактора
 Relay coil (NFPA)	Котушка реле (NFPA)
 Relay coil K (GOST)	Котушка реле K (ГОСТ)
@@ -1572,6 +1596,7 @@ Relays, contactors	Реле, контактори
 Released pages cannot be deleted	Затверджені сторінки не можна видалити
 Remote I/O	Розподілений ввід/вивід
 Remote I/O {} has no controller	Розподілений ввід/вивід {} не має контролера
+Reopen the last project at start	Знову відкривати останній проєкт під час запуску
 Replace needs the text to find	Для заміни потрібен текст для пошуку
 Replacement part number	Номер замінного виробу
 Report form	Форма звіту
@@ -1783,6 +1808,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Дата початку
 Starting current ratio	Кратність пускового струму
 Starting torque	Пусковий момент
+Starts with a byte order mark: save the file as UTF-8 without one	Починається з мітки порядку байтів: збережіть файл в UTF-8 без неї
 State of the project: draft, in review, approved, released	Стан проєкту: чернетка, на перевірці, затверджено, випущено
 Station 10: feeding	Станція 10: подавання
 Station 20: assembly	Станція 20: складання
@@ -1895,6 +1921,7 @@ Texts of symbols that show a parameter of the placed symbol	Тексти сим�
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-макрос {} походить зі стандарту {}: щоб змінити макрос проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
 The DXF file contains nothing that can be imported	Файл DXF не містить нічого, що можна імпортувати
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Документ FreeCAD не містить пристроїв OpenECraft (об’єктів із властивістю OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) використовується більше одного разу
 The KiCad symbol library has no symbols	Бібліотека символів KiCad не містить символів
 The PDF has no pages that can be read	PDF не містить сторінок, які можна прочитати
 The PLC has no input or output {}	ПЛК не має входу або виходу {}
@@ -1927,6 +1954,7 @@ The embedded copy of the reference drawing is damaged	Вбудована коп�
 The embedded document {} is damaged	Вбудований документ {} пошкоджено
 The file is damaged or not a project of Elektroplanung	Файл пошкоджено або це не проєкт Elektroplanung
 The file is empty	Файл порожній
+The file is named after client {}, which has no file {}	Файл названо за клієнтом {}, у якого немає файлу {}
 The first column must be Key	Перший стовпець має бути Key
 The first value of a variable has to be a constant	Початкове значення змінної має бути константою
 The folder {} already holds the project {}: a split project needs a folder of its own	Папка {} уже містить проєкт {}: розділеному проєкту потрібна власна папка
@@ -1936,6 +1964,8 @@ The formula ends too early	Формула закінчується занадт�
 The function definition needs a key and a name	Визначенню функції потрібні ключ і назва
 The index of the project names no file layout: it was not written by OpenECraft	Індекс проєкту не вказує структуру файлів: його записано не OpenECraft
 The item is no frame in an opening of a side wall	Елемент не є рамкою в отворі бічної стінки
+The key {} is no ID of the form client.counter	Ключ {} не є ID вигляду client.counter
+The key {} is written more than once	Ключ {} записано більше одного разу
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Вид пристроїв, намальованих на планах приміщень як {}: вони стоять у своїх приміщеннях як коробки підключення пристроїв
 The last page cannot be deleted	Останню сторінку не можна видалити
 The letter code scheme needs a name	Системі літерних кодів потрібна назва
@@ -1950,18 +1980,25 @@ The next free id is already in use	Наступний вільний ідент�
 The operation journal cannot be written ({}): {}	Не вдається записати журнал операцій ({}): {}
 The operation journal stopped: its lines are not written	Журнал операцій зупинено: його рядки не записуються
 The option needs a name	Опції потрібна назва
+The outline of region {} on page {} crosses itself	Контур області {} на сторінці {} перетинає сам себе
+The outline of the region crosses itself	Контур області перетинає сам себе
+The outline of the region encloses no area	Контур області не охоплює площі
+The page has no ID	Сторінка не має ID
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон сторінки {} походить зі стандарту {}: щоб змінити шаблон проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The page {} belongs in {}	Сторінка {} має бути в {}
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Сторінки, накреслені вручну, з їхніми пристроями; без сторінок звітів, схем свердління та видів моделі
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
+The part {} belongs in {}	Виріб {} має бути в {}
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
 The plot boundary encloses no area	Межа ділянки не охоплює площі
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Межа ділянки не є багатокутником: вона перетинає сама себе або має менше трьох кутів
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Рамка аркуша {} походить зі стандарту {}: щоб змінити рамку проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Таблиця стилів друку походить зі стандарту {}: щоб змінити таблицю проєкту, вилучіть її зі стандарту або приберіть стандарт зі списку
 The project cannot be written as files: {}	Проєкт не можна записати у вигляді файлів: {}
+The project does not open: {}	Проєкт не відкривається: {}
 The project file {} is missing	Файл проєкту {} відсутній
 The project folder holds a backup of {}: {}	У теці проєкту є резервна копія від {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Тека проєкту завелика для щоденної резервної копії (понад {} МБ)
@@ -1975,6 +2012,8 @@ The project was written by a newer version (file layout {})	Проєкт зап�
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Насосна станція у двох з'єднаних підлогових шафах: система збірних шин, рейки та кабель-канали, пристрої на дверях і ручки, вентилятор із фільтром, світильник, шина PE, кабельні вводи, кабельний прохід, розрахунок клімату, заповнення кабель-каналів і 3D-трасування.
+The record of the key {} has the ID {}	Запис ключа {} має ID {}
+The record {} belongs in {}	Запис {} має бути в {}
 The reference drawing has no scale	В опорного креслення немає масштабу
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Релейна схема рівня 2, вбудована в шафу на двох монтажних рівнях: автоматичний вимикач і клемна колодка на монтажній панелі, реле на панелі на стійках перед нею з власною монтажною рейкою та кабельним каналом, кнопки й лампи у дверях; проводи між двома рівнями прокладаються в 3D навколо панелі й дають свої довжини, панель має власне креслення свердління, а її стійки свердляться в монтажній панелі.
 The result of a format needs at least one part	Результату формату потрібна принаймні одна частина
@@ -2353,12 +2392,15 @@ yellow	жовтий
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
 {} is a name the file system keeps for a device	{} — це назва, яку файлова система резервує для пристрою
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} — налаштування цього комп'ютера: задайте його в Параметри › Під час запуску або за допомогою set_setting_level
 {} is above the last step	{} вище останнього ступеня
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}
 {} is declared twice	{} оголошено двічі
 {} is defined twice	Назву {} визначено двічі
+{} is inside the region {} but has another structure	{} лежить в області {}, але має іншу структуру
 {} is neither the protective device nor a device of the circuit of {}	{} не є ні захисним пристроєм, ні пристроєм кола {}
+{} is no ID: an ID is a whole number of a client and a counter	{} не є ID: ID — ціле число з клієнта та лічильника
 {} is no cabinet: only cabinets have mounting planes	{} не є шафою: монтажні площини мають лише шафи
 {} is no valid name: letters, digits and _, not starting with a digit	{} – недопустима назва: літери, цифри та _, не може починатися з цифри
 {} is not a busbar machine	{} не є верстатом для обробки шин
@@ -2379,8 +2421,9 @@ yellow	жовтий
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} селективний щодо {} лише до {} A (струм короткого замикання {} A)
 {} is used already	{} уже використовується
 {} is used before it is defined	{} використовується до визначення
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} зберігає свою структуру: його головні функції знаходяться в різних рамках структури або областях ({})
 {} keeps its structure: {} exists already	{} зберігає свою структуру: {} вже існує
+{} lies on the common edge of the regions {} and {}, which give it different values	{} лежить на спільній межі областей {} і {}, які задають йому різні значення
 {} lies outside page {}	{} знаходиться поза сторінкою {}
 {} min {} s	{} хв {} с
 {} mounting marks belong to items that no longer exist	Позначок встановлення, що належать елементам, яких більше не існує: {}
@@ -2393,6 +2436,7 @@ yellow	жовтий
 {} planned devices are not in the schematic yet	Запланованих пристроїв, яких ще немає на схемі: {}
 {} poles	Полюсів: {}
 {} protective devices of the mains have no breaking capacity data	Захисних пристроїв мережі без даних про відключну здатність: {}
+{} regions were left out: a region cannot belong to a model option	Пропущено областей: {}; область не може належати до опції моделі
 {} report references converted to report names	Посилань на звіти, перетворених на назви звітів: {}
 {} rooms, doors and devices of floor plans that found no place in the layout	Приміщення, двері та пристрої з планів, які не знайшли місця в монтажному просторі: {}
 {} s	{} с
