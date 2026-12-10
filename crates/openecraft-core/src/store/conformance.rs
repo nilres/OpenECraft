@@ -191,7 +191,7 @@ fn graphics_files<S: ProjectStore>(demo: &Project, make: &impl Fn(&Project) -> S
     let p = old.pages.iter().position(|pg| !pg.has_graphics()).expect("a page without drawn content");
     let mut drawn = old.clone();
     let id = drawn.new_id();
-    drawn.pages[p].shapes.push(crate::model::Shape { id, ..Default::default() });
+    drawn.pages[p].graphics_mut().shapes_mut().push(crate::model::Shape { id, ..Default::default() });
     let (page, path) = (drawn.pages[p].id, storage::graphics::path(drawn.pages[p].id));
     let mut store = make(&old);
     let set = Changeset::between(Some(&old), &drawn).unwrap();

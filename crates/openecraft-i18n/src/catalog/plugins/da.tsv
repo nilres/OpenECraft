@@ -9,6 +9,7 @@ A page named {} already exists	Der findes allerede en side med navnet {}
 A page needs a name	En side skal have et navn
 A segment cannot be moved below itself	Et segment kan ikke flyttes ind under sig selv
 A segment needs two different nodes	Et afsnit skal have to forskellige knuder
+A standard cannot hold {} yet: only {}	En standard kan endnu ikke indeholde {}: kun {}
 A wire needs at least two points	En ledning skal have mindst to punkter
 A {} has no {}; it takes {}	{} har ingen {}; den tager {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid eller custom
@@ -158,6 +159,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Connector-id (påkrævet, undtagen ved fjernelse)
 Connects two connection points with wires routed around symbols and other wires	Forbinder to tilslutningspunkter med ledninger, der føres uden om symboler og andre ledninger
 Connects two ports of stations with a network cable; connections already on these ports are replaced	Forbinder to porte på stationer med et netværkskabel; eksisterende forbindelser på disse porte erstattes
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	Kopierer et bibliotekselement til en anden standard end General, som projektet finder det nu eller fra en anden standard
 Copies function texts between the single-line diagram and the schematic where one side is empty	Kopierer funktionstekster mellem enstregsdiagrammet og diagrammet, hvor den ene side er tom
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Kopierer elementer flere gange med en fast afstand; enheder får nye betegnelser, klemmer nye numre
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Kopierer elementer med de elementer, der er monteret på dem, til x / y på en flade, også i en anden kapsling; enheder udelades (en enhed placeres kun én gang)
@@ -273,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Tegn kontakts
 Draw the junction as a connection dot; its routing stays	Tegn T-stykket som et forbindelsespunkt; dets føring bevares
 Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
-Drawing	Tegning
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
@@ -289,7 +290,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Kant, som en
 Edge length of the routing grid in mm	Kantlængde for føringsgitteret i mm
 Edge the door is hinged at, seen from the front: left or right	Kanten, døren er hængslet ved, set forfra: left eller right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Elektriske enhedsmærkninger adskilt af kommaer eller mellemrum (tom = fjern tilknytningerne)
-Electrical engineering	Elektroteknik
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementer (Line, Rect, Text, Image) i mm fra tegningshovedets øverste venstre hjørne i et array items
 Enclosure (location, e.g. +CAB1)	Kapsling (placering, f.eks. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Kapsling (placering, f.eks. +CAB1), hvis indstillinger ændres
@@ -361,6 +361,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Sikringsoversigt
 Gap between devices side by side	Afstand mellem enheder side om side
 Gap between the devices on the rail in mm	Mellemrum mellem enhederne på skinnen i mm
+General always comes last: {}	General kommer altid sidst: {}
 Generates a report as table	Genererer en rapport som tabel
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Genererer et enstregsdiagram over diagrammets effektenheder, der endnu ikke har et, på en ny oversigtsside efter en side
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Genererer CNC-programmet for en flade til dens maskine (ISO G-kode, Heidenhain, stansekode eller CSV)
@@ -401,6 +402,7 @@ Hyperlink (URL)	Hyperlink (URL)
 IP address or bus address	IP-adresse eller busadresse
 IT system with distributed neutral	IT-system med fremført nulleder
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Id for ét klemmesymbol (se get_strip): dets etage sættes kun på dette symbol, så klemmer med samme betegnelse på flere etager kan være forskellige; en lus hører til klemmens nøgle (betegnelse@etage)
+Id of the cable, for cables that share the tag (old files)	Kablets id, for kabler med samme mærkning (gamle filer)
 Id of the door or window (as listed by list_rooms)	Id for døren eller vinduet (som vist af list_rooms)
 Id of the panel item (from mounting_list)	Layoutelementets id (fra mounting_list)
 Id of the path or reservation	Id for vejen eller reservationen
@@ -423,18 +425,22 @@ Integration profiles and status	Integrationsprofiler og -status
 Interruption point {} is not vertical: its texts already run along the conductor	Afbrydelsespunkt {} er ikke lodret: dets tekster løber allerede langs lederen
 Interruption points refer to: all (default), star, pairs or chain	Afbrydelsespunkter henviser til: all (standard), star, pairs eller chain
 Invalid answer of the plugin: {}	Ugyldigt svar fra plugin: {}
+Invalid item number: {}	Ugyldigt elementnummer: {}
 Invalid segment name: {}	Ugyldigt segmentnavn: {}
 Invalid title block elements: {}	Ugyldige elementer i tegningshovedet: {}
+Invalid value for {}: {}	Ugyldig værdi for {}: {}
 It goes back by itself while nothing moves it forward	Den går selv tilbage, så længe intet bevæger den fremad
 Item id	Element-id
 Item id of the frame	Element-id for rammen
 Item ids	Element-id'er
+Item numbers	Elementnumre
 Jumper number	Bronummer
 Jumper number (terminals with the same number are bridged); 0 removes it	Bronummer (klemmer med samme nummer brokobles); 0 fjerner det
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bevar forbindelserne (standard): tilsluttede ledninger strækkes, flyttede ledninger bliver på de tilslutningspunkter og ledninger, hvor de ender; false kobler dem fra
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Bevar kapslingsklassen: varmeveksler eller køleenhed i stedet for filterventilatorer
 Key figures of the project and a list of its device tags	Projektets nøgletal og en liste over dets enhedsmærkninger
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Projektets nøgletal: sider, symboler, forbindelser, enheder, artikler, kabler og kontrolresultater
+Key of the item: its name; project for the plot style table	Elementets nøgle: dets navn; project for plotstiltabellen
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Nøgle for det førte element: kablets betegnelse, hose:fra|til for et rør, fra|til for en ledning
 Key, e.g. user.coupling_relay	Nøgle, f.eks. user.coupling_relay
 Key, e.g. user.customer_code	Nøgle, f.eks. user.customer_code
@@ -442,6 +448,8 @@ Keys of the routes, comma separated (all if missing)	Nøgler for føringerne, ko
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	KiCad-printkort (indholdet af .kicad_pcb-filen): dets omrids giver artiklens størrelse
 KiCad netlist of the board: the content of its .net export	Printkortets KiCad-netliste (indholdet af .net-filen)
 KiCad symbol library: the content of a .kicad_sym	KiCad-symbolbibliotek (indholdet af .kicad_sym-filen)
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Type bibliotekselement, en standard kan indeholde: plot_frame, macro, page_template eller plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Type bibliotekselement, som list_numbering_schemes navngiver den, f.eks. symbol, function_definition, part, plot_frame (numrene på makroerne i en makrobiblioteksfil: list_macros)
 Kind: machining, punching or busbar	Type: machining, punching eller busbar
 Known length of the cable in m (taken instead of the 3D route)	Kendt længde af kablet i m (bruges i stedet for 3D-føringen)
 Label shown when the value is asked for	Etiket, der vises, når værdien efterspørges
@@ -474,6 +482,7 @@ Length of a shield pigtail in mm	Længde af en skærmpigtail i mm
 Letter-code class (list_letter_codes), e.g. relay	Bogstavkodeklasse (list_letter_codes), f.eks. relay
 Library id or customer rule set name to no longer verify against	Biblioteks-id eller navn på kunderegelsæt, der ikke længere skal verificeres op imod
 Library id or customer rule set name to verify against	Biblioteks-id eller navn på kunderegelsæt, der skal verificeres op imod
+Library items	Bibliotekselementer
 Library the symbols are listed under (default: KiCad)	Bibliotek, som symbolerne vises under (standard: KiCad)
 Line in the source language	Linje på kildesproget
 Line-to-line voltage in V	Spænding mellem faser i V
@@ -507,7 +516,9 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	Viser elementerne i tavlelayoutet i monteringsrækkefølge med plads, størrelse, artikel og monteringsstatus
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	Viser mærkningsskemaerne til mærkningsprogrammer (indbyggede og projektets) og det valgte
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Viser bogstavkodeklasserne med deres symbolers bogstaver og deres kode i projektets skema
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Viser projektets bibliotekselementer med type, nøgle, ID og indholdshash; hashen ændres ved hver ændring af elementet, også ved omdøbning, hvor elementet indeholder sit navn
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Viser skabenes monteringsplaner med deres flader, plader og afstandsbolte
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Viser nummereringsskemaerne for bibliotekselementerne: type, segmenter og træets niveauer
 Lists the page templates (built-in and the project's own)	Viser sideskabelonerne (indbyggede og projektets egne)
 Lists the pages of the project	Viser projektets sider
 Lists the placement schemes with their properties and the number of symbols using them	Viser placeringsskemaerne med deres egenskaber og antallet af symboler, der bruger dem
@@ -525,6 +536,7 @@ Lists the reports (built-in and of plugins): name for report and title	Viser rap
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Viser de førte ledninger i tavlelayoutet som en tjekliste til ledningsføring med endebehandling, tilstand og fremdrift
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Viser segmenterne i trærækkefølge med struktur, planlagt effekt og de planlagte enheder med deres status i diagrammet
 Lists the settings with their value and the level it comes from	Viser indstillingerne med deres værdi og det niveau, den kommer fra
+Lists the shipped library items of a kind with their item numbers, in number order	Viser de medleverede bibliotekselementer af en type med deres elementnumre, i nummerrækkefølge
 Lists the simulation scenarios of the project with their steps	Viser projektets simuleringsscenarier med deres trin
 Lists the source and target languages of the project texts with the number of untranslated lines	Viser projektteksternes kilde- og målsprog med antallet af ikke-oversatte linjer
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Viser strukturstyringen: sidernes aspekter, definerede og brugte betegnelser, arbejdsområder
@@ -664,17 +676,17 @@ No routed wire {} – {}	Ingen ført ledning {} – {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
 No rule for {} and {}	Ingen regel for {} og {}
 No rule library or rule set {}	Intet regelbibliotek eller regelsæt {}
-No rule {}	Ingen regel {}
 No safety function {}	Ingen sikkerhedsfunktion {}
 No source {}	Ingen kilde {}
+No standard of the project has {} {}	Ingen standard i projektet har {} {}
 No standard size of {} holds the layout of {}	Ingen standardstørrelse af {} kan rumme layoutet af {}
 No terminal strip {}	Ingen klemrække {}
 No text with id {}	Ingen tekst med id {}
 No three wires meet at {} / {} mm: give the direction of the stem	Ingen tre ledere mødes ved {} / {} mm: angiv stammens retning
 No transformer: set {} first	Ingen transformer: angiv først {}
 No wire at {} / {} mm	Ingen ledning ved {} / {} mm
-No wire with id {}	Ingen ledning med id {}
 No work area named {}	Intet arbejdsområde med navnet {}
+No {} {} is pinned	Ingen {} {} er fastgjort
 Node name or id	Knudenavn eller id
 Node {} exists already	Knude {} findes allerede
 Nodes to pass in this order, comma separated	Knuder, der skal passeres i denne rækkefølge, kommasepareret
@@ -682,6 +694,7 @@ Nominal size, e.g. 8 mm or DN25	Nominel størrelse, f.eks. 8 mm eller DN25
 None of the items is an interruption point	Ingen af elementerne er et afbrydelsespunkt
 Not a colour (#RRGGBB): {}	Ikke en farve (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Ikke et tværsnit: {} (f.eks. 1.5 mm²)
+Not a name of a standard: {} (letters, digits, _ - . only)	Ikke et navn på en standard: {} (kun bogstaver, cifre, _ - .)
 Not a valid safety function: {}	Ikke en gyldig sikkerhedsfunktion: {}
 Note, e.g. what the problem is	Bemærkning, f.eks. hvad problemet er
 Nothing to copy: devices are placed once	Intet at kopiere: enheder placeres kun én gang
@@ -694,6 +707,7 @@ Number of indexed values (0 = a single value)	Antal indekserede værdier (0 = é
 Number of rows	Antal rækker
 Number of the control point along the route, from 1	Støttepunktets nummer langs føringen, fra 1
 Number of the control point along the route, from 1 (all if missing)	Støttepunktets nummer langs føringen, fra 1 (alle, hvis det mangler)
+Numbering schemes of the library items and the shipped items in number order	Nummereringsskemaer for bibliotekselementerne og de medleverede elementer i nummerrækkefølge
 Numbers the pages with a start value and step; released pages keep their name	Nummererer siderne med en startværdi og et trin; frigivne sider beholder deres navn
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummererer klemmerne i en klemrække 1 … n i rækkefølge; ikke-numeriske betegnelser som PE bevares
 Numbers the wires by the numbering scheme of the project	Nummererer ledningerne efter projektets nummereringsskema
@@ -708,10 +722,13 @@ One row per printed label instead of a count	Én række pr. udskrevet mærkat i 
 Only devices on these pages (names separated by commas)	Kun enheder på disse sider (navne adskilt af kommaer)
 Only doors and windows open	Kun døre og vinduer åbner
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Kun for sider af denne type: schematic, cover, report, mounting, overview, graphic eller document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Kun for denne type bibliotekselement (f.eks. plot_frame): general alene giver den kun General, en tom rækkefølge fører den tilbage til projektets liste
 Only lines without a translation into this language	Kun linjer uden oversættelse til dette sprog
 Only list the new tags, change nothing	Vis kun de nye betegnelser, ændr intet
 Only shows the package, no job is recorded	Viser kun pakken, der registreres ingen ordre
 Only shows what would change	Viser kun, hvad der ville blive ændret
+Only the items of this kind, e.g. part, symbol or title_block	Kun elementerne af denne type, f.eks. part, symbol eller title_block
+Only the items whose number starts with these segments, e.g. 1.10	Kun elementerne, hvis nummer begynder med disse segmenter, f.eks. 1.10
 Only the pages of this work area (list_structure)	Kun siderne i dette arbejdsområde (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Kun indstillingerne, der kommer fra dette niveau: default, company, workstation, user eller project
 Only these identifying letters (separated by commas, e.g. K,Q)	Kun disse kendebogstaver (adskilt af kommaer, f.eks. K,Q)
@@ -782,6 +799,7 @@ Pass ids or pages	Angiv id'er eller sider
 Path function text: function text of the functions in its column that have none	Strømvejsfunktionstekst: funktionstekst for de funktioner i dens kolonne, der ikke har nogen
 Pin designation	Benets betegnelse
 Pin designation to put it before; without it: at the end	Betegnelse på benet, det skal placeres foran; uden: til sidst
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Fastgør et bibliotekselement til en standard i dets types liste, så dets nøgle findes derfra, uanset hvad der står foran
 Placed by hand: X offset of its first contact from the insertion point in mm	Placeret manuelt: X-forskydning af den første kontakt fra indsætningspunktet i mm
 Placed by hand: Y offset of its first contact from the insertion point in mm	Placeret manuelt: Y-forskydning af den første kontakt fra indsætningspunktet i mm
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Pladsholderværdier KEY=værdi; KEY2=værdi (kan bruge {OPTION})
@@ -815,6 +833,7 @@ Plug tag, e.g. -X10	Stikmærkning, f.eks. -X10
 Plugin id '{}' is not snake_case	Plugin-id '{}' er ikke snake_case
 Plugin {} is loaded twice	Plugin {} er indlæst to gange
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} kræver en nyere OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plugin {}: kommandoen {} kræver intet projekt, men kan ændre det; kun en kommando med effekten read kan køre uden projekt
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: navnet '{}' er ugyldigt eller allerede i brug
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stik og deres ben
@@ -879,6 +898,7 @@ Remove unused definitions (default: false)	Fjern ubrugte definitioner (standard:
 Removes a control point of the route of a wire, cable or tube, or all of them	Fjerner et støttepunkt i føringen af en ledning, et kabel eller et rør, eller dem alle
 Removes a copper bar	Fjerner en kobberskinne
 Removes a layer; its items move to the default layer	Fjerner et lag; dets elementer flyttes til standardlaget
+Removes a library item from a standard other than General	Fjerner et bibliotekselement fra en anden standard end General
 Removes a mounting plane with everything mounted on it	Fjerner et monteringsplan med alt, hvad der er monteret på det
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Fjerner en knude (med dens afsnit og placeringer), et afsnit, en placering, et omrids, en udligningsleder eller tilbehør
 Removes a parameter or formula of the template	Fjerner en parameter eller formel i skabelonen
@@ -911,6 +931,7 @@ Report blocks and report schemes	Rapportblokke og rapportskemaer
 Report name as shown by list_reports	Rapportnavn som vist af list_reports
 Report scheme: its filter, sort order and columns	Rapportskema: dets filter, sorteringsrækkefølge og kolonner
 Reserves space over the mounting plate: kept free of routes, or for one class only	Reserverer plads over monteringspladen: holdt fri for føringer eller kun til én klasse
+Resolves a clash of client numbers before a merge: when the other side of the merge took the client number of this working copy too, this copy takes a new number and renumbers its objects and custom properties the merge base does not have, with every reference to them; the number given up is recorded on this computer, so that the programs still working as it stop saving (not for split projects); the result lists the ids that changed (resolve_client_clash of the command line reads both sides from git)	Løser en kollision af klientnumre før en fletning: hvis den anden side også tog denne arbejdskopis klientnummer, tager kopien et nyt nummer og omnummererer sine objekter og egne egenskaber, som fletningsbasen ikke har, med alle referencer til dem; det opgivne nummer noteres på denne computer, så programmer, der stadig arbejder med det, holder op med at gemme (ikke for opdelte projekter); resultatet viser de ID'er, der blev ændret (resolve_client_clash på kommandolinjen læser begge sider fra git)
 Rest (mm)	Rest (mm)
 Returns a native macro made of items of a page (window macro) or of the whole page (page macro), with the symbol definitions, devices, cables and parts it uses	Returnerer en nativ makro af elementer på en side (vinduesmakro) eller af hele siden (sidemakro) med de symboldefinitioner, enheder, kabler og artikler, den bruger
 Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it	Returnerer programmet, som PLC'en kører i simuleringen (struktureret tekst), dets cyklustid, de indgange og udgange, det kan navngive, og hvad der er galt med det
@@ -970,6 +991,7 @@ Sets the shield and the outer diameter of a cable	Angiver skærmen og den udvend
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Angiver projektteksternes kildesprog og målsprogene (ISO 639-1-koder)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Angiver en klemrækkes reserveklemmer, og om dens tilbehør tilføjes automatisk
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Angiver stemplet, der tegnes hen over alle sider efter revisionsforløbets status (f.eks. UDKAST); uden parametre vises stemplet
+Sets the standards of the project in their order; General always comes last and may only be named there	Angiver projektets standarder i deres rækkefølge; General kommer altid sidst og må kun nævnes der
 Sets the title block of all pages that do not choose one, or of the pages of one type	Angiver tegningshovedet for alle sider, der ikke vælger et, eller for siderne af én type
 Sets the translation of a line of the project texts (empty removes it)	Angiver oversættelsen af en linje i projektteksterne (tom fjerner den)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Angiver ledningsfarve og tværsnit for net uden defineret potentiale (tom = ingen)
@@ -1006,6 +1028,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	Viser reglerne for 3D-føringen og ændrer de angivne: gitter, frigang, faktor for fri luft, adskillelse, bøjningsradier, afkortningslængder, reserver
 Shows the rules of the field cable planning and changes those given	Viser reglerne for planlægningen af feltkabler og ændrer de angivne
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Viser indstillingerne for projektkontrollen: kontroller, der er slået fra, ændrede meddelelsesniveauer og accepterede meddelelser
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Viser projektets standarder i deres rækkefølge, listerne for enkelte typer, de fastgjorte elementer og hvor mange elementer hver standard indeholder
+Shows which standard a key of a library item resolves from and which standards have it	Viser, fra hvilken standard et bibliotekselements nøgle findes, og hvilke standarder der har den
 Side of the plug the cable leaves: socket or pin (default: socket)	Stikkets side, hvor kablet går ud: socket eller pin (standard: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Side af racket, som delen monteres fra: front (standard) eller rear (på de bageste profiler)
 Side the connection comes from: left, right, up or down (default up)	Siden forbindelsen kommer fra: left, right, up eller down (standard up)
@@ -1035,6 +1059,7 @@ Smallest web between holes	Mindste materiale mellem huller
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Sorterer siderne efter deres betegnelse inden for afsnittene: efter sidetræets niveauer (uden dem efter alle aspekter), efter koderne for et sideaspekt i den rækkefølge, de er defineret, derefter efter sidenummer
 Spare terminals at the end of the strip	Reserveklemmer i enden af klemrækken
 Springback in percent of the angle	Tilbagefjedring i procent af vinklen
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Standarder adskilt med kommaer, første match vinder, f.eks. acme, nfpa; tom: kun General; navne skrives med små bogstaver og indeholder kun bogstaver, cifre, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Start forfra på hver side, hvis betegnelse (struktur og dokumenttype) afviger fra den forrige side
 Start and end are the same connection point	Start og slut er det samme tilslutningspunkt
 Start and end point of the line	Linjens start- og slutpunkt
@@ -1091,6 +1116,7 @@ Text when the revision is approved but not released	Tekst, når revisionen er go
 Text while a revision is a draft or nothing is released yet (placeholders allowed; empty: none)	Tekst, mens en revision er et udkast, eller intet er frigivet endnu (pladsholdere tilladt; tom: ingen)
 Text while a revision is in review or was rejected	Tekst, mens en revision er til gennemgang eller er afvist
 Text; placeholders such as {page} or {prop:Name} are filled in when drawn	Tekst; pladsholdere som {page} eller {prop:Name} udfyldes ved tegning
+The ID this computer has in the project, as its entry in the client table holds it	Det ID, denne computer har i projektet, som dens post i klienttabellen angiver det
 The arms of a corner are one vertical and one horizontal direction, e.g. down left, not {}	Et hjørnes arme er en lodret og en vandret retning, f.eks. down left, ikke {}
 The cable definition line crosses no wire	Kabeldefinitionslinjen krydser ingen ledning
 The cable definition line has no length	Kabeldefinitionslinjen har ingen længde
@@ -1099,6 +1125,7 @@ The circuits simulated: buttons, relays, lamps and motors with their voltages an
 The classes may overlap (no collision)	Klasserne må overlappe (ingen kollision)
 The configuration (JSON)	Konfigurationen (JSON)
 The copies would leave the page	Kopierne ville komme uden for siden
+The counters this computer kept for the project, by client number	Tællerne, som denne computer gemte for projektet, efter klientnummer
 The counting step must be at least 1	Tællesteget skal være mindst 1
 The cycle time has to be between 1 and 10000 ms	Cyklustiden skal være mellem 1 og 10000 ms
 The devices do not fit onto rail {}	Enhederne passer ikke på skinnen {}
@@ -1108,23 +1135,36 @@ The feedback (CSV with header or JSON)	Tilbagemeldingen (CSV med overskriftsræk
 The file the new revision was read from, to link instead (default: the linked file stays)	Filen, den nye revision blev læst fra, som skal knyttes i stedet (standard: den tilknyttede fil bevares)
 The first page number must not be negative	Første sidenummer må ikke være negativt
 The format xlsx needs a path	Formatet xlsx kræver en sti
+The items of General are the project's own: edit them where they are	Elementerne i General er projektets egne: redigér dem, hvor de er
 The items would leave the page	Elementerne ville komme uden for siden
+The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Projektets nøgle i denne computers register, hvorunder opgivne numre noteres (standard: det projekt, computer-ID'et hører til)
 The length must not be negative	Længden må ikke være negativ
+The library items of the project with their IDs and content hashes	Projektets bibliotekselementer med deres ID'er og indholdshashes
 The line of a crossing is vertical or horizontal, not {}	En krydsnings linje er vertical eller horizontal, ikke {}
 The linked file, relative to the project folder or absolute	Den tilknyttede fil, relativ til projektmappen eller absolut
 The message text, kept for the list of accepted messages	Meddelelsesteksten, der gemmes til listen over accepterede meddelelser
 The name must not be empty	Navnet må ikke være tomt
 The number of copies must be between 1 and 100	Antallet af kopier skal ligge mellem 1 og 100
 The number of cores must be from 1 to 60	Antallet af ledere skal være fra 1 til 60
+The ordered standards of the project that library items are looked up in, first match down to General	Projektets ordnede standarder, som bibliotekselementer søges i, første match ned til General
 The page is released	Siden er frigivet
 The plinth height must not be negative	Sokkelhøjden må ikke være negativ
 The plot frame {} is in use	Plotrammen {} er i brug
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Plotrammen {} bruges af siderne {}: efter denne ændring ville ingen standard i projektet have den
 The plugin program did not answer within {} s and was stopped	Plugin-programmet svarede ikke inden for {} s og blev stoppet
 The plugin program failed: {}	Plugin-programmet mislykkedes: {}
 The program as Structured Text	Programmet som struktureret tekst
 The project has no letter codes: choose a scheme or set the codes of the classes	Projektet har ingen bogstavkoder: vælg et skema, eller angiv klassernes koder
+The project of the merge base, as the JSON of a project file (none: nothing was shared)	Fletningsbasens projekt som JSON for en projektfil (intet: intet blev delt)
+The project of the other side, as the JSON of a project file	Den anden sides projekt som JSON for en projektfil
 The reference drawing {} has no layer {}	Referencetegningen {} har intet lag {}
 The rotation must be 0, 90, 180 or 270	Rotationen skal være 0, 90, 180 eller 270
+The standard to copy it from (default: the one it resolves from)	Standarden, der kopieres fra (standard: den, den findes fra)
+The standard to copy it into	Standarden, der kopieres til
+The standard to remove it from	Standarden, det fjernes fra
+The standard {} has no {} {}	Standarden {} har intet {} {}
+The standard {} is not in the list of {}: {}	Standarden {} er ikke i listen for {}: {}
+The standard; empty takes the pin back	Standarden; tom fjerner fastgørelsen
 The straight line of a crossing: vertical or horizontal (default vertical)	En krydsnings lige linje: vertical eller horizontal (standard vertical)
 The text height must be at least 0.5 mm	Teksthøjden skal være mindst 0,5 mm
 The time of a motion has to be between 0.01 and 3600 s	Tiden for en bevægelse skal være mellem 0,01 og 3600 s
@@ -1184,6 +1224,9 @@ Unknown insulation: {}	Ukendt isolering: {}
 Unknown jump style: {}	Ukendt springstil: {}
 Unknown jumper kind: {}	Ukendt type bro: {}
 Unknown jumping wire: {}	Ukendt springende ledning: {}
+Unknown kind of library item: {}	Ukendt type bibliotekselement: {}
+Unknown kind of library item: {} (kinds: {})	Ukendt type bibliotekselement: {} (typer: {})
+Unknown kind of library item: {} (one of {})	Ukendt type bibliotekselement: {} (en af {})
 Unknown kind of mounting plane: {}	Ukendt type monteringsplan: {}
 Unknown kind: {}	Ukendt type: {}
 Unknown labels: {}	Ukendte etiketter: {}
@@ -1194,7 +1237,6 @@ Unknown marker category: {}	Ukendt mærkatkategori: {}
 Unknown material: {}	Ukendt materiale: {}
 Unknown medium: {}	Ukendt medie: {}
 Unknown method {}	Ukendt metode {}
-Unknown node: {}	Ukendt knude: {}
 Unknown numbering scheme: {}	Ukendt nummereringsskema: {}
 Unknown object class: {}	Ukendt objektklasse: {}
 Unknown order: {}	Ukendt rækkefølge: {}
@@ -1208,7 +1250,6 @@ Unknown preset: {}	Ukendt forudindstilling: {}
 Unknown program format {}	Ukendt programformat {}
 Unknown prompt: {}	Ukendt prompt: {}
 Unknown segment kind: {}	Ukendt type afsnit: {}
-Unknown segment: {}	Ukendt afsnit: {}
 Unknown separator: {}	Ukendt separator: {}
 Unknown shield ends: {}	Ukendte skærmender: {}
 Unknown side of a rack: {} (front or rear)	Ukendt side af et rack: {} (front eller rear)

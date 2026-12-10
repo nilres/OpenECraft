@@ -95,3 +95,25 @@ fn an_integration_profile_is_a_typed_step_that_undoes() {
     let prj = step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "connector": "erp", "mapping": { "erp_number": "MATNR" } }), true, &[]);
     step(&p, &prj, "set_integration_profile", json!({ "name": "SAP", "remove": true }), true, &[]);
 }
+
+#[test]
+fn the_kicad_imports_are_one_named_step_with_exact_undo_and_a_failure_changes_nothing() {
+    use crate::builtin::step_testing::{refused, setup, step};
+    let (p, prj) = setup();
+    let board = step(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "pcb": PCB, "tag": "-A50" }), true, &[]);
+    assert_eq!(board.pages.len(), prj.pages.len() + 1);
+    let symbols = step(&p, &prj, "import_kicad_symbols", json!({ "symbols": SYMBOLS, "library": "Device" }), true, &[]);
+    assert!(symbols.symbols.len() > prj.symbols.len());
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": "x" }));
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "pcb": NETLIST }));
+    refused(&p, &prj, "import_kicad_board", json!({ "netlist": NETLIST, "after": "no such page" }));
+    refused(&p, &prj, "import_kicad_symbols", json!({ "symbols": NETLIST }));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["import_kicad_board", "import_kicad_symbols"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

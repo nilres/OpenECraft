@@ -6,7 +6,7 @@
 
 use openecraft_api::output::{self, NoFiles};
 use openecraft_api::params::{self, optional, param, Args, Kind, Param};
-use openecraft_api::{Effect, Origin, Plugins};
+use openecraft_api::{Command, Effect, Origin, Plugins};
 use openecraft_core::model::Project;
 use serde_json::{json, Map, Value};
 
@@ -221,55 +221,104 @@ pub fn meta(host: &dyn Host, offer: &Offer, name: &str, args: &Map<String, Value
     }
 }
 
+/// The project the tools of a [`ProjectHost`] work on and how their changes are kept: a
+/// project of its own, or the open project of an application, where each change is an
+/// undo step named after its tool.
+pub trait Workspace {
+    fn project(&self) -> &Project;
+
+    /// Runs a tool that only reads.
+    fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
+
+    /// Runs a command of `plugins` that changes the project; when it fails nothing changed.
+    fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String>;
+
+    /// Runs the tool `name`, no command, that changes the project by `f`; when it fails nothing changed.
+    fn change(&mut self, name: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String>;
+}
+
+impl Workspace for Project {
+    fn project(&self) -> &Project {
+        self
+    }
+
+    fn read(&mut self, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        f(self)
+    }
+
+    fn run_command(&mut self, plugins: &Plugins, command: &Command, args: &Map<String, Value>) -> Result<Value, String> {
+        plugins.run(command, self, args)
+    }
+
+    fn change(&mut self, _: &str, f: &mut dyn FnMut(&mut Project) -> Result<Value, String>) -> Result<Value, String> {
+        let before = self.clone();
+        let result = f(self);
+        if result.is_err() {
+            *self = before;
+        }
+        result
+    }
+}
+
 /// The tools of an open project: the commands of the plugins and the project check,
 /// reports, exports and prompts (`openecraft_api::output`), whose files it does not
 /// write. The editor adds its own tools around it.
 pub struct ProjectHost<'a> {
     pub plugins: &'a Plugins,
-    pub prj: &'a mut Project,
+    pub work: &'a mut dyn Workspace,
     /// A tool changed the project.
     pub changed: bool,
 }
 
 impl<'a> ProjectHost<'a> {
-    pub fn new(plugins: &'a Plugins, prj: &'a mut Project) -> ProjectHost<'a> {
-        ProjectHost { plugins, prj, changed: false }
+    pub fn new(plugins: &'a Plugins, work: &'a mut dyn Workspace) -> ProjectHost<'a> {
+        ProjectHost { plugins, work, changed: false }
+    }
+}
+
+/// The tools of a project with the commands of `plugins` ([`ProjectHost`]).
+pub fn project_tools(plugins: &Plugins) -> Vec<ToolInfo> {
+    let external: Vec<&str> = plugins.list().iter().filter(|l| l.origin != Origin::BuiltIn).flat_map(|l| l.registry.commands.iter().map(|c| c.name.as_str())).collect();
+    let outputs = output::TOOLS.iter().map(|t| ToolInfo { name: t.name.into(), help: t.help.into(), params: t.params.to_vec(), effect: t.effect, open_world: false });
+    let commands = plugins.commands().map(|c| ToolInfo { name: c.name.clone(), help: c.help.to_string(), params: c.params.clone(), effect: c.effect, open_world: external.contains(&c.name.as_str()) });
+    outputs.chain(commands).collect()
+}
+
+/// What a call of a tool of [`project_tools`] does.
+pub fn project_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+    match output::find(name) {
+        Some(t) => Some(output::effect_of(t, args)),
+        None => plugins.command(name).map(|c| c.effect),
     }
 }
 
 impl Host for ProjectHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        let external: Vec<&str> = self.plugins.list().iter().filter(|l| l.origin != Origin::BuiltIn).flat_map(|l| l.registry.commands.iter().map(|c| c.name.as_str())).collect();
-        let outputs = output::TOOLS.iter().map(|t| ToolInfo { name: t.name.into(), help: t.help.into(), params: t.params.to_vec(), effect: t.effect, open_world: false });
-        let commands = self.plugins.commands().map(|c| ToolInfo { name: c.name.clone(), help: c.help.to_string(), params: c.params.clone(), effect: c.effect, open_world: external.contains(&c.name.as_str()) });
-        outputs.chain(commands).collect()
+        project_tools(self.plugins)
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        match output::find(name) {
-            Some(t) => Some(output::effect_of(t, args)),
-            None => self.plugins.command(name).map(|c| c.effect),
-        }
+        project_effect(self.plugins, name, args)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
+        let plugins = self.plugins;
         if let Some(t) = output::find(name) {
             params::check(t.params, args)?;
-            let changes = output::effect_of(t, args) != Effect::Read;
-            let before = changes.then(|| self.prj.clone());
-            let result = (t.run)(self.plugins, Some(&mut *self.prj), &Args(args), &mut NoFiles);
-            match (&result, before) {
-                (Err(_), Some(before)) => *self.prj = before,
-                (Ok(_), Some(_)) => self.changed = true,
-                _ => {}
+            let mut run = |prj: &mut Project| (t.run)(plugins, Some(prj), &Args(args), &mut NoFiles);
+            if output::effect_of(t, args) == Effect::Read {
+                return self.work.read(&mut run);
             }
+            let result = self.work.change(t.name, &mut run);
+            self.changed |= result.is_ok();
             return result;
         }
-        let command = self.plugins.command(name).ok_or_else(|| format!("unknown tool: {name}"))?;
-        let result = self.plugins.run(command, self.prj, args);
-        if result.is_ok() && command.effect != Effect::Read {
-            self.changed = true;
+        let command = plugins.command(name).ok_or_else(|| format!("unknown tool: {name}"))?;
+        if command.effect == Effect::Read {
+            return plugins.run_read(command, self.work.project(), args);
         }
+        let result = self.work.run_command(plugins, command, args);
+        self.changed |= result.is_ok();
         result
     }
 
@@ -278,7 +327,7 @@ impl Host for ProjectHost<'_> {
     }
 
     fn prompt(&self, name: &str, args: &Map<String, Value>) -> Result<String, String> {
-        output::prompt_text(self.plugins, self.prj, name, args)
+        output::prompt_text(self.plugins, self.work.project(), name, args)
     }
 }
 
@@ -309,9 +358,23 @@ pub struct EditorHost<'a> {
 }
 
 impl<'a> EditorHost<'a> {
-    pub fn new(plugins: &'a Plugins, prj: &'a mut Project, page: usize, selection: Vec<u64>) -> EditorHost<'a> {
-        EditorHost { project: ProjectHost::new(plugins, prj), page, selection, show: None }
+    pub fn new(plugins: &'a Plugins, work: &'a mut dyn Workspace, page: usize, selection: Vec<u64>) -> EditorHost<'a> {
+        EditorHost { project: ProjectHost::new(plugins, work), page, selection, show: None }
     }
+}
+
+/// The tools of the editor's assistant ([`EditorHost`]) with the commands of `plugins`.
+pub fn editor_tools(plugins: &Plugins) -> Vec<ToolInfo> {
+    let editor = EDITOR_TOOLS.iter().map(|(name, help, params)| ToolInfo { name: name.to_string(), help: help.to_string(), params: params.to_vec(), effect: Effect::Read, open_world: false });
+    project_tools(plugins).into_iter().chain(editor).collect()
+}
+
+/// What a call of a tool of [`editor_tools`] does; it needs no project.
+pub fn editor_effect(plugins: &Plugins, name: &str, args: &Map<String, Value>) -> Option<Effect> {
+    if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) {
+        return Some(Effect::Read);
+    }
+    project_effect(plugins, name, args)
 }
 
 /// The page `page` and the items `ids` on it, as the model reads them.
@@ -331,26 +394,23 @@ pub fn selection_json(prj: &Project, page: usize, ids: &[u64]) -> Value {
 
 impl Host for EditorHost<'_> {
     fn tools(&self) -> Vec<ToolInfo> {
-        let editor = EDITOR_TOOLS.iter().map(|(name, help, params)| ToolInfo { name: name.to_string(), help: help.to_string(), params: params.to_vec(), effect: Effect::Read, open_world: false });
-        self.project.tools().into_iter().chain(editor).collect()
+        editor_tools(self.project.plugins)
     }
 
     fn effect(&self, name: &str, args: &Map<String, Value>) -> Option<Effect> {
-        if EDITOR_TOOLS.iter().any(|(n, ..)| *n == name) {
-            return Some(Effect::Read);
-        }
-        self.project.effect(name, args)
+        editor_effect(self.project.plugins, name, args)
     }
 
     fn call(&mut self, name: &str, args: &Map<String, Value>) -> Result<Value, String> {
         match name {
-            "get_selection" => Ok(selection_json(self.project.prj, self.page, &self.selection)),
+            "get_selection" => Ok(selection_json(self.project.work.project(), self.page, &self.selection)),
             "show_items" => {
                 params::check(EDITOR_TOOLS[1].2, args)?;
                 let a = Args(args);
-                let page = openecraft_api::builtin::common::page_index(self.project.prj, a.req("page"))?;
+                let prj = self.project.work.project();
+                let page = openecraft_api::builtin::common::page_index(prj, a.req("page"))?;
                 let ids = a.ids("ids");
-                let result = selection_json(self.project.prj, page, &ids);
+                let result = selection_json(prj, page, &ids);
                 self.show = Some((page, ids));
                 Ok(result)
             }

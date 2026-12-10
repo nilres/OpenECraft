@@ -360,7 +360,7 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             f.artwork = serde_json::from_value(artwork.get("items").cloned().unwrap_or(Value::Null)).map_err(|e| tr_fmt!("Invalid frame artwork: {}", e))?;
         }
         let v = frame_json(&f);
-        frame::set(prj, f);
+        frame::set(prj, f)?;
         Ok(v)
     })
 }
@@ -368,6 +368,7 @@ fn set_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn delete_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
+        prj.refuse_shadowed("plot_frame", name)?;
         let Some(i) = prj.forms.frames.iter().position(|f| f.name == name) else {
             return Err(tr_fmt!("No plot frame named {}", name));
         };
@@ -375,6 +376,7 @@ fn delete_frame(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
             return Err(tr_fmt!("The plot frame {} is in use", name));
         }
         prj.forms.frames.remove(i);
+        prj.drop_general_pin("plot_frame", name);
         Ok(json!({ "deleted": name }))
     })
 }
@@ -582,7 +584,8 @@ fn list_page_templates(prj: &Project, _: &Args) -> Result<Value, String> {
     let list = page_templates::all(prj).into_iter().map(|t| {
         json!({
             "name": t.name,
-            "builtin": !prj.page_templates.iter().any(|x| x.name == t.name),
+            "builtin": page_templates::is_builtin(&t.name) && prj.resolve("page_template", &t.name).is_none(),
+            "standard": prj.resolve("page_template", &t.name).map(|r| r.standard),
             "kind": kind_name(t.kind),
             "frame": t.frame,
             "title_block": t.title_block,
@@ -604,7 +607,7 @@ fn save_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         let t = page_templates::from_page(prj, i, name);
         let items = t.content.symbols.len() + t.content.wires.len() + t.content.texts.len() + t.content.shapes.len();
-        page_templates::save(prj, t);
+        page_templates::save(prj, t)?;
         Ok(json!({ "name": name, "items": items }))
     })
 }
@@ -612,7 +615,7 @@ fn save_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
 fn delete_page_template(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         let name = a.req("name");
-        if !page_templates::remove(prj, name) {
+        if !page_templates::remove(prj, name)? {
             return Err(tr_fmt!("No page template named {}", name));
         }
         Ok(json!({ "deleted": name }))

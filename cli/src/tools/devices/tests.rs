@@ -31,3 +31,16 @@ fn an_unknown_part_gets_suggestions() {
     let err = run(&mut s, "assign_part", json!({ "tag": "-K1", "number": "zzz" })).unwrap_err();
     assert!(!err.contains("similar"), "{err}");
 }
+
+#[test]
+fn assigning_a_part_is_one_named_step() {
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100, "tag": "-K1" })).unwrap();
+    let number = parts::catalog()[0].number.clone();
+    let out = one_step(&mut s, "assign_part", json!({ "tag": "-K1", "number": number }), "assign_part");
+    assert_eq!(out["parts"], json!([{ "number": number, "count": 1 }]));
+    let out = one_step(&mut s, "assign_part", json!({ "tag": "-K1", "number": number, "count": 2, "replace": true }), "assign_part");
+    assert_eq!(out["parts"], json!([{ "number": number, "count": 2 }]));
+    refused(&mut s, "assign_part", json!({ "tag": "-K99", "number": number }));
+    refused(&mut s, "assign_part", json!({ "tag": "-K1", "number": "zzz", "replace": true }));
+}

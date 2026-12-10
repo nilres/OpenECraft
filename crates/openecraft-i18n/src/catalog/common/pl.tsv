@@ -31,6 +31,7 @@ Angle	Kąt
 Apply	Zastosuj
 Approve	Zatwierdź
 Approvers	Zatwierdzający
+Area	Obszar
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jak w przypadku każdej witryny, serwer dostarczający tę stronę otrzymuje adres IP Twojego urządzenia, aby móc odpowiedzieć.
 Aspect	Aspekt
 At rest	W spoczynku
@@ -68,7 +69,7 @@ Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
-Category, e.g. Motors	Kategoria, np. Silniki
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
@@ -184,6 +185,7 @@ Download	Pobierz
 Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
 Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
+Drawing	Rysunek
 Drawings	Rysunki
 Drilling pattern	Wzór wierceń
 Drilling pattern {}	Wzór wierceń {}
@@ -192,6 +194,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
 Edit	Edycja
 Editor	Redaktor
+Electrical engineering	Elektrotechnika
 Electrical separation	Separacja elektryczna
 Electro-fluid cross reference	Odsyłacze elektryczno-płynowe
 Email	E-mail
@@ -399,6 +402,7 @@ No circuits found	Nie znaleziono obwodów
 No connection point {}	Brak punktu przyłączeniowego {}
 No device {}	Brak urządzenia {}
 No enclosure {}	Brak obudowy {}
+No fixing {}	Brak mocowania {}
 No item with id {}	Brak elementu o identyfikatorze {}
 No items to save in {}	Brak elementów do zapisania w {}
 No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
@@ -413,20 +417,26 @@ No parts found	Nie znaleziono artykułów
 No planned device {}	Brak zaplanowanego urządzenia {}
 No plug {}	Brak wtyku {}
 No project is open: use open_project or new_project first	Żaden projekt nie jest otwarty: najpierw użyj open_project lub new_project
+No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}
+No rule {}	Brak reguły {}
 No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
 No such PV array	Brak takiej instalacji PV
+No such building	Brak takiego budynku
+No such level	Brak takiej kondygnacji
 No such page	Taka strona nie istnieje
+No such roof	Brak takiego dachu
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
+No wire with id {}	Brak przewodu o identyfikatorze {}
 Nominal size	Średnica nominalna
 None	Brak
 Not OK	Nie OK
@@ -458,6 +468,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Ciśnienie robocze
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
+Orientation	Orientacja
 Other	Inne
 Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
@@ -480,6 +491,7 @@ Packaging quantity	Ilość w opakowaniu
 Page	Strona
 Page description	Opis strony
 Page name as shown by list_pages	Nazwa strony w postaci wyświetlanej przez list_pages
+Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
 Page names, separated by ','	Nazwy stron, rozdzielone znakiem ','
 Page properties	Właściwości strony
 Page templates	Szablony stron
@@ -589,6 +601,7 @@ Reason for the test	Powód badania
 Rectangle	Prostokąt
 Rectangular	Prostokątny
 Redo	Ponów
+Reference drawings	Rysunki referencyjne
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Oznaczenia (J1) lub prefiksy oznaczeń (J) komponentów, których piny stają się punktami przyłączeniowymi, oddzielone przecinkami (domyślnie: złącza)
 Refresh	Odśwież
 Register entry	Wpis do rejestru
@@ -695,6 +708,7 @@ Sort by	Sortuj według
 Source	Źródło
 Stand-offs	Kołki dystansowe
 Standard	Norma
+Standards	Normy
 Start	Początek
 Start page	Strona startowa
 Started	Rozpoczęto
@@ -744,9 +758,11 @@ The identifier must not be empty	Identyfikator nie może być pusty
 The long side of the modules along the rows	Dłuższy bok modułów wzdłuż rzędów
 The macro needs a name	Makro wymaga nazwy
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Całkowita szerokość i wysokość zwymiarowane (głębokość w widoku z góry; nie w widoku izometrycznym)
+The plugin Project management is switched off	Wtyczka Zarządzanie projektami jest wyłączona
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The project name is empty	Nazwa projektu jest pusta
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane
@@ -780,6 +796,7 @@ Unknown field: {}	Nieznane pole: {}
 Unknown format: {}	Nieznany format: {}
 Unknown function definition: {}	Nieznana definicja funkcji: {}
 Unknown language: {}	Nieznany język: {}
+Unknown node: {}	Nieznany węzeł: {}
 Unknown option {}	Nieznana opcja {}
 Unknown parameter: {}	Nieznany parametr: {}
 Unknown part: {}	Nieznany artykuł: {}
@@ -788,6 +805,7 @@ Unknown report scheme: {}	Nieznany wzorzec raportu: {}
 Unknown report: {}	Nieznany raport: {}
 Unknown scheme: {}	Nieznany schemat: {}
 Unknown segment	Nieznany segment
+Unknown segment: {}	Nieznany odcinek: {}
 Unknown setting: {}	Nieznane ustawienie: {}
 Unknown symbol {}	Nieznany symbol {}
 Unknown symbol: {}	Nieznany symbol: {}
@@ -798,6 +816,7 @@ User name	Nazwa użytkownika
 Users	Użytkownicy
 VAT ID	NIP UE
 Value	Wartość
+Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
 Viewer	Przeglądający
@@ -856,6 +875,7 @@ yes	tak
 {} does not stand on the floor: choose a part marked for floor mounting	{} nie stoi na podłodze: wybierz artykuł oznaczony do montażu na podłodze
 {} exists already	{} już istnieje
 {} exists already: pass overwrite to replace it	{} już istnieje: podaj overwrite, aby go zastąpić
+{} is missing at this revision	Brak {} w tej rewizji
 {} is not a PNG or JPEG image	{} nie jest obrazem PNG ani JPEG
 {} is not defined	{} nie jest zdefiniowany
 {} mm	{} mm
