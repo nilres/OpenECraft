@@ -305,9 +305,32 @@ pub fn of_symbol<'a>(prj: &'a Project, s: &SymbolInst) -> Option<&'a FunctionDef
 
 /// Definitions a symbol can take: those for the same kind of function (built-in
 /// ones of its symbol family and the project's ones with the same kind or symbol).
+/// A symbol of no known kind (a user symbol, a copy of a built-in one) can take every
+/// definition of a device function, a contact symbol every contact: the one picked
+/// says what it does, in the simulation too.
 pub fn fitting<'a>(prj: &'a Project, s: &SymbolInst) -> Vec<&'a FunctionDef> {
     let own = default_for_symbol(prj, &s.sym);
-    all(prj).filter(|d| d.key == own.key || d.symbol == s.library_key() || (d.kind == own.kind && (d.kind != FnKind::Generic || !d.builtin))).collect()
+    let func = if own.key == "fn.generic" { prj.symbol(&s.sym).map(|def| def.func) } else { None };
+    let open = |d: &FunctionDef| match func {
+        Some(Func::Main { .. } | Func::Auxiliary) => of_device(d),
+        Some(Func::Aux(_)) => of_contact(d),
+        _ => false,
+    };
+    all(prj).filter(|d| d.key == own.key || d.symbol == s.library_key() || (d.kind == own.kind && (d.kind != FnKind::Generic || !d.builtin)) || open(d)).collect()
+}
+
+/// A definition of a device function, not of a terminal, plug pin, PLC connection
+/// point or potential (they follow from the kind of the symbol). Project definitions
+/// may be filed under any category, so the kind is checked too.
+fn of_device(d: &FunctionDef) -> bool {
+    !matches!(d.category, FnCategory::Terminals | FnCategory::Plugs | FnCategory::Potentials)
+        && !matches!(d.kind, FnKind::Terminal | FnKind::PlugPin | FnKind::PlcInput | FnKind::PlcOutput | FnKind::PlcAnalogInput | FnKind::PlcAnalogOutput)
+}
+
+/// A definition of a contact: by its category or, for a project one filed elsewhere, its kind.
+fn of_contact(d: &FunctionDef) -> bool {
+    d.category == FnCategory::Contacts
+        || matches!(d.kind, FnKind::MainContact | FnKind::No | FnKind::Nc | FnKind::Changeover | FnKind::NoOnDelay | FnKind::NcOnDelay | FnKind::NoOffDelay | FnKind::NcOffDelay)
 }
 
 /// Adds or replaces a project definition.
