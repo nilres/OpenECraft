@@ -2599,7 +2599,6 @@ yellow	galben
 {}: voltage drop {} V ({} %) above {} %	{}: cădere de tensiune {} V ({} %) peste {} %
 {}: wire colour {} differs from the potential definition ({})	{}: culoarea conductorului {} diferă de definiția potențialului ({})
 {}: wire without core designation	{}: conductor fără denumire de fir
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) și {} ({}) sunt la {} mm unul de altul, sunt necesari cel puțin {} mm
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W putere disipată încălzesc carcasa la {} °C (maxim {} °C): este necesar(ă) {}

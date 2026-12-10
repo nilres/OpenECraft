@@ -86,6 +86,25 @@ impl Scene {
         (0..n).map(|i| (self.outline[i], self.outline[(i + 1) % n])).map(|(a, b)| a[0] * b[1] - b[0] * a[1]).sum::<f64>().abs() / 2.0
     }
 
+    /// A number that changes with anything the calculation reads: the same scene, the
+    /// same result.
+    pub fn key(&self) -> u64 {
+        use std::hash::{Hash, Hasher};
+        let mut h = std::collections::hash_map::DefaultHasher::new();
+        let mut put = |v: f64| v.to_bits().hash(&mut h);
+        self.outline.iter().chain(self.blockers.iter().flatten()).flatten().for_each(|v| put(*v));
+        [self.height, self.plane, self.wall_zone, self.maintenance, self.spacing].into_iter().chain(self.reflectances).for_each(&mut put);
+        [self.outline.len(), self.blockers.len(), self.lights.len(), self.dark].into_iter().for_each(|n| put(n as f64));
+        for l in &self.lights {
+            l.at.iter().chain(&l.c0).chain(&l.size).for_each(|v| put(*v));
+            put(l.power + if l.round { 0.5 } else { 0.0 });
+            let p = &l.light;
+            put(f64::from(p.symmetry as u8) + (p.c.len() * 1000 + p.gamma.len()) as f64 * 8.0);
+            p.c.iter().chain(&p.gamma).chain(&p.cd).for_each(|v| put(f64::from(*v)));
+        }
+        h.finish()
+    }
+
     /// Length of the walls around the room, m.
     pub fn perimeter(&self) -> f64 {
         let n = self.outline.len();

@@ -63,6 +63,7 @@ Cable overview	Prezentare cabluri
 Cable tag	Identificator cablu
 Cable tag, e.g. -W20	Identificatorul cablului, de ex. -W20
 Cables	Cabluri
+Calculate	Calculați
 Cancel	Anulare
 Cannot read {}: {}	{} nu poate fi citit: {}
 Cannot start {}: {}	{} nu poate fi pornit: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nivel
 Lifecycle	Ciclu de viață
 Light	Luminos
+Light distribution	Distribuția luminoasă
 Lighting	Iluminat
 Limit (%)	Limită (%)
 Limits	Limite
@@ -890,5 +892,6 @@ yes	da
 {} users	{} utilizatori
 {} wires	{} conductoare
 {}, together with the wire to {}	{}, împreună cu conductorul spre {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nu stă pe pardoseală, alegeți un articol care stă pe pardoseală
 ➕ Add accessory	➕ Adăugare accesoriu

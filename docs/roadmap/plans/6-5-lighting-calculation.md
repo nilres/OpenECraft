@@ -324,6 +324,19 @@ place per command, one command per pane); `docs/user-interface.md` in four langu
 what needs no window: picking, plant and screen coordinates, the bands of a known result. Verified in the web
 editor: move a luminaire, the map follows.
 
+As built: the map is drawn by `render::lighting_plan` at 1 : 50 with the plan drawing of the installation plans
+(walls, doors, windows, the symbols of the luminaires) and the view zooms on top of it; the bands are boxes of
+the points of the grid, the isolines marching squares between them (`lighting::isolines`, twelve limits from
+20 to 2,000 lx with thirteen colours that also read in grey). The results are no slots of `Session` but
+`openecraft_session::lighting::Results`, owned by the state of the area (`LightingPanes`): one job per room,
+keyed by `Scene::key`, asked for again when the history revision of the session changes. The view writes
+nothing and reports a move, which the pane runs as `set_luminaire` with the new `x` and `z` (one undo step);
+the fields of *Lighting data* write when they are let go, with `set_room_lighting` and `set_luminaire`.
+`ToolPane::ALL` is 46 (master added a pane meanwhile). The tab has *Calculate* (stops the running
+calculation, starts the stopped rooms again), *Level*, *Fit level*, the three display switches and the panes.
+Left for later commits: the polar diagram of the picked luminaire in *Lighting data* (the part editor shows
+it), a chapter of its own in the tutorial (commit 9; `F1` opens the chapter of the panel layout until then).
+
 #### Commit 6: Reflected light
 `lighting/indirect` with partial results (the map refines on screen, the first caller of `Ctx::partial`), cancel
 within a round. Tests: energy balance of a closed room (average indirect illuminance against the closed form),

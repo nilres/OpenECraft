@@ -11,6 +11,7 @@ impl App {
         // Without an open project (File › Close project) no document is worked in.
         let on_page = self.active_doc.is_page() && !self.closed;
         let in_layout = self.active_doc == Pane::LayoutView && !self.closed;
+        let in_lighting = self.active_doc == Pane::LightingView && !self.closed;
         // The hint fills the space between the left and the right segments; a tool
         // other than Select keeps its hint before what is under the pointer.
         let hint = if in_layout {
@@ -21,6 +22,9 @@ impl App {
                 (false, true) => tool.to_string(),
                 (false, false) => format!("{}   |   {}", tool, self.panel_ui.status),
             }
+        } else if in_lighting {
+            // The illuminance under the pointer, the place of a luminaire being moved.
+            self.lighting.view.status.clone()
         } else if !on_page {
             self.panel_ui.status.clone()
         } else if self.editor.status.is_empty() {
@@ -166,6 +170,14 @@ impl App {
                 if self.session.checking() {
                     ui.label(RichText::new(tr("Checking the project")).small()).on_hover_text(tr("The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done."));
                     ui.add(egui::Spinner::new().size(12.0));
+                    ui.separator();
+                }
+                if let Some(label) = self.lighting.results.label() {
+                    ui.label(RichText::new(label).small()).on_hover_text(tr("The light of the rooms is calculated in the background; until then the lighting view shows their earlier results."));
+                    ui.add(egui::Spinner::new().size(12.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.results.stop();
+                    }
                     ui.separator();
                 }
                 if self.session.routing() {

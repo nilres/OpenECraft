@@ -64,6 +64,7 @@ Cable overview	Kábeláttekintés
 Cable tag	Kábelazonosító
 Cable tag, e.g. -W20	Kábel jelölése, pl. -W20
 Cables	Kábelek
+Calculate	Számítás
 Cancel	Mégse
 Cannot read {}: {}	{} nem olvasható: {}
 Cannot start {}: {}	{} nem indítható: {}
@@ -325,6 +326,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Szint
 Lifecycle	Életciklus
 Light	Világos
+Light distribution	Fényeloszlás
 Lighting	Világítás
 Limit (%)	Határérték (%)
 Limits	Határértékek
@@ -893,5 +895,6 @@ yes	igen
 {} users	{} felhasználó
 {} wires	{} vezeték
 {}, together with the wire to {}	{}, a(z) {} felé menő vezetékkel együtt
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nem a padlón áll, válasszon padlón álló alkatrészt
 ➕ Add accessory	➕ Tartozék hozzáadása

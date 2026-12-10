@@ -134,3 +134,33 @@ fn a_room_of_a_project_is_calculated() {
     let parted = calculate(&prj, ri).unwrap();
     assert!(parted.average < c.average && parted.grid.points().len() <= c.grid.points().len());
 }
+
+#[test]
+fn the_key_of_a_scene_follows_what_the_calculation_reads() {
+    let (mut prj, ri) = room();
+    let a = place(&mut prj, ri, CEILING, [1000.0, 1500.0]);
+    let key = |prj: &crate::model::Project| scene(prj, ri).unwrap().key();
+    let first = key(&prj);
+    assert_eq!(first, key(&prj.clone()));
+    // The name of the room and the tag of the luminaire are not read.
+    prj.layout.enclosures[ri].name = "+R2".into();
+    assert_eq!(first, key(&prj));
+    let mut keys = vec![first];
+    crate::lighting::move_to(&mut prj, ri, a, [1200.0, 1500.0]).unwrap();
+    keys.push(key(&prj));
+    set_suspension(&mut prj, ri, a, 300.0).unwrap();
+    keys.push(key(&prj));
+    prj.layout.enclosures[ri].lighting.walls = 0.3;
+    keys.push(key(&prj));
+    prj.layout.enclosures[ri].lighting.plane = 0.0;
+    keys.push(key(&prj));
+    crate::panel::add_inner_wall(&mut prj, ri, [3000.0, 0.0], [3000.0, 2000.0], 100.0).unwrap();
+    keys.push(key(&prj));
+    place(&mut prj, ri, WALL, [2000.0, 20.0]);
+    keys.push(key(&prj));
+    crate::lighting::set_part_light(&mut prj, CEILING, Some(Photometry::beam(2000.0, 3.0))).unwrap();
+    keys.push(key(&prj));
+    for (i, k) in keys.iter().enumerate() {
+        assert!(keys[i + 1..].iter().all(|o| o != k), "{i}");
+    }
+}

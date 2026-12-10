@@ -2599,7 +2599,6 @@ yellow	жёлтый
 {}: voltage drop {} V ({} %) above {} %	{}: падение напряжения {} V ({} %) выше {} %
 {}: wire colour {} differs from the potential definition ({})	{}: цвет провода {} отличается от определения потенциала ({})
 {}: wire without core designation	{}: провод без обозначения жилы
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) и {} ({}) находятся на расстоянии {} мм друг от друга, требуется не менее {} мм
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: потери мощности {} W нагревают корпус до {} °C (максимум {} °C): требуется {}

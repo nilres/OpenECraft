@@ -167,6 +167,11 @@ impl App {
             Cmd::WorkspaceReview => self.workspace == Workspace::Review,
             Cmd::WorkspacePreplanning => self.workspace == Workspace::Preplanning,
             Cmd::WorkspaceSimulation => self.workspace == Workspace::Simulation,
+            Cmd::WorkspaceLighting => self.workspace == Workspace::Lighting,
+            Cmd::LightingCalculate => self.lighting.calculating(),
+            Cmd::LightingColours => self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -622,6 +627,7 @@ impl App {
             Cmd::WorkspaceReview => self.set_workspace(Workspace::Review),
             Cmd::WorkspacePreplanning => self.set_workspace(Workspace::Preplanning),
             Cmd::WorkspaceSimulation => self.set_workspace(Workspace::Simulation),
+            Cmd::WorkspaceLighting => self.set_workspace(Workspace::Lighting),
             Cmd::SaveWorkspace => self.layout_name = Some(String::new()),
             Cmd::ResetLayout => self.reset_layout(),
             Cmd::View3dInWindow => {
@@ -778,6 +784,12 @@ impl App {
             Cmd::SimulationRun => self.simulation_toggle(),
             Cmd::SimulationPause => self.simulation.sim.paused = !self.simulation.sim.paused,
             Cmd::SimulationStep => self.simulation.sim.step(),
+            // ------------------------------------------------------------ lighting
+            Cmd::LightingCalculate => self.lighting.toggle_calculation(),
+            Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
+            Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
+            Cmd::LightingValues => self.lighting.view.show.values = !self.lighting.view.show.values,
             Cmd::SimulationReset => {
                 let paused = self.simulation.sim.paused;
                 self.simulation_start();
@@ -847,6 +859,7 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {

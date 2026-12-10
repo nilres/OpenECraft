@@ -2599,7 +2599,6 @@ yellow	amarelo
 {}: voltage drop {} V ({} %) above {} %	{}: queda de tensão {} V ({} %) acima de {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a cor de fio {} difere da definição do potencial ({})
 {}: wire without core designation	{}: fio sem designação de veia
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) e {} ({}) estão a {} mm de distância, são necessários pelo menos {} mm
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W de perda de potência aquecem o gabinete a {} °C (máximo {} °C): {} necessário

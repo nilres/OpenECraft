@@ -1,0 +1,164 @@
+use super::*;
+use openecraft_core::{installation, panel};
+use openecraft_jobs::Work;
+use std::sync::Mutex;
+
+const LAMP: &str = "GEN.LAMP-CEILING-LED";
+
+/// A project with two rooms of 4 × 3 m, a ceiling light in each; gives the rooms and the lights.
+fn project() -> (Project, [usize; 2], [u64; 2]) {
+    let mut prj = Project::default();
+    let mut rooms = [0; 2];
+    let mut lights = [0; 2];
+    for (k, name) in ["+R1", "+R2"].into_iter().enumerate() {
+        let room = panel::new_room(&mut prj, name, 4000.0, 3000.0, 2800.0);
+        prj.layout.enclosures.push(room);
+        rooms[k] = prj.layout.enclosures.len() - 1;
+        let q = panel::site_poses(&prj)[rooms[k]].apply([2000.0, 0.0, 1500.0]);
+        lights[k] = installation::place(&mut prj, rooms[k], LAMP, [q[0], q[2]]).unwrap();
+    }
+    (prj, rooms, lights)
+}
+
+/// A runner that keeps its work until `run` is called.
+fn held() -> (Runner, impl Fn()) {
+    let queue: Arc<Mutex<Vec<Work>>> = Arc::default();
+    let q = queue.clone();
+    let run = move || {
+        let work: Vec<Work> = std::mem::take(&mut *queue.lock().unwrap());
+        work.into_iter().for_each(|w| w());
+    };
+    (Runner::new(move |w| q.lock().unwrap().push(w), || {}), run)
+}
+
+fn id(prj: &Project, ri: usize) -> u64 {
+    prj.layout.enclosures[ri].id
+}
+
+#[test]
+fn without_a_runner_the_rooms_are_calculated_at_once() {
+    let (prj, rooms, _) = project();
+    let mut r = Results::default();
+    assert!(r.get(id(&prj, rooms[0])).is_none());
+    r.update(None, &prj, &rooms[..1]);
+    let shown = r.get(id(&prj, rooms[0])).unwrap();
+    assert!(shown.current && shown.result.average > 0.0 && r.running() == 0);
+    // Only the rooms asked for.
+    assert!(r.get(id(&prj, rooms[1])).is_none());
+    // The same room again: the same result, not a new one.
+    r.update(None, &prj, &rooms);
+    assert!(Arc::ptr_eq(&r.get(id(&prj, rooms[0])).unwrap().result, &shown.result));
+    assert!(r.get(id(&prj, rooms[1])).is_some());
+}
+
+#[test]
+fn a_changed_room_shows_its_earlier_result_until_the_new_one_is_there() {
+    let (mut prj, rooms, lights) = project();
+    let (runner, run) = held();
+    let mut r = Results::default();
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 2);
+    assert!(r.label().is_some() && r.get(id(&prj, rooms[0])).is_none());
+    // Asked again while it runs: no second job.
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 2);
+    run();
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 0);
+    let first = r.get(id(&prj, rooms[0])).unwrap();
+    let other = r.get(id(&prj, rooms[1])).unwrap();
+    assert!(first.current && other.current);
+    // The luminaire of the first room moves: only that room is calculated again.
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [1000.0, 1000.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 1);
+    let earlier = r.get(id(&prj, rooms[0])).unwrap();
+    assert!(!earlier.current && Arc::ptr_eq(&earlier.result, &first.result));
+    assert!(r.get(id(&prj, rooms[1])).unwrap().current);
+    run();
+    r.update(Some(&runner), &prj, &rooms);
+    let new = r.get(id(&prj, rooms[0])).unwrap();
+    assert!(new.current && !Arc::ptr_eq(&new.result, &first.result) && new.result.minimum != first.result.minimum);
+    assert!(Arc::ptr_eq(&r.get(id(&prj, rooms[1])).unwrap().result, &other.result));
+}
+
+#[test]
+fn a_room_that_changes_again_is_calculated_for_its_last_state_only() {
+    let (mut prj, rooms, lights) = project();
+    let (runner, run) = held();
+    let mut r = Results::default();
+    r.update(Some(&runner), &prj, &rooms[..1]);
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [1000.0, 1000.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms[..1]);
+    assert_eq!(r.running(), 1);
+    run();
+    r.update(Some(&runner), &prj, &rooms[..1]);
+    let shown = r.get(id(&prj, rooms[0])).unwrap();
+    assert!(shown.current && r.running() == 0 && !r.stopped());
+    let direct = openecraft_core::lighting::calculate(&prj, rooms[0]).unwrap();
+    assert_eq!(shown.result.values, direct.values);
+}
+
+#[test]
+fn a_stopped_calculation_waits_to_be_started_again() {
+    let (mut prj, rooms, lights) = project();
+    let (runner, run) = held();
+    let mut r = Results::default();
+    r.update(Some(&runner), &prj, &rooms);
+    run();
+    r.update(Some(&runner), &prj, &rooms);
+    openecraft_core::lighting::move_to(&mut prj, rooms[0], lights[0], [1000.0, 1000.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms);
+    r.stop();
+    assert!(r.running() == 0 && r.stopped() && r.label().is_none());
+    run();
+    // Not by itself: the result of before stays, marked as old.
+    r.update(Some(&runner), &prj, &rooms);
+    assert!(r.running() == 0 && !r.get(id(&prj, rooms[0])).unwrap().current);
+    r.restart();
+    assert!(!r.stopped());
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 1);
+    run();
+    r.update(Some(&runner), &prj, &rooms);
+    assert!(r.get(id(&prj, rooms[0])).unwrap().current);
+    // A change after a stop is calculated without being asked.
+    r.update(Some(&runner), &prj, &rooms);
+    r.stop();
+    openecraft_core::lighting::move_to(&mut prj, rooms[1], lights[1], [1000.0, 1000.0]).unwrap();
+    r.update(Some(&runner), &prj, &rooms);
+    assert_eq!(r.running(), 1);
+    r.clear();
+    assert!(r.running() == 0 && r.get(id(&prj, rooms[0])).is_none());
+}
+
+#[test]
+fn a_runner_without_threads_gives_the_result_with_the_update() {
+    let (prj, rooms, _) = project();
+    let mut r = Results::default();
+    r.update(Some(&Runner::inline()), &prj, &rooms);
+    assert!(r.running() == 0 && rooms.iter().all(|ri| r.get(id(&prj, *ri)).is_some_and(|s| s.current)));
+    // What is no room has no result and stops nothing.
+    r.update(Some(&Runner::inline()), &prj, &[99]);
+    assert_eq!(r.running(), 0);
+}
+
+#[test]
+fn rooms_that_are_gone_are_forgotten() {
+    let (prj, rooms, _) = project();
+    let (a, b) = (id(&prj, rooms[0]), id(&prj, rooms[1]));
+    let (runner, run) = held();
+    let mut r = Results::default();
+    r.update(None, &prj, &rooms[..1]);
+    r.update(Some(&runner), &prj, &rooms[1..]);
+    assert_eq!(r.running(), 1);
+    // The second room is gone while it is calculated: its job ends without a result.
+    r.keep(&HashSet::from([a]));
+    assert_eq!(r.running(), 0);
+    run();
+    r.poll();
+    assert!(r.get(a).is_some_and(|s| s.current) && r.get(b).is_none() && !r.stopped());
+    // Another project: nothing of this one is left.
+    r.keep(&HashSet::new());
+    assert!(r.get(a).is_none());
+}

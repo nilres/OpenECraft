@@ -72,6 +72,8 @@ Cable overview	Kabelübersicht	Vue d'ensemble des câbles	Resumen de cables
 Cable tag	Kabel-BMK	Repère du câble	Identificador del cable
 Cable tag, e.g. -W20	Kabelkennzeichen, z. B. -W20	Repère du câble, p. ex. -W20	Identificador del cable, p. ej. -W20
 Cables	Kabel	Câbles	Cables
+Calculate	Berechnen	Calculer	Calcular
+Calculating …	Wird berechnet …	Calcul en cours …	Calculando …
 Cancel	Abbrechen	Annuler	Cancelar
 Cannot read {}: {}	{} kann nicht gelesen werden: {}	Impossible de lire {} : {}	No se puede leer {}: {}
 Cannot start {}: {}	{} kann nicht gestartet werden: {}	Impossible de démarrer {} : {}	No se puede iniciar {}: {}
@@ -355,6 +357,7 @@ Level {} has no floor plan	Ebene {} hat keinen Grundriss	Le niveau {} n'a pas de
 Level: its name or number (1 = the lowest)	Ebene: ihr Name oder ihre Nummer (1 = die unterste)	Niveau : son nom ou son numéro (1 = le plus bas)	Nivel: su nombre o número (1 = el más bajo)
 Lifecycle	Lebenszyklus	Cycle de vie	Ciclo de vida
 Light	Hell	Clair	Claro
+Light distribution	Lichtverteilung	Distribution lumineuse	Distribución luminosa
 Lighting	Beleuchtung	Éclairage	Iluminación
 Limit (%)	Grenzwert (%)	Limite (%)	Límite (%)
 Limits	Grenzwerte	Limites	Límites
@@ -961,6 +964,7 @@ yes	ja	oui	sí
 {} is not a PNG or JPEG image	{} ist kein PNG- oder JPEG-Bild	{} n'est pas une image PNG ou JPEG	{} no es una imagen PNG o JPEG
 {} is not a room	{} ist kein Raum	{} n'est pas une salle	{} no es una sala
 {} is not defined	{} ist nicht definiert	{} n'est pas défini	{} no está definido
+{} lx, uniformity {}	{} lx, Gleichmäßigkeit {}	{} lx, uniformité {}	{} lx, uniformidad {}
 {} mm	{} mm	{} mm	{} mm
 {} must not be negative	{} darf nicht negativ sein	{} ne doit pas être négatif	{} no debe ser negativo
 {} parts	{} Artikel	{} articles	{} artículos
@@ -968,5 +972,6 @@ yes	ja	oui	sí
 {} users	{} Benutzer	{} utilisateurs	{} usuarios
 {} wires	{} Leitungen	{} fils	{} hilos
 {}, together with the wire to {}	{}, zusammen mit der Leitung nach {}	{}, avec le fil vers {}	{}, junto con el cable hacia {}
+{}: {}	{}: {}	{} : {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} steht nicht auf dem Boden, einen bodenstehenden Artikel wählen	{} : {} ne se pose pas au sol, choisissez un article posé au sol	{}: {} no se apoya en el suelo, elija un artículo de pie sobre el suelo
 ➕ Add accessory	➕ Zubehör hinzufügen	➕ Ajouter un accessoire	➕ Añadir accesorio

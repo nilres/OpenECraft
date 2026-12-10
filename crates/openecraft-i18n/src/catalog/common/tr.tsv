@@ -63,6 +63,7 @@ Cable overview	Kablo genel bakışı
 Cable tag	Kablo etiketi
 Cable tag, e.g. -W20	Kablo etiketi, ör. -W20
 Cables	Kablolar
+Calculate	Hesapla
 Cancel	İptal
 Cannot read {}: {}	{} okunamıyor: {}
 Cannot start {}: {}	{} başlatılamıyor: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Seviye
 Lifecycle	Yaşam döngüsü
 Light	Açık
+Light distribution	Işık dağılımı
 Lighting	Aydınlatma
 Limit (%)	Sınır (%)
 Limits	Sınırlar
@@ -890,5 +892,6 @@ yes	evet
 {} users	{} kullanıcı
 {} wires	{} tel
 {}, together with the wire to {}	{}, {} yönündeki telle birlikte
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} zemine konmaz, zemine konan bir parça seçin
 ➕ Add accessory	➕ Aksesuar ekle

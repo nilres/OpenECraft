@@ -2600,7 +2600,6 @@ yellow	geel
 {}: voltage drop {} V ({} %) above {} %	{}: spanningsval {} V ({} %) boven {} %
 {}: wire colour {} differs from the potential definition ({})	{}: draadkleur {} wijkt af van de potentiaaldefinitie ({})
 {}: wire without core designation	{}: draad zonder aderbenaming
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) en {} ({}) liggen {} mm uit elkaar, minimaal {} mm vereist
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W vermogensverlies verwarmt de behuizing tot {} °C (maximaal {} °C): {} nodig

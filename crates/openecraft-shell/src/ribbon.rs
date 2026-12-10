@@ -29,6 +29,8 @@ pub enum TabId {
     Wiring,
     /// Context tab of the simulation.
     Simulation,
+    /// Context tab of the lighting calculation.
+    Lighting,
 }
 
 /// An entry of a group.
@@ -242,6 +244,7 @@ pub static TABS: &[Tab] = &[
         groups: &[
             g("calculations", tr_const!("Calculations"), &[L(C::Electrical), L(C::Inspection)]),
             g("simulation", tr_const!("Simulation"), &[L(C::WorkspaceSimulation)]),
+            g("lighting", tr_const!("Lighting"), &[L(C::WorkspaceLighting)]),
             g("fluid", tr_const!("Fluid and process"), &[L(C::Process)]),
             g("integration", tr_const!("Integration"), &[L(C::Integration)]),
             g("collaboration", tr_const!("Collaboration"), &[L(C::ProjectServer), S(C::Vault), S(C::CheckInVault)]),
@@ -325,6 +328,20 @@ pub static TABS: &[Tab] = &[
             g("run", tr_const!("Run"), &[L(C::SimulationRun), S(C::SimulationPause), S(C::SimulationStep), S(C::SimulationReset), S(C::SimulationSpeed)]),
             g("panes", tr_const!("Panes"), &[S(C::SimulationPane), S(C::SimulationTiming), S(C::SimulationPlc)]),
             g("output", tr_const!("Export"), &[L(C::SimulationExport)]),
+        ],
+    },
+    Tab {
+        id: TabId::Lighting,
+        key: "lighting",
+        title: tr_const!("Lighting"),
+        // L is the layout space.
+        key_tip: 'U',
+        context: true,
+        groups: &[
+            g("calculation", tr_const!("Calculation"), &[L(C::LightingCalculate)]),
+            g("view", tr_const!("View"), &[L(C::LightingLevel), S(C::LightingFit)]),
+            g("show", tr_const!("Show"), &[S(C::LightingColours), S(C::LightingIsolines), S(C::LightingValues)]).icon(openecraft_ui::icons::Icon::Eye),
+            g("panes", tr_const!("Panes"), &[S(C::LightingView), S(C::LightingPane), S(C::LightingResults)]),
         ],
     },
 ];

@@ -1,0 +1,228 @@
+//! The lighting plan: the rooms of a level in the plant with the calculated light under
+//! them as a map – bands of illuminance in colours, the lines between the bands, the
+//! values at the points – and the luminaires as their plan symbols. Drawn through
+//! [`Draw`], so the view of the editor and a printed report show the same picture.
+//! `Draw` has no transparency: the map lies under the walls, not over them.
+
+use super::installation_plan::{draw_room, plant, symbol_sized, Map};
+use super::*;
+use crate::installation::{self, Kind};
+use crate::lighting::isolines::{self, COLOURS, LEVELS};
+use crate::lighting::Calculation;
+use crate::panel::EnclosureExt;
+
+const THIN: f32 = 0.18;
+/// Height of the names of the rooms and of the values at the points, mm on the plan.
+const NAME: f32 = 2.4;
+const VALUE: f32 = 1.5;
+/// Radius of the symbols of the luminaires, mm on the plan.
+pub const SYMBOL: f32 = 2.4;
+
+/// What of a result the plan shows.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Show {
+    /// The bands of illuminance in their colours.
+    pub colours: bool,
+    /// The lines between the bands.
+    pub isolines: bool,
+    /// The illuminance at the points of the calculation.
+    pub values: bool,
+}
+
+impl Default for Show {
+    fn default() -> Self {
+        Show { colours: true, isolines: true, values: false }
+    }
+}
+
+/// The result of a room for the plan.
+pub struct RoomMap<'a> {
+    /// Index of the room.
+    pub room: usize,
+    pub result: &'a Calculation,
+    /// The result is of the room as it is; an earlier one is drawn without its numbers.
+    pub current: bool,
+}
+
+/// The levels with rooms: their id and name, building by building from the lowest
+/// level up, and last the rooms that stand on no level (id 0).
+pub fn levels(prj: &Project) -> Vec<(u64, String)> {
+    let layout = &prj.layout;
+    let mut out: Vec<(u64, String)> = layout
+        .buildings
+        .iter()
+        .flat_map(|b| b.levels.iter().map(move |l| (l.id, format!("{} {}", b.name, l.name).trim().to_string())))
+        .filter(|(id, _)| !panel::buildings::rooms_on(layout, *id).is_empty())
+        .collect();
+    if !rooms_of(prj, 0).is_empty() {
+        out.push((0, tr("Rooms without a level").to_string()));
+    }
+    out
+}
+
+/// The rooms (indices) of level `level`; 0: the rooms that stand on no level.
+pub fn rooms_of(prj: &Project, level: u64) -> Vec<usize> {
+    let layout = &prj.layout;
+    if level != 0 {
+        return panel::buildings::rooms_on(layout, level);
+    }
+    panel::rooms(layout).into_iter().filter(|&r| panel::buildings::level_by_id(layout, layout.enclosures[r].level).is_none()).collect()
+}
+
+/// The extent of `rooms` in the plant with their walls (x, z, mm); `None` without rooms.
+pub fn extent(prj: &Project, rooms: &[usize]) -> Option<([f32; 2], [f32; 2])> {
+    let poses = panel::site_poses(prj);
+    let mut pts: Vec<[f32; 2]> = Vec::new();
+    for &ri in rooms {
+        let e = prj.layout.enclosures.get(ri)?;
+        let t = e.wall();
+        for w in panel::walls(e) {
+            for q in [w.a, w.b] {
+                pts.push(plant(&poses[ri], [q[0] - w.normal[0] * t, q[1] - w.normal[1] * t]));
+            }
+        }
+    }
+    (!pts.is_empty()).then(|| panel::bounds(&pts))
+}
+
+/// A point of the floor plan of a room (m, as the calculation has it) on the plan.
+fn on_plan(pose: &panel::SitePose, map: &Map, q: [f64; 2]) -> P {
+    map.at(plant(pose, [(q[0] * 1000.0) as f32, (q[1] * 1000.0) as f32]))
+}
+
+/// The ink of a text on the band of `lux`: light on the dark bands, dark on the bright ones.
+fn ink_on(lux: f64) -> Ink {
+    Ink::Color(if isolines::band(lux) < 7 { [255; 3] } else { [0; 3] })
+}
+
+fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation, show: Show) {
+    let g = &c.grid;
+    let value = |i: usize| f64::from(c.values[i]);
+    if show.colours {
+        for row in 0..g.nz {
+            let mut k = 0;
+            while k < g.nx {
+                let first = row * g.nx + k;
+                if !g.inside[first] {
+                    k += 1;
+                    continue;
+                }
+                // The points of the row that follow in the same band: one box.
+                let band = isolines::band(value(first));
+                let mut last = first;
+                while !(last + 1).is_multiple_of(g.nx) && g.inside[last + 1] && isolines::band(value(last + 1)) == band {
+                    last += 1;
+                }
+                let ([x0, z0], [x1, z1]) = (g.cell(first)[0], g.cell(last)[1]);
+                let corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(|q| on_plan(pose, map, q));
+                // With an outline in its colour: no gaps between the boxes.
+                d.poly(&corners, true, THIN / 2.0, Ink::Color(COLOURS[band]), true);
+                k = last - row * g.nx + 1;
+            }
+        }
+    }
+    if show.isolines {
+        for level in isolines::levels(c) {
+            // On the colours a line in the ink of the drawing, alone in the colour of its band.
+            let ink = if show.colours { Ink::Line } else { Ink::Color(isolines::colour(level)) };
+            let lines = isolines::lines(c, level);
+            for [a, b] in &lines {
+                d.line(on_plan(pose, map, *a), on_plan(pose, map, *b), if show.colours { THIN } else { THIN * 2.0 }, ink, false);
+            }
+            // Its value at its longest piece.
+            let longest = lines.iter().max_by(|a, b| length(a).total_cmp(&length(b)));
+            if let Some([a, b]) = longest.filter(|_| !show.values) {
+                let at = on_plan(pose, map, [(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0]);
+                d.text(at, &format!("{level:.0}"), VALUE, Anchor::Center, VAnchor::Middle, if show.colours { ink_on(level) } else { Ink::Text });
+            }
+        }
+    }
+    if show.values {
+        // As many points as have room for their number on the plan.
+        let apart = |k: usize| {
+            let (a, b) = (on_plan(pose, map, [0.0, 0.0]), on_plan(pose, map, if k == 0 { [g.step[0], 0.0] } else { [0.0, g.step[1]] }));
+            (b.x - a.x).hypot(b.y - a.y).max(1e-3)
+        };
+        let every = [(VALUE * 3.2 / apart(0)).ceil().max(1.0) as usize, (VALUE * 1.6 / apart(1)).ceil().max(1.0) as usize];
+        for i in g.points().into_iter().filter(|i| (i % g.nx).is_multiple_of(every[0]) && (i / g.nx).is_multiple_of(every[1])) {
+            let ink = if show.colours { ink_on(value(i)) } else { Ink::Text };
+            d.text(on_plan(pose, map, g.point(i)), &format!("{:.0}", value(i)), VALUE, Anchor::Center, VAnchor::Middle, ink);
+        }
+    }
+}
+
+fn length(s: &[[f64; 2]; 2]) -> f64 {
+    (s[1][0] - s[0][0]).hypot(s[1][1] - s[0][1])
+}
+
+/// What a room says of its light below its name.
+pub fn summary(c: &Calculation) -> String {
+    tr_fmt!("{} lx, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity))
+}
+
+/// Draws `rooms` with the map of each result of `maps`, their walls, luminaires (the one
+/// of item `picked` marked) and names, `map` laying the plant out on the plan.
+pub fn draw(d: &mut dyn Draw, prj: &Project, rooms: &[usize], maps: &[RoomMap], map: &Map, show: Show, picked: Option<u64>) {
+    let poses = panel::site_poses(prj);
+    for m in maps.iter().filter(|m| rooms.contains(&m.room)) {
+        draw_map(d, &poses[m.room], map, m.result, show);
+    }
+    for &ri in rooms {
+        draw_room(d, prj, ri, &poses[ri], map);
+    }
+    for i in installation::items(prj, &poses).iter().filter(|i| i.kind == Kind::Light && rooms.contains(&i.room)) {
+        let c = map.at(i.at);
+        let ink = if picked == Some(i.item) { Ink::Selected } else { Ink::Line };
+        // On the colours the symbol stands on paper.
+        d.circle(c, SYMBOL * 1.15, 0.0, Ink::Paper, true);
+        symbol_sized(d, prj, &i.symbol, c, i.facing.map(|f| p(-f[0], -f[1])), ink, SYMBOL);
+    }
+    for &ri in rooms {
+        let e = &prj.layout.enclosures[ri];
+        let outline = panel::outline(e);
+        if outline.is_empty() {
+            continue;
+        }
+        let (lo, _) = panel::bounds(&outline);
+        // In the corner with the smallest x and z, clear of the wall.
+        let at = map.at(plant(&poses[ri], lo)) + p(1.5, 1.5);
+        let mut lines = vec![e.name.clone()];
+        match maps.iter().find(|m| m.room == ri) {
+            Some(m) if m.current => lines.push(summary(m.result)),
+            Some(_) => lines.push(tr("Calculating …").to_string()),
+            None => {}
+        }
+        let wide = lines.iter().map(|l| l.chars().count()).max().unwrap_or(0) as f32 * NAME * 0.6;
+        d.rect(at - p(0.5, 0.5), at + p(wide + 0.5, lines.len() as f32 * NAME * 1.3 + 0.3), 0.0, Ink::Paper, true);
+        for (k, text) in lines.iter().enumerate() {
+            d.text(at + p(0.0, k as f32 * NAME * 1.3), text, NAME, Anchor::Left, VAnchor::Top, Ink::Text);
+        }
+    }
+}
+
+/// Size of the legend drawn by [`legend`] with rows `row` high: width and height.
+pub fn legend_size(row: f32) -> (f32, f32) {
+    (row * 5.2, row * (COLOURS.len() as f32 + 1.6))
+}
+
+/// The legend of the colours: the bands from the brightest down with the limits between
+/// them, lx. `at` is its corner with the smallest x and y, `row` the height of a band.
+pub fn legend(d: &mut dyn Draw, at: P, row: f32) {
+    let (w, h) = legend_size(row);
+    d.rect(at, at + p(w, h), THIN, Ink::Paper, true);
+    d.rect(at, at + p(w, h), THIN, Ink::Line, false);
+    let text = row * 0.62;
+    d.text(at + p(row * 0.4, row * 0.65), "lx", text, Anchor::Left, VAnchor::Middle, Ink::Text);
+    let top = at.y + row * 1.3;
+    for (k, colour) in COLOURS.iter().rev().enumerate() {
+        let y = top + k as f32 * row;
+        d.rect(p(at.x + row * 0.4, y), p(at.x + row * 2.0, y + row), 0.0, Ink::Color(*colour), true);
+        // The limit below the band.
+        if let Some(limit) = LEVELS.len().checked_sub(k + 1).map(|i| LEVELS[i]) {
+            d.text(p(at.x + row * 2.4, y + row), &format!("{limit:.0}"), text, Anchor::Left, VAnchor::Middle, Ink::Text);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

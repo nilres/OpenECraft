@@ -2599,7 +2599,6 @@ yellow	žlutá
 {}: voltage drop {} V ({} %) above {} %	{}: úbytek napětí {} V ({} %) nad {} %
 {}: wire colour {} differs from the potential definition ({})	{}: barva vodiče {} se liší od definice potenciálu ({})
 {}: wire without core designation	{}: vodič bez označení žíly
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) a {} ({}) jsou od sebe {} mm, vyžaduje se alespoň {} mm
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: ztrátový výkon {} W ohřeje skříň na {} °C (nejvýše {} °C): potřeba {}

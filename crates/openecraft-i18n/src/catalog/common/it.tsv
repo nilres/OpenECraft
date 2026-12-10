@@ -63,6 +63,7 @@ Cable overview	Panoramica cavi
 Cable tag	Sigla cavo
 Cable tag, e.g. -W20	Sigla del cavo, ad es. -W20
 Cables	Cavi
+Calculate	Calcola
 Cancel	Annulla
 Cannot read {}: {}	Impossibile leggere {}: {}
 Cannot start {}: {}	Impossibile avviare {}: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Livello
 Lifecycle	Ciclo di vita
 Light	Chiaro
+Light distribution	Distribuzione luminosa
 Lighting	Illuminazione
 Limit (%)	Limite (%)
 Limits	Limiti
@@ -890,5 +892,6 @@ yes	sì
 {} users	{} utenti
 {} wires	{} conduttori
 {}, together with the wire to {}	{}, insieme al conduttore verso {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} non poggia sul pavimento, scegli un articolo a pavimento
 ➕ Add accessory	➕ Aggiungi accessorio

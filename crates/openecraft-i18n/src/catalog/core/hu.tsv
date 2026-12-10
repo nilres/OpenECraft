@@ -2599,7 +2599,6 @@ yellow	sárga
 {}: voltage drop {} V ({} %) above {} %	{}: feszültségesés {} V ({} %), több mint {} %
 {}: wire colour {} differs from the potential definition ({})	{}: a(z) {} érszín eltér a potenciáldefiníciótól ({})
 {}: wire without core designation	{}: vezeték érmegnevezés nélkül
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) és {} ({}) távolsága {} mm, legalább {} mm szükséges
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W veszteségi teljesítmény {} °C-ra melegíti a szekrényt (legfeljebb {} °C): {} szükséges

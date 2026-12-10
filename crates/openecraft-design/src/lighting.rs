@@ -27,6 +27,7 @@ pub use crate::model::lighting::RoomLighting;
 
 pub mod direct;
 pub mod grid;
+pub mod isolines;
 pub mod result;
 pub mod scene;
 
@@ -274,6 +275,24 @@ pub fn set_suspension(prj: &mut Project, ri: usize, item: u64, drop: f32) -> Res
         return Err(tr_fmt!("The luminaire can hang 0 to {} mm below the ceiling", most));
     }
     it.z = drop;
+    Ok(())
+}
+
+/// Moves luminaire `item` on the ceiling of room `ri` so that its middle is at `at` (x and
+/// z of the floor plan of the room, mm), as far as the ceiling reaches.
+pub fn move_to(prj: &mut Project, ri: usize, item: u64, at: [f32; 2]) -> Result<(), String> {
+    let e = prj.layout.enclosures.get(ri).ok_or_else(|| tr_fmt!("No enclosure {}", ri))?;
+    let it = e.item(item).ok_or_else(|| tr_fmt!("No item {}", item))?;
+    if it.face != Face::Roof {
+        return Err(tr("Only a luminaire on the ceiling is moved on the floor plan").to_string());
+    }
+    let (lo, hi) = panel::item_box(e, it);
+    let (from, to) = panel::bounds(&panel::outline(e));
+    let (lo, size) = ([lo[0], lo[2]], [hi[0] - lo[0], hi[2] - lo[2]]);
+    let by = [0, 1].map(|k| (at[k] - size[k] / 2.0).clamp(from[k], (to[k] - size[k]).max(from[k])) - lo[k]);
+    let Some(it) = prj.layout.enclosures[ri].items.iter_mut().find(|i| i.id == item) else { return Ok(()) };
+    it.x += by[0];
+    it.y += by[1];
     Ok(())
 }
 

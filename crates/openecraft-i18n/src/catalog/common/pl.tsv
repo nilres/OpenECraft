@@ -63,6 +63,7 @@ Cable overview	Przegląd kabli
 Cable tag	Oznaczenie kabla
 Cable tag, e.g. -W20	Oznaczenie kabla, np. -W20
 Cables	Kable
+Calculate	Oblicz
 Cancel	Anuluj
 Cannot read {}: {}	Nie można odczytać {}: {}
 Cannot start {}: {}	Nie można uruchomić {}: {}
@@ -327,6 +328,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Poziom
 Lifecycle	Cykl życia
 Light	Jasny
+Light distribution	Rozsył światła
 Lighting	Oświetlenie
 Limit (%)	Wartość graniczna (%)
 Limits	Wartości graniczne
@@ -894,5 +896,6 @@ yes	tak
 {} users	Użytkownicy: {}
 {} wires	Przewody: {}
 {}, together with the wire to {}	{}, razem z przewodem do {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nie stoi na podłodze, wybierz artykuł stojący na podłodze
 ➕ Add accessory	➕ Dodaj akcesorium

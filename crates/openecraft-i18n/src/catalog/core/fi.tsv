@@ -2601,7 +2601,6 @@ yellow	keltainen
 {}: voltage drop {} V ({} %) above {} %	{}: jännitteenalenema {} V ({} %) yli {} %
 {}: wire colour {} differs from the potential definition ({})	{}: johtoväri {} poikkeaa potentiaalin määrityksestä ({})
 {}: wire without core designation	{}: johto ilman johdinmerkintää
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) ja {} ({}) ovat {} mm:n päässä toisistaan, vähintään {} mm vaaditaan
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W:n häviöteho lämmittää kotelon {} °C:seen (enintään {} °C): tarvitaan {}

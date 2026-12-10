@@ -177,6 +177,7 @@ pub enum Cmd {
     WorkspaceReview,
     WorkspacePreplanning,
     WorkspaceSimulation,
+    WorkspaceLighting,
     SavedWorkspaces,
     SaveWorkspace,
     ResetLayout,
@@ -262,6 +263,8 @@ pub enum Cmd {
     SimulationPane,
     SimulationTiming,
     SimulationPlc,
+    LightingPane,
+    LightingResults,
     Help,
     Tutorial,
     About,
@@ -278,6 +281,7 @@ pub enum Cmd {
     LayoutProperties,
     WiringChecklist,
     WiringWorkbench,
+    LightingView,
     // Layout space (panel layout)
     NewEnclosure,
     NewRoom,
@@ -354,6 +358,13 @@ pub enum Cmd {
     SimulationReset,
     SimulationSpeed,
     SimulationExport,
+    // Lighting
+    LightingCalculate,
+    LightingLevel,
+    LightingFit,
+    LightingColours,
+    LightingIsolines,
+    LightingValues,
 }
 
 /// Commands that need no open project: after File › Close project and at the start only
@@ -774,6 +785,9 @@ pub static ALL: &[Def] = &[
     d(C::WorkspaceSimulation, "workspace_simulation", tr_const!("Simulation"), I::Simulation)
         .toggle()
         .tip(tr_const!("Simulate the circuits of the project: operate the buttons and switches on the page and watch the wires, lamps and relays")),
+    d(C::WorkspaceLighting, "workspace_lighting", tr_const!("Lighting"), I::Lighting)
+        .toggle()
+        .tip(tr_const!("Lighting calculation: the rooms of a level with their luminaires and the calculated illuminance as a map")),
     d(C::SavedWorkspaces, "saved_workspaces", tr_const!("Workspaces"), I::Workspace).menu(),
     d(C::SaveWorkspace, "save_workspace", tr_const!("Save workspace…"), I::Save)
         .tip(tr_const!("Saves the workspace, the arrangement of the panels and the open windows")),
@@ -937,6 +951,9 @@ pub static ALL: &[Def] = &[
     d(C::LayoutProperties, "layout_properties", tr_const!("Layout properties"), I::Properties).pane(Pane::LayoutProperties),
     d(C::WiringChecklist, "wiring_checklist", tr_const!("Checklist"), I::Wiring).pane(Pane::WiringChecklist),
     d(C::WiringWorkbench, "wiring_workbench", tr_const!("Workbench"), I::Cube).pane(Pane::WiringWorkbench),
+    d(C::LightingView, "lighting_view", tr_const!("Lighting view"), I::Lighting)
+        .pane(Pane::LightingView)
+        .tip(tr_const!("The rooms of a level with their luminaires and the calculated illuminance as a map; luminaires on the ceiling are moved here")),
     // ---------------------------------------------------------------- layout space
     d(C::NewEnclosure, "new_enclosure", tr_const!("New enclosure"), I::Enclosure),
     d(C::NewRoom, "new_room", tr_const!("New room"), I::Wall).tip(tr_const!("A room in which cabinets stand; rails, cable ducts and wall-mounted devices go on its walls and ceiling")),
@@ -1102,6 +1119,21 @@ pub static ALL: &[Def] = &[
     d(C::SimulationSpeed, "simulation_speed", tr_const!("Simulation speed"), I::Clock)
         .menu()
         .tip(tr_const!("How fast the time of the simulation runs: slower to watch relays and timers")),
+    // ---------------------------------------------------------------- lighting
+    d(C::LightingPane, "lighting_pane", tr_const!("Lighting data"), I::Properties)
+        .tool(ToolPane::Lighting)
+        .tip(tr_const!("The room or luminaire picked in the lighting view: use, required illuminance, working plane and reflectances of a room; place, suspension, turn and light of a luminaire")),
+    d(C::LightingResults, "lighting_results", tr_const!("Lighting results"), I::Table)
+        .tool(ToolPane::LightingResults)
+        .tip(tr_const!("The rooms with the illuminance and uniformity asked for and reached; a click shows the room")),
+    d(C::LightingCalculate, "lighting_calculate", tr_const!("Calculate"), I::Play)
+        .toggle()
+        .tip(tr_const!("The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out")),
+    d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows")),
+    d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
+    d(C::LightingColours, "lighting_colours", tr_const!("Colours"), I::Heat).toggle().tip(tr_const!("Shows the illuminance on the working plane as bands of colour")),
+    d(C::LightingIsolines, "lighting_isolines", tr_const!("Isolines"), I::Layer).toggle().tip(tr_const!("Shows the lines of equal illuminance between the bands")),
+    d(C::LightingValues, "lighting_values", tr_const!("Values"), I::Numbering).toggle().tip(tr_const!("Shows the illuminance at the points of the calculation, lx")),
     d(C::SimulationExport, "simulation_export", tr_const!("Export"), I::Download)
         .menu()
         .tip(tr_const!("Saves the pages in the simulated state, the timing diagram or the recorded values")),

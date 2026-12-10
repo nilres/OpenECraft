@@ -1,0 +1,163 @@
+use super::*;
+use egui::{pos2, vec2, Event, Modifiers, PointerButton, Pos2, RawInput, Rect};
+use openecraft_core::installation;
+
+const LAMP: &str = "GEN.LAMP-CEILING-LED";
+const SCREEN: Rect = Rect { min: pos2(0.0, 0.0), max: pos2(1000.0, 700.0) };
+
+/// A session with the room +R1 of 4 × 3 m and a ceiling light in its middle.
+fn session() -> (Session, u64, u64) {
+    let mut prj = Project::default();
+    let room = panel::new_room(&mut prj, "+R1", 4000.0, 3000.0, 2800.0);
+    let id = room.id;
+    prj.layout.enclosures.push(room);
+    let ri = prj.layout.enclosures.len() - 1;
+    let q = panel::site_poses(&prj)[ri].apply([2000.0, 0.0, 1500.0]);
+    let item = installation::place(&mut prj, ri, LAMP, [q[0], q[2]]).unwrap();
+    (Session::new(prj, None), id, item)
+}
+
+fn plugins() -> Plugins {
+    Plugins::new(Vec::<String>::new())
+}
+
+/// One frame of a pane.
+fn frame<T>(ctx: &egui::Context, events: Vec<Event>, mut pane: impl FnMut(&mut egui::Ui) -> T) -> T {
+    let mut out = None;
+    let mut full = ctx.run_ui(RawInput { screen_rect: Some(SCREEN), events, ..Default::default() }, |ui| out = Some(pane(ui)));
+    full.textures_delta.clear();
+    out.unwrap()
+}
+
+/// Frames of the view until the results of all rooms are of their present state.
+fn settle(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
+    let plugins = plugins();
+    for _ in 0..400 {
+        assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
+        if st.results.running() == 0 && st.results.get(id).is_some_and(|r| r.current) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("the room was not calculated");
+}
+
+fn place_of(s: &Session, item: u64) -> [f32; 2] {
+    let prj: &Project = &s.prj;
+    panel::rooms(&prj.layout).into_iter().flat_map(|ri| lighting::luminaires(prj, ri)).find(|l| l.item == item).map(|l| l.at).unwrap()
+}
+
+#[test]
+fn the_panes_calculate_the_rooms_and_write_nothing() {
+    let (mut s, id, _) = session();
+    let rev = s.history.rev;
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    let shown = st.results.get(id).unwrap();
+    assert!(shown.current && shown.result.average > 0.0 && shown.result.lights == 1);
+    assert!(st.calculating());
+    // The other panes show the same results and ask for nothing.
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins(), &mut st, ui)), None);
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins(), &mut st, ui)), None);
+    assert_eq!(s.history.rev, rev);
+    assert_eq!(st.edit, None);
+    // A project without rooms shows its panes too.
+    let mut empty = Session::new(Project::default(), None);
+    let mut st = LightingPanes::default();
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut empty, &plugins(), &mut st, ui)), None);
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut empty, &mut st, ui)));
+    assert!(st.results.get(id).is_none());
+}
+
+#[test]
+fn a_luminaire_dragged_in_the_view_moves_in_the_project_as_one_step() {
+    let (mut s, id, item) = session();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    let before = st.results.get(id).unwrap().result;
+    assert_eq!(place_of(&s, item), [2000.0, 1500.0]);
+    // From where the luminaire is drawn, to the left and down.
+    let area = frame(&ctx, vec![], |ui| ui.available_rect_before_wrap());
+    let prj: &Project = &s.prj;
+    let ri = room_index(prj, id).unwrap();
+    let (lo, _) = plan::extent(prj, &[ri]).unwrap();
+    let q = panel::site_poses(prj)[ri].apply([2000.0, 0.0, 1500.0]);
+    let map = openecraft_core::render::installation_plan::Map::new(lo, openecraft_core::geom::p(0.0, 0.0), 50.0);
+    let (from, by) = (st.view.on_screen(area, map.at([q[0], q[2]])), vec2(-150.0, 60.0));
+    let plugins = plugins();
+    let button = |pos: Pos2, pressed: bool| Event::PointerButton { pos, button: PointerButton::Primary, pressed, modifiers: Modifiers::default() };
+    let mut events = vec![vec![Event::PointerMoved(from)], vec![button(from, true)]];
+    events.extend((1..=5).map(|i| vec![Event::PointerMoved(from + by * (i as f32 / 5.0))]));
+    events.extend([vec![button(from + by, false)], vec![]]);
+    let rev = s.history.rev;
+    for e in events {
+        assert_eq!(frame(&ctx, e, |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    }
+    let moved = place_of(&s, item);
+    let mm = 50.0 / st.view.zoom;
+    assert!((moved[0] - (2000.0 + by.x * mm)).abs() < 2.0 && (moved[1] - (1500.0 + by.y * mm)).abs() < 2.0, "{moved:?}");
+    assert_eq!(st.view.picked, Some(Picked::Luminaire(id, item)));
+    assert_ne!(s.history.rev, rev);
+    // The map follows: the result of before is shown until the new one is there.
+    settle(&ctx, &mut s, &mut st, id);
+    let after = st.results.get(id).unwrap().result;
+    assert_ne!(before.values, after.values);
+    // One step back and the luminaire hangs where it was.
+    s.undo();
+    assert_eq!(place_of(&s, item), [2000.0, 1500.0]);
+}
+
+#[test]
+fn a_room_is_told_only_what_changed() {
+    let now = RoomLighting::default();
+    let mut l = now.clone();
+    l.usage = "office".into();
+    l.required = 300.0;
+    l.walls = 0.6;
+    assert_eq!(room_args("+R1", &now, &l), json!({ "room": "+R1", "use": "office", "required": 300.0, "walls": 0.6 }));
+    assert_eq!(room_args("+R1", &now, &now), json!({ "room": "+R1" }));
+    assert_eq!(number(0.1), json!(0.1));
+}
+
+#[test]
+fn the_table_says_whether_a_room_reaches_what_is_asked() {
+    let (mut s, id, _) = session();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    let none = RoomLighting::default();
+    assert_eq!(state(&none, None).0, "Calculating …");
+    settle(&ctx, &mut s, &mut st, id);
+    let shown = st.results.get(id).unwrap();
+    assert_eq!(state(&none, Some(&shown)).0, "Nothing required");
+    let low = RoomLighting { required: 1.0, ..Default::default() };
+    assert_eq!(state(&low, Some(&shown)), ("Reached", Some(crate::style::ok())));
+    let high = RoomLighting { required: 20_000.0, ..Default::default() };
+    assert_eq!(state(&high, Some(&shown)), ("Not reached", Some(crate::style::error())));
+    assert_eq!(state(&none, Some(&Shown { current: false, ..shown.clone() })).0, "Calculating …");
+    // A click on a room in the table shows it in the view.
+    st.view.picked = None;
+    st.view.level = 99;
+    let ri = room_index(&s.prj, id).unwrap();
+    st.view.show_room(&s.prj, ri);
+    assert_eq!((st.view.level, st.view.picked), (0, Some(Picked::Room(id))));
+}
+
+#[test]
+fn stopping_and_starting_the_calculation() {
+    let (mut s, id, _) = session();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    // Nothing runs: Calculate asks for the rooms again, and they are of their state.
+    st.toggle_calculation();
+    assert!(st.calculating());
+    settle(&ctx, &mut s, &mut st, id);
+    // Another project: nothing is left, what the view shows stays chosen.
+    st.view.show.values = true;
+    st.clear();
+    assert!(st.results.get(id).is_none() && st.view.show.values && st.view.fit_pending);
+}

@@ -2599,7 +2599,6 @@ yellow	жовтий
 {}: voltage drop {} V ({} %) above {} %	{}: спад напруги {} V ({} %) понад {} %
 {}: wire colour {} differs from the potential definition ({})	{}: колір проводу {} відрізняється від визначення потенціалу ({})
 {}: wire without core designation	{}: провід без позначення жили
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) і {} ({}) розташовано на відстані {} мм, потрібно щонайменше {} мм
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: втрати потужності {} W нагрівають корпус до {} °C (максимум {} °C): потрібно {}

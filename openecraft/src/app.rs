@@ -98,6 +98,7 @@ mod window_frame_ui;
 mod process_ui;
 mod typed_text;
 mod simulation_ui;
+mod lighting_ui;
 mod singleline_ui;
 mod remote_ui;
 mod requests_ui;
@@ -200,6 +201,8 @@ pub struct App {
     mounting_ui: MountingUi,
     /// The running simulation and the form of its pane.
     simulation: simulation_ui::SimulationUi,
+    /// The lighting area: its view, the results of the rooms and the form of its pane.
+    lighting: lighting_ui::LightingPanes,
     show_help: bool,
     show_shortcuts: bool,
     /// Saved workspaces (View › Workspaces) and the name typed for a new one.
@@ -612,6 +615,7 @@ impl App {
             panel_ui: PanelUi::default(),
             wiring_ui: WiringUi::default(),
             simulation: Default::default(),
+            lighting: Default::default(),
             mounting_ui: MountingUi::default(),
             show_help: false,
             show_shortcuts: false,
@@ -1232,6 +1236,7 @@ impl App {
         self.page_tabs.clear();
         self.backstage = None;
         self.simulation_follows_project();
+        self.lighting.clear();
     }
 
     /// The checks of the project run on a thread beside the window (where there are threads),

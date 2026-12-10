@@ -63,6 +63,7 @@ Cable overview	Обзор кабелей
 Cable tag	Обозначение кабеля
 Cable tag, e.g. -W20	Обозначение кабеля, напр. -W20
 Cables	Кабели
+Calculate	Рассчитать
 Cancel	Отмена
 Cannot read {}: {}	Не удаётся прочитать {}: {}
 Cannot start {}: {}	Не удаётся запустить {}: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Уровень
 Lifecycle	Жизненный цикл
 Light	Светлая
+Light distribution	Светораспределение
 Lighting	Освещение
 Limit (%)	Предел (%)
 Limits	Пределы
@@ -890,5 +892,6 @@ yes	да
 {} users	Пользователей: {}
 {} wires	Проводов: {}
 {}, together with the wire to {}	{}, вместе с проводом к {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} не устанавливается на пол, выберите напольное изделие
 ➕ Add accessory	➕ Добавить принадлежность

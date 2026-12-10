@@ -17,3 +17,12 @@
   for, the power per area and, if asked, the value at every point of the grid. The
   light of each luminaire is calculated point by point from its light distribution,
   walls shade it; the reflected light is one average value for the room so far.
+- **Lighting, an area of its own:** *Tools › Lighting* opens the workspace *Lighting*
+  with its own tab. The lighting view shows the rooms of a level with their luminaires
+  and the illuminance on the working plane as bands of colour, isolines and values,
+  with a legend and the value under the pointer. A luminaire on the ceiling is dragged
+  to its new place and the map follows; the rooms are calculated in the background,
+  the earlier result staying until the new one is there. The pane *Lighting data*
+  holds the use, the required values and the reflectances of the room picked or the
+  place, suspension and turn of the luminaire; *Lighting results* lists the rooms with
+  what is required and reached. `set_luminaire` also moves a luminaire (`x`, `z`).

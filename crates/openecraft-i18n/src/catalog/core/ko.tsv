@@ -2511,7 +2511,6 @@ yellow	노랑
 {}: voltage drop {} V ({} %) above {} %	{0}: 전압 강하 {1} V({2} %)가 {3} %를 초과함
 {}: wire colour {} differs from the potential definition ({})	{0}: 전선 색상 {1}이(가) 전위 정의({2})와 다릅니다
 {}: wire without core designation	{}: 심선 명칭 없는 전선
-{}: {}	{}: {}
 {}: {} ({})	{}: {}({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {}({})과(와) {}({})의 간격은 {} mm이며, 최소 {} mm가 필요합니다
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{0}: 전력 손실 {1} W로 외함이 {2} °C까지 가열됨(최고 {3} °C): {4} 필요

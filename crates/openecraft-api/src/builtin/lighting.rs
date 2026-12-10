@@ -75,11 +75,13 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
     CtxSpec {
         name: "set_luminaire",
-        help: tr_const!("Hangs a luminaire on the ceiling of a room below it or turns it: the plane C0 of its light distribution turns with it"),
+        help: tr_const!("Moves a luminaire on the ceiling of a room on the floor plan, hangs it below the ceiling or turns it: the plane C0 of its light distribution turns with it"),
         params: &[
             param("item", Kind::Int, tr_const!("Luminaire: its item as list_lighting shows it")),
             optional("suspension", Kind::Num, tr_const!("How far it hangs below the ceiling in mm (0: on the ceiling)")),
             optional("turn", Kind::Num, tr_const!("Turn about the vertical in degrees: 0, 90, 180 or 270")),
+            optional("x", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along x (with z)")),
+            optional("z", Kind::Num, tr_const!("Where its middle goes in the floor plan of the room, mm along z (with x)")),
         ],
         run: set_luminaire,
     },
@@ -231,6 +233,11 @@ fn set_luminaire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         }
         if let Some(degrees) = a.num("turn") {
             lighting::set_turn(prj, ri, item, degrees)?;
+        }
+        match (a.num("x"), a.num("z")) {
+            (Some(x), Some(z)) => lighting::move_to(prj, ri, item, [x, z])?,
+            (None, None) => {}
+            _ => return Err(tr("Give x and z together").to_string()),
         }
         Ok(room_json(prj, ri))
     })

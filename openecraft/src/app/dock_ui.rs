@@ -183,6 +183,11 @@ impl App {
             Pane::Project(_) => self.page_pane(ui, idx),
             Pane::LayoutView => self.layout_view_pane(ui),
             Pane::WiringWorkbench => self.wiring_workbench_pane(ui),
+            Pane::LightingView => {
+                if let Some(e) = super::lighting_ui::lighting_view_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
             pane => {
                 egui::Frame::new().inner_margin(4).show(ui, |ui| {
                     ui.set_min_size(ui.available_size());
@@ -196,7 +201,7 @@ impl App {
                         Pane::LayoutProperties => self.layout_properties_pane(ui),
                         Pane::WiringChecklist => self.wiring_checklist_pane(ui),
                         Pane::Tool(t) => self.tool_pane(ui, t),
-                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench => {}
+                        Pane::Page | Pane::PageView(_) | Pane::Project(_) | Pane::LayoutView | Pane::WiringWorkbench | Pane::LightingView => {}
                     }
                 });
             }
@@ -467,6 +472,16 @@ impl App {
             T::Simulation => self.simulation_pane(ui),
             T::Timing => self.simulation_timing_pane(ui),
             T::PlcProgram => self.simulation_plc_pane(ui),
+            T::Lighting => {
+                if let Some(e) = super::lighting_ui::lighting_data_pane(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(ui.ctx(), e);
+                }
+            }
+            T::LightingResults => {
+                if super::lighting_ui::lighting_results_pane(&mut self.session, &mut self.lighting, ui) {
+                    self.show_pane(Pane::LightingView);
+                }
+            }
         }
     }
 

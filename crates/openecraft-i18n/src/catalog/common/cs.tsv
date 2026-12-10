@@ -63,6 +63,7 @@ Cable overview	Přehled kabelů
 Cable tag	Označení kabelu
 Cable tag, e.g. -W20	Označení kabelu, např. -W20
 Cables	Kabely
+Calculate	Vypočítat
 Cancel	Zrušit
 Cannot read {}: {}	Nelze číst {}: {}
 Cannot start {}: {}	Nelze spustit {}: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Hladina
 Lifecycle	Životní cyklus
 Light	Světlý
+Light distribution	Rozložení svítivosti
 Lighting	Osvětlení
 Limit (%)	Mezní hodnota (%)
 Limits	Mezní hodnoty
@@ -890,5 +892,6 @@ yes	ano
 {} users	Uživatelé: {}
 {} wires	Vodiče: {}
 {}, together with the wire to {}	{}, společně s vodičem do {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} nestojí na podlaze, zvolte artikl stojící na podlaze
 ➕ Add accessory	➕ Přidat příslušenství

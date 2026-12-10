@@ -218,3 +218,28 @@ fn a_luminaire_outside_the_floor_plan_and_values_out_of_range_are_reported() {
     assert!(got[1].1.contains("working plane at 3000 mm"), "{}", got[1].1);
     assert_eq!(got[2].1, format!("Room +R1: luminaire {CEILING} lies outside the floor plan of the room"));
 }
+
+#[test]
+fn a_luminaire_on_the_ceiling_is_moved_on_the_floor_plan() {
+    let (mut prj, ri) = room();
+    let a = place(&mut prj, ri, CEILING, [1000.0, 1500.0]);
+    move_to(&mut prj, ri, a, [2500.0, 800.0]).unwrap();
+    assert_eq!(luminaires(&prj, ri)[0].at, [2500.0, 800.0]);
+    // Turned and hung lower it stays where it is put.
+    set_turn(&mut prj, ri, a, 90.0).unwrap();
+    set_suspension(&mut prj, ri, a, 400.0).unwrap();
+    move_to(&mut prj, ri, a, [1000.0, 2000.0]).unwrap();
+    let l = &luminaires(&prj, ri)[0];
+    assert_eq!((l.at, l.suspension, l.turn), ([1000.0, 2000.0], Some(400.0), 90.0));
+    // Not beyond the ceiling: its 300 mm stay inside the 4 × 3 m.
+    move_to(&mut prj, ri, a, [9000.0, -500.0]).unwrap();
+    assert_eq!(luminaires(&prj, ri)[0].at, [3850.0, 150.0]);
+    // A luminaire on a wall is not moved this way, an unknown item not at all.
+    let wall = place(&mut prj, ri, WALL, [2000.0, 20.0]);
+    let before = prj.clone();
+    with_lang(Lang::En, || {
+        assert_eq!(move_to(&mut prj, ri, wall, [1000.0, 1000.0]).unwrap_err(), "Only a luminaire on the ceiling is moved on the floor plan");
+        assert_eq!(move_to(&mut prj, ri, 999, [1000.0, 1000.0]).unwrap_err(), "No item 999");
+    });
+    assert!(prj == before);
+}

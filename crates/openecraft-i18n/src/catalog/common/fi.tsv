@@ -63,6 +63,7 @@ Cable overview	Kaapelien yleiskatsaus
 Cable tag	Kaapelitunnus
 Cable tag, e.g. -W20	Kaapelin tunnus, esim. -W20
 Cables	Kaapelit
+Calculate	Laske
 Cancel	Peruuta
 Cannot read {}: {}	Ei voi lukea kohdetta {}: {}
 Cannot start {}: {}	Kohdetta {} ei voi käynnistää: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Pinnankorkeus
 Lifecycle	Elinkaari
 Light	Vaalea
+Light distribution	Valonjako
 Lighting	Valaistus
 Limit (%)	Raja (%)
 Limits	Raja-arvot
@@ -891,5 +893,6 @@ yes	kyllä
 {} users	{} käyttäjää
 {} wires	{} johtoa
 {}, together with the wire to {}	{}, yhdessä johtimen {} kanssa
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} ei seiso lattialla, valitse lattialle sijoitettava osa
 ➕ Add accessory	➕ Lisää tarvike

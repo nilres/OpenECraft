@@ -196,3 +196,17 @@ fn the_light_of_a_room_is_calculated() {
     // It reads only: nothing to undo, and an unknown room is refused.
     assert!(run(&mut s, "calculate_lighting", json!({ "room": "+NONE" })).is_err());
 }
+
+#[test]
+fn a_luminaire_is_moved_on_the_floor_plan() {
+    let (mut s, item) = lit_room();
+    let out = run(&mut s, "set_luminaire", json!({ "item": item, "x": 1000, "z": 800, "turn": 90 })).unwrap();
+    let l = &out["luminaires"][0];
+    assert_eq!((l["x"].as_f64(), l["z"].as_f64(), l["turn"].as_f64()), (Some(1000.0), Some(800.0), Some(90.0)));
+    // A command that fails changes nothing, not the turn it was given either.
+    let before = s.project().unwrap().clone();
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || {
+        assert_eq!(run(&mut s, "set_luminaire", json!({ "item": item, "x": 3000, "turn": 180 })).unwrap_err(), "Give x and z together");
+    });
+    assert!(*s.project().unwrap() == before);
+}

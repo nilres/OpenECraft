@@ -63,6 +63,7 @@ Cable overview	Visão geral de cabos
 Cable tag	Identificador do cabo
 Cable tag, e.g. -W20	Identificação do cabo, p. ex. -W20
 Cables	Cabos
+Calculate	Calcular
 Cancel	Cancelar
 Cannot read {}: {}	Não é possível ler {}: {}
 Cannot start {}: {}	Não é possível iniciar {}: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nível
 Lifecycle	Ciclo de vida
 Light	Claro
+Light distribution	Distribuição luminosa
 Lighting	Iluminação
 Limit (%)	Limite (%)
 Limits	Limites
@@ -890,5 +892,6 @@ yes	sim
 {} users	{} usuários
 {} wires	{} fios
 {}, together with the wire to {}	{}, junto com o fio para {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} não fica no piso, escolha uma peça apoiada no piso
 ➕ Add accessory	➕ Adicionar acessório

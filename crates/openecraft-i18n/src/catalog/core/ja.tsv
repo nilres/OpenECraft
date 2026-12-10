@@ -2531,7 +2531,6 @@ yellow	黄
 {}: voltage drop {} V ({} %) above {} %	{}: 電圧降下 {} V ({} %) が {} % を超えています
 {}: wire colour {} differs from the potential definition ({})	{}: 電線色 {} が電位定義 ({}) と異なります
 {}: wire without core designation	{}: 心線名称のない電線
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) と {} ({}) の間隔は {} mm です。{} mm 以上必要です
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: 損失電力 {} W によりエンクロージャーが {} °C に加熱されます (最高 {} °C): {} が必要です

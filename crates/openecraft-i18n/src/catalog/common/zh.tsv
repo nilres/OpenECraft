@@ -61,6 +61,7 @@ Cable overview	电缆概览
 Cable tag	电缆标识符
 Cable tag, e.g. -W20	电缆标识，例如 -W20
 Cables	电缆
+Calculate	计算
 Cancel	取消
 Cannot read {}: {}	无法读取 {}：{}
 Cannot start {}: {}	无法启动 {}：{}
@@ -882,5 +883,6 @@ yes	是
 {} users	{} 个用户
 {} wires	{} 条导线
 {}, together with the wire to {}	{}，与通往 {} 的导线共用
+{}: {}	{}：{}
 {}: {} does not stand on the floor, choose a floor-standing part	{}：{} 不是落地式，请选择落地式部件
 ➕ Add accessory	➕ 添加附件

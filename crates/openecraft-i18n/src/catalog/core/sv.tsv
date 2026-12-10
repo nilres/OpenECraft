@@ -2599,7 +2599,6 @@ yellow	gul
 {}: voltage drop {} V ({} %) above {} %	{}: spänningsfall {} V ({} %) över {} %
 {}: wire colour {} differs from the potential definition ({})	{}: ledarfärg {} avviker från potentialdefinitionen ({})
 {}: wire without core designation	{}: ledning utan ledarbeteckning
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) och {} ({}) ligger {} mm från varandra, minst {} mm krävs
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W effektförlust värmer kapslingen till {} °C (högst {} °C): {} behövs

@@ -2598,7 +2598,6 @@ yellow	sarı
 {}: voltage drop {} V ({} %) above {} %	{}: gerilim düşümü {} V (%{}), %{} sınırının üzerinde
 {}: wire colour {} differs from the potential definition ({})	{}: {} tel rengi potansiyel tanımından farklı ({})
 {}: wire without core designation	{}: damar tanımı olmayan tel
-{}: {}	{}: {}
 {}: {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{0}: {1} ({2}) ile {3} ({4}) arasında {5} mm var, en az {6} mm gerekli
 {}: {} W power loss heat the enclosure to {} °C (highest {} °C): {} needed	{}: {} W güç kaybı panoyu {} °C'ye ısıtıyor (en yüksek {} °C): {} gerekli

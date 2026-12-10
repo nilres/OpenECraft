@@ -1489,6 +1489,7 @@ One schematic page with +24V / 0V potentials, push buttons, a selector switch, l
 One schematic page, the potentials of IEC 60204-1	Eine Schaltplanseite, die Potenziale nach IEC 60204-1	Une page de schéma, les potentiels de l'IEC 60204-1	Una página de esquema, los potenciales de IEC 60204-1
 One-way flow control valve	Drosselrückschlagventil	Réducteur de débit unidirectionnel	Válvula reguladora de caudal unidireccional
 Only a luminaire on the ceiling hangs below it	Nur eine Leuchte an der Decke kann abgehängt werden	Seul un luminaire au plafond peut être suspendu	Solo una luminaria en el techo puede suspenderse
+Only a luminaire on the ceiling is moved on the floor plan	Nur eine Leuchte an der Decke wird im Grundriss verschoben	Seul un luminaire au plafond se déplace sur le plan	Solo una luminaria en el techo se mueve en la planta
 Only another enclosure can be bayed there	Dort kann nur ein anderes Gehäuse angereiht werden	Seule une autre enveloppe peut y être juxtaposée	Solo se puede alinear allí otra envolvente
 Only revisions that are not released can be submitted	Nur nicht freigegebene Revisionen können eingereicht werden	Seules les révisions non diffusées peuvent être soumises	Solo se pueden enviar revisiones no liberadas
 Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothek können skaliert werden	Seuls les symboles de la bibliothèque de symboles peuvent être mis à l'échelle	Solo se pueden escalar los símbolos de la biblioteca de símbolos
@@ -1957,6 +1958,7 @@ Room {}: the use {} is not in the table of the lighting requirements	Raum {}: di
 Room {}: the working plane at {} mm is not below the ceiling	Raum {}: die Nutzebene auf {} mm liegt nicht unter der Decke	Salle {} : le plan utile à {} mm n'est pas sous le plafond	Sala {}: el plano de trabajo a {} mm no está por debajo del techo
 Room {}: {} has neither a light distribution nor a luminous flux and stays dark in the lighting calculation	Raum {}: {} hat weder Lichtverteilung noch Lichtstrom und bleibt in der Lichtberechnung dunkel	Salle {} : {} n'a ni distribution lumineuse ni flux lumineux et reste éteint dans le calcul d'éclairage	Sala {}: {} no tiene distribución luminosa ni flujo luminoso y queda apagada en el cálculo de iluminación
 Room {}: {} has no light distribution and is calculated from its luminous flux, shining evenly downwards	Raum {}: {} hat keine Lichtverteilung und wird aus seinem Lichtstrom berechnet, gleichmäßig nach unten strahlend	Salle {} : {} n'a pas de distribution lumineuse et est calculé d'après son flux lumineux, éclairant uniformément vers le bas	Sala {}: {} no tiene distribución luminosa y se calcula a partir de su flujo luminoso, emitiendo uniformemente hacia abajo
+Rooms without a level	Räume ohne Etage	Salles sans niveau	Salas sin nivel
 Round punch	Rundstempel	Poinçon rond	Punzón redondo
 Route {} has no control point {}	Verlegung {} hat keinen Stützpunkt {}	Le tracé {} n'a pas de point de passage {}	El recorrido {} no tiene punto de paso {}
 Routing cables and pipes in 3D	Kabel und Rohre werden in 3D verlegt	Routage des câbles et tuyaux en 3D	Trazando cables y tuberías en 3D
@@ -3241,7 +3243,6 @@ yellow	gelb	jaune	amarillo
 {}: voltage drop {} V ({} %) above {} %	{}: Spannungsfall {} V ({} %) über {} %	{} : chute de tension {} V ({} %) au-dessus de {} %	{}: caída de tensión {} V ({} %) por encima del {} %
 {}: wire colour {} differs from the potential definition ({})	{}: Aderfarbe {} weicht von der Potenzialdefinition ab ({})	{} : la couleur {} diffère de la définition du potentiel ({})	{}: el color {} difiere de la definición del potencial ({})
 {}: wire without core designation	{}: Leitung ohne Aderbezeichnung	{} : fil sans désignation d'âme	{}: hilo sin designación de núcleo
-{}: {}	{}: {}	{} : {}	{}: {}
 {}: {} ({})	{}: {} ({})	{} : {} ({})	{}: {} ({})
 {}: {} ({}) and {} ({}) are {} mm apart, at least {} mm required	{}: {} ({}) und {} ({}) sind {} mm voneinander entfernt, mindestens {} mm erforderlich	{} : {} ({}) et {} ({}) sont à {} mm l'un de l'autre, au moins {} mm requis	{}: {} ({}) y {} ({}) están a {} mm, se requieren al menos {} mm
 {}: {} A main circuit breaker above the {} A allowed, {} A taken	{}: {} A Hauptleitungsschutzschalter über den zulässigen {} A, {} A genommen	{} : disjoncteur de branchement {} A au-delà des {} A autorisés, {} A retenus	{}: interruptor de acometida de {} A por encima de los {} A permitidos, se toman {} A

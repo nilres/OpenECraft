@@ -63,6 +63,7 @@ Cable overview	Kabelöversikt
 Cable tag	Kabelbeteckning
 Cable tag, e.g. -W20	Kabelbeteckning, t.ex. -W20
 Cables	Kablar
+Calculate	Beräkna
 Cancel	Avbryt
 Cannot read {}: {}	Det går inte att läsa {}: {}
 Cannot start {}: {}	Det går inte att starta {}: {}
@@ -323,6 +324,7 @@ Letters A to Z, further accepted codes after | (QA|FC); empty: the letters of th
 Level	Nivå
 Lifecycle	Livscykel
 Light	Ljust
+Light distribution	Ljusfördelning
 Lighting	Belysning
 Limit (%)	Gräns (%)
 Limits	Gränsvärden
@@ -890,5 +892,6 @@ yes	ja
 {} users	{} användare
 {} wires	{} ledningar
 {}, together with the wire to {}	{}, tillsammans med ledaren till {}
+{}: {}	{}: {}
 {}: {} does not stand on the floor, choose a floor-standing part	{}: {} står inte på golvet, välj en golvstående artikel
 ➕ Add accessory	➕ Lägg till tillbehör
