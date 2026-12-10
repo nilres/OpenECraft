@@ -412,6 +412,7 @@ Click on the mounting plate, a wall, the roof or the bottom: place the mounting 
 Click on the wall: the part goes there at its mounting height	单击墙壁：部件以其安装高度放在该处
 Click or window: add to the selection or take out of it	单击或窗口：添加到所选内容或从中移除
 Click start and end point	单击起点和终点
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	点击扇形的圆心、起点和终点（逆时针） · Esc 或右键结束
 Click the corners of a machine or building, double-click to finish	单击机器或建筑物的各个角点，双击完成
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	单击场地边界的角点 · 单击第一个、双击或 Enter：闭合 · Backspace：后退 · Esc：停止
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	单击内墙的端点；每次单击开始下一段，靠近墙的端点会吸附到墙上。Esc、Enter 或双击结束连续绘制，再按 Esc 退出工具。

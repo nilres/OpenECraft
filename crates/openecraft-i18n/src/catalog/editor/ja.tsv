@@ -412,6 +412,7 @@ Click on the mounting plate, a wall, the roof or the bottom: place the mounting 
 Click on the wall: the part goes there at its mounting height	壁をクリック: 部品はその取付高さに置かれます
 Click or window: add to the selection or take out of it	クリックまたは窓：選択に追加または選択から除外
 Click start and end point	始点と終点をクリックします
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	おうぎ形の中心、始点、終点をクリック（反時計回り） · Esc または右クリックで終了
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
@@ -1792,7 +1793,7 @@ Pause	一時停止
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
 Picture of	画像の元
-Pie of a circle: centre, start point and end point	扇形：中心、始点、終点
+Pie of a circle: centre, start point and end point	おうぎ形：中心、始点、終点
 Pin-out	ピン配置
 Pipe run	配管ルート
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	部屋の壁、天井、床に沿った配管ルートで、ホース、チューブ、配管がこれに沿って配線されます: 角をクリックし、ダブルクリックまたは Enter で終了
@@ -2233,7 +2234,7 @@ Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
 Section {} is now section {}	セクション {} はセクション {} になりました
 Section, exploded view and dimensions below belong to view 1.	下の断面、分解図、寸法はビュー 1 に属します。
-Sector	扇形
+Sector	おうぎ形
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}

@@ -421,6 +421,7 @@ Click on the mounting plate, a wall, the roof or the bottom: place the mounting 
 Click on the wall: the part goes there at its mounting height	Napsauta seinää: osa tulee siihen asennuskorkeudelleen
 Click or window: add to the selection or take out of it	Napsautus tai ikkuna: lisää valintaan tai poista siitä
 Click start and end point	Napsauta alku- ja loppupistettä
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Napsauta sektorin keskipistettä, alkupistettä ja loppupistettä (vastapäivään) · Esc tai hiiren oikea painike lopettaa
 Click the corners of a machine or building, double-click to finish	Napsauta koneen tai rakennuksen kulmia, lopeta kaksoisnapsauttamalla
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Napsauta tontin rajan kulmia · napsauta ensimmäistä, kaksoisnapsauta tai Enter: sulje · Askelpalautin: takaisin · Esc: lopeta
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Napsauta väliseinien päitä; jokainen napsautus aloittaa seuraavan, seinän lähellä olevat päät tarttuvat siihen. Esc, Enter tai kaksoisnapsautus päättää ketjun, toinen Esc työkalun.

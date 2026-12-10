@@ -55,6 +55,24 @@ fn a_sector_is_stored_as_an_arc_that_older_versions_read() {
 }
 
 #[test]
+fn unknown_fields_of_a_shape_survive_a_round_trip() {
+    let text = r#"{"id":1,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true,"arrow":"end"}"#;
+    let s: Shape = serde_json::from_str(text).unwrap();
+    assert!(is_sector(&s));
+    assert_eq!(s.extra.get("arrow"), Some(&serde_json::json!("end")));
+    let again = serde_json::to_string(&s).unwrap();
+    assert!(again.contains(r#""arrow":"end""#), "{again}");
+    assert_eq!(serde_json::from_str::<Shape>(&again).unwrap(), s);
+}
+
+#[test]
+fn a_plain_line_is_written_as_before() {
+    let line = Shape { id: 1, b: p(10.0, 0.0), ..Default::default() };
+    assert_eq!(serde_json::to_string(&line).unwrap(), r#"{"id":1,"kind":"Line","a":{"x":0.0,"y":0.0},"b":{"x":10.0,"y":0.0},"dashed":false}"#);
+    assert_eq!(split_form(|| serde_json::to_string(&line).unwrap()), r#"{"id":1,"b":{"x":10.0,"y":0.0}}"#);
+}
+
+#[test]
 fn a_typed_radius_keeps_the_centre_the_start_angle_and_the_sweep() {
     for pie in [false, true] {
         let mut s = Shape { kind: ShapeKind::Arc, a: p(5.0, 5.0), b: p(8.0, 9.0), sweep: 120.0, pie, ..Default::default() };

@@ -2934,7 +2934,8 @@ pub struct Shape {
     #[serde(skip_serializing_if = "is_zero")]
     pub sweep: f32,
     /// Arcs: closed by the two radii into a sector (pie of a circle). Stored beside
-    /// the kind `Arc`, so that older versions read a sector and show its arc.
+    /// the kind `Arc`: versions before this field show a sector as its arc and turn it
+    /// into an arc for good when they save.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub pie: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
@@ -2952,6 +2953,9 @@ pub struct Shape {
     pub fill: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
+    /// Fields this version does not know, kept as they were read ([`extra::Extra`]).
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]

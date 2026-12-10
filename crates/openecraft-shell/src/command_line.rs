@@ -14,7 +14,6 @@ pub const ALIASES: &[(&str, Cmd)] = &[
     ("a", Cmd::ArcTool),
     ("pl", Cmd::PolylineTool),
     ("pol", Cmd::PolygonTool),
-    ("pie", Cmd::SectorTool),
     ("t", Cmd::TextTool),
     ("w", Cmd::WireTool),
     ("j", Cmd::JunctionTool),
