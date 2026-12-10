@@ -66,6 +66,7 @@ mod xref_ui;
 mod ref_drawings_ui;
 mod wires_ui;
 mod compare_ui;
+mod import_preview_ui;
 mod engineering;
 mod field_ui;
 mod forms_ui;
@@ -318,6 +319,7 @@ pub struct App {
     review_ui: review_ui::ReviewUi,
     revisions_ui: revisions_ui::RevisionsUi,
     compare_ui: compare_ui::CompareUi,
+    import_preview: import_preview_ui::ImportPreviewUi,
     requests_ui: requests_ui::RequestsUi,
     /// Built-in and external plugins (`openecraft_api`).
     plugins: openecraft_api::Plugins,
@@ -667,6 +669,7 @@ impl App {
             review_ui: Default::default(),
             revisions_ui: Default::default(),
             compare_ui: Default::default(),
+            import_preview: Default::default(),
             requests_ui: Default::default(),
             plugins,
             assistant: crate::assistant::Assistant::new(assistant),
@@ -1575,6 +1578,7 @@ impl App {
             (&mut self.config_ui.open, Pane::Tool(T::Configurator)),
             (&mut self.templates_ui.open, Pane::Tool(T::ProjectTemplate)),
             (&mut self.compare_ui.open, Pane::Tool(T::Compare)),
+            (&mut self.import_preview.open, Pane::Tool(T::ImportPreview)),
             (&mut self.requests_ui.open, Pane::Tool(T::ChangeRequests)),
             (&mut self.structure_ui.open, Pane::Tool(T::Structure)),
             (&mut self.properties_ui.open, Pane::Tool(T::PropertyDatabase)),

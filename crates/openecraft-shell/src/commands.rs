@@ -29,6 +29,7 @@ pub enum Cmd {
     CloseProject,
     CheckInVault,
     ImportProject,
+    ImportInto,
     ImportDrawing,
     InsertRefDrawing,
     ReloadRefDrawings,
@@ -570,6 +571,8 @@ pub static ALL: &[Def] = &[
     d(C::CheckInVault, "check_in_vault", tr_const!("Check in to Vault"), I::Upload),
     d(C::ImportProject, "import_project", tr_const!("Import project of another program…"), I::Download)
         .tip(tr_const!("Opens the project file of another program, such as Elektroplanung (.epr), as a new project")),
+    d(C::ImportInto, "import_into", tr_const!("Import into open project"), I::Download).tool(ToolPane::ImportPreview)
+        .tip(tr_const!("Reads a file of another system, such as a device list, and shows what it would add and change in the open project before anything is imported")),
     d(C::ImportDrawing, "import_drawing", tr_const!("Import DXF / DWG as page…"), I::Download)
         .tip(tr_const!("An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)")),
     d(C::InsertRefDrawing, "insert_ref_drawing", tr_const!("Reference drawing…"), I::Layer)

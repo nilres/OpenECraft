@@ -39,6 +39,8 @@ pub enum Purpose {
     Forms,
     /// The project file of another program, opened by an importer.
     ImportProject,
+    /// A file of another system, such as a device list, to import into the open project.
+    ImportInto,
     /// A drawing (DXF, DWG) to import as a page.
     Drawing,
     /// The netlist of a board designed in KiCad, to add the board as a device.
@@ -144,6 +146,7 @@ impl FileKind for Purpose {
             Purpose::Dictionary => ("CSV", &["csv", "txt"]),
             // The importers of plugins read further files.
             Purpose::ImportProject => (tr("Project of another program"), &["epr", "epj", "*"]),
+            Purpose::ImportInto => (tr("File of another system (device list)"), &["csv", "*"]),
             Purpose::Drawing | Purpose::RefDrawing(_) => (tr("Drawing (DXF, DWG)"), &["dxf", "dwg"]),
             Purpose::KicadBoard => (tr("KiCad netlist"), &["net"]),
             Purpose::FloorPlan(_) => (tr("Floor plan (PDF, PNG, JPEG, TIFF)"), &["pdf", "png", "jpg", "jpeg", "tif", "tiff", "gif", "webp", "bmp"]),

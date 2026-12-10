@@ -68,6 +68,7 @@ pub static TOOLS: &[Tool] = &[
             optional("merger", Kind::Str, tr_const!("Name of the import (default: chosen by the extension)")),
             optional("options", Kind::Str, tr_const!("Parameters of the import as name=value, separated by commas, e.g. system=erp")),
             optional("dry_run", Kind::Bool, tr_const!("Only list what the import would change (default: true)")),
+            optional("only", Kind::Str, tr_const!("Imports only the records of these device tags, separated by commas (default: all)")),
         ],
         needs_project: true,
         run: import_into,
@@ -312,7 +313,10 @@ fn import_into(s: &mut Session, a: &Args) -> Result<Value, String> {
         options.insert(k, value);
     }
     let incoming = (merger.run)(&bytes, &openecraft_api::Args(&options))?;
-    let proposal = interchange::propose(s.project()?, &incoming)?;
+    let mut proposal = interchange::propose(s.project()?, &incoming)?;
+    if let Some(only) = a.str("only") {
+        proposal = proposal.only(&only.split(',').map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).collect());
+    }
     let dry_run = a.value("dry_run").and_then(Value::as_bool).unwrap_or(true);
     let applied = !dry_run && proposal.changes_anything();
     if applied {
