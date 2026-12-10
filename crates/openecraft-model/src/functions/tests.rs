@@ -69,6 +69,48 @@ fn project_definitions_are_assigned_to_symbols() {
 }
 
 #[test]
+fn a_user_symbol_can_take_every_device_function() {
+    let mut prj = Project::default();
+    let fuse = crate::symlib::from_def(&prj.symbol("fuse").unwrap(), &prj.symbols);
+    let contact = crate::symlib::from_def(&prj.symbol("no").unwrap(), &prj.symbols);
+    let (fuse_key, contact_key) = (fuse.key.clone(), contact.key.clone());
+    prj.symbols.extend([fuse, contact]);
+    prj.pages[0].symbols.push(SymbolInst { id: 7, sym: fuse_key.clone(), tag: "-F1".into(), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 8, sym: contact_key, tag: "-K1".into(), ..Default::default() });
+    let keys = |prj: &Project, i: usize| fitting(prj, &prj.pages[0].symbols[i]).into_iter().map(|d| d.key.clone()).collect::<Vec<_>>();
+
+    // A copy of the fuse has no known kind: every device function, no connection point.
+    assert_eq!(default_for_symbol(&prj, &fuse_key).key, "fn.generic");
+    let device = keys(&prj, 0);
+    for key in ["fn.generic", "fn.fuse", "fn.main_switch", "fn.coil", "fn.motor3", "fn.no", "fn.plc_card"] {
+        assert!(device.contains(&key.to_string()), "{key}");
+    }
+    for key in ["fn.terminal", "fn.plug_pair", "fn.plc_di", "fn.potential"] {
+        assert!(!device.contains(&key.to_string()), "{key}");
+    }
+    // A contact symbol of its own takes the contacts.
+    let contacts = keys(&prj, 1);
+    assert!(contacts.contains(&"fn.no".to_string()) && contacts.contains(&"fn.main3".to_string()));
+    assert!(!contacts.contains(&"fn.fuse".to_string()));
+
+    // Project definitions go by their kind, whatever category they are filed under.
+    let def = |key: &str, category: FnCategory, kind: FnKind| FunctionDef { key: key.into(), name: key.into(), category, kind, ..Default::default() };
+    define(&mut prj, def("user.strip", FnCategory::General, FnKind::Terminal)).unwrap();
+    define(&mut prj, def("user.pin", FnCategory::General, FnKind::PlugPin)).unwrap();
+    define(&mut prj, def("user.aux", FnCategory::Relays, FnKind::No)).unwrap();
+    let device = keys(&prj, 0);
+    assert!(!device.contains(&"user.strip".to_string()) && !device.contains(&"user.pin".to_string()));
+    assert!(device.contains(&"user.aux".to_string()));
+    assert!(keys(&prj, 1).contains(&"user.aux".to_string()));
+
+    assign(&mut prj, 7, "fn.fuse").unwrap();
+    assert_eq!(of_symbol(&prj, &prj.pages[0].symbols[0]).unwrap().kind, FnKind::Fuse);
+    // A built-in symbol of a known kind keeps its own list.
+    prj.pages[0].symbols[0].sym = "fuse".into();
+    assert!(!keys(&prj, 0).contains(&"fn.coil".to_string()));
+}
+
+#[test]
 fn semiconductor_definitions_are_not_passive_components() {
     let category = |key: &str| builtin_def(key).unwrap().category;
     for key in ["fn.diode", "fn.led", "fn.zener_diode", "fn.photodiode", "fn.transistor", "fn.thyristor", "fn.optocoupler", "fn.bridge_rectifier"] {
