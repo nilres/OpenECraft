@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Rysuj obraz s
 Draw the junction as a connection dot; its routing stays	Rysować trójnik jako punkt połączenia; jego prowadzenie pozostaje
 Draw wires in their colour	Rysuj przewody w ich kolorze
 Draw wires to the connection points facing its free arms	Narysować przewody do punktów przyłączenia naprzeciw jego wolnych ramion
-Drawing	Rysunek
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Skala rysunku: rzeczywista długość na milimetr strony, np. 50 dla 1 : 50 (rozmiary kształtów, nowe wymiary)
 Draws a circuit from a description on a new page	Rysuje obwód według opisu na nowej stronie
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Rysuje przewód między dwoma punktami połączeń, np. -K1:A1 do -S1:14 (#id:pin dla niejednoznacznych, nazwa dla potencjałów, 1, 2… dla punktów bez oznaczenia)
@@ -673,7 +672,6 @@ No routed wire {} – {}	Brak poprowadzonego przewodu {} – {}
 No routing path or reservation {}	Brak ścieżki prowadzenia lub rezerwacji {}
 No rule for {} and {}	Brak reguły dla {} i {}
 No rule library or rule set {}	Brak biblioteki reguł lub zestawu reguł {}
-No rule {}	Brak reguły {}
 No safety function {}	Brak funkcji bezpieczeństwa {}
 No source {}	Brak źródła {}
 No standard of the project has {} {}	Żadna norma projektu nie ma {} {}
@@ -684,7 +682,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	W {} / {} mm n
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No transformer: set {} first	Brak transformatora: najpierw ustaw {}
 No wire at {} / {} mm	Brak przewodu w punkcie {} / {} mm
-No wire with id {}	Brak przewodu o identyfikatorze {}
 No work area named {}	Brak obszaru roboczego o nazwie {}
 No {} {} is pinned	Żaden {} {} nie jest przypięty
 Node name or id	Nazwa lub identyfikator węzła

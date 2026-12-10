@@ -11,7 +11,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
@@ -591,29 +591,14 @@ impl Session {
 /// Reads a project file, the index of a split project or an archive (`true`), only to read
 /// it: a project folder gets no open cache and is not remembered for a save.
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    read_project_as(path, false)
+    openecraft_core::projects::peek_path(path)
 }
 
 /// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
 /// the files of a project folder are remembered for the save that follows, its open cache is
-/// not written ([`ProjectFolderStore::load_to_save`]).
+/// not written ([`openecraft_core::projects::read_path`]).
 pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    read_project_as(path, true)
-}
-
-fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, bool), String> {
-    if folder::is_index(path) {
-        let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
-        return Ok((prj, conv, false));
-    }
-    if layout::is_manifest(path) {
-        let store = ProjectFolderStore::open(path)?;
-        let Loaded { project: prj, conversion: conv, .. } = if write { store.load_to_save()? } else { store.peek()? };
-        return Ok((prj, conv, false));
-    }
-    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-    let (prj, conv) = archive::read_project(&bytes)?;
-    Ok((prj, conv, archive::is_archive(&bytes)))
+    openecraft_core::projects::read_path(path)
 }
 
 /// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it

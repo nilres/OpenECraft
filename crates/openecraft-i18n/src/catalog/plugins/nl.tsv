@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	De contactspi
 Draw the junction as a connection dot; its routing stays	Het T-stuk als verbindingspunt tekenen; de routering blijft
 Draw wires in their colour	Draden in hun kleur tekenen
 Draw wires to the connection points facing its free arms	Draden tekenen naar de aansluitpunten tegenover zijn vrije armen
-Drawing	Tekening
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tekenschaal: werkelijke lengte per millimeter op de pagina, bijv. 50 voor 1 : 50 (afmetingen van vormen, nieuwe maatvoeringen)
 Draws a circuit from a description on a new page	Tekent een stroomkring volgens een beschrijving op een nieuwe pagina
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tekent een draad tussen twee aansluitpunten, bijv. -K1:A1 naar -S1:14 (#id:pin bij dubbelzinnige, de naam bij potentialen, 1, 2… bij punten zonder benaming)
@@ -672,7 +671,6 @@ No routed wire {} – {}	Geen gerouteerde draad {} – {}
 No routing path or reservation {}	Geen routeringspad of reservering {}
 No rule for {} and {}	Geen regel voor {} en {}
 No rule library or rule set {}	Geen regelbibliotheek of regelset {}
-No rule {}	Geen regel {}
 No safety function {}	Geen veiligheidsfunctie {}
 No source {}	Geen bron {}
 No standard of the project has {} {}	Geen norm van het project heeft {} {}
@@ -683,7 +681,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Op {} / {} mm 
 No title block named {}	Geen titelblok met de naam {}
 No transformer: set {} first	Geen transformator: stel eerst {} in
 No wire at {} / {} mm	Geen draad op {} / {} mm
-No wire with id {}	Geen draad met id {}
 No work area named {}	Geen werkgebied met de naam {}
 No {} {} is pinned	Er is geen {} {} vastgezet
 Node name or id	Naam of ID van knooppunt

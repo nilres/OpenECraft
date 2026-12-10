@@ -1116,6 +1116,34 @@ impl ProjectFolder {
         Ok(zip.finish())
     }
 
+    /// Copies the files of this folder that are not the project ([`is_beside_project`]:
+    /// `models/`, the `library/` files that are no records and, with `history`,
+    /// `history/`) into the folder of the manifest `to`: a copy of the project keeps them.
+    fn copy_beside_project(&self, to: &Path, history: bool) -> Result<(), String> {
+        let fs = &*self.fs;
+        for top in [MODELS, LIBRARY, "history"] {
+            for path in walk(fs, &self.dir().join(top)) {
+                let rel = rel_path(self.dir(), &path);
+                if is_beside_project(&rel, history) {
+                    write_atomic(fs, &folder_of(to).join(&rel), &fs.read(&path).map_err(|e| cannot_read(&path, &e))?)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The archive of a new project folder (a project ID of its own) holding `prj` and,
+    /// of the `entries` of the archive of another project folder, the files that are not
+    /// the project ([`is_beside_project`]): the copy of a folder archive. Built in memory.
+    fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
+        let fs: Fs = std::sync::Arc::new(fsys::MemoryFs::new());
+        let folder = ProjectFolder::create_in(&fs, Path::new("/copy"), prj)?;
+        for (rel, content) in entries.iter().filter(|(rel, _)| is_beside_project(rel, history)) {
+            write_atomic(&*fs, &folder.dir().join(rel), content)?;
+        }
+        folder.archive_with(prj, opts, reports)
+    }
+
     /// Unpacks an archive of a project folder into the new or empty folder `dir` (every
     /// file through a temporary file and a rename) and opens it. The project is read
     /// before anything is written, so a damaged archive leaves the folder as it was.
@@ -1244,6 +1272,42 @@ fn ignore_own_files(fs: &dyn FileSystem, dir: &Path) -> Result<(), String> {
 fn in_folder(name: &str) -> bool {
     let top = ["pages/", "data/", "documents/", "models/", "library/", "history/"].iter().any(|t| name.starts_with(t));
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
+}
+
+/// Where a new project chosen at `chosen` goes: a split project or project folder chosen
+/// among other files in a folder of its own ([`split_folder::place`], [`place`]), any other
+/// file as chosen.
+pub fn place_new(chosen: &Path) -> PathBuf {
+    if crate::store::is_split_index(chosen) {
+        split_folder::place(chosen)
+    } else if is_manifest(chosen) {
+        place(chosen)
+    } else {
+        chosen.to_path_buf()
+    }
+}
+
+/// Copies the files beside the project of the folder of the manifest `from` (`models/`,
+/// the `library/` files that are no records and, with `history`, `history/`) into the
+/// folder of the manifest `to`, the copy of that project.
+pub fn copy_beside_project(from: &Path, to: &Path, history: bool) -> Result<(), String> {
+    ProjectFolder::open(from)?.copy_beside_project(to, history)
+}
+
+/// The copy holding `prj` of the archive `bytes` if it is the archive of a project folder:
+/// the archive of a new folder (a project ID of its own) with the files beside the project
+/// of the original (`history/` with `history`). None for another archive.
+pub fn archive_copy(prj: &Project, bytes: &[u8], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Option<Result<Vec<u8>, String>> {
+    let entries = zip::read_zip(bytes).ok()?;
+    entries.iter().any(|(n, _)| !n.contains('/') && is_manifest(Path::new(n))).then(|| ProjectFolder::archive_copy(prj, &entries, history, opts, reports))
+}
+
+/// A file of a project folder (path in the folder) that a copy of the project takes beside
+/// the project itself: below `models/`, below `library/` if no record and, with
+/// `history`, below `history/`.
+fn is_beside_project(rel: &str, history: bool) -> bool {
+    let below = |top: &str| rel.strip_prefix(top).is_some_and(|r| r.starts_with('/') && r.len() > 1);
+    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
 }
 
 /// Files that are no part of a project: locks, files of a save in progress, journals and
@@ -1526,14 +1590,35 @@ fn cannot_write(path: &Path, e: &std::io::Error) -> String {
     tr_fmt!("Cannot write {}: {}", path.display(), io_error(e))
 }
 
-/// The name of the manifest: the project name without characters a file name cannot hold.
-fn file_stem(name: &str) -> String {
-    let stem: String = name.chars().map(|c| if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_' | '.') { c } else { '_' }).collect();
-    let stem = stem.trim().trim_matches('.');
-    if stem.is_empty() {
-        "project".into()
+/// Characters a project name must not hold where a file or folder is named after it: the
+/// file systems refuse them, and `;` separates the files of a list on the command line
+/// (`copy_project --files`).
+pub const FORBIDDEN: &str = "\\/:*?\"<>|;";
+
+/// Names the file systems keep for devices (Windows): no project file can be named so.
+const RESERVED: [&str; 32] = [
+    "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2",
+    "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u{b9}", "LPT\u{b2}", "LPT\u{b3}",
+];
+
+/// Whether `stem` (a file name without its extension) is a name the file systems keep
+/// for a device.
+pub(crate) fn is_reserved(stem: &str) -> bool {
+    RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem))
+}
+
+/// A file name made from the project name `name` (a display name may hold any
+/// character), the one rule for every file or folder named after a project: the
+/// characters [`FORBIDDEN`] and control characters become `_`, no dot or space at the
+/// start or the end (a file starting with a dot is hidden), no device name.
+pub fn file_stem(name: &str) -> String {
+    let stem: String = name.chars().map(|c| if c.is_control() || FORBIDDEN.contains(c) { '_' } else { c }).collect();
+    let stem = stem.trim_matches(|c: char| c == '.' || c.is_whitespace());
+    let stem = if stem.is_empty() { "project".to_string() } else { stem.to_string() };
+    if is_reserved(stem.split('.').next().unwrap_or_default().trim()) {
+        format!("_{stem}")
     } else {
-        stem.into()
+        stem
     }
 }
 

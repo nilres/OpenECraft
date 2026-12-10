@@ -57,6 +57,7 @@ Accuracy	Точність
 Accuracy class	Клас точності
 Activate option {} first: it hides content of these pages	Спочатку активуйте опцію {}: вона приховує вміст цих сторінок
 Activate option {} in the subproject first	Спочатку активуйте опцію {} у підпроєкті
+Activate option {} in the target project first	Спочатку активуйте опцію {} у цільовому проєкті
 Actuated by	Приводиться в дію
 Actuation	Приведення в дію
 Actuator type	Тип приводного елемента
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Перемикач, з роликовим п�
 Check valve	Зворотний клапан
 Checked	Перевірено
 Checked by	Перевірив
+Choose the objects to copy	Виберіть об’єкти для копіювання
 Choose the pages of the subproject	Виберіть сторінки підпроєкту
+Choose the pages to copy	Виберіть сторінки для копіювання
 Circuit breaker (single-line)	Автоматичний вимикач (однолінійне зображення)
 Circuit breaker 1-pole	Автоматичний вимикач, 1-полюсний
 Circuit breaker 1-pole (NFPA)	Автоматичний вимикач, 1-полюсний (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Мідна шин
 Copper bar {}: {} mm are too thick for {}	Мідна шина {}: {} мм – надто товста для {}
 Copper bar {}: {} segments need {} bends	Мідна шина {}: для {} ділянок потрібно {} згинів
 Copper-bonded steel	Обміднена сталь
+Copy ({}) of the archive of {}	Копія ({}) архіву від {}
+Copy ({}) of the archive of {}: {}	Копія ({}) архіву від {}: {}
 Core {} occurs more than once on cable {}	Жила {} трапляється в кабелі {} більше одного разу
 Cores used	Зайняті жили
 Cores × cross-section	Жили × переріз
@@ -563,10 +568,14 @@ Energy	Енергія
 Energy limitation class	Клас обмеження енергії
 Engineered	Спроєктовано
 Engineering unit	Фізична одиниця
+Entire project	Увесь проєкт
+Entire project without reports	Увесь проєкт без звітів
 Environment	Навколишнє середовище
 Equipment accessible for operation, inspection and maintenance	Обладнання доступне для керування, перевірки та обслуговування
 Equipment and protective measures suit the external influences	Обладнання та заходи захисту відповідають зовнішнім впливам
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Провідники заземлення обладнання мають бути зеленими (NFPA 79, 13.2.2)
+Every page and all data of the project	Усі сторінки та всі дані проєкту
+Every page but the report pages; the report blocks stay to generate them again	Усі сторінки, крім сторінок звітів; блоки звітів залишаються, щоб згенерувати їх знову
 Excel workbook	Книга Excel
 Exhaust {} open to the atmosphere (no silencer)	Випуск {} відкритий в атмосферу (без глушника)
 Explosion protection marking	Маркування вибухозахисту
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Джгут {}: 
 Harnesses and cable accessories bound to the device of their tag	Джгути та аксесуари кабелів прив’язано до пристрою свого позначення
 Harnesses in 3D (SolidCraft)	Джгути в 3D (SolidCraft)
 Hazardous area zone	Вибухонебезпечна зона
+Header data and interactive pages	Дані заголовка та інтерактивні сторінки
+Header data only	Лише дані заголовка
 Heat exchanger	Теплообмінник
 Heater	Нагрівач
 Heating (W)	Обігрів (W)
@@ -1123,7 +1134,6 @@ No known column in the header row	У рядку заголовка немає в
 No layer {}	Немає шару {}
 No option {}	Немає опції {}
 No page or page item with id {}	Немає сторінки чи елемента сторінки з ідентифікатором {}
-No page with id {}	Немає сторінки з ідентифікатором {}
 No pin {} on plug {}	Немає контакту {} на штекері {}
 No plugs	Немає роз'ємів
 No reference drawing {} on the page	Немає опорного креслення {} на сторінці
@@ -1182,6 +1192,7 @@ Number of switch positions	Кількість положень перемика�
 Number of symbols	Кількість символів
 Numbers (1, 2, 3)	Цифри (1, 2, 3)
 OK, Not OK or Not applicable	OK, Не OK або Не застосовується
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Об’єкти копіюються лише на сторінку схеми, огляду або графіки; сторінка {} не є жодною з них
 Ohm	Ом
 Ohmmeter	Омметр
 Oil resistant	Оливостійкий
@@ -1293,10 +1304,12 @@ Page structure (=A1+CAB1)	Структура сторінки (=A1+CAB1)
 Page {} has no single-line symbols	Сторінка {} не має однолінійних символів
 Page {} is locked	Сторінку {} заблоковано
 Page {} is out in subproject {}: insert or discard the subproject first	Сторінку {} винесено в підпроєкт {}: спочатку вставте підпроєкт назад або відкиньте його
+Page {} is released: it cannot be changed	Сторінку {} затверджено: її не можна змінити
 Page {} is released: unlock it to rename its devices	Сторінку {} затверджено: розблокуйте її, щоб перейменувати її пристрої
 Page {} shows an enclosure that no longer exists	Сторінка {} показує корпус, якого більше не існує
 Page {}: its enclosure no longer exists	Сторінка {}: її корпус більше не існує
 Page {}: mounting layout pages stay in the main project	Сторінка {}: сторінки плану монтажу залишаються в основному проєкті
+Page {}: pages of the panel layout and of buildings stay in their project	Сторінка {}: сторінки компонування шафи та будівель залишаються у своєму проєкті
 Page {}: unknown symbol {}	Сторінка {}: невідомий символ {}
 Pages of subproject {} cannot be taken out again	Сторінки підпроєкту {} не можна винести повторно
 Panel 1	Шафа 1
@@ -1451,6 +1464,7 @@ Program default	Типове значення програми
 Project description	Опис проєкту
 Project description on one line	Опис проєкту в один рядок
 Project number	Номер проєкту
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Властивості проєкту, параметри, форми, символи та вироби; одна порожня сторінка, без пристроїв і кабелів
 Project property of the property database (by key)	Властивість проєкту з бази даних властивостей (за ключем)
 Project revision	Ревізія проєкту
 Project symbols	Символи проєкту
@@ -1929,6 +1943,7 @@ The option needs a name	Опції потрібна назва
 The page needs a number	Сторінці потрібен номер
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Сторінка {} заповнена: наступний вимикач його прохідної схеми має бути накреслений на тій самій сторінці
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Шаблон сторінки {} походить зі стандарту {}: щоб змінити шаблон проєкту, вилучіть його зі стандарту або приберіть стандарт зі списку
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Сторінки, накреслені вручну, з їхніми пристроями; без сторінок звітів, схем свердління та видів моделі
 The pages were changed after the submission; submit the revision again	Сторінки змінено після подання; подайте ревізію повторно
 The part numbers {} differ only in case	Номери виробів {} відрізняються лише регістром
 The plot boundary crosses itself	Межа ділянки перетинає сама себе
@@ -1943,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	Тека 
 The project has no panel layout	Проєкт не має компонування шафи
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Проєкт збережено у форматі файлу {} новішою версією OpenECraft; ця версія ({}) відкриває формати файлів до {}. Оновіть OpenECraft, щоб відкрити його.
 The project is in the older file format {}: upgrade it first	Проєкт має застарілий формат файлу {}: спочатку перетворіть його
+The project name must not contain these characters: {}	Назва проєкту не повинна містити ці символи: {}
+The project name must not end in a dot or a space	Назва проєкту не повинна закінчуватися крапкою або пробілом
+The project name must not start with a dot	Назва проєкту не повинна починатися з крапки
 The project was written by a newer version (file layout {})	Проєкт записано новішою версією (структура файлів {})
 The property needs a name	Властивості потрібна назва
 The protective measure is SELV, PELV, electrical separation or none, not {}	Захід захисту: БННН, ЗННН, електричне розділення або немає, а не {}
@@ -2072,6 +2090,7 @@ Unexpected {}	Не очікувалося: {}
 Unit of measurement	Одиниця вимірювання
 Unit price	Ціна за одиницю
 Unknown cable {}	Невідомий кабель {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Невідомий обсяг копіювання {}: вкажіть full, without_reports, header або interactive
 Unknown function {}	Невідома функція {}
 Unknown function {} in the formula	Невідома функція {} у формулі
 Unknown job {}	Невідоме завдання {}
@@ -2297,6 +2316,7 @@ yellow	жовтий
 {} does not take these values	{} не приймає такі значення
 {} does not take {} and {}	{} не приймає {} і {}
 {} duplicate ids renumbered	Перенумеровано дубльованих ідентифікаторів: {}
+{} exists already: nothing was written over	{} уже існує: нічого не перезаписано
 {} expected at the end of the program	У кінці програми очікується {}
 {} expected instead of {}	Очікується {}, а не {}
 {} fits none of the parts of {}	{} не підходить до жодного виробу {}
@@ -2321,6 +2341,7 @@ yellow	жовтий
 {} is a built-in property	{} – вбудована властивість
 {} is a built-in scheme	{} – вбудована схема
 {} is a busbar machine and makes no sheets	{} – верстат для обробки шин і не виготовляє листові деталі
+{} is a name the file system keeps for a device	{} — це назва, яку файлова система резервує для пристрою
 {} is above the last step	{} вище останнього ступеня
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} знаходиться в корені диска: поруч не можна зберегти копію оригіналу; спочатку перемістіть проєкт в окрему папку
 {} is damaged: {}	{} пошкоджено: {}

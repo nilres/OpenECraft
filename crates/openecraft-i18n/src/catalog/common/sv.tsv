@@ -183,6 +183,7 @@ Download	Ladda ned
 Download the report as an Excel workbook	Ladda ned protokollet som Excel-arbetsbok
 Downloading {}…	Laddar ned {}…
 Drag to turn the model	Dra för att vrida modellen
+Drawing	Ritning
 Drawings	Ritningar
 EMC clearance	EMC-avstånd
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal och andra namn är varumärken som tillhör sina ägare. OpenECraft är ett fristående projekt.
@@ -402,6 +403,7 @@ No labeling scheme named {}	Inget märkningsschema med namnet {}
 No machine {}	Ingen maskin {}
 No macro named {}	Inget makro med namnet {}
 No page named {}	Ingen sida med namnet {}
+No page with id {}	Ingen sida med ID {}
 No page {}	Ingen sida {}
 No part {}	Ingen artikel {}
 No part {} in the project	Ingen artikel {} i projektet
@@ -413,6 +415,7 @@ No protection {}	Inget skydd {}
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
 No report block {}	Inget rapportblock {}
+No rule {}	Ingen regel {}
 No scenario named {}	Inget scenario med namnet {}
 No segment {}	Inget segment {}
 No station {}	Ingen station {}
@@ -426,6 +429,7 @@ No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
 No user defined property {}	Ingen användardefinierad egenskap {}
+No wire with id {}	Ingen ledning med ID {}
 Nominal size	Nominell storlek
 None	Inga
 Not OK	Inte OK
@@ -750,6 +754,7 @@ The plugin Project management is switched off	Tillägget Projekthantering är av
 The plugin Sheets is switched off	Tillägget Blad är avstängt
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
+The project name is empty	Projektnamnet är tomt
 The reference drawing {} has no linked file	Referensritningen {} har ingen länkad fil
 The scheme needs a name	Schemat behöver ett namn
 The sign-in was cancelled	Inloggningen avbröts

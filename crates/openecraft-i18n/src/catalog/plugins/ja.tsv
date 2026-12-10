@@ -272,7 +272,6 @@ Draw the contact image of coils and overload relays (default true)	コイルと�
 Draw the junction as a connection dot; its routing stays	分岐を接続点として描きます。経路は保たれます
 Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
-Drawing	図面
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
 Draws a circuit from a description on a new page	説明から新しいページに回路を描きます
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	2 つの接続ポイント間に電線を描画します。例: -K1:A1 から -S1:14 へ (あいまいな場合は #id:pin、電位の場合は名前、名称のない点の場合は 1、2…)
@@ -664,7 +663,6 @@ No routed wire {} – {}	配線ルートが設定された電線 {} – {} は�
 No routing path or reservation {}	配線経路または予約領域 {} はありません
 No rule for {} and {}	{} と {} のルールがありません
 No rule library or rule set {}	ルールライブラリまたはルールセット {} はありません
-No rule {}	ルール {} はありません
 No safety function {}	安全機能 {} はありません
 No source {}	電源 {} がありません
 No standard of the project has {} {}	プロジェクトのどの規格にも {} {} がありません
@@ -675,7 +673,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に
 No title block named {}	{} という名前の表題欄はありません
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください
 No wire at {} / {} mm	{} / {} mm に電線はありません
-No wire with id {}	ID {} の電線はありません
 No work area named {}	{} という名前の作業領域はありません
 No {} {} is pinned	{} {} は固定されていません
 Node name or id	ノード名または ID

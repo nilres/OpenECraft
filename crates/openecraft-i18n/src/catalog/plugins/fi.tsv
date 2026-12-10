@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Piirrä keloj
 Draw the junction as a connection dot; its routing stays	Piirrä T-haara liitospisteenä; sen reititys säilyy
 Draw wires in their colour	Piirrä johdot niiden värillä
 Draw wires to the connection points facing its free arms	Piirrä johtimet sen vapaita haaroja vastapäätä oleviin liitäntäpisteisiin
-Drawing	Piirustus
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Piirustuksen mittakaava: todellinen pituus sivun millimetriä kohden, esim. 50 mittakaavalle 1 : 50 (muotojen koot, uudet mitoitukset)
 Draws a circuit from a description on a new page	Piirtää virtapiirin kuvauksen perusteella uudelle sivulle
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Piirtää johdon kahden liitäntäpisteen välille, esim. -K1:A1 kohteeseen -S1:14 (#id:pin moniselitteisille, nimi potentiaaleille, 1, 2… pisteille ilman merkintää)
@@ -672,7 +671,6 @@ No routed wire {} – {}	Ei reititettyä johtoa {} – {}
 No routing path or reservation {}	Ei reitityspolkua tai varausta {}
 No rule for {} and {}	Ei sääntöä luokille {} ja {}
 No rule library or rule set {}	Ei sääntökirjastoa tai sääntökokoelmaa {}
-No rule {}	Ei sääntöä {}
 No safety function {}	Ei turvatoimintoa {}
 No source {}	Ei lähdettä {}
 No standard of the project has {} {}	Millään projektin standardilla ei ole kohdetta {} {}
@@ -683,7 +681,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Kohdassa {} / 
 No title block named {}	Nimiötä {} ei ole
 No transformer: set {} first	Ei muuntajaa: aseta ensin {}
 No wire at {} / {} mm	Kohdassa {} / {} mm ei ole johdinta
-No wire with id {}	Ei johtoa tunnisteella {}
 No work area named {}	Ei työaluetta nimeltä {}
 No {} {} is pinned	{} {} ei ole kiinnitetty
 Node name or id	Solmun nimi tai ID

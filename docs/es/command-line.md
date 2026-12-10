@@ -47,6 +47,31 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `vault_open --path` pide `upgrade` cuando el proyecto local en `path` es de un formato
   anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
+- **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
+  varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
+  archivos comprimidos) en una carpeta, cada uno guardado como su original; sin `--files`
+  copia el proyecto abierto con el nombre de archivo del original (un proyecto sin
+  archivo se nombra según el proyecto). `--scope` elige lo que contiene la copia: `full`
+  (por defecto), `without_reports`, `header` (solo datos de cabecera) o `interactive`
+  (datos de cabecera y páginas interactivas); `--name` cambia el nombre de la copia de un
+  proyecto y de su archivo (se omite una extensión de proyecto como `.oec` al final). La
+  copia de una carpeta de proyecto conserva sus archivos de `models/` y `library/`, una
+  copia completa también `history/`. La copia de un archivo comprimido lleva la fecha de
+  hoy y conserva el PDF del original; su comentario dice que es una copia (de qué
+  alcance, del archivo comprimido de qué día), seguido del comentario del original. No se
+  sobrescribe nada.
+- **Nombres de archivos a partir de un nombre de proyecto**: el nombre de un proyecto
+  (`new_project`, `set_project_info`) puede contener cualquier carácter. Un archivo o una
+  carpeta nombrados según un proyecto (Guardar como, exportaciones, el almacén, carpetas
+  de proyecto nuevas y copias) reciben `_` en lugar de los caracteres que los sistemas de
+  archivos rechazan y de `;`, que separa los archivos de una lista (`\ / : * ? " < > | ;`
+  y caracteres de control), pierden los puntos y espacios al principio y al final, y un
+  nombre que los sistemas de archivos reservan para un dispositivo (`CON`, `NUL`, …)
+  recibe un `_` delante. Un punto en un nombre no es una extensión: `Línea 4.2` se guarda
+  como `Línea 4.2.oecproj`. Solo `copy_project --name` rechaza un nombre así, con la lista
+  de los caracteres.
+- **Autor y fecha de un proyecto nuevo**: `new_project` ahora también admite `--creator`
+  y `--date`; vacíos, se mantienen los de la plantilla.
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el

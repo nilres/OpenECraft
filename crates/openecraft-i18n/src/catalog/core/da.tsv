@@ -57,6 +57,7 @@ Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the subproject first	Aktivér først option {} i delprojektet
+Activate option {} in the target project first	Aktivér først option {} i målprojektet
 Actuated by	Aktiveret af
 Actuation	Aktivering
 Actuator type	Aktuatortype
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Omskifter, rulleaktiveret
 Check valve	Kontraventil
 Checked	Kontrolleret
 Checked by	Kontrolleret af
+Choose the objects to copy	Vælg de objekter, der skal kopieres
 Choose the pages of the subproject	Vælg delprojektets sider
+Choose the pages to copy	Vælg de sider, der skal kopieres
 Circuit breaker (single-line)	Effektafbryder (enstreget)
 Circuit breaker 1-pole	Automatsikring 1-polet
 Circuit breaker 1-pole (NFPA)	Automatsikring 1-polet (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kobberskinne {}: 
 Copper bar {}: {} mm are too thick for {}	Kobberskinne {}: {} mm er for tykt til {}
 Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} bukninger
 Copper-bonded steel	Forkobret stål
+Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
+Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
@@ -563,10 +568,14 @@ Energy	Energi
 Energy limitation class	Energibegrænsningsklasse
 Engineered	Projekteret
 Engineering unit	Fysisk enhed
+Entire project	Hele projektet
+Entire project without reports	Hele projektet uden rapporter
 Environment	Miljø
 Equipment accessible for operation, inspection and maintenance	Materiel tilgængeligt for betjening, eftersyn og vedligeholdelse
 Equipment and protective measures suit the external influences	Materiel og beskyttelsesforanstaltninger passer til de ydre påvirkninger
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Beskyttelsesledere skal være grønne (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle sider og alle data i projektet
+Every page but the report pages; the report blocks stay to generate them again	Alle sider undtagen rapportsiderne; rapportblokkene bliver, så de kan genereres igen
 Excel workbook	Excel-projektmappe
 Exhaust {} open to the atmosphere (no silencer)	Udluftningen {} er åben mod atmosfæren (ingen lyddæmper)
 Explosion protection marking	Ex-mærkning
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}:
 Harnesses and cable accessories bound to the device of their tag	Ledningsnet og kabeltilbehør bundet til enheden for deres betegnelse
 Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
+Header data and interactive pages	Hoveddata og interaktive sider
+Header data only	Kun hoveddata
 Heat exchanger	Varmeveksler
 Heater	Varmelegeme
 Heating (W)	Opvarmning (W)
@@ -1123,7 +1134,6 @@ No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No layer {}	Intet lag {}
 No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
-No page with id {}	Ingen side med id {}
 No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
 No reference drawing {} on the page	Ingen referencetegning {} på siden
@@ -1182,6 +1192,7 @@ Number of switch positions	Antal koblingsstillinger
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
@@ -1293,10 +1304,12 @@ Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} is locked	Side {} er låst
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
+Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
 Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke længere
 Page {}: mounting layout pages stay in the main project	Side {}: sider med monteringslayout forbliver i hovedprojektet
+Page {}: pages of the panel layout and of buildings stay in their project	Side {}: sider med tavlelayout og bygninger forbliver i deres projekt
 Page {}: unknown symbol {}	Side {}: ukendt symbol {}
 Pages of subproject {} cannot be taken out again	Sider i delprojekt {} kan ikke udtages igen
 Panel 1	Tavle 1
@@ -1451,6 +1464,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivelse
 Project description on one line	Projektbeskrivelse på én linje
 Project number	Projektnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaber, indstillinger, formularer, symboler og artikler; én tom side, ingen enheder eller kabler
 Project property of the property database (by key)	Projektegenskab i egenskabsdatabasen (via nøgle)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
@@ -1929,6 +1943,7 @@ The option needs a name	Optionen skal have et navn
 The page needs a number	Siden skal have et nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Siden for {} er fuld: den næste afbryder i dens korrespondanceafbrydning skal tegnes på samme side
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sideskabelonen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De håndtegnede sider med deres enheder; ingen rapportsider, boremønstre eller modelvisninger
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
 The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
@@ -1943,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	Projektma
 The project has no panel layout	Projektet har intet tavlelayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
+The project name must not contain these characters: {}	Projektnavnet må ikke indeholde disse tegn: {}
+The project name must not end in a dot or a space	Projektnavnet må ikke ende med et punktum eller et mellemrum
+The project name must not start with a dot	Projektnavnet må ikke begynde med et punktum
 The project was written by a newer version (file layout {})	Projektet er skrevet af en nyere version (fillayout {})
 The property needs a name	Egenskaben skal have et navn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
@@ -2071,6 +2089,7 @@ Unexpected {}	Uventet: {}
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
 Unknown job {}	Ukendt ordre {}
@@ -2296,6 +2315,7 @@ yellow	gul
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
+{} exists already: nothing was written over	{} findes allerede: intet blev overskrevet
 {} expected at the end of the program	Der forventes {} i slutningen af programmet
 {} expected instead of {}	Der forventes {} i stedet for {}
 {} fits none of the parts of {}	{} passer ikke til nogen artikel i {}
@@ -2320,6 +2340,7 @@ yellow	gul
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig
 {} is damaged: {}	{} er beskadiget: {}

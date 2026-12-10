@@ -49,6 +49,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
+- **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
+  kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
+  Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
+  es das offene Projekt unter dem Dateinamen des Originals (ein Projekt ohne Datei wird
+  nach dem Projekt benannt). `--scope` wählt, was die Kopie enthält: `full` (Vorgabe),
+  `without_reports`, `header` (nur Kopfdaten) oder `interactive` (Kopfdaten und
+  interaktive Seiten); `--name` benennt die Kopie eines Projekts und ihre Datei um (eine
+  Projektendung wie `.oec` am Ende entfällt). Die Kopie eines Projektordners behält
+  dessen Dateien in `models/` und `library/`, eine vollständige Kopie auch `history/`.
+  Die Kopie eines Archivs trägt das heutige Datum und behält das PDF des Originals; ihr
+  Kommentar sagt, dass sie eine Kopie ist (welchen Umfangs, des Archivs von welchem
+  Tag), gefolgt vom Kommentar des Originals. Nichts wird überschrieben.
+- **Namen von Dateien aus einem Projektnamen**: Der Name eines Projekts (`new_project`,
+  `set_project_info`) darf jedes Zeichen enthalten. Eine Datei oder ein Ordner, die nach
+  einem Projekt benannt werden (Speichern unter, Exporte, der Vault, neue Projektordner
+  und Kopien), erhalten `_` anstelle der Zeichen, die Dateisysteme ablehnen, und
+  anstelle von `;`, das die Dateien einer Liste trennt (`\ / : * ? " < > | ;` und
+  Steuerzeichen), verlieren Punkte und Leerzeichen am Anfang und Ende, und ein Name, den
+  die Dateisysteme für ein Gerät reservieren (`CON`, `NUL`, …), erhält ein `_` davor. Ein
+  Punkt im Namen ist keine Endung: `Linie 4.2` wird als `Linie 4.2.oecproj` gespeichert.
+  Nur `copy_project --name` lehnt einen solchen Namen ab, mit einer Liste der Zeichen.
+- **Ersteller und Datum eines neuen Projekts**: `new_project` nimmt jetzt auch
+  `--creator` und `--date`; leer bleiben die der Vorlage.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).

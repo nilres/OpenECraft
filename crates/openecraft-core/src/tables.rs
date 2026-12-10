@@ -450,7 +450,7 @@ fn number(value: &str) -> Result<f32, String> {
     if value.is_empty() {
         return Ok(0.0);
     }
-    value.replace(',', ".").parse::<f32>().map_err(|_| tr_fmt!("Not a number: {}", value))
+    value.replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite()).ok_or(()).map_err(|_| tr_fmt!("Not a number: {}", value))
 }
 
 /// Sets a text field; whether it changed.

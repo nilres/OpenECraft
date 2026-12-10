@@ -184,6 +184,7 @@ Download	Pobierz
 Download the report as an Excel workbook	Pobierz protokół jako skoroszyt Excel
 Downloading {}…	Pobieranie {}…
 Drag to turn the model	Przeciągnij, aby obrócić model
+Drawing	Rysunek
 Drawings	Rysunki
 Drilling pattern	Wzór wierceń
 Drilling pattern {}	Wzór wierceń {}
@@ -406,6 +407,7 @@ No labeling scheme named {}	Brak schematu oznaczania o nazwie {}
 No machine {}	Brak maszyny {}
 No macro named {}	Brak makra o nazwie {}
 No page named {}	Brak strony o nazwie {}
+No page with id {}	Brak strony o identyfikatorze {}
 No page {}	Brak strony {}
 No part {}	Brak artykułu {}
 No part {} in the project	Brak części {} w projekcie
@@ -417,6 +419,7 @@ No protection {}	Brak ochrony {}
 No protective measure of its own	Brak własnego środka ochrony
 No report block named {}	Brak bloku raportu o nazwie {}
 No report block {}	Brak bloku raportu {}
+No rule {}	Brak reguły {}
 No scenario named {}	Brak scenariusza o nazwie {}
 No segment {}	Brak segmentu {}
 No station {}	Brak stacji {}
@@ -430,6 +433,7 @@ No symbol with id {}	Brak symbolu o identyfikatorze {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
 No user defined property {}	Brak właściwości zdefiniowanej przez użytkownika {}
+No wire with id {}	Brak przewodu o identyfikatorze {}
 Nominal size	Średnica nominalna
 None	Brak
 Not OK	Nie OK
@@ -754,6 +758,7 @@ The plugin Project management is switched off	Wtyczka Zarządzanie projektami je
 The plugin Sheets is switched off	Wtyczka Arkusze jest wyłączona
 The project changed: the simulation starts at rest again	Projekt się zmienił: symulacja ponownie zaczyna od stanu spoczynku
 The project has no circuits fed from the mains	Projekt nie ma obwodów zasilanych z sieci
+The project name is empty	Nazwa projektu jest pusta
 The reference drawing {} has no linked file	Rysunek referencyjny {} nie ma powiązanego pliku
 The scheme needs a name	Schemat wymaga nazwy
 The sign-in was cancelled	Logowanie zostało anulowane

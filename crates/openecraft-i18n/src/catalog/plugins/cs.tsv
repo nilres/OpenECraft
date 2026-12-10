@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Kreslit zrcad
 Draw the junction as a connection dot; its routing stays	Kreslit T-kus jako spojovací bod; jeho vedení zůstává
 Draw wires in their colour	Kreslit vodiče v jejich barvě
 Draw wires to the connection points facing its free arms	Nakreslit vodiče k připojovacím bodům naproti jeho volným ramenům
-Drawing	Výkres
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Měřítko výkresu: skutečná délka na milimetr stránky, např. 50 pro 1 : 50 (velikosti tvarů, nové kóty)
 Draws a circuit from a description on a new page	Nakreslí obvod podle popisu na novou stránku
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Nakreslí vodič mezi dvěma přípojnými body, např. -K1:A1 do -S1:14 (#id:pin u nejednoznačných, název u potenciálů, 1, 2… u bodů bez označení)
@@ -672,7 +671,6 @@ No routed wire {} – {}	Žádný vedený vodič {} – {}
 No routing path or reservation {}	Žádná trasa vedení ani rezervace {}
 No rule for {} and {}	Žádné pravidlo pro {} a {}
 No rule library or rule set {}	Žádná knihovna pravidel ani sada pravidel {}
-No rule {}	Žádné pravidlo {}
 No safety function {}	Žádná bezpečnostní funkce {}
 No source {}	Žádný zdroj {}
 No standard of the project has {} {}	Žádná norma projektu nemá {} {}
@@ -683,7 +681,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	V {} / {} mm s
 No title block named {}	Žádné rohové razítko s názvem {}
 No transformer: set {} first	Žádný transformátor: nejprve nastavte {}
 No wire at {} / {} mm	V místě {} / {} mm není žádný vodič
-No wire with id {}	Žádný vodič s ID {}
 No work area named {}	Žádná pracovní oblast s názvem {}
 No {} {} is pinned	Žádné {} {} není připnuto
 Node name or id	Název nebo ID uzlu

@@ -183,6 +183,7 @@ Download	Letöltés
 Download the report as an Excel workbook	A jegyzőkönyv letöltése Excel-munkafüzetként
 Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
+Drawing	Rajz
 Drawings	Rajzok
 EMC clearance	EMC-távolság
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
@@ -402,6 +403,7 @@ No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
 No machine {}	Nincs ilyen gép: {}
 No macro named {}	Nincs {} nevű makró
 No page named {}	Nincs {} nevű oldal
+No page with id {}	Nincs {} azonosítójú oldal
 No page {}	Nincs ilyen oldal: {}
 No part {}	Nincs {} alkatrész
 No part {} in the project	Nincs {} alkatrész a projektben
@@ -413,6 +415,7 @@ No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No rule {}	Nincs {} szabály
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
 No station {}	Nincs {} állomás
@@ -426,6 +429,7 @@ No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
+No wire with id {}	Nincs {} azonosítójú vezeték
 Nominal size	Névleges méret
 None	Nincs
 Not OK	Nem OK
@@ -750,6 +754,7 @@ The plugin Project management is switched off	A Projektkezelés bővítmény ki 
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The project name is empty	A projekt neve üres
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The scheme needs a name	A sémához név szükséges
 The sign-in was cancelled	A bejelentkezés megszakadt

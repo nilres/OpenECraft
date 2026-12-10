@@ -1,7 +1,6 @@
 use super::*;
 use crate::testing::*;
 use openecraft_core::macros::from_page;
-use openecraft_core::engine::Origin;
 use openecraft_core::sample::demo_project;
 
 #[test]
@@ -149,21 +148,9 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     assert!(run(&mut s, "delete_macro", json!({ "macros": path, "name": "Feeder" })).is_err());
 }
 
-/// Runs `tool` and checks that it was one undo step named after it that undo takes back exactly
-/// (and redo brings back).
+/// `one_step` of the shared helpers for a step named after its tool.
 fn one_step(s: &mut Session, tool: &str, args: Value) -> Value {
-    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
-    let r = run(s, tool, args).unwrap();
-    let after_steps = s.steps();
-    assert_eq!(after_steps.len(), steps + 1, "{tool}: one step");
-    assert_eq!(after_steps.last(), Some(&(Origin::Cli, tool.to_string())), "{tool}: named after the tool, from the command line");
-    let after = s.project().unwrap().clone();
-    assert_ne!(after, before, "{tool} changed nothing");
-    run(s, "undo", json!({})).unwrap();
-    assert!(*s.project().unwrap() == before, "{tool}: undo takes the step back exactly");
-    run(s, "redo", json!({})).unwrap();
-    assert!(*s.project().unwrap() == after, "{tool}: redo brings it back");
-    r
+    crate::testing::one_step(s, tool, args, tool)
 }
 
 #[test]
@@ -210,18 +197,3 @@ fn every_changing_configuration_tool_is_one_named_step() {
     assert_eq!(one_step(&mut s, "generate_pages", json!({ "macros": path("macros.json") }))["pages"].as_array().unwrap().len(), 1);
 }
 
-#[test]
-fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
-    let mut s = new_session();
-    let (before, steps) = (s.project().unwrap().clone(), s.steps());
-    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
-        prj.wire_colors = !prj.wire_colors;
-        prj.check_settings.disabled.push("cables".into());
-        Err("refused".into())
-    });
-    assert_eq!(r, Err("refused".to_string()));
-    assert!(*s.project().unwrap() == before, "the copy is dropped");
-    assert_eq!(s.steps(), steps, "a failure records no step");
-    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
-    assert_eq!(s.steps(), steps, "no change, no step");
-}

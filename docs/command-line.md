@@ -46,6 +46,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
+- **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
+  several projects (project files, project folders, split projects or archives) into a
+  folder, each stored as its original; without `--files` it copies the open project
+  under the file name of the original (a project without a file is named after the
+  project). `--scope` chooses what the copy holds: `full` (default), `without_reports`,
+  `header` (header data only) or `interactive` (header data and interactive pages);
+  `--name` renames the copy of one project and its file (a project extension such as
+  `.oec` at its end is left out). The copy of a project folder keeps its `models/` and
+  `library/` files, and an entire copy its `history/` too. The copy of an archive is
+  dated today and keeps the original's PDF; its comment says that it is a copy (of which
+  scope, of the archive of which day) followed by the original comment. Nothing is
+  written over.
+- **Names of files made from a project name**: the name of a project (`new_project`,
+  `set_project_info`) may hold any character. A file or folder named after a project
+  (Save as, exports, the vault, new project folders and copies) gets `_` in place of the
+  characters file systems refuse and of `;`, which separates the files of a list
+  (`\ / : * ? " < > | ;` and control characters), loses dots and spaces at its start and
+  end, and a name the file systems keep for a device (`CON`, `NUL`, …) gets a `_` in
+  front. A dot in a name is no extension: `Line 4.2` is saved as `Line 4.2.oecproj`.
+  Only `copy_project --name` refuses such a name, with a list of the characters.
+- **Creator and date of a new project**: `new_project` now also takes `--creator` and
+  `--date`; left empty, those of the template stay.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses

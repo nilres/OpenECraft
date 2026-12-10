@@ -183,6 +183,7 @@ Download	Завантажити
 Download the report as an Excel workbook	Завантажити протокол як книгу Excel
 Downloading {}…	Завантаження {}…
 Drag to turn the model	Перетягніть, щоб повернути модель
+Drawing	Креслення
 Drawings	Креслення
 EMC clearance	Відстань ЕМС
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal та інші назви є торговельними марками їхніх власників. OpenECraft — незалежний проєкт.
@@ -402,6 +403,7 @@ No labeling scheme named {}	Немає схеми маркування з наз
 No machine {}	Немає верстата {}
 No macro named {}	Немає макросу з назвою {}
 No page named {}	Немає сторінки з назвою {}
+No page with id {}	Немає сторінки з ідентифікатором {}
 No page {}	Немає сторінки {}
 No part {}	Немає виробу {}
 No part {} in the project	Немає виробу {} у проєкті
@@ -413,6 +415,7 @@ No protection {}	Немає захисту {}
 No protective measure of its own	Без власного заходу захисту
 No report block named {}	Немає блоку звітів з назвою {}
 No report block {}	Немає блоку звітів {}
+No rule {}	Немає правила {}
 No scenario named {}	Немає сценарію з назвою {}
 No segment {}	Немає сегмента {}
 No station {}	Немає станції {}
@@ -426,6 +429,7 @@ No symbol with id {}	Немає символу з ідентифікатором
 No terminal {} on strip {}	Немає клеми {} на колодці {}
 No title block of the project named {}	Немає основного напису проєкту з назвою {}
 No user defined property {}	Немає користувацької властивості {}
+No wire with id {}	Немає проводу з ідентифікатором {}
 Nominal size	Номінальний розмір
 None	Немає
 Not OK	Не OK
@@ -750,6 +754,7 @@ The plugin Project management is switched off	Плагін «Керування 
 The plugin Sheets is switched off	Плагін «Аркуші» вимкнено
 The project changed: the simulation starts at rest again	Проєкт змінено: симуляція знову починається зі стану спокою
 The project has no circuits fed from the mains	У проєкті немає кіл, що живляться від мережі
+The project name is empty	Назва проєкту порожня
 The reference drawing {} has no linked file	В опорного креслення {} немає пов’язаного файлу
 The scheme needs a name	Схемі потрібна назва
 The sign-in was cancelled	Вхід скасовано

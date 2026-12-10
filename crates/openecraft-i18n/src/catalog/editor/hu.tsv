@@ -38,8 +38,15 @@
 1 connection drawn automatically	1 összeköttetés automatikusan megrajzolva
 1 device	1 készülék
 1 door	1 ajtó
+1 object copied to {}	1 objektum átmásolva ide: {}
+1 object copied to {}, with 1 definition it lacked	1 objektum átmásolva ide: {}, 1 ott hiányzó definícióval együtt
+1 object copied to {}, with {} definitions it lacked	1 objektum átmásolva ide: {}, {} ott hiányzó definícióval együtt
+1 page copied to {}	1 oldal átmásolva ide: {}
+1 page copied to {}, with 1 definition it lacked	1 oldal átmásolva ide: {}, 1 ott hiányzó definícióval együtt
+1 page copied to {}, with {} definitions it lacked	1 oldal átmásolva ide: {}, {} ott hiányzó definícióval együtt
 1 project on the server	1 projekt a kiszolgálón
 1 rail	1 sín
+1 reference drawing lost the link to its file: link it again.	1 referenciarajz elvesztette a fájljára mutató hivatkozást: csatolja újra.
 1 window	1 ablak
 1. File › New creates a project (or open the demo from File › Start).	1. A Fájl › Új létrehoz egy projektet (vagy nyissa meg a bemutatót a Fájl › Kezdés helyen).
 3D macro	3D-makró
@@ -197,6 +204,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Nyílt elektrotechnikai CAE-szerkesztő az EPLAN Electric P8 szellemében.
 Another gesture for the same function	Újabb kézmozdulat ugyanahhoz a funkcióhoz
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Egy meglévő, ilyen nevű makró további változata (pl. B), beszúráskor választható
+Answer the open question first, then drop the project again	Először válaszoljon a nyitott kérdésre, majd húzza ide újra a projektet
 Any project file: its settings, forms, structure, potentials and pages start the new project	Bármely projektfájl: a beállításai, űrlapjai, struktúrája, potenciáljai és oldalai képezik az új projekt kiindulópontját
 Appearance	Megjelenés
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Az összeköttetés összes vezetékére vonatkozik; az automatikus számozás megtartja a kézi számokat
@@ -213,6 +221,7 @@ Approvals needed	Szükséges jóváhagyások
 Approved	Jóváhagyva
 Approving needs an approver; you are \"{}\".	Jóváhagyni csak jóváhagyó tud; Ön: \"{}\".
 Arc	Ív
+Archive	Archívum
 Archive and version	Archívum és verzió
 Archive project…	Projekt archiválása…
 Arms	Karok
@@ -532,11 +541,15 @@ Control points: {}	Támpontok: {}
 Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
 Copied project folder	Másolt projektmappa
+Copied the project to {}	A projekt átmásolva ide: {}
 Copies	Másolatok
 Copies function texts between both representations where one is empty	Funkciószövegeket másol a két ábrázolás között, ahol az egyik üres
 Copies in rows and columns	Másolatok sorokban és oszlopokban
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rögzített oldalakként egy másik projektfájlba másolja a kimutatásoldalakat; az ebből a projektből korábban kiadott oldalak lecserélődnek
+Copies the selected projects into a folder, each stored as its original	A kijelölt projekteket egy mappába másolja, mindegyiket az eredetijével azonos formában tárolva
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Az oldal kijelölését, kijelölés nélkül az aktuális oldalt új azonosítókkal egy másik megnyitott projektbe másolja, annak a projektnek a szabványa szerint rajzolva; a kijelölés a másik projekt ablakában látható oldalra kerül (kapcsolási rajz, áttekintő vagy grafikus oldalra), ugyanoda, ahol a saját oldalán volt; egy oldal az oldallistából a másik projekt ablakára is húzható. Ehhez egy második projektnek kell saját ablakban megnyitva lennie (Nézet › Ablakok › Projekt megnyitása új ablakban…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Többször lemásolja a kijelölést; a készülékek új azonosítót, a sorkapcsok új számot kapnak.
+Copies to {}	Átmásolja ide: {}
 Copper busbar system: click start and end point	Réz gyűjtősínrendszer: kattintson a kezdő- és a végpontra
 Copy	Másolás
 Copy / cut / paste (devices get new tags)	Másolás / kivágás / beillesztés (a készülékek új azonosítót kapnak)
@@ -545,6 +558,10 @@ Copy built-in…	Beépített másolása…
 Copy of	Ennek másolata
 Copy project	Projekt másolása
 Copy project…	Projekt másolása…
+Copy selected…	Kijelöltek másolása…
+Copy to project	Másolás projektbe
+Copying failed: {}	A másolás sikertelen: {}
+Copy…	Másolás…
 Core designations separated by blanks	Érmegnevezések szóközzel elválasztva
 Core labels placed by hand	Kézzel elhelyezett érfeliratok
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	1, 2, 3 … erek a keresztezett vezetékekhez, továbbá GNYE
@@ -1449,6 +1466,7 @@ NC data of this face (DWG)	E felület NC-adatai (DWG)
 NC data of this face (DXF)	A felület NC-adatai (DXF)
 Nailboard (SVG)…	Szögestábla (SVG)…
 Name and cross reference	Név és kereszthivatkozás
+Name of the copy	A másolat neve
 Name on the server	Név a szerveren
 Name the inspector in the report data first.	Először adja meg az ellenőrt a jegyzőkönyv adataiban.
 Name, parameters, formulas and page conditions of the project as a template	A projekt neve, paraméterei, képletei és oldalfeltételei sablonként
@@ -1490,6 +1508,7 @@ New project	Új projekt
 New project ID	Új projektazonosító
 New project from template	Új projekt sablonból
 New project from {}	Új projekt ebből: {}
+New project in new window	Új projekt új ablakban
 New project scheme from the selected one	Új projektséma a kijelöltből
 New project, not saved yet	Új projekt, még nincs mentve
 New report page	Új kimutatásoldal
@@ -1656,6 +1675,7 @@ Open link	Hivatkozás megnyitása
 Open local recovery copy	Helyi helyreállítási másolat megnyitása
 Open or create a project first	Először nyisson meg vagy hozzon létre egy projektet
 Open project	Projekt megnyitása
+Open project in new window…	Projekt megnyitása új ablakban…
 Open project server	Projektkiszolgáló megnyitása
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Projektek és fájlok megnyitása az Autodesk Vaultból, a projekt, exportok és 3D-modellek elhelyezése a vaultban
 Open the disk image	Lemezkép megnyitása
@@ -1774,11 +1794,14 @@ Page templates (JSON) from another project	Oldalsablonok (JSON) egy másik proje
 Page tree	Oldalfa
 Page {} (deleted)	{}. oldal (törölve)
 Page {} ({})	{}. oldal ({})
+Page {} cannot be told apart by its name, rename it first	A(z) {} oldal nem különböztethető meg a nevéről, nevezze át előbb
+Page {} is locked by {}: nothing can be copied onto it.	A(z) {} oldalt {} zárolta: semmi sem másolható rá.
 Page {} is now page {}	A(z) {} oldal most a(z) {} oldal
 Page {} locked	{}. oldal zárolva
 Page {} – {}	{}. oldal – {}
 Pages and templates using the frame follow	Az ezt a keretet használó oldalak és sablonok követik a változást
 Pages of revision {}	A(z) {} revízió oldalai
+Pages of the panel layout and of buildings stay in their project	A szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Pages of the selected block	A kijelölt blokk oldalai
 Pages sorted by designation	Oldalak jelölés szerint rendezve
 Pages, panel layout and plans	Oldalak, szekrényelrendezés és tervek
@@ -1824,6 +1847,7 @@ Pause	Szünet
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
 Picture of	Kép forrása
+Pin to the top of the list	Rögzítés a lista tetején
 Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Csővezeték-nyomvonal a helyiség falán, mennyezetén vagy padlóján, amely mentén a tömlők, csövek és csővezetékek haladnak: kattintson a sarkokra, a befejezéshez kattintson duplán vagy nyomja meg az Enter billentyűt
@@ -1934,6 +1958,7 @@ Project default: {}	Projekt alapértelmezése: {}
 Project default; pages can choose their own in the page properties	Projekt alapértelmezése; az oldalak az oldaltulajdonságokban sajátot választhatnak
 Project file	Projektfájl
 Project file…	Projektfájl…
+Project folder	Projektmappa
 Project information	Projektinformációk
 Project of another program	Másik program projektje
 Project on the project server	Projekt a projektkiszolgálón
@@ -2231,6 +2256,7 @@ Saved to the project server (revision {})	Mentve a projektszerverre ({}. revízi
 Saved workspaces	Mentett munkaterületek
 Saved {}, but the changes of another program could not be read: {}	{} mentve, de egy másik program módosításait nem sikerült beolvasni: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} mentve. Időközben egy másik program módosította a projekt fájljait ({}): a projekt újra be lett olvasva a módosításaikkal
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Más néven menti a projekt másolatát: a teljes projektet, kimutatások nélkül, csak a fejlécadatokat vagy a fejlécadatokat az interaktív oldalakkal
 Saves the layers with their settings as a settings scheme for other projects	Elmenti a rétegeket a beállításaikkal együtt beállítássémaként más projektekhez
 Saves the pages in the simulated state, the timing diagram or the recorded values	Menti az oldalakat szimulált állapotban, az idődiagramot vagy a rögzített értékeket
 Saves the placed properties as a placement scheme of the project	Elmenti az elhelyezett tulajdonságokat a projekt elhelyezési sémájaként
@@ -2322,6 +2348,7 @@ Settings scheme	Beállításséma
 Settings scheme (JSON)	Beállításséma (JSON)
 Settings taken over: {}	Beállítások átvéve: {}
 Settings…	Beállítások…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Több ablak is van a mutató alatt: kattintson arra, amelybe az oldalt el szeretné helyezni, és húzza át újra az oldalt.
 Shade every second row	Minden második sor árnyékolása
 Shafts	Aknák
 Share of the capacity kept free for later additions	A kapacitás későbbi bővítésre szabadon hagyott része
@@ -2430,6 +2457,7 @@ Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki
 Speed: {} %	Fordulatszám: {} %
 Split down	Felosztás lefelé
+Split project	Felosztott projekt
 Split right	Felosztás jobbra
 Stairs	Lépcsők
 Stamp	Bélyegző
@@ -2602,6 +2630,7 @@ The linked file changed since it was read	A kapcsolt fájl a beolvasás óta meg
 The linked file is not found; the embedded copy is drawn	A kapcsolt fájl nem található; a beágyazott másolat jelenik meg
 The list changed since it was shown	A lista megváltozott a megjelenítése óta
 The list changed since it was shown. Try again.	A lista megváltozott a megjelenítés óta. Próbálja újra.
+The list changed since it was shown; nothing was changed.	A lista megváltozott a megjelenítés óta; semmi sem változott.
 The local recovery copy is of {}: your latest changes are not in it yet	A helyi helyreállítási másolat {} időpontú: a legutóbbi módosításai még nincsenek benne
 The lock was refused	A zárolást elutasították
 The logo is fitted into this area keeping its aspect ratio	A logó a méretarány megtartásával illeszkedik erre a területre
@@ -2609,6 +2638,7 @@ The logo of the project properties, e.g. the customer's	A projekt tulajdonságai
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	A gyártói katalógusok logói az alkatrész-kiszolgálón, egy alkatrész részletei mellett
 The macro library has no page macros (Macros › Save page as macro…).	A makrókönyvtárban nincsenek oldalmakrók (Makrók › Oldal mentése makróként…).
 The macro {} is not a page macro	A(z) {} makró nem oldalmakró
+The main project is closed: nothing can be copied into it.	A fő projekt be van zárva: semmi sem másolható bele.
 The messages of the project check go along with the request	A projektellenőrzés üzenetei a kéréssel együtt mennek
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	A nézet közepe az oldalon mm-ben a rajzterület bal felső sarkától; különben a többi nézet mellett
 The model declined the request.	A modell elutasította a kérést.
@@ -2620,6 +2650,7 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	A(z) {} név kétszer szerepel: nevezze át az egyiket
 The names of its pages follow	Oldalainak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
+The object has changed in the meantime	Az objektum közben megváltozott
 The open project already has your version	A megnyitott projekt már az Ön változatát tartalmazza
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	A megnyitott projektben olyan módosítások vannak, amelyek még nincsenek mentve a projektszerverre. A program megkérdezi, hogy előbb mentse-e őket; csak a mentett módosítások részei a másolatnak.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	A megnyitott projekt ennek a projektnek a helyi helyreállítási másolata. Módosításai nincsenek a projektszerveren, és nem részei a másolatnak.
@@ -2636,14 +2667,17 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
 The plastic covers of all panels of the field grids of every enclosure	Minden szekrény mezőrácsai összes mezőjének műanyag burkolata
 The plugin Buildings is switched off	Az Épületek bővítmény ki van kapcsolva
+The plugin Devices is switched off	A Készülékek bővítmény ki van kapcsolva
 The plugin Field wiring is switched off	A Terepi huzalozás bővítmény ki van kapcsolva
 The plugin Harnesses is switched off	A Kábelkötegek bővítmény ki van kapcsolva
+The plugin Properties is switched off	A Tulajdonságok bővítmény ki van kapcsolva
 The plugin of integration is switched off	Az integráció bővítménye ki van kapcsolva
 The plugin of process engineering is switched off	A folyamattechnika bővítménye ki van kapcsolva
 The plugin of properties is switched off	A tulajdonságok bővítménye ki van kapcsolva
 The plugin of the simulation is switched off	A szimuláció bővítménye ki van kapcsolva
 The plugin of this command is switched off	A parancs bővítménye ki van kapcsolva
 The plugin of wiring is switched off	A huzalozás bővítménye ki van kapcsolva
+The plugin {} is switched off	A(z) {} bővítmény ki van kapcsolva
 The point's coordinates in the coordinate reference system	A pont koordinátái a koordináta-rendszerben
 The post; its accessories are the table beams, rails and clamps	Az oszlop; tartozékai az asztalgerendák, a sínek és a szorítók
 The pre-planning plugin is switched off	Az előtervezési bővítmény ki van kapcsolva
@@ -2653,6 +2687,7 @@ The project changed since the search.	A projekt a keresés óta megváltozott.
 The project check	A projekt ellenőrzése
 The project could not be restored to before this request: {}	A projektet nem sikerült visszaállítani a kérés előtti állapotra: {}
 The project data is locked by {}: the properties cannot be changed now.	A projektadatokat {} zárolta: a tulajdonságok most nem módosíthatók.
+The project data of {} is locked by {}: nothing can be copied into it.	A(z) {} projekt adatait {} zárolta: semmi sem másolható bele.
 The project database needs the desktop version: the browser cannot search folders.	A projektadatbázishoz az asztali verzió szükséges: a böngésző nem tud mappákban keresni.
 The project folder has a new project ID	A projektmappa új projektazonosítót kapott
 The project has no reference drawings	A projektnek nincsenek referenciarajzai
@@ -2686,6 +2721,7 @@ The standard {} has a template of this name: choose another name	A(z) {} szabvá
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
 The symbol is placed in the project	A szimbólum használatban van a projektben
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	A rendszer nem adja meg, hol vannak az ablakok: másolja az oldalt a helyi menüjéből › Másolás projektbe.
 The target languages changed meanwhile	A célnyelvek időközben megváltoztak
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	A sorkapocs-alkatrészek nem adnak meg végbakot vagy zárófedelet (End bracket, End plate műszaki adat).
 The text has an error: correct it on the Text tab to edit its elements.	A szöveg hibás: javítsa a Szöveg lapon az elemei szerkesztéséhez.
@@ -2700,6 +2736,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Helyük, méretei
 Theme	Téma
 There are several planned devices {} in the segment: change the tag of one of them	A szegmensben több {} tervezett készülék van: módosítsa az egyik azonosítóját
 There are several segments {}: rename one of them	Több {} szegmens van: nevezze át az egyiket
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Ezek a beállítások a konfigurátorfeltételük nélkül kerültek át, mert a cél nem rendelkezik vele, vagy nem teljesíti: {}
 These settings are edited in their panes:	Ezek a beállítások a saját paneljükön szerkeszthetők:
 Thickness	Vastagság
 Thinner air needs more air flow	A ritkább levegőhöz nagyobb légáram szükséges
@@ -2713,6 +2750,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ez a proj
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Ez a projekt a(z) {} alprojekt, szülőprojekt: {} (kiemelve: {}). Mentse, és a munka végeztével illessze be a főprojektbe.
 This value is no longer followed	Ennek az értéknek a követése megszűnt
 This value is set by hand	Ez az érték kézzel van beállítva
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Ez az ablak több projekt paneljeit mutatja: húzza a projektet a főablakra vagy egy projekt ablakára
 Three fingers	Három ujj
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Itt három vezetéknek kell találkoznia: egynek az irányában és kettőnek keresztben. Addig a kapcsolat a kapcsolási rajz sorrendjében fűződik.
 Three-phase short-circuit current at the supply point	Háromfázisú zárlati áram a betáplálási pontnál
@@ -2763,6 +2801,7 @@ Ungroup	Csoportosítás megszüntetése
 Unknown connection	Ismeretlen kapcsolat
 Unknown harness	Ismeretlen kábelköteg
 Unlock all	Összes zárolásának feloldása
+Unpin from the top of the list	Rögzítés feloldása a lista tetején
 Unplaced	Nincs elhelyezve
 Unplaced ({})	Nincs elhelyezve ({})
 Update all	Összes frissítése
@@ -2849,6 +2888,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Ami a kapcsolási rajzon ki van jelölve, az a szekrényelrendezésben és a 3D nézetben is ki lesz jelölve, és fordítva: készülékek, sorkapcsok, vezetékek és kábelek
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Mire szolgálnak a készülékei (IEC 81346-2): megadja nekik a projekt sémájának betűit, és az ellenőrzés összevetheti az azonosítóikat
 What should be checked or changed?	Mit kell ellenőrizni vagy módosítani?
+What the copy holds	Mit tartalmaz a másolat
 What's new in OpenECraft {}	Az OpenECraft {} újdonságai
 Wheel and touch	Görgő és érintés
 Wheel: zoom · drag: move · click on a room: its floor plan	Görgő: nagyítás · húzás: mozgatás · kattintás egy helyiségre: alaprajza
@@ -2930,6 +2970,7 @@ Writing…	Írás…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	ÉÉÉÉ-HH-NN
 You may only view this project.	Ezt a projektet csak megtekintheti.
+You may only view {}: nothing can be copied into it.	A(z) {} projektet csak megtekintheti: semmi sem másolható bele.
 You may review this project: comments, markup and approvals, no other changes.	Ezt a projektet véleményezheti: megjegyzések, korrektúrák és jóváhagyások, más módosítás nem.
 You use OpenECraft {}. Each version has a page with its changes.	Az OpenECraft {} verzióját használja. Minden verziónak van egy oldala a változásaival.
 Your unsaved changes of it are taken back	Az ezen végzett, nem mentett változtatásai visszavonásra kerülnek
@@ -3078,6 +3119,8 @@ x y	x y
 {} addresses changed	{} cím módosítva
 {} air-termination rods	{} felfogórúd
 {} already exists on the project server.	{} már létezik a projektszerveren.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}: nem projektfájlok; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
+{} are not projects: drop a project file or folder to open one	{}: nem projektek; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} attached to {}	{} sorolva ehhez: {}
 {} bundles, {} branch points	{} köteg, {} elágazási pont
 {} bundles, {} branch points, {} cable ties	{} köteg, {} elágazási pont, {} kábelkötegelő
@@ -3107,6 +3150,7 @@ x y	x y
 {} connections numbered	{} összeköttetés számozva
 {} connections removed from their harness	{} összeköttetés eltávolítva a kábelkötegéből
 {} copies placed	{} másolat elhelyezve
+{} copy	{} - másolat
 {} corner points	{} sarokpont
 {} corners	{} sarok
 {} corners, {} m², {} m round	{} sarok, {} m², kerület {} m
@@ -3139,6 +3183,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} generált oldal a projektben (a rajtuk végzett módosítások lecserélődnek)
 {} grants on the project	{} hozzárendelés a projekten
 {} has no function with a symbol; assign it to a device in its properties	A(z) {} alkatrésznek nincs szimbólummal rendelkező funkciója; rendelje egy készülékhez annak tulajdonságaiban
+{} has no page to copy the objects onto.	A(z) {} projektben nincs oldal, amelyre az objektumok másolhatók.
 {} has tripped at {} A	A(z) {} kioldott {} A-nél
 {} has unsaved changes. Discard them?	A(z) {} nem mentett módosításokat tartalmaz. Elveti őket?
 {} imported into the parts database and added as enclosure {}	{} importálva az alkatrész-adatbázisba és hozzáadva {} szekrényként
@@ -3148,6 +3193,8 @@ x y	x y
 {} is in the schematic	{} a kapcsolási rajzon van
 {} is in the schematic: cable {} from {}	A(z) {} a kapcsolási rajzon van: {} kábel innen: {}
 {} is neither in the parts database nor on the parts server	{} sem az alkatrész-adatbázisban, sem az alkatrészkiszolgálón nem található
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{}: nem projektfájl; megnyitáshoz húzzon ide egy projektfájlt (.oec, .oecz), mappát a Fájl › Megnyitás nyit meg
+{} is not a project: drop a project file or folder to open it	{}: nem projekt; megnyitáshoz húzzon ide egy projektfájlt vagy -mappát
 {} is not an enclosure: only enclosures can be dropped here	{} nem szekrény: ide csak szekrényeket lehet ejteni
 {} is not available now	{} most nem érhető el
 {} is not in the disk image	A(z) {} nincs a lemezképben
@@ -3172,8 +3219,12 @@ x y	x y
 {} modules	{} modul
 {} modules, {} kWp	{} modul, {} kWp
 {} moved	{} áthelyezve
+{} names were taken there and were given new ones.	{} név ott már foglalt volt, ezek újat kaptak.
 {} new texts in the dictionary	{} új szöveg a szótárban
 {} notes	Megjegyzések: {}
+{} objects copied to {}	{} objektum átmásolva ide: {}
+{} objects copied to {}, with 1 definition it lacked	{} objektum átmásolva ide: {}, 1 ott hiányzó definícióval együtt
+{} objects copied to {}, with {} definitions it lacked	{} objektum átmásolva ide: {}, {} ott hiányzó definícióval együtt
 {} objects pasted	{} objektum beillesztve
 {} objects selected	{} objektum kijelölve
 {} objects, {} pages	{} objektum, {} oldal
@@ -3192,6 +3243,9 @@ x y	x y
 {} on released pages were left as they are	{} a kiadott oldalakon változatlan maradt
 {} on {}	{} – {}
 {} options switched	{} opció átkapcsolva
+{} pages copied to {}	{} oldal átmásolva ide: {}
+{} pages copied to {}, with 1 definition it lacked	{} oldal átmásolva ide: {}, 1 ott hiányzó definícióval együtt
+{} pages copied to {}, with {} definitions it lacked	{} oldal átmásolva ide: {}, {} ott hiányzó definícióval együtt
 {} pages generated	{} oldal generálva
 {} pages generated; page macros not found: {}	{} oldal generálva; nem található oldalmakrók: {}
 {} pages get a new name	{} oldal kap új nevet
@@ -3217,6 +3271,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} tulajdonságdefiníció {} értékkel, az indexelteket is beleértve
 {} rails	{} sín
 {} records, {} changes, {} conflicts, {} not found in the project	{} rekord, {} változás, {} ütközés, {} nem található a projektben
+{} reference drawings lost the link to their files: link them again.	{} referenciarajz elvesztette a fájljára mutató hivatkozást: csatolja őket újra.
 {} removed	{} eltávolítva
 {} renamed: {} pages and devices	{} átnevezve: {} oldal és készülék
 {} report pages output to {}	{0} kimutatásoldal kiadva ide: {1}
@@ -3240,6 +3295,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} időközben módosult a projektszerveren. A beírt adatok megmaradnak; hozza létre újra a másolatot a jelenleg mentett állapot másolásához.
 {} was imported into the parts database; its page no longer exists	{} bekerült az alkatrész-adatbázisba; az oldala már nem létezik
 {} was not opened: the original could not be kept.	{} nem nyílt meg: az eredetit nem sikerült megőrizni.
+{} was taken there and is now {}.	{} ott már foglalt volt, most {}.
 {} windows	{} ablak
 {} wire pieces joined	{} vezetékdarab egyesítve
 {} wires are cores of the cable	{} vezeték a kábel ere
@@ -3260,6 +3316,7 @@ x y	x y
 {}, freestanding	{}, szabadföldi
 {}, {} (copy of {}, revision {})	{}, {} ({} másolata, {}. revízió)
 {}: click to show its floor plan	{}: kattintson az alaprajz megjelenítéséhez
+{}: copied to {}	{}: átmásolva ide: {}
 {}: crimp together with the wire to {}	{}: a(z) {} felé menő vezetékkel együtt krimpelendő
 {}: drag to move it, R turns it, a double-click opens it	{}: húzással mozgatható, R elforgatja, dupla kattintás megnyitja
 {}: drag to move it, a double-click shows the floor	{}: húzással mozgatható, dupla kattintás megjeleníti a padlót

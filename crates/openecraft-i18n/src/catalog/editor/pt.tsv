@@ -38,8 +38,15 @@
 1 connection drawn automatically	1 conexão desenhada automaticamente
 1 device	1 dispositivo
 1 door	1 porta
+1 object copied to {}	1 objeto copiado para {}
+1 object copied to {}, with 1 definition it lacked	1 objeto copiado para {}, com 1 definição que faltava
+1 object copied to {}, with {} definitions it lacked	1 objeto copiado para {}, com {} definições que faltavam
+1 page copied to {}	1 página copiada para {}
+1 page copied to {}, with 1 definition it lacked	1 página copiada para {}, com 1 definição que faltava
+1 page copied to {}, with {} definitions it lacked	1 página copiada para {}, com {} definições que faltavam
 1 project on the server	1 projeto no servidor
 1 rail	1 trilho
+1 reference drawing lost the link to its file: link it again.	1 desenho de referência perdeu o vínculo com seu arquivo: vincule-o novamente.
 1 window	1 janela
 1. File › New creates a project (or open the demo from File › Start).	1. Arquivo › Novo cria um projeto (ou abra a demonstração em Arquivo › Início).
 3D macro	Macro 3D
@@ -197,6 +204,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Um editor CAE elétrico aberto no espírito do EPLAN Electric P8.
 Another gesture for the same function	Outro gesto para a mesma função
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Outra variante de uma macro existente com este nome (por exemplo, B), escolhida ao inserir
+Answer the open question first, then drop the project again	Responda primeiro à pergunta em aberto e depois solte o projeto novamente
 Any project file: its settings, forms, structure, potentials and pages start the new project	Qualquer arquivo de projeto: suas configurações, formulários, estrutura, potenciais e páginas iniciam o novo projeto
 Appearance	Aparência
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Aplica-se a todos os fios desta conexão; a numeração automática mantém os números manuais
@@ -213,6 +221,7 @@ Approvals needed	Aprovações necessárias
 Approved	Aprovado
 Approving needs an approver; you are \"{}\".	A aprovação requer um aprovador; você é \"{}\".
 Arc	Arco
+Archive	Arquivo compactado
 Archive and version	Arquivo compactado e versão
 Archive project…	Arquivar projeto…
 Arms	Braços
@@ -532,11 +541,15 @@ Control points: {}	Pontos de passagem: {}
 Cooling estimate (IEC 60890)	Estimativa de refrigeração (IEC 60890)
 Coordinate reference system	Sistema de referência de coordenadas
 Copied project folder	Pasta de projeto copiada
+Copied the project to {}	Projeto copiado para {}
 Copies	Cópias
 Copies function texts between both representations where one is empty	Copia textos de função entre as duas representações onde uma está vazia
 Copies in rows and columns	Cópias em linhas e colunas
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Copia as páginas de relatório como páginas fixas para outro arquivo de projeto; as páginas emitidas anteriormente a partir deste projeto são substituídas
+Copies the selected projects into a folder, each stored as its original	Copia os projetos selecionados para uma pasta, cada um armazenado como o seu original
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Copia a seleção da página, ou sem seleção a página atual, para outro projeto aberto com novos IDs, desenhada no padrão desse projeto; a seleção vai para a página exibida na janela do outro projeto (uma página de esquema elétrico, visão geral ou gráficos), no mesmo lugar em que estava em sua página; uma página também pode ser arrastada da lista de páginas para a janela do outro projeto. Requer um segundo projeto em uma janela própria (Exibir › Janelas › Abrir projeto em nova janela…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Copia a seleção várias vezes; os dispositivos recebem novos identificadores, os bornes, novos números.
+Copies to {}	Copia para {}
 Copper busbar system: click start and end point	Sistema de barramentos de cobre: clique no ponto inicial e no ponto final
 Copy	Copiar
 Copy / cut / paste (devices get new tags)	Copiar / recortar / colar (os dispositivos recebem novos identificadores)
@@ -545,6 +558,10 @@ Copy built-in…	Copiar integrado…
 Copy of	Cópia de
 Copy project	Copiar projeto
 Copy project…	Copiar projeto…
+Copy selected…	Copiar selecionados…
+Copy to project	Copiar para projeto
+Copying failed: {}	Falha ao copiar: {}
+Copy…	Copiar…
 Core designations separated by blanks	Designações das veias separadas por espaços
 Core labels placed by hand	Rótulos das veias posicionados manualmente
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Veias 1, 2, 3 … para os fios cruzados, mais GNYE
@@ -1449,6 +1466,7 @@ NC data of this face (DWG)	Dados CN desta face (DWG)
 NC data of this face (DXF)	Dados CN desta face (DXF)
 Nailboard (SVG)…	Gabarito de montagem (SVG)…
 Name and cross reference	Nome e referência cruzada
+Name of the copy	Nome da cópia
 Name on the server	Nome no servidor
 Name the inspector in the report data first.	Indique primeiro o inspetor nos dados do relatório.
 Name, parameters, formulas and page conditions of the project as a template	Nome, parâmetros, fórmulas e condições de página do projeto como modelo
@@ -1490,6 +1508,7 @@ New project	Novo projeto
 New project ID	Novo ID de projeto
 New project from template	Novo projeto a partir de modelo
 New project from {}	Novo projeto a partir de {}
+New project in new window	Novo projeto em nova janela
 New project scheme from the selected one	Novo esquema de projeto a partir do selecionado
 New project, not saved yet	Projeto novo, ainda não salvo
 New report page	Nova página de relatório
@@ -1656,6 +1675,7 @@ Open link	Abrir link
 Open local recovery copy	Abrir a cópia de recuperação local
 Open or create a project first	Abra ou crie um projeto primeiro
 Open project	Abrir projeto
+Open project in new window…	Abrir projeto em nova janela…
 Open project server	Abrir o servidor de projetos
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	Abrir projetos e arquivos do Autodesk Vault, colocar o projeto, exportações e modelos 3D no vault
 Open the disk image	Abrir a imagem de disco
@@ -1774,11 +1794,14 @@ Page templates (JSON) from another project	Modelos de página (JSON) de outro pr
 Page tree	Árvore de páginas
 Page {} (deleted)	Página {} (excluída)
 Page {} ({})	Página {} ({})
+Page {} cannot be told apart by its name, rename it first	A página {} não pode ser distinguida pelo nome, renomeie-a primeiro
+Page {} is locked by {}: nothing can be copied onto it.	A página {} está bloqueada por {}: nada pode ser copiado para ela.
 Page {} is now page {}	A página {} agora é a página {}
 Page {} locked	Página {} bloqueada
 Page {} – {}	Página {} – {}
 Pages and templates using the frame follow	As páginas e os modelos que usam a moldura acompanham
 Pages of revision {}	Páginas da revisão {}
+Pages of the panel layout and of buildings stay in their project	As páginas do layout do painel e de edifícios permanecem em seu projeto
 Pages of the selected block	Páginas do bloco selecionado
 Pages sorted by designation	Páginas ordenadas por designação
 Pages, panel layout and plans	Páginas, layout do painel e plantas
@@ -1824,6 +1847,7 @@ Pause	Pausar
 Peak power	Potência de pico
 Pick a part in the list.	Escolha uma peça na lista.
 Picture of	Imagem de
+Pin to the top of the list	Fixar no topo da lista
 Pin-out	Pinagem
 Pipe run	Percurso de tubulação
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Percurso de tubulação em uma parede, no teto ou no piso da sala, ao longo do qual mangueiras, tubos e tubulações são roteados: clique nos cantos, clique duplo ou Enter para concluir
@@ -1934,6 +1958,7 @@ Project default: {}	Padrão do projeto: {}
 Project default; pages can choose their own in the page properties	Padrão do projeto; as páginas podem escolher o seu próprio nas propriedades da página
 Project file	Arquivo de projeto
 Project file…	Arquivo de projeto…
+Project folder	Pasta de projeto
 Project information	Informações do projeto
 Project of another program	Projeto de outro programa
 Project on the project server	Projeto no servidor de projetos
@@ -2231,6 +2256,7 @@ Saved to the project server (revision {})	Salvo no servidor de projetos (revisã
 Saved workspaces	Espaços de trabalho salvos
 Saved {}, but the changes of another program could not be read: {}	{} salvo, mas as alterações de outro programa não puderam ser lidas: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} salvo. Outro programa alterou arquivos do projeto nesse meio-tempo ({}): o projeto foi lido novamente com essas alterações
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Salva uma cópia do projeto com outro nome: o projeto inteiro, sem relatórios, somente os dados de cabeçalho ou os dados de cabeçalho com as páginas interativas
 Saves the layers with their settings as a settings scheme for other projects	Salva as camadas com suas configurações como esquema de configurações para outros projetos
 Saves the pages in the simulated state, the timing diagram or the recorded values	Salva as páginas no estado simulado, o diagrama de tempo ou os valores registrados
 Saves the placed properties as a placement scheme of the project	Salva as propriedades posicionadas como esquema de posicionamento do projeto
@@ -2322,6 +2348,7 @@ Settings scheme	Esquema de configurações
 Settings scheme (JSON)	Esquema de configurações (JSON)
 Settings taken over: {}	Configurações adotadas: {}
 Settings…	Configurações…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	Há várias janelas sob o ponteiro: clique naquela em que a página deve ser solta e arraste a página novamente.
 Shade every second row	Sombrear uma linha a cada duas
 Shafts	Shafts
 Share of the capacity kept free for later additions	Parcela da capacidade mantida livre para futuras ampliações
@@ -2430,6 +2457,7 @@ Special text	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Texto especial: propriedades do projeto e da página, como {page} ou {prop:Name}, são preenchidas quando a página é desenhada
 Speed: {} %	Velocidade: {} %
 Split down	Dividir para baixo
+Split project	Projeto dividido
 Split right	Dividir à direita
 Stairs	Escadas
 Stamp	Carimbo
@@ -2602,6 +2630,7 @@ The linked file changed since it was read	O arquivo vinculado mudou desde que fo
 The linked file is not found; the embedded copy is drawn	O arquivo vinculado não foi encontrado; a cópia incorporada é desenhada
 The list changed since it was shown	A lista mudou desde que foi exibida
 The list changed since it was shown. Try again.	A lista mudou desde que foi exibida. Tente novamente.
+The list changed since it was shown; nothing was changed.	A lista mudou desde que foi exibida; nada foi alterado.
 The local recovery copy is of {}: your latest changes are not in it yet	A cópia de recuperação local é de {}: as suas últimas alterações ainda não estão nela
 The lock was refused	O bloqueio foi recusado
 The logo is fitted into this area keeping its aspect ratio	O logotipo é ajustado a esta área mantendo a proporção
@@ -2609,6 +2638,7 @@ The logo of the project properties, e.g. the customer's	O logotipo das proprieda
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	Os logotipos dos catálogos dos fabricantes no servidor de peças, ao lado dos detalhes de uma peça
 The macro library has no page macros (Macros › Save page as macro…).	A biblioteca de macros não tem macros de página (Macros › Salvar página como macro…).
 The macro {} is not a page macro	A macro {} não é uma macro de página
+The main project is closed: nothing can be copied into it.	O projeto principal está fechado: nada pode ser copiado para ele.
 The messages of the project check go along with the request	As mensagens da verificação do projeto acompanham a solicitação
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	O centro da vista na página em mm a partir do canto superior esquerdo da área de desenho; caso contrário, ao lado das outras vistas
 The model declined the request.	O modelo recusou a solicitação.
@@ -2620,6 +2650,7 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	O nome {} é usado duas vezes: renomeie um deles
 The names of its pages follow	Os nomes de suas páginas acompanham
 The new features of every version of OpenECraft, one page per version	Os novos recursos de cada versão do OpenECraft, uma página por versão
+The object has changed in the meantime	O objeto foi alterado entretanto
 The open project already has your version	O projeto aberto já tem a sua versão
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	O projeto aberto tem alterações que ainda não foram salvas no servidor de projetos. Você será perguntado se elas devem ser salvas antes; somente as alterações salvas fazem parte da cópia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	O projeto aberto é uma cópia de recuperação local deste projeto. Suas alterações não estão no servidor de projetos e não fazem parte da cópia.
@@ -2637,14 +2668,17 @@ The plastic covers of all panels of the field grid of this enclosure	As tampas p
 The plastic covers of all panels of the field grids of every enclosure	As tampas plásticas de todos os campos das grades de campos de todos os gabinetes
 The plugin Buildings is switched off	O plugin Edifícios está desativado
 The plugin Check settings is switched off	O plug-in Configurações de verificação está desativado
+The plugin Devices is switched off	O plugin Dispositivos está desativado
 The plugin Field wiring is switched off	O plug-in Fiação de campo está desativado
 The plugin Harnesses is switched off	O plug-in Chicotes está desativado
+The plugin Properties is switched off	O plugin Propriedades está desativado
 The plugin of integration is switched off	O plug-in da integração está desativado
 The plugin of process engineering is switched off	O plug-in da engenharia de processos está desativado
 The plugin of properties is switched off	O plug-in das propriedades está desativado
 The plugin of the simulation is switched off	O plug-in da simulação está desativado
 The plugin of this command is switched off	O plug-in deste comando está desativado
 The plugin of wiring is switched off	O plug-in da fiação está desativado
+The plugin {} is switched off	O plugin {} está desativado
 The point's coordinates in the coordinate reference system	As coordenadas do ponto no sistema de referência de coordenadas
 The post; its accessories are the table beams, rails and clamps	A estaca; seus acessórios são as vigas da mesa, os trilhos e as braçadeiras
 The pre-planning plugin is switched off	O plug-in de pré-planejamento está desativado
@@ -2654,6 +2688,7 @@ The project changed since the search.	O projeto foi alterado desde a pesquisa.
 The project check	A verificação do projeto
 The project could not be restored to before this request: {}	Não foi possível restaurar o projeto ao estado anterior a esta solicitação: {}
 The project data is locked by {}: the properties cannot be changed now.	Os dados do projeto estão bloqueados por {}: as propriedades não podem ser alteradas agora.
+The project data of {} is locked by {}: nothing can be copied into it.	Os dados do projeto {} estão bloqueados por {}: nada pode ser copiado para ele.
 The project database needs the desktop version: the browser cannot search folders.	O banco de dados de projetos precisa da versão desktop: o navegador não pode pesquisar pastas.
 The project folder has a new project ID	A pasta de projeto tem um novo ID de projeto
 The project has no reference drawings	O projeto não tem desenhos de referência
@@ -2687,6 +2722,7 @@ The standard {} has a template of this name: choose another name	A norma {} tem 
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	O estado do salvamento aparece na barra de status e no painel Servidor de projetos: salvo, ainda não salvo, salvando, aguardando o servidor, com falha ou salvo em parte. A cópia de recuperação local é mantida à parte; ela não é um salvamento no servidor de projetos.
 The states of the devices and the values at the probes over the time of the simulation	Os estados dos dispositivos e os valores nos pontos de medição ao longo do tempo da simulação
 The symbol is placed in the project	O símbolo está posicionado no projeto
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	O sistema não informa onde estão as janelas: copie a página pelo menu de contexto dela › Copiar para projeto.
 The target languages changed meanwhile	Os idiomas de destino mudaram entretanto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	As peças de borne não indicam suportes finais nem tampas finais (dados técnicos End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	O texto tem um erro: corrija-o na guia Texto para editar os elementos.
@@ -2701,6 +2737,7 @@ Their places, sizes and busbars are set in the Buildings pane.	Os seus lugares, 
 Theme	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Há vários dispositivos planejados {} no segmento: altere a identificação de um deles
 There are several segments {}: rename one of them	Há vários segmentos {}: renomeie um deles
+These options came along without their configurator condition, which the target does not have or does not meet: {}	Estas opções vieram sem a condição do configurador, que o destino não tem ou não cumpre: {}
 These settings are edited in their panes:	Essas configurações são editadas em seus painéis:
 Thickness	Espessura
 Thinner air needs more air flow	Ar mais rarefeito precisa de mais vazão de ar
@@ -2714,6 +2751,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Esta past
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Este projeto é o subprojeto {} de {} (retirado {}). Salve-o e insira-o no projeto principal quando o trabalho estiver concluído.
 This value is no longer followed	Este valor não é mais acompanhado
 This value is set by hand	Este valor está definido manualmente
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Esta janela mostra painéis de vários projetos: solte o projeto na janela principal ou na janela de um projeto
 Three fingers	Três dedos
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Aqui devem encontrar-se três fios: um na sua direção e dois transversais. Até então a conexão é encadeada na ordem do esquema.
 Three-phase short-circuit current at the supply point	Corrente de curto-circuito trifásica no ponto de alimentação
@@ -2764,6 +2802,7 @@ Ungroup	Desagrupar
 Unknown connection	Conexão desconhecida
 Unknown harness	Chicote desconhecido
 Unlock all	Desbloquear tudo
+Unpin from the top of the list	Desafixar do topo da lista
 Unplaced	Não posicionados
 Unplaced ({})	Não posicionados ({})
 Update all	Atualizar tudo
@@ -2850,6 +2889,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	O que é selecionado no esquema também é selecionado no layout do painel e na vista 3D, e vice-versa: dispositivos, bornes, fios e cabos
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Para que servem os seus dispositivos (IEC 81346-2): dá-lhes as letras do esquema do projeto e permite que a verificação compare os seus identificadores
 What should be checked or changed?	O que deve ser verificado ou alterado?
+What the copy holds	O que a cópia contém
 What's new in OpenECraft {}	Novidades do OpenECraft {}
 Wheel and touch	Roda e toque
 Wheel: zoom · drag: move · click on a room: its floor plan	Roda: zoom · arrastar: mover · clique num ambiente: a sua planta
@@ -2931,6 +2971,7 @@ Writing…	Escrevendo…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	AAAA-MM-DD
 You may only view this project.	Você só pode visualizar este projeto.
+You may only view {}: nothing can be copied into it.	Você só pode visualizar {}: nada pode ser copiado para ele.
 You may review this project: comments, markup and approvals, no other changes.	Você pode revisar este projeto: comentários, marcações e aprovações, nenhuma outra alteração.
 You use OpenECraft {}. Each version has a page with its changes.	Você usa o OpenECraft {}. Cada versão tem uma página com as suas alterações.
 Your unsaved changes of it are taken back	Suas alterações não salvas nele são desfeitas
@@ -3079,6 +3120,8 @@ x y	x y
 {} addresses changed	{} endereços alterados
 {} air-termination rods	{} captores tipo haste
 {} already exists on the project server.	{} já existe no servidor de projetos.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} não são arquivos de projeto: solte um arquivo de projeto (.oec, .oecz) para abri-lo; uma pasta é aberta com Arquivo › Abrir
+{} are not projects: drop a project file or folder to open one	{} não são projetos: solte um arquivo ou uma pasta de projeto para abri-lo
 {} attached to {}	{} acoplado a {}
 {} bundles, {} branch points	{} feixes, {} pontos de derivação
 {} bundles, {} branch points, {} cable ties	{} feixes, {} pontos de derivação, {} abraçadeiras
@@ -3108,6 +3151,7 @@ x y	x y
 {} connections numbered	{} conexões numeradas
 {} connections removed from their harness	{} conexões removidas de seu chicote
 {} copies placed	{} cópias posicionadas
+{} copy	Cópia de {}
 {} corner points	{} pontos de canto
 {} corners	{} cantos
 {} corners, {} m², {} m round	{} vértices, {} m², {} m de perímetro
@@ -3140,6 +3184,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	{} páginas geradas no projeto (as alterações nelas são substituídas)
 {} grants on the project	{} concessões no projeto
 {} has no function with a symbol; assign it to a device in its properties	{} não tem função com símbolo; atribua-a a um dispositivo nas propriedades dele
+{} has no page to copy the objects onto.	{} não tem nenhuma página para onde copiar os objetos.
 {} has tripped at {} A	{} disparou com {} A
 {} has unsaved changes. Discard them?	{} tem alterações não salvas. Descartá-las?
 {} imported into the parts database and added as enclosure {}	{} importado para o banco de dados de peças e adicionado como gabinete {}
@@ -3149,6 +3194,8 @@ x y	x y
 {} is in the schematic	{} está no esquema
 {} is in the schematic: cable {} from {}	{} está no esquema: cabo {} de {}
 {} is neither in the parts database nor on the parts server	{} não está no banco de dados de peças nem no servidor de peças
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} não é um arquivo de projeto: solte um arquivo de projeto (.oec, .oecz) para abri-lo; uma pasta é aberta com Arquivo › Abrir
+{} is not a project: drop a project file or folder to open it	{} não é um projeto: solte um arquivo ou uma pasta de projeto para abri-lo
 {} is not an enclosure: only enclosures can be dropped here	{} não é um gabinete: só gabinetes podem ser soltos aqui
 {} is not available now	{} não está disponível agora
 {} is not in the disk image	{} não está na imagem de disco
@@ -3173,8 +3220,12 @@ x y	x y
 {} modules	{} módulos
 {} modules, {} kWp	{} módulos, {} kWp
 {} moved	{} movido
+{} names were taken there and were given new ones.	{} nomes já estavam em uso lá e receberam novos.
 {} new texts in the dictionary	{} novos textos no dicionário
 {} notes	{} notas
+{} objects copied to {}	{} objetos copiados para {}
+{} objects copied to {}, with 1 definition it lacked	{} objetos copiados para {}, com 1 definição que faltava
+{} objects copied to {}, with {} definitions it lacked	{} objetos copiados para {}, com {} definições que faltavam
 {} objects pasted	{} objetos colados
 {} objects selected	{} objetos selecionados
 {} objects, {} pages	{} objetos, {} páginas
@@ -3193,6 +3244,9 @@ x y	x y
 {} on released pages were left as they are	{} em páginas liberadas foram mantidas como estão
 {} on {}	{} em {}
 {} options switched	{} opções comutadas
+{} pages copied to {}	{} páginas copiadas para {}
+{} pages copied to {}, with 1 definition it lacked	{} páginas copiadas para {}, com 1 definição que faltava
+{} pages copied to {}, with {} definitions it lacked	{} páginas copiadas para {}, com {} definições que faltavam
 {} pages generated	{} páginas geradas
 {} pages generated; page macros not found: {}	{} páginas geradas; macros de página não encontradas: {}
 {} pages get a new name	{} páginas recebem um novo nome
@@ -3218,6 +3272,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} definições de propriedade com {} valores, incluindo os indexados
 {} rails	{} trilhos
 {} records, {} changes, {} conflicts, {} not found in the project	{} registros, {} alterações, {} conflitos, {} não encontrados no projeto
+{} reference drawings lost the link to their files: link them again.	{} desenhos de referência perderam o vínculo com seus arquivos: vincule-os novamente.
 {} removed	{} removido
 {} renamed: {} pages and devices	{} renomeado: {} páginas e dispositivos
 {} report pages output to {}	{} páginas de relatório emitidas para {}
@@ -3241,6 +3296,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} foi alterado no servidor de projetos nesse meio-tempo. O que você digitou foi mantido; crie a cópia novamente para copiar o estado salvo atual.
 {} was imported into the parts database; its page no longer exists	{} foi importada para o banco de dados de peças; a página dela não existe mais
 {} was not opened: the original could not be kept.	{} não foi aberto: não foi possível manter o original.
+{} was taken there and is now {}.	{} já estava em uso lá e agora é {}.
 {} windows	{} janelas
 {} wire pieces joined	{} trechos de fio unidos
 {} wires are cores of the cable	{} fios são veias do cabo
@@ -3261,6 +3317,7 @@ x y	x y
 {}, freestanding	{}, no solo
 {}, {} (copy of {}, revision {})	{}, {} (cópia de {}, revisão {})
 {}: click to show its floor plan	{}: clique para mostrar a sua planta
+{}: copied to {}	{}: copiado para {}
 {}: crimp together with the wire to {}	{}: crimpar junto com o fio para {}
 {}: drag to move it, R turns it, a double-click opens it	{}: arraste para mover, R para girar, clique duplo para abrir
 {}: drag to move it, a double-click shows the floor	{}: arraste para mover, clique duplo para mostrar o piso

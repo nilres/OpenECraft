@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Tegn kontakts
 Draw the junction as a connection dot; its routing stays	Tegn T-stykket som et forbindelsespunkt; dets føring bevares
 Draw wires in their colour	Tegn ledninger i deres farve
 Draw wires to the connection points facing its free arms	Tegn ledere til tilslutningspunkterne over for dets frie arme
-Drawing	Tegning
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Tegningsskala: faktisk længde pr. millimeter på siden, f.eks. 50 for 1 : 50 (størrelser af figurer, nye målsætninger)
 Draws a circuit from a description on a new page	Tegner en kreds ud fra en beskrivelse på en ny side
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Tegner en ledning mellem to tilslutningspunkter, f.eks. -K1:A1 til -S1:14 (#id:pin for tvetydige, navnet for potentialer, 1, 2… for punkter uden betegnelse)
@@ -672,7 +671,6 @@ No routed wire {} – {}	Ingen ført ledning {} – {}
 No routing path or reservation {}	Ingen føringsvej eller reservation {}
 No rule for {} and {}	Ingen regel for {} og {}
 No rule library or rule set {}	Intet regelbibliotek eller regelsæt {}
-No rule {}	Ingen regel {}
 No safety function {}	Ingen sikkerhedsfunktion {}
 No source {}	Ingen kilde {}
 No standard of the project has {} {}	Ingen standard i projektet har {} {}
@@ -683,7 +681,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Ingen tre lede
 No title block named {}	Intet tegningshoved med navnet {}
 No transformer: set {} first	Ingen transformer: angiv først {}
 No wire at {} / {} mm	Ingen ledning ved {} / {} mm
-No wire with id {}	Ingen ledning med id {}
 No work area named {}	Intet arbejdsområde med navnet {}
 No {} {} is pinned	Ingen {} {} er fastgjort
 Node name or id	Knudenavn eller id

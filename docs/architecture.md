@@ -195,7 +195,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    `inspection` (the inspection and test report: its data, visual inspection and
    signature, the circuits with their limits and results, the verdicts; shared projects
    merge the header and the results of each circuit as records, like the review),
-   `report_blocks`, `revision`, `review`, `compare`, `simulation` (the circuits of the
+   `report_blocks`, `revision`, `review`, `compare`, `transfer` (pages and objects copied
+   into another project with new ids, drawn in the target's standard: its library items
+   of the same key are used, only those it lacks are copied), `simulation` (the circuits of the
    project simulated: `Circuit` with the nets as nodes and the paths through the symbols
    as branches, `Run` with the states of the devices, the time, and the voltages and
    currents of the present switching state; `simulation::models` are the device models
@@ -283,7 +285,9 @@ Layers, bottom up (a module may use its own layer and the layers below):
    journal whose files cannot all be read is not opened), and keeps the lines it cannot
    write in memory; one writer per folder, no session feeds it yet),
    `share` (share links: the project in
-   the address of the web editor), `collab`, `projects`, `verify`, `sample`,
+   the address of the web editor), `collab`, `projects` (also the project name rules, the
+   project of a file dropped onto the window), `project_copy` (copies of a project by scope:
+   whole, without reports, header data only, header data and interactive pages), `verify`, `sample`,
    `project_templates` (bundled and user templates, their parameters, formulas and page
    conditions, the templates folder, read through `archive::convert`; the bundled motor starters are drawn with the
    page builder of `sample`).

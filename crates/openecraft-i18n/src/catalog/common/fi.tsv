@@ -183,6 +183,7 @@ Download	Lataa
 Download the report as an Excel workbook	Lataa pöytäkirja Excel-työkirjana
 Downloading {}…	Ladataan {}…
 Drag to turn the model	Käännä mallia vetämällä
+Drawing	Piirustus
 Drawings	Piirustukset
 EMC clearance	EMC-etäisyys
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal ja muut nimet ovat omistajiensa tavaramerkkejä. OpenECraft on itsenäinen projekti.
@@ -402,6 +403,7 @@ No labeling scheme named {}	Merkintäskeemaa nimeltä {} ei ole
 No machine {}	Konetta {} ei ole
 No macro named {}	Ei makroa nimeltä {}
 No page named {}	Ei sivua nimeltä {}
+No page with id {}	Sivua tunnuksella {} ei ole
 No page {}	Sivua {} ei ole
 No part {}	Ei osaa {}
 No part {} in the project	Projektissa ei ole osaa {}
@@ -413,6 +415,7 @@ No protection {}	Ei suojausta {}
 No protective measure of its own	Ei omaa suojausta
 No report block named {}	Ei raporttilohkoa nimeltä {}
 No report block {}	Ei raporttilohkoa {}
+No rule {}	Ei sääntöä {}
 No scenario named {}	Ei skenaariota nimeltä {}
 No segment {}	Segmenttiä {} ei ole
 No station {}	Ei asemaa {}
@@ -426,6 +429,7 @@ No symbol with id {}	Ei symbolia tunnisteella {}
 No terminal {} on strip {}	Riviliitintä {} ei ole rimassa {}
 No title block of the project named {}	Projektissa ei ole nimiötä {}
 No user defined property {}	Käyttäjän määrittämää ominaisuutta {} ei ole
+No wire with id {}	Ei johtoa tunnisteella {}
 Nominal size	Nimelliskoko
 None	Ei mitään
 Not OK	Ei OK
@@ -750,6 +754,7 @@ The plugin Project management is switched off	Liitännäinen Projektinhallinta o
 The plugin Sheets is switched off	Liitännäinen Arkit on poistettu käytöstä
 The project changed: the simulation starts at rest again	Projekti muuttui: simulaatio alkaa uudelleen lepotilasta
 The project has no circuits fed from the mains	Projektissa ei ole verkosta syötettyjä virtapiirejä
+The project name is empty	Projektin nimi on tyhjä
 The reference drawing {} has no linked file	Viitepiirustuksella {} ei ole linkitettyä tiedostoa
 The scheme needs a name	Skeema tarvitsee nimen
 The sign-in was cancelled	Kirjautuminen peruttiin

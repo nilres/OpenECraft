@@ -57,6 +57,7 @@ Accuracy	Pontosság
 Accuracy class	Pontossági osztály
 Activate option {} first: it hides content of these pages	Először aktiválja a(z) {} opciót: az elrejti ezeknek az oldalaknak a tartalmát
 Activate option {} in the subproject first	Először aktiválja a(z) {} opciót az alprojektben
+Activate option {} in the target project first	Először aktiválja a(z) {} opciót a célprojektben
 Actuated by	Működteti
 Actuation	Működtetés
 Actuator type	Működtető típusa
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Átkapcsoló, görgőműködtetésű
 Check valve	Visszacsapószelep
 Checked	Ellenőrizve
 Checked by	Ellenőrizte
+Choose the objects to copy	Válassza ki a másolandó objektumokat
 Choose the pages of the subproject	Válassza ki az alprojekt oldalait
+Choose the pages to copy	Válassza ki a másolandó oldalakat
 Circuit breaker (single-line)	Megszakító (egyvonalas)
 Circuit breaker 1-pole	Kismegszakító, 1 pólusú
 Circuit breaker 1-pole (NFPA)	Kismegszakító, 1 pólusú (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	{} rézsín: {} m
 Copper bar {}: {} mm are too thick for {}	{} rézsín: {} mm túl vastag ehhez: {}
 Copper bar {}: {} segments need {} bends	{} rézsín: {} szakaszhoz {} hajlítás szükséges
 Copper-bonded steel	Rézbevonatú acél
+Copy ({}) of the archive of {}	A(z) {1} napi archívum másolata ({0})
+Copy ({}) of the archive of {}: {}	A(z) {1} napi archívum másolata ({0}): {2}
 Core {} occurs more than once on cable {}	A(z) {} ér többször is előfordul a(z) {} kábelen
 Cores used	Felhasznált erek
 Cores × cross-section	Erek × keresztmetszet
@@ -563,10 +568,14 @@ Energy	Energia
 Energy limitation class	Energiakorlátozási osztály
 Engineered	Megtervezve
 Engineering unit	Fizikai egység
+Entire project	Teljes projekt
+Entire project without reports	Teljes projekt kimutatások nélkül
 Environment	Környezet
 Equipment accessible for operation, inspection and maintenance	Berendezések hozzáférhetők kezelésre, ellenőrzésre és karbantartásra
 Equipment and protective measures suit the external influences	Berendezések és védelmi intézkedések megfelelnek a külső hatásoknak
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	A berendezés-földelővezetőknek zöldnek kell lenniük (NFPA 79, 13.2.2)
+Every page and all data of the project	A projekt minden oldala és minden adata
+Every page but the report pages; the report blocks stay to generate them again	Minden oldal a kimutatásoldalak kivételével; a kimutatásblokkok megmaradnak, hogy újra elő lehessen állítani őket
 Excel workbook	Excel-munkafüzet
 Exhaust {} open to the atmosphere (no silencer)	A(z) {} kipufogó nyitott a légkör felé (nincs hangtompító)
 Explosion protection marking	Robbanásvédelmi jelölés
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	{} kábelköteg
 Harnesses and cable accessories bound to the device of their tag	Kábelkötegek és kábeltartozékok az azonosítójuk készülékéhez kötve
 Harnesses in 3D (SolidCraft)	Kábelkötegek 3D-ben (SolidCraft)
 Hazardous area zone	Robbanásveszélyes zóna
+Header data and interactive pages	Fejlécadatok és interaktív oldalak
+Header data only	Csak fejlécadatok
 Heat exchanger	Hőcserélő
 Heater	Fűtőtest
 Heating (W)	Fűtés (W)
@@ -1123,7 +1134,6 @@ No known column in the header row	A fejlécsorban nincs ismert oszlop
 No layer {}	Nincs {} réteg
 No option {}	Nincs ilyen opció: {}
 No page or page item with id {}	Nincs {} azonosítójú oldal vagy oldalelem
-No page with id {}	Nincs {} azonosítójú oldal
 No pin {} on plug {}	Nincs {} láb a(z) {} csatlakozódugón
 No plugs	Nincsenek csatlakozók
 No reference drawing {} on the page	Nincs {} referenciarajz az oldalon
@@ -1182,6 +1192,7 @@ Number of switch positions	Kapcsolóállások száma
 Number of symbols	Szimbólumok száma
 Numbers (1, 2, 3)	Számok (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nem OK vagy Nem alkalmazható
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objektumok csak kapcsolási rajz, áttekintő vagy grafikus oldalra másolhatók; a(z) {} oldal egyik sem ezek közül
 Ohm	Ohm
 Ohmmeter	Ellenállásmérő
 Oil resistant	Olajálló
@@ -1293,10 +1304,12 @@ Page structure (=A1+CAB1)	Oldalstruktúra (=A1+CAB1)
 Page {} has no single-line symbols	A(z) {} oldalon nincsenek egyvonalas szimbólumok
 Page {} is locked	A(z) {} oldal zárolva van
 Page {} is out in subproject {}: insert or discard the subproject first	A(z) {} oldal ki van emelve a(z) {} alprojektbe: előbb illessze vissza vagy vesse el az alprojektet
+Page {} is released: it cannot be changed	A(z) {} oldal ki van adva: nem módosítható
 Page {} is released: unlock it to rename its devices	A(z) {} oldal ki van adva: oldja fel a zárolását a készülékei átnevezéséhez
 Page {} shows an enclosure that no longer exists	A(z) {} oldal már nem létező szekrényt jelenít meg
 Page {}: its enclosure no longer exists	{}. oldal: a szekrénye már nem létezik
 Page {}: mounting layout pages stay in the main project	{} oldal: a szerelési terv oldalai a főprojektben maradnak
+Page {}: pages of the panel layout and of buildings stay in their project	{} oldal: a szekrényelrendezés és az épületek oldalai a saját projektjükben maradnak
 Page {}: unknown symbol {}	{} oldal: ismeretlen szimbólum: {}
 Pages of subproject {} cannot be taken out again	A(z) {} alprojekt oldalai nem emelhetők ki újra
 Panel 1	1. kapcsolószekrény
@@ -1451,6 +1464,7 @@ Program default	Program alapértéke
 Project description	Projektleírás
 Project description on one line	Projektleírás egy sorban
 Project number	Projektszám
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projekttulajdonságok, beállítások, űrlapok, szimbólumok és alkatrészek; egy üres oldal, készülékek és kábelek nélkül
 Project property of the property database (by key)	Projekt tulajdonsága a tulajdonság-adatbázisból (kulcs alapján)
 Project revision	Projektrevízió
 Project symbols	Projektszimbólumok
@@ -1929,6 +1943,7 @@ The option needs a name	Az opcióhoz név szükséges
 The page needs a number	Az oldalhoz szám szükséges
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} oldala megtelt: a váltókapcsolás következő kapcsolóját ugyanarra az oldalra kell rajzolni
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	A(z) {} oldalsablon a(z) {} szabványból származik: a projekt sajátjának módosításához távolítsa el a szabványból, vagy vegye ki a szabványt a listából
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	A kézzel rajzolt oldalak a készülékeikkel; kimutatásoldalak, furatképek és modellnézetek nélkül
 The pages were changed after the submission; submit the revision again	Az oldalak a beküldés után módosultak; küldje be újra a revíziót
 The part numbers {} differ only in case	A(z) {} cikkszámok csak kis- és nagybetűkben térnek el
 The plot boundary crosses itself	A telekhatár önmagát metszi
@@ -1943,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	A projekt
 The project has no panel layout	A projektnek nincs szekrényelrendezése
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	A projekt {} fájlformátumú, az OpenECraft egy újabb verziója írta; ez a verzió ({}) legfeljebb a(z) {} fájlformátumot nyitja meg. Frissítse az OpenECraftot a megnyitásához.
 The project is in the older file format {}: upgrade it first	A projekt a régebbi {} fájlformátumú: előbb frissítse
+The project name must not contain these characters: {}	A projekt neve nem tartalmazhatja ezeket a karaktereket: {}
+The project name must not end in a dot or a space	A projekt neve nem végződhet pontra vagy szóközre
+The project name must not start with a dot	A projekt neve nem kezdődhet ponttal
 The project was written by a newer version (file layout {})	A projektet egy újabb verzió írta (fájlelrendezés {})
 The property needs a name	A tulajdonsághoz név szükséges
 The protective measure is SELV, PELV, electrical separation or none, not {}	A védelmi intézkedés SELV, PELV, villamos elválasztás vagy nincs, nem {}
@@ -2072,6 +2090,7 @@ Unexpected {}	Váratlan: {}
 Unit of measurement	Mértékegység
 Unit price	Egységár
 Unknown cable {}	Ismeretlen kábel: {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Ismeretlen másolási terjedelem: {}; adja meg a full, without_reports, header vagy interactive értéket
 Unknown function {}	Ismeretlen függvény: {}
 Unknown function {} in the formula	Ismeretlen függvény a képletben: {}
 Unknown job {}	Ismeretlen megbízás: {}
@@ -2297,6 +2316,7 @@ yellow	sárga
 {} does not take these values	A(z) {} nem fogadja el ezeket az értékeket
 {} does not take {} and {}	A(z) {} nem fogadja el ezeket: {} és {}
 {} duplicate ids renumbered	{} ismétlődő azonosító újraszámozva
+{} exists already: nothing was written over	{} már létezik: semmi sem lett felülírva
 {} expected at the end of the program	A program végén {} várható
 {} expected instead of {}	{1} helyett {0} várható
 {} fits none of the parts of {}	{0} nem illeszkedik a(z) {1} egyik cikkéhez sem
@@ -2321,6 +2341,7 @@ yellow	sárga
 {} is a built-in property	{} beépített tulajdonság
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
+{} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába
 {} is damaged: {}	{} sérült: {}
