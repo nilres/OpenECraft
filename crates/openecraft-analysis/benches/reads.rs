@@ -82,7 +82,8 @@ fn declared_checks(plugins: &Plugins, prj: &openecraft_core::model::Project, pag
 }
 
 /// The reports that declare their reads: the table asked for the first time, then after an edit of what they do
-/// not read (the project info) and an analysis of the project. The second is the same table, kept.
+/// not read (the revisions; the device list reads the project info) and an analysis of the project. The second is
+/// the same table, kept.
 fn declared(plugins: &Plugins, mut prj: openecraft_core::model::Project, pages: usize) {
     let mut cache = QueryDb::default();
     let names: Vec<String> = plugins.reports().filter(|r| r.reads.is_some() && r.areas.contains(&Area::Pages)).map(|r| r.name.clone()).collect();
@@ -98,7 +99,7 @@ fn declared(plugins: &Plugins, mut prj: openecraft_core::model::Project, pages: 
     };
     let first = analyse(&mut cache, &prj);
     let cold: Vec<_> = names.iter().map(|n| timed(&first, &prj, n)).collect();
-    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
     let second = analyse(&mut cache, &prj);
     for (name, (cold_ms, table)) in names.iter().zip(&cold) {
         let (kept_ms, again) = timed(&second, &prj, name);

@@ -1,10 +1,23 @@
 //! Wire crossing settings: how wires jump over the wires they cross, how T-connections
 //! are marked, and whether moved items route their connections anew.
 
+use crate::session::Session;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_i18n::tr;
 use openecraft_core::geom::{p, P};
 use openecraft_core::model::{JumpStyle, JumpWire, TeeStyle, Wire, WireSettings};
 use openecraft_core::render::jumps;
+
+/// The wire settings `after` instead of the project's, as an edit that stays open while the user clicks: one undo
+/// step at the commit after the gesture.
+pub fn open_wire_settings(session: &mut Session, after: WireSettings) -> Result<(), String> {
+    if after == session.prj.wire_settings {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::wire_settings(session.prj.wire_settings.clone()), FieldValue::wire_settings(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
 
 pub fn jump_title(s: JumpStyle) -> &'static str {
     match s {

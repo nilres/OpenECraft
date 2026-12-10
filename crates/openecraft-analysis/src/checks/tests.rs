@@ -17,6 +17,26 @@ fn a_removed_function_part_is_reported_at_its_symbol() {
 use openecraft_core::sample::demo_project;
 
 #[test]
+fn part_numbers_that_differ_only_in_case_are_reported_once_per_group() {
+    let part = |number: &str| openecraft_core::model::Part { number: number.into(), ..Default::default() };
+    let mut prj = demo_project();
+    let check = builtin().into_iter().find(|c| c.name == "part_number_case").expect("registered");
+    let run = |prj: &Project| (check.run)(prj, &openecraft_core::analysis::Analysis::build(prj)).unwrap();
+    assert!(run(&prj).is_empty());
+    prj.parts.extend(["SIE.3RT2015", "Sie.3rt2015", "PX.A-1", "PX.A-2", "SIE.3RT2015", "px.a-1", "Ü.1", "ü.1", "STRASSE-1", "Straße-1"].map(part));
+    let issues = run(&prj);
+    let messages: Vec<String> = issues.iter().map(|i| i.message()).collect();
+    assert_eq!(issues.len(), 4, "{messages:?}");
+    assert!(issues.iter().all(|i| i.severity == Severity::Warning && i.target.is_none()));
+    assert!(messages[0].contains("SIE.3RT2015, Sie.3rt2015") && !messages[0].contains("SIE.3RT2015, Sie.3rt2015, SIE"), "{}", messages[0]);
+    assert!(messages[1].contains("PX.A-1, px.a-1") && !messages[1].contains("A-2"), "{}", messages[1]);
+    assert!(messages[2].contains("Ü.1, ü.1"), "{}", messages[2]);
+    assert!(messages[3].contains("STRASSE-1, Straße-1"), "{}", messages[3]);
+    prj.parts.retain(|p| !["Sie.3rt2015", "px.a-1", "ü.1", "Straße-1"].contains(&p.number.as_str()));
+    assert!(run(&prj).is_empty());
+}
+
+#[test]
 fn the_expensive_formats_check_fires_above_its_limit_only() {
     use openecraft_core::block_format::EXPENSIVE_STEPS;
     use openecraft_core::properties::{define, FormatDef, Group, ObjectClass, PropDef};

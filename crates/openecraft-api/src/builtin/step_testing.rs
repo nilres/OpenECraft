@@ -104,6 +104,24 @@ pub fn attempt(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::V
     (r, work, steps)
 }
 
+/// Runs `name`, a command that only reads, as a transaction on `prj`: it has a context body, makes no step and changes
+/// nothing; gives its answer.
+pub fn read(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
+    assert!(plugins.command(name).unwrap().ctx.is_some(), "{name} has no context body");
+    assert_eq!(crate::builtin::effect(name), crate::Effect::Read, "{name} is no read");
+    let (r, work, steps) = attempt(plugins, prj, name, args);
+    assert!(steps == 0 && &work == prj, "{name} made a step or changed the project");
+    r
+}
+
+/// Runs `name` as a transaction on `prj`, which must fail: the project is as it was and no step is recorded. Gives the error.
+pub fn refused(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> String {
+    let (r, work, steps) = attempt(plugins, prj, name, args.clone());
+    let err = r.expect_err(&format!("{name} {args} did not fail"));
+    assert!(steps == 0 && &work == prj, "{name} {args}: a failing call changed the project or made a step");
+    err
+}
+
 /// The typed ops of the step of one command, and the project after it.
 pub fn typed_ops(plugins: &Plugins, prj: &Project, name: &str, args: serde_json::Value) -> (Vec<openecraft_core::engine::TypedOp>, Project) {
     let mut work = prj.clone();

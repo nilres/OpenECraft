@@ -217,6 +217,33 @@ impl FieldRules {
 }
 
 impl Field {
+    /// Every measure of the field (positions, lengths, sizes and rules), in a fixed order.
+    fn floats_mut(&mut self) -> Vec<&mut f32> {
+        let mut v: Vec<&mut f32> = Vec::new();
+        for n in &mut self.nodes {
+            v.extend([&mut n.x, &mut n.y, &mut n.z]);
+        }
+        for s in &mut self.segments {
+            v.extend([&mut s.width, &mut s.height, &mut s.reserve, &mut s.length, &mut s.bend_radius]);
+        }
+        v.extend(self.places.iter_mut().map(|p| &mut p.drop));
+        v.extend(self.outlines.iter_mut().flat_map(|o| o.points.iter_mut().flatten()));
+        v.extend(self.bonds.iter_mut().map(|b| &mut b.length));
+        let r = &mut self.rules;
+        v.extend([&mut r.reserve, &mut r.cabinet, &mut r.cut, &mut r.fill, &mut r.bend_factor]);
+        v
+    }
+
+    /// Whether `self` and `other` hold the same values, a measure that is not a number too (`==` never finds such a
+    /// field equal to itself).
+    pub fn same(&self, other: &Field) -> bool {
+        self == other || {
+            let (mut a, mut b) = (self.clone(), other.clone());
+            let bare = |f: &mut Field| f.floats_mut().into_iter().map(|v| std::mem::replace(v, 0.0).to_bits()).collect::<Vec<u32>>();
+            bare(&mut a) == bare(&mut b) && a == b
+        }
+    }
+
     pub fn is_empty(&self) -> bool {
         self.nodes.is_empty() && self.places.is_empty() && self.outlines.is_empty() && self.bonds.is_empty() && self.accessories.is_empty() && self.routes.is_empty()
     }
@@ -449,3 +476,6 @@ impl SegmentKind {
         if self == SegmentKind::Free { 3.0 } else { 1.0 }
     }
 }
+
+#[cfg(test)]
+mod tests;
