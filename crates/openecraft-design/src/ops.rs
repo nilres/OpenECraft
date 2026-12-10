@@ -961,11 +961,27 @@ fn paste_strip_plug_and_plc_data(prj: &mut Project, clip: &Clip, pasted: &Relabe
 /// Points on a PLC card the target has take its next free addresses; a new card is
 /// added with its data and station.
 pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u64> {
+    paste_mapped(prj, page_i, clip, at).items
+}
+
+/// What [`paste_mapped`] added: the new items, their ids by the ids of the clip, and the device,
+/// plug and cable tags the target used already, in the structure of the target page,
+/// with the tags the copies got.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Pasted {
+    /// The new items.
+    pub items: BTreeSet<u64>,
+    pub ids: BTreeMap<u64, u64>,
+    pub renamed: Vec<(String, String)>,
+}
+
+/// [`paste`], telling which item became which and which tags changed.
+pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pasted {
     let source = clip.structure();
     let target = crate::structure::Dt::of_page(&prj.pages[page_i]);
     let b = clip.bounds();
     if !b.is_valid() {
-        return BTreeSet::new();
+        return Pasted::default();
     }
     let library_keys = paste_symbol_definitions(prj,clip);
     for part in &clip.parts {
@@ -987,14 +1003,16 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
     let own_device = |s: &&SymbolInst| s.box_role.is_device() && prj.symbol(&s.sym).is_some_and(|d| matches!(d.func, Func::Main { .. }));
     let copied: BTreeSet<&str> = clip.symbols.iter().filter(own_device).map(|s| s.tag.as_str()).collect();
     let continuing: BTreeSet<String> = clip.symbols.iter().filter(|s| !s.box_role.is_device() && !copied.contains(s.tag.as_str())).map(|s| target.complete(&source.relative(&s.tag))).collect();
-    let mut new_ids = BTreeSet::new();
+    // The new ids by the ids of the clip (those of a clip from elsewhere may repeat).
+    let mut new_ids: Vec<(u64, u64)> = Vec::new();
     // Structure boxes first: the symbols take the structure of the place they land.
     for x in &clip.structure_boxes {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.a = x.a + d;
         x.b = x.b + d;
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].structure_boxes.push(x);
     }
     let mut symbols_out = Vec::new();
@@ -1010,6 +1028,7 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
         if let Some(key) = library_keys.get(base) {
             s.sym = crate::symlib::scaled_key(key, factor);
         }
+        let old = s.id;
         s.id = prj.new_id();
         s.pos = s.pos + d;
         if let Some(cable)=s.values.get_mut("function.cable") {
@@ -1060,25 +1079,28 @@ pub fn paste(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> BTreeSet<u
                 pasted.labels.entry((clip_tag, clip_label)).or_insert_with(|| s.label.clone());
             }
         }
-        new_ids.insert(s.id);
+        new_ids.push((old, s.id));
         // Push immediately so the next `next_tag` / numbering sees it.
         prj.pages[page_i].symbols.push(s.clone());
         symbols_out.push(s.id);
     }
     paste_devices(prj,clip,&source,&target,&rename);
     let mapped=|tag:&str| {let full=target.complete(&source.relative(tag));rename.get(&full).cloned().unwrap_or(full)};
-    paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids);
+    paste_strip_plug_and_plc_data(prj, clip, &pasted, mapped, &existing, &new_ids.iter().map(|(_, id)| *id).collect());
     into_structure_boxes(prj, page_i, &symbols_out);
     paste_drawing_items(prj, page_i, clip, d, &cable_tags, &mut new_ids);
     prj.sync_device_ids();
-    new_ids
+    let mut renamed: Vec<(String, String)> = rename.into_iter().filter(|(from, to)| from != to).collect();
+    renamed.sort();
+    Pasted { items: new_ids.iter().map(|(_, id)| *id).collect(), ids: new_ids.into_iter().collect(), renamed }
 }
 
 /// Pastes the wires, texts, graphics and connection and cable definitions of the clip,
 /// moved by `d`, with the cable tags they got.
-fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cable_tags: &HashMap<String, String>, new_ids: &mut BTreeSet<u64>) {
+fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cable_tags: &HashMap<String, String>, new_ids: &mut Vec<(u64, u64)>) {
     for w in &clip.wires {
         let mut w = w.clone();
+        let old = w.id;
         w.id = prj.new_id();
         w.a = w.a + d;
         w.b = w.b + d;
@@ -1086,64 +1108,71 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
         w.number_fixed = false;
         if let Some(tag)=cable_tags.get(&w.cable) {w.set_cable(tag.clone());}
         else {w.set_cable("");w.core.clear();}
-        new_ids.insert(w.id);
+        new_ids.push((old, w.id));
         prj.pages[page_i].wires.push(w);
     }
     for t in &clip.texts {
         let mut t = t.clone();
+        let old = t.id;
         t.id = prj.new_id();
         t.pos = t.pos + d;
-        new_ids.insert(t.id);
+        new_ids.push((old, t.id));
         prj.pages[page_i].texts.push(t);
     }
     for s in &clip.shapes {
         let mut s = s.clone();
+        let old = s.id;
         s.id = prj.new_id();
         crate::graphics::map_shape(&mut s, |q| q + d);
-        new_ids.insert(s.id);
+        new_ids.push((old, s.id));
         prj.pages[page_i].shapes.push(s);
     }
     for x in &clip.dimensions {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.a = x.a + d;
         x.b = x.b + d;
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].dimensions.push(x);
     }
     for x in &clip.images {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.a = x.a + d;
         x.b = x.b + d;
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].images.push(x);
     }
     // Only cable references backed by a portable definition may be retained.
     for x in &clip.conn_defs {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.pos = x.pos + d;
         x.number.clear();
         if let Some(tag)=cable_tags.get(&x.cable) {x.set_cable(tag.clone());}
         else {x.set_cable("");x.core.clear();}
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].conn_defs.push(x);
     }
     for x in &clip.cable_defs {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.a = x.a + d;
         x.b = x.b + d;
         x.set_cable(cable_tags.get(&x.cable).cloned().unwrap_or_default());
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].cable_defs.push(x);
     }
     for x in &clip.junctions {
         let mut x = x.clone();
+        let old = x.id;
         x.id = prj.new_id();
         x.pos = x.pos + d;
-        new_ids.insert(x.id);
+        new_ids.push((old, x.id));
         prj.pages[page_i].junctions.push(x);
     }
 }
