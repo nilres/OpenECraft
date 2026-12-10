@@ -260,6 +260,13 @@ fn a_file_row_keeps_its_buttons_off_the_kind_in_a_narrow_column() {
         let kind = rects(tr("Macro"));
         let buttons: Vec<egui::Rect> = [tr("Save the file"), tr("Use macros")].iter().flat_map(|t| rects(t)).collect();
         assert_eq!((kind.len(), buttons.len()), (1, 2), "{kind:?} {buttons:?}");
+        // Made left to right, as shown: Tab and screen readers meet them in that order.
+        let order = |label: &str| ctx.viewport(|v| {
+            let w = &v.this_pass.widgets;
+            w.layers().flat_map(|(_, l)| l.iter()).find(|r| w.info(r.id).and_then(|i| i.label.as_deref()) == Some(label)).and_then(|r| w.order(r.id)).map(|(_, i)| i)
+        });
+        let (save, macros, link) = (order(tr("Save the file")), order(tr("Use macros")), order("🔗"));
+        assert!(save.is_some() && save < macros && macros < link, "{save:?} {macros:?} {link:?}");
         for b in &buttons {
             assert!(!b.intersects(kind[0]) || b.intersect(kind[0]).area() <= 0.0, "{b:?} covers the kind {:?}", kind[0]);
             assert!(b.right() <= column.right() + 1.0, "{b:?} is outside the column {column:?}");

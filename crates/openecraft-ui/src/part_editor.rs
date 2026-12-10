@@ -903,14 +903,45 @@ fn portal_tab(ui: &mut egui::Ui, part: &mut Part, all_numbers: &[String]) {
 
 /// Files of a part: kind, name and size.
 pub fn attachment_list(ui: &mut egui::Ui, attachments: &[Attachment]) {
-    egui::Grid::new(ui.next_auto_id()).num_columns(3).striped(true).show(ui, |ui| {
+    // A bounded column: a long file name is shortened instead of widening the window.
+    let names = (ui.available_width() * 0.6).max(80.0);
+    egui::Grid::new(ui.next_auto_id()).num_columns(3).striped(true).max_col_width(names).show(ui, |ui| {
         for a in attachments {
             ui.label(tr(a.kind.title()));
-            ui.label(&a.name);
+            ui.add(egui::Label::new(&a.name).truncate()).on_hover_text(&a.name);
             ui.label(RichText::new(size_text(a.size)).weak());
             ui.end_row();
         }
     });
+}
+
+/// A row of a file or similar: `lead` (kind and name) takes the width the `buttons` at
+/// the right leave, its texts shortened, so that a long name neither widens the window
+/// nor runs under a button. The widgets are made left to right, as shown, so that Tab
+/// and screen readers meet them in that order; the width of the buttons is that of the
+/// last frame (kept by `id_salt`, unique among the rows), a frame that measures it first
+/// is discarded.
+pub fn row_with_buttons<R>(ui: &mut egui::Ui, id_salt: impl std::hash::Hash + std::fmt::Debug, lead: impl FnOnce(&mut egui::Ui), buttons: impl FnOnce(&mut egui::Ui) -> R) -> R {
+    let id = ui.make_persistent_id(("buttons_width", id_salt));
+    ui.horizontal(|ui| {
+        let known: Option<f32> = ui.data(|d| d.get_temp(id));
+        let gap = ui.spacing().item_spacing.x;
+        let width = known.map_or(0.0, |w| (ui.available_width() - w - gap).max(0.0));
+        let height = ui.spacing().interact_size.y;
+        ui.allocate_ui_with_layout(vec2(width, height), egui::Layout::left_to_right(egui::Align::Center), |ui| {
+            ui.set_min_width(width);
+            ui.style_mut().wrap_mode = Some(egui::TextWrapMode::Truncate);
+            lead(ui);
+        });
+        let r = ui.horizontal(buttons);
+        let measured = r.response.rect.width();
+        if known.is_none_or(|w| (w - measured).abs() > 0.5) {
+            ui.data_mut(|d| d.insert_temp(id, measured));
+            ui.ctx().request_discard("width of the buttons of a row");
+        }
+        r.inner
+    })
+    .inner
 }
 
 /// File size as "12 kB" / "3.4 MB".

@@ -729,33 +729,34 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
 }
 
 /// A file of a part: its kind and name, then its size, Save, Use macros and link at the
-/// right. The buttons are placed first, from the right; the kind and the name get what
-/// is left and are shortened, so that neither widens the window nor runs under a button.
+/// right ([`crate::part_editor::row_with_buttons`]).
 fn file_row(ui: &mut egui::Ui, a: &Attachment, link: Option<String>, busy: bool) -> Option<FileUse> {
-    let mut usage = None;
-    ui.horizontal(|ui| {
-        ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
-            if let Some(link) = link {
-                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
+    crate::part_editor::row_with_buttons(
+        ui,
+        &a.id,
+        |ui| {
+            ui.label(RichText::new(tr(a.kind.title())).weak());
+            ui.label(&a.name).on_hover_text(&a.name);
+        },
+        |ui| {
+            let mut usage = None;
+            if a.size > 0 {
+                ui.label(RichText::new(size_text(a.size)).weak());
+            }
+            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
+                usage = Some(FileUse::Save);
             }
             if a.kind == openecraft_parts::portal::AttachmentKind::Macro
                 && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
             {
                 usage = Some(FileUse::Macros);
             }
-            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
-                usage = Some(FileUse::Save);
+            if let Some(link) = link {
+                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
             }
-            if a.size > 0 {
-                ui.label(RichText::new(size_text(a.size)).weak());
-            }
-            ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
-                ui.add(egui::Label::new(RichText::new(tr(a.kind.title())).weak()).truncate());
-                ui.add(egui::Label::new(&a.name).truncate());
-            });
-        });
-    });
-    usage
+            usage
+        },
+    )
 }
 
 #[cfg(test)]
