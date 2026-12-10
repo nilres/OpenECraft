@@ -166,15 +166,15 @@ fn files_the_native_reader_refuses_fall_back_to_the_existing_reader() {
     );
 }
 
-/// The cuboid with one face on a self-intersecting degenerate torus (its edges stay on
-/// the plane), which the kernel cannot represent, and its shell listing `extra` further
+/// The cuboid with one face on a torus without a tube (its edges stay on the plane),
+/// which the kernel cannot represent, and its shell listing `extra` further
 /// copies of the other faces.
 fn with_degenerate_torus(extra: usize) -> String {
     let faces = ", #25".repeat(extra);
     CUBOID
         .replace(
             "#18 = ADVANCED_FACE('', (#19), #80, .T.);",
-            "#18 = ADVANCED_FACE('', (#19), #990, .T.);\n#990 = DEGENERATE_TOROIDAL_SURFACE('', #81, 5., 15., .T.);",
+            "#18 = ADVANCED_FACE('', (#19), #990, .T.);\n#990 = DEGENERATE_TOROIDAL_SURFACE('', #81, 5., 0., .T.);",
         )
         .replace("(#18, #25, #32, #39, #46, #53));", &format!("(#18, #25, #32, #39, #46, #53{faces}));"))
 }

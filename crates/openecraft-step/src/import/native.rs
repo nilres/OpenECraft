@@ -5,7 +5,7 @@ use monstertruck_io::step::load::{
     step_geometry::Surface,
     step_p21::{
         self,
-        ast::{EntityInstance, Name, Parameter, Record},
+        ast::{EntityInstance, Exchange, Name, Parameter, Record},
         tables::{EntityTable, IntoOwned, PlaceHolder},
     },
     ItemDefinedTransformationHolder, SurfaceAnyHolder, Table,
@@ -14,6 +14,7 @@ use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap, HashSet};
 
 mod color;
+mod torus;
 
 struct PaintedShell {
     geometry: StepCompressedTrimmedShell,
@@ -525,8 +526,14 @@ pub(super) fn read_native(
     if text.contains("MAPPED_ITEM") {
         return Ok(None);
     }
-    let exchange =
+    let mut exchange =
         step_p21::parser::parse(&text).map_err(|e| format!("not a readable STEP file: {e}"))?;
+    torus::spindles_as_revolutions(&mut exchange);
+    read_exchange(&exchange, skip).map(Some)
+}
+
+/// The native reader on a parsed file.
+fn read_exchange(exchange: &Exchange, skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, String> {
     let table = Table::from_iter(exchange.data.iter().flat_map(|d| &d.entities));
     table
         .entity_report
@@ -650,7 +657,7 @@ pub(super) fn read_native(
             builder.finish()
         })();
         match result {
-            Ok(mesh) => return Ok(Some(mesh)),
+            Ok(mesh) => return Ok(mesh),
             Err(e) if e.contains(&MAX_TRIANGLES.to_string()) => last = e,
             Err(e) => return Err(e),
         }
