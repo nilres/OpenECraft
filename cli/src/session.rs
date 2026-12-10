@@ -160,6 +160,9 @@ impl Session {
         let r = f(prj);
         fixups(prj, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
+            if let Some(reason) = refused(h, prj, command) {
+                return Err(reason);
+            }
             with_origin(h, origin, |h| h.track_as(prj, true, command));
         }
         Ok(r)
@@ -174,6 +177,9 @@ impl Session {
         let (mut next, r) = build(prj)?;
         fixups(&mut next, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
+            if let Some(reason) = openecraft_core::model::protection::refused(h.committed(), &next, command) {
+                return Err(reason);
+            }
             let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
             // The ops are all that differs from the committed project.
             let done = ops.is_empty() || with_origin(h, origin, |h| {
@@ -622,16 +628,22 @@ impl Session {
         }
     }
 
-    /// Makes the changes of a tool one undo step.
-    pub fn commit(&mut self) {
+    /// Makes the changes of the tool `command` one undo step; a change of a protected object or device
+    /// (roadmap 2.36) is taken back and its reason given.
+    pub fn commit(&mut self, command: &str) -> Result<(), String> {
         let folder = self.is_folder();
         if let Some(prj) = &mut self.project {
             fixups(prj, folder, self.history.as_ref());
         }
-        if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
-            h.track(prj, true);
+        let mut result = Ok(());
+        if let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) {
+            match refused(h, prj, command) {
+                Some(reason) => result = Err(reason),
+                None => _ = h.track(prj, true),
+            }
         }
         self.write_folder();
+        result
     }
 
     pub fn can_undo(&self) -> bool {
@@ -646,18 +658,25 @@ impl Session {
     pub fn undo(&mut self) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
-        h.undo(prj);
+        let refused = h.undo(prj);
         self.write_folder();
-        Ok(can)
+        refused.map_or(Ok(can), Err)
     }
 
     pub fn redo(&mut self) -> Result<bool, String> {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_redo();
-        h.redo(prj);
+        let refused = h.redo(prj);
         self.write_folder();
-        Ok(can)
+        refused.map_or(Ok(can), Err)
     }
+}
+
+/// Why the change of `prj` since the last step, made by `command`, is refused; `prj` is then put back to the committed project.
+fn refused(h: &History, prj: &mut Project, command: &str) -> Option<String> {
+    let reason = openecraft_core::model::protection::refused(h.committed(), prj, command)?;
+    *prj = h.committed().clone();
+    Some(reason)
 }
 
 /// Reads a project file, the index of a split project or an archive (`true`), only to read

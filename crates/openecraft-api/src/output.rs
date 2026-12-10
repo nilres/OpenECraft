@@ -6,7 +6,7 @@
 
 use crate::builtin::common::{enclosure_index, page_index, page_json, report_id, section_id};
 use crate::params::{self, optional, param, text, Args, Kind, Param};
-use crate::{Effect, Export, Plugins};
+use crate::{Effect, Exported, Plugins};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::issue::Severity;
 use openecraft_core::model::{Page, PageKind, Project, ReportKind};
@@ -229,7 +229,7 @@ fn report(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dy
 fn list_exports(plugins: &Plugins, _: Option<&mut Project>, _: &Args, _: &mut dyn Files) -> Result<Value, String> {
     let list: Vec<Value> = plugins
         .exporters()
-        .map(|e| json!({ "name": e.name, "title": text(&e.title), "extension": e.extension, "binary": e.binary, "params": e.params.iter().map(|p| p.name.as_ref()).collect::<Vec<_>>() }))
+        .map(|e| json!({ "name": e.name, "title": text(&e.title), "extension": e.extension, "binary": e.binary, "params": e.params.iter().map(|p| p.name.as_ref()).collect::<Vec<_>>(), "accepts": e.accepts }))
         .collect();
     Ok(Value::Array(list))
 }
@@ -256,19 +256,24 @@ pub fn split_options(text: &str) -> Result<Vec<(String, String)>, String> {
 /// on if the exporter takes them; the texts are generated in `language`.
 fn export(plugins: &Plugins, prj: Option<&mut Project>, a: &Args, files: &mut dyn Files) -> Result<Value, String> {
     let out = export_content(plugins, need(prj)?, a, a.str("path"))?;
+    let changed = serde_json::to_value(&out.changed).unwrap_or_default();
     match a.str("path") {
         Some(path) => {
             let content = out.into_bytes();
             files.write(path, &content)?;
-            Ok(json!({ "path": path, "bytes": content.len() }))
+            Ok(json!({ "path": path, "bytes": content.len(), "changed": changed }))
         }
-        None => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None if out.changed.is_empty() => out.text().map(Value::String).ok_or_else(|| tr("This format needs an output file (path)").to_string()),
+        None => {
+            let content = out.text().ok_or_else(|| tr("This format needs an output file (path)").to_string())?;
+            Ok(json!({ "content": content, "changed": changed }))
+        }
     }
 }
 
 /// Runs the exporter `format` with `language`, `page` and `options` of `a`; `file`
 /// is the name of the file it goes to.
-pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Export, String> {
+pub fn export_content(plugins: &Plugins, prj: &Project, a: &Args, file: Option<&str>) -> Result<Exported, String> {
     let name = a.req("format");
     let e = plugins.exporter(name).cloned().ok_or_else(|| tr_fmt!("Unknown format: {}", name))?;
     let lang = match a.str("language") {

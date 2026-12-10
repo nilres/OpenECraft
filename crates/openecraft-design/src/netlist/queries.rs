@@ -180,7 +180,9 @@ impl NetQueries {
             }
             list.push((key, p.kind == PageKind::Schematic));
         }
-        // shortcut: the inputs of removed pages stay in the database, upgrade when a session shows the memory.
+        // A removed page takes its input and the results read from it along.
+        let gone: Vec<u64> = self.pages.keys().filter(|key| !seen.contains(*key)).copied().collect();
+        self.db.remove_inputs("page", &gone);
         self.pages.retain(|key, _| seen.contains(key));
         self.db.set_input("pages", &(), list, Durability::Low);
     }
@@ -198,6 +200,11 @@ impl NetQueries {
     /// How often the query of this name ran since the first sync.
     pub fn recomputed(&self, name: &str) -> usize {
         self.db.recomputed(name)
+    }
+
+    /// The inputs and the results the database holds.
+    pub fn entries(&self) -> (usize, usize) {
+        (self.db.inputs(), self.db.memos())
     }
 
     /// The netlist with the terminal sides bridged and the one with them apart, of the

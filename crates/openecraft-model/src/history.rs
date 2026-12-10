@@ -264,23 +264,55 @@ impl History {
         self.engine.redo_steps(self.client)
     }
 
-    pub fn undo(&mut self, prj: &mut Project) {
-        // Fails only when the engine's project was changed behind its back: nothing to undo then.
-        if let Ok(Some(_)) = self.engine.undo(self.client, self.time_ms) {
-            if let Some(id) = self.undo.pop() {
-                self.redo.push(std::mem::replace(&mut self.state, id));
-            }
-            self.restore(prj);
+    /// Takes the last step back; gives the reason when that would change a protected object or device
+    /// (roadmap 2.36), and then the project stays as it was.
+    pub fn undo(&mut self, prj: &mut Project) -> Option<String> {
+        let before = self.protected_before();
+        if !self.step_back(prj) {
+            return None;
         }
+        let reason = before.and_then(|b| crate::model::protection::refused(&b, prj, crate::model::protection::SET_PROTECTION));
+        if reason.is_some() {
+            self.step_forward(prj);
+        }
+        reason
     }
 
-    pub fn redo(&mut self, prj: &mut Project) {
-        if let Ok(Some(_)) = self.engine.redo(self.client, self.time_ms) {
-            if let Some(id) = self.redo.pop() {
-                self.undo.push(std::mem::replace(&mut self.state, id));
-            }
-            self.restore(prj);
+    /// Does the last undone step again; gives the reason when that would change a protected object or device.
+    pub fn redo(&mut self, prj: &mut Project) -> Option<String> {
+        let before = self.protected_before();
+        if !self.step_forward(prj) {
+            return None;
         }
+        let reason = before.and_then(|b| crate::model::protection::refused(&b, prj, crate::model::protection::SET_PROTECTION));
+        if reason.is_some() {
+            self.step_back(prj);
+        }
+        reason
+    }
+
+    fn step_back(&mut self, prj: &mut Project) -> bool {
+        // Fails only when the engine's project was changed behind its back: nothing to undo then.
+        let Ok(Some(_)) = self.engine.undo(self.client, self.time_ms) else { return false };
+        if let Some(id) = self.undo.pop() {
+            self.redo.push(std::mem::replace(&mut self.state, id));
+        }
+        self.restore(prj);
+        true
+    }
+
+    fn step_forward(&mut self, prj: &mut Project) -> bool {
+        let Ok(Some(_)) = self.engine.redo(self.client, self.time_ms) else { return false };
+        if let Some(id) = self.redo.pop() {
+            self.undo.push(std::mem::replace(&mut self.state, id));
+        }
+        self.restore(prj);
+        true
+    }
+
+    /// The committed project when it protects something (a copy only then): what undo and redo are held to.
+    fn protected_before(&self) -> Option<Project> {
+        (!self.engine.project().protection.is_empty()).then(|| self.engine.project().clone())
     }
 
     /// Drops what was changed in `prj` since the last commit, as an undo does: `prj` back to the

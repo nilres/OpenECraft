@@ -18,6 +18,7 @@
 (standard columns)	(標準の列)
 (top level)	（最上位）
 (whole project)	(プロジェクト全体)
+(your grid size)	（あなたのグリッドサイズ）
 * (all)	* (すべて)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = 単一の値。それ以外は値 [1] … [n]
@@ -73,6 +74,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	1 つのプロジェクトファイルの代わりに、ページ、機器、部品ごとに小さなファイルを持つフォルダー。git などのバージョン管理用
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	扉の後ろでヒンジを軸に開くフレーム: 3D ビューでキャビネット（または表示中の面）をクリックして取り付け、グリップをドラッグして移動します
 A further view of the model beside the others, at the same scale	他のビューの横に同じ縮尺でモデルのビューをもう一つ追加
+A grid size the page keeps as its own; (your grid size): the page uses yours	ページが独自に保持するグリッドサイズ。（あなたのグリッドサイズ）：ページはあなたのグリッドサイズを使用します
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	各ページに大きく表示する文字（例: リビジョン準備中の「ドラフト」）。プレースホルダーを使えます。空 = なし。
 A level on top of the highest one	最上階の上の階
 A local file opens locally, a server project is opened on the project server again	ローカルファイルはローカルで開き、サーバープロジェクトはプロジェクトサーバーで再度開きます
@@ -275,6 +277,8 @@ Back-up up to (kA)	バックアップの上限 (kA)
 Background	背景
 Ballast	バラスト
 Ballast per module	モジュールあたりのバラスト
+Base point: page origin	基点：ページの原点
+Base point: {} / {} mm	基点：{} / {} mm
 Baseline {}	ベースライン {}
 Baseline {} created	ベースライン {} を作成しました
 Baseline {} {}	ベースライン {} {}
@@ -420,8 +424,10 @@ Click on the 4 mm grid	4 mm グリッド上をクリックします
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	キャビネットの取付板、壁、天板または底板をクリックします
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	取付板、壁、天板または底板をクリック: その前に取付面を配置 · Esc: 終了 · ドラッグ: 回転 · ホイール: ズーム
 Click on the wall: the part goes there at its mounting height	壁をクリック: 部品はその取付高さに置かれます
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	座標の基準となる基点をクリックまたは入力（入力した x y は現在の基点から、!x y はページ上の点） · Esc でキャンセル
 Click or window: add to the selection or take out of it	クリックまたは窓：選択に追加または選択から除外
 Click start and end point	始点と終点をクリックします
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	おうぎ形の中心、始点、終点をクリック（反時計回り） · Esc または右クリックで終了
 Click the corners of a machine or building, double-click to finish	機械または建物の角をクリックし、ダブルクリックで終了します
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	敷地境界の頂点をクリック · 最初の頂点、ダブルクリックまたは Enter：閉じる · Backspace：戻る · Esc：終了
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	内壁の端点をクリックします。クリックごとに次の内壁が始まり、壁の近くの端点は壁に吸着します。Esc、Enter またはダブルクリックで連続作図を終了し、もう一度 Esc でツールを終了します。
@@ -534,6 +540,8 @@ Control point {} of {} moved: routing again…	経由点 {}（{}）を移動し�
 Control points: {}	経由点: {}
 Cooling estimate (IEC 60890)	冷却の概算 (IEC 60890)
 Coordinate reference system	座標参照系
+Coordinates	座標
+Coordinates in grid units	グリッド単位の座標
 Copied project folder	コピーされたプロジェクトフォルダー
 Copied the project to {}	プロジェクトを {} にコピーしました
 Copies	コピー数
@@ -858,6 +866,8 @@ Enclosures, devices to place and placed devices	筐体、配置するデバイ�
 End	終点
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	端子部品の技術データ (End bracket、End plate) からのエンドクランプとエンドカバー
 Enter a user name: other users see it on your locks.	ユーザー名を入力してください: 他のユーザーにはロックにこの名前が表示されます。
+Enter coordinates	座標を入力
+Enter coordinates…	座標を入力…
 Entry	エントリ
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	取付板前面の推定空気温度 (デバイスの損失電力、気候)
@@ -986,6 +996,7 @@ Freeze page	ページを固定
 Freeze page: cross references and jumps from the navigators open their target in a second page	ページを固定：相互参照とナビゲーターからのジャンプは対象を2番目のページで開きます
 Freeze route	ルートを固定
 From / to	接続元 / 接続先
+From a region that contains it	それを含む領域から
 From a template file…	テンプレートファイルから…
 From row to row; 0: free of shade in winter	列から列まで。0：冬に影ができない
 From the function definition	機能定義から
@@ -1032,6 +1043,8 @@ Go back to before this request: the project and the chat	このリクエスト�
 Go on working locally; Save saves to a local file	ローカルで作業を続ける。「保存」はローカルファイルに保存します
 Go to page	ページへ移動
 Goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻る
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	前のビューに戻ります：ページに合わせる、別のページや要素へのジャンプ、またはズームとパンの前に表示していたページとズーム
+Goes forward to the view left by View back	前のビューで離れたビューに進みます
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	開いているすべてのペインの次へ移動します: ほかのタブの後ろにあるタブ、フローティングペイン、独自のウィンドウにあるペイン、端に隠したペイン
 Graphic line	図形線
 Graphic rectangle	図形四角形
@@ -1042,6 +1055,7 @@ Greatest distance of the roof hooks along a rail	レールに沿った屋根フ�
 Grid	グリッド
 Grid north	座標北
 Grid size	グリッドサイズ
+Grid size ({} mm)	グリッドサイズ（{} mm）
 Grid {} mm	グリッド {} mm
 Group as assembly	アセンブリとしてグループ化
 Group column	グループ列
@@ -1160,6 +1174,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	プロジェクト内
 In the structure of the current page	現在のページの構造内
 Include manually set numbers	手動で設定した番号を含める
+Increment	増分
 Index	インデックス
 Indices	インデックス
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	初回点検 (IEC 60364-6、DIN VDE 0100-600): 回路図から入力され、結果はここに入力します
@@ -1217,6 +1232,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	ジ
 K, Q, MM …	K、Q、MM …
 Keep	保持
 Keep connections	接続を保持
+Keep on this page	このページに保持
 Keep sub-pages (3.a, 3.1) with the page before	サブページ (3.a、3.1) を前のページと一緒に維持
 Keep the degree of protection	保護等級を維持
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	キーをシステムの資格情報ストアに保存 (保存しない場合はエディターを閉じるまで有効)
@@ -1418,6 +1434,10 @@ Move right	右へ移動
 Move right in the 3D view (held)	3D ビューで右へ移動（押したまま）
 Move selection by	選択内容の移動量
 Move selection by…	選択内容を移動…
+Move selection down by one increment	選択範囲を1増分下へ移動
+Move selection left by one increment	選択範囲を1増分左へ移動
+Move selection right by one increment	選択範囲を1増分右へ移動
+Move selection up by one increment	選択範囲を1増分上へ移動
 Move the devices of this page into the new structure	このページのデバイスを新しい構造に移動
 Move to section	セクションへ移動
 Move to window	ウィンドウへ移動
@@ -1579,7 +1599,7 @@ Node	ノード
 None – draw it with the redline / greenline tools of the toolbar.	なし – ツールバーのレッドライン / グリーンラインツールで描画してください。
 None – editing a page or the project data locks it.	なし – ページまたはプロジェクトデータを編集するとロックされます。
 Not a page template file: {}	ページテンプレートファイルではありません: {}
-Not a point: type x y, @dx dy or @length<angle	点ではありません。x y、@dx dy または @長さ<角度 を入力してください
+Not a point: type x y, @dx dy, @length<angle or !x y	点ではありません：x y、@dx dy、@長さ<角度 または !x y を入力
 Not a symbol library: {}	シンボルライブラリではありません: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	ロックが拒否されたため変更されていません: {}。あなたの版はプロジェクトサーバーのペインに保管されています。
 Not changed: {}	変更されていません: {}
@@ -1818,6 +1838,7 @@ Pause	一時停止
 Peak power	ピーク出力
 Pick a part in the list.	リストから部品を選択してください。
 Picture of	画像の元
+Pie of a circle: centre, start point and end point	おうぎ形：中心、始点、終点
 Pin to the top of the list	リストの先頭に固定
 Pin-out	ピン配置
 Pipe run	配管ルート
@@ -1887,6 +1908,9 @@ Portrait	縦
 Position X {} mm, Y {} mm	位置 X {} mm、Y {} mm
 Position in the parts list	部品リスト内の位置
 Position of the cursor	カーソルの位置
+Position of the cursor from the base point	基点からのカーソル位置
+Position of the cursor from the base point, in steps of the grid ({} mm)	基点からのカーソル位置、グリッドの刻みで ({} mm)
+Position of the cursor in steps of the grid ({} mm)	カーソルの位置、グリッドの刻みで ({} mm)
 Position of the device tag (instead of the tag block)	デバイスタグの位置 (タグブロックの代わり)
 Position of the label (terminal number, address …)	ラベルの位置 (端子番号、アドレス …)
 Position: {} %	位置: {} %
@@ -2091,6 +2115,7 @@ Reservations	予約
 Reserve per cable end	ケーブル端ごとの余長
 Reset	リセット
 Reset all to the defaults	すべて既定値にリセット
+Reset base point	基点をリセット
 Reset pane layout	パネル配置をリセット
 Reset the ribbon	リボンをリセット
 Reset to automatic placement	自動配置に戻す
@@ -2261,6 +2286,7 @@ Section properties	セクションのプロパティ
 Section properties…	セクションのプロパティ…
 Section {} is now section {}	セクション {} はセクション {} になりました
 Section, exploded view and dimensions below belong to view 1.	下の断面、分解図、寸法はビュー 1 に属します。
+Sector	おうぎ形
 See-through PV modules	PVモジュールを透過表示
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	嵌合面から見た図。色はピンの電線とケーブル心線の色です。
 Segment {}	セグメント {}
@@ -2302,6 +2328,7 @@ Server project properties	サーバープロジェクトのプロパティ
 Server type	サーバーの種類
 Servers	サーバー
 Service space in front	前面のサービススペース
+Set base point	基点を設定
 Set by hand	手動で設定
 Set the cable lengths to the planned cut lengths	ケーブル長を計画された切断長に設定します
 Set value	値を設定
@@ -2476,6 +2503,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	盤の扉を開閉します（扉の機器とその電線も一緒に動きます）。角度は右クリックのメニューにあります
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	スイングフレームを開いたエンクロージャーから外へ出すか戻します: フレームに取り付けたものは一緒に回り、電線はヒンジまで回ります
 Switch off the check \"{}\"	チェック「{}」をオフにする
+Switched off for this installation ({})	このインストールではオフになっています（{}）
 Switched off on this computer ({})	このコンピューターではオフになっています（{}）
 Switches	スイッチ
 Switches the options with a condition by the configurator options	条件付きのオプションをコンフィギュレーターのオプションに従って切り替えます
@@ -2556,6 +2584,7 @@ The check warns about cable ducts filled above this level	この充填率を超�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	チェックでは、レイアウトチェックの設定に従ってクラス間の距離を確保し、クラスの重なりを許可します
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	すべてのプラグインのコマンドをプラグインごとに検索付きで表示します。星を付けるとコマンドがプラグインタブに固定されます
 The comment or markup is no longer in the project	コメントまたはマークアップはもうプロジェクトにありません
+The coordinates start from the page origin again	座標は再びページの原点から始まります
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	コピーはプロジェクトサーバーに保存されている状態から作成されます。他のユーザーがまだ保存していない変更は含まれません。セッション、ロック、アクセス権はコピーされません。元のプロジェクトはそのままです。
 The crossed wires get free cores of the cable in order	横切った電線にケーブルの空き心線が順番に割り当てられます
 The current page belongs to option {}.	現在のページはオプション {} に属しています。
@@ -2580,6 +2609,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	こ
 The format is empty: add its first part.	書式は空です。最初の部分を追加してください。
 The horizontal wire	水平の配線
 The input reads its connection again, the output follows the program	入力は再び接続から値を読み取り、出力はプログラムに従います
+The installation file {} could not be read and switches nothing	インストールファイル {} を読み込めないため、何も切り替わりません
+The installation file {} has a value of update_check OpenECraft does not know: {}	インストールファイル {} の update_check に OpenECraft の知らない値があります: {}
+The installation file {} has settings OpenECraft does not know: {}	インストールファイル {} に OpenECraft の知らない設定があります: {}
 The items are selected and moved together	アイテムはまとめて選択、移動されます
 The items selected on the page go along with the request	ページで選択した項目がリクエストに添付されます
 The key {} cannot be written in a format.	キー {} は書式に書けません。
@@ -2609,18 +2641,21 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	名前 {} が重複しています。どちらかの名前を変更してください
 The names of its pages follow	そのページの名前も変わります
 The new features of every version of OpenECraft, one page per version	OpenECraft の各バージョンの新機能（バージョンごとに 1 ページ）
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	次のクリックまたは入力した点がこのページの基点になります：ステータスバーはそこからの座標を表示し、入力した x y はそこから始まります。!x y はページ上の点を入力します
 The object has changed in the meantime	オブジェクトはその間に変更されました
 The open project already has your version	開いているプロジェクトには既にあなたの版があります
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	開いているプロジェクトには、まだプロジェクトサーバーに保存されていない変更があります。先に保存するかどうかを確認します。コピーに含まれるのは保存済みの変更だけです。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	開いているプロジェクトは、このプロジェクトのローカル復元コピーです。その変更はプロジェクトサーバーになく、コピーにも含まれません。
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	開いているプロジェクトはローカル復元コピーです。その変更はプロジェクトサーバーに保存されていません。共有プロジェクトを開く前に、ローカルに保存するか破棄するかを決めます。
 The page has changed	ページが変更されました
+The page keeps this grid size; the other pages use yours	このページはこのグリッドサイズを保持し、他のページはあなたのグリッドサイズを使用します
 The page name gets the section number	ページ名にセクション番号が付きます
 The page shown goes along with the request	表示中のページがリクエストに添付されます
 The page type, plot frame, title block, structure, description and the whole content are saved.	ページタイプ、図枠、表題欄、構造、説明、すべての内容が保存されます。
 The pages are already in the order of their designation	ページはすでに識別子順に並んでいます
 The pages it generated stay	生成されたページは残ります
 The pages, page templates, plot frames and page types that chose it get the default	それを選んだページ、ページテンプレート、図枠、ページタイプは既定を使います
+The part of the placed symbol could not be assigned.	配置したシンボルの部品を割り当てられませんでした。
 The part picture is no longer in the symbol	部品画像はもうシンボルにありません
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	部品データベースはすべてのプロジェクトで共有されます。部品はデバイスに割り当てられたときにプロジェクトにコピーされます。
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	パネルの樹脂カバー。外すとフレーム、レール、その奥の配線が見えます
@@ -2680,6 +2715,8 @@ The side of {} is open	{} の側面は開放されています
 The standard {} has a template of this name: choose another name	規格 {} にこの名前のテンプレートがあります。別の名前を選んでください
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存の状態はステータスバーとプロジェクトサーバーのペインに表示されます: 保存済み、未保存、保存中、サーバー待ち、失敗、一部保存。ローカル復元コピーは別に保持されますが、プロジェクトサーバーへの保存ではありません。
 The states of the devices and the values at the probes over the time of the simulation	シミュレーション時間に沿ったデバイスの状態と測定点の値
+The status bar counts the coordinates in steps of the grid instead of mm	ステータスバーは座標を mm ではなくグリッドの刻みで数えます
+The step of the arrow keys that move the selection: the grid size or a step of its own	選択範囲を動かす矢印キーの増分：グリッドサイズまたは独自の値
 The symbol is no longer in the library	シンボルはもうライブラリにありません
 The symbol is placed in the project	シンボルはプロジェクト内で使用されています
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	システムがウィンドウの位置を通知しません。ページの右クリック メニュー › プロジェクトへコピー でコピーしてください。
@@ -2750,7 +2787,7 @@ Two fingers	2 本指
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	2 枚の扉板、それぞれ外側の端にヒンジ。扉上の機器は中心の下にある扉板と一緒に動きます
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	ここで2本の接続線が直角に交わる必要があります。自動接続が有効なとき、その側に向き合う接続点がここへ配線されます。
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	ステータスバーにエディターまたはプラグインのコマンドを名前または短いエイリアス (l 線、rec 四角形、sa 保存) で入力して Enter キーを押します
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	点を入力して Enter キーを押します: x y (mm)、最後の点からの相対位置 @dx dy、または @長さ<角度 (度)。現在のツールでのクリックと同じように動作します
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	点を入力して Enter：基点からの x y（mm）、前の点からの @dx dy、@長さ<角度（度）またはページ上の !x y；現在のツールのクリックと同じ働き
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V、I {} A、{} kWp
 UI scale	UI の拡大率
 Understood	了解
@@ -2770,6 +2807,7 @@ Update part links from Vault items	Vault アイテムから部品リンクを更
 Update report blocks	レポートブロックを更新
 Update {} changed macros	変更された {} 個のマクロを更新
 Updates	更新
+Updates are looked for at every start of this installation ({})	このインストールでは起動のたびに更新を確認します（{}）
 Updates the project parts with the current database data	プロジェクト部品をデータベースの最新データで更新します
 Upgrade	変換
 Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.	{} をファイル形式 {} から {} に変換しますか? 保存すると元のファイルが上書きされます: バックアップは保持されません。
@@ -2822,7 +2860,9 @@ Vertical position	垂直位置
 Vertically	垂直方向
 Via:	経由:
 View	表示
+View back	前のビュー
 View buttons	表示ボタン
+View forward	次のビュー
 View {}	ビュー {}
 Visible	表示
 Voltage (line to line)	電圧 (線間)
@@ -2861,6 +2901,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D ビューで屋根をクリックした位置
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	デバイスの構造の由来: シンボル周囲の構造と等しいアスペクトは継承され、構造ボックスへの出し入れに追従します。その他のアスペクトはデバイス固有のもので、変わりません。
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	電線の始点と終点: 部品データの接続ポイント、機能テンプレートから生成された接続ポイント、または一致する接続ポイントがない場合はデバイスの中心
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	ツールが点を待っている間：mm で基点からの x y、前の点からの @dx dy または @長さ<角度、ページ上の !x y を入力；クリックと同じ働き
 Who created the project on the project server and when; not the drawing author below	プロジェクトサーバーでプロジェクトを作成したユーザーと日時。下の図面作成者ではありません
 Whole building	建物全体
 Whole line-up	列全体
@@ -2983,6 +3024,7 @@ from the parts	部品から
 horizontal	水平
 if	条件
 inherited	継承
+inherited from region {}	領域 {} から継承
 inherited from structure box {}	構造ボックス {} から継承
 inherited from the page	ページから継承
 inherited: {}	継承: {}
@@ -3032,6 +3074,7 @@ value set…	値セット…
 vertical	垂直
 with bus cables	バスケーブル付き
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	基点からの x y · 前の点からの @dx dy または @長さ<角度 · ページ上の !x y（常に mm、グリッド単位でも同じ。反時計回りの度） · 空の欄で Enter を押すと図形を終了
 {}   {} m east, {} m north of the reference point	{}   基準点から東へ {} m、北へ {} m
 {}  (door)	{}  (扉)
 {}  (free)	{}  (空き)
@@ -3180,6 +3223,9 @@ x y	x y
 {} objects pasted	{} 個のオブジェクトを貼り付けました
 {} objects selected	{} 個のオブジェクトを選択
 {} objects, {} pages	オブジェクト {} 個、ページ {} 個
+{} of the last session is gone.	前回のセッションの {} はもうありません。
+{} of the last session is gone; OpenECraft starts without a project.	前回のセッションの {} はもうありません。OpenECraft はプロジェクトなしで起動します。
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	前回のセッションの {} はもうありません。未保存の変更は開いたままで、保存時に保存先を確認します。
 {} of {} approvals	{} / {} 件の承認
 {} of {} connections numbered	{} / {} 件の接続に番号を付けました
 {} of {} enclosures	{1} 個中 {0} 個のエンクロージャー

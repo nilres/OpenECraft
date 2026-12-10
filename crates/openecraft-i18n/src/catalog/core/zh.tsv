@@ -18,6 +18,8 @@
 7 · Revisions, review and change requests	7 · 修订、审查和变更请求
 8 · Control cabinets in a line-up	8 · 并柜排列的控制柜
 9 · Electrical room	9 · 电气室
+A corner of the region is no finite number	区域的一个角点不是有限数
+A corner of the region lies more than {} mm from the origin	区域的一个角点距原点超过 {} mm
 A device tag must not be empty	设备标识不能为空
 A harness or a cable accessory shows a tag other than the name of its device	线束或电缆附件显示的标识符与其设备名称不同
 A let line is a variable, not an element	let 行是变量，不是元素
@@ -27,6 +29,9 @@ A name expected instead of {}	此处应为名称，而不是 {}
 A pipe run turns at right angles	管道走线只能直角转弯
 A plot boundary has at least three corners	场地边界至少有三个角点
 A port cannot be connected to itself	端口不能连接到自身
+A region cannot belong to a model option	区域不能属于模型选项
+A region has at most {} corners	区域最多有 {} 个角点
+A region needs at least 3 corners	区域至少需要 3 个角点
 A room goes before or after another room	房间只能移到另一个房间之前或之后
 A section number consists of letters and digits and does not start with 0	分节号由字母和数字组成，且不以 0 开头
 A section number must not be empty or contain a dot	分节号不能为空，也不能包含点
@@ -1104,7 +1109,6 @@ No reference drawing {} on the page	页上没有参考图纸 {}
 No routed wire, cable or tube {}	没有已布线的导线、电缆或管子 {}
 No segment template named {}	没有名为 {} 的规划段模板
 No subproject {}	子项目 {} 不存在
-No such object: {}	对象不存在：{}
 No such page or level	没有这样的页或楼层
 No such reference drawing on the page	页上没有这样的参考图纸
 No surge protective device at the supply (IEC 60364-4-44)	电源进线处没有浪涌保护器 (IEC 60364-4-44)
@@ -1253,7 +1257,6 @@ Page / column (3.4.1)	页 / 列 (3.4.1)
 Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
-Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
 Page number	页码
 Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
@@ -1264,6 +1267,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	页 {} �
 Page {} is released: it cannot be changed	页 {} 已发布：无法更改
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	页 {}：页、结构框或区域的结构标识符指向文件中缺少的行 {}：请重新设置
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
 Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
@@ -1499,6 +1503,14 @@ Redline	红线
 Redundancy	冗余
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	参考图纸（名称或 ID）：包含它的页，使用该页的坐标，供其他专业作为外部参照引入
 Reference to another page	到其他页的引用
+Region	区域
+Region {} and structure box {} on page {} overlap without one lying inside the other	区域 {} 和结构框 {}（页 {}）重叠，但二者互不包含
+Region {} on page {} encloses no area	区域 {}（页 {}）不包围任何面积
+Region {} on page {} has a corner more than {} mm from the origin	区域 {}（页 {}）有一个角点距原点超过 {} mm
+Region {} on page {} has a corner that is no finite number	区域 {}（页 {}）有一个角点不是有限数
+Region {} on page {} has fewer than 3 corners	区域 {}（页 {}）少于 3 个角点
+Region {} on page {} has more than {} corners	区域 {}（页 {}）多于 {} 个角点
+Regions {} and {} on page {} overlap without one lying inside the other	区域 {} 和 {}（页 {}）重叠，但二者互不包含
 Relay / contactor coil	继电器 / 接触器线圈
 Relay coil (NFPA)	继电器线圈 (NFPA)
 Relay coil K (GOST)	继电器线圈 K (GOST)
@@ -1519,6 +1531,7 @@ Relays, contactors	继电器、接触器
 Released pages cannot be deleted	无法删除已发布页
 Remote I/O	分布式 I/O
 Remote I/O {} has no controller	分布式 I/O {} 没有控制器
+Reopen the last project at start	启动时重新打开上一个项目
 Replace needs the text to find	替换需要提供要查找的文本
 Replacement part number	替换部件编号
 Report form	报表表单
@@ -1887,6 +1900,9 @@ The next free id is already in use	下一个空闲 ID 已被占用
 The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
 The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
+The outline of region {} on page {} crosses itself	区域 {}（页 {}）的轮廓自相交
+The outline of the region crosses itself	区域的轮廓自相交
+The outline of the region encloses no area	区域的轮廓没有围成面积
 The page has no ID	页面没有 ID
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
@@ -2284,11 +2300,13 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} 是此计算机的设置：请在 设置 › 启动时 中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中
 {} is damaged: {}	{} 已损坏：{}
 {} is declared twice	{} 声明了两次
 {} is defined twice	{} 被定义了两次
+{} is inside the region {} but has another structure	{} 位于区域 {} 内，但结构不同
 {} is neither the protective device nor a device of the circuit of {}	{} 既不是保护设备，也不是 {} 回路中的设备
 {} is no ID: an ID is a whole number of a client and a counter	{} 不是 ID：ID 是由客户端和计数器组成的整数
 {} is no cabinet: only cabinets have mounting planes	{} 不是机柜：只有机柜有安装平面
@@ -2311,8 +2329,9 @@ yellow	黄色
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} 对 {} 的选择性仅达到 {} A（短路电流 {} A）
 {} is used already	{} 已被使用
 {} is used before it is defined	{} 在定义之前被使用
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} 保留其结构：其主功能位于不同的结构框中 ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} 保留其结构：其主功能位于不同的结构框或区域中 ({})
 {} keeps its structure: {} exists already	{} 保留其结构：{} 已存在
+{} lies on the common edge of the regions {} and {}, which give it different values	{} 位于区域 {} 和 {} 的公共边上，它们给出不同的值
 {} lies outside page {}	{} 位于页面 {} 之外
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} 个安装标记属于已不存在的元件
@@ -2325,6 +2344,7 @@ yellow	黄色
 {} planned devices are not in the schematic yet	{} 个已规划设备尚未在原理图中
 {} poles	{} 极
 {} protective devices of the mains have no breaking capacity data	{} 个电网保护设备没有分断能力数据
+{} regions were left out: a region cannot belong to a model option	已省略 {} 个区域：区域不能属于模型选项
 {} report references converted to report names	已将 {} 个报表引用转换为报表名称
 {} rooms, doors and devices of floor plans that found no place in the layout	平面图中有 {} 个房间、门和设备在布局空间中没有位置
 {} s	{} s

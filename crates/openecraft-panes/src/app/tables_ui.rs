@@ -80,7 +80,8 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
     let prop_columns = tables::property_columns(&session.prj, kind, &st.units);
     let total = columns.len() + prop_columns.len();
     let name_of = |c: usize| -> String { columns.get(c).map_or_else(|| prop_columns[c - columns.len()].name.clone(), |col| tr(col.name).to_string()) };
-    let editable: Vec<usize> = (0..total).filter(|&c| columns.get(c).is_none_or(|col| col.editable)).collect();
+    let column_editable = |c: usize| columns.get(c).map_or_else(|| prop_columns.get(c - columns.len()).is_some_and(|p| p.editable), |col| col.editable);
+    let editable: Vec<usize> = (0..total).filter(|&c| column_editable(c)).collect();
     if !editable.contains(&st.column) {
         st.column = editable[0];
     }
@@ -163,7 +164,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
                         }
                     }
                     for (c, cell) in r.cells.iter().enumerate() {
-                        if !columns.get(c).is_none_or(|col| col.editable) || r.locked {
+                        if !column_editable(c) || r.locked {
                             ui.label(cell.replace('\n', " "));
                             continue;
                         }

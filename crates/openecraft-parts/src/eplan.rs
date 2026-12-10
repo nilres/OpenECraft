@@ -79,9 +79,9 @@ fn attr<'a>(el: &'a Element, name: &str) -> Option<&'a str> {
     el.attributes.iter().find(|(k, _)| k.eq_ignore_ascii_case(name)).map(|(_, v)| v.as_str()).filter(|v| !v.trim().is_empty())
 }
 
-/// A number written by EPLAN (`45`, `45.5`, `45,5`); 0 if there is none.
+/// A number written by EPLAN (`45`, `45.5`, `45,5`); 0 if there is none or it is no finite number (`NaN`, `inf`).
 fn num(v: Option<&str>) -> f32 {
-    v.map(|s| s.trim().replace(',', ".")).and_then(|s| s.parse().ok()).unwrap_or(0.0)
+    v.map(|s| s.trim().replace(',', ".")).and_then(|s| s.parse::<f32>().ok()).filter(|v| v.is_finite()).unwrap_or(0.0)
 }
 
 /// Designation of a connection point, with its plug if it has one (`X10.1`).

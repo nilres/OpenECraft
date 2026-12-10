@@ -615,3 +615,23 @@ fn a_renumbering_of_many_devices_in_one_step_binds_every_symbol_and_is_undone() 
     h.redo(&mut prj);
     assert_eq!(tags(&prj), tags(&renumbered));
 }
+
+#[test]
+fn undo_of_another_clients_step_under_a_protection_is_refused() {
+    use openecraft_core::model::protection::{Source, SET_PROTECTION};
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut h = History::new(&prj);
+    prj.pages[0].name.push_str(" (edited)");
+    assert!(h.track(&prj, true));
+    let edited = prj.clone();
+    // Another client protects the page: the protection is in the committed project, not in this client's steps.
+    let id = prj.pages[0].id;
+    prj.protection.objects.insert(id, Source::Manual);
+    let me = h.client;
+    h.client = ClientId(7);
+    assert!(h.track_as(&prj, true, SET_PROTECTION));
+    h.client = me;
+    let reason = h.undo(&mut prj);
+    assert!(reason.is_some_and(|r| r.contains("protected")));
+    assert_eq!(prj.pages[0], edited.pages[0]);
+}

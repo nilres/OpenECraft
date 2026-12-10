@@ -78,7 +78,12 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                         { "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }], "notes": true },
                         { "name": "plain_file", "extensions": ["pln"] },
                     ],
+                    "mergers": [{ "name": "erp_list", "title": "ERP list", "extensions": ["erp"], "params": [{ "name": "system", "kind": "str", "required": false }] }],
                 }),
+                ("merge", _) => {
+                    let text = String::from_utf8(openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap()).unwrap();
+                    json!({ "system": req["params"]["system"].as_str().unwrap_or("erp"), "records": [{ "foreign": "1", "key": text, "fields": { "part": "3RT2015" } }] })
+                }
                 ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
                 ("command", _) => {
                     let mut prj = req["project"].clone();
@@ -569,4 +574,57 @@ fn the_manual_order_stays_after_a_plugin_command() {
     r.unwrap();
     assert!(seen[0]["entries"].as_array().unwrap().iter().any(|e| e.get("sort_key").is_some()), "plugins get the keys");
     assert_eq!(order(&prj), before);
+}
+
+#[test]
+fn external_exporters_declare_their_characters_and_list_the_changed_names() {
+    let info = Info { id: "tags".into(), name: Text::Owned("Tags".into()), version: "1".into(), description: Text::Owned(String::new()) };
+    let plugin = External::new(
+        info,
+        Arc::new(|req: &Value| {
+            Ok(match (req["method"].as_str().unwrap(), req["name"].as_str()) {
+                ("describe", _) => json!({ "exporters": [
+                    { "name": "tag_list", "extension": "txt", "accepts": { "extra": "_", "max_len": 8 } },
+                    { "name": "plain_list", "extension": "txt" }
+                ] }),
+                ("export", Some("tag_list")) => json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }),
+                _ => json!({ "content": "Motor 1\n" }),
+            })
+        }),
+    );
+    let mut p = Plugins::default();
+    p.add(&plugin, Origin::External("tags".into())).unwrap();
+    let prj = openecraft_core::model::Project::default();
+    let an = Analysis::build(&prj);
+    let e = p.exporter("tag_list").unwrap();
+    assert_eq!(e.accepts.as_ref().map(|c| (c.max_len, c.replacement)), Some((Some(8), '_')));
+    let out = (e.run)(&prj, &an, &Args(&Map::new())).unwrap();
+    assert_eq!(out.changed, [crate::Changed { from: "Motor 1".into(), to: "Motor_1".into() }]);
+    let plain = p.exporter("plain_list").unwrap();
+    assert!(plain.accepts.is_none());
+    assert!((plain.run)(&prj, &an, &Args(&Map::new())).unwrap().changed.is_empty());
+    // The command line and MCP list both: the content with the changed names.
+    let args = json!({ "format": "tag_list" }).as_object().unwrap().clone();
+    let answer = crate::output::find("export").unwrap();
+    let mut files = crate::output::NoFiles;
+    let mut prj = prj;
+    let got = (answer.run)(&p, Some(&mut prj), &Args(&args), &mut files).unwrap();
+    assert_eq!(got, json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }));
+    let plain_args = json!({ "format": "plain_list" }).as_object().unwrap().clone();
+    assert_eq!((answer.run)(&p, Some(&mut prj), &Args(&plain_args), &mut files).unwrap(), json!("Motor 1\n"));
+}
+
+#[test]
+fn external_plugins_import_into_the_open_project() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    let merger = p.merger_for("list.ERP").unwrap();
+    assert_eq!(merger.name, "erp_list");
+    let options = json!({ "system": "sap" }).as_object().unwrap().clone();
+    let incoming = (merger.run)(b"-K1", &Args(&options)).unwrap();
+    assert_eq!(log.lock().unwrap().last().unwrap()["method"], "merge");
+    assert_eq!((incoming.system.as_str(), incoming.records[0].key.as_str(), incoming.records[0].fields["part"].as_str()), ("sap", "-K1", "3RT2015"));
+    let proposal = openecraft_core::interchange::propose(&demo_project(), &incoming).unwrap();
+    assert_eq!(proposal.rows.len(), 1);
 }

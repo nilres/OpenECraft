@@ -273,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hakuehdot, esim. compa
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Hakee Vaultin nimikkeitä (numero, otsikko, revisio, elinkaaren tila, osanumero)
 Segment path (default: all segments)	Segmentin polku (oletus: kaikki segmentit)
 Server URL, e.g. http://127.0.0.1:8090	Palvelimen URL, esim. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen, paitsi tämän tietokoneen asetuksissa
 Sets the parts server (URL and access token, or user and password) and shows its state	Asettaa osapalvelimen (URL ja käyttöoikeustokeni tai käyttäjä ja salasana) ja näyttää sen tilan
 Settings scheme file (JSON)	Asetusskeematiedosto (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Näyttää projektikansion tai jaetun projektin tiedoston ja jokaisen objektitunnuksen perässä sen nimen (laitteen ja kaapelin tunnus, sivun nimi, johdon numero, rakennetunnus)

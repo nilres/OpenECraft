@@ -300,11 +300,123 @@ fn terminal_clamps_go_by_the_place_of_their_pins() {
     assert_eq!((0..2).map(|p| clamp_name(&two, p)).collect::<Vec<_>>(), ["1", "2"]);
 }
 
+/// A device with an accessory whose number holds a placeholder the template does not define: it fits none of the
+/// device's parts.
+fn with_a_loose_accessory(prj: &mut Project) {
+    let number = "ZZ.ACC-{size}";
+    prj.parts.push(openecraft_core::parts::Part { number: number.into(), accessory: true, ..Default::default() });
+    prj.devices.entry("-ZZ-F1".into()).or_default().parts.push(openecraft_core::model::PartRef { number: number.into(), count: 1, total: false });
+}
+
+/// The template defines the placeholder of [`with_a_loose_accessory`]: the accessory is not reported.
+fn with_the_placeholder_defined(prj: &mut Project) {
+    prj.template.parameters.push(openecraft_core::model::project_template::TemplateParameter { name: "size".into(), ..Default::default() });
+}
+
+/// The pins of the plug `-X11`, as (page, symbol).
+fn pins_of_x11(prj: &Project) -> Vec<(usize, usize)> {
+    prj.pages.iter().enumerate().flat_map(|(pi, p)| p.symbols.iter().enumerate().filter(|(_, s)| s.tag == "-X11").map(move |(si, _)| (pi, si))).collect()
+}
+
+fn with_a_pin_placed_twice(prj: &mut Project) {
+    let (pi, si) = pins_of_x11(prj)[0];
+    let mut pin = prj.pages[pi].symbols[si].clone();
+    pin.id = prj.new_id();
+    prj.pages[pi].symbols.push(pin);
+}
+
+fn with_a_pin_the_part_lacks(prj: &mut Project) {
+    let (pi, si) = pins_of_x11(prj)[1];
+    prj.pages[pi].symbols[si].label = "99".into();
+}
+
+/// The first busbar system with the bars 30 mm apart instead of 60: the devices on it do not fit.
+fn with_busbars_apart(prj: &mut Project) {
+    let bar = prj.layout.enclosures.iter_mut().flat_map(|e| e.items.iter_mut()).find(|i| i.kind == openecraft_core::panel::ItemKind::Busbar).unwrap();
+    (bar.y, bar.h) = (bar.y + 30.0, 90.0);
+}
+
+fn with_separated_cabinets(prj: &mut Project) {
+    prj.layout.enclosures.iter_mut().for_each(|e| e.separation = Some(openecraft_core::model::panel::Separation::Form4b));
+}
+
+/// Four partitions in the cabinets: their temperature rise cannot be calculated.
+fn with_partitioned_cabinets(prj: &mut Project) {
+    prj.layout.enclosures.iter_mut().for_each(|e| e.climate.partitions = 4);
+}
+
+fn with_a_supply_that_is_too_small(prj: &mut Project) {
+    prj.electrical.supply.rated_current = 0.1;
+}
+
+fn with_a_potential_defined_twice(prj: &mut Project) {
+    let def = openecraft_core::model::potentials::PotentialDef { name: "ZZ".into(), ..Default::default() };
+    prj.potentials.extend([def.clone(), def]);
+}
+
+/// Examples with what none has for the checks of the busbars, the separation, the temperature rise, the plugs, the
+/// connectors and the accessories.
+fn with_what_the_checks_of_the_layout_and_the_plugs_find() -> Vec<(String, Project)> {
+    let mut cabinets = openecraft_core::sample::example("building_services").unwrap();
+    [with_busbars_apart, with_separated_cabinets, with_partitioned_cabinets].iter().for_each(|edit| edit(&mut cabinets));
+    let mut plugs = openecraft_core::sample::example("connector_handling").unwrap();
+    [with_a_pin_placed_twice, with_a_pin_the_part_lacks, with_a_loose_accessory].iter().for_each(|edit| edit(&mut plugs));
+    vec![("building services with busbars apart and separated, partitioned cabinets".into(), cabinets), ("connector handling with a pin twice, a pin the part lacks and a loose accessory".into(), plugs)]
+}
+
+#[test]
+fn the_checks_of_the_layout_the_plugs_and_the_loads_are_kept_by_an_unrelated_edit_and_run_again_after_an_edit_of_what_they_read() {
+    use openecraft_core::sample::{demo_project, example};
+    // Each check with a project that has none of its issues and the edits of what it reads that make them, one after the
+    // other.
+    let cases: Vec<(&str, Project, Vec<Edit>)> = vec![
+        ("accessories", demo_project(), vec![with_a_loose_accessory, with_the_placeholder_defined]),
+        ("busbars", example("building_services").unwrap(), vec![with_busbars_apart]),
+        ("potentials", demo_project(), vec![with_a_potential_defined_twice]),
+        ("plugs", example("connector_handling").unwrap(), vec![with_a_pin_placed_twice]),
+        ("connectors", example("connector_handling").unwrap(), vec![with_a_pin_the_part_lacks]),
+        ("temperature_rise", example("building_services").unwrap(), vec![with_partitioned_cabinets]),
+        ("separation", example("building_services").unwrap(), vec![with_separated_cabinets]),
+        ("loads", example("star_delta_starter").unwrap(), vec![with_a_supply_that_is_too_small]),
+    ];
+    let all = builtin();
+    for (name, mut prj, edits) in cases {
+        let check = all.iter().find(|c| c.name == name).unwrap();
+        assert!(matches!(&check.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty()), "{name} declares its areas");
+        let mut cache = openecraft_core::analysis::QueryDb::default();
+        let first = ask(&mut cache, check, &prj);
+        let ran = cache.checks_mut().recomputed();
+        // The project info, the revisions, the report blocks and the counter of ids are not read.
+        prj.info.name.push('x');
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        assert_eq!(ask(&mut cache, check, &prj), first, "{name}");
+        assert_eq!(cache.checks_mut().recomputed(), ran, "{name}: nothing it reads changed");
+        let (mut before, mut ran) = (first, ran);
+        for edit in edits {
+            edit(&mut prj);
+            let found = ask(&mut cache, check, &prj);
+            assert_ne!(found, before, "{name}: the edit changes its issues");
+            assert_eq!(cache.checks_mut().recomputed(), ran + 1, "{name}: computed again");
+            (before, ran) = (found, ran + 1);
+        }
+    }
+}
+
 /// The functions of the checks that declare their areas, on the whole project (as they ran when they read
 /// everything).
 fn on_the_whole_project(name: &str, prj: &Project, an: &Analysis) -> Vec<Issue> {
     match name {
         "devices" => check(prj, &an.index, &an.netlist),
+        "accessories" => check_accessories(prj, &an.index),
+        "busbars" => openecraft_core::panel::busbars::problems(prj, &an.netlist),
+        "potentials" => check_potentials(prj, &an.netlist, &an.open),
+        "plugs" => openecraft_core::plugs::problems(prj).into_iter().map(|(message, target)| Issue::plain(Severity::Warning, message, target)).collect(),
+        "connectors" => openecraft_core::pinout::problems(prj),
+        "temperature_rise" => openecraft_core::climate::rise::problems(prj),
+        "separation" => openecraft_core::panel::separation::problems(prj, &an.netlist),
+        "loads" => openecraft_core::loads::problems(prj, &an.netlist),
         "single_line" => openecraft_core::singleline::problems(prj, &an.index, &an.netlist).into_iter().map(|(severity, message, target)| Issue::plain(severity, message, target)).collect(),
         "twin_ferrules" => check_twin_ferrules(prj, &an.ends),
         "open_wire_ends" => check_open_wire_ends(prj),
@@ -357,9 +469,12 @@ fn odd_demo() -> Project {
     odd
 }
 
-/// The examples, the demo, a small benchmark project and the demo with what no example has.
+/// The examples, the projects of [`with_what_the_checks_of_the_layout_and_the_plugs_find`] (bars apart, separated and
+/// partitioned cabinets, a pin placed twice, a pin the part lacks and a loose accessory), the demo, a small benchmark
+/// project and the demo with what no example has.
 fn projects() -> Vec<(String, Project)> {
     let mut all: Vec<(String, Project)> = openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())).collect();
+    all.extend(with_what_the_checks_of_the_layout_and_the_plugs_find());
     all.push(("demo".into(), demo_project()));
     all.push(("benchmark".into(), openecraft_core::sample::bench_project(30, 1)));
     all.push(("demo with what no example has".into(), odd_demo()));
@@ -370,7 +485,7 @@ fn projects() -> Vec<(String, Project)> {
 fn the_checks_that_declare_their_areas_find_what_they_found_on_the_whole_project() {
     let declared: Vec<Check> = builtin().into_iter().filter(|c| matches!(&c.reads, openecraft_core::ext::Reads::Declared(d) if !d.areas.is_empty())).collect();
     let names: Vec<&str> = declared.iter().map(|c| c.name.as_str()).collect();
-    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware"] {
+    for name in ["twin_ferrules", "structure", "devices", "single_line", "fluid_and_process", "open_wire_ends", "wires", "terminal_strips_and_plc", "letter_codes", "plc_hardware", "accessories", "busbars", "potentials", "plugs", "connectors", "temperature_rise", "separation", "loads"] {
         assert!(names.contains(&name), "{name} declares its areas");
     }
     let mut found: BTreeMap<String, usize> = BTreeMap::new();
@@ -545,4 +660,18 @@ fn the_declared_fluid_and_process_check_gives_the_issues_of_the_full_project() {
         found += full.len();
     }
     assert!(found > 0);
+}
+
+#[test]
+fn a_foreign_key_of_a_deleted_object_is_reported() {
+    let mut prj = Project::default();
+    let page = prj.pages[0].id;
+    prj.foreign_keys.put("eplan", "P1", Some(page));
+    assert!(foreign_keys_without_object(&prj).is_empty());
+    prj.foreign_keys.put("eplan", "P9", Some(999_999));
+    let keys = foreign_keys_without_object(&prj);
+    assert_eq!(keys, [("eplan".to_string(), "P9".to_string(), 999_999)]);
+    let issues = check_foreign_keys(&keys);
+    assert_eq!(issues.len(), 1);
+    assert!(issues[0].message().contains("P9"));
 }

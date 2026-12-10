@@ -191,8 +191,8 @@ fn id_and_text_agree_after_every_step_of_a_random_run() {
                 }
                 prj.sync_device_ids();
             }
-            6 | 7 => history.undo(&mut prj),
-            _ => history.redo(&mut prj),
+            6 | 7 => _ = history.undo(&mut prj),
+            _ => _ = history.redo(&mut prj),
         }
         assert!(prj.refs_agree().0, "after step {step}");
         history.track(&prj, true);
@@ -713,8 +713,8 @@ fn id_and_text_of_cables_agree_after_every_step_of_a_random_run() {
                     openecraft_core::ops::rename_device(&mut prj, &old, &new);
                 }
             }
-            8 | 9 => history.undo(&mut prj),
-            _ => history.redo(&mut prj),
+            8 | 9 => _ = history.undo(&mut prj),
+            _ => _ = history.redo(&mut prj),
         }
         assert!(all_agree(&prj), "after step {step}");
         history.track(&prj, true);
@@ -1035,8 +1035,8 @@ fn id_and_text_of_the_layout_agree_after_every_step_of_a_random_run() {
                 prj.layout.enclosures[0].items[i].tag = format!("-QD{step}");
                 prj.sync_device_ids();
             }
-            7..=8 => history.undo(&mut prj),
-            _ => history.redo(&mut prj),
+            7..=8 => _ = history.undo(&mut prj),
+            _ => _ = history.redo(&mut prj),
         }
         assert!(all_three_agree(&prj), "after step {step}");
         history.track(&prj, true);
@@ -1362,8 +1362,8 @@ fn id_and_text_of_the_harnesses_agree_after_every_step_of_a_random_run() {
                 prj.harnesses[0].ends[0].device = format!("-HD{step}");
                 prj.sync_device_ids();
             }
-            7 | 8 => history.undo(&mut prj),
-            9 | 10 => history.redo(&mut prj),
+            7 | 8 => _ = history.undo(&mut prj),
+            9 | 10 => _ = history.redo(&mut prj),
             _ => {
                 let mut names = prj.names.clone();
                 let old = tags[next() % tags.len()].clone();

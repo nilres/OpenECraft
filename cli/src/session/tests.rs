@@ -71,7 +71,7 @@ fn a_save_keeps_the_changes_another_program_made_to_a_split_project() {
     theirs.save(None).unwrap();
 
     mine.legacy_mut().unwrap().pages[2].description = "Mine".into();
-    mine.commit();
+    mine.commit("").unwrap();
     mine.save(None).unwrap();
     // Both changes are in the folder and in the project.
     let pages = &mine.project().unwrap().pages;
@@ -118,9 +118,9 @@ fn every_commit_is_one_undo_step() {
     s.replace(Project::default(), None);
     assert!(!s.can_undo());
     s.legacy_mut().unwrap().info.name = "A".into();
-    s.commit();
+    s.commit("").unwrap();
     s.legacy_mut().unwrap().info.name = "B".into();
-    s.commit();
+    s.commit("").unwrap();
     assert!(s.undo().unwrap());
     assert_eq!(s.project().unwrap().info.name, "A");
     assert!(s.undo().unwrap());
@@ -185,7 +185,7 @@ fn a_project_folder_takes_every_command_without_a_save() {
         other.project().unwrap().info.name.clone()
     };
     s.legacy_mut().unwrap().info.name = "Changed".into();
-    s.commit();
+    s.commit("").unwrap();
     assert!(!s.unsaved(), "written by the commit, no save_project");
     assert_eq!(name(&file), "Changed");
     assert!(s.undo().unwrap());
@@ -203,7 +203,7 @@ fn a_file_project_stays_unsaved_after_a_commit() {
     let file = dir.join("a.oec");
     s.save(Some(file.to_str().unwrap())).unwrap();
     s.legacy_mut().unwrap().info.name = "Changed".into();
-    s.commit();
+    s.commit("").unwrap();
     assert!(s.unsaved());
 }
 
@@ -307,6 +307,22 @@ fn the_project_option_reads_an_older_format_but_does_not_write_it() {
     assert!(e.contains("convert_project") && !e.contains("with upgrade"), "{e}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
     assert!(!dir.join("old.oec.format0.bak").exists());
+}
+
+#[test]
+fn a_tool_that_changes_a_protected_page_is_refused_and_changes_nothing() {
+    let mut s = session();
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.pages[0].id;
+    prj.protection.objects.insert(id, openecraft_core::model::protection::Source::Manual);
+    s.replace(prj, None);
+    let before = s.project().unwrap().clone();
+    s.legacy_mut().unwrap().pages.remove(0);
+    assert!(s.commit("insert_subproject").unwrap_err().contains("protected"));
+    assert_eq!(s.project().unwrap(), &before);
+    assert!(!s.can_undo());
+    assert!(s.edit("rename", |p| p.pages[0].name.push('!')).is_err());
+    assert_eq!(s.project().unwrap(), &before);
 }
 
 #[test]

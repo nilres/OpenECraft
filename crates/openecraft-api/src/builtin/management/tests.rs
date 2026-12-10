@@ -24,6 +24,41 @@ fn the_management_commands_make_typed_steps_that_undo() {
 }
 
 #[test]
+fn compress_project_lists_first_and_is_one_undo_step() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    prj.parts.push(openecraft_core::model::Part { number: "OLD-1".into(), ..Default::default() });
+    prj.languages.dictionary.insert("Old text".into(), Default::default());
+    prj.structures.define(openecraft_core::structure::Aspect::Location, "SPARE", "");
+    prj.property_db.schemes.push(openecraft_core::model::props::Scheme { name: "Unused".into(), ..Default::default() });
+    prj.property_rows.set(0, openecraft_core::model::properties::PropId(0xFFFF_0001), 0, Some(openecraft_core::model::prop_value::PropValue::Text("x".into())));
+    let command = p.command("compress_project").unwrap().clone();
+    let mut listed = prj.clone();
+    let out = p.run(&command, &mut listed, json!({}).as_object().unwrap()).unwrap();
+    assert_eq!(listed, prj, "the dry run changes nothing");
+    assert_eq!((out["dry_run"].clone(), out["removed"]["parts"].clone(), out["removed"]["translations"].clone()), (json!(true), json!(["OLD-1"]), json!(["Old text"])));
+    let done = step(&p, &prj, "compress_project", json!({ "dry_run": false }), true, &[]);
+    assert_eq!((out["removed"]["structure"].clone(), out["removed"]["schemes"].clone(), out["unknown_values"].clone()), (json!(["+SPARE"]), json!(["Unused"]), json!(1)));
+    assert!(!done.parts.iter().any(|x| x.number == "OLD-1") && !done.languages.dictionary.contains_key("Old text"));
+    assert!(done.property_db.schemes.iter().all(|x| x.name != "Unused") && openecraft_core::properties::unknown_rows(&done) == 0);
+}
+
+#[test]
+fn remove_resolved_state_drops_messages_no_check_finds() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, mut prj) = setup();
+    let mut gone = openecraft_core::issue::Issue::plain(openecraft_core::issue::Severity::Warning, "solved long ago", None);
+    gone.check = openecraft_analysis::checks::builtin()[0].name.clone();
+    openecraft_core::checks::accept(&mut prj, &gone, true, "", "", "");
+    let mut theirs = gone.clone();
+    theirs.check = "some_plugin".into();
+    openecraft_core::checks::accept(&mut prj, &theirs, true, "", "", "");
+    let done = step(&p, &prj, "remove_resolved_state", json!({}), true, &[]);
+    assert_eq!(done.check_settings.accepted.len(), 1);
+    assert_eq!(done.check_settings.accepted[0].id, theirs.fingerprint());
+}
+
+#[test]
 fn the_management_reads_run_through_a_context_and_change_nothing() {
     use crate::builtin::step_testing::{attempt, Chain};
     let mut c = Chain::new(openecraft_core::sample::demo_project());

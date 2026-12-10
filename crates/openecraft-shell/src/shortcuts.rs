@@ -103,10 +103,10 @@ impl Action {
             Action::WireCorner => tr_const!("Toggle corner direction while drawing wires"),
             Action::Autoroute => tr_const!("Toggle routing around symbols (wire tool)"),
             Action::FinishPolyline => tr_const!("Finish a wire, polyline or polygon"),
-            Action::NudgeLeft => tr_const!("Move selection left by one grid step"),
-            Action::NudgeRight => tr_const!("Move selection right by one grid step"),
-            Action::NudgeUp => tr_const!("Move selection up by one grid step"),
-            Action::NudgeDown => tr_const!("Move selection down by one grid step"),
+            Action::NudgeLeft => tr_const!("Move selection left by one increment"),
+            Action::NudgeRight => tr_const!("Move selection right by one increment"),
+            Action::NudgeUp => tr_const!("Move selection up by one increment"),
+            Action::NudgeDown => tr_const!("Move selection down by one increment"),
             Action::NextRouting => tr_const!("Next routing of the connection symbol to place"),
             Action::FlyForward => tr_const!("Move ahead in the 3D view (held)"),
             Action::FlyBack => tr_const!("Move back in the 3D view (held)"),
@@ -260,6 +260,13 @@ impl Shortcut {
 
     pub fn pressed(&self, i: &InputState) -> bool {
         i.key_pressed(self.key) && self.held(i.modifiers)
+    }
+
+    /// A key a text field edits with (Ctrl or Alt with an arrow, Delete, Backspace,
+    /// Home or End: a word to the left, the next word, …): it stays with a text field
+    /// that has the keyboard.
+    pub fn edits_text(&self) -> bool {
+        (self.command || self.alt) && matches!(self.key, Key::ArrowLeft | Key::ArrowRight | Key::ArrowUp | Key::ArrowDown | Key::Delete | Key::Backspace | Key::Home | Key::End)
     }
 
     /// A key without Ctrl or Alt that the app only gives to the page (the others act

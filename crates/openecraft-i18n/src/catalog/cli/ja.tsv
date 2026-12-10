@@ -259,7 +259,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	検索条件 (例: com
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Vault のアイテム (番号、タイトル、リビジョン、ライフサイクル状態、部品番号) を検索します
 Segment path (default: all segments)	セグメントパス (既定: すべてのセグメント)
 Server URL, e.g. http://127.0.0.1:8090	サーバー URL (例: http://127.0.0.1:8090)
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます（このコンピューターの設定を除く）
 Sets the parts server (URL and access token, or user and password) and shows its state	部品サーバー (URL とアクセストークン、またはユーザーとパスワード) を設定し、その状態を表示します
 Settings scheme file (JSON)	設定スキームファイル (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	プロジェクトフォルダーまたは分割プロジェクトのファイルを、各オブジェクト ID の後にその名前を付けて表示します (デバイスとケーブルのタグ、ページ名、電線番号、構造の識別子)

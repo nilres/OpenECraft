@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisioner, granskning och ändringsbegäranden
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
+A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
+A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
@@ -30,6 +32,9 @@ A name expected instead of {}	Ett namn förväntas i stället för {}
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
+A region cannot belong to a model option	Ett område kan inte höra till ett modellalternativ
+A region has at most {} corners	Ett område har högst {} hörn
+A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Ingen referensritning {} på sidan
 No routed wire, cable or tube {}	Ingen dragen ledning, kabel eller rör {}
 No segment template named {}	Ingen segmentmall med namnet {}
 No subproject {}	Inget delprojekt {}
-No such object: {}	Inget sådant objekt: {}
 No such page or level	Ingen sådan sida eller våning
 No such reference drawing on the page	Ingen sådan referensritning på sidan
 No surge protective device at the supply (IEC 60364-4-44)	Inget överspänningsskydd vid matningen (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
-Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
 Page number	Sidnummer
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sidan {}
 Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sida {}: en strukturbeteckning för sidan, en strukturruta eller ett område anger rad {}, som saknas i filen: ange den igen
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
 Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
+Region	Område
+Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
+Region {} on page {} encloses no area	Området {} på sidan {} omsluter ingen yta
+Region {} on page {} has a corner more than {} mm from the origin	Området {} på sidan {} har ett hörn mer än {} mm från origo
+Region {} on page {} has a corner that is no finite number	Området {} på sidan {} har ett hörn som inte är ett ändligt tal
+Region {} on page {} has fewer than 3 corners	Området {} på sidan {} har färre än 3 hörn
+Region {} on page {} has more than {} corners	Området {} på sidan {} har mer än {} hörn
+Regions {} and {} on page {} overlap without one lying inside the other	Områdena {} och {} på sidan {} överlappar utan att det ena ligger i det andra
 Relay / contactor coil	Relä- / kontaktorspole
 Relay coil (NFPA)	Reläspole (NFPA)
 Relay coil K (GOST)	Reläspole K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Reläer, kontaktorer
 Released pages cannot be deleted	Frisläppta sidor kan inte tas bort
 Remote I/O	Distribuerad I/O
 Remote I/O {} has no controller	Distribuerad I/O {} har ingen styrenhet
+Reopen the last project at start	Öppna det senaste projektet igen vid start
 Replace needs the text to find	Ersätt behöver texten som ska sökas
 Replacement part number	Artikelnummer för ersättningsartikel
 Report form	Rapportformulär
@@ -1966,6 +1979,9 @@ The next free id is already in use	Nästa lediga ID används redan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
+The outline of region {} on page {} crosses itself	Konturen av området {} på sidan {} korsar sig själv
+The outline of the region crosses itself	Områdets kontur korsar sig själv
+The outline of the region encloses no area	Områdets kontur omsluter ingen yta
 The page has no ID	Sidan har inget ID
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
@@ -2375,11 +2391,13 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
+{} is inside the region {} but has another structure	{} ligger i området {} men har en annan struktur
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
 {} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
@@ -2402,8 +2420,9 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)
 {} is used already	{} används redan
 {} is used before it is defined	{} används innan det definieras
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor eller områden ({})
 {} keeps its structure: {} exists already	{} behåller sin struktur: {} finns redan
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligger på den gemensamma kanten mellan områdena {} och {}, som ger det olika värden
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
@@ -2416,6 +2435,7 @@ yellow	gul
 {} planned devices are not in the schematic yet	{} planerade apparater finns ännu inte i kretsschemat
 {} poles	{} poler
 {} protective devices of the mains have no breaking capacity data	{} skyddsdon i nätet saknar data om brytförmåga
+{} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, dörrar och apparater från planritningar som inte fick plats i monteringsutrymmet
 {} s	{} s

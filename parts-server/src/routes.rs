@@ -529,8 +529,7 @@ async fn accessories(State(state): State<AppState>, headers: HeaderMap, Path(num
     reader(&state, &headers)?;
     let store = store(&state);
     let part = part_of(&store, &number)?;
-    let (_, parts) = store.list(&PartQuery { brief: true, ..Default::default() })?;
-    Ok(Json(Accessories::of(&parts, &part)))
+    Ok(Json(store.accessories(&part)?))
 }
 
 async fn history(State(state): State<AppState>, headers: HeaderMap, Path(number): Path<String>) -> Result<Json<Vec<HistoryEntry>>> {

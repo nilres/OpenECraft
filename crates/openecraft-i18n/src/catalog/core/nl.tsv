@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisies, review en wijzigingsverzoeken
 8 · Control cabinets in a line-up	8 · Schakelkasten in een rij
 9 · Electrical room	9 · Elektrische ruimte
+A corner of the region is no finite number	Een hoek van het gebied is geen eindig getal
+A corner of the region lies more than {} mm from the origin	Een hoek van het gebied ligt meer dan {} mm van de oorsprong
 A device tag must not be empty	Een apparaatcode mag niet leeg zijn
 A harness or a cable accessory shows a tag other than the name of its device	Een kabelboom of kabeltoebehoren toont een andere aanduiding dan de naam van zijn apparaat
 A let line is a variable, not an element	Een let-regel is een variabele, geen element
@@ -30,6 +32,9 @@ A name expected instead of {}	In plaats van {} wordt een naam verwacht
 A pipe run turns at right angles	Een leidingtracé buigt haaks af
 A plot boundary has at least three corners	Een perceelgrens heeft minstens drie hoeken
 A port cannot be connected to itself	Een poort kan niet met zichzelf worden verbonden
+A region cannot belong to a model option	Een gebied kan niet bij een modeloptie horen
+A region has at most {} corners	Een gebied heeft hoogstens {} hoeken
+A region needs at least 3 corners	Een gebied heeft minstens 3 hoeken nodig
 A room goes before or after another room	Een ruimte gaat voor of na een andere ruimte
 A room needs at least four walls	Een ruimte heeft minstens vier wanden nodig
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Het opslaan van dit project is afgebroken voordat het klaar was. Open het project eenmaal in het desktopprogramma, dat het opslaan voltooit, en open het daarna hier opnieuw.
@@ -1155,7 +1160,6 @@ No reference drawing {} on the page	Geen referentietekening {} op de pagina
 No routed wire, cable or tube {}	Geen gelegde draad, kabel of buis {}
 No segment template named {}	Geen segmentsjabloon met de naam {}
 No subproject {}	Geen deelproject {}
-No such object: {}	Object bestaat niet: {}
 No such page or level	Geen zodanige pagina of dergelijk niveau
 No such reference drawing on the page	Geen zodanige referentietekening op de pagina
 No surge protective device at the supply (IEC 60364-4-44)	Geen overspanningsbeveiliging bij de voeding (IEC 60364-4-44)
@@ -1314,7 +1318,6 @@ Page / column (3.4.1)	Pagina / kolom (3.4.1)
 Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page name	Paginanaam
-Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page number	Paginanummer
 Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
@@ -1325,6 +1328,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Pagina {
 Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Pagina {}: een structuuraanduiding van de pagina, van een structuurkader of van een gebied verwijst naar rij {}, die in het bestand ontbreekt: stel deze opnieuw in
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
 Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
@@ -1565,6 +1569,14 @@ Redline	Redline
 Redundancy	Redundantie
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referentietekening (naam of id): de pagina die hem in haar coördinaten heeft, zodat het andere vakgebied hem als externe referentie overneemt
 Reference to another page	Verwijzing naar een andere pagina
+Region	Gebied
+Region {} and structure box {} on page {} overlap without one lying inside the other	Gebied {} en structuurkader {} op pagina {} overlappen zonder dat het ene in het andere ligt
+Region {} on page {} encloses no area	Gebied {} op pagina {} omsluit geen oppervlak
+Region {} on page {} has a corner more than {} mm from the origin	Gebied {} op pagina {} heeft een hoek meer dan {} mm van de oorsprong
+Region {} on page {} has a corner that is no finite number	Gebied {} op pagina {} heeft een hoek die geen eindig getal is
+Region {} on page {} has fewer than 3 corners	Gebied {} op pagina {} heeft minder dan 3 hoeken
+Region {} on page {} has more than {} corners	Gebied {} op pagina {} heeft meer dan {} hoeken
+Regions {} and {} on page {} overlap without one lying inside the other	De gebieden {} en {} op pagina {} overlappen zonder dat het ene in het andere ligt
 Relay / contactor coil	Relais- / magneetschakelaarspoel
 Relay coil (NFPA)	Relaisspoel (NFPA)
 Relay coil K (GOST)	Relaisspoel K (GOST)
@@ -1585,6 +1597,7 @@ Relays, contactors	Relais, magneetschakelaars
 Released pages cannot be deleted	Vrijgegeven pagina's kunnen niet worden verwijderd
 Remote I/O	Decentrale I/O
 Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
+Reopen the last project at start	Het laatste project bij het starten opnieuw openen
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
 Report form	Rapportformulier
@@ -1967,6 +1980,9 @@ The next free id is already in use	De volgende vrije ID is al in gebruik
 The operation journal cannot be written ({}): {}	Het bewerkingsjournaal kan niet worden geschreven ({}): {}
 The operation journal stopped: its lines are not written	Het bewerkingsjournaal is gestopt: de regels ervan worden niet geschreven
 The option needs a name	De optie heeft een naam nodig
+The outline of region {} on page {} crosses itself	De omtrek van gebied {} op pagina {} kruist zichzelf
+The outline of the region crosses itself	De omtrek van het gebied kruist zichzelf
+The outline of the region encloses no area	De omtrek van het gebied omsluit geen oppervlak
 The page has no ID	De pagina heeft geen ID
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
@@ -2376,11 +2392,13 @@ yellow	geel
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}
 {} is declared twice	{} is twee keer gedeclareerd
 {} is defined twice	{} is twee keer gedefinieerd
+{} is inside the region {} but has another structure	{} ligt in het gebied {} maar heeft een andere structuur
 {} is neither the protective device nor a device of the circuit of {}	{} is noch het beveiligingsapparaat noch een apparaat van de groep van {}
 {} is no ID: an ID is a whole number of a client and a counter	{} is geen ID: een ID is een geheel getal uit een client en een teller
 {} is no cabinet: only cabinets have mounting planes	{} is geen kast: alleen kasten hebben montagevlakken
@@ -2403,8 +2421,9 @@ yellow	geel
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} is selectief ten opzichte van {} tot slechts {} A (kortsluitstroom {} A)
 {} is used already	{} is al in gebruik
 {} is used before it is defined	{} wordt gebruikt voordat het is gedefinieerd
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behoudt zijn structuur: zijn hoofdfuncties liggen in verschillende structuurkaders of gebieden ({})
 {} keeps its structure: {} exists already	{} behoudt zijn structuur: {} bestaat al
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligt op de gemeenschappelijke rand van de gebieden {} en {}, die het verschillende waarden geven
 {} lies outside page {}	{} ligt buiten pagina {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} montagemarkeringen horen bij elementen die niet meer bestaan
@@ -2417,6 +2436,7 @@ yellow	geel
 {} planned devices are not in the schematic yet	{} geplande apparaten staan nog niet in het schema
 {} poles	{} polen
 {} protective devices of the mains have no breaking capacity data	{} beveiligingsapparaten van het net hebben geen gegevens over het uitschakelvermogen
+{} regions were left out: a region cannot belong to a model option	{} gebieden zijn weggelaten: een gebied kan niet bij een modeloptie horen
 {} report references converted to report names	{} rapportverwijzingen omgezet in rapportnamen
 {} rooms, doors and devices of floor plans that found no place in the layout	{} ruimtes, deuren en apparaten van plattegronden die geen plaats in de montageruimte vonden
 {} s	{} s

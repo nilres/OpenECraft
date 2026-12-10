@@ -295,3 +295,9 @@ fn clearance_holes_of_large_screws_stay_holes() {
     assert_eq!((md.holes.len(), md.hole_thread.as_str()), (2, "Ø13.5"), "M12 clearance holes");
     assert!(md.cutouts.is_empty());
 }
+
+#[test]
+fn eplan_numbers_that_are_not_finite_are_read_as_zero() {
+    assert_eq!(num(Some("45,5")), 45.5);
+    assert_eq!([num(Some("NaN")), num(Some("inf")), num(Some("-infinity")), num(None)], [0.0; 4]);
+}

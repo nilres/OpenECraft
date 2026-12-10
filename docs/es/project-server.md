@@ -205,7 +205,22 @@ Como contenedor: `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOK
 - *Archivo › Ajustes › Al iniciar* decide lo que abre el editor cuando se inicia: la página
   de inicio con los archivos locales y los proyectos del servidor, el último proyecto (un
   proyecto del servidor se abre de nuevo en el servidor), la lista de proyectos del
-  servidor o un archivo o proyecto del servidor elegido. Si el servidor no puede abrir el
+  servidor o un archivo o proyecto del servidor elegido. Bajo *Volver a abrir el último
+  proyecto*, *Mostrar la página mostrada por última vez en el proyecto reabierto* abre la
+  página que se veía al cerrar el editor (archivo local, carpeta o proyecto del
+  servidor; solo en el escritorio). La elección es también el ajuste
+  `project.reopen_last_project`: cuenta primero el valor del usuario, luego la elección
+  hecha aquí, luego el puesto y la empresa, que solo cuentan mientras el usuario no ha
+  elegido nunca aquí (cualquier clic en una elección cuenta; los ajustes de versiones
+  anteriores cuentan una elección distinta de la página de inicio); el nivel cuyo valor
+  decide se indica bajo la elección que hace. Cuando el archivo o la carpeta del último
+  proyecto ya no existe, un aviso lo indica: sin cambios sin guardar, el editor se inicia
+  sin proyecto o abre el archivo, el enlace o el proyecto con el que se inicia; los cambios
+  sin guardar siguen abiertos y Guardar pregunta dónde guardarlos. Solo un archivo que
+  falta en una carpeta existente y no vacía se toma por desaparecido: una unidad o un
+  recurso compartido que no está (una memoria desconectada, una unidad de red sin
+  conexión), una carpeta vacía (un punto de montaje no montado) y un punto de montaje
+  conservan el proyecto. Si el servidor no puede abrir el
   proyecto, un diálogo ofrece reintentar, iniciar sesión, elegir otro proyecto o seguir con
   la copia local; los cambios sin guardar de la copia se guardan o se descartan primero,
   nunca se sobrescriben en silencio.

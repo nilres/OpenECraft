@@ -4,6 +4,7 @@
 
 use std::collections::BTreeSet;
 
+use crate::model::foreign_keys::ForeignKeys;
 use crate::model::name_table::NameTable;
 use crate::model::{ByDevice, DeviceData, Project};
 use openecraft_parts::Part;
@@ -54,6 +55,37 @@ pub(super) fn rename_device(devices: &mut ByDevice<DeviceData>, ids: &mut NameTa
         devices.set_id(after, id);
     }
     Ok(())
+}
+
+/// Sets the key `foreign` of `system` (see [`TypedOp::ForeignKey`]); it must be `before` now.
+pub(super) fn set_foreign_key(keys: &mut ForeignKeys, system: &str, foreign: &str, before: Option<u64>, after: Option<u64>) -> Result<(), EngineError> {
+    if keys.object(system, foreign) != before || before == after {
+        return Err(EngineError::Stale(format!("foreign key {foreign} of {system}")));
+    }
+    if let Some(id) = after {
+        if let Some(other) = keys.foreign(system, id) {
+            return Err(EngineError::Invalid(format!("object {id} has the foreign key {other} of {system} already")));
+        }
+    }
+    keys.put(system, foreign, after);
+    Ok(())
+}
+
+/// The ops that turn the foreign keys `before` into `after`: first every key taken away
+/// (a moved key too), then every key set, so that keys can change hands in one step.
+pub(super) fn foreign_key_ops(before: &ForeignKeys, after: &ForeignKeys) -> Vec<TypedOp> {
+    let (mut away, mut new) = (Vec::new(), Vec::new());
+    before.changed(after, |system, foreign, b, a| {
+        let op = |before, after| TypedOp::ForeignKey { system: system.into(), foreign: foreign.into(), before, after };
+        if b.is_some() {
+            away.push(op(b, None));
+        }
+        if a.is_some() {
+            new.push(op(None, a));
+        }
+    });
+    away.extend(new);
+    away
 }
 
 /// Inserts (`before` is `None`), removes (`after` is `None`) or replaces the part at `at`.

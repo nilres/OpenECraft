@@ -146,6 +146,7 @@ DXF drawing	DXF-tegning
 Dark	Mørk
 Data portal	Dataportal
 Data type	Datatype
+Datasheet	Datablad
 Date	Dato
 Default value	Standardværdi
 Degree of protection	Kapslingsklasse
@@ -417,6 +418,7 @@ No protection {}	Ingen beskyttelse {}
 No protective measure of its own	Ingen egen beskyttelsesforanstaltning
 No report block named {}	Ingen rapportblok med navnet {}
 No report block {}	Ingen rapportblok {}
+No routed wire {} – {}	Ingen ført ledning {} – {}
 No rule {}	Ingen regel {}
 No scenario named {}	Intet scenarie med navnet {}
 No segment {}	Intet segment {}
@@ -424,11 +426,13 @@ No station {}	Ingen station {}
 No such PV array	Intet sådant solcelleanlæg
 No such building	Ingen sådan bygning
 No such level	Ingen sådan etage
+No such object: {}	Intet sådant objekt: {}
 No such page	Siden findes ikke
 No such roof	Intet sådant tag
 No such section	Afsnittet findes ikke
 No symbol with id {}	Intet symbol med id {}
 No terminal {} on strip {}	Ingen klemme {} på klemrække {}
+No title block named {}	Intet tegningshoved med navnet {}
 No title block of the project named {}	Intet tegningshoved i projektet med navnet {}
 No user defined property {}	Ingen brugerdefineret egenskab {}
 No wire with id {}	Ingen ledning med id {}
@@ -486,6 +490,7 @@ Packaging quantity	Pakningsstørrelse
 Page	Side
 Page description	Sidebeskrivelse
 Page name as shown by list_pages	Sidenavn som vist af list_pages
+Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
 Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
 Page names, separated by ','	Sidenavne adskilt af ','
 Page properties	Sideegenskaber
@@ -675,6 +680,7 @@ Short-circuit current	Kortslutningsstrøm
 Short-circuit voltage	Kortslutningsspænding
 Show history	Vis historik
 Show the logos of the catalogs	Vis katalogernes logoer
+Show the page that was open last in the reopened project	Vis den side, der sidst var åben, i det genåbnede projekt
 Show the row after the column	Vis rækken efter kolonnen
 Side	Side
 Sign in	Log på

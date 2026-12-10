@@ -259,7 +259,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	搜索条件，例如 
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	搜索 Vault 中的项（编号、标题、修订、生命周期状态、部件编号）
 Segment path (default: all segments)	规划段路径（默认：所有规划段）
 Server URL, e.g. http://127.0.0.1:8090	服务器 URL，例如 http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	为此计算机上的每个项目设置一项设置：写入用户、工作站或公司的设置文件（OPENECRAFT_COMPANY_SETTINGS）；项目自己的值优先
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	为此计算机上的每个项目设置一项设置：写入用户、工作站或公司的设置文件（OPENECRAFT_COMPANY_SETTINGS）；项目自己的值优先（此计算机的设置除外）
 Sets the parts server (URL and access token, or user and password) and shows its state	设置部件服务器（URL 和访问令牌，或用户和密码）并显示其状态
 Settings scheme file (JSON)	设置方案文件 (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	显示项目文件夹或拆分项目的文件，并在每个对象 ID 后显示其名称（设备和电缆标识符、页名称、导线编号、结构标识符）
