@@ -57,6 +57,7 @@ Accuracy	Dokładność
 Accuracy class	Klasa dokładności
 Activate option {} first: it hides content of these pages	Najpierw aktywuj opcję {}: ukrywa ona zawartość tych stron
 Activate option {} in the subproject first	Najpierw aktywuj opcję {} w podprojekcie
+Activate option {} in the target project first	Najpierw aktywuj opcję {} w projekcie docelowym
 Actuated by	Uruchamiane przez
 Actuation	Uruchamianie
 Actuator type	Typ elementu uruchamiającego
@@ -245,7 +246,9 @@ Changeover switch, roller operated	Przełącznik, sterowany rolką
 Check valve	Zawór zwrotny
 Checked	Sprawdzone
 Checked by	Sprawdził
+Choose the objects to copy	Wybierz obiekty do skopiowania
 Choose the pages of the subproject	Wybierz strony podprojektu
+Choose the pages to copy	Wybierz strony do skopiowania
 Circuit breaker (single-line)	Wyłącznik nadprądowy (jednokreskowy)
 Circuit breaker 1-pole	Wyłącznik nadprądowy 1-biegunowy
 Circuit breaker 1-pole (NFPA)	Wyłącznik nadprądowy 1-biegunowy (NFPA)
@@ -357,6 +360,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
+Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
@@ -575,10 +580,14 @@ Energy meter 3-phase, transformer-operated	Licznik energii 3-fazowy, półpośre
 Energy meter, transformer-operated	Licznik energii, półpośredni
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
+Entire project	Cały projekt
+Entire project without reports	Cały projekt bez raportów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Przewody ochronne muszą być zielone (NFPA 79, 13.2.2)
+Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
+Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Excel workbook	Skoroszyt programu Excel
 Exhaust {} open to the atmosphere (no silencer)	Odpowietrzenie {} otwarte do atmosfery (brak tłumika)
 Explosion protection marking	Oznakowanie przeciwwybuchowe
@@ -746,6 +755,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: po�
 Harnesses and cable accessories bound to the device of their tag	Wiązki przewodów i akcesoria kabli powiązane z urządzeniem swojego oznaczenia
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
+Header data and interactive pages	Dane nagłówkowe i strony interaktywne
+Header data only	Tylko dane nagłówkowe
 Heat exchanger	Wymiennik ciepła
 Heater	Grzałka
 Heating (W)	Ogrzewanie (W)
@@ -874,6 +885,7 @@ Isolating and switching devices in the right places	Urządzenia odłączające i
 Item	Element
 Item ID	Identyfikator pozycji
 Items	Elementy
+Items from standards further down the list	Elementy z norm niżej na liście
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
@@ -1138,7 +1150,6 @@ No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No layer {}	Brak warstwy {}
 No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
-No page with id {}	Brak strony o identyfikatorze {}
 No pin {} on plug {}	Brak pinu {} we wtyku {}
 No plugs	Brak złączy
 No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
@@ -1197,6 +1208,7 @@ Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
 Ohm	Om
 Ohmmeter	Omomierz
 Oil resistant	Olejoodporny
@@ -1301,7 +1313,6 @@ Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
 Page name	Nazwa strony
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
-Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
 Page number	Numer strony
 Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
@@ -1310,10 +1321,12 @@ Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
 Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
+Page {} is released: it cannot be changed	Strona {} jest wydana: nie można jej zmienić
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
 Page {}: mounting layout pages stay in the main project	Strona {}: strony zabudowy szafy pozostają w projekcie głównym
+Page {}: pages of the panel layout and of buildings stay in their project	Strona {}: strony zabudowy szafy i budynków pozostają w swoim projekcie
 Page {}: unknown symbol {}	Strona {}: nieznany symbol {}
 Pages of subproject {} cannot be taken out again	Stron podprojektu {} nie można ponownie wydzielić
 Panel 1	Szafa 1
@@ -1375,6 +1388,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
 Plate {}	Płyta {}
+Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -1467,6 +1481,7 @@ Program default	Domyślne programu
 Project description	Opis projektu
 Project description on one line	Opis projektu w jednym wierszu
 Project number	Numer projektu
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Właściwości projektu, ustawienia, formularze, symbole i artykuły; jedna pusta strona, bez urządzeń i kabli
 Project property of the property database (by key)	Właściwość projektu z bazy danych właściwości (według klucza)
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
@@ -1888,6 +1903,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Text file	Plik tekstowy
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego, co można zaimportować
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
@@ -1948,11 +1964,15 @@ The operation journal stopped: its lines are not written	Dziennik operacji zatrz
 The option needs a name	Opcja wymaga nazwy
 The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Szablon strony {} pochodzi z normy {}: aby zmienić szablon projektu, usuń go z normy lub usuń normę z listy
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
 The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
@@ -1960,6 +1980,9 @@ The project folder is too large for the daily backup (more than {} MB)	Folder pr
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
+The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
+The project name must not end in a dot or a space	Nazwa projektu nie może kończyć się kropką ani spacją
+The project name must not start with a dot	Nazwa projektu nie może zaczynać się od kropki
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
@@ -2091,6 +2114,7 @@ Unexpected {}	Nieoczekiwane: {}
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Nieznany zakres kopii {}: podaj full, without_reports, header lub interactive
 Unknown function {}	Nieznana funkcja {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
@@ -2317,6 +2341,7 @@ yellow	żółty
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
+{} exists already: nothing was written over	{} już istnieje: niczego nie nadpisano
 {} expected at the end of the program	Na końcu programu oczekiwano {}
 {} expected instead of {}	Oczekiwano {} zamiast {}
 {} fits none of the parts of {}	{} nie pasuje do żadnej części {}
@@ -2341,6 +2366,7 @@ yellow	żółty
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
+{} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}

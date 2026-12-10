@@ -47,6 +47,31 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `vault_open --path` pide `upgrade` cuando el proyecto local en `path` es de un formato
   anterior, y lo conserva de la misma forma. `batch_project_properties` no reescribe un
   archivo así y dice cómo convertirlo (`upgrade`; una prueba en seco lista sus cambios).
+- **Copiar proyectos**: `copy_project --folder <carpeta> --files "a.oec;b.oecproj"` copia
+  varios proyectos (archivos de proyecto, carpetas de proyecto, proyectos divididos o
+  archivos comprimidos) en una carpeta, cada uno guardado como su original; sin `--files`
+  copia el proyecto abierto con el nombre de archivo del original (un proyecto sin
+  archivo se nombra según el proyecto). `--scope` elige lo que contiene la copia: `full`
+  (por defecto), `without_reports`, `header` (solo datos de cabecera) o `interactive`
+  (datos de cabecera y páginas interactivas); `--name` cambia el nombre de la copia de un
+  proyecto y de su archivo (se omite una extensión de proyecto como `.oec` al final). La
+  copia de una carpeta de proyecto conserva sus archivos de `models/` y `library/`, una
+  copia completa también `history/`. La copia de un archivo comprimido lleva la fecha de
+  hoy y conserva el PDF del original; su comentario dice que es una copia (de qué
+  alcance, del archivo comprimido de qué día), seguido del comentario del original. No se
+  sobrescribe nada.
+- **Nombres de archivos a partir de un nombre de proyecto**: el nombre de un proyecto
+  (`new_project`, `set_project_info`) puede contener cualquier carácter. Un archivo o una
+  carpeta nombrados según un proyecto (Guardar como, exportaciones, el almacén, carpetas
+  de proyecto nuevas y copias) reciben `_` en lugar de los caracteres que los sistemas de
+  archivos rechazan y de `;`, que separa los archivos de una lista (`\ / : * ? " < > | ;`
+  y caracteres de control), pierden los puntos y espacios al principio y al final, y un
+  nombre que los sistemas de archivos reservan para un dispositivo (`CON`, `NUL`, …)
+  recibe un `_` delante. Un punto en un nombre no es una extensión: `Línea 4.2` se guarda
+  como `Línea 4.2.oecproj`. Solo `copy_project --name` rechaza un nombre así, con la lista
+  de los caracteres.
+- **Autor y fecha de un proyecto nuevo**: `new_project` ahora también admite `--creator`
+  y `--date`; vacíos, se mantienen los de la plantilla.
 - **Plantillas de proyecto**: `list_project_templates` lista las plantillas incluidas y
   las de la carpeta de plantillas (`--templates <carpeta>`, `OPENECRAFT_TEMPLATES`, si
   no `OpenECraft/data/templates` en la carpeta de datos del usuario, que también usa el
@@ -72,20 +97,42 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
   ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
+- **Normas**: un proyecto lista sus normas en un orden, y los marcos, las macros 3D, las
+  plantillas de página y la tabla de estilos de trazado se buscan por su clave en la primera
+  norma que los tiene, hasta General (los demás elementos de biblioteca son por ahora solo
+  de General). `set_standards --order "acme, nfpa"` establece la lista (`--kind plot_frame`
+  una lista propia de un tipo, `--order general` solo General para él), `list_standards` la
+  muestra con los elementos fijados y cuántos elementos tiene cada norma, `copy_library_item
+  --kind plot_frame --key "Client A3" --standard acme` copia un elemento en una norma (la
+  clave es su nombre, `project` para la tabla de estilos de trazado) y `remove_library_item`
+  lo quita, `pin_library_item` mantiene un elemento con una norma de su lista sea lo que sea
+  lo que esté delante y `resolve_library_item` dice de dónde viene una clave. Un elemento
+  que una norma oculta no se edita en el proyecto: el cambio se rechaza. La comprobación
+  `standards` lista los marcos de las páginas tomados de una norma más abajo en la lista que
+  la primera que tiene su tipo. Los nombres de normas son nombres de carpeta: letras,
+  dígitos, `_`, `-` y `.`, en minúsculas (`ACME` pasa a ser `acme`, también en un archivo);
+  un elemento solo se copia en una norma de la lista de su tipo. Un proyecto sin lista
+  solo tiene General; uno cuyas normas contienen elementos se escribe en el formato de
+  archivo 9, que las versiones anteriores rechazan.
 - Una **carpeta de proyecto** `Name.oecproj` guarda el proyecto como archivos legibles: el
   archivo `Name.oecproj` (nombre, formato de archivo, ID del proyecto, normas),
-  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe y conjunto de reglas, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un
+  `project.json` y las carpetas `pages`, `data`, `documents`, `models` y `library` (un archivo por artículo, símbolo, cajetín, marco, esquema de informe, macro, disposición de propiedades, definición de función, definición de propiedad, tabla de sustitución global, plantilla de página, capa, formulario de informe, conjunto de reglas y esquema de marcado, y uno para la tabla de estilos de trazado y otro para el diccionario, en `library/general/<kind>/`; un artículo en la carpeta de su prefijo de fabricante, con el nombre de su número de artículo, `library/general/part/SIE/3RT2015-1BB41.json`). Indique un
   archivo `.oecproj` como `--project` o `path`: cada comando que cambia el proyecto escribe
   de inmediato los archivos modificados, así que no hay nada que guardar.
   `convert_project --format oecproj` escribe una, `--format oecz` la empaqueta con sus
   archivos `library`, `--format oec` la exporta. Un `new_project` con una ruta sin
-  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos y al diccionario en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos y del diccionario (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) y conserva sus demás líneas. Un `.gitignore` que ya esté en la carpeta recibe las de `/journal/` y `/backup.oecz` que le falten y conserva sus demás líneas; `.cache/` contiene un `.gitignore` propio que deja fuera todo lo que hay en ella. Límites: los archivos de un cambio se escriben
+  extensión crea una carpeta de proyecto. `save_project --path` con un `.oecproj` nuevo escribe un proyecto propio con un nuevo ID de proyecto. Una carpeta copiada a mano conserva el ID de su original: mientras el original siga donde este ordenador lo abrió por última vez, `open_project` y un comando ejecutado con `--project` nombran el original en `copy_of` con una nota (`copy_note`); `new_project_id` da a la carpeta un ID de proyecto propio, `new_project_id --keep` conserva el ID y termina la nota. Una carpeta movida continúa como el mismo proyecto, y una carpeta dentro de un árbol de trabajo de git nunca se señala, porque allí una copia no se distingue de un clon; la carpeta que este ordenador abrió primero cuenta como el original. Un servidor MCP limitado a una carpeta (`OPENECRAFT_MCP_ROOT`) no nombra un original fuera de ella. Un guardado escribe un `.gitattributes` y un `.gitignore` en la carpeta si no existen: el `.gitignore` deja fuera `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` y `/backup.oecz` (`history/` se versiona), y el controlador de fusión se aplica a `project.json`, `pages/`, `data/` y a los archivos de artículos, al diccionario y a los archivos de orden de los tipos en `library/`; el primer guardado de una carpeta de una versión anterior añade a su `.gitattributes` las líneas de los archivos de artículos, del diccionario y de los archivos de orden (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) y conserva sus demás líneas. Un `.gitignore` que ya esté en la carpeta recibe las de `/journal/` y `/backup.oecz` que le falten y conserva sus demás líneas; `.cache/` contiene un `.gitignore` propio que deja fuera todo lo que hay en ella. Límites: los archivos de un cambio se escriben
   uno tras otro y aún sin diario entre archivos (un fallo entre medias puede dejar una
   mezcla, a diferencia de un proyecto dividido).
 - **Integridad y copias de seguridad de una carpeta de proyecto:** cada escritura anota los
   hashes de los archivos en `journal/folded.json` (fuera de git). `open_project` comprueba
   los archivos que difieren de ellos: un archivo que git fusionó como texto con las dos
-  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Si hay
+  versiones, o uno que no es JSON válido, se nombra y el proyecto no se abre. Lo mismo
+  ocurre con un elemento que una fusión con una rama de una versión anterior dejó en dos
+  lugares con contenido distinto: un esquema de marcado en `project.json`, un conjunto de
+  reglas en `data/electrical.json` o un formulario de informe en `data/forms.json`, junto
+  a su archivo en `library/general/<kind>/`. El mensaje nombra ambos archivos; elimine la
+  copia del registro o hágala igual al archivo y haga un commit. Si hay
   archivos cambiados desde que esta aplicación escribió la carpeta por última vez (una
   fusión, un pull), la respuesta de `open_project`, de `save_project` que los ha leído y de
   un comando ejecutado con `--project` los enumera (`changed_files`) y contiene la

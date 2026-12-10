@@ -109,6 +109,31 @@ fn declared_checks_give_the_same_issues_as_their_function_on_the_examples() {
     }
 }
 
+#[test]
+fn the_standards_check_gives_its_issues_declared_and_follows_the_list_and_the_pages() {
+    let mut prj = example("conveyor");
+    let used = openecraft_core::frame::page_frame_name(&prj, 0).to_string();
+    let frame = |name: &str| openecraft_core::model::standards::Library { plot_frame: vec![openecraft_core::frame::PlotFrame { name: name.into(), ..Default::default() }], ..Default::default() };
+    prj.standards.libraries.insert("nfpa".into(), frame("NFPA sheet"));
+    prj.standards.libraries.insert("iec".into(), frame(&used));
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    let (check, mut q) = (declared("standards"), CheckQueries::default());
+    let direct = (check.run)(&prj, &Analysis::default()).unwrap();
+    assert_eq!(direct.len(), 1, "{direct:?}");
+    assert_eq!(q.issues(&check, &prj, &Analysis::default()).unwrap(), direct);
+    // The Turkish text names the standards in its own order: the frame comes from IEC, below NFPA.
+    let turkish = openecraft_i18n::with_lang(openecraft_i18n::Lang::Tr, || direct[0].message());
+    assert!(turkish.contains("listede nfpa standardından daha aşağıdaki iec standardından"), "{turkish}");
+    // The list and the frames of the pages are what it reads.
+    prj.standards.order = vec!["iec".into(), "nfpa".into()];
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+    prj.standards.order = vec!["nfpa".into(), "iec".into()];
+    for page in &mut prj.pages {
+        page.frame = "NFPA sheet".into();
+    }
+    assert!(q.issues(&check, &prj, &Analysis::default()).unwrap().is_empty());
+}
+
 fn example(key: &str) -> Project {
     (EXAMPLES.iter().find(|e| e.key == key).unwrap().build)()
 }

@@ -97,6 +97,12 @@ impl App {
         if self.discard.pending().is_none() {
             return;
         }
+        // A project dropped onto a window: the question, a save and the replace are about
+        // the project of that window, though the question is answered in the main window.
+        if let Some(Replace::Dropped(project, ..)) = self.discard.pending() {
+            let project = *project;
+            self.bring_to_front(project);
+        }
         let saving = self.discard.saving();
         let close = matches!(self.discard.pending(), Some(Replace::Close { .. }));
         let names = self.unsaved_projects(close).iter().filter_map(|n| self.session_of(*n)).map(|s| s.prj.info.name.clone()).collect::<Vec<_>>().join(", ");
@@ -452,6 +458,7 @@ impl App {
         self.numbering_windows(ctx);
         self.arrange_windows(ctx);
         self.copied_folder_window(ctx);
+        self.copy_project_window(ctx);
         self.save_macro_dialog(ctx);
         self.macro_properties_dialog(ctx);
         self.save_template_window(ctx);

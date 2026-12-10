@@ -9,6 +9,7 @@ A page named {} already exists	Сторінка з назвою {} вже існ
 A page needs a name	Сторінці потрібна назва
 A segment cannot be moved below itself	Сегмент не можна перемістити під самого себе
 A segment needs two different nodes	Ділянці потрібні два різні вузли
+A standard cannot hold {} yet: only {}	Стандарт поки не може містити {}: лише {}
 A wire needs at least two points	Провід потребує щонайменше двох точок
 A {} has no {}; it takes {}	{} не має {}; приймає {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0, A1, A2, A3, A4, Letter, Legal, Tabloid або custom
@@ -158,6 +159,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	Ідентифікатор конектора (обов’язковий, крім вилучення)
 Connects two connection points with wires routed around symbols and other wires	З’єднує дві точки підключення проводами, прокладеними в обхід символів та інших проводів
 Connects two ports of stations with a network cable; connections already on these ports are replaced	З’єднує два порти станцій мережевим кабелем; наявні з’єднання на цих портах замінюються
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	Копіює елемент бібліотеки до стандарту, відмінного від General, як його зараз знаходить проєкт, або з іншого стандарту
 Copies function texts between the single-line diagram and the schematic where one side is empty	Копіює тексти функцій між однолінійною схемою та схемою там, де одна сторона порожня
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	Копіює елементи кілька разів із фіксованою відстанню; пристрої отримують нові позначення, клеми – нові номери
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	Копіює елементи разом із встановленими на них елементами в x / y на грані, також іншого корпусу; пристрої пропускаються (пристрій розміщується лише один раз)
@@ -273,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Відобр�
 Draw the junction as a connection dot; its routing stays	Малювати вузол як точку з'єднання; його маршрут зберігається
 Draw wires in their colour	Малювати проводи їхнім кольором
 Draw wires to the connection points facing its free arms	Провести проводи до точок підключення навпроти його вільних плечей
-Drawing	Креслення
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Масштаб креслення: реальна довжина на міліметр сторінки, напр. 50 для 1 : 50 (розміри фігур, нові розміри)
 Draws a circuit from a description on a new page	Малює коло за описом на новій сторінці
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Малює провід між двома точками підключення, напр. -K1:A1 до -S1:14 (#id:pin для неоднозначних, назва для потенціалів, 1, 2… для точок без позначення)
@@ -361,6 +362,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	Огляд запобіжників
 Gap between devices side by side	Проміжок між пристроями, розташованими поруч
 Gap between the devices on the rail in mm	Проміжок між пристроями на рейці в мм
+General always comes last: {}	General завжди останній: {}
 Generates a report as table	Створює звіт у вигляді таблиці
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	Генерує однолінійну схему для силових пристроїв схеми, які її ще не мають, на новій оглядовій сторінці після вказаної сторінки
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	Генерує програму ЧПК грані для її верстата (ISO G-код, Heidenhain, код пробивання або CSV)
@@ -436,6 +438,7 @@ Keep the connections (default): attached wires stretch, moved wires stay on the 
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	Зберігати ступінь захисту: теплообмінник або холодильний агрегат замість фільтрувальних вентиляторів
 Key figures of the project and a list of its device tags	Ключові показники проєкту та список позначень його пристроїв
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	Ключові показники проєкту: сторінки, символи, проводи, пристрої, вироби, кабелі та результати перевірок
+Key of the item: its name; project for the plot style table	Ключ елемента: його назва; project для таблиці стилів друку
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	Ключ прокладеного елемента: позначення кабелю, hose:від|до для трубки, від|до для проводу
 Key, e.g. user.coupling_relay	Ключ, напр. user.coupling_relay
 Key, e.g. user.customer_code	Ключ, напр. user.customer_code
@@ -443,6 +446,7 @@ Keys of the routes, comma separated (all if missing)	Ключі трас чер�
 KiCad board: the content of its .kicad_pcb, whose outline gives the size of the part	Плата KiCad (вміст файлу .kicad_pcb): її контур визначає розмір виробу
 KiCad netlist of the board: the content of its .net export	Список з’єднань KiCad плати (вміст файлу .net)
 KiCad symbol library: the content of a .kicad_sym	Бібліотека символів KiCad (вміст файлу .kicad_sym)
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Вид елемента бібліотеки, який може містити стандарт: plot_frame, macro, page_template або plot_style_table
 Kind: machining, punching or busbar	Тип: machining, punching або busbar
 Known length of the cable in m (taken instead of the 3D route)	Відома довжина кабелю в m (береться замість 3D-траси)
 Label shown when the value is asked for	Мітка, що показується під час запиту значення
@@ -667,9 +671,9 @@ No routed wire {} – {}	Немає прокладеного проводу {} �
 No routing path or reservation {}	Немає траси прокладання або резервування {}
 No rule for {} and {}	Немає правила для {} і {}
 No rule library or rule set {}	Немає бібліотеки правил або набору правил {}
-No rule {}	Немає правила {}
 No safety function {}	Немає функції безпеки {}
 No source {}	Немає джерела {}
+No standard of the project has {} {}	Жоден стандарт проєкту не має {} {}
 No standard size of {} holds the layout of {}	Жоден стандартний розмір {} не вміщує компонування {}
 No terminal strip {}	Немає клемної колодки {}
 No text with id {}	Немає тексту з ідентифікатором {}
@@ -677,8 +681,8 @@ No three wires meet at {} / {} mm: give the direction of the stem	У точці 
 No title block named {}	Немає основного напису з назвою {}
 No transformer: set {} first	Немає трансформатора: спочатку задайте {}
 No wire at {} / {} mm	У точці {} / {} мм немає проводу
-No wire with id {}	Немає проводу з ідентифікатором {}
 No work area named {}	Немає робочої області з назвою {}
+No {} {} is pinned	{} {} не закріплено
 Node name or id	Назва або ідентифікатор вузла
 Node {} exists already	Вузол {} уже існує
 Nodes to pass in this order, comma separated	Вузли для проходження в цьому порядку, через кому
@@ -686,6 +690,7 @@ Nominal size, e.g. 8 mm or DN25	Номінальний розмір, напр. 8
 None of the items is an interruption point	Жоден з елементів не є точкою розриву
 Not a colour (#RRGGBB): {}	Не колір (#RRGGBB): {}
 Not a cross-section: {} (e.g. 1.5 mm²)	Не є перерізом: {} (напр. 1.5 mm²)
+Not a name of a standard: {} (letters, digits, _ - . only)	Не назва стандарту: {} (лише літери, цифри, _ - .)
 Not a valid safety function: {}	Недійсна функція безпеки: {}
 Note, e.g. what the problem is	Примітка, напр. у чому полягає проблема
 Nothing to copy: devices are placed once	Нічого копіювати: пристрої розміщуються лише один раз
@@ -712,6 +717,7 @@ One row per printed label instead of a count	Один рядок на кожну
 Only devices on these pages (names separated by commas)	Лише пристрої на цих сторінках (назви через кому)
 Only doors and windows open	Відчиняються лише двері та вікна
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	Лише для сторінок цього типу: schematic, cover, report, mounting, overview, graphic або document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Лише для цього виду елементів бібліотеки (напр. plot_frame): лише general дає йому лише General, порожній порядок повертає його до списку проєкту
 Only lines without a translation into this language	Лише рядки без перекладу цією мовою
 Only list the new tags, change nothing	Лише перелічити нові позначення, нічого не змінювати
 Only shows the package, no job is recorded	Лише показує пакет, завдання не реєструється
@@ -787,6 +793,7 @@ Pass ids or pages	Укажіть ідентифікатори або сторі�
 Path function text: function text of the functions in its column that have none	Текст функції шляху: текст функції для функцій у його стовпці, які не мають власного
 Pin designation	Позначення контакту
 Pin designation to put it before; without it: at the end	Позначення контакту, перед яким його поставити; без нього: в кінець
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	Закріплює елемент бібліотеки за стандартом зі списку його виду, щоб його ключ знаходився там незалежно від того, що стоїть перед ним
 Placed by hand: X offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення X першого контакту від точки вставлення в мм
 Placed by hand: Y offset of its first contact from the insertion point in mm	Розміщено вручну: зміщення Y першого контакту від точки вставлення в мм
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	Значення заповнювачів KEY=значення; KEY2=значення (можна використовувати {OPTION})
@@ -884,6 +891,7 @@ Remove unused definitions (default: false)	Вилучити невикорист
 Removes a control point of the route of a wire, cable or tube, or all of them	Видаляє опорну точку траси проводу, кабелю або трубки або всі
 Removes a copper bar	Вилучає мідну шину
 Removes a layer; its items move to the default layer	Видаляє шар; його об’єкти переміщуються на стандартний шар
+Removes a library item from a standard other than General	Вилучає елемент бібліотеки зі стандарту, відмінного від General
 Removes a mounting plane with everything mounted on it	Вилучає монтажну площину з усім, що на ній змонтовано
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	Вилучає вузол (з його ділянками та розміщеннями), ділянку, розміщення, контур, провідник вирівнювання потенціалів або аксесуар
 Removes a parameter or formula of the template	Вилучає параметр або формулу шаблону
@@ -976,6 +984,7 @@ Sets the shield and the outer diameter of a cable	Задає екран і зо�
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	Задає мову оригіналу текстів проєкту та цільові мови (коди ISO 639-1)
 Sets the spare terminals of a strip and whether its accessories are added automatically	Задає резервні клеми колодки та те, чи додаються її аксесуари автоматично
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	Задає штамп через усі сторінки за станом процесу змін (наприклад, ЧЕРНЕТКА); без параметрів показує штамп
+Sets the standards of the project in their order; General always comes last and may only be named there	Задає стандарти проєкту в їх порядку; General завжди останній і може бути вказаний лише там
 Sets the title block of all pages that do not choose one, or of the pages of one type	Задає основний напис усіх сторінок, які не вибирають власний, або сторінок одного типу
 Sets the translation of a line of the project texts (empty removes it)	Задає переклад рядка текстів проєкту (порожнє значення вилучає його)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	Задає колір проводу й переріз для мереж без визначеного потенціалу (порожньо = немає)
@@ -1012,6 +1021,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	Показує правила 3D-прокладання та змінює вказані: сітка, відступ, коефіцієнт вільного прокладання, розділення, радіуси згину, довжини відрізання, запаси
 Shows the rules of the field cable planning and changes those given	Показує правила планування польових кабелів і змінює задані
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	Показує параметри перевірки проєкту: вимкнені перевірки, змінені рівні повідомлень і прийняті повідомлення
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	Показує стандарти проєкту в їх порядку, списки окремих видів, закріплені елементи та скільки елементів містить кожен стандарт
+Shows which standard a key of a library item resolves from and which standards have it	Показує, з якого стандарту знаходиться ключ елемента бібліотеки і які стандарти його мають
 Side of the plug the cable leaves: socket or pin (default: socket)	Бік роз'єму, з якого виходить кабель: socket або pin (типово: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	Сторона стійки, з якої монтується деталь: front (типово) або rear (на задніх профілях)
 Side the connection comes from: left, right, up or down (default up)	Бік, з якого надходить з'єднання: left, right, up або down (типово up)
@@ -1041,6 +1052,7 @@ Smallest web between holes	Найменша перемичка між отвор
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	Сортує сторінки в межах розділів за їхнім позначенням: за рівнями дерева сторінок (без них за всіма аспектами), за кодами аспекту сторінки в порядку їх визначення, потім за номером сторінки
 Spare terminals at the end of the strip	Резервні клеми в кінці колодки
 Springback in percent of the angle	Пружинення у відсотках від кута
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	Стандарти через кому, перемагає перший збіг, напр. acme, nfpa; порожньо: лише General; назви пишуться малими літерами й містять лише літери, цифри, _ - .
 Start again on every page whose designation (structure and document kind) differs from the page before	Починати знову на кожній сторінці, позначення якої (структура і вид документа) відрізняється від попередньої
 Start and end are the same connection point	Початок і кінець – одна й та сама точка підключення
 Start and end point of the line	Початкова й кінцева точки лінії
@@ -1116,6 +1128,7 @@ The feedback (CSV with header or JSON)	Зворотний зв’язок (CSV �
 The file the new revision was read from, to link instead (default: the linked file stays)	Файл, з якого прочитано нову ревізію, щоб зв’язати його замість попереднього (типово: пов’язаний файл залишається)
 The first page number must not be negative	Перший номер сторінки не може бути від'ємним
 The format xlsx needs a path	Для формату xlsx потрібен шлях
+The items of General are the project's own: edit them where they are	Елементи General належать самому проєкту: редагуйте їх там, де вони є
 The items would leave the page	Елементи вийшли б за межі сторінки
 The key of the project in the record of this computer, under which the numbers given up are recorded (default: the project the computer ID belongs to)	Ключ проєкту в записі цього комп'ютера, під яким позначаються віддані номери (типово: проєкт, якому належить ID комп'ютера)
 The length must not be negative	Довжина не може бути від'ємною
@@ -1126,9 +1139,11 @@ The message text, kept for the list of accepted messages	Текст повідо
 The name must not be empty	Назва не може бути порожньою
 The number of copies must be between 1 and 100	Кількість копій має бути від 1 до 100
 The number of cores must be from 1 to 60	Кількість жил має бути від 1 до 60
+The ordered standards of the project that library items are looked up in, first match down to General	Упорядковані стандарти проєкту, в яких шукаються елементи бібліотеки, від першого збігу до General
 The page is released	Сторінку затверджено
 The plinth height must not be negative	Висота цоколя не може бути від'ємною
 The plot frame {} is in use	Рамка аркуша {} використовується
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	Рамку аркуша {} використовують сторінки {}: після цієї зміни її не мав би жоден стандарт проєкту
 The plugin program did not answer within {} s and was stopped	Програма плагіна не відповіла за {} с і була зупинена
 The plugin program failed: {}	Помилка програми плагіна: {}
 The program as Structured Text	Програма у вигляді структурованого тексту
@@ -1137,6 +1152,12 @@ The project of the merge base, as the JSON of a project file (none: nothing was 
 The project of the other side, as the JSON of a project file	Проєкт іншої сторони у вигляді JSON файлу проєкту
 The reference drawing {} has no layer {}	В опорного креслення {} немає шару {}
 The rotation must be 0, 90, 180 or 270	Поворот має бути 0, 90, 180 або 270
+The standard to copy it from (default: the one it resolves from)	Стандарт, з якого копіювати (типово: той, з якого він знаходиться)
+The standard to copy it into	Стандарт, до якого копіювати
+The standard to remove it from	Стандарт, з якого вилучити
+The standard {} has no {} {}	Стандарт {} не має {} {}
+The standard {} is not in the list of {}: {}	Стандарту {} немає у списку {}: {}
+The standard; empty takes the pin back	Стандарт; порожньо знімає закріплення
 The straight line of a crossing: vertical or horizontal (default vertical)	Пряма лінія перехрестя: vertical або horizontal (типово vertical)
 The text height must be at least 0.5 mm	Висота тексту має бути щонайменше 0,5 мм
 The time of a motion has to be between 0.01 and 3600 s	Час руху має бути від 0,01 до 3600 s
@@ -1197,6 +1218,7 @@ Unknown jump style: {}	Невідомий стиль перескоку: {}
 Unknown jumper kind: {}	Невідомий тип перемички: {}
 Unknown jumping wire: {}	Невідомий провід, що перескакує: {}
 Unknown kind of library item: {} (kinds: {})	Невідомий вид елемента бібліотеки: {} (види: {})
+Unknown kind of library item: {} (one of {})	Невідомий вид елемента бібліотеки: {} (один із {})
 Unknown kind of mounting plane: {}	Невідомий вид монтажної площини: {}
 Unknown kind: {}	Невідомий тип: {}
 Unknown labels: {}	Невідомі позначення: {}
@@ -1207,7 +1229,6 @@ Unknown marker category: {}	Невідома категорія маркера: 
 Unknown material: {}	Невідомий матеріал: {}
 Unknown medium: {}	Невідоме середовище: {}
 Unknown method {}	Невідомий метод {}
-Unknown node: {}	Невідомий вузол: {}
 Unknown numbering scheme: {}	Невідома схема нумерації: {}
 Unknown object class: {}	Невідомий клас об’єкта: {}
 Unknown order: {}	Невідомий порядок: {}
@@ -1221,7 +1242,6 @@ Unknown preset: {}	Невідомий шаблон: {}
 Unknown program format {}	Невідомий формат програми {}
 Unknown prompt: {}	Невідомий промпт: {}
 Unknown segment kind: {}	Невідомий тип ділянки: {}
-Unknown segment: {}	Невідома ділянка: {}
 Unknown separator: {}	Невідомий роздільник: {}
 Unknown shield ends: {}	Невідомі кінці екрана: {}
 Unknown side of a rack: {} (front or rear)	Невідома сторона стійки: {} (front або rear)

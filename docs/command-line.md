@@ -46,6 +46,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
+- **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
+  several projects (project files, project folders, split projects or archives) into a
+  folder, each stored as its original; without `--files` it copies the open project
+  under the file name of the original (a project without a file is named after the
+  project). `--scope` chooses what the copy holds: `full` (default), `without_reports`,
+  `header` (header data only) or `interactive` (header data and interactive pages);
+  `--name` renames the copy of one project and its file (a project extension such as
+  `.oec` at its end is left out). The copy of a project folder keeps its `models/` and
+  `library/` files, and an entire copy its `history/` too. The copy of an archive is
+  dated today and keeps the original's PDF; its comment says that it is a copy (of which
+  scope, of the archive of which day) followed by the original comment. Nothing is
+  written over.
+- **Names of files made from a project name**: the name of a project (`new_project`,
+  `set_project_info`) may hold any character. A file or folder named after a project
+  (Save as, exports, the vault, new project folders and copies) gets `_` in place of the
+  characters file systems refuse and of `;`, which separates the files of a list
+  (`\ / : * ? " < > | ;` and control characters), loses dots and spaces at its start and
+  end, and a name the file systems keep for a device (`CON`, `NUL`, …) gets a `_` in
+  front. A dot in a name is no extension: `Line 4.2` is saved as `Line 4.2.oecproj`.
+  Only `copy_project --name` refuses such a name, with a list of the characters.
+- **Creator and date of a new project**: `new_project` now also takes `--creator` and
+  `--date`; left empty, those of the template stay.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses
@@ -69,19 +91,39 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   start, the project never stores them. The first setting is `project.warn_moved`
   (a warning per line instead of reconnecting moved devices); the others of the
   settings dialog follow. In the browser only the program default and the project count.
+- **Standards**: a project lists its standards in order, and the plot frames, 3D macros,
+  page templates and the plot style table are looked up by their key in the first standard
+  that has it, down to General (the other library items are General's alone for now).
+  `set_standards --order "acme, nfpa"` sets the list (`--kind plot_frame` a list of one kind
+  of its own, `--order general` General alone for it), `list_standards` shows it with the
+  pinned items and how many items each standard holds, `copy_library_item --kind plot_frame
+  --key "Client A3" --standard acme` copies an item into a standard (the key is its name,
+  `project` for the plot style table) and `remove_library_item` takes it out again,
+  `pin_library_item` keeps an item with a standard of its list whatever stands in front of
+  it and `resolve_library_item` tells where a key comes from. An item a standard shadows is
+  not edited in the project: the edit is refused. The check `standards` lists the plot frames
+  of the pages taken from a standard further down the list than the first that has their
+  kind. Names of standards are folder names: letters, digits, `_`, `-` and `.`, in lower case
+  (`ACME` becomes `acme`, also in a file); an item is copied only into a standard of its
+  kind's list. A project without a list has General alone; one whose standards
+  hold items is written in file format 9, which older versions refuse.
 - A **project folder** `Name.oecproj` keeps the project as readable files: the file
   `Name.oecproj` (name, file format, project ID, standards), `project.json`, and the
-  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form and rule set, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as
+  folders `pages`, `data`, `documents`, `models` and `library` (one file per part, symbol, title block, plot frame, report scheme, macro, property arrangement, function definition, property definition, global replacement table, page template, layer, report form, rule set and labeling scheme, and one each for the plot style table and the dictionary, in `library/general/<kind>/`; a part in the folder of its manufacturer prefix, named by its part number, `library/general/part/SIE/3RT2015-1BB41.json`). Give a `.oecproj` file as
   `--project` or `path`: every command that changes the project writes the changed files
   at once, so there is nothing to save. `convert_project --format oecproj` writes one,
   `--format oecz` packs it with its `library` files, `--format oec` exports it. A
-  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/`, `data/` and the part files and the dictionary in `library/`; the first save of a folder of an earlier version adds the lines of the part files and the dictionary (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) to the `.gitattributes` it has and keeps its other lines. A `.gitignore` already in the folder gains those of `/journal/` and `/backup.oecz` it lacks and keeps its other lines; `.cache/` holds a `.gitignore` of its own that leaves out everything in it. Limits: the files
+  `new_project` with a path without extension makes a project folder. `save_project --path` with a new `.oecproj` writes a project of its own with a new project ID. A folder copied by hand keeps the ID of its original: while the original is still where this computer last opened it, `open_project` and a command run with `--project` name the original in `copy_of` with a note (`copy_note`); `new_project_id` gives the folder a project ID of its own, `new_project_id --keep` keeps the ID and ends the note. A moved folder goes on as the same project, and a folder inside a git work tree is never named, since a copy there cannot be told from a clone; the folder this computer opened first counts as the original. An MCP server confined to a folder (`OPENECRAFT_MCP_ROOT`) does not name an original outside it. A save writes a `.gitattributes` and a `.gitignore` into the folder unless they exist: the `.gitignore` leaves out `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` and `/backup.oecz` (`history/` is committed), and the merge driver applies to `project.json`, `pages/`, `data/` and the part files, the dictionary and the order files of the kinds in `library/`; the first save of a folder of an earlier version adds the lines of the part files, the dictionary and the order files (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) to the `.gitattributes` it has and keeps its other lines. A `.gitignore` already in the folder gains those of `/journal/` and `/backup.oecz` it lacks and keeps its other lines; `.cache/` holds a `.gitignore` of its own that leaves out everything in it. Limits: the files
   of one change are written one after the other and not journaled across files yet (a
   crash in between can leave a mix, unlike a split project).
 - **Integrity and backups of a project folder:** every write records the hashes of the
   files in `journal/folded.json` (kept out of git). `open_project` checks the files that
   differ from them: a file git merged as text with both versions in it, or one that is
-  no valid JSON, is named and the project is not opened. When files changed since this
+  no valid JSON, is named and the project is not opened. So is an item a merge with a
+  branch of an earlier version left in two places with different content: a labeling
+  scheme in `project.json`, a rule set in `data/electrical.json` or a report form in
+  `data/forms.json`, beside its file in `library/general/<kind>/`. The message names both
+  files; remove the copy in the record or make it match the file, then commit. When files changed since this
   app last wrote the folder (a merge, a pull), the answer of `open_project`, of
   `save_project` that read them in and of a command run with `--project` lists them
   (`changed_files`) and holds the data check of `check_project_data` (`data_check`: ids,

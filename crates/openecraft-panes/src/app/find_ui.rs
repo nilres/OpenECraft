@@ -2,7 +2,7 @@
 
 use openecraft_i18n::{tr, tr_fmt};
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use super::edit_copy;
 use crate::dock::{LeftTab, Pane, ToolPane};
 use openecraft_core::search::{self, Hit, Kind, Query};
 use egui::RichText;
@@ -61,6 +61,27 @@ pub struct FindOut {
     pub jump: Option<(usize, u64)>,
     /// Show the pane of a hit without a page.
     pub show: Option<Pane>,
+}
+
+/// A click of the pane that writes: one undo step.
+pub enum Step {
+    /// Replaces the text of the query by the second text in the project.
+    ReplaceAll(Query, String),
+}
+
+/// Runs the click `step` as one undo step (an edit still open is committed first); gives how many texts changed. A
+/// replacement that finds nothing writes nothing.
+pub fn find_step(session: &mut Session, step: Step) -> Result<usize, String> {
+    match step {
+        Step::ReplaceAll(query, with) => {
+            let mut n = 0;
+            edit_copy(session, "replace_all", |prj| {
+                n = search::replace(prj, &query, &with);
+                Ok(())
+            })?;
+            Ok(n)
+        }
+    }
 }
 
 pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> FindOut {
@@ -140,9 +161,11 @@ pub fn find_pane(session: &mut Session, st: &mut FindUi, ui: &mut egui::Ui) -> F
         });
     });
     if replace {
-        let q = st.query.clone();
-        let n = session.edit(Origin::Editor, "replace_all", |prj| search::replace(prj, &q, &st.with));
-        notice = Some(if n == 1 { tr("1 text changed").to_string() } else { tr_fmt!("{} texts changed", n) });
+        notice = Some(match find_step(session, Step::ReplaceAll(st.query.clone(), st.with.clone())) {
+            Ok(1) => tr("1 text changed").to_string(),
+            Ok(n) => tr_fmt!("{} texts changed", n),
+            Err(error) => error,
+        });
         search_now = true;
     }
     if search_now {

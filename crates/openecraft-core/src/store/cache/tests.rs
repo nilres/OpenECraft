@@ -167,9 +167,19 @@ fn with_document() -> Project {
     prj
 }
 
+/// The demo with a plot frame of the standard IEC in front of General: file format 9.
+fn with_standards() -> Project {
+    let mut prj = demo_project();
+    let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
+    prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
+    prj.standards.order = vec!["iec".into()];
+    prj.format = prj.file_format();
+    prj
+}
+
 #[test]
 fn the_project_of_the_cache_is_the_project_of_the_files() {
-    let projects = [demo_project(), with_document()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)()));
+    let projects = [demo_project(), with_document(), with_standards()].into_iter().chain(EXAMPLES.iter().map(|e| (e.build)()));
     for prj in projects {
         let fs: Fs = MemoryFs::shared();
         let folder = folder_at(&fs, MANIFEST, &prj);
@@ -181,6 +191,7 @@ fn the_project_of_the_cache_is_the_project_of_the_files() {
         assert_eq!(opened, Opened::Cache, "{}", prj.info.name);
         assert!(cached.project == files, "{}: the project of the cache differs from that of the files", prj.info.name);
         assert_eq!((cached.changed, cached.conversion.from, cached.conversion.steps), (written.changed, written.conversion.from, written.conversion.steps));
+        assert_eq!(cached.conversion.from, prj.file_format(), "{}: the format of the files", prj.info.name);
         // A save after an open from the cache knows the files: it changes none.
         let saved = folder.save(&cached.project).unwrap();
         assert_eq!((saved.changed, saved.foreign), (0, 0), "{}", prj.info.name);

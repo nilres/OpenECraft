@@ -53,6 +53,7 @@ Accuracy	精度
 Accuracy class	精度等級
 Activate option {} first: it hides content of these pages	先にオプション {} を有効にしてください。このオプションはこれらのページの内容を非表示にします
 Activate option {} in the subproject first	先にサブプロジェクトでオプション {} を有効にしてください
+Activate option {} in the target project first	先にコピー先のプロジェクトでオプション {} を有効にしてください
 Actuated by	操作元
 Actuation	操作
 Actuator type	操作部の種類
@@ -230,7 +231,9 @@ Changeover switch, roller operated	切替スイッチ (ローラー操作)
 Check valve	逆止弁
 Checked	チェック済み
 Checked by	チェック者
+Choose the objects to copy	コピーするオブジェクトを選択してください
 Choose the pages of the subproject	サブプロジェクトのページを選択してください
+Choose the pages to copy	コピーするページを選択してください
 Circuit breaker (single-line)	遮断器 (単線)
 Circuit breaker 1-pole	遮断器 1 極
 Circuit breaker 1-pole (NFPA)	遮断器 1 極 (NFPA)
@@ -337,6 +340,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	銅バー {}: {} 
 Copper bar {}: {} mm are too thick for {}	銅バー {}: {} mm は {} には厚すぎます
 Copper bar {}: {} segments need {} bends	銅バー {}: {} 区間には {} 箇所の曲げが必要です
 Copper-bonded steel	銅覆鋼
+Copy ({}) of the archive of {}	{1} のアーカイブのコピー（{0}）
+Copy ({}) of the archive of {}: {}	{1} のアーカイブのコピー（{0}）：{2}
 Core {} occurs more than once on cable {}	ケーブル {1} に心線 {0} が複数あります
 Cores used	使用心線
 Cores × cross-section	心線 × 断面積
@@ -554,10 +559,14 @@ Energy meter 3-phase, transformer-operated	三相電力量計、変流器形
 Energy meter, transformer-operated	電力量計、変流器形
 Engineered	設計済み
 Engineering unit	工学単位
+Entire project	プロジェクト全体
+Entire project without reports	レポートを除くプロジェクト全体
 Environment	環境
 Equipment accessible for operation, inspection and maintenance	操作、点検、保守のために機器に近づける
 Equipment and protective measures suit the external influences	機器と保護方式は外部の影響に適合
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	機器接地導体は緑である必要があります (NFPA 79、13.2.2)
+Every page and all data of the project	プロジェクトのすべてのページとすべてのデータ
+Every page but the report pages; the report blocks stay to generate them again	レポートページ以外のすべてのページ。レポートブロックは再生成できるように残ります
 Excel workbook	Excel ブック
 Exhaust {} open to the atmosphere (no silencer)	排気 {} が大気に開放されています (サイレンサーなし)
 Explosion protection marking	防爆表示
@@ -717,6 +726,8 @@ Harness nailboard drawing to scale (SVG)	ハーネス布線板図 (縮尺どお�
 Harness {}: connection {} – {} does not exist in the schematic	ハーネス {}: 接続 {} – {} は回路図に存在しません
 Harnesses and cable accessories bound to the device of their tag	ハーネスとケーブルの付属品をタグのデバイスに結び付けました
 Hazardous area zone	危険区域
+Header data and interactive pages	ヘッダーデータとインタラクティブページ
+Header data only	ヘッダーデータのみ
 Heat exchanger	熱交換器
 Heater	ヒーター
 Heating (W)	ヒーター (W)
@@ -841,6 +852,7 @@ Isolating and switching devices in the right places	断路器と開閉器の位�
 Item	アイテム
 Item ID	アイテム ID
 Items	アイテム
+Items from standards further down the list	リストの下位の規格からの項目
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	ジュール
 Jumpers	ジャンパー
@@ -1097,7 +1109,6 @@ No known column in the header row	ヘッダー行に既知の列がありませ�
 No layer {}	レイヤー {} はありません
 No option {}	オプション {} がありません
 No page or page item with id {}	ID {} のページまたはページアイテムがありません
-No page with id {}	ID {} のページがありません
 No pin {} on plug {}	プラグ {1} にピン {0} がありません
 No plugs	プラグがありません
 No reference drawing {} on the page	ページに参照図面 {} はありません
@@ -1150,6 +1161,7 @@ Number of switch positions	切替位置の数
 Number of symbols	シンボル数
 Numbers (1, 2, 3)	数字 (1、2、3)
 OK, Not OK or Not applicable	OK、不合格、該当なし
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	オブジェクトは回路図、概要、図形のいずれかのページにのみコピーされます。ページ {} はそのいずれでもありません
 Ohm	オーム
 Ohmmeter	抵抗計
 Oil resistant	耐油性
@@ -1252,7 +1264,6 @@ Page designation	ページ識別子
 Page designation (=A1+CAB1&EFS)	ページ識別子 (=A1+CAB1&EFS)
 Page name	ページ名
 Page name as shown by list_pages (default: all pages)	list_pages で表示されるページ名 (既定: すべてのページ)
-Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
 Page number	ページ番号
 Page order	ページ順序
 Page property of the property database (by key)	プロパティデータベースのページプロパティ (キーで指定)
@@ -1260,10 +1271,12 @@ Page structure (=A1+CAB1)	ページ構造 (=A1+CAB1)
 Page {} has no single-line symbols	ページ {} には単線シンボルがありません
 Page {} is locked	ページ {} はロックされています
 Page {} is out in subproject {}: insert or discard the subproject first	ページ {} はサブプロジェクト {} に取り出されています: 先にサブプロジェクトを戻すか破棄してください
+Page {} is released: it cannot be changed	ページ {} はリリース済みです。変更できません
 Page {} is released: unlock it to rename its devices	ページ {} はリリース済みです。デバイスの名前を変更するにはロックを解除してください
 Page {} shows an enclosure that no longer exists	ページ {} に存在しないエンクロージャーが表示されています
 Page {}: its enclosure no longer exists	ページ {}: エンクロージャーが存在しなくなりました
 Page {}: mounting layout pages stay in the main project	ページ {}: 取付図のページはメインプロジェクトに残ります
+Page {}: pages of the panel layout and of buildings stay in their project	ページ {}: 盤レイアウトと建物のページはそのプロジェクトに残ります
 Page {}: unknown symbol {}	ページ {}: 不明なシンボル {}
 Pages of subproject {} cannot be taken out again	サブプロジェクト {} のページを再度切り出すことはできません
 Panel 1	盤 1
@@ -1324,6 +1337,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	樹脂
 Plastic enclosure	樹脂製エンクロージャー
 Plate {}	板 {}
+Plot frame {} comes from standard {}, further down the list than {}	図枠 {} は規格 {} からのもので、リストで {} より下にあります
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	部品付きのコネクタ: M12 のセンサと M8 のバルブ、GX16 と GX12 の航空コネクタのファンとサーモスタット、D-sub 9 のブザー、2 つの IDC ソケット間のフラットケーブルの操作パネル。プラグウィンドウは各プラグのピン配置を嵌合面に電線と心線の色で示します。
 Plug data of {} without pins	ピンのない {} のプラグデータ
 Plug female socket	プラグ メスソケット
@@ -1415,6 +1429,7 @@ Program default	プログラムの既定値
 Project description	プロジェクトの説明
 Project description on one line	1行のプロジェクトの説明
 Project number	プロジェクト番号
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	プロジェクトプロパティ、設定、フォーム、シンボル、部品。空のページ 1 枚、デバイスとケーブルなし
 Project property of the property database (by key)	プロパティデータベースのプロジェクトプロパティ (キーで指定)
 Project revision	プロジェクトリビジョン
 Project symbols	プロジェクトシンボル
@@ -1831,6 +1846,7 @@ Termination (from)	端末処理（始点）
 Termination (to)	端末処理（終点）
 Text file	テキストファイル
 Texts of symbols that show a parameter of the placed symbol	配置したシンボルのパラメーターを表示するシンボルのテキスト
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D マクロ {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The DXF file contains nothing that can be imported	DXF ファイルにインポートできる内容がありません
 The PDF has no pages that can be read	PDF に読み取り可能なページがありません
 The PLC has no input or output {}	PLC に入力または出力 {} がありません
@@ -1878,16 +1894,23 @@ The operation journal stopped: its lines are not written	操作ジャーナル�
 The option needs a name	オプションには名前が必要です
 The page needs a number	ページには番号が必要です
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} のページがいっぱいです：その3路回路の次のスイッチは同じページに描く必要があります
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	ページテンプレート {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手で描いたページとそのデバイス。レポートページ、穴あけパターン、モデルビューなし
 The pages were changed after the submission; submit the revision again	提出後にページが変更されました。リビジョンを再提出してください
 The part numbers {} differ only in case	部品番号 {} は大文字と小文字だけが異なります
 The plot boundary crosses itself	敷地境界が自己交差しています
 The plot boundary encloses no area	敷地境界が面積を囲んでいません
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	敷地境界が多角形ではありません：自己交差しているか、頂点が3つ未満です
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	図枠 {} は規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	印刷スタイルテーブルは規格 {} からのものです。プロジェクト自身のものを変更するには、規格から削除するか、規格をリストから外してください
 The project folder holds a backup of {}: {}	プロジェクト フォルダーに {} のバックアップがあります: {}
 The project folder is too large for the daily backup (more than {} MB)	プロジェクトフォルダーが大きすぎるため、日次バックアップを作成できません（{} MB を超えています）
 The project has no panel layout	プロジェクトに盤レイアウトがありません
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	このプロジェクトはファイル形式 {} で、より新しいバージョンの OpenECraft で書き込まれています。このバージョン（{}）が開けるのはファイル形式 {} までです。開くには OpenECraft を更新してください。
 The project is in the older file format {}: upgrade it first	プロジェクトは古いファイル形式 {} です: 先にアップグレードしてください
+The project name must not contain these characters: {}	プロジェクト名に次の文字は使用できません: {}
+The project name must not end in a dot or a space	プロジェクト名の末尾をピリオドまたはスペースにすることはできません
+The project name must not start with a dot	プロジェクト名をピリオドで始めることはできません
 The property needs a name	プロパティには名前が必要です
 The protective measure is SELV, PELV, electrical separation or none, not {}	保護方式は SELV、PELV、電気的分離、なしのいずれかです（{} ではありません）
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	2 台の列盤自立盤に組み込んだポンプ場：ブスバーシステム、レールと配線ダクト、扉機器とハンドル、フィルタファン、照明、PE バー、ケーブルグランド、ケーブル通路、盤内温度計算、ダクト占有率、3D 配線。
@@ -2015,6 +2038,7 @@ Unexpected {}	予期しない {}
 Unit of measurement	測定単位
 Unit price	単価
 Unknown cable {}	不明なケーブル {}
+Unknown copy scope {}: give full, without_reports, header or interactive	不明なコピー範囲 {}: full、without_reports、header、interactive のいずれかを指定してください
 Unknown function {}	不明な関数 {}
 Unknown function {} in the formula	数式に不明な関数 {} があります
 Unknown job {}	不明なジョブ {}
@@ -2239,6 +2263,7 @@ yellow	黄
 {} does not take these values	{} はこれらの値を受け付けません
 {} does not take {} and {}	{} は {} と {} を受け付けません
 {} duplicate ids renumbered	重複した ID {} 件を再番号付けしました
+{} exists already: nothing was written over	{} は既に存在します: 何も上書きしていません
 {} expected at the end of the program	プログラムの末尾に {} が必要です
 {} expected instead of {}	{1} ではなく {0} が必要です
 {} fits none of the parts of {}	{0} は {1} のどの部品にも適合しません
@@ -2261,6 +2286,7 @@ yellow	黄
 {} is a built-in property	{} は組み込みのプロパティです
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
+{} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}

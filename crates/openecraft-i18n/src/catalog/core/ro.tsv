@@ -57,6 +57,7 @@ Accuracy	Precizie
 Accuracy class	Clasă de precizie
 Activate option {} first: it hides content of these pages	Activați mai întâi opțiunea {}: aceasta ascunde conținut al acestor pagini
 Activate option {} in the subproject first	Activați mai întâi opțiunea {} în subproiect
+Activate option {} in the target project first	Activați mai întâi opțiunea {} în proiectul țintă
 Actuated by	Acționat de
 Actuation	Acționare
 Actuator type	Tip de element de acționare
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Comutator inversor, acționat cu rolă
 Check valve	Supapă de reținere
 Checked	Verificat
 Checked by	Verificat de
+Choose the objects to copy	Alegeți obiectele de copiat
 Choose the pages of the subproject	Alegeți paginile subproiectului
+Choose the pages to copy	Alegeți paginile de copiat
 Circuit breaker (single-line)	Întrerupător automat (monofilar)
 Circuit breaker 1-pole	Întrerupător automat monopolar
 Circuit breaker 1-pole (NFPA)	Întrerupător automat monopolar (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Bara de cupru {}:
 Copper bar {}: {} mm are too thick for {}	Bara de cupru {}: {} mm este prea gros pentru {}
 Copper bar {}: {} segments need {} bends	Bara de cupru {}: {} segmente necesită {} îndoiri
 Copper-bonded steel	Oțel cuprat
+Copy ({}) of the archive of {}	Copie ({}) a arhivei din {}
+Copy ({}) of the archive of {}: {}	Copie ({}) a arhivei din {}: {}
 Core {} occurs more than once on cable {}	Firul {} apare de mai multe ori pe cablul {}
 Cores used	Fire utilizate
 Cores × cross-section	Conductoare × secțiune
@@ -568,10 +573,14 @@ Energy meter 3-phase, transformer-operated	Contor de energie trifazat, prin tran
 Energy meter, transformer-operated	Contor de energie, prin transformatoare
 Engineered	Proiectat
 Engineering unit	Unitate fizică
+Entire project	Întregul proiect
+Entire project without reports	Întregul proiect fără rapoarte
 Environment	Mediu
 Equipment accessible for operation, inspection and maintenance	Echipamente accesibile pentru exploatare, verificare și întreținere
 Equipment and protective measures suit the external influences	Echipamente și măsuri de protecție potrivite influențelor externe
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Conductoarele de împământare a echipamentelor trebuie să fie verzi (NFPA 79, 13.2.2)
+Every page and all data of the project	Toate paginile și toate datele proiectului
+Every page but the report pages; the report blocks stay to generate them again	Toate paginile, cu excepția paginilor de raport; blocurile de raport rămân pentru a le genera din nou
 Excel workbook	Registru de lucru Excel
 Exhaust {} open to the atmosphere (no silencer)	Evacuarea {} este deschisă spre atmosferă (fără amortizor de zgomot)
 Explosion protection marking	Marcaj de protecție la explozie
@@ -738,6 +747,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Cablajul {}: co
 Harnesses and cable accessories bound to the device of their tag	Cablaje și accesorii de cablu legate de dispozitivul identificatorului lor
 Harnesses in 3D (SolidCraft)	Cablaje în 3D (SolidCraft)
 Hazardous area zone	Zonă cu pericol de explozie
+Header data and interactive pages	Date de antet și pagini interactive
+Header data only	Numai date de antet
 Heat exchanger	Schimbător de căldură
 Heater	Încălzitor
 Heating (W)	Încălzire (W)
@@ -864,6 +875,7 @@ Isolating and switching devices in the right places	Dispozitive de separare și 
 Item	Element
 Item ID	ID articol
 Items	Elemente
+Items from standards further down the list	Elemente din standarde mai jos în listă
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Punți
@@ -1127,7 +1139,6 @@ No known column in the header row	Nicio coloană cunoscută în rândul de antet
 No layer {}	Niciun strat {}
 No option {}	Nu există opțiunea {}
 No page or page item with id {}	Nu există nicio pagină sau element de pagină cu ID-ul {}
-No page with id {}	Nu există nicio pagină cu ID-ul {}
 No pin {} on plug {}	Niciun pin {} pe conectorul {}
 No plugs	Niciun conector
 No reference drawing {} on the page	Niciun desen de referință {} pe pagină
@@ -1186,6 +1197,7 @@ Number of switch positions	Număr de poziții de comutare
 Number of symbols	Număr de simboluri
 Numbers (1, 2, 3)	Numere (1, 2, 3)
 OK, Not OK or Not applicable	OK, Neconform sau Nu se aplică
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiectele se copiază doar pe o pagină de schemă, de prezentare generală sau grafică; pagina {} nu este niciuna dintre acestea
 Ohm	Ohm
 Ohmmeter	Ohmmetru
 Oil resistant	Rezistent la ulei
@@ -1290,7 +1302,6 @@ Page designation	Denumirea paginii
 Page designation (=A1+CAB1&EFS)	Denumirea paginii (=A1+CAB1&EFS)
 Page name	Nume pagină
 Page name as shown by list_pages (default: all pages)	Numele paginii, așa cum este afișat de list_pages (implicit: toate paginile)
-Page name {} is used more than once: cross references are ambiguous	Numele de pagină {} este folosit de mai multe ori: referințele încrucișate sunt ambigue
 Page number	Număr pagină
 Page order	Ordinea paginilor
 Page property of the property database (by key)	Proprietate de pagină din baza de date de proprietăți (după cheie)
@@ -1298,10 +1309,12 @@ Page structure (=A1+CAB1)	Structura paginii (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} nu are simboluri monofilare
 Page {} is locked	Pagina {} este blocată
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} este scoasă în subproiectul {}: mai întâi reinserați subproiectul sau renunțați la el
+Page {} is released: it cannot be changed	Pagina {} este aprobată: nu poate fi modificată
 Page {} is released: unlock it to rename its devices	Pagina {} este aprobată: deblocați-o pentru a-i redenumi dispozitivele
 Page {} shows an enclosure that no longer exists	Pagina {} afișează o carcasă care nu mai există
 Page {}: its enclosure no longer exists	Pagina {}: carcasa sa nu mai există
 Page {}: mounting layout pages stay in the main project	Pagina {}: paginile planului de montaj rămân în proiectul principal
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: paginile amplasării în tablou și ale clădirilor rămân în proiectul lor
 Page {}: unknown symbol {}	Pagina {}: simbol necunoscut {}
 Pages of subproject {} cannot be taken out again	Paginile subproiectului {} nu pot fi extrase din nou
 Panel 1	Tablou 1
@@ -1363,6 +1376,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastic
 Plastic enclosure	Carcasă din plastic
 Plate {}	Placă {}
+Plot frame {} comes from standard {}, further down the list than {}	Chenarul {} provine din standardul {}, mai jos în listă decât {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Conectori cu piesele lor: un senzor pe M12 și o supapă pe M8, un ventilator și termostatul său pe conectori GX16 și GX12, un buzzer pe un D-sub 9 și un panou de operare pe un cablu panglică între două mufe IDC; fereastra conectorilor arată configurația pinilor fiecărui conector pe fețele de cuplare cu culorile firelor și conductorilor.
 Plug data of {} without pins	Date de conector pentru {} fără pini
 Plug female socket	Mufă mamă de conector
@@ -1455,6 +1469,7 @@ Program default	Implicit al programului
 Project description	Descrierea proiectului
 Project description on one line	Descrierea proiectului pe un singur rând
 Project number	Număr proiect
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proprietăți proiect, setări, formulare, simboluri și articole; o pagină goală, fără dispozitive sau cabluri
 Project property of the property database (by key)	Proprietate de proiect din baza de date de proprietăți (după cheie)
 Project revision	Revizia proiectului
 Project symbols	Simbolurile proiectului
@@ -1873,6 +1888,7 @@ Termination (from)	Terminație (de la)
 Termination (to)	Terminație (la)
 Text file	Fișier text
 Texts of symbols that show a parameter of the placed symbol	Texte ale simbolurilor care arată un parametru al simbolului plasat
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Macro 3D {} provine din standardul {}: pentru a o modifica pe cea a proiectului, eliminați-o din standard sau scoateți standardul din listă
 The DXF file contains nothing that can be imported	Fișierul DXF nu conține nimic ce poate fi importat
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Documentul FreeCAD nu conține dispozitive din OpenECraft (obiecte cu proprietatea OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteca de simboluri KiCad nu conține simboluri
@@ -1931,11 +1947,15 @@ The operation journal stopped: its lines are not written	Jurnalul operațiilor s
 The option needs a name	Opțiunea necesită un nume
 The page needs a number	Pagina necesită un număr
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Pagina lui {} este plină: următorul întrerupător al circuitului său cap-scară trebuie desenat pe aceeași pagină
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Șablonul de pagină {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Paginile desenate manual cu dispozitivele lor; fără pagini de raport, modele de găurire sau vederi de model
 The pages were changed after the submission; submit the revision again	Paginile au fost modificate după trimitere; trimiteți din nou revizia
 The part numbers {} differ only in case	Numerele de articol {} diferă doar prin majuscule/minuscule
 The plot boundary crosses itself	Limita terenului se intersectează cu ea însăși
 The plot boundary encloses no area	Limita terenului nu înconjoară nicio suprafață
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Limita terenului nu este un poligon: se intersectează sau are mai puțin de trei colțuri
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Chenarul {} provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabelul stilurilor de plotare provine din standardul {}: pentru a-l modifica pe cel al proiectului, eliminați-l din standard sau scoateți standardul din listă
 The project cannot be written as files: {}	Proiectul nu poate fi scris ca fișiere: {}
 The project file {} is missing	Fișierul de proiect {} lipsește
 The project folder holds a backup of {}: {}	Folderul proiectului conține o copie de rezervă din {}: {}
@@ -1943,6 +1963,9 @@ The project folder is too large for the daily backup (more than {} MB)	Folderul 
 The project has no panel layout	Proiectul nu are amplasare în tablou
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Proiectul este în formatul de fișier {}, scris de o versiune mai nouă a OpenECraft; această versiune ({}) deschide formate de fișier până la {}. Actualizați OpenECraft pentru a-l deschide.
 The project is in the older file format {}: upgrade it first	Proiectul are formatul de fișier mai vechi {}: convertiți-l mai întâi
+The project name must not contain these characters: {}	Numele proiectului nu trebuie să conțină aceste caractere: {}
+The project name must not end in a dot or a space	Numele proiectului nu trebuie să se termine cu punct sau spațiu
+The project name must not start with a dot	Numele proiectului nu trebuie să înceapă cu punct
 The project was written by a newer version (file layout {})	Proiectul a fost scris de o versiune mai nouă (structura fișierelor {})
 The property needs a name	Proprietatea necesită un nume
 The protective measure is SELV, PELV, electrical separation or none, not {}	Măsura de protecție este SELV, PELV, separare electrică sau niciuna, nu {}
@@ -2073,6 +2096,7 @@ Unexpected {}	Neașteptat: {}
 Unit of measurement	Unitate de măsură
 Unit price	Preț unitar
 Unknown cable {}	Cablu necunoscut {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Domeniu de copiere necunoscut {}: indicați full, without_reports, header sau interactive
 Unknown function {}	Funcție necunoscută {}
 Unknown function {} in the formula	Funcție necunoscută {} în formulă
 Unknown job {}	Comandă de lucru necunoscută {}
@@ -2299,6 +2323,7 @@ yellow	galben
 {} does not take these values	{} nu acceptă aceste valori
 {} does not take {} and {}	{} nu acceptă {} și {}
 {} duplicate ids renumbered	{} ID-uri duplicate renumerotate
+{} exists already: nothing was written over	{} există deja: nu a fost suprascris nimic
 {} expected at the end of the program	Se așteaptă {} la sfârșitul programului
 {} expected instead of {}	Se așteaptă {} în loc de {}
 {} fits none of the parts of {}	{} nu se potrivește cu niciun articol al {}
@@ -2323,6 +2348,7 @@ yellow	galben
 {} is a built-in property	{} este o proprietate integrată
 {} is a built-in scheme	{} este o schemă integrată
 {} is a busbar machine and makes no sheets	{} este o mașină de prelucrare a barelor și nu prelucrează table
+{} is a name the file system keeps for a device	{} este un nume pe care sistemul de fișiere îl rezervă unui dispozitiv
 {} is above the last step	{} este peste ultima treaptă
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} se află în rădăcina unei unități: nu se poate păstra alături o copie a originalului; mutați mai întâi proiectul într-un folder propriu
 {} is damaged: {}	{} este deteriorat: {}
