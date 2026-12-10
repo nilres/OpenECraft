@@ -50,3 +50,38 @@ fn the_pinouts_of_one_or_all_plugs_are_exported() {
     assert!(one.contains("dsub 9") && !one.contains("-X11"));
     assert_eq!(run(serde_json::json!({ "plug": "-X99" })).err().as_deref(), Some("No plug -X99"));
 }
+
+/// A project with two rooms that have a ceiling light each; +R1 is an office.
+fn lit_rooms() -> Project {
+    let mut prj = Project::default();
+    prj.info.name = "Lit rooms".into();
+    for (name, x) in [("+R1", 0.0), ("+R2", 6000.0)] {
+        let mut room = crate::panel::new_room(&mut prj, name, 4000.0, 3000.0, 2800.0);
+        room.site = Some(crate::model::panel::SitePlace { x, z: 0.0, angle: 0.0 });
+        prj.layout.enclosures.push(room);
+        let ri = prj.layout.enclosures.len() - 1;
+        let q = crate::panel::site_poses(&prj)[ri].apply([2000.0, 0.0, 1500.0]);
+        crate::installation::place(&mut prj, ri, "GEN.LAMP-CEILING-LED", [q[0], q[2]]).unwrap();
+    }
+    prj.layout.enclosures[0].lighting.usage = "office".into();
+    prj
+}
+
+#[test]
+fn the_lighting_report_is_a_sheet_per_room() {
+    let prj = lit_rooms();
+    let an = Analysis::build(&prj);
+    let e = builtin().into_iter().find(|e| e.name == "lighting_report").unwrap();
+    let svg = |a: Value| openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || (e.run)(&prj, &an, &Args(&args(a))).map(|x| x.content.into_bytes()).map(|b| String::from_utf8(b).unwrap()));
+    // All rooms with luminaires below each other, one alone when it is named.
+    let all = svg(json!({})).unwrap();
+    assert!(all.starts_with("<svg") && all.contains("height=\"594mm\"") && all.contains("Lighting of +R1") && all.contains("Lighting of +R2"));
+    let one = svg(json!({ "room": "+R2" })).unwrap();
+    assert!(one.contains("height=\"297mm\"") && one.contains("Lighting of +R2") && !one.contains("Lighting of +R1"));
+    // What the sheet says: the numbers, the luminaire, the note that it is a planning aid.
+    assert!(all.contains("Average illuminance") && all.contains("GEN.LAMP-CEILING-LED") && all.contains("A planning aid, not a verification"));
+    assert!(svg(json!({ "room": "+R9" })).unwrap_err().contains("+R9"));
+    // A project without lighting: one sheet that says so.
+    let bare = (e.run)(&demo_project(), &Analysis::build(&demo_project()), &Args(&Map::new())).unwrap();
+    assert!(String::from_utf8(bare.content.into_bytes()).unwrap().contains("height=\"297mm\""));
+}

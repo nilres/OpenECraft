@@ -2193,7 +2193,6 @@ Roof windows	Janelas de telhado
 Roof {} of building {}	Telhado {} do edifício {}
 Roof {} of building {}: the layout properties add a PV array or a roof window where it was clicked	Telhado {} do edifício {}: as propriedades do layout adicionam um arranjo FV ou uma janela de telhado onde foi clicado
 Roofs	Telhados
-Room	Sala
 Room added on level {}: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Sala adicionada no pavimento {}: arraste as paredes ou desenhe novas na planta, coloque armários nela pelas propriedades deles
 Room added: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Sala adicionada: arraste as paredes ou desenhe novas na planta, coloque armários nela pelas propriedades deles
 Room {} now stands on level {}	A sala {} agora fica no pavimento {}

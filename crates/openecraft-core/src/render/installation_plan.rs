@@ -468,7 +468,7 @@ pub fn room_location(name: &str) -> String {
 }
 
 /// The largest usual drawing scale at which `real` (mm) fits into `space` (mm).
-fn fit_scale(real: (f32, f32), space: (f32, f32)) -> f32 {
+pub(super) fn fit_scale(real: (f32, f32), space: (f32, f32)) -> f32 {
     if !(space.0 > 0.0 && space.1 > 0.0) {
         return FIT_SCALES[FIT_SCALES.len() - 1];
     }

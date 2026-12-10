@@ -255,3 +255,29 @@ fn a_field_of_luminaires_is_estimated_and_arranged() {
         assert!(run(&mut s, "arrange_luminaires", bad.clone()).is_err() && run(&mut s, "estimate_luminaires", bad.clone()).is_err(), "{bad}");
     }
 }
+
+#[test]
+fn the_report_lists_the_rooms_and_declares_what_it_reads() {
+    use openecraft_i18n::{with_lang, Lang};
+    let (mut s, _) = lit_room();
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    let report = s.plugins.report("lighting").unwrap();
+    assert!(report.reads.is_some(), "declared, not wrapped");
+    let prj = s.project().unwrap();
+    let mut an = Analysis::build(prj);
+    an.set_reports(s.plugins.reports().cloned());
+    let (direct, query) = with_lang(Lang::En, || ((report.run)(prj, &an).unwrap(), an.report(prj, openecraft_core::model::ReportKind::Lighting).unwrap()));
+    assert_eq!(*query, direct, "the query gives what the function gives");
+    assert_eq!(direct.rows.len(), 1);
+    assert_eq!((direct.rows[0][0].as_str(), direct.rows[0][1].as_str(), direct.rows[0][2].as_str(), direct.rows[0][10].as_str()), ("+R1", "Office", "500 lx, uniformity 0.6", "Not reached"));
+    // The export of the sheets is offered with it.
+    let e = s.plugins.exporter("lighting_report").unwrap();
+    let svg = with_lang(Lang::En, || (e.run)(prj, &an, &Args(json!({ "room": "+R1" }).as_object().unwrap())).map(|x| x.text().unwrap())).unwrap();
+    assert!(svg.starts_with("<svg") && svg.contains("Lighting of +R1") && svg.contains("The required values are not reached"));
+    // With a field of luminaires the room reaches what it asks for.
+    run(&mut s, "arrange_luminaires", json!({ "room": "+R1", "part": "GEN.LAMP-CEILING-LED" })).unwrap();
+    let prj = s.project().unwrap();
+    let table = with_lang(Lang::En, || (s.plugins.report("lighting").unwrap().run)(prj, &Analysis::build(prj)).unwrap());
+    assert_eq!(table.rows[0][10], "Reached");
+    assert!(table.rows[0][6].parse::<usize>().unwrap() > 4);
+}

@@ -428,6 +428,38 @@ is an estimate) to PDF and SVG, an example project "Office lighting" (next level
 test is the roadmap's done-when), `docs/features/lighting.md` in four languages (`DOCUMENTS` 24), plugins and
 command-line documents, README, the fragment of the changelog.
 
+**As built.** `lighting::report` says what is written of a room in one place: the verdict (`Verdict`: no
+light, nothing required, reached, not reached; the results pane takes it from there), the table of the
+rooms, the lists of inputs and results, the luminaires part by part and the notes, the last of them always
+that this is a planning aid for the empty room. Three deviations from the plan above. The table is a
+built-in report kind (`ReportKind::Lighting`, name `lighting`, reads the layout and the parts), not a report
+of the plugin: only a kind can be a report page of a project that every front end opens the same, and the
+example has such a page. The exporters are entries of the built-in lists and not of the plugin, because the
+PDF needs `openecraft-pdf`, which the API crate does not have: `lighting_report` (core, SVG: the sheets
+below each other) and `lighting_report_pdf` (`openecraft-formats`, a page per sheet), both with the option
+`room`; a project without lighting gives one sheet that says so, so the export never fails on a project.
+For the PDF, `openecraft_pdf::pdf::drawings` writes free drawings (a title, a size, a closure that draws
+through `Draw`) as pages with bookmarks; the pages of a project and these share `assemble`. A sheet
+(`render::lighting_report`, A4 upright) has the floor plan of the room with the map, the values at its
+points and the legend at a scale that fits (`fit_scale` of the installation plan), the results beside the
+basis of the calculation, the luminaires by part (eight rows, then "and n more parts"; a text too long for
+its column is cut, within a word too) and the notes. An empty sum of flux or power was -0 and printed as
+"-0": fixed in `result`.
+
+The example `office_lighting` (level 19): an office building with one level and three rooms wall to wall, an
+open-plan office (500 lx, 4 × 3 LED panels of the project with a light distribution in the part), a corridor
+(100 lx, 4 downlights of the catalog) and a meeting room (500 lx, 3 × 2 panels), windows and doors, the
+installation plan of the level and the report as pages. The fields are written into the example as numbers
+of columns and rows (`arrange::places`, `arrange::put`), so building it calculates nothing; its test proves
+that `arrange::field` finds exactly these fields and that every room reaches its requirement. The done-when
+of the roadmap is two references in that test: no light is lost (what ceiling, walls and floor take up,
+area × illuminance × (1 − reflectance) over the patches, is the luminous flux times the maintenance factor,
+within 3 %), and with black surfaces every point of the working plane of the office has the sum of the
+inverse square law over its twelve panels (within 3 %, the average within 1 %).
+
+Tried with the command line on the example: the commands of the document (`docs/features/lighting.md`) run
+as written; the PDF of the office, the corridor and a room with an uneven map were looked at.
+
 #### Commit 10: Hand-over to DIALux and Relux
 Exporter of rooms (outline, height, name, doors, windows) and luminaire positions (article, light distribution).
 STF first, IFC with storeys and `IfcSpace` second ([decision 5](#decisions-for-the-maintainer)). Done only when the

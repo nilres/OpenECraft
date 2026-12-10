@@ -42,3 +42,13 @@
   for it or stay and count. The number is found by calculating fields of rows and
   columns, not from a table. `estimate_luminaires` gives such a field with what the
   room gets from it and changes nothing, `arrange_luminaires` places it.
+- **Lighting, report and example:** the report *Lighting of the rooms (illuminance)*
+  lists every room with what it asks for, the average and the smallest illuminance, the
+  uniformity, its luminaires, luminous flux and power and whether it reaches what it
+  asks for; it can be a report page. The export *Lighting report* writes a sheet per
+  room, as PDF pages or below each other as SVG: the floor plan with the map, its values
+  and its legend, the results, the basis of the calculation, the luminaires with their
+  parts and the note that it is a planning aid (`lighting_report_pdf`,
+  `lighting_report`, option `room`). The example project *19 · Office lighting* shows
+  an office floor whose rooms reach what their uses ask for, and the document
+  *Lighting calculation* describes the area.

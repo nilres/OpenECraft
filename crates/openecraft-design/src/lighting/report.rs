@@ -1,0 +1,216 @@
+//! What a report says of the lighting of the rooms: the table of all rooms ([`table`])
+//! and, for the sheet of one room, what was asked ([`inputs`]), what the calculation
+//! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
+//! it ([`notes`]). The texts are in the language of the moment they are made in.
+
+use super::{luminaires, target, use_of, Calculation, RoomLighting, Source};
+use crate::installation;
+use crate::model::Project;
+use crate::panel::{self, Enclosure};
+use crate::table::Table;
+use openecraft_i18n::{tr, tr_const, tr_fmt};
+
+/// What a result says of what its room asks for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Verdict {
+    /// No luminaire of the room shines.
+    NoLight,
+    /// The room has no use and no required illuminance.
+    NothingRequired,
+    Reached,
+    NotReached,
+}
+
+impl Verdict {
+    pub fn of(l: &RoomLighting, c: &Calculation) -> Verdict {
+        match target(l) {
+            _ if c.lights == 0 => Verdict::NoLight,
+            None => Verdict::NothingRequired,
+            Some(t) if c.meets(&t) => Verdict::Reached,
+            Some(_) => Verdict::NotReached,
+        }
+    }
+
+    /// English text, a catalog entry.
+    pub fn text(self) -> &'static str {
+        match self {
+            Verdict::NoLight => tr_const!("No light"),
+            Verdict::NothingRequired => tr_const!("Nothing required"),
+            Verdict::Reached => tr_const!("Reached"),
+            Verdict::NotReached => tr_const!("Not reached"),
+        }
+    }
+}
+
+/// The rooms a report lists: those with luminaires and those that ask for light.
+pub fn rooms(prj: &Project) -> Vec<usize> {
+    panel::rooms(&prj.layout).into_iter().filter(|&ri| target(&prj.layout.enclosures[ri].lighting).is_some() || !luminaires(prj, ri).is_empty()).collect()
+}
+
+/// What a room asks for in words ("500 lx, uniformity 0.6"); empty: nothing.
+pub fn required(l: &RoomLighting) -> String {
+    match target(l) {
+        Some(t) if t.uniformity > 0.0 => tr_fmt!("{} lx, uniformity {}", t.lux, t.uniformity),
+        Some(t) => tr_fmt!("{} lx", t.lux),
+        None => String::new(),
+    }
+}
+
+/// The use of a room by its name; empty: not said.
+fn use_name(l: &RoomLighting) -> String {
+    use_of(&l.usage).map_or(String::new(), |u| tr(u.name).to_string())
+}
+
+/// The rooms of [`rooms`] with what they ask for and what the calculation finds.
+pub fn table(prj: &Project) -> Table {
+    let mut t = Table::with_widths(&[
+        (tr_const!("Room"), 0.9),
+        (tr_const!("Use"), 1.4),
+        (tr_const!("Required"), 1.5),
+        (tr_const!("Average (lx)"), 0.8),
+        (tr_const!("Smallest (lx)"), 0.8),
+        (tr_const!("Uniformity"), 0.9),
+        (tr_const!("Luminaires"), 0.8),
+        (tr_const!("Luminous flux (lm)"), 0.9),
+        (tr_const!("Power (W)"), 0.7),
+        (tr_const!("Power per area (W/m²)"), 0.9),
+        (tr_const!("Result"), 1.0),
+    ]);
+    for ri in rooms(prj) {
+        let e = &prj.layout.enclosures[ri];
+        let Some(c) = super::calculate(prj, ri) else { continue };
+        t.push(
+            vec![
+                e.name.clone(),
+                use_name(&e.lighting),
+                required(&e.lighting),
+                format!("{:.0}", c.average),
+                format!("{:.0}", c.minimum),
+                format!("{:.2}", c.uniformity),
+                if c.dark > 0 { format!("{} + {}", c.lights, c.dark) } else { c.lights.to_string() },
+                format!("{:.0}", c.flux),
+                format!("{:.0}", c.power),
+                format!("{:.1}", c.power_density()),
+                tr(Verdict::of(&e.lighting, &c).text()).to_string(),
+            ],
+            None,
+        );
+    }
+    t
+}
+
+/// A line of the sheet of a room: what it is and its value.
+pub type Line = (String, String);
+
+fn line(name: &'static str, value: String) -> Line {
+    (tr(name).to_string(), value)
+}
+
+/// What the calculation of a room starts from.
+pub fn inputs(e: &Enclosure) -> Vec<Line> {
+    let l = &e.lighting;
+    let mut out = Vec::new();
+    let usage = use_name(l);
+    if !usage.is_empty() {
+        out.push(line(tr_const!("Use"), usage));
+    }
+    if let Some(t) = target(l) {
+        out.push(line(tr_const!("Required illuminance"), tr_fmt!("{} lx", t.lux)));
+        if t.uniformity > 0.0 {
+            out.push(line(tr_const!("Required uniformity"), format!("{:.2}", t.uniformity)));
+        }
+    }
+    out.push(line(tr_const!("Height of the room"), format!("{:.0} mm", e.height)));
+    out.push(line(tr_const!("Working plane"), tr_fmt!("{} mm above the floor", format!("{:.0}", l.plane))));
+    out.push(line(tr_const!("Wall zone"), format!("{:.0} mm", l.wall_zone)));
+    out.push(line(tr_const!("Reflectance of the ceiling"), format!("{:.2}", l.ceiling)));
+    out.push(line(tr_const!("Reflectance of the walls"), format!("{:.2}", l.walls)));
+    out.push(line(tr_const!("Reflectance of the floor"), format!("{:.2}", l.floor)));
+    out.push(line(tr_const!("Maintenance factor"), format!("{:.2}", l.maintenance)));
+    out
+}
+
+/// What the calculation of a room found.
+pub fn results(c: &Calculation) -> Vec<Line> {
+    let lx = |v: f64| tr_fmt!("{} lx", format!("{v:.0}"));
+    let points = c.grid.inside.iter().filter(|i| **i).count();
+    vec![
+        line(tr_const!("Average illuminance"), lx(c.average)),
+        line(tr_const!("Smallest illuminance"), lx(c.minimum)),
+        line(tr_const!("Largest illuminance"), lx(c.maximum)),
+        line(tr_const!("Uniformity"), format!("{:.2}", c.uniformity)),
+        line(tr_const!("Reflected light in the average"), lx(c.reflected)),
+        line(tr_const!("Illuminance of the walls"), lx(c.surfaces[1])),
+        line(tr_const!("Illuminance of the ceiling"), lx(c.surfaces[0])),
+        line(tr_const!("Luminous flux"), format!("{:.0} lm", c.flux)),
+        line(tr_const!("Power"), format!("{:.0} W, {:.1} W/m²", c.power, c.power_density())),
+        line(tr_const!("Floor area"), format!("{:.1} m²", c.area)),
+        line(tr_const!("Points of the calculation"), tr_fmt!("{}, {} m apart", points, format!("{:.2}", c.grid.step[0].max(c.grid.step[1])))),
+    ]
+}
+
+/// The luminaires of a room that are of one part.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Fitting {
+    /// Part number and description.
+    pub part: String,
+    pub description: String,
+    pub count: usize,
+    /// Luminous flux, lm, and power, W, of one.
+    pub flux: f32,
+    pub power: f32,
+    pub source: Source,
+}
+
+impl Fitting {
+    /// Where its light distribution comes from, in a word.
+    pub fn light(&self) -> &'static str {
+        match self.source {
+            Source::File => tr("File"),
+            Source::Flux => tr("Estimated"),
+            Source::Unknown => tr("None"),
+        }
+    }
+}
+
+/// The luminaires of room `ri` part by part, in the order they first hang in.
+pub fn fittings(prj: &Project, ri: usize) -> Vec<Fitting> {
+    let mut out: Vec<Fitting> = Vec::new();
+    for l in luminaires(prj, ri) {
+        match out.iter_mut().find(|f| f.part == l.part) {
+            Some(f) => f.count += 1,
+            None => out.push(Fitting {
+                description: installation::find_part(prj, &l.part).map_or(String::new(), |p| p.description.clone()),
+                part: l.part,
+                count: 1,
+                flux: l.flux,
+                power: l.power,
+                source: l.source,
+            }),
+        }
+    }
+    out
+}
+
+/// What is to be said of the result of a room: whether it reaches what is asked, what
+/// was left out or estimated, and that the calculation is a planning aid.
+pub fn notes(l: &RoomLighting, c: &Calculation) -> Vec<String> {
+    let mut out = Vec::new();
+    match Verdict::of(l, c) {
+        Verdict::Reached => out.push(tr("The required values are reached").to_string()),
+        Verdict::NotReached => out.push(tr("The required values are not reached").to_string()),
+        Verdict::NoLight => out.push(tr("No luminaire of the room shines").to_string()),
+        Verdict::NothingRequired => {}
+    }
+    if c.dark > 0 {
+        out.push(tr_fmt!("Luminaires without a light distribution and without a luminous flux stay dark: {}", c.dark));
+    }
+    if c.estimated {
+        out.push(tr("A luminaire is calculated from its luminous flux alone: give its part a light distribution").to_string());
+    }
+    out.push(tr("A planning aid, not a verification according to a standard: the maintained illuminance of the empty room from the light distributions of its luminaires and the light its surfaces reflect, without furniture and without daylight").to_string());
+    out
+}
+
+#[cfg(test)]
+mod tests;

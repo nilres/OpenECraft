@@ -9,6 +9,7 @@ use openecraft_api::Plugins;
 use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
 use openecraft_core::lighting::arrange;
+use openecraft_core::lighting::report::Verdict;
 use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -469,14 +470,15 @@ fn luminaire_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPan
 
 /// What the table says of a room in its last column, and in which colour.
 fn state(l: &RoomLighting, shown: Option<&Shown>) -> (&'static str, Option<egui::Color32>) {
-    match (shown, lighting::target(l)) {
-        (None, _) => (tr("Calculating …"), None),
-        (Some(s), _) if !s.current => (tr("Calculating …"), None),
-        (Some(s), _) if s.result.lights == 0 => (tr("No light"), Some(crate::style::warning())),
-        (Some(_), None) => (tr("Nothing required"), None),
-        (Some(s), Some(t)) if s.result.meets(&t) => (tr("Reached"), Some(crate::style::ok())),
-        (Some(_), Some(_)) => (tr("Not reached"), Some(crate::style::error())),
-    }
+    let Some(shown) = shown.filter(|s| s.current) else { return (tr("Calculating …"), None) };
+    let verdict = Verdict::of(l, &shown.result);
+    let colour = match verdict {
+        Verdict::NoLight => Some(crate::style::warning()),
+        Verdict::NothingRequired => None,
+        Verdict::Reached => Some(crate::style::ok()),
+        Verdict::NotReached => Some(crate::style::error()),
+    };
+    (tr(verdict.text()), colour)
 }
 
 /// The rooms with the values asked for and reached. A click on a room shows it in the

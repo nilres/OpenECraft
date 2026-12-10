@@ -2216,7 +2216,6 @@ Roof windows	Kattoikkunat
 Roof {} of building {}	Katto {}, rakennus {}
 Roof {} of building {}: the layout properties add a PV array or a roof window where it was clicked	Katto {}, rakennus {}: asennuskuvan ominaisuudet lisäävät aurinkopaneelikentän tai kattoikkunan napsautettuun kohtaan
 Roofs	Katot
-Room	Tila
 Room added on level {}: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Tila lisätty kerrokseen {}: vedä sen seiniä tai piirrä uusia pohjapiirrokseen, sijoita kaapit siihen niiden ominaisuuksissa
 Room added: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Tila lisätty: vedä sen seiniä tai piirrä uusia pohjapiirrokseen, sijoita kaapit siihen niiden ominaisuuksissa
 Room {} now stands on level {}	Tila {} on nyt kerroksessa {}

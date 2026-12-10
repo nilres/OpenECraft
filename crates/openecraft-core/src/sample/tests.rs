@@ -360,3 +360,83 @@ fn mounting_planes_example_shows_its_wires_and_sheets() {
     assert_eq!(crate::production::holes_on(e, &prj.parts, Face::Plate).iter().filter(|h| h.item == pl.id).count(), 4);
     assert!(crate::panel::validate(&prj, e).is_empty(), "{:#?}", crate::panel::validate(&prj, e));
 }
+
+#[test]
+fn office_lighting_example_reaches_what_its_rooms_ask_for() {
+    use crate::lighting::{self, arrange};
+    let (prj, _) = checked("office_lighting");
+    assert_eq!(prj.pages.iter().map(|p| p.kind).collect::<Vec<_>>().len(), 3);
+    assert!(matches!(prj.pages[1].kind, PageKind::InstallationPlan(_)) && prj.pages[2].kind == PageKind::Report(ReportKind::Lighting.into()));
+    assert!(lighting::problems(&prj).is_empty());
+    for office_lighting::Room { name, usage, luminaire: part, field: (columns, rows), .. } in office_lighting::ROOMS {
+        let ri = prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
+        let e = &prj.layout.enclosures[ri];
+        let target = lighting::target(&e.lighting).unwrap();
+        assert_eq!(target.lux, lighting::use_of(usage).unwrap().lux);
+        let c = lighting::calculate(&prj, ri).unwrap();
+        assert!(c.meets(&target), "{name}: {:.0} lx, uniformity {:.2}", c.average, c.uniformity);
+        assert_eq!((c.lights, c.dark, c.estimated), (columns * rows, 0, false), "{name}");
+
+        // The field is the one Arrange finds for the room: no smaller one is enough.
+        let field = arrange::field(&prj, ri, part, None, false).unwrap();
+        assert_eq!((field.columns, field.rows, field.reached), (columns, rows, true), "{name}");
+        let hung: Vec<[f32; 2]> = lighting::luminaires(&prj, ri).iter().map(|l| l.at).collect();
+        assert_eq!(hung.len(), field.places.len());
+        assert!(hung.iter().zip(&field.places).all(|(a, b)| (a[0] - b[0]).abs() < 1.0 && (a[1] - b[1]).abs() < 1.0), "{name}: {hung:?}");
+        assert!((field.average - c.average).abs() < 0.5, "{name}: the field promised {} lx", field.average);
+
+        // Reference: no light is lost or made. What the surfaces of the room take up is
+        // the luminous flux of the luminaires that is left with the maintenance factor.
+        let l = &e.lighting;
+        let taken: f64 = c
+            .patches
+            .iter()
+            .map(|patch| {
+                let [a, b, _, d] = patch.corners;
+                let (u, v) = ([b[0] - a[0], b[1] - a[1], b[2] - a[2]], [d[0] - a[0], d[1] - a[1], d[2] - a[2]]);
+                let cross = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+                let area = f64::from((cross[0] * cross[0] + cross[1] * cross[1] + cross[2] * cross[2]).sqrt());
+                let reflectance = if patch.normal[2] > 0.5 { l.floor } else if patch.normal[2] < -0.5 { l.ceiling } else { l.walls };
+                area * f64::from(patch.lux) * f64::from(1.0 - reflectance)
+            })
+            .sum();
+        let left = c.flux * f64::from(l.maintenance);
+        assert!((taken / left - 1.0).abs() < 0.03, "{name}: {taken:.0} lm taken up of {left:.0} lm");
+    }
+
+    // Reference: with black surfaces the illuminance at every point of the open-plan
+    // office is the sum over its panels by the inverse square law, each a matt surface
+    // (intensity flux / pi straight down, falling with the cosine).
+    let mut black = prj.clone();
+    let ri = black.layout.enclosures.iter().position(|e| e.name == "+OF1").unwrap();
+    let l = &mut black.layout.enclosures[ri].lighting;
+    (l.ceiling, l.walls, l.floor) = (0.0, 0.0, 0.0);
+    let (plane, maintenance) = (f64::from(l.plane) / 1000.0, f64::from(l.maintenance));
+    let c = lighting::calculate(&black, ri).unwrap();
+    let panels = lighting::luminaires(&black, ri);
+    let law = |q: [f64; 2]| -> f64 {
+        panels
+            .iter()
+            .map(|p| {
+                let h = f64::from(p.height) / 1000.0 - plane;
+                let d2 = h * h + (f64::from(p.at[0]) / 1000.0 - q[0]).powi(2) + (f64::from(p.at[1]) / 1000.0 - q[1]).powi(2);
+                maintenance * f64::from(office_lighting::PANEL_FLUX) / std::f64::consts::PI * h * h / (d2 * d2)
+            })
+            .sum()
+    };
+    let points = c.grid.points();
+    assert!(points.len() > 50);
+    let mut worst: f64 = 0.0;
+    for &i in &points {
+        let (got, want) = (f64::from(c.values[i]), law(c.grid.point(i)));
+        worst = worst.max((got / want - 1.0).abs());
+    }
+    assert!(worst < 0.03, "a point is {:.1} % off the inverse square law", worst * 100.0);
+    let mean = points.iter().map(|&i| law(c.grid.point(i))).sum::<f64>() / points.len() as f64;
+    assert!((c.average / mean - 1.0).abs() < 0.01, "{:.1} lx on average, {mean:.1} lx by the law", c.average);
+    assert!(c.reflected.abs() < 1e-6);
+
+    // The report lists the three rooms, each reaching what it asks for.
+    let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting::report::table(&prj));
+    assert_eq!(table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[10].as_str())).collect::<Vec<_>>(), [("+OF1", "Office", "Reached"), ("+CO1", "Corridor", "Reached"), ("+MR1", "Meeting room", "Reached")]);
+}

@@ -2193,7 +2193,6 @@ Roof windows	Ovenlysvinduer
 Roof {} of building {}	Tag {} på bygning {}
 Roof {} of building {}: the layout properties add a PV array or a roof window where it was clicked	Tag {} på bygning {}: layoutegenskaberne tilføjer et solcellefelt eller et ovenlysvindue, hvor der blev klikket
 Roofs	Tage
-Room	Rum
 Room added on level {}: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Rum tilføjet på etage {}: træk dets vægge eller tegn nye i plantegningen, placer skabe i det via deres egenskaber
 Room added: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Rum tilføjet: træk dets vægge eller tegn nye i plantegningen, placer skabe i det via deres egenskaber
 Room {} now stands on level {}	Rum {} står nu på etage {}

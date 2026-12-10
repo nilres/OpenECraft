@@ -14,6 +14,7 @@ mod lamp;
 mod metering;
 mod house;
 mod nshv;
+mod office_lighting;
 mod planes;
 mod plans;
 mod plant;
@@ -40,7 +41,7 @@ pub struct Example {
 }
 
 /// The example projects, simple ones first.
-pub const EXAMPLES: [Example; 18] = [
+pub const EXAMPLES: [Example; 19] = [
     Example {
         key: "lamp_circuit",
         level: 1,
@@ -166,6 +167,13 @@ pub const EXAMPLES: [Example; 18] = [
         title: tr_const!("18 · Cabinet with a plate on stand-offs"),
         description: tr_const!("The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate."),
         build: planes::project,
+    },
+    Example {
+        key: "office_lighting",
+        level: 19,
+        title: tr_const!("19 · Office lighting"),
+        description: tr_const!("The lighting of an office floor: an open-plan office, a corridor and a meeting room with their uses, LED panels with a light distribution of their own and downlights as the fields the Lighting area arranges for the illuminance each use asks for; the lux map of the level, the report of the rooms with what they ask for and reach, the luminaires on the installation plan."),
+        build: office_lighting::project,
     },
 ];
 

@@ -418,6 +418,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   o un escenario del proyecto (`--scenario`) sobre el circuito en reposo y responde con lo
   que encontraron las expectativas y el estado de los aparatos; `simulation_step` continúa
   donde terminó la llamada anterior ([simulación de circuitos](features/simulation.md)).
+- **Iluminación**: `set_room_lighting` da a una sala su uso, `arrange_luminaires` el campo
+  de luminarias que alcanza lo que pide el uso, `calculate_lighting` la iluminancia;
+  `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
+  escribe una página por sala con el mapa
+  ([cálculo de iluminación](features/lighting.md)).
 - **Dibujos de referencia**: `add_reference_drawing --path ../architect/ground.dwg --page 3`
   coloca un DXF o DWG de otro oficio bajo una página (`--building`, `--level`: bajo un
   nivel), vinculado al archivo y guardado como copia incrustada;

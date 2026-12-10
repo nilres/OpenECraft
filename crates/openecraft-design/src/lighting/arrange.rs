@@ -80,7 +80,7 @@ struct Candidate {
 
 /// The places of `columns` × `rows` luminaires spread evenly over the box around the
 /// room, half a spacing from its sides: those on the floor plan and not in an inner wall.
-fn places(e: &Enclosure, columns: usize, rows: usize) -> Vec<[f32; 2]> {
+pub fn places(e: &Enclosure, columns: usize, rows: usize) -> Vec<[f32; 2]> {
     let outline = panel::outline(e);
     let (lo, hi) = panel::bounds(&outline);
     let walls: Vec<[[f32; 2]; 4]> = e.inner_walls.iter().map(panel::inner_footprint).collect();
@@ -236,11 +236,17 @@ pub fn apply(prj: &mut Project, ri: usize, field: &Field, keep: bool) -> Result<
         let going: Vec<u64> = luminaires(prj, ri).iter().filter(|l| l.suspension.is_some()).map(|l| l.item).collect();
         panel::remove_items(&mut prj.layout.enclosures[ri], &going);
     }
-    let pose = panel::site_poses(prj)[ri];
-    let mut items = Vec::with_capacity(field.places.len());
-    for q in &field.places {
+    put(prj, ri, &field.part, &field.places)
+}
+
+/// Hangs a luminaire of `part` at each of `places` (floor plan of room `ri`, mm) on its
+/// ceiling. Gives the new items.
+pub fn put(prj: &mut Project, ri: usize, part: &str, places: &[[f32; 2]]) -> Result<Vec<u64>, String> {
+    let pose = *panel::site_poses(prj).get(ri).ok_or_else(|| tr_fmt!("No enclosure {}", ri))?;
+    let mut items = Vec::with_capacity(places.len());
+    for q in places {
         let at = pose.apply([q[0], 0.0, q[1]]);
-        let id = installation::place(prj, ri, &field.part, [at[0], at[2]])?;
+        let id = installation::place(prj, ri, part, [at[0], at[2]])?;
         // Placing snaps to the grid of the ceiling: the field has its own places.
         super::move_to(prj, ri, id, *q)?;
         items.push(id);

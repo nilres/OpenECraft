@@ -1,5 +1,5 @@
 //! The built-in exports as registry entries ([`Exporter`]): drawings of the pages
-//! (SVG, HTML, DXF), production and PLC lists, marking and the translation dictionary.
+//! (SVG, HTML, DXF), production and PLC lists, the lighting report, marking and the translation dictionary.
 //! PDF, DWG, the exchange files (AutomationML, KBL, the harness interface, the wire
 //! processing machines, KiCad, FreeCAD) and the panel layout and the harnesses in 3D
 //! (glTF, STEP, IGES, IFC, JT, Parasolid XT, SolidCraft) are entries of the format crates,
@@ -11,6 +11,7 @@ use crate::ext::{Export, Exported, Exporter, Registry};
 use crate::netlist::Netlist;
 use crate::model::Project;
 use crate::params::{optional, param, Args, Kind, Param};
+use crate::render::lighting_report;
 use crate::analysis::Analysis;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 
@@ -22,6 +23,7 @@ const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. 
 pub const HARNESSES: Param = optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"));
 const SCHEME: Param = optional("scheme", Kind::Str, tr_const!("Labeling scheme (default: the scheme selected in the project)"));
 const PLUGS: Param = optional("plug", Kind::Str, tr_const!("Plug tag, e.g. -X10 (default: all plugs)"));
+pub const ROOM: Param = optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1; default: all rooms with luminaires or a required illuminance)"));
 
 fn marking_scheme(prj: &Project, a: &Args) -> Result<crate::marking::Scheme, String> {
     let name = a.str("scheme").filter(|s| !s.trim().is_empty());
@@ -112,6 +114,11 @@ pub fn builtin() -> Vec<Exporter> {
             return Err(tr_fmt!("No plug {}", p));
         }
         Ok(crate::pinout::svg(prj, &an.netlist, &an.open, &plugs))
+    }))
+    .exporter_with("lighting_report", tr_const!("Lighting report: a sheet per room with the map of its illuminance (SVG)"), "svg", false, vec![ROOM], text(|prj, _, a| {
+        let sheets = lighting_report::sheets_of(prj, a.str("room"))?;
+        let (w, h) = lighting_report::stacked(&sheets);
+        Ok(crate::svg::drawing_svg(w, h, |d| lighting_report::draw_stacked(d, prj, &sheets)))
     }))
     .exporter_with("marking", tr_const!("Marking (CSV)"), "csv", false, vec![SCHEME], text(|prj, an, a| {
         let scheme = marking_scheme(prj, a)?;

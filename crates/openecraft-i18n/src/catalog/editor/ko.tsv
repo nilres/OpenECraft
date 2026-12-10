@@ -2155,7 +2155,6 @@ Roof windows	천창
 Roof {} of building {}	건물 {1}의 지붕 {0}
 Roof {} of building {}: the layout properties add a PV array or a roof window where it was clicked	건물 {1}의 지붕 {0}: 레이아웃 속성이 클릭한 위치에 태양광 어레이 또는 천창을 추가합니다
 Roofs	지붕
-Room	방
 Room added on level {}: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	{} 층에 방을 추가했습니다: 평면도에서 벽을 끌거나 새 벽을 그리고, 외함은 해당 속성에서 방에 넣으십시오
 Room added: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	방을 추가했습니다: 평면도에서 벽을 끌거나 새 벽을 그리고, 외함은 해당 속성에서 방에 넣으십시오
 Room {} now stands on level {}	방 {} 이(가) 이제 {} 층에 있습니다

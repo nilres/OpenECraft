@@ -137,6 +137,9 @@ fn a_room_without_light_or_without_points_has_zeros() {
     let c = calculate(&scene);
     assert_eq!((c.average, c.minimum, c.maximum, c.uniformity, c.reflected, c.lights, c.dark), (0.0, 0.0, 0.0, 0.0, 0.0, 0, 2));
     assert_eq!((c.power_density(), c.direct_share()), (0.0, 0.0));
+    // The sums of no luminaires are 0 and print as such, not as "-0".
+    assert!(c.flux.is_sign_positive() && c.power.is_sign_positive());
+    assert_eq!((format!("{:.0}", c.flux), format!("{:.0}", c.power)), ("0".to_string(), "0".to_string()));
     // An inner wall over the whole room leaves no point.
     scene.blockers.push([[0.0, 0.0], [4.0, 0.0], [4.0, 3.0], [0.0, 3.0]]);
     scene.lights.push(light([2.0, 1.5], 2000.0, 18.0));

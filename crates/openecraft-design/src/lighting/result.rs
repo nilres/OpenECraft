@@ -129,8 +129,9 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         surfaces: [Surface::Ceiling, Surface::Wall, Surface::Floor].map(|s| room.average(s) * scene.maintenance),
         patches: room.lit(scene.maintenance),
         bands: Vec::new(),
-        flux: scene.lights.iter().map(|l| f64::from(l.light.flux())).sum(),
-        power: scene.lights.iter().map(|l| l.power).sum(),
+        // An empty sum is -0.
+        flux: scene.lights.iter().map(|l| f64::from(l.light.flux())).sum::<f64>() + 0.0,
+        power: scene.lights.iter().map(|l| l.power).sum::<f64>() + 0.0,
         area: scene.area(),
         lights: scene.lights.len(),
         dark: scene.dark,

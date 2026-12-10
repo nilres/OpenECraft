@@ -356,7 +356,12 @@ refer to each other (the registry kinds take an `&Analysis`).
   scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing
   and reports what was asked for. `crates/openecraft-panes/src/app/lighting_ui.rs` joins them in the panes of
   the Lighting workspace: they take the session and `LightingPanes`, and write with the commands of the
-  plugin `lighting` (`set_luminaire`, `set_room_lighting`).
+  plugin `lighting` (`set_luminaire`, `set_room_lighting`). What is said of a room on paper is one place too:
+  `lighting::report` (the verdict, the table of the report kind `lighting`, the lists of inputs and results,
+  the luminaires part by part, the notes), drawn as a sheet per room by `render::lighting_report` through
+  `Draw`; the export `lighting_report` of core stacks the sheets in one SVG, `lighting_report_pdf` of
+  `openecraft-formats` writes them as pages with `openecraft_pdf::pdf::drawings`, which makes a PDF of free
+  drawings with a size and a bookmark each (no project pages).
 - `openecraft-jobs` (roadmap 2.5, no dependencies, no UI code) is the jobs API: a job is a closure that gets a
   `Ctx` (`cancelled()` / `check()`, `progress(fraction, label)`, `partial(item)`); the caller keeps the `Handle`
   (`cancel()`, `progress()`, `take_partials()`, `take()` giving an `Outcome`: done, cancelled, or failed by a

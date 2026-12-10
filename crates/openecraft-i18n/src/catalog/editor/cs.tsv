@@ -2193,7 +2193,6 @@ Roof windows	Střešní okna
 Roof {} of building {}	Střecha {} budovy {}
 Roof {} of building {}: the layout properties add a PV array or a roof window where it was clicked	Střecha {} budovy {}: vlastnosti rozvržení přidají FV pole nebo střešní okno tam, kde se kliklo
 Roofs	Střechy
-Room	Místnost
 Room added on level {}: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Místnost přidána v podlaží {}: přetáhněte její stěny nebo nakreslete nové v půdorysu, rozváděče do ní umístěte v jejich vlastnostech
 Room added: drag its walls or draw new ones in the floor plan, put cabinets into it in their properties	Místnost přidána: přetáhněte její stěny nebo nakreslete nové v půdorysu, rozváděče do ní umístěte v jejich vlastnostech
 Room {} now stands on level {}	Místnost {} nyní stojí v podlaží {}
