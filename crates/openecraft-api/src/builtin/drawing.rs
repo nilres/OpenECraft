@@ -13,6 +13,7 @@ use openecraft_core::model::*;
 use openecraft_core::ops::{self, PlaceCtx};
 use openecraft_core::panel;
 use openecraft_core::parts;
+use openecraft_core::settings;
 use openecraft_core::symbols::{self, Anchor, Func, SymbolRef};
 use openecraft_core::symlib::Symbols;
 use openecraft_core::arrange::{self, Align};
@@ -1436,6 +1437,10 @@ fn move_wire_end(prj: &mut Project, a: &Args) -> Result<Value, String> {
 }
 
 fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    if let Some(v) = a.value("warn_moved").and_then(Value::as_bool) {
+        settings::set(prj, settings::WARN_MOVED, if v { "true" } else { "false" })?;
+    }
+    let warn_moved = settings::get_bool(prj, settings::WARN_MOVED);
     let s = &mut prj.wire_settings;
     if let Some(k) = a.str("jump") {
         s.jump = JumpStyle::from_key(k).ok_or_else(|| tr_fmt!("Unknown jump style: {}", k))?;
@@ -1449,10 +1454,7 @@ fn wire_settings(prj: &mut Project, a: &Args) -> Result<Value, String> {
     if let Some(v) = a.value("reroute").and_then(Value::as_bool) {
         s.reroute = v;
     }
-    if let Some(v) = a.value("warn_moved").and_then(Value::as_bool) {
-        s.warn_moved = v;
-    }
-    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": s.warn_moved }))
+    Ok(json!({ "jump": s.jump.key(), "jump_wire": s.jump_wire.key(), "tee": s.tee.key(), "reroute": s.reroute, "warn_moved": warn_moved }))
 }
 
 fn align_items(prj: &mut Project, a: &Args) -> Result<Value, String> {

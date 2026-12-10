@@ -57,10 +57,11 @@ pub enum Section {
     PageTemplates,
     Layers,
     Workflow,
+    Standards,
 }
 
 impl Section {
-    const ALL: [Section; 17] = [
+    const ALL: [Section; 18] = [
         Section::Info,
         Section::WireNumbering,
         Section::Wires,
@@ -78,6 +79,7 @@ impl Section {
         Section::PageTemplates,
         Section::Layers,
         Section::Workflow,
+        Section::Standards,
     ];
 
     pub fn title(self) -> &'static str {
@@ -99,14 +101,15 @@ impl Section {
             Section::PageTemplates => tr("Page templates"),
             Section::Layers => tr("Layers"),
             Section::Workflow => tr("Approvers"),
+            Section::Standards => tr("Standards"),
         }
     }
 
     fn same(self, a: &Project, b: &Project) -> bool {
         match self {
-            Section::Info => crate::properties::info_with_rows(a) == crate::properties::info_with_rows(b),
+            Section::Info => info_without_settings(a) == info_without_settings(b),
             Section::WireNumbering => a.wire_numbering == b.wire_numbering,
-            Section::Wires => (&a.wire_defaults, a.wire_colors, &a.wire_settings) == (&b.wire_defaults, b.wire_colors, &b.wire_settings),
+            Section::Wires => wires(a) == wires(b),
             Section::Layout => layout_settings(a) == layout_settings(b),
             Section::PlcHardware => a.plc == b.plc,
             Section::Symbols => a.symbols == b.symbols,
@@ -121,13 +124,18 @@ impl Section {
             Section::PageTemplates => a.page_templates == b.page_templates,
             Section::Layers => a.layers == b.layers && a.default_layers == b.default_layers,
             Section::Workflow => a.workflow == b.workflow,
+            Section::Standards => a.standards == b.standards,
         }
     }
 
     fn take(self, to: &mut Project, from: &Project) {
         match self {
             Section::Info => {
+                // The settings belong to the wires section: `to` keeps its own.
+                let kept: Vec<(String, String)> = to.info.properties.iter().filter(|(k, _)| is_setting(k)).map(|(k, v)| (k.clone(), v.clone())).collect();
                 to.info = crate::properties::info_with_rows(from).into_owned();
+                to.info.properties.retain(|k, _| !is_setting(k));
+                to.info.properties.extend(kept);
                 to.property_rows.remove_where(|o| o == 0);
                 to.move_values_to_rows();
             }
@@ -136,6 +144,10 @@ impl Section {
                 to.wire_defaults = from.wire_defaults.clone();
                 to.wire_colors = from.wire_colors;
                 to.wire_settings = from.wire_settings.clone();
+                let values = crate::settings::project_values(from);
+                for d in crate::settings::defs() {
+                    let _ = crate::settings::set(to, &d.key, values.get(&d.key).map_or("", String::as_str));
+                }
             }
             Section::Layout => {
                 let enclosures = std::mem::take(&mut to.layout.enclosures);
@@ -174,8 +186,26 @@ impl Section {
                 to.default_layers = from.default_layers.clone();
             }
             Section::Workflow => to.workflow = from.workflow.clone(),
+            Section::Standards => to.standards = from.standards.clone(),
         }
     }
+}
+
+fn is_setting(key: &str) -> bool {
+    crate::settings::defs().any(|d| d.key == key)
+}
+
+/// The project properties without the settings, which the wires section compares.
+fn info_without_settings(prj: &Project) -> crate::model::ProjectInfo {
+    let mut info = crate::properties::info_with_rows(prj).into_owned();
+    info.properties.retain(|k, _| !is_setting(k));
+    info
+}
+
+/// The wires section; the settings by their project values, which hold the field older
+/// versions kept `warn_moved` in.
+fn wires(prj: &Project) -> (&crate::model::potentials::WireDefaults, bool, crate::model::WireSettings, crate::model::properties::Values) {
+    (&prj.wire_defaults, prj.wire_colors, crate::model::WireSettings { warn_moved: false, ..prj.wire_settings.clone() }, crate::settings::project_values(prj))
 }
 
 fn layout_settings(prj: &Project) -> crate::panel::Layout {
@@ -342,39 +372,26 @@ fn page_pos(current: &Project, other: &Project, item: &Item) -> usize {
     current.pages.iter().position(|p| p.id == *id).or_else(|| other.pages.iter().position(|p| p.id == *id)).unwrap_or(usize::MAX)
 }
 
-/// Every object id in use.
+/// A page's id and those of its items, the drawn ones through `with_graphics`.
+fn page_ids(pg: &Page) -> Vec<u64> {
+    std::iter::once(pg.id).chain(pg.with_graphics(|g| crate::options::item_ids_with(pg, g))).collect()
+}
+
+/// Every object id in use (those of `Project::object_ids`).
 fn used_ids(prj: &Project) -> BTreeSet<u64> {
-    let mut ids = BTreeSet::new();
-    for pg in &prj.pages {
-        ids.insert(pg.id);
-        ids.extend(pg.symbols.iter().map(|s| s.id));
-        ids.extend(pg.wires.iter().map(|s| s.id));
-        ids.extend(pg.texts.iter().map(|s| s.id));
-        ids.extend(pg.shapes.iter().map(|s| s.id));
-    }
-    for e in &prj.layout.enclosures {
-        ids.insert(e.id);
-        ids.extend(e.items.iter().map(|i| i.id));
-    }
-    ids.extend(prj.cables.iter().map(|c| c.id));
-    ids.extend(prj.harnesses.iter().map(|h| h.id));
-    ids
+    prj.pages.iter().flat_map(page_ids).chain(prj.ids_off_pages()).collect()
 }
 
 /// Gives the objects of a page taken from another project new ids where they
-/// are not the ones of the page it replaces (`keep`).
-fn renumber_page(prj: &mut Project, page: &mut Page, keep: &BTreeSet<u64>) {
+/// are not to be kept (`keep`); each kept id is taken once.
+fn renumber_page(prj: &mut Project, page: &mut Page, keep: &mut BTreeSet<u64>) {
     let mut fresh = |id: &mut u64| {
-        if !keep.contains(id) {
+        if !keep.remove(id) {
             *id = prj.new_id();
         }
     };
     fresh(&mut page.id);
-    page.symbols.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.wires.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.texts.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.shapes.iter_mut().for_each(|s| fresh(&mut s.id));
-    page.ref_drawings.iter_mut().for_each(|s| fresh(&mut s.id));
+    crate::options::item_ids_mut(page, fresh);
 }
 
 fn take_keyed<T: Clone>(to: &mut Vec<T>, from: &[T], key: impl Fn(&T) -> bool) {
@@ -413,33 +430,19 @@ pub fn take(to: &mut Project, from: &Project, item: &Item) {
                     let mut page = crate::properties::pages_with_rows(from)[fi].clone();
                     if let Some(i) = at {
                         let old = &to.pages[i];
-                        let gone: BTreeSet<u64> = std::iter::once(old.id).chain(crate::options::item_ids(old)).collect();
+                        let gone: BTreeSet<u64> = page_ids(old).into_iter().collect();
                         to.property_rows.remove_where(|o| gone.contains(&o));
                     }
-                    let keep: BTreeSet<u64> = match at {
-                        Some(i) => {
-                            let old = &to.pages[i];
-                            let mut k: BTreeSet<u64> = [old.id].into();
-                            k.extend(old.symbols.iter().map(|s| s.id));
-                            k.extend(old.wires.iter().map(|s| s.id));
-                            k.extend(old.texts.iter().map(|s| s.id));
-                            k.extend(old.shapes.iter().map(|s| s.id));
-                            k
-                        }
-                        // A new page keeps the ids that are free and that `to` will not give
-                        // later: of another client, or below the counter of its own.
-                        None => {
-                            let used = used_ids(to);
-                            let mut k: BTreeSet<u64> = [page.id].into();
-                            k.extend(page.symbols.iter().map(|s| s.id));
-                            k.extend(page.wires.iter().map(|s| s.id));
-                            k.extend(page.texts.iter().map(|s| s.id));
-                            k.extend(page.shapes.iter().map(|s| s.id));
-                            let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
-                            k.into_iter().filter(|id| !used.contains(id) && given(*id)).collect()
-                        }
-                    };
-                    renumber_page(to, &mut page, &keep);
+                    // The page keeps the ids of the page it replaces and those that are free
+                    // and that `to` will not give later: of another client, or below the
+                    // counter of its own (an item restored from a baseline keeps its id).
+                    let used = used_ids(to);
+                    let given = |id: u64| crate::objectid::client_of(id) != to.client || crate::objectid::counter_of(id) < to.next_id.max(to.id_floor.0);
+                    let mut keep: BTreeSet<u64> = page_ids(&page).into_iter().filter(|id| !used.contains(id) && given(*id)).collect();
+                    if let Some(i) = at {
+                        keep.extend(page_ids(&to.pages[i]));
+                    }
+                    renumber_page(to, &mut page, &mut keep);
                     match at {
                         Some(i) => to.pages[i] = page,
                         None => {

@@ -29,20 +29,42 @@ pub fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openec
     })
 }
 
-/// The message for an opened project file. The original of a converted file stays as
-/// `<file>.format<N>.bak` (an archive is never overwritten, so it needs none); a
-/// backup that fails is told, because the next save replaces the only original.
-pub fn opened_note(name: &str, bytes: &[u8], conv: &openecraft_core::archive::Conversion, is_archive: bool) -> String {
-    let note = conv.message().unwrap_or_else(|| tr_fmt!("Opened {}", io::short_name(name)));
-    if is_archive {
-        return note;
+/// What happens to the original of a project of an older file format that is upgraded
+/// as it opens (D-R5); it picks the question.
+pub enum Keep {
+    /// A file or folder on this computer (its path, and the bytes of a file as they were
+    /// read): the original is kept beside it first.
+    Backup(String, Vec<u8>),
+    /// An archive, a file of the vault or one the browser cannot write: it stays as it is.
+    Stays,
+    /// A file or folder the browser writes back to: saving writes over it.
+    Overwrites,
+}
+
+impl Keep {
+    /// The question whether to upgrade the project `name` of the file format `from`; an
+    /// error when no place for the original can be found (the root of a drive).
+    pub fn question(&self, name: &str, from: u32) -> Result<String, String> {
+        let name = io::short_name(name);
+        Ok(match self {
+            Keep::Backup(path, read) => {
+                let backup = openecraft_core::store::backup_path(std::path::Path::new(path), from, read)?;
+                tr_fmt!("Upgrade {} from file format {} to {}? The original is kept as {}.", name, from, FORMAT, io::short_name(&backup.display().to_string()))
+            }
+            Keep::Stays => tr_fmt!("Upgrade {} from file format {} to {}? The original stays as it is.", name, from, FORMAT),
+            Keep::Overwrites => tr_fmt!("Upgrade {} from file format {} to {}? Saving writes over the original: no backup is kept.", name, from, FORMAT),
+        })
     }
-    let path = std::path::Path::new(name);
-    let backup = if openecraft_core::store::layout::is_manifest(path) { openecraft_core::store::layout::backup_original(path, conv) } else { openecraft_core::archive::backup_original(path, bytes, conv) };
-    match backup {
-        Ok(Some(b)) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
-        Ok(None) => note,
-        Err(e) => tr_fmt!("{} (the original could not be kept: {})", note, e),
+
+    /// Keeps the original of a converted project (`Backup`): the message about the
+    /// conversion (none when nothing was converted), or why the original could not be kept.
+    pub fn keep(&self, conv: &openecraft_core::archive::Conversion) -> Result<Option<String>, String> {
+        let Some(note) = conv.message() else { return Ok(None) };
+        let Keep::Backup(path, read) = self else { return Ok(Some(note)) };
+        Ok(Some(match openecraft_core::store::backup_original(std::path::Path::new(path), conv, Some(read))? {
+            Some(b) => tr_fmt!("{} (original kept as {})", note, io::short_name(&b.display().to_string())),
+            None => note,
+        }))
     }
 }
 

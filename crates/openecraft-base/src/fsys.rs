@@ -1,7 +1,8 @@
 //! The file system layer (roadmap 3.30): the project folder store, the split folder
-//! store and the working copy record read and write files through [`FileSystem`],
-//! never through `std::fs` (a convention test); the operation journal (roadmap 3.26),
-//! the open cache (3.27) and the browser's private file system are to come. [`Native`]
+//! store, the working copy record and the writer of the operation journal (roadmap 3.26,
+//! `store::journal`) read and write files through [`FileSystem`], never through
+//! `std::fs` (a convention test); the open cache (3.27) and the browser's private file
+//! system are to come. [`Native`]
 //! is the file system of the desktop; [`MemoryFs`] keeps the files in memory (tests,
 //! stores kept in memory).
 
@@ -33,11 +34,17 @@ pub fn display_path(path: &Path) -> String {
 }
 
 /// What [`FileSystem::stat`] knows of a file or folder.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct Stat {
     pub is_dir: bool,
     pub len: u64,
     pub modified: Option<SystemTime>,
+    /// A link, as a listing gives it ([`FileSystem::stat`] follows links: never there).
+    pub is_link: bool,
+    /// On Unix the change time of the inode (`ctime`), which no program sets back.
+    pub changed: Option<SystemTime>,
+    /// On Unix the number of the inode.
+    pub inode: Option<u64>,
 }
 
 /// One entry of a folder listing.
@@ -63,14 +70,22 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
     /// Removes an empty folder.
     fn remove_dir(&self, path: &Path) -> io::Result<()>;
     fn create_dir_all(&self, path: &Path) -> io::Result<()>;
-    /// The files and folders directly in `dir`, in no particular order.
+    /// The files and folders directly in `dir`, in no particular order, each as it is
+    /// itself: a link is no folder and has its own size and times.
     fn list(&self, dir: &Path) -> io::Result<Vec<Entry>>;
+    /// The file or folder at `path`; a link is followed to its target.
     fn stat(&self, path: &Path) -> io::Result<Stat>;
     /// Hands the content of a file, or the entries of a folder, to the disk.
     fn flush(&self, path: &Path) -> io::Result<()>;
     /// The path of an existing file or folder without `.` and `..`; the desktop makes it
     /// absolute and resolves links.
     fn canonicalize(&self, path: &Path) -> io::Result<PathBuf>;
+
+    /// Where the link `path` leads, as the link names it (relative to its folder or
+    /// absolute); none when `path` is no link.
+    fn link_target(&self, _path: &Path) -> Option<PathBuf> {
+        None
+    }
 
     /// Tells file systems apart in the caches of a process: 0 for the disk, however many
     /// [`Native`] there are; every [`MemoryFs`] has its own.
@@ -105,6 +120,18 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.stat(path).is_ok()
     }
 
+    /// Adds `bytes` to the end of the file, made if missing (the folder must exist). The
+    /// default reads the file and writes it whole; the desktop appends.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        let mut all = match self.read(path) {
+            Ok(old) => old,
+            Err(e) if e.kind() == ErrorKind::NotFound => Vec::new(),
+            Err(e) => return Err(e),
+        };
+        all.extend_from_slice(bytes);
+        self.write(path, &all)
+    }
+
     /// Copies a file; returns the number of bytes.
     fn copy(&self, from: &Path, to: &Path) -> io::Result<u64> {
         let bytes = self.read(from)?;
@@ -121,6 +148,21 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
         self.write(&tmp, bytes)?;
         self.rename(&tmp, path)
     }
+}
+
+/// The file a write of `path` changes: the target of a link, followed through links, so
+/// that a save keeps a link a link (a write by a temporary file and a rename would replace
+/// the link).
+pub fn written_path(fs: &dyn FileSystem, path: &Path) -> PathBuf {
+    let mut at = path.to_path_buf();
+    for _ in 0..MAX_LINKS {
+        let Some(target) = fs.link_target(&at) else { break };
+        at = match at.parent() {
+            Some(dir) if target.is_relative() => dir.join(target),
+            _ => target,
+        };
+    }
+    at
 }
 
 /// Holds the lock file `path` until dropped: [`Lock::take`] fails with `AlreadyExists`
@@ -166,7 +208,22 @@ impl Drop for Lock {
 pub struct Native;
 
 fn stat_of(meta: &std::fs::Metadata) -> Stat {
-    Stat { is_dir: meta.is_dir(), len: meta.len(), modified: meta.modified().ok() }
+    let (changed, inode) = inode_of(meta);
+    Stat { is_dir: meta.is_dir(), len: meta.len(), modified: meta.modified().ok(), is_link: meta.file_type().is_symlink(), changed, inode }
+}
+
+/// The change time and number of the inode.
+#[cfg(unix)]
+fn inode_of(meta: &std::fs::Metadata) -> (Option<SystemTime>, Option<u64>) {
+    use std::os::unix::fs::MetadataExt;
+    let changed = u64::try_from(meta.ctime()).ok().map(|secs| UNIX_EPOCH + Duration::new(secs, u32::try_from(meta.ctime_nsec()).unwrap_or(0)));
+    (changed, Some(meta.ino()))
+}
+
+/// Windows lists neither.
+#[cfg(not(unix))]
+fn inode_of(_: &std::fs::Metadata) -> (Option<SystemTime>, Option<u64>) {
+    (None, None)
 }
 
 impl FileSystem for Native {
@@ -192,6 +249,11 @@ impl FileSystem for Native {
         std::fs::rename(from, to)
     }
 
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        use std::io::Write;
+        std::fs::OpenOptions::new().append(true).create(true).open(path)?.write_all(bytes)
+    }
+
     fn remove_file(&self, path: &Path) -> io::Result<()> {
         std::fs::remove_file(path)
     }
@@ -212,8 +274,9 @@ impl FileSystem for Native {
         for entry in std::fs::read_dir(dir)? {
             let entry = entry?;
             let Ok(name) = entry.file_name().into_string() else { continue };
-            let is_dir = entry.file_type().is_ok_and(|t| t.is_dir());
-            let stat = entry.metadata().map_or(Stat { is_dir, len: 0, modified: None }, |m| Stat { is_dir, ..stat_of(&m) });
+            let kind = entry.file_type();
+            let (is_dir, is_link) = (kind.as_ref().is_ok_and(|t| t.is_dir()), kind.is_ok_and(|t| t.is_symlink()));
+            let stat = entry.metadata().map_or(Stat { is_dir, is_link, ..Stat::default() }, |m| Stat { is_dir, is_link, ..stat_of(&m) });
             out.push(Entry { name, path: entry.path(), stat });
         }
         Ok(out)
@@ -231,44 +294,89 @@ impl FileSystem for Native {
         std::fs::copy(from, to)
     }
 
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        std::fs::read_link(path).ok()
+    }
+
     fn hold(&self, path: &Path) -> io::Result<Box<dyn Send>> {
         let file = std::fs::OpenOptions::new().create(true).truncate(false).write(true).open(path)?;
         file.lock()?;
         Ok(Box::new(file))
     }
 
+    /// A folder as far as the system can: Windows opens none as a file (its renames are
+    /// flushed with the files), and some file systems refuse it ([`flush_unsupported`]).
     fn flush(&self, path: &Path) -> io::Result<()> {
         if std::fs::metadata(path)?.is_dir() {
-            // Windows opens no folder as a file; its renames are flushed with the files.
-            return std::fs::File::open(path).map_or(Ok(()), |dir| dir.sync_all());
+            return match std::fs::File::open(path).map(|dir| dir.sync_all()) {
+                Ok(Err(e)) if !flush_unsupported(&e) => Err(e),
+                _ => Ok(()),
+            };
         }
         // Windows flushes only a file opened for writing.
-        std::fs::OpenOptions::new().write(true).open(path)?.sync_all()
+        let file = std::fs::OpenOptions::new().write(true).open(path)?;
+        match file.sync_all() {
+            Err(e) if flush_unsupported(&e) => plain_fsync(&file).map_err(|_| e),
+            done => done,
+        }
     }
+}
+
+/// A flush the file system does not offer (`EINVAL`, `ENOTSUP`, `ENOTTY`): network shares,
+/// FAT mounts, folders on some systems.
+pub fn flush_unsupported(e: &io::Error) -> bool {
+    matches!(e.kind(), ErrorKind::Unsupported | ErrorKind::InvalidInput) || (cfg!(unix) && e.raw_os_error() == Some(25))
+}
+
+/// Apple's `sync_all` is `F_FULLFSYNC`, which shares and external disks may refuse; the
+/// plain `fsync` is what they offer (as SQLite does).
+#[cfg(target_vendor = "apple")]
+fn plain_fsync(file: &std::fs::File) -> io::Result<()> {
+    use std::os::fd::AsRawFd;
+    // SAFETY: the descriptor belongs to `file`, open for the call.
+    match unsafe { libc::fsync(file.as_raw_fd()) } {
+        0 => Ok(()),
+        _ => Err(io::Error::last_os_error()),
+    }
+}
+
+#[cfg(not(target_vendor = "apple"))]
+fn plain_fsync(_: &std::fs::File) -> io::Result<()> {
+    Err(ErrorKind::Unsupported.into())
 }
 
 #[derive(Clone, Debug)]
 enum Node {
     Dir,
     File { bytes: Arc<Vec<u8>>, modified: SystemTime },
+    /// A link to another path, made at `modified`.
+    Link { target: PathBuf, modified: SystemTime },
 }
 
 /// Files in memory. Folders exist explicitly, as on a disk: a write into a missing
-/// folder fails. The change times count up from the epoch by one microsecond per
-/// write (the clock of the browser is not read).
+/// folder fails. The clock counts up from the epoch by one microsecond per write (the
+/// clock of the browser is not read); a change time is the clock, or on a coarse file
+/// system ([`MemoryFs::coarse`]) the clock in whole steps of 2 seconds, as on FAT.
 #[derive(Debug)]
 pub struct MemoryFs {
     id: u64,
     nodes: Mutex<(BTreeMap<PathBuf, Node>, u64)>,
+    /// The step of the change times in microseconds.
+    step: u64,
+    reads: AtomicU64,
+    writes: AtomicU64,
 }
 
 static MEMORY_IDS: AtomicU64 = AtomicU64::new(1);
 
 impl Default for MemoryFs {
     fn default() -> MemoryFs {
-        MemoryFs { id: MEMORY_IDS.fetch_add(1, Ordering::Relaxed), nodes: Mutex::default() }
+        MemoryFs { id: MEMORY_IDS.fetch_add(1, Ordering::Relaxed), nodes: Mutex::default(), step: 1, reads: AtomicU64::new(0), writes: AtomicU64::new(0) }
     }
 }
+
+/// Links followed before a path counts as missing (a loop of links).
+const MAX_LINKS: usize = 8;
 
 fn not_found(path: &Path) -> io::Error {
     io::Error::new(ErrorKind::NotFound, format!("{}: not found", path.display()))
@@ -295,10 +403,65 @@ impl MemoryFs {
         f(nodes, clock)
     }
 
+    /// A file system whose change times have steps of 2 seconds (FAT, some shares).
+    pub fn coarse() -> MemoryFs {
+        MemoryFs { step: 2_000_000, ..MemoryFs::default() }
+    }
+
+    /// Moves the clock on by `time`, as if that time passed.
+    pub fn advance(&self, time: Duration) {
+        let _ = self.with(|_, clock| {
+            *clock += u64::try_from(time.as_micros()).unwrap_or(u64::MAX);
+            Ok(())
+        });
+    }
+
+    /// Makes `path` a link to `target` (which need not exist).
+    pub fn link(&self, path: &Path, target: &Path) -> io::Result<()> {
+        let step = self.step;
+        self.with(|nodes, clock| {
+            parent_exists(nodes, path)?;
+            if nodes.contains_key(path) {
+                return Err(io::Error::new(ErrorKind::AlreadyExists, format!("{}: exists", path.display())));
+            }
+            *clock += 1;
+            nodes.insert(path.to_path_buf(), Node::Link { target: target.to_path_buf(), modified: time_of(*clock, step) });
+            Ok(())
+        })
+    }
+
+    /// The number of files read so far (reads that failed left out).
+    pub fn reads(&self) -> u64 {
+        self.reads.load(Ordering::Relaxed)
+    }
+
+    /// The number of files and links written so far (also those removed again).
+    pub fn writes(&self) -> u64 {
+        self.writes.load(Ordering::Relaxed)
+    }
+
     /// The paths of all files, sorted.
     pub fn files(&self) -> Vec<PathBuf> {
         self.with(|nodes, _| Ok(nodes.iter().filter(|(_, n)| matches!(n, Node::File { .. })).map(|(p, _)| p.clone()).collect())).unwrap_or_default()
     }
+}
+
+/// The change time of a write at `clock` microseconds, in steps of `step`.
+fn time_of(clock: u64, step: u64) -> SystemTime {
+    UNIX_EPOCH + Duration::from_micros(clock / step * step)
+}
+
+/// The path `path` leads to through links (`path` itself when it is none); none for a
+/// loop.
+fn resolve(nodes: &BTreeMap<PathBuf, Node>, path: &Path) -> Option<PathBuf> {
+    let mut at = path.to_path_buf();
+    for _ in 0..MAX_LINKS {
+        match nodes.get(&at) {
+            Some(Node::Link { target, .. }) => at = target.clone(),
+            _ => return Some(at),
+        }
+    }
+    None
 }
 
 fn dir_exists(nodes: &BTreeMap<PathBuf, Node>, dir: &Path) -> bool {
@@ -313,34 +476,42 @@ fn parent_exists(nodes: &BTreeMap<PathBuf, Node>, path: &Path) -> io::Result<()>
     }
 }
 
-fn put(nodes: &mut BTreeMap<PathBuf, Node>, clock: &mut u64, path: &Path, bytes: &[u8]) -> io::Result<()> {
+/// Writes the file `path`, or the target of the link `path` is.
+fn put(nodes: &mut BTreeMap<PathBuf, Node>, clock: &mut u64, step: u64, path: &Path, bytes: &[u8]) -> io::Result<()> {
+    let path = &resolve(nodes, path).ok_or_else(|| not_found(path))?;
     parent_exists(nodes, path)?;
     if matches!(nodes.get(path), Some(Node::Dir)) {
         return Err(io::Error::new(ErrorKind::IsADirectory, format!("{}: is a folder", path.display())));
     }
     *clock += 1;
-    nodes.insert(path.to_path_buf(), Node::File { bytes: Arc::new(bytes.to_vec()), modified: UNIX_EPOCH + Duration::from_micros(*clock) });
+    nodes.insert(path.to_path_buf(), Node::File { bytes: Arc::new(bytes.to_vec()), modified: time_of(*clock, step) });
     Ok(())
 }
 
+/// The node as it is itself: a link as a link.
 fn stat_node(node: &Node) -> Stat {
     match node {
-        Node::Dir => Stat { is_dir: true, len: 0, modified: None },
-        Node::File { bytes, modified } => Stat { is_dir: false, len: bytes.len() as u64, modified: Some(*modified) },
+        Node::Dir => Stat { is_dir: true, ..Stat::default() },
+        Node::File { bytes, modified } => Stat { len: bytes.len() as u64, modified: Some(*modified), ..Stat::default() },
+        Node::Link { target, modified } => Stat { len: target.as_os_str().len() as u64, modified: Some(*modified), is_link: true, ..Stat::default() },
     }
 }
 
 impl FileSystem for MemoryFs {
     fn read(&self, path: &Path) -> io::Result<Vec<u8>> {
-        self.with(|nodes, _| match nodes.get(path) {
-            Some(Node::File { bytes, .. }) => Ok(bytes.to_vec()),
+        self.with(|nodes, _| match resolve(nodes, path).and_then(|at| nodes.get(&at)) {
+            Some(Node::File { bytes, .. }) => {
+                self.reads.fetch_add(1, Ordering::Relaxed);
+                Ok(bytes.to_vec())
+            }
             Some(Node::Dir) => Err(io::Error::new(ErrorKind::IsADirectory, format!("{}: is a folder", path.display()))),
-            None => Err(not_found(path)),
+            _ => Err(not_found(path)),
         })
     }
 
     fn write(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
-        self.with(|nodes, clock| put(nodes, clock, path, bytes))
+        self.writes.fetch_add(1, Ordering::Relaxed);
+        self.with(|nodes, clock| put(nodes, clock, self.step, path, bytes))
     }
 
     fn create_new(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
@@ -348,7 +519,8 @@ impl FileSystem for MemoryFs {
             if nodes.contains_key(path) {
                 return Err(io::Error::new(ErrorKind::AlreadyExists, format!("{}: exists", path.display())));
             }
-            put(nodes, clock, path, bytes)
+            self.writes.fetch_add(1, Ordering::Relaxed);
+            put(nodes, clock, self.step, path, bytes)
         })
     }
 
@@ -380,7 +552,7 @@ impl FileSystem for MemoryFs {
 
     fn remove_file(&self, path: &Path) -> io::Result<()> {
         self.with(|nodes, _| match nodes.get(path) {
-            Some(Node::File { .. }) => {
+            Some(Node::File { .. } | Node::Link { .. }) => {
                 nodes.remove(path);
                 Ok(())
             }
@@ -409,7 +581,7 @@ impl FileSystem for MemoryFs {
             for dir in dirs {
                 match nodes.get(dir) {
                     Some(Node::Dir) => {}
-                    Some(Node::File { .. }) => return Err(io::Error::new(ErrorKind::AlreadyExists, format!("{}: is a file", dir.display()))),
+                    Some(Node::File { .. } | Node::Link { .. }) => return Err(io::Error::new(ErrorKind::AlreadyExists, format!("{}: is a file", dir.display()))),
                     None => {
                         nodes.insert(dir.to_path_buf(), Node::Dir);
                     }
@@ -433,9 +605,9 @@ impl FileSystem for MemoryFs {
     }
 
     fn stat(&self, path: &Path) -> io::Result<Stat> {
-        self.with(|nodes, _| match nodes.get(path) {
+        self.with(|nodes, _| match resolve(nodes, path).and_then(|at| nodes.get(&at)) {
             Some(node) => Ok(stat_node(node)),
-            None if is_root(path) => Ok(Stat { is_dir: true, len: 0, modified: None }),
+            None if is_root(path) => Ok(Stat { is_dir: true, ..Stat::default() }),
             None => Err(not_found(path)),
         })
     }
@@ -463,6 +635,15 @@ impl FileSystem for MemoryFs {
 
     fn id(&self) -> u64 {
         self.id
+    }
+
+    fn link_target(&self, path: &Path) -> Option<PathBuf> {
+        self.with(|nodes, _| match nodes.get(path) {
+            Some(Node::Link { target, .. }) => Ok(Some(target.clone())),
+            _ => Ok(None),
+        })
+        .ok()
+        .flatten()
     }
 }
 

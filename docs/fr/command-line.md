@@ -58,20 +58,57 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un modèle fourni prend sa place. `new_project --edit` ouvre un modèle lui-même,
   `get_template`, `set_template_parameter`, `set_template_formula` et `set_page
   --condition` le modifient ([modèles de projet](features/schematic.md#modèles-de-projet)).
+- **Niveaux de réglages** : un réglage provient de la valeur par défaut du programme,
+  de la société, du poste de travail, de l'utilisateur et du projet ; le niveau le plus
+  précis l'emporte. `list_settings` liste les réglages avec leur valeur et le niveau dont
+  elle provient (`--level user`), `get_setting --key warn_moved` montre la valeur à chaque
+  niveau, `set_setting --key warn_moved --value true` définit la valeur du projet et
+  `reset_setting` la supprime, le niveau supérieur compte alors de nouveau.
+  `set_setting_level --level user|workstation|company` écrit un fichier de cet ordinateur :
+  `settings/user.json` dans le dossier de données de l'utilisateur,
+  `settings/workstation.json` dans son dossier de données local, et pour la société le
+  fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
+  lisent au démarrage, le projet ne les enregistre jamais. Le premier réglage est
+  `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
+  déplacés) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  seuls la valeur par défaut du programme et le projet comptent.
+- **Normes** : un projet liste ses normes dans un ordre, et les cadres, les macros 3D, les
+  modèles de page et la table de styles de tracé sont cherchés par leur clé dans la première
+  norme qui les a, jusqu'à General (les autres éléments de bibliothèque n'appartiennent pour
+  l'instant qu'à General). `set_standards --order "acme, nfpa"` définit la liste (`--kind
+  plot_frame` une liste propre à un type, `--order general` General seule pour lui),
+  `list_standards` l'affiche avec les éléments épinglés et le nombre d'éléments de chaque
+  norme, `copy_library_item --kind plot_frame --key "Client A3" --standard acme` copie un
+  élément dans une norme (la clé est son nom, `project` pour la table de styles de tracé) et
+  `remove_library_item` l'en retire, `pin_library_item` garde un élément avec une norme de sa
+  liste quoi qu'il y ait devant et `resolve_library_item` indique d'où vient une clé. Un
+  élément qu'une norme masque n'est pas modifié dans le projet : la modification est
+  refusée. La vérification `standards` liste les cadres des pages pris dans une norme plus
+  bas dans la liste que la première qui a leur type. Les noms de normes sont des noms de
+  dossier : lettres, chiffres, `_`, `-` et `.`, en minuscules (`ACME` devient `acme`, aussi
+  dans un fichier) ; un élément n'est copié que dans une norme de la liste de son type. Un projet
+  sans liste n'a que General ; celui dont les normes contiennent des éléments est écrit au
+  format de fichier 9, que les versions plus anciennes refusent.
 - Un **dossier de projet** `Name.oecproj` conserve le projet sous forme de fichiers lisibles :
   le fichier `Name.oecproj` (nom, format de fichier, ID du projet, normes), `project.json`
-  et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport et jeu de règles, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/` ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `library/general/part/SIE/3RT2015-1BB41.json`). Indiquez un
+  et les dossiers `pages`, `data`, `documents`, `models` et `library` (un fichier par article, symbole, cartouche, cadre, schéma de rapport, macro, disposition de propriétés, définition de fonction, définition de propriété, table de remplacement globale, modèle de page, calque, formulaire de rapport, jeu de règles et schéma de repérage, et un pour la table de styles de tracé et un pour le dictionnaire, dans `library/general/<kind>/` ; un article dans le dossier de son préfixe de fabricant, nommé d'après sa référence, `library/general/part/SIE/3RT2015-1BB41.json`). Indiquez un
   fichier `.oecproj` comme `--project` ou `path` : chaque commande qui modifie le projet
   écrit aussitôt les fichiers modifiés, il n'y a donc rien à enregistrer.
   `convert_project --format oecproj` en écrit un, `--format oecz` l'emballe avec ses
   fichiers `library`, `--format oec` l'exporte. Un `new_project` avec un chemin sans
-  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/`, `data/` et aux fichiers d'articles et au dictionnaire dans `library/` ; le premier enregistrement d'un dossier d'une version antérieure ajoute à son `.gitattributes` les lignes des fichiers d'articles et du dictionnaire (`library/*/part/**/*.json merge=openecraft`, `library/*/part.order.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`) et garde ses autres lignes. Limites : les fichiers d'une modification sont
+  extension crée un dossier de projet. `save_project --path` avec un nouveau `.oecproj` écrit un projet à part entière avec un nouvel ID de projet. Un dossier copié à la main garde l'ID de son original : tant que l'original se trouve encore là où cet ordinateur l'a ouvert la dernière fois, `open_project` et une commande lancée avec `--project` nomment l'original dans `copy_of` avec une note (`copy_note`) ; `new_project_id` donne au dossier son propre ID de projet, `new_project_id --keep` garde l'ID et met fin à la note. Un dossier déplacé continue comme le même projet, et un dossier dans un arbre de travail git n'est jamais signalé, car une copie ne s'y distingue pas d'un clone ; le dossier que cet ordinateur a ouvert en premier compte comme l'original. Un serveur MCP limité à un dossier (`OPENECRAFT_MCP_ROOT`) ne nomme pas un original situé hors de celui-ci. Un enregistrement écrit un `.gitattributes` et un `.gitignore` dans le dossier s'ils n'existent pas : le `.gitignore` laisse de côté `/journal/`, `/.cache/`, `/.session/`, `/.save/`, `.lock`, `*.tmp`, `/output/` et `/backup.oecz` (`history/` est versionné), et le pilote de fusion s'applique à `project.json`, `pages/`, `data/` et aux fichiers d'articles, au dictionnaire et aux fichiers d'ordre des types dans `library/` ; le premier enregistrement d'un dossier d'une version antérieure ajoute à son `.gitattributes` les lignes des fichiers d'articles, du dictionnaire et des fichiers d'ordre (`library/*/part/**/*.json merge=openecraft`, `library/*/dictionary/*.json merge=openecraft`, `library/*/*.order.json merge=openecraft`) et garde ses autres lignes. Un `.gitignore` déjà présent dans le dossier reçoit celles de `/journal/` et `/backup.oecz` qui lui manquent et garde ses autres lignes ; `.cache/` contient son propre `.gitignore`, qui laisse de côté tout ce qu'il contient. Limites : les fichiers d'une modification sont
   écrits l'un après l'autre et pas encore journalisés d'un fichier à l'autre (un plantage
   entre deux peut laisser un mélange, contrairement à un projet fractionné).
 - **Intégrité et sauvegardes d'un dossier de projet :** chaque écriture note les hachages
   des fichiers dans `journal/folded.json` (hors de git). `open_project` vérifie les fichiers
   qui en diffèrent : un fichier que git a fusionné comme texte avec les deux versions, ou un
-  fichier qui n'est pas du JSON valide, est nommé et le projet n'est pas ouvert. Si des
+  fichier qui n'est pas du JSON valide, est nommé et le projet n'est pas ouvert. De même
+  pour un élément qu'une fusion avec une branche d'une version antérieure a laissé à deux
+  endroits avec un contenu différent : un schéma de repérage dans `project.json`, un jeu de
+  règles dans `data/electrical.json` ou un formulaire de rapport dans `data/forms.json`, à
+  côté de son fichier dans `library/general/<kind>/`. Le message nomme les deux fichiers ;
+  supprimez la copie de l'enregistrement ou rendez-la identique au fichier, puis faites un
+  commit. Si des
   fichiers ont changé depuis que cette application a écrit le dossier pour la dernière fois
   (une fusion, un pull), la réponse de `open_project`, de `save_project` qui les a relus et
   d'une commande lancée avec `--project` les liste (`changed_files`) et contient la
@@ -83,7 +120,7 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   d'un jour suivant ; la sauvegarde prise quand une autre version (une mise à niveau ou un
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
-  archive (`open_project`).
+  archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification lit les fichiers et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
 - **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
   articles que rien ne nomme, identifiants de structure et codes de page que rien
   n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
@@ -152,6 +189,37 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   modifications sur la même ligne ou des lignes voisines laissent les deux versions
   dans le fichier ; un tel fichier est nommé à l'ouverture du projet : prenez une version
   (`git checkout --ours` ou `--theirs`) et configurez le pilote.
+  Deux copies de travail d'un dossier de projet ou d'un projet fractionné qui ont pris le
+  même numéro de client avant que l'une d'elles ne pousse entrent en collision : le pilote
+  échoue sur leur fichier de client (`data/clients/<n>.json`), nomme les deux ordinateurs
+  et `resolve_client_clash`, qu'une copie de l'une des deux branches exécute ; un fichier de client que git a fusionné comme texte (sans le
+  pilote) est signalé avec le même conseil à l'ouverture du projet. Exécutez-le avant la
+  fusion, après `git fetch` (`git merge --abort` d'abord si elle a commencé ; il refuse
+  pendant une fusion, un rebase, un cherry-pick, une fusion squash ou un revert en cours
+  ou tant que des fichiers ne sont pas fusionnés) :
+  `openecraft-cli --project P.oecproj resolve_client_clash --theirs origin/main`
+  (par défaut : la branche amont) donne à cette copie un nouveau numéro de client et
+  renumérote ses objets et propriétés personnalisées non poussés, avec toutes les
+  références à eux, y compris les identifiants de pages des exports de connecteurs et les
+  objets des messages de vérification acceptés ; les textes et les valeurs de propriétés
+  restent tels quels, et le résultat liste les identifiants modifiés. Validez les fichiers
+  modifiés et fusionnez à nouveau par une fusion, pas un rebase (`git pull --no-rebase`) :
+  un rebase rejoue les commits d'avant la renumérotation. Poussé signifie ce que contient
+  la base de fusion avec la révision donnée : les objets poussés seulement sur une autre
+  branche sont renumérotés aussi ; résolvez donc contre la branche que la copie partage,
+  avant que d'autres ne s'appuient dessus. Un sous-projet sorti avec des identifiants à
+  renuméroter doit d'abord être réinséré. Le numéro abandonné est noté sur l'ordinateur :
+  un éditeur ou une session MCP encore ouverts sur le dossier de projet cessent
+  d'enregistrer à leur prochain enregistrement, et les modifications faites après la
+  résolution sont perdues : fermez-les avant de résoudre ou rouvrez-y le projet. Les
+  projets fractionnés partagent une même clé dans ce registre, leurs sessions ouvertes ne
+  sont donc pas arrêtées : fermez-les avant. Limites : tous les programmes de l'ordinateur
+  doivent être de cette version (un programme plus ancien écrit le registre sans les
+  numéros abandonnés) ; la commande doit s'exécuter avec le registre avec lequel la copie
+  a été modifiée (pas depuis WSL ou un autre compte pour un éditeur sous Windows), sinon
+  elle nomme les deux ordinateurs au lieu de résoudre ; les autres clones du projet sur
+  cet ordinateur prennent leur propre numéro à leur prochaine ouverture (un numéro par
+  session ouverte viendra dans une demande de fusion ultérieure de 3.28).
 - **Outils de fichiers** pour les fichiers modifiés à la main ou par un agent, en ligne de
   commande et par MCP : `fmt` écrit chaque fichier d'un dossier de projet ou d'un projet
   fractionné (`--path` : l'index, `pages/`, `data/` et `library/`), ou les fichiers de
@@ -192,11 +260,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   peut pas être écrit (pas de dossier de données, un navigateur qui ne garde rien), une
   exécution prend un numéro libre pour elle seule et n'en inscrit aucun.
   - Deux ordinateurs qui ont tiré le même numéro avant que l'un d'eux ait poussé (environ
-    1 sur 63 pour deux copies) se rencontrent dans un conflit de fusion de
-    `data/clients/<n>.json`. La copie locale n'est pas encore renumérotée : fermez le
-    projet dans l'éditeur et terminez toute session MCP qui l'utilise, abandonnez la fusion
-    (`git merge --abort`), ramenez la branche à celle qui a été tirée, rouvrez le projet et
-    refaites les modifications locales ; l'ordinateur prend alors un autre numéro.
+    1 sur 63 pour deux copies) entrent en collision lors d'une fusion : le pilote de
+    fusion échoue sur `data/clients/<n>.json` et nomme `resolve_client_clash`, qui
+    renumérote la copie locale avant la fusion (voir le pilote de fusion plus haut).
   - Deux copies d'un projet modifiées en même temps sur un même ordinateur (deux clones ou
     worktrees ouverts dans deux éditeurs, ou l'éditeur et une session MCP) partagent son
     numéro et peuvent donner les mêmes identifiants. Lancez
@@ -273,14 +339,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (p. ex. `core,panel*,parts_*`).
 - Chaque outil du serveur MCP a un titre (son nom en mots) et des annotations, d'après
   lesquelles un client décide de demander ou non à son utilisateur avant un appel :
-  `readOnlyHint` pour un outil qui ne modifie rien (`list_…`, `get_…`, `check`,
+  `readOnlyHint` pour un outil qui ne modifie rien du projet (`list_…`, `get_…`, `check`,
   `parts_search` et d'autres), `destructiveHint` pour un outil qui peut modifier,
   remplacer ou supprimer ce qui existe (un outil qui peut écrire un fichier en fait
   partie), `openWorldHint` pour un outil qui atteint le serveur d'articles, Autodesk
   Vault ou le programme d'un plugin externe.
 - Sans serveur d'articles, `parts_search` et `parts_get` utilisent les articles du projet et
   le catalogue intégré (`parts_search --local` toujours), et `assign_part` nomme des
-  articles semblables pour un numéro qu'il ne connaît pas.
+  articles semblables pour un numéro qu'il ne connaît pas. Une recherche avec des mots dans
+  un dossier de projet passe par le cache de recherche `.cache/parts-index.json`, qu'elle
+  crée ou met à jour (avec un `.cache/.gitignore`) : les seuls fichiers qu'elle écrit, qui
+  ne font pas partie du projet et sont reconstruits à partir des fichiers d'articles
+  lorsqu'ils manquent.
 - `new_project --path` ne remplace pas un fichier existant, sauf si `overwrite` est donné.
   `search_projects` cherche dans le dossier courant, sauf si une base de données ou un
   dossier est donné.

@@ -47,7 +47,7 @@ pub fn parse(text: &str) -> Result<Vec<Feedback>, String> {
             let aliases = COLUMNS.iter().find(|c| c.0 == key).map(|c| c.1).unwrap_or(&[]);
             row.iter().find(|(k, _)| aliases.contains(&k.as_str())).map(|(_, v)| v.as_str()).unwrap_or("")
         };
-        let num = |key: &str| get(key).replace(',', ".").parse::<f32>().unwrap_or(0.0);
+        let num = |key: &str| get(key).replace(',', ".").parse::<f32>().ok().filter(|v| v.is_finite()).unwrap_or(0.0);
         let status = Status::parse(get("status")).ok_or_else(|| tr_fmt!("Row {}: unknown status {}", n + 1, get("status")))?;
         let job = get("job").to_string();
         if job.is_empty() {

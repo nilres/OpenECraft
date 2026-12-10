@@ -46,6 +46,7 @@ Brake	브레이크
 Breaking capacity	차단 용량
 Breaking capacity of {} below the fault current at the origin	{}의 차단 용량이 인입점의 고장 전류보다 낮음
 Bridge	브리지
+Buildings	건물
 Built-in scheme: copy it to change it.	기본 제공 스키마: 변경하려면 복사하세요.
 Bundles	번들
 Busbar	부스바
@@ -291,6 +292,7 @@ Jumper	점퍼
 Junction box with terminals	단자가 있는 정션 박스
 Junction box with terminals three-phase	단자가 있는 3상 정션 박스
 Key	키
+Key of the setting, e.g. project.warn_moved or warn_moved	설정의 키(예: project.warn_moved 또는 warn_moved)
 Kind	종류
 Language	언어
 Languages	언어
@@ -388,12 +390,14 @@ No circuits found	회로를 찾을 수 없음
 No connection point {}	연결 지점 {} 없음
 No device {}	장치 {} 없음
 No enclosure {}	외함 {} 없음
+No fixing {}	고정 부품 {} 없음
 No item with id {}	ID가 {}인 항목 없음
 No items to save in {}	{}에 저장할 항목이 없습니다
 No labeling scheme named {}	이름이 {}인 라벨링 스키마가 없습니다
 No machine {}	기계 {}이(가) 없습니다
 No macro named {}	이름이 {}인 매크로 없음
 No page named {}	이름이 {}인 페이지 없음
+No page with id {}	ID가 {}인 페이지가 없습니다
 No page {}	{} 페이지가 없습니다
 No part {}	부품 {} 없음
 No part {} in the project	프로젝트에 부품 {}이(가) 없습니다
@@ -401,6 +405,7 @@ No parts found	부품을 찾을 수 없습니다
 No planned device {}	계획된 장치 {}이(가) 없습니다
 No plug {}	플러그 {} 없음
 No project is open: use open_project or new_project first	열린 프로젝트가 없습니다. 먼저 open_project 또는 new_project를 사용하세요
+No protection {}	보호 {} 없음
 No protective measure of its own	자체 보호 조치 없음
 No report block named {}	이름이 {}인 보고서 블록 없음
 No report block {}	보고서 블록 {} 없음
@@ -408,17 +413,22 @@ No scenario named {}	이름이 {}인 시나리오 없음
 No segment {}	세그먼트 {}이(가) 없습니다
 No station {}	스테이션 {} 없음
 No such PV array	해당 태양광 어레이 없음
+No such building	해당 건물 없음
+No such level	해당 층 없음
 No such page	해당 페이지가 없습니다
+No such roof	해당 지붕 없음
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
 No user defined property {}	사용자 정의 속성 {}이(가) 없습니다
+No wire with id {}	ID가 {}인 전선 없음
 Nominal size	호칭경
 None	없음
 Not OK	OK 아님
 Not a language code: {}	언어 코드가 아님: {}
 Not a macro file: {}	매크로 파일이 아님: {}
+Not a settings file: {}	설정 파일이 아님: {}
 Not a symbol id: {}	심볼 ID가 아닙니다: {}
 Not a title block file: {}	표제란 파일이 아님: {}
 Not a valid rule set file: {}	유효한 규칙 세트 파일이 아님: {}
@@ -466,6 +476,7 @@ Packaging quantity	포장 수량
 Page	페이지
 Page description	페이지 설명
 Page name as shown by list_pages	list_pages에 표시된 페이지 이름
+Page name {} is used more than once: cross references are ambiguous	페이지 이름 {}이(가) 두 번 이상 사용되었습니다. 상호 참조가 모호합니다
 Page names, separated by ','	페이지 이름(','로 구분)
 Page properties	페이지 속성
 Page templates	페이지 템플릿
@@ -575,6 +586,7 @@ Reason for the test	시험 사유
 Rectangle	사각형
 Rectangular	사각형
 Redo	다시 실행
+Reference drawings	참조 도면
 Refresh	새로 고침
 Register entry	등기
 Reject	거부
@@ -680,6 +692,7 @@ Sort by	정렬 기준
 Source	원본
 Stand-offs	스페이서
 Standard	표준
+Standards	표준
 Start	시작
 Start page	시작 페이지
 Started	시작됨
@@ -732,8 +745,8 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	플러그인 시트가 꺼져 있습니다
 The project changed: the simulation starts at rest again	프로젝트가 변경되었습니다: 시뮬레이션이 초기 상태에서 다시 시작됩니다
 The project has no circuits fed from the mains	프로젝트에 전원에서 공급되는 회로가 없습니다
-The scheme needs a name	스키마에는 이름이 필요합니다
 The reference drawing {} has no linked file	참조 도면 {}에 연결된 파일이 없습니다
+The scheme needs a name	스키마에는 이름이 필요합니다
 The sign-in was cancelled	로그인이 취소되었습니다
 The template has no parameter {}	템플릿에 매개 변수 {}이(가) 없습니다
 There is a connection symbol at this point already	이 지점에는 이미 연결 기호가 있습니다
@@ -765,6 +778,7 @@ Unknown field: {}	알 수 없는 필드: {}
 Unknown format: {}	알 수 없는 형식: {}
 Unknown function definition: {}	알 수 없는 기능 정의: {}
 Unknown language: {}	알 수 없는 언어: {}
+Unknown node: {}	알 수 없는 노드: {}
 Unknown option {}	알 수 없는 옵션 {}
 Unknown parameter: {}	알 수 없는 매개 변수: {}
 Unknown part: {}	알 수 없는 부품: {}
@@ -773,6 +787,8 @@ Unknown report scheme: {}	알 수 없는 보고서 스키마: {}
 Unknown report: {}	알 수 없는 보고서: {}
 Unknown scheme: {}	알 수 없는 스키마: {}
 Unknown segment	알 수 없는 세그먼트
+Unknown segment: {}	알 수 없는 구간: {}
+Unknown setting: {}	알 수 없는 설정: {}
 Unknown symbol {}	알 수 없는 심볼 {}
 Unknown symbol: {}	알 수 없는 심볼: {}
 Update	업데이트

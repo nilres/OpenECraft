@@ -31,6 +31,7 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
+            Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
@@ -790,6 +791,7 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [
@@ -809,7 +811,7 @@ impl App {
                 ui.menu_button(tr("New page from template"), |ui| {
                     for t in openecraft_core::page_templates::all(&self.session.prj) {
                         if ui.button(openecraft_core::page_templates::display_name(&t.name)).on_hover_text(t.kind.label()).clicked() {
-                            self.insert_template(&t);
+                            self.insert_template(ui.ctx(), &t);
                             ui.close();
                         }
                     }

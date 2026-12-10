@@ -4,7 +4,6 @@ use super::App;
 use openecraft_core::document;
 use openecraft_core::frame::{self, Labels, Paper};
 use crate::io::{Loaded, Purpose};
-use openecraft_core::model::PageKind;
 use openecraft_core::page_templates::{self, Library};
 use egui::RichText;
 pub(crate) use openecraft_panes::app::pages_ui::*;
@@ -14,52 +13,58 @@ impl App {
     pub(super) fn frame_tab(&mut self, ui: &mut egui::Ui) {
         let names = frame::names(&self.session.prj);
         let pu = &mut self.pages_ui;
-        let prj = self.session.prj.legacy_mut();
+        let prj = &*self.session.prj;
+        let mut step = None;
         if !names.contains(&pu.frame) {
             pu.frame = frame::page_frame_name(prj, self.session.page).to_string();
             pu.rename = pu.frame.clone();
         }
         let default = if prj.forms.default_frame.is_empty() { frame::DEFAULT.to_string() } else { prj.forms.default_frame.clone() };
-        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame);
+        // The project's own frame, editable while no standard shadows it.
+        let shadowed = prj.shadowed("plot_frame", &pu.frame).map(str::to_string);
+        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame).filter(|_| shadowed.is_none());
         let title_blocks = openecraft_core::forms::names(prj);
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Plot frame"));
             egui::ComboBox::from_id_salt("frame_sel").selected_text(frame::display_name(&pu.frame)).width(200.0).show_ui(ui, |ui| {
                 for n in &names {
-                    let tag = if frame::is_builtin(n) { tr("  (built-in)") } else { "" };
-                    if ui.selectable_label(&pu.frame == n, format!("{}{tag}", frame::display_name(n))).clicked() {
+                    let label = match prj.shadowed("plot_frame", n) {
+                        Some(standard) => tr_fmt!("{} (standard {})", frame::display_name(n), standard),
+                        None if frame::is_builtin(n) && prj.library_plot_frame(n).is_none() => tr_fmt!("{} (built-in)", frame::display_name(n)),
+                        None => frame::display_name(n),
+                    };
+                    if ui.selectable_label(&pu.frame == n, label).clicked() {
                         pu.frame = n.clone();
                         pu.rename = n.clone();
                     }
                 }
             });
             if ui.button(tr("Copy as new")).on_hover_text(tr("Editable copy of this plot frame")).clicked() {
-                let mut f = frame::find(prj, &pu.frame);
-                let mut name = tr_fmt!("{} (copy)", frame::display_name(&f.name));
+                let mut name = tr_fmt!("{} (copy)", frame::display_name(&pu.frame));
                 while names.contains(&name) {
                     name.push('+');
                 }
-                f.name = name.clone();
-                prj.forms.frames.push(f);
-                pu.frame = name.clone();
-                pu.rename = name;
+                step = Some(Step::CopyFrame { from: pu.frame.clone(), name });
             }
             let is_default = pu.frame == default;
             if ui.add_enabled(!is_default, egui::Button::new(tr("Use as project default"))).on_hover_text(tr("Frame of all pages that do not choose one")).clicked() {
-                prj.forms.default_frame = pu.frame.clone();
+                step = Some(Step::DefaultFrame(pu.frame.clone()));
             }
             if let Some(i) = custom {
                 let used = prj.pages.iter().filter(|p| p.frame == pu.frame).count();
                 if ui.add_enabled(used == 0 && !is_default, egui::Button::new(tr("Delete"))).on_hover_text(tr("Only frames no page uses can be deleted")).clicked() {
-                    prj.forms.frames.remove(i);
-                    pu.frame.clear();
+                    step = Some(Step::DeleteFrame(i, pu.frame.clone()));
                 }
             }
         });
-        if pu.frame.is_empty() {
+        if step.is_some() {
+            self.frame_step(ui.ctx(), step);
             return;
         }
         ui.weak(tr_fmt!("Project default: {}", frame::display_name(&default)));
+        if let Some(standard) = &shadowed {
+            ui.weak(tr_fmt!("From the standard {}: copy it to change it", standard));
+        }
         ui.separator();
         let mut f = frame::find(prj, &pu.frame);
         let used = prj.pages.iter().enumerate().filter(|(i, _)| frame::page_frame_name(prj, *i) == pu.frame).count();
@@ -73,17 +78,9 @@ impl App {
                             let new = pu.rename.trim().to_string();
                             let ok = !new.is_empty() && new != f.name && !names.contains(&new);
                             if ui.add_enabled(ok, egui::Button::new(tr("Rename"))).on_hover_text(tr("Pages and templates using the frame follow")).clicked() {
-                                for pg in prj.pages.iter_mut().filter(|p| p.frame == f.name) {
-                                    pg.frame = new.clone();
+                                if let Some(index) = custom {
+                                    step = Some(Step::RenameFrame { index, old: f.name.clone(), new });
                                 }
-                                for t in prj.page_templates.iter_mut().filter(|t| t.frame == f.name) {
-                                    t.frame = new.clone();
-                                }
-                                if prj.forms.default_frame == f.name {
-                                    prj.forms.default_frame = new.clone();
-                                }
-                                f.name = new.clone();
-                                pu.frame = new;
                             }
                         });
                         ui.end_row();
@@ -180,14 +177,36 @@ impl App {
                 ui.label(tr_fmt!("Used by {} pages", used));
             });
         });
+        // The values first: a rename is a step of its own after them.
         if let Some(i) = custom {
-            if prj.forms.frames[i] != f {
-                prj.forms.frames[i] = f;
+            if let Err(e) = open_frame(&mut self.session, i, f) {
+                self.notify_error(ui.ctx(), e);
             }
+        }
+        self.frame_step(ui.ctx(), step);
+    }
+
+    /// Runs the click of the plot frame tab, if any; the tab follows the frame it made, renamed or deleted.
+    fn frame_step(&mut self, ctx: &egui::Context, step: Option<Step>) {
+        let Some(step) = step else { return };
+        let shown = match &step {
+            Step::CopyFrame { name, .. } | Step::RenameFrame { new: name, .. } => Some(name.clone()),
+            Step::DeleteFrame(..) => Some(String::new()),
+            _ => None,
+        };
+        match pages_step(&mut self.session, step) {
+            Ok(_) => {
+                if let Some(name) = shown {
+                    self.pages_ui.frame.clone_from(&name);
+                    self.pages_ui.rename = name;
+                }
+            }
+            Err(e) => self.notify_error(ctx, e),
         }
     }
 
     pub(super) fn template_tab(&mut self, ui: &mut egui::Ui) -> Option<TemplateAction> {
+        let ctx = ui.ctx().clone();
         let mut action = None;
         let mut insert = None;
         let mut remove = None;
@@ -214,9 +233,14 @@ impl App {
                 ui.label("");
                 ui.end_row();
                 for t in page_templates::all(&self.session.prj) {
-                    let own = self.session.prj.page_templates.iter().any(|x| x.name == t.name);
+                    let standard = self.session.prj.shadowed("page_template", &t.name).map(str::to_string);
+                    let own = standard.is_none() && self.session.prj.page_templates.iter().any(|x| x.name == t.name);
                     let name = page_templates::display_name(&t.name);
-                    ui.label(if own { RichText::new(&name).strong() } else { RichText::new(tr_fmt!("{} (built-in)", name)) });
+                    ui.label(match &standard {
+                        Some(standard) => RichText::new(tr_fmt!("{} (standard {})", name, standard)),
+                        None if own => RichText::new(&name).strong(),
+                        None => RichText::new(tr_fmt!("{} (built-in)", name)),
+                    });
                     ui.label(t.kind.label());
                     ui.label(if t.frame.is_empty() { tr("(project default)").to_string() } else { frame::display_name(&t.frame) });
                     ui.label(&t.description);
@@ -235,18 +259,23 @@ impl App {
             });
         });
         if let Some(t) = insert {
-            self.insert_template(&t);
+            self.insert_template(&ctx, &t);
         }
         if let Some(name) = remove {
-            page_templates::remove(self.session.prj.legacy_mut(), &name);
+            if let Err(e) = pages_step(&mut self.session, Step::DeleteTemplate(name)) {
+                self.notify_error(&ctx, e);
+            }
         }
         action
     }
 
-    pub(super) fn insert_template(&mut self, t: &page_templates::PageTemplate) {
+    pub(super) fn insert_template(&mut self, ctx: &egui::Context, t: &page_templates::PageTemplate) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        let i = page_templates::insert(self.session.prj.legacy_mut(), t, at);
-        self.goto_page(i, 0);
+        match pages_step(&mut self.session, Step::InsertTemplate(Box::new(t.clone()), at)) {
+            Ok(Some(i)) => self.goto_page(i, 0),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, e),
+        }
     }
 
     pub(super) fn template_action(&mut self, ctx: &egui::Context, action: TemplateAction) {
@@ -272,24 +301,29 @@ impl App {
         let mut save = false;
         let mut cancel = false;
         let exists = self.session.prj.page_templates.iter().any(|t| t.name == name.trim());
+        let shadowed = self.session.prj.shadowed("page_template", name.trim()).map(str::to_string);
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr("The page type, plot frame, title block, structure, description and the whole content are saved."));
             ui.horizontal(|ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut name);
             });
-            if exists {
+            if let Some(standard) = &shadowed {
+                ui.colored_label(crate::style::lock(), tr_fmt!("The standard {} has a template of this name: choose another name", standard));
+            } else if exists {
                 ui.colored_label(crate::style::lock(), tr("A template of this name is replaced."));
             }
             ui.horizontal(|ui| {
-                save = ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Save"))).clicked();
+                save = ui.add_enabled(!name.trim().is_empty() && shadowed.is_none(), egui::Button::new(tr("Save"))).clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
         if save {
             let t = page_templates::from_page(&self.session.prj, self.session.page, &name);
-            page_templates::save(self.session.prj.legacy_mut(), t);
-            self.notify(ctx, tr_fmt!("Page template {} saved", name.trim()));
+            match pages_step(&mut self.session, Step::SaveTemplate(Box::new(t))) {
+                Ok(_) => self.notify(ctx, tr_fmt!("Page template {} saved", name.trim())),
+                Err(e) => self.notify_error(ctx, e),
+            }
         } else if open && !cancel {
             self.pages_ui.template_name = Some(name);
         }
@@ -299,16 +333,16 @@ impl App {
     /// one, otherwise becomes a new page after the current one.
     pub(super) fn load_document(&mut self, ctx: &egui::Context, loaded: &Loaded) {
         let name = crate::io::short_name(&loaded.name).to_string();
-        match self.pages_ui.replace_document.take() {
-            Some(i) if i < self.session.prj.pages.len() && self.session.prj.pages[i].kind == PageKind::Document => {
-                self.session.prj.legacy_mut().pages[i].document = Some(document::Document::new(&name, &loaded.bytes));
+        let step = Step::Document { replace: self.pages_ui.replace_document.take(), after: self.session.page, name: name.clone(), bytes: loaded.bytes.clone() };
+        match pages_step(&mut self.session, step) {
+            Ok(added) => {
+                if let Some(i) = added {
+                    self.goto_page(i, 0);
+                }
+                self.notify(ctx, tr_fmt!("Document {} embedded ({})", name, document::size_text(loaded.bytes.len())));
             }
-            _ => {
-                let i = openecraft_core::ops::add_document_page(self.session.prj.legacy_mut(), self.session.page, &name, &loaded.bytes);
-                self.goto_page(i, 0);
-            }
+            Err(e) => self.notify_error(ctx, e),
         }
-        self.notify(ctx, tr_fmt!("Document {} embedded ({})", name, document::size_text(loaded.bytes.len())));
     }
 
     pub(super) fn save_document(&mut self, ctx: &egui::Context, page: usize) {

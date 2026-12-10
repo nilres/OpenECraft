@@ -1,7 +1,7 @@
 //! Configurator tools: options, rules, macro library files (saving, listing and removing
 //! macros) and generating pages from them.
 
-use super::{common, optional, param, Args, Kind, Tool};
+use super::{common, edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::config::{self};
 use openecraft_core::preplanning;
@@ -31,6 +31,17 @@ pub static TOOLS: &[Tool] = &[
         params: &[param("path", Kind::Str, tr_const!("Settings scheme file (JSON)"))],
         needs_project: true,
         run: import_settings,
+    },
+    Tool {
+        name: "set_setting_level",
+        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins"),
+        params: &[
+            param("key", Kind::Str, tr_const!("Key of the setting, e.g. project.warn_moved or warn_moved")),
+            param("value", Kind::Str, tr_const!("The value; empty removes the value of the level")),
+            param("level", Kind::Str, tr_const!("user, workstation or company")),
+        ],
+        needs_project: false,
+        run: set_setting_level,
     },
     Tool {
         name: "import_plot_styles",
@@ -133,10 +144,16 @@ fn export_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     Ok(json!({ "path": path }))
 }
 
+fn set_setting_level(_: &mut Session, a: &Args) -> Result<Value, String> {
+    let level = openecraft_core::settings::SettingLevel::parse(a.req("level"))?;
+    let path = openecraft_client::places::set_setting_level(level, a.req("key"), a.req("value"))?;
+    Ok(json!({ "level": level.key(), "path": path.display().to_string() }))
+}
+
 fn import_settings(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let taken = openecraft_core::settings_scheme::apply(s.legacy_mut()?, &text)?;
+    let taken = edit_copy(s, "import_settings", |prj| openecraft_core::settings_scheme::apply(prj, &text))?;
     Ok(json!({ "taken": taken }))
 }
 
@@ -146,7 +163,11 @@ fn import_plot_styles(s: &mut Session, a: &Args) -> Result<Value, String> {
     let table = openecraft_core::plotstyle::parse(&bytes)?;
     let styles = table.styles.len();
     let color_dependent = table.color_dependent;
-    s.legacy_mut()?.plot_table = Some(table);
+    s.project()?.refuse_shadowed("plot_style_table", openecraft_core::model::standards::ONE)?;
+    edit_copy(s, "import_plot_styles", |prj| {
+        prj.plot_table = Some(table);
+        Ok(())
+    })?;
     Ok(json!({ "styles": styles, "color_dependent": color_dependent }))
 }
 
@@ -159,15 +180,16 @@ fn export_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn import_check_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let prj = s.legacy_mut()?;
-    openecraft_core::checks::apply_scheme(prj, &text)?;
-    Ok(json!({ "disabled": prj.check_settings.disabled, "levels": prj.check_settings.levels.len() }))
+    edit_copy(s, "import_check_scheme", |prj| {
+        openecraft_core::checks::apply_scheme(prj, &text)?;
+        Ok(json!({ "disabled": prj.check_settings.disabled, "levels": prj.check_settings.levels.len() }))
+    })
 }
 
 fn update_macro_boxes(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let r = openecraft_core::macro_boxes::update(s.legacy_mut()?, &lib);
+    let r = edit_copy(s, "update_macro_boxes", |prj| Ok(openecraft_core::macro_boxes::update(prj, &lib)))?;
     Ok(json!({ "updated": r.updated, "locked": r.locked, "macros_not_found": r.missing }))
 }
 
@@ -250,7 +272,7 @@ fn insert_library_macro(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("macros");
     args.insert("macro".into(), json!(text));
-    openecraft_api::builtin::drawing::insert_macro(s.legacy_mut()?, &Args(&args))
+    edit_copy(s, "insert_library_macro", |prj| openecraft_api::builtin::drawing::insert_macro(prj, &Args(&args)))
 }
 
 fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
@@ -261,34 +283,35 @@ fn import_preplanning(s: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         openecraft_core::xlsx::rows_of_csv(String::from_utf8_lossy(&bytes).trim_start_matches('\u{feff}'))
     };
-    let (segments, added, updated) = preplanning::import_rows(s.legacy_mut()?, &rows)?;
+    let (segments, added, updated) = edit_copy(s, "import_preplanning", |prj| preplanning::import_rows(prj, &rows))?;
     Ok(json!({ "segments_created": segments, "devices_added": added, "devices_updated": updated }))
 }
 
 fn generate_preplanning_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let prj = s.legacy_mut()?;
-    let roots: Vec<u64> = match a.str("segment") {
-        Some(p) => {
-            let want = p.trim().trim_matches('/');
-            vec![prj.preplanning.segments.iter().map(|x| x.id).find(|id| preplanning::path(prj, *id) == want).ok_or_else(|| tr_fmt!("No segment {}", p))?]
+    edit_copy(s, "generate_preplanning_pages", |prj| {
+        let roots: Vec<u64> = match a.str("segment") {
+            Some(p) => {
+                let want = p.trim().trim_matches('/');
+                vec![prj.preplanning.segments.iter().map(|x| x.id).find(|id| preplanning::path(prj, *id) == want).ok_or_else(|| tr_fmt!("No segment {}", p))?]
+            }
+            None => prj.preplanning.segments.iter().filter(|x| x.parent == 0).map(|x| x.id).collect(),
+        };
+        let (mut pages, mut missing) = (Vec::new(), Vec::new());
+        for r in roots {
+            let (p, m) = preplanning::generate(prj, r, &lib);
+            pages.extend(p);
+            missing.extend(m.into_iter().filter(|x| !missing.contains(x)).collect::<Vec<_>>());
         }
-        None => prj.preplanning.segments.iter().filter(|x| x.parent == 0).map(|x| x.id).collect(),
-    };
-    let (mut pages, mut missing) = (Vec::new(), Vec::new());
-    for r in roots {
-        let (p, m) = preplanning::generate(prj, r, &lib);
-        pages.extend(p);
-        missing.extend(m.into_iter().filter(|x| !missing.contains(x)).collect::<Vec<_>>());
-    }
-    Ok(json!({ "pages": pages, "macros_not_found": missing }))
+        Ok(json!({ "pages": pages, "macros_not_found": missing }))
+    })
 }
 
 fn generate_pages(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("macros");
     let lib = read_library(path)?;
-    let g = config::generate(s.legacy_mut()?, &lib)?;
+    let g = edit_copy(s, "generate_pages", |prj| config::generate(prj, &lib))?;
     Ok(json!({ "removed": g.removed, "pages": g.pages }))
 }
 

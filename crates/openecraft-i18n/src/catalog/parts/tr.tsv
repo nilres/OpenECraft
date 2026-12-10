@@ -316,6 +316,7 @@ No grants: users have the rights of their role	Yetki ataması yok: kullanıcıla
 No groups	Grup yok
 No open sessions	Açık oturum yok
 No projects found	Proje bulunamadı
+No settings file for the level {}	{} düzeyi için ayar dosyası yok
 No users	Kullanıcı yok
 Nobody works on a project	Hiç kimse bir proje üzerinde çalışmıyor
 Non-return valves	Çek valfler

@@ -61,20 +61,11 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
     },
 ];
 
-fn level_code(l: Level) -> &'static str {
-    match l {
-        Level::Error => "error",
-        Level::Warning => "warning",
-        Level::Info => "info",
-        Level::Off => "off",
-    }
-}
-
 fn show(prj: &Project, _: &Args) -> Result<Value, String> {
     let s = &prj.check_settings;
     Ok(json!({
         "disabled": s.disabled,
-        "levels": s.levels.iter().map(|(code, l)| (code.clone(), json!(level_code(*l)))).collect::<serde_json::Map<_, _>>(),
+        "levels": s.levels.iter().map(|(code, l)| (code.clone(), json!(l.key()))).collect::<serde_json::Map<_, _>>(),
         "accepted": s.accepted.iter().map(|a| json!({ "fingerprint": a.id, "message": a.message, "note": a.note, "user": a.user, "date": a.date })).collect::<Vec<_>>(),
     }))
 }

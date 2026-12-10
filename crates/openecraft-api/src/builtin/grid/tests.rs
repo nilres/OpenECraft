@@ -62,10 +62,61 @@ fn a_generated_project_goes_on_as_the_working_copy_it_replaces() {
 
 #[test]
 fn the_grid_commands_make_typed_steps_that_undo() {
-    use crate::builtin::step_testing::{setup, step};
-    let (p, prj) = setup();
-    let prj = step(&p, &prj, "grid_settings", json!({ "operator": "de-netze-bw", "postcode": "70173", "reserve": 20.0 }), true, &[]);
+    use crate::builtin::step_testing::Chain;
+    let mut c = Chain::new(openecraft_core::sample::demo_project());
+    c.step("grid_settings", json!({ "operator": "de-netze-bw", "postcode": "70173", "reserve": 20.0 }));
     let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "meter_mountings": ["three_point"] } }]);
-    let prj = step(&p, &prj, "import_grid_profiles", json!({ "json": mine.to_string() }), true, &[]);
-    step(&p, &prj, "grid_settings", json!({ "operator_name": "Stadtwerke Müllheim" }), true, &[]);
+    c.step("import_grid_profiles", json!({ "json": mine.to_string() }));
+    c.step("grid_settings", json!({ "operator_name": "Stadtwerke Müllheim" }));
+    let answers = json!({ "building": "two_family", "units": 2, "operator": "de-bs-netz", "site": { "street": "Bohlweg 1", "postcode": "38100", "town": "Braunschweig" } });
+    // The commands that read make no step.
+    let reads = [
+        ("grid_operators", json!({ "postcode": "10115" })),
+        ("grid_requirements", json!({})),
+        ("export_grid_profiles", json!({ "all": true })),
+        ("module_fill", json!({})),
+        ("plan_meter_cabinet", json!({ "wizard": answers })),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
+    // The generated project takes the place of the demo in one step.
+    c.step("generate_meter_cabinet", json!({ "wizard": answers }));
+    assert_eq!(c.prj.info.name, "Bohlweg 1");
+    c.covers(CTX_COMMANDS);
+}
+
+#[test]
+fn answers_of_the_wizard_that_are_no_finite_number_are_refused() {
+    let mut s = demo_session();
+    let before = s.project().unwrap().clone();
+    for (key, bad) in [("pv_kwp", json!(1e39)), ("heat_pump_kw", json!(-1e39)), ("reserve", json!(1e300))] {
+        let answers = json!({ "building": "single_family", "operator": "de-bs-netz", key: bad });
+        for name in ["plan_meter_cabinet", "generate_meter_cabinet"] {
+            let e = run(&mut s, name, json!({ "wizard": answers })).unwrap_err();
+            assert_eq!(e, format!("{key}: {bad} is too large"), "{name}");
+        }
+    }
+    assert_eq!(s.project().unwrap(), &before);
+    assert!(run(&mut s, "grid_settings", json!({ "reserve": 1e39 })).is_err());
+}
+
+/// An old project whose pages repeat an id: the project the wizard generates in its place is refused with a message
+/// that names the repair, nothing changes and no step is made; once `verify::repair` gave new ids, it works.
+/// The settings beside the pages change as before.
+#[test]
+fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
+    let s = demo_session();
+    let txn = |prj: &Project, name: &str, args: Value| {
+        let (r, work, steps) = crate::builtin::step_testing::attempt(&s.plugins, prj, name, args);
+        (r.map(|_| ()), work == *prj, steps)
+    };
+    let mut prj = s.project().unwrap().clone();
+    let mut second = prj.pages[0].clone();
+    second.name = "2b".into();
+    prj.pages.push(second);
+    let answers = json!({ "wizard": { "building": "single_family", "operator": "de-bs-netz" } });
+    let (r, same, steps) = txn(&prj, "generate_meter_cabinet", answers.clone());
+    assert_eq!((r.unwrap_err(), same, steps), ("Objects of the open project repeat an id: repair them first (Verify project, check_project_data with repair)".to_string(), true, 0));
+    assert!(matches!(txn(&prj, "grid_settings", json!({ "town": "Braunschweig" })), (Ok(()), false, 1)));
+    assert!(!openecraft_core::verify::repair(&mut prj).is_empty());
+    assert!(matches!(txn(&prj, "generate_meter_cabinet", answers), (Ok(()), false, 1)));
 }

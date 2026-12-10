@@ -166,7 +166,9 @@ impl<K: FileKind> FileIo<K> {
         else {
             return;
         };
-        self.open_path(&path.display().to_string(), purpose);
+        if let Err(e) = self.open_path(&path.display().to_string(), purpose) {
+            log::error!("Could not read {}: {e}", path.display());
+        }
     }
 
     #[cfg(target_arch = "wasm32")]
@@ -373,16 +375,14 @@ impl<K> FileIo<K> {
         self.written.lock().ok()?.pop()
     }
 
-    /// Reads a file by path, e.g. a project passed on the command line (desktop only).
-    pub fn open_path(&self, path: &str, purpose: K) {
-        match read_file(path) {
-            Ok(bytes) => {
-                if let Ok(mut inbox) = self.inbox.lock() {
-                    inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None, handle: None });
-                }
-            }
-            Err(e) => log::error!("Could not read {path}: {e}"),
+    /// Reads a file by path, e.g. a project passed on the command line (desktop only); the
+    /// error of a file that cannot be read.
+    pub fn open_path(&self, path: &str, purpose: K) -> Result<(), String> {
+        let bytes = read_file(path)?;
+        if let Ok(mut inbox) = self.inbox.lock() {
+            inbox.push(Loaded { purpose, name: path.to_string(), bytes, folder: None, handle: None });
         }
+        Ok(())
     }
 
     /// Asks for a location and writes the file. Returns the chosen path / name.
@@ -508,6 +508,12 @@ pub fn print_html(html: &str) -> Result<(), String> {
         let status = std::process::Command::new(program).args(args).spawn();
         status.map(|_| ()).map_err(|e| e.to_string())
     }
+}
+
+/// Whether the system lays its screens out in points (macOS), not in physical pixels
+/// (Windows, X11): the space the windows of the app are compared in.
+pub fn screens_in_points() -> bool {
+    cfg!(target_os = "macos")
 }
 
 /// The command that opens a file with the default application of the system: the

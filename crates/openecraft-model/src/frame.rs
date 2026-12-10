@@ -108,6 +108,14 @@ impl PlotFrame {
         PlotFrame { name: name.into(), paper, landscape, columns, rows, ..Default::default() }
     }
 
+    /// Whether `self` and `other` hold the same values, a measure that is not a number too (`==` never finds such a
+    /// frame equal to itself).
+    pub fn same(&self, other: &PlotFrame) -> bool {
+        let bits = |f: &PlotFrame| (f.custom.map(f32::to_bits), f.margin.to_bits(), f.margin_y.map(f32::to_bits), f.strip.to_bits(), f.title_height.to_bits());
+        let bare = |f: &PlotFrame| PlotFrame { custom: [0.0; 2], margin: 0.0, margin_y: None, strip: 0.0, title_height: 0.0, ..f.clone() };
+        self == other || (bits(self) == bits(other) && bare(self) == bare(other))
+    }
+
     /// Paper width and height in mm.
     pub fn size(&self) -> (f32, f32) {
         match self.paper.size() {
@@ -238,9 +246,9 @@ pub fn display_name(name: &str) -> String {
     }
 }
 
-/// Names of all frames of a project (its own first).
+/// Names of all frames of a project (its own first, those of its standards with them).
 pub fn names(prj: &Project) -> Vec<String> {
-    let mut v: Vec<String> = prj.forms.frames.iter().map(|f| f.name.clone()).collect();
+    let mut v: Vec<String> = prj.resolved_items("plot_frame", |s| s.plot_frame, |f| &f.name).into_iter().map(|f| f.name.clone()).collect();
     for (name, ..) in BUILTIN {
         if !v.iter().any(|n| n == name) {
             v.push(name.to_string());
@@ -249,10 +257,10 @@ pub fn names(prj: &Project) -> Vec<String> {
     v
 }
 
-/// A frame by name: the project's own ones take precedence; unknown names give
-/// the default frame.
+/// A frame by name as the list of standards finds it (the first standard that has it, or
+/// its pin), then the built-in ones; unknown names give the default frame.
 pub fn find(prj: &Project, name: &str) -> PlotFrame {
-    if let Some(f) = prj.forms.frames.iter().find(|f| f.name == name) {
+    if let Some(f) = prj.library_plot_frame(name) {
         return f.clone();
     }
     match BUILTIN.iter().find(|b| b.0 == name) {
@@ -279,12 +287,15 @@ pub fn of_page(prj: &Project, page_i: usize) -> PlotFrame {
     find(prj, page_frame_name(prj, page_i))
 }
 
-/// Adds or replaces a frame of the project.
-pub fn set(prj: &mut Project, frame: PlotFrame) {
+/// Adds or replaces a frame of the project; refused for one a standard shadows
+/// ([`Project::refuse_shadowed`]).
+pub fn set(prj: &mut Project, frame: PlotFrame) -> Result<(), String> {
+    prj.refuse_shadowed("plot_frame", &frame.name)?;
     match prj.forms.frames.iter_mut().find(|f| f.name == frame.name) {
         Some(f) => *f = frame,
         None => prj.forms.frames.push(frame),
     }
+    Ok(())
 }
 
 /// Cross reference of a page position: `/3.4` (page name and column), formatted after

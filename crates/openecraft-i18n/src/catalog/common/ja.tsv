@@ -46,6 +46,7 @@ Brake	ブレーキ
 Breaking capacity	遮断容量
 Breaking capacity of {} below the fault current at the origin	{} の遮断容量が引込口の故障電流を下回る
 Bridge	ブリッジ
+Buildings	建物
 Built-in scheme: copy it to change it.	組み込みのスキーム: 変更するにはコピーしてください。
 Bundles	束
 Busbar	ブスバー
@@ -291,6 +292,7 @@ Jumper	ジャンパー
 Junction box with terminals	端子付きジャンクションボックス
 Junction box with terminals three-phase	端子付き三相ジャンクションボックス
 Key	キー
+Key of the setting, e.g. project.warn_moved or warn_moved	設定のキー（例: project.warn_moved または warn_moved）
 Kind	種類
 Language	言語
 Languages	言語
@@ -388,12 +390,14 @@ No circuits found	回路が見つかりません
 No connection point {}	接続点 {} がありません
 No device {}	デバイス {} はありません
 No enclosure {}	エンクロージャー {} はありません
+No fixing {}	固定具 {} がありません
 No item with id {}	ID {} のアイテムはありません
 No items to save in {}	{} に保存するアイテムがありません
 No labeling scheme named {}	{} という名前のラベリングスキームはありません
 No machine {}	機械 {} がありません
 No macro named {}	{} という名前のマクロはありません
 No page named {}	{} という名前のページはありません
+No page with id {}	ID {} のページがありません
 No page {}	ページ {} がありません
 No part {}	部品 {} がありません
 No part {} in the project	プロジェクトに部品 {} がありません
@@ -401,6 +405,7 @@ No parts found	部品が見つかりません
 No planned device {}	計画済みデバイス {} がありません
 No plug {}	プラグ {} はありません
 No project is open: use open_project or new_project first	プロジェクトが開かれていません: 最初に open_project または new_project を使用してください
+No protection {}	保護 {} がありません
 No protective measure of its own	独自の保護方式なし
 No report block named {}	{} という名前のレポートブロックはありません
 No report block {}	レポートブロック {} はありません
@@ -408,17 +413,22 @@ No scenario named {}	{} という名前のシナリオはありません
 No segment {}	セグメント {} がありません
 No station {}	ステーション {} はありません
 No such PV array	そのPVアレイはありません
+No such building	その建物はありません
+No such level	その階はありません
 No such page	該当するページはありません
+No such roof	その屋根はありません
 No such section	そのセクションはありません
 No symbol with id {}	ID {} のシンボルはありません
 No terminal {} on strip {}	端子台 {1} に端子 {0} がありません
 No title block of the project named {}	プロジェクトに {} という名前の表題欄はありません
 No user defined property {}	ユーザー定義プロパティ {} がありません
+No wire with id {}	ID {} の電線はありません
 Nominal size	呼び径
 None	なし
 Not OK	NG
 Not a language code: {}	言語コードではありません: {}
 Not a macro file: {}	マクロファイルではありません: {}
+Not a settings file: {}	設定ファイルではありません: {}
 Not a symbol id: {}	シンボル ID ではありません: {}
 Not a title block file: {}	表題欄ファイルではありません: {}
 Not a valid rule set file: {}	有効なルールセットファイルではありません: {}
@@ -466,6 +476,7 @@ Packaging quantity	梱包数量
 Page	ページ
 Page description	ページの説明
 Page name as shown by list_pages	list_pages で表示されるページ名
+Page name {} is used more than once: cross references are ambiguous	ページ名 {} が複数回使用されています。相互参照があいまいです
 Page names, separated by ','	ページ名 (',' 区切り)
 Page properties	ページプロパティ
 Page templates	ページテンプレート
@@ -575,6 +586,7 @@ Reason for the test	試験の理由
 Rectangle	四角形
 Rectangular	四角形
 Redo	やり直し
+Reference drawings	参照図面
 Refresh	最新の情報に更新
 Register entry	登記
 Reject	却下
@@ -680,6 +692,7 @@ Sort by	並べ替え
 Source	ソース
 Stand-offs	スペーサー
 Standard	規格
+Standards	規格
 Start	開始
 Start page	スタートページ
 Started	開始済み
@@ -732,8 +745,8 @@ The overall width and height dimensioned (the depth in a top view; not in an iso
 The plugin Sheets is switched off	プラグイン シートはオフです
 The project changed: the simulation starts at rest again	プロジェクトが変更されました: シミュレーションは初期状態から再開します
 The project has no circuits fed from the mains	プロジェクトに電源から給電される回路がありません
-The scheme needs a name	スキームには名前が必要です
 The reference drawing {} has no linked file	参照図面 {} にリンクされたファイルがありません
+The scheme needs a name	スキームには名前が必要です
 The sign-in was cancelled	サインインはキャンセルされました
 The template has no parameter {}	テンプレートにパラメーター {} はありません
 There is a connection symbol at this point already	この点にはすでに接続シンボルがあります
@@ -765,6 +778,7 @@ Unknown field: {}	不明なフィールド: {}
 Unknown format: {}	不明な形式: {}
 Unknown function definition: {}	不明な機能定義: {}
 Unknown language: {}	不明な言語: {}
+Unknown node: {}	不明なノード: {}
 Unknown option {}	不明なオプション {}
 Unknown parameter: {}	不明なパラメーター: {}
 Unknown part: {}	不明な部品: {}
@@ -773,6 +787,8 @@ Unknown report scheme: {}	不明なレポートスキーム: {}
 Unknown report: {}	不明なレポート: {}
 Unknown scheme: {}	不明なスキーム: {}
 Unknown segment	不明なセグメント
+Unknown segment: {}	不明な区間: {}
+Unknown setting: {}	不明な設定: {}
 Unknown symbol {}	不明なシンボル {}
 Unknown symbol: {}	不明なシンボル: {}
 Update	更新

@@ -70,8 +70,33 @@ fn resolved_state_drops_only_orphaned_accepted_messages() {
     }
     prj.check_settings.levels.insert(off.code(), crate::model::checks::Level::Off);
     let ran = vec!["wires".to_string(), "devices".to_string()];
-    let ids = resolved_state(&prj, &[live.clone()], &ran);
+    let ids = resolved_state(&prj, std::slice::from_ref(&live), &ran);
     assert_eq!(ids, [gone.fingerprint()]);
     assert_eq!(remove_resolved_state(&mut prj, &ids), 1);
     assert_eq!(prj.check_settings.accepted.len(), 3);
+}
+
+#[test]
+fn compress_keeps_parts_an_used_assembly_names() {
+    let mut prj = Project::default();
+    let comp = |n: &str| crate::model::Part { number: n.into(), ..Default::default() };
+    let asm = crate::model::Part { number: "ASM".into(), components: vec![openecraft_parts::Component { number: "C1".into(), quantity: 1.0 }], ..Default::default() };
+    let c1 = crate::model::Part { number: "C1".into(), accessories: vec!["ACC".into()], successor: "C2".into(), ..Default::default() };
+    prj.parts.extend([asm, c1, comp("ACC"), comp("C2"), comp("OLD")]);
+    prj.report_blocks.push(Default::default());
+    prj.report_blocks[0].name = "ASM".into();
+    assert_eq!(plan(&prj, &Opts::default()).remove.parts, ["OLD"]);
+}
+
+#[test]
+fn compress_keeps_the_levels_above_a_used_identifier_and_those_of_page_templates() {
+    let mut prj = Project::default();
+    prj.structures.define(Aspect::Function, "A1", "Plant A");
+    prj.structures.define(Aspect::Function, "A1.B", "");
+    prj.structures.define(Aspect::Location, "T1", "");
+    prj.structures.define(Aspect::Location, "SPARE", "");
+    prj.pages.push(Page { function: "A1.B".into(), ..Default::default() });
+    prj.page_templates.push(Default::default());
+    prj.page_templates[0].structure.location = "T1".into();
+    assert_eq!(plan(&prj, &Opts::default()).remove.structure, ["+SPARE"]);
 }

@@ -303,9 +303,8 @@ pub enum Deferred {
 pub enum Replace {
     /// A command that replaces the project (New, Open, demo, example, template file).
     Cmd(Cmd),
-    /// A project at hand (built-in template, project database), with the messages about
-    /// it, shown once it is open.
-    Project(Box<Project>, Option<String>, Vec<Message>),
+    /// A project at hand (built-in template, wizard, link) and its file.
+    Project(Box<Project>, Option<String>),
     /// A project file to load (recent list, file given at the start).
     Path(String),
     /// A project of the project server.
@@ -342,7 +341,12 @@ pub struct ImportForm {
 /// removed or renamed keeping their ids; an edit still open is committed first. When `f` fails or the ops do not fit
 /// nothing changes and the error is given.
 pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
+    edit_copy_as(session, openecraft_core::engine::Origin::Editor, command, f)
+}
+
+/// Like [`edit_copy`] for a change made by `origin` (an AI agent: `Origin::Mcp`).
+pub fn edit_copy_as(session: &mut Session, origin: openecraft_core::engine::Origin, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    session.edit_typed(origin, command, |prj| {
         let mut next = prj.clone();
         f(&mut next)?;
         next.follow_library_ids(prj);

@@ -39,6 +39,47 @@ pub struct Forms {
     pub stamp: Stamp,
 }
 
+impl Forms {
+    /// Whether `self` and `other` hold the same forms, a measure that is not a number too (of a plot frame, the stamp
+    /// or a report form): `==` never finds such forms equal to themselves.
+    pub fn same(&self, other: &Forms) -> bool {
+        self == other
+            || (self.frames.len() == other.frames.len()
+                && self.frames.iter().zip(&other.frames).all(|(a, b)| a.same(b))
+                && self.float_bits() == other.float_bits()
+                && self.bare() == other.bare())
+    }
+
+    /// The report forms of the project and of its schemes.
+    fn report_forms(&self) -> impl Iterator<Item = &ReportForm> {
+        self.reports.values().chain(self.schemes.iter().map(|s| &s.form))
+    }
+
+    /// The measures of the stamp and the report forms, as bits.
+    fn float_bits(&self) -> Vec<u32> {
+        let mut out = vec![self.stamp.size.to_bits(), self.stamp.angle.to_bits()];
+        for f in self.report_forms() {
+            out.push(f.text_size.to_bits());
+            out.extend(f.widths.values().map(|w| w.to_bits()));
+        }
+        out
+    }
+
+    /// The forms without plot frames and without the measures of [`Forms::float_bits`].
+    fn bare(&self) -> Forms {
+        let mut f = Forms { frames: Vec::new(), ..self.clone() };
+        f.stamp.size = 0.0;
+        f.stamp.angle = 0.0;
+        let zero = |r: &mut ReportForm| {
+            r.text_size = 0.0;
+            r.widths.values_mut().for_each(|w| *w = 0.0);
+        };
+        f.reports.values_mut().for_each(zero);
+        f.schemes.iter_mut().for_each(|s| zero(&mut s.form));
+        f
+    }
+}
+
 /// A large text across the pages that follows the revision workflow, e.g. "DRAFT"
 /// while a revision is being prepared; texts take placeholders, empty: no stamp.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

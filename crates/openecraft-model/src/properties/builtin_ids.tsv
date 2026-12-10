@@ -476,3 +476,4 @@
 476	device.board_overview
 477	device.bounce_time
 478	device.runup_time
+479	project.warn_moved

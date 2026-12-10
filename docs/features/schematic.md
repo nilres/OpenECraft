@@ -253,7 +253,11 @@ wires stays where it is. With *Route the connections of moved items anew*
 (*Connections › Wire crossings…*, off by default) such a wire is routed again
 together with the corners after it, up to the next connection point, junction or
 branch, on the way of the least weight: its length in grid steps, 1.2 per bend and
-1.5 per wire crossed; a connection without such a way is squared as before.
+1.5 per wire crossed; a connection without such a way is squared as before. *List a
+warning per line instead of reconnecting moved devices* in the same dialog shows the
+level its value comes from; *Reset to level above* removes the project's value and *Use
+as my default* writes it to the settings file of the user, which every project without a
+value of its own takes.
 
 A moved wire stays connected too: its end at a connection point of a symbol that
 stays gets a new leg from that point (a jog instead where the leg would touch another

@@ -10,7 +10,7 @@ use crate::zip::{read_zip, ZipWriter};
 use crate::zip::{crc32, dos_date};
 use openecraft_i18n::{tr, tr_fmt};
 use crate::analysis::Analysis;
-use crate::model::{Project, FORMAT};
+use crate::model::{Project, FORMAT, NEWEST_FORMAT};
 use crate::storage;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -20,8 +20,9 @@ pub const ARCHIVE_EXT: &str = "oecz";
 /// they are on disk. The newest version this one reads. 3 was the first; 4 has the
 /// library files of the twelve kinds (roadmap 3.4), which the versions before miss; 5 those
 /// of the forms of the report kinds, the rule sets, the plot style table and the dictionary
-/// (folder layout 10), which version 4 would read without them.
-pub const ARCHIVE_VERSION: u32 = 5;
+/// (folder layout 10), which version 4 would read without them; 6 those of the labeling schemes
+/// (folder layout 11), which version 5 would read without them.
+pub const ARCHIVE_VERSION: u32 = 6;
 /// The first version of the archives of a project folder.
 pub const FOLDER_ARCHIVE: u32 = 3;
 /// Version of the archives of a project without a folder: the files of a split project.
@@ -90,8 +91,8 @@ impl Conversion {
 }
 
 /// Keeps the original of a file that opening converted, as `<file>.format<N>.bak`
-/// beside it (an earlier backup stays: it is the older original). Returns the
-/// backup, or none when nothing was converted or the original is no file.
+/// beside it ([`backup_path`]). Returns the backup, or none when nothing was converted
+/// or the original is no file.
 pub fn backup_original(path: &std::path::Path, bytes: &[u8], conv: &Conversion) -> Result<Option<std::path::PathBuf>, String> {
     backup_original_in(&crate::fsys::Native, path, bytes, conv)
 }
@@ -101,21 +102,47 @@ pub(crate) fn backup_original_in(fs: &dyn crate::fsys::FileSystem, path: &std::p
     if !conv.converted() || !fs.is_file(path) {
         return Ok(None);
     }
-    let mut name = path.as_os_str().to_owned();
-    name.push(format!(".format{}.bak", conv.from));
-    let backup = std::path::PathBuf::from(name);
+    keep_bytes_in(fs, path, bytes, conv.from).map(Some)
+}
+
+/// Keeps `bytes`, the original of the file `path` of the format `from` as it was read,
+/// beside it ([`backup_path`]), whether or not the file is still there. Returns the backup.
+pub fn keep_bytes(path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    keep_bytes_in(&crate::fsys::Native, path, bytes, from)
+}
+
+fn keep_bytes_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, bytes: &[u8], from: u32) -> Result<std::path::PathBuf, String> {
+    let backup = backup_path_in(fs, path, from, bytes);
     if !fs.exists(&backup) {
         fs.write(&backup, bytes).map_err(|e| tr_fmt!("Cannot write {}: {}", backup.display(), openecraft_i18n::io_error(&e)))?;
     }
-    Ok(Some(backup))
+    Ok(backup)
+}
+
+/// Where the original `bytes` of the file `path` of the format `from` are kept:
+/// `<file>.format<N>.bak`, or `<file>.format<N>.<k>.bak` when that holds another file.
+pub fn backup_path(path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    backup_path_in(&crate::fsys::Native, path, from, bytes)
+}
+
+fn backup_path_in(fs: &dyn crate::fsys::FileSystem, path: &std::path::Path, from: u32, bytes: &[u8]) -> std::path::PathBuf {
+    (0..)
+        .map(|k| {
+            let mut name = path.as_os_str().to_owned();
+            name.push(if k == 0 { format!(".format{from}.bak") } else { format!(".format{from}.{k}.bak") });
+            std::path::PathBuf::from(name)
+        })
+        // A backup of the same original is kept once.
+        .find(|b| !fs.exists(b) || fs.read(b).is_ok_and(|kept| kept == bytes))
+        .expect("a free name")
 }
 
 /// D-R5: a project of a newer format is never opened.
 pub fn refuse_newer(format: u32) -> Result<(), String> {
-    if format <= FORMAT {
+    if format <= NEWEST_FORMAT {
         return Ok(());
     }
-    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), FORMAT))
+    Err(tr_fmt!("The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.", format, env!("CARGO_PKG_VERSION"), NEWEST_FORMAT))
 }
 
 /// D-R5 for a project file that is written over: one another program rewrote in a

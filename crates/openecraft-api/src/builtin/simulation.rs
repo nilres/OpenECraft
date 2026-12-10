@@ -4,7 +4,7 @@
 //! program of the PLC. The circuit is built with the device models of all plugins of
 //! the host.
 
-use super::{add_commands, info, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Info, Plugin, Registry};
 use openecraft_core::analysis::Analysis;
@@ -86,7 +86,7 @@ impl Plugin for Simulation {
         for model in models::builtin() {
             reg.device_model(model);
         }
-        add_commands(reg, COMMANDS)?;
+        add_ctx_commands(reg, CTX_COMMANDS)?;
         let m = self.models.clone();
         reg.command(
             "simulate",
@@ -170,9 +170,11 @@ fn recorded(prj: &Project, an: &Analysis, a: &Args, models: &[Model]) -> Result<
     Ok((outcome.run, rec.unwrap_or_default()))
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec { name: "list_simulation_scenarios", help: tr_const!("Lists the simulation scenarios of the project with their steps"), params: &[], run: list_scenarios },
-    Spec {
+/// The commands of the area, run through a [`Ctx`](crate::Ctx): those that read take `ctx.project()`, the
+/// others change the project in one `Ctx::edit`, so each is one named step of typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "list_simulation_scenarios", help: tr_const!("Lists the simulation scenarios of the project with their steps"), params: &[], run: |c, a| list_scenarios(c.project(), a) },
+    CtxSpec {
         name: "set_simulation_scenario",
         help: tr_const!("Creates or changes a simulation scenario: steps that operate devices, let time pass and say what is expected; the project check plays the scenarios and reports what they did not expect"),
         params: &[
@@ -181,34 +183,34 @@ pub static COMMANDS: &[Spec] = &[
             optional("description", Kind::Str, tr_const!("Description")),
             optional("new_name", Kind::Str, tr_const!("New name")),
         ],
-        run: set_scenario,
+        run: |c, a| c.edit(|prj| set_scenario(prj, a)),
     },
-    Spec { name: "delete_simulation_scenario", help: tr_const!("Deletes a simulation scenario"), params: &[param("name", Kind::Str, tr_const!("Name of the scenario"))], run: delete_scenario },
-    Spec {
+    CtxSpec { name: "delete_simulation_scenario", help: tr_const!("Deletes a simulation scenario"), params: &[param("name", Kind::Str, tr_const!("Name of the scenario"))], run: |c, a| c.edit(|prj| delete_scenario(prj, a)) },
+    CtxSpec {
         name: "get_plc_program",
         help: tr_const!("Returns the program the PLC runs in the simulation (Structured Text), its cycle time, the inputs and outputs it can name and what is wrong with it"),
         params: &[],
-        run: get_program,
+        run: |c, a| get_program(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "set_plc_program",
         help: tr_const!("Sets the program the PLC runs in the simulation: Structured Text (IEC 61131-3) with the inputs and outputs of the project by name or address, timers, counters and edges; an empty program leaves the outputs to what is forced. Returns what is wrong with it"),
         params: &[optional("program", Kind::Str, tr_const!("The program as Structured Text")), optional("cycle_ms", Kind::Num, tr_const!("Cycle time in ms (default: 10)"))],
-        run: set_program,
+        run: |c, a| c.edit(|prj| set_program(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "set_simulation_options",
         help: tr_const!("Sets the options of the simulation: whether the contacts bounce when they close. Returns the options"),
         params: &[optional("contact_bounce", Kind::Bool, tr_const!("Contacts bounce when they close"))],
-        run: set_options,
+        run: |c, a| c.edit(|prj| set_options(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "list_simulation_motions",
         help: tr_const!("Lists what the circuit moves in the simulation: the motions of the project and those made for the cylinders of the fluid plan, with the devices that move them and their position switches"),
         params: &[],
-        run: list_motions,
+        run: |c, a| list_motions(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "set_simulation_motion",
         help: tr_const!("Creates or changes a motion of the simulation: something the circuit moves (a cylinder, a slide, a part on a conveyor, a level), the devices that move it and the position switches actuated on a part of the way; a motion with the tag of a cylinder replaces the one made for it"),
         params: &[
@@ -220,9 +222,9 @@ pub static COMMANDS: &[Spec] = &[
             optional("switches", Kind::Str, tr_const!("Position switches: tag and the part of the way in percent, e.g. -BG1 95-100, -BG2 0-5")),
             optional("new_name", Kind::Str, tr_const!("New name")),
         ],
-        run: set_motion,
+        run: |c, a| c.edit(|prj| set_motion(prj, a)),
     },
-    Spec { name: "delete_simulation_motion", help: tr_const!("Deletes a motion of the simulation"), params: &[param("name", Kind::Str, tr_const!("Name of the motion"))], run: delete_motion },
+    CtxSpec { name: "delete_simulation_motion", help: tr_const!("Deletes a motion of the simulation"), params: &[param("name", Kind::Str, tr_const!("Name of the motion"))], run: |c, a| c.edit(|prj| delete_motion(prj, a)) },
 ];
 
 fn motion_json(m: &Motion) -> Value {
@@ -230,7 +232,7 @@ fn motion_json(m: &Motion) -> Value {
     json!({ "name": m.name, "forward": m.forward, "back": m.back, "returns": m.returns, "time": round(if m.time > 0.0 { m.time } else { motion::STROKE }), "switches": switches })
 }
 
-fn list_motions(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_motions(prj: &Project, _: &Args) -> Result<Value, String> {
     let c = Circuit::build(prj, &Netlist::build(prj, true));
     let list: Vec<Value> = c
         .motions
@@ -303,7 +305,7 @@ fn program_json(prj: &Project) -> Value {
     v
 }
 
-fn get_program(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn get_program(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(program_json(prj))
 }
 
@@ -331,7 +333,7 @@ fn scenario_json(s: &Scenario) -> Value {
     json!({ "name": s.name, "description": s.description, "steps": s.steps.iter().map(scenario::step_text).collect::<Vec<_>>() })
 }
 
-fn list_scenarios(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_scenarios(prj: &Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "scenarios": prj.simulation.scenarios.iter().map(scenario_json).collect::<Vec<_>>() }))
 }
 

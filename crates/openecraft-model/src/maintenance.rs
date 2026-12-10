@@ -59,7 +59,31 @@ pub fn plan(prj: &Project, opts: &Opts) -> Plan {
     }
     if opts.structure {
         let in_revisions: BTreeSet<(Aspect, String)> = structure::overview(&shown).into_iter().filter(|u| u.pages > 0 || u.devices > 0).map(|u| (u.aspect, u.id)).collect();
-        for u in structure::overview(prj).into_iter().filter(|u| u.defined && u.pages == 0 && u.devices == 0) {
+        let overview = structure::overview(prj);
+        let held = |aspect: Aspect| -> BTreeSet<String> {
+            // Used directly, or named by report blocks, planning segments and page templates.
+            let mut ids: BTreeSet<String> = overview.iter().filter(|u| u.aspect == aspect && (u.pages > 0 || u.devices > 0)).map(|u| u.id.clone()).collect();
+            let dts = prj.page_templates.iter().map(|t| t.structure.get(aspect).to_string());
+            let texts = |f: &str, l: &str| match aspect {
+                Aspect::Function => f.to_string(),
+                Aspect::Location => l.to_string(),
+                _ => String::new(),
+            };
+            let named = prj.report_blocks.iter().map(|b| texts(&b.function, &b.location)).chain(prj.preplanning.segments.iter().map(|s| texts(&s.function, &s.location)));
+            ids.extend(dts.chain(named).filter(|id| !id.is_empty()));
+            // The levels above a used identifier are used too (`=A1` of `=A1.B`).
+            for id in ids.clone() {
+                let mut at = id.as_str();
+                while let Some((up, _, _)) = crate::model::structure::split_level(aspect, at) {
+                    ids.insert(up.to_string());
+                    at = up;
+                }
+            }
+            ids
+        };
+        let held: Vec<(Aspect, BTreeSet<String>)> = Aspect::ALL.into_iter().map(|a| (a, held(a))).collect();
+        let is_held = |a: Aspect, id: &str| held.iter().any(|(x, ids)| *x == a && ids.contains(id));
+        for u in overview.into_iter().filter(|u| u.defined && !is_held(u.aspect, &u.id)) {
             let name = format!("{}{}", u.aspect.prefix(), u.id);
             if in_revisions.contains(&(u.aspect, u.id.clone())) {
                 p.kept.structure.push(name);

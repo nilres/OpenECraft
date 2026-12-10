@@ -40,6 +40,7 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault (Vault Data API、Vault Professional 2025.2 以降) に接続します: Vault アカウントでサインインするかアクセストークンを使用し、接続を表示します
 Convert the archive with convert_project first	先に convert_project でアーカイブを変換してください
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	プロジェクトを現在のファイル形式、または別の保存形式に変換します: プロジェクトファイル、分割プロジェクト（バージョン管理用のフォルダー）、アーカイブ
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	別のプロジェクト ファイルのページを新しい ID でこのプロジェクトへコピーし、このプロジェクトの規格で描画します。同じ名前のシンボル、部品、図枠、表題欄、レポート スキーム、レイヤーはこのプロジェクトのものが使われ、不足しているものだけがコピーされます。構造で選んだ盤レイアウトと建物のページはスキップされます
 Creates a new project (optionally the demo project) and saves it if a path is given	新しいプロジェクト (またはデモプロジェクト) を作成し、パスが指定されている場合は保存します
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	部品サーバー上のカタログ (ID、名前、メーカー、バージョン、説明) を作成または変更します
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	レポートブロック (まとめて生成されるレポートページ、例: 端子台ごとに 1 つの端子図) を作成または変更します
@@ -184,6 +185,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	コメント付き PDF ファイル
 PNG or JPEG file kept in the title block (default: the project logo)	表題欄に保存される PNG または JPEG ファイル（既定: プロジェクトのロゴ）
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	プロジェクトのロゴの PNG または JPEG ファイル（表紙、表題欄）。空にすると削除します
+Page after which the copies are inserted (default: at the end)	コピーを挿入する位置の直前のページ（既定: 末尾）
 Page of the export	エクスポートのページ
 Page {} has no embedded document	ページ {} に埋め込みドキュメントがありません
 Pages whose structure starts with this, e.g. =A1+CAB1	構造がこれで始まるページ (例: =A1+CAB1)
@@ -202,6 +204,7 @@ Project database file (JSON)	プロジェクトデータベースファイル (J
 Project database file (JSON) to update	更新するプロジェクトデータベースファイル (JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	プロジェクトファイル（.oec）、プロジェクトフォルダー（.oecproj）、分割プロジェクトのインデックス（.oecp）、またはアーカイブ（.oecz）
 Project file that gets the pages	ページを受け取るプロジェクトファイル
+Project file to copy from	コピー元のプロジェクト ファイル
 Project file to write (default: the file itself; archives: next to it as .oec)	書き込むプロジェクトファイル (既定: ファイル自体。アーカイブの場合: 隣に .oec として)
 Project files, separated by ';'	プロジェクトファイル (';' 区切り)
 Project folder, its .oecproj file or the index of a split project (.oecp)	プロジェクトフォルダー、その .oecproj ファイル、または分割プロジェクトのインデックス (.oecp)
@@ -246,6 +249,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	検索条件 (例: com
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Vault のアイテム (番号、タイトル、リビジョン、ライフサイクル状態、部品番号) を検索します
 Segment path (default: all segments)	セグメントパス (既定: すべてのセグメント)
 Server URL, e.g. http://127.0.0.1:8090	サーバー URL (例: http://127.0.0.1:8090)
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます
 Sets the parts server (URL and access token, or user and password) and shows its state	部品サーバー (URL とアクセストークン、またはユーザーとパスワード) を設定し、その状態を表示します
 Settings scheme file (JSON)	設定スキームファイル (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	プロジェクトフォルダーまたは分割プロジェクトのファイルを、各オブジェクト ID の後にその名前を付けて表示します (デバイスとケーブルのタグ、ページ名、電線番号、構造の識別子)
@@ -279,12 +283,14 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	置換するテキスト
 Text to search for	検索するテキスト
 The catalog needs a name	カタログには名前が必要です
+The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The open project has unsaved changes: save it first or pass discard	開いているプロジェクトに未保存の変更があります: 先に保存するか、discard を指定してください
 The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません
 The project has no file yet: pass a path	プロジェクトにはまだファイルがありません: パスを指定してください
 The project has no title blocks, report schemes or plot frames of its own	プロジェクトに独自の表題欄、レポートスキーム、図枠はありません
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	実行中のシミュレーションの状態: デバイス (電圧、電流、電力)、電位、これまでの状態変化
+The value; empty removes the value of the level	値。空にするとレベルの値を削除します
 This command needs a project: --project <file>	このコマンドにはプロジェクトが必要です: --project <ファイル>
 Title block of the project (list_title_blocks)	プロジェクトの表題欄（list_title_blocks）
 Top edge in mm from the top of the title block area	上端。表題欄領域の上端からの mm
@@ -331,6 +337,7 @@ openecraft-cli version\n\nShows the version of the command line (also --version 
 section {}	セクション {}
 undo and redo work in an MCP session only: the command line opens the project anew for every command	undo と redo は MCP セッションでのみ機能します: コマンドラインはコマンドごとにプロジェクトを開き直します
 user or group	user または group
+user, workstation or company	user、workstation または company
 wire {} on page {}	ページ {1} 上の電線 {0}
 {} is an archive and stays unchanged: save the project as a project file (save_project --path <file>.oec) or convert the archive (convert_project)	{} はアーカイブのため変更されません: プロジェクトをプロジェクトファイルとして保存する (save_project --path <file>.oec) か、アーカイブを変換してください (convert_project)
 {} is an archive: pass a path to save the project as a project file	{} はアーカイブです: プロジェクトをプロジェクトファイルとして保存するにはパスを指定してください

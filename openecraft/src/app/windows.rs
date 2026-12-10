@@ -41,6 +41,7 @@ impl App {
 
     pub(super) fn windows(&mut self, ctx: &egui::Context) {
         self.discard_window(ctx);
+        self.upgrade_window(ctx);
         self.reconnect_window(ctx);
         self.server_project_window(ctx);
         self.delete_page_window(ctx);
@@ -147,6 +148,33 @@ impl App {
                 self.opened = None;
             }
             None => {}
+        }
+    }
+
+    /// Asks before a project of an older file format is upgraded as it opens (D-R5);
+    /// Cancel keeps the open project as it is.
+    fn upgrade_window(&mut self, ctx: &egui::Context) {
+        let Some(up) = self.upgrade.pending() else { return };
+        let question = up.question.clone();
+        let mut answer = None;
+        egui::Modal::new(egui::Id::unique("confirm_upgrade")).show(ctx, |ui| {
+            ui.set_width(380.0);
+            ui.label(question);
+            ui.label(tr("Earlier versions of OpenECraft cannot open the upgraded project."));
+            ui.add_space(8.0);
+            ui.horizontal(|ui| {
+                if ui.button(tr("Upgrade")).clicked() {
+                    answer = Some(true);
+                }
+                if ui.button(tr("Cancel")).clicked() || ui.input(|i| i.key_pressed(egui::Key::Escape)) {
+                    answer = Some(false);
+                }
+            });
+        });
+        match (answer, answer.and_then(|_| self.upgrade.discard())) {
+            (Some(true), Some(up)) => self.agree_upgrade(ctx, up),
+            (Some(false), Some(up)) => (up.decline)(self),
+            _ => {}
         }
     }
 
@@ -440,7 +468,10 @@ impl App {
     pub(super) fn parts_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.parts_ui.no_project = self.closed;
-        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut());
+        // Built only for a search, so that an edit does not read the part files.
+        // Kept per state, built again when the pane edited the text of a part between commits.
+        let narrowing = if self.parts_ui.filters_project_text() { self.session.parts_narrowing() } else { None };
+        let actions = self.parts_ui.manager(ui, &mut self.parts_db, self.session.prj.legacy_mut(), narrowing.as_deref());
         self.parts_actions(&ctx, actions);
     }
 

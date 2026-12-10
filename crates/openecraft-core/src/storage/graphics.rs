@@ -5,7 +5,7 @@
 
 use super::{Fields, Files};
 use crate::document::Document;
-use crate::model::{Dimension, ImageItem, Page, RefDrawing, Shape};
+use crate::model::{Dimension, ImageItem, Page, PageGraphics, RefDrawing, Shape};
 use openecraft_i18n::tr_fmt;
 use serde::{Deserialize, Serialize};
 use serde_json::value::RawValue;
@@ -48,20 +48,48 @@ fn none<T>(list: &[T]) -> bool {
 }
 
 impl<'a> Graphics<'a> {
-    pub(crate) fn of(pg: &'a Page) -> Graphics<'a> {
+    /// The graphics file of a page whose drawn fields are loaded; none for a page whose graphics
+    /// are on disk, which a save leaves as they are: it never loads them (plan 3.27, section 6).
+    pub(crate) fn of(pg: &'a Page) -> Option<Graphics<'a>> {
+        pg.graphics_if_loaded().map(Graphics::from)
+    }
+}
+
+impl<'a> From<PageGraphics<'a>> for Graphics<'a> {
+    fn from(g: PageGraphics<'a>) -> Graphics<'a> {
+        let (document, shapes, dimensions, images, ref_drawings) = g.parts();
         Graphics {
-            document: pg.document.as_ref().map(Cow::Borrowed),
-            shapes: Cow::Borrowed(&pg.shapes),
-            dimensions: Cow::Borrowed(&pg.dimensions),
-            images: Cow::Borrowed(&pg.images),
-            ref_drawings: Cow::Borrowed(&pg.ref_drawings),
+            document: document.map(Cow::Borrowed),
+            shapes: Cow::Borrowed(shapes),
+            dimensions: Cow::Borrowed(dimensions),
+            images: Cow::Borrowed(images),
+            ref_drawings: Cow::Borrowed(ref_drawings),
         }
     }
+}
 
-    /// The page has no drawn content: no graphics file, unless it had one ([`stay`]).
-    pub(crate) fn is_empty(&self) -> bool {
-        self.document.is_none() && self.shapes.is_empty() && self.dimensions.is_empty() && self.images.is_empty() && self.ref_drawings.is_empty()
+/// Gives `pg` the graphics of its graphics file `content` (the open cache: a page section
+/// holds the engineering only).
+pub(crate) fn read_into(pg: &mut Page, content: &[u8]) -> Result<(), String> {
+    let Graphics { document, shapes, dimensions, images, ref_drawings } = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    *pg.graphics_mut().document_mut() = document.map(Cow::into_owned);
+    *pg.graphics_mut().shapes_mut() = shapes.into_owned();
+    *pg.graphics_mut().dimensions_mut() = dimensions.into_owned();
+    *pg.graphics_mut().images_mut() = images.into_owned();
+    *pg.graphics_mut().ref_drawings_mut() = ref_drawings.into_owned();
+    Ok(())
+}
+
+/// The id of the page of the page file `content` when the file holds its engineering only:
+/// none for one that is no page or still holds a field of the graphics
+/// ([`PageGraphics::FIELDS`]: a page file of layout 3, or the merge of one, whose reading
+/// joins it with the graphics file, [`join_into`]).
+pub(crate) fn engineering_only(content: &[u8]) -> Option<u64> {
+    let fields: Fields = serde_json::from_slice(content).ok()?;
+    if PageGraphics::FIELDS.iter().any(|field| fields.contains_key(*field)) {
+        return None;
     }
+    serde_json::from_str(fields.get("id")?.get()).ok()
 }
 
 /// The graphics file of a page without drawn content.
@@ -152,7 +180,9 @@ pub(crate) fn engineering_eq(a: &Page, b: &Page) -> bool {
 
 /// The page of `own` (its engineering) with the graphics of `drawn`.
 pub(crate) fn combined(own: &Page, drawn: &Page) -> Page {
-    Page { document: drawn.document.clone(), shapes: drawn.shapes.clone(), dimensions: drawn.dimensions.clone(), images: drawn.images.clone(), ref_drawings: drawn.ref_drawings.clone(), ..own.clone() }
+    let mut pg = own.clone();
+    pg.graphics_mut().assign(drawn.graphics());
+    pg
 }
 
 /// The graphics files of `old` that `new` (all files of a project) lacks while it has their

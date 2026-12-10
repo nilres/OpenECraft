@@ -356,8 +356,18 @@ pub fn unused(prj: &Project) -> Vec<String> {
     m.remove("baselines");
     let mut used = std::collections::BTreeSet::new();
     m.values().for_each(|v| texts(v, &mut used));
-    let acc: Vec<String> = prj.parts.iter().filter(|p| used.contains(&p.number)).flat_map(|p| p.accessories.clone()).collect();
-    used.extend(acc);
+    // What a used part names (accessories, components of an assembly, its successor) is used too, at any depth.
+    let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
+    while let Some(n) = todo.pop() {
+        for p in prj.parts.iter().filter(|p| p.number == n) {
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str()));
+            for m in named {
+                if used.insert(m.to_string()) {
+                    todo.push(m);
+                }
+            }
+        }
+    }
     prj.parts.iter().filter(|p| !used.contains(&p.number)).map(|p| p.number.clone()).collect()
 }
 
