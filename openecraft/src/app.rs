@@ -1251,6 +1251,18 @@ impl App {
         worker.poll();
     }
 
+    /// Builds what the edits changed: the routing and the checks go to the workers of the
+    /// page where there are, the rest is built here.
+    fn refresh_session(&mut self, ctx: &egui::Context, editing: bool) {
+        self.route_elsewhere();
+        self.check_elsewhere(ctx);
+        self.session.refresh(&self.plugins, editing);
+        // The routes searched in the background show as soon as they are ready; checks waiting for the worker are sent.
+        if self.session.routing() || (self.session.checks_in_worker() && self.session.checks_asked().is_none()) {
+            ctx.request_repaint_after(std::time::Duration::from_millis(100));
+        }
+    }
+
     /// Cancels the checks running in the worker of the page: it is stopped at once.
     pub(super) fn cancel_checks(&mut self, ctx: &egui::Context) {
         self.session.cancel_checks();
@@ -1729,14 +1741,8 @@ impl eframe::App for App {
         // The device index follows every committed change; while an edit may be in
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
         let editing = self.input_busy(&ctx) || windows_were_busy;
-        self.route_elsewhere();
-        self.check_elsewhere(&ctx);
-        self.session.refresh(&self.plugins, editing);
+        self.refresh_session(&ctx, editing);
         self.simulation_frame(&ctx);
-        // The routes searched in the background show as soon as they are ready; checks waiting for the worker are sent.
-        if self.session.routing() || (self.session.checks_in_worker() && self.session.checks_asked().is_none()) {
-            ctx.request_repaint_after(std::time::Duration::from_millis(100));
-        }
         // A project just opened shows once it is analysed; until then only what is
         // being done.
         if let Some(progress) = self.session.opening() {
