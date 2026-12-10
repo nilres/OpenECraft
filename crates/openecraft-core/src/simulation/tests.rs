@@ -310,6 +310,32 @@ fn switching_off_the_circuit_breaker_takes_the_voltage_away() {
 }
 
 #[test]
+fn a_user_symbol_switches_as_the_function_definition_says() {
+    let mut k = Kit::new();
+    let mut fuse = crate::symlib::from_def(&k.prj.symbol("cb1").unwrap(), &k.prj.symbols);
+    fuse.key = "user:my_fuse".into();
+    k.prj.symbols.push(fuse);
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 160.0, "", "");
+    let f1 = k.sym("user:my_fuse", 60.0, 40.0, "-F1", "");
+    let p1 = k.sym("lamp", 60.0, 100.0, "-P1", "");
+    k.wire((plus, ""), (f1, "1"));
+    k.wire((f1, "2"), (p1, "X1"));
+    k.wire((p1, "X2"), (minus, ""));
+    // Without a function definition the simulation does not know what it is.
+    let run = run_of(&k.prj);
+    assert!(run.circuit().devices.iter().find(|d| d.tag.ends_with("-F1")).is_none_or(|d| d.drive != Drive::Protection));
+
+    crate::functions::assign(&mut k.prj, f1, "fn.fuse").unwrap();
+    let mut run = run_of(&k.prj);
+    let (f1, p1) = (dev(&run, "-F1"), element(&run, "-P1"));
+    assert_eq!(run.circuit().devices[f1].drive, Drive::Protection);
+    assert!(run.is_on(f1) && run.works(p1), "closed at the start");
+    run.operate(f1, false);
+    assert!(!run.works(p1));
+}
+
+#[test]
 fn a_three_phase_motor_takes_its_rated_current_in_every_phase() {
     let mut k = Kit::new();
     let l: Vec<u64> = [("pot_l1", 20.0), ("pot_l2", 28.0), ("pot_l3", 36.0)].into_iter().map(|(key, y)| k.sym(key, 20.0, y, "", "")).collect();
