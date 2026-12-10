@@ -173,15 +173,17 @@ impl App {
                     ui.add(egui::Spinner::new().size(12.0));
                     ui.separator();
                 }
-                // The project check applies in every workspace.
-                let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
-                let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
-                let c = crate::style::colors(self.dark);
-                let r = ui.add(egui::Button::new(RichText::new(super::errors_warnings(n, w)).color(if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() })).frame(false));
-                if r.on_hover_text(tr("Results of the project check")).clicked() {
-                    self.show_tab(LeftTab::Check);
+                // The project check applies in every workspace, while a project is open.
+                if !self.closed {
+                    let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
+                    let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
+                    let c = crate::style::colors(self.dark);
+                    let r = ui.add(egui::Button::new(RichText::new(super::errors_warnings(n, w)).color(if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() })).frame(false));
+                    if r.on_hover_text(tr("Results of the project check")).clicked() {
+                        self.show_tab(LeftTab::Check);
+                    }
+                    ui.separator();
                 }
-                ui.separator();
                 if on_page {
                     // Work area: the navigators show its pages and devices.
                     let areas: Vec<String> = self.session.prj.structures.work_areas.iter().map(|w| w.name.clone()).collect();

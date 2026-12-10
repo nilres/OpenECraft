@@ -102,8 +102,9 @@ impl App {
     /// the workspace (and they open docked from then on).
     pub(super) fn floating_panes(&mut self, ctx: &egui::Context) {
         if self.closed {
-            // Without a project the dock is not drawn: its panes float (`show_pane`).
-            self.floating.retain(|p| !crate::commands::pane_needs_project(*p));
+            // Without a project the panes of the project wait; the windows of panes too, so
+            // that their free panes float (`show_pane`).
+            self.floating.retain(|p| !crate::commands::pane_needs_project(*p) && dock::find(&self.dock, *p).is_none());
         } else {
             // A pane docked in the workspace switched to is shown there only.
             self.floating.retain(|p| dock::find(&self.dock, *p).is_none() && self.shell.windows.find(*p).is_none() && !self.shell.hidden.contains(*p));
@@ -131,8 +132,8 @@ impl App {
             }
             let max = egui::vec2(screen.width() * 0.95, screen.height() * 0.9);
             egui::Window::new(title).id(id).open(&mut open).default_size(size).max_size(max).constrain(true).default_pos(at).pivot(egui::Align2::RIGHT_TOP).show(ctx, |ui| {
-                // Without a project there is no workspace to dock into (File › Start).
-                if !self.closed {
+                // A pane of a window of panes waits there for a project.
+                if !self.closed || self.shell.windows.find(pane).is_none() {
                     ui.horizontal(|ui| {
                         if icons::text_button(ui, Icon::Panes, tr("Dock")).on_hover_text(tr("Put the pane back into the workspace")).clicked() {
                             dock_back = true;
@@ -175,6 +176,17 @@ impl App {
         }
         if self.focus_pane == Some(pane) {
             ui.painter().rect_stroke(ui.max_rect().shrink(1.0), 2.0, ui.visuals().selection.stroke, egui::StrokeKind::Inside);
+        }
+        // Without a project the panes of the project stay in their places, empty.
+        if self.closed && crate::commands::pane_needs_project(pane) {
+            let rect = ui.max_rect();
+            if pane.is_document() {
+                ui.painter().rect_filled(rect, 0.0, crate::style::tones(ui.visuals()).header);
+            }
+            let color = ui.visuals().weak_text_color();
+            ui.painter().text(rect.center(), egui::Align2::CENTER_CENTER, tr("No project is open"), egui::TextStyle::Body.resolve(ui.style()), color);
+            ui.allocate_rect(rect, egui::Sense::hover());
+            return;
         }
         match pane {
             Pane::Page | Pane::PageView(_) => {

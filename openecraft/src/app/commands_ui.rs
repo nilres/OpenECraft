@@ -322,12 +322,7 @@ impl App {
         let page = self.session.page;
         match cmd {
             // ------------------------------------------------------------ file
-            Cmd::Backstage => {
-                // With a project File opens on what it is, without one on where to begin.
-                let first = if self.closed { crate::ribbon::Page::Start } else { crate::ribbon::Page::Info };
-                self.backstage = if self.backstage.is_some() { None } else { Some(first) };
-            }
-            Cmd::StartPage => self.backstage = Some(crate::ribbon::Page::Start),
+            Cmd::Backstage => self.backstage = if self.backstage.is_some() { None } else { Some(self.file_first_page()) },
             Cmd::NewProject => self.replace_project(self.new_project(), None),
             Cmd::CloseProject => self.close_project(),
             Cmd::ProjectWizard => {
@@ -341,8 +336,8 @@ impl App {
                     self.replace_project(prj, None);
                     self.example = Some(key);
                 }
-                // Without a chosen example: File › Start lists them.
-                None => self.backstage = Some(crate::ribbon::Page::Start),
+                // Without a chosen example: the welcome page lists them.
+                None => self.show_pane(Pane::Tool(ToolPane::Start)),
             },
             Cmd::Open => {
                 self.io.open(ctx, Purpose::Project);

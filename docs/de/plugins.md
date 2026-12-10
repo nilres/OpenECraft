@@ -298,7 +298,7 @@ läuft, wenn sich diese Bereiche ändern. Der Titel eines Werkzeugs ist sein Nam
 in Wörtern (`set_spares`: *Set spares*).
 
 `needs_project` eines Befehls ist `false` für einen, der kein Projekt liest, nur eigene Daten
-(die mitgelieferte Bibliothek, wie `library_items`): Editor (Datei › Start), Kommandozeile und
+(die mitgelieferte Bibliothek, wie `library_items`): Editor (ohne geöffnetes Projekt), Kommandozeile und
 MCP-Server führen ihn aus, bevor ein Projekt geöffnet ist, auf einem leeren Projekt, das danach
 verworfen wird; der Standard ist `true`. Nur ein Befehl mit der Wirkung `read` darf das sagen: ein
 Plugin, das es für einen anderen Befehl angibt, wird beim Laden abgelehnt, damit keine Änderung

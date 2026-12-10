@@ -186,6 +186,8 @@ pub struct ShellState {
     pub wheel_source_policy_migrated: bool,
     /// What the editor opens when it starts.
     pub startup: crate::startup::Startup,
+    /// The welcome page opens at the start and when the project is closed.
+    pub welcome: bool,
     /// Reopen last project, the default of earlier versions, became File › Start.
     pub startup_migrated: bool,
     /// The user picked a choice of Settings › On startup: it wins over a workstation or
@@ -236,6 +238,7 @@ impl Default for ShellState {
             nav: openecraft_ui::nav::Settings::default(),
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
+            welcome: true,
             startup_migrated: false,
             startup_chosen: false,
             seen_version: String::new(),

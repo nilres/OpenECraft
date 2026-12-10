@@ -589,7 +589,7 @@ vuelve a descargar un proyecto soltado en lugar de escribir el archivo. En Linux
 requiere X11 o XWayland hasta que la biblioteca de ventanas lo admita en Wayland: inicie
 el programa sin `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`), el Flatpak con
 `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
-*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+*Archivo › Abrir* (agrupados por ese día) y de la página de bienvenida muestran el día en que cada uno se abrió por
 última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
 dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
 Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto

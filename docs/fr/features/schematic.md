@@ -593,7 +593,7 @@ seuls des fichiers peuvent être déposés (un dossier s'ouvre avec *Fichier ›
 Linux, le dépôt demande X11 ou XWayland tant que la bibliothèque des fenêtres ne le gère
 pas sous Wayland : lancez le programme sans `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
 openecraft`), le Flatpak avec `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft` ; *Fichier › Ouvrir* fonctionne partout. Les
-projets récents de *Fichier › Ouvrir* et de la page d'accueil montrent le jour où chacun
+projets récents de *Fichier › Ouvrir* (groupés selon ce jour) et de la page d'accueil montrent le jour où chacun
 a été ouvert pour la dernière fois et comment il est enregistré (dossier de projet,
 fichier de projet, projet fractionné, archive) ; l'étoile en épingle un en haut de la
 liste. *Fichier › Copier le projet…* enregistre une copie sous un autre nom avec ce
