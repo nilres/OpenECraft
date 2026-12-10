@@ -189,3 +189,15 @@ fn a_load_with_declared_pairs_stays_a_load() {
     let found = flows(&k, &[]);
     assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
 }
+
+/// A meter definition of an older file with designations of its own: the pairs it inherits
+/// name the labels of the kwh3, so the current passes as before (#644).
+#[test]
+fn the_current_passes_a_meter_of_an_older_definition_with_its_own_designations() {
+    let (mut k, wires) = behind_a_meter(Some("user.meter"));
+    let base = crate::functions::builtin_def("fn.energy_meter").unwrap().clone();
+    let d = crate::functions::FunctionDef { key: "user.meter".into(), pins: "L1 L2 L3 N L1' L2' L3' N'".into(), through: None, builtin: false, ..base };
+    crate::functions::define(&mut k.prj, d).unwrap();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}

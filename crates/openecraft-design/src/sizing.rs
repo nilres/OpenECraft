@@ -190,16 +190,20 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 
 /// The other connection point of a pair the current passes through as the function
 /// definition of the symbol declares them ([`crate::functions::FunctionDef::through`]:
-/// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair names connection points by the
+/// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair of its own names connection points by the
 /// designations of the definition, without them by the labels of the symbol, as the
-/// definition checks them (`functions::through_points`); the placed symbol's own
-/// designations do not matter.
+/// definition checks them (`functions::through_points`); inherited pairs name the labels
+/// of the placed symbol. The placed symbol's own designations do not matter, and a pair
+/// to a connection point the placed symbol lacks joins nothing.
 pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
     let d = crate::functions::of_symbol(prj, s)?;
     let mut pairs = d.through_pairs(&s.sym).peekable();
     pairs.peek()?;
     let def = prj.symbol(&s.sym)?;
-    let index = |name: &str| if d.pins.trim().is_empty() { def.pins.iter().position(|p| p.label == name) } else { d.pins.split_whitespace().position(|p| p == name) };
+    let index = |name: &str| {
+        let i = if d.pins.trim().is_empty() || d.through.is_none() { def.pins.iter().position(|p| p.label == name) } else { d.pins.split_whitespace().position(|p| p == name) };
+        i.filter(|&i| i < def.pins.len())
+    };
     pairs.find_map(|(a, b)| {
         let (a, b) = (index(a)?, index(b)?);
         if a == pin {

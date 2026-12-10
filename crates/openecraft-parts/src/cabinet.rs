@@ -119,96 +119,15 @@ pub fn number(text: &str) -> Option<f32> {
     num.replace(',', ".").parse().ok()
 }
 
-/// Separators of groups of three digits: blank, apostrophe, no-break, narrow no-break and
-/// thin space.
-const GROUP: &[char] = &[' ', '\'', '\u{a0}', '\u{202f}', '\u{2009}'];
-
-/// A current in kA: the first number followed by `kA` (`EN 60898-1: 6 kA` → 6), else the
-/// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the first number
-/// that is not one of a standard and has no unit of its own (`EN 60898-1: 6000` → 6,
-/// `Icu 25, Ics 100 %` → 25), in A from 1000.
+/// A current in kA as a part states it: the smallest number followed by `kA`
+/// (`50 kA (230 V), 25 kA (400 V)` → 25), else the first number (`6` → 6).
 pub fn kilo_amps(text: &str) -> Option<f32> {
-    let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
-    let digits = |t: &str| t.chars().take_while(char::is_ascii_digit).count();
-    // Where the numbers start: not inside one, nor on a group of three digits after a
-    // separator and a first group of one to three (`4 500`; `60898 6` are two numbers).
-    let starts: Vec<usize> = text
-        .char_indices()
-        .filter(|&(i, c)| {
-            let mut before = text[..i].chars().rev();
-            match before.next() {
-                _ if !c.is_ascii_digit() => false,
-                Some(p) if p.is_ascii_digit() || p == '.' || p == ',' => false,
-                Some(p) if GROUP.contains(&p) => {
-                    let group = before.take_while(char::is_ascii_digit).count();
-                    !((1..=3).contains(&group) && digits(&text[i..]) == 3)
-                }
-                _ => true,
-            }
-        })
-        .map(|(i, _)| i)
-        .collect();
-    let run = |i: usize| -> &str {
-        let t = &text[i..];
-        let end = t.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',')).unwrap_or(t.len());
-        t[..end].trim_end_matches(['.', ','])
-    };
-    // The number from `i` with its groups of three digits; refused where a separator other
-    // than a blank is followed by another group (`4'5000`).
-    let number = |i: usize| -> Option<&str> {
-        let t = &text[i..];
-        let mut end = run(i).len();
-        while let Some(sep) = t[end..].chars().next().filter(|c| GROUP.contains(c)) {
-            let n = digits(&t[end + sep.len_utf8()..]);
-            if n == 3 && (1..=3).contains(&digits(t)) {
-                end += sep.len_utf8() + 3;
-            } else if n > 0 && sep != ' ' {
-                return None;
-            } else {
-                break;
-            }
-        }
-        Some(&t[..end])
-    };
-    let unit = |i: usize, t: &str| text[i + t.len()..].trim_start().to_string();
-    for &i in &starts {
-        let t = run(i);
-        let u = unit(i, t);
-        if u.starts_with(['k', 'K']) && u[1..].starts_with('A') {
-            return decimal(t);
-        }
-    }
-    // Groups of three digits after the first: thousands.
-    let amount = |t: &str| {
-        let groups: Vec<&str> = t.split(|c: char| GROUP.contains(&c) || c == ',' || c == '.').collect();
-        if groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3) {
-            groups.concat().parse::<f32>().ok()
-        } else {
-            decimal(t)
-        }
-    };
-    for &i in &starts {
-        let t = number(i)?;
-        if unit(i, t).starts_with('A') {
-            return amount(t).map(|a| a / 1000.0);
-        }
-    }
-    // A bare number: the first that is not one of a standard (`EN 60898-1`, `IEC 60898`)
-    // and has no unit of its own (`100 %`, `400 V`, `50 Hz`).
-    let standard = |i: usize| {
+    let stated = text.match_indices("kA").filter_map(|(i, _)| {
         let before = text[..i].trim_end();
-        let word = before.rsplit(|c: char| !c.is_ascii_alphabetic()).next().unwrap_or("");
-        let after = &text[i + run(i).len()..];
-        ["EN", "IEC", "VDE", "DIN", "UL"].iter().any(|w| word.eq_ignore_ascii_case(w))
-            || before.len() == i && before.strip_suffix('-').is_some_and(|b| b.ends_with(|c: char| c.is_ascii_digit()))
-            || after.strip_prefix('-').is_some_and(|a| a.starts_with(|c: char| c.is_ascii_digit()))
-    };
-    let unit_of_its_own = |i: usize| {
-        let word: String = unit(i, number(i).unwrap_or_default()).chars().take_while(|c| c.is_alphanumeric() || "%°²".contains(*c)).collect();
-        word.starts_with('%') || ["V", "VAC", "VDC", "kV", "Hz", "W", "kW", "VA", "kVA", "mm", "mm²", "ms", "s", "°C"].contains(&word.as_str())
-    };
-    let n = amount(number(*starts.iter().find(|&&i| !standard(i) && !unit_of_its_own(i))?)?)?;
-    Some(if n >= 1000.0 { n / 1000.0 } else { n })
+        let start = before.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ',').len();
+        before[start..].replace(',', ".").parse::<f32>().ok()
+    });
+    stated.reduce(f32::min).or_else(|| number(text))
 }
 
 /// The breaking capacity a part states, kA (`Breaking capacity`, `Icu`, `Icn`).

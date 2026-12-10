@@ -284,13 +284,19 @@ fn through_tokens(text: &str) -> impl Iterator<Item = &str> {
     text.split(|c: char| c.is_whitespace() || c == ',' || c == ';').filter(|t| !t.is_empty())
 }
 
-/// The connection points the pairs of a definition may name: its own designations, else
-/// the labelled ones of its symbol; none without either.
+/// The connection points the pairs of a definition may name: its own designations, as many
+/// as its symbol has connection points, else the labelled ones of its symbol; none without
+/// either.
 pub fn through_points(prj: &Project, d: &FunctionDef) -> Vec<String> {
+    let symbol = (!d.symbol.is_empty()).then(|| prj.symbol(&d.symbol)).flatten();
     if !d.pins.trim().is_empty() {
-        return d.pin_list();
+        let mut points = d.pin_list();
+        if let Some(sym) = symbol {
+            points.truncate(sym.pins.len());
+        }
+        return points;
     }
-    let Some(sym) = (!d.symbol.is_empty()).then(|| prj.symbol(&d.symbol)).flatten() else { return Vec::new() };
+    let Some(sym) = symbol else { return Vec::new() };
     // Unlabelled connection points cannot be named: the definition needs designations.
     sym.pins.iter().filter(|p| !p.label.is_empty()).map(|p| p.label.to_string()).collect()
 }
