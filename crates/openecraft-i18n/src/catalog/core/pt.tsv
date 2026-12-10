@@ -2397,8 +2397,8 @@ yellow	amarelo
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is a setting of the user: only the settings file of the user holds it	{} é uma configuração do usuário: só o arquivo de configurações do usuário a contém
-{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} é uma configuração deste computador: defina-a em Configurações › Ao iniciar ou com set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} é uma configuração deste computador: defina-a na caixa de configurações ou com set_setting_level
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}

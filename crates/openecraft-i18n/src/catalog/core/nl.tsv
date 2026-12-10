@@ -2398,8 +2398,8 @@ yellow	geel
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
 {} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is a setting of the user: only the settings file of the user holds it	{} is een instelling van de gebruiker: alleen het instellingenbestand van de gebruiker bevat haar
-{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} is een instelling van deze computer: stel deze in het instellingenvenster of met set_setting_level in
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} is een instelling van deze computer: stel deze in bij Instellingen › Bij het starten of met set_setting_level
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} is een instelling van deze computer: stel deze in het instellingenvenster of met set_setting_level in
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}

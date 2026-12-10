@@ -2335,8 +2335,8 @@ yellow	黄
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
 {} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
-{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} はこのコンピューターの設定です。設定 › 起動時 または set_setting_level で設定してください
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください
 {} is damaged: {}	{} は破損しています: {}

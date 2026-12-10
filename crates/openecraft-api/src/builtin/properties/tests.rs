@@ -667,10 +667,10 @@ fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
 #[test]
 fn project_defaults_refuse_a_setting_of_this_computer_and_name_it_with_the_reason() {
     let mut s = demo_session();
-    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "user.customer_code": "Z1" } })).unwrap();
+    let r = run(&mut s, "set_project_defaults", json!({ "values": { "project.identity": "X", "device.rated_power": "5.5" } })).unwrap();
     assert_eq!(r["skipped"][0]["key"], "project.identity");
     assert!(r["skipped"][0]["reason"].as_str().unwrap().contains("set_setting_level"), "{r}");
-    assert_eq!(r["defaults"]["user.customer_code"], "Z1");
+    assert_eq!(r["defaults"]["device.rated_power"], "5.5");
     assert!(r["defaults"].get("project.identity").is_none());
 }
 

@@ -2315,8 +2315,8 @@ yellow	노랑
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
 {} is a setting of the user: only the settings file of the user holds it	{}은(는) 사용자 설정입니다: 사용자의 설정 파일만 이를 보관합니다
-{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{}는 이 컴퓨터의 설정입니다: 설정 대화 상자나 set_setting_level로 설정하십시오
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{}은(는) 이 컴퓨터의 설정입니다. 설정 › 시작할 때 또는 set_setting_level로 설정하십시오
+{} is a setting of this computer: set it in the settings dialog or with set_setting_level	{}는 이 컴퓨터의 설정입니다: 설정 대화 상자나 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요
 {} is damaged: {}	{}이(가) 손상되었습니다: {}

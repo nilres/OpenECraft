@@ -558,17 +558,18 @@ pub struct Imported {
 /// Imports the comments of a PDF export of the project into the review layer.
 /// `author` / `date` are used where the PDF has none. A comment or reply imported before is
 /// found again by its page, text and place, and by its author: where the PDF names none,
-/// any of the names an import without it would have written (`author`, the override
-/// identity, the account name, the project's creator) counts, as that name may differ
-/// between imports; a comment of anyone else with the same text is no earlier import.
-pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result<Imported, String> {
+/// any of the names an import without it would have written (`author`, the names of `also`
+/// – the override identity and the account name, `settings::default_names` – and the
+/// project's creator) counts, as that name may differ between imports; a comment of anyone
+/// else with the same text is no earlier import.
+pub fn import(prj: &mut Project, pdf: &[u8], author: &str, also: &[String], date: &str) -> Result<Imported, String> {
     let annots = read(pdf)?;
     let mut res = Imported::default();
     let mut comment_of: HashMap<u32, u64> = HashMap::new();
     let (tops, replies): (Vec<&Annotation>, Vec<&Annotation>) = annots.iter().partition(|a| a.reply_to.is_none());
-    let defaults: Vec<String> = [Some(author.to_string()), openecraft_core::settings::identity(), Some(openecraft_core::settings::account_name()), Some(prj.info.creator.clone())]
-        .into_iter()
-        .flatten()
+    let defaults: Vec<String> = std::iter::once(author)
+        .chain(also.iter().map(String::as_str))
+        .chain([prj.info.creator.as_str()])
         .map(|n| n.trim().to_string())
         .filter(|n| !n.is_empty())
         .collect();

@@ -108,8 +108,11 @@ fn the_settings_of_this_computer_take_no_project_value() {
     with_levels(user(&[(IDENTITY, "J. Doe")]), || {
         assert_eq!(resolve(&prj, IDENTITY), ("J. Doe".into(), SettingLevel::User));
         assert_eq!(identity_or("jdoe"), "J. Doe");
+        assert_eq!(default_names().first().map(String::as_str), Some("J. Doe"));
     });
     assert_eq!(identity(), None);
+    assert_eq!(with_levels(user(&[(IDENTITY, " ")]), default_names), with_levels(Levels::default(), default_names), "a blank identity is no name");
+    assert!(default_names().iter().all(|n| !n.is_empty() && n.trim() == n));
 }
 
 /// A history of `prj` keeping `steps` undo steps, after the names `names`.
@@ -369,7 +372,7 @@ fn the_full_key_wins_over_the_short_name_with_a_note() {
 
 #[test]
 fn the_start_settings_are_read_from_a_level_file() {
-    let (read, notes) = parse(r#"{ "reopen_last_project": true, "project.reopen_last_page": "yes" }"#).unwrap();
+    let (read, notes) = parse(r#"{ "reopen_last_project": true, "project.reopen_last_page": "yes" }"#, SettingLevel::User).unwrap();
     assert_eq!(read, values(&[(REOPEN_PAGE, "true"), (REOPEN_PROJECT, "true")]));
     assert!(notes.is_empty(), "{notes:?}");
     let user = Levels { user: read, ..Default::default() };
@@ -377,7 +380,7 @@ fn the_start_settings_are_read_from_a_level_file() {
         assert_eq!(outer(REOPEN_PROJECT), Some(("true".to_string(), SettingLevel::User)));
         assert_eq!(outer(REOPEN_PAGE).map(|v| v.1), Some(SettingLevel::User));
     });
-    assert_eq!(parse(r#"{ "reopen_last_page": "maybe" }"#).unwrap().1.len(), 1);
+    assert_eq!(parse(r#"{ "reopen_last_page": "maybe" }"#, SettingLevel::User).unwrap().1.len(), 1);
 }
 
 #[test]
@@ -385,7 +388,7 @@ fn the_start_settings_are_refused_at_the_project_level() {
     let mut prj = Project::default();
     for key in [REOPEN_PROJECT, "reopen_last_page"] {
         let e = set(&mut prj, key, "true").unwrap_err();
-        assert!(e.contains("set_setting_level") && e.contains("On startup"), "{e}");
+        assert!(e.contains("set_setting_level") && e.contains("settings dialog"), "{e}");
     }
     // The Properties pane, key pickers and placeholders do not offer them for the project.
     let keys = crate::properties::keys_of(&prj, &Object::Project, false, false);
