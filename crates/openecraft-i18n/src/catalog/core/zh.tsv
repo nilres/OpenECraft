@@ -1631,7 +1631,8 @@ Service unit (filter, regulator, lubricator)	气源处理单元（过滤器、�
 Setpoint	设定值
 Setting range	设定范围
 Setting range of the motor protection switch	电机保护开关的设定范围
-Setting {} takes a text or a number: its value is left out	设置 {} 需要文本或数字：其值被省略
+Setting {} takes a single value, not a list or an object: its value is left out	设置 {} 只接受单个值，不接受列表或对象：其值被忽略
+Setting {} takes a whole number from {} to {}: {} is read as {}	设置 {} 接受 {} 到 {} 的整数：{} 读作 {}
 Sheath colour	护套颜色
 Sheath material	护套材料
 Shed roof	单坡屋顶
@@ -2265,6 +2266,7 @@ yellow	黄色
 {} is a built-in scheme	{} 是内置方案
 {} is a busbar machine and makes no sheets	{} 是母线加工机，不加工板材
 {} is a name the file system keeps for a device	{} 是文件系统为设备保留的名称
+{} is a setting of the user: only the settings file of the user holds it	{} 是用户的设置：只有用户的设置文件包含它
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} 是这台计算机的设置：请在设置对话框中或用 set_setting_level 设置
 {} is above the last step	{} 超出最后一级
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} 位于驱动器的根目录：无法在旁边保留原文件的副本；请先将项目移到单独的文件夹中

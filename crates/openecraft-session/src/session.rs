@@ -287,7 +287,7 @@ impl Session {
         let mut copies = CopyNotice::default();
         copies.check(file_name.as_deref().map(std::path::Path::new));
         let mut history = History::new(&prj);
-        history.set_limit(openecraft_core::settings::undo_steps(&prj));
+        history.limit_by(openecraft_core::settings::undo_steps);
         let saved = Some(history.state());
         let page = first_schematic(&prj);
         Session {
@@ -478,6 +478,7 @@ impl Session {
     pub fn take_over(&mut self, from: &Project, names: &std::collections::BTreeSet<String>, tracked: Tracked) {
         self.open.clear();
         self.history.rebase(&mut self.prj.project, |p| openecraft_core::storage::take_over(p, from, names));
+        self.follow_undo_steps();
         self.tracked = Some(tracked);
         self.page = self.page.min(self.prj.pages.len().saturating_sub(1));
         self.mark_saved();
@@ -489,6 +490,7 @@ impl Session {
     /// own, so undo never brings back an edit the server refused. An edit still open stays open.
     pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
         self.history.rebase(&mut self.prj.project, f);
+        self.follow_undo_steps();
         self.clamp_page();
     }
 
@@ -701,7 +703,7 @@ impl Session {
     pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
         self.edit(origin, command, |prj| {
             let before = prj.clone();
-            let author = openecraft_core::settings::identity_or(&prj.info.creator);
+            let author = openecraft_core::settings::signer(&[], &prj.info.creator);
             let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
             if result.is_err() {
                 *prj = before;
@@ -876,18 +878,15 @@ impl Session {
         };
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
-        if changed {
-            self.follow_undo_steps();
-        }
         self.flush_store();
         changed
     }
 
     /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
-    /// any level): after a change of the project, an undo or redo, and when the settings
-    /// of this computer changed. Cheap while the number stays the same.
+    /// any level): after the settings of this computer changed or a rebase. A new step
+    /// reads it by itself (`History::limit_by`); undo and redo never drop a step.
     pub fn follow_undo_steps(&mut self) {
-        self.history.set_limit(openecraft_core::settings::undo_steps(&self.prj));
+        self.history.follow_limit();
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
@@ -1497,13 +1496,11 @@ impl Session {
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
         self.history.undo(&mut self.prj.project);
-        self.follow_undo_steps();
     }
 
     pub fn redo(&mut self) {
         self.open.clear();
         self.history.redo(&mut self.prj.project);
-        self.follow_undo_steps();
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated

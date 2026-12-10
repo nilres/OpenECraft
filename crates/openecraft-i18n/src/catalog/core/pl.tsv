@@ -1709,7 +1709,8 @@ Service unit (filter, regulator, lubricator)	Zespół przygotowania powietrza (f
 Setpoint	Wartość zadana
 Setting range	Zakres nastawy
 Setting range of the motor protection switch	Zakres nastawy wyłącznika silnikowego
-Setting {} takes a text or a number: its value is left out	Ustawienie {} przyjmuje tekst lub liczbę: jego wartość jest pomijana
+Setting {} takes a single value, not a list or an object: its value is left out	Ustawienie {} przyjmuje jedną wartość, nie listę ani obiekt: jego wartość jest pomijana
+Setting {} takes a whole number from {} to {}: {} is read as {}	Ustawienie {} przyjmuje liczbę całkowitą od {} do {}: {} jest odczytywane jako {}
 Several pages are named {}, give the full name: {}	Kilka stron ma nazwę {}, podaj pełną nazwę: {}
 Several pages are named {}, rename one of them	Kilka stron ma nazwę {}, zmień nazwę jednej z nich
 Sheath colour	Kolor powłoki
@@ -2374,6 +2375,7 @@ yellow	żółty
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
 {} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
+{} is a setting of the user: only the settings file of the user holds it	{} jest ustawieniem użytkownika: zawiera je tylko plik ustawień użytkownika
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} jest ustawieniem tego komputera: ustaw je w oknie ustawień lub poleceniem set_setting_level
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu

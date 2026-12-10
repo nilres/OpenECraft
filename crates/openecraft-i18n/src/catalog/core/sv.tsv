@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Luftberedningsenhet (filter, regula
 Setpoint	Börvärde
 Setting range	Inställningsområde
 Setting range of the motor protection switch	Motorskyddsbrytarens inställningsområde
-Setting {} takes a text or a number: its value is left out	Inställningen {} tar en text eller ett tal: värdet utelämnas
+Setting {} takes a single value, not a list or an object: its value is left out	Inställningen {} tar ett enda värde, inte en lista eller ett objekt: dess värde utelämnas
+Setting {} takes a whole number from {} to {}: {} is read as {}	Inställningen {} tar ett heltal från {} till {}: {} läses som {}
 Sheath colour	Mantelfärg
 Sheath material	Mantelmaterial
 Shed roof	Pulpettak
@@ -2356,6 +2357,7 @@ yellow	gul
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
 {} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
+{} is a setting of the user: only the settings file of the user holds it	{} är en inställning för användaren: endast användarens inställningsfil innehåller den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} är en inställning för den här datorn: ange den i inställningsdialogen eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp

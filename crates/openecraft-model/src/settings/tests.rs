@@ -40,20 +40,54 @@ fn user(pairs: &[(&str, &str)]) -> Levels {
 }
 
 #[test]
-fn the_override_identity_takes_the_place_of_the_fallback_name() {
-    let mut prj = Project::default();
+fn who_signs_is_a_name_the_server_knows_then_the_identity_then_the_fallback() {
     assert_eq!(identity_or(" jdoe "), "jdoe");
+    assert_eq!(signer(&[], "jdoe"), "jdoe");
     with_levels(user(&[(IDENTITY, "J. Doe")]), || {
-        assert_eq!(identity_or("jdoe"), "J. Doe");
-        sign_new(&mut prj);
+        assert_eq!(signer(&[], "jdoe"), "J. Doe");
+        // The caller the server names, the signed-in user, the typed sign-in name.
+        assert_eq!(signer(&["anna@example.com", "bob", "typed"], "jdoe"), "anna@example.com");
+        assert_eq!(signer(&["", "bob", "typed"], "jdoe"), "bob");
+        assert_eq!(signer(&[" ", "typed"], "jdoe"), "typed");
     });
+}
+
+#[test]
+fn a_new_project_is_signed_by_the_same_order_and_keeps_its_creator() {
+    let mut prj = Project::default();
+    with_levels(user(&[(IDENTITY, "J. Doe")]), || sign_new(&mut prj, &[]));
     assert_eq!(prj.info.creator, "J. Doe");
     // A project that names its creator keeps it.
-    with_levels(user(&[(IDENTITY, "Someone else")]), || sign_new(&mut prj));
+    with_levels(user(&[(IDENTITY, "Someone else")]), || sign_new(&mut prj, &["bob"]));
     assert_eq!(prj.info.creator, "J. Doe");
+    let mut served = Project::default();
+    with_levels(user(&[(IDENTITY, "J. Doe")]), || sign_new(&mut served, &["bob"]));
+    assert_eq!(served.info.creator, "bob");
     let mut fresh = Project::default();
-    sign_new(&mut fresh);
-    assert_eq!(fresh.info.creator, "");
+    sign_new(&mut fresh, &[]);
+    assert_eq!(fresh.info.creator, account_name().trim(), "without an identity: the account name");
+}
+
+#[test]
+fn the_identity_is_read_from_the_file_of_the_user_alone() {
+    let shared = Levels { company: values(&[(IDENTITY, "Engineering")]), workstation: values(&[(IDENTITY, "Desk 4")]), ..Levels::default() };
+    with_levels(shared.clone(), || {
+        assert_eq!(identity(), None);
+        assert_eq!(outer(IDENTITY), None);
+        assert_eq!(signer(&[], "jdoe"), "jdoe");
+    });
+    let mut both = shared;
+    both.user = values(&[(IDENTITY, "J. Doe")]);
+    with_levels(both, || assert_eq!(outer(IDENTITY), Some(("J. Doe".to_string(), SettingLevel::User))));
+    for level in [SettingLevel::Company, SettingLevel::Workstation] {
+        let (read, notes) = parse(r#"{ "project.identity": "Engineering", "undo_steps": 50 }"#, level).unwrap();
+        assert!(!read.contains_key(IDENTITY), "{level:?}");
+        assert_eq!(read.get(UNDO_STEPS).map(String::as_str), Some("50"));
+        assert_eq!(notes.len(), 1, "{notes:?}");
+        assert!(check_level(level, "identity", "X").is_err());
+        assert!(check_level(level, IDENTITY, "").is_ok(), "removing passes");
+    }
+    assert!(check_level(SettingLevel::User, IDENTITY, "X").is_ok());
 }
 
 #[test]
@@ -116,22 +150,52 @@ fn the_undo_steps_limit_the_history() {
 }
 
 #[test]
-fn a_lower_limit_trims_the_redo_steps_too() {
+fn undoing_back_past_a_raise_of_the_undo_steps_keeps_every_redo_step() {
     let mut prj = Project::default();
-    let names: Vec<String> = (0..20).map(|i| format!("N{i}")).collect();
-    let mut h = history_after(&mut prj, 200, &names.iter().map(String::as_str).collect::<Vec<_>>());
-    for _ in 0..20 {
+    set(&mut prj, UNDO_STEPS, "5").unwrap();
+    let mut h = crate::history::History::new(&prj);
+    h.limit_by(undo_steps);
+    assert_eq!(h.limit(), 5);
+    // The step that raises the limit loses no step before it.
+    for name in ["A1", "A2", "A3", "A4", "A5"] {
+        prj.info.name = name.into();
+        h.track(&prj, true);
+    }
+    set(&mut prj, UNDO_STEPS, "100").unwrap();
+    h.track(&prj, true);
+    assert_eq!((h.limit(), h.undo_steps()), (100, 6));
+    for i in 0..20 {
+        prj.info.name = format!("E{i}");
+        h.track(&prj, true);
+    }
+    for _ in 0..21 {
         h.undo(&mut prj);
     }
-    h.set_limit(5);
-    assert_eq!((h.undo_steps(), h.redo_steps()), (0, 5));
+    assert_eq!((undo_steps(&prj), h.redo_steps()), (5, 21));
     while h.can_redo() {
         h.redo(&mut prj);
     }
-    assert_eq!((h.undo_steps(), prj.info.name.as_str()), (5, "N4"));
+    assert_eq!(prj.info.name, "E19", "every edit is redone");
+    assert_eq!(h.undo_steps(), 26);
+}
+
+#[test]
+fn a_lower_limit_drops_the_oldest_undo_steps_and_leaves_the_redo_steps_to_the_next_change() {
+    let mut prj = Project::default();
+    let names: Vec<String> = (0..20).map(|i| format!("N{i}")).collect();
+    let mut h = history_after(&mut prj, 200, &names.iter().map(String::as_str).collect::<Vec<_>>());
+    for _ in 0..10 {
+        h.undo(&mut prj);
+    }
+    h.set_limit(5);
+    assert_eq!((h.undo_steps(), h.redo_steps()), (5, 10));
+    while h.can_redo() {
+        h.redo(&mut prj);
+    }
+    assert_eq!(prj.info.name, "N19");
     prj.info.name = "Later".into();
     h.track(&prj, true);
-    assert_eq!(h.undo_steps(), 5);
+    assert_eq!((h.undo_steps(), h.redo_steps()), (5, 0));
     // The states follow the steps: undoing all of them and redoing them again is no change.
     let saved = h.state();
     while h.can_undo() {
@@ -187,7 +251,7 @@ fn counts_of_settings_stay_in_their_range() {
 
 #[test]
 fn the_settings_of_the_user_are_read_from_their_file() {
-    let (values, notes) = parse(r#"{ "identity": "J. Doe", "undo_steps": 50, "recent_projects": "5" }"#).unwrap();
+    let (values, notes) = parse(r#"{ "identity": "J. Doe", "undo_steps": 50, "recent_projects": "5" }"#, SettingLevel::User).unwrap();
     assert!(notes.is_empty(), "{notes:?}");
     assert_eq!(values.get(IDENTITY).map(String::as_str), Some("J. Doe"));
     assert_eq!(values.get(UNDO_STEPS).map(String::as_str), Some("50"));
@@ -196,14 +260,26 @@ fn the_settings_of_the_user_are_read_from_their_file() {
 
 #[test]
 fn null_in_a_settings_file_is_no_value_and_lists_are_refused() {
-    let (values, notes) = parse(r#"{ "identity": null, "undo_steps": 0 }"#).unwrap();
-    assert!(values.is_empty(), "{values:?}");
+    let (values, notes) = parse(r#"{ "identity": null, "undo_steps": 0 }"#, SettingLevel::User).unwrap();
+    assert_eq!(values.get(UNDO_STEPS).map(String::as_str), Some("1"), "kept in the range");
     assert_eq!(notes.len(), 1, "the undo steps are out of range: {notes:?}");
-    for text in [r#"{ "identity": ["J", "Doe"] }"#, r#"{ "identity": {} }"#] {
-        let (values, notes) = parse(text).unwrap();
+    for text in [r#"{ "identity": ["J", "Doe"] }"#, r#"{ "warn_moved": [true] }"#, r#"{ "identity": {} }"#] {
+        let (values, notes) = parse(text, SettingLevel::User).unwrap();
         assert!(values.is_empty(), "{text}");
         assert_eq!(notes.len(), 1, "{text}");
+        assert!(!notes[0].contains("number"), "{}", notes[0]);
     }
+}
+
+#[test]
+fn counts_of_a_level_file_are_kept_in_their_range_and_whole_floats_are_read() {
+    let (values, notes) = parse(r#"{ "undo_steps": 20000, "recent_projects": 50.0 }"#, SettingLevel::Company).unwrap();
+    assert_eq!(values.get(UNDO_STEPS).map(String::as_str), Some("10000"));
+    assert_eq!(values.get(RECENT_PROJECTS).map(String::as_str), Some("50"));
+    assert_eq!(notes.len(), 1, "{notes:?}");
+    assert!(notes[0].contains("20000") && notes[0].contains("10000"), "{}", notes[0]);
+    let (values, notes) = parse(r#"{ "recent_projects": 2.5 }"#, SettingLevel::User).unwrap();
+    assert!(values.is_empty() && notes.len() == 1, "{values:?} {notes:?}");
 }
 
 #[test]
@@ -240,11 +316,11 @@ fn the_legacy_warn_moved_field_is_read_and_cleared_on_set() {
 
 #[test]
 fn levels_round_trip_through_json_and_ignore_unknown_keys() {
-    let (read, notes) = parse(r#"{ "project.warn_moved": true, "setting.unknown": "x" }"#).unwrap();
+    let (read, notes) = parse(r#"{ "project.warn_moved": true, "setting.unknown": "x" }"#, SettingLevel::User).unwrap();
     assert_eq!(read, values(&[(WARN_MOVED, "true")]));
     assert_eq!(notes.len(), 1);
-    assert_eq!(parse(r#"{ "warn_moved": "maybe" }"#).unwrap().1.len(), 1);
-    assert!(parse("[1]").is_err());
+    assert_eq!(parse(r#"{ "warn_moved": "maybe" }"#, SettingLevel::User).unwrap().1.len(), 1);
+    assert!(parse("[1]", SettingLevel::User).is_err());
     let mut v = Values::new();
     assert_eq!(set_in(&mut v, "warn_moved", "yes"), Ok(WARN_MOVED));
     assert_eq!(v, values(&[(WARN_MOVED, "true")]));
@@ -279,14 +355,14 @@ fn the_project_file_holds_only_the_project_level() {
 
 #[test]
 fn a_level_file_with_a_byte_order_mark_is_read() {
-    let (read, notes) = parse("\u{feff}{ \"project.warn_moved\": \"true\" }").unwrap();
+    let (read, notes) = parse("\u{feff}{ \"project.warn_moved\": \"true\" }", SettingLevel::User).unwrap();
     assert_eq!((read, notes), (values(&[(WARN_MOVED, "true")]), Vec::new()));
 }
 
 #[test]
 fn the_full_key_wins_over_the_short_name_with_a_note() {
     // The short name sorts after the full key, so the order of the file must not decide.
-    let (read, notes) = parse(r#"{ "warn_moved": true, "project.warn_moved": "false" }"#).unwrap();
+    let (read, notes) = parse(r#"{ "warn_moved": true, "project.warn_moved": "false" }"#, SettingLevel::User).unwrap();
     assert_eq!(read, values(&[(WARN_MOVED, "false")]));
     assert_eq!(notes.len(), 1);
 }

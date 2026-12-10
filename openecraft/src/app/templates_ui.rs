@@ -63,18 +63,15 @@ impl App {
     }
 
     /// Asks for the name, creator and date of a project started from `t`: today where the
-    /// user is, by the template's creator, without one by the user (the signed-in user of
-    /// the project server, otherwise the name of Settings › General, else the account;
-    /// never the creator of the project open).
+    /// user is, by the template's creator, without one by `settings::signer` (a name the
+    /// project server knows, else the override identity, else the account name; never the
+    /// creator of the project open). A creator the user clears stays cleared.
     pub(super) fn ask_start(&mut self, t: Project) {
         let values = t.template.parameters.iter().map(|p| (p.name.clone(), p.default.clone())).collect();
-        let user = self.remote.user.trim();
-        let creator = if !t.info.creator.trim().is_empty() {
-            t.info.creator.clone()
-        } else if self.remote.sign_in.signed_in || self.remote.identity.is_some() {
-            user.to_string()
+        let creator = if t.info.creator.trim().is_empty() {
+            openecraft_core::settings::signer(&self.remote.known_names(), &openecraft_core::settings::account_name())
         } else {
-            openecraft_core::settings::identity_or(user)
+            t.info.creator.clone()
         };
         self.templates_ui.start = Some(Start { template: t, values, name: String::new(), creator, date: openecraft_ui::io::local_today() });
     }
@@ -95,7 +92,7 @@ impl App {
                 if !creator.is_empty() && creator != s.template.info.creator.trim() {
                     prj.info.creator = creator.to_string();
                 }
-                self.request_replace(ctx, Replace::Template(Box::new(super::signed(prj)), templates::name(&s.template)));
+                self.request_replace(ctx, Replace::Template(Box::new(prj), templates::name(&s.template)));
             }
             Err(e) => self.notify_error(ctx, e),
         }

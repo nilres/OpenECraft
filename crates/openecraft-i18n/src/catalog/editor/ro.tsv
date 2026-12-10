@@ -80,6 +80,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Un fișier local sau un proiect de pe serverul de proiecte
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	O mișcare este ceea ce mișcă circuitul: un cilindru avansează cât timp supapa lui este activată, o piesă se deplasează cât timp motorul merge. Limitatoarele de cursă sunt acționate pe o parte a cursei.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Plan de montaj pe distanțiere: faceți clic în vederea 3D pe placa de montaj sau pe un perete al dulapului (sau pe fața afișată) pentru a-l așeza în fața acesteia, apoi glisați mânerele pentru a-l muta
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Un nume pe care serverul de proiecte îl cunoaște (utilizatorul conectat sau un nume de utilizator tastat pentru el) semnează comentariile, marcajele, aprobările și reviziile noi și este numele comparat cu aprobatorii. Fără el se scrie numele de mai sus; fără acesta, numele contului acestui computer sau creatorul proiectului.
 A new enclosure of the same part, bayed at this frame	O carcasă nouă din aceeași piesă, alăturată la acest cadru
 A new enclosure standing in this room	O carcasă nouă în această încăpere
 A new project	Un proiect nou
@@ -1614,6 +1615,7 @@ Not changed: {}	Nemodificat: {}
 Not changed: {}. Your version is kept in the Project server pane.	Nemodificat: {}. Versiunea dvs. este păstrată în panoul Server de proiecte.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Încă neconectat: niciun aparat, niciun cablu. Alegeți dispozitivul de protecție al circuitului său.
 Not declared	Nedeclarată
+Not every setting of the settings files of this computer could be read	Nu toate setările din fișierele de setări ale acestui computer au putut fi citite
 Not found: {}	Negăsit: {}
 Not imported, as a standard of the project has them: {}	Neimportate, deoarece un standard al proiectului le are: {}
 Not in the project parts – synchronize in parts management	Nu se află în articolele proiectului – sincronizați în gestionarea articolelor
@@ -2594,7 +2596,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	Asistentul folosește serviciul IA pe care îl conectați, cu propria dvs. cheie. Cheile sunt păstrate în depozitul de acreditări al sistemului (Windows) sau doar pentru această sesiune; niciodată în setări sau în proiect.
 The assistant wants to change the project: {}	Asistentul vrea să modifice proiectul: {}
 The baselines changed meanwhile	Versiunile de referință s-au schimbat între timp
-The browser keeps no settings file: these settings come from the project or the program default.	Browserul nu păstrează un fișier de setări: aceste setări vin din proiect sau din valoarea implicită a programului.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Browserul nu păstrează un fișier de setări: numele și proiectele recente păstrează valoarea implicită a programului; numărul de pași de anulare vine din proiect sau din valoarea implicită a programului.
 The change request is gone	Cererea de modificare nu mai există
 The changes are written in English.	Modificările sunt scrise în engleză.
 The check warns about cable ducts filled above this level	Verificarea avertizează despre canalele de cablu umplute peste acest nivel
@@ -2659,6 +2661,7 @@ The open project already has your version	Proiectul deschis are deja versiunea d
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Proiectul deschis are modificări care nu sunt încă salvate pe serverul de proiecte. Veți fi întrebat dacă să fie salvate mai întâi; numai modificările salvate fac parte din copie.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Proiectul deschis este o copie locală de recuperare a acestui proiect. Modificările sale nu sunt pe serverul de proiecte și nu fac parte din copie.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Proiectul deschis este o copie locală de recuperare. Modificările sale nu sunt salvate pe serverul de proiecte; înainte ca proiectul partajat să se deschidă, decideți dacă le salvați local sau le renunțați.
+The open project keeps its own number of undo steps: {}	Proiectul deschis are propriul număr de pași de anulare: {}
 The page has changed	Pagina s-a schimbat
 The page name gets the section number	Numele paginii primește numărul secțiunii
 The page shown goes along with the request	Pagina afișată însoțește cererea
@@ -2906,7 +2909,6 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Unde s-a dat clic pe acoperiș în vederea 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	De unde provine structura dispozitivului: aspectele egale cu structura din jurul simbolului sunt moștenite și se schimbă când acesta este mutat într-o casetă de structură sau în afara ei; celelalte aspecte sunt ale dispozitivului și rămân.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Unde începe și se termină conductorul: un punct de conexiune din datele articolului, unul generat din șablonul de funcție sau centrul dispozitivului dacă niciun punct de conexiune nu corespunde
-While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Cât timp un utilizator al serverului de proiecte este conectat, acel nume semnează comentariile, marcajele și aprobările. Altfel se scrie numele de mai sus; fără el, numele contului sau autorul proiectului.
 Who created the project on the project server and when; not the drawing author below	Cine a creat proiectul pe serverul de proiecte și când; nu autorul desenului de mai jos
 Whole building	Întreaga clădire
 Whole line-up	Tot rândul

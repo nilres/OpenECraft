@@ -34,8 +34,10 @@ pub struct History {
     /// The working project holds nothing but the next ops beyond the committed one, apart from
     /// the fields beside its objects ([`History::set_known`]).
     known: bool,
-    /// Most undo steps kept (`settings::UNDO_STEPS`).
+    /// Most undo steps kept (`settings::UNDO_STEPS`), and where it comes from: read from
+    /// the committed project at every new step when the front end gives it.
     limit: usize,
+    limit_of: Option<fn(&Project) -> usize>,
 }
 
 impl History {
@@ -54,6 +56,7 @@ impl History {
             time_ms: 0,
             known: false,
             limit: MAX_STEPS,
+            limit_of: None,
         }
     }
 
@@ -62,28 +65,41 @@ impl History {
         self.limit
     }
 
-    /// Changes the most undo (and redo) steps kept (the front ends give
-    /// `settings::undo_steps`); steps beyond it are dropped now, those furthest from the
-    /// current state first.
+    /// Keeps at most `steps` undo steps, the oldest dropped now. Undo and redo never
+    /// drop a step: the redo steps stay until the next change clears them.
     pub fn set_limit(&mut self, steps: usize) {
-        let steps = steps.max(1);
-        if steps == self.limit {
-            return;
-        }
-        self.limit = steps;
-        // One step more in the engine: an amend, which joins the last step, must find
-        // it there, also at a limit of one.
-        self.engine.set_limit(steps + 1);
-        self.cap();
+        self.limit_of = None;
+        self.keep(steps);
     }
 
-    /// Keeps the steps within the limit, in the engine and in the states around them.
-    fn cap(&mut self) {
-        for ids in [&mut self.undo, &mut self.redo] {
-            let over = ids.len().saturating_sub(self.limit);
-            ids.drain(..over);
-        }
+    /// Reads the limit from the committed project by `limit_of` (the front ends give
+    /// `settings::undo_steps`) now, at every new step before the oldest is dropped (so the
+    /// step that raises it loses none) and at [`History::follow_limit`].
+    pub fn limit_by(&mut self, limit_of: fn(&Project) -> usize) {
+        self.limit_of = Some(limit_of);
+        self.follow_limit();
+    }
+
+    /// Applies the limit `limit_by` reads again: the setting changed outside the project
+    /// (the settings of this computer), or the project changed without a step (a rebase).
+    pub fn follow_limit(&mut self) {
+        let steps = self.limit_of.map_or(self.limit, |f| f(self.engine.project()));
+        self.keep(steps);
+    }
+
+    fn keep(&mut self, steps: usize) {
+        self.limit = steps.max(1);
+        // One step more in the engine: an amend, which joins the last step, must find
+        // it there, also at a limit of one.
+        self.engine.set_limit(self.limit + 1);
+        let over = self.undo.len().saturating_sub(self.limit);
+        self.undo.drain(..over);
         self.engine.trim(self.client, self.limit);
+    }
+
+    /// Keeps the undo steps within the limit after a new step.
+    fn cap(&mut self) {
+        self.follow_limit();
     }
 
     /// Call once per frame. `can_commit` is false while the user is still dragging
@@ -290,7 +306,6 @@ impl History {
             if let Some(id) = self.undo.pop() {
                 self.redo.push(std::mem::replace(&mut self.state, id));
             }
-            self.cap();
             self.restore(prj);
         }
     }
@@ -300,7 +315,6 @@ impl History {
             if let Some(id) = self.redo.pop() {
                 self.undo.push(std::mem::replace(&mut self.state, id));
             }
-            self.cap();
             self.restore(prj);
         }
     }

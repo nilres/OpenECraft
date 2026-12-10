@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Levegő-előkészítő egység (sz�
 Setpoint	Alapjel
 Setting range	Beállítási tartomány
 Setting range of the motor protection switch	A motorvédő kapcsoló beállítási tartománya
-Setting {} takes a text or a number: its value is left out	A(z) {} beállítás szöveget vagy számot fogad: az értéke kimarad
+Setting {} takes a single value, not a list or an object: its value is left out	A(z) {} beállítás egyetlen értéket fogad, nem listát vagy objektumot: az értéke kimarad
+Setting {} takes a whole number from {} to {}: {} is read as {}	A(z) {} beállítás {} és {} közötti egész számot fogad: a(z) {} értékből {} lesz
 Sheath colour	Köpeny színe
 Sheath material	Köpeny anyaga
 Shed roof	Félnyeregtető
@@ -2356,6 +2357,7 @@ yellow	sárga
 {} is a built-in scheme	{} beépített séma
 {} is a busbar machine and makes no sheets	{} sínmegmunkáló gép, lemezeket nem gyárt
 {} is a name the file system keeps for a device	{} olyan név, amelyet a fájlrendszer egy eszköznek tart fenn
+{} is a setting of the user: only the settings file of the user holds it	A(z) {} a felhasználó beállítása: csak a felhasználó beállításfájlja tartalmazza
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	A(z) {} ennek a számítógépnek a beállítása: adja meg a beállítások ablakban vagy a set_setting_level paranccsal
 {} is above the last step	A(z) {} az utolsó lépcső fölött van
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} egy meghajtó gyökerében van: mellette nem tartható meg az eredeti másolata; előbb helyezze a projektet saját mappába

@@ -157,7 +157,6 @@ impl Session {
         if let Some(h) = &mut self.history {
             with_origin(h, origin, |h| h.track_as(prj, true, command));
         }
-        self.follow_undo_steps();
         Ok(r)
     }
 
@@ -224,7 +223,7 @@ impl Session {
             None => self.history = Some(History::new(&prj)),
         }
         if let Some(h) = &mut self.history {
-            h.set_limit(openecraft_core::settings::undo_steps(&prj));
+            h.limit_by(openecraft_core::settings::undo_steps);
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -536,7 +535,6 @@ impl Session {
             return (command.run)(&mut Project::default(), &openecraft_api::params::Args(args));
         };
         let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
-        self.follow_undo_steps();
         Ok(value)
     }
 
@@ -570,15 +568,15 @@ impl Session {
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
             h.track(prj, true);
         }
-        self.follow_undo_steps();
         self.write_folder();
     }
 
-    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`, at
-    /// any level): after a change, an undo or redo, and a write of a settings file.
+    /// Keeps as many undo steps as the setting asks for now (`settings::UNDO_STEPS`):
+    /// after a write of a settings file. A new step reads it by itself
+    /// (`History::limit_by`); undo and redo never drop a step.
     pub fn follow_undo_steps(&mut self) {
-        if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
-            h.set_limit(openecraft_core::settings::undo_steps(prj));
+        if let Some(h) = &mut self.history {
+            h.follow_limit();
         }
     }
 
@@ -595,7 +593,6 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_undo();
         h.undo(prj);
-        self.follow_undo_steps();
         self.write_folder();
         Ok(can)
     }
@@ -604,7 +601,6 @@ impl Session {
         let (Some(h), Some(prj)) = (&mut self.history, &mut self.project) else { return Err(no_project()) };
         let can = h.can_redo();
         h.redo(prj);
-        self.follow_undo_steps();
         self.write_folder();
         Ok(can)
     }

@@ -177,7 +177,7 @@ impl App {
                     ui.add(egui::TextEdit::singleline(path).desired_width(360.0));
                     let r = ui.add_enabled(!self.recent.is_empty(), egui::Button::new(tr("Recent projects")));
                     egui::Popup::menu(&r).show(|ui| {
-                        for r in &self.recent {
+                        for r in crate::recent::shown(&self.recent) {
                             if ui.button(r.path.as_str()).clicked() {
                                 *path = r.path.clone();
                             }
@@ -713,7 +713,7 @@ impl App {
         let can = openecraft_ui::io::has_file_system();
         ui.weak(tr("Kept in the settings file of the user. A project may set its own number of undo steps; the name and the recent projects are settings of this computer."));
         if !can {
-            ui.weak(tr("The browser keeps no settings file: these settings come from the project or the program default."));
+            ui.weak(tr("The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default."));
         }
         ui.add_space(4.0);
         let name = |key: &str| tr(settings::def(key).map_or("", |d| d.name.as_str()));
@@ -738,28 +738,24 @@ impl App {
                 write = Some((IDENTITY, String::new()));
             }
             ui.end_row();
-            for (key, value, level, range) in [
-                (UNDO_STEPS, settings::undo_steps(&self.session.prj), settings::resolve(&self.session.prj, UNDO_STEPS).1, 1..=10_000),
-                (RECENT_PROJECTS, settings::recent_projects(), outer_level(RECENT_PROJECTS), 0..=100),
-            ] {
+            // The values of this computer: the open project may keep its own undo steps.
+            for (key, value, range) in [(UNDO_STEPS, settings::outer_undo_steps(), 1..=10_000), (RECENT_PROJECTS, settings::recent_projects(), 0..=100)] {
                 ui.label(name(key));
-                // Typing and dragging change the value shown alone; it is applied when the
-                // editing ends, so that no value passed on the way drops undo steps.
+                // Typing, dragging, the arrow keys and the steps of a screen reader change
+                // the value shown alone; it is applied when the editing ends (the field
+                // loses the focus, the drag stops, the page is left, the dialog closes),
+                // so that no value passed on the way drops undo steps or recent projects.
                 let mut n = self.settings.counting.filter(|(k, _)| *k == key).map_or(value, |(_, n)| n);
                 let r = ui.add_enabled(can, egui::DragValue::new(&mut n).range(range).clamp_existing_to_range(false).update_while_editing(false));
                 if r.changed() {
-                    if r.dragged() {
-                        self.settings.counting = Some((key, n));
-                    } else {
-                        self.settings.counting = None;
-                        write = Some((key, n.to_string()));
-                    }
+                    self.settings.counting = Some((key, n));
                 }
-                if r.drag_stopped() {
-                    if let Some((k, n)) = self.settings.counting.take() {
+                if r.drag_stopped() || (!r.dragged() && !r.has_focus()) {
+                    if let Some((k, n)) = self.settings.counting.take_if(|(k, _)| *k == key) {
                         write = Some((k, n.to_string()));
                     }
                 }
+                let level = outer_level(key);
                 ui.weak(origin_text(level));
                 if ui.add_enabled(can && level == SettingLevel::User, egui::Button::new(tr("Reset to level above"))).clicked() {
                     write = Some((key, String::new()));
@@ -767,8 +763,11 @@ impl App {
                 ui.end_row();
             }
         });
+        if settings::resolve(&self.session.prj, UNDO_STEPS).1 == SettingLevel::Project {
+            ui.weak(tr_fmt!("The open project keeps its own number of undo steps: {}", settings::undo_steps(&self.session.prj)));
+        }
         ui.add_space(4.0);
-        ui.weak(tr("While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator."));
+        ui.weak(tr("A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator."));
         if let Some((key, value)) = write {
             self.write_user_setting(ui.ctx(), key, &value);
         }
@@ -800,7 +799,7 @@ impl App {
         for p in &mut self.parked {
             p.session.follow_undo_steps();
         }
-        crate::recent::keep(&mut self.recent, openecraft_core::settings::recent_projects());
+        crate::recent::keep(&mut self.recent, crate::recent::kept());
     }
 }
 

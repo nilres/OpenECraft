@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Блок подготовки во�
 Setpoint	Уставка
 Setting range	Диапазон уставок
 Setting range of the motor protection switch	Диапазон уставок автомата защиты двигателя
-Setting {} takes a text or a number: its value is left out	Настройка {} принимает текст или число: её значение пропускается
+Setting {} takes a single value, not a list or an object: its value is left out	Настройка {} принимает одно значение, а не список или объект: её значение пропускается
+Setting {} takes a whole number from {} to {}: {} is read as {}	Настройка {} принимает целое число от {} до {}: {} читается как {}
 Sheath colour	Цвет оболочки
 Sheath material	Материал оболочки
 Shed roof	Односкатная крыша
@@ -2356,6 +2357,7 @@ yellow	жёлтый
 {} is a built-in scheme	{} – встроенная схема
 {} is a busbar machine and makes no sheets	{} является станком для обработки шин и не обрабатывает листы
 {} is a name the file system keeps for a device	{} — имя, которое файловая система резервирует для устройства
+{} is a setting of the user: only the settings file of the user holds it	{} — настройка пользователя: её содержит только файл настроек пользователя
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} является настройкой этого компьютера: задайте её в окне настроек или командой set_setting_level
 {} is above the last step	{} выше последней ступени
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} находится в корне диска: рядом нельзя сохранить копию оригинала; сначала переместите проект в отдельную папку

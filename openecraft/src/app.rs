@@ -758,6 +758,11 @@ impl App {
         // On the desktop the stored values are there at once.
         app.autosave.poll(&mut app.session, &mut app.parts_db);
         app.tell_refused_copy(&cc.egui_ctx);
+        let notes = openecraft_panes::io::take_settings_notes();
+        if !notes.is_empty() {
+            let text = tr("Not every setting of the settings files of this computer could be read").to_string();
+            app.post(&cc.egui_ctx, Message { text, detail: notes.join("\n"), level: crate::style::Level::Warning });
+        }
         app
     }
 
@@ -1019,7 +1024,15 @@ impl App {
     fn new_project(&self) -> Project {
         let mut prj = Project::new_default();
         prj.xref.page = self.shell.xref_page;
-        signed(prj)
+        self.signed(prj)
+    }
+
+    /// A project the editor makes (new, from the wizard, in a new window) with its creator
+    /// by `settings::sign_new` while it names none: a name the project server knows, else
+    /// the override identity, else the account name.
+    fn signed(&self, mut prj: Project) -> Project {
+        openecraft_core::settings::sign_new(&mut prj, &self.remote.known_names());
+        prj
     }
 
     /// The page of the File tab shown: the one chosen, File › Start while no project is
@@ -1747,13 +1760,6 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
         return Ok(None);
     }
     archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
-}
-
-/// A project the editor makes (new, from the wizard, from a template, in a new window)
-/// with the override identity as its creator while it names none.
-fn signed(mut prj: Project) -> Project {
-    openecraft_core::settings::sign_new(&mut prj);
-    prj
 }
 
 #[cfg(test)]

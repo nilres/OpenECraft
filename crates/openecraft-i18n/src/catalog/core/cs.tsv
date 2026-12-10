@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Úpravná jednotka (filtr, regulát
 Setpoint	Požadovaná hodnota
 Setting range	Rozsah nastavení
 Setting range of the motor protection switch	Rozsah nastavení motorového spouštěče
-Setting {} takes a text or a number: its value is left out	Nastavení {} přijímá text nebo číslo: jeho hodnota je vynechána
+Setting {} takes a single value, not a list or an object: its value is left out	Nastavení {} přijímá jedinou hodnotu, ne seznam ani objekt: jeho hodnota se vynechává
+Setting {} takes a whole number from {} to {}: {} is read as {}	Nastavení {} přijímá celé číslo od {} do {}: {} se čte jako {}
 Sheath colour	Barva pláště
 Sheath material	Materiál pláště
 Shed roof	Pultová střecha
@@ -2356,6 +2357,7 @@ yellow	žlutá
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
+{} is a setting of the user: only the settings file of the user holds it	{} je nastavení uživatele: obsahuje ho jen soubor nastavení uživatele
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v dialogu nastavení nebo pomocí set_setting_level
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky

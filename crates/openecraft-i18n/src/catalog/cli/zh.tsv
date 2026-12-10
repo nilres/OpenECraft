@@ -20,7 +20,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	批准在部件服务器上注册的用户，使其可以登录（仅限管理员）
 Archive file (.oecz)	归档文件 (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	将部件分配给设备（来自项目、内置目录或部件服务器）
-Author of comments without one (default: the identity of the settings, else the user name)	没有作者的评论的作者（默认：设置中的身份，否则为用户名）
+Author of comments without one (default: the setting project.identity, else the user name)	无作者批注的作者（默认：设置 project.identity，否则为用户名）
 AutomationML file	AutomationML 文件
 CSV content instead of a file	CSV 内容（代替文件）
 CSV file	CSV 文件

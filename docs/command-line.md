@@ -80,17 +80,26 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `set_template_formula` and `set_page --condition` change it
   ([project templates](features/schematic.md#project-templates)).
 - **Settings of the user**: `project.identity` is the name written as creator of a new
-  project, as author of a new revision and, while no project server user is signed in,
-  of comments, markups and approvals, in place of the account name or the project's
-  creator (a signed-in project server user always signs with the name the server
-  knows); `project.undo_steps` the undo steps kept (200 without a value, 1 to 10,000,
-  also per project) and `project.recent_projects` the entries of the list of recent
-  projects (12 without a value, 0 to 100). Values outside the range are refused. They
+  project, as author of a new revision and of comments, markups and approvals, and the
+  name checked against the approvers, while no name is known from the project server:
+  a name the server knows (the caller a server behind Cloudflare Access names, the
+  signed-in user, a user name typed for the server) signs first, then `project.identity`,
+  then the account name or the project's creator. A template opened to be edited is
+  signed by no one. `project.undo_steps` are the undo steps kept (200 without a value,
+  1 to 10,000, also per project): a new limit applies at the next change and when the
+  setting is changed, undo and redo drop no step. `project.recent_projects` are the
+  unpinned entries of the list of recent projects (12 without a value, 0 to 100); while
+  a settings file cannot be read the list is not shortened. Values outside the range are
+  refused when set (also by `import_settings`); in a settings file they are kept within
+  the range, with a note, and a whole number written as `50.0` is read as `50`. They
   are settings of the levels below: `set_setting_level --level user --key identity
   --value "J. Doe"` keeps one for every project, and *Settings › General* of the editor
   writes the same file. `project.identity` and `project.recent_projects` are settings of
-  this computer: only the user, workstation and company levels count, and `set_setting`
-  refuses them for the project.
+  this computer: `set_setting` refuses them for the project and `set_project_defaults`
+  names them under `skipped` with the reason. `project.identity` is read from the
+  settings file of the user alone: a company or workstation file that holds it gets a
+  note, and `set_setting_level` refuses it there. The notes of reading the settings files
+  are shown by the editor at start.
 - **Settings levels**: a setting resolves through the program default, the company, the
   workstation, the user and the project; the most specific level wins. `list_settings`
   lists the settings with their value and the level it comes from (`--level user`),

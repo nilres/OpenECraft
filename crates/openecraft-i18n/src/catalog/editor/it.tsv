@@ -80,6 +80,7 @@ A local file opens locally, a server project is opened on the project server aga
 A local file or a project on the project server	Un file locale o un progetto sul server dei progetti
 A motion is what the circuit moves: a cylinder extends while its valve is on, a part travels while the motor runs. Position switches are actuated on a part of the way.	Un movimento è ciò che il circuito muove: un cilindro esce finché la sua valvola è attivata, un pezzo avanza finché il motore gira. Gli interruttori di posizione sono azionati su una parte della corsa.
 A mounting plane on stand-offs: click the mounting plate or a wall of the cabinet in the 3D view (or the face shown) to put it in front of it, then drag its grips to move it	Piano di montaggio su distanziali: fare clic sulla piastra di montaggio o su una parete dell'armadio nella vista 3D (o sulla faccia mostrata) per posizionarlo davanti, quindi trascinare le maniglie per spostarlo
+A name the project server knows (the signed-in user, or a user name typed for it) signs comments, markups, approvals and new revisions, and is the name checked against the approvers. Without one the name above is written; without that, the account name of this computer or the project's creator.	Un nome noto al server dei progetti (l'utente connesso o un nome utente digitato per esso) firma commenti, annotazioni, approvazioni e nuove revisioni ed è il nome confrontato con gli approvatori. Senza di esso viene scritto il nome sopra; senza questo, il nome dell'account di questo computer o l'autore del progetto.
 A new enclosure of the same part, bayed at this frame	Un nuovo involucro dello stesso articolo, affiancato a questo telaio
 A new enclosure standing in this room	Un nuovo armadio in questo locale
 A new project	Un nuovo progetto
@@ -1614,6 +1615,7 @@ Not changed: {}	Non modificato: {}
 Not changed: {}. Your version is kept in the Project server pane.	Non modificato: {}. La tua versione resta nel pannello Server di progetto.
 Not connected yet: no device, no cable. Choose the protective device of its circuit.	Non ancora collegato: nessun apparecchio, nessun cavo. Scegliere il dispositivo di protezione del suo circuito.
 Not declared	Non dichiarata
+Not every setting of the settings files of this computer could be read	Non è stato possibile leggere tutte le impostazioni dei file di impostazioni di questo computer
 Not found: {}	Non trovato: {}
 Not imported, as a standard of the project has them: {}	Non importati, perché una norma del progetto li contiene: {}
 Not in the project parts – synchronize in parts management	Non presente negli articoli del progetto – sincronizza in Gestione articoli
@@ -2594,7 +2596,7 @@ The assistant sends your requests, what goes along with them (page, selection, m
 The assistant uses the AI service you connect, with your own key. Keys are kept in the credential store of the system (Windows) or for this session only; never in the settings or the project.	L'assistente usa il servizio IA che colleghi, con la tua chiave. Le chiavi sono conservate nell'archivio credenziali del sistema (Windows) o solo per questa sessione; mai nelle impostazioni o nel progetto.
 The assistant wants to change the project: {}	L'assistente vuole modificare il progetto: {}
 The baselines changed meanwhile	Le baseline sono cambiate nel frattempo
-The browser keeps no settings file: these settings come from the project or the program default.	Il browser non conserva un file delle impostazioni: queste impostazioni vengono dal progetto o dal valore predefinito del programma.
+The browser keeps no settings file: the name and the recent projects keep the program default; the number of undo steps comes from the project or the program default.	Il browser non conserva alcun file di impostazioni: il nome e i progetti recenti mantengono il valore predefinito del programma; il numero di passi di annullamento viene dal progetto o dal valore predefinito del programma.
 The change request is gone	La richiesta di modifica non esiste più
 The changes are written in English.	Le modifiche sono scritte in inglese.
 The check warns about cable ducts filled above this level	La verifica avvisa per le canaline riempite oltre questo livello
@@ -2659,6 +2661,7 @@ The open project already has your version	Il progetto aperto ha già la tua vers
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Il progetto aperto contiene modifiche non ancora salvate sul server di progetto. Ti verrà chiesto se salvarle prima; solo le modifiche salvate fanno parte della copia.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Il progetto aperto è una copia di ripristino locale di questo progetto. Le sue modifiche non sono sul server di progetto e non fanno parte della copia.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Il progetto aperto è una copia di ripristino locale. Le sue modifiche non sono salvate sul server dei progetti; prima che il progetto condiviso si apra, decidi se salvarle in locale o scartarle.
+The open project keeps its own number of undo steps: {}	Il progetto aperto ha un proprio numero di passi di annullamento: {}
 The page has changed	La pagina è cambiata
 The page name gets the section number	Il nome della pagina riceve il numero della sezione
 The page shown goes along with the request	La pagina mostrata accompagna la richiesta
@@ -2907,7 +2910,6 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
-While a project server user is signed in, that name signs comments, markups and approvals. Otherwise the name above is written; without one, the account name or the project's creator.	Finché un utente del server dei progetti è connesso, quel nome firma commenti, marcature e approvazioni. Altrimenti viene scritto il nome sopra; senza di esso, il nome dell'account o l'autore del progetto.
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Whole building	Edificio intero
 Whole line-up	Intera fila

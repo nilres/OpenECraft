@@ -300,11 +300,11 @@ fn a_template_file_asks_about_unsaved_changes_once() {
 }
 
 #[test]
-fn a_project_from_a_template_without_a_creator_is_by_the_identity_unless_a_server_user_is_signed_in() {
-    use openecraft_core::settings::{with_levels, Levels, IDENTITY};
+fn a_project_from_a_template_without_a_creator_is_by_the_order_of_signers_and_a_cleared_creator_stays() {
+    use openecraft_core::settings::{account_name, with_levels, Levels, IDENTITY};
     let ctx = egui::Context::default();
     let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
-    app.remote.user = "account".into();
+    app.remote.user = account_name();
     let mut t = templates::builtin("Machine").unwrap();
     t.info.creator = String::new();
     let levels = || Levels { user: [(IDENTITY.to_string(), "J. Doe".to_string())].into_iter().collect(), ..Levels::default() };
@@ -312,12 +312,15 @@ fn a_project_from_a_template_without_a_creator_is_by_the_identity_unless_a_serve
         app.ask_start(t.clone());
         let mut s = app.templates_ui.start.take().unwrap();
         assert_eq!(s.creator, "J. Doe");
-        // A creator field left blank: the identity too.
+        app.start_from_template(&ctx, &s);
+        assert_eq!(app.session.prj.info.creator, "J. Doe");
+        // A creator the user cleared stays cleared.
         s.creator = String::new();
         app.start_from_template(&ctx, &s);
+        assert_eq!(app.session.prj.info.creator, "");
     });
-    assert_eq!(app.session.prj.info.creator, "J. Doe");
+    app.remote.user = "bob".into();
     app.remote.sign_in.signed_in = true;
     with_levels(levels(), || app.ask_start(t));
-    assert_eq!(app.templates_ui.start.take().unwrap().creator, "account");
+    assert_eq!(app.templates_ui.start.take().unwrap().creator, "bob");
 }

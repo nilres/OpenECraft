@@ -354,7 +354,7 @@ impl Plugins {
                 let mut ctx = Ctx::new(prj);
                 let mut result = match start {
                     Some((pages, date)) => ctx.edit(|p| {
-                        let author = openecraft_core::settings::identity_or(&p.info.creator);
+                        let author = openecraft_core::settings::signer(&[], &p.info.creator);
                         openecraft_core::revision::start_next(p, pages, date, &author).map(|_| ())
                     }),
                     None => Ok(()),
@@ -398,7 +398,7 @@ impl Plugins {
             None => {
                 let started = match start {
                     Some((pages, date)) => {
-                        let author = openecraft_core::settings::identity_or(&prj.info.creator);
+                        let author = openecraft_core::settings::signer(&[], &prj.info.creator);
                         openecraft_core::revision::start_next(prj, pages, date, &author).map(|_| ())
                     }
                     None => Ok(()),

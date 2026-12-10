@@ -1656,7 +1656,8 @@ Service unit (filter, regulator, lubricator)	FRL ユニット (フィルター�
 Setpoint	設定値
 Setting range	設定範囲
 Setting range of the motor protection switch	モーター保護スイッチの設定範囲
-Setting {} takes a text or a number: its value is left out	設定 {} はテキストまたは数値を取ります：値は省略されます
+Setting {} takes a single value, not a list or an object: its value is left out	設定 {} は単一の値を取り、リストやオブジェクトは取りません: 値は省略されます
+Setting {} takes a whole number from {} to {}: {} is read as {}	設定 {} は {} から {} の整数を取ります: {} は {} として読み込まれます
 Sheath colour	シースの色
 Sheath material	シースの材質
 Shed roof	片流れ屋根
@@ -2294,6 +2295,7 @@ yellow	黄
 {} is a built-in scheme	{} は組み込みのスキームです
 {} is a busbar machine and makes no sheets	{} はブスバー加工機のため、板金は加工できません
 {} is a name the file system keeps for a device	{} はファイルシステムがデバイス用に予約している名前です
+{} is a setting of the user: only the settings file of the user holds it	{} はユーザーの設定です: ユーザーの設定ファイルだけがこれを保持します
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} はこのコンピューターの設定です：設定ダイアログまたは set_setting_level で設定してください
 {} is above the last step	{} が最後の段階を超えています
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} はドライブのルートにあります: 横に元のファイルのコピーを保持できません。先にプロジェクトを専用のフォルダーに移動してください

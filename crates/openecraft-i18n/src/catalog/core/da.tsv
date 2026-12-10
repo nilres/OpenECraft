@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Behandlingsenhed (filter, regulator
 Setpoint	Sætpunkt
 Setting range	Indstillingsområde
 Setting range of the motor protection switch	Motorværnets indstillingsområde
-Setting {} takes a text or a number: its value is left out	Indstillingen {} tager en tekst eller et tal: værdien udelades
+Setting {} takes a single value, not a list or an object: its value is left out	Indstillingen {} tager én værdi, ikke en liste eller et objekt: dens værdi udelades
+Setting {} takes a whole number from {} to {}: {} is read as {}	Indstillingen {} tager et heltal fra {} til {}: {} læses som {}
 Sheath colour	Kappefarve
 Sheath material	Kappemateriale
 Shed roof	Ensidigt tag
@@ -2355,6 +2356,7 @@ yellow	gul
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
 {} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
+{} is a setting of the user: only the settings file of the user holds it	{} er en indstilling for brugeren: kun brugerens indstillingsfil indeholder den
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} er en indstilling for denne computer: angiv den i indstillingsdialogen eller med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig

@@ -1697,7 +1697,8 @@ Service unit (filter, regulator, lubricator)	Gruppo di trattamento aria (filtro,
 Setpoint	Valore nominale
 Setting range	Campo di regolazione
 Setting range of the motor protection switch	Campo di regolazione del salvamotore
-Setting {} takes a text or a number: its value is left out	L'impostazione {} accetta un testo o un numero: il suo valore viene tralasciato
+Setting {} takes a single value, not a list or an object: its value is left out	L'impostazione {} accetta un solo valore, non un elenco né un oggetto: il valore viene omesso
+Setting {} takes a whole number from {} to {}: {} is read as {}	L'impostazione {} accetta un numero intero da {} a {}: {} viene letto come {}
 Sheath colour	Colore della guaina
 Sheath material	Materiale della guaina
 Shed roof	Tetto a una falda
@@ -2356,6 +2357,7 @@ yellow	giallo
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
 {} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
+{} is a setting of the user: only the settings file of the user holds it	{} è un'impostazione dell'utente: solo il file di impostazioni dell'utente la contiene
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} è un'impostazione di questo computer: impostala nella finestra delle impostazioni o con set_setting_level
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria

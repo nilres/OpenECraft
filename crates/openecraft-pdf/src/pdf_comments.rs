@@ -557,14 +557,23 @@ pub struct Imported {
 
 /// Imports the comments of a PDF export of the project into the review layer.
 /// `author` / `date` are used where the PDF has none. A comment or reply imported before is
-/// found again by its page, text and place, and by its author where the PDF names one: the
-/// name used where it names none may differ between imports (the override identity, the
-/// account).
+/// found again by its page, text and place, and by its author: where the PDF names none,
+/// any of the names an import without it would have written (`author`, the override
+/// identity, the account name, the project's creator) counts, as that name may differ
+/// between imports; a comment of anyone else with the same text is no earlier import.
 pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result<Imported, String> {
     let annots = read(pdf)?;
     let mut res = Imported::default();
     let mut comment_of: HashMap<u32, u64> = HashMap::new();
     let (tops, replies): (Vec<&Annotation>, Vec<&Annotation>) = annots.iter().partition(|a| a.reply_to.is_none());
+    let defaults: Vec<String> = [Some(author.to_string()), openecraft_core::settings::identity(), Some(openecraft_core::settings::account_name()), Some(prj.info.creator.clone())]
+        .into_iter()
+        .flatten()
+        .map(|n| n.trim().to_string())
+        .filter(|n| !n.is_empty())
+        .collect();
+    // The author of an earlier import of `a`: its own, or without one a default name.
+    let same_author = |a: &Annotation, earlier: &str| if a.author.is_empty() { defaults.iter().any(|d| d == earlier.trim()) } else { earlier == a.author };
     for a in tops {
         let Some(page) = prj.pages.get(a.page).map(|pg| pg.id) else {
             res.outside += 1;
@@ -574,7 +583,7 @@ pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result
         let who = if a.author.is_empty() { author } else { &a.author };
         let when = if a.date.is_empty() { date } else { &a.date };
         let text = if a.text.is_empty() { a.kind.clone() } else { a.text.clone() };
-        let known = prj.review.live_comments().find(|c| c.page == page && c.text == text && (a.author.is_empty() || c.author == who) && dist(c.pos, pos) < 1.0).map(|c| c.id);
+        let known = prj.review.live_comments().find(|c| c.page == page && c.text == text && same_author(a, &c.author) && dist(c.pos, pos) < 1.0).map(|c| c.id);
         if let Some(id) = known {
             comment_of.insert(a.id, id);
             res.skipped += 1;
@@ -608,7 +617,7 @@ pub fn import(prj: &mut Project, pdf: &[u8], author: &str, date: &str) -> Result
         let who = if a.author.is_empty() { author.to_string() } else { a.author.clone() };
         let when = if a.date.is_empty() { date.to_string() } else { a.date.clone() };
         let Some(c) = prj.review.comment_mut(id) else { continue };
-        if a.text.is_empty() || c.replies.iter().any(|r| r.text == a.text && (a.author.is_empty() || r.author == who)) {
+        if a.text.is_empty() || c.replies.iter().any(|r| r.text == a.text && same_author(a, &r.author)) {
             continue;
         }
         c.replies.push(Reply { author: who, date: when, text: a.text.clone() });

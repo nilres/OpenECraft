@@ -1639,7 +1639,8 @@ Service unit (filter, regulator, lubricator)	서비스 유닛(필터, 레귤레�
 Setpoint	설정값
 Setting range	설정 범위
 Setting range of the motor protection switch	모터 보호 스위치의 설정 범위
-Setting {} takes a text or a number: its value is left out	설정 {}에는 텍스트나 숫자가 필요합니다: 값이 생략됩니다
+Setting {} takes a single value, not a list or an object: its value is left out	설정 {}은(는) 목록이나 개체가 아닌 단일 값을 받습니다: 값은 생략됩니다
+Setting {} takes a whole number from {} to {}: {} is read as {}	설정 {}은(는) {}에서 {} 사이의 정수를 받습니다: {}은(는) {}(으)로 읽힙니다
 Sheath colour	시스 색상
 Sheath material	시스 재질
 Shed roof	외쪽지붕
@@ -2274,6 +2275,7 @@ yellow	노랑
 {} is a built-in scheme	{}은(는) 기본 제공 스키마입니다
 {} is a busbar machine and makes no sheets	{}은(는) 부스바 가공기이므로 판금을 가공하지 않습니다
 {} is a name the file system keeps for a device	{}은(는) 파일 시스템이 장치용으로 예약한 이름입니다
+{} is a setting of the user: only the settings file of the user holds it	{}은(는) 사용자 설정입니다: 사용자의 설정 파일만 이를 보관합니다
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{}는 이 컴퓨터의 설정입니다: 설정 대화 상자나 set_setting_level로 설정하십시오
 {} is above the last step	{}이(가) 마지막 단계보다 큽니다
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{}은(는) 드라이브의 루트에 있습니다: 옆에 원본의 복사본을 유지할 수 없습니다. 먼저 프로젝트를 별도의 폴더로 옮기세요

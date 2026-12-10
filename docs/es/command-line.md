@@ -84,18 +84,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   sí, `get_template`, `set_template_parameter`, `set_template_formula` y `set_page
   --condition` la cambian ([plantillas de proyecto](features/schematic.md#plantillas-de-proyecto)).
 - **Ajustes del usuario**: `project.identity` es el nombre escrito como creador de un
-  proyecto nuevo, como autor de una revisión nueva y, mientras ningún usuario del
-  servidor de proyectos tenga la sesión iniciada, de los comentarios, marcas y
-  aprobaciones, en lugar del nombre de la cuenta o del creador del proyecto (un usuario
-  con la sesión iniciada en el servidor de proyectos firma siempre con el nombre que el
-  servidor conoce); `project.undo_steps` los pasos de deshacer que se guardan (200 sin
-  valor, de 1 a 10.000, también por proyecto) y `project.recent_projects` las entradas
-  de la lista de proyectos recientes (12 sin valor, de 0 a 100). Los valores fuera del
-  rango se rechazan. Son ajustes de los niveles de abajo: `set_setting_level --level
-  user --key identity --value "J. Doe"` guarda uno para cada proyecto, y *Ajustes ›
-  General* del editor escribe el mismo archivo. `project.identity` y
-  `project.recent_projects` son ajustes de este equipo: solo cuentan los niveles usuario,
-  puesto de trabajo y empresa, y `set_setting` los rechaza para el proyecto.
+  proyecto nuevo, como autor de una revisión nueva y de los comentarios, marcas y
+  aprobaciones, y el nombre que se compara con los aprobadores, mientras no se conozca
+  ningún nombre del servidor de proyectos: un nombre que el servidor conoce (el llamante
+  que nombra un servidor detrás de Cloudflare Access, el usuario con la sesión iniciada,
+  un nombre de usuario escrito para el servidor) firma primero, luego `project.identity`,
+  luego el nombre de la cuenta o el creador del proyecto. Una plantilla abierta para
+  editarla no la firma nadie. `project.undo_steps` son los pasos de deshacer que se
+  guardan (200 sin valor, de 1 a 10.000, también por proyecto): un límite nuevo se
+  aplica en el cambio siguiente y cuando se cambia el ajuste, deshacer y rehacer no
+  descartan ningún paso. `project.recent_projects` son las entradas no fijadas de la
+  lista de proyectos recientes (12 sin valor, de 0 a 100); mientras un archivo de
+  ajustes no se pueda leer, la lista no se acorta. Los valores fuera del rango se
+  rechazan al fijarlos (también en `import_settings`); en un archivo de ajustes se
+  llevan al rango, con una nota, y un número entero escrito como `50.0` se lee como
+  `50`. Son ajustes de los niveles de abajo: `set_setting_level --level user --key
+  identity --value "J. Doe"` guarda uno para cada proyecto, y *Ajustes › General* del
+  editor escribe el mismo archivo. `project.identity` y `project.recent_projects` son
+  ajustes de este equipo: `set_setting` los rechaza para el proyecto y
+  `set_project_defaults` los nombra en `skipped` con el motivo. `project.identity` solo
+  se lee del archivo de ajustes del usuario: un archivo de la empresa o del puesto de
+  trabajo que lo contenga recibe una nota, y `set_setting_level` lo rechaza allí. El
+  editor muestra al iniciar las notas de la lectura de los archivos de ajustes.
 - **Niveles de ajustes**: un ajuste resulta del valor predeterminado del
   programa, la empresa, el puesto de trabajo, el usuario y el proyecto; prevalece el nivel
   más específico. `list_settings` lista los ajustes con su valor y el nivel del que

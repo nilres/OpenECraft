@@ -74,7 +74,23 @@ pub fn remember(list: &mut Vec<Recent>, path: &str, date: &str) {
     list.retain(|r| r.path != path);
     let at = list.iter().take_while(|r| r.pinned).count();
     list.insert(at, Recent { path: path.to_string(), date: date.to_string(), pinned: false });
-    keep(list, openecraft_core::settings::recent_projects());
+    keep(list, kept());
+}
+
+/// The unpinned projects the list keeps: the setting `project.recent_projects`, but none
+/// dropped while a settings file could not be read (its default may stand in for it).
+pub fn kept() -> usize {
+    if openecraft_core::settings::all_read() { openecraft_core::settings::recent_projects() } else { usize::MAX }
+}
+
+/// The projects shown: the pinned ones and the first unpinned ones the setting asks for.
+pub fn shown(list: &[Recent]) -> impl Iterator<Item = &Recent> {
+    let most = openecraft_core::settings::recent_projects();
+    let mut unpinned = 0;
+    list.iter().filter(move |r| {
+        unpinned += usize::from(!r.pinned);
+        r.pinned || unpinned <= most
+    })
 }
 
 /// Keeps the pinned projects and the first `kept` unpinned ones.
@@ -113,14 +129,14 @@ pub const KEY: &str = "recent_projects_v2";
 
 /// The list as stored: the one of [`KEY`] (`list`) with the projects an older version
 /// added to its own list (`older`) since at the top of the unpinned ones, in the order of
-/// the older list (it opened them last), the oldest unpinned ones beyond the setting left
-/// out; without the first the older one.
+/// the older list (it opened them last), nothing left out (a settings file that could not
+/// be read must not shorten it: [`shown`] limits what is shown); without the first the
+/// older one.
 pub fn load(list: Option<Vec<Recent>>, older: Option<Vec<Recent>>) -> Vec<Recent> {
     let mut list = read(list.unwrap_or_default());
     let added: Vec<Recent> = older.unwrap_or_default().into_iter().filter(|r| !list.iter().any(|l| l.path == r.path)).collect();
     let at = list.iter().take_while(|r| r.pinned).count();
     list.splice(at..at, added.into_iter().map(|r| Recent { pinned: false, ..r }));
-    keep(&mut list, openecraft_core::settings::recent_projects());
     list
 }
 

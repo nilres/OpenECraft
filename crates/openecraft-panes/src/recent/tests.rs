@@ -109,3 +109,15 @@ fn the_setting_of_the_recent_projects_limits_the_unpinned_ones() {
     keep(&mut list, 0);
     assert_eq!(list.len(), 1, "pinned projects stay");
 }
+
+#[test]
+fn a_settings_file_not_read_cuts_no_recent_project() {
+    let list: Vec<Recent> = (0..30).map(|i| Recent { path: format!("p{i}.oec"), date: "2026-12-01".into(), pinned: false }).collect();
+    assert_eq!(load(Some(list.clone()), None).len(), 30, "loading cuts nothing");
+    assert_eq!(shown(&list).count(), KEPT);
+    openecraft_core::settings::set_all_read(false);
+    let mut kept = list.clone();
+    remember(&mut kept, "new.oec", "2026-12-02");
+    openecraft_core::settings::set_all_read(true);
+    assert_eq!(kept.len(), 31);
+}

@@ -20,7 +20,7 @@ Applies a structure template: the aspects of the pages, its identifiers and the 
 Approves a user who registered on the parts server, so that they can sign in (administrators only)	部品サーバーに登録したユーザーを承認し、サインインできるようにします (管理者のみ)
 Archive file (.oecz)	アーカイブファイル (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	デバイスに部品を割り当てます (プロジェクト、組み込みカタログ、または部品サーバーから)
-Author of comments without one (default: the identity of the settings, else the user name)	作成者のないコメントの作成者（既定：設定の ID、それ以外はユーザー名）
+Author of comments without one (default: the setting project.identity, else the user name)	作成者のないコメントの作成者 (既定: 設定 project.identity、なければユーザー名)
 AutomationML file	AutomationML ファイル
 CSV content instead of a file	ファイルの代わりの CSV の内容
 CSV file	CSV ファイル

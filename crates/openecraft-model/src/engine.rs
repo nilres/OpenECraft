@@ -47,21 +47,18 @@ impl Engine {
         self
     }
 
-    /// Changes the most undo and redo steps kept per client; steps beyond it are dropped
-    /// now, those furthest from the current state first.
+    /// Changes the most undo steps kept per client from the next recorded step on; the
+    /// steps there are now stay until then ([`Engine::trim`]).
     pub fn set_limit(&mut self, steps: usize) {
         self.limit = steps;
         self.log.limit = steps.saturating_mul(2);
-        for stack in self.undo.values_mut().chain(self.redo.values_mut()) {
-            cap(stack, steps);
-        }
     }
 
-    /// Keeps at most `steps` undo and redo steps of `client` (`History` keeps one step
-    /// beyond its own limit in the engine until it knows whether the next change joins
-    /// the last step).
+    /// Keeps at most `steps` undo steps of `client`, the oldest dropped; its redo steps
+    /// stay (`History` keeps one step beyond its own limit in the engine until it knows
+    /// whether the next change joins the last step).
     pub fn trim(&mut self, client: ClientId, steps: usize) {
-        for stack in [self.undo.get_mut(&client), self.redo.get_mut(&client)].into_iter().flatten() {
+        if let Some(stack) = self.undo.get_mut(&client) {
             cap(stack, steps);
         }
     }
@@ -189,9 +186,7 @@ impl Engine {
         inv.time_ms = time_ms;
         self.run(&inv)?;
         self.undo.get_mut(&client).and_then(Vec::pop);
-        let redo = self.redo.entry(client).or_default();
-        redo.push(txn);
-        cap(redo, self.limit);
+        self.redo.entry(client).or_default().push(txn);
         Ok(Some(self.log.push(Kind::Undo, inv)))
     }
 
@@ -201,9 +196,7 @@ impl Engine {
         again.time_ms = time_ms;
         self.run(&again)?;
         self.redo.get_mut(&client).and_then(Vec::pop);
-        let undo = self.undo.entry(client).or_default();
-        undo.push(txn);
-        cap(undo, self.limit);
+        self.undo.entry(client).or_default().push(txn);
         Ok(Some(self.log.push(Kind::Redo, again)))
     }
 
@@ -271,8 +264,7 @@ impl Engine {
     }
 }
 
-/// Drops the oldest entries of an undo or redo stack beyond `steps` (index 0 lies furthest
-/// from the current state).
+/// Drops the oldest entries of an undo stack beyond `steps`.
 fn cap<T>(stack: &mut Vec<T>, steps: usize) {
     let over = stack.len().saturating_sub(steps);
     stack.drain(..over);
