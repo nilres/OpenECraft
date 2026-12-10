@@ -65,8 +65,7 @@ const TAKEN_ON_PURPOSE: &[&str] = &[
 #[test]
 fn a_new_alias_takes_no_translated_title_of_another_command() {
     let taken: Vec<String> = ALIASES.iter().filter(|(a, _)| !TAKEN_ON_PURPOSE.contains(a)).flat_map(|(a, c)| titles_taken(a, *c)).collect();
-    assert!(taken.is_empty(), "{}", taken.join("
-"));
+    assert!(taken.is_empty(), "{}", taken.join("\n"));
     // `pie` for the sector would take the T-junction of Spanish and Romanian.
     let pie = titles_taken("pie", Cmd::SectorTool);
     assert!(pie.contains(&"pie es t_junction".to_string()) && pie.contains(&"pie ro t_junction".to_string()), "{pie:?}");
