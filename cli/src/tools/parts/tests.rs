@@ -665,3 +665,52 @@ fn a_catalog_of_many_small_parts_is_imported_with_few_requests() {
     assert_eq!(count("/attachments"), 300);
     assert_eq!(requests.len(), 302);
 }
+
+#[test]
+fn the_parts_of_a_project_folder_are_searched_through_its_index() {
+    let dir = temp_dir("parts-index");
+    let manifest = dir.join("plant.oecproj");
+    let mut s = crate::testing::session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    s.legacy_mut().unwrap().parts.extend([part("ACME.CB-16", "Breakers"), part("ACME.Relay-24", "Relays")]);
+    run(&mut s, "save_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let mut s = crate::testing::session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let search = |s: &mut Session, query: &str| run(s, "parts_search", json!({ "local": true, "query": query, "full": true })).unwrap();
+    let index = dir.join(".cache/parts-index.json");
+    let hits = search(&mut s, "acme breakers");
+    assert!(index.is_file());
+    assert_eq!(hits["parts"].as_array().unwrap().iter().map(|p| p["number"].as_str().unwrap()).collect::<Vec<_>>(), ["ACME.CB-16"]);
+    let all = search(&mut s, "");
+    std::fs::remove_file(&index).unwrap();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    assert_eq!(search(&mut s, ""), all);
+    assert!(!index.is_file(), "a search without words needs no index");
+    assert_eq!(search(&mut s, "acme breakers"), hits);
+    assert!(index.is_file(), "rebuilt");
+    // An edit not written yet is searched without the index.
+    s.legacy_mut().unwrap().parts.iter_mut().find(|p| p.number == "ACME.Relay-24").unwrap().group = "Wombat relays".into();
+    assert_eq!(search(&mut s, "wombat")["total"], 1);
+}
+
+#[test]
+fn a_part_file_another_program_changed_is_searched_as_the_open_project_holds_it() {
+    let dir = temp_dir("parts-index-foreign");
+    let manifest = dir.join("plant.oecproj");
+    let mut s = crate::testing::session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    s.legacy_mut().unwrap().parts.extend([part("ACME.CB-16", "Breakers"), part("ACME.Relay-24", "Relays")]);
+    run(&mut s, "save_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let mut s = crate::testing::session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    // Another program (a pull) changes the part file behind the open session, before the
+    // first search reads the index.
+    let mut theirs = openecraft_core::store::ProjectFolderStore::open(&manifest).unwrap().peek().unwrap().project;
+    theirs.parts.iter_mut().find(|p| p.number == "ACME.CB-16").unwrap().group = "Kiwis".into();
+    openecraft_core::store::ProjectFolderStore::save_to(&manifest, &theirs).unwrap();
+    let numbers = |hits: Value| hits["parts"].as_array().unwrap().iter().map(|p| p["number"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let search = |s: &mut Session, query: &str| run(s, "parts_search", json!({ "local": true, "query": query })).unwrap();
+    assert_eq!(numbers(search(&mut s, "acme breakers")), ["ACME.CB-16"], "the old text, as the session holds it");
+    assert!(numbers(search(&mut s, "kiwis")).is_empty());
+    assert!(dir.join(".cache/parts-index.json").is_file());
+}

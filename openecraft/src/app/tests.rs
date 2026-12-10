@@ -273,13 +273,13 @@ fn a_stored_copy_that_cannot_be_read_and_its_file_are_kept_until_the_project_cha
 
 #[test]
 fn a_split_project_of_a_newer_format_is_not_reopened_at_start() {
-    use openecraft_core::model::FORMAT;
+    use openecraft_core::model::NEWEST_FORMAT;
     let dir = std::env::temp_dir().join(format!("openecraft-app-newer-split-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&dir);
     let index = dir.join("plant.oecp");
     openecraft_core::store::FolderStore::create(&index, &Project::default()).unwrap();
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (FORMAT + 1).into();
+    file["project"]["format"] = (NEWEST_FORMAT + 1).into();
     std::fs::write(&index, serde_json::to_vec(&file).unwrap()).unwrap();
     let mut storage = Memory::default();
     storage.set_string("project_packed", openecraft_core::archive::pack(&Project::default()));

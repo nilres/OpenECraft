@@ -208,12 +208,19 @@ impl Probe {
 /// a drag that cannot be dropped.
 pub type Outcome = Result<Option<String>, String>;
 
+/// What a description of a drop depends on: the project of the list, what is dragged,
+/// where in the list it is dropped and the window of another project under the pointer.
+pub type DropKey = (u32, Dragged, Option<DropAt>, openecraft_shell::projects::PageDrop);
+
 /// The drag of the page list between frames: the last target and its description,
 /// and the section the drag is held over.
 #[derive(Default)]
 pub struct DragState {
-    pub described: Option<(Dragged, Option<DropAt>, Outcome)>,
+    pub described: Option<(DropKey, Outcome)>,
     pub hold: Option<(u64, f64)>,
+    /// Where the pointer was last seen on the screen: a page released outside the window
+    /// is copied into the project of the window under it.
+    pub screen: Option<egui::Pos2>,
 }
 
 /// After this time over a collapsed section it opens.
