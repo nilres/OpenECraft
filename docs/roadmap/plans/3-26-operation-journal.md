@@ -45,7 +45,8 @@ costs what changed, not what the project holds.
 Plant A/
   journal/                       local, not in git
     12-2026-12-03-a1b2.jsonl     the open segment: one transaction per line
-    folded.json                  last folded sequence number and the hashes of the files it produced
+    folded.json                  the hashes of the files the last fold produced
+    seq.json                     the last folded sequence number
   history/                       committed to git
     12/2026-12-03-a1b2.jsonl     folded transactions of client 12 in one editing session on one day (UTC)
 ```
@@ -55,13 +56,17 @@ Plant A/
 One line per transaction, JSON, appended by a writer thread and handed to the operating system per transaction ([decision 1](#decisions-2026-12-03)):
 
 ```json
-{"v": 1, "seq": 4711, "client": "12", "session": "a1b2", "time": "2026-12-03T14:05:09.120Z", "front_end": "editor", "command": "move_symbol", "ops": [{"set": {"id": "12.88", "prop": "pos", "old": [100, 80], "new": [120, 80]}}]}
+{"v":1,"seq":4711,"client":"12","session":"a1b2","time":"2026-12-03T14:05:09.120Z","front_end":"editor","command":"move_symbol","ops":[{"typed":{"set_prop":{"object":13194139533400,"page":13194139533313,"prop":"symbol_pos","before":{"pos":{"x":100.0,"y":80.0}},"after":{"pos":{"x":120.0,"y":80.0}}}}}]}
 ```
+
+Amended with PR 1: an op is the engine's typed op (`{"typed": …}`), `"replace_project"`, or the names of the
+fields an op set whole (`{"fields": ["pages"]}`); the folded number is in `journal/seq.json`, not in
+`folded.json`, which builds before the journal rewrite on every save without it.
 
 - **Version:** `v` is the version of the operation format; old lines are upgraded when read
   ([versions.md](../../architecture/versions.md)).
 - **Sequence number:** the writer's own, one counter for every client the writer orders (alone, host or server),
-  never restarted: it continues from `folded.json` and the journal on open, and a replacement of the project folds
+  never restarted: it continues from `journal/seq.json` and the journal on open, and a replacement of the project folds
   first and starts a new segment. It is not the undo log's number. With `session` it gives the order of all clients'
   operations in the history.
 - **Final values:** an op holds the new value (and the old one for undo and history), never a delta. A replay
@@ -86,7 +91,9 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
   those files are written, through the save journal. `Changeset::between` is no longer needed for saves.
 - Before writing, the writer checks that each file still has the hash it had when read; a file changed by someone
   else is merged first ([decision 4](#decisions-2026-12-03)).
-- The same atomic save writes `journal/folded.json`: the last folded sequence number and the BLAKE3 hashes of the
+- The same atomic save writes `journal/folded.json` with the BLAKE3 hashes of the files, and `journal/seq.json`
+  with the last folded sequence number, before the folded lines are dropped (amended with PR 1: older builds
+  rewrite `folded.json` without the number); the hashes are those of the
   files (BLAKE3 since [plan 3.27](3-27-open-cache.md) PR 1, with the SHA-256 hashes beside them for older builds).
 - **Durable order:** the new files and the save journal are flushed to the disk, then renamed into place, then the
   folder is flushed (`FlushFileBuffers` on Windows); only then are the history lines appended and the folded lines
@@ -104,7 +111,7 @@ One line per transaction, JSON, appended by a writer thread and handed to the op
 ### Opening and replay
 
 1. Read `folded.json`. If the files still have the hashes it names (checked through the open cache's folder
-   listing), replay the journal lines after its sequence number.
+   listing), replay the journal lines after the sequence number of `seq.json`.
 2. If files changed meanwhile (a `git pull`, a branch switch, an agent's edit), replay through the engine: an op whose
    `old` value no longer matches is `Stale`. Stale ops that touch different properties are merged; the rest are shown
    per object and property and the user decides.
@@ -154,7 +161,7 @@ lines as changed fields, write errors kept in memory. Tests: lines round-trip, a
 thread never blocks on a slow writer, the sequence continues after a reopen and a replacement, an operation for which `TypedOp::is_whole_objects` holds writes
 only its field names, a full disk turns the editor read-only and loses nothing.
 
-**PR 2 (M). Fold from operations.** Objects touched → files, the fold through the save journal with `folded.json`,
+**PR 2 (M). Fold from operations.** Objects touched → files, the fold through the save journal with `folded.json` and `seq.json`,
 the durable order and the retried renames, the fold times of decision 2, the check for foreign changes of decision
 4. Tests: a fold writes only touched files, equal files to a full save, a kill in the middle of a fold, continuous
 editing folds within 10 s, a file changed by another program is merged, not overwritten, a rename refused twice

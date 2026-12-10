@@ -57,6 +57,7 @@ Accuracy	Přesnost
 Accuracy class	Třída přesnosti
 Activate option {} first: it hides content of these pages	Nejprve aktivujte volbu {}: skrývá obsah těchto stránek
 Activate option {} in the subproject first	Nejprve aktivujte volbu {} v podprojektu
+Activate option {} in the target project first	Nejprve aktivujte volbu {} v cílovém projektu
 Actuated by	Ovládáno
 Actuation	Ovládání
 Actuator type	Typ ovladače
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Přepínač, ovládaný kladičkou
 Check valve	Zpětný ventil
 Checked	Zkontrolováno
 Checked by	Zkontroloval
+Choose the objects to copy	Vyberte objekty ke zkopírování
 Choose the pages of the subproject	Vyberte stránky podprojektu
+Choose the pages to copy	Vyberte stránky ke zkopírování
 Circuit breaker (single-line)	Jistič (jednopólové zobrazení)
 Circuit breaker 1-pole	Jistič 1pólový
 Circuit breaker 1-pole (NFPA)	Jistič 1pólový (NFPA)
@@ -264,6 +267,8 @@ Circuit diagrams	Schémata zapojení
 Circuits, protective devices, switches and terminals labelled	Obvody, jisticí přístroje, spínače a svorky označeny
 Circular milling	Kruhové frézování
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Třídy vydání z roku 2019 podle vlastní funkce: -KF1 relé, -QA1 stykač, -SJ1 tlačítko
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Číslo klienta {} je na této straně přiřazeno počítači {} a na druhé počítači {}: kopie jedné z těchto dvou větví musí před sloučením spustit resolve_client_clash
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Číslo klienta {} této pracovní kopie bylo při řešení kolize opuštěno: otevřete projekt znovu
 Clip / snap-on	Svorka / nacvaknutí
 Clockwise	Chod vpravo
 Cloud	Oblak
@@ -272,6 +277,7 @@ Clutch (electromagnetic)	Spojka (elektromagnetická)
 Coil and timing	Cívka a časování
 Coil voltage type	Druh napětí cívky
 Coils / Relays	Cívky / relé
+Coils and contacts	Cívky a kontakty
 Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
 Collision	Kolize
 Column Segment is missing	Chybí sloupec Segment
@@ -349,6 +355,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Měděná přípo
 Copper bar {}: {} mm are too thick for {}	Měděná přípojnice {}: {} mm je příliš silná pro {}
 Copper bar {}: {} segments need {} bends	Měděná přípojnice {}: {} úseků vyžaduje {} ohybů
 Copper-bonded steel	Poměděná ocel
+Copy ({}) of the archive of {}	Kopie ({}) archivu z {}
+Copy ({}) of the archive of {}: {}	Kopie ({}) archivu z {}: {}
 Core {} occurs more than once on cable {}	Žíla {} se na kabelu {} vyskytuje více než jednou
 Cores used	Použité žíly
 Cores × cross-section	Žíly × průřez
@@ -406,6 +414,7 @@ Data sheet	Katalogový list
 Date of the approval of the last revision	Datum schválení poslední revize
 Date of the last revision	Datum poslední revize
 Default {} ({})	Výchozí {} ({})
+Definition	Definice
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
@@ -561,10 +570,14 @@ Energy	Energie
 Energy limitation class	Třída omezení energie
 Engineered	Projektováno
 Engineering unit	Fyzikální jednotka
+Entire project	Celý projekt
+Entire project without reports	Celý projekt bez výkazů
 Environment	Prostředí
 Equipment accessible for operation, inspection and maintenance	Zařízení přístupná pro obsluhu, kontrolu a údržbu
 Equipment and protective measures suit the external influences	Zařízení a ochranná opatření odpovídají vnějším vlivům
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Ochranné vodiče zařízení musí být zelené (NFPA 79, 13.2.2)
+Every page and all data of the project	Všechny stránky a všechna data projektu
+Every page but the report pages; the report blocks stay to generate them again	Všechny stránky kromě stránek výkazů; bloky výkazů zůstanou, aby je bylo možné znovu vygenerovat
 Excel workbook	Sešit Excel
 Exhaust {} open to the atmosphere (no silencer)	Odfuk {} otevřený do atmosféry (bez tlumiče hluku)
 Explosion protection marking	Značení ochrany proti výbuchu
@@ -731,6 +744,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelový svaze
 Harnesses and cable accessories bound to the device of their tag	Kabelové svazky a příslušenství kabelů svázány s přístrojem svého označení
 Harnesses in 3D (SolidCraft)	Svazky vodičů ve 3D (SolidCraft)
 Hazardous area zone	Zóna s nebezpečím výbuchu
+Header data and interactive pages	Data záhlaví a interaktivní stránky
+Header data only	Pouze data záhlaví
 Heat exchanger	Výměník tepla
 Heater	Topné těleso
 Heating (W)	Topení (W)
@@ -824,6 +839,7 @@ Inspection and test report: data	Revizní zpráva: údaje
 Inspection and test report: summary	Revizní zpráva: souhrn
 Installation altitude	Nadmořská výška instalace
 Installation date	Datum instalace
+Installation device	Instalační přístroj
 Installation devices	Instalační přístroje
 Installation method	Způsob uložení
 Installation of {}	Instalace {}
@@ -857,6 +873,7 @@ Isolating and switching devices in the right places	Odpojovací a spínací př�
 Item	Prvek
 Item ID	ID položky
 Items	Prvky
+Items from standards further down the list	Položky z norem níže v seznamu
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Propojky
@@ -998,6 +1015,7 @@ Measuring range start	Začátek měřicího rozsahu
 Measuring transducer	Převodník
 Mechanical data	Mechanické údaje
 Mechanical endurance (operating cycles)	Mechanická životnost (spínací cykly)
+Mechanics and panel layout	Mechanika a uspořádání rozváděče
 Medium temperature range	Rozsah teploty média
 Medium voltage	Vysoké napětí
 Medium voltage switchgear	Rozváděč vysokého napětí
@@ -1062,6 +1080,7 @@ Motor starter star-delta	Spouštění motoru hvězda-trojúhelník
 Motor, electronically commutated (brushless DC)	Motor, elektronicky komutovaný (bezkartáčový DC)
 Motors	Motory
 Motors / Loads	Motory / zátěže
+Motors and drives	Motory a pohony
 Mounting arrangement	Konstrukční provedení
 Mounting clearance	Montážní odstup
 Mounting diameter	Montážní průměr
@@ -1109,6 +1128,7 @@ Neutral and protective conductors identified	Nulové a ochranné vodiče označe
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Střední vodiče musí být světle modré (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nový vlastní bod prohlídky
 Nibbling	Prostřihování
+No client number is left for this working copy	Pro tuto pracovní kopii nezbývá žádné číslo klienta
 No connection {}	Žádné spojení {}
 No core {} on cable {}	Žádná žíla {} na kabelu {}
 No devices to add to the single-line diagram	Žádné přístroje k přidání do jednopólového schématu
@@ -1119,7 +1139,6 @@ No known column in the header row	V záhlaví není žádný známý sloupec
 No layer {}	Žádná vrstva {}
 No option {}	Žádná volba {}
 No page or page item with id {}	Žádná stránka ani prvek stránky s ID {}
-No page with id {}	Žádná stránka s ID {}
 No pin {} on plug {}	Žádný pin {} na konektoru {}
 No plugs	Žádné konektory
 No reference drawing {} on the page	Žádný referenční výkres {} na stránce
@@ -1178,6 +1197,7 @@ Number of switch positions	Počet spínacích poloh
 Number of symbols	Počet symbolů
 Numbers (1, 2, 3)	Čísla (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nevyhovuje nebo Nehodí se
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekty se kopírují pouze na stránku schématu, přehledu nebo grafiky; stránka {} není žádnou z nich
 Ohm	Ohm
 Ohmmeter	Ohmmetr
 Oil resistant	Odolný proti oleji
@@ -1282,7 +1302,6 @@ Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
 Page name	Název stránky
 Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
-Page name {} is used more than once: cross references are ambiguous	Název stránky {} je použit vícekrát: křížové odkazy jsou nejednoznačné
 Page number	Číslo stránky
 Page order	Pořadí stránek
 Page property of the property database (by key)	Vlastnost stránky z databáze vlastností (podle klíče)
@@ -1290,10 +1309,12 @@ Page structure (=A1+CAB1)	Struktura stránky (=A1+CAB1)
 Page {} has no single-line symbols	Stránka {} nemá žádné jednopólové symboly
 Page {} is locked	Stránka {} je uzamčena
 Page {} is out in subproject {}: insert or discard the subproject first	Stránka {} je vyjmuta do podprojektu {}: nejprve podprojekt vložte zpět nebo jej zahoďte
+Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
+Page {}: pages of the panel layout and of buildings stay in their project	Stránka {}: stránky rozvržení rozváděče a budov zůstávají ve svém projektu
 Page {}: unknown symbol {}	Stránka {}: neznámý symbol {}
 Pages of subproject {} cannot be taken out again	Stránky podprojektu {} nelze znovu vyčlenit
 Panel 1	Rozváděč 1
@@ -1308,12 +1329,14 @@ Panel layout in 3D (glTF)	Rozvržení rozváděče ve 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Rozvržení rozváděče ve 3D pro FreeCAD (makro)
 Panel layout settings	Nastavení rozvržení rozváděče
 Panel legend	Legenda rozváděče
+Paper size	Formát papíru
 Parallel to the roof on roof hooks	Rovnoběžně se střechou na střešních hácích
 Part accessories	Příslušenství dílů
 Part description	Popis artiklu
 Part differs	Artikl se liší
 Part note	Poznámka k artiklu
 Part numbers	Čísla artiklů
+Part numbers that differ only in case	Čísla artiklů lišící se jen velikostí písmen
 Part {} is {} in the PLM system (used by {})	Artikl {} je v systému PLM ve stavu {} (používá {})
 Partial	Částečně
 Partition {}	Přepážka {}
@@ -1354,6 +1377,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastová skříň
 Plate {}	Deska {}
+Plot frame {} comes from standard {}, further down the list than {}	Rámeček výkresu {} pochází z normy {}, níže v seznamu než {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Konektory s jejich díly: senzor na M12 a ventil na M8, ventilátor a jeho termostat na leteckých konektorech GX16 a GX12, bzučák na D-sub 9 a ovládací panel na plochém kabelu mezi dvěma konektory IDC; okno konektorů ukazuje zapojení každého konektoru na jeho čelních stranách s barvami vodičů a žil.
 Plug data of {} without pins	Data konektoru {} bez kolíků
 Plug female socket	Zdířka konektoru
@@ -1446,6 +1470,7 @@ Program default	Výchozí hodnota programu
 Project description	Popis projektu
 Project description on one line	Popis projektu na jednom řádku
 Project number	Číslo projektu
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Vlastnosti projektu, nastavení, formuláře, symboly a artikly; jedna prázdná stránka, žádné přístroje ani kabely
 Project property of the property database (by key)	Vlastnost projektu z databáze vlastností (podle klíče)
 Project revision	Revize projektu
 Project symbols	Symboly projektu
@@ -1549,6 +1574,8 @@ Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
+Report form	Formulář výkazu
+Report kind	Druh výkazu
 Report pages	Stránky výkazů
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
 Residual current device	Proudový chránič
@@ -1786,9 +1813,11 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ident
 Structure identifiers	Identifikátory struktury
 Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko
+Subgroup	Podskupina
 Subnet mask	Maska podsítě
 Subproject {} is already out	Podprojekt {} je již vyčleněn
 Subproject {} is being edited outside (since {})	Podprojekt {} se upravuje externě (od {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Dílčí projekt {} je vyjmut s ID kolidujícího čísla klienta: nejprve jej vložte, pak vyřešte kolizi
 Subproject {} was not taken out of this project	Podprojekt {} nebyl vyčleněn z tohoto projektu
 Subproject {}: {} of its pages no longer exist	Podprojekt {}: {} jeho stránek již neexistuje
 Substation 1	Transformovna 1
@@ -1863,6 +1892,7 @@ Termination (from)	Zakončení (od)
 Termination (to)	Zakončení (do)
 Text file	Textový soubor
 Texts of symbols that show a parameter of the placed symbol	Texty symbolů, které zobrazují parametr umístěného symbolu
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {} pochází z normy {}: chcete-li změnit makro projektu, odeberte je z normy nebo odeberte normu ze seznamu
 The DXF file contains nothing that can be imported	Soubor DXF neobsahuje nic, co by bylo možné importovat
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD neobsahuje žádné přístroje z OpenECraft (objekty s vlastností OEC_Tag)
 The KiCad symbol library has no symbols	Knihovna symbolů KiCad neobsahuje žádné symboly
@@ -1884,6 +1914,7 @@ The cable of {} needs at least {} cores	Kabel {} potřebuje alespoň {} žil
 The change would change what {} stands for in another element	Změna by změnila význam {} v jiném prvku
 The codes set class by class for this project; a project template passes them on	Kódy nastavené třídu po třídě pro tento projekt; šablona projektu je předává dál
 The comment does not end	Komentář není ukončen
+The computer ID does not belong to project {}	ID počítače nepatří k projektu {}
 The configuration is not a JSON object	Konfigurace není objekt JSON
 The connection point at {} has no name.	Přípojný bod na {} nemá název.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Dopravník po prvním uvolnění: uvolněná a uzamčená revize, od té doby označené změny, komentáře z kontroly s červenými značkami, žádost o změnu, revize B ve schvalovacím procesu a základní stav k porovnání.
@@ -1915,13 +1946,20 @@ The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Seznam sítí neobsahuje žádné konektory (reference J, P, X, CN, TB): uveďte součástky, jejichž piny jsou přípojkami desky
 The next free id is already in use	Další volné ID je již použito
+The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
+The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
 The page needs a number	Stránka potřebuje číslo
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Stránka {} je plná: další přepínač jeho střídavého zapojení musí být nakreslen na stejné stránce
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Šablona stránky {} pochází z normy {}: chcete-li změnit šablonu projektu, odeberte ji z normy nebo odeberte normu ze seznamu
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Stránky kreslené ručně s jejich přístroji; žádné stránky výkazů, vrtací obrazce ani pohledy modelu
 The pages were changed after the submission; submit the revision again	Stránky byly po předložení změněny; předložte revizi znovu
+The part numbers {} differ only in case	Čísla artiklů {} se liší jen velikostí písmen
 The plot boundary crosses itself	Hranice pozemku protíná sama sebe
 The plot boundary encloses no area	Hranice pozemku neohraničuje žádnou plochu
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Hranice pozemku není mnohoúhelník: protíná sama sebe nebo má méně než tři rohy
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Rámeček výkresu {} pochází z normy {}: chcete-li změnit rámeček projektu, odeberte jej z normy nebo odeberte normu ze seznamu
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabulka stylů tisku pochází z normy {}: chcete-li změnit tabulku projektu, odeberte ji z normy nebo odeberte normu ze seznamu
 The project cannot be written as files: {}	Projekt nelze zapsat jako soubory: {}
 The project file {} is missing	Soubor projektu {} chybí
 The project folder holds a backup of {}: {}	Složka projektu obsahuje zálohu z {}: {}
@@ -1929,6 +1967,9 @@ The project folder is too large for the daily backup (more than {} MB)	Složka p
 The project has no panel layout	Projekt nemá rozvržení rozváděče
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt je ve formátu souboru {}, zapsaném novější verzí OpenECraft; tato verze ({}) otevírá formáty souborů do {}. Aktualizujte OpenECraft, abyste jej mohli otevřít.
 The project is in the older file format {}: upgrade it first	Projekt je ve starším formátu souboru {}: nejprve jej převeďte
+The project name must not contain these characters: {}	Název projektu nesmí obsahovat tyto znaky: {}
+The project name must not end in a dot or a space	Název projektu nesmí končit tečkou ani mezerou
+The project name must not start with a dot	Název projektu nesmí začínat tečkou
 The project was written by a newer version (file layout {})	Projekt byl zapsán novější verzí (rozložení souborů {})
 The property needs a name	Vlastnost potřebuje název
 The protective measure is SELV, PELV, electrical separation or none, not {}	Ochranné opatření je SELV, PELV, elektrické oddělení nebo žádné, ne {}
@@ -1962,6 +2003,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Teploměr / pyrometr
+This computer has no ID in the project	Tento počítač nemá v projektu ID
+This computer is registered in the client table of neither side	Tento počítač není zapsán v tabulce klientů ani jedné strany
 This format needs a page	Tento formát vyžaduje stránku
 This is subproject {} of {}	Toto je podprojekt {} projektu {}
 This project is not a subproject	Tento projekt není podprojekt
@@ -2000,6 +2043,7 @@ Total price	Celková cena
 Total weight	Celková hmotnost
 Touch sensor, 2-wire	Dotykový senzor, 2vodičový
 Touch sensor, 3-wire	Dotykový senzor, 3vodičový
+Trade	Obor
 Transformation ratio	Převod
 Transformer (single-line)	Transformátor (jednopólové zobrazení)
 Transformer 1	Transformátor 1
@@ -2056,6 +2100,7 @@ Unexpected {}	Neočekávané: {}
 Unit of measurement	Měrná jednotka
 Unit price	Jednotková cena
 Unknown cable {}	Neznámý kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Neznámý rozsah kopie {}: zadejte full, without_reports, header nebo interactive
 Unknown function {}	Neznámá funkce {}
 Unknown function {} in the formula	Neznámá funkce {} ve vzorci
 Unknown job {}	Neznámá zakázka {}
@@ -2281,6 +2326,7 @@ yellow	žlutá
 {} does not take these values	{} tyto hodnoty nepřijímá
 {} does not take {} and {}	{} nepřijímá {} a {}
 {} duplicate ids renumbered	Přečíslováno {} duplicitních ID
+{} exists already: nothing was written over	{} již existuje: nic nebylo přepsáno
 {} expected at the end of the program	Na konci programu se očekává {}
 {} expected instead of {}	Očekává se {} místo {}
 {} fits none of the parts of {}	{} se nehodí k žádnému dílu {}
@@ -2298,12 +2344,14 @@ yellow	žlutá
 {} has no input {}	{} nemá vstup {}
 {} has nothing to manufacture	{} nemá nic k výrobě
 {} has three phases: it needs a three-phase protective device	{} má tři fáze: potřebuje třípólový ochranný přístroj
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} obsahuje konflikt sloučení gitu: dvě pracovní kopie vzaly stejné číslo klienta. Přerušte sloučení (git merge --abort), spusťte resolve_client_clash v kopii jedné ze dvou větví, proveďte commit a slučte znovu (sloučení, ne rebase: git pull --no-rebase); nastavte ovladač sloučení; ponechání jedné verze by zachovalo dvakrát použitá ID
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} obsahuje nevyřešený konflikt slučování gitu: soubor byl sloučen jako text. Převezměte jednu verzi souboru (git checkout --ours nebo --theirs) a poté před dalším slučováním nastavte slučovací ovladač pro rozdělené projekty (merge_project_file)
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} obsahuje obě strany konfliktu sloučení: vyřešte konflikt v gitu a pak projekt otevřete znovu
 {} is a built-in function definition	{} je vestavěná definice funkce
 {} is a built-in property	{} je vestavěná vlastnost
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
+{} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}

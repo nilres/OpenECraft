@@ -61,6 +61,87 @@ fn pages_from_another_project_get_free_ids() {
 }
 
 #[test]
+fn the_items_of_a_page_from_another_project_repeat_no_id() {
+    use crate::model::{ConnDef, Dimension, ImageItem, Junction, RefDrawing, Shape};
+    let mut cur = Project::default();
+    let [dim, img, conn, tee, device] = std::array::from_fn(|_| cur.new_id());
+    let pg = &mut cur.pages[0];
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: dim, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: img, ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: conn, ..Default::default() });
+    pg.junctions.push(Junction { id: tee, ..Default::default() });
+    cur.names.insert("-K1".into(), device);
+    let mut other = Project::default();
+    // A page of a fork whose items take the ids of objects of the current project.
+    let page_id = cur.pages[0].id + 500;
+    let mut page = Page::new(page_id, "2", "", crate::model::PageKind::Schematic);
+    page.graphics_mut().shapes_mut().push(Shape { id: dim, ..Default::default() });
+    page.graphics_mut().dimensions_mut().push(Dimension { id: img, ..Default::default() });
+    page.graphics_mut().images_mut().push(ImageItem { id: conn, ..Default::default() });
+    page.graphics_mut().ref_drawings_mut().push(RefDrawing { id: device, ..Default::default() });
+    page.conn_defs.push(ConnDef { id: tee, ..Default::default() });
+    page.junctions.push(Junction { id: dim, ..Default::default() });
+    other.pages.push(page);
+    take(&mut cur, &other, &Item::Page(page_id));
+    let ids = cur.object_ids();
+    let unique: BTreeSet<u64> = ids.iter().copied().collect();
+    assert_eq!(ids.len(), unique.len(), "{ids:?}");
+}
+
+#[test]
+fn items_taken_back_from_a_baseline_keep_their_ids() {
+    use crate::model::{Dimension, ImageItem, RefDrawing, Shape, TextItem};
+    let mut cur = demo_project();
+    let [text, shape, xref, dim, img] = std::array::from_fn(|_| cur.new_id());
+    let pg = &mut cur.pages[1];
+    pg.texts.push(TextItem { id: text, text: "t".into(), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: shape, ..Default::default() });
+    pg.graphics_mut().ref_drawings_mut().push(RefDrawing { id: xref, ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: dim, ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: img, ..Default::default() });
+    let base = cur.clone();
+    let pg = &mut cur.pages[1];
+    pg.texts.retain(|t| t.id != text);
+    pg.graphics_mut().shapes_mut().retain(|s| s.id != shape);
+    pg.graphics_mut().ref_drawings_mut().retain(|r| r.id != xref);
+    pg.graphics_mut().dimensions_mut().retain(|d| d.id != dim);
+    pg.graphics_mut().images_mut().retain(|i| i.id != img);
+    assert!(!diff(&cur, &base).is_empty());
+    let page = cur.pages[1].id;
+    take(&mut cur, &base, &Item::Page(page));
+    assert!(diff(&cur, &base).is_empty(), "{:?}", diff(&cur, &base));
+    let ids = crate::options::item_ids(&cur.pages[1]);
+    assert!([text, shape, xref, dim, img].iter().all(|id| ids.contains(id)), "{ids:?}");
+}
+
+#[test]
+fn a_free_id_the_taken_page_repeats_is_kept_once() {
+    use crate::model::{Shape, TextItem};
+    let repeated = |cur: &mut Project| {
+        let free = cur.new_id();
+        let mut page = Page::new(cur.pages[0].id, "1", "", crate::model::PageKind::Schematic);
+        page.texts.push(TextItem { id: free, text: "t".into(), ..Default::default() });
+        page.graphics_mut().shapes_mut().push(Shape { id: free, ..Default::default() });
+        (free, page)
+    };
+    // The page replaces one of the same id, or comes new.
+    for replace in [true, false] {
+        let mut cur = Project::default();
+        let (free, mut page) = repeated(&mut cur);
+        if !replace {
+            page.id = cur.pages[0].id + 500;
+        }
+        let id = page.id;
+        let other = Project { pages: vec![page], ..Default::default() };
+        take(&mut cur, &other, &Item::Page(id));
+        let ids = cur.object_ids();
+        let unique: BTreeSet<u64> = ids.iter().copied().collect();
+        assert_eq!(ids.len(), unique.len(), "replace {replace}: {ids:?}");
+        assert_eq!(ids.iter().filter(|i| **i == free).count(), 1, "replace {replace}");
+    }
+}
+
+#[test]
 fn page_order() {
     let base = demo_project();
     let mut cur = base.clone();
@@ -158,4 +239,17 @@ fn the_wires_of_an_older_file_are_the_same_once_taken() {
     let mut to = Project::default();
     Section::Wires.take(&mut to, &old);
     assert!(Section::Wires.same(&to, &old));
+}
+
+#[test]
+fn the_standards_are_compared_and_taken_over_as_a_whole() {
+    let a = Project::default();
+    let mut b = Project::default();
+    b.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    b.standards.order = vec!["iec".into()];
+    assert!(diff(&a, &b).iter().any(|d| d.item == Item::Section(Section::Standards)));
+    let mut to = a.clone();
+    take(&mut to, &b, &Item::Section(Section::Standards));
+    assert_eq!(to.standards, b.standards);
+    assert!(!diff(&to, &b).iter().any(|d| d.item == Item::Section(Section::Standards)));
 }

@@ -1,7 +1,7 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
-use openecraft_core::config::{self, ConfigOption, Rule};
+use openecraft_core::config;
 use openecraft_core::macros::MacroKind;
 use egui::RichText;
 pub(crate) use openecraft_panes::app::config_ui::*;
@@ -14,12 +14,19 @@ impl App {
         let problems = config::problems(&self.session.prj.configuration, &self.macro_lib);
         let generated = self.session.prj.pages.iter().filter(|p| p.generated).count();
         let mut generate = false;
-        let cfg = &mut self.session.prj.legacy_mut().configuration;
+        let mut steps = Vec::new();
+        let rules_on = self.plugins.command("add_rule").is_some() && self.plugins.command("delete_rule").is_some();
+        let mut cfg = self.session.prj.configuration.clone();
+        let shown = cfg.clone();
         ui.scope(|ui| {
+            // With the plugin switched off the whole pane is read only: its commands and its steps are one function.
+            if !rules_on {
+                ui.disable();
+                ui.label(tr_fmt!("The plugin {} is switched off", tr("Configurator")));
+            }
             ui.weak(tr("Rules insert page macros when their condition holds. Generating replaces the pages generated before; option values fill {OPTION} placeholders."));
             ui.separator();
             ui.label(RichText::new(tr("Options")).strong());
-            let mut remove_option = None;
             egui::Grid::new("cfgoptions").striped(true).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
                 for h in [tr("Name"), tr("Choices (separated by commas)"), tr("Value"), ""] {
                     ui.label(RichText::new(h).strong());
@@ -41,20 +48,16 @@ impl App {
                         });
                     }
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove_option = Some(i);
+                        steps.push(Step::RemoveOption(i, shown.options[i].name.clone()));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(i) = remove_option {
-                cfg.options.remove(i);
-            }
             if icons::text_button(ui, Icon::Plus, tr("Option")).clicked() {
-                cfg.options.push(ConfigOption { name: format!("OPTION{}", cfg.options.len() + 1), ..Default::default() });
+                steps.push(Step::AddOption);
             }
             ui.separator();
             ui.label(RichText::new(tr("Rules")).strong());
-            let mut remove_rule = None;
             egui::Grid::new("cfgrules").striped(true).num_columns(6).spacing([10.0, 4.0]).show(ui, |ui| {
                 for h in ["", tr("Page macro"), tr("Variant"), tr("Values (KEY=value; …)"), tr("Condition (OPTION=value & …)"), ""] {
                     ui.label(RichText::new(h).strong());
@@ -77,17 +80,14 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut r.values).hint_text(tr("e.g. NAME=Pump; POWER={POWER}")).desired_width(220.0));
                     ui.add(egui::TextEdit::singleline(&mut r.condition).hint_text(tr("e.g. STARTER=DOL")).desired_width(170.0));
                     if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove_rule = Some(i);
+                        steps.push(Step::RemoveRule(i, shown.rules[i].clone()));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(i) = remove_rule {
-                cfg.rules.remove(i);
-            }
             ui.horizontal(|ui| {
                 if ui.add_enabled_ui(!page_macros.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Rule"))).inner.clicked() {
-                    cfg.rules.push(Rule { macro_name: page_macros[0].0.clone(), ..Default::default() });
+                    steps.push(Step::AddRule(page_macros[0].0.clone()));
                 }
                 if page_macros.is_empty() {
                     ui.weak(tr("The macro library has no page macros (Macros › Save page as macro…)."));
@@ -102,8 +102,16 @@ impl App {
                 ui.weak(tr_fmt!("{} generated pages in the project (changes on them are replaced)", generated));
             });
         });
+        if let Err(e) = open_configuration(&mut self.session, cfg) {
+            self.notify_error(ctx, e);
+        }
+        for step in steps {
+            if let Err(e) = config_step(&mut self.session, &self.plugins, step) {
+                self.notify_error(ctx, e);
+            }
+        }
         if generate {
-            match config::generate(self.session.prj.legacy_mut(), &self.macro_lib) {
+            match generate_pages(&mut self.session, &self.macro_lib) {
                 Ok(g) => self.notify(ctx, tr_fmt!("{} pages removed, {} pages generated", g.removed, g.pages.len())),
                 Err(e) => self.notify_error(ctx, tr_fmt!("Generation failed: {}", e)),
             }
@@ -112,3 +120,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;
