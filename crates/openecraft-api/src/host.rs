@@ -82,6 +82,11 @@ impl Plugins {
                 }
             }
         }
+        // Without a project a command runs on an empty one that is thrown away: only one that
+        // reads may say it needs none, so that no change is lost without a word.
+        if let Some(c) = registry.commands.iter().find(|c| !c.needs_project && c.effect != crate::Effect::Read) {
+            return Err(tr_fmt!("Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project", info.id, c.name));
+        }
         let mut seen: Vec<(&str, &str)> = Vec::new();
         for (kind, name) in registry.names() {
             let taken = seen.contains(&(kind, name))
@@ -285,6 +290,18 @@ impl Plugins {
             }
         }
         let (result, ops, fixups) = run;
+        // A step that changes a protected object or device is taken back (roadmap 2.36).
+        // A command with a context has its fixups in its ops already; a plain one is looked at after its fixups too.
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name))) {
+            Ok((_, Some(reason))) => {
+                if before.is_none() {
+                    let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
+                    prj.apply_step(&undo).map_err(|e| e.to_string())?;
+                }
+                Err(reason)
+            }
+            r => r.map(|(v, _)| v),
+        };
         let mut value = match result {
             Ok(v) => v,
             Err(e) => {
@@ -320,6 +337,12 @@ impl Plugins {
             if !glands.unplaced.is_empty() {
                 map.insert("glands_missing".into(), crate::builtin::panel::unplaced_json(&glands.unplaced));
             }
+        }
+        if let (None, Some(reason)) = (&command.ctx, openecraft_core::model::protection::refused(history.committed(), prj, &command.name)) {
+            if let Some(before) = before {
+                *prj = before;
+            }
+            return Err(reason);
         }
         let own = std::mem::replace(&mut history.origin, origin);
         match ops {
@@ -363,8 +386,8 @@ impl Plugins {
                 if result.is_ok() {
                     let before = history.committed();
                     let mut done = None;
-                    // Without structure boxes the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
-                    let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+                    // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
+                    let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
                     if named.is_some() {
                         ctx.beside_pages();

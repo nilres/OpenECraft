@@ -10,6 +10,7 @@ use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
 use openecraft_core::marking::{self, WireText};
 use openecraft_core::{parts, plc, strips};
+use crate::insert_center::{CatalogNode, Entry};
 use egui::{vec2, RichText};
 pub(crate) use openecraft_panes::app::engineering::*;
 
@@ -116,7 +117,7 @@ impl App {
                 ui.text_edit_singleline(&mut m.name);
                 ui.end_row();
                 ui.label(tr("Category"));
-                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors")));
+                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                 ui.end_row();
                 ui.label(tr("Variant"));
                 ui.add(egui::TextEdit::singleline(&mut self.eng.saving_variant).hint_text(macros::FIRST_VARIANT).desired_width(60.0))
@@ -150,6 +151,30 @@ impl App {
         }
         if cancel || esc {
             self.eng.saving = None;
+        }
+    }
+
+    /// A category of the macro list and the levels below it.
+    fn macro_node(&self, ui: &mut egui::Ui, node: &CatalogNode, searching: bool, pick: &mut Option<String>) {
+        egui::CollapsingHeader::new(RichText::new(&node.title).strong()).id_salt(("mcat", &node.prefix)).default_open(true).open(searching.then_some(true)).show(ui, |ui| {
+            for child in &node.children {
+                self.macro_node(ui, child, searching, pick);
+            }
+            for (_, e) in &node.items {
+                if let Entry::Macro(name) = e {
+                    self.macro_row(ui, name, pick);
+                }
+            }
+        });
+    }
+
+    /// A macro of the macro list; a click selects it.
+    fn macro_row(&self, ui: &mut egui::Ui, name: &str, pick: &mut Option<String>) {
+        let Some(m) = self.macro_lib.get(name) else { return };
+        let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
+        let sel = self.eng.macro_sel.as_deref() == Some(name);
+        if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).clicked() {
+            *pick = Some(m.name.clone());
         }
     }
 
@@ -220,28 +245,29 @@ impl App {
             ui.horizontal_top(|ui| {
                 ui.allocate_ui_with_layout(vec2(240.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                     egui::ScrollArea::vertical().id_salt("macrolist").auto_shrink([false, false]).show(ui, |ui| {
-                        let f = self.eng.macro_filter.to_lowercase();
-                        let mut categories: Vec<&str> = self.macro_lib.macros.iter().map(|m| m.category.as_str()).collect();
-                        categories.dedup();
-                        for cat in categories {
-                            let title = if cat.is_empty() { "(no category)" } else { cat };
-                            egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("mcat", cat)).default_open(true).show(ui, |ui| {
-                                for m in self.macro_lib.macros.iter().filter(|m| m.category == cat) {
-                                    if !f.is_empty() && !m.name.to_lowercase().contains(&f) && !m.description.to_lowercase().contains(&f) {
-                                        continue;
-                                    }
-                                    let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
-                                    let sel = self.eng.macro_sel.as_deref() == Some(m.name.as_str());
-                                    if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).clicked() {
-                                        self.eng.macro_sel = Some(m.name.clone());
-                                        self.eng.macro_values.clear();
-                                        self.eng.macro_variant.clear();
-                                    }
+                        // The tree of the Insert center: category levels split at " / ", the same search.
+                        let search = crate::insert_center::InsertCenter { query: self.eng.macro_filter.clone(), ..Default::default() };
+                        let tree = self.eng.macro_tree.macros(&self.macro_lib, &search);
+                        let searching = !search.query.trim().is_empty();
+                        let mut pick = None;
+                        for node in &tree.children {
+                            self.macro_node(ui, node, searching, &mut pick);
+                        }
+                        let loose: Vec<&str> = tree.items.iter().filter_map(|(_, e)| match e { Entry::Macro(n) => Some(n.as_str()), _ => None }).collect();
+                        if !loose.is_empty() {
+                            egui::CollapsingHeader::new(RichText::new(tr("(no category)")).strong()).id_salt("mcat_none").default_open(true).show(ui, |ui| {
+                                for name in loose {
+                                    self.macro_row(ui, name, &mut pick);
                                 }
                             });
                         }
                         if self.macro_lib.macros.is_empty() {
                             ui.weak(tr("No macros yet. Select items in a schematic and save them as a macro."));
+                        }
+                        if let Some(name) = pick {
+                            self.eng.macro_sel = Some(name);
+                            self.eng.macro_values.clear();
+                            self.eng.macro_variant.clear();
                         }
                     });
                 });
@@ -265,7 +291,7 @@ impl App {
                         });
                         egui::Grid::new("macroprops").num_columns(2).show(ui, |ui| {
                             ui.label(tr("Category"));
-                            ui.text_edit_singleline(&mut m.category);
+                            ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                             ui.end_row();
                             ui.label(tr("Description"));
                             ui.text_edit_multiline(&mut m.description);

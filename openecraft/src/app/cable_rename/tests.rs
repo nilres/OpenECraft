@@ -315,3 +315,98 @@ fn a_cancelled_draft_only_owns_its_new_requests() {
     remote.release_cancelled(&prj);
     assert!(remote.shared.as_ref().unwrap().requested.contains(&Target::Page(1)));
 }
+
+fn rename_draft(prj: &Project, text: &str) -> Draft {
+    let mut draft = Draft::new(&prj.cables[0]);
+    draft.text = text.into();
+    draft
+}
+
+#[test]
+fn a_rename_is_one_step_of_the_command_with_exact_undo_and_redo() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = crate::session::Session::new(project(), None);
+    let (before, rev) = (session.prj.clone(), session.history.rev);
+    let draft = rename_draft(&session.prj, " -4W1 ");
+    assert_eq!(rename_step(&mut session, &plugins, &draft).unwrap(), "-4W1");
+    let after = session.prj.clone();
+    assert_eq!(after.cables[0].tag, "-4W1");
+    assert!(after.pages.iter().all(|pg| pg.wires[0].cable == "-4W1" && pg.cable_defs[0].cable == "-4W1"));
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(session.history.log().entries().last().unwrap().txn.command, "rename_cable");
+    session.undo();
+    assert_eq!(session.prj, before);
+    session.redo();
+    assert_eq!(session.prj, after);
+}
+
+#[test]
+fn a_refused_stale_or_switched_off_rename_changes_nothing_and_makes_no_step() {
+    let mut plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = crate::session::Session::new(project(), None);
+    let (before, rev, writes) = (Project::clone(&session.prj), session.history.rev, session.prj.writes());
+    // A tag refused, a tag taken.
+    for text in ["", "-W2"] {
+        let draft = rename_draft(&session.prj, text);
+        assert!(rename_step(&mut session, &plugins, &draft).is_err());
+    }
+    // The cable of the draft renamed since, or another cable with its tag first (old files repeat tags).
+    let mut stale = rename_draft(&session.prj, "-4W1");
+    stale.old = "-W2".into();
+    assert!(rename_step(&mut session, &plugins, &stale).is_err());
+    let mut other = rename_draft(&session.prj, "-4W1");
+    other.id = 11;
+    assert!(rename_step(&mut session, &plugins, &other).is_err());
+    plugins.set_enabled("properties", false);
+    let draft = rename_draft(&session.prj, "-4W1");
+    assert_eq!(rename_step(&mut session, &plugins, &draft), Err(plugin_off()));
+    assert_eq!((Project::clone(&session.prj), session.history.rev, session.prj.writes()), (before, rev, writes));
+}
+
+#[test]
+fn the_dialog_draws_twice_without_writing_and_renames_nothing_with_the_plugin_switched_off() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.replace_project(project(), None);
+    app.plugins.set_enabled("properties", false);
+    app.open_cable_rename(10);
+    app.rename_cable.as_mut().unwrap().text = "-4W1".into();
+    let (before, rev, writes) = (Project::clone(&app.session.prj), app.session.history.rev, app.session.prj.writes());
+    let frame = |app: &mut App, events: Vec<egui::Event>| {
+        let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1000., 700.))), events, ..Default::default() };
+        ctx.run_ui(input, |ui| app.rename_cable_window(ui.ctx())).drop_without_applying_deltas();
+    };
+    frame(&mut app, vec![]);
+    frame(&mut app, vec![]);
+    frame(&mut app, vec![egui::Event::Key { key: egui::Key::Enter, physical_key: None, pressed: true, repeat: false, modifiers: egui::Modifiers::NONE }]);
+    assert!(app.rename_cable.is_some(), "the dialog stays open");
+    assert_eq!((Project::clone(&app.session.prj), app.session.history.rev, app.session.prj.writes()), (before, rev, writes));
+}
+
+#[test]
+fn the_second_of_two_cables_that_share_a_tag_is_renamed_by_its_id() {
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut prj = project();
+    prj.cables[1].tag = "=A+CC-W1".into();
+    let mut session = crate::session::Session::new(prj, None);
+    let before = Project::clone(&session.prj);
+    let mut draft = Draft::new(&session.prj.cables[1]);
+    draft.text = "-4W1".into();
+    assert_eq!(rename_step(&mut session, &plugins, &draft).unwrap(), "-4W1");
+    assert_eq!((session.prj.cables[0].tag.as_str(), session.prj.cables[1].tag.as_str()), ("=A+CC-W1", "-4W1"));
+    assert_eq!(session.history.log().entries().last().unwrap().txn.command, "rename_cable");
+    session.undo();
+    assert_eq!(Project::clone(&session.prj), before);
+}
+
+#[test]
+fn the_rename_command_is_greyed_out_with_the_properties_plugin_switched_off() {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.replace_project(project(), None);
+    app.editor.selection.insert(30);
+    assert!(app.cmd_enabled(crate::commands::Cmd::RenameCable));
+    app.plugins.set_enabled("properties", false);
+    assert!(!app.can_rename_cable());
+    assert!(!app.cmd_enabled(crate::commands::Cmd::RenameCable));
+}

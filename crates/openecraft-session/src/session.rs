@@ -11,7 +11,7 @@ use openecraft_core::engine::{EngineError, Object, Op, TypedOp};
 use openecraft_core::history::History;
 use openecraft_core::index::Index;
 use openecraft_core::ext::CheckQueries;
-use openecraft_core::model::{PageKind, Project, ReportId};
+use openecraft_core::model::{Page, PageGraphics, PageKind, Project, ReportId};
 use openecraft_core::table::Table;
 use openecraft_core::working_copy;
 use crate::copies::{self, CopyNotice};
@@ -207,6 +207,8 @@ pub struct Session {
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
+    /// Edits taken back because they changed a protected object or device (roadmap 2.36), to be shown once.
+    pub refused: Vec<String>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
 }
@@ -366,6 +368,7 @@ impl Session {
             parts_index: None,
             parts_narrowing: None,
             structure_kept: Vec::new(),
+            refused: Vec::new(),
             probe: Default::default(),
         }
     }
@@ -731,7 +734,8 @@ impl Session {
     /// revision is started for them (`openecraft_core::revision::start_next`) and `f` runs on the unlocked pages.
     /// When `f` fails nothing changed. Gives the name of the revision with `f`'s answer.
     pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
-        self.edit(origin, command, |prj| {
+        let shown = self.refused.len();
+        let result = self.edit(origin, command, |prj| {
             let before = prj.clone();
             let author = prj.info.creator.clone();
             let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
@@ -739,7 +743,12 @@ impl Session {
                 *prj = before;
             }
             result
-        })
+        });
+        // An edit of a protected object was taken back: its reason is the answer, not a note.
+        match self.refused.len() > shown {
+            true => Err(self.refused.pop().unwrap_or_default()),
+            false => result,
+        }
     }
 
     /// Applies typed ops to the project and keeps them open: they become one undo step at
@@ -757,9 +766,9 @@ impl Session {
     pub fn edit_ops(&mut self, origin: openecraft_core::engine::Origin, command: &str, ops: Vec<Op>) -> Result<(), EngineError> {
         self.apply_ops(ops)?;
         let before = std::mem::replace(&mut self.history.origin, origin);
-        self.commit_as(true, command);
+        let committed = self.commit_checked(true, command);
         self.history.origin = before;
-        Ok(())
+        committed.map(|_| ()).map_err(EngineError::Invalid)
     }
 
     /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
@@ -854,6 +863,13 @@ impl Session {
         Ok(value)
     }
 
+    /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back.
+    pub fn take_notes(&mut self) -> Vec<String> {
+        let mut notes = std::mem::take(&mut self.structure_kept);
+        notes.append(&mut self.refused);
+        notes
+    }
+
     /// Makes the finished edits one undo step (`can_commit` is false while the user
     /// is still dragging or typing).
     /// Returns whether a change was committed (the shell shows it at once). Devices
@@ -862,24 +878,34 @@ impl Session {
         self.commit_as(can_commit, "")
     }
 
+    /// [`Session::commit_checked`] where a refusal is kept to be shown ([`Session::take_notes`]).
     fn commit_as(&mut self, can_commit: bool, command: &str) -> bool {
+        self.commit_checked(can_commit, command).unwrap_or_else(|reason| {
+            self.refused.push(reason);
+            true
+        })
+    }
+
+    /// Commits as [`Session::commit`]; an edit of a protected object or device (roadmap 2.36) is taken
+    /// back and its reason given.
+    fn commit_checked(&mut self, can_commit: bool, command: &str) -> Result<bool, String> {
         // Nothing written since the last commit: no comparison of the project (an idle frame).
         if !can_commit {
-            return false;
+            return Ok(false);
         }
         if self.prj.writes() == self.committed_writes && self.open.is_empty() {
             // An undo, or a project still unsaved in its folder, goes to the files.
             self.flush_store();
-            return false;
+            return Ok(false);
         }
         // Typed ops alone since the last commit: they name the pages they changed, so the commit
-        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
-        // rename devices on other pages: with them the whole project is compared.
-        let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes and regions that give
+        // identifiers rename devices on other pages: with them the whole project is compared.
+        let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
         let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
             .flatten();
-        {
+        let kept = {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
             let committed = self.history.committed();
             // The fixups change the fields beside the pages when the ops name their pages: that is no write that names nothing.
@@ -892,12 +918,21 @@ impl Session {
                 prj.follow_library_ids(committed);
             }
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
-            self.structure_kept.extend(kept);
             // New cables leaving an enclosure get their cable glands.
             openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
             prj.sync_device_ids();
+            kept
+        };
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
+            self.open.clear();
+            self.history.drop_uncommitted(&mut self.prj.project);
+            self.committed_writes = self.prj.writes();
+            self.committed_legacy = self.prj.legacy_writes();
+            return Err(reason);
         }
+        // Devices kept out of their structure box are shown for a step that stands only.
+        self.structure_kept.extend(kept);
         let changed = if !self.open.is_empty() {
             let ops = std::mem::take(&mut self.open);
             // The ops do not fit the committed project when an edit is still pending: commit the working copy whole, so nothing is lost.
@@ -909,7 +944,7 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.flush_store();
-        changed
+        Ok(changed)
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
@@ -1701,12 +1736,12 @@ impl Session {
         }
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
-        self.history.undo(&mut self.prj.project);
+        self.refused.extend(self.history.undo(&mut self.prj.project));
     }
 
     pub fn redo(&mut self) {
         self.open.clear();
-        self.history.redo(&mut self.prj.project);
+        self.refused.extend(self.history.redo(&mut self.prj.project));
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated
@@ -1723,10 +1758,24 @@ impl Session {
     }
 
     /// What deleting page `page` loses: its items (a document page counts its file);
-    /// an empty page is deleted without asking.
+    /// an empty page is deleted without asking. For the delete command: it takes the drawn
+    /// fields of the page.
     pub fn page_items(&self, page: usize) -> usize {
-        let Some(p) = self.prj.pages.get(page) else { return 0 };
-        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(p.document.is_some())
+        self.page_items_with(page, |p| Some(p.graphics())).unwrap_or(0)
+    }
+
+    /// [`Self::page_items`] for painting (the confirmation of the delete): none while the drawn
+    /// fields of the page are not loaded, so that it never waits.
+    pub fn page_items_ready(&self, page: usize) -> Option<usize> {
+        self.page_items_with(page, Page::graphics_ready)
+    }
+
+    fn page_items_with<'a>(&'a self, page: usize, drawn: impl FnOnce(&'a Page) -> Option<PageGraphics<'a>>) -> Option<usize> {
+        let p = self.prj.pages.get(page)?;
+        // Every drawn field, from the one list of them, so that a new one is counted too.
+        let (document, shapes, dimensions, images, ref_drawings) = drawn(p)?.parts();
+        let drawn = usize::from(document.is_some()) + shapes.len() + dimensions.len() + images.len() + ref_drawings.len();
+        Some(drawn + p.symbols.len() + p.wires.len() + p.texts.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + p.regions.len())
     }
 }
 

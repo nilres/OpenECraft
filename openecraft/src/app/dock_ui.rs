@@ -526,15 +526,13 @@ impl App {
             self.notify(&ctx, msg);
         }
         if let (Some(id), Some(part)) = (out.placed, out.placed_part) {
-            self.placed(page, id, &part);
+            self.placed(&ctx, page, id, &part);
             if matches!(self.editor.tool, Tool::Place(_)) {
                 self.arm_part(&ctx, &part, None);
             }
         } else if let Some(id) = out.placed {
-            if let Some(s) = self.session.prj.pages[page].symbols.iter().find(|s| s.id == id && s.sym.starts_with("user:ema:")) {
-                let tag = s.tag.clone();
-                parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, Some(&tag));
-            }
+            let linked = link_placed_channel(&mut self.session, &self.parts_db, page, id);
+            self.follow_up_of_placing(&ctx, linked);
         }
         if let Some((number, at)) = out.dropped_part {
             self.drop_part(&ctx, page, number, at);
@@ -569,8 +567,16 @@ impl App {
 
     /// A symbol was placed with a part chosen in the Insert center: the part goes to
     /// its device.
-    pub(super) fn placed(&mut self, page_i: usize, id: u64, number: &str) {
-        parts::assign_placed_function_part(self.session.prj.legacy_mut(), &self.parts_db, page_i, id, number);
+    pub(super) fn placed(&mut self, ctx: &egui::Context, page_i: usize, id: u64, number: &str) {
+        let assigned = assign_placed_part(&mut self.session, &self.parts_db, page_i, id, number);
+        self.follow_up_of_placing(ctx, assigned);
+    }
+
+    /// The part or card link of a placed symbol that could not be written: the symbol stays placed.
+    fn follow_up_of_placing(&mut self, ctx: &egui::Context, done: Result<(), String>) {
+        if let Err(e) = done {
+            self.notify_failure(ctx, tr("The part of the placed symbol could not be assigned."), e);
+        }
     }
 
     /// Tabs of the pages opened lately; a click shows the page, the cross closes the tab.

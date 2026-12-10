@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - En la línea de comandos cada cambio se escribe de inmediato en `--project`. En una sesión
   MCP el proyecto permanece abierto en memoria: `save_project` lo escribe, `undo` / `redo`
   revierten llamadas individuales a herramientas (`help mcp`); la línea de comandos rechaza
-  `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un archivo comprimido
+  `undo` / `redo`, ya que abre el proyecto de nuevo para cada comando. Un guardado que da a los dispositivos sus
+  identificadores ocultos es un paso para deshacer propio: `undo` justo después de `save_project` solo revierte esos identificadores. Un archivo comprimido
   indicado como `--project` no se modifica: guarde el proyecto como archivo de proyecto
   (`save_project --path <file>.oec`) o convierta el archivo comprimido (`convert_project`).
 - **Formatos de archivo anteriores:** un proyecto de un formato de archivo anterior se
@@ -94,9 +95,23 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   carpeta de datos local y, para la empresa, el archivo que indica
   `OPENECRAFT_COMPANY_SETTINGS`; el editor y la línea de comandos los leen al iniciar, el
   proyecto nunca los guarda. El primer ajuste es `project.warn_moved` (un aviso
-  por línea en lugar de reconectar los dispositivos movidos); los demás del cuadro de
-  ajustes seguirán. En el navegador solo cuentan el valor predeterminado del programa y
+  por línea en lugar de reconectar los dispositivos movidos);
+  `project.reopen_last_project` y `project.reopen_last_page` hacen que el editor vuelva
+  a abrir al iniciar el proyecto de la última sesión, en la última página mostrada
+  (para ellos solo cuentan los niveles de este equipo: aún no hay ningún proyecto
+  abierto, y `set_setting` los rechaza); otros del cuadro de ajustes
+  seguirán. En el navegador solo cuentan el valor predeterminado del programa y
   el proyecto.
+- **Números de elemento**: cada elemento de biblioteca suministrado tiene un número según
+  el esquema de numeración de su tipo (disciplina, zona, categoría, grupo, puntos de conexión,
+  definición, símbolo y variante en un símbolo, `1.10.20.10.2.0.1.A` para el contacto
+  NA). `list_numbering_schemes` lista los esquemas con sus segmentos, `library_items
+  --kind symbol --prefix 1.10` los elementos suministrados de un tipo con sus números, en
+  orden de número; un símbolo nombra también su conjunto de símbolos (`set`), ya que sus
+  copias en los otros conjuntos comparten su número. Ambos funcionan sin proyecto.
+  `list_macros` da el número de cada macro de un archivo de biblioteca de macros (los
+  niveles de su categoría y luego su nombre). Los números se derivan, los archivos del
+  proyecto no cambian.
 - **Normas**: un proyecto lista sus normas en un orden, y los marcos, las macros 3D, las
   plantillas de página y la tabla de estilos de trazado se buscan por su clave en la primera
   norma que los tiene, hasta General (los demás elementos de biblioteca son por ahora solo
@@ -144,6 +159,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   la copia hecha cuando otra versión (una actualización o una vuelta atrás) o la primera
   versión con copias cambia el proyecto se guarda siete días. Una carpeta de más de 1 GB no
   recibe copia. Se abre como cualquier archivo comprimido (`open_project`). Las versiones publicadas (compiladas con un ID de compilación, `OPENECRAFT_BUILD_ID`) guardan también el proyecto leído en `.cache/` (un archivo por usuario) al abrir una carpeta para editarla y al escribirla entera (`save_project` de la línea de comandos, una conversión en el sitio), para que la siguiente apertura de una carpeta sin cambios desde entonces sea más rápida. Un cambio hecho en el editor todavía no lo actualiza: la primera apertura tras un cambio lee los archivos y los guarda de nuevo. La apertura de un formato anterior y una herramienta que solo lee una carpeta (la gestión de proyectos, `show_file`, `find_device`, un proyecto leído de una carpeta para una comparación, una plantilla de proyecto o un subproyecto, una conversión a otro archivo) no guardan nada; una exportación trabaja sobre el proyecto abierto, cuya apertura guarda uno. Los archivos de caché de otros usuarios que no se han escrito en 30 días se eliminan. Esa carpeta se puede borrar en cualquier momento y nunca entra en un archivo comprimido ni en una copia de seguridad.
+- **Mantenimiento del proyecto:** `compress_project` lista lo que el proyecto ya no usa:
+  artículos que nada nombra, identificadores de estructura y códigos de página que
+  nada usa, entradas del diccionario de textos que ya no existen, disposiciones de
+  propiedades que nada usa y valores de propiedades que ninguna definición explica (también los de una versión más reciente y de propiedades eliminadas);
+  `--dry_run false` los elimina en un solo paso de deshacer, y `--parts`, `--structure`,
+  `--translations`, `--schemes` y `--unknown false` dejan fuera un tipo. Lo que muestran las
+  páginas de una revisión se queda y se lista (`kept_for_revisions`).
+  `remove_resolved_state` elimina los mensajes de comprobación aceptados a los que ya no
+  corresponde ningún hallazgo de las comprobaciones integradas (los de comprobaciones
+  desactivadas o de plugins se quedan). `reorganize_project` guarda una copia de la carpeta
+  de proyecto a su lado (`<folder>.reorganized-<date>.bak`), reescribe cada archivo con la
+  organización y el formato actuales, elimina los archivos de páginas y registros que el
+  proyecto ya no tiene y ejecuta la comprobación de datos de `check_project_data`. En el
+  editor: Datos de proyecto › Mantenimiento del proyecto.
 - Un **proyecto dividido** guarda el proyecto en muchos archivos pequeños para el control
   de versiones (git): el índice `<name>.oecp` y, junto a él, una carpeta `pages` (un
   archivo por página, y un segundo, `<id>.graphics.json`, para las líneas, formas, cotas e
@@ -243,13 +272,40 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   nombre detrás de cada ID de objeto (designación de dispositivo y de cable, nombre de
   página, número de hilo, identificador de estructura), `find_device` el archivo, la
   línea y el registro de un dispositivo por su designación completa (`=PLANT+CAB1-K1`) o
-  de todos los dispositivos de un nombre (`-K1`). Una comprobación de los archivos con
-  `check` (esquemas, ID, referencias) y un hook de pre-commit vendrán más adelante.
+  de todos los dispositivos de un nombre (`-K1`). `check_files` comprueba los archivos
+  de un proyecto (`--path`) y nombra cada problema con su archivo y su línea
+  (`archivo:línea: mensaje (tipo)`): archivos que no son JSON válido, contienen ambos lados de un conflicto de
+  fusión, empiezan con una marca de orden de bytes o no tienen la forma que acepta el
+  lector (un orden que no es una lista de textos, por ejemplo), una clave escrita dos
+  veces en un objeto, un guardado interrumpido de un proyecto dividido y un proyecto que
+  no se abre a partir de ellos, nombrado en su índice (`parse`), ID que no son un número entero formado por un
+  cliente y un contador (también ID escritos como texto de dígitos), páginas sin ID y claves de un
+  archivo de grupo que no nombran su registro (`malformed_id`), ID usados más de una vez y una clave de registro escrita dos veces en un
+  archivo de mapa o de grupo (`duplicate_id`), referencias a secciones,
+  envolventes, elementos de montaje, niveles del edificio, filas de los identificadores de estructura,
+  páginas y registros que los archivos no tienen (`missing_object`), ID de un número de
+  cliente sin su archivo en `data/clients/` (`client_without_file`) y registros en otro
+  archivo que el que nombra su clave o su ID (`wrong_file`). Falla si hay alguno, con los problemas como
+  JSON en la última línea (`file`, `line`, `problem`, `message`), y, como `fmt`, solo
+  toma los archivos de un proyecto de esta versión; un manifiesto o un índice que no es
+  JSON válido se nombra antes de leer su versión. Los artículos y símbolos de la
+  biblioteca de una carpeta de proyecto solo se analizan. Mientras un archivo no sea JSON válido, no se comprueban los ID usados más de una vez
+  en archivos distintos, ni tampoco mientras un
+  problema nombrado impida abrir el proyecto; mientras el manifiesto o el índice no sea
+  JSON válido, o para un proyecto de una versión anterior, solo se nombran los archivos
+  que no son JSON válido: vuelva a ejecutarlo después de corregirlos. Los ID se comprueban donde están
+  los objetos propios del proyecto: no en las propiedades, ni en los registros que las
+  importaciones guardan en la forma de su origen (`data/import_sources/`, `source_data`),
+  ni donde un tipo de objeto tiene textos como ID (comprobaciones, reglas). Un problema no
+  tiene columna: en un archivo escrito en una línea todos los problemas están en la línea
+  1, y el mismo problema dos veces en una línea se nombra una vez. La comprobación de los
+  archivos frente a sus esquemas y un hook de pre-commit vendrán más adelante.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **Identificadores de los objetos nuevos.** Cada ordenador que edita un proyecto dividido

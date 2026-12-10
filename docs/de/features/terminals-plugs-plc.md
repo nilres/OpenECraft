@@ -210,7 +210,11 @@ mit topologischen Adressen), Variablen für **Phoenix Contact PLCnext Engineer**
 (PLCopen XML, `%IX` / `%QX`), Operandenkommentare für **Mitsubishi GX Works** (CSV, `X` /
 `Y`
 oktal) und globale Variablen nach IEC 61131-3 (CODESYS); Adressen,
-die auf mehreren Karten verwendet werden, werden gemeldet.
+die auf mehreren Karten verwendet werden, werden gemeldet. Jeder Export schreibt die
+Variablennamen in den Zeichen und der Länge, die sein Werkzeug annimmt (`ä` als `ae`, ein
+Leerzeichen als `_`; höchstens 24 Zeichen für STEP 7, 32 für Control Expert, 40 für
+Studio 5000, 128 für TIA Portal), hält sie eindeutig und listet nach dem Export jeden
+symbolischen Namen, den er geändert hat.
 
 ## Beschriftung
 

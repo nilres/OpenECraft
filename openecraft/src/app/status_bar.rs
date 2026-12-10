@@ -25,7 +25,7 @@ impl App {
             self.panel_ui.status.clone()
         } else if self.editor.status.is_empty() {
             self.editor.hint()
-        } else if self.editor.tool == Tool::Select {
+        } else if self.editor.tool == Tool::Select && !self.editor.coords.picking_base {
             self.editor.status.clone()
         } else {
             format!("{}   |   {}", self.editor.hint(), self.editor.status)
@@ -36,12 +36,17 @@ impl App {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 6.0;
             if on_page {
-                let pos = match self.editor.hover {
-                    Some(p) if width > 900.0 => format!("x {:>7.1}  y {:>7.1} mm", p.x, p.y),
-                    Some(p) => format!("{:.0} / {:.0}", p.x, p.y),
-                    None => "x –  y –".to_string(),
+                // Relative to the base point (marked Δ), in mm or in steps of the grid.
+                let page_id = self.page_id().unwrap_or_default();
+                let (coords, grid) = (&self.editor.coords, self.page_grid());
+                let pos = coords.readout(page_id, self.editor.hover, grid, width > 900.0);
+                let tip = match (coords.base_on(page_id).is_some(), coords.grid_units && grid > 0.0) {
+                    (true, true) => tr_fmt!("Position of the cursor from the base point, in steps of the grid ({} mm)", grid),
+                    (false, true) => tr_fmt!("Position of the cursor in steps of the grid ({} mm)", grid),
+                    (true, false) => tr("Position of the cursor from the base point").to_string(),
+                    (false, false) => tr("Position of the cursor").to_string(),
                 };
-                ui.monospace(pos).on_hover_text(tr("Position of the cursor"));
+                ui.monospace(pos).on_hover_text(tip);
                 if width > 1100.0 {
                     self.coordinate_field(ui);
                 } else {
@@ -51,7 +56,7 @@ impl App {
                 }
                 ui.separator();
                 if width > 800.0 {
-                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.editor.grid) } else { tr("Grid off").to_string() };
+                    let grid = if self.editor.show_grid { tr_fmt!("Grid {} mm", self.page_grid()) } else { tr("Grid off").to_string() };
                     let r = ui.add(egui::Button::new(grid).frame(false)).on_hover_text(tr("Grid size"));
                     egui::Popup::menu(&r).show(|ui| {
                         self.cmd_button(ui, Cmd::Grid);

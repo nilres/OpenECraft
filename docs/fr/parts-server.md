@@ -148,6 +148,17 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
   *Administration › Vue d'ensemble* (`"dashboard": false` dans les paramètres d'accès,
   `PUT /api/v1/dashboard/settings`) ; l'option de démarrage `--dashboard true|false`,
   `OPENECRAFT_DASHBOARD` ou `dashboard` dans le fichier de configuration le fixent.
+- Index de recherche : les recherches, les listes, le tableau de bord et les accessoires
+  d'un article sont servis à partir des articles réduits à ce qu'une recherche lit,
+  gardés en mémoire (environ 1,5 à 2 ko par article : quelque 0,5 à 0,7 Go pour
+  350 000 articles, quelques Mo pour les catalogues fournis) et construits au démarrage.
+  Sur une machine avec peu de mémoire, l'option de démarrage `--search-index false`,
+  `OPENECRAFT_SEARCH_INDEX` ou `search_index` dans le fichier de configuration le
+  construit pour chaque requête de ce type puis le libère : peu de mémoire au repos,
+  mais chaque recherche lit tous les articles. L'index occupe de la mémoire vive tant
+  que le serveur tourne : à prévoir pour la taille d'un conteneur ou d'une petite
+  machine. Une recherche sans filtre en demande davantage pendant son exécution, car
+  elle garde les caractéristiques techniques de tous les articles pour les compter.
 - Les exports portent la version du serveur, afin qu'une version ultérieure puisse les
   convertir à leur import : `GET /export.json` est un objet avec `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) et `parts`
@@ -190,7 +201,11 @@ ghcr.io/nilres/openecraft-parts-server` (voir [installation](installation.md)).
 - Recherche (`POST /search`) : texte (chaque mot doit apparaître), groupe principal, groupe,
   sous-groupe, fabricant, catalogue, cycle de vie et caractéristiques techniques (tension,
   courant, puissance et les lignes `Name: value` des caractéristiques techniques), triée et
-  paginée, avec des facettes qui comptent les articles correspondants par valeur.
+  paginée, avec des facettes qui comptent les articles correspondants par valeur (au plus
+  150 valeurs par facette, les plus fréquentes). Les caractéristiques techniques proposent aussi *Series* (la
+  série du produit d'après le numéro de type, `3RT2015-1BB41` → `3RT20`, si l'article n'a pas sa propre ligne *Series*) ainsi que
+  *3D model*, *2D view*, *Datasheet* et *EPLAN macro* (`yes` pour les articles qui en
+  ont un) ; les valeurs sans contenu (`-`, `?`, chemins de fichiers) sont omises.
 - Page web : `http://<server>:8090/` – tableau de bord, recherche avec facettes, détails
   des articles avec fichiers, liens vers les pages et fichiers du fabricant (page produit,
   manuels, EDZ, modèles 3D, …) et historique, catalogues avec les pages de téléchargement

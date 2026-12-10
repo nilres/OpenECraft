@@ -26,6 +26,161 @@ fn a_closed_project_is_stored_with_the_shell() {
 }
 
 #[test]
+fn the_last_page_is_stored_with_the_shell() {
+    let shell = ShellState { last_page: 42, ..Default::default() };
+    let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
+    assert_eq!(stored.last_page, 42);
+    let old: ShellState = serde_json::from_str(r#"{"startup": "ReopenLast", "startup_migrated": true}"#).unwrap();
+    assert_eq!(old.last_page, 0, "stores written before name no page: the project opens as before");
+    assert_eq!(old.startup, crate::startup::Startup::ReopenLast);
+}
+
+/// The editor at its start with the demo project restored from `file`, the last session
+/// ended on its last page; the start runs with the user level `user`.
+fn started(file: Option<String>, unsaved: bool, user: &[(&str, &str)]) -> App {
+    started_with(file, unsaved, user, None, crate::startup::Startup::ReopenLast)
+}
+
+/// As [`started`], the editor started with the file `arg` of the command line and the
+/// choice `startup` of Settings › On startup.
+fn started_with(file: Option<String>, unsaved: bool, user: &[(&str, &str)], arg: Option<String>, startup: crate::startup::Startup) -> App {
+    use openecraft_core::settings;
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), file);
+    app.closed = false;
+    if unsaved {
+        app.session.mark_unsaved();
+    }
+    app.shell.startup = startup;
+    app.shell.last_page = app.session.prj.pages.last().unwrap().id;
+    // As `App::new` asks it for the restored file.
+    app.gone_at_start = app.restored_gone();
+    let levels = settings::Levels { user: user.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect(), ..Default::default() };
+    settings::with_levels(levels, || app.open_first(arg, false));
+    app
+}
+
+fn start_dir(name: &str) -> std::path::PathBuf {
+    let dir = std::env::temp_dir().join(format!("openecraft-start-{name}-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    // A folder that holds something: an empty one may be a mount point that is not mounted.
+    std::fs::write(dir.join("other.txt"), "").unwrap();
+    dir
+}
+
+#[test]
+fn the_reopened_project_shows_the_page_of_the_last_session_with_the_setting_on() {
+    let dir = start_dir("page");
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "kept").unwrap();
+    let file = file.display().to_string();
+    let on = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    assert_eq!(on.session.page, on.session.prj.pages.len() - 1);
+    assert!(!on.closed && on.session.file_name.as_deref() == Some(file.as_str()));
+    let off = started(Some(file), false, &[]);
+    assert_ne!(off.session.page, off.session.prj.pages.len() - 1, "without the setting the project opens as before");
+    assert!(!off.closed);
+}
+
+#[test]
+fn the_page_of_the_last_session_is_not_shown_in_another_project() {
+    use crate::startup::Target;
+    let dir = start_dir("other");
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "kept").unwrap();
+    let file = file.display().to_string();
+    let mut app = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    // It waits for the project of the last session (an upgrade, say) and no other.
+    assert_eq!(app.pending_page.as_ref().map(|p| &p.of), Some(&Target::File(file.clone())));
+    assert_eq!(app.take_pending_page(&Target::File(dir.join("other.oec").display().to_string())), None);
+    assert!(app.pending_page.is_none(), "another project opened: dropped");
+    // Any other project that replaces it drops it too.
+    let mut app = started(Some(file.clone()), false, &[(openecraft_core::settings::REOPEN_PAGE, "true")]);
+    app.replace_project(openecraft_core::sample::demo_project(), None);
+    assert!(app.pending_page.is_none());
+}
+
+#[test]
+fn a_gone_project_folder_is_let_go_whichever_way_the_editor_starts() {
+    let dir = start_dir("folder");
+    let manifest = dir.join("Plant.oecproj").join("Plant.oecproj").display().to_string();
+    assert!(is_gone(&manifest), "the folder of the project is not there, the one it was in is");
+    // Started with another file: the unsaved changes are detached, so Save does not make the folder again.
+    let other = dir.join("broken.oec").display().to_string();
+    let app = started_with(Some(manifest.clone()), true, &[], Some(other.clone()), crate::startup::Startup::ReopenLast);
+    assert!(app.session.file_name.is_none() && app.session.dirty());
+    assert!(app.messages.iter().any(|m| m.text.contains("unsaved changes stay open")));
+    // Without unsaved changes another project opens: the warning says only that it is gone.
+    let app = started_with(Some(manifest.clone()), false, &[], Some(other), crate::startup::Startup::ReopenLast);
+    let told = app.messages.last().expect("a warning");
+    assert!(told.text.ends_with("of the last session is gone.") && told.detail == manifest, "{}", told.text);
+}
+
+#[test]
+fn a_gone_specific_project_of_the_start_is_not_opened_again() {
+    use crate::startup::{Startup, Target};
+    let dir = start_dir("specific");
+    let file = dir.join("plant.oec").display().to_string();
+    let specific = Startup::Project(Target::File(file.clone()));
+    // Unsaved changes stay open, detached: no discard question for a file that is not there.
+    let app = started_with(Some(file.clone()), true, &[], None, specific.clone());
+    assert!(app.discard.pending().is_none(), "no discard question");
+    assert!(!app.closed && app.session.file_name.is_none() && app.session.dirty());
+    assert!(app.messages.last().is_some_and(|m| m.text.contains("unsaved changes stay open")));
+    // Without them the editor starts without a project and tries no open.
+    let app = started_with(Some(file), false, &[], None, specific);
+    assert!(app.closed && app.discard.pending().is_none());
+    assert!(app.messages.last().is_some_and(|m| m.text.contains("starts without a project")));
+}
+
+#[test]
+fn a_project_on_a_missing_drive_is_kept() {
+    // A file at the root of a drive letter no volume has: only the check of the root keeps it.
+    let free = ('D'..='Z').rev().map(|c| format!(r"{c}:\")).find(|d| cfg!(windows) && std::path::Path::new(d).try_exists().is_ok_and(|t| !t));
+    let Some(drive) = free else { return };
+    let path = format!("{drive}plant.oec");
+    assert!(!is_gone(&path), "{path}");
+    let app = started(Some(path.clone()), false, &[]);
+    assert!(!app.closed && app.session.file_name.as_deref() == Some(path.as_str()));
+}
+
+#[test]
+fn a_file_in_an_empty_folder_is_kept() {
+    // An unmounted mount point stays an empty folder.
+    let dir = start_dir("mount");
+    let mount = dir.join("nas");
+    std::fs::create_dir_all(&mount).unwrap();
+    let path = mount.join("plant.oec").display().to_string();
+    assert!(!is_gone(&path), "{path}");
+    let app = started(Some(path.clone()), false, &[]);
+    assert!(!app.closed && app.session.file_name.as_deref() == Some(path.as_str()));
+}
+
+#[test]
+fn a_restored_project_whose_file_is_gone_is_told() {
+    let dir = start_dir("gone");
+    for name in ["plant.oec", "Plant.oecproj", &format!("plant.{}", crate::io::INDEX_EXT)] {
+        let path = dir.join(name).display().to_string();
+        assert!(is_gone(&path), "{name}");
+        // Without unsaved changes the editor starts without a project.
+        let app = started(Some(path.clone()), false, &[]);
+        assert!(app.closed, "{name}");
+        let told = app.messages.last().expect("a warning");
+        assert!(matches!(told.level, crate::style::Level::Warning) && told.text.contains("starts without a project"), "{}", told.text);
+        // Unsaved changes stay open, detached from the file.
+        let app = started(Some(path.clone()), true, &[]);
+        assert!(!app.closed && app.session.file_name.is_none() && app.session.dirty(), "{name}");
+        assert!(app.messages.last().is_some_and(|m| m.text.contains("unsaved changes stay open")));
+    }
+    // A file that is there, and a relative path, are not taken for gone.
+    std::fs::write(dir.join("there.oec"), "x").unwrap();
+    assert!(!is_gone(&dir.join("there.oec").display().to_string()));
+    assert!(!is_gone("plant.oec"));
+}
+
+#[test]
 fn the_unsaved_state_is_stored_with_the_shell() {
     let shell = ShellState { dirty: true, ..Default::default() };
     let stored: ShellState = serde_json::from_str(&serde_json::to_string(&shell).unwrap()).unwrap();
@@ -464,4 +619,190 @@ fn a_project_file_that_cannot_be_read_is_told() {
     let missing = std::env::temp_dir().join(format!("openecraft-app-{}-missing.oec", std::process::id()));
     app.request_replace(&ctx, Replace::Path(missing.display().to_string()));
     assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
+}
+
+/// An app whose project has the PLC channel symbol of card `-A3` and the parts database the card
+/// `BEC.EL3174` owning it and the relay `REL.1`; gives the channel and a relay to place.
+fn placing_app() -> (App, SymbolInst, SymbolInst) {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(egui::Context::default()));
+    let mut prj = Project::new_default();
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    let mut card = openecraft_core::parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let relay = openecraft_core::parts::Part { number: "REL.1".into(), ..Default::default() };
+    app.parts_db = PartsDb { parts: vec![card, relay] };
+    app.session = crate::session::Session::new(prj, None);
+    app.closed = false;
+    let id = app.session.prj.next_id + 100;
+    let channel = SymbolInst { id, sym: key, tag: "-A3".into(), ..Default::default() };
+    let relay = SymbolInst { id: id + 1, sym: "relay_coil".into(), tag: "-K1".into(), ..Default::default() };
+    (app, channel, relay)
+}
+
+#[test]
+fn placing_a_plc_channel_links_its_card_in_the_undo_step_of_the_placing() {
+    let (mut app, channel, _) = placing_app();
+    let before = (*app.session.prj).clone();
+    // The page editor's write of the frame, not committed yet.
+    app.session.prj.legacy_mut().pages[0].symbols.push(channel.clone());
+    dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
+    assert!(app.session.commit(true));
+    assert_eq!(app.session.prj.devices["-A3"].parts[0].number, "BEC.EL3174");
+    app.session.undo();
+    assert!(app.session.prj == before, "one undo takes back the symbol and the link");
+}
+
+#[test]
+fn placing_with_a_part_assigns_it_in_the_undo_step_of_the_placing() {
+    let (mut app, _, relay) = placing_app();
+    let before = (*app.session.prj).clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
+    assert!(app.session.commit(true));
+    let placed = app.session.prj.pages[0].symbols.iter().find(|s| s.id == relay.id).unwrap();
+    assert_eq!(placed.values.get("function.part_number").map(String::as_str), Some("REL.1"));
+    assert_eq!(app.session.prj.devices["-K1"].parts[0].number, "REL.1");
+    app.session.undo();
+    assert!(app.session.prj == before, "one undo takes back the symbol and the part");
+}
+
+#[test]
+fn a_refused_follow_up_of_a_placing_changes_nothing() {
+    let (mut app, channel, relay) = placing_app();
+    let before = (*app.session.prj).clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    let placed = (*app.session.prj).clone();
+    // A stale symbol or page, a channel not placed: no ops, the placing stays as it was.
+    app.placed(&egui::Context::default(), 0, relay.id + 50, "REL.1");
+    app.placed(&egui::Context::default(), 7, relay.id, "REL.1");
+    dock_ui::link_placed_channel(&mut app.session, &app.parts_db, 0, channel.id).unwrap();
+    assert!(!app.session.has_open_ops());
+    assert!(app.session.prj == placed);
+    assert!(app.session.commit(true));
+    assert!(app.session.prj.pages[0].symbols.iter().any(|s| s.id == relay.id));
+    app.session.undo();
+    assert!(app.session.prj == before);
+}
+
+#[test]
+fn a_part_that_cannot_be_assigned_is_told_and_the_symbol_stays_placed() {
+    let (mut app, _, relay) = placing_app();
+    // A part of no finite price (an import before numbers were checked): the parts differ from themselves, so no op fits and
+    // the history takes no step while it is there; the follow-up is refused and told, the symbol stays placed.
+    let mut prj = (*app.session.prj).clone();
+    prj.parts.push(openecraft_core::parts::Part { number: "ODD.1".into(), price: f32::NAN, ..Default::default() });
+    app.session = crate::session::Session::new(prj, None);
+    let symbols = app.session.prj.pages[0].symbols.clone();
+    app.session.prj.legacy_mut().pages[0].symbols.push(relay.clone());
+    app.placed(&egui::Context::default(), 0, relay.id, "REL.1");
+    assert!(!app.session.has_open_ops());
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error), "the user is told");
+    let placed = app.session.prj.pages[0].symbols.iter().find(|s| s.id == relay.id).expect("still placed");
+    assert!(!placed.values.contains_key("function.part_number"));
+    assert_eq!(app.session.prj.pages[0].symbols.len(), symbols.len() + 1);
+    assert!(!app.session.prj.devices.get("-K1").is_some_and(|d| !d.parts.is_empty()));
+}
+
+fn command_of_last_step(app: &App) -> String {
+    app.session.history.log().entries().last().unwrap().txn.command.clone()
+}
+
+#[test]
+fn adding_a_page_is_one_named_step_with_exact_undo_and_redo() {
+    let (mut app, _ctx) = demo_app();
+    app.session.page = 0;
+    let before = Project::clone(&app.session.prj);
+    let rev = app.session.history.rev;
+    app.add_page(PageKind::Cover);
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(command_of_last_step(&app), "add_page");
+    assert_eq!(app.session.prj.pages.len(), before.pages.len() + 1);
+    assert_eq!(app.session.page, 1, "the new page is shown");
+    assert_eq!(app.session.prj.pages[1].kind, PageKind::Cover);
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(Project::clone(&app.session.prj), before);
+    app.session.redo();
+    assert_eq!(Project::clone(&app.session.prj), after);
+}
+
+#[test]
+fn adding_plan_pages_is_one_named_step_and_an_unknown_building_changes_nothing() {
+    let (mut app, ctx) = demo_app();
+    let at = {
+        let prj = &mut app.session.prj;
+        let b = openecraft_core::panel::buildings::add_building(prj.legacy_mut(), "+H1").unwrap();
+        let level = prj.layout.buildings[b].levels[0].id;
+        let id = prj.legacy_mut().new_id();
+        prj.legacy_mut().layout.enclosures.push(openecraft_core::model::panel::Enclosure { id, name: "+ROOM1".into(), kind: openecraft_core::model::panel::EnclosureKind::Room, level, ..Default::default() });
+        prj.pages.len()
+    };
+    app.session.commit(true);
+    let before = Project::clone(&app.session.prj);
+    let rev = app.session.history.rev;
+    app.add_plan_pages(&ctx, "+NONE");
+    assert_eq!(app.session.history.rev, rev, "no step");
+    assert_eq!(Project::clone(&app.session.prj), before);
+    assert!(app.messages.last().is_some_and(|m| m.level == crate::style::Level::Error));
+    app.session.page = at - 1;
+    app.add_plan_pages(&ctx, "+H1");
+    assert_eq!(app.session.history.rev, rev + 1, "one undo step");
+    assert_eq!(command_of_last_step(&app), "add_plan_pages");
+    assert_eq!(app.session.prj.pages.len(), at + 1);
+    assert_eq!(app.session.page, at, "the first new page is shown");
+    let after = Project::clone(&app.session.prj);
+    app.session.undo();
+    assert_eq!(Project::clone(&app.session.prj), before);
+    app.session.redo();
+    assert_eq!(Project::clone(&app.session.prj), after);
+}
+
+/// A project with a PLC channel of the tag -A3 and no part on it, and the catalog part that owns the channel.
+fn with_unassigned_plc_part() -> (Project, PartsDb) {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    use openecraft_core::symlib::UserSymbol;
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    let mut prj = Project::new_default();
+    prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    let mut card = Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    (prj, PartsDb { parts: vec![card] })
+}
+
+#[test]
+fn opening_a_project_with_an_unassigned_plc_part_links_it_in_one_named_step() {
+    let (mut app, _ctx) = demo_app();
+    let (prj, db) = with_unassigned_plc_part();
+    app.parts_db = db;
+    app.replace_project(prj, None);
+    assert_eq!(app.session.prj.devices["-A3"].parts[0].number, "BEC.EL3174", "linked");
+    assert_eq!(command_of_last_step(&app), "link_unassigned_plc_parts");
+    assert!(app.session.dirty(), "changed by the link: unsaved");
+    assert!(app.session.can_undo());
+    // Nothing to link: no step, the project opens saved.
+    app.replace_project(Project::new_default(), None);
+    assert!(!app.session.can_undo());
+    assert!(!app.session.dirty());
+}
+
+#[test]
+fn the_links_made_on_opening_a_project_folder_are_written_to_it() {
+    let dir = std::env::temp_dir().join(format!("openecraft-app-{}-linked-folder", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    let index = dir.join("plant").join("Plant.oecproj");
+    let (prj, db) = with_unassigned_plc_part();
+    openecraft_core::store::ProjectFolderStore::create(&index, &prj).unwrap();
+    assert!(openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project.devices.get("-A3").is_none_or(|d| d.parts.is_empty()));
+    let (mut app, _ctx) = demo_app();
+    app.parts_db = db;
+    app.replace_project(prj, Some(index.display().to_string()));
+    app.session.commit(true);
+    let stored = openecraft_core::store::ProjectFolderStore::open(&index).unwrap().load().unwrap().project;
+    assert_eq!(stored.devices["-A3"].parts[0].number, "BEC.EL3174", "the folder holds the link");
+    let _ = std::fs::remove_dir_all(&dir);
 }

@@ -43,7 +43,8 @@ fn main() -> eframe::Result {
     let wiring = std::env::args().any(|a| a == "--wiring");
     let argument = std::env::args().skip(1).find(|a| !a.starts_with("--"));
     let shared = argument.as_deref().and_then(openecraft_core::share::code_of).map(String::from);
-    let file = argument.filter(|_| shared.is_none());
+    // Kept absolute: the next start may run in another folder (Reopen last project).
+    let file = argument.filter(|_| shared.is_none()).map(|f| std::path::absolute(&f).map_or(f, |p| p.display().to_string()));
     // A server project of a link (`#server=…&open=…`) is opened by the web editor only.
     eframe::run_native("OpenECraft", options, Box::new(move |cc| Ok(Box::new(app::App::new(cc).link(&cc.egui_ctx, None).start(wiring, system_title_bar, file).open_shared(&cc.egui_ctx, shared.as_deref())))))
 }

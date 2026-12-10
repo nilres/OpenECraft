@@ -413,3 +413,30 @@ fn a_swap_through_ctx_apply_binds_every_symbol_and_a_rollback_restores_the_bindi
     assert!(prj.refs_agree().0);
     assert_eq!(tags(&prj), tags(&before));
 }
+
+#[test]
+fn foreign_keys_changed_by_an_edit_become_key_ops() {
+    let mut prj = project();
+    let (a, b) = (prj.pages[0].id, prj.pages[1].id);
+    prj.foreign_keys.put("eplan", "P1", Some(a));
+    prj.foreign_keys.put("eplan", "P2", Some(b));
+    let before = prj.clone();
+    let mut ctx = Ctx::new(&mut prj);
+    // The two keys change hands and a key of another system is added, in one step.
+    ctx.edit(|p| {
+        p.foreign_keys.put("eplan", "P1", Some(b));
+        p.foreign_keys.put("eplan", "P2", Some(a));
+        p.foreign_keys.put("erp", "4711", Some(a));
+        Ok(())
+    })
+    .unwrap();
+    let ops: Vec<TypedOp> = ctx.into_ops().into_iter().map(|o| match o {
+        Op::Typed(t) => t,
+        o => panic!("{o:?}"),
+    }).collect();
+    assert!(ops.iter().all(|o| matches!(o, TypedOp::ForeignKey { .. })), "{ops:?}");
+    assert_eq!(apply_all(&before, &ops).foreign_keys, prj.foreign_keys);
+    let mut back = prj.clone();
+    ops.iter().rev().for_each(|o| o.inverse().apply(&mut back).unwrap());
+    assert_eq!(back, before);
+}

@@ -386,6 +386,31 @@ fn an_older_archive_converted_in_place_is_kept_first() {
 }
 
 #[test]
+fn reorganize_project_keeps_a_backup_and_the_same_project() {
+    let dir = temp_dir("mgmt-reorganize");
+    let manifest = dir.join("plant").join("plant.oecproj");
+    let path = manifest.display().to_string();
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true, "path": path })).unwrap();
+    let before = s.project().unwrap().clone();
+    drop(s);
+    make_older(&dir.join("plant").join("project.json"));
+    let mut s = session();
+    let r = run(&mut s, "reorganize_project", json!({ "path": path })).unwrap();
+    assert_eq!(r["from"].as_u64(), Some(u64::from(openecraft_core::model::FORMAT - 1)));
+    assert_eq!(r["check"]["passed"], json!(true), "{r}");
+    let backup = std::path::PathBuf::from(r["backup"].as_str().unwrap());
+    assert!(backup.join("project.json").is_file() && backup.join("plant.oecproj").is_file());
+    s.open(&path).unwrap();
+    assert_eq!(s.project().unwrap().pages.len(), before.pages.len());
+    assert_eq!(s.project().unwrap().info.name, before.info.name);
+    // A second run the same day keeps a copy of its own.
+    let again = run(&mut s, "reorganize_project", json!({})).unwrap();
+    assert_ne!(again["backup"], r["backup"]);
+    assert!(run(&mut s, "reorganize_project", json!({ "path": dir.join("x.oec").display().to_string() })).is_err());
+}
+
+#[test]
 fn projects_are_copied_by_scope_into_a_folder() {
     let dir = temp_dir("mgmt-copy");
     let a = save_project(&dir, "a.oec", "Line A", "ACME");

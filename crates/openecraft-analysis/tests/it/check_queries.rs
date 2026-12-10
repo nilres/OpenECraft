@@ -90,7 +90,7 @@ fn a_changed_language_recomputes_the_texts() {
 fn a_check_of_a_plain_function_is_not_asked_and_is_global_unless_said() {
     let mut q = CheckQueries::default();
     let all = openecraft_analysis::checks::builtin();
-    let wrapped = all.iter().find(|c| c.name == "wires").unwrap();
+    let wrapped = all.iter().find(|c| c.name == "clamp_wires").unwrap();
     assert!(matches!(wrapped.reads, Reads::Everything) && q.issues(wrapped, &Project::default(), &Analysis::default()).is_none());
     assert_eq!(wrapped.scope, Scope::Global);
     assert_eq!(declared("climate").scope, Scope::Local);
@@ -246,4 +246,68 @@ fn an_undeclared_read_follows_the_analysis_and_is_named_once() {
     assert_ne!(seen[0], seen[1], "the issues of the other analysis, not the ones kept");
     assert_eq!((&seen[0], &seen[1]), (&seen[2], &seen[3]));
     assert_eq!(cache.checks_mut().undeclared(), vec![("wrong_nets".to_string(), Area::Netlist)], "named once however often it ran");
+}
+
+#[test]
+fn the_fluid_and_process_check_is_kept_by_what_it_does_not_read_and_runs_again_after_its_own() {
+    let check = declared("fluid_and_process");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest, Area::Index, Area::Open]));
+    let mut prj = example("pneumatic_press");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The info, the revisions, the report blocks and the counter of ids are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.next_id += 10;
+    assert_eq!(ask(&mut cache, &check, &prj), first);
+    assert_eq!(cache.checks_mut().recomputed(), ran);
+    // A loop of the pre-planning without an instrument is read: a new issue.
+    prj.pct_loops.push(openecraft_core::model::process::PctLoop { name: "999".into(), ..Default::default() });
+    let with_loop = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert_eq!(with_loop.len(), first.len() + 1);
+    // So is a link to a fluid device that is not in the schematic.
+    prj.fluid.links.insert("-QM999".into(), Vec::new());
+    assert_eq!(ask(&mut cache, &check, &prj).len(), with_loop.len() + 1);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    // A page is read.
+    prj.pages[0].description.push('x');
+    ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 3);
+}
+
+#[test]
+fn open_wire_ends_is_kept_by_an_unrelated_edit_and_runs_again_after_an_edit_of_a_page_or_a_frame() {
+    let check = declared("open_wire_ends");
+    assert!(matches!(&check.reads, Reads::Declared(d) if d.areas == [Area::Pages, Area::Rest]));
+    let mut prj = example("conveyor");
+    let mut cache = QueryDb::default();
+    let first = ask(&mut cache, &check, &prj);
+    let ran = cache.checks_mut().recomputed();
+    // The project info, the revisions and another analysis of the same project are not read.
+    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
+    for _ in 0..2 {
+        assert_eq!(ask(&mut cache, &check, &prj), first);
+        assert_eq!(cache.checks_mut().recomputed(), ran);
+    }
+    // A wire that ends in the middle of a page is found.
+    let page = prj.pages.iter().position(|p| p.kind == openecraft_core::model::PageKind::Schematic).expect("a schematic");
+    let id = prj.new_id();
+    let (a, b) = (openecraft_core::geom::P { x: 200.0, y: 271.0 }, openecraft_core::geom::P { x: 208.0, y: 271.0 });
+    prj.pages[page].wires.push(openecraft_core::model::Wire { id, a, b, ..Default::default() });
+    let open = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 1);
+    assert!(open.len() > first.len(), "{open:?}");
+    assert_eq!(open, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
+    // The frame of the page places the issue: other columns, another text.
+    let mut frame = openecraft_core::frame::of_page(&prj, page);
+    frame.columns += 3;
+    openecraft_core::frame::set(&mut prj, frame).expect("the frame of the project");
+    let moved = ask(&mut cache, &check, &prj);
+    assert_eq!(cache.checks_mut().recomputed(), ran + 2);
+    assert_ne!(moved, open);
+    assert_eq!(moved, (check.run)(&prj, &cache.analyse(&prj)).unwrap());
 }

@@ -28,6 +28,8 @@ pub struct SimulationUi {
     pub sim: Simulator,
     /// To be started when the analysis of the project just opened is there.
     pub wanted: bool,
+    /// Started in this session: the workspace restored at startup does not start it.
+    pub started: bool,
     /// Where the beads that mark the currents are on their way; stands still while
     /// the simulation is paused.
     pub phase: f32,

@@ -301,6 +301,15 @@ pub fn names(prj: &Project) -> Vec<String> {
     v
 }
 
+/// Makes the title block `name` the one of the pages that choose none (the standard one by its name).
+pub fn set_default_title_block(prj: &mut Project, name: &str) -> Result<(), String> {
+    if !names(prj).iter().any(|n| n == name) {
+        return Err(tr_fmt!("No title block named {}", name));
+    }
+    prj.forms.default_title_block = if name == STANDARD { String::new() } else { name.into() };
+    Ok(())
+}
+
 /// A title block by name: the project's own ones take precedence over the built-in
 /// ones; unknown names give the standard title block.
 pub fn find<'a>(prj: &'a Project, name: &str) -> Cow<'a, Form> {

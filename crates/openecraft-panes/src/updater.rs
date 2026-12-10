@@ -226,9 +226,168 @@ pub fn supported() -> bool {
     openecraft_ui::io::has_file_system()
 }
 
-/// The check at start is not switched off for this computer.
+/// The check at start is not switched off for this computer by [`DISABLE_VAR`].
 pub fn allowed_at_start() -> bool {
     std::env::var_os(DISABLE_VAR).is_none()
+}
+
+/// The settings file of the installation (roadmap F01.1): on macOS in
+/// `/Library/Application Support/OpenECraft` (a file inside the signed app bundle would break
+/// its seal and go with the next update), else beside the program, on Linux also in
+/// `/etc/openecraft` (packages of a distribution keep the program in `/usr/bin`); an AppImage
+/// looks beside the `.AppImage` file, not in the folder it is mounted at. Its
+/// `"update_check"` switches the check at start off (`false`) or on (`true`) for every user
+/// of the installation, whatever Settings › Updates says; [`DISABLE_VAR`] still wins. The
+/// Flatpak and the Snap see neither place.
+pub const INSTALL_FILE: &str = "installation.json";
+
+/// What the settings file of the installation says about the check at start.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Installation {
+    /// `None`: the file says nothing (or there is none, or it cannot be read), Settings ›
+    /// Updates decides.
+    pub update_check: Option<bool>,
+    /// The file that was read.
+    pub file: Option<PathBuf>,
+    /// Why the file could not be read (English, technical): it switches nothing.
+    pub error: Option<String>,
+    /// The value of `update_check` the file has that OpenECraft does not know: it switches
+    /// nothing.
+    pub bad_value: Option<String>,
+    /// The keys of the file OpenECraft does not know (a misspelt `update_check`, say).
+    pub unknown: Vec<String>,
+}
+
+impl Installation {
+    /// The settings file of this installation, read once.
+    pub fn get() -> &'static Installation {
+        static READ: std::sync::OnceLock<Installation> = std::sync::OnceLock::new();
+        READ.get_or_init(|| match std::env::current_exe() {
+            Ok(exe) => {
+                let var = |name: &str| std::env::var_os(name).map(PathBuf::from);
+                let appimage = var("APPIMAGE").zip(var("APPDIR"));
+                Installation::read(&install_files(std::env::consts::OS, &exe, appimage.as_ref().map(|(a, d)| (a.as_path(), d.as_path()))))
+            }
+            Err(_) => Installation::default(),
+        })
+    }
+
+    /// The first of `files` that is there decides; one that cannot be read switches nothing,
+    /// stops the search and is kept with its error.
+    fn read(files: &[PathBuf]) -> Installation {
+        for file in files {
+            let read = match std::fs::read(file) {
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => continue,
+                Err(e) => Err(Unread::Error(e.to_string())),
+                Ok(bytes) => decode_text(&bytes).map_err(Unread::Error).and_then(|text| parse_installation(&text)),
+            };
+            let mut found = Installation { file: Some(file.clone()), ..Default::default() };
+            match read {
+                Ok((update_check, unknown)) => {
+                    if !unknown.is_empty() {
+                        log::warn!("{}: unknown keys {}", file.display(), unknown.join(", "));
+                    }
+                    found.update_check = update_check;
+                    found.unknown = unknown;
+                }
+                Err(Unread::Error(e)) => {
+                    log::warn!("{}: {e}", file.display());
+                    found.error = Some(e);
+                }
+                Err(Unread::BadValue(v, unknown)) => {
+                    log::warn!("{}: update_check must be true or false, not {v}", file.display());
+                    found.bad_value = Some(v);
+                    found.unknown = unknown;
+                }
+            }
+            return found;
+        }
+        Installation::default()
+    }
+}
+
+/// The places of [`INSTALL_FILE`] for the program `exe` on `os`, the first one found counts.
+/// `appimage`: `$APPIMAGE` and `$APPDIR` on Linux; the `.AppImage` file counts when `exe`
+/// runs from its read-only mount `$APPDIR` (another program started from an AppImage
+/// inherits both).
+fn install_files(os: &str, exe: &Path, appimage: Option<(&Path, &Path)>) -> Vec<PathBuf> {
+    let mut files = Vec::new();
+    if os == "macos" {
+        files.push(Path::new("/Library/Application Support/OpenECraft").join(INSTALL_FILE));
+    }
+    let program = match appimage {
+        Some((file, mount)) if os == "linux" && exe.starts_with(mount) => file,
+        _ => exe,
+    };
+    files.extend(program.parent().map(|d| d.join(INSTALL_FILE)));
+    if os == "linux" {
+        files.push(Path::new("/etc/openecraft").join(INSTALL_FILE));
+    }
+    files
+}
+
+/// The text of a settings file of the installation: UTF-8 with or without a byte order
+/// mark, or UTF-16 with one (Windows PowerShell 5.1 and Notepad's "Unicode" write that).
+pub fn decode_text(bytes: &[u8]) -> Result<String, String> {
+    let utf16 = |rest: &[u8], unit: fn([u8; 2]) -> u16| {
+        let units = rest.chunks(2).map(|c| unit([c[0], *c.get(1).unwrap_or(&0)]));
+        char::decode_utf16(units).collect::<Result<String, _>>().map_err(|e| format!("not UTF-16: {e}"))
+    };
+    match bytes {
+        [0xff, 0xfe, rest @ ..] => utf16(rest, u16::from_le_bytes),
+        [0xfe, 0xff, rest @ ..] => utf16(rest, u16::from_be_bytes),
+        [0xef, 0xbb, 0xbf, rest @ ..] | rest => String::from_utf8(rest.to_vec()).map_err(|e| format!("not UTF-8: {e}")),
+    }
+}
+
+/// Why a settings file of the installation switches nothing.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Unread {
+    /// It cannot be read, decoded or parsed (English, technical).
+    Error(String),
+    /// Its `update_check` has a value OpenECraft does not know (the value as JSON), with the
+    /// keys it does not know.
+    BadValue(String, Vec<String>),
+}
+
+/// The `"update_check"` of a settings file of the installation (`None` without it) and the
+/// keys the file has that OpenECraft does not know. Its value is `true`, `yes`, `1`, `on`,
+/// `x` or `false`, `no`, `0`, `off` in any case, as JSON text, boolean or number. Errors
+/// are English (logged, shown as detail).
+pub fn parse_installation(text: &str) -> Result<(Option<bool>, Vec<String>), Unread> {
+    let map: serde_json::Map<String, serde_json::Value> = serde_json::from_str(text.trim_start_matches('\u{feff}')).map_err(|e| Unread::Error(format!("not a settings file: {e}")))?;
+    let unknown: Vec<String> = map.keys().filter(|k| *k != "update_check").cloned().collect();
+    let word = |w: &str| match w.trim().to_lowercase().as_str() {
+        "true" | "yes" | "1" | "on" | "x" => Some(true),
+        "false" | "no" | "0" | "off" => Some(false),
+        _ => None,
+    };
+    let value = match map.get("update_check") {
+        None | Some(serde_json::Value::Null) => return Ok((None, unknown)),
+        Some(serde_json::Value::Bool(b)) => Some(*b),
+        Some(serde_json::Value::String(s)) => word(s),
+        Some(serde_json::Value::Number(n)) => word(&n.to_string()),
+        Some(_) => None,
+    };
+    let value = value.ok_or_else(|| Unread::BadValue(map["update_check"].to_string(), unknown.clone()))?;
+    Ok((Some(value), unknown))
+}
+
+/// The policy of the check when the editor starts, `None` for no check: [`DISABLE_VAR`]
+/// (`env_off`) and an installation file that switches it off win; one that switches it on
+/// looks even with updates off in Settings › Updates, which then acts like *Tell me of new
+/// releases* (a release is offered, not installed on its own).
+pub fn at_start(policy: Policy, installation: Option<bool>, env_off: bool) -> Option<Policy> {
+    match (env_off, installation) {
+        (true, _) | (false, Some(false)) => None,
+        (false, Some(true)) => Some(if policy == Policy::Off { Policy::Ask } else { policy }),
+        (false, None) => policy.looks_at_start().then_some(policy),
+    }
+}
+
+/// [`at_start`] for this computer and installation.
+pub fn policy_at_start(policy: Policy) -> Option<Policy> {
+    at_start(policy, Installation::get().update_check, !allowed_at_start())
 }
 
 impl Updater {

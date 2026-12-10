@@ -147,7 +147,23 @@ o *No buscar actualizaciones* (solo *Buscar actualizaciones* mira, y solo ofrece
 vez no* impide que un instalador de Windows descargado se ejecute al cerrar el editor, se
 ofrece de nuevo en el próximo inicio. La variable de entorno `OPENECRAFT_NO_UPDATE_CHECK`
 (cualquier valor) desactiva la comprobación al inicio para todos los usuarios de un
-equipo. La versión web no tiene actualización propia.
+equipo. Un archivo `installation.json` la decide para todos los usuarios de la instalación: en
+macOS en `/Library/Application Support/OpenECraft` (un archivo dentro del paquete de la
+aplicación firmado lo rompería y desaparecería con la siguiente actualización), en los
+demás junto al programa (en una AppImage, junto al archivo `.AppImage`), en Linux también
+en `/etc/openecraft`; cuenta el primer archivo
+encontrado. `{"update_check": false}` desactiva la comprobación al inicio,
+`{"update_check": true}` busca en cada inicio, incluso con *No buscar actualizaciones*,
+que entonces actúa como *Avisarme de las nuevas versiones e instalarlas cuando yo lo
+diga*. El valor es `true`, `yes`, `1`, `on`, `x` o `false`, `no`, `0`,
+`off`, en mayúsculas o minúsculas; el archivo está en UTF-8, o en UTF-16 con marca de orden
+de bytes (como lo escribe Windows PowerShell 5.1). `OPENECRAFT_NO_UPDATE_CHECK`
+prevalece sobre el archivo. *Ajustes › Actualizaciones* nombra el archivo que decide; un
+archivo que no se puede leer no cambia nada y se muestra allí, igual que las claves que
+OpenECraft no conoce (un `update_check` mal escrito); cualquier otro valor de
+`update_check` no cambia nada y también se muestra allí. El Flatpak y el Snap no
+ven ninguno de esos lugares: allí solo cuentan la variable y el ajuste. La versión web no
+tiene actualización propia.
 
 Al primer inicio de una versión nueva, la ventana *Novedades de OpenECraft* muestra los
 cambios de las versiones desde la que se usó por última vez, tal como los lista

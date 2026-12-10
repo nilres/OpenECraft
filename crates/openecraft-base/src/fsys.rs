@@ -1,10 +1,10 @@
 //! The file system layer (roadmap 3.30): the project folder store, the split folder
 //! store, the working copy record and the writer of the operation journal (roadmap 3.26,
 //! `store::journal`) read and write files through [`FileSystem`], never through
-//! `std::fs` (a convention test); the open cache (3.27) and the browser's private file
-//! system are to come. [`Native`]
+//! `std::fs` (a convention test), as does the open cache (3.27, `store::cache`). [`Native`]
 //! is the file system of the desktop; [`MemoryFs`] keeps the files in memory (tests,
-//! stores kept in memory).
+//! stores kept in memory); [`mirror::MirrorFs`] is the browser's: files in memory whose
+//! changes a worker writes to the private file system (OPFS) in order.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -14,6 +14,8 @@ use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+pub mod mirror;
 
 /// A file system shared by the stores of one application.
 pub type Fs = Arc<dyn FileSystem>;

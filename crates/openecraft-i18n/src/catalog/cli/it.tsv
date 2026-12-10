@@ -2,6 +2,7 @@
 (MCP server only)	(solo server MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
 A name is given to the copy of one project only	Un nome viene dato solo alla copia di un unico progetto
+A save of the project was stopped: the next open finishes it, check the files after that	Un salvataggio del progetto è stato interrotto: la prossima apertura lo completa, controlla i file dopo
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Sono in corso un merge squash, un revert o file non ancora uniti: annullarli prima (git reset --merge o git revert --abort), poi eseguire resolve_client_clash
 A template needs a name	Un modello richiede un nome
 Access token for changes	Token di accesso per le modifiche
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifica il codice di un articolo sul server articoli
 Check scheme file (JSON)	File dello schema di verifica (JSON)
 Check-in comment	Commento del check-in
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Controlla i file di una cartella di progetto o di un progetto suddiviso e nomina ogni problema con il suo file e la sua riga: file che non sono JSON valido o contengono entrambi i lati di un conflitto di merge di git, ID malformati o usati due volte, chiavi scritte più di una volta, riferimenti a oggetti che i file non hanno, ID di un numero di client senza il suo file in data/clients/ e record in un file diverso da quello indicato dalla loro chiave o dal loro ID. Fallisce se ce ne sono, con i problemi come JSON nell'ultima riga
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Il numero client {} è stato preso da due copie di lavoro, dei computer {} e {}: interrompere il merge, eseguire resolve_client_clash in una copia di uno di questi due rami e fare commit, poi ripetere il merge (un merge, non un rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access si trova solo davanti a un server dei componenti OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mappatura delle colonne {codice campo: nome colonna} (aggiunta a quella del profilo)
@@ -141,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Elenca i sistemi di armadi con le dimensioni standard, lo spessore delle pareti, lo zoccolo e se sono affiancabili
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Elenca i progetti di esempio, dal primo circuito a un intero impianto, con le funzioni che ognuno mostra
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Elenca le cartelle e i file di una cartella Vault o cerca nelle proprietà dei file al di sotto di essa (o nell'intero vault)
-Lists the macros of a macro library file with their kind, variants and placeholders	Elenca le macro di un file di libreria delle macro con tipo, varianti e segnaposto
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Elenca le macro di un file di libreria delle macro con numero di elemento, tipo, varianti e segnaposto
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Elenca i modelli di progetto (quelli inclusi e quelli della cartella dei modelli: --templates / OPENECRAFT_TEMPLATES) con i relativi parametri, formule e le pagine che una condizione esclude
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Elenca gli schemi di codici letterali per le sigle dei dispositivi (IEC 81346-2 e quelli dei plugin) e quello del progetto; con scheme sceglie quello che ricevono i nuovi dispositivi e con cui la verifica confronta le sigle
 Lists the users of the parts server (administrators only)	Elenca gli utenti del server articoli (solo amministratori)
@@ -217,6 +219,7 @@ Password of the Vault user	Password dell'utente Vault
 Password of the user	Password dell'utente
 Path of the file in the project (%P of git): its name says how it is merged	Percorso del file nel progetto (%P di git): il suo nome indica come viene unito
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Esegue dei passi sulla simulazione del progetto aperto e restituisce il loro risultato e lo stato successivo. La prima chiamata avvia la simulazione a riposo, ogni chiamata successiva prosegue da dove è terminata la precedente; le modifiche del progetto si vedono quando viene riavviata
+Problems in the files of the project ({}):\n{}	Problemi nei file del progetto ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Gruppo principale di prodotti: Electrical, Fluid, Mechanics o Process
 Profile whose column mapping is used	Profilo di cui viene usata la mappatura delle colonne
 Project database file (JSON)	File del database dei progetti (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Termini di ricerca, ad
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Cerca negli elementi del vault (numero, titolo, revisione, stato del ciclo di vita, codice articolo)
 Segment path (default: all segments)	Percorso del segmento (predefinito: tutti i segmenti)
 Server URL, e.g. http://127.0.0.1:8090	URL del server, ad es. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Imposta un'impostazione per ogni progetto su questo computer: nel file di impostazioni dell'utente, della postazione di lavoro o dell'azienda (OPENECRAFT_COMPANY_SETTINGS); un valore proprio del progetto prevale
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Imposta un'impostazione per ogni progetto su questo computer: nel file di impostazioni dell'utente, della postazione di lavoro o dell'azienda (OPENECRAFT_COMPANY_SETTINGS); un valore proprio del progetto prevale, tranne per le impostazioni di questo computer
 Sets the parts server (URL and access token, or user and password) and shows its state	Imposta il server articoli (URL e token di accesso, o utente e password) e ne mostra lo stato
 Settings scheme file (JSON)	File dello schema delle impostazioni (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Mostra un file di una cartella di progetto o di un progetto suddiviso con il nome dopo ogni ID di oggetto (sigla di dispositivo e di cavo, nome della pagina, numero del conduttore, identificativo di struttura)
@@ -375,5 +378,6 @@ wire {} on page {}	conduttore {} nella pagina {}
 {} is no project folder or split project	{} non è una cartella di progetto né un progetto suddiviso
 {} is not a device of the circuit	{} non è un dispositivo del circuito
 {} on page {}	{} nella pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} è stato scritto da una versione precedente: aprirlo con l'editor o la riga di comando, salvarlo una volta e poi controllarne i file
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} è stato scritto da una versione precedente: aprirlo con l'editor o la riga di comando e salvarlo una volta, poi eseguire fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflitti, sono stati mantenuti i valori di questo lato: {}

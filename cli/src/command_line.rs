@@ -94,6 +94,9 @@ pub fn run(argv: &[String]) -> Result<String, String> {
             let mut changed = json!({});
             tools::project::add_changed(&session, &mut changed)?;
             let mut result = tools::call(&mut session, tool, &params)?;
+            if name == "export" {
+                result = file_content(result);
+            }
             // A folder copied by hand, unless the command gave it an ID or kept it.
             tools::project::add_copy(&session, &mut changed);
             session.write_back()?;
@@ -152,6 +155,30 @@ fn add_found_changes(result: &mut serde_json::Value, changed: serde_json::Value)
         serde_json::Value::Object(out) => out.extend(found),
         _ => eprintln!("{}", serde_json::Value::Object(found)),
     }
+}
+
+/// The answer of `export` without a path that lists changed names (`{content, changed}`)
+/// as the file alone, so that the output can still be redirected into one; the names go
+/// to stderr. Any other answer stays as it is.
+fn file_content(result: serde_json::Value) -> serde_json::Value {
+    let content = result.get("content").and_then(serde_json::Value::as_str).map(str::to_string);
+    match content {
+        Some(content) => {
+            eprint!("{}", changed_names(&result["changed"]));
+            serde_json::Value::String(content)
+        }
+        None => result,
+    }
+}
+
+/// The lines that tell the names an export changed (`changed` of its answer).
+fn changed_names(changed: &serde_json::Value) -> String {
+    let list = changed.as_array().map_or(&[][..], Vec::as_slice);
+    let mut out = format!("{}\n", tr_fmt!("Names changed because the target does not accept them: {}", list.len()));
+    for c in list {
+        out.push_str(&format!("{} -> {}\n", c["from"].as_str().unwrap_or_default(), c["to"].as_str().unwrap_or_default()));
+    }
+    out
 }
 
 #[cfg(test)]

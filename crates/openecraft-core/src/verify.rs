@@ -128,7 +128,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
             }
         }
         for id in crate::model::structure_refs::missing_rows(pg) {
-            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again", pg.name, id), Some((pi, 0)), false);
         }
     }
     // Parked pages of model options are written like the pages: they can name a lost row too.
@@ -137,7 +137,7 @@ pub fn verify_with(prj: &Project, an: &Analysis) -> Verification {
         _ => None,
     }) {
         for id in crate::model::structure_refs::missing_rows(pg) {
-            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page or of a structure box names row {}, which the file lacks: set it again", pg.name, id), None, false);
+            push(Severity::Warning, tr_fmt!("Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again", pg.name, id), None, false);
         }
     }
     for id in crate::model::structure_refs::missing_block_rows(prj) {

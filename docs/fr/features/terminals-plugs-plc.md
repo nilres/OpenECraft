@@ -200,7 +200,10 @@ commentaire) pour les outils de programmation d'API, la table des variables de
 (PLCopen XML, `%IX` / `%QX`), des commentaires
 d'appareil pour **Mitsubishi GX Works** (CSV, `X` / `Y` en octal) et des variables
 globales IEC 61131-3 (CODESYS) ; les adresses
-utilisées sur plusieurs cartes sont signalées.
+utilisées sur plusieurs cartes sont signalées. Chaque export écrit les noms de variables dans
+les caractères et la longueur que son outil accepte (`ä` en `ae`, une espace en `_` ; au plus
+24 caractères pour STEP 7, 32 pour Control Expert, 40 pour Studio 5000, 128 pour TIA Portal),
+les garde uniques et liste après l'export chaque nom symbolique qu'il a modifié.
 
 ## Marquage
 
