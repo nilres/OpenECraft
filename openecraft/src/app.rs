@@ -1590,6 +1590,10 @@ impl eframe::App for App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
+        // The journal's transactions are folded into the project folder when it is time.
+        if let Some(wait) = self.session.fold_due_in() {
+            ctx.request_repaint_after(wait);
+        }
         for kept in std::mem::take(&mut self.session.structure_kept) {
             self.notify_warning(&ctx, kept);
         }
