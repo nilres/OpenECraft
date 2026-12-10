@@ -572,8 +572,6 @@ fn read_part(row: &rusqlite::Row<'_>) -> io::Result<Part> {
     Ok(join_models(parse(&data)?, models.as_deref()))
 }
 
-/// File ids found in texts: content hashes (64 lowercase hex digits) are picked
-/// from the hex runs of the text, other ids searched for as they are.
 /// Rows sent to a worker at once by [`on_all_cores`].
 const BATCH: usize = 16;
 
@@ -592,13 +590,17 @@ fn on_all_cores<S: Send>(
 ) -> io::Result<Vec<S>> {
     let workers = std::thread::available_parallelism().map_or(4, |n| n.get()).clamp(1, 16);
     let (send, receive) = std::sync::mpsc::sync_channel::<Vec<Vec<Value>>>(workers * 2);
-    let receive = std::sync::Mutex::new(receive);
+    // The workers own the receiver: when the last one ends, even by a panic, the
+    // channel closes and the reader's next send fails instead of waiting forever.
+    let receive = std::sync::Arc::new(std::sync::Mutex::new(receive));
     // Set by the first worker whose work fails: the reader then stops reading.
     let failed = std::sync::atomic::AtomicBool::new(false);
+    let (init, work, failed) = (&init, &work, &failed);
     std::thread::scope(|s| {
         let handles: Vec<_> = (0..workers)
             .map(|_| {
-                s.spawn(|| -> io::Result<S> {
+                let receive = std::sync::Arc::clone(&receive);
+                s.spawn(move || -> io::Result<S> {
                     let mut state = init();
                     let mut error = None;
                     loop {
@@ -622,6 +624,7 @@ fn on_all_cores<S: Send>(
                 })
             })
             .collect();
+        drop(receive);
         let read = (|| -> io::Result<()> {
             let mut stmt = conn.prepare(sql).map_err(err)?;
             let mut rows = stmt.query([]).map_err(err)?;
@@ -645,14 +648,17 @@ fn on_all_cores<S: Send>(
             Ok(())
         })();
         drop(send);
-        let states = handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err(err("a worker stopped unexpectedly")))).collect::<io::Result<Vec<S>>>();
+        // Every worker is joined before an error is returned: the scope would panic for
+        // a panicked worker left to it.
+        let joined: Vec<io::Result<S>> = handles.into_iter().map(|h| h.join().unwrap_or_else(|_| Err(err("a worker stopped unexpectedly")))).collect();
         read?;
-        states
+        joined.into_iter().collect::<io::Result<Vec<S>>>()
     })
 }
 
-/// The ids to look for; what is found goes to a set of each worker's own (see
-/// [`on_all_cores`]).
+/// File ids found in texts: content hashes (64 lowercase hex digits) are picked
+/// from the hex runs of the text, other ids searched for as they are. The ids to look
+/// for; what is found goes to a set of each worker's own (see [`on_all_cores`]).
 struct Found<'a> {
     hashes: HashSet<&'a str>,
     others: Vec<&'a str>,
