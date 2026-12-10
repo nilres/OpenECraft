@@ -163,7 +163,7 @@ fn pairs_are_read_split_by_blanks_commas_and_semicolons() {
 }
 
 #[test]
-fn imported_pairs_are_normalised_and_invalid_ones_dropped() {
+fn imported_pairs_are_normalised_and_invalid_ones_become_none() {
     let mut prj = Project::default();
     let d = derive(&prj, builtin_def("fn.energy_meter").unwrap());
     let mut lib = crate::properties::Library::default();
@@ -171,5 +171,7 @@ fn imported_pairs_are_normalised_and_invalid_ones_dropped() {
     lib.functions.push(FunctionDef { key: "user.bad".into(), through: Some("1:9".into()), ..d.clone() });
     crate::properties::merge_library(&mut prj, lib);
     assert_eq!(get(&prj, &d.key).unwrap().through.as_deref(), Some("1:2 N:N'"));
-    assert_eq!(get(&prj, "user.bad").unwrap().through, None);
+    // Invalid pairs: none, not those of the built-in definition of the symbol.
+    let bad = get(&prj, "user.bad").unwrap();
+    assert_eq!((bad.through.as_deref(), bad.through_pairs("kwh3").count()), (Some(""), 0));
 }

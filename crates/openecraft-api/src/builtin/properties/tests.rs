@@ -214,6 +214,11 @@ fn function_definitions_are_defined_and_assigned() {
     let ct = run(&mut s, "define_function", json!({ "key": "user.ct", "from": "fn.energy_meter", "symbol": "kwh3_ct" })).unwrap();
     assert_eq!((ct["through"].as_str(), ct["through_inherited"].as_bool()), (Some(""), Some(true)), "{ct}");
     assert!(run(&mut s, "define_function", json!({ "key": "user.ct", "through": "1:2" })).is_err(), "kwh3_ct has no 1 and 2");
+    // Pairs of a project definition stay with another symbol: none too, refused where they no longer fit.
+    run(&mut s, "define_function", json!({ "key": "user.none", "from": "fn.energy_meter", "through": "" })).unwrap();
+    let none = run(&mut s, "define_function", json!({ "key": "user.none", "symbol": "kwh3_ct" })).unwrap();
+    assert_eq!((none["through"].as_str(), none["through_inherited"].as_bool()), (Some(""), Some(false)), "{none}");
+    assert!(run(&mut s, "define_function", json!({ "key": "user.meter", "symbol": "kwh3_ct" })).unwrap_err().contains("no connection point"));
 
     let a = run(&mut s, "assign_function_definition", json!({ "id": id, "function": "user.pump_motor" })).unwrap();
     assert_eq!((a["function"].as_str(), a["scheme"].as_str()), (Some("user.pump_motor"), Some("Motor data")));

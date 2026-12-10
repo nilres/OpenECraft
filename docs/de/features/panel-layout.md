@@ -1195,12 +1195,15 @@ und die Befestigung der Zähler, einen selektiven Hauptleitungsschutzschalter vo
 Zähler, einen Hauptschalter danach, wo die Regeln ihn verlangen, eine Wandlermessung
 über der Grenze der direkten Messung, die Stromkreise hinter Fehlerstromschutzschaltern
 und die Teilungseinheiten, die sie belegen. Dann sucht er die Artikel in den Katalogen
-der gewählten Hersteller. Das Projekt erhält ein Deckblatt, den Übersichtsschaltplan,
-die Hauptstromversorgung mit den Zählern, eine Seite je Fehlerstromschutzschalter, die
-Schränke mit ihren Zähler-, Verteiler- und Multimediafeldern (die selektiven
-Hauptleitungsschutzschalter auf der Sammelschiene des netzseitigen Anschlussraums, die
-Hauptschalter auf der Hutschiene des anlagenseitigen Anschlussraums, die Geräte der
-Verteilung auf den Hutschienen), Stückliste und Geräteliste.
+der gewählten Hersteller. Leitungsschutzschalter wählt er nach dem Kurzschlussstrom der
+Einspeisung: einen des Herstellers, der ihn abschaltet, sonst den besten des
+Herstellers, den die Prüfung meldet. Das Projekt erhält ein Deckblatt, den
+Übersichtsschaltplan, die Hauptstromversorgung mit den Zählern, eine Seite je
+Fehlerstromschutzschalter, die Schränke mit ihren Zähler-, Verteiler- und
+Multimediafeldern (die selektiven Hauptleitungsschutzschalter auf der Sammelschiene des
+netzseitigen Anschlussraums, die Hauptschalter auf der Hutschiene des anlagenseitigen
+Anschlussraums, die Geräte der Verteilung auf den Hutschienen), Stückliste und
+Geräteliste.
 
 Die Regeln kommen aus Profilen: einem nationalen (Deutschland: VDE-AR-N 4100 und die TAB
 2026) und einem je Netzbetreiber darüber, mit ihren Dokumenten, dem Tag, an dem sie

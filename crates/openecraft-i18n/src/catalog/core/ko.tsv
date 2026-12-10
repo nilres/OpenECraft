@@ -1882,10 +1882,10 @@ The row lies on a released page	행이 릴리스된 페이지에 있습니다
 The separator of join stays its first argument	join의 구분 기호는 첫 번째 인수로 유지됩니다
 The slanted walls of {} rooms: they got corners at right angles	방 {}개의 경사진 벽: 직각 모서리가 되었습니다
 The subproject needs a name	하위 프로젝트에는 이름이 필요합니다
-The symbol has no connection point {}	심볼에 접속점 {}이(가) 없습니다
 The symbol has no connection points.	심볼에 연결 지점이 없습니다.
 The symbol has no name.	심볼에 이름이 없습니다.
 The workbook has no sheet	통합 문서에 시트가 없습니다
+There is no connection point {}	접속점 {}이(가) 없습니다
 There is no element at place {}	위치 {}에 요소가 없습니다
 Thermal overload relay	열동형 과부하 계전기
 Thermal overload relay 1-pole	열동형 과부하 릴레이 1극

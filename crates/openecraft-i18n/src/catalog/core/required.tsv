@@ -2357,7 +2357,6 @@ The supply is {}, the grid operator provides a {} ({})	Die Einspeisung ist {}, d
 The supply of {} A needs transformer-rated metering above {} A ({})	Die Einspeisung von {} A braucht über {} A eine Wandlermessung ({})	L'alimentation de {} A exige un comptage sur transformateurs au-delà de {} A ({})	La alimentación de {} A requiere medida indirecta por encima de {} A ({})
 The surge arrester of the main supply is not of type 1 ({})	Der Überspannungsableiter der Hauptstromversorgung ist nicht vom Typ 1 ({})	Le parafoudre de l'alimentation principale n'est pas de type 1 ({})	El descargador de sobretensiones de la alimentación principal no es de tipo 1 ({})
 The symbol definitions of the export could not be read, so devices are not drawn: {}	Die Symboldefinitionen des Exports konnten nicht gelesen werden, daher werden Geräte nicht gezeichnet: {}	Les définitions de symboles de l'export n'ont pas pu être lues, les appareils ne sont donc pas dessinés : {}	No se pudieron leer las definiciones de símbolos de la exportación, por lo que no se dibujan los aparatos: {}
-The symbol has no connection point {}	Das Symbol hat keinen Anschlusspunkt {}	Le symbole n'a pas de point de connexion {}	El símbolo no tiene el punto de conexión {}
 The symbol has no connection points.	Das Symbol hat keine Anschlusspunkte.	Le symbole n'a aucun point de connexion.	El símbolo no tiene puntos de conexión.
 The symbol has no name.	Das Symbol hat keinen Namen.	Le symbole n'a pas de nom.	El símbolo no tiene nombre.
 The table must be a list of pairs	Die Tabelle muss eine Liste von Paaren sein	La table doit être une liste de paires	La tabla debe ser una lista de pares
@@ -2365,6 +2364,7 @@ The table must be the name of a table or a list of pairs	Die Tabelle muss der Na
 The value is longer than {} characters	Der Wert ist länger als {} Zeichen	La valeur est plus longue que {} caractères	El valor es más largo que {} caracteres
 The value {} is in the replacement table {} twice	Der Wert {} steht zweimal in der Ersetzungstabelle {}	La valeur {} figure deux fois dans la table de remplacement {}	El valor {} aparece dos veces en la tabla de sustitución {}
 The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de feuille	El libro no tiene ninguna hoja
+There is no connection point {}	Es gibt keinen Anschlusspunkt {}	Il n'y a pas de point de connexion {}	No existe el punto de conexión {}
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja

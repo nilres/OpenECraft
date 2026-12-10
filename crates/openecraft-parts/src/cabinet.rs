@@ -119,17 +119,31 @@ pub fn number(text: &str) -> Option<f32> {
     num.replace(',', ".").parse().ok()
 }
 
+/// Separators of groups of three digits: blank, apostrophe, no-break, narrow no-break and
+/// thin space.
+const GROUP: &[char] = &[' ', '\'', '\u{a0}', '\u{202f}', '\u{2009}'];
+
 /// A current in kA: the first number followed by `kA` (`EN 60898-1: 6 kA` → 6), else the
 /// first followed by `A` (`6000 A`, `6,000 A`, `4 500 A` → 6, 6, 4.5), else the first
-/// number, in A above 1000.
+/// number, in A from 1000.
 pub fn kilo_amps(text: &str) -> Option<f32> {
     let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
-    // Where the numbers start.
-    let starts: Vec<usize> = text.char_indices().filter(|&(i, c)| c.is_ascii_digit() && !text[..i].ends_with(|p: char| p.is_ascii_digit() || p == '.' || p == ',')).map(|(i, _)| i).collect();
+    // Where the numbers start: not inside one, nor on a group after a separator (`4 500`).
+    let starts: Vec<usize> = text
+        .char_indices()
+        .filter(|&(i, c)| {
+            let mut before = text[..i].chars().rev();
+            let prev = before.next();
+            c.is_ascii_digit()
+                && !prev.is_some_and(|p| p.is_ascii_digit() || p == '.' || p == ',')
+                && !(prev.is_some_and(|p| GROUP.contains(&p)) && before.next().is_some_and(|p| p.is_ascii_digit()))
+        })
+        .map(|(i, _)| i)
+        .collect();
     let run = |i: usize, more: &[char]| -> &str {
         let t = &text[i..];
         let end = t.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',' || more.contains(&c))).unwrap_or(t.len());
-        t[..end].trim_end_matches([' ', '\'', '.', ','])
+        t[..end].trim_end_matches(|c: char| GROUP.contains(&c) || c == '.' || c == ',')
     };
     let unit = |i: usize, t: &str| text[i + t.len()..].trim_start().to_string();
     for &i in &starts {
@@ -140,16 +154,16 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
         }
     }
     for &i in &starts {
-        let t = run(i, &[' ', '\'']);
+        let t = run(i, GROUP);
         if !unit(i, t).starts_with('A') {
             continue;
         }
         // Groups of three digits after the first: thousands.
-        let groups: Vec<&str> = t.split([' ', '\'', ',', '.']).collect();
+        let groups: Vec<&str> = t.split(|c: char| GROUP.contains(&c) || c == ',' || c == '.').collect();
         let thousands = groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3);
         let amps = if thousands {
             groups.concat().parse::<f32>().ok()
-        } else if t.contains([' ', '\'']) {
+        } else if t.contains(GROUP) {
             None
         } else {
             decimal(t)
@@ -159,7 +173,7 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
         }
     }
     let n = decimal(run(*starts.first()?, &[]))?;
-    Some(if n > 1000.0 { n / 1000.0 } else { n })
+    Some(if n >= 1000.0 { n / 1000.0 } else { n })
 }
 
 /// The breaking capacity a part states, kA (`Breaking capacity`, `Icu`, `Icn`).

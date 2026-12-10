@@ -278,7 +278,7 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
         match (sides.next(), sides.next(), sides.next()) {
             (Some(a), Some(b), None) if !a.is_empty() && !b.is_empty() => {
                 if let Some(p) = [a, b].into_iter().find(|p| !points.is_empty() && !points.iter().any(|q| q == p)) {
-                    return Err(tr_fmt!("The symbol has no connection point {}", p));
+                    return Err(tr_fmt!("There is no connection point {}", p));
                 }
                 out.push(t);
             }
@@ -286,6 +286,13 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
         }
     }
     Ok(out.join(" "))
+}
+
+/// The pairs of a definition as they stand after its symbol or connection points changed:
+/// inherited ones (`None`) follow the symbol; explicit ones, none included, stay and are
+/// refused where they no longer fit `points` ([`through_points`]).
+pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String>, String> {
+    d.through.as_deref().map(|t| check_through(t, points)).transpose()
 }
 
 /// The built-in function definitions.
@@ -380,9 +387,7 @@ pub fn define(prj: &mut Project, mut d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
-    if let Some(t) = &d.through {
-        d.through = Some(check_through(t, &through_points(prj, &d))?);
-    }
+    d.through = refit_through(&d, &through_points(prj, &d))?;
     for k in d.defaults.keys() {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));

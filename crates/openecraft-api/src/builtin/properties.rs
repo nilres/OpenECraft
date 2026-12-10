@@ -602,8 +602,7 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         Some(from) => functions::get(prj, from).cloned().ok_or_else(|| tr_fmt!("Unknown function definition: {}", from))?,
         None => functions::get(prj, &key).cloned().unwrap_or_else(|| FunctionDef { category: FnCategory::General, kind: FnKind::Generic, ..Default::default() }),
     };
-    let base_symbol = base.symbol.clone();
-    let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base };
+    let mut d = FunctionDef { key: key.clone(), name: base.title(), builtin: false, ..base.clone() };
     if let Some(v) = a.str("name") {
         d.name = v.into();
     }
@@ -622,15 +621,12 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         d.scheme = v.into();
     }
+    // Without `through` the pairs of the base stay (`functions::define` refuses those that
+    // no longer fit); a built-in base's follow its symbol: those of the new one, inherited.
     match a.str("through") {
         Some(v) => d.through = Some(v.into()),
-        // Inherited pairs that no longer fit the symbol: those of its built-in definition.
-        None => {
-            let stale = d.through.as_ref().is_some_and(|t| functions::check_through(t, &functions::through_points(prj, &d)).is_err());
-            if stale || d.symbol != base_symbol {
-                d.through = None;
-            }
-        }
+        None if base.builtin && (d.symbol != base.symbol || d.pins != base.pins) => d.through = None,
+        None => {}
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();

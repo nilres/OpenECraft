@@ -6,28 +6,27 @@ Dimensionnement des conducteurs, court-circuit et coordination des protections, 
 
 **Dimensionnement électrique** (IEC 60204-1) : les fils situés derrière un appareil de
 protection – depuis son côté charge, à travers les contacts principaux et les relais de
-surcharge – doivent supporter son courant assigné (`Current` de l'article, la valeur
-haute d'une plage de réglage ; courant admissible selon le tableau 6, méthode B2) ;
-les câbles reçoivent leur chute de tension jusqu'à la charge de plus fort courant
-assigné à leurs extrémités (√3 pour trois conducteurs, cuivre à la température de
-service), rapport *Dimensionnement des câbles* ; le contrôle signale les fils et câbles
-trop fins (erreurs) et les chutes de tension supérieures à 5 %. Le courant admissible
-est corrigé selon la température ambiante, le groupement des circuits
-(IEC 60364-5-52, B.52.17), l'aluminium et l'isolation PR. Un interrupteur-sectionneur
-à fusibles équipé de barrettes de sectionnement (sous-groupe d'articles `Solid link`,
-le sectionnement avant et après les transformateurs d'un comptage) ne fait que
-sectionner : il ne protège rien, n'a pas de sélectivité propre et le courant le
-traverse ; la charge d'un câble est le courant assigné de l'article qui assure la
-fonction à son extrémité (la commande motorisée d'un disjoncteur, non le
-disjoncteur). Le courant traverse le primaire des transformateurs de courant et les compteurs
-d'énergie directs, par les paires de points de connexion que leur définition de fonction indique
-(*Courant traversant*, `1:2 3:4 5:6 N:N'`) ; il ne traverse pas un compteur sur transformateurs. Le côté
-réseau d'un appareil est celui tourné vers l'alimentation : les repères impairs
-(1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté par ceux-ci, comme un
-interrupteur-sectionneur à fusibles monté à l'envers. Un
-conducteur qui aboutit à un appareil de protection plus petit – une dérivation d'un
-jeu de barres vers un disjoncteur – est protégé contre les surcharges par cet appareil
-(IEC 60364-4-43, 433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
+surcharge – doivent supporter son courant assigné (`Current` de l'article, la valeur haute
+d'une plage de réglage ; courant admissible selon le tableau 6, méthode B2) ; les câbles
+reçoivent leur chute de tension jusqu'à la charge de plus fort courant assigné à leurs
+extrémités (√3 pour trois conducteurs, cuivre à la température de service), rapport
+*Dimensionnement des câbles* ; le contrôle signale les fils et câbles trop fins (erreurs)
+et les chutes de tension supérieures à 5 %. Le courant admissible est corrigé selon la
+température ambiante, le groupement des circuits (IEC 60364-5-52, B.52.17), l'aluminium et
+l'isolation PR. Un interrupteur-sectionneur à fusibles équipé de barrettes de
+sectionnement (sous-groupe d'articles `Solid link`, le sectionnement avant et après les
+transformateurs d'un comptage) ne fait que sectionner : il ne protège rien, n'a pas de
+sélectivité propre et le courant le traverse ; la charge d'un câble est le courant assigné
+de l'article qui assure la fonction à son extrémité (la commande motorisée d'un
+disjoncteur, non le disjoncteur). Le courant traverse le primaire des transformateurs de
+courant et les compteurs d'énergie directs, par les paires de points de connexion que leur
+définition de fonction indique (*Courant traversant*, `1:2 3:4 5:6 N:N'`) ; il ne traverse
+pas un compteur sur transformateurs. Le côté réseau d'un appareil est celui tourné vers
+l'alimentation : les repères impairs (1, 3, 5), les pairs (2, 4, 6) d'un appareil alimenté
+par ceux-ci, comme un interrupteur-sectionneur à fusibles monté à l'envers. Un conducteur
+qui aboutit à un appareil de protection plus petit – une dérivation d'un jeu de barres
+vers un disjoncteur – est protégé contre les surcharges par cet appareil (IEC 60364-4-43,
+433.2.2), sauf s'il alimente aussi un contact ou un interrupteur.
 
 ## Calculs électriques et vérification
 
@@ -35,37 +34,37 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
 - *Approvisionnement* : tension, schéma de liaison à la terre (TN-S, TN-C, TN-C-S, TT,
   IT), courants de court-circuit maximal et minimal au point d'alimentation, courant
   assigné ;
-- *Court-circuit et coordination des protections* (IEC 60909-0 pour les réseaux
-  radiaux, IEC 60364-4-41, -4-43) : la source d'après les courants de court-circuit au
-  point d'alimentation (avec son R/X) ou d'après un transformateur (puissance assignée,
-  uk, pertes en charge, facteur de correction KT) et le réseau amont (S''kQ) ; les
-  câbles de l'alimentation jusqu'à chaque appareil de protection, puis jusqu'à
-  l'extrémité de son circuit (à travers les interrupteurs-sectionneurs à fusibles et le
-  primaire des transformateurs de courant et des compteurs d'énergie directs) ; les moteurs asynchrones sur le réseau ajoutent
-  ILR / IrM = 5 (ou `Locked rotor current`) lorsqu'ils dépassent 1 % du courant de
-  l'alimentation. Les appareils de protection du réseau avec leurs bandes
-  temps-courant (IEC 60898-1 B / C / D / K / Z, protection moteur classe 10, fusibles
-  gG / aM, déclencheurs électroniques LSI avec `Long-time delay`, `Short-time pickup`,
+- *Court-circuit et coordination des protections* (IEC 60909-0 pour les réseaux radiaux,
+  IEC 60364-4-41, -4-43) : la source d'après les courants de court-circuit au point
+  d'alimentation (avec son R/X) ou d'après un transformateur (puissance assignée, uk,
+  pertes en charge, facteur de correction KT) et le réseau amont (S''kQ) ; les câbles de
+  l'alimentation jusqu'à chaque appareil de protection, puis jusqu'à l'extrémité de son
+  circuit (à travers les interrupteurs-sectionneurs à fusibles et le primaire des
+  transformateurs de courant et des compteurs d'énergie directs) ; les moteurs asynchrones
+  sur le réseau ajoutent ILR / IrM = 5 (ou `Locked rotor current`) lorsqu'ils dépassent 1
+  % du courant de l'alimentation. Les appareils de protection du réseau avec leurs bandes
+  temps-courant (IEC 60898-1 B / C / D / K / Z, protection moteur classe 10, fusibles gG /
+  aM, déclencheurs électroniques LSI avec `Long-time delay`, `Short-time pickup`,
   `Short-time delay` ; données techniques de l'article `Characteristic`, `Breaking
-  capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`,
-  `Pre-arcing energy`), remplacées par les courbes du fabricant lorsqu'elles sont
-  données (`Trip curve min` / `Trip curve max` : `1.5: 600; 3: 20; 10: 0.01` en
-  multiples de In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Les bandes des
-  fusibles s'arrêtent à 4 ms, une courbe du fabricant à son dernier temps : un courant
-  de défaut au-delà coupe plus vite (`< 0.004` s), l'énergie traversante est prise à ce
-  temps. Sont vérifiés : le pouvoir de coupure par rapport au courant de court-circuit
-  et le pouvoir de fermeture par rapport à sa valeur de crête (κ d'après R/X), la
-  coupure au courant de défaut minimal à l'extrémité de chaque circuit dans les temps du
-  tableau 41.1 selon U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
-  circuits de distribution 5 s / 1 s ; TT : dispositif différentiel nécessaire ; IT : le
-  second défaut, sous U ou, avec un neutre distribué, sous U0), la tenue k²S² des
-  câbles, la sélectivité avec l'appareil amont (totale / partielle jusqu'à un courant)
-  d'après la table de coordination du fabricant, les fusibles gG dans un rapport de 1,6,
-  l'énergie de préarc d'un fusible amont ou les bandes temps-courant ; la protection
-  d'accompagnement de la table de coordination couvre un pouvoir de coupure trop faible.
-  Les tables de coordination (limites de sélectivité et d'accompagnement en kA par
-  référence d'article) se modifient dans la fenêtre et avec `coordination_table`.
-  Rapports *Court-circuit et coupure*, *Sélectivité* (avec sa base) ;
+  capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`, `Pre-arcing
+  energy`), remplacées par les courbes du fabricant lorsqu'elles sont données (`Trip curve
+  min` / `Trip curve max` : `1.5: 600; 3: 20; 10: 0.01` en multiples de In, `Let-through
+  energy: 1 kA: 8000; 6 kA: 25000`). Les bandes des fusibles s'arrêtent à 4 ms, une courbe
+  du fabricant à son dernier temps : un courant de défaut au-delà coupe plus vite (`<
+  0.004` s), l'énergie traversante est prise à ce temps. Sont vérifiés : le pouvoir de
+  coupure par rapport au courant de court-circuit et le pouvoir de fermeture par rapport à
+  sa valeur de crête (κ d'après R/X), la coupure au courant de défaut minimal à
+  l'extrémité de chaque circuit dans les temps du tableau 41.1 selon U0 (TN 0,8 / 0,4 /
+  0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s, circuits de distribution 5 s / 1 s ; TT :
+  dispositif différentiel nécessaire ; IT : le second défaut, sous U ou, avec un neutre
+  distribué, sous U0), la tenue k²S² des câbles, la sélectivité avec l'appareil amont
+  (totale / partielle jusqu'à un courant) d'après la table de coordination du fabricant,
+  les fusibles gG dans un rapport de 1,6, l'énergie de préarc d'un fusible amont ou les
+  bandes temps-courant ; la protection d'accompagnement de la table de coordination couvre
+  un pouvoir de coupure trop faible. Les tables de coordination (limites de sélectivité et
+  d'accompagnement en kA par référence d'article) se modifient dans la fenêtre et avec
+  `coordination_table`. Rapports *Court-circuit et coupure*, *Sélectivité*
+  (avec sa base) ;
 - *Caractéristiques assignées des jeux de barres* (CEI 61439-1) : chaque jeu de barres
   de l'implantation d'armoire face aux courants de court-circuit à ses barres (ceux des
   appareils qu'elles alimentent, sinon ceux de l'appareil en amont ou de
@@ -120,13 +119,15 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
   installation handbook d'ABB), interpolés linéairement. Rapport *Vérification de l'échauffement
   (IEC 61439-1)* ; le contrôle avertit lorsque la puissance dissipée ou l'air à un
   appareil est trop élevé, la commande `temperature_rise` donne les facteurs ;
-- *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et
-  transformateurs du réseau avec puissance active / apparente et courant (`Power`,
-  `Current`, `Power factor`, `Efficiency` ; une alimentation dont la puissance est donnée en VA comme puissance apparente), la charge (sa phase la plus chargée, chaque phase avec le facteur de diversité de ses propres charges ; une charge entre deux phases compte sur les deux) de chaque appareil de
-  protection, la demande avec le facteur de diversité assigné de l'IEC 61439-1
-  (tableau 101) ou un facteur fixé, les courants de phase et le déséquilibre, et le
-  bilan de charge de chaque alimentation 24 V (`Coil power`, `Current consumption`) ;
-  rapports *Bilan de puissance*, *Bilan de charge des alimentations* ;
+- *Bilan de puissance* : moteurs, variateurs, chauffages, alimentations et transformateurs
+  du réseau avec puissance active / apparente et courant (`Power`, `Current`, `Power
+  factor`, `Efficiency` ; une alimentation dont la puissance est donnée en VA comme
+  puissance apparente), la charge (sa phase la plus chargée, chaque phase avec le facteur
+  de diversité de ses propres charges ; une charge entre deux phases compte sur les deux)
+  de chaque appareil de protection, la demande avec le facteur de diversité assigné de
+  l'IEC 61439-1 (tableau 101) ou un facteur fixé, les courants de phase et le
+  déséquilibre, et le bilan de charge de chaque alimentation 24 V (`Coil power`, `Current
+  consumption`) ; rapports *Bilan de puissance*, *Bilan de charge des alimentations* ;
 - *CEM* : câbles moteur des variateurs de fréquence blindés aux deux extrémités,
   signaux analogiques dans des câbles blindés, pas de conducteurs de puissance et de
   signal dans un même câble, protection contre les surtensions ;

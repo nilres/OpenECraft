@@ -195,10 +195,11 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// own designations do not matter.
 pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
     let d = crate::functions::of_symbol(prj, s)?;
+    let mut pairs = d.through_pairs(&s.sym).peekable();
+    pairs.peek()?;
     let def = prj.symbol(&s.sym)?;
-    let own = d.pin_list();
-    let index = |name: &str| own.iter().position(|p| p == name).or_else(|| def.pins.iter().position(|p| p.label == name));
-    d.through_pairs(&s.sym).find_map(|(a, b)| {
+    let index = |name: &str| d.pins.split_whitespace().position(|p| p == name).or_else(|| def.pins.iter().position(|p| p.label == name));
+    pairs.find_map(|(a, b)| {
         let (a, b) = (index(a)?, index(b)?);
         if a == pin {
             Some(b)

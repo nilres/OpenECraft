@@ -1960,10 +1960,10 @@ The row lies on a released page	Rivi on vapautetulla sivulla
 The separator of join stays its first argument	join-funktion erotin pysyy sen ensimmäisenä argumenttina
 The slanted walls of {} rooms: they got corners at right angles	{} tilan vinot seinät: ne saivat suorakulmaiset nurkat
 The subproject needs a name	Aliprojekti tarvitsee nimen
-The symbol has no connection point {}	Symbolilla ei ole liitäntäpistettä {}
 The symbol has no connection points.	Symbolilla ei ole liitäntäpisteitä.
 The symbol has no name.	Symbolilla ei ole nimeä.
 The workbook has no sheet	Työkirjassa ei ole taulukkoa
+There is no connection point {}	Liitäntäpistettä {} ei ole
 There is no element at place {}	Kohdassa {} ei ole elementtiä
 Thermal overload relay	Lämpörele
 Thermal overload relay 1-pole	Terminen ylikuormarele, 1-napainen

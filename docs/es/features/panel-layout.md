@@ -1203,13 +1203,15 @@ puestos de contador y la fijación de los contadores, un interruptor selectivo d
 acometida antes de cada contador, un interruptor principal después donde las reglas lo
 piden, medida indirecta por encima del límite de la medida directa, los circuitos tras
 interruptores diferenciales y los módulos que ocupan. Luego busca los artículos en los
-catálogos de los fabricantes elegidos. El proyecto recibe una portada, el esquema
-unifilar, la alimentación principal con los contadores, una página por interruptor
-diferencial, los armarios con sus paneles de contadores, distribución y multimedia (los
-interruptores selectivos de acometida sobre el embarrado del espacio de conexión antes
-del contador, los interruptores principales sobre el carril del espacio de conexión
-después de él, los aparatos de la distribución sobre los carriles), la lista de
-materiales y la lista de dispositivos.
+catálogos de los fabricantes elegidos. Los interruptores automáticos se eligen por la
+corriente de cortocircuito de la alimentación: uno del fabricante que la corte o, si no,
+el mejor del fabricante, que la comprobación indica. El proyecto recibe una portada, el
+esquema unifilar, la alimentación principal con los contadores, una página por
+interruptor diferencial, los armarios con sus paneles de contadores, distribución y
+multimedia (los interruptores selectivos de acometida sobre el embarrado del espacio de
+conexión antes del contador, los interruptores principales sobre el carril del espacio
+de conexión después de él, los aparatos de la distribución sobre los carriles), la lista
+de materiales y la lista de dispositivos.
 
 Las reglas proceden de perfiles: uno nacional (Alemania: VDE-AR-N 4100 y la TAB 2026) y
 uno por distribuidora encima, con sus documentos, el día de su última comparación con

@@ -2,5 +2,5 @@
 - **Feeder load per phase:** the load of a protective device is the current of its most loaded phase, each phase with the diversity factor of its own loads; a load between two phases counts on both.
 - **Power supplies rated in VA:** a power supply whose rated output is given in VA ("5000 VA") draws its apparent power, as a transformer does.
 - **Meter cabinet wizard by breaking capacity:** the meter cabinet wizard takes the circuit breakers of the chosen manufacturer that break the short-circuit current of the supply; where the manufacturer has none, the wizard keeps that manufacturer's breaker and the check reports it.
-- **Breaking and making capacity in A:** a breaking or making capacity given in A (`6000 A`, `6,000 A`, `4 500 A`) or as a bare number above 1000 is read as kA / 1000; before, it counted as that many kA.
+- **Breaking and making capacity in A:** a breaking or making capacity given in A (`6000 A`, `4 500 A`, `6'000 A`) or as a bare number from 1000 is converted to kA; before, `6000 A` counted as 6000 kA and `4 500 A` as 4 kA.
 - **Hager NBN110 and the building services example:** the catalog has the Hager NBN110 (B10, 10 kA); the automation cabinet of the building services example uses 10 kA breakers, and the battery storage inverters are fed through NH00 fuses instead of C50 breakers.

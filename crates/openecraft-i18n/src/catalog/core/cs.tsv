@@ -1958,10 +1958,10 @@ The row lies on a released page	Řádek leží na uvolněné stránce
 The separator of join stays its first argument	Oddělovač funkce join zůstává jejím prvním argumentem
 The slanted walls of {} rooms: they got corners at right angles	Šikmé stěny místností (počet: {}): dostaly pravoúhlé rohy
 The subproject needs a name	Podprojekt potřebuje název
-The symbol has no connection point {}	Symbol nemá přípojný bod {}
 The symbol has no connection points.	Symbol nemá žádné přípojné body.
 The symbol has no name.	Symbol nemá název.
 The workbook has no sheet	Sešit nemá žádný list
+There is no connection point {}	Přípojný bod {} neexistuje
 There is no element at place {}	Na pozici {} není žádný prvek
 Thermal overload relay	Tepelné nadproudové relé
 Thermal overload relay 1-pole	Tepelné nadproudové relé 1pólové
