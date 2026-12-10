@@ -8,6 +8,7 @@
 (empty)	(boş)
 (included)	(dahil)
 (no cable highlighted)	(vurgulanan kablo yok)
+(no category)	(kategori yok)
 (no part)	(parça yok)
 (none)	(yok)
 (project default)	(proje varsayılanı)
@@ -17,6 +18,7 @@
 (standard columns)	(standart sütunlar)
 (top level)	(en üst düzey)
 (whole project)	(tüm proje)
+(your grid size)	(ızgara boyutunuz)
 * (all)	* (tümü)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = tek bir değer; aksi halde [1] … [n] değerleri
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Tek bir proje dosyası yerine her sayfa, cihaz ve parça başına küçük bir dosya içeren klasör, git gibi sürüm denetimi için
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Kapının arkasında menteşeleri üzerinde dışa dönen çerçeve: yerleştirmek için 3B görünümde panoya (ya da gösterilen yüze) tıklayın, sonra taşımak için tutamaçlarını sürükleyin
 A further view of the model beside the others, at the same scale	Modelin diğerlerinin yanında, aynı ölçekte bir görünüşü daha
+A grid size the page keeps as its own; (your grid size): the page uses yours	Sayfanın kendine ait olarak tuttuğu ızgara boyutu; (ızgara boyutunuz): sayfa sizinkini kullanır
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Her sayfanın üzerinde büyük bir metin, ör. bir revizyon hazırlanırken TASLAK; metinler yer tutucu alır, boş: damga yok.
 A level on top of the highest one	En üsttekinin üzerine bir kat
 A local file opens locally, a server project is opened on the project server again	Yerel bir dosya yerel olarak açılır, sunucu projesi proje sunucusunda yeniden açılır
@@ -204,6 +207,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8 anlayışında açık bir elektrik CAE düzenleyicisi.
 Another gesture for the same function	Aynı işlev için başka bir hareket
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Bu ada sahip mevcut bir makronun başka bir varyantı (ör. B), ekleme sırasında seçilir
+Answer the open question first, then drop the project again	Önce açık soruyu yanıtlayın, ardından projeyi yeniden bırakın
 Any project file: its settings, forms, structure, potentials and pages start the new project	Herhangi bir proje dosyası: ayarları, formları, yapısı, potansiyelleri ve sayfaları yeni projenin başlangıcını oluşturur
 Appearance	Görünüş
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Bu bağlantının tüm tellerine uygulanır; otomatik numaralandırma manuel numaraları korur
@@ -220,6 +224,7 @@ Approvals needed	Gereken onay sayısı
 Approved	Onaylandı
 Approving needs an approver; you are \"{}\".	Onaylamak için onaylayıcı olmanız gerekir; siz \"{}\" kullanıcısısınız.
 Arc	Yay
+Archive	Arşiv
 Archive and version	Arşiv ve sürüm
 Archive project…	Projeyi arşivle…
 Arms	Kollar
@@ -544,10 +549,12 @@ Coordinate reference system	Koordinat referans sistemi
 Coordinates	Koordinatlar
 Coordinates in grid units	Izgara biriminde koordinatlar
 Copied project folder	Kopyalanmış proje klasörü
+Copied the project to {}	Proje {} konumuna kopyalandı
 Copies	Kopya sayısı
 Copies function texts between both representations where one is empty	Birinin boş olduğu yerlerde fonksiyon metinlerini iki gösterim arasında kopyalar
 Copies in rows and columns	Satır ve sütunlar halinde kopyalar
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Rapor sayfalarını sabit sayfalar olarak başka bir proje dosyasına kopyalar; bu projeden daha önce çıktısı alınan sayfalar değiştirilir
+Copies the selected projects into a folder, each stored as its original	Seçili projeleri bir klasöre kopyalar, her biri orijinali gibi saklanır
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Sayfanın seçimini, seçim yoksa geçerli sayfayı, yeni kimliklerle başka bir açık projeye o projenin standardında çizerek kopyalar; seçim, diğer projenin penceresinde gösterilen sayfaya (şema, genel bakış veya grafik sayfası) kendi sayfasındaki yerine konur; bir sayfa, sayfa listesinden diğer projenin penceresine de sürüklenebilir. Kendi penceresinde açık ikinci bir proje gerektirir (Görünüm › Pencereler › Projeyi yeni pencerede aç…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Seçimi birkaç kez kopyalar; cihazlar yeni etiketler, klemensler yeni numaralar alır.
 Copies to {}	{} projesine kopyalar
@@ -559,7 +566,10 @@ Copy built-in…	Yerleşik olanı kopyala…
 Copy of	Şunun kopyası
 Copy project	Projeyi kopyala
 Copy project…	Projeyi kopyala…
+Copy selected…	Seçilenleri kopyala…
 Copy to project	Projeye kopyala
+Copying failed: {}	Kopyalama başarısız oldu: {}
+Copy…	Kopyala…
 Core designations separated by blanks	Boşlukla ayrılmış damar tanımları
 Core labels placed by hand	Damar etiketleri elle yerleştirildi
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Kesişen teller için 1, 2, 3 … damarları, artı GNYE
@@ -975,6 +985,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length değeri olmayan parçalar için; daha uzun profillerin eklenmesi gerekir
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Sıcaklık verisi olmayan parçalar için (Max temperature, Operating temperature); 0: kontrol edilmez
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN parça yönetimine içe aktarma için (P_ARTICLE_* öznitelikleri, en_US metinler)
+Form	Biçim
 Format of cross references, structure of the target page, interruption points, contact images	Çapraz referansların formatı, hedef sayfanın yapısı, kesme noktaları, kontak görüntüleri
 Format…	Biçim…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Kablo demetinin dal uzunlukları ve konnektörlerin pin tablolarıyla birlikte ölçekli çivili tahta çizimi
@@ -998,6 +1009,7 @@ Freeze page	Sayfayı sabitle
 Freeze page: cross references and jumps from the navigators open their target in a second page	Sayfayı sabitle: çapraz referanslar ve gezginlerden atlamalar hedeflerini ikinci bir sayfada açar
 Freeze route	Güzergâhı dondur
 From / to	Başlangıç / hedef
+From a region that contains it	Onu içeren bir bölgeden
 From a template file…	Bir şablon dosyasından…
 From row to row; 0: free of shade in winter	Sıradan sıraya; 0: kışın gölgesiz
 From the 3D routing	3D güzergâhtan
@@ -1235,6 +1247,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Bua
 K, Q, MM …	K, Q, MM …
 Keep	Koru
 Keep connections	Bağlantıları koru
+Keep on this page	Bu sayfada tut
 Keep sub-pages (3.a, 3.1) with the page before	Alt sayfaları (3.a, 3.1) önceki sayfayla birlikte tut
 Keep the degree of protection	Koruma derecesini koru
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Anahtarı sistemin kimlik bilgisi deposunda sakla; aksi halde düzenleyici kapanana kadar geçerlidir
@@ -1472,6 +1485,7 @@ NC data of this face (DWG)	Bu yüzeyin NC verileri (DWG)
 NC data of this face (DXF)	Bu yüzeyin NC verileri (DXF)
 Nailboard (SVG)…	Çivili tahta (SVG)…
 Name and cross reference	Ad ve çapraz referans
+Name of the copy	Kopyanın adı
 Name on the server	Sunucudaki ad
 Name the inspector in the report data first.	Önce rapor verilerinde denetçiyi belirtin.
 Name, parameters, formulas and page conditions of the project as a template	Projenin şablon olarak adı, parametreleri, formülleri ve sayfa koşulları
@@ -1738,7 +1752,6 @@ Options	Seçenekler
 Orbit direction	Döndürme yönü
 Orbit the 3D view	3B görünümü döndür
 Ordinary cable	Normal kablo
-Orientation	Yön
 Origin	Köken
 Origin of the plant	Tesisin orijini
 Origin x	Köken x
@@ -1852,6 +1865,7 @@ Pause	Duraklat
 Peak power	Tepe gücü
 Pick a part in the list.	Listeden bir parça seçin.
 Picture of	Resmin kaynağı
+Pin to the top of the list	Listenin en üstüne sabitle
 Pin-out	Pin dizilimi
 Pipe run	Boru güzergâhı
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Odanın duvarında, tavanında veya zemininde, hortumların, boruların ve boru hatlarının boyunca döşendiği boru güzergâhı: köşelere tıklayın, bitirmek için çift tıklayın veya Enter'a basın
@@ -1965,6 +1979,7 @@ Project default: {}	Proje varsayılanı: {}
 Project default; pages can choose their own in the page properties	Proje varsayılanı; sayfalar sayfa özelliklerinde kendilerininkini seçebilir
 Project file	Proje dosyası
 Project file…	Proje dosyası…
+Project folder	Proje klasörü
 Project information	Proje bilgileri
 Project of another program	Başka bir programın projesi
 Project on the project server	Proje sunucusundaki proje
@@ -2263,6 +2278,7 @@ Saved to the project server (revision {})	Proje sunucusuna kaydedildi (revizyon 
 Saved workspaces	Kaydedilmiş çalışma alanları
 Saved {}, but the changes of another program could not be read: {}	{} kaydedildi, ancak başka bir programın değişiklikleri okunamadı: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} kaydedildi. Bu arada başka bir program projenin dosyalarını değiştirdi ({}): proje bu değişikliklerle yeniden okundu
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Projenin bir kopyasını başka bir adla kaydeder: projenin tamamı, raporlar olmadan, yalnızca başlık verileri veya etkileşimli sayfalarla birlikte başlık verileri
 Saves the layers with their settings as a settings scheme for other projects	Katmanları ayarlarıyla birlikte diğer projeler için bir ayar şeması olarak kaydeder
 Saves the pages in the simulated state, the timing diagram or the recorded values	Simüle edilen durumdaki sayfaları, zaman diyagramını veya kaydedilen değerleri kaydeder
 Saves the placed properties as a placement scheme of the project	Yerleştirilen özellikleri projenin bir yerleştirme şeması olarak kaydeder
@@ -2464,11 +2480,13 @@ Special text	Özel metin
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Özel metin: {page} veya {prop:Name} gibi proje ve sayfa özellikleri sayfa çizilirken doldurulur
 Speed: {} %	Hız: {} %
 Split down	Aşağı böl
+Split project	Bölünmüş proje
 Split right	Sağa böl
 Stairs	Merdivenler
 Stamp	Damga
 Standard form of the report	Raporun standart formu
 Standard size	Standart boyut
+Standard symbols	Standart semboller
 Standard workspaces	Standart çalışma alanları
 Standoff height	Mesafe tutucu yüksekliği
 Star a command in Plugin commands to pin it here	Buraya sabitlemek için Eklenti komutları içinde bir komutu yıldızla işaretleyin
@@ -2637,6 +2655,7 @@ The linked file changed since it was read	İlişkilendirilmiş dosya okunduktan 
 The linked file is not found; the embedded copy is drawn	İlişkilendirilmiş dosya bulunamadı; gömülü kopya çizilir
 The list changed since it was shown	Liste gösterildiğinden beri değişti
 The list changed since it was shown. Try again.	Liste gösterildiğinden beri değişti. Yeniden deneyin.
+The list changed since it was shown; nothing was changed.	Liste gösterildiğinden beri değişti; hiçbir şey değiştirilmedi.
 The local recovery copy is of {}: your latest changes are not in it yet	Yerel kurtarma kopyası {} tarihli: son değişiklikleriniz henüz içinde değil
 The lock was refused	Kilit reddedildi
 The logo is fitted into this area keeping its aspect ratio	Logo, en boy oranı korunarak bu alana sığdırılır
@@ -2663,12 +2682,15 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Açık proje, bu projenin yerel kurtarma kopyasıdır. Değişiklikleri proje sunucusunda değildir ve kopyaya dahil değildir.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Açık proje yerel bir kurtarma kopyasıdır. Değişiklikleri proje sunucusuna kaydedilmedi; paylaşılan proje açılmadan önce bunları yerel olarak kaydetmeye veya atmaya siz karar verirsiniz.
 The page has changed	Sayfa değişti
+The page keeps this grid size; the other pages use yours	Sayfa bu ızgara boyutunu korur; diğer sayfalar sizinkini kullanır
 The page name gets the section number	Sayfa adı bölüm numarasını alır
 The page shown goes along with the request	Gösterilen sayfa istekle birlikte gönderilir
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sayfa tipi, çizim çerçevesi, antet, yapı, açıklama ve tüm içerik kaydedilir.
 The pages are already in the order of their designation	Sayfalar zaten tanımlarının sırasında
 The pages it generated stay	Oluşturduğu sayfalar kalır
 The pages, page templates, plot frames and page types that chose it get the default	Onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
+The part of the placed symbol could not be assigned.	Yerleştirilen sembolün parçası atanamadı.
+The part picture is no longer in the symbol	Parça resmi artık sembolde değil
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Parça veritabanı tüm projeler tarafından paylaşılır. Parçalar bir cihaza atandığında projeye kopyalanır.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Panelin plastik kapağı; kapak olmadan çerçeve, raylar ve arkasındaki kablolama görünür
 The plastic covers of all panels of the field grid of this enclosure	Bu panonun alan ızgarasındaki tüm panellerin plastik kapakları
@@ -2730,6 +2752,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Simülasyon zamanı boyunca cihazların durumları ve ölçüm noktalarındaki değerler
 The status bar counts the coordinates in steps of the grid instead of mm	Durum çubuğu koordinatları mm yerine ızgara adımlarıyla sayar
 The step of the arrow keys that move the selection: the grid size or a step of its own	Seçimi taşıyan ok tuşlarının adımı: ızgara boyutu veya kendine ait bir adım
+The symbol is no longer in the library	Sembol artık kütüphanede değil
 The symbol is placed in the project	Sembol projede kullanılıyor
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Sistem pencerelerin nerede olduğunu bildirmiyor: sayfayı sağ tık menüsünden › Projeye kopyala ile kopyalayın.
 The target languages changed meanwhile	Hedef diller bu arada değişti
@@ -2760,6 +2783,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Bu proje 
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Bu proje, {1} projesinin {0} alt projesidir ({2} tarihinde dışarı alındı). İş bittiğinde kaydedin ve ana projeye ekleyin.
 This value is no longer followed	Bu değer artık izlenmiyor
 This value is set by hand	Bu değer elle ayarlandı
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Bu pencere birden çok projenin panellerini gösterir: projeyi ana pencereye veya bir projenin penceresine bırakın
 Three fingers	Üç parmak
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Burada üç tel birleşmeli: biri yönünde, ikisi enine. O zamana kadar bağlantı şema sırasında zincirlenir.
 Three-phase short-circuit current at the supply point	Besleme noktasındaki üç fazlı kısa devre akımı
@@ -2810,6 +2834,7 @@ Ungroup	Gruplamayı kaldır
 Unknown connection	Bilinmeyen bağlantı
 Unknown harness	Bilinmeyen kablo demeti
 Unlock all	Tümünün kilidini aç
+Unpin from the top of the list	Listenin en üstünden sabitlemeyi kaldır
 Unplaced	Yerleştirilmemiş
 Unplaced ({})	Yerleştirilmemiş ({})
 Update all	Tümünü güncelle
@@ -2851,7 +2876,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Değişken
 Variable of the program	Programın değişkeni
 Variables	Değişkenler
-Variant	Varyant
 Variant {} of macro {} replaced	{1} makrosunun {0} varyantı değiştirildi
 Variant {} of macro {} saved	{1} makrosunun {0} varyantı kaydedildi
 Vault	Vault
@@ -2896,6 +2920,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Şemada seçilen, pano yerleşiminde ve 3B görünümde de seçilir ve tersi: cihazlar, klemensler, teller ve kablolar
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Cihazlarının ne işe yaradığı (IEC 81346-2): onlara projenin şemasındaki harfleri verir ve kontrolün etiketlerini karşılaştırmasını sağlar
 What should be checked or changed?	Ne kontrol edilmeli veya değiştirilmeli?
+What the copy holds	Kopyanın içeriği
 What's new in OpenECraft {}	OpenECraft {} sürümündeki yenilikler
 Wheel and touch	Tekerlek ve dokunma
 Wheel: zoom · drag: move · click on a room: its floor plan	Tekerlek: yakınlaştır · sürükle: kaydır · odaya tıkla: kat planı
@@ -3014,7 +3039,7 @@ e.g. CAB1, FIELD	ör. CAB1, FIELD
 e.g. EFS	ör. EFS
 e.g. HALL1, PLANT2	ör. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ör. IEC 61355-1 (DCC)
-e.g. Motors	ör. Motorlar
+e.g. Motors / Star-delta	ör. Motorlar / Yıldız-üçgen
 e.g. NAME=Pump; POWER={POWER}	ör. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	ör. PRD, UTIL
 e.g. S1, OPT2	ör. S1, OPT2
@@ -3034,6 +3059,7 @@ given	verilmiş
 horizontal	yatay
 if	eğer
 inherited	devralınır
+inherited from region {}	{} bölgesinden devralındı
 inherited from structure box {}	{} yapı kutusundan devralındı
 inherited from the page	sayfadan devralındı
 inherited: {}	devralınır: {}
@@ -3128,6 +3154,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} addresses changed	{} adres değiştirildi
 {} air-termination rods	{} paratoner çubuğu
 {} already exists on the project server.	{} proje sunucusunda zaten var.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} proje dosyası değil: açmak için bir proje dosyası (.oec, .oecz) bırakın; bir klasör Dosya › Aç ile açılır
+{} are not projects: drop a project file or folder to open one	{} proje değil: açmak için bir proje dosyası veya klasörü bırakın
 {} attached to {}	{}, {} panosuna eklendi
 {} bundles, {} branch points	{} demet, {} dallanma noktası
 {} bundles, {} branch points, {} cable ties	{} demet, {} dallanma noktası, {} kablo bağı
@@ -3157,6 +3185,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} connections numbered	{} bağlantı numaralandırıldı
 {} connections removed from their harness	{} bağlantı kablo demetinden çıkarıldı
 {} copies placed	{} kopya yerleştirildi
+{} copy	{} - Kopya
 {} corner points	{} köşe noktası
 {} corners	{} köşe
 {} corners, {} m², {} m round	{} köşe, {} m², çevre {} m
@@ -3199,6 +3228,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is in the schematic	{} şemada
 {} is in the schematic: cable {} from {}	{} şemada: {} kablosu, {} kaynağından
 {} is neither in the parts database nor on the parts server	{} ne parça veritabanında ne de parça sunucusunda var
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} bir proje dosyası değil: açmak için bir proje dosyası (.oec, .oecz) bırakın; bir klasör Dosya › Aç ile açılır
+{} is not a project: drop a project file or folder to open it	{} bir proje değil: açmak için bir proje dosyası veya klasörü bırakın
 {} is not an enclosure: only enclosures can be dropped here	{} bir pano değil: buraya yalnızca panolar bırakılabilir
 {} is not available now	{} şu anda kullanılamıyor
 {} is not in the disk image	{} disk görüntüsünde yok
@@ -3320,6 +3351,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}, freestanding	{}, arazi tipi
 {}, {} (copy of {}, revision {})	{}, {} ({} kopyası, revizyon {})
 {}: click to show its floor plan	{}: kat planını göstermek için tıklayın
+{}: copied to {}	{}: {} konumuna kopyalandı
 {}: crimp together with the wire to {}	{}: {} yönündeki telle birlikte sıkıştırın
 {}: drag to move it, R turns it, a double-click opens it	{}: taşımak için sürükleyin, R döndürür, çift tıklama açar
 {}: drag to move it, a double-click shows the floor	{}: taşımak için sürükleyin, çift tıklama zemini gösterir

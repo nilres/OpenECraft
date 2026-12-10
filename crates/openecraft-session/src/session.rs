@@ -839,9 +839,9 @@ impl Session {
             return false;
         }
         // Typed ops alone since the last commit: they name the pages they changed, so the commit
-        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
-        // rename devices on other pages: with them the whole project is compared.
-        let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes and regions that give
+        // identifiers rename devices on other pages: with them the whole project is compared.
+        let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
         let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
             .flatten();
@@ -1509,7 +1509,7 @@ impl Session {
     /// an empty page is deleted without asking.
     pub fn page_items(&self, page: usize) -> usize {
         let Some(p) = self.prj.pages.get(page) else { return 0 };
-        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(p.document.is_some())
+        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + p.regions.len() + usize::from(p.document.is_some())
     }
 }
 

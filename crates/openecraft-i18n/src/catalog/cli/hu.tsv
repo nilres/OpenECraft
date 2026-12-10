@@ -1,6 +1,8 @@
 # English<TAB>Magyar – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(csak MCP-kiszolgáló)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Egyesítés, rebase vagy cherry-pick van folyamatban: előbb szakítsa meg (git merge --abort, git rebase --abort vagy git cherry-pick --abort), majd futtassa a resolve_client_clash parancsot
+A name is given to the copy of one project only	Nevet csak egyetlen projekt másolata kaphat
+A save of the project was stopped: the next open finishes it, check the files after that	A projekt egy mentése megszakadt: a következő megnyitás befejezi, utána ellenőrizze a fájlokat
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Squash-egyesítés, visszavonás vagy még nem egyesített fájlok vannak folyamatban: előbb vonja vissza (git reset --merge vagy git revert --abort), majd futtassa a resolve_client_clash parancsot
 A template needs a name	A sablonnak névre van szüksége
 Access token for changes	Hozzáférési token a módosításokhoz
@@ -37,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Módosítja egy alkatrész számát az alkatrészszerveren
 Check scheme file (JSON)	Ellenőrzésiséma-fájl (JSON)
 Check-in comment	Beadási megjegyzés
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Ellenőrzi egy projektmappa vagy felosztott projekt fájljait, és minden hibát fájllal és sorral megnevez: nem érvényes JSON fájlok vagy egy git-egyesítési ütközés mindkét oldalát tartalmazó fájlok, hibás vagy kétszer használt azonosítók, többször szereplő kulcsok, a fájlokban nem szereplő objektumokra mutató hivatkozások, olyan kliensszám azonosítói, amelynek nincs fájlja a data/clients/ mappában, és olyan rekordok, amelyek nem a kulcsuk vagy azonosítójuk szerinti fájlban vannak. Hibával áll le, ha van ilyen, és a hibákat JSON-ként adja meg az utolsó sorban
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	A(z) {} kliensszámot két munkapéldány vette fel, a(z) {} és a(z) {} számítógépen: szakítsa meg az egyesítést, futtassa a resolve_client_clash parancsot a két ág egyikének egy példányában és véglegesítsen, majd egyesítsen újra (egyesítés, nem rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	A Cloudflare Access csak egy OpenECraft alkatrészkiszolgáló előtt áll
 Column mapping {field code: column name} (added to the profile's)	Oszlop-hozzárendelés {mezőkód: oszlopnév} (kiegészíti a profilét)
@@ -47,6 +50,7 @@ Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer):
 Convert the archive with convert_project first	Előbb alakítsa át az archívumot a convert_project paranccsal
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	A projektet az aktuális fájlformátumra vagy más tárolási formára alakítja: projektfájl, felosztott projekt (mappa a verziókezeléshez) vagy archívum
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Egy másik projektfájl oldalait új azonosítókkal ebbe a projektbe másolja, ennek a projektnek a szabványa szerint rajzolva: az azonos nevű szimbólumok, alkatrészek, rajzkeretek, szövegmezők, kimutatássémák és rétegek ennek a projektnek a sajátjai maradnak; csak a hiányzók másolódnak át. A struktúra szerint kiválasztott szekrényelrendezési és épületoldalakat kihagyja
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Projekteket másol egy mappába, a teljes projektet vagy annak egy részét (scope); files nélkül a megnyitott projektet másolja
 Creates a new project (optionally the demo project) and saves it if a path is given	Új projektet hoz létre (igény szerint a bemutatóprojektet), és ha meg van adva elérési út, menti
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Katalógust hoz létre vagy módosít az alkatrészszerveren (azonosító, név, gyártó, verzió, leírás)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Kimutatásblokkot (együtt generált kimutatásoldalak, pl. lécenként egy sorkapocsterv) hoz létre vagy módosít
@@ -58,6 +62,7 @@ DWG file	DWG-fájl
 DXF file	DXF-fájl
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro vagy Other (alapértelmezés: fájlnév szerint)
 Date for the exchange log	Dátum a csereprotokollhoz
+Date of the project	A projekt dátuma
 Defines, changes or deletes a role of the parts server (administrators only)	Definiálja, módosítja vagy törli az alkatrészszerver egy szerepkörét (csak rendszergazdák)
 Delete the role	A szerepkör törlése
 Deletes a catalog without parts from the parts server	Alkatrész nélküli katalógust töröl az alkatrészszerverről
@@ -93,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Megkeresi a projektalkatrészek Vault-elemeit (elemszám vagy Part Number tulajdonság alapján), és felsorolja a tételazonosító, a revízió és az életciklus-állapot változásait; apply esetén átveszi őket
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Megkeresi egy készülék fájljait és sorait: teljes azonosító, például =PLANT+CAB1-K1, vagy struktúra nélküli azonosító, például -K1, minden ilyen nevű készülékhez
 Folder id (default root)	Mappaazonosító (alapértelmezés: root)
+Folder the copies go into	A mappa, amelybe a másolatok kerülnek
 Folder with project files	Projektfájlokat tartalmazó mappa
 Folder with project files (instead of a database; default: the current folder)	Projektfájlokat tartalmazó mappa (adatbázis helyett; alapértelmezés: az aktuális mappa)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Űrlap: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (sorkapocs- és kábeltervek rajzként), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -104,6 +110,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	A másik oldal git-revíziója (alapértelmezés: az aktuális ág upstream ága)
 Give a device tag	Adjon meg egy készülékazonosítót
 Give either template or path	Adja meg vagy a template, vagy a path paramétert
+Give the folder the copies go into	Adja meg a mappát, amelybe a másolatok kerülnek
 Give the project (path) or its files (files)	Adja meg a projektet (path) vagy a fájljait (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Szerepkört ad egy felhasználónak vagy csoportnak az alkatrészszerver egy gyártójára (hatókörére), deny esetén visszavonja a jogosultságait, revoke esetén eltávolítja a hozzárendeléseket (csak rendszergazdák)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Generálandó csoportok, helyettesítő karakterek megengedettek (-X*, -W1); üres: az összes
@@ -136,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Felsorolja a szekrényrendszereket a szabványos méreteikkel, falvastagságukkal, lábazatukkal, és azzal, hogy sorolhatók-e
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Felsorolja a mintaprojekteket az első áramkörtől a teljes létesítményig, az általuk bemutatott funkciókkal
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Felsorolja egy Vault-mappa mappáit és fájljait, vagy keres az alatta lévő (vagy a teljes vaultban lévő) fájltulajdonságokban
-Lists the macros of a macro library file with their kind, variants and placeholders	Felsorolja egy makrókönyvtár-fájl makróit a típusukkal, változataikkal és helyőrzőikkel
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Felsorolja egy makrókönyvtár-fájl makróit a tételszámukkal, típusukkal, változataikkal és helyőrzőikkel
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Felsorolja a projektsablonokat (a mellékelteket és a sablonmappában lévőket: --templates / OPENECRAFT_TEMPLATES) a paramétereikkel, képleteikkel és azokkal az oldalakkal, amelyeket egy feltétel kihagy
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Kilistázza a készülékazonosítók betűkód-sémáit (IEC 81346-2 és a bővítményekéi) és a projekt sémáját; scheme megadásával kiválasztja azt, amelyet az új készülékek kapnak, és amellyel az ellenőrzés összeveti az azonosítókat
 Lists the users of the parts server (administrators only)	Felsorolja az alkatrészszerver felhasználóit (csak rendszergazdák)
@@ -154,6 +161,7 @@ Maximum number of hits (default 50)	Találatok maximális száma (alapértelmez�
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Egy felosztott projekt fájljának két verzióját egyesíti rekordonként (a git egyesítő illesztője): az eredmény felváltja ennek az oldalnak a fájlját; ahol a két oldal eltér, annak értékei megmaradnak, és a parancs meghiúsul
 Name of a built-in template (list_structure_templates)	Egy beépített sablon neve (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Egy sablon neve (list_project_templates) vagy egy sablonfájl
+Name of the copy and its file (one project only), without the characters file systems refuse	A másolat és fájljának neve (csak egy projekt), a fájlrendszerek által elutasított karakterek nélkül
 Name of the importer (default: chosen by the extension)	Az importáló neve (alapértelmezés: a kiterjesztés alapján)
 Name of the knowledge vault (default Vault)	A vault neve (alapértelmezés: Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	A választandó séma neve; none = a szimbólumok betűi, ellenőrzés nélkül
@@ -211,6 +219,7 @@ Password of the Vault user	A Vault-felhasználó jelszava
 Password of the user	A felhasználó jelszava
 Path of the file in the project (%P of git): its name says how it is merged	A fájl útvonala a projektben (git %P): a neve határozza meg az egyesítés módját
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Lépéseket játszik le a megnyitott projekt szimulációján, és visszaadja az eredményüket, valamint az utánuk fennálló állapotot. Az első hívás nyugalmi állapotból indítja a szimulációt, minden további ott folytatja, ahol az előző véget ért; a projekt módosításai akkor jelennek meg, amikor a szimuláció újraindul
+Problems in the files of the project ({}):\n{}	Hibák a projekt fájljaiban ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Termék-főcsoport: Electrical, Fluid, Mechanics vagy Process
 Profile whose column mapping is used	Profil, amelynek oszlop-hozzárendelése használatos
 Project database file (JSON)	Projektadatbázis-fájl (JSON)
@@ -219,6 +228,7 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Az oldalakat fogadó projektfájl
 Project file to copy from	A projektfájl, amelyből másol
 Project file to write (default: the file itself; archives: next to it as .oec)	Írandó projektfájl (alapértelmezés: maga a fájl; archívumok: mellé .oec néven)
+Project files, project folders, split projects or archives to copy, separated by ';'	Másolandó projektfájlok, projektmappák, felosztott projektek vagy archívumok, ';' karakterrel elválasztva
 Project files, separated by ';'	Projektfájlok, ';' karakterrel elválasztva
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projektmappa, annak .oecproj fájlja vagy egy felosztott projekt indexe (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektmappa, annak .oecproj fájlja vagy egy felosztott projekt indexe (.oecp): az összes fájlja
@@ -332,8 +342,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Beállítandó értékek (név: érték; az üres érték eltávolítja a tulajdonságot)
 Variant (default A): another variant of a macro of this name	Változat (alapértelmezés A): egy ilyen nevű makró további változata
 Vault user name (signs in)	Vault-felhasználónév (bejelentkezik)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Mit tartalmaz a másolat: full (alapértelmezett), without_reports, header (csak fejlécadatok) vagy interactive (fejlécadatok és interaktív oldalak)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Mi kerül kiírásra: oec (projektfájl), oecproj (projektmappa saját mappában), oecp (felosztott projekt saját mappában) vagy oecz (archívum); alapértelmezés: a kimenet kiterjesztése szerint
+Who creates the project (Created by)	Ki hozza létre a projektet (Létrehozta)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Kiszámítja egy projektsablon értékeit a megadott paraméterekhez (névleges áram, beállítási tartományok, cikkek) projekt indítása nélkül
 Write the table as CSV to this file	A táblázat írása CSV-ként ebbe a fájlba
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nem ír semmit: felsorolja a nem kanonikus formájú fájlokat, és hibával áll le, ha van ilyen
@@ -366,5 +378,6 @@ wire {} on page {}	{} vezeték a(z) {}. oldalon
 {} is no project folder or split project	A(z) {} nem projektmappa és nem felosztott projekt
 {} is not a device of the circuit	A(z) {} nem az áramkör készüléke
 {} on page {}	{}, a(z) {}. oldalon
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	A(z) {} egy régebbi verzióval készült: nyissa meg a szerkesztővel vagy a parancssorral, mentse egyszer, majd ellenőrizze a fájljait
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	A(z) {} egy régebbi verzióval készült: nyissa meg a szerkesztővel vagy a parancssorral, mentse egyszer, majd futtassa az fmt parancsot
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ütközés, ennek az oldalnak az értékei megmaradtak: {}

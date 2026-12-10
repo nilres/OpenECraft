@@ -112,15 +112,35 @@ async fn main() {
     }
     install_catalogs(&mut store, &args.install_catalogs);
     store.set_retention(args.history);
-    match store.trim_history(args.history) {
+    let trim_started = std::time::Instant::now();
+    let trimmed = store.trim_history(args.history);
+    log::info!("history checked against its limits in {:.1} s", trim_started.elapsed().as_secs_f64());
+    match trimmed {
         Ok((0, _)) => {}
         Ok((entries, files)) => log::info!("removed {entries} history entries and {files} files beyond the history limits; an administrator can compact the database to free the space"),
         Err(e) => log::warn!("history not trimmed: {e}"),
     }
-    match store.collect_garbage() {
-        Ok(0) => {}
-        Ok(n) => log::info!("removed {n} unused files"),
+    let started = std::time::Instant::now();
+    match store.collect_garbage_if_changed() {
+        Ok(None) => log::info!("no change since the last clean-up of unused files, skipped"),
+        Ok(Some(n)) => log::info!("removed {n} unused files ({:.1} s)", started.elapsed().as_secs_f64()),
         Err(e) => log::warn!("unused files not removed: {e}"),
+    }
+    let started = std::time::Instant::now();
+    match store.fill_model_flags() {
+        Ok(0) => {}
+        Ok(n) => log::info!("models of {n} parts noted for the dashboard in {:.1} s (once)", started.elapsed().as_secs_f64()),
+        Err(e) => log::warn!("models not noted, the dashboard counts them as missing: {e}"),
+    }
+    store.set_search_index(args.search_index);
+    if args.search_index {
+        let started = std::time::Instant::now();
+        match store.warm_up() {
+            Ok(n) => log::info!("search index of {n} parts built in {:.1} s", started.elapsed().as_secs_f64()),
+            Err(e) => log::warn!("search index not built: {e}"),
+        }
+    } else {
+        log::info!("search index not kept in memory (search_index = false): every search reads all parts");
     }
     log::info!(
         "{} parts loaded from {} ({}, revision {})",

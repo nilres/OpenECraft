@@ -8,6 +8,7 @@
 (empty)	(tom)
 (included)	(inkluderet)
 (no cable highlighted)	(intet kabel fremhævet)
+(no category)	(ingen kategori)
 (no part)	(ingen artikel)
 (none)	(ingen)
 (project default)	(projektstandard)
@@ -17,6 +18,7 @@
 (standard columns)	(standardkolonner)
 (top level)	(øverste niveau)
 (whole project)	(hele projektet)
+(your grid size)	(din gitterstørrelse)
 * (all)	* (alle)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = en enkelt værdi; ellers værdierne [1] … [n]
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	En mappe med en lille fil pr. side, komponent og artikel i stedet for en projektfil, til versionsstyring som git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Ramme bag døren, der svinger ud på sine hængsler: klik på skabet i 3D-visningen (eller på den viste flade) for at sætte den ind, og træk derefter i håndtagene for at flytte den
 A further view of the model beside the others, at the same scale	Endnu en visning af modellen ved siden af de andre, i samme målestok
+A grid size the page keeps as its own; (your grid size): the page uses yours	En gitterstørrelse, som siden beholder som sin egen; (din gitterstørrelse): siden bruger din
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	En stor tekst hen over hver side, f.eks. UDKAST mens en revision forberedes; teksterne tager pladsholdere, tom: intet stempel.
 A level on top of the highest one	En etage over den øverste
 A local file opens locally, a server project is opened on the project server again	En lokal fil åbnes lokalt, et serverprojekt åbnes igen på projektserveren
@@ -204,6 +207,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	En åben el-CAE-editor i ånden fra EPLAN Electric P8.
 Another gesture for the same function	En bevægelse mere til samme funktion
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	En anden variant af en eksisterende makro med dette navn (f.eks. B), vælges ved indsættelse
+Answer the open question first, then drop the project again	Besvar først det åbne spørgsmål, og slip derefter projektet igen
 Any project file: its settings, forms, structure, potentials and pages start the new project	Enhver projektfil: dens indstillinger, formularer, struktur, potentialer og sider danner udgangspunkt for det nye projekt
 Appearance	Udseende
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Gælder for alle ledninger i denne forbindelse; automatisk nummerering bevarer manuelle numre
@@ -220,6 +224,7 @@ Approvals needed	Nødvendige godkendelser
 Approved	Godkendt
 Approving needs an approver; you are \"{}\".	Kun en godkender kan godkende; du er \"{}\".
 Arc	Bue
+Archive	Arkiv
 Archive and version	Arkiv og version
 Archive project…	Arkivér projekt…
 Arms	Arme
@@ -544,10 +549,12 @@ Coordinate reference system	Koordinatreferencesystem
 Coordinates	Koordinater
 Coordinates in grid units	Koordinater i gitterenheder
 Copied project folder	Kopieret projektmappe
+Copied the project to {}	Projektet blev kopieret til {}
 Copies	Kopier
 Copies function texts between both representations where one is empty	Kopierer funktionstekster mellem begge repræsentationer, hvor den ene er tom
 Copies in rows and columns	Kopier i rækker og kolonner
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Kopierer rapportsiderne som faste sider til en anden projektfil; sider, der tidligere er udskrevet fra dette projekt, erstattes
+Copies the selected projects into a folder, each stored as its original	Kopierer de valgte projekter til en mappe, hver gemt som sin original
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Kopierer sidens markering, eller uden markering den aktuelle side, til et andet åbent projekt med nye id'er, tegnet efter det projekts standard; markeringen placeres på den side, der vises i det andet projekts vindue (en diagram-, oversigts- eller grafikside), samme sted som på sin egen side; en side kan også trækkes fra sidelisten over på det andet projekts vindue. Kræver et andet projekt i sit eget vindue (Vis › Vinduer › Åbn projekt i nyt vindue…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Kopierer markeringen flere gange; enheder får nye betegnelser, klemmer nye numre.
 Copies to {}	Kopierer til {}
@@ -559,7 +566,10 @@ Copy built-in…	Kopiér indbygget…
 Copy of	Kopi af
 Copy project	Kopiér projekt
 Copy project…	Kopiér projekt…
+Copy selected…	Kopiér valgte…
 Copy to project	Kopiér til projekt
+Copying failed: {}	Kopiering mislykkedes: {}
+Copy…	Kopiér…
 Core designations separated by blanks	Lederbetegnelser adskilt af mellemrum
 Core labels placed by hand	Lederbetegnelser placeret manuelt
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Ledere 1, 2, 3 … for de krydsede ledninger plus GNYE
@@ -975,6 +985,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	For artikler uden Stock length; længere profiler skal samles
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	For artikler uden temperaturdata (Max temperature, Operating temperature); 0: kontrolleres ikke
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Til import i EPLAN-artikelstyringen (P_ARTICLE_*-attributter, tekster i en_US)
+Form	Form
 Format of cross references, structure of the target page, interruption points, contact images	Format for krydsreferencer, målsidens struktur, afbrydelsespunkter, kontaktspejle
 Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Sømbrætstegning af ledningsnettet i målestok med grenlængder og stikkenes bentabeller
@@ -998,6 +1009,7 @@ Freeze page	Fastlås side
 Freeze page: cross references and jumps from the navigators open their target in a second page	Fastlås side: krydsreferencer og spring fra navigatorerne åbner deres mål på en anden side
 Freeze route	Fastlås føring
 From / to	Fra / til
+From a region that contains it	Fra et område, der indeholder det
 From a template file…	Fra en skabelonfil…
 From row to row; 0: free of shade in winter	Fra række til række; 0: skyggefrit om vinteren
 From the 3D routing	Fra 3D-føringen
@@ -1235,6 +1247,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Sam
 K, Q, MM …	K, Q, MM …
 Keep	Behold
 Keep connections	Bevar forbindelser
+Keep on this page	Behold på denne side
 Keep sub-pages (3.a, 3.1) with the page before	Hold undersider (3.a, 3.1) sammen med den forrige side
 Keep the degree of protection	Bevar kapslingsklassen
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Gem nøglen i systemets lager til legitimationsoplysninger; ellers gælder den, indtil editoren lukkes
@@ -1472,6 +1485,7 @@ NC data of this face (DWG)	NC-data for denne flade (DWG)
 NC data of this face (DXF)	NC-data for denne flade (DXF)
 Nailboard (SVG)…	Sømbræt (SVG)…
 Name and cross reference	Navn og krydshenvisning
+Name of the copy	Navn på kopien
 Name on the server	Navn på serveren
 Name the inspector in the report data first.	Angiv først kontrolløren i rapportens data.
 Name, parameters, formulas and page conditions of the project as a template	Projektets navn, parametre, formler og sidebetingelser som skabelon
@@ -1738,7 +1752,6 @@ Options	Indstillinger
 Orbit direction	Rotationsretning
 Orbit the 3D view	Rotér 3D-visningen
 Ordinary cable	Almindeligt kabel
-Orientation	Retning
 Origin	Oprindelse
 Origin of the plant	Anlæggets origo
 Origin x	Oprindelse x
@@ -1852,6 +1865,7 @@ Pause	Pause
 Peak power	Spidseffekt
 Pick a part in the list.	Vælg en del på listen.
 Picture of	Billede af
+Pin to the top of the list	Fastgør øverst på listen
 Pin-out	Benforbindelse
 Pipe run	Rørtracé
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Rørtracé på en væg, loftet eller gulvet i rummet, langs hvilket slanger, rør og rørledninger føres: klik på hjørnerne, dobbeltklik eller Enter for at afslutte
@@ -1965,6 +1979,7 @@ Project default: {}	Projektstandard: {}
 Project default; pages can choose their own in the page properties	Projektstandard; sider kan vælge deres egen i sideegenskaberne
 Project file	Projektfil
 Project file…	Projektfil…
+Project folder	Projektmappe
 Project information	Projektinformation
 Project of another program	Projekt fra et andet program
 Project on the project server	Projekt på projektserveren
@@ -2263,6 +2278,7 @@ Saved to the project server (revision {})	Gemt på projektserveren (revision {})
 Saved workspaces	Gemte arbejdsområder
 Saved {}, but the changes of another program could not be read: {}	{} gemt, men ændringerne fra et andet program kunne ikke læses: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	{} gemt. Et andet program har i mellemtiden ændret filer i projektet ({}): projektet blev læst igen med deres ændringer
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Gemmer en kopi af projektet under et andet navn: hele projektet, uden rapporter, kun hoveddata eller hoveddata med de interaktive sider
 Saves the layers with their settings as a settings scheme for other projects	Gemmer lagene med deres indstillinger som et indstillingsskema til andre projekter
 Saves the pages in the simulated state, the timing diagram or the recorded values	Gemmer siderne i simuleret tilstand, tidsdiagrammet eller de registrerede værdier
 Saves the placed properties as a placement scheme of the project	Gemmer de placerede egenskaber som et placeringsskema i projektet
@@ -2464,11 +2480,13 @@ Special text	Specialtekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtekst: projekt- og sideegenskaber som {page} eller {prop:Name} udfyldes, når siden tegnes
 Speed: {} %	Hastighed: {} %
 Split down	Del nedad
+Split project	Opdelt projekt
 Split right	Del til højre
 Stairs	Trapper
 Stamp	Stempel
 Standard form of the report	Rapportens standardformular
 Standard size	Standardstørrelse
+Standard symbols	Standardsymboler
 Standard workspaces	Standardarbejdsområder
 Standoff height	Afstandshøjde
 Star a command in Plugin commands to pin it here	Marker en kommando med stjernen i Plugin-kommandoer for at fastgøre den her
@@ -2637,6 +2655,7 @@ The linked file changed since it was read	Den tilknyttede fil er ændret, siden 
 The linked file is not found; the embedded copy is drawn	Den tilknyttede fil findes ikke; den indlejrede kopi tegnes
 The list changed since it was shown	Listen er ændret, siden den blev vist
 The list changed since it was shown. Try again.	Listen er ændret, siden den blev vist. Prøv igen.
+The list changed since it was shown; nothing was changed.	Listen er ændret, siden den blev vist; intet er ændret.
 The local recovery copy is of {}: your latest changes are not in it yet	Den lokale gendannelseskopi er fra {}: dine seneste ændringer er endnu ikke med i den
 The lock was refused	Låsen blev afvist
 The logo is fitted into this area keeping its aspect ratio	Logoet tilpasses dette område med bevaret billedformat
@@ -2663,12 +2682,15 @@ The open project has changes that are not saved on the project server yet. You a
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Det åbne projekt er en lokal gendannelseskopi af dette projekt. Dets ændringer er ikke på projektserveren og er ikke med i kopien.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Det åbne projekt er en lokal gendannelseskopi. Dets ændringer er ikke gemt på projektserveren; før det delte projekt åbnes, beslutter du, om de skal gemmes lokalt eller kasseres.
 The page has changed	Siden er ændret
+The page keeps this grid size; the other pages use yours	Siden beholder denne gitterstørrelse; de andre sider bruger din
 The page name gets the section number	Sidenavnet får afsnitsnummeret
 The page shown goes along with the request	Den viste side følger med anmodningen
 The page type, plot frame, title block, structure, description and the whole content are saved.	Sidetype, plotramme, tegningshoved, struktur, beskrivelse og hele indholdet gemmes.
 The pages are already in the order of their designation	Siderne er allerede i rækkefølge efter deres betegnelse
 The pages it generated stay	De sider, den har genereret, bevares
 The pages, page templates, plot frames and page types that chose it get the default	Sider, sideskabeloner, plotrammer og sidetyper, der valgte det, får standarden
+The part of the placed symbol could not be assigned.	Artiklen for det placerede symbol kunne ikke tildeles.
+The part picture is no longer in the symbol	Artikelbilledet er ikke længere i symbolet
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Artikeldatabasen deles af alle projekter. Artikler kopieres til et projekt, når de tildeles en enhed.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Feltets plastafdækning; uden den ses rammen, skinnerne og ledningsføringen bag den
 The plastic covers of all panels of the field grid of this enclosure	Plastafdækningerne på alle felter i feltrasteret i denne kapsling
@@ -2730,6 +2752,7 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Enhedernes tilstande og værdierne ved målepunkterne over simuleringens tid
 The status bar counts the coordinates in steps of the grid instead of mm	Statuslinjen tæller koordinaterne i gittertrin i stedet for mm
 The step of the arrow keys that move the selection: the grid size or a step of its own	Trinnet for piletasterne, der flytter markeringen: gitterstørrelsen eller et eget trin
+The symbol is no longer in the library	Symbolet er ikke længere i biblioteket
 The symbol is placed in the project	Symbolet bruges i projektet
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Systemet oplyser ikke, hvor vinduerne er: kopiér siden med dens genvejsmenu › Kopiér til projekt.
 The target languages changed meanwhile	Målsprogene er ændret i mellemtiden
@@ -2760,6 +2783,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Denne pro
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Dette projekt er delprojekt {} af {} (udtaget {}). Gem det, og indsæt det i hovedprojektet, når arbejdet er færdigt.
 This value is no longer followed	Denne værdi følges ikke længere
 This value is set by hand	Denne værdi er sat manuelt
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Dette vindue viser paneler fra flere projekter: slip projektet på hovedvinduet eller på et projekts vindue
 Three fingers	Tre fingre
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Her skal tre ledere mødes: en i dets retning og to på tværs. Indtil da kædes forbindelsen i diagrammets rækkefølge.
 Three-phase short-circuit current at the supply point	Trefaset kortslutningsstrøm ved forsyningspunktet
@@ -2810,6 +2834,7 @@ Ungroup	Opdel gruppe
 Unknown connection	Ukendt forbindelse
 Unknown harness	Ukendt ledningsnet
 Unlock all	Lås alle op
+Unpin from the top of the list	Frigør fra toppen af listen
 Unplaced	Ikke placeret
 Unplaced ({})	Ikke placeret ({})
 Update all	Opdater alle
@@ -2851,7 +2876,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabel
 Variable of the program	Variabel i programmet
 Variables	Variabler
-Variant	Variant
 Variant {} of macro {} replaced	Variant {} af makroen {} er erstattet
 Variant {} of macro {} saved	Variant {} af makroen {} er gemt
 Vault	Vault
@@ -2896,6 +2920,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Det, der er markeret i diagrammet, markeres også i tavlelayoutet og 3D-visningen, og omvendt: enheder, klemmer, ledninger og kabler
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Hvad dets enheder er til (IEC 81346-2): giver dem bogstaverne fra projektets skema og lader kontrollen sammenligne deres mærkninger
 What should be checked or changed?	Hvad skal kontrolleres eller ændres?
+What the copy holds	Hvad kopien indeholder
 What's new in OpenECraft {}	Nyt i OpenECraft {}
 Wheel and touch	Hjul og berøring
 Wheel: zoom · drag: move · click on a room: its floor plan	Hjul: zoom · træk: flyt · klik på et rum: dets plantegning
@@ -3014,7 +3039,7 @@ e.g. CAB1, FIELD	f.eks. CAB1, FIELD
 e.g. EFS	f.eks. EFS
 e.g. HALL1, PLANT2	f.eks. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	f.eks. IEC 61355-1 (DCC)
-e.g. Motors	f.eks. Motorer
+e.g. Motors / Star-delta	f.eks. Motorer / Stjerne-trekant
 e.g. NAME=Pump; POWER={POWER}	f.eks. NAME=Pumpe; POWER={POWER}
 e.g. PRD, UTIL	f.eks. PRD, UTIL
 e.g. S1, OPT2	f.eks. S1, OPT2
@@ -3034,6 +3059,7 @@ given	angivet
 horizontal	vandret
 if	hvis
 inherited	arvet
+inherited from region {}	arvet fra området {}
 inherited from structure box {}	arvet fra strukturboksen {}
 inherited from the page	arvet fra siden
 inherited: {}	arvet: {}
@@ -3128,6 +3154,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} addresses changed	{} adresser ændret
 {} air-termination rods	{} fangstænger
 {} already exists on the project server.	{} findes allerede på projektserveren.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} er ikke projektfiler: slip en projektfil (.oec, .oecz) for at åbne den; en mappe åbnes med Filer › Åbn
+{} are not projects: drop a project file or folder to open one	{} er ikke projekter: slip en projektfil eller projektmappe for at åbne den
 {} attached to {}	{} sammenbygget med {}
 {} bundles, {} branch points	{} bundter, {} forgreningspunkter
 {} bundles, {} branch points, {} cable ties	{} bundter, {} forgreningspunkter, {} kabelbindere
@@ -3157,6 +3185,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} connections numbered	{} forbindelser nummereret
 {} connections removed from their harness	{} forbindelser fjernet fra deres ledningsnet
 {} copies placed	{} kopier placeret
+{} copy	{} - kopi
 {} corner points	{} hjørnepunkter
 {} corners	{} hjørner
 {} corners, {} m², {} m round	{} hjørner, {} m², omkreds {} m
@@ -3199,6 +3228,8 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {} is in the schematic	{} er i diagrammet
 {} is in the schematic: cable {} from {}	{} er i diagrammet: kabel {} fra {}
 {} is neither in the parts database nor on the parts server	{} findes hverken i artikeldatabasen eller på artikelserveren
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} er ikke en projektfil: slip en projektfil (.oec, .oecz) for at åbne den; en mappe åbnes med Filer › Åbn
+{} is not a project: drop a project file or folder to open it	{} er ikke et projekt: slip en projektfil eller projektmappe for at åbne den
 {} is not an enclosure: only enclosures can be dropped here	{} er ikke en kapsling: her kan kun kapslinger slippes
 {} is not available now	{} er ikke tilgængelig nu
 {} is not in the disk image	{} er ikke i diskbilledet
@@ -3320,6 +3351,7 @@ x y from the base point · @dx dy or @length<angle from the last point · !x y o
 {}, freestanding	{}, jordmonteret
 {}, {} (copy of {}, revision {})	{}, {} (kopi af {}, revision {})
 {}: click to show its floor plan	{}: klik for at vise plantegningen
+{}: copied to {}	{}: kopieret til {}
 {}: crimp together with the wire to {}	{}: krymp sammen med lederen til {}
 {}: drag to move it, R turns it, a double-click opens it	{}: træk for at flytte, R drejer, dobbeltklik åbner
 {}: drag to move it, a double-click shows the floor	{}: træk for at flytte, dobbeltklik viser gulvet

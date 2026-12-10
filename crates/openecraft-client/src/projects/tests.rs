@@ -76,7 +76,7 @@ fn bodies_are_json() {
     assert_eq!(prj.format, openecraft_core::model::FORMAT);
     let save: SaveRequest = serde_json::from_slice(&e.save("p", &session(), &prj, Vec::new(), 7).body).unwrap();
     let create: CreateRequest = serde_json::from_slice(&e.create("p", "anna", &prj).body).unwrap();
-    assert_eq!((save.project.format, create.project.format), (openecraft_core::model::NEWEST_FORMAT, openecraft_core::model::NEWEST_FORMAT));
+    assert_eq!((save.project.format, create.project.format), (openecraft_core::model::STANDARDS_FORMAT, openecraft_core::model::STANDARDS_FORMAT));
 }
 
 #[test]

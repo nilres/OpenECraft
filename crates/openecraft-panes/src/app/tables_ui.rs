@@ -7,7 +7,6 @@ use openecraft_i18n::{tr, tr_fmt};
 use super::edit_copy;
 use crate::session::Session;
 use openecraft_api::Plugins;
-use openecraft_core::engine::Origin;
 use openecraft_core::tables::{self, TableKind};
 use egui::RichText;
 use std::collections::HashMap;
@@ -32,12 +31,19 @@ impl Default for TablesUi {
 }
 
 pub enum Action {
-    Set(String, usize, String),
-    Replace(bool),
     Export,
     ExportXlsx,
     Import,
     Jump(usize, u64),
+}
+
+/// A change of the pane, collected while drawing and run by [`tables_step`] after it: one undo step each.
+#[derive(Clone, Debug, PartialEq)]
+pub enum Step {
+    /// The cell of the row with the key and of the column gets the text (a line break written as `\n`).
+    Set(String, usize, String),
+    /// Finds the text in the column of the rows and replaces it; with no text to find the column is filled.
+    Replace { rows: Vec<tables::Row>, column: usize, find: String, replace: String },
 }
 
 impl TablesUi {
@@ -79,6 +85,8 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
         st.column = editable[0];
     }
     let mut actions: Vec<Action> = Vec::new();
+    let mut fill = None;
+    let mut steps: Vec<Step> = Vec::new();
     ui.scope(|ui| {
         ui.horizontal(|ui| {
             for k in TableKind::ALL {
@@ -115,10 +123,10 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
             ui.label(tr("Replace with"));
             ui.add(egui::TextEdit::singleline(&mut st.replace).desired_width(110.0));
             if ui.add_enabled(!st.find.is_empty(), egui::Button::new(tr("Replace"))).on_hover_text(tr("In the filtered rows")).clicked() {
-                actions.push(Action::Replace(false));
+                fill = Some(false);
             }
             if ui.button(tr("Fill")).on_hover_text(tr("Sets the column of all filtered rows to the replacement")).clicked() {
-                actions.push(Action::Replace(true));
+                fill = Some(true);
             }
         });
         ui.separator();
@@ -169,7 +177,7 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
                         if resp.lost_focus() {
                             if let Some(t) = st.buffer.remove(&id) {
                                 if t != cell.replace('\n', "\\n") {
-                                    actions.push(Action::Set(r.key.clone(), c, t));
+                                    steps.push(Step::Set(r.key.clone(), c, t));
                                 }
                             }
                         }
@@ -182,21 +190,13 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
     });
     let mut out = TablesOut::default();
     let mut problems: Vec<String> = Vec::new();
-    let open = session.analysis.open.clone();
+    if let Some(fill) = fill {
+        let rows = rows.iter().map(|r| (*r).clone()).filter(|r| !r.locked).collect();
+        steps.push(Step::Replace { rows, column: st.column, find: if fill { String::new() } else { st.find.clone() }, replace: st.replace.clone() });
+    }
+    run_steps(session, &st.units, kind, steps, &mut out, &mut problems);
     for a in actions {
         match a {
-            Action::Set(key, c, value) => {
-                if let Err(e) = session.edit(Origin::Editor, "set_table_cell", |prj| tables::set_cell(prj, &open, kind, &key, c, &value, &st.units)) {
-                    problems.push(e);
-                }
-            }
-            Action::Replace(fill) => {
-                let visible: Vec<tables::Row> = rows.iter().map(|r| (*r).clone()).filter(|r| !r.locked).collect();
-                let find = if fill { String::new() } else { st.find.clone() };
-                let (n, p, _) = session.edit(Origin::Editor, "table_replace", |prj| tables::replace(prj, &open, kind, &visible, st.column, &find, &st.replace, &st.units));
-                problems.extend(p);
-                out.notices.push(tr_fmt!("{} cells changed", n));
-            }
             Action::Export => out.csv = Some((format!("{}.csv", kind.key()), tables::to_csv(&session.prj, kind, &all))),
             Action::ExportXlsx => {
                 let rows = openecraft_core::xlsx::rows_of_csv(&tables::to_csv(&session.prj, kind, &all));
@@ -210,6 +210,42 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
         out.notices.push(if problems.len() > 1 { tr_fmt!("{} (and {} more)", p, problems.len() - 1) } else { p.clone() });
     }
     out
+}
+
+/// Runs the steps collected while drawing; a refused one is a problem to show.
+fn run_steps(session: &mut Session, units: &tables::ViewUnits, kind: TableKind, steps: Vec<Step>, out: &mut TablesOut, problems: &mut Vec<String>) {
+    for step in steps {
+        let replace = matches!(step, Step::Replace { .. });
+        match tables_step(session, kind, units, step) {
+            Ok((n, p)) => {
+                problems.extend(p);
+                if replace {
+                    out.notices.push(tr_fmt!("{} cells changed", n));
+                }
+            }
+            Err(e) => problems.push(e),
+        }
+    }
+}
+
+/// Runs the change `step` of the table `kind` (quantities in `units`) as one undo step, an edit still open committed
+/// first. Gives the number of changed cells and the problems of single rows. A cell refused, or of a row that is not
+/// there any more, changes nothing and makes no step; so does a replace that changes no cell.
+pub fn tables_step(session: &mut Session, kind: TableKind, units: &tables::ViewUnits, step: Step) -> Result<(usize, Vec<String>), String> {
+    let open = session.analysis.open.clone();
+    let mut done = (0, Vec::new());
+    match step {
+        Step::Set(key, column, value) => edit_copy(session, "set_table_cell", |prj| {
+            done.0 = usize::from(tables::set_cell(prj, &open, kind, &key, column, &value, units)?);
+            Ok(())
+        })?,
+        Step::Replace { rows, column, find, replace } => edit_copy(session, "replace_in_table", |prj| {
+            let (n, problems, _) = tables::replace(prj, &open, kind, &rows, column, &find, &replace, units);
+            done = (n, problems);
+            Ok(())
+        })?,
+    }
+    Ok(done)
 }
 
 /// Applies the CSV file `text` to the table `kind` it was exported from (`tables::apply_csv`) as one undo step named

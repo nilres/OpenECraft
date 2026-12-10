@@ -196,6 +196,9 @@ fn pages_with_contents_ask_and_released_or_locked_ones_cannot_be_deleted() {
     let empty = Project { pages: vec![Page::new(1, "1", "", PageKind::Schematic), Page::new(2, "2", "", PageKind::Schematic)], ..Default::default() };
     let s = Session::new(empty, None);
     assert_eq!(s.page_items(1), 0, "an empty page is deleted without asking");
+    let mut regions = s.prj.clone();
+    regions.pages[1].regions.push(openecraft_core::model::region::Region { id: 50, ..Default::default() });
+    assert_eq!(Session::new(regions, None).page_items(1), 1, "a page with a region asks");
     assert!(s.may_delete_page(1, false));
     let mut one = s.prj.clone();
     one.pages.truncate(1);
@@ -748,6 +751,31 @@ mod typed {
 
     fn set_pos(s: &Session, id: u64, x: f32) -> Op {
         Op::Typed(TypedOp::set(&s.prj, id, PropRef::SymbolPos, Value::Pos(p(x, 7.0))).unwrap())
+    }
+
+    #[test]
+    fn a_region_with_values_only_keeps_the_commit_of_typed_ops_to_their_pages() {
+        use openecraft_core::model::region::Region;
+        let (mut s, id) = session();
+        assert!(!s.prj.pages.iter().any(openecraft_core::structure::has_givers));
+        let pi = s.prj.pages.iter().position(|pg| pg.symbols.iter().any(|x| x.id == id)).unwrap();
+        let square = vec![p(0.0, 0.0), p(1000.0, 0.0), p(1000.0, 1000.0), p(0.0, 1000.0)];
+        let region = Region { id: 9_000_001, polygon: square, values: [("user.zone".to_string(), "Z1".to_string())].into(), ..Default::default() };
+        s.prj.legacy_mut().pages[pi].regions.push(region);
+        s.commit(true);
+        let before = s.prj.legacy_writes();
+        let op = set_pos(&s, id, 42.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.commit(true);
+        assert_eq!(s.prj.legacy_writes(), before, "the typed ops name their page: no whole-project commit");
+        // A region that gives an identifier renames devices: the project is compared whole.
+        s.prj.legacy_mut().pages[pi].regions[0].assigns.location = "FIELD".into();
+        s.commit(true);
+        let before = s.prj.legacy_writes();
+        let op = set_pos(&s, id, 44.0);
+        s.apply_ops(vec![op]).unwrap();
+        s.commit(true);
+        assert_eq!(s.prj.legacy_writes(), before + 1);
     }
 
     #[test]

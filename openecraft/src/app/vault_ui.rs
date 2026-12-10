@@ -283,11 +283,11 @@ impl App {
     }
 
     /// File name in the vault for `what`.
-    fn vault_name_for(&self, what: &What) -> String {
+    pub(super) fn vault_name_for(&self, what: &What) -> String {
         match what {
             What::Project => self.vault.origin.as_ref().map(|o| o.name.clone()).unwrap_or_else(|| self.suggested_name(PROJECT_EXT)),
             What::Export(name) => self.plugins.exporter(name).map(|e| self.suggested_name(&e.extension)).unwrap_or_default(),
-            What::Connector(i) => CONNECTORS.get(*i).map(|c| self.suggested_name(c.extension).replacen('.', &format!("_{}.", c.id), 1)).unwrap_or_default(),
+            What::Connector(i) => CONNECTORS.get(*i).map(|c| c.file_name(&openecraft_core::projects::file_stem(&self.session.prj.info.name))).unwrap_or_default(),
         }
     }
 

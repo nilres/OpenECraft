@@ -236,11 +236,10 @@ fn open(s: &mut Session, a: &Args) -> Result<Value, String> {
     }))
 }
 
-/// File name from the project name, e.g. `Plant_1`.
+/// File name from the project name, as every file named after a project
+/// ([`openecraft_core::projects::file_stem`]), e.g. `Plant 1`.
 fn project_stem(s: &Session) -> String {
-    let name = s.project().map(|p| p.info.name.clone()).unwrap_or_default();
-    let stem: String = name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-    if stem.is_empty() { "project".into() } else { stem }
+    openecraft_core::projects::file_stem(&s.project().map(|p| p.info.name.clone()).unwrap_or_default())
 }
 
 /// Content and default file name of what `vault_upload` puts into the vault.
@@ -265,7 +264,7 @@ fn upload_content(s: &mut Session, a: &Args, name: Option<&str>) -> Result<(Vec<
         // The baseline the export notes is part of the project only once the file is in the vault.
         let mut exported = s.project()?.clone();
         let text = integration::export(&mut exported, &an, c, "");
-        return Ok((text.into_bytes(), format!("{stem}_{}.{}", c.id, c.extension), Some(exported)));
+        return Ok((text.into_bytes(), c.file_name(&stem), Some(exported)));
     }
     let prj = s.project()?;
     let default = match &s.vault.origin {

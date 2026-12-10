@@ -1,7 +1,7 @@
 //! The data model of an OpenECraft project: pages, symbols, devices, structure, properties, the object engine and the undo history; no UI, no analysis
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
-pub use openecraft_base::{format_lang, formula, fsys, geom, issue, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, uuid, wallscan, xlsx, xml, zip};
+pub use openecraft_base::{format_lang, formula, fsys, geom, issue, item_number, keywords, parallel, params, qr, raster, sexpr, sort_key, table, ttf, units, uuid, wallscan, xlsx, xml, zip};
 
 pub mod block_format;
 pub mod changes;
@@ -15,6 +15,7 @@ pub mod functions;
 pub mod graphics;
 pub mod history;
 pub mod identity;
+pub mod item_schemes;
 pub mod model;
 pub mod mounting;
 pub mod names;
