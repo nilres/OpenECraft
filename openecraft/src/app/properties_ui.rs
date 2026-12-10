@@ -1,8 +1,7 @@
-use openecraft_i18n::{tr, tr_fmt};
+use openecraft_i18n::tr;
 use super::App;
 use crate::io::Purpose;
-use openecraft_core::properties::{self, Library};
-use openecraft_core::props::{self};
+use openecraft_core::properties::Library;
 pub(crate) use openecraft_panes::app::properties_ui::*;
 
 impl App {
@@ -10,6 +9,8 @@ impl App {
         self.properties_ui.project = self.current;
         let ctx = &ui.ctx().clone();
         let mut action = None;
+        let mut out = Out::default();
+        let commands = self.plugins.command("apply_property_scheme").is_some();
         ui.scope(|ui| {
             let st = &mut self.properties_ui;
             ui.horizontal(|ui| {
@@ -26,14 +27,18 @@ impl App {
                 }
             });
             ui.separator();
-            let prj = self.session.prj.legacy_mut();
+            let prj = &self.session.prj;
             match st.tab {
-                Tab::Definitions => definitions_tab(ui, prj, st, &mut action),
-                Tab::Functions => functions_tab(ui, prj, st, &mut action),
-                Tab::Schemes => schemes_tab(ui, prj, st, &mut action),
-                Tab::Values => values_tab(ui, prj, st),
+                Tab::Definitions => definitions_tab(ui, prj, st, &mut out, commands),
+                Tab::Functions => functions_tab(ui, prj, st, &mut out, commands),
+                Tab::Schemes => schemes_tab(ui, prj, st, &mut out, commands),
+                Tab::Values => values_tab(ui, prj, st, &mut out),
             }
         });
+        action = action.or(out.action.take());
+        for notice in run_steps(&mut self.session, &self.plugins, &mut self.properties_ui, out) {
+            self.notify(ctx, notice);
+        }
         match action {
             Some(Action::Import) => self.io.open(ctx, Purpose::PropertyLibrary),
             Some(Action::Export) => {
@@ -41,12 +46,6 @@ impl App {
                 let json = self.session.prj.property_db.for_export().to_json();
                 self.export(ctx, "properties.json".into(), (tr("OpenECraft property library"), "json"), json);
             }
-            Some(Action::Reapply(name)) => {
-                let n = props::reapply(self.session.prj.legacy_mut(), &name);
-                self.notify(ctx, tr_fmt!("Scheme placed again at {} symbols", n));
-            }
-            Some(Action::Removed(n)) => self.notify(ctx, tr_fmt!("Property removed with {} values", n)),
-            Some(Action::Error(e)) => self.notify(ctx, e),
             Some(Action::EditFormat(key)) => self.open_format(&key),
             Some(Action::FormatDraft) => self.open_format_of_draft(),
             None => {}
@@ -55,10 +54,10 @@ impl App {
 
     pub(super) fn import_property_library(&mut self, ctx: &egui::Context, text: &str) {
         match Library::from_json(text) {
-            Ok(lib) => {
-                let n = properties::merge_library(self.session.prj.legacy_mut(), lib);
-                self.notify(ctx, tr_fmt!("Imported {} entries of the property library", n));
-            }
+            Ok(lib) => match properties_step(&mut self.session, &self.plugins, &mut self.properties_ui, Step::Import(Box::new(lib))) {
+                Ok(notice) => notice.into_iter().for_each(|n| self.notify(ctx, n)),
+                Err(e) => self.notify_error(ctx, e),
+            },
             Err(e) => self.notify_error(ctx, e),
         }
     }

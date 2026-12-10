@@ -8,7 +8,7 @@ fn disk_folder(name: &str) -> PathBuf {
 }
 
 /// The behaviour every implementation shares, in the new folder `dir`.
-fn contract(fs: &dyn FileSystem, dir: &Path) {
+pub(super) fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.create_dir_all(dir).unwrap();
     let dir = dir.to_path_buf();
     let a = dir.join("a.json");
@@ -49,6 +49,13 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.flush(&a).unwrap();
     fs.flush(&dir).unwrap();
 
+    let log = dir.join("log.jsonl");
+    fs.append(&log, b"one\n").unwrap();
+    fs.append(&log, b"two\n").unwrap();
+    assert_eq!(fs.read(&log).unwrap(), b"one\ntwo\n", "an append makes the file and adds to its end");
+    assert!(fs.append(&dir.join("missing").join("log.jsonl"), b"x").is_err(), "an append needs its folder");
+    fs.remove_file(&log).unwrap();
+
     let moved = dir.join("moved");
     assert!(fs.rename(&dir.join("pages"), &sub.join("inner")).is_err(), "a folder never moves into itself");
     assert_eq!(fs.read(&sub.join("p.json")).unwrap(), b"p", "a refused move leaves the folder as it was");
@@ -63,7 +70,7 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     assert_eq!(fs.remove_file(&moved).unwrap_err().kind(), ErrorKind::NotFound);
 }
 
-fn locks(fs: Fs, dir: &Path) {
+pub(super) fn locks(fs: Fs, dir: &Path) {
     fs.create_dir_all(dir).unwrap();
     let path = dir.join(".lock");
     let lock = Lock::take(&fs, &path, "first").unwrap();
@@ -302,4 +309,12 @@ fn native_lists_links_as_links_and_stats_through_them() {
     assert_eq!(Native.read(&link).unwrap(), b"target");
     assert_eq!(written_path(&Native, &link), target);
     let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_flush_the_file_system_does_not_offer_is_told_apart() {
+    assert!(flush_unsupported(&io::Error::from(ErrorKind::Unsupported)));
+    assert!(flush_unsupported(&io::Error::from(ErrorKind::InvalidInput)), "EINVAL of a folder");
+    assert!(!flush_unsupported(&io::Error::from(ErrorKind::StorageFull)));
+    assert!(!flush_unsupported(&io::Error::from(ErrorKind::TimedOut)));
 }

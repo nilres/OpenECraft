@@ -4,6 +4,8 @@
 
 use super::*;
 
+pub mod steps;
+
 pub fn wire_labels_ui(ui: &mut egui::Ui, labels: &mut Vec<openecraft_core::model::wiring::WireLabel>) {
     use openecraft_core::model::wiring::{WireLabel, WireLabelKind};
     ui.collapsing(tr("Placed wire labels"), |ui| {

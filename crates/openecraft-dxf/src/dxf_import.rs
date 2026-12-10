@@ -168,7 +168,7 @@ pub fn import_page(prj: &mut Project, text: &str, description: &str, after: usiz
                 continue;
             }
         };
-        prj.pages[at].shapes.push(s);
+        prj.pages[at].graphics_mut().shapes_mut().push(s);
         shapes += 1;
     }
     let symbols = symbols::place(prj, at, &d, &inserts, scale, to_page);

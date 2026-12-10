@@ -1,5 +1,5 @@
 use super::*;
-use openecraft_core::model::FORMAT;
+use openecraft_core::model::{FORMAT, NEWEST_FORMAT, STANDARDS_FORMAT};
 
 fn temp_dir(name: &str) -> PathBuf {
     let dir = std::env::temp_dir().join(format!("openecraft-project-server-{name}-{}", std::process::id()));
@@ -197,10 +197,28 @@ fn old_state_files_have_unknown_metadata() {
 }
 
 #[test]
+fn a_saved_project_has_the_format_its_content_needs() {
+    let dir = temp_dir("content-format");
+    let mut store = Store::open(&dir).unwrap();
+    store.create("Plant", Project::default(), "anna", 100, None).unwrap();
+    // Stamped with the older format by the client, the standards make it the newest.
+    let mut prj = Project::default();
+    prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(prj.format, FORMAT);
+    assert_eq!(store.save("Plant", prj.clone(), "anna", 200).unwrap(), 2);
+    assert_eq!(store.get("Plant").unwrap().project.format, STANDARDS_FORMAT);
+    assert_eq!(Store::open(&dir).unwrap().get("Plant").unwrap().project.format, STANDARDS_FORMAT);
+    // Back to General alone: the older format again, which older versions open.
+    assert_eq!(store.save("Plant", Project::default(), "anna", 300).unwrap(), 3);
+    assert_eq!(store.get("Plant").unwrap().project.format, FORMAT);
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     let dir = temp_dir("newer");
     let mut store = Store::open(&dir).unwrap();
-    let newer = Project { format: FORMAT + 1, ..Default::default() };
+    let newer = Project { format: NEWEST_FORMAT + 1, ..Default::default() };
     let err = store.create("Plant", newer.clone(), "anna", 100, None).unwrap_err();
     assert_eq!(err.kind(), io::ErrorKind::InvalidInput);
     assert!(err.to_string().contains("Update the server"), "{err}");
@@ -210,8 +228,8 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     assert_eq!(store.get("Plant").unwrap().revision, 1);
     // A file of a newer version in the data directory is skipped and left alone; the other projects open.
     // Its sections are of a kind this version cannot read: the format is checked first.
-    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", FORMAT + 1), 1);
-    assert!(text.contains(&format!("\"format\": {},", FORMAT + 1)));
+    let text = Project::default().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {}, \"sections\": 7,", NEWEST_FORMAT + 1), 1);
+    assert!(text.contains(&format!("\"format\": {},", NEWEST_FORMAT + 1)));
     assert!(Project::read_json(&text).is_err());
     std::fs::write(dir.join("Legacy.oec"), &text).unwrap();
     let reopened = Store::open(&dir).unwrap();
@@ -222,7 +240,7 @@ fn a_project_of_a_newer_format_is_not_accepted_and_not_opened() {
     store.create("Newer", Project::default(), "anna", 300, None).unwrap();
     let index = index(&dir, "Newer");
     let mut file: serde_json::Value = serde_json::from_slice(&std::fs::read(&index).unwrap()).unwrap();
-    file["project"]["format"] = (FORMAT + 1).into();
+    file["project"]["format"] = (NEWEST_FORMAT + 1).into();
     let text = serde_json::to_string(&file).unwrap();
     std::fs::write(&index, &text).unwrap();
     let mut reopened = Store::open(&dir).unwrap();

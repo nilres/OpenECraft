@@ -32,7 +32,7 @@ impl Plugin for Preplanning {
             .exporter_with("preplanning_xlsx", tr_const!("Pre-planning (Excel)"), "xlsx", true, vec![], |prj, _, _| {
                 Ok(Export::Binary(openecraft_core::xlsx::write(&[("Preplanning".into(), pp::sheet(prj))])))
             })
-            .command("preplanning", tr_const!("Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic"), vec![], |prj, _| Ok(tree_json(prj)))
+            .command_ctx("preplanning", tr_const!("Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic"), vec![], |c, _| Ok(tree_json(c.project())))
             .command_ctx(
                 "add_segment",
                 tr_const!("Adds a segment below another one (or at the top)"),

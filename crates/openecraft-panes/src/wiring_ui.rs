@@ -10,7 +10,40 @@ use crate::panel_ui::PanelUi;
 use openecraft_core::potentials::color_parts;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::wiring::{self, Mark, Order, Status, Step};
+use crate::session::Session;
+use openecraft_core::engine::TypedOp;
 use egui::{vec2, Color32, RichText, Stroke};
+
+/// A click of the assistant that changes the project: one undo step each, run by the app
+/// after drawing ([`WiringUi::apply`]).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Action {
+    /// Marks the routed wire of the row (`wire`) and the ends (`key`, from and to) as wired
+    /// or as a problem with the note, or as open again (`None`); with `advance` the next
+    /// wire that needs work becomes the current one.
+    Mark { wire: usize, key: (String, String), mark: Option<Mark>, note: String, advance: bool },
+    /// Removes the marks of wires that no longer exist.
+    RemoveStale,
+    /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
+    /// was drawn on.
+    View(Vec<TypedOp>),
+}
+
+/// Draws the 3D view of the current enclosure on a copy of `prj` (the view takes the project
+/// to change); gives the ops of what it changed. The copy is compared by `engine::diff`, which
+/// takes a cable length that is no number as equal to itself.
+pub fn view_3d(ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Vec<TypedOp>> {
+    let mut copy = prj.clone();
+    panel.view_3d_current(ui, &mut copy, an);
+    let ops = openecraft_core::engine::diff(prj, &copy);
+    (!ops.is_empty()).then_some(ops)
+}
+
+/// The edits of the 3D view as an edit still open while the user drags: one undo step at
+/// the commit after the gesture. Ops that no longer fit change nothing.
+pub fn view_edit(session: &mut Session, ops: Vec<TypedOp>) -> Result<(), String> {
+    session.apply_ops(ops.into_iter().map(openecraft_core::engine::Op::Typed).collect()).map_err(|e| e.to_string())
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Filter {
@@ -109,7 +142,7 @@ impl WiringUi {
         panel.focus_wire(prj, w);
     }
 
-    /// Goes on with the next wire that needs work after `wire`.
+    /// Goes on with the next wire that needs work after `wire` (an index of `an.wiring`).
     fn advance(&mut self, prj: &Project, an: &Analysis, panel: &mut PanelUi, wire: usize) {
         let steps = self.steps(prj, an);
         let at = steps.iter().position(|s| s.wire == wire);
@@ -143,9 +176,45 @@ impl WiringUi {
         panel.done_wires = an.wiring.iter().filter(|w| matches!(wiring::status(prj, w), Status::Done | Status::Changed)).map(|w| w.key()).collect();
     }
 
-    /// Progress, filters and the checklist (left side).
-    pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, panel: &mut PanelUi) {
+    /// Runs the click `action` as one undo step: a mark (`set_wire_mark`) and the removal of
+    /// old marks (`remove_stale_wire_marks`) on a copy, from the wires the session's analysis
+    /// holds (the commands `mark_wire` and `remove_old_wiring_marks` analyse the project
+    /// anew), the edits of the 3D view as an edit still open. A wire whose row and ends are
+    /// both gone from the analysis is refused; a refused action changes nothing.
+    pub fn apply(&mut self, session: &mut Session, panel: &mut PanelUi, action: Action) -> Result<(), String> {
+        match action {
+            Action::Mark { wire, key, mark, note, advance } => {
+                let an = &session.analysis;
+                // The wire of the row clicked, unless the wiring changed since: then the wire of the ends.
+                let Some(wire) = an.wiring.get(wire).filter(|w| w.key() == key).map(|_| wire).or_else(|| an.wiring.iter().position(|w| w.key() == key)) else {
+                    return Err(tr_fmt!("No routed wire {} – {}", key.0, key.1));
+                };
+                let w = an.wiring[wire].clone();
+                crate::app::edit_copy(session, "set_wire_mark", |prj| {
+                    wiring::set_mark(prj, &w, mark, &note);
+                    Ok(())
+                })?;
+                if advance {
+                    self.advance(&session.prj, &session.analysis, panel, wire);
+                }
+                Ok(())
+            }
+            Action::RemoveStale => {
+                let wires = session.analysis.wiring.clone();
+                crate::app::edit_copy(session, "remove_stale_wire_marks", |prj| {
+                    wiring::remove_stale(prj, &wires);
+                    Ok(())
+                })
+            }
+            Action::View(ops) => view_edit(session, ops),
+        }
+    }
+
+    /// Progress, filters and the checklist (left side); gives the clicks that change the
+    /// project.
+    pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
         touch_spacing(ui);
+        let mut actions = Vec::new();
         let prog = wiring::progress(prj, &an.wiring, self.enclosure);
         ui.add_space(4.0);
         ui.heading(tr("Wiring"));
@@ -211,7 +280,7 @@ impl WiringUi {
         if let Some(i) = toggled {
             let w = &an.wiring[i];
             let mark = if wiring::status(prj, w) == Status::Open { Some(Mark::Done) } else { None };
-            wiring::set_mark(prj, w, mark, "");
+            actions.push(Action::Mark { wire: i, key: w.key(), mark, note: String::new(), advance: false });
         }
         if let Some(i) = clicked {
             self.select(prj, panel, &an.wiring[i]);
@@ -223,9 +292,10 @@ impl WiringUi {
             }
             let stale = wiring::stale(prj, &an.wiring).len();
             if stale > 0 && ui.button(tr_fmt!("Remove {} old marks", stale)).on_hover_text(tr("Marks of wires that no longer exist")).clicked() {
-                wiring::remove_stale(prj, &an.wiring);
+                actions.push(Action::RemoveStale);
             }
         });
+        actions
     }
 }
 
@@ -241,16 +311,18 @@ pub fn details_toggle(ui: &mut egui::Ui, hidden: &mut bool) {
 }
 
 impl WiringUi {
-    /// The current wire in large print with its actions, above the 3D view.
-    pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, panel: &mut PanelUi) {
+    /// The current wire in large print with its actions, above the 3D view; gives the clicks
+    /// that change the project.
+    pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
         touch_spacing(ui);
+        let mut actions = Vec::new();
         let Some(wi) = self.current_index(an) else {
             ui.add_space(8.0);
             let done = !an.wiring.is_empty() && wiring::progress(prj, &an.wiring, self.enclosure).fraction() >= 1.0;
             ui.heading(if done { tr("✔ All wires are wired.") } else { tr("Select a wire in the list or in the 3D view.") });
             ui.separator();
-            self.view(ui, prj, an, panel);
-            return;
+            actions.extend(self.view(ui, prj, an, panel));
+            return actions;
         };
         let w = an.wiring[wi].clone();
         let status = wiring::status(prj, &w);
@@ -320,16 +392,15 @@ impl WiringUi {
             }
             ui.horizontal_wrapped(|ui| {
                 let big = |t: &str| RichText::new(t).size(20.0);
+                let mark = |mark: Option<Mark>, note: &str, advance: bool| Action::Mark { wire: wi, key: w.key(), mark, note: note.to_string(), advance };
                 if ui.add(egui::Button::new(big(tr("✔ Wired"))).fill(crate::style::ok()).min_size(vec2(160.0, 52.0))).clicked() {
-                    wiring::set_mark(prj, &w, Some(Mark::Done), &self.note);
-                    self.advance(prj, an, panel, wi);
+                    actions.push(mark(Some(Mark::Done), &self.note, true));
                 }
                 if ui.add(egui::Button::new(big(tr("⚠ Problem"))).min_size(vec2(130.0, 52.0))).on_hover_text(tr("Mark as not wirable; describe the problem in the note")).clicked() {
-                    wiring::set_mark(prj, &w, Some(Mark::Problem), &self.note);
-                    self.advance(prj, an, panel, wi);
+                    actions.push(mark(Some(Mark::Problem), &self.note, true));
                 }
                 if status != Status::Open && ui.add(egui::Button::new(big(tr("Reset"))).min_size(vec2(100.0, 52.0))).on_hover_text(tr("Mark as open")).clicked() {
-                    wiring::set_mark(prj, &w, None, "");
+                    actions.push(mark(None, "", false));
                 }
                 let steps = self.steps(prj, an);
                 let at = steps.iter().position(|s| s.wire == wi);
@@ -349,10 +420,13 @@ impl WiringUi {
                 ui.add(egui::TextEdit::singleline(&mut self.note).desired_width(f32::INFINITY).hint_text(tr("e.g. wire too short, terminal missing")));
             });
         });
-        self.view(ui, prj, an, panel);
+        actions.extend(self.view(ui, prj, an, panel));
+        actions
     }
 
-    fn view(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, panel: &mut PanelUi) {
+    /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
+    /// changes it gives as [`Action::View`].
+    fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
         ui.horizontal(|ui| {
             ui.checkbox(&mut self.show_others, tr("Show the other wires"));
             panel.door_button(ui);
@@ -365,8 +439,9 @@ impl WiringUi {
         });
         let show = panel.show_wires;
         panel.show_wires = self.show_others;
-        panel.view_3d_current(ui, prj, an);
+        let after = view_3d(ui, prj, an, panel);
         panel.show_wires = show;
+        after.map(Action::View)
     }
 }
 

@@ -333,9 +333,9 @@ fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
     prj.layout.enclosures.push(crate::panel::Enclosure { id: 1, ..Default::default() });
     prj.layout.enclosures[0].items.push(crate::panel::PanelItem { id: 2, face: crate::panel::Face::Door, ..Default::default() });
     let text = prj.to_json().replace("\"Door\"", "{ \"Hatch\": [7, 0] }");
-    let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", FORMAT + 1), 1);
+    let newer = text.replacen(&format!("\"format\": {},", prj.file_format()), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     let err = convert(&newer).unwrap_err();
-    assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)) && !err.contains("Hatch"), "{err}");
+    assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)) && !err.contains("Hatch"), "{err}");
     // So is a recovery copy.
     let packed = format!("{PACKED}{}", crate::document::base64_encode(&miniz_oxide::deflate::compress_to_vec(newer.as_bytes(), 6)));
     let err = unpack(&packed).unwrap_err();
@@ -348,8 +348,8 @@ fn a_file_of_a_newer_format_is_refused_before_it_is_read() {
 #[test]
 fn every_reader_refuses_a_newer_format() {
     let prj = demo_project();
-    let newer = |text: &str| text.replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
-    let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {}", FORMAT + 1)), "{err}");
+    let newer = |text: &str| text.replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
+    let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {}", NEWEST_FORMAT + 1)), "{err}");
     let text = newer(&prj.to_json());
     refused(convert(&text).unwrap_err());
     refused(read_project(text.as_bytes()).unwrap_err());
@@ -357,7 +357,7 @@ fn every_reader_refuses_a_newer_format() {
     // The files of a split project: the index names the format.
     let mut files = storage::split(&prj).unwrap();
     let mut index: Value = serde_json::from_slice(&files[storage::INDEX]).unwrap();
-    index["project"]["format"] = (FORMAT + 1).into();
+    index["project"]["format"] = (NEWEST_FORMAT + 1).into();
     files.insert(storage::INDEX.into(), serde_json::to_vec(&index).unwrap());
     refused(storage::join(&files).map(|_| ()).unwrap_err());
     // A recovery copy.
@@ -435,5 +435,42 @@ fn file_format_reads_the_top_level_format() {
     assert_eq!(file_format(br#"{ "info": { "name": "Old" }, "pages": [], "next_id": 1 }"#), 0);
     assert_eq!(file_format(crate::model::Project::default().to_json().as_bytes()), crate::model::FORMAT);
     assert_eq!(file_format(b"PK not json"), 0);
-    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::FORMAT + 1).as_bytes()).is_err());
+    assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::NEWEST_FORMAT + 1).as_bytes()).is_err());
+}
+
+#[test]
+fn only_a_project_with_regions_is_written_in_the_newest_format() {
+    use crate::model::{NEWEST_FORMAT, STANDARDS_FORMAT};
+    let region = || crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() };
+    // Without regions: the format before, opened without a conversion.
+    let mut prj = crate::model::Project::default();
+    assert_eq!(prj.file_format(), FORMAT);
+    let (_, conv) = convert(&prj.to_json()).unwrap();
+    assert!(!conv.converted());
+    // With a region: the newest, which a version of the format before refuses instead of
+    // dropping the rows of the region; read back by this one.
+    prj.pages[0].regions.push(region());
+    let text = prj.to_json();
+    assert!(text.contains(&format!("\"format\": {NEWEST_FORMAT},")), "{}", &text[..200]);
+    let (back, conv) = convert(&text).unwrap();
+    assert!(!conv.converted());
+    assert_eq!(back.pages[0].regions.len(), 1);
+    assert!(refuse_newer(NEWEST_FORMAT).is_ok() && refuse_newer(NEWEST_FORMAT + 1).is_err());
+    // The region gone, the format before again; a region on a parked page keeps the newest.
+    prj.pages[0].regions.clear();
+    assert_eq!(prj.file_format(), FORMAT);
+    let mut parked = prj.clone();
+    let mut page = parked.pages[0].clone();
+    page.regions.push(region());
+    parked.model_options.options.push(crate::model::options::ModelOption { name: "Off".into(), parked: vec![crate::model::options::Parked { page: page.id, index: 0, item: crate::model::options::Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    assert_eq!(parked.file_format(), NEWEST_FORMAT);
+    // Standards alone keep format 9, which the builds of that format open and this one reads;
+    // with a region besides, the newest.
+    let mut standards = prj.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(standards.file_format(), STANDARDS_FORMAT);
+    let (back, conv) = convert(&standards.to_json()).unwrap();
+    assert!(!conv.converted() && !back.standards.libraries.is_empty());
+    standards.pages[0].regions.push(region());
+    assert_eq!(standards.file_format(), NEWEST_FORMAT);
 }

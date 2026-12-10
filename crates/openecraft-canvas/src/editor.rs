@@ -636,6 +636,8 @@ pub struct Editor {
     pub full_crosshair: bool,
     /// Snap and drawing grid in mm (EPLAN grid sizes; connection points are on 4 mm).
     pub grid: f32,
+    /// The user's grid size while the page shown keeps one of its own (`page_grid`).
+    pub user_grid: Option<f32>,
     /// A point typed into the coordinate field: used like a click of the current tool.
     pub typed: Option<P>,
     /// Last point clicked or typed (relative coordinates `@dx dy`).
@@ -755,9 +757,41 @@ fn holds_copy(page: &Page, clip: &Clip) -> bool {
     clip.symbols.iter().any(|c| page.symbols.iter().any(|s| (&s.sym, s.pos, s.rot, s.mirror) == (&c.sym, c.pos, c.rot, c.mirror)))
         || clip.wires.iter().any(|c| page.wires.iter().any(|w| same_ends((w.a, w.b), (c.a, c.b))))
         || clip.texts.iter().any(|c| page.texts.iter().any(|t| (t.pos, &t.text) == (c.pos, &c.text)))
-        || clip.shapes.iter().any(|c| page.shapes.iter().any(|s| s.kind == c.kind && (s.a, s.b, &s.pts) == (c.a, c.b, &c.pts)))
-        || clip.dimensions.iter().any(|c| page.dimensions.iter().any(|d| (d.a, d.b) == (c.a, c.b)))
-        || clip.images.iter().any(|c| page.images.iter().any(|i| (i.a, i.b) == (c.a, c.b)))
+        || holds_drawn_copy(page, clip)
+}
+
+/// [`holds_copy`] for the drawn items of `clip`; the drawn fields of the page are only read
+/// when the clip has drawn items.
+fn holds_drawn_copy(page: &Page, clip: &Clip) -> bool {
+    if clip.shapes.is_empty() && clip.dimensions.is_empty() && clip.images.is_empty() {
+        return false;
+    }
+    let g = page.graphics();
+    clip.shapes.iter().any(|c| g.shapes().iter().any(|s| s.kind == c.kind && (s.a, s.b, &s.pts) == (c.a, c.b, &c.pts)))
+        || clip.dimensions.iter().any(|c| g.dimensions().iter().any(|d| (d.a, d.b) == (c.a, c.b)))
+        || clip.images.iter().any(|c| g.images().iter().any(|i| (i.a, i.b) == (c.a, c.b)))
+}
+
+/// [`ops::item_bounds`] for drawing, so that a paint never waits on the disk: while the drawn
+/// fields of the page are loaded it is `item_bounds` itself; while they are not (the front end
+/// repaints once they are), shapes, dimensions and images get no frame and the other items
+/// are framed from a list of their kinds that never reads the drawn fields. A kind missed in
+/// that list loses only its hover frame in that state, until `item_bounds` takes the drawn
+/// fields as a parameter (a later part of PR 7, plan 3.27) and replaces the list.
+fn ready_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
+    if page.graphics_ready().is_some() {
+        return ops::item_bounds(symbols, page, id);
+    }
+    // `item_bounds` looks at symbols, wires and texts before the drawn fields.
+    if page.symbols.iter().any(|s| s.id == id) || page.wires.iter().any(|w| w.id == id) || page.texts.iter().any(|t| t.id == id) {
+        return ops::item_bounds(symbols, page, id);
+    }
+    let dot = |q: P| R::from_points(q, q).expand(1.0);
+    page.conn_defs.iter().find(|c| c.id == id).map(|c| dot(c.pos))
+        .or_else(|| page.junctions.iter().find(|j| j.id == id).map(|j| dot(j.pos)))
+        .or_else(|| page.structure_boxes.iter().find(|b| b.id == id).map(|b| b.rect()))
+        .or_else(|| page.regions.iter().find(|r| r.id == id).map(|r| r.bounds()))
+        .or_else(|| page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b)))
 }
 
 /// The extent of `clip` with the graphics of its symbols, not only their insertion
@@ -788,6 +822,7 @@ impl Default for Editor {
             show_grid: true,
             full_crosshair: false,
             grid: GRID,
+            user_grid: None,
             typed: None,
             last_point: None,
             show_pins: false,
@@ -1091,6 +1126,13 @@ impl Editor {
         self.drag = Drag::None;
     }
 
+    /// Another page is shown: the operation in progress and the selection belonged to
+    /// the page before.
+    pub fn leave_page(&mut self) {
+        self.cancel();
+        self.selection.clear();
+    }
+
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
         p((s.x - rect.min.x - self.offset.x) / self.zoom, (s.y - rect.min.y - self.offset.y) / self.zoom)
     }
@@ -1204,7 +1246,7 @@ impl Editor {
         self.gestures = from.gestures.clone();
         self.show_grid = from.show_grid;
         self.full_crosshair = from.full_crosshair;
-        self.grid = from.grid;
+        (self.grid, self.user_grid) = (from.user_grid(), None);
         self.show_pins = from.show_pins;
         self.snap_kinds = from.snap_kinds;
         self.autoconnect = from.autoconnect;
@@ -1300,8 +1342,21 @@ impl Editor {
 
     /// Hit test: returns the id of the item under `q` (world), preferring texts and
     /// electrical symbols. Decorative symbols stay behind wires and their
-    /// definitions. Items on hidden or locked layers are skipped.
+    /// definitions. Items on hidden or locked layers are skipped. For the pointer of a
+    /// frame (hover, cursor, status line, simulation hover): shapes, dimensions and images are hit once their fields
+    /// are loaded, so that it never waits on the disk.
     pub fn hit(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
+        self.hit_with(prj, page_i, q, prj.pages[page_i].graphics_ready())
+    }
+
+    /// [`Self::hit`] for a user action (click, right click, drag start, simulation click): shapes,
+    /// dimensions and images are always hit (their fields load).
+    pub fn hit_for_action(&self, prj: &Project, page_i: usize, q: P) -> Option<u64> {
+        self.hit_with(prj, page_i, q, Some(prj.pages[page_i].graphics()))
+    }
+
+    /// [`Self::hit`] with the drawn fields `drawn` of the page (none: no drawn item is hit).
+    fn hit_with(&self, prj: &Project, page_i: usize, q: P, drawn: Option<PageGraphics<'_>>) -> Option<u64> {
         let page = &prj.pages[page_i];
         let tol = (8.0 / self.zoom).max(0.4);
         let usable = |layer: &str| graphics::shown(prj, layer, false) && !graphics::locked(prj, layer);
@@ -1355,17 +1410,17 @@ impl Editor {
         if let Some((_, id)) = graphic {
             return Some(id);
         }
-        if let Some(d) = near.of(Kind::Dimension).iter().map(|i| &page.dimensions[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol)) {
+        if let Some(d) = drawn.and_then(|g| near.of(Kind::Dimension).iter().map(|i| &g.dimensions()[*i]).find(|d| usable(&d.layer) && graphics::dim_hit(d, q, tol))) {
             return Some(d.id);
         }
-        if let Some(s) = near.of(Kind::Shape).iter().map(|i| &page.shapes[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol)) {
+        if let Some(s) = drawn.and_then(|g| near.of(Kind::Shape).iter().map(|i| &g.shapes()[*i]).find(|s| usable(&s.layer) && graphics::shape_hit(s, q, tol))) {
             return Some(s.id);
         }
         // A structure box is picked at its outline, so that clicks inside reach its devices.
         if let Some(b) = near.of(Kind::StructureBox).iter().map(|i| &page.structure_boxes[*i]).find(|b| structure_boxes::outline_distance(b, q) <= tol) {
             return Some(b.id);
         }
-        near.of(Kind::Image).iter().map(|i| &page.images[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q)).map(|i| i.id)
+        drawn.and_then(|g| near.of(Kind::Image).iter().map(|i| &g.images()[*i]).find(|i| usable(&i.layer) && graphics::image_hit(i, q))).map(|i| i.id)
     }
 
     /// The spatial index of page `page_i`: kept while the analysis of the project, the
@@ -1374,11 +1429,12 @@ impl Editor {
     fn page_index(&self, prj: &Project, page_i: usize) -> Arc<PageIndex> {
         let page = &prj.pages[page_i];
         let Some(analysis) = self.index_analysis else { return Arc::new(PageIndex::of_page(prj, page_i)) };
+        let (dimensions, shapes, images) = page.graphics_ready().map_or((0, 0, 0), |g| (g.dimensions().len(), g.shapes().len(), g.images().len()));
         let key = (
             page.id,
             analysis,
             self.index_frame,
-            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), page.dimensions.len(), page.shapes.len(), page.structure_boxes.len(), page.images.len()],
+            [page.texts.len(), page.symbols.len(), page.cable_defs.len(), page.conn_defs.len(), page.junctions.len(), page.wires.len(), dimensions, shapes, page.structure_boxes.len(), images],
         );
         let mut cache = self.page_index.lock().unwrap_or_else(|e| e.into_inner());
         match cache.as_ref().filter(|(k, _)| *k == key) {
@@ -1487,7 +1543,8 @@ impl Editor {
     /// Loads textures of the page's images and of the pictures of its title block
     /// and report form that are new or changed.
     fn update_textures(&mut self, ctx: &egui::Context, prj: &Project, page_i: usize) {
-        for img in &prj.pages[page_i].images {
+        // Nothing to load while the drawn fields are not: drawing never waits on the disk.
+        for img in prj.pages[page_i].graphics_ready().map_or(&[][..], |g| g.images()) {
             let fp = fingerprint(&img.file);
             if self.textures.get(&img.id).is_some_and(|t| t.0 == fp) {
                 continue;
@@ -1512,6 +1569,7 @@ impl Editor {
             self.fit_pending = true;
         }
         self.frame = frame;
+        self.follow_page_grid(prj.pages.get(page_i).and_then(openecraft_core::model::Page::own_grid));
         // Wait for a sensible canvas size (the first web frame can be tiny).
         if self.fit_pending && rect.width() > 200.0 && rect.height() > 150.0 {
             self.fit(rect.size());
@@ -1610,7 +1668,7 @@ impl Editor {
         // Right click selects what is under the cursor; the app shows the context menu.
         if self.tool == Tool::Select {
             if resp.secondary_clicked() {
-                if let Some(id) = world.and_then(|w| self.hit(prj, page_i, w)) {
+                if let Some(id) = world.and_then(|w| self.hit_for_action(prj, page_i, w)) {
                     if !self.selection.contains(&id) {
                         self.selection = BTreeSet::from([id]);
                     }
@@ -1874,7 +1932,7 @@ impl Editor {
                         s += &format!("   |  {} {} {}", sym.tag, name, sym.label);
                     } else if let Some(net) = an.netlist.net_of_wire(id) {
                         s += &tr_fmt!("   |  Potential {}", net.name);
-                    } else if let Some(dm) = page.dimensions.iter().find(|d| d.id == id) {
+                    } else if let Some(dm) = page.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id)) {
                         s += &format!("   |  {}", graphics::dim_text(dm));
                     } else if let Some(c) = page.cable_defs.iter().find(|c| c.id == id) {
                         s += &format!("   |  {}", c.cable);
@@ -2267,7 +2325,7 @@ impl Editor {
         if pts.len() >= needed {
             let id = prj.new_id();
             let layer = graphics::new_item_layer(prj, &self.active_layer, graphics::GraphicKind::Shape);
-            prj.pages[page_i].shapes.push(Shape { id, kind, pts, layer, ..Default::default() });
+            prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, pts, layer, ..Default::default() });
         }
     }
 
@@ -2283,7 +2341,7 @@ impl Editor {
                 dm.offset = graphics::dim_offset_through(&dm, pts[2]);
                 if graphics::dim_length(&dm).abs() > 0.01 {
                     dm.id = prj.new_id();
-                    prj.pages[page_i].dimensions.push(dm);
+                    prj.pages[page_i].graphics_mut().dimensions_mut().push(dm);
                 }
             }
             Tool::StructureBox => {
@@ -2323,7 +2381,7 @@ impl Editor {
                 }
                 let id = prj.new_id();
                 let layer = graphics::new_item_layer(prj, &active, graphics::GraphicKind::Shape);
-                prj.pages[page_i].shapes.push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
+                prj.pages[page_i].graphics_mut().shapes_mut().push(Shape { id, kind, a, b, sweep: sweep_deg, layer, ..Default::default() });
             }
         }
     }
@@ -2704,7 +2762,7 @@ impl Editor {
             // The texts of a single selected symbol are placed on their own; with several
             // selected, dragging a text moves them all.
             let group = handle.filter(|_| self.selection.len() > 1).map(PropHandle::id);
-            let hit = self.hit(prj, page_i, ow).or(group).filter(|_| editable);
+            let hit = self.hit_for_action(prj, page_i, ow).or(group).filter(|_| editable);
             if let Some((turning, pivot)) = turn {
                 self.drag = Drag::Turn { turning, start: direction(pivot, ow), deg: 0.0 };
             } else if let Some(grab) = grip {
@@ -2828,7 +2886,7 @@ impl Editor {
         }
         if resp.clicked_by(PointerButton::Primary) {
             if let Some(w) = world {
-                let hit = self.hit(prj, page_i, w);
+                let hit = self.hit_for_action(prj, page_i, w);
                 if let (true, Some(link)) = (self.gestures.held(Role::OpenLink, mods), hit.and_then(|id| prj.pages[page_i].texts.iter().find(|t| t.id == id)).map(|t| t.link.trim().to_string()).filter(|l| !l.is_empty())) {
                     if openecraft_parts::api::is_web_link(&link) {
                         out.open_url = Some(link);
@@ -2875,7 +2933,7 @@ impl Editor {
             }
             return;
         }
-        if let Some(b) = ops::item_bounds(&prj.symbol_table(), page, id) {
+        if let Some(b) = ready_bounds(&prj.symbol_table(), page, id) {
             let r = Rect::from_min_max(self.w2s(rect, b.min), self.w2s(rect, b.max)).expand(2.0);
             painter.rect_filled(r, 2.0, color.gamma_multiply(0.3));
             painter.rect_stroke(r, 2.0, Stroke::new(1.0, color), egui::StrokeKind::Outside);
@@ -2943,8 +3001,8 @@ impl Editor {
         let page = &prj.pages[page_i];
         for id in ops::all_ids(page) {
             let usable = graphics::item_layer(page, id).is_none_or(|l| graphics::shown(prj, l, false) && !graphics::locked(prj, l));
-            // A crossing window inside a structure box touches its devices, not the box.
-            let within_box = crossing && page.structure_boxes.iter().any(|b| b.id == id && b.rect().contains_rect(&sel));
+            // A crossing window inside a structure box or region touches its devices, not it.
+            let within_box = structure_boxes::window_passes_over(page, id, sel, crossing);
             if usable && !within_box && ops::item_bounds(&symbols, page, id).is_some_and(|bb| box_selects(sel, crossing, bb)) {
                 self.selection.insert(id);
             }
@@ -2999,7 +3057,7 @@ impl Editor {
 
     /// A click of the select tool at `q`: selects the item there (Shift toggles it).
     fn select_at(&mut self, prj: &Project, page_i: usize, q: P, shift: bool) -> Option<u64> {
-        let hit = self.hit(prj, page_i, q);
+        let hit = self.hit_for_action(prj, page_i, q);
         match hit {
             Some(id) => {
                 if shift {

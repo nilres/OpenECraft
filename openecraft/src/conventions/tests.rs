@@ -375,6 +375,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("names", &["issue", "model", "structure"]),
     ("potentials", &["model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
+    ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     ("properties", &["block_format", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
     ("settings", &["model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
@@ -432,11 +433,13 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("macros", &["device_boxes", "geom", "model", "ops", "properties", "symbols", "symlib"]),
     ("page_templates", &["model", "ops", "structure"]),
     ("subproject", &["model", "objectid", "options", "properties", "schema", "structure", "symlib"]),
+    ("transfer", &["forms", "frame", "geom", "model", "ops", "options", "properties", "ref_drawing", "schema", "sections", "structure", "subproject", "symlib"]),
     ("graphics", &["document", "geom", "model"]),
     ("grips", &["device_boxes", "geom", "graphics", "model", "symbols"]),
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
     ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "strips", "symbols", "table"]),
+    ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
@@ -478,14 +481,15 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("collab", &["inspection", "model", "report_blocks", "review"]),
     ("archive", &["analysis", "document", "ext", "fsys", "model", "pdf", "storage", "zip"]),
     ("storage", &["archive", "document", "fsys", "model", "objectid", "parallel"]),
-    ("store", &["archive", "fsys", "model", "storage", "working_copy", "zip"]),
+    ("store", &["archive", "engine", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
+    ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure"]),
     ("verify", &["analysis", "issue", "model", "objectid", "options", "properties", "structure", "symbols"]),
     ("working_copy", &["fsys", "model", "objectid"]),
-    ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
+    ("sample", &["checks", "electrofluid", "geom", "harness", "issue", "model", "netlist", "ops", "panel", "parts", "pinout", "potentials", "properties", "ref_drawing", "review", "revision", "sections", "simulation", "sizing", "structure", "symbols", "wirenum"]),
 ];
 
 #[test]
@@ -1108,7 +1112,7 @@ fn the_harness_text_guard_counts_writes_and_borrows() {
 /// `with_graphics`, so that they can stay on disk until a page is shown. Counted per file: every
 /// `.document`, `.shapes`, `.dimensions`, `.images` and `.ref_drawings` that is not a method call
 /// and whose holder is not one of [`OTHER_HOLDERS`], and the five names passed to a macro of the
-/// same file (`renumber!(shapes, …)` expands to `pg.shapes`). The readers move crate by crate;
+/// same file (`take_list!(shapes, …)` of `options` expands to `pg.shapes`). The readers move crate by crate;
 /// the last part makes the fields private.
 const GRAPHICS_FIELD_USES: &str = include_str!("graphics_fields.txt");
 

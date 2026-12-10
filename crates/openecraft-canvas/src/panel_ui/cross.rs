@@ -93,14 +93,42 @@ impl PanelUi {
     /// device with its functions on all pages, its places and its device data
     /// (`cross_select::delete_completely`).
     pub fn delete_selection_completely(&mut self, prj: &mut Project) -> Deleted {
+        let Some(items) = self.completely_selected(prj) else { return Deleted::default() };
+        let items: Vec<(usize, u64)> = items.into_iter().map(|(ei, _, id)| (ei, id)).collect();
+        let done = cross_select::delete_completely(prj, &items, &[]);
+        self.deleted_completely(done);
+        done
+    }
+
+    /// What Delete completely deletes: the selected items as (row of the current enclosure, its id, id of the item);
+    /// `None` without an enclosure.
+    pub fn completely_selected(&mut self, prj: &Project) -> Option<Vec<(usize, u64, u64)>> {
         // Taken first: finding the current enclosure may switch the face and clear it.
         let ids: Vec<u64> = self.selection.iter().copied().collect();
-        let Some(ei) = self.enclosure_index(prj) else { return Deleted::default() };
-        let items: Vec<(usize, u64)> = ids.into_iter().map(|id| (ei, id)).collect();
-        let done = cross_select::delete_completely(prj, &items, &[]);
+        let ei = self.enclosure_index(prj)?;
+        let enclosure = prj.layout.enclosures[ei].id;
+        Some(ids.into_iter().map(|id| (ei, enclosure, id)).collect())
+    }
+
+    /// After Delete completely deleted `done`: nothing is selected, and the status line says what was deleted.
+    pub fn deleted_completely(&mut self, done: Deleted) {
         self.selection.clear();
         self.status = Self::deleted_text(done);
-        done
+    }
+
+    /// Asks for Delete completely, as its menu entries do.
+    pub fn request_delete(&mut self) {
+        self.delete_requested = true;
+    }
+
+    /// Whether a context menu asked for Delete completely since the last call.
+    pub fn take_delete_request(&mut self) -> bool {
+        std::mem::take(&mut self.delete_requested)
+    }
+
+    /// For a host without undo steps (the website): runs the Delete completely a context menu asked for on `prj`.
+    pub fn run_delete_request(&mut self, prj: &mut Project) -> Option<Deleted> {
+        self.take_delete_request().then(|| self.delete_selection_completely(prj))
     }
 
     /// What Delete completely did, for the status line.
@@ -113,11 +141,12 @@ impl PanelUi {
     }
 
     /// The menu entry Delete completely, for the selected items.
-    pub(super) fn delete_completely_entry(&mut self, ui: &mut egui::Ui, prj: &mut Project) {
+    /// Only records the request ([`PanelUi::take_delete_request`]): the app deletes through its undoable step.
+    pub(super) fn delete_completely_entry(&mut self, ui: &mut egui::Ui) {
         let def = crate::commands::def(Cmd::DeleteCompletely);
         let keys = crate::shortcuts::get(ui.ctx()).cmd_text(Cmd::DeleteCompletely);
         if ui.add_enabled(!self.selection.is_empty(), egui::Button::new(tr(def.title)).shortcut_text(keys)).on_hover_text(tr(def.tip)).clicked() {
-            self.delete_selection_completely(prj);
+            self.request_delete();
             ui.close();
         }
     }

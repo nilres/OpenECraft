@@ -45,6 +45,45 @@ pub struct Harness {
     pub parts: Vec<ExtraPart>,
 }
 
+impl Harness {
+    /// Calls `f` with every number of the harness that is a float.
+    fn each_float(&mut self, mut f: impl FnMut(&mut f32)) {
+        let Harness { length, nodes, segments, protections, fixings, ends, .. } = self;
+        f(length);
+        for n in nodes {
+            n.pos.iter_mut().for_each(&mut f);
+            f(&mut n.bend_radius);
+        }
+        for s in segments {
+            s.points.iter_mut().flatten().for_each(&mut f);
+            f(&mut s.length);
+        }
+        for p in protections {
+            f(&mut p.start);
+            f(&mut p.end);
+        }
+        fixings.iter_mut().for_each(|x| f(&mut x.location));
+        ends.iter_mut().for_each(|e| f(&mut e.strip));
+    }
+
+    /// Whether `self` and `other` hold the same values, a number that is not a number too (`==` never finds such a
+    /// harness equal to itself).
+    pub fn same(&self, other: &Harness) -> bool {
+        self == other || {
+            let (mut a, mut b) = (self.clone(), other.clone());
+            let (mut bits_a, mut bits_b) = (Vec::new(), Vec::new());
+            a.each_float(|x| bits_a.push(std::mem::take(x).to_bits()));
+            b.each_float(|x| bits_b.push(std::mem::take(x).to_bits()));
+            bits_a == bits_b && a == b
+        }
+    }
+
+    /// [`Harness::same`] for two lists of harnesses.
+    pub fn same_list(a: &[Harness], b: &[Harness]) -> bool {
+        a.len() == b.len() && a.iter().zip(b).all(|(x, y)| x.same(y))
+    }
+}
+
 /// A node of the harness topology: connector position, branch point or a point
 /// where the bundle changes.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, Default)]

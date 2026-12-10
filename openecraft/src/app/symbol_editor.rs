@@ -33,8 +33,7 @@ impl App {
                             u.pins = vec![UserPin { pos: p(0.0, -8.0), label: "1".into(), internal: false }, UserPin { pos: p(0.0, 8.0), label: "2".into(), internal: false }];
                             u.prims.push(Prim::Line { a: p(0.0, -8.0), b: p(0.0, -4.0), dashed: false });
                             u.prims.push(Prim::Line { a: p(0.0, 4.0), b: p(0.0, 8.0), dashed: false });
-                            se.sel = Some(u.key.clone());
-                            prj.symbols.push(u);
+                            action = Some(Action::Add("new_user_symbol", Box::new(u)));
                         }
                         ui.menu_button(tr("Copy built-in…"), |ui| {
                             egui::ScrollArea::vertical().max_height(400.0).show(ui, |ui| {
@@ -46,8 +45,7 @@ impl App {
                                                 if u.class.is_empty() {
                                                     u.class = letter_codes::class_of_symbol(def).unwrap_or_default().to_string();
                                                 }
-                                                se.sel = Some(u.key.clone());
-                                                prj.symbols.push(u);
+                                                action = Some(Action::Add("copy_builtin_symbol", Box::new(u)));
                                                 ui.close();
                                             }
                                         }
@@ -139,11 +137,11 @@ impl App {
                                 action = Some(Action::Place(u.key.clone()));
                             }
                             if ui.button(tr("Duplicate")).clicked() {
-                                action = Some(Action::Duplicate(si));
+                                action = Some(Action::Duplicate(si, prj.symbols[si].key.clone()));
                             }
                             let del = ui.add_enabled_ui(usage == 0, |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.on_disabled_hover_text(tr("The symbol is placed in the project"));
                             if del.clicked() {
-                                action = Some(Action::Delete(si));
+                                action = Some(Action::Delete(si, prj.symbols[si].key.clone()));
                             }
                         });
                     });
@@ -167,37 +165,39 @@ impl App {
                     self.notify(ctx, tr_fmt!("Click into the page to place {}", tr(name)));
                 }
             }
-            Some(Action::Duplicate(si)) => {
-                let mut copy = self.session.prj.symbols[si].clone();
-                copy.name = format!("{} (copy)", copy.name);
-                copy.key = symlib::new_key(&self.session.prj.symbols, &copy.name);
-                self.symed.sel = Some(copy.key.clone());
-                self.session.prj.legacy_mut().symbols.push(copy);
+            Some(Action::Duplicate(index, key)) => self.symbol_step(ctx, Step::Copy { index, key }),
+            Some(Action::Delete(index, key)) => self.symbol_step(ctx, Step::Remove { index, key }),
+            Some(Action::Add(command, symbol)) => self.symbol_step(ctx, Step::Add { command, symbol }),
+            Some(Action::FallbackImage) => {
+                // The picture is chosen later (on the web while the page goes on): the target is the one of now.
+                self.symed.picture_target = self.session.prj.symbols.iter().find(|u| Some(&u.key) == self.symed.sel.as_ref()).and_then(|u| self.symed.selected(u).map(|i| (u.key.clone(), i)));
+                self.io.open(ctx, Purpose::SymbolPicture);
             }
-            Some(Action::Delete(si)) => {
-                self.session.prj.legacy_mut().symbols.remove(si);
-                self.symed.sel = None;
-                self.symed.hit = None;
-            }
-            Some(Action::FallbackImage) => self.io.open(ctx, Purpose::SymbolPicture),
             Some(Action::FromImage) => self.io.open(ctx, Purpose::SymbolImage),
             Some(Action::EditFormat(key)) => self.open_format(&key),
             None => {}
         }
     }
 
-    /// Makes the bitmap `file` the fallback image of the part picture selected in the
-    /// symbol editor.
-    pub(super) fn symbol_picture_loaded(&mut self, file: openecraft_core::document::Document) {
-        let se = &self.symed;
-        let Some(key) = se.sel.clone() else { return };
-        self.session.edit(openecraft_core::engine::Origin::Editor, "set_part_picture", |prj| {
-            let Some(u) = prj.symbols.iter_mut().find(|u| u.key == key) else { return };
-            if let Some(Prim::PartPicture { name, data, .. }) = se.selected(u).and_then(|i| u.prims.get_mut(i)) {
-                *name = file.name;
-                *data = file.data;
-            }
-        });
+    /// Runs a step of the symbol library as one undo step and selects what it shows; a refused step changes nothing and
+    /// says why.
+    pub(super) fn symbol_step(&mut self, ctx: &egui::Context, step: Step) {
+        let removing = matches!(step, Step::Remove { .. });
+        match run_step(&mut self.session, step) {
+            Ok(Some(key)) => self.symed.sel = Some(key),
+            Ok(None) if removing => (self.symed.sel, self.symed.hit) = (None, None),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// Makes the bitmap `file` the fallback image of the part picture that was selected when the dialog was opened
+    /// (`SymbolEditor::picture_target`); a picture gone meanwhile is refused and said.
+    pub(super) fn symbol_picture_loaded(&mut self, ctx: &egui::Context, file: openecraft_core::document::Document) {
+        let Some((key, prim)) = self.symed.picture_target.take() else {
+            return self.notify_error(ctx, tr("The part picture is no longer in the symbol"));
+        };
+        self.symbol_step(ctx, Step::PartPicture { key, prim, file });
     }
 
     /// Adds a symbol showing the picture or SVG drawing `file`, named after it, and
@@ -206,9 +206,11 @@ impl App {
         let name = file.rsplit_once('.').map_or(file, |(stem, _)| stem);
         match openecraft_core::symbol_image::symbol(&self.session.prj.symbols, name, file, bytes, openecraft_core::symbol_image::WIDTH, None, Vec::new()) {
             Ok(u) => {
-                self.symed.sel = Some(u.key.clone());
-                self.symed.fit(&u);
-                self.session.edit(openecraft_core::engine::Origin::Editor, "create_symbol_from_image", |prj| prj.symbols.push(u));
+                let shown = u.clone();
+                self.symbol_step(ctx, Step::Add { command: "create_symbol_from_image", symbol: Box::new(u) });
+                if self.symed.sel.as_ref() == Some(&shown.key) {
+                    self.symed.fit(&shown);
+                }
             }
             Err(e) => self.notify_error(ctx, e),
         }

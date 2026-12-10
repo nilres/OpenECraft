@@ -464,3 +464,199 @@ fn two_blocks_of_one_report_compute_its_table_once() {
     assert_eq!(openecraft_core::report_blocks::follow(&mut prj, &an), 2);
     assert_eq!(an.reports_computed(), 1);
 }
+
+/// The reports of the third batch of E3 that declare their reads (`reads_everything.txt`).
+const E3_REPORTS: [ReportKind; 3] = [ReportKind::ElectroFluid, ReportKind::PotentialList, ReportKind::TerminalLineup];
+
+/// The first example in which the table of `k` has rows.
+fn example_with_rows(k: ReportKind) -> Project {
+    let e = openecraft_core::sample::EXAMPLES
+        .iter()
+        .find(|e| {
+            let prj = (e.build)();
+            !analysis(&prj, &mut QueryDb::default(), &builtin()).report(&prj, k).unwrap().rows.is_empty()
+        })
+        .unwrap_or_else(|| panic!("an example with rows in {k:?}"));
+    (e.build)()
+}
+
+#[test]
+fn the_fluid_potential_and_lineup_reports_equal_their_full_computation() {
+    let reports = builtin();
+    let mut projects = vec![("demo", openecraft_core::sample::demo_project()), ("bench", openecraft_core::sample::bench_project(30, 1))];
+    projects.extend(E3_REPORTS.map(|k| (k.name(), example_with_rows(k))));
+    let mut with_rows = Vec::new();
+    for (name, prj) in &projects {
+        let an = analysis(prj, &mut QueryDb::default(), &reports);
+        for k in E3_REPORTS {
+            let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+            assert!(r.reads.is_some() && !r.areas.is_empty(), "{k:?} declares its reads");
+            let table = an.report(prj, k).unwrap();
+            assert_eq!(*table, (r.run)(prj, &an).unwrap(), "{k:?} in {name}");
+            if !table.rows.is_empty() {
+                with_rows.push(k);
+            }
+        }
+        assert!(an.reports_undeclared().is_empty(), "{name}: {:?}", an.reports_undeclared());
+    }
+    for k in E3_REPORTS {
+        assert!(with_rows.contains(&k), "{k:?} has rows in one of the projects");
+    }
+    let bench = analysis(&projects[1].1, &mut QueryDb::default(), &reports);
+    for k in [ReportKind::PotentialList, ReportKind::TerminalLineup] {
+        assert!(!bench.report(&projects[1].1, k).unwrap().rows.is_empty(), "{k:?} has rows in the benchmark project");
+    }
+}
+
+/// An edit of what `k` reads outside the pages (the project without them) that changes its table.
+fn edit_own_area(k: ReportKind, prj: &mut Project, table: &openecraft_core::table::Table) {
+    match k {
+        ReportKind::ElectroFluid => prj.fluid.links.entry(table.rows[0][0].clone()).or_default().push("-X999".into()),
+        ReportKind::PotentialList => {
+            let name = table.rows[0][0].clone();
+            match prj.potentials.iter_mut().find(|p| p.name == name) {
+                Some(p) => p.voltage = "999 V".into(),
+                None => prj.potentials.push(openecraft_core::model::potentials::PotentialDef { name, voltage: "999 V".into(), ..Default::default() }),
+            }
+        }
+        ReportKind::TerminalLineup => prj.strips.entry(table.rows[0][0].clone()).or_default().spares += 3,
+        _ => unreachable!(),
+    }
+}
+
+#[test]
+fn the_fluid_potential_and_lineup_reports_are_kept_by_what_they_do_not_read_and_follow_what_they_read() {
+    let reports = builtin();
+    for k in E3_REPORTS {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        let mut prj = example_with_rows(k);
+        let mut cache = QueryDb::default();
+        let first = analysis(&prj, &mut cache, &reports);
+        let before = first.report(&prj, k).unwrap();
+        assert_eq!(first.reports_computed(), 1);
+
+        // The info, the revisions, the report blocks and the counter of ids are not read.
+        prj.info.name.push('x');
+        prj.revisions.push(Default::default());
+        prj.report_blocks.push(Default::default());
+        prj.next_id += 10;
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, k).unwrap()), "{k:?}");
+        assert_eq!(an.reports_computed(), 1, "{k:?}");
+
+        // A page is read.
+        prj.pages[0].description.push('x');
+        let an = analysis(&prj, &mut cache, &reports);
+        an.report(&prj, k).unwrap();
+        assert_eq!(an.reports_computed(), 2, "{k:?}");
+
+        // So is the project outside the pages: the table changes.
+        edit_own_area(k, &mut prj, &before);
+        let an = analysis(&prj, &mut cache, &reports);
+        let after = an.report(&prj, k).unwrap();
+        assert_eq!(an.reports_computed(), 3, "{k:?}");
+        assert_ne!(before.rows, after.rows, "{k:?}");
+        assert_eq!(*after, (r.run)(&prj, &an).unwrap(), "{k:?}");
+        assert!(an.reports_undeclared().is_empty(), "{k:?}: {:?}", an.reports_undeclared());
+    }
+}
+
+fn same_as_the_function(prj: &Project, an: &Analysis, reports: &[Report], kinds: &[ReportKind], on: &str) {
+    for k in kinds {
+        let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+        assert_eq!(*an.report(prj, *k).unwrap(), (r.run)(prj, an).unwrap(), "{k:?} on {on}");
+    }
+    assert!(an.reports_undeclared().is_empty(), "{on}: {:?}", an.reports_undeclared());
+}
+
+#[test]
+fn the_device_list_declares_its_reads_and_gives_the_table_of_its_function() {
+    let reports = builtin();
+    let r = reports.iter().find(|r| r.name == ReportKind::DeviceList.name()).unwrap();
+    assert!(r.reads.is_some() && !r.areas.is_empty(), "the device list declares its reads");
+    let mut projects = vec![("demo".to_string(), openecraft_core::sample::demo_project()), ("bench".to_string(), openecraft_core::sample::bench_project(60, 2026))];
+    projects.extend(openecraft_core::sample::EXAMPLES.iter().map(|e| (e.key.to_string(), (e.build)())));
+    projects.push(("frames".to_string(), with_frames()));
+    for (on, prj) in &projects {
+        let an = analysis(prj, &mut QueryDb::default(), &reports);
+        same_as_the_function(prj, &an, &reports, &[ReportKind::DeviceList], on);
+    }
+}
+
+#[test]
+fn the_potential_list_follows_the_wires() {
+    let reports = builtin();
+    let k = ReportKind::PotentialList;
+    let r = reports.iter().find(|r| r.name == k.name()).unwrap();
+    let mut prj = openecraft_core::sample::bench_project(30, 1);
+    let mut cache = QueryDb::default();
+    let before = analysis(&prj, &mut cache, &reports).report(&prj, k).unwrap();
+    // A wire taken away changes the netlist.
+    for p in prj.pages.iter_mut().filter(|p| !p.wires.is_empty()) {
+        p.wires.clear();
+    }
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, k).unwrap();
+    assert_ne!(before.rows, after.rows);
+    assert_eq!(*after, (r.run)(&prj, &an).unwrap());
+}
+
+#[test]
+fn the_device_list_is_kept_by_an_unrelated_edit_and_computed_again_by_its_own() {
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    let mut cache = QueryDb::default();
+    let first = analysis(&prj, &mut cache, &reports);
+    let before = first.report(&prj, ReportKind::DeviceList).unwrap();
+    assert_eq!(first.reports_computed(), 1);
+
+    // The revisions, the report blocks, the layers and the counter of ids are not read; neither is another
+    // analysis of the same project.
+    prj.revisions.push(Default::default());
+    prj.report_blocks.push(Default::default());
+    prj.layers.push(Default::default());
+    prj.next_id += 10;
+    for _ in 0..2 {
+        let an = analysis(&prj, &mut cache, &reports);
+        assert!(Arc::ptr_eq(&before, &an.report(&prj, ReportKind::DeviceList).unwrap()));
+        assert_eq!(an.reports_computed(), 1);
+        assert!(an.reports_undeclared().is_empty());
+    }
+
+    // The project info is read (a property can show it), so are a page and the devices.
+    prj.info.name.push('x');
+    let an = analysis(&prj, &mut cache, &reports);
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "the info edited");
+    assert_eq!(an.reports_computed(), 2);
+    prj.pages[0].description.push('x');
+    let an = analysis(&prj, &mut cache, &reports);
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "a page edited");
+    assert_eq!(an.reports_computed(), 3);
+    let tag = an.index.sorted_tags()[0].clone();
+    prj.devices.entry(tag).or_default().description = "Described E3".into();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(after.rows.iter().any(|r| r.iter().any(|c| c == "Described E3")));
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "a device edited");
+    assert_eq!(an.reports_computed(), 4);
+}
+
+#[test]
+fn the_device_list_follows_the_project_info_a_property_of_the_devices_shows() {
+    use openecraft_core::model::properties::{FormatDef, Group, ObjectClass, PropDef};
+    let reports = builtin();
+    let (_, mut prj) = with_strips();
+    let plant = PropDef { key: "user.plant".into(), name: "Plant".into(), class: ObjectClass::Device, group: Group::User, format: FormatDef { text: "project.name".into(), ..Default::default() }, ..Default::default() };
+    openecraft_core::properties::define(&mut prj, plant).unwrap();
+    prj.info.name = "Plant A".into();
+    let mut cache = QueryDb::default();
+    let an = analysis(&prj, &mut cache, &reports);
+    let before = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(before.rows.iter().any(|r| r.iter().any(|c| c == "Plant A")), "the property column shows the project name");
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant A");
+    prj.info.name = "Plant B".into();
+    let an = analysis(&prj, &mut cache, &reports);
+    let after = an.report(&prj, ReportKind::DeviceList).unwrap();
+    assert!(after.rows.iter().any(|r| r.iter().any(|c| c == "Plant B")));
+    same_as_the_function(&prj, &an, &reports, &[ReportKind::DeviceList], "Plant B");
+}

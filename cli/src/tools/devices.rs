@@ -1,6 +1,6 @@
 //! Device tools: list, rename, assign parts.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::parts::{self, PartsDb};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -44,14 +44,15 @@ fn assign_part(s: &mut Session, a: &Args) -> Result<Value, String> {
         },
     };
     db.upsert(part);
-    let prj = s.legacy_mut()?;
-    if a.flag("replace") {
-        prj.devices.entry(tag.to_string()).or_default().parts.clear();
-    }
-    parts::add_to_device(prj, &db, tag, number, a.int("count").unwrap_or(1).max(1) as u32);
-    let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
-    let designated = parts::apply_designations(prj, Some(&db), tag);
-    Ok(json!({ "tag": tag, "parts": assigned, "designations_applied": designated }))
+    edit_copy(s, "assign_part", |prj| {
+        if a.flag("replace") {
+            prj.devices.entry(tag.to_string()).or_default().parts.clear();
+        }
+        parts::add_to_device(prj, &db, tag, number, a.int("count").unwrap_or(1).max(1) as u32);
+        let assigned: Vec<Value> = prj.devices[tag].parts.iter().map(|r| json!({ "number": r.number, "count": r.count })).collect();
+        let designated = parts::apply_designations(prj, Some(&db), tag);
+        Ok(json!({ "tag": tag, "parts": assigned, "designations_applied": designated }))
+    })
 }
 
 #[cfg(test)]
