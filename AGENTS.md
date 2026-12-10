@@ -75,7 +75,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
   the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
 - Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
-  `CHANGELOG.md` gets an entry for user-visible changes
+  user-visible changes reach `CHANGELOG.md` through `changelog.d` fragments (see Commits)
 - The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.
 
 ## Workspace layout

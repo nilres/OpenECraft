@@ -9,6 +9,6 @@ as in `CHANGELOG.md`:
 - **Short title:** what changed for the user, in plain words.
 ```
 
-Before a release, or before a pull request to upstream, `python changelog.d/assemble.py`
+Before a release, `python changelog.d/assemble.py`
 moves every fragment (in file name order) to the top of the first section of
 `CHANGELOG.md` and deletes the fragments; read the result as release notes.
