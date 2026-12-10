@@ -14,9 +14,12 @@ use openecraft_i18n::tr_fmt;
 use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+pub mod cache;
 pub mod conformance;
 pub mod integrity;
+pub mod journal;
 pub mod layout;
+pub mod parts_index;
 
 pub use crate::storage::folder::Saved;
 pub use layout::{ProjectFolder, ProjectFolderStore};
@@ -30,6 +33,18 @@ pub use crate::storage::folder as split_folder;
 /// The path names the index file of a split project (`.oecp`).
 pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
+}
+
+/// The files of the split project of `index` as its reader lists them, read without finishing
+/// a save that was stopped: for tools that check the files themselves.
+pub fn split_files(index: &Path) -> Result<Files, String> {
+    folder::files_of(index)
+}
+
+/// The journal of a save of the split project of `index` that was stopped (its name in the
+/// folder), which the next open finishes; none when there is none.
+pub fn split_stopped_save(index: &Path) -> Option<&'static str> {
+    folder::stopped_save(index).then_some(folder::JOURNAL)
 }
 
 /// Keeps the original of a project of an older format before it is written over: a

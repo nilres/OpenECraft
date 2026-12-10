@@ -673,3 +673,18 @@ fn frames_take_strips_on_all_sides_and_margins_of_their_own() {
     let frame = prj.forms.frames.iter().find(|f| f.name == "Company").unwrap();
     assert_eq!((frame.border().min.y, frame.area().max.x), (8.5, 405.0));
 }
+
+#[test]
+fn the_statistics_run_through_a_context_and_change_nothing() {
+    use crate::builtin::step_testing::attempt;
+    let p = Plugins::new(Vec::<String>::new());
+    let prj = demo_project();
+    assert!(TYPED.contains(&"project_statistics") && p.command("project_statistics").unwrap().ctx.is_some());
+    assert_eq!(effect("project_statistics"), crate::Effect::Read);
+    let (out, work, steps) = attempt(&p, &prj, "project_statistics", serde_json::json!({}));
+    assert_eq!((steps, &work), (0, &prj));
+    let out = out.unwrap();
+    let keys: Vec<&str> = out.as_object().unwrap().keys().map(String::as_str).collect();
+    assert_eq!(keys.len(), 8, "{keys:?}");
+    assert_eq!((out["pages"].as_u64(), out["errors"].as_u64()), (Some(prj.pages.len() as u64), Some(0)));
+}

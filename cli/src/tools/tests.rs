@@ -30,8 +30,11 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // `add_reference_drawing` and `reload_reference_drawings` read the linked files.
     // 111: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
     // disk, which a plugin command never sees; 112: `set_setting_level` writes a settings
-    // file of this computer.
-    assert!(all().count() <= 112, "the project commands are plugin commands: {}", all().count());
+    // file of this computer; 113: `resolve_client_clash` reads the other side of a merge
+    // from git and the record of this computer; 114: `copy_pages_from_project` reads
+    // another project file; 115: `copy_project` reads and writes project files on disk;
+    // 116: `check_files` reads the files of a project on disk too.
+    assert!(all().count() <= 116, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -57,6 +60,22 @@ fn call_checks_the_parameters() {
     assert!(matches!(list_pages, Entry::Plugin(_)), "project operations are plugin commands");
     let err = call(&mut s, list_pages, &Map::new()).unwrap_err();
     assert!(err.starts_with("No project is open"), "{err}");
+}
+
+/// Plugin commands that read only shipped data run before a project is open.
+#[test]
+fn library_commands_run_without_a_project() {
+    let mut s = session();
+    assert!(s.project().is_err());
+    for name in ["list_numbering_schemes", "library_items"] {
+        assert!(!lookup(&s, name).unwrap().needs_project(), "{name}");
+    }
+    let (items, schemes) = (lookup(&s, "library_items").unwrap(), lookup(&s, "list_numbering_schemes").unwrap());
+    let found = call(&mut s, items, &args(json!({ "kind": "symbol", "prefix": "1.10" }))).unwrap();
+    assert!(found["count"].as_u64().unwrap() > 0);
+    assert!(call(&mut s, schemes, &Map::new()).unwrap()["schemes"].is_array());
+    assert!(s.project().is_err(), "no project was opened");
+    assert!(help(lookup(&s, "library_items").unwrap()).lines().next().is_some_and(|l| !l.contains("--project")));
 }
 
 #[test]
@@ -199,4 +218,20 @@ fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
     assert_eq!(r["path"], path.to_str().unwrap());
     assert!(path.is_file());
     assert!(r["warning"].is_string(), "{r}");
+}
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = crate::testing::new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
 }

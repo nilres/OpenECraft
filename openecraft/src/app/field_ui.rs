@@ -2,7 +2,7 @@ use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
 use crate::editor::{EguiDraw, Palette};
-use openecraft_core::field::{self, Accessory, AccessoryKind, Bond, BondKind, Node, Outline, Place, Segment, SegmentKind};
+use openecraft_core::field::{self, AccessoryKind, BondKind, Field, SegmentKind};
 use openecraft_core::geom::p;
 use openecraft_core::grips::polygon;
 use crate::handles::{Handle, Handles, Turn};
@@ -10,9 +10,33 @@ use openecraft_core::model::ReportKind;
 use egui::{pos2, vec2, Color32, Pos2, RichText};
 pub(crate) use openecraft_panes::app::field_ui::*;
 
+/// `add` in a place where it needs the plugin of field wiring (`on`) and `also`: disabled otherwise, telling why when
+/// the plugin is off.
+fn gated(ui: &mut egui::Ui, on: bool, also: bool, add: impl FnOnce(&mut egui::Ui) -> egui::Response) -> egui::Response {
+    let r = ui.add_enabled_ui(on && also, add).inner;
+    if on { r } else { r.on_disabled_hover_text(plugin_off()) }
+}
+
+/// What the pane keeps of a step that was done: the node added is selected, the tag placed is cleared, the outline
+/// drawn is finished. Nothing of it when the step failed.
+fn settle(fu: &mut FieldUi, step: &Step, done: &Done) {
+    match (step, done) {
+        (Step::AddNode(..), Done::Added(id)) => fu.node = Some(*id),
+        (Step::AddSegment(_, b, _), _) => fu.start = Some(*b),
+        (Step::AddOutline(_), _) => fu.outline.clear(),
+        (Step::Place(..), _) => fu.tag.clear(),
+        (Step::RemoveNode(id), _) if fu.node == Some(*id) => fu.node = None,
+        _ => {}
+    }
+}
+
 impl App {
     pub(super) fn field_pane(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
+        // Drawn on a copy: what the controls change becomes one open edit, what they click a step, after drawing.
+        let mut field = self.session.prj.field.clone();
+        let mut steps = Vec::new();
+        let on = commands_on(&self.plugins);
         ui.scope(|ui| {
             ui.horizontal_wrapped(|ui| {
                 for (t, name) in [
@@ -32,18 +56,45 @@ impl App {
             }
             ui.separator();
             match self.field_ui.tab {
-                Tab::Plant => self.field_plant(ui, ctx),
-                Tab::Network => self.field_network(ui),
-                Tab::Cables => self.field_cables(ui, ctx),
-                Tab::Bonding => self.field_bonding(ui, ctx),
-                Tab::Accessories => self.field_accessories(ui),
-                Tab::Rules => self.field_rules(ui),
+                Tab::Plant => self.field_plant(ui, ctx, &mut field, &mut steps, on),
+                Tab::Network => self.field_network(ui, &mut field, &mut steps, on),
+                Tab::Cables => self.field_cables(ui, &mut steps, on),
+                Tab::Bonding => self.field_bonding(ui, &mut field, &mut steps, on),
+                Tab::Accessories => self.field_accessories(ui, &mut field, &mut steps, on),
+                Tab::Rules => Self::field_rules(ui, &mut field),
             }
         });
+        self.write_field(ctx, field, steps);
+    }
+
+    /// Writes what the pane drew: the fields typed in as an edit that stays open, then the clicks, one step each. A step
+    /// that fails tells why and leaves the pane as it was.
+    fn write_field(&mut self, ctx: &egui::Context, field: Field, steps: Vec<Step>) {
+        if let Err(e) = open_field(&mut self.session, field) {
+            self.notify(ctx, e);
+        }
+        for step in steps {
+            let shown = step.clone();
+            match field_step(&mut self.session, &self.plugins, step) {
+                Ok(done) => {
+                    settle(&mut self.field_ui, &shown, &done);
+                    if let Done::Count(n) = done {
+                        self.notify(ctx, tr_fmt!("{} cable lengths taken over", n));
+                    }
+                }
+                Err(e) => self.notify(ctx, e),
+            }
+        }
     }
 
     #[allow(clippy::too_many_lines)]
-    fn field_plant(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+    fn field_plant(&mut self, ui: &mut egui::Ui, ctx: &egui::Context, field: &mut Field, steps: &mut Vec<Step>, on: bool) {
+        // Without the plugin nothing can be drawn: the tool goes back to Select.
+        if !on && self.field_ui.tool != CanvasTool::Select {
+            self.field_ui.tool = CanvasTool::Select;
+            self.field_ui.start = None;
+            self.field_ui.outline.clear();
+        }
         let mut fit = !self.field_ui.fitted;
         let mut svg = false;
         {
@@ -55,7 +106,8 @@ impl App {
                     (CanvasTool::Segment, tr("Segment"), tr("Click two nodes to connect them")),
                     (CanvasTool::Outline, tr("Outline"), tr("Click the corners of a machine or building, double-click to finish")),
                 ] {
-                    if ui.selectable_label(fu.tool == t, name).on_hover_text(hint).clicked() {
+                    let drawing = t != CanvasTool::Select;
+                    if gated(ui, on || !drawing, true, |ui| ui.selectable_label(fu.tool == t, name)).on_hover_text(hint).clicked() {
                         fu.tool = t;
                         fu.start = None;
                         fu.outline.clear();
@@ -79,11 +131,11 @@ impl App {
             });
         }
         // Selected node: name, position, places, delete.
-        if let Some(id) = self.field_ui.node.filter(|id| self.session.prj.field.node(*id).is_some()) {
+        if let Some(id) = self.field_ui.node.filter(|id| field.node(*id).is_some()) {
             let mut remove = false;
             let mut place = None;
-            let here: Vec<String> = self.session.prj.field.places.iter().filter(|p| p.node == id).map(|p| p.tag.clone()).collect();
-            let n = self.session.prj.legacy_mut().field.nodes.iter_mut().find(|n| n.id == id).expect("checked");
+            let here: Vec<String> = field.places.iter().filter(|p| p.node == id).map(|p| p.tag.clone()).collect();
+            let n = field.nodes.iter_mut().find(|n| n.id == id).expect("checked");
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Name"));
                 ui.add(egui::TextEdit::singleline(&mut n.name).desired_width(80.0).hint_text(format!("N{id}")));
@@ -94,19 +146,14 @@ impl App {
                     ui.label(tr_fmt!("Placed here: {}", here.join(", ")));
                 }
                 ui.add(egui::TextEdit::singleline(&mut self.field_ui.tag).desired_width(100.0).hint_text(tr("+CAB1 / -M1")));
-                if ui.button(tr("Place")).on_hover_text(tr("Place an enclosure, device or machine location at this node")).clicked() && !self.field_ui.tag.trim().is_empty() {
+                if gated(ui, on, true, |ui| ui.button(tr("Place"))).on_hover_text(tr("Place an enclosure, device or machine location at this node")).clicked() && !self.field_ui.tag.trim().is_empty() {
                     place = Some(self.field_ui.tag.trim().to_string());
                 }
-                remove = icons::text_button(ui, Icon::Delete, tr("Delete node")).clicked();
+                remove = gated(ui, on, true, |ui| icons::text_button(ui, Icon::Delete, tr("Delete node"))).clicked();
             });
-            if let Some(tag) = place {
-                self.session.prj.legacy_mut().field.places.retain(|p| p.tag != tag);
-                self.session.prj.legacy_mut().field.places.push(Place { tag, node: id, drop: 0.0 });
-                self.field_ui.tag.clear();
-            }
+            steps.extend(place.map(|tag| Step::Place(id, tag)));
             if remove {
-                self.session.prj.legacy_mut().field.remove_node(id);
-                self.field_ui.node = None;
+                steps.push(Step::RemoveNode(id));
             }
         }
         let size = ui.available_size().max(vec2(200.0, 200.0));
@@ -235,7 +282,7 @@ impl App {
             match (fu.dragging, &mut fu.outline_drag, pointer) {
                 (Some(id), _, Some(q)) => {
                     let (x, y) = to_world(q);
-                    if let Some(n) = self.session.prj.legacy_mut().field.nodes.iter_mut().find(|n| n.id == id) {
+                    if let Some(n) = field.nodes.iter_mut().find(|n| n.id == id) {
                         (n.x, n.y) = (snap(x), snap(y));
                     }
                 }
@@ -255,7 +302,7 @@ impl App {
                         }
                         OutlineGesture::Turn(pivot, turn) => turn.to(ui.input(|i| i.modifiers.alt), *pivot, q).map(|deg| polygon::turned(&drag.from, *pivot, deg)),
                     };
-                    if let (Some(pts), Some(o)) = (pts, self.session.prj.legacy_mut().field.outlines.iter_mut().find(|o| o.id == drag.id)) {
+                    if let (Some(pts), Some(o)) = (pts, field.outlines.iter_mut().find(|o| o.id == drag.id)) {
                         o.points = pts.iter().map(|c| [c.x, c.y]).collect();
                     }
                 }
@@ -275,9 +322,7 @@ impl App {
         let gestures = crate::gestures::get(ui.ctx());
         let mods = ui.input(|i| i.modifiers);
         if gestures.double_clicked(crate::gestures::MouseAction::FinishByDoubleClick, &resp, mods) && fu.tool == CanvasTool::Outline && fu.outline.len() >= 3 {
-            let id = self.session.prj.legacy_mut().new_id();
-            let name = format!("+M{}", self.session.prj.field.outlines.len() + 1);
-            self.session.prj.legacy_mut().field.outlines.push(Outline { id, name, points: std::mem::take(&mut fu.outline), conductive: true });
+            steps.push(Step::AddOutline(fu.outline.clone()));
         } else if resp.clicked() {
             if let Some(q) = pointer {
                 let (x, y) = to_world(q);
@@ -286,18 +331,10 @@ impl App {
                         fu.node = hit(q);
                         fu.outline_sel = if fu.node.is_some() { None } else { outline_at(&self.session.prj.field.outlines, p(x, y), tol) };
                     }
-                    CanvasTool::Node => {
-                        let id = self.session.prj.legacy_mut().new_id();
-                        self.session.prj.legacy_mut().field.nodes.push(Node { id, name: String::new(), x: snap(x), y: snap(y), z: 0.0 });
-                        fu.node = Some(id);
-                    }
+                    CanvasTool::Node => steps.push(Step::AddNode(snap(x), snap(y))),
                     CanvasTool::Segment => match (fu.start, hit(q)) {
                         (None, h) => fu.start = h,
-                        (Some(a), Some(b)) if a != b => {
-                            let id = self.session.prj.legacy_mut().new_id();
-                            self.session.prj.legacy_mut().field.segments.push(Segment { id, a, b, kind: fu.kind, ..Default::default() });
-                            fu.start = Some(b);
-                        }
+                        (Some(a), Some(b)) if a != b => steps.push(Step::AddSegment(a, b, fu.kind)),
                         _ => fu.start = None,
                     },
                     CanvasTool::Outline => fu.outline.push([snap(x), snap(y)]),
@@ -314,8 +351,7 @@ impl App {
         }
     }
 
-    fn field_network(&mut self, ui: &mut egui::Ui) {
-        let f = &mut self.session.prj.legacy_mut().field;
+    fn field_network(&mut self, ui: &mut egui::Ui, f: &mut Field, steps: &mut Vec<Step>, on: bool) {
         let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
         let node_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut u64| {
             let shown = names.iter().find(|n| n.0 == *v).map(|n| n.1.clone()).unwrap_or_else(|| "?".into());
@@ -362,15 +398,13 @@ impl App {
                         }),
                         None => ui.weak("–"),
                     };
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove = Some(s.id);
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
+                        remove = Some((i, s.id));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(id) = remove {
-                f.remove_segment(id);
-            }
+            steps.extend(remove.map(|(i, id)| Step::RemoveSegment(i, id)));
             if f.segments.is_empty() {
                 ui.weak(tr("No segments yet: draw them in the plant layout."));
             }
@@ -382,15 +416,13 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut pl.tag).desired_width(110.0).font(egui::TextStyle::Monospace));
                     node_combo(ui, ("fp", i), &mut pl.node);
                     ui.add(egui::DragValue::new(&mut pl.drop).speed(0.1).range(0.0..=100.0).clamp_existing_to_range(false).suffix(" m")).on_hover_text(tr("Length from the node to the device"));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove = Some(i);
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
+                        remove = Some((i, pl.tag.clone()));
                     }
                     ui.end_row();
                 }
             });
-            if let Some(i) = remove {
-                f.places.remove(i);
-            }
+            steps.extend(remove.map(|(i, tag)| Step::RemovePlace(i, tag)));
             ui.separator();
             ui.label(RichText::new(tr("Outlines")).strong());
             let mut remove = None;
@@ -403,24 +435,22 @@ impl App {
                     ui.add(egui::TextEdit::singleline(&mut o.name).desired_width(110.0));
                     ui.checkbox(&mut o.conductive, tr("Conductive frame")).on_hover_text(tr("Must be connected to the equipotential bonding"));
                     ui.weak(tr_fmt!("{} corners", o.points.len()));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove = Some(i);
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
+                        remove = Some((i, o.id));
                     }
                 });
             }
-            if let Some(i) = remove {
-                f.outlines.remove(i);
-            }
+            steps.extend(remove.map(|(i, id)| Step::RemoveOutline(i, id)));
         });
     }
 
-    fn field_cables(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+    fn field_cables(&mut self, ui: &mut egui::Ui, steps: &mut Vec<Step>, on: bool) {
         let plan = &self.session.analysis.field;
         let f = &self.session.prj.field;
         let mut apply = false;
         let mut report = false;
         ui.horizontal(|ui| {
-            apply = ui.add_enabled(plan.cables.iter().any(|c| c.routed()), egui::Button::new(tr("Take over cut lengths"))).on_hover_text(tr("Set the cable lengths to the planned cut lengths")).clicked();
+            apply = gated(ui, on, plan.cables.iter().any(|c| c.routed()), |ui| ui.button(tr("Take over cut lengths"))).on_hover_text(tr("Set the cable lengths to the planned cut lengths")).clicked();
             report = icons::text_button(ui, Icon::Report, tr("Report")).clicked();
             ui.weak(tr_fmt!("{} parts of the network", plan.islands));
         });
@@ -460,26 +490,28 @@ impl App {
         if let Some(tag) = self.field_ui.cable.clone().filter(|t| self.session.prj.cable(t).is_some()) {
             ui.separator();
             ui.label(RichText::new(tr_fmt!("Route definition of {}", tag)).strong());
-            let f = &mut self.session.prj.legacy_mut().field;
+            let f = &self.session.prj.field;
             let names: Vec<(u64, String)> = f.nodes.iter().map(|n| (n.id, f.node_name(n.id))).collect();
             let segs: Vec<(u64, String)> = f.segments.iter().map(|s| (s.id, f.segment_name(s.id))).collect();
-            let def = f.route_mut(&tag);
+            let def = f.routes.iter().find(|r| r.cable == tag).cloned().unwrap_or_default();
+            let (mut via, mut avoid) = (def.via.clone(), def.avoid.clone());
+            ui.add_enabled_ui(on, |ui| {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Via:"));
                 let mut remove = None;
-                for (i, v) in def.via.iter().enumerate() {
+                for (i, v) in via.iter().enumerate() {
                     let name = names.iter().find(|n| n.0 == *v).map(|n| n.1.as_str()).unwrap_or("?");
                     if ui.small_button(format!("{name} ✖")).on_hover_text(tr("Remove")).clicked() {
                         remove = Some(i);
                     }
                 }
                 if let Some(i) = remove {
-                    def.via.remove(i);
+                    via.remove(i);
                 }
                 ui.menu_button(tr("Add node"), |ui| {
                     for (id, name) in &names {
                         if ui.button(name).clicked() {
-                            def.via.push(*id);
+                            via.push(*id);
                             ui.close();
                         }
                     }
@@ -488,22 +520,25 @@ impl App {
             ui.horizontal_wrapped(|ui| {
                 ui.label(tr("Avoid:"));
                 for (id, name) in &segs {
-                    let mut on = def.avoid.contains(id);
-                    if ui.checkbox(&mut on, name).changed() {
-                        if on {
-                            def.avoid.push(*id);
+                    let mut set = avoid.contains(id);
+                    if ui.checkbox(&mut set, name).changed() {
+                        if set {
+                            avoid.push(*id);
                         } else {
-                            def.avoid.retain(|x| x != id);
+                            avoid.retain(|x| x != id);
                         }
                     }
                 }
             });
-            f.routes.retain(|r| !r.is_empty());
+            })
+            .response
+            .on_disabled_hover_text(plugin_off());
+            if (via.as_slice(), avoid.as_slice()) != (def.via.as_slice(), def.avoid.as_slice()) {
+                steps.push(Step::Route(tag, via, avoid));
+            }
         }
         if apply {
-            self.session.analysis_now(&self.plugins);
-            let n = field::apply_lengths(self.session.prj.legacy_mut(), &self.session.analysis.field);
-            self.notify(ctx, tr_fmt!("{} cable lengths taken over", n));
+            steps.push(Step::TakeLengths);
         }
         if report {
             self.report_kind = ReportKind::FieldRouting.into();
@@ -511,7 +546,7 @@ impl App {
         }
     }
 
-    fn field_bonding(&mut self, ui: &mut egui::Ui, ctx: &egui::Context) {
+    fn field_bonding(&mut self, ui: &mut egui::Ui, field: &mut Field, steps: &mut Vec<Step>, on: bool) {
         let points = field::bonding::points(&self.session.prj);
         let names: Vec<String> = points.iter().map(|p| p.name.clone()).collect();
         let point_combo = |ui: &mut egui::Ui, id_source: (&str, usize), v: &mut String| {
@@ -523,11 +558,10 @@ impl App {
         };
         let mut report = false;
         ui.horizontal(|ui| {
-            if icons::text_button(ui, Icon::Plus, tr("Bonding conductor")).clicked() {
-                let id = self.session.prj.legacy_mut().new_id();
-                let a = self.session.prj.field.rules.main_earth.clone();
-                let b = names.iter().find(|n| **n != a).cloned().unwrap_or_default();
-                self.session.prj.legacy_mut().field.bonds.push(Bond { id, a, b, kind: BondKind::Main, cross_section: "6".into(), ..Default::default() });
+            // A bond needs a second bonding point beside the main earthing terminal.
+            let second = names.iter().any(|n| *n != field.rules.main_earth);
+            if gated(ui, on, second, |ui| icons::text_button(ui, Icon::Plus, tr("Bonding conductor"))).clicked() {
+                steps.push(Step::AddBond);
             }
             report = icons::text_button(ui, Icon::Report, tr("Report")).clicked();
         });
@@ -537,7 +571,7 @@ impl App {
                 ui.label(RichText::new(h).strong());
             }
             ui.end_row();
-            for (i, b) in self.session.prj.legacy_mut().field.bonds.iter_mut().enumerate() {
+            for (i, b) in field.bonds.iter_mut().enumerate() {
                 point_combo(ui, ("fba", i), &mut b.a);
                 point_combo(ui, ("fbb", i), &mut b.b);
                 egui::ComboBox::from_id_salt(("fbk", i)).selected_text(b.kind.title()).show_ui(ui, |ui| {
@@ -548,15 +582,13 @@ impl App {
                 ui.add(egui::TextEdit::singleline(&mut b.cross_section).desired_width(40.0).hint_text("mm²"));
                 ui.add(egui::DragValue::new(&mut b.length).speed(0.1).range(0.0..=1000.0).clamp_existing_to_range(false).suffix(" m"));
                 ui.add(egui::TextEdit::singleline(&mut b.part).desired_width(90.0).hint_text(tr("part number")));
-                if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                    remove = Some(i);
+                if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
+                    remove = Some((i, b.id));
                 }
                 ui.end_row();
             }
         });
-        if let Some(i) = remove {
-            self.session.prj.legacy_mut().field.bonds.remove(i);
-        }
+        steps.extend(remove.map(|(i, id)| Step::RemoveBond(i, id)));
         ui.separator();
         ui.label(RichText::new(tr("Bonding points")).strong());
         egui::Grid::new("fbpoints").striped(true).show(ui, |ui| {
@@ -575,16 +607,14 @@ impl App {
             self.report_kind = ReportKind::Bonding.into();
             self.show_reports = true;
         }
-        let _ = ctx;
     }
 
-    fn field_accessories(&mut self, ui: &mut egui::Ui) {
+    fn field_accessories(&mut self, ui: &mut egui::Ui, field: &mut Field, steps: &mut Vec<Step>, on: bool) {
         let cables: Vec<String> = self.session.prj.cables.iter().map(|c| c.tag.clone()).collect();
         let ends = |cable: &str| self.session.analysis.field.cable(cable).map(|c| c.ends.clone());
-        if ui.add_enabled_ui(!cables.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Accessory"))).inner.clicked() {
-            let id = self.session.prj.legacy_mut().new_id();
+        if gated(ui, on, !cables.is_empty(), |ui| icons::text_button(ui, Icon::Plus, tr("Accessory"))).clicked() {
             let cable = self.field_ui.cable.clone().filter(|c| cables.contains(c)).unwrap_or_else(|| cables[0].clone());
-            self.session.prj.legacy_mut().field.accessories.push(Accessory { id, cable, count: 1, ..Default::default() });
+            steps.push(Step::AddAccessory(cable));
         }
         let mut remove = None;
         egui::ScrollArea::vertical().id_salt("facc").show(ui, |ui| {
@@ -593,7 +623,7 @@ impl App {
                     ui.label(RichText::new(h).strong());
                 }
                 ui.end_row();
-                for (i, a) in self.session.prj.legacy_mut().field.accessories.iter_mut().enumerate() {
+                for (i, a) in field.accessories.iter_mut().enumerate() {
                     egui::ComboBox::from_id_salt(("fac", i)).width(80.0).selected_text(a.cable.clone()).show_ui(ui, |ui| {
                         for c in &cables {
                             ui.selectable_value(&mut a.cable, c.clone(), c);
@@ -617,23 +647,21 @@ impl App {
                     });
                     ui.add(egui::TextEdit::singleline(&mut a.part).desired_width(110.0).hint_text(tr("part number")));
                     ui.add(egui::DragValue::new(&mut a.count).range(1..=999).clamp_existing_to_range(false));
-                    if icons::button(ui, Icon::Delete, tr("Remove")).clicked() {
-                        remove = Some(i);
+                    if gated(ui, on, true, |ui| icons::button(ui, Icon::Delete, tr("Remove"))).clicked() {
+                        remove = Some((i, a.id));
                     }
                     ui.end_row();
                 }
             });
         });
-        if let Some(i) = remove {
-            self.session.prj.legacy_mut().field.accessories.remove(i);
-        }
+        steps.extend(remove.map(|(i, id)| Step::RemoveAccessory(i, id)));
         if self.session.prj.field.accessories.is_empty() {
             ui.weak(tr("No accessories: glands, connectors, shield clamps … go into the bill of materials and are checked against the cable."));
         }
     }
 
-    fn field_rules(&mut self, ui: &mut egui::Ui) {
-        let r = &mut self.session.prj.legacy_mut().field.rules;
+    fn field_rules(ui: &mut egui::Ui, field: &mut Field) {
+        let r = &mut field.rules;
         egui::Grid::new("frules").num_columns(2).spacing([12.0, 6.0]).show(ui, |ui| {
             ui.label(tr("Reserve per cable end"));
             ui.add(egui::DragValue::new(&mut r.reserve).speed(0.1).range(0.0..=20.0).clamp_existing_to_range(false).suffix(" m"));
@@ -659,3 +687,6 @@ impl App {
         });
     }
 }
+
+#[cfg(test)]
+mod tests;

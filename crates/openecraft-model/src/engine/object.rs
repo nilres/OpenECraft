@@ -63,6 +63,11 @@ macro_rules! page_objects {
             None
         }
 
+        /// How many objects (pages included) hold the id.
+        pub fn id_count(p: &Project, id: u64) -> usize {
+            p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ pg.$f.iter().filter(|x| x.id == id).count())*).sum()
+        }
+
         fn exists(p: &Project, id: u64) -> bool {
             p.pages.iter().any(|pg| pg.id == id $(|| pg.$f.iter().any(|x| x.id == id))*)
         }
@@ -525,6 +530,10 @@ impl TypedOp {
                     return Ok(());
                 }
                 let (at, _) = find(p, *object).ok_or(EngineError::Missing(*object))?;
+                // The insert after the remove fails only for an id held twice: refused before anything changes.
+                if id_count(p, *object) != 1 {
+                    return Err(EngineError::Invalid(format!("object {object} exists already")));
+                }
                 remove(p, at, before)?;
                 insert(p, at, after)
             }

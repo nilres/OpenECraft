@@ -63,7 +63,7 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "show_file", "find_device", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["project_info", "check_files", "show_file", "find_device", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
@@ -157,7 +157,7 @@ impl Entry {
         match self {
             Entry::Tool(t) => t.needs_project,
             Entry::Output(t) => t.needs_project,
-            Entry::Plugin(_) => true,
+            Entry::Plugin(c) => c.needs_project,
         }
     }
 }
@@ -200,8 +200,7 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     // A change of a project folder that may not be written yet is no silent loss, nor is a change that could not be
     // recorded after a file was written or report pages that could not follow.
     let warnings: Vec<String> = session.take_warnings().into_iter().chain(session.unwritten()).collect();
-    match (result, (!warnings.is_empty()).then(|| warnings.join("
-"))) {
+    match (result, (!warnings.is_empty()).then(|| warnings.join("\n"))) {
         (Ok(Value::Object(mut out)), Some(warning)) => {
             out.insert("warning".into(), warning.into());
             Ok(Value::Object(out))

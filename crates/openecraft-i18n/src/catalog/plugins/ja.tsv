@@ -9,6 +9,7 @@ A page named {} already exists	{} という名前のページは既に存在し�
 A page needs a name	ページには名前が必要です
 A segment cannot be moved below itself	セグメントをそれ自身の下に移動することはできません
 A segment needs two different nodes	区間には異なる 2 つのノードが必要です
+A standard cannot hold {} yet: only {}	規格にはまだ {} を含められません: {} のみ
 A wire needs at least two points	電線には少なくとも 2 つの点が必要です
 A {} has no {}; it takes {}	{} には {} がありません。使えるのは {}
 A0, A1, A2, A3, A4, Letter, Legal, Tabloid or custom	A0、A1、A2、A3、A4、Letter、Legal、Tabloid、または custom
@@ -155,6 +156,7 @@ Connection point, e.g. -K1:13, or a device, e.g. -K1 (all its connection points)
 Connector id (required unless removing)	コネクター ID (削除時以外は必須)
 Connects two connection points with wires routed around symbols and other wires	シンボルや他の電線を回避するルートの電線で 2 つの接続ポイントを接続します
 Connects two ports of stations with a network cable; connections already on these ports are replaced	ステーションの 2 つのポートをネットワークケーブルで接続します。これらのポートの既存の接続は置き換えられます
+Copies a library item into a standard other than General, as the project resolves it now or from another standard	ライブラリ項目を General 以外の規格へコピーします。プロジェクトが今解決しているもの、または別の規格のものを使います
 Copies function texts between the single-line diagram and the schematic where one side is empty	単線結線図と回路図の間で、一方が空の機能テキストをコピーします
 Copies items several times at a fixed distance; devices get new tags, terminals new numbers	アイテムを一定の間隔で複数回コピーします。デバイスには新しいタグ、端子には新しい番号が付きます
 Copies items with the items mounted on them to x / y on a face, also of another enclosure; devices are left out (a device is placed once)	要素をその上に取り付けられた要素と一緒に面上の x / y へコピーします (別のエンクロージャーにも可)。デバイスは除外されます (デバイスは一度だけ配置されます)
@@ -270,7 +272,6 @@ Draw the contact image of coils and overload relays (default true)	コイルと�
 Draw the junction as a connection dot; its routing stays	分岐を接続点として描きます。経路は保たれます
 Draw wires in their colour	電線を色付きで描画
 Draw wires to the connection points facing its free arms	空いている側に向き合う接続点へ接続線を描きます
-Drawing	図面
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	図面の尺度: ページ上の 1 mm あたりの実長 (例: 1 : 50 では 50、図形のサイズと新しい寸法)
 Draws a circuit from a description on a new page	説明から新しいページに回路を描きます
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	2 つの接続ポイント間に電線を描画します。例: -K1:A1 から -S1:14 へ (あいまいな場合は #id:pin、電位の場合は名前、名称のない点の場合は 1、2…)
@@ -286,7 +287,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	スイング
 Edge length of the routing grid in mm	配線グリッドの辺の長さ (mm)
 Edge the door is hinged at, seen from the front: left or right	正面から見た扉のヒンジ側の端: left または right
 Electrical device tags separated by commas or blanks (empty = remove the links)	電気デバイスのタグ (カンマまたはスペース区切り、空 = リンクを削除)
-Electrical engineering	電気工学
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	要素（Line、Rect、Text、Image）。表題欄領域の左上隅からの mm 単位で、items 配列に指定します
 Enclosure (location, e.g. +CAB1)	エンクロージャー (取付場所、例: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	設定を変更するエンクロージャー (取付場所、例: +CAB1)
@@ -358,6 +358,7 @@ Further parameters of the export as name=value, separated by commas (see list_ex
 Fuse overview	ヒューズ一覧
 Gap between devices side by side	横に並んだデバイス間の間隔
 Gap between the devices on the rail in mm	レール上のデバイス間の間隔 (mm)
+General always comes last: {}	General は常に最後です: {}
 Generates a report as table	レポートを表として生成します
 Generates a single-line diagram of the schematic's power devices that have none yet on a new overview page after a page	単線結線図がまだない回路図の動力デバイスについて、指定ページの後の新しい概要ページに単線結線図を生成します
 Generates the CNC program of a face for its machine (ISO G-code, Heidenhain, punching code or CSV)	面の CNC プログラムをその機械用に生成します (ISO G コード、Heidenhain、パンチングコード、または CSV)
@@ -398,6 +399,7 @@ Hyperlink (URL)	ハイパーリンク (URL)
 IP address or bus address	IP アドレスまたはバスアドレス
 IT system with distributed neutral	中性線を配線した IT 系統
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	端子記号1つのID（get_strip を参照）: 段はその記号だけに設定されるので、同じ名前で段の違う端子を区別できます。ジャンパーは端子のキー（名前@段）に属します
+Id of the cable, for cables that share the tag (old files)	同じ識別記号を持つケーブルのためのケーブルの ID (古いファイル)
 Id of the door or window (as listed by list_rooms)	ドアまたは窓の Id（list_rooms の一覧どおり）
 Id of the panel item (from mounting_list)	盤アイテムの ID (mounting_list から)
 Id of the path or reservation	経路または予約領域の ID
@@ -420,22 +422,27 @@ Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
+Invalid item number: {}	無効な項目番号: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
 Item ids	アイテム ID
+Item numbers	項目番号
 Jumper number	ジャンパー番号
 Jumper number (terminals with the same number are bridged); 0 removes it	ジャンパー番号 (同じ番号の端子が橋絡されます)。0 で削除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
 Keep the degree of protection: heat exchanger or cooling unit instead of filter fans	保護等級を維持: フィルターファンの代わりに熱交換器またはクーラー
 Key figures of the project and a list of its device tags	プロジェクトの主要指標とデバイスタグの一覧
 Key figures of the project: pages, symbols, wires, devices, parts, cables and check results	プロジェクトの主要指標: ページ、シンボル、電線、デバイス、部品、ケーブル、チェック結果
+Key of the item: its name; project for the plot style table	項目のキー: その名前。印刷スタイルテーブルは project
 Key of the routed item: the cable tag, hose:from|to of a tube, from|to of a wire	配線済み項目のキー: ケーブルの記号、チューブは hose:始点|終点、電線は 始点|終点
 Key, e.g. user.coupling_relay	キー (例: user.coupling_relay)
 Key, e.g. user.customer_code	キー (例: user.customer_code)
 Keys of the routes, comma separated (all if missing)	ルートのキー (カンマ区切り、省略時はすべて)
+Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	規格が含められるライブラリ項目の種類: plot_frame、macro、page_template、plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes が示すライブラリ項目の種類。例: symbol, function_definition, part, plot_frame (マクロライブラリファイルのマクロの番号: list_macros)
 Kind: machining, punching or busbar	種類: machining、punching または busbar
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）
 Label shown when the value is asked for	値の入力時に表示されるラベル
@@ -468,6 +475,7 @@ Length of a shield pigtail in mm	シールドピグテールの長さ (mm)
 Letter-code class (list_letter_codes), e.g. relay	英字コードのクラス (list_letter_codes)。例: relay
 Library id or customer rule set name to no longer verify against	検証に使用しなくするライブラリ ID または顧客ルールセット名
 Library id or customer rule set name to verify against	検証に使用するライブラリ ID または顧客ルールセット名
+Library items	ライブラリ項目
 Line in the source language	ソース言語の行
 Line-to-line voltage in V	線間電圧 (V)
 Linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
@@ -500,7 +508,9 @@ Lists the hoses and pipes (connections between fluid ports) with medium, nominal
 Lists the items of the panel layout in mounting order with place, size, part and mounting state	盤レイアウトのアイテムを取付順に位置、サイズ、部品、取付状況とともに一覧表示します
 Lists the labeling schemes for marking programs (built-in and of the project) and the selected one	マーキングプログラム用のラベリングスキーム (組み込みおよびプロジェクト) と選択中のスキームを一覧表示します
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
+Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
@@ -518,6 +528,7 @@ Lists the reports (built-in and of plugins): name for report and title	レポー
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	盤レイアウトの配線ルートが設定された電線を、端末処理、状態、進捗付きの配線チェックリストとして一覧表示します
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	セグメントをツリー順に、構造、計画電力、および回路図での状態付きの計画済みデバイスとともに一覧表示します
 Lists the settings with their value and the level it comes from	設定とその値、値の取得元のレベルを一覧表示します
+Lists the shipped library items of a kind with their item numbers, in number order	種類ごとの同梱ライブラリ項目を項目番号とともに番号順で一覧表示します
 Lists the simulation scenarios of the project with their steps	プロジェクトのシミュレーションシナリオをステップとともに一覧表示します
 Lists the source and target languages of the project texts with the number of untranslated lines	プロジェクトテキストのソース言語とターゲット言語を、未翻訳の行数と共に一覧表示します
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
@@ -657,9 +668,9 @@ No routed wire {} – {}	配線ルートが設定された電線 {} – {} は�
 No routing path or reservation {}	配線経路または予約領域 {} はありません
 No rule for {} and {}	{} と {} のルールがありません
 No rule library or rule set {}	ルールライブラリまたはルールセット {} はありません
-No rule {}	ルール {} はありません
 No safety function {}	安全機能 {} はありません
 No source {}	電源 {} がありません
+No standard of the project has {} {}	プロジェクトのどの規格にも {} {} がありません
 No standard size of {} holds the layout of {}	{} の標準サイズには {} のレイアウトが収まりません
 No terminal strip {}	端子台 {} がありません
 No text with id {}	ID {} のテキストがありません
@@ -667,8 +678,8 @@ No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm に
 No title block named {}	{} という名前の表題欄はありません
 No transformer: set {} first	変圧器がありません: 先に {} を設定してください
 No wire at {} / {} mm	{} / {} mm に電線はありません
-No wire with id {}	ID {} の電線はありません
 No work area named {}	{} という名前の作業領域はありません
+No {} {} is pinned	{} {} は固定されていません
 Node name or id	ノード名または ID
 Node {} exists already	ノード {} はすでに存在します
 Nodes to pass in this order, comma separated	この順序で通過するノード (カンマ区切り)
@@ -676,6 +687,7 @@ Nominal size, e.g. 8 mm or DN25	呼び径 (例: 8 mm または DN25)
 None of the items is an interruption point	中断ポイントである要素がありません
 Not a colour (#RRGGBB): {}	色ではありません（#RRGGBB）: {}
 Not a cross-section: {} (e.g. 1.5 mm²)	断面積ではありません: {} (例: 1.5 mm²)
+Not a name of a standard: {} (letters, digits, _ - . only)	規格の名前ではありません: {} (英字、数字、_ - . のみ)
 Not a valid safety function: {}	有効な安全機能ではありません: {}
 Note, e.g. what the problem is	注記 (例: 問題の内容)
 Nothing to copy: devices are placed once	コピーするものがありません: デバイスは一度だけ配置されます
@@ -688,6 +700,7 @@ Number of indexed values (0 = a single value)	インデックス付きの値の�
 Number of rows	行数
 Number of the control point along the route, from 1	ルートに沿った経由点の番号 (1 から)
 Number of the control point along the route, from 1 (all if missing)	ルートに沿った経由点の番号 (1 から、省略時はすべて)
+Numbering schemes of the library items and the shipped items in number order	ライブラリ項目の番号体系と、番号順の同梱項目
 Numbers the pages with a start value and step; released pages keep their name	開始値と増分でページに番号を付けます。リリース済みのページは名前を維持します
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	端子台の端子に端子台の順序で 1 … n の番号を付けます。PE などの数字以外の名称はそのまま残ります
 Numbers the wires by the numbering scheme of the project	プロジェクトの番号付けスキームで電線に番号を付けます
@@ -702,10 +715,13 @@ One row per printed label instead of a count	数量の代わりに印刷する�
 Only devices on these pages (names separated by commas)	これらのページのデバイスのみ (名前をカンマ区切りで指定)
 Only doors and windows open	開くのはドアと窓だけです
 Only for pages of this type: schematic, cover, report, mounting, overview, graphic or document	この種類のページのみ: schematic、cover、report、mounting、overview、graphic、document
+Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	このライブラリ項目の種類のみ (例: plot_frame)。general だけなら General のみ、空の順序ならプロジェクトのリストに戻ります
 Only lines without a translation into this language	この言語への翻訳がない行のみ
 Only list the new tags, change nothing	新しいタグを一覧表示するだけで何も変更しない
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
+Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
+Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
@@ -775,6 +791,7 @@ Pass ids or pages	ID またはページを指定してください
 Path function text: function text of the functions in its column that have none	パス機能テキスト: その列にある、機能テキストを持たない機能の機能テキスト
 Pin designation	ピンの名称
 Pin designation to put it before; without it: at the end	その前に置くピンの名称。省略時: 末尾
+Pins a library item to a standard of its kind's list, so that its key resolves from there whatever stands in front of it	ライブラリ項目をその種類のリストの規格に固定し、前に何があってもキーがそこから解決されるようにします
 Placed by hand: X offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの X オフセット (mm)
 Placed by hand: Y offset of its first contact from the insertion point in mm	手動配置: 挿入点から最初の接点までの Y オフセット (mm)
 Placeholder values KEY=value; KEY2=value (may use {OPTION})	プレースホルダーの値 KEY=値; KEY2=値 ({OPTION} を使用可能)
@@ -808,6 +825,7 @@ Plug tag, e.g. -X10	プラグタグ (例: -X10)
 Plugin id '{}' is not snake_case	プラグイン ID「{}」は snake_case ではありません
 Plugin {} is loaded twice	プラグイン {} が 2 回読み込まれています
 Plugin {} needs a newer OpenECraft (API {})	プラグイン {} には新しい OpenECraft (API {}) が必要です
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	プラグイン {}: コマンド {} はプロジェクトを必要としませんが変更する可能性があります。プロジェクトなしで実行できるのは効果が read のコマンドだけです
 Plugin {}: the name '{}' is invalid or already taken	プラグイン {}: 名前「{}」は無効か、すでに使用されています
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
@@ -872,6 +890,7 @@ Remove unused definitions (default: false)	未使用の定義を削除する (�
 Removes a control point of the route of a wire, cable or tube, or all of them	電線、ケーブル、チューブのルートの経由点を 1 つまたはすべて削除します
 Removes a copper bar	銅バーを削除します
 Removes a layer; its items move to the default layer	レイヤーを削除します。そのアイテムは既定のレイヤーに移ります
+Removes a library item from a standard other than General	General 以外の規格からライブラリ項目を削除します
 Removes a mounting plane with everything mounted on it	取付面を、取り付けられているものすべてと一緒に削除します
 Removes a node (with its segments and places), segment, place, outline, bonding conductor or accessory	ノード (区間と配置を含む)、区間、配置、輪郭、ボンディング導体、または付属品を削除します
 Removes a parameter or formula of the template	テンプレートのパラメーターまたは数式を削除します
@@ -963,6 +982,7 @@ Sets the shield and the outer diameter of a cable	ケーブルのシールドと
 Sets the source language of the project texts and the target languages (ISO 639-1 codes)	プロジェクトテキストのソース言語とターゲット言語 (ISO 639-1 コード) を設定します
 Sets the spare terminals of a strip and whether its accessories are added automatically	端子台の予備端子と、付属品を自動的に追加するかどうかを設定します
 Sets the stamp drawn across all pages by the state of the revision workflow (e.g. DRAFT); without parameters it shows the stamp	リビジョンの流れの状態に応じて全ページに描く印を設定します（例: ドラフト）。パラメーターなしで現在の印を表示します
+Sets the standards of the project in their order; General always comes last and may only be named there	プロジェクトの規格を順に設定します。General は常に最後で、そこにのみ指定できます
 Sets the title block of all pages that do not choose one, or of the pages of one type	表題欄を選んでいないすべてのページ、またはある種類のページの表題欄を設定します
 Sets the translation of a line of the project texts (empty removes it)	プロジェクトテキストの行の翻訳を設定します (空の場合は削除)
 Sets the wire colour and cross-section of nets without a defined potential (empty = none)	電位が定義されていないネットの電線色と断面積を設定します (空 = なし)
@@ -999,6 +1019,8 @@ Shows the pins of a plug in plug order: what is connected on the socket side and
 Shows the rules of the 3D routing and changes those given: grid, clearance, free air factor, segregation, bend radii, cut lengths, reserves	3D 配線のルールを表示し、指定されたものを変更します: グリッド、クリアランス、空中係数、離隔、曲げ半径、切断長、余長
 Shows the rules of the field cable planning and changes those given	フィールドケーブル計画のルールを表示し、指定されたルールを変更します
 Shows the settings of the project check: checks switched off, changed message levels and accepted messages	プロジェクトチェックの設定 (オフにしたチェック、変更したメッセージレベル、承認したメッセージ) を表示します
+Shows the standards of the project in their order, the lists of single kinds, the pinned items and how many items each standard holds	プロジェクトの規格を順に、個別の種類のリスト、固定された項目、各規格が含む項目数とともに表示します
+Shows which standard a key of a library item resolves from and which standards have it	ライブラリ項目のキーがどの規格から解決されるか、どの規格にあるかを表示します
 Side of the plug the cable leaves: socket or pin (default: socket)	ケーブルが出るプラグの側: socket または pin (既定: socket)
 Side of the rack the part is mounted from: front (default) or rear (on the rear rails)	部品を取り付けるラックの側: front (既定) または rear (後ろのレール)
 Side the connection comes from: left, right, up or down (default up)	接続が入ってくる側：left、right、up または down（既定 up）
@@ -1028,6 +1050,7 @@ Smallest web between holes	穴間の最小残し幅
 Sorts the pages by their designation within the sections: by the levels of the page tree (all aspects without), the codes of a page aspect in the order of their definition, then by page number	セクション内でページを識別子順に並べ替えます: ページツリーのレベル順 (レベルがなければすべてのアスペクト順)、ページアスペクトのコードの定義順、次にページ番号順
 Spare terminals at the end of the strip	端子台の末尾の予備端子
 Springback in percent of the angle	角度に対するスプリングバック (%)
+Standards separated by commas, first match wins, e.g. acme, nfpa; empty: General alone; names are written in lower case and hold letters, digits, _ - . only	カンマ区切りの規格。最初に一致したものが優先 (例: acme, nfpa)。空: General のみ。名前は小文字で書かれ、英字、数字、_ - . のみを含みます
 Start again on every page whose designation (structure and document kind) differs from the page before	識別子 (構造と文書種別) が前のページと異なるページごとに番号をリセットする
 Start and end are the same connection point	始点と終点が同じ接続ポイントです
 Start and end point of the line	線の始点と終点
@@ -1101,23 +1124,33 @@ The feedback (CSV with header or JSON)	フィードバック (ヘッダー付き
 The file the new revision was read from, to link instead (default: the linked file stays)	新しい版の読み込み元のファイル、代わりにリンクする場合（既定：リンクされたファイルのまま）
 The first page number must not be negative	最初のページ番号に負の値は指定できません
 The format xlsx needs a path	形式 xlsx にはパスが必要です
+The items of General are the project's own: edit them where they are	General の項目はプロジェクト自身のものです。その場所で編集してください
 The items would leave the page	要素がページの外に出てしまいます
 The length must not be negative	長さに負の値は指定できません
+The library items of the project with their IDs and content hashes	プロジェクトのライブラリ項目とその ID およびコンテンツハッシュ
 The line of a crossing is vertical or horizontal, not {}	交差の線は vertical または horizontal です。{} は無効です
 The linked file, relative to the project folder or absolute	リンクされたファイル、プロジェクトフォルダーからの相対パスまたは絶対パス
 The message text, kept for the list of accepted messages	承認済みメッセージの一覧用に保持するメッセージテキスト
 The name must not be empty	名前は空にできません
 The number of copies must be between 1 and 100	コピー数は 1 から 100 の範囲である必要があります
 The number of cores must be from 1 to 60	心線数は 1 から 60 の間でなければなりません
+The ordered standards of the project that library items are looked up in, first match down to General	ライブラリ項目を探すプロジェクトの順序付き規格。最初の一致から General まで
 The page is released	ページはリリース済みです
 The plinth height must not be negative	台座の高さに負の値は指定できません
 The plot frame {} is in use	図枠 {} は使用中です
+The plot frame {} is used by the pages {}: after this change no standard of the project would have it	図枠 {} はページ {} で使われています。この変更後はプロジェクトのどの規格にもなくなります
 The plugin program did not answer within {} s and was stopped	プラグインプログラムが {} 秒以内に応答しなかったため停止しました
 The plugin program failed: {}	プラグインプログラムが失敗しました: {}
 The program as Structured Text	ストラクチャードテキストのプログラム
 The project has no letter codes: choose a scheme or set the codes of the classes	プロジェクトに英字コードがありません。スキームを選ぶか、クラスのコードを設定してください
 The reference drawing {} has no layer {}	参照図面 {} にレイヤー {} はありません
 The rotation must be 0, 90, 180 or 270	回転は 0、90、180、270 のいずれかである必要があります
+The standard to copy it from (default: the one it resolves from)	コピー元の規格 (既定: 解決元の規格)
+The standard to copy it into	コピー先の規格
+The standard to remove it from	削除元の規格
+The standard {} has no {} {}	規格 {} に {} {} はありません
+The standard {} is not in the list of {}: {}	規格 {} は {} のリストにありません: {}
+The standard; empty takes the pin back	規格。空なら固定を解除します
 The straight line of a crossing: vertical or horizontal (default vertical)	交差の直線：vertical または horizontal（既定 vertical）
 The text height must be at least 0.5 mm	文字の高さは 0.5 mm 以上である必要があります
 The time of a motion has to be between 0.01 and 3600 s	モーションの時間は 0.01 から 3600 s の範囲である必要があります
@@ -1177,6 +1210,9 @@ Unknown insulation: {}	不明な絶縁: {}
 Unknown jump style: {}	不明なジャンプスタイル: {}
 Unknown jumper kind: {}	不明なジャンパーの種類: {}
 Unknown jumping wire: {}	不明なジャンプする配線: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
+Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
+Unknown kind of library item: {} (one of {})	不明なライブラリ項目の種類: {} ({} のいずれか)
 Unknown kind of mounting plane: {}	不明な取付面の種類: {}
 Unknown kind: {}	不明な種類: {}
 Unknown labels: {}	不明なラベル: {}
@@ -1187,7 +1223,6 @@ Unknown marker category: {}	不明なマーカーの種類: {}
 Unknown material: {}	不明な材質: {}
 Unknown medium: {}	不明な媒体: {}
 Unknown method {}	不明な方法 {}
-Unknown node: {}	不明なノード: {}
 Unknown numbering scheme: {}	不明な番号付けスキーム: {}
 Unknown object class: {}	不明なオブジェクトクラス: {}
 Unknown order: {}	不明な順序: {}
@@ -1201,7 +1236,6 @@ Unknown preset: {}	不明なプリセット: {}
 Unknown program format {}	不明なプログラム形式 {}
 Unknown prompt: {}	不明なプロンプト: {}
 Unknown segment kind: {}	不明な区間の種類: {}
-Unknown segment: {}	不明な区間: {}
 Unknown separator: {}	不明な区切り文字: {}
 Unknown shield ends: {}	不明なシールド端: {}
 Unknown side of a rack: {} (front or rear)	不明なラックの側: {} (front または rear)

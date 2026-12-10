@@ -2,7 +2,7 @@
 //! project-wide renaming, templates and work areas; the letter codes of the device
 //! tags, whose schemes come from the plugins.
 
-use super::{optional, Args, Kind, Tool};
+use super::{edit_copy, optional, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::letter_codes;
 use openecraft_core::structure::{self, Structures};
@@ -83,20 +83,23 @@ fn list_letter_schemes(s: &mut Session, a: &Args) -> Result<Value, String> {
 fn set_letter_scheme(s: &mut Session, a: &Args) -> Result<Value, String> {
     let name = a.str("scheme").map(str::trim).unwrap_or_default().to_string();
     if name.is_empty() || name == "none" {
-        s.edit("set_letter_scheme", |prj| prj.structures.letters = None)?;
+        edit_copy(s, "set_letter_scheme", |prj| {
+            prj.structures.letters = None;
+            Ok(())
+        })?;
         return Ok(json!({ "scheme": Value::Null }));
     }
     let scheme = s.plugins.letter_scheme(&name).cloned().ok_or_else(|| tr_fmt!("Unknown letter code scheme: {}", name))?;
     let convert = a.flag("convert");
     let (start, date) = (a.flag(openecraft_api::START_REVISION), crate::tools::today());
-    let renamed = s.edit("set_letter_scheme", |prj| {
+    let renamed = edit_copy(s, "set_letter_scheme", |prj| {
         if convert {
             openecraft_core::revision::change_in_next_revision(prj, start, &date, |prj| letter_codes::convert(prj, &scheme))
         } else {
             prj.structures.letters = Some(letter_codes::stored(&scheme));
             Ok(Vec::new())
         }
-    })??;
+    })?;
     let issues = letter_codes::problems(s.project()?).len();
     let renamed: Vec<Value> = renamed.into_iter().map(|(from, to)| json!({ "from": from, "to": to })).collect();
     Ok(json!({ "scheme": name, "title": letter_codes::title(&scheme), "renamed": renamed, "not_fitting": issues }))
@@ -117,12 +120,12 @@ fn apply_template(s: &mut Session, a: &Args) -> Result<Value, String> {
     let added = match (a.str("template"), a.str("path")) {
         (Some(name), None) => {
             let t = structure::template(name).ok_or_else(|| tr_fmt!("Unknown structure template: {}", name))?;
-            structure::apply_template(&mut s.legacy_mut()?.structures, t)
+            edit_copy(s, "apply_structure_template", |prj| Ok(structure::apply_template(&mut prj.structures, t)))?
         }
         (None, Some(path)) => {
             let text = std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
             let file = Structures::from_json(&text)?;
-            s.legacy_mut()?.structures.merge(&file)
+            edit_copy(s, "apply_structure_template", |prj| Ok(prj.structures.merge(&file)))?
         }
         _ => return Err(tr("Give either template or path").into()),
     };

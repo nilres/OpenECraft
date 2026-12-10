@@ -87,6 +87,27 @@ fn merge_keeps_my_next_id() {
 }
 
 #[test]
+fn a_measure_that_is_not_a_number_is_no_change() {
+    let mut a = project();
+    a.cables.push(crate::model::Cable { tag: "-W1".into(), length: f32::NAN, ..Default::default() });
+    a.forms.frames.push(crate::frame::PlotFrame { name: "Odd".into(), title_height: f32::NAN, ..Default::default() });
+    a.forms.stamp.size = f32::NAN;
+    let terminals = crate::model::ReportId::new("terminals");
+    let odd = crate::model::forms::ReportForm { text_size: f32::NAN, widths: [("Tag".to_string(), f32::NAN)].into(), ..Default::default() };
+    a.forms.schemes.push(crate::model::forms::ReportScheme { name: "Odd".into(), kind: terminals, form: odd.clone() });
+    a.forms.reports.insert(terminals, odd);
+    let b = a.clone();
+    // Not a lock to ask for, not a kept change to take over again.
+    assert!(changes(&a, &b).is_empty());
+    let kept = Kept { targets: vec![Target::Project], project: b.clone(), ..Default::default() };
+    assert!(kept.differing(&a).is_empty());
+    // Another value is still a change.
+    let mut c = b;
+    c.forms.stamp.size = 5.0;
+    assert_eq!(changes(&a, &c), [Target::Project].into());
+}
+
+#[test]
 fn changes_by_target() {
     let a = project();
     let (p1, p2) = ids(&a);

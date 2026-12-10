@@ -1,5 +1,9 @@
 # English<TAB>Українська – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(лише сервер MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Триває злиття, rebase або cherry-pick: спершу перервіть його (git merge --abort, git rebase --abort або git cherry-pick --abort), потім виконайте resolve_client_clash
+A name is given to the copy of one project only	Назву задають лише копії одного проєкту
+A save of the project was stopped: the next open finishes it, check the files after that	Збереження проєкту було перервано: наступне відкриття завершить його, перевірте файли після цього
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Триває squash-злиття, revert або є ще не злиті файли: спершу скасуйте це (git reset --merge або git revert --abort), потім виконайте resolve_client_clash
 A template needs a name	Шаблону потрібна назва
 Access token for changes	Токен доступу для змін
 Access token of a Vault session or an Autodesk account instead of user and password	Маркер доступу сеансу Vault або облікового запису Autodesk замість користувача й пароля
@@ -21,18 +25,22 @@ Archive file (.oecz)	Файл архіву (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Призначає виріб пристрою (із проєкту, вбудованого каталогу або сервера виробів)
 Author of comments without one (default: the user name)	Автор коментарів без автора (за замовчуванням: ім’я користувача)
 AutomationML file	Файл AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Перед злиттям теки проєкту або розділеного проєкту в git, після git fetch або після pull, що зупинився на файлі клієнта й був перерваний: якщо інша сторона теж узяла номер клієнта цієї робочої копії (дві копії взяли його до будь-якого push), ця копія бере новий номер і перенумеровує свої ненадіслані об'єкти (яких немає в базі злиття з указаною ревізією: об'єкти, надіслані лише в іншу гілку, теж перенумеровуються) з усіма посиланнями на них; зробіть коміт змінених файлів, потім злиття (git pull --no-rebase: rebase повторює коміти, зроблені до перенумерації)
 CSV content instead of a file	Вміст CSV замість файлу
 CSV file	Файл CSV
 CSV or Excel file	Файл CSV або Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Файл CSV або JSON, список з’єднань KiCad (.net) або документ FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Файл CSV, JSON, BMEcat, EPLAN XML або EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Файл CSV, JSON, BMEcat, EPLAN XML, EDZ або ZIP
+Cannot run git: {}	Не вдається запустити git: {}
 Catalog data; without id it is derived from the name	Дані каталогу; без ідентифікатора його буде утворено з назви
 Changes project properties	Змінює властивості проєкту
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Змінює властивості проєкту в багатьох файлах проєктів одночасно (поля name, description, company, creator, date, revision або властивості проєкту)
 Changes the number of a part on the parts server	Змінює номер виробу на сервері виробів
 Check scheme file (JSON)	Файл схеми перевірки (JSON)
 Check-in comment	Коментар до повернення
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Перевіряє файли папки проєкту або розділеного проєкту й називає кожну проблему з файлом і рядком: файли, що не є коректним JSON або містять обидві сторони конфлікту злиття git, хибні або двічі використані ID, ключі, записані більше одного разу, посилання на об'єкти, яких немає у файлах, ID номера клієнта без його файлу в data/clients/ і записи не в тому файлі, який задають їхній ключ або ID. Завершується з помилкою, якщо вони є, і виводить їх у вигляді JSON в останньому рядку
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Номер клієнта {} узяли дві робочі копії, комп'ютерів {} і {}: перервіть злиття, виконайте resolve_client_clash у копії однієї з цих двох гілок і зробіть коміт, потім виконайте злиття знову (злиття, а не rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоїть лише перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Зіставлення стовпців {код поля: назва стовпця} (додається до зіставлення профілю)
 Comment stored in the archive	Коментар, що зберігається в архіві
@@ -41,6 +49,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Підключається до Autodesk Vault (Vault Data API, Vault Professional 2025.2 або новіший): входить з обліковим записом Vault або використовує маркер доступу й показує підключення
 Convert the archive with convert_project first	Спочатку перетворіть архів за допомогою convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Перетворює проєкт у поточний формат файлу або в іншу форму зберігання: файл проєкту, розділений проєкт (папка для системи керування версіями) або архів
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Копіює сторінки іншого файлу проєкту до цього проєкту з новими ідентифікаторами, відображаючи їх за стандартом цього проєкту: символи, вироби, рамки, основні написи, схеми звітів і шари з тією самою назвою залишаються цього проєкту; копіюються лише відсутні. Сторінки компонування шафи та будівель, вибрані за структурою, пропускаються
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Копіює проєкти до папки, увесь проєкт або його частину (scope); без files копіюється відкритий проєкт
 Creates a new project (optionally the demo project) and saves it if a path is given	Створює новий проєкт (за бажанням демонстраційний проєкт) і зберігає його, якщо вказано шлях
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Створює або змінює каталог на сервері виробів (ідентифікатор, назва, виробник, версія, опис)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Створює або змінює блок звітів (сторінки звітів, що генеруються разом, напр. одна схема клем на колодку)
@@ -52,6 +62,7 @@ DWG file	Файл DWG
 DXF file	Файл DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro або Other (за замовчуванням: за назвою файлу)
 Date for the exchange log	Дата для журналу обміну
+Date of the project	Дата проєкту
 Defines, changes or deletes a role of the parts server (administrators only)	Визначає, змінює або видаляє роль сервера виробів (лише адміністратори)
 Delete the role	Видалити роль
 Deletes a catalog without parts from the parts server	Видаляє каталог без виробів із сервера виробів
@@ -87,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Знаходить елементи Vault для виробів проєкту (за номером елемента або властивістю Part Number) і перелічує зміни ідентифікатора позиції, ревізії та стану життєвого циклу; з apply їх буде перенесено
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Знаходить файли й рядки пристрою: повне позначення, наприклад =PLANT+CAB1-K1, або позначення без структури, наприклад -K1, для кожного пристрою з цією назвою
 Folder id (default root)	Ідентифікатор папки (за замовчуванням root)
+Folder the copies go into	Папка, до якої потрапляють копії
 Folder with project files	Папка з файлами проєктів
 Folder with project files (instead of a database; default: the current folder)	Папка з файлами проєктів (замість бази даних; типово: поточна папка)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схеми клем і кабелів як креслення), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -95,8 +107,10 @@ Further parameters of the export as name=value, separated by commas	Додатк
 GSDML or ESI file	Файл GSDML або ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Генерує сторінку схеми для кожного запланованого пристрою, що має макрос сторінки й ще не є на схемі
 Generates the pages of the report blocks again (replacing the pages they generated before)	Повторно генерує сторінки блоків звітів (замінюючи раніше згенеровані ними сторінки)
+Git revision of the other side (default: the upstream branch of the current one)	Ревізія git іншої сторони (типово: upstream-гілка поточної)
 Give a device tag	Вкажіть позначення пристрою
 Give either template or path	Вкажіть або template, або path
+Give the folder the copies go into	Вкажіть папку, до якої потрапляють копії
 Give the project (path) or its files (files)	Вкажіть проєкт (path) або його файли (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Надає користувачу або групі роль для виробника (області) сервера виробів, з deny позбавляє її прав, з revoke вилучає призначення (лише адміністратори)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Групи для генерування, символи підстановки дозволено (-X*, -W1); порожньо: усі
@@ -129,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Перелічує системи корпусів зі стандартними розмірами, товщиною стінок, цоколем і можливістю з’єднання в ряд
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Виводить приклади проєктів від першого кола до цілої установки з функціями, які показує кожен
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Перелічує папки й файли папки Vault або шукає у властивостях файлів під нею (або в усьому сховищі)
-Lists the macros of a macro library file with their kind, variants and placeholders	Перелічує макроси файлу бібліотеки макросів із їхнім видом, варіантами й заповнювачами
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Перелічує макроси файлу бібліотеки макросів із їхнім номером елемента, видом, варіантами й заповнювачами
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Виводить шаблони проєктів (вбудовані та з папки шаблонів: --templates / OPENECRAFT_TEMPLATES) з їхніми параметрами, формулами та сторінками, які виключає умова
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Виводить системи літерних кодів для позначень пристроїв (IEC 81346-2 і з плагінів) та систему проєкту; із scheme вибирає ту, яку отримують нові пристрої і з якою перевірка порівнює позначення
 Lists the users of the parts server (administrators only)	Перелічує користувачів сервера виробів (лише адміністратори)
@@ -147,6 +161,7 @@ Maximum number of hits (default 50)	Максимальна кількість р
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Об'єднує дві версії файлу розділеного проєкту запис за записом (драйвер злиття git): результат замінює файл цієї сторони; там, де сторони відрізняються, залишаються її значення, а команда завершується з помилкою
 Name of a built-in template (list_structure_templates)	Назва вбудованого шаблону (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Назва шаблону (list_project_templates) або файл шаблону
+Name of the copy and its file (one project only), without the characters file systems refuse	Назва копії та її файлу (лише один проєкт), без символів, які не приймають файлові системи
 Name of the importer (default: chosen by the extension)	Назва імпортера (типово: вибирається за розширенням)
 Name of the knowledge vault (default Vault)	Назва сховища (за замовчуванням Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Назва системи для вибору; none = літери символів, без перевірки
@@ -163,6 +178,7 @@ No profile named {}	Немає профілю з назвою {}
 No role {} defined	Роль {} не визначено
 No simulation is running: simulation_step starts one	Симуляцію не запущено: simulation_step запускає її
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Немає папки шаблонів: вкажіть --templates <папка> або задайте OPENECRAFT_TEMPLATES
+Not a git revision: {}	Не ревізія git: {}
 Not a valid catalog: {}	Недійсний каталог: {}
 Not a valid part: {}	Недійсний виріб: {}
 Not connected to a vault: use vault_connect first	Немає підключення до сховища Vault: спочатку скористайтеся vault_connect
@@ -189,6 +205,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Файл PDF з коментарями
 PNG or JPEG file kept in the title block (default: the project logo)	Файл PNG або JPEG, збережений в основному написі (типово: логотип проєкту)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Файл PNG або JPEG логотипа проєкту (титульна сторінка, основні написи); порожнє значення видаляє його
+Page after which the copies are inserted (default: at the end)	Сторінка, після якої вставляються копії (типово: у кінці)
 Page of the export	Сторінка експорту
 Page {} has no embedded document	Сторінка {} не має вбудованого документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Сторінки, структура яких починається з цього, напр. =A1+CAB1
@@ -202,13 +219,16 @@ Password of the Vault user	Пароль користувача Vault
 Password of the user	Пароль користувача
 Path of the file in the project (%P of git): its name says how it is merged	Шлях до файлу в проєкті (%P у git): його ім'я визначає спосіб злиття
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Виконує кроки в симуляції відкритого проєкту та повертає їхні результати і стан після них. Перший виклик запускає симуляцію зі стану спокою, кожен наступний продовжує з місця, де закінчився попередній; зміни проєкту враховуються під час нового запуску
+Problems in the files of the project ({}):\n{}	Проблеми у файлах проєкту ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Основна група продуктів: Electrical, Fluid, Mechanics або Process
 Profile whose column mapping is used	Профіль, зіставлення стовпців якого використовується
 Project database file (JSON)	Файл бази даних проєктів (JSON)
 Project database file (JSON) to update	Файл бази даних проєктів (JSON) для оновлення
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Файл проєкту (.oec), папка проєкту (.oecproj), індекс розділеного проєкту (.oecp) або архів (.oecz)
 Project file that gets the pages	Файл проєкту, який отримує сторінки
+Project file to copy from	Файл проєкту, з якого копіювати
 Project file to write (default: the file itself; archives: next to it as .oec)	Файл проєкту для запису (за замовчуванням: сам файл; для архівів: поруч як .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Файли проєктів, папки проєктів, розділені проєкти або архіви для копіювання через ';'
 Project files, separated by ';'	Файли проєктів через ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Папка проєкту, її файл .oecproj або індекс розділеного проєкту (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Папка проєкту, її файл .oecproj або індекс розділеного проєкту (.oecp): усі його файли
@@ -293,9 +313,12 @@ The part number must not be empty	Номер виробу не може бути
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
+The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Репозиторій неглибокий, тож надіслані об'єкти не розпізнати: спершу завантажте історію (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Стан запущеної симуляції: пристрої з напругою, струмом і потужністю, потенціали та зміни стану, що вже відбулися
 The value; empty removes the value of the level	Значення; порожнє видаляє значення рівня
 This command needs a project: --project <file>	Ця команда потребує проєкту: --project <файл>
+This computer keeps no record of its working copies	Цей комп'ютер не веде запису своїх робочих копій
 Title block of the project (list_title_blocks)	Основний напис проєкту (list_title_blocks)
 Top edge in mm from the top of the title block area	Верхній край у мм від верхньої межі області основного напису
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Скорочує журнал усіх виробів на сервері виробів, видаляє файли, які більше не використовуються, і стискає базу даних (лише адміністратори)
@@ -319,8 +342,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Значення для встановлення (назва: значення; порожнє значення вилучає властивість)
 Variant (default A): another variant of a macro of this name	Варіант (за замовчуванням A): ще один варіант макросу з цією назвою
 Vault user name (signs in)	Ім’я користувача Vault (для входу)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Що містить копія: full (за замовчуванням), without_reports, header (лише дані заголовка) або interactive (дані заголовка та інтерактивні сторінки)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Що записується: oec (файл проєкту), oecp (розділений проєкт у власній папці) або oecz (архів); типово: за розширенням вихідного файлу
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Що записується: oec (файл проєкту), oecproj (папка проєкту у власній папці), oecp (розділений проєкт у власній папці) або oecz (архів); типово: за розширенням вихідного файлу
+Who creates the project (Created by)	Хто створює проєкт (Створено)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Обчислює значення шаблону проєкту для заданих параметрів (номінальний струм, діапазони налаштування, вироби), не створюючи проєкт
 Write the table as CSV to this file	Записати таблицю як CSV у цей файл
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Нічого не записує: перелічує файли не в канонічній формі й завершується помилкою, якщо вони є
@@ -334,6 +359,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (за замовчуванням) або eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad або freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad або exchange
+git {} failed: {}	git {} завершився з помилкою: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	Для mcp --attach потрібні адреса й токен редактора (параметри ШІ-помічника): --attach <url> --token <token> або OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN
 on page {}	на сторінці {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nПередає повідомлення серверу MCP запущеного редактора (адреса й токен у параметрах його ШІ-помічника, також OPENECRAFT_EDITOR_URL і OPENECRAFT_EDITOR_TOKEN): агент працює з проєктом, відкритим у редакторі.\n
@@ -352,5 +378,6 @@ wire {} on page {}	провід {} на сторінці {}
 {} is no project folder or split project	{} не є папкою проєкту або розділеним проєктом
 {} is not a device of the circuit	{} не є пристроєм схеми
 {} on page {}	{} на сторінці {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записано старішою версією: відкрийте його в редакторі або командному рядку, збережіть один раз, потім перевірте його файли
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записано старішою версією: відкрийте його в редакторі або в командному рядку й збережіть один раз, потім запустіть fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфліктів: {}, збережено значення цієї сторони: {}

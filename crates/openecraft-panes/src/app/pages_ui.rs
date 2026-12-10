@@ -42,8 +42,8 @@ pub enum Step {
     DefaultFrame(String),
     /// Deletes the project's frame of the row `index` named so (by its name when the frames changed since).
     DeleteFrame(usize, String),
-    /// Renames the project's frame of the row `index` named `old`; the pages, page templates and the project default
-    /// that chose it follow.
+    /// Renames the project's frame of the row `index` named `old`; the pages, page templates (also those of the
+    /// standards), a pin and the project default that chose it follow.
     RenameFrame { index: usize, old: String, new: String },
     /// A new page from the template at the page index `at`.
     InsertTemplate(Box<PageTemplate>, usize),
@@ -68,18 +68,29 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             Ok(())
         })?,
         Step::DeleteFrame(i, name) => edit_copy(session, "delete_frame", |prj| {
+            prj.refuse_shadowed("plot_frame", &name)?;
             if let Some(i) = frame_row(prj, i, &name) {
                 prj.forms.frames.remove(i);
+                prj.drop_general_pin("plot_frame", &name);
             }
             Ok(())
         })?,
         Step::RenameFrame { index, old, new } => edit_copy(session, "rename_frame", |prj| {
+            prj.refuse_shadowed("plot_frame", &old)?;
+            prj.refuse_shadowed("plot_frame", &new)?;
             let Some(i) = frame_row(prj, index, &old) else { return Ok(()) };
             for pg in prj.pages.iter_mut().filter(|p| p.frame == old) {
                 pg.frame.clone_from(&new);
             }
-            for t in prj.page_templates.iter_mut().filter(|t| t.frame == old) {
+            // A standard that has a frame `old` of its own keeps its templates as they are.
+            let standards = prj.standards.libraries.values_mut().filter(|l| !l.plot_frame.iter().any(|f| f.name == old)).flat_map(|l| l.page_template.iter_mut());
+            for t in prj.page_templates.iter_mut().chain(standards).filter(|t| t.frame == old) {
                 t.frame.clone_from(&new);
+            }
+            if prj.standards.pins.get("plot_frame").and_then(|p| p.get(&old)).is_some_and(|s| s == openecraft_core::model::standards::GENERAL) {
+                let pins = prj.standards.pins.entry("plot_frame".into()).or_default();
+                pins.remove(&old);
+                pins.insert(new.clone(), openecraft_core::model::standards::GENERAL.into());
             }
             if prj.forms.default_frame == old {
                 prj.forms.default_frame.clone_from(&new);
@@ -91,14 +102,8 @@ pub fn pages_step(session: &mut Session, step: Step) -> Result<Option<usize>, St
             added = Some(page_templates::insert(prj, &t, at.min(prj.pages.len())));
             Ok(())
         })?,
-        Step::SaveTemplate(t) => edit_copy(session, "save_page_template", |prj| {
-            page_templates::save(prj, *t);
-            Ok(())
-        })?,
-        Step::DeleteTemplate(name) => edit_copy(session, "delete_page_template", |prj| {
-            page_templates::remove(prj, &name);
-            Ok(())
-        })?,
+        Step::SaveTemplate(t) => edit_copy(session, "save_page_template", |prj| page_templates::save(prj, *t))?,
+        Step::DeleteTemplate(name) => edit_copy(session, "delete_page_template", |prj| page_templates::remove(prj, &name).map(|_| ()))?,
         Step::Document { replace, after, name, bytes } => match replace.filter(|&i| session.prj.pages.get(i).is_some_and(|p| p.kind == PageKind::Document)) {
             Some(i) => edit_copy(session, "replace_document", |prj| {
                 *prj.pages[i].graphics_mut().document_mut() = Some(Document::new(&name, &bytes));
@@ -125,6 +130,7 @@ pub fn open_frame(session: &mut Session, i: usize, after: PlotFrame) -> Result<(
     if forms.frames.get(i).is_none_or(|f| f.same(&after)) {
         return Ok(());
     }
+    session.prj.refuse_shadowed("plot_frame", &forms.frames[i].name)?;
     let mut next = forms.clone();
     next.frames[i] = after;
     // Made from the project's own field: the op fits.

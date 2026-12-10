@@ -303,6 +303,22 @@ pub fn read(index: &Path) -> Result<Files, String> {
 /// [`read`] on the file system `fs`.
 pub(crate) fn read_in(fs: &dyn FileSystem, index: &Path) -> Result<Files, String> {
     recover(fs, index)?;
+    read_listed(fs, index)
+}
+
+/// The files of the project of `index` as [`read`] lists them, read without finishing a save
+/// that was stopped: for tools that check the files themselves.
+pub fn files_of(index: &Path) -> Result<Files, String> {
+    read_listed(&fsys::Native, index)
+}
+
+/// Whether a save of the project of `index` was stopped: its journal is left next to it.
+pub fn stopped_save(index: &Path) -> bool {
+    fsys::Native.exists(&folder(index).join(JOURNAL))
+}
+
+/// The files [`list`] names, read in parallel.
+fn read_listed(fs: &dyn FileSystem, index: &Path) -> Result<Files, String> {
     let (listed, _) = list(fs, index)?;
     let read = par_map(&listed, |file| read_file(fs, &file.path));
     let mut files = Files::new();

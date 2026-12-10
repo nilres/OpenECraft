@@ -130,3 +130,109 @@ fn batch_refuses_to_rewrite_a_file_of_an_older_format() {
     let e = b.apply_to_file(old, "", None).unwrap_err();
     assert!(e.contains("older file format 0") && !e.contains("convert_project"), "{e}");
 }
+
+#[test]
+fn names_with_forbidden_characters_are_refused_with_a_list() {
+    assert_eq!(forbidden_chars("Line 4: A/B*A"), vec![':', '/', '*']);
+    assert!(forbidden_chars("Linie 4 – Förderband (neu)").is_empty());
+    assert!(check_name("Linie 4 – Förderband (neu)").is_ok());
+    let e = check_name("a<b>c|d?\"e\\f").unwrap_err();
+    assert!(e.ends_with("< > | ? \" \\"), "{e}");
+    assert!(check_name("tab\there").unwrap_err().contains("\\u{9}"));
+    assert!(check_name("  ").is_err());
+    assert!(check_name("Plant.").is_err() && check_name("Plant ").is_err());
+    // A file starting with a dot is hidden; ';' separates the files of a list.
+    assert!(check_name(".Plant").unwrap_err().contains("dot") && check_name(" .Plant").is_err());
+    assert!(check_name("Line A; B").unwrap_err().ends_with(';'));
+    assert!(check_name("nul").is_err() && check_name("COM1.old").is_err() && check_name("Console").is_ok());
+    for reserved in ["COM0", "lpt0", "COM\u{b9}", "LPT\u{b3}.oec", "CONIN$", "conout$"] {
+        assert!(check_name(reserved).is_err(), "{reserved}");
+    }
+}
+
+#[test]
+fn a_file_name_is_made_from_any_project_name() {
+    assert_eq!(file_stem("Line 1/2"), "Line 1_2");
+    assert_eq!(file_stem("Plant: Hall A <new>."), "Plant_ Hall A _new_");
+    assert_eq!(file_stem("Linie 4 (neu)"), "Linie 4 (neu)");
+    assert_eq!(file_stem("  "), "project");
+    assert_eq!(file_stem("nul"), "_nul");
+    assert_eq!(file_stem(".Plant"), "Plant");
+    assert_eq!(file_stem(" . Plant 1.2 ."), "Plant 1.2");
+    assert_eq!(file_stem("Line A; B"), "Line A_ B");
+    assert_eq!(file_name("Plant 1.2", "xml"), "Plant 1.2.xml");
+    for name in ["Line 1/2", "a\tb?", "CON.x", "...", "COM\u{b9}", ".Plant", "x;y"] {
+        assert!(check_name(&file_stem(name)).is_ok(), "{name}");
+    }
+}
+
+#[test]
+fn a_project_extension_is_added_once_and_a_dot_in_a_name_is_none() {
+    assert_eq!(with_ext("out/Line 4.2", "oec"), "out/Line 4.2.oec");
+    assert_eq!(with_ext("out/Plant.OECPROJ", "oec"), "out/Plant.OECPROJ");
+    assert_eq!(with_ext("out/Plant.oecz", "oecz"), "out/Plant.oecz");
+    assert_eq!(without_ext("Line C.oec"), "Line C");
+    assert_eq!(without_ext("Line C.OecProj"), "Line C");
+    assert_eq!(without_ext("Line 4.2"), "Line 4.2");
+    assert_eq!(without_ext(".oec"), ".oec");
+}
+
+#[test]
+fn nothing_is_written_over_or_into_a_folder_holding_files() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-free-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    std::fs::create_dir_all(dir.join("used")).unwrap();
+    std::fs::write(dir.join("used/notes.txt"), "x").unwrap();
+    std::fs::write(dir.join("plant.oec"), "{}").unwrap();
+    assert!(check_free(&dir.join("plant.oec")).unwrap_err().contains("plant.oec"));
+    assert!(check_free(&dir.join("other.oec")).is_ok());
+    assert!(check_free(&dir.join("empty/plant.oecproj")).is_ok() && check_free(&dir.join("missing/plant.oecp")).is_ok());
+    assert!(check_free(&dir.join("used/plant.oecproj")).is_err() && check_free(&dir.join("used/plant.oecp")).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn a_dropped_file_or_folder_names_the_project_to_open() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-drop-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join("folder")).unwrap();
+    std::fs::create_dir_all(dir.join("split")).unwrap();
+    std::fs::create_dir_all(dir.join("empty")).unwrap();
+    let file = dir.join("plant.oec");
+    std::fs::write(&file, "{}").unwrap();
+    std::fs::write(dir.join("folder/Plant.oecproj"), "{}").unwrap();
+    std::fs::write(dir.join("folder/project.json"), "{}").unwrap();
+    std::fs::write(dir.join("split/plant.oecp"), "{}").unwrap();
+    // The companions macOS writes on other volumes sort first, but are no project.
+    std::fs::write(dir.join("folder/._Plant.oecproj"), "x").unwrap();
+    std::fs::write(dir.join("split/._plant.oecp"), "x").unwrap();
+    let none = |_: &str| false;
+    assert_eq!(dropped_project(&file, none), Some(file.clone()));
+    assert_eq!(dropped_project(&dir.join("folder"), none), Some(dir.join("folder/Plant.oecproj")));
+    assert_eq!(dropped_project(&dir.join("split"), none), Some(dir.join("split/plant.oecp")));
+    assert_eq!(dropped_project(&dir.join("empty"), none), None);
+    assert_eq!(dropped_project(&dir.join("picture.png"), none), None);
+    // The file of another program that an importer reads.
+    let epr = dir.join("job.epr");
+    assert_eq!(dropped_project(&epr, |name: &str| name.ends_with(".epr")), Some(epr.clone()));
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[test]
+fn projects_are_read_from_and_written_to_every_kind_of_file() {
+    let dir = std::env::temp_dir().join(format!("openecraft-projects-rw-{}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(&dir).unwrap();
+    let prj = project("Rw", "ACME");
+    for (path, archived) in [(dir.join("a.oec"), false), (dir.join("b.oecz"), true), (dir.join("c").join("c.oecproj"), false), (dir.join("d").join("d.oecp"), false)] {
+        if let Some(parent) = path.parent() {
+            std::fs::create_dir_all(parent).unwrap();
+        }
+        write_new(&path, &prj, &archive::ArchiveOptions { date: "2026-12-08".into(), ..Default::default() }, &[]).unwrap();
+        let (read, _, is_archive) = read_path(&path).unwrap();
+        assert_eq!((read.info.name.as_str(), is_archive), ("Rw", archived), "{}", path.display());
+    }
+    assert!(read_path(&dir.join("missing.oec")).is_err());
+    let _ = std::fs::remove_dir_all(&dir);
+}

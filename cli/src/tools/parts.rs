@@ -389,10 +389,7 @@ fn search(s: &mut Session, a: &Args) -> Result<Value, String> {
         ..Default::default()
     };
     // Without a parts server: the parts of the project and the built-in catalog.
-    let local = |query: &PartQuery| {
-        let parts: Vec<Part> = openecraft_core::parts::local_parts(s.project().ok()).into_iter().cloned().collect();
-        query.search(&parts, 0)
-    };
+    let local = |query: &PartQuery| s.search_local(query);
     let (r, source, unreachable) = if a.flag("local") {
         (local(&query), "local", None)
     } else {
@@ -483,9 +480,8 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
     let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
-    let frames = lib.frames.len();
-    let (title_blocks, schemes) = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
-    Ok(json!({ "title_blocks": title_blocks, "schemes": schemes, "frames": frames }))
+    let n = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
+    Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed }))
 }
 
 fn publish_company_forms(s: &mut Session) -> Result<Value, String> {

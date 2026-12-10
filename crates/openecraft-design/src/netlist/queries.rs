@@ -210,11 +210,13 @@ impl NetQueries {
         (get(1), get(0))
     }
 
-    /// The connections of the project last synced, from `nl` and `open` of [`NetQueries::netlists`].
-    pub fn connections(&self, prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
+    /// The connections of the project last synced, from `nl` and `open` of [`NetQueries::netlists`]: the same
+    /// `Arc` as the call before while they stay equal (the query keeps its value), so that a reader tells them
+    /// unchanged by the pointer.
+    pub fn connections(&self, prj: &Project, nl: &Netlist, open: &Netlist) -> Arc<Vec<Connection>> {
         match self.db.get(&CONNECTIONS, ()) {
-            Ok(c) => (*c).clone(),
-            Err(_) => connections(prj, nl, open),
+            Ok(c) => c,
+            Err(_) => Arc::new(connections(prj, nl, open)),
         }
     }
 }

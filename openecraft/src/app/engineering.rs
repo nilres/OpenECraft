@@ -4,11 +4,13 @@ use super::App;
 use crate::editor::Tool;
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
+use openecraft_panes::app::insert_center_ui::{insert_center_step, Done, Step as InsertStep};
 use openecraft_core::macros::{self, Macro, MacroKind};
 use openecraft_core::properties::PropDef;
 use openecraft_core::model::*;
 use openecraft_core::marking::{self, WireText};
 use openecraft_core::{parts, plc, strips};
+use crate::insert_center::{CatalogNode, Entry};
 use egui::{vec2, RichText};
 pub(crate) use openecraft_panes::app::engineering::*;
 
@@ -27,17 +29,48 @@ impl App {
         self.eng.saving_variant.clear();
     }
 
-    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro) {
+    /// Inserts the macro when the question about its property definitions is answered (`accept`: yes).
+    fn insert_macro_now(&mut self, ctx: &egui::Context, m: Macro, accept: bool) {
         if m.kind == MacroKind::Page {
-            let at = macros::insert_page(self.session.prj.legacy_mut(), self.session.page, &m, &self.eng.macro_values);
-            self.goto_page(at, 0);
-            self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+            let page = self.session.page;
+            match insert_center_step(&mut self.session, InsertStep::InsertPage(page, m.clone(), self.eng.macro_values.clone(), accept)) {
+                Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+                Ok(_) => {}
+                Err(e) => self.notify_warning(ctx, e),
+            }
+        } else if accept {
+            match insert_center_step(&mut self.session, InsertStep::TakeProperties(m.clone())) {
+                Ok(_) => self.window_macro_ready(m),
+                Err(e) => self.notify_warning(ctx, e),
+            }
         } else {
-            self.editor.insert = Some(m.resolve(&self.eng.macro_values));
-            self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
-            self.editor.set_tool(Tool::Insert);
-            self.set_workspace(super::Workspace::Schematic);
+            self.window_macro_ready(m);
         }
+    }
+
+    /// Inserts the macro `i` of the library with the values typed in the list; the question about its property
+    /// definitions keeps them.
+    fn insert_listed_macro(&mut self, ctx: &egui::Context, i: usize) {
+        let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
+        let page = self.session.page;
+        match insert_center_step(&mut self.session, InsertStep::Macro(page, m.clone(), self.eng.macro_values.clone())) {
+            Ok(Done::Missing(missing)) => self.eng.accepting = Some((m, missing)),
+            Ok(Done::Page(at)) => self.macro_page_inserted(ctx, &m, at),
+            Ok(_) => self.window_macro_ready(m),
+            Err(e) => self.notify_warning(ctx, e),
+        }
+    }
+
+    fn macro_page_inserted(&mut self, ctx: &egui::Context, m: &Macro, at: usize) {
+        self.goto_page(at, 0);
+        self.notify(ctx, tr_fmt!("Page macro {} inserted as page {}", m.name, self.session.prj.pages[at].name));
+    }
+
+    fn window_macro_ready(&mut self, m: Macro) {
+        self.editor.insert = Some(m.resolve(&self.eng.macro_values));
+        self.editor.insert_macro = Some((m, self.eng.macro_values.clone()));
+        self.editor.set_tool(Tool::Insert);
+        self.set_workspace(super::Workspace::Schematic);
     }
 
     /// Opens the question about the missing definitions of a macro that is to be
@@ -69,10 +102,7 @@ impl App {
             if cancel || esc {
                 return;
             }
-            if yes {
-                self.session.edit(openecraft_core::engine::Origin::Editor, "accept_macro_properties", |prj| macros::accept_properties(prj, &m));
-            }
-            self.insert_macro_now(ctx, m);
+            self.insert_macro_now(ctx, m, yes);
         }
     }
 
@@ -87,7 +117,7 @@ impl App {
                 ui.text_edit_singleline(&mut m.name);
                 ui.end_row();
                 ui.label(tr("Category"));
-                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors")));
+                ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                 ui.end_row();
                 ui.label(tr("Variant"));
                 ui.add(egui::TextEdit::singleline(&mut self.eng.saving_variant).hint_text(macros::FIRST_VARIANT).desired_width(60.0))
@@ -121,6 +151,30 @@ impl App {
         }
         if cancel || esc {
             self.eng.saving = None;
+        }
+    }
+
+    /// A category of the macro list and the levels below it.
+    fn macro_node(&self, ui: &mut egui::Ui, node: &CatalogNode, searching: bool, pick: &mut Option<String>) {
+        egui::CollapsingHeader::new(RichText::new(&node.title).strong()).id_salt(("mcat", &node.prefix)).default_open(true).open(searching.then_some(true)).show(ui, |ui| {
+            for child in &node.children {
+                self.macro_node(ui, child, searching, pick);
+            }
+            for (_, e) in &node.items {
+                if let Entry::Macro(name) = e {
+                    self.macro_row(ui, name, pick);
+                }
+            }
+        });
+    }
+
+    /// A macro of the macro list; a click selects it.
+    fn macro_row(&self, ui: &mut egui::Ui, name: &str, pick: &mut Option<String>) {
+        let Some(m) = self.macro_lib.get(name) else { return };
+        let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
+        let sel = self.eng.macro_sel.as_deref() == Some(name);
+        if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).clicked() {
+            *pick = Some(m.name.clone());
         }
     }
 
@@ -191,28 +245,29 @@ impl App {
             ui.horizontal_top(|ui| {
                 ui.allocate_ui_with_layout(vec2(240.0, h), egui::Layout::top_down(egui::Align::Min), |ui| {
                     egui::ScrollArea::vertical().id_salt("macrolist").auto_shrink([false, false]).show(ui, |ui| {
-                        let f = self.eng.macro_filter.to_lowercase();
-                        let mut categories: Vec<&str> = self.macro_lib.macros.iter().map(|m| m.category.as_str()).collect();
-                        categories.dedup();
-                        for cat in categories {
-                            let title = if cat.is_empty() { "(no category)" } else { cat };
-                            egui::CollapsingHeader::new(RichText::new(title).strong()).id_salt(("mcat", cat)).default_open(true).show(ui, |ui| {
-                                for m in self.macro_lib.macros.iter().filter(|m| m.category == cat) {
-                                    if !f.is_empty() && !m.name.to_lowercase().contains(&f) && !m.description.to_lowercase().contains(&f) {
-                                        continue;
-                                    }
-                                    let icon = if m.kind == MacroKind::Page { "🗋" } else { "☐" };
-                                    let sel = self.eng.macro_sel.as_deref() == Some(m.name.as_str());
-                                    if ui.selectable_label(sel, format!("{icon} {}", m.name)).on_hover_text(&m.description).clicked() {
-                                        self.eng.macro_sel = Some(m.name.clone());
-                                        self.eng.macro_values.clear();
-                                        self.eng.macro_variant.clear();
-                                    }
+                        // The tree of the Insert center: category levels split at " / ", the same search.
+                        let search = crate::insert_center::InsertCenter { query: self.eng.macro_filter.clone(), ..Default::default() };
+                        let tree = self.eng.macro_tree.macros(&self.macro_lib, &search);
+                        let searching = !search.query.trim().is_empty();
+                        let mut pick = None;
+                        for node in &tree.children {
+                            self.macro_node(ui, node, searching, &mut pick);
+                        }
+                        let loose: Vec<&str> = tree.items.iter().filter_map(|(_, e)| match e { Entry::Macro(n) => Some(n.as_str()), _ => None }).collect();
+                        if !loose.is_empty() {
+                            egui::CollapsingHeader::new(RichText::new(tr("(no category)")).strong()).id_salt("mcat_none").default_open(true).show(ui, |ui| {
+                                for name in loose {
+                                    self.macro_row(ui, name, &mut pick);
                                 }
                             });
                         }
                         if self.macro_lib.macros.is_empty() {
                             ui.weak(tr("No macros yet. Select items in a schematic and save them as a macro."));
+                        }
+                        if let Some(name) = pick {
+                            self.eng.macro_sel = Some(name);
+                            self.eng.macro_values.clear();
+                            self.eng.macro_variant.clear();
                         }
                     });
                 });
@@ -236,7 +291,7 @@ impl App {
                         });
                         egui::Grid::new("macroprops").num_columns(2).show(ui, |ui| {
                             ui.label(tr("Category"));
-                            ui.text_edit_singleline(&mut m.category);
+                            ui.add(egui::TextEdit::singleline(&mut m.category).hint_text(tr("e.g. Motors / Star-delta")));
                             ui.end_row();
                             ui.label(tr("Description"));
                             ui.text_edit_multiline(&mut m.description);
@@ -334,15 +389,7 @@ impl App {
             self.save_as_macro(whole_page);
         }
         match action {
-            Some(MacroAction::Insert(i)) => {
-                let m = self.macro_lib.macros[i].with_variant(&self.eng.macro_variant).unwrap_or_else(|| self.macro_lib.macros[i].clone());
-                let missing = self.session.edit(openecraft_core::engine::Origin::Editor, "insert_macro", |prj| macros::import_properties(prj, &m, true));
-                if missing.is_empty() {
-                    self.insert_macro_now(ctx, m);
-                } else {
-                    self.eng.accepting = Some((m, missing));
-                }
-            }
+            Some(MacroAction::Insert(i)) => self.insert_listed_macro(ctx, i),
             Some(MacroAction::Delete(i)) => {
                 self.macro_lib.macros.remove(i);
                 self.eng.macro_sel = None;
@@ -795,7 +842,9 @@ impl App {
             });
         });
         if data != before {
-            plc::set_card(self.session.prj.legacy_mut(), &card, data);
+            if let Err(e) = openecraft_panes::app::plc_ui::open_card(&mut self.session, &card, data) {
+                self.notify_error(ctx, e);
+            }
         }
         for (point,address,symbolic,comment) in edits {
             if let Err(problem)=plc::edit_point(self.session.prj.legacy_mut(),&point,&address,&symbolic,&comment) {
