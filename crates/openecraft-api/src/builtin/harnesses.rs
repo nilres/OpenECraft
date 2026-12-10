@@ -5,7 +5,7 @@
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::harness::topology::{self, Problem};
 use openecraft_core::harness::{self, End, ExtraPart, Fixing, FixingKind, Harness, PartKind, Protection, ProtectionKind};
 use openecraft_core::model::harness::{Node, Segment};
@@ -21,7 +21,6 @@ impl Plugin for Harnesses {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -29,19 +28,17 @@ impl Plugin for Harnesses {
 const HARNESS: Param = param("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1"));
 const REMOVE: Param = optional("remove", Kind::Bool, tr_const!("Remove it"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec { name: "list_harnesses", help: tr_const!("Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from"), params: &[], run: list_harnesses },
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project through it.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "list_harnesses", help: tr_const!("Lists the harnesses with wires, connectors, wire length, bundle diameter and where their 3D topology comes from"), params: &[], run: |c, a| list_harnesses(c.project(), a) },
+    CtxSpec {
         name: "harness_data",
         help: tr_const!("Harness interface for machines and tools: connectors with end treatment, wires with lengths and cut lengths, 3D topology, protections, fixings and parts (JSON format openecraft.harness)"),
         params: &[optional("harness", Kind::Str, tr_const!("Harness tag, e.g. -WH1 (default: all harnesses)"))],
-        run: harness_data,
+        run: |c, a| harness_data(c.project(), a),
     },
-    Spec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: harness_topology },
-];
-
-/// The commands that change the project through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec { name: "harness_topology", help: tr_const!("3D topology of a harness: nodes, segments with centre curve, length and bundle diameter, the way of each wire and the problems"), params: &[HARNESS], run: |c, a| harness_topology(c.project(), a) },
     CtxSpec { name: "store_harness_topology", help: tr_const!("Stores the derived 3D topology of a harness for editing (replaces a stored one)"), params: &[HARNESS], run: store_topology },
     CtxSpec { name: "clear_harness_topology", help: tr_const!("Drops the stored 3D topology of a harness; it is derived from the panel layout again"), params: &[HARNESS], run: clear_topology },
     CtxSpec {
@@ -142,7 +139,7 @@ fn round(v: f32) -> f64 {
     (f64::from(v) * 10.0).round() / 10.0
 }
 
-fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_harnesses(prj: &Project, _: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
     let list: Vec<Value> = prj
         .harnesses
@@ -162,7 +159,7 @@ fn list_harnesses(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(json!({ "harnesses": list }))
 }
 
-fn harness_data(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn harness_data(prj: &Project, a: &Args) -> Result<Value, String> {
     let an = openecraft_analysis::checked_analysis(prj);
     openecraft_harness_formats::harness_export::document(prj, &an, a.str("harness"))
 }
@@ -179,7 +176,7 @@ fn problem_json(p: &Problem) -> Value {
     }
 }
 
-fn harness_topology(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn harness_topology(prj: &Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("harness").trim().to_string();
     let an = openecraft_analysis::checked_analysis(prj);
     let h = prj.harnesses.iter().find(|h| h.tag == tag).ok_or_else(|| tr_fmt!("No harness {}", tag))?;

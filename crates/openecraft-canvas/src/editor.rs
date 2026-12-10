@@ -1091,6 +1091,13 @@ impl Editor {
         self.drag = Drag::None;
     }
 
+    /// Another page is shown: the operation in progress and the selection belonged to
+    /// the page before.
+    pub fn leave_page(&mut self) {
+        self.cancel();
+        self.selection.clear();
+    }
+
     fn s2w(&self, rect: Rect, s: Pos2) -> P {
         p((s.x - rect.min.x - self.offset.x) / self.zoom, (s.y - rect.min.y - self.offset.y) / self.zoom)
     }

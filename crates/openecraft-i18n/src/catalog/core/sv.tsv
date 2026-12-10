@@ -57,6 +57,7 @@ Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the subproject first	Aktivera alternativet {} i delprojektet först
+Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
 Actuated by	Manövreras av
 Actuation	Manövrering
 Actuator type	Manöverdonstyp
@@ -244,7 +245,9 @@ Changeover switch, roller operated	Omkopplare, rullmanövrerad
 Check valve	Backventil
 Checked	Kontrollerad
 Checked by	Kontrollerad av
+Choose the objects to copy	Välj objekten som ska kopieras
 Choose the pages of the subproject	Välj sidorna för delprojektet
+Choose the pages to copy	Välj sidorna som ska kopieras
 Circuit breaker (single-line)	Effektbrytare (enlinje)
 Circuit breaker 1-pole	Dvärgbrytare 1-polig
 Circuit breaker 1-pole (NFPA)	Dvärgbrytare 1-polig (NFPA)
@@ -266,6 +269,8 @@ Circuit diagrams	Kretsscheman
 Circuits, protective devices, switches and terminals labelled	Kretsar, skyddsanordningar, brytare och plintar märkta
 Circular milling	Cirkelfräsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i utgåvan från 2019 efter den inneboende funktionen: -KF1 relä, -QA1 kontaktor, -SJ1 tryckknapp
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Klientnummer {} är registrerat på datorn {} på den här sidan och på datorn {} på den andra: en kopia av en av de två grenarna måste köra resolve_client_clash före sammanslagningen
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Klientnummer {} för denna arbetskopia gavs upp när en konflikt löstes: öppna projektet igen
 Clip / snap-on	Clips / snäppfäste
 Clockwise	Medurs
 Cloud	Moln
@@ -351,6 +356,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -564,10 +571,14 @@ Energy	Energi
 Energy limitation class	Energibegränsningsklass
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
+Entire project	Hela projektet
+Entire project without reports	Hela projektet utan rapporter
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Skyddsjordledare måste vara gröna (NFPA 79, 13.2.2)
+Every page and all data of the project	Alla sidor och alla data i projektet
+Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
 Excel workbook	Excel-arbetsbok
 Exhaust {} open to the atmosphere (no silencer)	Avluft {} öppen mot atmosfären (ingen ljuddämpare)
 Explosion protection marking	Ex-märkning
@@ -734,6 +745,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: f
 Harnesses and cable accessories bound to the device of their tag	Kabelstammar och kabeltillbehör bundna till apparaten för sin beteckning
 Harnesses in 3D (SolidCraft)	Kabelstammar i 3D (SolidCraft)
 Hazardous area zone	Ex-zon
+Header data and interactive pages	Huvuddata och interaktiva sidor
+Header data only	Endast huvuddata
 Heat exchanger	Värmeväxlare
 Heater	Värmare
 Heating (W)	Värme (W)
@@ -862,6 +875,7 @@ Isolating and switching devices in the right places	Frånskiljande och manöverd
 Item	Objekt
 Item ID	Artikel-ID
 Items	Objekt
+Items from standards further down the list	Objekt från standarder längre ner i listan
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Byglar
@@ -1120,6 +1134,7 @@ Neutral and protective conductors identified	Neutral- och skyddsledare märkta
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Neutralledare måste vara ljusblå (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Ny egen punkt i den okulära besiktningen
 Nibbling	Nibbling
+No client number is left for this working copy	Inget klientnummer finns kvar för denna arbetskopia
 No connection {}	Ingen förbindelse {}
 No core {} on cable {}	Ingen ledare {} i kabeln {}
 No devices to add to the single-line diagram	Inga apparater att lägga till i enlinjeschemat
@@ -1130,7 +1145,6 @@ No known column in the header row	Ingen känd kolumn i rubrikraden
 No layer {}	Inget lager {}
 No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
-No page with id {}	Ingen sida med ID {}
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
 No plugs	Inga kontakter
 No reference drawing {} on the page	Ingen referensritning {} på sidan
@@ -1190,6 +1204,7 @@ Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
@@ -1294,7 +1309,6 @@ Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
 Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
-Page name {} is used more than once: cross references are ambiguous	Sidnamnet {} används mer än en gång: korsreferenserna är tvetydiga
 Page number	Sidnummer
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
@@ -1302,10 +1316,12 @@ Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
+Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
+Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Panel 1	Skåp 1
@@ -1326,6 +1342,7 @@ Part description	Artikelbeskrivning
 Part differs	Artikeln skiljer sig
 Part note	Artikelanmärkning
 Part numbers	Artikelnummer
+Part numbers that differ only in case	Artikelnummer som bara skiljer sig i versaler och gemener
 Part {} is {} in the PLM system (used by {})	Artikel {} är {} i PLM-systemet (används av {})
 Partial	Delvis
 Partition {}	Skiljevägg {}
@@ -1366,6 +1383,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plåt {}
+Plot frame {} comes from standard {}, further down the list than {}	Ritningsramen {} kommer från standarden {}, längre ner i listan än {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Kontaktdon med sina artiklar: en givare på M12 och en ventil på M8, en fläkt och dess termostat på GX16- och GX12-kontakter, en summer på en D-sub 9 och en manöverpanel på en flatkabel mellan två IDC-hylsor; kontaktfönstret visar stiftbeläggningen för varje kontakt på dess anslutningssidor med ledarnas färger.
 Plug data of {} without pins	Kontaktdonsdata för {} utan stift
 Plug female socket	Kontaktdon honhylsa
@@ -1458,6 +1476,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaper, inställningar, formulär, symboler och artiklar; en tom sida, inga apparater eller kablar
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
@@ -1802,6 +1821,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Nätmask
 Subproject {} is already out	Delprojekt {} är redan utlyft
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeras externt (sedan {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Delprojektet {} är uttaget med ID:n för det krockande klientnumret: infoga det först och lös sedan konflikten
 Subproject {} was not taken out of this project	Delprojekt {} har inte lyfts ut från det här projektet
 Subproject {}: {} of its pages no longer exist	Delprojekt {}: {} av dess sidor finns inte längre
 Substation 1	Transformatorstation 1
@@ -1876,6 +1896,7 @@ Termination (from)	Avslutning (från)
 Termination (to)	Avslutning (till)
 Text file	Textfil
 Texts of symbols that show a parameter of the placed symbol	Texter i symboler som visar en parameter för den placerade symbolen
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The DXF file contains nothing that can be imported	DXF-filen innehåller inget som kan importeras
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
 The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
@@ -1898,6 +1919,7 @@ The cable of {} needs at least {} cores	Kabeln för {} behöver minst {} ledare
 The change would change what {} stands for in another element	Ändringen skulle ändra vad {} står för i ett annat element
 The codes set class by class for this project; a project template passes them on	Koderna som angetts klass för klass för detta projekt; en projektmall för dem vidare
 The comment does not end	Kommentaren avslutas inte
+The computer ID does not belong to project {}	Dator-ID:t hör inte till projektet {}
 The configuration is not a JSON object	Konfigurationen är inte ett JSON-objekt
 The connection point at {} has no name.	Anslutningspunkten vid {} har inget namn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportören efter första frisläppningen: en frisläppt och låst revision, ändringar markerade sedan dess, granskningskommentarer med rödmarkering, en ändringsbegäran, revision B i godkännandeflödet och en baslinje att jämföra med.
@@ -1932,16 +1954,23 @@ The macro box has no items left	Makrorutan har inga objekt kvar
 The netlist has no component {} with connected pins	Nätlistan har ingen komponent {} med anslutna stift
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Nätlistan har inga kontaktdon (referenser J, P, X, CN, TB): ange de komponenter vars stift är kretskortets anslutningar
 The next free id is already in use	Nästa lediga ID används redan
+The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
+The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
 The page has no ID	Sidan har inget ID
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sidmallen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The page {} belongs in {}	Sidan {} hör hemma i {}
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
+The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The part {} belongs in {}	Artikeln {} hör hemma i {}
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
 The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
@@ -1950,6 +1979,9 @@ The project folder is too large for the daily backup (more than {} MB)	Projektma
 The project has no panel layout	Projektet har ingen skåplayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
+The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
+The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
+The project name must not start with a dot	Projektnamnet får inte börja med en punkt
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
@@ -1985,6 +2017,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termometer / pyrometer
+This computer has no ID in the project	Den här datorn har inget ID i projektet
+This computer is registered in the client table of neither side	Den här datorn är inte registrerad i klienttabellen på någon av sidorna
 This format needs a page	Det här formatet kräver en sida
 This is subproject {} of {}	Det här är delprojekt {} av {}
 This project is not a subproject	Det här projektet är inte ett delprojekt
@@ -2079,6 +2113,7 @@ Unexpected {}	Oväntat: {}
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
 Unknown job {}	Okänd order {}
@@ -2304,6 +2339,7 @@ yellow	gul
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
 {} duplicate ids renumbered	{} dubblerade ID:n omnumrerade
+{} exists already: nothing was written over	{} finns redan: ingenting skrevs över
 {} expected at the end of the program	{} förväntas i slutet av programmet
 {} expected instead of {}	{} förväntas i stället för {}
 {} fits none of the parts of {}	{} passar inte till någon artikel i {}
@@ -2321,12 +2357,14 @@ yellow	gul
 {} has no input {}	{} har ingen ingång {}
 {} has nothing to manufacture	{} har inget att tillverka
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det behöver ett trefasigt skyddsdon
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} innehåller en sammanslagningskonflikt i git: två arbetskopior tog samma klientnummer. Avbryt sammanslagningen (git merge --abort), kör resolve_client_clash i en kopia av en av de två grenarna, checka in och slå samman igen (en sammanslagning, inte en rebase: git pull --no-rebase); ställ in sammanslagningsdrivrutinen; att ta en version skulle behålla ID:n som används två gånger
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} innehåller en olöst sammanslagningskonflikt från git: filen slogs ihop som text. Ta en version av filen (git checkout --ours eller --theirs) och ställ sedan in sammanslagningsdrivrutinen för delade projekt (merge_project_file) innan du slår ihop igen
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} innehåller båda sidorna av en sammanslagningskonflikt: lös konflikten i git och öppna sedan projektet igen
 {} is a built-in function definition	{} är en inbyggd funktionsdefinition
 {} is a built-in property	{} är en inbyggd egenskap
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
+{} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}

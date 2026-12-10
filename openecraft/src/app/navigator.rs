@@ -73,6 +73,12 @@ impl App {
                             self.run(&ui.ctx().clone(), cmd);
                             (None, None)
                         }
+                        PageAction::CopyTo(i, to) => {
+                            if let Some(id) = self.session.prj.pages.get(i).map(|p| p.id) {
+                                self.copy_pages_to(&ui.ctx().clone(), &[id], to);
+                            }
+                            (None, None)
+                        }
                         PageAction::None => (None, None),
                     };
                     if let Some(i) = goto {
@@ -279,6 +285,18 @@ impl App {
                     action = PageAction::Run(i, cmd);
                     ui.close();
                 }
+            }
+            // Pages of the panel layout and of buildings stay in their project.
+            let targets = if openecraft_core::transfer::copies(pg.kind) { self.copy_targets() } else { Vec::new() };
+            if !targets.is_empty() {
+                ui.menu_button(tr("Copy to project"), |ui| {
+                    for (n, label) in targets {
+                        if ui.button(label).clicked() {
+                            action = PageAction::CopyTo(i, n);
+                            ui.close();
+                        }
+                    }
+                });
             }
             if sectioned {
                 ui.menu_button(tr("Move to section"), |ui| {

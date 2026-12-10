@@ -170,7 +170,9 @@ und wer die letzte Revision genehmigt hat.
 bei Bedarf oben und unten eigens), die Spalten und Zeilen der Querverweise und ihre
 Leisten fest, auch rechts der Zeichenfläche und darunter wiederholt (*Zeilenbeschriftung
 auch rechts*, *Spaltenbeschriftung auch unten*; `set_frame` mit `margin_y`,
-`right_strip`, `bottom_strip`).
+`right_strip`, `bottom_strip`). Ein Rahmen aus einer Norm des Projekts (*Normen* unten)
+wird mit seiner Norm aufgeführt und kann nicht bearbeitet werden: Kopieren Sie ihn, um ihn
+zu ändern.
 **Stempel**: ein großer Text quer über jede Seite, der dem Revisionsablauf folgt, z. B.
 ENTWURF, während eine Revision vorbereitet wird, ZUR FREIGABE in der Prüfung, nichts
 (oder WIE GEBAUT) nach der
@@ -179,7 +181,8 @@ Freigabe (*Formulare › Schriftfelder › Stempel*, `set_stamp`).
 Projekts werden
 auf dem Artikelserver veröffentlicht und in andere Projekte geladen (*Schriftfelder ›
 Firmenbibliothek*, `parts_company_forms` (`publish`); das Veröffentlichen braucht das
-Recht, Kataloge zu bearbeiten). Berichtsformulare wählen die Spalten, ihre Reihenfolge
+Recht, Kataloge zu bearbeiten); Plotrahmen, die eine Norm des Projekts hat, werden beim
+Laden ausgelassen und genannt. Berichtsformulare wählen die Spalten, ihre Reihenfolge
 (Befehl `move_report_column` für die mitgelieferten Auswertungen),
 die Überschrift und
 die Zeilen je Berichtsseite, die Ausrichtung jeder Spalte, Spalten, die in einer
@@ -236,3 +239,11 @@ Stufen werden als **Prüfschema**-Datei (JSON) zwischen Projekten ausgetauscht. 
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 Werkzeuge `export_check_scheme`, `import_check_scheme`; `check` zeigt Codes und
 Fingerabdrücke.
+
+**Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
+Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General
+suchen (`set_standards`). Die Prüfung warnt, wenn ein Plotrahmen, den die Seiten verwenden,
+aus einer Norm weiter unten in der Liste kommt als die erste, die
+Elemente ihrer Art hat, damit kein Rahmen einer tieferen Norm aus Versehen genommen wird; ein
+an eine Norm angeheftetes Element (`pin_library_item`), auch an General, ist gewollt und wird
+nicht gemeldet.

@@ -1,6 +1,9 @@
 # English<TAB>Português – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(somente servidor MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Uma mesclagem, rebase ou cherry-pick está em andamento: cancele primeiro (git merge --abort, git rebase --abort ou git cherry-pick --abort) e depois execute resolve_client_clash
+A name is given to the copy of one project only	Um nome só é dado à cópia de um único projeto
 A save of the project was stopped: the next open finishes it, check the files after that	Um salvamento do projeto foi interrompido: a próxima abertura o conclui, verifique os arquivos depois
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Uma mesclagem squash, um revert ou arquivos ainda não mesclados estão em andamento: desfaça primeiro (git reset --merge ou git revert --abort) e depois execute resolve_client_clash
 A template needs a name	Um modelo precisa de um nome
 Access token for changes	Token de acesso para alterações
 Access token of a Vault session or an Autodesk account instead of user and password	Token de acesso de uma sessão do Vault ou de uma conta Autodesk em vez de usuário e senha
@@ -22,12 +25,14 @@ Archive file (.oecz)	Arquivo compactado (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Atribui uma peça a um dispositivo (do projeto, do catálogo integrado ou do servidor de peças)
 Author of comments without one (default: the user name)	Autor dos comentários sem autor (padrão: o nome de usuário)
 AutomationML file	Arquivo AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Antes de uma mesclagem de uma pasta de projeto ou projeto dividido no git, após git fetch ou após um pull que parou no arquivo de cliente e foi cancelado: se o outro lado também pegou o número de cliente desta cópia de trabalho (duas cópias que o pegaram antes de qualquer push), esta cópia pega um novo número e renumera seus objetos não enviados (que a base de mesclagem com a revisão indicada não tem: objetos enviados só para outro ramo também são renumerados), com todas as referências a eles; faça commit dos arquivos alterados e depois mescle (git pull --no-rebase: um rebase reaplica os commits de antes da renumeração)
 CSV content instead of a file	Conteúdo CSV em vez de um arquivo
 CSV file	Arquivo CSV
 CSV or Excel file	Arquivo CSV ou Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Arquivo CSV ou JSON, netlist do KiCad (.net) ou documento do FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Arquivo CSV, JSON, BMEcat, EPLAN XML ou EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Arquivo CSV, JSON, BMEcat, EPLAN XML, EDZ ou ZIP
+Cannot run git: {}	Não é possível executar o git: {}
 Catalog data; without id it is derived from the name	Dados do catálogo; sem ID, ele é derivado do nome
 Changes project properties	Altera as propriedades do projeto
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Altera propriedades de projeto em vários arquivos de projeto de uma vez (campos name, description, company, creator, date, revision ou propriedades de projeto)
@@ -35,6 +40,7 @@ Changes the number of a part on the parts server	Altera o número de uma peça n
 Check scheme file (JSON)	Arquivo de esquema de verificação (JSON)
 Check-in comment	Comentário de check-in
 Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Verifica os arquivos de uma pasta de projeto ou de um projeto dividido e nomeia cada problema com seu arquivo e linha: arquivos que não são JSON válido ou contêm os dois lados de um conflito de mesclagem do git, IDs malformados ou usados duas vezes, chaves escritas mais de uma vez, referências a objetos que os arquivos não têm, IDs de um número de cliente sem seu arquivo em data/clients/ e registros em outro arquivo que não o nomeado por sua chave ou ID. Falha se houver algum, com os problemas como JSON na última linha
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	O número de cliente {} foi pego por duas cópias de trabalho, dos computadores {} e {}: cancele a mesclagem, execute resolve_client_clash numa cópia de um desses dois ramos e faça commit, depois mescle novamente (uma mesclagem, não um rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	O Cloudflare Access só fica na frente de um servidor de peças do OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapeamento de colunas {código do campo: nome da coluna} (acrescentado ao do perfil)
 Comment stored in the archive	Comentário armazenado no arquivo compactado
@@ -43,6 +49,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Conecta-se ao Autodesk Vault (Vault Data API, Vault Professional 2025.2 ou mais recente): entra com uma conta do Vault ou usa um token de acesso e mostra a conexão
 Convert the archive with convert_project first	Converta primeiro o arquivo compactado com convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converte um projeto para o formato de arquivo atual ou para outra forma de armazenamento: arquivo de projeto, projeto dividido (uma pasta para controle de versão) ou arquivo compactado
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Copia páginas de outro arquivo de projeto para este projeto com novos IDs, desenhadas no padrão deste projeto: símbolos, peças, molduras de plotagem, carimbos, esquemas de relatório e camadas de mesmo nome continuam sendo os deste projeto; só os que faltam são copiados. As páginas do layout do painel e de edifícios escolhidas por estrutura são ignoradas
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copia projetos para uma pasta, o projeto inteiro ou uma parte dele (scope); sem files, é copiado o projeto aberto
 Creates a new project (optionally the demo project) and saves it if a path is given	Cria um novo projeto (opcionalmente o projeto de demonstração) e o salva se um caminho for informado
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Cria ou altera um catálogo no servidor de peças (ID, nome, fabricante, versão, descrição)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Cria ou altera um bloco de relatório (páginas de relatório geradas juntas, por exemplo, um diagrama de bornes por régua)
@@ -54,6 +62,7 @@ DWG file	Arquivo DWG
 DXF file	Arquivo DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro ou Other (padrão: pelo nome do arquivo)
 Date for the exchange log	Data para o log de intercâmbio
+Date of the project	Data do projeto
 Defines, changes or deletes a role of the parts server (administrators only)	Define, altera ou exclui uma função do servidor de peças (somente administradores)
 Delete the role	Excluir a função
 Deletes a catalog without parts from the parts server	Exclui um catálogo sem peças do servidor de peças
@@ -89,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Localiza os itens do Vault das peças do projeto (pelo número do item ou pela propriedade Part Number) e lista as alterações de ID do item, revisão e estado do ciclo de vida; com apply elas são adotadas
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Encontra os arquivos e as linhas de um dispositivo: um identificador completo como =PLANT+CAB1-K1, ou um identificador sem estrutura como -K1 para cada dispositivo com esse nome
 Folder id (default root)	ID da pasta (padrão root)
+Folder the copies go into	Pasta para onde vão as cópias
 Folder with project files	Pasta com arquivos de projeto
 Folder with project files (instead of a database; default: the current folder)	Pasta com arquivos de projeto (em vez de um banco de dados; padrão: a pasta atual)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulário: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (diagramas de bornes e de cabos como desenhos), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -97,8 +107,10 @@ Further parameters of the export as name=value, separated by commas	Outros parâ
 GSDML or ESI file	Arquivo GSDML ou ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Gera uma página de esquema elétrico por dispositivo planejado que tem uma macro de página e ainda não está no esquema elétrico
 Generates the pages of the report blocks again (replacing the pages they generated before)	Gera novamente as páginas dos blocos de relatório (substituindo as páginas geradas anteriormente)
+Git revision of the other side (default: the upstream branch of the current one)	Revisão git do outro lado (padrão: o ramo upstream do atual)
 Give a device tag	Indique um identificador de dispositivo
 Give either template or path	Informe template ou path
+Give the folder the copies go into	Informe a pasta para onde vão as cópias
 Give the project (path) or its files (files)	Indique o projeto (path) ou seus arquivos (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Atribui a um usuário ou grupo uma função em um fabricante (escopo) do servidor de peças; com deny retira seus direitos, com revoke remove concessões (somente administradores)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupos a gerar, curingas permitidos (-X*, -W1); vazio: todos
@@ -149,6 +161,7 @@ Maximum number of hits (default 50)	Número máximo de resultados (padrão 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Mescla duas versões de um arquivo de um projeto dividido registro por registro (o driver de mesclagem do git): o resultado substitui o arquivo deste lado; onde os dois lados diferem, seus valores permanecem e o comando falha
 Name of a built-in template (list_structure_templates)	Nome de um modelo integrado (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nome de um modelo (list_project_templates) ou um arquivo de modelo
+Name of the copy and its file (one project only), without the characters file systems refuse	Nome da cópia e do seu arquivo (somente um projeto), sem os caracteres que os sistemas de arquivos recusam
 Name of the importer (default: chosen by the extension)	Nome do importador (padrão: escolhido pela extensão)
 Name of the knowledge vault (default Vault)	Nome do vault (padrão Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Nome do esquema a escolher; none = as letras dos símbolos, sem verificação
@@ -165,6 +178,7 @@ No profile named {}	Nenhum perfil com o nome {}
 No role {} defined	Nenhuma função {} definida
 No simulation is running: simulation_step starts one	Nenhuma simulação em andamento: simulation_step inicia uma
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nenhuma pasta de modelos: informe --templates <pasta> ou defina OPENECRAFT_TEMPLATES
+Not a git revision: {}	Não é uma revisão git: {}
 Not a valid catalog: {}	Não é um catálogo válido: {}
 Not a valid part: {}	Não é uma peça válida: {}
 Not connected to a vault: use vault_connect first	Não conectado a um vault: use vault_connect primeiro
@@ -191,6 +205,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Arquivo PDF com comentários
 PNG or JPEG file kept in the title block (default: the project logo)	Arquivo PNG ou JPEG guardado no selo (padrão: o logotipo do projeto)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Arquivo PNG ou JPEG do logotipo do projeto (capa, selos); vazio o remove
+Page after which the copies are inserted (default: at the end)	Página após a qual as cópias são inseridas (padrão: no final)
 Page of the export	Página da exportação
 Page {} has no embedded document	A página {} não tem documento incorporado
 Pages whose structure starts with this, e.g. =A1+CAB1	Páginas cuja estrutura começa com isto, por exemplo, =A1+CAB1
@@ -211,7 +226,9 @@ Project database file (JSON)	Arquivo do banco de dados de projetos (JSON)
 Project database file (JSON) to update	Arquivo do banco de dados de projetos (JSON) a atualizar
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Arquivo de projeto (.oec), pasta de projeto (.oecproj), índice de um projeto dividido (.oecp) ou arquivo compactado (.oecz)
 Project file that gets the pages	Arquivo de projeto que recebe as páginas
+Project file to copy from	Arquivo de projeto do qual copiar
 Project file to write (default: the file itself; archives: next to it as .oec)	Arquivo de projeto a gravar (padrão: o próprio arquivo; arquivos compactados: ao lado dele como .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Arquivos de projeto, pastas de projeto, projetos divididos ou arquivos compactados a copiar, separados por ';'
 Project files, separated by ';'	Arquivos de projeto, separados por ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Pasta de projeto, seu arquivo .oecproj ou o índice de um projeto dividido (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Pasta de projeto, seu arquivo .oecproj ou o índice de um projeto dividido (.oecp): todos os seus arquivos
@@ -290,14 +307,18 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Texto a substituir
 Text to search for	Texto a pesquisar
 The catalog needs a name	O catálogo precisa de um nome
+The change could not be made an undo step and was not made	A alteração não pôde virar uma etapa de desfazer e não foi feita
 The open project has unsaved changes: save it first or pass discard	O projeto aberto tem alterações não salvas: salve-o primeiro ou informe discard
 The part number must not be empty	O número da peça não pode ficar vazio
 The parts server has no form library yet	O servidor de peças ainda não tem biblioteca de formulários
 The project has no file yet: pass a path	O projeto ainda não tem arquivo: informe um caminho
 The project has no title blocks, report schemes or plot frames of its own	O projeto não tem selos, esquemas de relatório ou molduras próprios
+The project is not a project folder or split project	O projeto não é uma pasta de projeto nem um projeto dividido
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	O repositório é raso, então os objetos enviados não podem ser identificados: busque primeiro o histórico (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	O estado da simulação em andamento: dispositivos com tensão, corrente e potência, potenciais e as mudanças de estado até o momento
 The value; empty removes the value of the level	O valor; vazio remove o valor do nível
 This command needs a project: --project <file>	Este comando requer um projeto: --project <arquivo>
+This computer keeps no record of its working copies	Este computador não guarda registro das suas cópias de trabalho
 Title block of the project (list_title_blocks)	Selo do projeto (list_title_blocks)
 Top edge in mm from the top of the title block area	Borda superior em mm a partir do topo da área do selo
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Reduz o histórico de todas as peças no servidor de peças, remove os arquivos que não são mais usados e compacta o banco de dados (somente administradores)
@@ -321,8 +342,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Valores a definir (nome: valor; um valor vazio remove uma propriedade)
 Variant (default A): another variant of a macro of this name	Variante (padrão A): outra variante de uma macro com este nome
 Vault user name (signs in)	Nome de usuário do Vault (entra)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	O que a cópia contém: full (padrão), without_reports, header (somente dados de cabeçalho) ou interactive (dados de cabeçalho e páginas interativas)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	O que é gravado: oec (arquivo de projeto), oecproj (pasta de projeto em uma pasta própria), oecp (projeto dividido em uma pasta própria) ou oecz (arquivo compactado); padrão: pela extensão da saída
+Who creates the project (Created by)	Quem cria o projeto (Criado por)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcula os valores de um modelo de projeto para os parâmetros informados (corrente nominal, faixas de ajuste, peças) sem iniciar um projeto
 Write the table as CSV to this file	Gravar a tabela como CSV neste arquivo
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Não grava nada: lista os arquivos que não estão na forma canônica e falha se houver algum
@@ -336,6 +359,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (padrão) ou eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad ou freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad ou exchange
+git {} failed: {}	git {} falhou: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach precisa do endereço e do token do editor (configurações do assistente de IA): --attach <url> --token <token> ou OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN
 on page {}	na página {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nRepassa as mensagens ao servidor MCP do editor em execução (endereço e token nas configurações do seu assistente de IA, também OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN): o agente trabalha no projeto aberto no editor.\n

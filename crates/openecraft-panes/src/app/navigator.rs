@@ -13,6 +13,8 @@ pub enum PageAction {
     Section(sections_ui::SectionAction),
     /// A page command on this page (new page after it, delete, renumber).
     Run(usize, crate::commands::Cmd),
+    /// Copies the page into another open project.
+    CopyTo(usize, u32),
 }
 
 impl PageAction {
