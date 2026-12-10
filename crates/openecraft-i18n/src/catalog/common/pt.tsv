@@ -183,6 +183,7 @@ Download	Baixar
 Download the report as an Excel workbook	Baixar o relatório como pasta de trabalho do Excel
 Downloading {}…	Baixando {}…
 Drag to turn the model	Arraste para girar o modelo
+Drawing	Desenho
 Drawings	Desenhos
 EMC clearance	Distância EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal e outros nomes são marcas de seus proprietários. O OpenECraft é um projeto independente.
@@ -395,12 +396,14 @@ No circuits found	Nenhum circuito encontrado
 No connection point {}	Nenhum ponto de conexão {}
 No device {}	Nenhum dispositivo {}
 No enclosure {}	Nenhum gabinete {}
+No fixing {}	Nenhuma fixação {}
 No item with id {}	Nenhum item com o ID {}
 No items to save in {}	Nenhum item a salvar em {}
 No labeling scheme named {}	Nenhum esquema de etiquetagem com o nome {}
 No machine {}	Nenhuma máquina {}
 No macro named {}	Nenhuma macro chamada {}
 No page named {}	Nenhuma página chamada {}
+No page with id {}	Nenhuma página com o ID {}
 No page {}	Nenhuma página {}
 No part {}	Nenhuma peça {}
 No part {} in the project	Nenhuma peça {} no projeto
@@ -408,19 +411,25 @@ No parts found	Nenhuma peça encontrada
 No planned device {}	Nenhum dispositivo planejado {}
 No plug {}	Nenhum plugue {}
 No project is open: use open_project or new_project first	Nenhum projeto está aberto: use primeiro open_project ou new_project
+No protection {}	Nenhuma proteção {}
 No protective measure of its own	Sem medida de proteção própria
 No report block named {}	Nenhum bloco de relatório chamado {}
 No report block {}	Nenhum bloco de relatório {}
+No rule {}	Nenhuma regra {}
 No scenario named {}	Nenhum cenário chamado {}
 No segment {}	Nenhum segmento {}
 No station {}	Nenhuma estação {}
 No such PV array	Sistema fotovoltaico inexistente
+No such building	Edifício inexistente
+No such level	Pavimento inexistente
 No such page	Página inexistente
+No such roof	Telhado inexistente
 No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
+No wire with id {}	Nenhum fio com o ID {}
 Nominal size	Diâmetro nominal
 None	Nenhum
 Not OK	Não OK
@@ -474,6 +483,7 @@ Packaging quantity	Quantidade por embalagem
 Page	Página
 Page description	Descrição da página
 Page name as shown by list_pages	Nome da página conforme exibido por list_pages
+Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
 Page names, separated by ','	Nomes de página, separados por ','
 Page properties	Propriedades da página
 Page templates	Modelos de página
@@ -583,6 +593,7 @@ Reason for the test	Motivo do ensaio
 Rectangle	Retângulo
 Rectangular	Retangular
 Redo	Refazer
+Reference drawings	Desenhos de referência
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referências (J1) ou prefixos de referência (J) dos componentes cujos pinos se tornam pontos de conexão, separados por vírgulas (padrão: os conectores)
 Refresh	Atualizar
 Register entry	Registro comercial
@@ -689,6 +700,7 @@ Sort by	Classificar por
 Source	Origem
 Stand-offs	Espaçadores
 Standard	Norma
+Standards	Normas
 Start	Início
 Start page	Página inicial
 Started	Iniciado
@@ -775,6 +787,7 @@ Unknown field: {}	Campo desconhecido: {}
 Unknown format: {}	Formato desconhecido: {}
 Unknown function definition: {}	Definição de função desconhecida: {}
 Unknown language: {}	Idioma desconhecido: {}
+Unknown node: {}	Nó desconhecido: {}
 Unknown option {}	Opção desconhecida {}
 Unknown parameter: {}	Parâmetro desconhecido: {}
 Unknown part: {}	Peça desconhecida: {}
@@ -783,6 +796,7 @@ Unknown report scheme: {}	Esquema de relatório desconhecido: {}
 Unknown report: {}	Relatório desconhecido: {}
 Unknown scheme: {}	Esquema desconhecido: {}
 Unknown segment	Segmento desconhecido
+Unknown segment: {}	Trecho desconhecido: {}
 Unknown setting: {}	Configuração desconhecida: {}
 Unknown symbol {}	Símbolo desconhecido {}
 Unknown symbol: {}	Símbolo desconhecido: {}
@@ -851,6 +865,7 @@ yes	sim
 {} does not stand on the floor: choose a part marked for floor mounting	{} não fica no piso: escolha uma peça marcada para montagem no piso
 {} exists already	{} já existe
 {} exists already: pass overwrite to replace it	{} já existe: passe overwrite para substituí-lo
+{} is missing at this revision	{} falta nesta revisão
 {} is not a PNG or JPEG image	{} não é uma imagem PNG ou JPEG
 {} is not defined	{} não está definido
 {} mm	{} mm

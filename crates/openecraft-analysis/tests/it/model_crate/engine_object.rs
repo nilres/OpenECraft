@@ -575,3 +575,18 @@ fn a_names_only_chain_of_renames_keeps_every_binding_as_a_typed_field_or_patch_s
         assert_eq!((bound(&prj, k1), bound(&prj, f1)), (bound(&before, k1), bound(&before, f1)), "{what} back");
     }
 }
+
+#[test]
+fn an_update_whose_id_is_held_twice_fails_and_puts_the_object_back() {
+    let mut prj = project(3);
+    let (pi, text) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.texts.first().map(|t| (i, t.clone()))).expect("a text");
+    // A second page holds an object of the same id: the insert of the update cannot succeed.
+    let other = (pi + 1) % prj.pages.len();
+    prj.pages[other].symbols.push(SymbolInst { id: text.id, ..Default::default() });
+    let before = prj.clone();
+    let mut p = prj;
+    let after = TextItem { text: "changed".into(), ..text.clone() };
+    let op = TypedOp::Update { object: text.id, page: p.pages[pi].id, before: Object::Text(Box::new(text)), after: Object::Text(Box::new(after)) };
+    assert!(op.apply(&mut p).is_err());
+    assert_eq!(p, before);
+}

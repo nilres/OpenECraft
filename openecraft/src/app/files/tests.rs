@@ -51,11 +51,11 @@ fn sheets_of_all_pages_from_the_export_form() {
 
 #[test]
 fn opening_a_newer_project_keeps_the_open_one() {
-    use openecraft_core::model::FORMAT;
+    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
     let (mut app, ctx) = app();
     app.session.file_name = Some("open.oec".into());
     let prj = openecraft_core::sample::demo_project();
-    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    let text = prj.to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     // A project file, and a folder picked in the browser.
     let folder: Vec<(String, Vec<u8>)> = openecraft_core::storage::split(&prj).unwrap().into_iter()
         .map(|(name, content)| {
@@ -63,7 +63,7 @@ fn opening_a_newer_project_keeps_the_open_one() {
                 return (format!("plant/{name}"), content);
             }
             let mut index: serde_json::Value = serde_json::from_slice(&content).unwrap();
-            index["project"]["format"] = (FORMAT + 1).into();
+            index["project"]["format"] = (NEWEST_FORMAT + 1).into();
             ("plant/plant.oecp".into(), serde_json::to_vec(&index).unwrap())
         })
         .collect();

@@ -52,6 +52,7 @@ Accuracy	精度
 Accuracy class	精度等级
 Activate option {} first: it hides content of these pages	请先激活选项 {}：它会隐藏这些页的内容
 Activate option {} in the subproject first	请先在子项目中激活选项 {}
+Activate option {} in the target project first	请先在目标项目中激活选项 {}
 Actuated by	驱动元件
 Actuation	操作方式
 Actuator type	操作元件类型
@@ -227,7 +228,9 @@ Changeover switch, roller operated	转换开关，滚轮操作
 Check valve	止回阀
 Checked	已检查
 Checked by	检查人
+Choose the objects to copy	选择要复制的对象
 Choose the pages of the subproject	选择子项目的页
+Choose the pages to copy	选择要复制的页
 Circuit breaker (single-line)	断路器（单线）
 Circuit breaker 1-pole	微型断路器 1 极
 Circuit breaker 1-pole (NFPA)	断路器，1 极 (NFPA)
@@ -839,6 +842,7 @@ Isolating and switching devices in the right places	隔离和开关装置位置�
 Item	元素
 Item ID	物料 ID
 Items	元素
+Items from standards further down the list	来自列表中靠后标准的项
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Jumpers	跳线
 Junction box	接线盒
@@ -1078,7 +1082,6 @@ No known column in the header row	标题行中没有已知列
 No layer {}	没有图层 {}
 No option {}	选项 {} 不存在
 No page or page item with id {}	不存在 ID 为 {} 的页或页元素
-No page with id {}	不存在 ID 为 {} 的页
 No pin {} on plug {}	插头 {1} 上不存在引脚 {0}
 No plugs	没有插头
 No reference drawing {} on the page	页上没有参考图纸 {}
@@ -1131,6 +1134,7 @@ Number of switch positions	开关挡位数
 Number of symbols	符号数
 Numbers (1, 2, 3)	数字（1、2、3）
 OK, Not OK or Not applicable	OK、不合格或不适用
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	对象只能复制到原理图页、概览页或图形页；页 {} 不属于其中任何一种
 Ohm	欧姆
 Ohmmeter	欧姆表
 Oil resistant	耐油
@@ -1233,7 +1237,6 @@ Page designation	页标识
 Page designation (=A1+CAB1&EFS)	页标识 (=A1+CAB1&EFS)
 Page name	页名
 Page name as shown by list_pages (default: all pages)	list_pages 显示的页名（默认：所有页）
-Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page number	页码
 Page order	页顺序
 Page property of the property database (by key)	属性数据库中的页属性（按键）
@@ -1241,10 +1244,12 @@ Page structure (=A1+CAB1)	页结构 (=A1+CAB1)
 Page {} has no single-line symbols	页 {} 没有单线符号
 Page {} is locked	页 {} 已锁定
 Page {} is out in subproject {}: insert or discard the subproject first	页 {} 已提取到子项目 {}：请先插回或放弃该子项目
+Page {} is released: it cannot be changed	页 {} 已发布：无法更改
 Page {} is released: unlock it to rename its devices	页 {} 已发布：请先解锁再重命名其设备
 Page {} shows an enclosure that no longer exists	页 {} 显示的机柜已不存在
 Page {}: its enclosure no longer exists	页 {}：其机柜已不存在
 Page {}: mounting layout pages stay in the main project	页 {}：安装布局页保留在主项目中
+Page {}: pages of the panel layout and of buildings stay in their project	页 {}：安装板布局页和建筑页保留在其项目中
 Page {}: unknown symbol {}	页 {}：未知符号 {}
 Pages of subproject {} cannot be taken out again	子项目 {} 的页不能再次移出
 Panel 1	机柜 1
@@ -1264,6 +1269,7 @@ Part description	部件描述
 Part differs	部件不同
 Part note	部件备注
 Part numbers	部件编号
+Part numbers that differ only in case	仅大小写不同的部件编号
 Part {} is {} in the PLM system (used by {})	部件 {} 在 PLM 系统中为 {}（被 {} 使用）
 Partial	部分
 Partition {}	隔板 {}
@@ -1303,6 +1309,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	塑料
 Plastic enclosure	塑料机柜
 Plate {}	板 {}
+Plot frame {} comes from standard {}, further down the list than {}	图框 {} 来自标准 {}，在列表中位于 {} 之后
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	带部件的插接连接器：M12 上的传感器和 M8 上的阀，GX16 和 GX12 航空插头上的风扇及其温控器，D-sub 9 上的蜂鸣器，以及两个 IDC 插座之间排线上的操作面板；插头窗口在插合面上显示每个插头的引脚分配及导线和芯线颜色。
 Plug data of {} without pins	{} 的插头数据没有插针
 Plug female socket	插头插孔
@@ -1808,6 +1815,7 @@ Termination (from)	端接（起点）
 Termination (to)	端接（终点）
 Text file	文本文件
 Texts of symbols that show a parameter of the placed symbol	显示所放置符号的参数的符号文本
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D 宏 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The DXF file contains nothing that can be imported	DXF 文件中没有可导入的内容
 The PDF has no pages that can be read	PDF 中没有可读取的页
 The PLC has no input or output {}	PLC 没有输入或输出 {}
@@ -1850,14 +1858,20 @@ The library holds {} macros; name one	库中有 {} 个宏；请指定一个
 The loop does not end within a cycle	循环未在一个周期内结束
 The macro box has no items left	宏边框中已没有元素
 The next free id is already in use	下一个空闲 ID 已被占用
+The operation journal cannot be written ({}): {}	无法写入操作日志（{}）：{}
+The operation journal stopped: its lines are not written	操作日志已停止：其中的行未写入
 The option needs a name	选项需要名称
 The page needs a number	页需要编号
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} 的页面已满：其双控电路的下一个开关必须画在同一页上
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	页模板 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	手工绘制的页及其设备；无报表页、钻孔图或模型视图
 The pages were changed after the submission; submit the revision again	提交后页已被更改；请重新提交该修订
+The part numbers {} differ only in case	部件编号 {} 仅大小写不同
 The plot boundary crosses itself	场地边界自相交
 The plot boundary encloses no area	场地边界未围成面积
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	场地边界不是多边形：它自相交或少于三个角点
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	图框 {} 来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	打印样式表来自标准 {}：要更改项目自己的，请将其从该标准中移除，或将该标准移出列表
 The project folder holds a backup of {}: {}	项目文件夹中有 {} 的备份：{}
 The project folder is too large for the daily backup (more than {} MB)	项目文件夹太大，无法进行每日备份（超过 {} MB）
 The project has no panel layout	项目没有安装板布局

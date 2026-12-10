@@ -393,10 +393,18 @@ impl App {
     fn import_forms(&mut self, ctx: &egui::Context, text: &str) {
         match openecraft_core::forms::FormLibrary::from_json(text) {
             Ok(lib) => {
-                let (blocks, schemes) = openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib);
-                self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", blocks, schemes));
+                let n = openecraft_core::forms::merge(self.session.prj.legacy_mut(), lib);
+                self.notify(ctx, tr_fmt!("Imported {} title blocks and {} report schemes", n.title_blocks, n.schemes));
+                self.notify_shadowed(ctx, &n.shadowed);
             }
             Err(e) => self.notify_error(ctx, tr_fmt!("Not a title block file: {}", e)),
+        }
+    }
+
+    /// Names the items an import left out because a standard of the project shadows them.
+    fn notify_shadowed(&mut self, ctx: &egui::Context, shadowed: &[String]) {
+        if !shadowed.is_empty() {
+            self.notify_error(ctx, tr_fmt!("Not imported, as a standard of the project has them: {}", shadowed.join(", ")));
         }
     }
 
@@ -571,7 +579,7 @@ impl App {
                 }
                 Ok(Done::Parts { list, merge, source }) => self.add_parts(ctx, list, merge, source),
                 Ok(Done::FloorPlan { level, name, sheets: Ok(sheets) }) => {
-                    let msg = self.buildings_ui.floor.read(self.session.prj.legacy_mut(), level, name, sheets);
+                    let msg = self.buildings_ui.floor.read(&mut self.session, &self.plugins, level, name, sheets);
                     self.notify(ctx, msg);
                 }
                 Ok(Done::FloorPlan { sheets: Err(e), .. }) => self.notify_error(ctx, tr_fmt!("Floor plan import failed: {}", e)),
@@ -654,7 +662,8 @@ impl App {
     }
 
     fn import_plot_styles(&mut self, ctx: &egui::Context, bytes: &[u8]) {
-        match openecraft_core::plotstyle::parse(bytes) {
+        let shadowed = self.session.prj.refuse_shadowed("plot_style_table", openecraft_core::model::standards::ONE);
+        match openecraft_core::plotstyle::parse(bytes).and_then(|table| shadowed.map(|()| table)) {
             Ok(table) => {
                 self.session.prj.legacy_mut().plot_table = Some(table);
                 self.notify(ctx, tr("Plot style table taken over; the PDF and SVG exports use it"));
@@ -826,8 +835,9 @@ impl App {
             Purpose::SymbolImage => self.symbol_image_loaded(ctx, io::short_name(&loaded.name), &loaded.bytes),
             Purpose::PageTemplates => match openecraft_core::page_templates::Library::from_json(&loaded.text()) {
                 Ok(lib) => {
-                    let n = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
+                    let (n, shadowed) = openecraft_core::page_templates::merge(self.session.prj.legacy_mut(), lib);
                     self.notify(ctx, tr_fmt!("Imported {} page templates", n));
+                    self.notify_shadowed(ctx, &shadowed);
                 }
                 Err(e) => self.notify_error(ctx, tr_fmt!("Not a page template file: {}", e)),
             },

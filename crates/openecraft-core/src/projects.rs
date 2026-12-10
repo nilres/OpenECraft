@@ -73,7 +73,8 @@ impl Entry {
             };
         }
         if crate::store::layout::is_manifest(file) {
-            return match ProjectFolderStore::open(file).and_then(|f| f.load()) {
+            // An index reads the folder only: it writes no open cache (`ProjectFolder::peek`).
+            return match ProjectFolderStore::open(file).and_then(|f| f.peek()) {
                 Ok(Loaded { project: prj, conversion: conv, .. }) => Entry { format: conv.from, ..Entry::of(path, &prj, verify) },
                 Err(error) => failed(error),
             };
@@ -309,7 +310,8 @@ pub fn check_free(path: &std::path::Path) -> Result<(), String> {
 /// Reads the project of a file on disk: a project file or archive, a project folder (its
 /// manifest) or the index of a split project. Returns the project, how it was converted
 /// and whether it was an archive. A project folder read so is the one the caller saves
-/// next: its files count as read ([`peek_path`] reads one without that).
+/// next: its files count as read, its open cache is not written
+/// (`ProjectFolderStore::load_to_save`; [`peek_path`] reads one without that).
 pub fn read_path(path: &std::path::Path) -> Result<(Project, archive::Conversion, bool), String> {
     read(path, true)
 }
@@ -328,7 +330,7 @@ fn read(path: &std::path::Path, remember: bool) -> Result<(Project, archive::Con
     }
     if crate::store::layout::is_manifest(path) {
         let store = ProjectFolderStore::open(path)?;
-        let Loaded { project, conversion, .. } = if remember { store.load()? } else { store.peek()? };
+        let Loaded { project, conversion, .. } = if remember { store.load_to_save()? } else { store.peek()? };
         return Ok((project, conversion, false));
     }
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;

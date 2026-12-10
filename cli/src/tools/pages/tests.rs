@@ -203,3 +203,76 @@ fn reference_drawings_are_linked_reloaded_and_exported_in_their_coordinates() {
     std::fs::remove_file(&plan).unwrap();
     assert!(run(&mut s, "reload_reference_drawings", json!({})).unwrap()[0]["error"].is_string());
 }
+
+#[test]
+fn the_import_tools_of_pages_are_named_steps() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let dir = temp_dir("pages-steps");
+    let (dxf, dwg) = (dir.join("old drawing.dxf"), dir.join("old drawing.dwg"));
+    run(&mut s, "export", json!({ "format": "dxf", "page": "2", "path": dxf.to_str().unwrap() })).unwrap();
+    run(&mut s, "export", json!({ "format": "dwg", "page": "2", "path": dwg.to_str().unwrap() })).unwrap();
+    let r = one_step(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "after": "1" }), "import_dxf");
+    assert_eq!(r["description"], "old drawing");
+    let r = one_step(&mut s, "import_dwg", json!({ "path": dwg.to_str().unwrap(), "description": "Plant" }), "import_dwg");
+    assert_eq!(r["description"], "Plant");
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "after": "Nope" }));
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap(), "attributes": "broken" }));
+    std::fs::write(&dxf, "not a drawing").unwrap();
+    refused(&mut s, "import_dxf", json!({ "path": dxf.to_str().unwrap() }));
+
+    let file = dir.join("reviewed.pdf");
+    let body = "%PDF-1.4\n1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n\
+3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 841.89 595.28] /Annots [4 0 R] >>\nendobj\n\
+4 0 obj\n<< /Type /Annot /Subtype /Text /Rect [72 500 92 520] /Contents (Check fuse) /T (Anna) >>\nendobj\ntrailer\n<< /Root 1 0 R >>\n%%EOF\n";
+    std::fs::write(&file, body).unwrap();
+    let r = one_step(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap(), "author": "me" }), "import_pdf_comments");
+    assert_eq!(r["comments"], 1);
+    // The same comments again change nothing and make no step.
+    let steps = s.steps();
+    assert_eq!(run(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap() })).unwrap()["skipped"], 1);
+    assert_eq!(s.steps(), steps);
+    std::fs::write(&file, "no pdf").unwrap();
+    refused(&mut s, "import_pdf_comments", json!({ "path": file.to_str().unwrap() }));
+}
+
+#[test]
+fn a_dxf_coordinate_that_is_not_a_number_is_read_as_zero_and_does_not_stop_the_import() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let file = temp_dir("dxf-nan").join("nan.dxf");
+    std::fs::write(&file, "0
+SECTION
+2
+ENTITIES
+0
+LINE
+8
+0
+10
+nan
+20
+0
+11
+100
+21
+inf
+0
+LINE
+8
+0
+10
+0
+20
+0
+11
+50
+21
+50
+0
+ENDSEC
+0
+EOF
+").unwrap();
+    one_step(&mut s, "import_dxf", json!({ "path": file.to_str().unwrap() }), "import_dxf");
+}

@@ -51,6 +51,10 @@ impl App {
                 self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == v)
             }
         });
+        self.projects.keep_raised(&self.shell.windows);
+        if let Some(w) = self.focused_window {
+            self.projects.raise((w != crate::pane_windows::MAIN_WINDOW).then_some(w));
+        }
     }
 
     /// The title of a window of panes: the panes it shows.

@@ -55,6 +55,14 @@ fn the_four_scopes_hold_only_what_they_take() {
 }
 
 #[test]
+fn a_header_copy_keeps_the_standards_of_the_project() {
+    let mut prj = project();
+    prj.standards.order = vec!["acme".into()];
+    let header = copy(&prj, Scope::HeaderOnly);
+    assert_eq!(header.standards, prj.standards);
+}
+
+#[test]
 fn a_copy_without_any_page_left_has_an_empty_one() {
     let mut prj = Project::new_default();
     prj.pages[0].kind = PageKind::Report(ReportKind::DeviceList.into());

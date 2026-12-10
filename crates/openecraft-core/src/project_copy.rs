@@ -105,7 +105,7 @@ fn header(prj: &Project) -> Project {
         strips: _, plugs: _, plc_cards: _, plc: _, revisions: _, harnesses: _, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops: _, languages,
         wiring_marks: _, mounting_marks: _, preplanning: _, structures, page_templates, layers, default_layers, plot_table, workflow, baselines: _, review: _, inspection: _,
         electrical, grid, property_db, accept_properties_from_macros, field: _, subprojects: _, model_options, xref, check_settings, integration, clients, names: _,
-        stored_names: _, library_ids, property_rows, simulation: _, next_id, client, id_floor, symbol_cache: _, extra,
+        stored_names: _, library_ids, standards, property_rows, simulation: _, next_id, client, id_floor, symbol_cache: _, extra,
     } = prj;
     let mut out = Project {
         format: *format,
@@ -141,6 +141,7 @@ fn header(prj: &Project) -> Project {
         integration: integration.clone(),
         clients: clients.clone(),
         library_ids: library_ids.clone(),
+        standards: standards.clone(),
         // The values of the project's own properties; those of objects left out go with them.
         property_rows: property_rows.extract(|object| object == 0),
         next_id: *next_id,

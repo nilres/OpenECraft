@@ -11,6 +11,7 @@ use crate::ext::{Report, Slice};
 use crate::index::Index;
 use crate::model::forms::Forms;
 use crate::model::project_template::TemplateDefinition;
+use crate::model::standards::Standards;
 use crate::model::{Layout, Page, Project, Section};
 use crate::netlist::{Connection, Netlist};
 use crate::parts::Part;
@@ -25,7 +26,7 @@ use std::sync::{Arc, Mutex};
 /// [`crate::ext::Declared::areas`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Area {
-    /// The panel layout (`Project::layout`).
+    /// The panel layout (`Project::layout`), with the standards its macros resolve through (`Project::standards`).
     Layout,
     /// The parts of the project (`Project::parts`).
     Parts,
@@ -46,7 +47,7 @@ pub enum Area {
     Index,
     /// `Analysis::ends`: the wires ending at each connection point.
     Ends,
-    /// The title blocks and report forms (`Project::forms`), not part of [`Area::Rest`].
+    /// The title blocks, plot frames and report forms (`Project::forms`) with the standards the plot frames resolve through, not part of [`Area::Rest`].
     Forms,
     /// The project template: its parameters and formulas (`Project::template`), not part of [`Area::Rest`].
     Template,
@@ -143,10 +144,10 @@ impl<'a> Reader<'a> {
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
         for a in areas {
             match a {
-                Area::Layout => view.layout = self.prj.layout.clone(),
+                Area::Layout => (view.layout, view.standards) = (self.prj.layout.clone(), self.prj.standards.clone()),
                 Area::Parts => view.parts = self.prj.parts.clone(),
                 Area::Pages => (view.pages, view.sections) = (self.prj.pages.clone(), self.prj.sections.clone()),
-                Area::Forms => view.forms = self.prj.forms.clone(),
+                Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
                 Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends => {}
             }
@@ -235,7 +236,9 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
 /// The copies of what the declared reports or checks read, as they were last compared.
 #[derive(Clone, Default)]
 struct Copies {
-    layout: Option<Arc<Layout>>,
+    // The macros of the layout and the plot frames of the forms resolve through the standards
+    // (`Project::resolve_with`): they are compared with them.
+    layout: Option<Arc<(Layout, Standards)>>,
     parts: Option<Arc<Vec<Part>>>,
     pages: Option<Arc<Pages>>,
     rest: Option<Arc<Project>>,
@@ -244,7 +247,7 @@ struct Copies {
     connections: Option<Arc<Vec<Connection>>>,
     index: Option<Arc<Index>>,
     ends: Option<Arc<Ends>>,
-    forms: Option<Arc<Forms>>,
+    forms: Option<Arc<(Forms, Standards)>>,
     template: Option<Arc<TemplateDefinition>>,
 }
 
@@ -279,7 +282,7 @@ impl Areas {
                 continue;
             }
             let new = match area {
-                Area::Layout => keep(&mut c.layout, |l| *l == prj.layout, || prj.layout.clone()),
+                Area::Layout => keep(&mut c.layout, |(l, s)| *l == prj.layout && *s == prj.standards, || (prj.layout.clone(), prj.standards.clone())),
                 Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
                 Area::Pages => keep(&mut c.pages, |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
                 Area::Rest => {
@@ -287,7 +290,7 @@ impl Areas {
                     let same = c.rest.as_deref() == Some(&now);
                     keep(&mut c.rest, |_| same, || now)
                 }
-                Area::Forms => keep(&mut c.forms, |f| *f == prj.forms, || prj.forms.clone()),
+                Area::Forms => keep(&mut c.forms, |(f, s)| *f == prj.forms && *s == prj.standards, || (prj.forms.clone(), prj.standards.clone())),
                 Area::Template => keep(&mut c.template, |t| *t == prj.template, || prj.template.clone()),
                 Area::Netlist => keep(&mut c.netlist, |v| *v == an.netlist, || an.netlist.clone()),
                 Area::Open => keep(&mut c.open, |v| *v == an.open, || an.open.clone()),
