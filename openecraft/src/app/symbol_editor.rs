@@ -143,7 +143,9 @@ impl App {
                         }
                         let reserve = ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
                         canvas(ui, se, u, canvas_size(ui.available_size(), reserve));
-                        ui.weak(tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid"));
+                        // One line whatever the width, so that the room kept for it is the room it takes.
+                    let hint = tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid");
+                    ui.add(egui::Label::new(RichText::new(hint).weak()).truncate()).on_hover_text(hint);
                     });
                 }
             });

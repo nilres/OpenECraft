@@ -157,16 +157,60 @@ fn a_stale_target_is_refused_and_changes_nothing() {
     }
 }
 
-fn canvas_after_frame(width: f32, height: f32) -> egui::Vec2 {
+fn screen(width: f32, height: f32) -> egui::RawInput {
+    egui::RawInput { time: Some(0.0), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height))), ..Default::default() }
+}
+
+fn canvas_after_frame(width: f32, height: f32) -> egui::Rect {
     let (ctx, mut app) = app_with_symbols();
-    let input = egui::RawInput { time: Some(0.0), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height))), ..Default::default() };
-    ctx.run_ui(input, |ui| app.symbol_editor_pane(ui)).drop_without_applying_deltas();
+    ctx.run_ui(screen(width, height), |ui| app.symbol_editor_pane(ui)).drop_without_applying_deltas();
     app.symed.view
 }
 
 #[test]
 fn the_canvas_grows_with_the_window() {
-    let (small, large) = (canvas_after_frame(900.0, 600.0), canvas_after_frame(1800.0, 1200.0));
+    let (small, large) = (canvas_after_frame(900.0, 600.0).size(), canvas_after_frame(1800.0, 1200.0).size());
     assert!(large.x > small.x + 500.0 && large.y > small.y + 300.0, "{small:?} -> {large:?}");
     assert!(large.x > CANVAS.x && large.y > CANVAS.y);
+}
+
+#[test]
+fn the_canvas_leaves_the_properties_alone_in_a_narrow_pane() {
+    for width in [550.0, 700.0] {
+        let canvas = canvas_after_frame(width, 700.0);
+        assert!(canvas.max.x <= width - PROPS_WIDTH.1 + 0.5 || canvas.width() <= 1.0, "{width}: {canvas:?}");
+    }
+}
+
+#[test]
+fn a_floating_window_does_not_grow_by_itself() {
+    let (ctx, mut app) = app_with_symbols();
+    let mut sizes = Vec::new();
+    for i in 0..6 {
+        let mut input = screen(1400.0, 1000.0);
+        input.time = Some(f64::from(i) * 0.1);
+        let mut size = egui::Vec2::ZERO;
+        ctx.run_ui(input, |ui| {
+            let r = egui::Window::new("symbols").default_size([960.0, 640.0]).max_size([1300.0, 900.0]).show(ui.ctx(), |ui| app.symbol_editor_pane(ui));
+            size = r.map(|r| r.response.rect.size()).unwrap_or_default();
+        })
+        .drop_without_applying_deltas();
+        sizes.push(size);
+    }
+    assert!(sizes.windows(2).all(|w| (w[1] - w[0]).abs().max_elem() < 1.0), "{sizes:?}");
+}
+
+#[test]
+fn a_picture_symbol_is_fitted_to_the_canvas_that_was_drawn() {
+    let (ctx, mut app) = app_with_symbols();
+    ctx.run_ui(screen(1800.0, 1200.0), |ui| app.symbol_editor_pane(ui)).drop_without_applying_deltas();
+    let view = app.symed.view.size();
+    assert!(view.x > CANVAS.x * 2.0);
+    let svg = r#"<svg viewBox="0 0 20 10"><rect x="0" y="0" width="20" height="10" fill="none" stroke="black"/></svg>"#;
+    app.symbol_image_loaded(&ctx, "board.svg", svg.as_bytes());
+    let se = &app.symed;
+    let u = app.session.prj.symbols.iter().find(|u| se.sel.as_ref() == Some(&u.key)).expect("selected");
+    let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));
+    let (w, h) = ((b.max.x - b.min.x) * se.zoom, (b.max.y - b.min.y) * se.zoom);
+    assert!(w <= view.x && h <= view.y && (w > view.x / 2.0 || h > view.y / 2.0), "{w}x{h} in {view:?}");
 }

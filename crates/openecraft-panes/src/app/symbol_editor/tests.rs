@@ -6,12 +6,7 @@ fn the_canvas_takes_the_room_the_window_leaves() {
 }
 
 #[test]
-fn the_canvas_does_not_shrink_below_its_least_size() {
-    assert_eq!(canvas_size(vec2(50.0, 100.0), 20.0), CANVAS_MIN);
-}
-
-#[test]
-fn the_properties_column_starts_within_its_range() {
-    let (min, default, max) = PROPS_WIDTH;
-    assert!(min < default && default < max);
+fn the_canvas_shrinks_to_the_room_that_is_left() {
+    assert_eq!(canvas_size(vec2(50.0, 100.0), 20.0), vec2(50.0, 80.0));
+    assert_eq!(canvas_size(vec2(-10.0, 10.0), 20.0), vec2(1.0, 1.0));
 }

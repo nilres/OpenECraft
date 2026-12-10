@@ -67,26 +67,24 @@ pub struct SymbolEditor {
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
     pub pan: egui::Vec2,
-    /// Size of the canvas as it was drawn last (the window gives it all the room the properties leave).
-    pub view: egui::Vec2,
+    /// Where the canvas was drawn last: the room the symbol list, the properties, the tools and the hint leave
+    /// (`CANVAS` at the origin before the first frame).
+    pub view: egui::Rect,
 }
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: CANVAS }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO, view: egui::Rect::from_min_size(egui::Pos2::ZERO, CANVAS) }
     }
 }
 
 /// Size of the drawing canvas in pixels before it has been drawn.
 pub const CANVAS: egui::Vec2 = vec2(400.0, 340.0);
 
-/// The least the canvas shrinks to, in pixels.
-pub const CANVAS_MIN: egui::Vec2 = vec2(200.0, 160.0);
-
 /// The size of the canvas in the room `available` leaves, `reserve` pixels of height kept for what stands below it:
-/// all of it, but not less than `CANVAS_MIN`.
+/// all of it (never more, so that it does not cover the properties in a narrow pane).
 pub fn canvas_size(available: egui::Vec2, reserve: f32) -> egui::Vec2 {
-    vec2(available.x, available.y - reserve).max(CANVAS_MIN)
+    vec2(available.x, available.y - reserve).max(egui::Vec2::splat(1.0))
 }
 
 /// The width range of the properties column and the width it starts with, in pixels.
@@ -97,7 +95,8 @@ impl SymbolEditor {
     pub fn fit(&mut self, u: &UserSymbol) {
         let b = symbols::bounds_of(&u.prims, u.pins.iter().map(|pin| pin.pos));
         let (w, h) = (b.max.x - b.min.x, b.max.y - b.min.y);
-        self.zoom = (self.view.x * 0.8 / w.max(1.0)).min(self.view.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
+        let view = self.view.size();
+        self.zoom = (view.x * 0.8 / w.max(1.0)).min(view.y * 0.8 / h.max(1.0)).clamp(3.0, 60.0);
         self.pan = -vec2(b.min.x + b.max.x, b.min.y + b.max.y) * 0.5 * self.zoom;
     }
 
@@ -684,8 +683,8 @@ pub fn handles(se: &SymbolEditor, u: &UserSymbol, to_screen: impl Fn(P) -> Pos2)
 
 pub fn canvas(ui: &mut egui::Ui, se: &mut SymbolEditor, u: &mut UserSymbol, size: egui::Vec2) {
     let pal = Palette::new(ui.visuals().dark_mode);
-    se.view = size;
     let (resp, painter) = ui.allocate_painter(size, Sense::click_and_drag());
+    se.view = resp.rect;
     let rect = resp.rect;
     painter.rect_filled(rect, 4.0, pal.paper);
     let navigating = navigate(ui, se, &resp);
