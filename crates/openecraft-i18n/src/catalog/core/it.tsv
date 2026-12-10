@@ -57,6 +57,7 @@ Accuracy	Precisione
 Accuracy class	Classe di precisione
 Activate option {} first: it hides content of these pages	Attiva prima l'opzione {}: nasconde il contenuto di queste pagine
 Activate option {} in the subproject first	Attiva prima l'opzione {} nel sottoprogetto
+Activate option {} in the target project first	Attiva prima l'opzione {} nel progetto di destinazione
 Actuated by	Azionato da
 Actuation	Attuazione
 Actuator type	Tipo di attuatore
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Commutatore, azionato a rotella
 Check valve	Valvola di non ritorno
 Checked	Verificato
 Checked by	Verificato da
+Choose the objects to copy	Scegli gli oggetti da copiare
 Choose the pages of the subproject	Scegli le pagine del sottoprogetto
+Choose the pages to copy	Scegli le pagine da copiare
 Circuit breaker (single-line)	Interruttore automatico (unifilare)
 Circuit breaker 1-pole	Interruttore automatico 1 polo
 Circuit breaker 1-pole (NFPA)	Interruttore automatico unipolare (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra di rame {}:
 Copper bar {}: {} mm are too thick for {}	Barra di rame {}: {} mm sono troppo spessi per {}
 Copper bar {}: {} segments need {} bends	Barra di rame {}: {} tratti richiedono {} piegature
 Copper-bonded steel	Acciaio ramato
+Copy ({}) of the archive of {}	Copia ({}) dell'archivio del {}
+Copy ({}) of the archive of {}: {}	Copia ({}) dell'archivio del {}: {}
 Core {} occurs more than once on cable {}	L'anima {} compare più di una volta sul cavo {}
 Cores used	Anime utilizzate
 Cores × cross-section	Anime × sezione
@@ -563,10 +568,14 @@ Energy	Energia
 Energy limitation class	Classe di limitazione energetica
 Engineered	Progettato
 Engineering unit	Unità fisica
+Entire project	Progetto intero
+Entire project without reports	Progetto intero senza report
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Apparecchiature accessibili per esercizio, verifica e manutenzione
 Equipment and protective measures suit the external influences	Apparecchiature e misure di protezione adatte alle influenze esterne
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	I conduttori di terra delle apparecchiature devono essere verdi (NFPA 79, 13.2.2)
+Every page and all data of the project	Tutte le pagine e tutti i dati del progetto
+Every page but the report pages; the report blocks stay to generate them again	Tutte le pagine tranne le pagine di report; i blocchi di report restano per generarle di nuovo
 Excel workbook	Cartella di lavoro Excel
 Exhaust {} open to the atmosphere (no silencer)	Scarico {} aperto verso l'atmosfera (senza silenziatore)
 Explosion protection marking	Marcatura Ex
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Cablaggio {}: i
 Harnesses and cable accessories bound to the device of their tag	Cablaggi e accessori di cavo collegati al dispositivo della loro sigla
 Harnesses in 3D (SolidCraft)	Cablaggi in 3D (SolidCraft)
 Hazardous area zone	Zona Ex
+Header data and interactive pages	Dati di intestazione e pagine interattive
+Header data only	Solo dati di intestazione
 Heat exchanger	Scambiatore di calore
 Heater	Riscaldatore
 Heating (W)	Riscaldamento (W)
@@ -859,6 +870,7 @@ Isolating and switching devices in the right places	Dispositivi di sezionamento 
 Item	Elemento
 Item ID	ID elemento
 Items	Elementi
+Items from standards further down the list	Elementi di norme più in basso nell'elenco
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Ponticelli
@@ -1122,7 +1134,6 @@ No known column in the header row	Nessuna colonna nota nella riga di intestazion
 No layer {}	Nessun livello {}
 No option {}	Nessuna opzione {}
 No page or page item with id {}	Nessuna pagina o elemento di pagina con ID {}
-No page with id {}	Nessuna pagina con ID {}
 No pin {} on plug {}	Nessun pin {} sul connettore {}
 No plugs	Nessun connettore
 No reference drawing {} on the page	Nessun disegno di riferimento {} nella pagina
@@ -1181,6 +1192,7 @@ Number of switch positions	Numero di posizioni di commutazione
 Number of symbols	Numero di simboli
 Numbers (1, 2, 3)	Numeri (1, 2, 3)
 OK, Not OK or Not applicable	OK, Non conforme o Non applicabile
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Gli oggetti vengono copiati solo su una pagina di schema, panoramica o grafica; la pagina {} non è nessuna di queste
 Ohm	Ohm
 Ohmmeter	Ohmmetro
 Oil resistant	Resistente all'olio
@@ -1285,7 +1297,6 @@ Page designation	Designazione della pagina
 Page designation (=A1+CAB1&EFS)	Designazione della pagina (=A1+CAB1&EFS)
 Page name	Nome della pagina
 Page name as shown by list_pages (default: all pages)	Nome della pagina come mostrato da list_pages (predefinito: tutte le pagine)
-Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
 Page number	Numero pagina
 Page order	Ordine delle pagine
 Page property of the property database (by key)	Proprietà di pagina del database delle proprietà (tramite la chiave)
@@ -1293,10 +1304,12 @@ Page structure (=A1+CAB1)	Struttura pagina (=A1+CAB1)
 Page {} has no single-line symbols	La pagina {} non ha simboli unifilari
 Page {} is locked	La pagina {} è bloccata
 Page {} is out in subproject {}: insert or discard the subproject first	La pagina {} è fuori nel sottoprogetto {}: reinserisci o scarta prima il sottoprogetto
+Page {} is released: it cannot be changed	La pagina {} è rilasciata: non può essere modificata
 Page {} is released: unlock it to rename its devices	La pagina {} è rilasciata: sbloccala per rinominarne i dispositivi
 Page {} shows an enclosure that no longer exists	La pagina {} mostra un armadio che non esiste più
 Page {}: its enclosure no longer exists	Pagina {}: il relativo armadio non esiste più
 Page {}: mounting layout pages stay in the main project	Pagina {}: le pagine del layout di montaggio restano nel progetto principale
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: le pagine del layout del quadro e degli edifici restano nel loro progetto
 Page {}: unknown symbol {}	Pagina {}: simbolo sconosciuto {}
 Pages of subproject {} cannot be taken out again	Le pagine del sottoprogetto {} non possono essere estratte di nuovo
 Panel 1	Quadro 1
@@ -1317,6 +1330,7 @@ Part description	Descrizione articolo
 Part differs	Articolo diverso
 Part note	Nota articolo
 Part numbers	Codici articolo
+Part numbers that differ only in case	Codici articolo che differiscono solo per maiuscole e minuscole
 Part {} is {} in the PLM system (used by {})	L'articolo {} è {} nel sistema PLM (utilizzato da {})
 Partial	Parziale
 Partition {}	Divisorio {}
@@ -1357,6 +1371,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plastica
 Plastic enclosure	Custodia in plastica
 Plate {}	Piastra {}
+Plot frame {} comes from standard {}, further down the list than {}	La cornice di stampa {} viene dalla norma {}, più in basso nell'elenco di {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connettori con i loro articoli: un sensore su M12 e una valvola su M8, un ventilatore e il suo termostato su connettori aviazione GX16 e GX12, un cicalino su un D-sub 9 e un pannello operatore su un cavo piatto tra due connettori IDC; la finestra dei connettori mostra la piedinatura di ogni connettore sulle sue facce di accoppiamento con i colori dei fili e dei conduttori.
 Plug data of {} without pins	Dati del connettore di {} senza pin
 Plug female socket	Pin connettore femmina
@@ -1449,6 +1464,7 @@ Program default	Predefinito del programma
 Project description	Descrizione progetto
 Project description on one line	Descrizione progetto su una riga
 Project number	Numero di progetto
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Proprietà del progetto, impostazioni, moduli, simboli e articoli; una pagina vuota, nessun dispositivo né cavo
 Project property of the property database (by key)	Proprietà di progetto del database delle proprietà (tramite la chiave)
 Project revision	Revisione progetto
 Project symbols	Simboli del progetto
@@ -1867,6 +1883,7 @@ Termination (from)	Terminazione (da)
 Termination (to)	Terminazione (a)
 Text file	File di testo
 Texts of symbols that show a parameter of the placed symbol	Testi di simboli che mostrano un parametro del simbolo posizionato
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La macro 3D {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The DXF file contains nothing that can be imported	Il file DXF non contiene nulla che possa essere importato
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Il documento FreeCAD non contiene dispositivi di OpenECraft (oggetti con la proprietà OEC_Tag)
 The KiCad symbol library has no symbols	La libreria di simboli KiCad non contiene simboli
@@ -1925,10 +1942,15 @@ The operation journal stopped: its lines are not written	Il giornale delle opera
 The option needs a name	L'opzione richiede un nome
 The page needs a number	La pagina richiede un numero
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	La pagina di {} è piena: il deviatore successivo del suo circuito deve essere disegnato sulla stessa pagina
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Il modello di pagina {} viene dalla norma {}: per modificare quello del progetto, rimuovilo dalla norma o togli la norma dall'elenco
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Le pagine disegnate a mano con i loro dispositivi; nessuna pagina di report, schema di foratura o vista del modello
 The pages were changed after the submission; submit the revision again	Le pagine sono state modificate dopo l'invio; invia di nuovo la revisione
+The part numbers {} differ only in case	I codici articolo {} differiscono solo per maiuscole e minuscole
 The plot boundary crosses itself	Il confine del lotto si interseca
 The plot boundary encloses no area	Il confine del lotto non racchiude alcuna superficie
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Il confine del lotto non è un poligono: si interseca o ha meno di tre vertici
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La cornice di stampa {} viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	La tabella degli stili di stampa viene dalla norma {}: per modificare quella del progetto, rimuovila dalla norma o togli la norma dall'elenco
 The project cannot be written as files: {}	Il progetto non può essere scritto come file: {}
 The project file {} is missing	Il file di progetto {} è mancante
 The project folder holds a backup of {}: {}	La cartella del progetto contiene un backup del {}: {}
@@ -1936,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	La cartel
 The project has no panel layout	Il progetto non ha un layout del quadro
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Il progetto è nel formato di file {}, scritto da una versione più recente di OpenECraft; questa versione ({}) apre i formati di file fino a {}. Aggiorna OpenECraft per aprirlo.
 The project is in the older file format {}: upgrade it first	Il progetto è nel vecchio formato di file {}: convertilo prima
+The project name must not contain these characters: {}	Il nome del progetto non deve contenere questi caratteri: {}
+The project name must not end in a dot or a space	Il nome del progetto non deve terminare con un punto o uno spazio
+The project name must not start with a dot	Il nome del progetto non deve iniziare con un punto
 The project was written by a newer version (file layout {})	Il progetto è stato scritto da una versione più recente (struttura dei file {})
 The property needs a name	La proprietà richiede un nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	La misura di protezione è SELV, PELV, separazione elettrica o nessuna, non {}
@@ -2065,6 +2090,7 @@ Unexpected {}	Inatteso: {}
 Unit of measurement	Unità di misura
 Unit price	Prezzo unitario
 Unknown cable {}	Cavo sconosciuto {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Ambito di copia {} sconosciuto: indicare full, without_reports, header o interactive
 Unknown function {}	Funzione sconosciuta {}
 Unknown function {} in the formula	Funzione {} sconosciuta nella formula
 Unknown job {}	Commessa sconosciuta {}
@@ -2290,6 +2316,7 @@ yellow	giallo
 {} does not take these values	{} non accetta questi valori
 {} does not take {} and {}	{} non accetta {} e {}
 {} duplicate ids renumbered	{} ID duplicati rinumerati
+{} exists already: nothing was written over	{} esiste già: non è stato sovrascritto nulla
 {} expected at the end of the program	{} è atteso alla fine del programma
 {} expected instead of {}	{} è atteso al posto di {}
 {} fits none of the parts of {}	{} non è compatibile con nessun articolo di {}
@@ -2314,6 +2341,7 @@ yellow	giallo
 {} is a built-in property	{} è una proprietà predefinita
 {} is a built-in scheme	{} è uno schema predefinito
 {} is a busbar machine and makes no sheets	{} è una macchina per la lavorazione delle barre e non produce lamiere
+{} is a name the file system keeps for a device	{} è un nome che il file system riserva a un dispositivo
 {} is above the last step	{} è oltre l'ultimo gradino
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} è nella radice di un'unità: accanto non si può conservare alcuna copia dell'originale; sposta prima il progetto in una cartella propria
 {} is damaged: {}	{} è danneggiato: {}

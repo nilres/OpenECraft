@@ -140,8 +140,8 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
 
 #[test]
 fn a_project_of_a_newer_format_is_not_opened() {
-    use openecraft_core::model::FORMAT;
-    let newer = FORMAT + 1;
+    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
+    let newer = NEWEST_FORMAT + 1;
     let refused = |err: Option<String>| {
         let err = err.expect("refused");
         assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
@@ -247,10 +247,10 @@ fn a_browser_save_beside_an_index_another_program_rewrote_is_refused() {
 
 #[test]
 fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
-    use openecraft_core::model::FORMAT;
+    use openecraft_core::model::{FORMAT, NEWEST_FORMAT};
     let dir = temp_dir("io-save-newer");
     let file = dir.join("plant.oec");
-    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", FORMAT + 1), 1);
+    let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     std::fs::write(&file, &newer).unwrap();
     let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");
@@ -346,4 +346,34 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
     assert!(join(&after).unwrap().0 == edited);
     // No graphics file beside an index of layout 3.
     assert!(after[INDEX] == new[INDEX]);
+}
+
+#[test]
+fn a_name_typed_without_extension_gets_the_one_of_the_filter() {
+    assert_eq!(with_ext("/home/u/Plant B", "oecproj"), std::path::Path::new("/home/u/Plant B.oecproj").display().to_string());
+    assert_eq!(with_ext("/home/u/Plant.oecp", "oecproj"), "/home/u/Plant.oecp");
+    // A dot in a name is no extension; a project extension in any case is.
+    assert_eq!(with_ext("/home/u/Line 4.2", "oecproj"), "/home/u/Line 4.2.oecproj");
+    assert_eq!(with_ext("/home/u/Line 4.1 copy", "oec"), "/home/u/Line 4.1 copy.oec");
+    assert_eq!(with_ext("/home/u/Plant v2.1", "oec"), "/home/u/Plant v2.1.oec");
+    assert_eq!(with_ext("/home/u/PLANT.OEC", "oecproj"), "/home/u/PLANT.OEC");
+}
+
+#[test]
+fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
+    let dir = temp_dir("io-cache");
+    let manifest = dir.join("plant").join("Plant.oecproj");
+    ProjectFolder::create_at(&manifest, &demo_project()).unwrap();
+    let cache = dir.join("plant").join(openecraft_core::store::cache::DIR);
+    let name = manifest.display().to_string();
+    let ctx = openecraft_core::store::cache::Context::new(b"the user's secret", "test build");
+    openecraft_core::store::layout::with_open_cache(ctx, || {
+        // A comparison, a project template, a subproject: only read.
+        let (back, _, archive) = read_project(&name, b"").unwrap();
+        assert!(back.pages.len() == demo_project().pages.len() && !archive);
+        assert!(!cache.exists(), "a folder only read keeps no open cache");
+        // Opened to edit: the open writes it.
+        open_project(&name, b"").unwrap();
+        assert!(cache.is_dir(), "an open to edit writes the open cache");
+    });
 }

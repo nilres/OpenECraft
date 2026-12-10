@@ -184,6 +184,7 @@ Download	Scarica
 Download the report as an Excel workbook	Scarica il rapporto come cartella di lavoro Excel
 Downloading {}…	Download di {}…
 Drag to turn the model	Trascina per ruotare il modello
+Drawing	Disegno
 Drawings	Disegni
 EMC clearance	Distanza EMC
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal e altri nomi sono marchi dei rispettivi proprietari. OpenECraft è un progetto indipendente.
@@ -396,12 +397,14 @@ No circuits found	Nessun circuito trovato
 No connection point {}	Nessun punto di connessione {}
 No device {}	Nessun dispositivo {}
 No enclosure {}	Nessun armadio {}
+No fixing {}	Nessun fissaggio {}
 No item with id {}	Nessun elemento con ID {}
 No items to save in {}	Nessun elemento da salvare in {}
 No labeling scheme named {}	Nessuno schema di marcatura denominato {}
 No machine {}	Nessuna macchina {}
 No macro named {}	Nessuna macro denominata {}
 No page named {}	Nessuna pagina denominata {}
+No page with id {}	Nessuna pagina con ID {}
 No page {}	Nessuna pagina {}
 No part {}	Nessun articolo {}
 No part {} in the project	Nessun articolo {} nel progetto
@@ -409,9 +412,11 @@ No parts found	Nessun articolo trovato
 No planned device {}	Nessun dispositivo pianificato {}
 No plug {}	Nessun connettore {}
 No project is open: use open_project or new_project first	Nessun progetto aperto: usa prima open_project o new_project
+No protection {}	Nessuna protezione {}
 No protective measure of its own	Nessuna misura di protezione propria
 No report block named {}	Nessun blocco di report denominato {}
 No report block {}	Nessun blocco di report {}
+No rule {}	Nessuna regola {}
 No scenario named {}	Nessuno scenario denominato {}
 No segment {}	Nessun segmento {}
 No station {}	Nessuna stazione {}
@@ -425,6 +430,7 @@ No symbol with id {}	Nessun simbolo con ID {}
 No terminal {} on strip {}	Nessun morsetto {} sulla morsettiera {}
 No title block of the project named {}	Nessun cartiglio del progetto di nome {}
 No user defined property {}	Nessuna proprietà definita dall'utente {}
+No wire with id {}	Nessun conduttore con ID {}
 Nominal size	Diametro nominale
 None	Nessuno
 Not OK	Non OK
@@ -478,6 +484,7 @@ Packaging quantity	Unità di imballaggio
 Page	Pagina
 Page description	Descrizione pagina
 Page name as shown by list_pages	Nome pagina come mostrato da list_pages
+Page name {} is used more than once: cross references are ambiguous	Il nome di pagina {} è usato più volte: i riferimenti incrociati sono ambigui
 Page names, separated by ','	Nomi delle pagine, separati da ','
 Page properties	Proprietà pagina
 Page templates	Modelli di pagina
@@ -587,6 +594,7 @@ Reason for the test	Motivo della verifica
 Rectangle	Rettangolo
 Rectangular	Rettangolare
 Redo	Ripeti
+Reference drawings	Disegni di riferimento
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Riferimenti (J1) o prefissi di riferimento (J) dei componenti i cui pin diventano punti di connessione, separati da virgole (predefinito: i connettori)
 Refresh	Aggiorna
 Register entry	Iscrizione al registro
@@ -693,6 +701,7 @@ Sort by	Ordina per
 Source	Fonte
 Stand-offs	Distanziali
 Standard	Norma
+Standards	Norme
 Start	Inizio
 Start page	Pagina iniziale
 Started	Avviato
@@ -746,6 +755,7 @@ The plugin Project management is switched off	Il plugin Gestione progetti è dis
 The plugin Sheets is switched off	Il plugin Fogli è disattivato
 The project changed: the simulation starts at rest again	Il progetto è cambiato: la simulazione riparte a riposo
 The project has no circuits fed from the mains	Il progetto non ha circuiti alimentati dalla rete
+The project name is empty	Il nome del progetto è vuoto
 The reference drawing {} has no linked file	Il disegno di riferimento {} non ha un file collegato
 The scheme needs a name	Lo schema richiede un nome
 The sign-in was cancelled	L'accesso è stato annullato
@@ -779,6 +789,7 @@ Unknown field: {}	Campo sconosciuto: {}
 Unknown format: {}	Formato sconosciuto: {}
 Unknown function definition: {}	Definizione di funzione sconosciuta: {}
 Unknown language: {}	Lingua sconosciuta: {}
+Unknown node: {}	Nodo sconosciuto: {}
 Unknown option {}	Opzione sconosciuta {}
 Unknown parameter: {}	Parametro sconosciuto: {}
 Unknown part: {}	Articolo sconosciuto: {}
@@ -787,6 +798,7 @@ Unknown report scheme: {}	Schema di report sconosciuto: {}
 Unknown report: {}	Report sconosciuto: {}
 Unknown scheme: {}	Schema sconosciuto: {}
 Unknown segment	Segmento sconosciuto
+Unknown segment: {}	Tratto sconosciuto: {}
 Unknown setting: {}	Impostazione sconosciuta: {}
 Unknown symbol {}	Simbolo sconosciuto {}
 Unknown symbol: {}	Simbolo sconosciuto: {}

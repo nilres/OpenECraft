@@ -31,8 +31,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // 111: the file tools (`fmt`, `show_file`, `find_device`) read the files of a project on
     // disk, which a plugin command never sees; 112: `set_setting_level` writes a settings
     // file of this computer; 113: `resolve_client_clash` reads the other side of a merge
-    // from git and the record of this computer.
-    assert!(all().count() <= 113, "the project commands are plugin commands: {}", all().count());
+    // from git and the record of this computer; 114: `copy_pages_from_project` reads
+    // another project file; 115: `copy_project` reads and writes project files on disk.
+    assert!(all().count() <= 115, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -142,4 +143,20 @@ fn tools_that_only_read_are_tools_and_leave_the_project_as_it_is() {
         }
     }
     assert!(ran > 40, "{ran}");
+}
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = crate::testing::new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
 }

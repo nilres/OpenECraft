@@ -1,6 +1,7 @@
 # English<TAB>Русский – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(только сервер MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Идёт слияние, rebase или cherry-pick: сначала прервите его (git merge --abort, git rebase --abort или git cherry-pick --abort), затем выполните resolve_client_clash
+A name is given to the copy of one project only	Имя задаётся только копии одного проекта
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Идёт squash-слияние, revert или есть ещё не слитые файлы: сначала отмените это (git reset --merge или git revert --abort), затем выполните resolve_client_clash
 A template needs a name	Шаблону нужно имя
 Access token for changes	Маркер доступа для изменений
@@ -46,6 +47,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Подключается к Autodesk Vault (Vault Data API, Vault Professional 2025.2 или новее): выполняет вход с учётной записью Vault или использует маркер доступа и показывает подключение
 Convert the archive with convert_project first	Сначала преобразуйте архив с помощью convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Преобразует проект в текущий формат файла или в другую форму хранения: файл проекта, разделённый проект (папка для системы контроля версий) или архив
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Копирует листы другого файла проекта в этот проект с новыми идентификаторами, отрисовывая их по стандарту этого проекта: символы, изделия, рамки, основные надписи, схемы отчётов и слои с тем же именем остаются этого проекта; копируются только недостающие. Листы компоновки шкафа и зданий, выбранные по структуре, пропускаются
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Копирует проекты в папку, весь проект или его часть (scope); без files копируется открытый проект
 Creates a new project (optionally the demo project) and saves it if a path is given	Создаёт новый проект (при желании – демонстрационный) и сохраняет его, если указан путь
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Создаёт или изменяет каталог на сервере изделий (ID, имя, производитель, версия, описание)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Создаёт или изменяет блок отчёта (листы отчёта, создаваемые вместе, например одна схема клемм на колодку)
@@ -57,6 +60,7 @@ DWG file	Файл DWG
 DXF file	Файл DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro или Other (по умолчанию: по имени файла)
 Date for the exchange log	Дата для журнала обмена
+Date of the project	Дата проекта
 Defines, changes or deletes a role of the parts server (administrators only)	Определяет, изменяет или удаляет роль сервера изделий (только администраторы)
 Delete the role	Удалить роль
 Deletes a catalog without parts from the parts server	Удаляет каталог без изделий с сервера изделий
@@ -92,6 +96,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Ищет элементы Vault для изделий проекта (по номеру элемента или свойству Part Number) и выводит изменения ID позиции, ревизии и состояния жизненного цикла; с apply они принимаются
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Находит файлы и строки устройства: полное обозначение, например =PLANT+CAB1-K1, или обозначение без структуры, например -K1, для каждого устройства с этим именем
 Folder id (default root)	ID папки (по умолчанию root)
+Folder the copies go into	Папка, в которую помещаются копии
 Folder with project files	Папка с файлами проектов
 Folder with project files (instead of a database; default: the current folder)	Папка с файлами проектов (вместо базы данных; по умолчанию: текущая папка)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Форма: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (схемы клемм и кабелей в виде чертежей), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -103,6 +108,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	Ревизия git другой стороны (по умолчанию: upstream-ветка текущей)
 Give a device tag	Укажите обозначение устройства
 Give either template or path	Укажите либо template, либо path
+Give the folder the copies go into	Укажите папку, в которую помещаются копии
 Give the project (path) or its files (files)	Укажите проект (path) или его файлы (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Назначает пользователю или группе роль для производителя (области) сервера изделий, с deny отнимает её права, с revoke удаляет назначения (только администраторы)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Создаваемые группы, подстановочные знаки разрешены (-X*, -W1); пусто: все
@@ -153,6 +159,7 @@ Maximum number of hits (default 50)	Максимальное число резу
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Объединяет две версии файла разделённого проекта запись за записью (драйвер слияния git): результат заменяет файл этой стороны; там, где стороны различаются, остаются её значения, а команда завершается с ошибкой
 Name of a built-in template (list_structure_templates)	Имя встроенного шаблона (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Имя шаблона (list_project_templates) или файл шаблона
+Name of the copy and its file (one project only), without the characters file systems refuse	Имя копии и её файла (только один проект), без символов, которые не принимают файловые системы
 Name of the importer (default: chosen by the extension)	Имя импортёра (по умолчанию: выбирается по расширению)
 Name of the knowledge vault (default Vault)	Имя хранилища (по умолчанию Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Имя выбираемой системы; none = буквы символов, без проверки
@@ -196,6 +203,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Файл PDF с комментариями
 PNG or JPEG file kept in the title block (default: the project logo)	Файл PNG или JPEG, хранящийся в основной надписи (по умолчанию: логотип проекта)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Файл PNG или JPEG логотипа проекта (титульный лист, основные надписи); пустое значение удаляет его
+Page after which the copies are inserted (default: at the end)	Лист, после которого вставляются копии (по умолчанию: в конце)
 Page of the export	Лист экспорта
 Page {} has no embedded document	У листа {} нет встроенного документа
 Pages whose structure starts with this, e.g. =A1+CAB1	Листы, структура которых начинается с этого, например =A1+CAB1
@@ -215,7 +223,9 @@ Project database file (JSON)	Файл базы данных проектов (JS
 Project database file (JSON) to update	Обновляемый файл базы данных проектов (JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Файл проекта (.oec), папка проекта (.oecproj), индекс разделённого проекта (.oecp) или архив (.oecz)
 Project file that gets the pages	Файл проекта, который получает листы
+Project file to copy from	Файл проекта, из которого копировать
 Project file to write (default: the file itself; archives: next to it as .oec)	Записываемый файл проекта (по умолчанию: сам файл; архивы: рядом с ним как .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Файлы проектов, папки проектов, разделённые проекты или архивы для копирования через ';'
 Project files, separated by ';'	Файлы проектов через ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Папка проекта, её файл .oecproj или индекс разделённого проекта (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Папка проекта, её файл .oecproj или индекс разделённого проекта (.oecp): все его файлы
@@ -294,6 +304,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Заменяемый текст
 Text to search for	Искомый текст
 The catalog needs a name	Для каталога требуется имя
+The change could not be made an undo step and was not made	Изменение не удалось сделать шагом отмены, и оно не выполнено
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм
@@ -328,8 +339,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Задаваемые значения (имя: значение; пустое значение удаляет свойство)
 Variant (default A): another variant of a macro of this name	Вариант (по умолчанию A): ещё один вариант макроса с этим именем
 Vault user name (signs in)	Имя пользователя Vault (выполняет вход)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Что содержит копия: full (по умолчанию), without_reports, header (только данные заголовка) или interactive (данные заголовка и интерактивные листы)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Что записывается: oec (файл проекта), oecproj (папка проекта в собственной папке), oecp (разделённый проект в собственной папке) или oecz (архив); по умолчанию: по расширению выходного файла
+Who creates the project (Created by)	Кто создаёт проект (Создал)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Вычисляет значения шаблона проекта для заданных параметров (номинальный ток, диапазоны уставок, изделия), не создавая проект
 Write the table as CSV to this file	Записать таблицу в этот файл в формате CSV
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Ничего не записывает: перечисляет файлы не в канонической форме и завершается с ошибкой, если они есть

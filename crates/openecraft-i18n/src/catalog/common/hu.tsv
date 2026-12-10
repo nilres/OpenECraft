@@ -184,6 +184,7 @@ Download	Letöltés
 Download the report as an Excel workbook	A jegyzőkönyv letöltése Excel-munkafüzetként
 Downloading {}…	{} letöltése…
 Drag to turn the model	Húzással forgathatja a modellt
+Drawing	Rajz
 Drawings	Rajzok
 EMC clearance	EMC-távolság
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
@@ -396,12 +397,14 @@ No circuits found	Nem található áramkör
 No connection point {}	Nincs {} csatlakozási pont
 No device {}	Nincs {} készülék
 No enclosure {}	Nincs {} szekrény
+No fixing {}	Nincs rögzítés: {}
 No item with id {}	Nincs {} azonosítójú elem
 No items to save in {}	Nincs menthető elem itt: {}
 No labeling scheme named {}	Nincs ilyen nevű feliratozási séma: {}
 No machine {}	Nincs ilyen gép: {}
 No macro named {}	Nincs {} nevű makró
 No page named {}	Nincs {} nevű oldal
+No page with id {}	Nincs {} azonosítójú oldal
 No page {}	Nincs ilyen oldal: {}
 No part {}	Nincs {} alkatrész
 No part {} in the project	Nincs {} alkatrész a projektben
@@ -409,9 +412,11 @@ No parts found	Nem található alkatrész
 No planned device {}	Nincs ilyen tervezett készülék: {}
 No plug {}	Nincs {} csatlakozódugó
 No project is open: use open_project or new_project first	Nincs megnyitott projekt: először használja az open_project vagy a new_project parancsot
+No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No rule {}	Nincs {} szabály
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
 No station {}	Nincs {} állomás
@@ -425,6 +430,7 @@ No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
+No wire with id {}	Nincs {} azonosítójú vezeték
 Nominal size	Névleges méret
 None	Nincs
 Not OK	Nem OK
@@ -478,6 +484,7 @@ Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
+Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
 Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
 Page templates	Oldalsablonok
@@ -587,6 +594,7 @@ Reason for the test	A vizsgálat oka
 Rectangle	Téglalap
 Rectangular	Téglalap alakú
 Redo	Mégis
+Reference drawings	Referenciarajzok
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Azon alkatrészek referenciái (J1) vagy referencia-előtagjai (J), amelyek érintkezői csatlakozási pontokká válnak, vesszővel elválasztva (alapértelmezett: a csatlakozók)
 Refresh	Frissítés
 Register entry	Cégjegyzékszám
@@ -693,6 +701,7 @@ Sort by	Rendezés
 Source	Forrás
 Stand-offs	Távtartók
 Standard	Szabvány
+Standards	Szabványok
 Start	Kezdés
 Start page	Kezdőlap
 Started	Elkezdve
@@ -746,6 +755,7 @@ The plugin Project management is switched off	A Projektkezelés bővítmény ki 
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The project name is empty	A projekt neve üres
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The scheme needs a name	A sémához név szükséges
 The sign-in was cancelled	A bejelentkezés megszakadt
@@ -779,6 +789,7 @@ Unknown field: {}	Ismeretlen mező: {}
 Unknown format: {}	Ismeretlen formátum: {}
 Unknown function definition: {}	Ismeretlen funkciódefiníció: {}
 Unknown language: {}	Ismeretlen nyelv: {}
+Unknown node: {}	Ismeretlen csomópont: {}
 Unknown option {}	Ismeretlen opció: {}
 Unknown parameter: {}	Ismeretlen paraméter: {}
 Unknown part: {}	Ismeretlen alkatrész: {}
@@ -787,6 +798,7 @@ Unknown report scheme: {}	Ismeretlen kimutatásséma: {}
 Unknown report: {}	Ismeretlen kimutatás: {}
 Unknown scheme: {}	Ismeretlen séma: {}
 Unknown segment	Ismeretlen szegmens
+Unknown segment: {}	Ismeretlen szakasz: {}
 Unknown setting: {}	Ismeretlen beállítás: {}
 Unknown symbol {}	Ismeretlen szimbólum: {}
 Unknown symbol: {}	Ismeretlen szimbólum: {}

@@ -21,8 +21,11 @@ concurrency:
 # the versions of cargo-about and trunk are pinned, cargo runs with --locked.
 #
 # The programs are compiled once per platform (build-windows, build-linux, build-macos)
-# and the web pages once (web); the packages and the Docker images are made from those
-# builds, while the tests run beside them (test). docs/releasing.md shows the jobs.
+# and the web pages once (web), with the commit as their build ID (OPENECRAFT_BUILD_ID,
+# which keys the open cache of a project folder: crates/openecraft-core/src/store/cache.rs;
+# the tests and the benchmark run without one, as a build from source does); the packages
+# and the Docker images are made from those builds, while the tests run beside them (test).
+# docs/releasing.md shows the jobs.
 jobs:
   # Tests and clippy in the debug profile, on every platform.
   test:
@@ -71,6 +74,8 @@ jobs:
   # The release programs with a static C runtime, for the setup and the MCP bundle.
   build-windows:
     runs-on: windows-2025
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
@@ -93,6 +98,7 @@ jobs:
     container: debian:bookworm
     env:
       DEBIAN_FRONTEND: noninteractive
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - name: Build dependencies
         run: |
@@ -121,6 +127,8 @@ jobs:
   build-macos:
     if: ${{ github.repository_owner == 'nilres' || github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/') }}
     runs-on: macos-15
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
@@ -186,6 +194,7 @@ jobs:
     container: debian:bookworm
     env:
       DEBIAN_FRONTEND: noninteractive
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - name: Build dependencies
         run: |
@@ -324,6 +333,8 @@ jobs:
   # relative addresses for the folder /editor/ of the website's image.
   web:
     runs-on: ubuntu-24.04
+    env:
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@1.97.0
@@ -380,6 +391,7 @@ jobs:
       packages: write
     env:
       PUSH: ${{ github.event_name != 'pull_request' && (github.ref == 'refs/heads/master' || startsWith(github.ref, 'refs/tags/v')) }}
+      OPENECRAFT_BUILD_ID: ${{ github.sha }}
     steps:
       - uses: actions/checkout@v7
       # The folder that replaces the stages build, web-compressed and website-build of
@@ -505,7 +517,7 @@ jobs:
           bash installer/docker/check-server.sh parts openecraft-parts-server:ci
           bash installer/docker/check-server.sh project openecraft-project-server:ci
       - name: Start the web editor
-        run: bash installer/docker/check-editor-web.sh openecraft-web:ci
+        run: bash installer/docker/check-editor-web.sh openecraft-web:ci 8080 "$OPENECRAFT_BUILD_ID"
       - name: Start the website
         run: bash installer/docker/check-website.sh openecraft-website:ci
       - uses: docker/build-push-action@v7

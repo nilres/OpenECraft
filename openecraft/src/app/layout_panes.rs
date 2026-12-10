@@ -78,6 +78,9 @@ impl App {
         if let Some(drop) = self.panel_ui.fetch_part.take() {
             self.fetch_enclosure(ctx, drop);
         }
+        if let Some(drop) = self.panel_ui.drop_enclosure.take() {
+            self.drop_enclosure(ctx, drop);
+        }
         self.pv_properties(ctx);
         self.earthing_properties(ctx);
         if std::mem::take(&mut self.mounting_ui.export) {

@@ -57,6 +57,7 @@ Accuracy	Nauwkeurigheid
 Accuracy class	Nauwkeurigheidsklasse
 Activate option {} first: it hides content of these pages	Activeer eerst optie {}: deze verbergt inhoud van deze pagina's
 Activate option {} in the subproject first	Activeer eerst optie {} in het deelproject
+Activate option {} in the target project first	Activeer eerst optie {} in het doelproject
 Actuated by	Bediend door
 Actuation	Bediening
 Actuator type	Type bedieningselement
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Omschakelaar, rolbediend
 Check valve	Terugslagklep
 Checked	Gecontroleerd
 Checked by	Gecontroleerd door
+Choose the objects to copy	Kies de objecten om te kopiëren
 Choose the pages of the subproject	Kies de pagina's van het deelproject
+Choose the pages to copy	Kies de pagina's om te kopiëren
 Circuit breaker (single-line)	Vermogensschakelaar (eenlijnig)
 Circuit breaker 1-pole	Installatieautomaat 1-polig
 Circuit breaker 1-pole (NFPA)	Installatieautomaat 1-polig (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Koperrail {}: {} 
 Copper bar {}: {} mm are too thick for {}	Koperrail {}: {} mm is te dik voor {}
 Copper bar {}: {} segments need {} bends	Koperrail {}: {} segmenten hebben {} buigingen nodig
 Copper-bonded steel	Verkoperd staal
+Copy ({}) of the archive of {}	Kopie ({}) van het archief van {}
+Copy ({}) of the archive of {}: {}	Kopie ({}) van het archief van {}: {}
 Core {} occurs more than once on cable {}	Ader {} komt meer dan eens voor op kabel {}
 Cores used	Gebruikte aders
 Cores × cross-section	Aders × doorsnede
@@ -563,10 +568,14 @@ Energy	Energie
 Energy limitation class	Energiebegrenzingsklasse
 Engineered	Ge-engineerd
 Engineering unit	Fysische eenheid
+Entire project	Volledig project
+Entire project without reports	Volledig project zonder rapporten
 Environment	Omgeving
 Equipment accessible for operation, inspection and maintenance	Materieel toegankelijk voor bediening, inspectie en onderhoud
 Equipment and protective measures suit the external influences	Materieel en beschermingsmaatregelen passen bij de uitwendige invloeden
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Beschermingsleidingen van apparatuur moeten groen zijn (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle pagina's en alle gegevens van het project
+Every page but the report pages; the report blocks stay to generate them again	Alle pagina's behalve de rapportpagina's; de rapportblokken blijven om ze opnieuw te genereren
 Excel workbook	Excel-werkmap
 Exhaust {} open to the atmosphere (no silencer)	Ontluchting {} open naar de atmosfeer (geen geluiddemper)
 Explosion protection marking	Ex-markering
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelboom {}: v
 Harnesses and cable accessories bound to the device of their tag	Kabelbomen en kabeltoebehoren gekoppeld aan het apparaat van hun aanduiding
 Harnesses in 3D (SolidCraft)	Kabelbomen in 3D (SolidCraft)
 Hazardous area zone	Ex-zone
+Header data and interactive pages	Kopgegevens en interactieve pagina's
+Header data only	Alleen kopgegevens
 Heat exchanger	Warmtewisselaar
 Heater	Verwarmingselement
 Heating (W)	Verwarming (W)
@@ -859,6 +870,7 @@ Isolating and switching devices in the right places	Scheidings- en schakelappara
 Item	Element
 Item ID	Item-ID
 Items	Elementen
+Items from standards further down the list	Items uit normen verder omlaag in de lijst
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Bruggen
@@ -1121,7 +1133,6 @@ No known column in the header row	Geen bekende kolom in de koprij
 No layer {}	Geen laag {}
 No option {}	Geen optie {}
 No page or page item with id {}	Geen pagina of pagina-element met de ID {}
-No page with id {}	Geen pagina met de ID {}
 No pin {} on plug {}	Geen pin {} op stekker {}
 No plugs	Geen connectoren
 No reference drawing {} on the page	Geen referentietekening {} op de pagina
@@ -1182,6 +1193,7 @@ Number of switch positions	Aantal schakelstanden
 Number of symbols	Aantal symbolen
 Numbers (1, 2, 3)	Cijfers (1, 2, 3)
 OK, Not OK or Not applicable	OK, Niet OK of Niet van toepassing
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objecten worden alleen op een schema-, overzichts- of grafiekpagina gekopieerd; pagina {} is geen van deze
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestendig
@@ -1286,7 +1298,6 @@ Page designation	Pagina-aanduiding
 Page designation (=A1+CAB1&EFS)	Pagina-aanduiding (=A1+CAB1&EFS)
 Page name	Paginanaam
 Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
-Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
 Page number	Paginanummer
 Page order	Paginavolgorde
 Page property of the property database (by key)	Pagina-eigenschap van de eigenschappendatabase (via de sleutel)
@@ -1294,10 +1305,12 @@ Page structure (=A1+CAB1)	Paginastructuur (=A1+CAB1)
 Page {} has no single-line symbols	Pagina {} heeft geen eenlijnige symbolen
 Page {} is locked	Pagina {} is vergrendeld
 Page {} is out in subproject {}: insert or discard the subproject first	Pagina {} is uitbesteed in deelproject {}: voeg het deelproject eerst weer in of verwerp het
+Page {} is released: it cannot be changed	Pagina {} is vrijgegeven: deze kan niet worden gewijzigd
 Page {} is released: unlock it to rename its devices	Pagina {} is vrijgegeven: ontgrendel deze om de apparaten ervan te hernoemen
 Page {} shows an enclosure that no longer exists	Pagina {} toont een behuizing die niet meer bestaat
 Page {}: its enclosure no longer exists	Pagina {}: de behuizing ervan bestaat niet meer
 Page {}: mounting layout pages stay in the main project	Pagina {}: pagina's van de montagelay-out blijven in het hoofdproject
+Page {}: pages of the panel layout and of buildings stay in their project	Pagina {}: pagina's van de kastlay-out en van gebouwen blijven in hun project
 Page {}: unknown symbol {}	Pagina {}: onbekend symbool {}
 Pages of subproject {} cannot be taken out again	Pagina's van deelproject {} kunnen niet opnieuw worden afgesplitst
 Panel 1	Kast 1
@@ -1318,6 +1331,7 @@ Part description	Artikelbeschrijving
 Part differs	Artikel wijkt af
 Part note	Artikelopmerking
 Part numbers	Artikelnummers
+Part numbers that differ only in case	Artikelnummers die alleen in hoofdletters verschillen
 Part {} is {} in the PLM system (used by {})	Artikel {} is {} in het PLM-systeem (gebruikt door {})
 Partial	Gedeeltelijk
 Partition {}	Scheidingswand {}
@@ -1358,6 +1372,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Kunststof
 Plastic enclosure	Kunststof behuizing
 Plate {}	Plaat {}
+Plot frame {} comes from standard {}, further down the list than {}	Plotkader {} komt uit norm {}, verder omlaag in de lijst dan {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Connectoren met hun artikelen: een sensor op M12 en een ventiel op M8, een ventilator en zijn thermostaat op GX16- en GX12-luchtvaartconnectoren, een zoemer op een D-sub 9 en een bedienpaneel op een lintkabel tussen twee IDC-connectoren; het connectorvenster toont de pinbezetting van elke connector op de steekzijden met de kleuren van draden en aders.
 Plug data of {} without pins	Stekkergegevens van {} zonder pinnen
 Plug female socket	Stekkerbus
@@ -1450,6 +1465,7 @@ Program default	Programmastandaard
 Project description	Projectbeschrijving
 Project description on one line	Projectbeschrijving op één regel
 Project number	Projectnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projecteigenschappen, instellingen, formulieren, symbolen en artikelen; één lege pagina, geen apparaten of kabels
 Project property of the property database (by key)	Projecteigenschap van de eigenschappendatabase (via de sleutel)
 Project revision	Projectrevisie
 Project symbols	Projectsymbolen
@@ -1868,6 +1884,7 @@ Termination (from)	Afwerking (van)
 Termination (to)	Afwerking (naar)
 Text file	Tekstbestand
 Texts of symbols that show a parameter of the placed symbol	Teksten van symbolen die een parameter van het geplaatste symbool tonen
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De 3D-macro {} komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The DXF file contains nothing that can be imported	Het DXF-bestand bevat niets wat kan worden geïmporteerd
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Het FreeCAD-document bevat geen apparaten van OpenECraft (objecten met de eigenschap OEC_Tag)
 The KiCad symbol library has no symbols	De KiCad-symboolbibliotheek bevat geen symbolen
@@ -1926,10 +1943,15 @@ The operation journal stopped: its lines are not written	Het bewerkingsjournaal 
 The option needs a name	De optie heeft een naam nodig
 The page needs a number	De pagina heeft een nummer nodig
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	De pagina van {} is vol: de volgende schakelaar van zijn wisselschakeling moet op dezelfde pagina worden getekend
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Het paginasjabloon {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De met de hand getekende pagina's met hun apparaten; geen rapportpagina's, boorpatronen of modelweergaven
 The pages were changed after the submission; submit the revision again	De pagina's zijn na het indienen gewijzigd; dien de revisie opnieuw in
+The part numbers {} differ only in case	De artikelnummers {} verschillen alleen in hoofdletters
 The plot boundary crosses itself	De perceelgrens snijdt zichzelf
 The plot boundary encloses no area	De perceelgrens omsluit geen oppervlak
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	De perceelgrens is geen veelhoek: ze snijdt zichzelf of heeft minder dan drie hoeken
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotkader {} komt uit norm {}: om dat van het project te wijzigen, verwijder het uit de norm of haal de norm uit de lijst
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	De plotstijltabel komt uit norm {}: om die van het project te wijzigen, verwijder hem uit de norm of haal de norm uit de lijst
 The project cannot be written as files: {}	Het project kan niet als bestanden worden geschreven: {}
 The project file {} is missing	Het projectbestand {} ontbreekt
 The project folder holds a backup of {}: {}	De projectmap bevat een back-up van {}: {}
@@ -1937,6 +1959,9 @@ The project folder is too large for the daily backup (more than {} MB)	De projec
 The project has no panel layout	Het project heeft geen kastlay-out
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Het project heeft bestandsformaat {}, geschreven door een nieuwere versie van OpenECraft; deze versie ({}) opent bestandsformaten tot en met {}. Werk OpenECraft bij om het te openen.
 The project is in the older file format {}: upgrade it first	Het project heeft het oudere bestandsformaat {}: converteer het eerst
+The project name must not contain these characters: {}	De projectnaam mag deze tekens niet bevatten: {}
+The project name must not end in a dot or a space	De projectnaam mag niet eindigen op een punt of een spatie
+The project name must not start with a dot	De projectnaam mag niet met een punt beginnen
 The project was written by a newer version (file layout {})	Het project is geschreven door een nieuwere versie (bestandsindeling {})
 The property needs a name	De eigenschap heeft een naam nodig
 The protective measure is SELV, PELV, electrical separation or none, not {}	De beschermingsmaatregel is SELV, PELV, elektrische scheiding of geen, niet {}
@@ -2066,6 +2091,7 @@ Unexpected {}	Onverwacht: {}
 Unit of measurement	Meeteenheid
 Unit price	Stukprijs
 Unknown cable {}	Onbekende kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Onbekend kopieerbereik {}: geef full, without_reports, header of interactive op
 Unknown function {}	Onbekende functie {}
 Unknown function {} in the formula	Onbekende functie {} in de formule
 Unknown job {}	Onbekende opdracht {}
@@ -2291,6 +2317,7 @@ yellow	geel
 {} does not take these values	{} accepteert deze waarden niet
 {} does not take {} and {}	{} accepteert {} en {} niet
 {} duplicate ids renumbered	{} dubbele ID's opnieuw genummerd
+{} exists already: nothing was written over	{} bestaat al: er is niets overschreven
 {} expected at the end of the program	Aan het einde van het programma wordt {} verwacht
 {} expected instead of {}	{} verwacht in plaats van {}
 {} fits none of the parts of {}	{} past op geen enkel artikel van {}
@@ -2315,6 +2342,7 @@ yellow	geel
 {} is a built-in property	{} is een ingebouwde eigenschap
 {} is a built-in scheme	{} is een ingebouwd schema
 {} is a busbar machine and makes no sheets	{} is een railbewerkingsmachine en maakt geen platen
+{} is a name the file system keeps for a device	{} is een naam die het bestandssysteem voor een apparaat reserveert
 {} is above the last step	{} ligt boven de laatste trede
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} staat in de hoofdmap van een station: ernaast kan geen kopie van het origineel worden bewaard; verplaats het project eerst naar een eigen map
 {} is damaged: {}	{} is beschadigd: {}

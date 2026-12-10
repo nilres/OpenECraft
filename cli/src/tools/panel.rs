@@ -3,7 +3,7 @@
 //! aligning, rails), assemblies and 3D macros; floor plans on paper under the levels of
 //! buildings.
 
-use super::{Args, Tool};
+use super::{edit_copy, Args, Tool};
 use crate::session::Session;
 use openecraft_api::params::{optional, param, Kind};
 use openecraft_core::panel::{self, buildings as bld, floorplan};
@@ -41,19 +41,20 @@ fn import_floor_plan(s: &mut Session, a: &Args) -> Result<Value, String> {
     let sheets = openecraft_scan::read(&name, &bytes)?;
     let page = a.int("page").unwrap_or(1);
     let sheet = usize::try_from(page - 1).ok().and_then(|k| sheets.get(k)).ok_or_else(|| tr_fmt!("The file has {} pages", sheets.len()))?;
-    let prj = s.legacy_mut()?;
-    let key = a.req("building");
-    let bi = bld::building_index(&prj.layout, key).ok_or_else(|| tr_fmt!("No building named {}", key))?;
-    let b = &prj.layout.buildings[bi];
-    let level = a.req("level");
-    let id = bld::level_index(b, level).map(|li| b.levels[li].id).ok_or_else(|| tr_fmt!("No level {} in {}", level, b.name))?;
-    let mut plan = floorplan::new_plan(&name, &sheet.img, a.num("dpi").map_or(sheet.paper, floorplan::paper_of_dpi));
-    if let Some(v) = a.num("scale") {
-        plan.scale = v;
-    }
-    let out = json!({ "pages": sheets.len(), "pixels": plan.px, "dpi": (254.0 / plan.paper).round() / 10.0, "scale": plan.scale, "mm_per_pixel": plan.mm_per_px() });
-    floorplan::set_plan(prj, id, Some(plan))?;
-    Ok(out)
+    edit_copy(s, "import_floor_plan", |prj| {
+        let key = a.req("building");
+        let bi = bld::building_index(&prj.layout, key).ok_or_else(|| tr_fmt!("No building named {}", key))?;
+        let b = &prj.layout.buildings[bi];
+        let level = a.req("level");
+        let id = bld::level_index(b, level).map(|li| b.levels[li].id).ok_or_else(|| tr_fmt!("No level {} in {}", level, b.name))?;
+        let mut plan = floorplan::new_plan(&name, &sheet.img, a.num("dpi").map_or(sheet.paper, floorplan::paper_of_dpi));
+        if let Some(v) = a.num("scale") {
+            plan.scale = v;
+        }
+        let out = json!({ "pages": sheets.len(), "pixels": plan.px, "dpi": (254.0 / plan.paper).round() / 10.0, "scale": plan.scale, "mm_per_pixel": plan.mm_per_px() });
+        floorplan::set_plan(prj, id, Some(plan))?;
+        Ok(out)
+    })
 }
 
 fn enclosure_systems(_: &mut Session, _: &Args) -> Result<Value, String> {

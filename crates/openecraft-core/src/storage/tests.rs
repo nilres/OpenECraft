@@ -236,6 +236,36 @@ fn empty_data_has_no_files() {
     assert!(join(&files).unwrap().0 == prj);
 }
 
+/// The demo with a plot frame of its own copied into IEC, IEC in front of General and a pin.
+fn with_standards() -> Project {
+    let mut prj = demo_project();
+    let frame = crate::frame::PlotFrame { name: "Client".into(), ..Default::default() };
+    prj.forms.frames.push(frame.clone());
+    prj.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame);
+    prj.standards.order = vec!["iec".into()];
+    prj.standards.pins.entry("plot_frame".into()).or_default().insert("Client".into(), "general".into());
+    prj.format = prj.file_format();
+    prj
+}
+
+#[test]
+fn the_standards_of_a_project_are_kept_in_the_index() {
+    // Nothing while General is alone (an older project: the same files as before, in the
+    // format older builds read).
+    let plain = split(&demo_project()).unwrap();
+    assert!(!plain.values().any(|f| String::from_utf8_lossy(f).contains("\"standards\"")));
+    assert!(text(&plain, INDEX).contains(&format!("\"format\": {},", crate::model::FORMAT)));
+    let prj = with_standards();
+    let files = split(&prj).unwrap();
+    // In the index (no new layout), in the format older builds refuse: they would draw
+    // General's items instead.
+    assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
+    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
+    let (back, _) = join(&files).unwrap();
+    assert!(back == prj);
+    assert_eq!(back.resolve("plot_frame", "Client").unwrap().standard, "general");
+}
+
 #[test]
 fn records_missing_in_the_order_are_appended() {
     let prj = demo_project();
@@ -606,7 +636,8 @@ fn an_index_of_an_older_version_is_not_current_one_of_a_newer_is_refused() {
     assert_eq!(is_current(&with(LAYOUT - 1, format)), Ok(false));
     assert_eq!(is_current(&with(LAYOUT, format - 1)), Ok(false));
     assert!(is_current(&with(LAYOUT + 1, format)).unwrap_err().contains("newer version"));
-    assert!(is_current(&with(LAYOUT, format + 1)).unwrap_err().contains("newer version"));
+    assert_eq!(is_current(&with(LAYOUT, crate::model::NEWEST_FORMAT)), Ok(true));
+    assert!(is_current(&with(LAYOUT, crate::model::NEWEST_FORMAT + 1)).unwrap_err().contains("newer version"));
     assert!(is_current(b"[]").is_err());
 }
 

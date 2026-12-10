@@ -275,7 +275,10 @@ impl Computer {
         let _lock = lock(path)?;
         match Native.read(path) {
             Ok(bytes) => match Computer::parse(Some(&bytes)) {
-                Some(computer) => return Ok(computer),
+                Some(computer) => {
+                    make_private(path);
+                    return Ok(computer);
+                }
                 None => {
                     let _ = Native.rename(path, &path.with_extension("json.damaged"));
                 }
@@ -305,9 +308,39 @@ impl Computer {
         let content = self.merged(stored.as_deref());
         // A temporary file of this process: another one writing at the same time has its own.
         let tmp = path.with_extension(format!("json.{}.tmp", std::process::id()));
-        Native.write(&tmp, &content).and_then(|()| Native.rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
+        write_private(&tmp, &content).and_then(|()| Native.rename(&tmp, path)).map_err(|e| cannot_write(path, &e))
     }
 }
+
+/// Writes the file `path` readable by the user alone on Unix: the ID of the record keys what
+/// the apps keep beside a project for this user ([`Installed::secret`]).
+#[cfg(unix)]
+fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
+    use std::io::Write;
+    use std::os::unix::fs::OpenOptionsExt;
+    let _ = std::fs::remove_file(path);
+    std::fs::OpenOptions::new().write(true).create_new(true).mode(0o600).open(path)?.write_all(content)
+}
+
+#[cfg(not(unix))]
+fn write_private(path: &Path, content: &[u8]) -> std::io::Result<()> {
+    Native.write(path, content)
+}
+
+/// Makes the record at `path` readable by the user alone on Unix when an older version wrote
+/// it readable by others; best effort.
+#[cfg(unix)]
+fn make_private(path: &Path) {
+    use std::os::unix::fs::PermissionsExt;
+    if let Ok(meta) = std::fs::metadata(path) {
+        if meta.permissions().mode() & 0o077 != 0 {
+            let _ = std::fs::set_permissions(path, std::fs::Permissions::from_mode(meta.permissions().mode() & !0o077));
+        }
+    }
+}
+
+#[cfg(not(unix))]
+fn make_private(_path: &Path) {}
 
 /// [`Computer::seed`] of the ID a computer has in a project.
 fn seed_of(own: &str) -> u64 {
@@ -757,6 +790,13 @@ impl Installed {
         Installed { computer, store, unsaved: false }
     }
 
+    /// The random ID of the computer when its record is kept (none for a record of this
+    /// run alone): a secret of the user, never written into a project, that keys what the
+    /// apps keep beside a project for this user (the open cache, `store::cache`).
+    pub fn secret(&self) -> Option<&str> {
+        self.store.as_ref().map(|_| self.computer.id.as_str()).filter(|id| !id.is_empty())
+    }
+
     /// The record as this program holds it.
     pub fn computer(&self) -> &Computer {
         &self.computer
@@ -864,6 +904,13 @@ static THIS: Mutex<Option<Installed>> = Mutex::new(None);
 pub fn install(computer: Computer, store: Option<Store>) {
     if let Ok(mut this) = THIS.lock() {
         *this = Some(Installed::new(computer, store));
+    }
+}
+
+/// Takes the record [`install`] put in place away again: projects stay client 0 (tests).
+pub fn uninstall() {
+    if let Ok(mut this) = THIS.lock() {
+        *this = None;
     }
 }
 

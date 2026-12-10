@@ -731,9 +731,14 @@ pub struct PanelUi {
     /// A part dropped into the navigator that the application imports from the parts
     /// server first (then [`PanelUi::drop_part`]).
     pub fetch_part: Option<PartDrop>,
+    /// An enclosure of a parts list of the editor dropped into the navigator, to be made by the application as one
+    /// undo step ([`PanelUi::drop_part_in`], [`PanelUi::enclosure_made`]).
+    pub drop_enclosure: Option<PartDrop>,
     /// The part being dragged over the views, for the places it fits.
     dragged: accessory_drop::Dragged,
     pub status: String,
+    /// A context menu asked for Delete completely ([`PanelUi::take_delete_request`]).
+    delete_requested: bool,
     /// Requests for the application.
     pub goto_schematic: Option<String>,
     /// Show in schematic: what is selected (a double-click with [`PanelUi::double_click_other`]).
@@ -987,8 +992,10 @@ impl Default for PanelUi {
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
+            drop_enclosure: None,
             dragged: None,
             status: String::new(),
+            delete_requested: false,
             goto_schematic: None,
             show_schematic: false,
             double_click_other: false,
@@ -1424,7 +1431,7 @@ impl PanelUi {
             self.remove_selection(prj, ei);
             ui.close();
         }
-        self.delete_completely_entry(ui, prj);
+        self.delete_completely_entry(ui);
     }
 
     fn select_wire(&mut self, key: (String, String)) {
@@ -3163,9 +3170,10 @@ impl PanelUi {
             let ids: Vec<u64> = self.selection.iter().copied().collect();
             let name = name.trim().to_string();
             if let Some(m) = prj.layout.enclosures.get(self.enclosure).and_then(|e| panel::macro_from_items(e, &ids, &name)) {
-                prj.layout.macros.retain(|x| x.name != name);
-                prj.layout.macros.push(m);
-                self.status = tr_fmt!("3D macro {} saved", name);
+                self.status = match panel::save_macro(prj, m) {
+                    Ok(()) => tr_fmt!("3D macro {} saved", name),
+                    Err(e) => e,
+                };
             }
             self.save_macro = None;
         } else if !open {
@@ -4378,13 +4386,15 @@ impl PanelUi {
                     self.set_tool(Tool::Macro(m.name.clone()));
                     ui.close();
                 }
-                if !m.is_builtin() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
+                if !m.is_builtin() && prj.shadowed("macro", &m.name).is_none() && openecraft_ui::icons::button(ui, openecraft_ui::icons::Icon::Delete, tr("Delete macro")).clicked() {
                     remove = Some(m.name.clone());
                 }
             });
         }
         if let Some(name) = remove {
-            prj.layout.macros.retain(|m| m.name != name);
+            if let Err(e) = panel::remove_macro(prj, &name) {
+                self.status = e;
+            }
         }
     }
 
