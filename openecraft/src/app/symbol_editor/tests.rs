@@ -156,3 +156,17 @@ fn a_stale_target_is_refused_and_changes_nothing() {
         assert_eq!((app.session.prj.clone(), app.session.history.rev), (prj, rev));
     }
 }
+
+fn canvas_after_frame(width: f32, height: f32) -> egui::Vec2 {
+    let (ctx, mut app) = app_with_symbols();
+    let input = egui::RawInput { time: Some(0.0), screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(width, height))), ..Default::default() };
+    ctx.run_ui(input, |ui| app.symbol_editor_pane(ui)).drop_without_applying_deltas();
+    app.symed.view
+}
+
+#[test]
+fn the_canvas_grows_with_the_window() {
+    let (small, large) = (canvas_after_frame(900.0, 600.0), canvas_after_frame(1800.0, 1200.0));
+    assert!(large.x > small.x + 500.0 && large.y > small.y + 300.0, "{small:?} -> {large:?}");
+    assert!(large.x > CANVAS.x && large.y > CANVAS.y);
+}

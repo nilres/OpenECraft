@@ -21,7 +21,41 @@ impl App {
             se.hit = None;
         }
         ui.scope(|ui| {
-            ui.horizontal_top(|ui| {
+            // The properties sit in a side panel the user resizes (egui remembers its width); the canvas takes the
+            // room that is left, in width and height.
+            let selected = se.sel.as_ref().and_then(|k| prj.symbols.iter().position(|u| &u.key == k));
+            let mut edited = selected.map(|si| prj.symbols[si].clone());
+            if let (Some(si), Some(u)) = (selected, edited.as_mut()) {
+                let (min, default, max) = PROPS_WIDTH;
+                egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
+                    let usage = symlib::usage(prj, &prj.symbols[si].key);
+                    egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
+                        symbol_properties(ui, prj, u);
+                        ui.separator();
+                        if let Some(a) = element_properties(ui, prj, se, u) {
+                            action = Some(a);
+                        }
+                        ui.separator();
+                        for msg in symlib::problems(u) {
+                            ui.colored_label(crate::style::lock(), format!("⚠ {msg}"));
+                        }
+                        ui.label(tr_fmt!("Placed {}× in the project", usage));
+                        ui.horizontal(|ui| {
+                            if ui.add_enabled_ui(symlib::problems(u).is_empty(), |ui| icons::text_button(ui, Icon::Markup, tr("Place in schematic"))).inner.clicked() {
+                                action = Some(Action::Place(u.key.clone()));
+                            }
+                            if ui.button(tr("Duplicate")).clicked() {
+                                action = Some(Action::Duplicate(si, prj.symbols[si].key.clone()));
+                            }
+                            let del = ui.add_enabled_ui(usage == 0, |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.on_disabled_hover_text(tr("The symbol is placed in the project"));
+                            if del.clicked() {
+                                action = Some(Action::Delete(si, prj.symbols[si].key.clone()));
+                            }
+                        });
+                    });
+                });
+            }
+            ui.allocate_ui_with_layout(ui.available_size(), egui::Layout::left_to_right(egui::Align::Min), |ui| {
                 // ------------------------------------------------ symbol list
                 ui.vertical(|ui| {
                     ui.set_width(180.0);
@@ -92,64 +126,32 @@ impl App {
                     });
                 });
                 ui.separator();
-                let Some(si) = se.sel.as_ref().and_then(|k| prj.symbols.iter().position(|u| &u.key == k)) else {
-                    return;
-                };
-                // The widgets take mutable values even when the user is only viewing the symbol.
-                let mut edited = prj.symbols[si].clone();
-                // ------------------------------------------------ canvas
-                ui.vertical(|ui| {
-                    ui.horizontal_wrapped(|ui| {
-                        for (t, label, tip) in SymTool::ALL {
-                            if ui.selectable_label(se.tool == t, tr(label)).on_hover_text(tr(tip)).clicked() {
-                                se.set_tool(t);
-                            }
-                        }
-                    });
-                    if se.tool == SymTool::Text {
-                        ui.horizontal(|ui| {
-                            ui.label(tr("Text"));
-                            ui.text_edit_singleline(&mut se.text);
-                        });
-                    }
-                    canvas(ui, se, &mut edited);
-                    ui.weak(tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid"));
-                });
-                ui.separator();
-                // ------------------------------------------------ properties
-                ui.vertical(|ui| {
-                    ui.set_width(270.0);
-                    let usage = symlib::usage(prj, &prj.symbols[si].key);
-                    let u = &mut edited;
-                    egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
-                        symbol_properties(ui, prj, u);
-                        ui.separator();
-                        if let Some(a) = element_properties(ui, prj, se, u) {
-                            action = Some(a);
-                        }
-                        ui.separator();
-                        for msg in symlib::problems(u) {
-                            ui.colored_label(crate::style::lock(), format!("⚠ {msg}"));
-                        }
-                        ui.label(tr_fmt!("Placed {}× in the project", usage));
-                        ui.horizontal(|ui| {
-                            if ui.add_enabled_ui(symlib::problems(u).is_empty(), |ui| icons::text_button(ui, Icon::Markup, tr("Place in schematic"))).inner.clicked() {
-                                action = Some(Action::Place(u.key.clone()));
-                            }
-                            if ui.button(tr("Duplicate")).clicked() {
-                                action = Some(Action::Duplicate(si, prj.symbols[si].key.clone()));
-                            }
-                            let del = ui.add_enabled_ui(usage == 0, |ui| icons::text_button(ui, Icon::Delete, tr("Delete"))).inner.on_disabled_hover_text(tr("The symbol is placed in the project"));
-                            if del.clicked() {
-                                action = Some(Action::Delete(si, prj.symbols[si].key.clone()));
+                if let Some(u) = edited.as_mut() {
+                    ui.vertical(|ui| {
+                        ui.horizontal_wrapped(|ui| {
+                            for (t, label, tip) in SymTool::ALL {
+                                if ui.selectable_label(se.tool == t, tr(label)).on_hover_text(tr(tip)).clicked() {
+                                    se.set_tool(t);
+                                }
                             }
                         });
+                        if se.tool == SymTool::Text {
+                            ui.horizontal(|ui| {
+                                ui.label(tr("Text"));
+                                ui.text_edit_singleline(&mut se.text);
+                            });
+                        }
+                        let reserve = ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
+                        canvas(ui, se, u, canvas_size(ui.available_size(), reserve));
+                        ui.weak(tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid"));
                     });
-                });
+                }
+            });
+            if let (Some(si), Some(edited)) = (selected, edited) {
                 if edited != prj.symbols[si] {
                     prj.symbols[si] = edited;
                 }
-            });
+            }
         });
         match action {
             Some(Action::Import) => self.io.open(ctx, Purpose::Symbols),
