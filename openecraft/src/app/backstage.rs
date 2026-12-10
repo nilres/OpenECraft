@@ -198,7 +198,7 @@ impl App {
                 (tr("Revision"), prj.info.revision.clone()),
                 (tr("Pages"), prj.pages.len().to_string()),
                 (tr("Devices"), self.session.index.devices.len().to_string()),
-                (tr("Messages"), if self.session.issues_current() { super::errors_warnings(errors, warnings) } else { format!("{} ?", super::errors_warnings(errors, warnings)) }),
+                (tr("Messages"), if !self.session.issues_outdated() { super::errors_warnings(errors, warnings) } else { format!("{} ?", super::errors_warnings(errors, warnings)) }),
                 (tr("File"), self.session.file_name.clone().unwrap_or_else(|| tr("unsaved").to_string())),
                 (tr("Saved to"), source.clone()),
             ] {

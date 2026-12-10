@@ -1119,11 +1119,15 @@ impl Session {
             self.cache.set_changes(self.history.changes_since(rev));
         }
         let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| self.earlier_routing(false));
+        // A cancel holds until the next change: a state seen again later (a language switched back) is checked.
+        if self.checks_cancelled.is_some_and(|c| c != (self.history.rev, lang)) {
+            self.checks_cancelled = None;
+        }
         match runner {
             // The worker of the front end checks the project as it is now, unless its checks were cancelled.
             None if self.checks_elsewhere => {
                 self.build_keeping_issues(plugins, before);
-                if self.checks_cancelled != Some((self.history.rev, lang)) {
+                if self.checks_cancelled.is_none() {
                     self.checks_wanted = Some((self.history.rev, lang));
                 }
             }

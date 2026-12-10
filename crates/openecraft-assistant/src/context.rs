@@ -10,7 +10,7 @@ use openecraft_core::structure::page_full_name;
 const ISSUES: usize = 8;
 
 /// The context of a request; empty when nothing goes along. `issues`: the messages of the
-/// check and whether they are those of the project as it is (not of an earlier state).
+/// check and whether they are current (false: of an earlier state, the check was cancelled).
 pub fn context(prj: &Project, page: Option<usize>, selection: &[u64], issues: Option<(&[Issue], bool)>) -> String {
     let mut out = Vec::new();
     let pg = page.and_then(|p| prj.pages.get(p));

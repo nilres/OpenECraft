@@ -87,7 +87,7 @@ fn a_project_with_a_number_json_does_not_have_cannot_be_read_there() {
 }
 
 #[test]
-fn a_language_whose_texts_the_worker_has_is_checked_there_and_one_it_lacks_here() {
+fn a_language_whose_texts_the_worker_has_is_checked_there_and_one_it_lacks_is_no_refusal() {
     let plugins = plugins(None);
     let input = check_input(&crate::testing::with_errors(), &plugins, &QueryDb::default(), Lang::Ja).unwrap();
     assert!(openecraft_i18n::loaded(Lang::Ja) && run(CHECK, &input).is_ok(), "the catalogs are in this build");

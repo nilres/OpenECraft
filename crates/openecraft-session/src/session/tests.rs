@@ -2502,6 +2502,39 @@ fn a_project_with_a_number_json_does_not_have_is_checked_here_and_the_next_chang
 }
 
 #[test]
+fn a_worker_without_the_texts_of_the_language_leaves_that_state_to_the_editor() {
+    let (mut s, plugins) = checked_elsewhere();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    let (job, _) = s.check_request(&plugins).unwrap();
+    s.checks_found(job, Err(format!("{}en", crate::worker::NO_TEXTS)), &plugins);
+    assert!(!s.checking() && s.issues_current(), "checked here");
+    assert_eq!(s.analysis.issues, found_here(&s, &plugins));
+    assert!(s.checks_elsewhere && !s.checks_refused, "the worker stays on");
+    rename(&mut s, "After");
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_some(), "the next change goes to the worker again");
+}
+
+#[test]
+fn a_cancel_lasts_until_the_next_change_also_a_language_switched_back() {
+    let (mut s, plugins) = checked_elsewhere();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_some());
+    s.cancel_checks();
+    assert!(s.issues_outdated());
+    openecraft_i18n::with_lang(openecraft_i18n::Lang::De, || {
+        s.refresh(&plugins, false);
+        let (job, input) = s.check_request(&plugins).expect("the language changed: checked again");
+        s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
+        assert!(s.issues_current());
+    });
+    s.refresh(&plugins, false);
+    assert!(s.check_request(&plugins).is_some(), "the state cancelled before is checked when seen again");
+}
+
+#[test]
 fn a_worker_with_other_checks_than_the_editor_is_refused() {
     let (mut s, mut plugins) = checked_elsewhere();
     plugins.add(&crate::testing::Extra, openecraft_api::Origin::BuiltIn).unwrap();

@@ -31,7 +31,7 @@ pub fn run(kind: &str, input: &str) -> Result<String, String> {
 const OTHER_CHECKS: &str = "the checks of the worker are not those of the editor";
 
 /// The start of the error of a [`CHECK`] job in a language whose texts the worker lacks.
-const NO_TEXTS: &str = "the worker has no texts of the language ";
+pub(crate) const NO_TEXTS: &str = "the worker has no texts of the language ";
 
 /// The start of the error of a [`CHECK`] job whose project the worker cannot read (JSON
 /// has no number that is not finite: such a coordinate arrives as `null`).
