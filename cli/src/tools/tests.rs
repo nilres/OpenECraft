@@ -34,8 +34,9 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // from git and the record of this computer; 114: `copy_pages_from_project` reads
     // another project file; 115: `copy_project` reads and writes project files on disk;
     // 116: `check_files` reads the files of a project on disk too; 117: `reorganize_project`
-    // rewrites the files of a project folder after copying it beside the folder.
-    assert!(all().count() <= 117, "the project commands are plugin commands: {}", all().count());
+    // rewrites the files of a project folder after copying it beside the folder; 118:
+    // `import_into` reads a file on disk with the mergers of the plugins.
+    assert!(all().count() <= 118, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]

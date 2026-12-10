@@ -436,3 +436,35 @@ fn the_project_info_is_one_named_step() {
     run(&mut s, "set_project_info", json!({})).unwrap();
     assert_eq!(s.steps(), steps);
 }
+
+#[test]
+fn a_device_list_is_imported_twice_into_the_open_project() {
+    let dir = temp_dir("project-import-into");
+    let file = dir.join("devices.csv");
+    std::fs::write(&file, "tag;id;description;part\n-K91;4711;Main contactor;3RT2015\n-F91;4712;Breaker;5SY6\n").unwrap();
+    let path = file.to_str().unwrap();
+    let mut s = session();
+    run(&mut s, "new_project", json!({})).unwrap();
+    let dry = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp" })).unwrap();
+    assert_eq!((dry["added"].as_u64(), dry["applied"].as_bool()), (Some(2), Some(false)));
+    assert!(s.project().unwrap().devices.get("-K91").is_none(), "a dry run changes nothing");
+    let one = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "only": "-F91", "dry_run": false })).unwrap();
+    assert_eq!(one["added"].as_u64(), Some(1));
+    assert!(s.project().unwrap().devices.get("-K91").is_none(), "only the chosen record is imported");
+    run(&mut s, "undo", json!({})).unwrap();
+    let done = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "dry_run": false })).unwrap();
+    assert_eq!(done["applied"], true);
+    let prj = s.project().unwrap();
+    assert_eq!(prj.foreign_keys.object("erp", "4711"), prj.device_id("-K91"));
+
+    std::fs::write(&file, "tag;id;description;part\n-K91;4711;Main contactor;3RT2016\n-F91;4712;Breaker;5SY6\n").unwrap();
+    let again = run(&mut s, "import_into", json!({ "path": path, "options": "system=erp", "dry_run": false })).unwrap();
+    assert_eq!((again["changed"].as_u64(), again["unchanged"].as_u64(), again["added"].as_u64()), (Some(1), Some(1), Some(0)));
+    assert!(again["rows"].as_array().unwrap().iter().all(|r| r["matched"] == "foreign_key"), "{again}");
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2016");
+    // One undo step per import.
+    run(&mut s, "undo", json!({})).unwrap();
+    assert_eq!(s.project().unwrap().devices.get("-K91").unwrap().parts[0].number, "3RT2015");
+    run(&mut s, "undo", json!({})).unwrap();
+    assert!(s.project().unwrap().devices.get("-K91").is_none() && s.project().unwrap().foreign_keys.is_empty());
+}

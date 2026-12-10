@@ -446,7 +446,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("cross_select", &["analysis", "integration", "model", "netlist", "panel", "plc", "symbols"]),
     ("checks", &["issue", "model"]),
     ("maintenance", &["checks", "issue", "model", "parts", "properties", "props", "structure", "translation"]),
-    ("ext", &["analysis", "charset", "engine", "issue", "model", "params", "report_queries", "simulation", "table"]),
+    ("ext", &["analysis", "charset", "engine", "interchange", "issue", "model", "params", "report_queries", "simulation", "table"]),
     ("report_queries", &["analysis", "ext", "index", "model", "netlist", "parts", "production", "table"]),
     ("exporters", &["analysis", "charset", "dxf", "ext", "harness", "marking", "model", "nailboard", "netlist", "page_select", "params", "pinout", "plc", "plotstyle", "plugs", "production", "svg", "table", "translation", "xlsx"]),
     // 7 output and exchange formats
