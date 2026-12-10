@@ -2,9 +2,10 @@
 //! machines through the connectors of the integration layer, with profiles (column
 //! mapping), a preview of imported changes and conflict detection.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_integration::integration::{self, Change, CONNECTORS};
+use openecraft_core::model::Project;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
 use serde_json::{json, Value};
 use std::collections::BTreeMap;
@@ -96,13 +97,22 @@ fn write_or_return(a: &Args, content: String) -> Result<Value, String> {
 
 fn export(s: &mut Session, a: &Args) -> Result<Value, String> {
     let an = s.analysis()?;
-    let prj = s.legacy_mut()?;
     if a.req("connector") == "exchange" {
-        return write_or_return(a, integration::exchange(prj, &an));
+        return write_or_return(a, integration::exchange(s.project()?, &an));
     }
     let c = connector(a)?;
-    let text = integration::export(prj, &an, c, a.str("date").unwrap_or_default());
-    write_or_return(a, text)
+    // The export notes what it exported as the baseline of later imports. A file that cannot be written takes the step back
+    // (nothing is recorded); a step that is refused after the file was written takes the new file back.
+    let written = std::cell::Cell::new(false);
+    let done = edit_copy(s, "integration_export", |prj| {
+        let out = write_or_return(a, integration::export(prj, &an, c, a.str("date").unwrap_or_default()))?;
+        written.set(a.str("path").is_some());
+        Ok(out)
+    });
+    if let (Err(_), true, Some(path)) = (&done, written.get(), a.str("path")) {
+        _ = std::fs::remove_file(path);
+    }
+    done
 }
 
 pub(super) fn change_json(c: &Change) -> Value {
@@ -124,21 +134,31 @@ fn import(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "path")),
     };
     let an = s.analysis()?;
-    let prj = s.legacy_mut()?;
-    let mut map = match a.str("profile") {
-        Some(name) => prj.integration.profile(name).ok_or_else(|| tr_fmt!("No profile named {}", name))?.mapping.clone(),
-        None => BTreeMap::new(),
+    let preview_of = |prj: &Project| -> Result<integration::Preview, String> {
+        let mut map = match a.str("profile") {
+            Some(name) => prj.integration.profile(name).ok_or_else(|| tr_fmt!("No profile named {}", name))?.mapping.clone(),
+            None => BTreeMap::new(),
+        };
+        map.extend(mapping(a));
+        integration::import(prj, &an, c, &text, &map)
     };
-    map.extend(mapping(a));
-    let preview = integration::import(prj, &an, c, &text, &map)?;
-    let applied = if a.flag("apply") { Some(integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default())) } else { None };
-    Ok(json!({
-        "records": preview.records,
-        "changes": preview.changes.iter().map(change_json).collect::<Vec<_>>(),
-        "conflicts": preview.conflicts(),
-        "unmatched": preview.unmatched,
-        "applied": applied,
-    }))
+    let answer = |preview: &integration::Preview, applied: Option<usize>| {
+        json!({
+            "records": preview.records,
+            "changes": preview.changes.iter().map(change_json).collect::<Vec<_>>(),
+            "conflicts": preview.conflicts(),
+            "unmatched": preview.unmatched,
+            "applied": applied,
+        })
+    };
+    if !a.flag("apply") {
+        return Ok(answer(&preview_of(s.project()?)?, None));
+    }
+    edit_copy(s, "integration_import", |prj| {
+        let preview = preview_of(prj)?;
+        let applied = integration::apply(prj, &an, c, &preview.changes, a.flag("overwrite"), a.str("date").unwrap_or_default());
+        Ok(answer(&preview, Some(applied)))
+    })
 }
 
 /// A file of KiCad by its content: the commands of the integration plugin take the
@@ -149,18 +169,17 @@ fn import_kicad(s: &mut Session, a: &Args) -> Result<Value, String> {
     let text = read(path)?;
     let mut args = a.0.clone();
     args.remove("path");
-    let prj = s.legacy_mut()?;
     if openecraft_kicad::kicad::is_kind(&text, "kicad_symbol_lib") {
         let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
         args.entry("library").or_insert_with(|| json!(file.rsplit_once('.').map_or(file, |x| x.0)));
         args.insert("symbols".into(), json!(text));
-        return openecraft_api::builtin::integration::import_kicad_symbols(prj, &Args(&args));
+        return edit_copy(s, "import_kicad", |prj| openecraft_api::builtin::integration::import_kicad_symbols(prj, &Args(&args)));
     }
     if let Some(board) = args.remove("board") {
         args.insert("pcb".into(), json!(read(board.as_str().unwrap_or_default())?));
     }
     args.insert("netlist".into(), json!(text));
-    openecraft_api::builtin::integration::import_kicad_board(prj, &Args(&args))
+    edit_copy(s, "import_kicad", |prj| openecraft_api::builtin::integration::import_kicad_board(prj, &Args(&args)))
 }
 
 #[cfg(test)]

@@ -14,7 +14,7 @@ fn inputs(prj: &Project) -> (Vec<RoutedWire>, Vec<Connection>, Netlist) {
     let mut q = NetQueries::default();
     q.sync(prj);
     let (nl, open) = q.netlists(prj);
-    let conns = q.connections(prj, &nl, &open);
+    let conns = Vec::clone(&q.connections(prj, &nl, &open));
     let (wiring, _) = panel::virtual_wiring(prj, &conns);
     (wiring, conns, open)
 }

@@ -30,6 +30,7 @@ pub struct ReportInfo {
 }
 
 /// What the user asked for that changes more than the page.
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ReportAction {
     /// Continue on following pages; every group on pages of its own.
     Continue(bool),
@@ -220,8 +221,8 @@ pub fn options(ui: &mut egui::Ui, part: &mut ReportPart, info: &ReportInfo) -> O
 }
 
 /// The switch of device `tag` for the distribution board overview: shown as its part
-/// says, always or never.
-pub fn board_overview_row(ui: &mut egui::Ui, prj: &mut Project, tag: &str) {
+/// says, always or never. Gives the value picked (empty: automatic).
+pub fn board_overview_row(ui: &mut egui::Ui, prj: &Project, tag: &str) -> Option<String> {
     use openecraft_core::properties::{self, Object};
     let obj = Object::Device(tag.to_string());
     let current = properties::stored(prj, &obj, "device.board_overview").as_deref().unwrap_or("").to_string();
@@ -240,18 +241,16 @@ pub fn board_overview_row(ui: &mut egui::Ui, prj: &mut Project, tag: &str) {
         })
         .response
         .on_hover_text(tr("Automatic: as the part says – its tech data \"Distribution board overview: Show\" or \"Hide\", else its functions (protective, residual current, surge protective and arc fault detection devices, switches on the mains of a board)"));
-        if chosen != current {
-            let _ = properties::set(prj, &obj, "device.board_overview", &chosen);
-        }
-    });
+        (chosen != current).then_some(chosen)
+    })
+    .inner
 }
 
 /// After the page properties of report page `pi`: `action` makes it continue on
 /// following pages, switches every group onto pages of its own or back, or stops the
 /// block following the project. The settings of the page stay its own.
 /// Fails (with the message to show) e.g. for a locked page of the block.
-pub fn follow_page(prj: &mut Project, an: &Analysis, pi: usize, action: Option<ReportAction>) -> Result<(), String> {
-    let Some(action) = action else { return Ok(()) };
+pub fn follow_page(prj: &mut Project, an: &Analysis, pi: usize, action: ReportAction) -> Result<(), String> {
     let block = prj.pages.get(pi).and_then(|p| p.report.as_ref()).map(|r| r.block.clone()).unwrap_or_default();
     match action {
         ReportAction::Continue(per_group) => {

@@ -1,7 +1,20 @@
 //! Cross reference settings: format, structure, interruption points, contact images.
 
+use crate::session::Session;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
+use openecraft_core::model::{ContactImageForm, ContactImagePlace, CrossRefs, InterruptionMode, XrefPage, XrefStructure};
 use openecraft_i18n::tr;
-use openecraft_core::model::{ContactImageForm, ContactImagePlace, InterruptionMode, XrefPage, XrefStructure};
+
+/// The cross reference settings `after` instead of the project's, as an edit that stays open while the user types or
+/// clicks: one undo step at the commit after the gesture.
+pub fn open_xref(session: &mut Session, after: CrossRefs) -> Result<(), String> {
+    if after == session.prj.xref {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::xref(session.prj.xref.clone()), FieldValue::xref(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
 
 pub fn structure_title(s: XrefStructure) -> &'static str {
     match s {

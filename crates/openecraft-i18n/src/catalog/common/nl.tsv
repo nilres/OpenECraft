@@ -31,6 +31,7 @@ Angle	Hoek
 Apply	Toepassen
 Approve	Goedkeuren
 Approvers	Goedkeurders
+Area	Gebied
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -68,7 +69,7 @@ Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
-Category, e.g. Motors	Categorie, bijv. Motoren
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -183,12 +184,14 @@ Download	Downloaden
 Download the report as an Excel workbook	Het rapport als Excel-werkmap downloaden
 Downloading {}…	{} downloaden…
 Drag to turn the model	Sleep om het model te draaien
+Drawing	Tekening
 Drawings	Tekeningen
 EMC clearance	EMC-afstand
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal en andere namen zijn handelsmerken van hun eigenaren. OpenECraft is een onafhankelijk project.
 Earth electrode resistance RA (Ω)	Aardingsweerstand RA (Ω)
 Edit	Bewerken
 Editor	Bewerker
+Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
 Electro-fluid cross reference	Elektro-fluïdum-kruisverwijzingen
 Email	E-mail
@@ -395,12 +398,14 @@ No circuits found	Geen stroomkringen gevonden
 No connection point {}	Geen aansluitpunt {}
 No device {}	Geen apparaat {}
 No enclosure {}	Geen behuizing {}
+No fixing {}	Geen bevestiging {}
 No item with id {}	Geen element met id {}
 No items to save in {}	Geen elementen om op te slaan in {}
 No labeling scheme named {}	Geen markeringsschema met de naam {}
 No machine {}	Geen machine {}
 No macro named {}	Geen macro met de naam {}
 No page named {}	Geen pagina met de naam {}
+No page with id {}	Geen pagina met de ID {}
 No page {}	Geen pagina {}
 No part {}	Geen artikel {}
 No part {} in the project	Geen artikel {} in het project
@@ -408,19 +413,27 @@ No parts found	Geen artikelen gevonden
 No planned device {}	Geen gepland apparaat {}
 No plug {}	Geen stekker {}
 No project is open: use open_project or new_project first	Er is geen project geopend: gebruik eerst open_project of new_project
+No protection {}	Geen beveiliging {}
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
 No report block {}	Geen rapportblok {}
+No routed wire {} – {}	Geen gerouteerde draad {} – {}
+No rule {}	Geen regel {}
 No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
 No station {}	Geen station {}
 No such PV array	Geen dergelijk PV-veld
+No such building	Geen dergelijk gebouw
+No such level	Geen dergelijke verdieping
 No such page	Deze pagina bestaat niet
+No such roof	Geen dergelijk dak
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
+No title block named {}	Geen titelblok met de naam {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
 No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
+No wire with id {}	Geen draad met id {}
 Nominal size	Nominale diameter
 None	Geen
 Not OK	Niet OK
@@ -452,6 +465,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
+Orientation	Oriëntatie
 Other	Overig
 Other aspect	Ander aspect
 Outer diameter	Buitendiameter
@@ -474,6 +488,8 @@ Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
+Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
+Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
 Page names, separated by ','	Paginanamen, gescheiden door ','
 Page properties	Pagina-eigenschappen
 Page templates	Paginasjablonen
@@ -583,6 +599,7 @@ Reason for the test	Reden van de test
 Rectangle	Rechthoek
 Rectangular	Rechthoekig
 Redo	Opnieuw
+Reference drawings	Referentietekeningen
 References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)	Referenties (J1) of referentievoorvoegsels (J) van de componenten waarvan de pennen aansluitpunten worden, gescheiden door komma's (standaard: de connectoren)
 Refresh	Vernieuwen
 Register entry	Inschrijving in het register
@@ -689,6 +706,7 @@ Sort by	Sorteren op
 Source	Bron
 Stand-offs	Afstandsbouten
 Standard	Norm
+Standards	Normen
 Start	Begin
 Start page	Startpagina
 Started	Gestart
@@ -738,9 +756,11 @@ The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
+The plugin Project management is switched off	De plugin Projectbeheer is uitgeschakeld
 The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed
+The project name is empty	De projectnaam is leeg
 The reference drawing {} has no linked file	De referentietekening {} heeft geen gekoppeld bestand
 The scheme needs a name	Het schema heeft een naam nodig
 The sign-in was cancelled	De aanmelding is geannuleerd
@@ -773,6 +793,7 @@ Unknown field: {}	Onbekend veld: {}
 Unknown format: {}	Onbekende indeling: {}
 Unknown function definition: {}	Onbekende functiedefinitie: {}
 Unknown language: {}	Onbekende taal: {}
+Unknown node: {}	Onbekend knooppunt: {}
 Unknown option {}	Onbekende optie {}
 Unknown parameter: {}	Onbekende parameter: {}
 Unknown part: {}	Onbekend artikel: {}
@@ -781,6 +802,7 @@ Unknown report scheme: {}	Onbekend rapportschema: {}
 Unknown report: {}	Onbekend rapport: {}
 Unknown scheme: {}	Onbekend schema: {}
 Unknown segment	Onbekend segment
+Unknown segment: {}	Onbekend segment: {}
 Unknown setting: {}	Onbekende instelling: {}
 Unknown symbol {}	Onbekend symbool {}
 Unknown symbol: {}	Onbekend symbool: {}
@@ -791,6 +813,7 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
 Viewer	Kijker
@@ -849,6 +872,7 @@ yes	ja
 {} does not stand on the floor: choose a part marked for floor mounting	{} staat niet op de vloer: kies een artikel dat voor vloermontage is gemarkeerd
 {} exists already	{} bestaat al
 {} exists already: pass overwrite to replace it	{} bestaat al: geef overwrite op om het te vervangen
+{} is missing at this revision	{} ontbreekt in deze revisie
 {} is not a PNG or JPEG image	{} is geen PNG- of JPEG-afbeelding
 {} is not defined	{} is niet gedefinieerd
 {} mm	{} mm

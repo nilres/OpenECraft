@@ -88,15 +88,15 @@ impl Plugin for Simulation {
         }
         add_ctx_commands(reg, CTX_COMMANDS)?;
         let m = self.models.clone();
-        reg.command(
+        reg.command_ctx(
             "simulate",
             tr_const!("Simulates the circuits of the project: plays a scenario or steps on the circuit at rest and returns what the expectations found and the state after the last step (devices with voltage, current and power, potentials, events)"),
             SIMULATE.to_vec(),
-            move |prj, a| simulate(prj, a, &current(&m)),
+            move |c, a| simulate(c.project(), a, &current(&m)),
         );
         let m = self.models.clone();
-        reg.command("list_simulation_devices", tr_const!("Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data"), vec![], move |prj, _| {
-            Ok(devices(&circuit(prj, &current(&m))))
+        reg.command_ctx("list_simulation_devices", tr_const!("Lists the devices of the simulated circuit: what moves them, whether they can be operated by hand, and the values assumed without data"), vec![], move |c, _| {
+            Ok(devices(&circuit(c.project(), &current(&m))))
         });
         let m = self.models.clone();
         reg.check("simulation_scenarios", tr_const!("Simulation scenarios"), move |prj, an| Ok(reports::scenario_issues(prj, &an.netlist, &current(&m))));
@@ -375,7 +375,7 @@ pub fn circuit(prj: &Project, models: &[Model]) -> Circuit {
     Circuit::build_with(prj, &Netlist::build(prj, true), models)
 }
 
-fn simulate(prj: &mut Project, a: &Args, models: &[Model]) -> Result<Value, String> {
+fn simulate(prj: &Project, a: &Args, models: &[Model]) -> Result<Value, String> {
     let steps = steps_of(prj, a)?;
     let outcome = scenario::play(circuit(prj, models), &steps);
     Ok(json!({ "passed": outcome.passed(), "steps": steps_json(&steps, &outcome.steps), "state": state_json(&outcome.run) }))

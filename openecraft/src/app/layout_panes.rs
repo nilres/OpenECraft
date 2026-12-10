@@ -19,7 +19,20 @@ impl App {
     }
 
     pub(super) fn layout_spaces_pane(&mut self, ui: &mut egui::Ui) {
+        use super::buildings_ui::{buildings_on, buildings_step, Step};
+        self.panel_ui.buildings_off = !buildings_on(&self.plugins);
         self.panel_ui.navigator(ui, self.session.prj.legacy_mut(), &self.parts_db);
+        // New building runs the command of the buildings plugin, as in the Buildings pane.
+        if std::mem::take(&mut self.panel_ui.new_building) {
+            match buildings_step(&mut self.session, &self.plugins, Step::AddBuilding) {
+                Ok(done) => {
+                    if let Some(bi) = done.added.and_then(|id| self.session.prj.layout.buildings.iter().position(|b| b.id == id)) {
+                        self.panel_ui.building_added(&self.session.prj, bi);
+                    }
+                }
+                Err(e) => self.panel_ui.status = e,
+            }
+        }
     }
 
     pub(super) fn layout_properties_pane(&mut self, ui: &mut egui::Ui) {
@@ -37,9 +50,11 @@ impl App {
     pub(super) fn wiring_checklist_pane(&mut self, ui: &mut egui::Ui) {
         self.mounting_ui.mode_switch(ui);
         if self.mounting_ui.active {
-            self.mounting_ui.checklist(ui, self.session.prj.legacy_mut(), &mut self.panel_ui);
+            let actions = self.mounting_ui.checklist(ui, &self.session.prj, &mut self.panel_ui);
+            self.mounting_actions(ui.ctx(), actions);
         } else {
-            self.wiring_ui.checklist(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.wiring_ui.checklist(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_actions(ui.ctx(), actions);
         }
     }
 
@@ -53,9 +68,11 @@ impl App {
 
     fn workbench(&mut self, ui: &mut egui::Ui) {
         if self.mounting_ui.active {
-            self.mounting_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.mounting_ui.workbench(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.mounting_actions(ui.ctx(), actions);
         } else {
-            self.wiring_ui.workbench(ui, self.session.prj.legacy_mut(), &self.session.analysis, &mut self.panel_ui);
+            let actions = self.wiring_ui.workbench(ui, &self.session.prj, &self.session.analysis, &mut self.panel_ui);
+            self.wiring_actions(ui.ctx(), actions);
         }
     }
 
@@ -64,6 +81,9 @@ impl App {
         self.panel_ui.dialogs(ctx, self.session.prj.legacy_mut(), &self.parts_db);
         if let Some(drop) = self.panel_ui.fetch_part.take() {
             self.fetch_enclosure(ctx, drop);
+        }
+        if let Some(drop) = self.panel_ui.drop_enclosure.take() {
+            self.drop_enclosure(ctx, drop);
         }
         self.pv_properties(ctx);
         self.earthing_properties(ctx);
@@ -115,6 +135,24 @@ impl App {
         if let Some(id) = self.panel_ui.add_page.take() {
             self.add_page(PageKind::Mounting(id));
             self.set_workspace(Workspace::Schematic);
+        }
+    }
+
+    /// Runs the clicks of the mounting assistant, one undo step each; a refused one is told.
+    fn mounting_actions(&mut self, ctx: &egui::Context, actions: Vec<openecraft_panes::mounting_ui::Action>) {
+        for action in actions {
+            if let Err(e) = self.mounting_ui.apply(&mut self.session, &self.plugins, &mut self.panel_ui, action) {
+                self.notify_error(ctx, e);
+            }
+        }
+    }
+
+    /// Runs the clicks of the wiring assistant, one undo step each; a refused one is told.
+    fn wiring_actions(&mut self, ctx: &egui::Context, actions: Vec<openecraft_panes::wiring_ui::Action>) {
+        for action in actions {
+            if let Err(e) = self.wiring_ui.apply(&mut self.session, &mut self.panel_ui, action) {
+                self.notify_error(ctx, e);
+            }
         }
     }
 }

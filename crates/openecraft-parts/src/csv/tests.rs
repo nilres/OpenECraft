@@ -112,8 +112,11 @@ fn comment_lines_before_the_header_are_skipped() {
 }
 
 #[test]
-fn numbers_that_are_not_finite_are_read_as_zero() {
-    let parts = from_csv("Part number;Price;Width;Height;Depth;Weight\nP1;nan;inf;-inf;NaN;12,5\n").unwrap();
-    let p = &parts[0];
-    assert_eq!((p.price, p.width, p.height, p.depth, p.weight), (0.0, 0.0, 0.0, 0.0, 12.5));
+fn numbers_that_are_not_finite_read_as_zero() {
+    let back = from_csv("Part number;Price;Width;Height;Depth;Weight
+OWN.K1;NaN;inf;-inf;nan;1,5
+").unwrap();
+    let p = &back[0];
+    assert_eq!((p.price, p.width, p.height, p.depth, p.weight), (0.0, 0.0, 0.0, 0.0, 1.5));
+    assert_eq!(*p, back[0].clone(), "a part equals its clone");
 }

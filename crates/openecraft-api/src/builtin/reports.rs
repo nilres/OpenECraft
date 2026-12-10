@@ -4,7 +4,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::model::Project;
 use openecraft_core::report_blocks::{self, ReportBlock};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -18,13 +18,14 @@ impl Plugin for ReportBlocks {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "set_report_page",
         help: tr_const!("Sets how a report page shows its rows: the groups (boards, strips …), hidden columns, the aspects of the device tags, the tree, the graphical form and its colours"),
         params: &[
@@ -40,22 +41,17 @@ pub static COMMANDS: &[Spec] = &[
             optional("per_group", Kind::Bool, tr_const!("Page of a report block: every group (board, strip …) on pages of its own, or all together")),
             optional("follow", Kind::Bool, tr_const!("Page of a report block: pages added and removed with the rows after every change")),
         ],
-        run: set_report_page,
+        run: |c, a| c.edit(|prj| set_report_page(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "continue_report_page",
         help: tr_const!("Continues a report page on following pages added and removed with its rows (it becomes a report block that follows the project)"),
         params: &[
             super::common::PAGE,
             optional("per_group", Kind::Bool, tr_const!("Every group (board, strip …) on pages of its own")),
         ],
-        run: continue_report_page,
+        run: |c, a| c.edit(|prj| continue_report_page(prj, a)),
     },
-];
-
-/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
-/// others change the project as typed ops.
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "list_report_blocks",
         help: tr_const!("Lists the report blocks with their report, scheme, groups and generated pages"),

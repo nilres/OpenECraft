@@ -328,6 +328,32 @@ pub fn run(s: &mut Session, tool: &str, args: serde_json::Value) -> Result<serde
     crate::tools::call(s, entry, args.as_object().unwrap())
 }
 
+/// Runs `tool` and checks that it was one undo step named `step` that undo takes back exactly (and redo
+/// brings back), made by the command line; gives what the tool answered.
+pub fn one_step(s: &mut Session, tool: &str, args: serde_json::Value, step: &str) -> serde_json::Value {
+    let (before, steps) = (s.project().unwrap().clone(), s.steps().len());
+    let r = run(s, tool, args).unwrap();
+    let after_steps = s.steps();
+    assert_eq!(after_steps.len(), steps + 1, "{tool}: one step");
+    assert_eq!(after_steps.last(), Some(&(openecraft_core::engine::Origin::Cli, step.to_string())), "{tool}: named {step}, from the command line");
+    let after = s.project().unwrap().clone();
+    assert!(after != before, "{tool} changed nothing");
+    run(s, "undo", serde_json::json!({})).unwrap();
+    assert!(*s.project().unwrap() == before, "{tool}: undo takes the step back exactly");
+    run(s, "redo", serde_json::json!({})).unwrap();
+    assert!(*s.project().unwrap() == after, "{tool}: redo brings it back");
+    r
+}
+
+/// Runs `tool`, which fails: the project and the history stay as they were.
+pub fn refused(s: &mut Session, tool: &str, args: serde_json::Value) -> String {
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let e = run(s, tool, args).expect_err(&format!("{tool} should fail"));
+    assert!(*s.project().unwrap() == before, "{tool}: a failure changes nothing");
+    assert_eq!(s.steps(), steps, "{tool}: a failure records no step");
+    e
+}
+
 /// Session with a new, empty project.
 pub fn new_session() -> Session {
     let mut s = session();
