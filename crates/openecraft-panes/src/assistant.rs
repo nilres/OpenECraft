@@ -150,7 +150,7 @@ pub struct Assistant {
     failed: Option<(u16, Vec<u8>)>,
     /// The project before each request of the user: (index of its message, project).
     pub checkpoints: Vec<(usize, Project)>,
-    /// A request is under way (its changes are one undo step).
+    /// A request is under way.
     pub running: bool,
     pub chats: Vec<Chat>,
     pub chat: Option<u64>,

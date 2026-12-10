@@ -1,5 +1,8 @@
 # English<TAB>Čeština – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(jen server MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Probíhá sloučení, rebase nebo cherry-pick: nejprve jej přerušte (git merge --abort, git rebase --abort nebo git cherry-pick --abort), pak spusťte resolve_client_clash
+A name is given to the copy of one project only	Název se dává pouze kopii jediného projektu
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Probíhá sloučení squash, revert nebo jsou soubory ještě nesloučené: nejprve to vraťte (git reset --merge nebo git revert --abort), pak spusťte resolve_client_clash
 A template needs a name	Šablona potřebuje název
 Access token for changes	Přístupový token pro změny
 Access token of a Vault session or an Autodesk account instead of user and password	Přístupový token relace Vault nebo účtu Autodesk místo uživatele a hesla
@@ -21,18 +24,21 @@ Archive file (.oecz)	Soubor archivu (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Přiřadí artikl k přístroji (z projektu, vestavěného katalogu nebo serveru artiklů)
 Author of comments without one (default: the user name)	Autor komentářů bez autora (výchozí: uživatelské jméno)
 AutomationML file	Soubor AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Před sloučením složky projektu nebo děleného projektu v gitu, po git fetch nebo po pull, který se zastavil na souboru klienta a byl přerušen: pokud druhá strana vzala také číslo klienta této pracovní kopie (dvě kopie, které je vzaly dřív, než některá odeslala), tato kopie vezme nové číslo a přečísluje své neodeslané objekty (které báze sloučení s danou revizí nemá: objekty odeslané jen do jiné větve se přečíslují také) se všemi odkazy na ně; proveďte commit změněných souborů, pak slučte (git pull --no-rebase: rebase přehraje commity z doby před přečíslováním)
 CSV content instead of a file	Obsah CSV místo souboru
 CSV file	Soubor CSV
 CSV or Excel file	Soubor CSV nebo Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	Soubor CSV nebo JSON, seznam sítí KiCad (.net) nebo dokument FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	Soubor CSV, JSON, BMEcat, EPLAN XML nebo EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	Soubor CSV, JSON, BMEcat, EPLAN XML, EDZ nebo ZIP
+Cannot run git: {}	Nelze spustit git: {}
 Catalog data; without id it is derived from the name	Data katalogu; bez ID se odvodí z názvu
 Changes project properties	Změní vlastnosti projektu
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Změní vlastnosti projektu v mnoha projektových souborech najednou (pole name, description, company, creator, date, revision nebo vlastnosti projektu)
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Číslo klienta {} vzaly dvě pracovní kopie, počítačů {} a {}: přerušte sloučení, spusťte resolve_client_clash v kopii jedné z těchto dvou větví a proveďte commit, pak slučte znovu (sloučení, ne rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
 Comment stored in the archive	Komentář uložený v archivu
@@ -41,6 +47,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Připojí se k Autodesk Vault (Vault Data API, Vault Professional 2025.2 nebo novější): přihlásí se účtem Vault nebo použije přístupový token a zobrazí připojení
 Convert the archive with convert_project first	Nejprve převeďte archiv pomocí convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Převede projekt do aktuálního formátu souboru nebo do jiné formy uložení: soubor projektu, rozdělený projekt (složka pro správu verzí) nebo archiv
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Zkopíruje stránky jiného souboru projektu do tohoto projektu s novými ID, vykreslené podle normy tohoto projektu: symboly, díly, rámečky výkresu, popisová pole, schémata výkazů a hladiny stejného názvu zůstávají tohoto projektu; kopírují se jen ty, které mu chybějí. Stránky rozvržení rozváděče a budov vybrané podle struktury se přeskočí
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Zkopíruje projekty do složky, celý projekt nebo jeho část (scope); bez files se zkopíruje otevřený projekt
 Creates a new project (optionally the demo project) and saves it if a path is given	Vytvoří nový projekt (volitelně ukázkový projekt) a uloží jej, je-li zadána cesta
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Vytvoří nebo změní katalog na serveru artiklů (ID, název, výrobce, verze, popis)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Vytvoří nebo změní blok výkazů (stránky výkazů vytvářené společně, např. jedno schéma svorkovnice na každou svorkovnici)
@@ -52,6 +60,7 @@ DWG file	Soubor DWG
 DXF file	Soubor DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro nebo Other (výchozí: podle názvu souboru)
 Date for the exchange log	Datum pro protokol výměny
+Date of the project	Datum projektu
 Defines, changes or deletes a role of the parts server (administrators only)	Definuje, změní nebo odstraní roli serveru artiklů (pouze správci)
 Delete the role	Odstranit roli
 Deletes a catalog without parts from the parts server	Odstraní katalog bez artiklů ze serveru artiklů
@@ -87,6 +96,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Najde položky Vault artiklů projektu (podle čísla položky nebo vlastnosti Part Number) a vypíše změny ID položky, revize a stavu životního cyklu; s apply se převezmou
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Najde soubory a řádky přístroje: úplné označení, např. =PLANT+CAB1-K1, nebo označení bez struktury, např. -K1, pro každý přístroj s tímto názvem
 Folder id (default root)	ID složky (výchozí root)
+Folder the copies go into	Složka, do které jdou kopie
 Folder with project files	Složka s projektovými soubory
 Folder with project files (instead of a database; default: the current folder)	Složka s projektovými soubory (místo databáze; výchozí: aktuální složka)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulář: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schémata svorek a kabelů jako výkresy), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -95,8 +105,10 @@ Further parameters of the export as name=value, separated by commas	Další para
 GSDML or ESI file	Soubor GSDML nebo ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Vygeneruje stránku schématu pro každý plánovaný přístroj, který má makro stránky a ještě není ve schématu
 Generates the pages of the report blocks again (replacing the pages they generated before)	Znovu vytvoří stránky bloků výkazů (nahradí stránky, které vytvořily dříve)
+Git revision of the other side (default: the upstream branch of the current one)	Revize gitu druhé strany (výchozí: upstream větev té aktuální)
 Give a device tag	Zadejte označení přístroje
 Give either template or path	Zadejte buď template, nebo path
+Give the folder the copies go into	Zadejte složku, do které jdou kopie
 Give the project (path) or its files (files)	Zadejte projekt (path) nebo jeho soubory (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Přidělí uživateli nebo skupině roli pro výrobce (rozsah) na serveru artiklů, s deny odebere její práva, s revoke odebere přidělení (pouze správci)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Skupiny k vytvoření, zástupné znaky povoleny (-X*, -W1); prázdné: všechny
@@ -147,6 +159,7 @@ Maximum number of hits (default 50)	Maximální počet výsledků (výchozí 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Sloučí dvě verze souboru rozděleného projektu záznam po záznamu (slučovací ovladač gitu): výsledek nahradí soubor této strany; kde se obě strany liší, zůstanou její hodnoty a příkaz selže
 Name of a built-in template (list_structure_templates)	Název vestavěné šablony (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Název šablony (list_project_templates) nebo soubor šablony
+Name of the copy and its file (one project only), without the characters file systems refuse	Název kopie a jejího souboru (pouze jeden projekt), bez znaků, které systémy souborů odmítají
 Name of the importer (default: chosen by the extension)	Název importéru (výchozí: vybrán podle přípony)
 Name of the knowledge vault (default Vault)	Název trezoru (výchozí Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Název systému, který se má zvolit; none = písmena symbolů, bez kontroly
@@ -163,6 +176,7 @@ No profile named {}	Žádný profil s názvem {}
 No role {} defined	Není definována žádná role {}
 No simulation is running: simulation_step starts one	Žádná simulace neběží: simulation_step ji spustí
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Žádná složka šablon: zadejte --templates <složka> nebo nastavte OPENECRAFT_TEMPLATES
+Not a git revision: {}	Není revize gitu: {}
 Not a valid catalog: {}	Není platný katalog: {}
 Not a valid part: {}	Neplatný artikl: {}
 Not connected to a vault: use vault_connect first	Není připojeno k Vault: nejprve použijte vault_connect
@@ -189,6 +203,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	Soubor PDF s komentáři
 PNG or JPEG file kept in the title block (default: the project logo)	Soubor PNG nebo JPEG uložený v razítku (výchozí: logo projektu)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	Soubor PNG nebo JPEG s logem projektu (titulní list, razítka); prázdný ho odstraní
+Page after which the copies are inserted (default: at the end)	Stránka, za kterou se kopie vloží (výchozí: na konec)
 Page of the export	Stránka exportu
 Page {} has no embedded document	Stránka {} nemá vložený dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Stránky, jejichž struktura tímto začíná, např. =A1+CAB1
@@ -208,7 +223,9 @@ Project database file (JSON)	Soubor databáze projektů (JSON)
 Project database file (JSON) to update	Soubor databáze projektů (JSON), který se má aktualizovat
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Soubor projektu (.oec), složka projektu (.oecproj), index rozděleného projektu (.oecp) nebo archiv (.oecz)
 Project file that gets the pages	Soubor projektu, který stránky obdrží
+Project file to copy from	Soubor projektu, ze kterého se kopíruje
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektový soubor k zápisu (výchozí: samotný soubor; archivy: vedle něj jako .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Projektové soubory, složky projektů, rozdělené projekty nebo archivy ke zkopírování oddělené ';'
 Project files, separated by ';'	Projektové soubory oddělené ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Složka projektu, její soubor .oecproj nebo index rozděleného projektu (.oecp): všechny jeho soubory
@@ -287,14 +304,19 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text k nahrazení
 Text to search for	Hledaný text
 The catalog needs a name	Katalog potřebuje název
+The change could not be made an undo step and was not made	Změna se nemohla stát krokem zpět a nebyla provedena
 The open project has unsaved changes: save it first or pass discard	Otevřený projekt obsahuje neuložené změny: nejprve jej uložte nebo zadejte discard
 The part number must not be empty	Číslo artiklu nesmí být prázdné
 The parts server has no form library yet	Server dílů zatím nemá knihovnu formulářů
+The plugin Project management is switched off	Zásuvný modul Správa projektu je vypnutý
 The project has no file yet: pass a path	Projekt zatím nemá soubor: zadejte cestu
 The project has no title blocks, report schemes or plot frames of its own	Projekt nemá vlastní razítka, schémata sestav ani rámečky
+The project is not a project folder or split project	Projekt není ani složka projektu, ani dělený projekt
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Repozitář je mělký, takže odeslané objekty nelze rozpoznat: nejprve stáhněte jeho historii (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Stav běžící simulace: přístroje s napětím, proudem a výkonem, potenciály a dosavadní změny stavu
 The value; empty removes the value of the level	Hodnota; prázdná odstraní hodnotu úrovně
 This command needs a project: --project <file>	Tento příkaz vyžaduje projekt: --project <soubor>
+This computer keeps no record of its working copies	Tento počítač nevede záznam svých pracovních kopií
 Title block of the project (list_title_blocks)	Rohové razítko projektu (list_title_blocks)
 Top edge in mm from the top of the title block area	Horní okraj v mm od horní strany oblasti razítka
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Zkrátí historii všech artiklů na serveru artiklů, odstraní již nepoužívané soubory a zkomprimuje databázi (jen správci)
@@ -318,8 +340,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Hodnoty k nastavení (název: hodnota; prázdná hodnota odebere vlastnost)
 Variant (default A): another variant of a macro of this name	Varianta (výchozí A): další varianta makra s tímto názvem
 Vault user name (signs in)	Uživatelské jméno Vault (přihlásí se)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Co kopie obsahuje: full (výchozí), without_reports, header (pouze data záhlaví) nebo interactive (data záhlaví a interaktivní stránky)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Co se zapisuje: oec (soubor projektu), oecproj (složka projektu ve vlastní složce), oecp (rozdělený projekt ve vlastní složce) nebo oecz (archiv); výchozí: podle přípony výstupu
+Who creates the project (Created by)	Kdo projekt vytváří (Vytvořil)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Vypočítá hodnoty šablony projektu pro zadané parametry (jmenovitý proud, rozsahy nastavení, artikly), aniž by založil projekt
 Write the table as CSV to this file	Zapsat tabulku jako CSV do tohoto souboru
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nic nezapisuje: vypíše soubory, které nejsou v kanonickém tvaru, a selže, pokud nějaké jsou
@@ -333,6 +357,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (výchozí) nebo eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad nebo freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad nebo exchange
+git {} failed: {}	git {} selhal: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach potřebuje adresu a token editoru (nastavení asistenta AI): --attach <url> --token <token> nebo OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN
 on page {}	na stránce {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nPředává zprávy serveru MCP běžícího editoru (adresa a token v nastavení jeho asistenta AI, také OPENECRAFT_EDITOR_URL a OPENECRAFT_EDITOR_TOKEN): agent pracuje na projektu otevřeném v editoru.\n

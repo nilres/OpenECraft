@@ -8,6 +8,25 @@ use openecraft_i18n::{tr, tr_fmt};
 use crate::startup::ReconnectState;
 pub(crate) use openecraft_panes::app::remote_ui::*;
 
+/// A click of the Project server pane that changes the project, run after drawing by [`App::remote_step`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) enum RemoteStep {
+    /// Takes the version of the kept copy `i` over again where it differs from the open project (`restore_kept_edits`).
+    RestoreKept(usize),
+    /// Takes back the unsaved changes of a target this session has locked, then releases its lock (`revert_shared_edit`).
+    RevertShared(Target),
+}
+
+/// The locks taking the kept copy `k` of `targets` over again needs: a page another user
+/// removed comes back into the page list, which is project data.
+fn locks_needed(k: &openecraft_core::collab::Kept, prj: &openecraft_core::model::Project, targets: &[Target]) -> Vec<Target> {
+    let mut out = targets.to_vec();
+    if targets.iter().any(|t| k.removed(prj, *t)) && !out.contains(&Target::Project) {
+        out.push(Target::Project);
+    }
+    out
+}
+
 impl App {
     /// The project `name` the server opened becomes the open project (one of a newer
     /// format came as a refusal: `Reply::refuse_newer`).
@@ -15,7 +34,8 @@ impl App {
         let (shared, prj) = Shared::open(name, opened);
         let next_id = prj.next_id;
         self.replace_project(prj, None);
-        self.session.prj.legacy_mut().next_id = next_id;
+        // The server's id counter, which opening moved on (`normalize`): no change of the user.
+        self.session.sync(|p| openecraft_core::model::Project { next_id, ..p.clone() });
         // Undo must not go back to the project opened before.
         self.session.history.replace(&self.session.prj, "open_remote");
         let rev = self.session.history.rev;
@@ -97,7 +117,7 @@ impl App {
                     if let Some(sh) = &mut self.remote.shared {
                         sh.denied(&targets);
                     }
-                    let kept = self.remote.revert(self.session.prj.legacy_mut(), &targets, KeptReason::Refused, openecraft_ui::io::now_text());
+                    let kept = self.remote.revert(&mut self.session, &targets, KeptReason::Refused, openecraft_ui::io::now_text());
                     if !kept.is_empty() {
                         self.notify_warning(ctx, tr_fmt!("Not changed, the lock was refused: {}. Your version is kept in the Project server pane.", kept.join(", ")));
                     }
@@ -263,7 +283,10 @@ impl App {
                 .iter()
                 .map(|t| tr_fmt!("{} (locked by {})", Remote::describe(&self.session.prj, *t), sh.holder(*t).map(|l| l.user.as_str()).unwrap_or_default()))
                 .collect();
-            if self.remote.revert(self.session.prj.legacy_mut(), &held, KeptReason::Refused, openecraft_ui::io::now_text()).is_empty() {
+            let kept = self.remote.revert(&mut self.session, &held, KeptReason::Refused, openecraft_ui::io::now_text());
+            // The revert is a new revision with nothing left to lock.
+            self.remote.checked_rev = self.session.history.rev;
+            if kept.is_empty() {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}", who.join(", ")));
             } else {
                 self.notify_warning(ctx, tr_fmt!("Not changed: {}. Your version is kept in the Project server pane.", who.join(", ")));
@@ -394,7 +417,7 @@ impl App {
     }
 
     pub(super) fn remote_pane(&mut self, ui: &mut egui::Ui) {
-        ui.scope(|ui| {
+        let step = ui.scope(|ui| {
             let connected = self.remote.shared.is_some();
             let editable = !connected && !self.remote.sign_in.signed_in;
             let previous = (self.remote.url.clone(), self.remote.user.clone(), self.remote.token.clone());
@@ -493,11 +516,21 @@ impl App {
             });
             ui.separator();
             if connected {
-                self.shared_section(ui);
+                self.shared_section(ui)
             } else {
                 self.projects_section(ui);
+                None
             }
-        });
+        })
+        .inner;
+        // After drawing: the clicks that change the project.
+        let Some(step) = step else { return };
+        let ctx = ui.ctx().clone();
+        match self.remote_step(step) {
+            Ok(what) if what.is_empty() => {}
+            Ok(what) => self.notify(&ctx, tr_fmt!("Your version taken over: {}. Save to store it on the project server.", what.join(", "))),
+            Err(e) => self.notify_error(&ctx, e),
+        }
     }
 
     /// Authentication never discards the open work or its undo history.
@@ -591,16 +624,55 @@ impl App {
                 self.remote.create(&name, &self.session.prj);
             }
         });
-        self.kept_section(ui, false);
+        // Taking a version over needs the open shared project: nothing to run here.
+        let _ = self.kept_section(ui, false);
+    }
+
+    /// Runs a click of the pane that changes the shared project as one undo step named by its command (an
+    /// edit still open is committed first). When it fails nothing changes: the kept copies and the locks stay
+    /// for another try. Gives what a restore took over.
+    pub(super) fn remote_step(&mut self, step: RemoteStep) -> Result<Vec<String>, String> {
+        let Some(sh) = &self.remote.shared else { return Ok(Vec::new()) };
+        match step {
+            RemoteStep::RestoreKept(i) => {
+                let Some(k) = self.remote.kept.get(i) else { return Ok(Vec::new()) };
+                if self.remote.viewer() {
+                    return Err(tr("You may only view this project.").to_string());
+                }
+                let mut what = Vec::new();
+                super::edit_copy(&mut self.session, "restore_kept_edits", |prj| {
+                    let targets = k.differing(prj);
+                    if targets.is_empty() {
+                        return Err(tr("The open project already has your version").to_string());
+                    }
+                    let held: Vec<&str> = locks_needed(k, prj, &targets).iter().filter_map(|t| sh.holder(*t).map(|l| l.user.as_str())).collect();
+                    if !held.is_empty() {
+                        return Err(tr_fmt!("Locked by {}", held.join(", ")));
+                    }
+                    *prj = restore(prj, &k.project, &targets);
+                    what = targets.iter().map(|t| Remote::describe(&k.project, *t)).collect();
+                    Ok(())
+                })?;
+                Ok(what)
+            }
+            RemoteStep::RevertShared(t) => {
+                super::edit_copy(&mut self.session, "revert_shared_edit", |prj| {
+                    *prj = sh.revert(prj, &[t]);
+                    Ok(())
+                })?;
+                self.remote.release(vec![t]);
+                Ok(Vec::new())
+            }
+        }
     }
 
     /// Your versions of changes the server's version replaced: of the open project
     /// (`here`) to compare and take over again, otherwise of every shared project to
     /// export or discard.
-    fn kept_section(&mut self, ui: &mut egui::Ui, here: bool) {
+    fn kept_section(&mut self, ui: &mut egui::Ui, here: bool) -> Option<RemoteStep> {
         let list: Vec<usize> = if here { self.remote.kept_here() } else { (0..self.remote.kept.len()).collect() };
         if list.is_empty() {
-            return;
+            return None;
         }
         ui.separator();
         ui.strong(tr("Kept changes"));
@@ -627,7 +699,7 @@ impl App {
                             action = Some((i, KeptAction::Compare));
                         }
                         let differing = k.differing(&self.session.prj);
-                        let held: Vec<String> = differing.iter().filter_map(|t| sh.holder(*t).map(|l| l.user.clone())).collect();
+                        let held: Vec<String> = locks_needed(k, &self.session.prj, &differing).iter().filter_map(|t| sh.holder(*t).map(|l| l.user.clone())).collect();
                         let hover = if differing.is_empty() {
                             tr("The open project already has your version").to_string()
                         } else if !held.is_empty() {
@@ -649,17 +721,15 @@ impl App {
                 });
             });
         }
-        let Some((i, action)) = action else { return };
+        let (i, action) = action?;
+        if let KeptAction::TakeOver = action {
+            return Some(RemoteStep::RestoreKept(i));
+        }
         let ctx = ui.ctx().clone();
         let k = self.remote.kept[i].clone();
         match action {
             KeptAction::Compare => self.compare_ui.set_kept(tr_fmt!("Your version of {}", k.time), k.project),
-            KeptAction::TakeOver => {
-                let targets = k.differing(&self.session.prj);
-                *self.session.prj.legacy_mut() = restore(&self.session.prj, &k.project, &targets);
-                let what: Vec<String> = targets.iter().map(|t| Remote::describe(&k.project, *t)).collect();
-                self.notify(&ctx, tr_fmt!("Your version taken over: {}. Save to store it on the project server.", what.join(", ")));
-            }
+            KeptAction::TakeOver => {}
             KeptAction::Export => {
                 let name = format!("{} r{}.{}", k.name, k.revision, crate::io::PROJECT_EXT);
                 match self.io.save_as(&name, (tr("OpenECraft project"), crate::io::PROJECT_EXT), &k.project.to_json()) {
@@ -670,10 +740,12 @@ impl App {
             }
             KeptAction::Discard => self.remote.discard_kept(i, &mut self.session),
         }
+        None
     }
 
-    fn shared_section(&mut self, ui: &mut egui::Ui) {
-        let Some(sh) = &self.remote.shared else { return };
+    /// Gives the click that changes the project, run after drawing.
+    fn shared_section(&mut self, ui: &mut egui::Ui) -> Option<RemoteStep> {
+        let Some(sh) = &self.remote.shared else { return None };
         ui.label(RichText::new(tr_fmt!("Shared project {} – revision {}, user {}", sh.name, sh.revision, sh.session.user)).strong());
         if self.remote.viewer() && self.remote.may(ProjectRight::Review) {
             ui.colored_label(crate::style::lock(), tr("You may review this project: comments, markup and approvals, no other changes."));
@@ -708,6 +780,7 @@ impl App {
         if mine.is_empty() {
             ui.weak(tr("None – editing a page or the project data locks it."));
         }
+        let mut revert = None;
         for t in &mine {
             ui.horizontal(|ui| {
                 ui.label(format!("✏ {}", Remote::describe(&self.session.prj, *t)));
@@ -715,13 +788,12 @@ impl App {
                     self.save_remote(vec![*t]);
                 }
                 if ui.small_button(tr("Release without saving")).on_hover_text(tr("Your unsaved changes of it are taken back")).clicked() {
-                    if let Some(sh) = &self.remote.shared {
-                        *self.session.prj.legacy_mut() = sh.revert(&self.session.prj, &[*t]);
-                    }
-                    self.remote.release(vec![*t]);
+                    revert = Some(*t);
                 }
             });
         }
+        // The lock is released once its changes are taken back.
+        let mut step = revert.map(RemoteStep::RevertShared);
         ui.add_space(4.0);
         ui.strong(tr("Locked by other users"));
         if others.is_empty() {
@@ -730,7 +802,7 @@ impl App {
         for (t, user) in &others {
             ui.label(format!("🔒 {} – {}", Remote::describe(&self.session.prj, *t), user));
         }
-        self.kept_section(ui, true);
+        step = step.or(self.kept_section(ui, true));
         if self.remote.may(ProjectRight::ManageAccess) && !self.remote.rights.is_empty() {
             ui.separator();
             self.access_section(ui);
@@ -750,7 +822,9 @@ impl App {
         });
         if close {
             self.work_locally();
+            return None;
         }
+        step
     }
 
     /// The properties of a project of the server (`Remote::draft`), loaded from it:

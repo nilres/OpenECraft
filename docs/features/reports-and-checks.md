@@ -145,14 +145,16 @@ and who approved the last revision.
 right, top and bottom on their own if needed), the columns and rows of the cross
 references and their strips, also repeated right of the drawing area and below it
 (*Row labels also on the right*, *Column labels also at the bottom*; `set_frame` with
-`margin_y`, `right_strip`, `bottom_strip`).
+`margin_y`, `right_strip`, `bottom_strip`). A frame taken from a standard of the project
+(*Standards* below) is listed with its standard and cannot be edited: copy it to change it.
 **Stamp**: a large text across every page that follows the revision workflow, e.g.
 DRAFT while a revision is prepared, FOR APPROVAL in review, nothing (or AS BUILT) when
 released (*Forms › Title blocks › Stamp*, `set_stamp`).
 **Company library**: the project's own title blocks, report schemes and plot frames are
 published to the parts server and loaded into other projects (*Title blocks › Company
 library*, `parts_company_forms` (`publish`); publishing needs the
-right to edit catalogs). Report forms choose the columns, their order (command `move_report_column` for the
+right to edit catalogs); plot frames a standard of the project has are left out of a load
+and named. Report forms choose the columns, their order (command `move_report_column` for the
 built-in reports), the heading and
 the rows per report page, the alignment of each column, columns summed in a total row
 below the last row (with the unit of their values) and shaded every second row.
@@ -193,3 +195,10 @@ levels are exchanged as a **check scheme** file (JSON) between projects. Command
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 tools `export_check_scheme`, `import_check_scheme`; `check` shows codes and
 fingerprints.
+
+**Standards** (check `standards`): a project can look its plot frames, 3D macros, page
+templates and plot style table up in an ordered list of standards in front of General
+(`set_standards`). The check warns when a plot frame the pages use comes from a standard
+further down the list than the first that has items of its kind, so
+that a frame of a lower standard is not taken by mistake; an item pinned to a standard
+(`pin_library_item`), also to General, is taken on purpose and not reported.

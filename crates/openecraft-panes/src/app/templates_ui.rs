@@ -26,13 +26,19 @@ pub struct TemplatesUi {
     pub errors: Vec<String>,
     pub start: Option<Start>,
     pub save: Option<Save>,
+    /// The names of the templates used lately, last first (`crate::recent`).
+    pub recent: Vec<String>,
 }
 
-/// A parametric template whose values are asked for.
+/// A template a project is started from: the name, creator and date of the project and
+/// the values of the parameters of a parametric template.
 pub struct Start {
     pub template: Project,
     pub values: BTreeMap<String, String>,
     pub name: String,
+    /// Created by and the date of the new project.
+    pub creator: String,
+    pub date: String,
 }
 
 /// The project to save as a template.
