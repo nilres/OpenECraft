@@ -82,6 +82,11 @@ impl Plugins {
                 }
             }
         }
+        // Without a project a command runs on an empty one that is thrown away: only one that
+        // reads may say it needs none, so that no change is lost without a word.
+        if let Some(c) = registry.commands.iter().find(|c| !c.needs_project && c.effect != crate::Effect::Read) {
+            return Err(tr_fmt!("Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project", info.id, c.name));
+        }
         let mut seen: Vec<(&str, &str)> = Vec::new();
         for (kind, name) in registry.names() {
             let taken = seen.contains(&(kind, name))

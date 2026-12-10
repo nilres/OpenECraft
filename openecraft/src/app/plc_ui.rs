@@ -451,7 +451,9 @@ impl App {
                 _ = self.plc_run(ctx, "set_plc_card", json!({ "card": card, "station": station, "rack": 0, "slot": slot.unwrap_or(first), "readdress": true }));
             }
             Action::Card(card, data) => {
-                plc::set_card(self.session.prj.legacy_mut(), &card, data);
+                if let Err(e) = open_card(&mut self.session, &card, data) {
+                    self.notify_error(ctx, e);
+                }
             }
             Action::AddNetwork => {
                 let name = (1..).map(|i| format!("BUS_{i}")).find(|n| self.session.prj.plc.network(n).is_none()).unwrap();

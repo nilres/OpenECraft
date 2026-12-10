@@ -29,6 +29,7 @@
 //! project saved before.
 
 pub mod canonical;
+pub mod file_check;
 pub mod folder;
 pub mod graphics;
 pub mod library;
@@ -191,10 +192,22 @@ pub fn other_fields(a: &Project, b: &Project) -> Vec<&'static str> {
 #[serde(default)]
 struct Index {
     layout: u32,
+    /// The version of the library files of a project folder ([`library::INDEX_LIBRARY`]); none in a
+    /// split project and in a folder before layout 11.
+    #[serde(skip_serializing_if = "is_zero")]
+    library: u32,
+    /// The keys of the items of a traced kind that a project folder holds as library files, by kind
+    /// (`library::Kind::traced`): the merge driver tells by them a branch that moved items out of
+    /// their record from one that removed them (`merge::lost_schemes`).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    filed: Filed,
     /// Page files in the order of the pages.
     pages: Vec<String>,
     project: Fields,
 }
+
+/// The keys of the items of a kind held as library files, by kind.
+pub(crate) type Filed = BTreeMap<String, BTreeSet<String>>;
 
 /// Calls `f` with the fields of the project that the index `content` holds and returns
 /// the index with them as `f` left them (`storage::library`: the ids and the layers of
@@ -203,6 +216,44 @@ pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String,
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
     let out = f(&mut index.project)?;
     Ok((canonical(&index)?, out))
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// What the index of a project folder names of its library files.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Named {
+    library: u32,
+    filed: Filed,
+}
+
+/// The version of the library files the index `content` names (none: 0).
+pub(crate) fn index_library(content: &[u8]) -> Result<u32, String> {
+    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
+}
+
+/// The index `content` naming the version `library` of the library files and the items `filed`,
+/// if it names others.
+pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> Result<Option<Vec<u8>>, String> {
+    let named: Named = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    if named.library == library && named.filed == filed {
+        return Ok(None);
+    }
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = library;
+    index.filed = filed;
+    canonical(&index).map(Some)
+}
+
+/// The index `content` without the version of the library files: it no longer claims that every
+/// record was written without the items of the library files (`library::restore`).
+pub(crate) fn index_unmarked(content: &[u8]) -> Result<Vec<u8>, String> {
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = 0;
+    canonical(&index)
 }
 
 /// The fields of the project that the index `content` holds, read without writing it again.
@@ -291,6 +342,11 @@ pub fn is_current(index: &[u8]) -> Result<bool, String> {
 /// of this version written over or beside it.
 pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
     head(index).map_or(Ok(()), |(_, format)| archive::refuse_newer(format))
+}
+
+/// The file format an index names (none: it cannot be read).
+pub fn index_format(index: &[u8]) -> Option<u32> {
+    head(Some(index)).map(|(_, format)| format)
 }
 
 /// The layout and the format an index names (none: it cannot be read).
@@ -989,8 +1045,22 @@ fn parse<'a, T: Deserialize<'a>>(files: &'a Files, path: &str) -> Result<T, Stri
 
 /// Git wrote both versions of a conflict into the file.
 fn conflict_markers(bytes: &[u8]) -> bool {
-    let mut lines = bytes.split(|b| *b == b'\n');
-    lines.any(|l| l.starts_with(b"<<<<<<< ")) && bytes.split(|b| *b == b'\n').any(|l| l.starts_with(b">>>>>>> "))
+    conflict_line(bytes).is_some()
+}
+
+/// The line (from 1) of the first mark git leaves where a merge kept both sides of a conflict:
+/// `<<<<<<<`, `|||||||` or `>>>>>>>` alone or before a space, or `=======` (the rule of the
+/// check of a project folder, `store::integrity`, which keeps a copy of it until its next change
+/// takes this one).
+pub fn conflict_line(bytes: &[u8]) -> Option<usize> {
+    let marker = |line: &[u8]| {
+        let mut line = line;
+        while let Some(rest) = line.strip_suffix(b"\r") {
+            line = rest;
+        }
+        line == b"=======" || [b"<<<<<<<", b"|||||||", b">>>>>>>"].iter().any(|m| line.strip_prefix(*m).is_some_and(|rest| rest.is_empty() || rest.starts_with(b" ")))
+    };
+    bytes.split(|b| *b == b'\n').position(marker).map(|at| at + 1)
 }
 
 fn raw<T: Serialize>(value: &T) -> Raw {

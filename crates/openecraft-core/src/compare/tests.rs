@@ -240,3 +240,16 @@ fn the_wires_of_an_older_file_are_the_same_once_taken() {
     Section::Wires.take(&mut to, &old);
     assert!(Section::Wires.same(&to, &old));
 }
+
+#[test]
+fn the_standards_are_compared_and_taken_over_as_a_whole() {
+    let a = Project::default();
+    let mut b = Project::default();
+    b.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    b.standards.order = vec!["iec".into()];
+    assert!(diff(&a, &b).iter().any(|d| d.item == Item::Section(Section::Standards)));
+    let mut to = a.clone();
+    take(&mut to, &b, &Item::Section(Section::Standards));
+    assert_eq!(to.standards, b.standards);
+    assert!(!diff(&to, &b).iter().any(|d| d.item == Item::Section(Section::Standards)));
+}

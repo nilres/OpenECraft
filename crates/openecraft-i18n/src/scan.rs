@@ -93,7 +93,10 @@ pub fn unescape(s: &str) -> String {
     let mut chars = s.chars();
     while let Some(c) = chars.next() {
         if c != '\\' {
-            out.push(c);
+            // A line break of a CRLF checkout inside the literal: rustc reads it as a line feed.
+            if !(c == '\r' && chars.clone().next() == Some('\n')) {
+                out.push(c);
+            }
             continue;
         }
         match chars.next() {

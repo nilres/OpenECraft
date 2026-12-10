@@ -23,3 +23,12 @@ fn export_per_language_and_csv_round_trip() {
     assert_eq!(v["targets"].as_array().unwrap().len(), 2);
     assert!(run(&mut s, "import_dictionary", json!({})).is_err());
 }
+
+#[test]
+fn a_dictionary_import_is_one_named_step() {
+    let mut s = demo();
+    let v = one_step(&mut s, "import_dictionary", json!({ "csv": "en;fr\nPower supply conveyor motor;Alimentation du moteur\n" }), "import_dictionary");
+    assert_eq!(v["imported"], 1);
+    refused(&mut s, "import_dictionary", json!({}));
+    refused(&mut s, "import_dictionary", json!({ "path": "no/such/file.csv" }));
+}

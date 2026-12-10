@@ -45,7 +45,7 @@ use std::time::{Duration, SystemTime};
 /// The folder of the caches in a project folder.
 pub const DIR: &str = ".cache";
 /// What `.cache/.gitignore` holds: the folder ignores itself.
-const IGNORE_ALL: &[u8] = b"*\n";
+pub(super) const IGNORE_ALL: &[u8] = b"*\n";
 const MAGIC: &[u8; 8] = b"OECOPEN\0";
 /// Version of the layout of the cache file: a cache of another one is a miss.
 pub const FORMAT: u32 = 1;

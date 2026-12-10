@@ -61,6 +61,8 @@ pub struct SymbolEditor {
     /// The selected element being turned.
     pub turning: Option<(symbol_grips::Turning, Turn)>,
     pub text: String,
+    /// The part picture (symbol key, graphic index) the fallback image being chosen is for.
+    pub picture_target: Option<(String, usize)>,
     /// Pixels per millimetre.
     pub zoom: f32,
     /// Where the symbol origin lies from the middle of the canvas, in pixels.
@@ -69,7 +71,7 @@ pub struct SymbolEditor {
 
 impl Default for SymbolEditor {
     fn default() -> Self {
-        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), zoom: 12.0, pan: egui::Vec2::ZERO }
+        SymbolEditor { open: false, sel: None, tool: SymTool::Select, start: None, hit: None, drag: None, grip: None, turning: None, text: "Text".into(), picture_target: None, zoom: 12.0, pan: egui::Vec2::ZERO }
     }
 }
 
@@ -110,14 +112,80 @@ impl SymbolEditor {
     }
 }
 
+/// A change of the symbol library, collected while the pane is drawn and run afterwards ([`run_step`]).
+/// The symbol of a step is addressed by its row and key: a list that changed meanwhile refuses the step.
+pub enum Step {
+    /// Adds a copy of the symbol named "(copy)".
+    Copy { index: usize, key: String },
+    /// Removes the symbol, which no page uses.
+    Remove { index: usize, key: String },
+    /// Makes the bitmap the fallback image of the part picture `prim` of the symbol.
+    PartPicture { key: String, prim: usize, file: openecraft_core::document::Document },
+    /// Adds a new symbol, as the step `command` (`new_user_symbol`, `copy_builtin_symbol`, `create_symbol_from_image`).
+    Add { command: &'static str, symbol: Box<UserSymbol> },
+}
+
+fn gone() -> String {
+    tr("The symbol is no longer in the library").to_string()
+}
+
+/// The symbol at `index` with `key`, else the error of a stale target.
+fn symbol_at<'a>(prj: &'a Project, index: usize, key: &str) -> Result<&'a UserSymbol, String> {
+    prj.symbols.get(index).filter(|u| u.key == key).ok_or_else(gone)
+}
+
+/// Runs `step` as one undo step (`copy_user_symbol`, `remove_user_symbol`, `set_part_picture`, an `Add` as its
+/// `command`), an edit still open committed first; a refused step changes nothing and says why.
+/// Gives the key of the symbol the pane shows afterwards (none after a removal).
+pub fn run_step(session: &mut crate::session::Session, step: Step) -> Result<Option<String>, String> {
+    let mut shown = None;
+    match step {
+        Step::Copy { index, key } => super::edit_copy(session, "copy_user_symbol", |prj| {
+            let mut copy = symbol_at(prj, index, &key)?.clone();
+            copy.name = format!("{} (copy)", copy.name);
+            copy.key = symlib::new_key(&prj.symbols, &copy.name);
+            shown = Some(copy.key.clone());
+            prj.symbols.push(copy);
+            Ok(())
+        })?,
+        Step::Remove { index, key } => super::edit_copy(session, "remove_user_symbol", |prj| {
+            symbol_at(prj, index, &key)?;
+            if symlib::usage(prj, &key) > 0 {
+                return Err(tr("The symbol is placed in the project").to_string());
+            }
+            prj.symbols.remove(index);
+            Ok(())
+        })?,
+        Step::PartPicture { key, prim, file } => super::edit_copy(session, "set_part_picture", |prj| {
+            let u = prj.symbols.iter_mut().find(|u| u.key == key).ok_or_else(gone)?;
+            let Some(Prim::PartPicture { name, data, .. }) = u.prims.get_mut(prim) else {
+                return Err(tr("The part picture is no longer in the symbol").to_string());
+            };
+            *name = file.name;
+            *data = file.data;
+            shown = Some(key.clone());
+            Ok(())
+        })?,
+        Step::Add { command, symbol } => super::edit_copy(session, command, |prj| {
+            shown = Some(symbol.key.clone());
+            prj.symbols.push(*symbol);
+            Ok(())
+        })?,
+    }
+    Ok(shown)
+}
+
 pub enum Action {
     Import,
     Export,
     Place(String),
-    Duplicate(usize),
-    Delete(usize),
+    /// The symbol at the row and its key.
+    Duplicate(usize, String),
+    Delete(usize, String),
     /// Choose the fallback image of the selected part picture.
     FallbackImage,
+    /// Add the new symbol (a step: `new_user_symbol`, `copy_builtin_symbol`).
+    Add(&'static str, Box<UserSymbol>),
     /// Choose a picture or SVG drawing to make a new symbol of.
     FromImage,
     /// Edit the format of a block property.

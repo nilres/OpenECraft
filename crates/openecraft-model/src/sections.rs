@@ -136,6 +136,19 @@ pub fn next_name_like(prj: &Project, page: usize) -> String {
     next_name_in(prj, of_page(prj, page), Some(page), &prj.pages[page])
 }
 
+/// The next free number in section `section` of a page whose designation is that of
+/// `like` (a page that is not in the project yet).
+pub fn next_page_name_like(prj: &Project, section: u64, like: &Page) -> String {
+    next_name_in(prj, section, None, like)
+}
+
+/// Whether a page of the project has the name `name` and, with page numbers per
+/// designation, the designation of `like`: the name `like` could not take.
+pub fn name_taken(prj: &Project, name: &str, like: &Page) -> bool {
+    let per = prj.structures.page_numbers == PageNumbers::PerDesignation;
+    prj.pages.iter().any(|p| p.name == name && (!per || same_designation(p, like)))
+}
+
 /// Same structure and page aspects (what page numbers count in per designation).
 fn same_designation(a: &Page, b: &Page) -> bool {
     (&a.function, &a.installation, &a.location, &a.product, &a.designation) == (&b.function, &b.installation, &b.location, &b.product, &b.designation)

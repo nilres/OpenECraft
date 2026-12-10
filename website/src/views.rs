@@ -58,7 +58,10 @@ pub fn show(ui: &mut egui::Ui, kind: Kind, studio: &mut Studio, gl: bool) {
                 studio.panel.gpu_3d = gl;
                 studio.panel.keys_active = true;
                 let s = &mut studio.session;
-                studio.panel.canvas(ui, s.prj.legacy_mut(), &s.analysis, &studio.parts);
+                let prj = s.prj.legacy_mut();
+                studio.panel.canvas(ui, prj, &s.analysis, &studio.parts);
+                // The context menus only ask for Delete completely.
+                studio.panel.run_delete_request(prj);
             }
         }
     });

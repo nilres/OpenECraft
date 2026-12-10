@@ -279,8 +279,11 @@ impl App {
             T::PlcHardware => self.plc_hw_pane(ui),
             T::Macros => self.macros_pane(ui),
             T::Harnesses => {
-                let mut out = super::harness_ui::harness_pane(&mut self.session, &mut self.harness_ui, ui);
+                let mut out = super::harness_ui::harness_pane(&mut self.session, &self.plugins, &mut self.harness_ui, ui);
                 let ctx = ui.ctx().clone();
+                for e in out.errors.drain(..) {
+                    self.notify_error(&ctx, e);
+                }
                 if out.report {
                     self.report_kind = openecraft_core::model::ReportKind::HarnessData.into();
                     self.show_reports = true;
@@ -325,6 +328,9 @@ impl App {
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
                 }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if let Some(pi) = out.jump {
                     self.goto(pi, 0);
                 }
@@ -333,6 +339,9 @@ impl App {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);
                 let ctx = ui.ctx().clone();
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
                 if out.import {
                     self.io.open(&ctx, Purpose::ChangeRequests);
                 }
@@ -402,6 +411,9 @@ impl App {
                 }
                 if let Some(n) = out.notice {
                     self.notify(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
                 }
             }
             T::Configurator => self.config_pane(ui),

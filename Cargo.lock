@@ -4177,6 +4177,7 @@ dependencies = [
 name = "openecraft-ui"
 version = "0.1.5"
 dependencies = [
+ "chrono",
  "egui",
  "image",
  "js-sys",

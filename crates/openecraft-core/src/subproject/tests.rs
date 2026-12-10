@@ -206,3 +206,11 @@ fn client_0_skips_the_ids_a_working_copy_reserved_for_a_subproject() {
     assert_eq!(back.client, 0);
     assert!(back.new_id() >= sub.next_id + ID_RANGE);
 }
+
+#[test]
+fn the_tags_of_pages_take_cables_of_connection_definitions_and_no_empty_tag() {
+    let mut pg = Page::new(1, "1", "", PageKind::Schematic);
+    pg.conn_defs.push(ConnDef { id: 2, cable: "-W7".into(), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 3, ..Default::default() });
+    assert_eq!(tags_of(&[pg]), BTreeSet::from(["-W7".to_string()]));
+}
