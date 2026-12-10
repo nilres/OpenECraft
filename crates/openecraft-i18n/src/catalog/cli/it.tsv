@@ -301,7 +301,6 @@ The change could not be made an undo step and was not made	La modifica non ha po
 The open project has unsaved changes: save it first or pass discard	Il progetto aperto contiene modifiche non salvate: salvalo prima o indica discard
 The part number must not be empty	Il codice articolo non può essere vuoto
 The parts server has no form library yet	Il server articoli non ha ancora una libreria dei moduli
-The plugin Project management is switched off	Il plugin Gestione progetto è disattivato
 The project has no file yet: pass a path	Il progetto non ha ancora un file: indica un percorso
 The project has no title blocks, report schemes or plot frames of its own	Il progetto non ha cartigli, schemi di report o cornici propri
 The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso

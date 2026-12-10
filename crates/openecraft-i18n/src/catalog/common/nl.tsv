@@ -748,6 +748,7 @@ The identifier must not be empty	De aanduiding mag niet leeg zijn
 The long side of the modules along the rows	De lange zijde van de modules langs de rijen
 The macro needs a name	De macro heeft een naam nodig
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	De totale breedte en hoogte bemaat (de diepte in een bovenaanzicht; niet in een isometrisch aanzicht)
+The plugin Project management is switched off	De plug-in Projectbeheer is uitgeschakeld
 The plugin Sheets is switched off	De plugin Bladen is uitgeschakeld
 The project changed: the simulation starts at rest again	Het project is gewijzigd: de simulatie begint weer in rust
 The project has no circuits fed from the mains	Het project heeft geen stroomkringen die door het net worden gevoed

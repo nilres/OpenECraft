@@ -301,7 +301,6 @@ The change could not be made an undo step and was not made	Modificarea nu a putu
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
-The plugin Project management is switched off	Pluginul Gestionarea proiectului este dezactivat
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat

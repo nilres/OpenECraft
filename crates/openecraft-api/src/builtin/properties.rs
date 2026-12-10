@@ -10,7 +10,7 @@ use openecraft_core::format_lang::Value as FormatValue;
 use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::model::{ArrangedKind, Project};
 use openecraft_core::parts::FnKind;
-use openecraft_core::properties::{self, DataType, FormatDef, Group, Object, ObjectClass, Origin, OverrideLevel, PropDef, PropId, PropValue, Replacement, ReplacementTable};
+use openecraft_core::properties::{self, DataType, FormatDef, Group, Object, ObjectClass, Origin, OverrideLevel, PropDef, PropId, PropValue, Protection, Replacement, ReplacementTable};
 use openecraft_core::schema::path::{self, Comparison, Path};
 use openecraft_core::schema::{self, Schema};
 use openecraft_core::props::{self, Scheme};
@@ -76,6 +76,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("unit_group", Kind::Str, tr_const!("Unit group of a quantity, e.g. power; values are stored in SI")),
             optional("bounds", Kind::Str, tr_const!("Smallest and largest value as min..max, either side may be left out")),
             optional("pattern", Kind::Str, tr_const!("Regular expression a value has to match")),
+            optional("protection", Kind::Str, tr_const!("none, read_only (only imports, scripts and plugins change its values) or locked (nothing changes them); without it the protection stays as it is")),
             optional("overrides", Kind::Str, tr_const!("Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)")),
             optional("format", Kind::Str, tr_const!("Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it")),
         ],
@@ -289,6 +290,12 @@ fn def_json(d: &PropDef) -> Value {
         "unit": d.unit,
         "bounds": d.bounds.map(|b| json!({ "min": b.min, "max": b.max })),
         "pattern": d.pattern,
+        "protection": match d.protection {
+            Protection::None => "none",
+            Protection::ReadOnly => "read_only",
+            Protection::Locked => "locked",
+            Protection::Unknown => "unknown",
+        },
         "choices": d.choices,
         "indices": d.indices,
         "read_only": d.read_only,
@@ -356,6 +363,13 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         unit_group: a.str("unit_group").unwrap_or_default().trim().into(),
         bounds: properties::parse_bounds(a.str("bounds").unwrap_or_default())?,
         pattern: a.str("pattern").unwrap_or_default().into(),
+        protection: match a.str("protection").map(str::trim) {
+            Some("" | "none") => Protection::None,
+            Some("read_only") => Protection::ReadOnly,
+            Some("locked") => Protection::Locked,
+            Some(other) => return Err(tr_fmt!("Unknown protection {} (use none, read_only or locked)", other)),
+            None => properties::def(prj, key).map(|d| d.protection).unwrap_or_default(),
+        },
         override_levels: match a.str("overrides").map(str::trim).filter(|t| !t.is_empty()) {
             Some(text) => OverrideLevel::parse_list(text)?,
             None => Vec::new(),

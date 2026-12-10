@@ -1589,6 +1589,7 @@ Single-line pages and their multi-line counterparts	Übersichtsseiten und ihre m
 Size of a symbol of the symbol library as a factor (1 = as drawn); its texts keep their size and connected wire ends follow	Größe eines Symbols der Symbolbibliothek als Faktor (1 = wie gezeichnet); seine Texte behalten ihre Größe, angeschlossene Leiterenden folgen	Taille d'un symbole de la bibliothèque de symboles sous forme de facteur (1 = tel que dessiné) ; ses textes gardent leur taille et les extrémités de fils raccordées suivent	Tamaño de un símbolo de la biblioteca de símbolos como factor (1 = tal como está dibujado); sus textos conservan su tamaño y los extremos de cable conectados lo siguen
 Size of the linked file in bytes	Größe der verknüpften Datei in Bytes	Taille du fichier lié en octets	Tamaño del archivo vinculado en bytes
 Slot number	Steckplatznummer	Numéro d'emplacement	Número de slot
+Smallest and largest value as min..max, either side may be left out	Kleinster und größter Wert als min..max, eine Seite darf fehlen	Plus petite et plus grande valeur sous la forme min..max, un côté peut manquer	Valor mínimo y máximo como min..max; puede omitirse un lado
 Smallest bend radius in mm	Kleinster Biegeradius in mm	Plus petit rayon de courbure en mm	Radio de curvatura mínimo en mm
 Smallest distance in mm	Kleinster Abstand in mm	Distance minimale en mm	Distancia mínima en mm
 Smallest distance of holes from the sheet edge	Kleinster Abstand der Bohrungen vom Blechrand	Distance minimale des perçages au bord de la tôle	Distancia mínima de los taladros al borde de la chapa
@@ -1875,6 +1876,7 @@ Unknown potential kind: {}	Unbekannte Potenzialart: {}	Type de potentiel inconnu
 Unknown preset: {}	Unbekannte Vorlage: {}	Modèle inconnu : {}	Plantilla desconocida: {}
 Unknown program format {}	Unbekanntes Programmformat {}	Format de programme inconnu {}	Formato de programa desconocido {}
 Unknown prompt: {}	Unbekannter Prompt: {}	Invite inconnue : {}	Instrucción desconocida: {}
+Unknown protection {} (use none, read_only or locked)	Unbekannter Schutz {} (none, read_only oder locked verwenden)	Protection inconnue {} (utilisez none, read_only ou locked)	Protección desconocida {} (use none, read_only o locked)
 Unknown protection: {}	Unbekannter Schutz: {}	Protection inconnue : {}	Protección desconocida: {}
 Unknown roof shape: {}	Unbekannte Dachform: {}	Forme de toit inconnue : {}	Forma de cubierta desconocida: {}
 Unknown segment kind: {}	Unbekannte Abschnittsart: {}	Type de tronçon inconnu : {}	Tipo de tramo desconocido: {}
@@ -2020,6 +2022,7 @@ left, right, above or below on the page, or auto (default)	left, right, above od
 main (default), supplementary or functional	main (Standard), supplementary oder functional	main (par défaut), supplementary ou functional	main (por defecto), supplementary o functional
 mounted, problem or open	mounted, problem oder open	mounted, problem ou open	mounted, problem u open
 node, segment, place, outline, bond or accessory	node, segment, place, outline, bond oder accessory	node, segment, place, outline, bond ou accessory	node, segment, place, outline, bond o accessory
+none, read_only (only imports, scripts and plugins change its values) or locked (nothing changes them); without it the protection stays as it is	none, read_only (nur Importe, Skripte und Plugins ändern seine Werte) oder locked (nichts ändert sie); ohne bleibt der Schutz, wie er ist	none, read_only (seuls les imports, scripts et plugins modifient ses valeurs) ou locked (rien ne les modifie) ; sans lui, la protection reste telle quelle	none, read_only (solo las importaciones, los scripts y los plugins cambian sus valores) o locked (nada los cambia); sin él, la protección se queda como está
 numbers or letters	numbers oder letters	numbers ou letters	numbers o letters
 parallel (on roof hooks), tilted or east_west (flat roofs); freestanding: ground (on posts)	parallel (auf Dachhaken), tilted (aufgeständert) oder east_west (Ost-West, Flachdächer); Freifläche: ground (auf Pfosten)	parallel (sur crochets de toit), tilted (incliné) ou east_west (est-ouest, toits plats) ; au sol : ground (sur pieux)	parallel (sobre ganchos de tejado), tilted (inclinado) o east_west (este-oeste, cubiertas planas); sobre suelo: ground (sobre postes)
 per_section (default: a number once per section) or per_designation (&EFS/1 and &EMA/1)	per_section (Standard: eine Nummer einmal je Abschnitt) oder per_designation (&EFS/1 und &EMA/1)	per_section (par défaut : un numéro une fois par section) ou per_designation (&EFS/1 et &EMA/1)	per_section (por defecto: un número una vez por sección) o per_designation (&EFS/1 y &EMA/1)

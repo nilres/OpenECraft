@@ -12,7 +12,7 @@ use openecraft_core::functions::{self, FnCategory, FunctionDef};
 use openecraft_core::letter_codes;
 use openecraft_core::model::*;
 use openecraft_core::parts::FnKind;
-use openecraft_core::properties::{self, DataType, FormatDef, Group, Library, Object, ObjectClass, Origin, OverrideLevel, PropDef};
+use openecraft_core::properties::{self, DataType, FormatDef, Group, Library, Object, ObjectClass, Origin, OverrideLevel, PropDef, Protection};
 use openecraft_core::props::{self, Scheme};
 use openecraft_core::symbols::{self, Anchor};
 use openecraft_core::units::UnitGroup;
@@ -314,6 +314,22 @@ pub fn open_kinds(d: &mut PropDef) {
     }
 }
 
+/// Who may change the values of a property (roadmap 2.36).
+fn protection_picker(ui: &mut egui::Ui, protection: &mut Protection) {
+    let title = |p: Protection| match p {
+        Protection::ReadOnly => tr("Read only"),
+        Protection::Locked | Protection::Unknown => tr("Locked"),
+        Protection::None => tr("None"),
+    };
+    egui::ComboBox::from_id_salt("pdb_protection").selected_text(title(*protection)).show_ui(ui, |ui| {
+        for p in [Protection::None, Protection::ReadOnly, Protection::Locked] {
+            ui.selectable_value(protection, p, title(p));
+        }
+    })
+    .response
+    .on_hover_text(tr("Read only: only imports, scripts and plugins change the values; locked: nothing changes them"));
+}
+
 /// Shows a draft; gives whether its format is to be edited.
 pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool {
     let Draft { def: d, choices, bounds } = draft;
@@ -401,11 +417,15 @@ pub fn draft_editor(ui: &mut egui::Ui, prj: &Project, draft: &mut Draft) -> bool
         }
         if matches!(d.ty, DataType::Integer | DataType::Real | DataType::Quantity) {
             ui.label(tr("Bounds"));
-            ui.add(egui::TextEdit::singleline(bounds).hint_text(tr("min..max")).desired_width(120.0)).on_hover_text(tr("Smallest and largest value as min..max, either side may be left out"));
+            ui.add(egui::TextEdit::singleline(bounds).hint_text(tr("min..max")).desired_width(120.0)).on_hover_text(tr("Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)"));
             ui.end_row();
         }
         ui.label(tr("Pattern"));
         ui.add(egui::TextEdit::singleline(&mut d.pattern).desired_width(160.0)).on_hover_text(tr("Regular expression a value has to match"));
+        ui.end_row();
+        ui.label(tr("Protection"));
+        protection_picker(ui, &mut d.protection);
+        ui.end_row();
         ui.label(tr("Description"));
         ui.text_edit_singleline(&mut d.description);
         ui.end_row();
@@ -590,8 +610,8 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
                         *v = norm;
                     }
                 }
-                if pd.as_ref().is_some_and(|d| d.check(v).is_err()) {
-                    r.on_hover_text(tr("Invalid value"));
+                if let Some(Err(e)) = pd.as_ref().map(|d| d.check(v)) {
+                    r.on_hover_text(e);
                 } else if let Some(d) = pd.as_ref().filter(|d| !v.trim().is_empty() && !d.allows(OverrideLevel::Function)) {
                     r.on_hover_text(tr_fmt!("{} cannot be changed for a function definition", d.title()));
                 }

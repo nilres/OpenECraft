@@ -2443,6 +2443,7 @@ Rated current of the supply	Bemessungsstrom der Einspeisung	Courant assigné de 
 Rated peak withstand current Ipk	Bemessungsstoßstromfestigkeit Ipk	Courant de crête assigné admissible Ipk	Corriente de cresta asignada admisible Ipk
 Rated short-time withstand current Icw	Bemessungskurzzeitstromfestigkeit Icw	Courant assigné de courte durée admissible Icw	Corriente asignada de corta duración admisible Icw
 Read a file of the other system (CSV or JSON) and review the changes	Datei des anderen Systems (CSV oder JSON) lesen und die Änderungen prüfen	Lire un fichier de l'autre système (CSV ou JSON) et vérifier les modifications	Leer un archivo del otro sistema (CSV o JSON) y revisar los cambios
+Read only: only imports, scripts and plugins change the values; locked: nothing changes them	Nur lesen: nur Importe, Skripte und Plugins ändern die Werte; gesperrt: nichts ändert sie	Lecture seule : seuls les imports, scripts et plugins modifient les valeurs ; verrouillé : rien ne les modifie	Solo lectura: solo las importaciones, los scripts y los plugins cambian los valores; bloqueada: nada los cambia
 Readdress card	Karte neu adressieren	Réadresser la carte	Redireccionar tarjeta
 Reading the folder…	Ordner wird gelesen…	Lecture du dossier…	Leyendo la carpeta…
 Reading the parts file	Lese die Artikeldatei	Lecture du fichier d'articles	Leyendo el archivo de artículos
@@ -2953,6 +2954,7 @@ Skip this version	Diese Version überspringen	Ignorer cette version	Omitir esta 
 Slot	Schlitz	Fente	Ranura
 Slot depth	Einschlitztiefe	Profondeur de saignée	Profundidad de roza
 Slots	Steckplätze	Emplacements	Slots
+Smallest and largest value as min..max, either side may be left out; a quantity in SI units (W, V, m, …)	Kleinster und größter Wert als min..max, eine Seite darf fehlen; eine Größe in SI-Einheiten (W, V, m, …)	Valeur minimale et maximale sous la forme min..max, un côté peut être omis ; une grandeur en unités SI (W, V, m, …)	Valor mínimo y máximo como min..max, se puede omitir un lado; una magnitud en unidades SI (W, V, m, …)
 Smallest cross-section of control circuits	Kleinster Querschnitt von Steuerstromkreisen	Section minimale des circuits de commande	Sección mínima de los circuitos de mando
 Smallest cross-section of power circuits	Kleinster Querschnitt von Hauptstromkreisen	Section minimale des circuits de puissance	Sección mínima de los circuitos de potencia
 Smallest room	Kleinster Raum	Plus petite pièce	Sala más pequeña
@@ -3237,7 +3239,6 @@ The plugin Check settings is switched off	Das Plugin Prüfeinstellungen ist ausg
 The plugin Devices is switched off	Das Plugin Betriebsmittel ist ausgeschaltet	Le plugin Appareils est désactivé	El plugin Dispositivos está desactivado
 The plugin Field wiring is switched off	Das Plugin Feldverdrahtung ist ausgeschaltet	Le plugin Câblage de terrain est désactivé	El plugin Cableado de campo está desactivado
 The plugin Harnesses is switched off	Das Plugin Kabelbäume ist ausgeschaltet	Le plugin Faisceaux est désactivé	El plugin Mazos está desactivado
-The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projets est désactivé	El plugin Gestión de proyectos está desactivado
 The plugin Properties is switched off	Das Plugin Eigenschaften ist ausgeschaltet	Le plugin Propriétés est désactivé	El plugin Propiedades está desactivado
 The plugin of integration is switched off	Das Plugin der Integration ist ausgeschaltet	Le plugin d'intégration est désactivé	El plugin de integración está desactivado
 The plugin of process engineering is switched off	Das Plugin der Verfahrenstechnik ist ausgeschaltet	Le plugin du génie des procédés est désactivé	El plugin de la ingeniería de procesos está desactivado

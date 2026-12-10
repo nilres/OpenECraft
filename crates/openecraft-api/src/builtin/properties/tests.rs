@@ -644,3 +644,53 @@ fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
         assert!(matches!(txn(&prj, "place_property", json!({ "id": id, "key": "device.rated_power" })), (Ok(()), false, 1)));
     }
 }
+
+/// Roadmap 2.36: a value outside the bounds or not matching the pattern is refused, a
+/// locked property refuses every value and a read only one is only for the editor.
+#[test]
+fn values_out_of_bounds_or_not_matching_the_pattern_and_locked_properties_are_refused() {
+    let (mut s, _) = motor_session();
+    let set = |s: &mut Session, key: &str, v: &str| run(s, "set_properties", json!({ "object": "device:-M1", "values": { key: v } }));
+    run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": "0..10" })).unwrap();
+    set(&mut s, "user.factor", "10").unwrap();
+    let err = set(&mut s, "user.factor", "10.5").unwrap_err();
+    assert!(err.contains("above the highest value 10"), "{err}");
+    assert!(set(&mut s, "user.factor", "-1").unwrap_err().contains("below the lowest value 0"));
+    assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": "11" } })).is_err());
+    // A quantity is compared in SI: 2 kW is 2000 W.
+    run(&mut s, "define_property", json!({ "key": "user.load", "name": "Load", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW", "bounds": "..1500" })).unwrap();
+    set(&mut s, "user.load", "1.5").unwrap();
+    assert!(set(&mut s, "user.load", "2").is_err());
+    // The pattern matches the whole value.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "pattern": "[A-Z]{2}[0-9]+" })).unwrap();
+    set(&mut s, "user.code", "AB12").unwrap();
+    for bad in ["ab12", "AB12x", "xAB12"] {
+        assert!(set(&mut s, "user.code", bad).unwrap_err().contains("does not match the pattern"), "{bad}");
+    }
+    set(&mut s, "user.code", "").unwrap();
+    assert!(run(&mut s, "define_property", json!({ "key": "user.bad", "name": "Bad", "class": "device", "pattern": "(" })).is_err());
+    // Locked: nothing changes it; redefining without the parameter keeps the protection.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+    let before = s.project().unwrap().clone();
+    assert!(set(&mut s, "user.code", "CD34").unwrap_err().contains("is locked"));
+    assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.code": "CD34" } })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    // Read only: the command line changes it, the editor shows it as not editable.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "read_only" })).unwrap();
+    set(&mut s, "user.code", "CD34").unwrap();
+    let d = properties::def(s.project().unwrap(), "user.code").unwrap();
+    assert!(!d.editable());
+    assert!(run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "sealed" })).is_err());
+    // A default kept as it is must keep to bounds given later; the flag x is refused (its comment would reach the anchors).
+    run(&mut s, "define_property", json!({ "key": "user.limit", "name": "Limit", "class": "device", "type": "number", "default": "20" })).unwrap();
+    assert!(run(&mut s, "define_property", json!({ "key": "user.limit", "name": "Limit", "class": "device", "type": "number", "default": "20", "bounds": "0..10" })).is_err());
+    assert!(run(&mut s, "define_property", json!({ "key": "user.x", "name": "X", "class": "device", "pattern": "(?x)[A-Z]+ # code" })).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.x", "name": "X", "class": "device", "pattern": "(?i)[a-z]+" })).unwrap();
+    set(&mut s, "user.x", "Ab").unwrap();
+    // Function definitions keep to the limits and do not set a locked property.
+    let def = |d: Value| json!({ "key": "user.pump", "name": "Pump", "defaults": d });
+    assert!(run(&mut s, "define_function", def(json!({ "user.factor": "11" }))).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    assert!(openecraft_core::functions::define(&mut s.project().unwrap().clone(), FunctionDef { key: "user.pump".into(), name: "Pump".into(), defaults: [("user.code".to_string(), "AB1".to_string())].into(), ..Default::default() }).is_err());
+}

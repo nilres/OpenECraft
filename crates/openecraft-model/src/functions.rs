@@ -318,6 +318,11 @@ pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
         if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
             return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
+        if !d.defaults[k].trim().is_empty() && pd.locked() {
+            return Err(tr_fmt!("{} is locked and cannot be changed", pd.title()));
+        }
+        // Defaults are stored like values (a quantity in SI).
+        pd.check_limits(d.defaults[k].trim())?;
     }
     let d = FunctionDef { builtin: false, ..d };
     match prj.property_db.functions.iter_mut().find(|x| x.key == d.key) {

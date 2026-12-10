@@ -125,6 +125,24 @@ pub(super) fn cached() -> usize {
     CACHE.with(|c| c.borrow().len())
 }
 
+/// The backtrack limit of a property's value pattern: fixed, so a value is refused or
+/// taken alike on every computer.
+const VALUE_LIMIT: usize = 1 << 16;
+
+/// Whether `text` matches all of `pattern`, the pattern of a property's values (roadmap
+/// 2.36): compiled once through the cache. An error for a pattern that is no regular
+/// expression and for a value that needs more backtracks than [`VALUE_LIMIT`].
+pub fn matches_whole(pattern: &str, text: &str) -> Result<bool, String> {
+    // A comment of the flag x would run past the end of the pattern into the anchors around it.
+    if pattern.match_indices("(?").any(|(i, _)| pattern[i + 2..].chars().take_while(|c| c.is_ascii_alphabetic() || *c == '-').take_while(|c| *c != '-').any(|c| c == 'x')) {
+        return Err(tr_fmt!("The pattern of a property cannot use the flag x: {}", pattern));
+    }
+    // The pattern alone first, so that an error names it as written.
+    compiled(pattern, "", VALUE_LIMIT)?;
+    let re = compiled(&format!(r"\A(?:{pattern})\z"), "", VALUE_LIMIT)?;
+    re.is_match(text).map_err(|e| tr_fmt!("The regular expression failed: {}", e))
+}
+
 // -------------------------------------------------------------- literals at parse time
 
 /// The first literal pattern of a format that is no regular expression, as an error of the

@@ -282,13 +282,54 @@ impl PropDef {
         self.override_levels.is_empty() || self.override_levels.iter().any(|l| l == level.key())
     }
 
-    /// The value can be changed (stored or written to its model field).
+    /// The value can be changed in the editor (stored or written to its model field): not
+    /// for a protected property, which only imports, scripts and plugins (`ReadOnly`) or no
+    /// one (`Locked`) change.
     pub fn editable(&self) -> bool {
-        !self.read_only && (self.format.is_empty() || self.allows(OverrideLevel::Object))
+        !self.read_only && self.protection.is_none() && (self.format.is_empty() || self.allows(OverrideLevel::Object))
     }
 
-    /// Checks and normalises a value for this property ("" = no value).
+    /// Checks and normalises a value for this property ("" = no value): its type, then its
+    /// bounds and pattern (roadmap 2.36).
     pub fn check(&self, value: &str) -> Result<String, String> {
+        let v = self.check_type(value)?;
+        self.check_limits(&v)?;
+        Ok(v)
+    }
+
+    /// Checks a value as stored (a quantity in SI) against the bounds and the pattern.
+    pub fn check_limits(&self, v: &str) -> Result<(), String> {
+        if v.is_empty() {
+            return Ok(());
+        }
+        if let Some(b) = self.bounds {
+            // A quantity is compared in SI, as it is stored and as its bounds are given.
+            let number = match self.ty {
+                DataType::Quantity | DataType::Integer | DataType::Real => v.parse::<f64>().ok(),
+                _ => None,
+            };
+            if let Some(x) = number {
+                if b.min.is_some_and(|m| x < m) {
+                    return Err(tr_fmt!("{}: {} is below the lowest value {}", self.title(), v, value::number_text(b.min.unwrap_or_default())));
+                }
+                if b.max.is_some_and(|m| x > m) {
+                    return Err(tr_fmt!("{}: {} is above the highest value {}", self.title(), v, value::number_text(b.max.unwrap_or_default())));
+                }
+            }
+        }
+        if !self.pattern.is_empty() && !crate::format_lang::matches_whole(&self.pattern, v)? {
+            return Err(tr_fmt!("{}: \"{}\" does not match the pattern {}", self.title(), v, self.pattern));
+        }
+        Ok(())
+    }
+
+    /// The value can be changed by no one: a locked property (roadmap 2.36).
+    pub fn locked(&self) -> bool {
+        matches!(self.protection, Protection::Locked | Protection::Unknown)
+    }
+
+    /// Checks and normalises a value by the type of this property ("" = no value).
+    pub fn check_type(&self, value: &str) -> Result<String, String> {
         let v = value.trim();
         if v.is_empty() {
             return Ok(String::new());
@@ -653,6 +694,9 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     if !d.unit_group.is_empty() && d.unit_group().is_none() {
         return Err(tr_fmt!("Unknown unit group: {}", d.unit_group));
     }
+    if !d.pattern.is_empty() {
+        crate::format_lang::matches_whole(&d.pattern, "")?;
+    }
     let mut d = PropDef { builtin: false, read_only: false, field: false, fallback: String::new(), ..d };
     // A format has one text for the whole definition; its names are bound below, once the
     // property has its id (it may read itself, which evaluation reports as a cycle).
@@ -679,6 +723,8 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     if old.is_none_or(|o| o.default != d.default || o.ty != d.ty || o.unit_group != d.unit_group) {
         d.default = d.check(&d.default)?;
     }
+    // Bounds or a pattern given later hold for a default kept as it is too.
+    d.check_limits(&d.default)?;
     if let Some(old) = old {
         // Values in SI of one group are not values of another: refuse instead of rereading them.
         if quantity_group(old) != quantity_group(&d) && has_values(prj, old) {
@@ -747,6 +793,12 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
         let old = prj.property_db.properties.iter().find(|x| x.key == d.key || (!d.id.is_none() && x.id == d.id));
         old.is_none_or(|o| quantity_group(o) == quantity_group(d) || !has_values(prj, o))
     });
+    // A pattern that is no regular expression would refuse every value: it is not taken over.
+    for d in &mut lib.properties {
+        if !d.pattern.is_empty() && crate::format_lang::matches_whole(&d.pattern, "").is_err() {
+            d.pattern.clear();
+        }
+    }
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
@@ -1336,6 +1388,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     if d.read_only {
         return Err(tr_fmt!("{} cannot be changed", d.title()));
     }
+    if d.locked() {
+        return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));
+    }
     if d.class == ObjectClass::Part {
         return set_part(prj, obj, &d, value);
     }
@@ -1410,6 +1465,9 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
     let d = valid_key(prj, key).ok_or_else(|| tr_fmt!("Unknown property: {}", key))?.clone();
     if d.read_only || d.field || d.class == ObjectClass::Part || crate::model::plc_hw::bindings::property(key).is_some() {
         return Err(tr_fmt!("{} cannot be changed", d.title()));
+    }
+    if d.locked() {
+        return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));
     }
     if !value.trim().is_empty() && !d.allows(OverrideLevel::Project) {
         return Err(tr_fmt!("{} cannot be changed for the project", d.title()));
