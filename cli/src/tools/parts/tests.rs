@@ -723,13 +723,15 @@ fn eplan_symbols_are_one_named_step_and_a_failed_import_changes_nothing() {
 }
 
 #[test]
-fn a_part_with_a_value_that_is_no_number_is_refused_without_stopping_the_server() {
-    use crate::testing::refused;
+fn a_part_with_a_value_that_is_no_number_is_imported_with_zero_without_stopping_the_server() {
     let dir = temp_dir("eplan-symbols-nan");
     let xml = dir.join("acme.xml");
     std::fs::write(&xml, r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.NAN" P_ARTICLE_TYPENR="NAN" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_WIDTH="NaN"/></partsmanagement>"#).unwrap();
     let mut s = new_session();
-    refused(&mut s, "import_eplan_symbols", json!({ "path": xml.to_str().unwrap() }));
+    let r = run(&mut s, "import_eplan_symbols", json!({ "path": xml.to_str().unwrap() })).unwrap();
+    assert_eq!(r["parts"], json!(["ACME.NAN"]));
+    let imported = s.project().unwrap().parts.iter().find(|p| p.number == "ACME.NAN").unwrap().width;
+    assert_eq!(imported, 0.0, "a width that is no number is read as 0");
 }
 
 #[test]

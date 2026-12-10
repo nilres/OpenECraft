@@ -153,7 +153,8 @@ impl Session {
         self.path.as_deref().is_some_and(layout::is_manifest)
     }
 
-    /// Changes the project by `f` and commits it at once as one undo step named `command`.
+    /// Changes the project by `f` and commits it at once as one undo step named `command`; only the tests write this way.
+    #[cfg(test)]
     pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
         let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;

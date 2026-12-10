@@ -1615,6 +1615,25 @@ impl App {
             self.tablet_applied = Some(tablet);
         }
     }
+
+    /// Runs what the panes asked for during the frame.
+    fn run_deferred(&mut self, ctx: &egui::Context) {
+        for d in std::mem::take(&mut self.deferred) {
+            match d {
+                Deferred::Cmd(cmd) => self.run(ctx, cmd),
+                Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
+                Deferred::Goto(page, id) => self.goto(page, id),
+                Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
+                Deferred::SecondPage(place, page) => {
+                    self.open_second_page(place, page);
+                }
+                Deferred::Select(page, ids) => self.goto_items(page, ids),
+                Deferred::Show(pane) => self.show_pane(pane),
+                Deferred::Window(pane) => self.open_in_window(pane),
+                Deferred::Workspace(w) => self.set_workspace(w),
+            }
+        }
+    }
 }
 
 impl eframe::App for App {
@@ -1742,21 +1761,7 @@ impl eframe::App for App {
         }
         self.resize_edges(&ctx);
         self.forms_typed_left(&ctx);
-        for d in std::mem::take(&mut self.deferred) {
-            match d {
-                Deferred::Cmd(cmd) => self.run(&ctx, cmd),
-                Deferred::Focus(tag, three_d) => self.focus_device(&tag, three_d),
-                Deferred::Goto(page, id) => self.goto(page, id),
-                Deferred::GotoPage(page, id, opened) => self.show_page(page, id, opened),
-                Deferred::SecondPage(place, page) => {
-                    self.open_second_page(place, page);
-                }
-                Deferred::Select(page, ids) => self.goto_items(page, ids),
-                Deferred::Show(pane) => self.show_pane(pane),
-                Deferred::Window(pane) => self.open_in_window(pane),
-                Deferred::Workspace(w) => self.set_workspace(w),
-            }
-        }
+        self.run_deferred(&ctx);
         self.open_requests(false);
         self.layout_requests(&ctx, &idx);
         self.run_delete_request(&ctx);
