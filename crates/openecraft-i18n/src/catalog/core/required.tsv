@@ -2895,7 +2895,6 @@ yellow	gelb	jaune	amarillo
 {} is inside the region {} but has another structure	{} liegt in der Region {}, hat aber eine andere Struktur	{} se trouve dans la région {} mais a une autre structure	{} está dentro de la región {} pero tiene otra estructura
 {} is inside the structure box {} but has another structure	{} liegt im Strukturkasten {}, hat aber eine andere Struktur	{} se trouve dans le cadre de structure {} mais a une autre structure	{} está dentro del recuadro de estructura {} pero tiene otra estructura
 {} is larger than {} MiB	{} ist größer als {} MiB	{} dépasse {} Mio	{} ocupa más de {} MiB
-{} is locked and cannot be changed	{} ist gesperrt und kann nicht geändert werden	{} est verrouillé et ne peut pas être modifié	{} está bloqueado y no se puede cambiar
 {} is more decimals than a number has	{} sind mehr Dezimalstellen, als eine Zahl hat	{} est plus de décimales qu'un nombre n'en a	{} son más decimales de los que tiene un número
 {} is neither the protective device nor a device of the circuit of {}	{} ist weder das Schutzorgan noch ein Betriebsmittel des Stromkreises von {}	{} n'est ni l'appareil de protection ni un appareil du circuit de {}	{} no es ni el dispositivo de protección ni un equipo del circuito de {}
 {} is no 19-inch part ({} mm wide)	{} ist kein 19-Zoll-Teil ({} mm breit)	{} n'est pas une pièce 19 pouces ({} mm de large)	{} no es una pieza de 19 pulgadas ({} mm de ancho)

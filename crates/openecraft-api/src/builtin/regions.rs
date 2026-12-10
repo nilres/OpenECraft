@@ -200,6 +200,10 @@ fn apply(prj: &Project, r: &mut Region, a: &Args) -> Result<(), String> {
                 return Err(tr_fmt!("Property {} is not inherited from regions", key));
             }
             let checked = d.check(&text)?;
+            // A locked property takes no new value; one sent as it is stays (roadmap 2.36).
+            if d.locked() && !checked.is_empty() && r.values.get(key) != Some(&checked) {
+                return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));
+            }
             if checked.is_empty() {
                 r.values.remove(key);
             } else {

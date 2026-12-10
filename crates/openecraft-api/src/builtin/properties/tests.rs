@@ -712,3 +712,23 @@ fn values_out_of_bounds_or_not_matching_the_pattern_and_locked_properties_are_re
     run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
     assert!(openecraft_core::functions::define(&mut s.project().unwrap().clone(), FunctionDef { key: "user.pump".into(), name: "Pump".into(), defaults: [("user.code".to_string(), "AB1".to_string())].into(), ..Default::default() }).is_err());
 }
+
+/// Roadmap 2.36: a default kept as it is is no change, so a function definition stays
+/// changeable after its property was locked or bounded; the command line sees a read only
+/// property as editable, since it sets it.
+#[test]
+fn kept_defaults_of_locked_properties_and_read_only_properties_stay_changeable_outside_the_editor() {
+    let (mut s, _) = motor_session();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.size", "name": "Size", "class": "device", "type": "number" })).unwrap();
+    run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.code": "AB1", "user.size": "20" } })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.size", "name": "Size", "class": "device", "type": "number", "bounds": "0..10" })).unwrap();
+    run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "description": "Water" })).unwrap();
+    assert!(run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.code": "CD2" } })).unwrap_err().contains("is locked"));
+    assert!(run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.size": "30" } })).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "read_only" })).unwrap();
+    assert_eq!(property_row(&mut s, "device:-M1", "user.code")["editable"], true);
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    assert_eq!(property_row(&mut s, "device:-M1", "user.code")["editable"], false);
+}

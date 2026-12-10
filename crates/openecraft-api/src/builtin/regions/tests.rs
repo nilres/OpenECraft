@@ -103,6 +103,11 @@ fn region_values_need_a_key_that_is_inherited_from_regions() {
     // A client that sends every field: `points: null` leaves the outline.
     let r = run("update_region", json!({ "page": "1", "id": r["id"], "name": "Zone", "points": null })).unwrap();
     assert_eq!((r["name"].as_str(), r["points"].as_array().map(Vec::len)), (Some("Zone"), Some(4)));
+    // A locked property takes no new region value; the value it has may be sent again.
+    run("define_property", json!({ "key": "user.zone", "name": "Zone", "class": "function", "protection": "locked" })).unwrap();
+    let err = run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": "Z2" } })).unwrap_err();
+    assert!(err.contains("is locked"), "{err}");
+    run("update_region", json!({ "page": "1", "id": r["id"], "values": { "user.zone": "Z1" } })).unwrap();
 }
 
 #[test]

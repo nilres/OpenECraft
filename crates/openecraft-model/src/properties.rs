@@ -286,7 +286,13 @@ impl PropDef {
     /// for a protected property, which only imports, scripts and plugins (`ReadOnly`) or no
     /// one (`Locked`) change.
     pub fn editable(&self) -> bool {
-        !self.read_only && self.protection.is_none() && (self.format.is_empty() || self.allows(OverrideLevel::Object))
+        self.settable() && self.protection.is_none()
+    }
+
+    /// The value can be changed by imports, scripts, plugins and the command line: also
+    /// for a read only property, not for a locked one.
+    pub fn settable(&self) -> bool {
+        !self.read_only && !self.locked() && (self.format.is_empty() || self.allows(OverrideLevel::Object))
     }
 
     /// Checks and normalises a value for this property ("" = no value): its type, then its

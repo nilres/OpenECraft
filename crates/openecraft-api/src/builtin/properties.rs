@@ -533,7 +533,7 @@ fn get_properties(prj: &Project, a: &Args) -> Result<Value, String> {
                 "display": properties::display(prj, &obj, &k),
                 "origin": origin_key(properties::origin(prj, &obj, &k)),
                 "overridden": properties::overridden(prj, &obj, &k),
-                "editable": d.editable() && d.class != ObjectClass::Part,
+                "editable": d.settable() && d.class != ObjectClass::Part,
                 "error": block_format::error(prj, &obj, &k),
             })
         });
