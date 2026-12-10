@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Створює або замінює схе�
 Creator	Автор
 DWG file	Файл DWG
 DXF file	Файл DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro або Other (за замовчуванням: за назвою файлу)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro або Other (за замовчуванням: за назвою файлу)
 Date for the exchange log	Дата для журналу обміну
 Date of the project	Дата проєкту
 Defines, changes or deletes a role of the parts server (administrators only)	Визначає, змінює або видаляє роль сервера виробів (лише адміністратори)

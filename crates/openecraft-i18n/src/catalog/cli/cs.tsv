@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Vytvoří nebo nahradí schéma výkazu
 Creator	Autor
 DWG file	Soubor DWG
 DXF file	Soubor DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro nebo Other (výchozí: podle názvu souboru)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro nebo Other (výchozí: podle názvu souboru)
 Date for the exchange log	Datum pro protokol výměny
 Date of the project	Datum projektu
 Defines, changes or deletes a role of the parts server (administrators only)	Definuje, změní nebo odstraní roli serveru artiklů (pouze správci)

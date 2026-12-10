@@ -54,7 +54,7 @@ Creates or replaces a report scheme	보고서 스키마를 만들거나 교체�
 Creator	작성자
 DWG file	DWG 파일
 DXF file	DXF 파일
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro 또는 Other(기본값: 파일 이름 기준)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro 또는 Other(기본값: 파일 이름 기준)
 Date for the exchange log	교환 로그의 날짜
 Date of the project	프로젝트 날짜
 Defines, changes or deletes a role of the parts server (administrators only)	부품 서버의 역할을 정의, 변경 또는 삭제합니다(관리자 전용)

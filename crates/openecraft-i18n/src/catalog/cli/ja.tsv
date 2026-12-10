@@ -54,7 +54,7 @@ Creates or replaces a report scheme	レポートスキームを作成または�
 Creator	作成者
 DWG file	DWG ファイル
 DXF file	DXF ファイル
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Macro または Other (既定: ファイル名から判断)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Photometry、Macro または Other (既定: ファイル名から判断)
 Date for the exchange log	交換ログの日付
 Date of the project	プロジェクトの日付
 Defines, changes or deletes a role of the parts server (administrators only)	部品サーバーのロールを定義、変更、または削除します (管理者のみ)

@@ -81,10 +81,26 @@ impl Photometry {
     /// A luminaire of which only the luminous flux is known: it shines downwards
     /// evenly in every direction like a matt surface (intensity falls with the cosine).
     pub fn diffuse(flux: f32) -> Photometry {
+        Photometry::beam(flux, 1.0)
+    }
+
+    /// A luminaire that shines downwards the same all around, its intensity falling
+    /// with the cosine of the angle to the power `narrow`: 1 is a matt surface, larger
+    /// values a tighter beam (4: half the peak at 33°).
+    pub fn beam(flux: f32, narrow: f32) -> Photometry {
         let gamma: Vec<f32> = (0..=18).map(|i| i as f32 * 5.0).collect();
-        // The flux of the cosine law is pi times its peak; the table is scaled to the
-        // flux it really integrates to, so that `flux()` gives the asked value.
-        let shape: Vec<f32> = gamma.iter().map(|g| g.to_radians().cos().max(0.0)).collect();
+        let shape = gamma.iter().map(|g| g.to_radians().cos().max(0.0).powf(narrow)).collect();
+        Photometry::generated(flux, gamma, shape)
+    }
+
+    /// A luminaire that shines the same in every direction, up and down.
+    pub fn even(flux: f32) -> Photometry {
+        Photometry::generated(flux, vec![0.0, 90.0, 180.0], vec![1.0; 3])
+    }
+
+    /// A distribution of the given shape, the same all around, scaled to the flux it
+    /// really sums up to, so that `flux()` gives the asked value.
+    fn generated(flux: f32, gamma: Vec<f32>, shape: Vec<f32>) -> Photometry {
         let mut p = Photometry { symmetry: Symmetry::Axial, c: vec![0.0], gamma, cd: shape, lamp_flux: flux, absolute: true, lamps: 1, ..Photometry::default() };
         let unit = p.flux();
         if unit > 0.0 {
@@ -218,6 +234,22 @@ impl Photometry {
     /// The largest intensity, cd.
     pub fn max_intensity(&self) -> f32 {
         self.cd.iter().copied().fold(0.0, f32::max)
+    }
+
+    /// The outline of the light in the vertical plane through C and C + 180° for a
+    /// polar diagram: points in a circle of radius 1, x towards C, y downwards, the
+    /// largest intensity of the luminaire on the circle.
+    pub fn polar(&self, c: f32) -> Vec<[f32; 2]> {
+        let max = self.max_intensity();
+        if max <= 0.0 {
+            return Vec::new();
+        }
+        let point = |c: f32, side: f32, step: u32| {
+            let gamma = step as f32 * 5.0;
+            let r = self.intensity(c, gamma) / max;
+            [side * r * gamma.to_radians().sin(), r * gamma.to_radians().cos()]
+        };
+        (0..=36).map(|i| point(c, 1.0, i)).chain((0..=36).rev().map(|i| point(c + 180.0, -1.0, i))).collect()
     }
 
     /// Checks the table and puts it in order: ascending angles, a value for every

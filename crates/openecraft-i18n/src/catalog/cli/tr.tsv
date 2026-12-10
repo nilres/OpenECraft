@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Bir rapor düzeni oluşturur veya değiştir
 Creator	Oluşturan
 DWG file	DWG dosyası
 DXF file	DXF dosyası
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro veya Other (varsayılan: dosya adına göre)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro veya Other (varsayılan: dosya adına göre)
 Date for the exchange log	Değişim günlüğü için tarih
 Date of the project	Projenin tarihi
 Defines, changes or deletes a role of the parts server (administrators only)	Parça sunucusunun bir rolünü tanımlar, değiştirir veya siler (yalnızca yöneticiler)

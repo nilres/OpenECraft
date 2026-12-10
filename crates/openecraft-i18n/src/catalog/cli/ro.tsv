@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Creează sau înlocuiește o schemă de rapo
 Creator	Creator
 DWG file	Fișier DWG
 DXF file	Fișier DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro sau Other (implicit: după numele fișierului)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro sau Other (implicit: după numele fișierului)
 Date for the exchange log	Data pentru jurnalul de schimb
 Date of the project	Data proiectului
 Defines, changes or deletes a role of the parts server (administrators only)	Definește, modifică sau șterge un rol al serverului de articole (numai administratori)

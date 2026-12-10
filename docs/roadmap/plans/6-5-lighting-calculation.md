@@ -269,7 +269,7 @@ every commit. Every commit builds, passes the tests and clippy of the crates it 
 usable, so the pull request is reviewed commit by commit. The full gates (`cargo test --workspace`, the clippy
 runs of the workspace and of the web target) run in the last stage, before the pull request leaves its draft
 ([decided](#decided-2026-12-06)); what they find then is fixed in commits of its own. `master` is merged in at
-least weekly (the catalogs by `tidy`). One entry of `CHANGELOG.md` and one `docs/features/lighting.md` in four languages grow with the
+least weekly (the catalogs by `tidy`). One fragment `changelog.d/278-lighting.md` and one `docs/features/lighting.md` in four languages grow with the
 commits; every commit adds its texts to the catalogs of the four languages and, where possible, the 16 others
 (then `subset.py` for Chinese, Japanese and Korean). The description of the pull request lists per commit what
 was tested.
@@ -282,15 +282,17 @@ Tests: small LDT and IES files written for the tests (no manufacturer files in t
 distribution, a file with each symmetry, broken files refused with a message.
 
 #### Commit 2: Photometry on parts
-`Part.photometry`, `AttachmentKind::Photometry` (server and client together, `openecraft_parts::api`), "Assign
-light distribution" and the polar diagram in the part editor (`openecraft-ui`, so the parts manager has it),
-generated distributions for the `GEN.LAMP-*` parts, a tool of the command line to assign a file. Tests: a part
-round trip with photometry, the server keeps and returns the file, old projects and databases open unchanged.
+`Part.photometry`, `AttachmentKind::Photometry` (server and client together, `openecraft_parts::api`), "Import
+LDT / IES" and the polar diagram in the part editor (`openecraft-ui`, so the parts manager has it), generated
+distributions for the `GEN.LAMP-*` parts, the part refreshed from an import keeps or takes it. Tests: a part
+round trip with photometry, the server keeps and returns it with the models, models stored before open unchanged.
+The command line assigns a file in commit 3: as a tool of its own it would write the project past the typed ops.
 
 #### Commit 3: Rooms, luminaires and the plugin
 `RoomLighting`, `PanelItem.drop` (drawn in 3D and on the plan), the requirements table, plugin `lighting` with
-`list_lighting`, `set_room_lighting`, `set_luminaire` as typed ops, the check on inputs. Tests through `Plugins`;
-the check stays off `reads_everything.txt`; samples stay free of warnings.
+`list_lighting`, `set_room_lighting`, `set_luminaire` and `set_part_photometry` (the light distribution of a part
+of the project; a tool of the command line reads the LDT or IES file for it) as typed ops, the check on inputs.
+Tests through `Plugins`; the check stays off `reads_everything.txt`; samples stay free of warnings.
 
 #### Commit 4: Direct light
 `lighting/{scene,grid,direct,result}` and `calculate_lighting`, with the indirect part as one average value
@@ -328,7 +330,7 @@ the Arrange button. Test: the arranged room reaches its requirement in the calcu
 Report `lighting`, exporter of the lighting report (each room: plan with the map, table, inputs, the note that it
 is an estimate) to PDF and SVG, an example project "Office lighting" (next level of `EXAMPLES`, README row, its
 test is the roadmap's done-when), `docs/features/lighting.md` in four languages (`DOCUMENTS` 24), plugins and
-command-line documents, README, the entry of `CHANGELOG.md`.
+command-line documents, README, the fragment of the changelog.
 
 #### Commit 10: Hand-over to DIALux and Relux
 Exporter of rooms (outline, height, name, doors, windows) and luminaire positions (article, light distribution).

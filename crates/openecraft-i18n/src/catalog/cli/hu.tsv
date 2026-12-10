@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Kimutatássémát hoz létre vagy cserél le
 Creator	Létrehozó
 DWG file	DWG-fájl
 DXF file	DXF-fájl
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro vagy Other (alapértelmezés: fájlnév szerint)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro vagy Other (alapértelmezés: fájlnév szerint)
 Date for the exchange log	Dátum a csereprotokollhoz
 Date of the project	A projekt dátuma
 Defines, changes or deletes a role of the parts server (administrators only)	Definiálja, módosítja vagy törli az alkatrészszerver egy szerepkörét (csak rendszergazdák)

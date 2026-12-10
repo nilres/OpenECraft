@@ -315,3 +315,36 @@ fn a_light_distribution_survives_json() {
     assert_eq!(serde_json::from_str::<Photometry>(&json).unwrap(), p);
     assert_eq!(serde_json::from_str::<Photometry>("{}").unwrap(), Photometry::default());
 }
+
+#[test]
+fn a_beam_keeps_its_flux_and_is_narrower_than_a_matt_surface() {
+    let (matt, beam) = (Photometry::diffuse(600.0), Photometry::beam(600.0, 4.0));
+    assert!(close(beam.flux(), 600.0));
+    assert!(beam.intensity(0.0, 0.0) > 2.0 * matt.intensity(0.0, 0.0));
+    assert!(beam.intensity(0.0, 60.0) < matt.intensity(0.0, 60.0));
+    assert_eq!(beam.flux_between(90.0, 180.0), 0.0);
+}
+
+#[test]
+fn a_glowing_body_shines_alike_in_every_direction() {
+    let p = Photometry::even(900.0);
+    assert!(close(p.flux(), 900.0));
+    let each = 900.0 / (4.0 * std::f32::consts::PI);
+    for (c, gamma) in [(0.0, 0.0), (120.0, 90.0), (300.0, 180.0)] {
+        assert!(close(p.intensity(c, gamma), each));
+    }
+    assert!(close(p.flux_between(90.0, 180.0), 450.0));
+}
+
+#[test]
+fn the_outline_of_a_polar_diagram_touches_the_circle_at_the_largest_intensity() {
+    let line = Photometry::diffuse(1000.0).polar(0.0);
+    assert_eq!(line.len(), 74);
+    // Straight down first; nothing above the luminaire and nothing outside the circle.
+    assert!(close(line[0][1], 1.0) && line[0][0].abs() < 1e-6);
+    assert!(line.iter().all(|q| q[1] >= -1e-6 && q[0].hypot(q[1]) <= 1.0 + 1e-6));
+    // At 60° half the intensity: towards C on the right, towards C + 180° on the left.
+    assert!((line[12][0] - 0.5 * 60f32.to_radians().sin()).abs() < 0.005);
+    assert!((line[12][0] + line[61][0]).abs() < 1e-6);
+    assert!(Photometry::default().polar(0.0).is_empty());
+}

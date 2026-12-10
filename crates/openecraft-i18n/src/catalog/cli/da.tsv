@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Opretter eller erstatter et rapportskema
 Creator	Opretter
 DWG file	DWG-fil
 DXF file	DXF-fil
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro eller Other (standard: efter filnavn)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro eller Other (standard: efter filnavn)
 Date for the exchange log	Dato til udvekslingsloggen
 Date of the project	Projektets dato
 Defines, changes or deletes a role of the parts server (administrators only)	Definerer, ændrer eller sletter en rolle på artikelserveren (kun administratorer)

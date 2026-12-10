@@ -63,7 +63,7 @@ Creator	Ersteller	Auteur	Autor
 DWG file	DWG-Datei	Fichier DWG	Archivo DWG
 DXF file	DXF-Datei	Fichier DXF	Archivo DXF
 DXF or DWG file	DXF- oder DWG-Datei	Fichier DXF ou DWG	Archivo DXF o DWG
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro oder Other (Standard: nach Dateiname)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro ou Other (par défaut : d'après le nom de fichier)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro u Other (predeterminado: según el nombre del archivo)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro oder Other (Standard: nach Dateiname)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro ou Other (par défaut : d'après le nom de fichier)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro u Other (predeterminado: según el nombre del archivo)
 Date for the exchange log	Datum für das Austauschprotokoll	Date pour le journal des échanges	Fecha para el registro de intercambios
 Date of the project	Datum des Projekts	Date du projet	Fecha del proyecto
 Defines, changes or deletes a role of the parts server (administrators only)	Definiert, ändert oder löscht eine Rolle des Artikelservers (nur Administratoren)	Définit, modifie ou supprime un rôle du serveur d'articles (administrateurs uniquement)	Define, modifica o elimina un rol del servidor de artículos (solo administradores)

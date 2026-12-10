@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Luo tai korvaa raporttimallin
 Creator	Laatija
 DWG file	DWG-tiedosto
 DXF file	DXF-tiedosto
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro tai Other (oletus: tiedostonimen mukaan)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro tai Other (oletus: tiedostonimen mukaan)
 Date for the exchange log	Päivämäärä siirtolokia varten
 Date of the project	Projektin päivämäärä
 Defines, changes or deletes a role of the parts server (administrators only)	Määrittää, muuttaa tai poistaa osapalvelimen roolin (vain järjestelmänvalvojat)

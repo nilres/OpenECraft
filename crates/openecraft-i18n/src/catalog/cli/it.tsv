@@ -60,7 +60,7 @@ Creates or replaces a report scheme	Crea o sostituisce uno schema di report
 Creator	Creatore
 DWG file	File DWG
 DXF file	File DXF
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro o Other (predefinito: per nome file)
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro o Other (predefinito: per nome file)
 Date for the exchange log	Data per il registro di scambio
 Date of the project	Data del progetto
 Defines, changes or deletes a role of the parts server (administrators only)	Definisce, modifica o elimina un ruolo del server articoli (solo amministratori)

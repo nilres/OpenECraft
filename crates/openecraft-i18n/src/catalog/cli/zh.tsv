@@ -54,7 +54,7 @@ Creates or replaces a report scheme	创建或替换报表方案
 Creator	创建者
 DWG file	DWG 文件
 DXF file	DXF 文件
-Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro 或 Other（默认：按文件名）
+Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Photometry, Macro 或 Other（默认：按文件名）
 Date for the exchange log	交换日志的日期
 Date of the project	项目日期
 Defines, changes or deletes a role of the parts server (administrators only)	定义、更改或删除部件服务器的角色（仅限管理员）
