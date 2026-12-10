@@ -98,3 +98,13 @@ fn full_screen_acts_in_every_window() {
     assert!(!Shortcut::parse("F11").unwrap().page_only());
     assert!(Shortcut::parse("Delete").unwrap().page_only());
 }
+
+#[test]
+fn the_keys_text_fields_edit_with_are_known() {
+    for k in ["Alt+Left", "Alt+Right", "Ctrl+Delete", "Ctrl+Backspace", "Ctrl+Shift+Left", "Alt+Up", "Ctrl+Home"] {
+        assert!(Shortcut::parse(k).unwrap().edits_text(), "{k}");
+    }
+    for k in ["Left", "Delete", "Ctrl+Z", "Alt+PageUp", "Ctrl+Shift+F6", "F"] {
+        assert!(!Shortcut::parse(k).unwrap().edits_text(), "{k}");
+    }
+}

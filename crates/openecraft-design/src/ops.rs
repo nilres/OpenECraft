@@ -347,6 +347,9 @@ pub fn item_bounds(symbols: &Symbols, page: &Page, id: u64) -> Option<R> {
     if let Some(b) = page.structure_boxes.iter().find(|b| b.id == id) {
         return Some(b.rect());
     }
+    if let Some(r) = page.regions.iter().find(|r| r.id == id) {
+        return Some(r.bounds());
+    }
     page.cable_defs.iter().find(|c| c.id == id).map(|c| R::from_points(c.a, c.b))
 }
 
@@ -364,6 +367,7 @@ pub fn all_ids(page: &Page) -> Vec<u64> {
         .chain(page.cable_defs.iter().map(|s| s.id))
         .chain(page.junctions.iter().map(|s| s.id))
         .chain(page.structure_boxes.iter().map(|s| s.id))
+        .chain(page.regions.iter().map(|s| s.id))
         .collect()
 }
 
@@ -415,6 +419,9 @@ fn map_items(page: &mut Page, sel: &BTreeSet<u64>, f: impl Fn(P) -> P) {
         let r = R::from_points(f(b.a), f(b.b));
         b.a = r.min;
         b.b = r.max;
+    }
+    for r in page.regions.iter_mut().filter(|r| sel.contains(&r.id)) {
+        r.polygon.iter_mut().for_each(|q| *q = f(*q));
     }
 }
 
@@ -694,6 +701,7 @@ pub fn delete(page: &mut Page, sel: &BTreeSet<u64>) {
     page.cable_defs.retain(|s| !sel.contains(&s.id));
     page.junctions.retain(|s| !sel.contains(&s.id));
     page.structure_boxes.retain(|s| !sel.contains(&s.id));
+    page.regions.retain(|s| !sel.contains(&s.id));
 }
 
 /// Removes zero length wires and merges exact duplicates.
@@ -724,7 +732,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
     let here = crate::structure::Dt::of_page(page);
     let in_page_structure = |s: &SymbolInst| {
         let mut s = s.clone();
-        if !s.tag.is_empty() && !page.structure_boxes.is_empty() {
+        if !s.tag.is_empty() && crate::structure::has_givers(page) {
             s.set_tag(here.complete(&crate::structure::relative_at(page, s.pos, &s.tag)));
         }
         s
@@ -759,6 +767,7 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
         symbol_cache: Default::default(),
         junctions: page.junctions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
         structure_boxes: page.structure_boxes.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
+        regions: page.regions.iter().filter(|s| sel.contains(&s.id)).cloned().collect(),
     }
 }
 
@@ -1041,6 +1050,14 @@ pub fn paste_mapped(prj: &mut Project, page_i: usize, clip: &Clip, at: P) -> Pas
         new_ids.push((old, x.id));
         prj.pages[page_i].structure_boxes.push(x);
     }
+    for x in &clip.regions {
+        let mut x = x.clone();
+        let old = x.id;
+        x.id = prj.new_id();
+        x.polygon.iter_mut().for_each(|q| *q = *q + d);
+        new_ids.push((old, x.id));
+        prj.pages[page_i].regions.push(x);
+    }
     let mut symbols_out = Vec::new();
     let mut terminal_numbers = PastedTerminals::default();
     let placed: BTreeSet<String> = prj.all_tags().into_iter().collect();
@@ -1203,21 +1220,21 @@ fn paste_drawing_items(prj: &mut Project, page_i: usize, clip: &Clip, d: P, cabl
     }
 }
 
-/// Pasted devices whose main function lies in a structure box take the aspects the
-/// box sets in place of the page's (a used tag gets the next free number there).
+/// Pasted devices whose main function lies in a structure box or region take the aspects
+/// it sets in place of the page's (a used tag gets the next free number there).
 fn into_structure_boxes(prj: &mut Project, page_i: usize, pasted: &[u64]) {
     let page = &prj.pages[page_i];
-    if page.structure_boxes.is_empty() {
+    if !crate::structure::has_givers(page) {
         return;
     }
     let (here, symbols) = (crate::structure::Dt::of_page(page), prj.symbol_table());
     let mut moves = Vec::new();
     for s in page.symbols.iter().filter(|s| pasted.contains(&s.id) && !s.tag.is_empty()) {
         let Some(def) = symbols.get(&s.sym).filter(|d| matches!(d.func, Func::Main { .. })) else { continue };
-        let mut dt = crate::structure::Dt::parse(&s.tag);
+        let (mut dt, at) = (crate::structure::Dt::parse(&s.tag), crate::structure::Here::at(page, s.pos));
         for a in crate::structure::Aspect::ALL {
-            if let Some(b) = crate::structure::box_for(page, s.pos, a).filter(|_| dt.get(a) == here.get(a)) {
-                *dt.get_mut(a) = b.structure.get(a).to_string();
+            if let Some((_, given)) = at.giver_of(a).filter(|_| dt.get(a) == here.get(a)) {
+                *dt.get_mut(a) = given.to_string();
             }
         }
         if dt.tag() != s.tag && !moves.iter().any(|(from, _, _): &(String, _, _)| *from == s.tag) {

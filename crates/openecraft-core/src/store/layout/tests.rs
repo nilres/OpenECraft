@@ -69,7 +69,7 @@ fn a_project_round_trips_through_a_folder() {
     standards.format = standards.file_format();
     reopened.save(&standards).unwrap();
     let index = std::fs::read_to_string(dir.join("project.json")).unwrap();
-    assert!(index.contains("\"standards\"") && index.contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
+    assert!(index.contains("\"standards\"") && index.contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
     assert!(reopened.load().unwrap().project == standards);
     let _ = std::fs::remove_dir_all(dir.parent().unwrap());
 }
@@ -911,10 +911,10 @@ fn a_commit_that_changes_the_file_format_changes_the_manifest_and_the_backup_too
     standards.standards.order = vec!["iec".into()];
     let saved = folder.commit(&crate::store::Changeset::between(Some(&prj), &standards).unwrap()).unwrap();
     assert_eq!(saved.foreign, 0);
-    assert_eq!(format(), crate::model::NEWEST_FORMAT);
+    assert_eq!(format(), crate::model::STANDARDS_FORMAT);
     // The backup of the folder names the format of its files, not the one it was opened with.
     let backup = folder.backup_archive("2026-12-01", String::new(), crate::zip::MAX_UNPACKED).unwrap();
-    assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::NEWEST_FORMAT);
+    assert_eq!(archive::manifest(&backup).unwrap().format, crate::model::STANDARDS_FORMAT);
     folder.commit(&crate::store::Changeset::between(Some(&standards), &prj).unwrap()).unwrap();
     assert_eq!(format(), crate::model::FORMAT);
     // A manifest left damaged (a merge with conflict markers) is kept and counted, the commit goes through.
@@ -2126,7 +2126,9 @@ fn a_commit_leaves_a_linked_page_whose_target_is_gone_and_makes_no_target() {
     memory.link(&path, &target).unwrap();
     let mut edited = loaded.clone();
     edited.pages[0].name.push_str(" (edited)");
-    store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).unwrap();
+    // The link is kept and counted as a file of another program, which refuses the commit as `ProjectStore` says.
+    assert!(store.commit(&Changeset::between(Some(&loaded), &edited).unwrap()).is_err());
+    assert_eq!(store.last.foreign, 1, "the linked page is kept");
     assert!(!fs.exists(Path::new("/mem/gone-link/share")), "no folder of the target is made");
     assert!(fs.list(path.parent().unwrap()).unwrap().into_iter().any(|e| e.path == path && e.stat.is_link), "the link stays");
 }

@@ -287,6 +287,31 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
     Ok(Some(backup))
 }
 
+/// Reorganises a project folder (roadmap 3.23): keeps a copy of the folder beside it as
+/// `<folder>.reorganized-<date>.bak` (`-2`, `-3`, … when that is there; `.git` left out),
+/// reads the project and writes every file again in the current layout and format, so
+/// files of pages and records the project no longer has are removed. Returns the copy,
+/// what the save did and the project as read again from the files written.
+pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
+    let fs: &dyn FileSystem = &fsys::Native;
+    let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
+    let Some(name) = dir.file_name().map(|n| n.to_string_lossy().into_owned()) else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let today = openecraft_parts::date_from_unix(now());
+    let backup = (1..).map(|n| dir.with_file_name(if n == 1 { format!("{name}.reorganized-{today}.bak") } else { format!("{name}.reorganized-{today}-{n}.bak") })).find(|b| !fs.exists(b)).unwrap_or_default();
+    // Read first: a folder that cannot be read (or is of a newer format) leaves no copy behind.
+    let folder = ProjectFolder::open(manifest)?;
+    let mut loaded = folder.load_to_save()?;
+    copy_dir(fs, &dir, &backup)?;
+    let saved = folder.save(&loaded.project)?;
+    // The project as the files now hold it, so that a check sees what was written: read from the
+    // files, not from the open cache the save wrote, by the folder as the save left it.
+    let ((written, _), _) = ProjectFolder::open(manifest)?.read(None)?;
+    loaded.project = written.project;
+    Ok((backup, saved, loaded))
+}
+
 /// Where the copy of the folder of `manifest` (a project folder or split project) of the
 /// format `from` goes: `<folder>.format<N>.bak` beside it, or `<folder>.format<N>.<k>.bak`
 /// when that holds another original (an earlier copy stays; a copy of the same files is
@@ -920,7 +945,7 @@ impl ProjectFolder {
         match self.disk_manifest() {
             Err(_) => saved.foreign += 1,
             Ok(base) => {
-                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
+                let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
                 let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
                 if fs.read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
                     write_atomic(fs, &self.manifest_path, json.as_bytes())?;
@@ -1077,7 +1102,7 @@ impl ProjectFolder {
         // The files as the folder has them: a large record in the file of its own it has there.
         let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
-        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
+        let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
@@ -1102,7 +1127,7 @@ impl ProjectFolder {
         let info = archive::Manifest {
             generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
             version: archive::ARCHIVE_VERSION,
-            format: prj.format,
+            format: prj.file_format(),
             name: prj.info.name.clone(),
             description: prj.info.description.clone(),
             revision: prj.info.revision.clone(),

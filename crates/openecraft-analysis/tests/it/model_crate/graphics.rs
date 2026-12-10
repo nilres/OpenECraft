@@ -27,6 +27,79 @@ fn arc_runs_counter_clockwise() {
 }
 
 #[test]
+fn a_sector_is_its_arc_closed_by_the_two_radii() {
+    let s = Shape { kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, fill: true, ..Default::default() };
+    let (pts, closed) = outline(&s);
+    assert!(closed && is_sector(&s) && shape_closed(&s));
+    assert!(!shape_closed(&Shape { pie: false, ..s.clone() }), "a plain arc is open");
+    assert!(pts[0].dist(p(0.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts[1].dist(p(10.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts.last().unwrap().dist(p(0.0, -10.0)) < 0.01, "{pts:?}");
+    // Filled: a point inside the pie hits, one beside it in the same circle does not.
+    assert!(shape_hit(&s, p(3.0, -3.0), 0.1));
+    assert!(!shape_hit(&s, p(-3.0, 3.0), 0.1));
+    // The outline runs along both radii and the quarter of the circle.
+    let (_, len) = shape_size(&s);
+    assert!((len - (20.0 + std::f32::consts::FRAC_PI_2 * 10.0)).abs() < 0.1, "{len}");
+}
+
+#[test]
+fn a_sector_is_stored_as_an_arc_that_older_versions_read() {
+    let page: Page = serde_json::from_str(r#"{"shapes":[{"id":1,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true},{"id":2,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0}]}"#).unwrap();
+    let shapes = &page.shapes;
+    assert!(is_sector(&shapes[0]));
+    assert!(!shapes[1].pie && !is_sector(&shapes[1]), "without pie: a plain arc");
+    let text = serde_json::to_string(&shapes[0]).unwrap();
+    assert!(text.contains(r#""kind":"Arc""#) && text.contains(r#""pie":true"#), "{text}");
+    assert!(!serde_json::to_string(&shapes[1]).unwrap().contains("pie"));
+}
+
+#[test]
+fn unknown_fields_of_a_shape_survive_a_round_trip() {
+    let text = r#"{"id":1,"kind":"Arc","b":{"x":10.0,"y":0.0},"sweep":90.0,"pie":true,"arrow":"end"}"#;
+    let s: Shape = serde_json::from_str(text).unwrap();
+    assert!(is_sector(&s));
+    assert_eq!(s.extra.get("arrow"), Some(&serde_json::json!("end")));
+    let again = serde_json::to_string(&s).unwrap();
+    assert!(again.contains(r#""arrow":"end""#), "{again}");
+    assert_eq!(serde_json::from_str::<Shape>(&again).unwrap(), s);
+}
+
+#[test]
+fn a_plain_line_is_written_as_before() {
+    let line = Shape { id: 1, b: p(10.0, 0.0), ..Default::default() };
+    assert_eq!(serde_json::to_string(&line).unwrap(), r#"{"id":1,"kind":"Line","a":{"x":0.0,"y":0.0},"b":{"x":10.0,"y":0.0},"dashed":false}"#);
+    assert_eq!(split_form(|| serde_json::to_string(&line).unwrap()), r#"{"id":1,"b":{"x":10.0,"y":0.0}}"#);
+}
+
+#[test]
+fn a_typed_radius_keeps_the_centre_the_start_angle_and_the_sweep() {
+    for pie in [false, true] {
+        let mut s = Shape { kind: ShapeKind::Arc, a: p(5.0, 5.0), b: p(8.0, 9.0), sweep: 120.0, pie, ..Default::default() };
+        // 500 mm at 1 : 50 is 10 mm on the page.
+        set_radius(&mut s, 500.0 / 50.0);
+        assert_eq!((s.a, s.sweep, s.pie), (p(5.0, 5.0), 120.0, pie));
+        assert!((s.a.dist(s.b) - 10.0).abs() < 1e-4, "{:?}", s.b);
+        assert!(s.b.dist(p(11.0, 13.0)) < 1e-4, "the start keeps its direction: {:?}", s.b);
+    }
+    let mut degenerate = Shape { kind: ShapeKind::Arc, a: p(5.0, 5.0), b: p(5.0, 5.0), sweep: 90.0, ..Default::default() };
+    set_radius(&mut degenerate, 10.0);
+    assert_eq!(degenerate.b, p(5.0, 5.0));
+}
+
+#[test]
+fn a_mirrored_clip_turns_its_sectors_the_other_way() {
+    let mut clip = openecraft_core::model::ops::Clip::default();
+    clip.shapes.push(Shape { kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, ..Default::default() });
+    clip.transform(0, true);
+    // The upper right quarter (y down) becomes the upper left one.
+    let (pts, _) = outline(&clip.shapes[0]);
+    assert!(pts[1].dist(p(-10.0, 0.0)) < 0.01, "{pts:?}");
+    assert!(pts.last().unwrap().dist(p(0.0, -10.0)) < 0.01, "{pts:?}");
+    assert!(pts.iter().all(|q| q.x <= 0.01 && q.y <= 0.01), "{pts:?}");
+}
+
+#[test]
 fn polygon_hit_inside() {
     let s = Shape { kind: ShapeKind::Polygon, pts: vec![p(0.0, 0.0), p(10.0, 0.0), p(0.0, 10.0)], fill: true, ..Default::default() };
     assert!(shape_hit(&s, p(2.0, 2.0), 0.1));

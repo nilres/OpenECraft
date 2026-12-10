@@ -95,7 +95,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   fichier que nomme `OPENECRAFT_COMPANY_SETTINGS` ; l'éditeur et la ligne de commande les
   lisent au démarrage, le projet ne les enregistre jamais. Le premier réglage est
   `project.warn_moved` (un avertissement par ligne au lieu de reconnecter les appareils
-  déplacés) ; les autres de la boîte de dialogue des paramètres suivront. Dans le navigateur,
+  déplacés) ; `project.reopen_last_project` et `project.reopen_last_page` font rouvrir
+  à l'éditeur le projet de la dernière session au démarrage, sur la dernière page
+  affichée (seuls les niveaux de cet ordinateur comptent pour eux : aucun projet n'est
+  encore ouvert, et `set_setting` les refuse) ; d'autres de la boîte de dialogue des
+  paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
 - **Numéros d'élément** : chaque élément de bibliothèque livré a un numéro selon le
   schéma de numérotation de son type (corps de métier, zone, catégorie, groupe, points de
@@ -156,6 +160,20 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   retour en arrière) ou la première version avec sauvegardes modifie le projet est gardée
   sept jours. Un dossier de plus de 1 Go n'a pas de sauvegarde. Elle s'ouvre comme toute
   archive (`open_project`). Les versions publiées (compilées avec un ID de build, `OPENECRAFT_BUILD_ID`) gardent aussi le projet lu dans `.cache/` (un fichier par utilisateur) quand elles ouvrent un dossier pour le modifier et quand elles l'écrivent en entier (`save_project` de la ligne de commande, une conversion sur place), pour que l'ouverture suivante d'un dossier resté inchangé depuis soit plus rapide. Une modification faite dans l'éditeur ne le met pas encore à jour : la première ouverture après une modification lit les fichiers et les garde de nouveau. L'ouverture d'un format plus ancien et un outil qui ne fait que lire un dossier (la gestion de projets, `show_file`, `find_device`, un projet lu dans un dossier pour une comparaison, un modèle de projet ou un sous-projet, une conversion en un autre fichier) n'en gardent pas ; un export s'exécute sur le projet ouvert, dont l'ouverture en garde un. Les fichiers de cache d'autres utilisateurs non écrits depuis 30 jours sont supprimés. Ce dossier peut être supprimé à tout moment et n'entre jamais dans une archive ni une sauvegarde.
+- **Maintenance du projet :** `compress_project` liste ce que le projet n'utilise plus :
+  articles que rien ne nomme, identifiants de structure et codes de page que rien
+  n'utilise, entrées du dictionnaire de textes disparus, dispositions des propriétés que
+  rien n'utilise et valeurs de propriétés qu'aucune définition n'explique (y compris celles d'une version plus récente et de propriétés supprimées) ; `--dry_run
+  false` les supprime en une seule étape d'annulation, et `--parts`, `--structure`,
+  `--translations`, `--schemes` et `--unknown false` laissent une catégorie de côté. Ce que
+  montrent les pages d'une révision reste et est listé (`kept_for_revisions`).
+  `remove_resolved_state` supprime les messages de contrôle acceptés auxquels plus aucun
+  résultat des contrôles intégrés ne correspond (ceux des contrôles désactivés ou des
+  plugins restent). `reorganize_project` garde une copie du dossier de projet à côté
+  (`<folder>.reorganized-<date>.bak`), réécrit chaque fichier dans l'organisation et le
+  format actuels, supprime les fichiers des pages et enregistrements que le projet n'a plus
+  et exécute la vérification des données de `check_project_data`. Dans l'éditeur : Données
+  de projet › Maintenance du projet.
 - Un **projet fractionné** conserve le projet sous forme de nombreux petits fichiers pour la
   gestion de versions (git) : l'index `<name>.oecp` avec, à côté de lui, un dossier `pages`
   (un fichier par page, et un second, `<id>.graphics.json`, pour les lignes, formes, cotes

@@ -54,8 +54,8 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && structure::boxes_at(pg, s.pos).last().is_some_and(|i| i.id == id))
-            .filter(|s| matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
         let used = prj.structures.page_aspects();
@@ -171,10 +171,10 @@ impl App {
             self.open_object(&ctx, pi, Object::Text(Box::new(before)), Object::Text(Box::new(t)));
             return true;
         }
-        if let Some(before) = pg.shapes.iter().find(|s| s.id == id).cloned() {
+        if let Some(before) = pg.graphics_ready().and_then(|g| g.shapes().iter().find(|s| s.id == id).cloned()) {
             let mut drawn = before.clone();
             let s = &mut drawn;
-            ui.label(RichText::new(shape_title(s.kind)).strong());
+            ui.label(RichText::new(shape_title(s)).strong());
             egui::Grid::new("shprops").num_columns(2).show(ui, |ui| {
                 ui.label(tr("Line width"));
                 ui.horizontal(|ui| {
@@ -187,7 +187,7 @@ impl App {
                 ui.label(tr("Dashed"));
                 ui.checkbox(&mut s.dashed, "");
                 ui.end_row();
-                if graphics::closed(s.kind) {
+                if graphics::shape_closed(s) {
                     ui.label(tr("Filled"));
                     ui.checkbox(&mut s.fill, "");
                     ui.end_row();
@@ -212,7 +212,7 @@ impl App {
             self.open_object(&ctx, pi, Object::Shape(Box::new(before)), Object::Shape(Box::new(drawn)));
             return true;
         }
-        if let Some(before) = pg.dimensions.iter().find(|d| d.id == id).cloned() {
+        if let Some(before) = pg.graphics_ready().and_then(|g| g.dimensions().iter().find(|d| d.id == id).cloned()) {
             let mut drawn = before.clone();
             let d = &mut drawn;
             ui.label(RichText::new(tr("Dimension")).strong());
@@ -251,7 +251,7 @@ impl App {
             self.open_object(&ctx, pi, Object::Dimension(Box::new(before)), Object::Dimension(Box::new(drawn)));
             return true;
         }
-        if let Some(before) = pg.images.iter().find(|i| i.id == id).cloned() {
+        if let Some(before) = pg.graphics_ready().and_then(|g| g.images().iter().find(|i| i.id == id).cloned()) {
             let mut drawn = before.clone();
             let img = &mut drawn;
             ui.label(RichText::new(tr("Image")).strong());

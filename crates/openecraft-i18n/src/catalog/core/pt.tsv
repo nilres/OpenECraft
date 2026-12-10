@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisões, análise e solicitações de alteração
 8 · Control cabinets in a line-up	8 · Painéis elétricos em linha
 9 · Electrical room	9 · Sala elétrica
+A corner of the region is no finite number	Um canto da região não é um número finito
+A corner of the region lies more than {} mm from the origin	Um canto da região está a mais de {} mm da origem
 A device tag must not be empty	A identificação do dispositivo não pode estar vazia
 A harness or a cable accessory shows a tag other than the name of its device	Um chicote ou acessório de cabo mostra um identificador diferente do nome do seu dispositivo
 A let line is a variable, not an element	Uma linha let é uma variável, não um elemento
@@ -30,6 +32,9 @@ A name expected instead of {}	Um nome é esperado em vez de {}
 A pipe run turns at right angles	Um percurso de tubulação vira em ângulo reto
 A plot boundary has at least three corners	Um limite de terreno tem pelo menos três vértices
 A port cannot be connected to itself	Uma porta não pode ser conectada a si mesma
+A region cannot belong to a model option	Uma região não pode pertencer a uma opção de modelo
+A region has at most {} corners	Uma região tem no máximo {} cantos
+A region needs at least 3 corners	Uma região precisa de pelo menos 3 cantos
 A room goes before or after another room	Uma sala vai antes ou depois de outra sala
 A room needs at least four walls	Uma sala precisa de pelo menos quatro paredes
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Um salvamento deste projeto foi interrompido antes de terminar. Abra o projeto uma vez no programa de desktop, que conclui o salvamento, e depois abra-o aqui novamente.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Nenhum desenho de referência {} na página
 No routed wire, cable or tube {}	Nenhum fio, cabo ou tubo roteado {}
 No segment template named {}	Nenhum modelo de segmento com o nome {}
 No subproject {}	Nenhum subprojeto {}
-No such object: {}	Objeto inexistente: {}
 No such page or level	Página ou nível inexistente
 No such reference drawing on the page	Nenhum desenho de referência desse tipo na página
 No surge protective device at the supply (IEC 60364-4-44)	Nenhum dispositivo de proteção contra surtos na alimentação (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Página / coluna (3.4.1)
 Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page name	Nome da página
-Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
 Page number	Número da página
 Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	A págin
 Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
 Page {} shows an enclosure that no longer exists	A página {} mostra um gabinete que não existe mais
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Página {}: um identificador de estrutura da página, de uma caixa de estrutura ou de uma região indica a linha {}, que falta no arquivo: defina-o novamente
 Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mais
 Page {}: mounting layout pages stay in the main project	Página {}: as páginas de layout de montagem permanecem no projeto principal
 Page {}: pages of the panel layout and of buildings stay in their project	Página {}: as páginas do layout do painel e de edifícios permanecem em seu projeto
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundância
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Desenho de referência (nome ou id): a página que o contém, em suas coordenadas, para que a outra disciplina o incorpore como referência externa
 Reference to another page	Referência a outra página
+Region	Região
+Region {} and structure box {} on page {} overlap without one lying inside the other	A região {} e a caixa de estrutura {} na página {} se sobrepõem sem que uma esteja dentro da outra
+Region {} on page {} encloses no area	A região {} na página {} não delimita nenhuma área
+Region {} on page {} has a corner more than {} mm from the origin	A região {} na página {} tem um canto a mais de {} mm da origem
+Region {} on page {} has a corner that is no finite number	A região {} na página {} tem um canto que não é um número finito
+Region {} on page {} has fewer than 3 corners	A região {} na página {} tem menos de 3 cantos
+Region {} on page {} has more than {} corners	A região {} na página {} tem mais de {} cantos
+Regions {} and {} on page {} overlap without one lying inside the other	As regiões {} e {} na página {} se sobrepõem sem que uma esteja dentro da outra
 Relay / contactor coil	Bobina de relé / contator
 Relay coil (NFPA)	Bobina de relé (NFPA)
 Relay coil K (GOST)	Bobina de relé K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Relés, contatores
 Released pages cannot be deleted	Páginas liberadas não podem ser excluídas
 Remote I/O	E/S remota
 Remote I/O {} has no controller	A E/S remota {} não tem controlador
+Reopen the last project at start	Reabrir o último projeto ao iniciar
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
 Report form	Formulário de relatório
@@ -1966,6 +1979,9 @@ The next free id is already in use	O próximo ID livre já está em uso
 The operation journal cannot be written ({}): {}	Não é possível gravar o diário de operações ({}): {}
 The operation journal stopped: its lines are not written	O diário de operações parou: as suas linhas não são gravadas
 The option needs a name	A opção precisa de um nome
+The outline of region {} on page {} crosses itself	O contorno da região {} na página {} cruza a si mesmo
+The outline of the region crosses itself	O contorno da região cruza a si mesmo
+The outline of the region encloses no area	O contorno da região não envolve nenhuma área
 The page has no ID	A página não tem ID
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
@@ -2375,11 +2391,13 @@ yellow	amarelo
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
 {} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} é uma configuração deste computador: defina-a em Configurações › Ao iniciar ou com set_setting_level
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}
 {} is declared twice	{} está declarado duas vezes
 {} is defined twice	{} está definido duas vezes
+{} is inside the region {} but has another structure	{} está dentro da região {} mas tem outra estrutura
 {} is neither the protective device nor a device of the circuit of {}	{} não é nem o dispositivo de proteção nem um equipamento do circuito de {}
 {} is no ID: an ID is a whole number of a client and a counter	{} não é um ID: um ID é um número inteiro formado por um cliente e um contador
 {} is no cabinet: only cabinets have mounting planes	{} não é um armário: só os armários têm planos de montagem
@@ -2402,8 +2420,9 @@ yellow	amarelo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} é seletivo em relação a {} apenas até {} A (corrente de curto-circuito {} A)
 {} is used already	{} já está em uso
 {} is used before it is defined	{} é usado antes de ser definido
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura diferentes ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} mantém sua estrutura: suas funções principais estão em caixas de estrutura ou regiões diferentes ({})
 {} keeps its structure: {} exists already	{} mantém sua estrutura: {} já existe
+{} lies on the common edge of the regions {} and {}, which give it different values	{} está na borda comum das regiões {} e {}, que lhe dão valores diferentes
 {} lies outside page {}	{} está fora da página {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} marcas de montagem pertencem a itens que não existem mais
@@ -2416,6 +2435,7 @@ yellow	amarelo
 {} planned devices are not in the schematic yet	{} dispositivos planejados ainda não estão no esquema elétrico
 {} poles	{} polos
 {} protective devices of the mains have no breaking capacity data	{} dispositivos de proteção da rede não têm dados de capacidade de interrupção
+{} regions were left out: a region cannot belong to a model option	{} regiões foram deixadas de fora: uma região não pode pertencer a uma opção de modelo
 {} report references converted to report names	{} referências de relatório convertidas em nomes de relatório
 {} rooms, doors and devices of floor plans that found no place in the layout	{} salas, portas e aparelhos de plantas baixas que não encontraram lugar no espaço de montagem
 {} s	{} s

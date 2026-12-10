@@ -173,7 +173,13 @@ impl App {
                 if let Some(note) = note.or(up.note) {
                     self.notify_ok(ctx, note);
                 }
+                // A project reopened at the start shows its last page after the upgrade too;
+                // another project opened meanwhile does not.
+                let page = self.take_pending_page(&crate::startup::Target::File(up.name.clone()));
                 (up.open)(self, ctx);
+                if let Some(page) = page {
+                    self.show_last_page(page);
+                }
             }
             Err(e) => self.not_kept(ctx, up, e),
         }
@@ -532,8 +538,19 @@ impl App {
                     (e.run)(&snapshot.prj, &an, &Args(&args))
                 }
             };
-            Done::Export { name, title, extension, out: out.map(|o| o.into_bytes()) }
+            Done::Export { name, title, extension, out: out.map(|o| (o.content.into_bytes(), o.changed)) }
         }));
+    }
+
+    /// Says which names an export had to change for its target, after the message of the
+    /// saved file; the names are listed on hover.
+    pub(super) fn notify_changed_names(&mut self, ctx: &egui::Context, changed: &[openecraft_api::Changed]) {
+        if changed.is_empty() {
+            return;
+        }
+        let detail = changed.iter().map(|c| format!("{} -> {}", c.from, c.to)).collect::<Vec<_>>().join("\n");
+        let text = tr_fmt!("Names changed because the target does not accept them: {}", changed.len());
+        self.post(ctx, Message { text, detail, level: crate::style::Level::Warning });
     }
 
     /// File name and content of an export, made at once; exporters that take a page get
@@ -568,7 +585,10 @@ impl App {
                 Outcome::Failed(err) => Err(err),
             };
             match done {
-                Ok(Done::Export { name, title, extension, out: Ok(out) }) => self.export_bytes(ctx, name, (&title, &extension), &out),
+                Ok(Done::Export { name, title, extension, out: Ok((out, changed)) }) => {
+                    self.export_bytes(ctx, name, (&title, &extension), &out);
+                    self.notify_changed_names(ctx, &changed);
+                }
                 Ok(Done::Export { out: Err(err), .. }) => self.notify_error(ctx, tr_fmt!("Export failed: {}", err)),
                 Ok(Done::Model { name, model }) => {
                     let msg = match model.and_then(|m| self.parts_ui.assign_model(&name, m, &mut self.parts_db, self.session.prj.legacy_mut())) {
@@ -797,6 +817,7 @@ impl App {
             },
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
             Purpose::ImportProject => self.import_project(ctx, &loaded),
+            Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
@@ -918,6 +939,17 @@ impl App {
         }
     }
 
+    /// A file of another system read for the import preview: the import that reads it is
+    /// chosen by its name; the preview shows what it would change before anything is imported.
+    fn import_into_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let name = io::short_name(&loaded.name);
+        let Some(merger) = self.plugins.merger_for(name).cloned() else {
+            return self.notify_error(ctx, tr_fmt!("No import reads {}", name));
+        };
+        self.import_preview.set_file(merger, name, loaded.bytes.clone());
+        self.show_pane(Pane::Tool(ToolPane::ImportPreview));
+    }
+
     /// The window with the parameters of an import.
     pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
         let Some(ImportForm { importer, name, bytes, mut texts, notes }) = self.import_form.take() else { return };
@@ -944,17 +976,7 @@ impl App {
                 ui.separator();
             }
             for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
-                if p.kind == openecraft_api::params::Kind::Bool {
-                    let mut on = t.trim() == "true";
-                    if ui.checkbox(&mut on, text(&p.help)).changed() {
-                        *t = on.to_string();
-                    }
-                } else {
-                    ui.horizontal(|ui| {
-                        ui.label(super::ribbon_ui::humanize(&p.name)).on_hover_text(text(&p.help));
-                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
-                    });
-                }
+                super::plugins_ui::param_row(ui, p, t);
             }
             ui.horizontal(|ui| {
                 run = icons::text_button(ui, Icon::Download, tr("Import")).clicked();
@@ -1017,7 +1039,10 @@ impl App {
                         if target.is_some() {
                             app.session.file_name = Some(io::short_name(&name).to_string());
                             app.session.work_on_copy();
-                            app.session.mark_saved();
+                            // A step of the open (links of PLC parts) stays unsaved.
+                            if !app.session.can_undo() {
+                                app.session.mark_saved();
+                            }
                         }
                         app.web_target = target;
                     });

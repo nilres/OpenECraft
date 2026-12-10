@@ -321,6 +321,7 @@ pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
     if !d.symbol.is_empty() && prj.symbol(&d.symbol).is_none() {
         return Err(tr_fmt!("Unknown symbol {}", d.symbol));
     }
+    let old = prj.property_db.functions.iter().find(|x| x.key == d.key).map(|x| &x.defaults);
     for k in d.defaults.keys() {
         let Some(pd) = crate::properties::valid_key(prj, k) else {
             return Err(tr_fmt!("Unknown property: {}", k));
@@ -328,6 +329,16 @@ pub fn define(prj: &mut Project, d: FunctionDef) -> Result<(), String> {
         if !d.defaults[k].trim().is_empty() && !pd.allows(crate::properties::OverrideLevel::Function) {
             return Err(tr_fmt!("{} cannot be changed for a function definition", pd.title()));
         }
+        // A default kept as it is is no change: locking its property or bounds given later
+        // do not keep the rest of the definition from being changed.
+        if old.and_then(|o| o.get(k)).is_some_and(|o| o.trim() == d.defaults[k].trim()) {
+            continue;
+        }
+        if !d.defaults[k].trim().is_empty() && pd.locked() {
+            return Err(tr_fmt!("{} is locked and cannot be changed", pd.title()));
+        }
+        // Defaults are stored like values (a quantity in SI).
+        pd.check_limits(d.defaults[k].trim())?;
     }
     let d = FunctionDef { builtin: false, ..d };
     match prj.property_db.functions.iter_mut().find(|x| x.key == d.key) {

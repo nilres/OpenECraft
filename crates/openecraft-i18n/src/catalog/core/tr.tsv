@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revizyonlar, inceleme ve değişiklik talepleri
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
+A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
+A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
@@ -30,6 +32,9 @@ A name expected instead of {}	{} yerine bir ad bekleniyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
+A region cannot belong to a model option	Bir bölge bir model seçeneğine ait olamaz
+A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
+A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Bu projenin kaydı tamamlanmadan durduruldu. Projeyi bir kez kaydı tamamlayan masaüstü programında açın, ardından burada yeniden açın.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Sayfada {} referans çizimi yok
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
 No subproject {}	{} alt projesi yok
-No such object: {}	Böyle bir nesne yok: {}
 No such page or level	Böyle bir sayfa veya seviye yok
 No such reference drawing on the page	Sayfada böyle bir referans çizimi yok
 No surge protective device at the supply (IEC 60364-4-44)	Beslemede aşırı gerilim koruma cihazı yok (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
 Page name	Sayfa adı
-Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
 Page number	Sayfa numarası
 Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}
 Page {} is released: it cannot be changed	{} sayfası yayımlanmış: değiştirilemez
 Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sayfa {}: sayfanın, bir yapı kutusunun veya bir bölgenin yapı tanımlayıcısı dosyada bulunmayan {} satırını gösteriyor: yeniden ayarlayın
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: pages of the panel layout and of buildings stay in their project	{} sayfası: pano yerleşimi ve bina sayfaları kendi projelerinde kalır
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Yedeklilik
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referans çizimi (ad veya kimlik): onu koordinatlarında taşıyan sayfa, diğer disiplinin harici başvuru olarak alması için
 Reference to another page	Başka bir sayfaya referans
+Region	Bölge
+Region {} and structure box {} on page {} overlap without one lying inside the other	{} bölgesi ve {} yapı kutusu (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
+Region {} on page {} encloses no area	{} bölgesi (sayfa {}) hiçbir alan çevrelemiyor
+Region {} on page {} has a corner more than {} mm from the origin	{} bölgesinin (sayfa {}) orijinden {} mm'den uzak bir köşesi var
+Region {} on page {} has a corner that is no finite number	{} bölgesinin (sayfa {}) sonlu sayı olmayan bir köşesi var
+Region {} on page {} has fewer than 3 corners	{} bölgesinin (sayfa {}) 3'ten az köşesi var
+Region {} on page {} has more than {} corners	{} bölgesinin (sayfa {}) {} köşeden fazlası var
+Regions {} and {} on page {} overlap without one lying inside the other	{} ve {} bölgeleri (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Relay / contactor coil	Röle / kontaktör bobini
 Relay coil (NFPA)	Röle bobini (NFPA)
 Relay coil K (GOST)	Röle bobini K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Röleler, kontaktörler
 Released pages cannot be deleted	Yayımlanmış sayfalar silinemez
 Remote I/O	Uzak I/O
 Remote I/O {} has no controller	Uzak I/O {} için kontrolör yok
+Reopen the last project at start	Başlangıçta son projeyi yeniden aç
 Replace needs the text to find	Değiştirme için aranacak metin gerekli
 Replacement part number	Yedek parça numarası
 Report form	Rapor formu
@@ -1965,6 +1978,9 @@ The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
+The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor
+The outline of the region crosses itself	Bölgenin dış hattı kendini kesiyor
+The outline of the region encloses no area	Bölgenin dış hattı hiçbir alanı çevrelemiyor
 The page has no ID	Sayfanın kimliği yok
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
@@ -2374,11 +2390,13 @@ yellow	sarı
 {} is a built-in scheme	{} yerleşik bir şemadır
 {} is a busbar machine and makes no sheets	{} bir bara işleme makinesidir ve sac üretmez
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} bu bilgisayarın bir ayarıdır: Ayarlar › Başlangıçta bölümünde veya set_setting_level ile ayarlayın
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
 {} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
+{} is inside the region {} but has another structure	{} {} bölgesinin içinde ama başka bir yapıya sahip
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
 {} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
@@ -2401,8 +2419,9 @@ yellow	sarı
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
+{} lies on the common edge of the regions {} and {}, which give it different values	{}, {} ve {} bölgelerinin ortak kenarında duruyor; bu bölgeler ona farklı değerler veriyor
 {} lies outside page {}	{} sayfa {} dışında
 {} min {} s	{} dk {} sn
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait
@@ -2415,6 +2434,7 @@ yellow	sarı
 {} planned devices are not in the schematic yet	{} planlanmış cihaz henüz şemada değil
 {} poles	{} kutup
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
+{} regions were left out: a region cannot belong to a model option	{} bölge dışarıda bırakıldı: bir bölge bir model seçeneğine ait olamaz
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn

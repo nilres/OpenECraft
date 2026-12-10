@@ -106,6 +106,14 @@ impl PropRows {
         self.stray.len() + self.rows.iter().filter(|(k, c)| matches!(c, Cell::Raw(_)) || !known(k.1)).count()
     }
 
+    /// Removes the rows [`PropRows::unknown`] counts. Returns how many.
+    pub fn remove_unknown(&mut self, known: impl Fn(PropId) -> bool) -> usize {
+        let before = self.len();
+        self.stray.clear();
+        self.rows.retain(|k, c| !matches!(c, Cell::Raw(_)) && known(k.1));
+        before - self.len()
+    }
+
     /// Removes the rows of objects `live` does not hold, except those of properties
     /// `known` does not know and those that cannot be decoded (they stay, hidden).
     /// Returns the number removed.

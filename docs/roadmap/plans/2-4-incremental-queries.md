@@ -224,8 +224,9 @@ misses a changed part), the engine version and the language; a reopen recomputes
 from the cached page results. Tests: reopening an unchanged 2,000-page project computes no page; changing a part's rated voltage and reopening recomputes the pages that use the part.
 
 **PR E7 (S to M). Memory and eviction.** Size accounting per query name; results of pages not shown are dropped after
-a number of revisions (they are recomputable) and inputs of removed pages are evicted (today they never are:
-`netlist/queries.rs`, `index/query.rs`). Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
+a number of revisions (they are recomputable) and inputs of removed pages are evicted (done in #763:
+`Db::remove_inputs` drops an input and every result read from it; the netlist, index and routing databases call it
+for the keys that disappeared, the panel and report databases do not yet). Decided 2026-12-03, replacing "decide in C1" of the risks. Test: removing
 500 pages frees their inputs; memory after an hour of edits stays within a bound.
 
 ## Parallelism and dependencies

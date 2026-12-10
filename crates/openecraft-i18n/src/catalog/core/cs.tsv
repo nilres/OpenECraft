@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revize, kontrola a žádosti o změnu
 8 · Control cabinets in a line-up	8 · Rozvaděče v řadě
 9 · Electrical room	9 · Elektrická místnost
+A corner of the region is no finite number	Roh oblasti není konečné číslo
+A corner of the region lies more than {} mm from the origin	Roh oblasti leží dál než {} mm od počátku
 A device tag must not be empty	Označení zařízení nesmí být prázdné
 A harness or a cable accessory shows a tag other than the name of its device	Kabelový svazek nebo příslušenství kabelu zobrazuje jiné označení než název svého přístroje
 A let line is a variable, not an element	Řádek let je proměnná, ne prvek
@@ -30,6 +32,9 @@ A name expected instead of {}	Místo {} se očekává název
 A pipe run turns at right angles	Potrubní trasa se lomí v pravém úhlu
 A plot boundary has at least three corners	Hranice pozemku má alespoň tři rohy
 A port cannot be connected to itself	Port nelze připojit sám k sobě
+A region cannot belong to a model option	Oblast nemůže patřit k možnosti modelu
+A region has at most {} corners	Oblast má nejvýše {} rohů
+A region needs at least 3 corners	Oblast potřebuje alespoň 3 rohy
 A room goes before or after another room	Místnost se přesouvá před jinou místnost nebo za ni
 A room needs at least four walls	Místnost potřebuje alespoň čtyři stěny
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Ukládání tohoto projektu bylo přerušeno před dokončením. Otevřete projekt jednou v desktopovém programu, který ukládání dokončí, a pak jej otevřete znovu zde.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Žádný referenční výkres {} na stránce
 No routed wire, cable or tube {}	Žádný vedený vodič, kabel ani trubka {}
 No segment template named {}	Žádná šablona segmentu s názvem {}
 No subproject {}	Žádný podprojekt {}
-No such object: {}	Žádný takový objekt: {}
 No such page or level	Taková stránka ani hladina neexistuje
 No such reference drawing on the page	Takový referenční výkres na stránce neexistuje
 No surge protective device at the supply (IEC 60364-4-44)	Na přívodu není přepěťová ochrana (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Stránka / sloupec (3.4.1)
 Page designation	Označení stránky
 Page designation (=A1+CAB1&EFS)	Označení stránky (=A1+CAB1&EFS)
 Page name	Název stránky
-Page name as shown by list_pages (default: all pages)	Název stránky, jak jej zobrazuje list_pages (výchozí: všechny stránky)
 Page number	Číslo stránky
 Page order	Pořadí stránek
 Page property of the property database (by key)	Vlastnost stránky z databáze vlastností (podle klíče)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Stránka
 Page {} is released: it cannot be changed	Stránka {} je uvolněna: nelze ji změnit
 Page {} is released: unlock it to rename its devices	Stránka {} je uvolněna: odemkněte ji, abyste mohli přejmenovat její přístroje
 Page {} shows an enclosure that no longer exists	Stránka {} zobrazuje skříň, která již neexistuje
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Stránka {}: identifikátor struktury stránky, rámečku struktury nebo oblasti odkazuje na řádek {}, který v souboru chybí: nastavte jej znovu
 Page {}: its enclosure no longer exists	Stránka {}: její skříň již neexistuje
 Page {}: mounting layout pages stay in the main project	Stránka {}: stránky montážního plánu zůstávají v hlavním projektu
 Page {}: pages of the panel layout and of buildings stay in their project	Stránka {}: stránky rozvržení rozváděče a budov zůstávají ve svém projektu
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundance
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referenční výkres (název nebo id): stránka, která jej obsahuje, v jeho souřadnicích, aby jej jiná profese převzala jako externí referenci
 Reference to another page	Odkaz na jinou stránku
+Region	Oblast
+Region {} and structure box {} on page {} overlap without one lying inside the other	Oblast {} a rámeček struktury {} na stránce {} se překrývají, aniž by jedno leželo v druhém
+Region {} on page {} encloses no area	Oblast {} na stránce {} neohraničuje žádnou plochu
+Region {} on page {} has a corner more than {} mm from the origin	Oblast {} na stránce {} má roh dál než {} mm od počátku
+Region {} on page {} has a corner that is no finite number	Oblast {} na stránce {} má roh, který není konečné číslo
+Region {} on page {} has fewer than 3 corners	Oblast {} na stránce {} má méně než 3 rohy
+Region {} on page {} has more than {} corners	Oblast {} na stránce {} má více než {} rohů
+Regions {} and {} on page {} overlap without one lying inside the other	Oblasti {} a {} na stránce {} se překrývají, aniž by jedna ležela v druhé
 Relay / contactor coil	Cívka relé / stykače
 Relay coil (NFPA)	Cívka relé (NFPA)
 Relay coil K (GOST)	Cívka relé K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Relé, stykače
 Released pages cannot be deleted	Uvolněné stránky nelze odstranit
 Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
+Reopen the last project at start	Při spuštění znovu otevřít poslední projekt
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
 Report form	Formulář výkazu
@@ -1966,6 +1979,9 @@ The next free id is already in use	Další volné ID je již použito
 The operation journal cannot be written ({}): {}	Deník operací nelze zapsat ({}): {}
 The operation journal stopped: its lines are not written	Deník operací se zastavil: jeho řádky se nezapisují
 The option needs a name	Volba potřebuje název
+The outline of region {} on page {} crosses itself	Obrys oblasti {} na stránce {} protíná sám sebe
+The outline of the region crosses itself	Obrys oblasti protíná sám sebe
+The outline of the region encloses no area	Obrys oblasti neuzavírá žádnou plochu
 The page has no ID	Stránka nemá ID
 The page needs a number	Stránka potřebuje číslo
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Stránka {} je plná: další přepínač jeho střídavého zapojení musí být nakreslen na stejné stránce
@@ -2375,11 +2391,13 @@ yellow	žlutá
 {} is a built-in scheme	{} je vestavěné schéma
 {} is a busbar machine and makes no sheets	{} je stroj na zpracování přípojnic a nevyrábí plechy
 {} is a name the file system keeps for a device	{} je název, který si systém souborů vyhrazuje pro zařízení
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} je nastavení tohoto počítače: nastavte ho v Nastavení › Při spuštění nebo pomocí set_setting_level
 {} is above the last step	{} je nad posledním stupněm
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leží v kořeni jednotky: vedle nelze zachovat kopii originálu; nejprve projekt přesuňte do vlastní složky
 {} is damaged: {}	{} je poškozený: {}
 {} is declared twice	{}: deklarováno dvakrát
 {} is defined twice	Název {} je definován dvakrát
+{} is inside the region {} but has another structure	{} leží v oblasti {}, ale má jinou strukturu
 {} is neither the protective device nor a device of the circuit of {}	{} není ani ochranný přístroj, ani přístroj obvodu {}
 {} is no ID: an ID is a whole number of a client and a counter	{} není ID: ID je celé číslo z klienta a čítače
 {} is no cabinet: only cabinets have mounting planes	{} není rozváděč: montážní roviny mají jen rozváděče
@@ -2402,8 +2420,9 @@ yellow	žlutá
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} je selektivní vůči {} jen do {} A (zkratový proud {} A)
 {} is used already	{} je již použito
 {} is used before it is defined	{} se používá dříve, než je definováno
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} si ponechává svou strukturu: jeho hlavní funkce leží v různých rámečcích struktury nebo oblastech ({})
 {} keeps its structure: {} exists already	{} si ponechává svou strukturu: {} již existuje
+{} lies on the common edge of the regions {} and {}, which give it different values	{} leží na společné hraně oblastí {} a {}, které mu dávají různé hodnoty
 {} lies outside page {}	{} leží mimo stránku {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} značek montáže patří k prvkům, které již neexistují
@@ -2416,6 +2435,7 @@ yellow	žlutá
 {} planned devices are not in the schematic yet	{} plánovaných přístrojů ještě není ve schématu
 {} poles	Póly: {}
 {} protective devices of the mains have no breaking capacity data	Ochranné přístroje sítě bez údaje o vypínací schopnosti: {}
+{} regions were left out: a region cannot belong to a model option	Vynechané oblasti: {}: oblast nemůže patřit k možnosti modelu
 {} report references converted to report names	{} odkazů na výkazy převedeno na názvy výkazů
 {} rooms, doors and devices of floor plans that found no place in the layout	Místnosti, dveře a přístroje z půdorysů, které nenašly místo v montážním prostoru: {}
 {} s	{} s

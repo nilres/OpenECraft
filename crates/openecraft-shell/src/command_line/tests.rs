@@ -35,6 +35,43 @@ fn an_alias_runs_its_command() {
 }
 
 #[test]
+fn sec_keeps_the_second_page_and_sect_the_section_view() {
+    assert_eq!(best_cmd("sec", en), Some(Cmd::SecondPageRight));
+    assert_eq!(best_cmd("sect", en), Some(Cmd::ModelViewSection));
+}
+
+/// The titles of other commands, in every language, that start with `alias`: typing
+/// the alias used to run the first of them and runs `cmd` instead.
+fn titles_taken(alias: &str, cmd: Cmd) -> Vec<String> {
+    let mut taken = Vec::new();
+    for lang in openecraft_i18n::Lang::ALL {
+        for d in commands::ALL.iter().filter(|d| d.cmd != cmd) {
+            let title = openecraft_i18n::with_lang(lang, || openecraft_i18n::tr(d.title).to_lowercase());
+            if title.starts_with(alias) {
+                taken.push(format!("{alias} {} {}", lang.code(), d.id));
+            }
+        }
+    }
+    taken
+}
+
+/// Aliases that take the titles starting with them on purpose: the short aliases of
+/// CAD programs, and `sec` and `sect`, which keep what they ran before the sector tool.
+const TAKEN_ON_PURPOSE: &[&str] = &[
+    "l", "rec", "c", "el", "a", "pl", "pol", "t", "w", "j", "co", "cp", "x", "m", "ro", "mi", "e", "del", "al", "u", "re", "sel", "all", "f",
+    "ze", "za", "zi", "zo", "gr", "pr", "new", "op", "sa", "pri", "dal", "dh", "dv", "pg", "sec", "sect",
+];
+
+#[test]
+fn a_new_alias_takes_no_translated_title_of_another_command() {
+    let taken: Vec<String> = ALIASES.iter().filter(|(a, _)| !TAKEN_ON_PURPOSE.contains(a)).flat_map(|(a, c)| titles_taken(a, *c)).collect();
+    assert!(taken.is_empty(), "{}", taken.join("\n"));
+    // `pie` for the sector would take the T-junction of Spanish and Romanian.
+    let pie = titles_taken("pie", Cmd::SectorTool);
+    assert!(pie.contains(&"pie es t_junction".to_string()) && pie.contains(&"pie ro t_junction".to_string()), "{pie:?}");
+}
+
+#[test]
 fn every_command_runs_by_its_name() {
     for d in commands::ALL {
         assert_eq!(best_cmd(d.id, en), Some(d.cmd), "{}", d.id);

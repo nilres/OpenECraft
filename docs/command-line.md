@@ -90,8 +90,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/workstation.json` in its local data folder, and for the company the file
   `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
   start, the project never stores them. The first setting is `project.warn_moved`
-  (a warning per line instead of reconnecting moved devices); the others of the
-  settings dialog follow. In the browser only the program default and the project count.
+  (a warning per line instead of reconnecting moved devices); `project.reopen_last_project` and
+  `project.reopen_last_page` make the editor reopen the project of the last session at
+  start, on the page shown last (only the levels of this computer count for them: no
+  project is open yet, and `set_setting` refuses them); more of the settings dialog are
+  to follow. In the browser only the program default and the project count.
 - **Item numbers**: every shipped library item has a number by the numbering scheme of
   its kind (trade, area, category, group, connection points, definition, symbol and variant for a
   symbol, `1.10.20.10.2.0.1.A` for the NO contact). `list_numbering_schemes` lists the
@@ -143,6 +146,18 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   another version (an upgrade or a step back) or the first version with backups changes
   the project is kept for seven days. A folder larger than 1 GB gets no backup. It opens
   like any archive (`open_project`). The published builds (built with a build ID, `OPENECRAFT_BUILD_ID`) also keep the project as read in `.cache/` (a file per user) when they open a folder to edit it and when they write it whole (`save_project` of the command line, a conversion in place), so that the next open of a folder left unchanged since is faster. A change made in the editor does not update it yet: the first open after a change reads the files and keeps them again. The open of an older format and a tool that only reads a folder (the project management, `show_file`, `find_device`, a project read from a folder for a comparison, a project template or a subproject, a conversion into another file) keep none; an export runs on the open project, whose open keeps one. The cache files of other users not written for 30 days are removed. That folder may be deleted at any time and never goes into an archive or backup.
+- **Project maintenance:** `compress_project` lists what the project no longer uses:
+  parts nothing names, structure identifiers and page codes nothing uses, dictionary
+  entries of texts that are gone, property arrangements nothing takes and property values
+  no definition explains (also those of a newer version and of removed properties); `--dry_run false` removes them in one undo step, and `--parts`,
+  `--structure`, `--translations`, `--schemes` and `--unknown false` leave a kind out. What
+  the pages of a revision show stays and is listed (`kept_for_revisions`).
+  `remove_resolved_state` drops the accepted check messages that no finding of the
+  built-in checks matches any more (those of checks switched off or of plugins stay).
+  `reorganize_project` keeps a copy of a project folder beside it
+  (`<folder>.reorganized-<date>.bak`), writes every file again in the current layout and
+  format, removes the files of pages and records the project no longer has and runs the
+  data check of `check_project_data`. In the editor: Project data › Project maintenance.
 - A **split project** keeps the project as many small files for version control (git):
   the index `<name>.oecp` with a folder `pages` (one file per page, and a second one,
   `<id>.graphics.json`, for the lines, shapes, dimensions and pictures and the document

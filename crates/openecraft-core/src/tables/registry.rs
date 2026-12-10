@@ -24,6 +24,9 @@ pub struct PropColumn {
     pub unit: String,
     /// Symbols of the units a quantity column can be shown in (empty for other types).
     pub units: Vec<&'static str>,
+    /// Whether the editor's table changes its values (`PropDef::editable`: not for a
+    /// protected property, roadmap 2.36).
+    pub editable: bool,
 }
 
 /// The object class a table's rows are objects of, if its rows can have properties.
@@ -50,6 +53,7 @@ pub fn property_columns(prj: &Project, kind: TableKind, units: &ViewUnits) -> Ve
                 name: d.title(),
                 unit: shown.map(|u| u.symbol.to_string()).unwrap_or_default(),
                 units: d.unit_group().map(|g| g.units().map(|u| u.symbol).collect()).unwrap_or_default(),
+                editable: d.editable(),
             }
         })
         .collect()

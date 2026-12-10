@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisiot, tarkastus ja muutospyynnöt
 8 · Control cabinets in a line-up	8 · Ohjauskeskukset rivissä
 9 · Electrical room	9 · Sähkötila
+A corner of the region is no finite number	Alueen kulma ei ole äärellinen luku
+A corner of the region lies more than {} mm from the origin	Alueen kulma on yli {} mm:n päässä origosta
 A device tag must not be empty	Laitetunnus ei saa olla tyhjä
 A harness or a cable accessory shows a tag other than the name of its device	Johtosarja tai kaapelitarvike näyttää muun tunnuksen kuin laitteensa nimen
 A let line is a variable, not an element	let-rivi on muuttuja, ei elementti
@@ -30,6 +32,9 @@ A name expected instead of {}	Odotetaan nimeä eikä {}
 A pipe run turns at right angles	Putkireitti kääntyy suorassa kulmassa
 A plot boundary has at least three corners	Tontin rajalla on vähintään kolme kulmaa
 A port cannot be connected to itself	Porttia ei voi yhdistää itseensä
+A region cannot belong to a model option	Alue ei voi kuulua malliasetukseen
+A region has at most {} corners	Alueella on enintään {} kulmaa
+A region needs at least 3 corners	Alue tarvitsee vähintään 3 kulmaa
 A room goes before or after another room	Tila siirtyy toisen tilan eteen tai taakse
 A room needs at least four walls	Tilassa on oltava vähintään neljä seinää
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Projektin tallennus keskeytyi ennen kuin se valmistui. Avaa projekti kerran työpöytäohjelmassa, joka viimeistelee tallennuksen, ja avaa se sitten uudelleen täällä.
@@ -1156,7 +1161,6 @@ No reference drawing {} on the page	Sivulla ei ole viitepiirustusta {}
 No routed wire, cable or tube {}	Ei reititettyä johtoa, kaapelia tai putkea {}
 No segment template named {}	Segmenttimallia nimeltä {} ei ole
 No subproject {}	Aliprojektia {} ei ole
-No such object: {}	Objektia ei ole: {}
 No such page or level	Sellaista sivua tai kerrosta ei ole
 No such reference drawing on the page	Sivulla ei ole sellaista viitepiirustusta
 No surge protective device at the supply (IEC 60364-4-44)	Syötössä ei ole ylijännitesuojaa (IEC 60364-4-44)
@@ -1313,7 +1317,6 @@ Page / column (3.4.1)	Sivu / sarake (3.4.1)
 Page designation	Sivun tunnus
 Page designation (=A1+CAB1&EFS)	Sivun tunnus (=A1+CAB1&EFS)
 Page name	Sivun nimi
-Page name as shown by list_pages (default: all pages)	Sivun nimi sellaisena kuin list_pages sen näyttää (oletus: kaikki sivut)
 Page number	Sivunumero
 Page order	Sivujärjestys
 Page property of the property database (by key)	Ominaisuustietokannan sivuominaisuus (avaimen perusteella)
@@ -1324,6 +1327,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sivu {} 
 Page {} is released: it cannot be changed	Sivu {} on vapautettu: sitä ei voi muuttaa
 Page {} is released: unlock it to rename its devices	Sivu {} on vapautettu: avaa sen lukitus nimetäksesi sen laitteet uudelleen
 Page {} shows an enclosure that no longer exists	Sivu {} näyttää kotelon, jota ei enää ole
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sivu {}: sivun, rakennelaatikon tai alueen rakennetunnus viittaa riviin {}, joka puuttuu tiedostosta: aseta se uudelleen
 Page {}: its enclosure no longer exists	Sivu {}: sen koteloa ei ole enää olemassa
 Page {}: mounting layout pages stay in the main project	Sivu {}: asennuskuvan sivut jäävät pääprojektiin
 Page {}: pages of the panel layout and of buildings stay in their project	Sivu {}: kaappiasennuksen ja rakennusten sivut jäävät omaan projektiinsa
@@ -1564,6 +1568,14 @@ Redline	Redline
 Redundancy	Redundanssi
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Viitepiirustus (nimi tai id): sivu, jolla se on omissa koordinaateissaan, jotta toinen ala voi ottaa sen ulkoisena viitteenä
 Reference to another page	Viittaus toiselle sivulle
+Region	Alue
+Region {} and structure box {} on page {} overlap without one lying inside the other	Alue {} ja rakennelaatikko {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
+Region {} on page {} encloses no area	Alue {} sivulla {} ei rajaa pinta-alaa
+Region {} on page {} has a corner more than {} mm from the origin	Alueella {} sivulla {} on kulma yli {} mm:n päässä origosta
+Region {} on page {} has a corner that is no finite number	Alueella {} sivulla {} on kulma, joka ei ole äärellinen luku
+Region {} on page {} has fewer than 3 corners	Alueella {} sivulla {} on alle 3 kulmaa
+Region {} on page {} has more than {} corners	Alueella {} sivulla {} on yli {} kulmaa
+Regions {} and {} on page {} overlap without one lying inside the other	Alueet {} ja {} sivulla {} menevät päällekkäin ilman, että toinen on toisen sisällä
 Relay / contactor coil	Releen / kontaktorin kela
 Relay coil (NFPA)	Releen kela (NFPA)
 Relay coil K (GOST)	Releen kela K (GOST)
@@ -1584,6 +1596,7 @@ Relays, contactors	Releet, kontaktorit
 Released pages cannot be deleted	Vapautettuja sivuja ei voi poistaa
 Remote I/O	Hajautettu I/O
 Remote I/O {} has no controller	Hajautetulla I/O:lla {} ei ole ohjainta
+Reopen the last project at start	Avaa viimeisin projekti uudelleen käynnistettäessä
 Replace needs the text to find	Korvaaminen tarvitsee etsittävän tekstin
 Replacement part number	Korvaavan osan numero
 Report form	Raporttilomake
@@ -1968,6 +1981,9 @@ The next free id is already in use	Seuraava vapaa tunnus on jo käytössä
 The operation journal cannot be written ({}): {}	Toimintolokia ei voi kirjoittaa ({}): {}
 The operation journal stopped: its lines are not written	Toimintoloki pysähtyi: sen rivejä ei kirjoiteta
 The option needs a name	Vaihtoehto tarvitsee nimen
+The outline of region {} on page {} crosses itself	Alueen {} ääriviiva sivulla {} leikkaa itsensä
+The outline of the region crosses itself	Alueen ääriviiva leikkaa itseään
+The outline of the region encloses no area	Alueen ääriviiva ei rajaa pinta-alaa
 The page has no ID	Sivulla ei ole tunnusta
 The page needs a number	Sivu tarvitsee numeron
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Kohteen {} sivu on täynnä: sen vaihtokytkentäpiirin seuraava kytkin on piirrettävä samalle sivulle
@@ -2377,11 +2393,13 @@ yellow	keltainen
 {} is a built-in scheme	{} on sisäinen skeema
 {} is a busbar machine and makes no sheets	{} on kiskontyöstökone eikä valmista levyjä
 {} is a name the file system keeps for a device	{} on nimi, jonka tiedostojärjestelmä varaa laitteelle
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} on tämän tietokoneen asetus: aseta se kohdassa Asetukset › Käynnistettäessä tai komennolla set_setting_level
 {} is above the last step	{} on viimeisen portaan yläpuolella
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} on aseman juuressa: alkuperäisen kopiota ei voi säilyttää sen vieressä; siirrä projekti ensin omaan kansioonsa
 {} is damaged: {}	{} on vioittunut: {}
 {} is declared twice	{} on esitelty kahdesti
 {} is defined twice	{} on määritetty kahdesti
+{} is inside the region {} but has another structure	{} on alueen {} sisällä, mutta sillä on eri rakenne
 {} is neither the protective device nor a device of the circuit of {}	{} ei ole suojalaite eikä kohteen {} ryhmän laite
 {} is no ID: an ID is a whole number of a client and a counter	{} ei ole tunnus: tunnus on asiakkaasta ja laskurista muodostuva kokonaisluku
 {} is no cabinet: only cabinets have mounting planes	{} ei ole kaappi: vain kaapeilla on asennustasoja
@@ -2404,8 +2422,9 @@ yellow	keltainen
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} on selektiivinen kohteeseen {} vain {} A:iin asti (oikosulkuvirta {} A)
 {} is used already	{} on jo käytössä
 {} is used before it is defined	{} on käytössä ennen määrittelyään
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} säilyttää rakenteensa: sen päätoiminnot ovat eri rakennelaatikoissa ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} säilyttää rakenteensa: sen päätoiminnot ovat eri rakennelaatikoissa tai alueilla ({})
 {} keeps its structure: {} exists already	{} säilyttää rakenteensa: {} on jo olemassa
+{} lies on the common edge of the regions {} and {}, which give it different values	{} on alueiden {} ja {} yhteisellä reunalla, ja ne antavat sille eri arvot
 {} lies outside page {}	{} on sivun {} ulkopuolella
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} asennusmerkintää kuuluu kohteisiin, joita ei enää ole
@@ -2418,6 +2437,7 @@ yellow	keltainen
 {} planned devices are not in the schematic yet	{} suunniteltua laitetta ei ole vielä piirikaaviossa
 {} poles	{} napaa
 {} protective devices of the mains have no breaking capacity data	{} verkon suojalaitteella ei ole katkaisukykytietoja
+{} regions were left out: a region cannot belong to a model option	Alueita jätettiin pois: {}; alue ei voi kuulua malliasetukseen
 {} report references converted to report names	{} raporttiviittausta muunnettiin raporttien nimiksi
 {} rooms, doors and devices of floor plans that found no place in the layout	Pohjapiirrosten tilat, ovet ja laitteet, joille ei löytynyt paikkaa asennustilasta: {}
 {} s	{} s

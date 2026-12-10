@@ -30,7 +30,7 @@ fn sheets_of_all_pages_from_the_export_form() {
     texts[field("sheets")] = "true".into();
     let (name, args) = app.export_form_args(&e, lang.as_deref(), &texts).unwrap();
     assert!(!args.contains_key("page") && !name.contains("_page_"), "{name} {args:?}");
-    let run = |args: &Map<String, serde_json::Value>| match (e.run)(&app.session.prj, &app.session.analysis, &Args(args)).unwrap() {
+    let run = |args: &Map<String, serde_json::Value>| match (e.run)(&app.session.prj, &app.session.analysis, &Args(args)).unwrap().content {
         openecraft_api::Export::Text(t) => t,
         openecraft_api::Export::Binary(_) => panic!("DXF is text"),
     };

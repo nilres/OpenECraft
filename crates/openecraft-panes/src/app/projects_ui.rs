@@ -153,6 +153,8 @@ pub enum Done {
     Switched(usize),
     /// The findings repaired.
     Repaired(Vec<String>),
+    /// Done with a note: the regions an assignment left out.
+    Note(String),
 }
 
 /// Runs the click `step` as one undo step (an edit still open, a description typed, is committed first). Discarding a
@@ -169,7 +171,7 @@ pub fn projects_step(session: &mut Session, plugins: &Plugins, step: Step) -> Re
         Step::Discard(name) => run("discard_subproject", json!({ "name": name })).map(|_| Done::Nothing),
         Step::Define(name) => run("define_model_option", json!({ "name": name.trim() })).map(|_| Done::Nothing),
         Step::SetActive(name, active) => run("set_model_option", json!({ "name": name, "active": active })).map(|_| Done::Nothing),
-        Step::Assign(name, ids) => run("assign_model_option", json!({ "name": name, "ids": ids })).map(|_| Done::Nothing),
+        Step::Assign(name, ids) => run("assign_model_option", json!({ "name": name, "ids": ids })).map(|a| a["note"].as_str().map_or(Done::Nothing, |note| Done::Note(note.into()))),
         Step::Unassign(ids) => run("unassign_model_option", json!({ "ids": ids })).map(|_| Done::Nothing),
         Step::Remove(name) => run("remove_model_option", json!({ "name": name })).map(|_| Done::Nothing),
         Step::ApplyConditions => run("apply_model_options", json!({})).map(|a| Done::Switched(a["switched"].as_array().map_or(0, Vec::len))),

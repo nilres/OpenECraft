@@ -40,6 +40,14 @@ pub trait Draw {
     fn styled_text(&mut self, pos: P, text: &str, style: &TextStyle, ink: Ink) {
         self.text(pos, text, style.size, style.h, style.v, ink);
     }
+    /// Fills the area from `c` to each edge of the line through `pts` (a sector);
+    /// back ends without filled outlines of many points (DXF) draw it as triangles.
+    fn fan(&mut self, c: P, pts: &[P], ink: Ink) {
+        let mut all = Vec::with_capacity(pts.len() + 1);
+        all.push(c);
+        all.extend_from_slice(pts);
+        self.poly(&all, true, 0.0, ink, true);
+    }
     fn rect(&mut self, a: P, b: P, width: f32, ink: Ink, fill: bool) {
         self.poly(&[a, p(b.x, a.y), b, p(a.x, b.y)], true, width, ink, fill);
     }

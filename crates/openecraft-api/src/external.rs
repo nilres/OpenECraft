@@ -10,7 +10,7 @@
 //! `{"error": "…"}` is an error. Not available in the browser (no processes).
 
 use crate::params::{Param, Text};
-use crate::{Effect, Export, Imported, LetterScheme, Registry, Table};
+use crate::{Charset, Effect, Export, Exported, Imported, LetterScheme, Registry, Table};
 use crate::{Info, Plugin, API_VERSION};
 use openecraft_core::model::Project;
 use openecraft_core::report_queries::Area;
@@ -53,6 +53,8 @@ struct Description {
     reports: Vec<ReportDesc>,
     exporters: Vec<ExporterDesc>,
     importers: Vec<ImporterDesc>,
+    /// Imports into the open project: answered by `merge`.
+    mergers: Vec<ImporterDesc>,
     /// Data only: the codes of the object classes, no requests.
     letter_schemes: Vec<LetterScheme>,
     prompts: Vec<PromptDesc>,
@@ -168,6 +170,10 @@ struct ExporterDesc {
     extension: String,
     #[serde(default)]
     params: Vec<Param>,
+    /// The characters the target accepts in names; the plugin maps the rest and
+    /// lists what it changed under `changed` of its answer.
+    #[serde(default)]
+    accepts: Option<Charset>,
 }
 
 #[derive(Deserialize)]
@@ -452,8 +458,16 @@ impl Plugin for External {
             let (t, name) = (self.transport.clone(), e.name.clone());
             reg.exporter_with(e.name.clone(), text(e.title, &e.name), e.extension, false, e.params, move |prj, _, args| {
                 let answer = ask(&t, json!({ "method": "export", "name": name, "params": args.0, "project": project_value(prj) }))?;
-                answer.get("content").and_then(Value::as_str).map(|s| Export::Text(s.to_string())).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "content"))
+                let content = answer.get("content").and_then(Value::as_str).map(|s| Export::Text(s.to_string())).ok_or_else(|| tr_fmt!("Invalid answer of the plugin: {}", "content"))?;
+                let changed = match answer.get("changed") {
+                    None | Some(Value::Null) => Vec::new(),
+                    Some(v) => serde_json::from_value(v.clone()).map_err(|_| tr_fmt!("Invalid answer of the plugin: {}", "changed"))?,
+                };
+                Ok(Exported { content, changed })
             });
+            if let Some(charset) = e.accepts {
+                reg.accepts(charset);
+            }
         }
         for i in desc.importers {
             let (t, name) = (self.transport.clone(), i.name.clone());
@@ -483,6 +497,14 @@ impl Plugin for External {
                     Ok(a.notes)
                 });
             }
+        }
+        for m in desc.mergers {
+            let (t, name) = (self.transport.clone(), m.name.clone());
+            let extensions: Vec<&str> = m.extensions.iter().map(String::as_str).collect();
+            reg.merger(m.name.clone(), text(m.title, &m.name), &extensions, m.params, move |bytes, args| {
+                let data = openecraft_core::document::base64_encode(bytes);
+                decode(ask(&t, json!({ "method": "merge", "name": name, "params": args.0, "data": data }))?)
+            });
         }
         for s in desc.letter_schemes {
             reg.letter_scheme(s);
