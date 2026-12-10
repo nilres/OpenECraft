@@ -54,8 +54,30 @@ fn main() {
         println!("# total {kind} {total:.1} ms of {} entries on {pages} pages", rows.iter().filter(|r| r.0 == kind).count());
     }
     drop(an);
+    areas(&prj, pages);
     declared_checks(&plugins, &prj, pages);
     declared(&plugins, prj, pages);
+}
+
+/// Each area of the analysis a declared check can read, alone: its copy taken by the first analysis, then compared
+/// with the next one after an edit of what it does not hold (the project info).
+fn areas(prj: &openecraft_core::model::Project, pages: usize) {
+    let mut cache = QueryDb::default();
+    let mut prj = prj.clone();
+    let first = cache.analyse(&prj);
+    prj.info.name.push('x');
+    let second = cache.analyse(&prj);
+    for area in [Area::Netlist, Area::Open, Area::Connections, Area::Index, Area::Ends] {
+        let check = openecraft_core::ext::Check::reading("area", "Area", &[area], |_| Ok(Vec::new()));
+        let mut checks = openecraft_core::ext::CheckQueries::default();
+        let at = Instant::now();
+        checks.prepare([&check], &prj, &first);
+        let copied = at.elapsed().as_secs_f64() * 1000.0;
+        let at = Instant::now();
+        checks.prepare([&check], &prj, &second);
+        let compared = at.elapsed().as_secs_f64() * 1000.0;
+        println!("area {area:?} on {pages} pages: copied {copied:.1} ms, compared after an unrelated edit {compared:.3} ms");
+    }
 }
 
 /// The checks that declare their reads: all of them run through the queries the first time, then again after an
@@ -82,7 +104,8 @@ fn declared_checks(plugins: &Plugins, prj: &openecraft_core::model::Project, pag
 }
 
 /// The reports that declare their reads: the table asked for the first time, then after an edit of what they do
-/// not read (the project info) and an analysis of the project. The second is the same table, kept.
+/// not read (the revisions; the device list reads the project info) and an analysis of the project. The second is
+/// the same table, kept.
 fn declared(plugins: &Plugins, mut prj: openecraft_core::model::Project, pages: usize) {
     let mut cache = QueryDb::default();
     let names: Vec<String> = plugins.reports().filter(|r| r.reads.is_some() && r.areas.contains(&Area::Pages)).map(|r| r.name.clone()).collect();
@@ -98,7 +121,7 @@ fn declared(plugins: &Plugins, mut prj: openecraft_core::model::Project, pages: 
     };
     let first = analyse(&mut cache, &prj);
     let cold: Vec<_> = names.iter().map(|n| timed(&first, &prj, n)).collect();
-    prj.info.name.push('x');
+    prj.revisions.push(Default::default());
     let second = analyse(&mut cache, &prj);
     for (name, (cold_ms, table)) in names.iter().zip(&cold) {
         let (kept_ms, again) = timed(&second, &prj, name);

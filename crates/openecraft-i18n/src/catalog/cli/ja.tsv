@@ -1,5 +1,7 @@
 # English<TAB>日本語 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(MCP サーバーのみ)
+A name is given to the copy of one project only	名前を付けられるのは 1 つのプロジェクトのコピーだけです
+A save of the project was stopped: the next open finishes it, check the files after that	プロジェクトの保存が中断されました: 次に開くと完了します。その後でファイルをチェックしてください
 A template needs a name	テンプレートには名前が必要です
 Access token for changes	変更用のアクセストークン
 Access token of a Vault session or an Autodesk account instead of user and password	ユーザーとパスワードの代わりに使用する、Vault セッションまたは Autodesk アカウントのアクセストークン
@@ -32,6 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
@@ -40,6 +43,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Autodesk Vault (Vault Data API、Vault Professional 2025.2 以降) に接続します: Vault アカウントでサインインするかアクセストークンを使用し、接続を表示します
 Convert the archive with convert_project first	先に convert_project でアーカイブを変換してください
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	プロジェクトを現在のファイル形式、または別の保存形式に変換します: プロジェクトファイル、分割プロジェクト（バージョン管理用のフォルダー）、アーカイブ
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	別のプロジェクト ファイルのページを新しい ID でこのプロジェクトへコピーし、このプロジェクトの規格で描画します。同じ名前のシンボル、部品、図枠、表題欄、レポート スキーム、レイヤーはこのプロジェクトのものが使われ、不足しているものだけがコピーされます。構造で選んだ盤レイアウトと建物のページはスキップされます
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	プロジェクトをフォルダーにコピーします。プロジェクト全体またはその一部 (scope)。files を指定しない場合は開いているプロジェクトをコピーします
 Creates a new project (optionally the demo project) and saves it if a path is given	新しいプロジェクト (またはデモプロジェクト) を作成し、パスが指定されている場合は保存します
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	部品サーバー上のカタログ (ID、名前、メーカー、バージョン、説明) を作成または変更します
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	レポートブロック (まとめて生成されるレポートページ、例: 端子台ごとに 1 つの端子図) を作成または変更します
@@ -51,6 +56,7 @@ DWG file	DWG ファイル
 DXF file	DXF ファイル
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet、Image、Manual、Certificate、Drawing、Model3d、Macro または Other (既定: ファイル名から判断)
 Date for the exchange log	交換ログの日付
+Date of the project	プロジェクトの日付
 Defines, changes or deletes a role of the parts server (administrators only)	部品サーバーのロールを定義、変更、または削除します (管理者のみ)
 Delete the role	ロールを削除
 Deletes a catalog without parts from the parts server	部品のないカタログを部品サーバーから削除します
@@ -83,6 +89,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	プロジェクト部品の Vault アイテムを (アイテム番号または Part Number プロパティで) 検索し、アイテム ID、リビジョン、ライフサイクル状態の変更を一覧表示します。apply を指定すると反映されます
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	デバイスのファイルと行を検索します: =PLANT+CAB1-K1 のような完全なタグ、またはその名前のすべてのデバイスに対する -K1 のような構造なしのタグ
 Folder id (default root)	フォルダー ID (既定 root)
+Folder the copies go into	コピーの保存先フォルダー
 Folder with project files	プロジェクトファイルのあるフォルダー
 Folder with project files (instead of a database; default: the current folder)	プロジェクトファイルのあるフォルダー (データベースの代わり、既定: 現在のフォルダー)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	フォーム: title、columns、rows、filters [{column, op, value}]、sort [{column, descending}]、group、blank_repeats、widths、text_size、graphic (端子図とケーブル図を図面として出力), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -93,6 +100,7 @@ Generates a schematic page per planned device that has a page macro and is not i
 Generates the pages of the report blocks again (replacing the pages they generated before)	レポートブロックのページを再生成します (以前に生成されたページを置き換えます)
 Give a device tag	デバイスタグを指定してください
 Give either template or path	template または path のいずれかを指定してください
+Give the folder the copies go into	コピーの保存先フォルダーを指定してください
 Give the project (path) or its files (files)	プロジェクト (path) またはそのファイル (files) を指定してください
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	ユーザーまたはグループに部品サーバーのメーカー (スコープ) に対するロールを付与します。deny で権限を取り消し、revoke で付与を削除します (管理者のみ)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	生成するグループ。ワイルドカード使用可 (-X*、-W1)。空: すべて
@@ -125,7 +133,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	エンクロージャーシステムを、標準サイズ、壁厚、台座、連結可否と共に一覧表示します
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	最初の回路からプラント全体までのサンプルプロジェクトを、それぞれが示す機能とともに一覧表示します
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault フォルダーのフォルダーとファイルを一覧表示するか、その下 (または Vault 全体) のファイルプロパティを検索します
-Lists the macros of a macro library file with their kind, variants and placeholders	マクロライブラリファイルのマクロを、種類、バリアント、プレースホルダーとともに一覧表示します
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	マクロライブラリファイルのマクロを、項目番号、種類、バリアント、プレースホルダーとともに一覧表示します
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	プロジェクトテンプレート (組み込みのものとテンプレートフォルダーのもの: --templates / OPENECRAFT_TEMPLATES) を、パラメーター、数式、条件によって除外されるページとともに一覧表示します
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	デバイスタグの英字コード方式（IEC 81346-2 とプラグインのもの）とプロジェクトの方式を一覧表示します。scheme を指定すると、新しいデバイスが使い、チェックがタグと比較する方式を選択します
 Lists the users of the parts server (administrators only)	部品サーバーのユーザーを一覧表示します (管理者のみ)
@@ -142,6 +150,7 @@ Manufacturer whose parts a manufacturer user maintains	メーカーユーザー�
 Maximum number of hits (default 50)	最大ヒット数 (既定値 50)
 Name of a built-in template (list_structure_templates)	組み込みテンプレートの名前 (list_structure_templates)
 Name of a template (list_project_templates) or a template file	テンプレートの名前 (list_project_templates) またはテンプレートファイル
+Name of the copy and its file (one project only), without the characters file systems refuse	コピーとそのファイルの名前 (1 つのプロジェクトのみ)。ファイルシステムが受け付けない文字は使用できません
 Name of the importer (default: chosen by the extension)	インポーターの名前 (既定: 拡張子で選択)
 Name of the knowledge vault (default Vault)	ナレッジ Vault の名前 (既定 Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	選択する方式の名前。none = シンボルの英字（チェックなし）
@@ -184,6 +193,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	コメント付き PDF ファイル
 PNG or JPEG file kept in the title block (default: the project logo)	表題欄に保存される PNG または JPEG ファイル（既定: プロジェクトのロゴ）
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	プロジェクトのロゴの PNG または JPEG ファイル（表紙、表題欄）。空にすると削除します
+Page after which the copies are inserted (default: at the end)	コピーを挿入する位置の直前のページ（既定: 末尾）
 Page of the export	エクスポートのページ
 Page {} has no embedded document	ページ {} に埋め込みドキュメントがありません
 Pages whose structure starts with this, e.g. =A1+CAB1	構造がこれで始まるページ (例: =A1+CAB1)
@@ -196,13 +206,16 @@ Password (needed for new users; empty keeps the current one)	パスワード (�
 Password of the Vault user	Vault ユーザーのパスワード
 Password of the user	ユーザーのパスワード
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	開いているプロジェクトのシミュレーションでステップを実行し、その結果と実行後の状態を返します。最初の呼び出しでシミュレーションを初期状態から開始し、以降の呼び出しは前回の終了時点から続行します。プロジェクトの変更は、シミュレーションを新たに開始したときに反映されます
+Problems in the files of the project ({}):\n{}	プロジェクトのファイルの問題 ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	製品トップグループ: Electrical、Fluid、Mechanics または Process
 Profile whose column mapping is used	列マッピングを使用するプロファイル
 Project database file (JSON)	プロジェクトデータベースファイル (JSON)
 Project database file (JSON) to update	更新するプロジェクトデータベースファイル (JSON)
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	プロジェクトファイル（.oec）、プロジェクトフォルダー（.oecproj）、分割プロジェクトのインデックス（.oecp）、またはアーカイブ（.oecz）
 Project file that gets the pages	ページを受け取るプロジェクトファイル
+Project file to copy from	コピー元のプロジェクト ファイル
 Project file to write (default: the file itself; archives: next to it as .oec)	書き込むプロジェクトファイル (既定: ファイル自体。アーカイブの場合: 隣に .oec として)
+Project files, project folders, split projects or archives to copy, separated by ';'	コピーするプロジェクトファイル、プロジェクトフォルダー、分割プロジェクト、アーカイブ (';' 区切り)
 Project files, separated by ';'	プロジェクトファイル (';' 区切り)
 Project folder, its .oecproj file or the index of a split project (.oecp)	プロジェクトフォルダー、その .oecproj ファイル、または分割プロジェクトのインデックス (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	プロジェクトフォルダー、その .oecproj ファイル、または分割プロジェクトのインデックス (.oecp): そのすべてのファイル
@@ -280,6 +293,7 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	置換するテキスト
 Text to search for	検索するテキスト
 The catalog needs a name	カタログには名前が必要です
+The change could not be made an undo step and was not made	この変更は元に戻すステップにできなかったため、実行されませんでした
 The open project has unsaved changes: save it first or pass discard	開いているプロジェクトに未保存の変更があります: 先に保存するか、discard を指定してください
 The part number must not be empty	部品番号は空にできません
 The parts server has no form library yet	部品サーバーにはまだフォームライブラリがありません
@@ -311,8 +325,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	設定する値 (名前: 値。空の値を指定するとプロパティが削除されます)
 Variant (default A): another variant of a macro of this name	バリアント (既定 A): この名前のマクロの別バリアント
 Vault user name (signs in)	Vault のユーザー名 (サインイン)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	コピーの内容: full (既定)、without_reports、header (ヘッダーデータのみ)、interactive (ヘッダーデータとインタラクティブページ)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	書き込む形式: oec（プロジェクトファイル）、oecproj（専用フォルダー内のプロジェクトフォルダー）、oecp（専用フォルダー内の分割プロジェクト）、oecz（アーカイブ）。既定: 出力の拡張子による
+Who creates the project (Created by)	プロジェクトの作成者 (作成者)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	プロジェクトを開始せずに、指定したパラメーターでのプロジェクトテンプレートの値 (定格電流、設定範囲、部品) を計算します
 Write the table as CSV to this file	表を CSV としてこのファイルに書き込む
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	何も書き込みません: 正規の形式でないファイルを一覧表示し、ある場合は失敗します
@@ -344,4 +360,5 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
 {} on page {}	ページ {1} 上の {0}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

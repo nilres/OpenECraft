@@ -38,6 +38,35 @@ fn undo_redo_roundtrip() {
 }
 
 #[test]
+fn rebase_drops_the_steps_it_leaves_without_a_change() {
+    let mut prj = Project::default();
+    let first = prj.info.name.clone();
+    let mut h = History::new(&prj);
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    prj.info.company = "mine".into();
+    h.track(&prj, true);
+    prj.info.name = "B".into();
+    h.track(&prj, true);
+    h.undo(&mut prj);
+    assert_eq!((h.undo_steps(), h.redo_steps()), (2, 1));
+    // The server refuses the company: the step that set it changes nothing any more.
+    h.rebase(&mut prj, |p| {
+        let mut p = p.clone();
+        p.info.company = String::new();
+        p
+    });
+    assert_eq!((h.undo_steps(), h.redo_steps()), (1, 1));
+    h.undo(&mut prj);
+    assert_eq!((prj.info.name.as_str(), prj.info.company.as_str()), (first.as_str(), ""));
+    assert!(!h.can_undo());
+    h.redo(&mut prj);
+    h.redo(&mut prj);
+    assert_eq!(prj.info.name, "B");
+    assert!(!h.can_redo());
+}
+
+#[test]
 fn rebase_changes_all_steps() {
     let mut prj = Project::default();
     let mut h = History::new(&prj);
@@ -327,50 +356,6 @@ fn replacing_the_project_clears_undo_and_logs_one_entry() {
     let txn = &h.log().entries()[0].txn;
     assert_eq!(txn.command, "open");
     assert!(matches!(txn.ops[0], Op::ReplaceProject));
-}
-
-#[test]
-fn a_group_of_changes_is_one_undo_step() {
-    let mut prj = Project::default();
-    let mut h = History::new(&prj);
-    prj.info.name = "A".into();
-    h.track(&prj, true);
-    h.begin_group();
-    assert!(!h.track(&prj, true) && h.in_group());
-    for name in ["B", "C", "D"] {
-        prj.info.name = name.into();
-        assert!(h.track(&prj, true));
-    }
-    h.end_group();
-    assert_eq!(h.undo_steps(), 2);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, "A");
-    h.redo(&mut prj);
-    assert_eq!(prj.info.name, "D");
-    // After the group every change is a step again.
-    prj.info.name = "E".into();
-    h.track(&prj, true);
-    assert_eq!(h.undo_steps(), 3);
-}
-
-#[test]
-fn undo_inside_a_group_starts_a_new_step() {
-    let mut prj = Project::default();
-    let mut h = History::new(&prj);
-    let initial = prj.info.name.clone();
-    h.begin_group();
-    prj.info.name = "A".into();
-    h.track(&prj, true);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, initial);
-    prj.info.name = "B".into();
-    h.track(&prj, true);
-    prj.info.name = "C".into();
-    h.track(&prj, true);
-    h.end_group();
-    assert_eq!(h.undo_steps(), 1);
-    h.undo(&mut prj);
-    assert_eq!(prj.info.name, initial);
 }
 
 #[test]

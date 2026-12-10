@@ -37,8 +37,9 @@ pub struct Analysis {
     pub open_wires: Vec<OpenWire>,
     /// Changes since the last revision (revision marks).
     pub changes: Vec<crate::revision::PageChanges>,
-    /// Point-to-point connections.
-    pub connections: Vec<Connection>,
+    /// Point-to-point connections: the same `Arc` from analysis to analysis of one [`QueryDb`] while they stay
+    /// equal.
+    pub connections: Arc<Vec<Connection>>,
     /// The wires at each connection point, for the termination of their ends (twin
     /// ferrules).
     pub ends: crate::production::Ends,
