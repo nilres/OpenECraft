@@ -335,6 +335,17 @@ fn a_browser_save_of_whole_page_files_writes_the_pages_and_the_index() {
 }
 
 #[test]
+fn a_name_typed_without_extension_gets_the_one_of_the_filter() {
+    assert_eq!(with_ext("/home/u/Plant B", "oecproj"), std::path::Path::new("/home/u/Plant B.oecproj").display().to_string());
+    assert_eq!(with_ext("/home/u/Plant.oecp", "oecproj"), "/home/u/Plant.oecp");
+    // A dot in a name is no extension; a project extension in any case is.
+    assert_eq!(with_ext("/home/u/Line 4.2", "oecproj"), "/home/u/Line 4.2.oecproj");
+    assert_eq!(with_ext("/home/u/Line 4.1 copy", "oec"), "/home/u/Line 4.1 copy.oec");
+    assert_eq!(with_ext("/home/u/Plant v2.1", "oec"), "/home/u/Plant v2.1.oec");
+    assert_eq!(with_ext("/home/u/PLANT.OEC", "oecproj"), "/home/u/PLANT.OEC");
+}
+
+#[test]
 fn a_project_folder_read_to_compare_or_insert_keeps_no_open_cache() {
     let dir = temp_dir("io-cache");
     let manifest = dir.join("plant").join("Plant.oecproj");

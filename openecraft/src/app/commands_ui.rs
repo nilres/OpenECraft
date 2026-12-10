@@ -44,7 +44,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -269,13 +269,18 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
-            || (cmd == Cmd::OpenExample && self.pending_example.is_some());
-        if replaces {
+        if self.replaces(cmd) {
             self.request_replace(ctx, Replace::Cmd(cmd));
         } else {
             self.exec(ctx, cmd);
         }
+    }
+
+    /// Whether `cmd` replaces the project, so `run` asks about unsaved changes first. A
+    /// template file is asked about when its Start dialog replaces the project
+    /// (`Replace::Template`), once, as a template of the library.
+    pub(super) fn replaces(&self, cmd: Cmd) -> bool {
+        matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject) || (cmd == Cmd::OpenExample && self.pending_example.is_some())
     }
 
     /// Runs a command without asking (`run` asked before one that replaces the project).
@@ -313,6 +318,7 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(),
@@ -388,7 +394,7 @@ impl App {
                 self.pages_ui.replace_document = None;
                 self.io.open(ctx, Purpose::Document);
             }
-            Cmd::NewSection => self.new_section(),
+            Cmd::NewSection => self.new_section(ctx),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;

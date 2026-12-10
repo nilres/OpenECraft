@@ -24,6 +24,41 @@ fn the_management_commands_make_typed_steps_that_undo() {
 }
 
 #[test]
+fn the_management_reads_run_through_a_context_and_change_nothing() {
+    use crate::builtin::step_testing::{attempt, Chain};
+    let mut c = Chain::new(openecraft_core::sample::demo_project());
+    c.prj.subprojects.children.push(Default::default());
+    c.prj.subprojects.children[0].name = "Ctrl".into();
+    c.step("define_model_option", json!({ "name": "PLC", "description": "With PLC" }));
+    let reads = [
+        ("share_link", json!({ "editor": " https://example.org/editor/ " })),
+        ("list_subprojects", json!({})),
+        ("list_model_options", json!({})),
+    ];
+    c.reads(super::CTX_COMMANDS, &reads);
+    let read = |name: &str, args| attempt(&c.plugins, &c.prj, name, args).0.unwrap();
+    let options = read("list_model_options", json!({}));
+    assert_eq!((options[0]["name"].as_str(), options[0]["description"].as_str(), options[0]["members"].as_u64()), (Some("PLC"), Some("With PLC"), Some(0)));
+    let subprojects = read("list_subprojects", json!({}));
+    assert_eq!((subprojects["subprojects"][0]["name"].as_str(), subprojects["parent"].is_null()), (Some("Ctrl"), true));
+    for (args, editor) in [(json!({}), openecraft_core::share::PUBLIC_EDITOR), (json!({ "editor": " https://example.org/editor/ " }), "https://example.org/editor/")] {
+        let shared = read("share_link", args);
+        let link = shared["link"].as_str().unwrap();
+        assert!(link.starts_with(&format!("{editor}#project=")), "{link}");
+        assert_eq!(shared["characters"].as_u64(), Some(link.len() as u64));
+        assert_eq!(shared["long"].as_bool(), Some(link.len() > openecraft_core::share::LONG));
+    }
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["share_link", "list_subprojects", "list_model_options"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}
+
+#[test]
 fn a_working_copy_whose_number_the_other_side_took_is_renumbered() {
     use openecraft_core::working_copy::Computer;
     let p = crate::Plugins::new(Vec::<String>::new());

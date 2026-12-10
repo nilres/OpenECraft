@@ -29,7 +29,8 @@ pub const FOLDER_ARCHIVE: u32 = 3;
 const SPLIT_VERSION: u32 = 2;
 /// The project of an archive of version 1.
 const PROJECT_FILE: &str = "project.oec";
-const PDF_FILE: &str = "project.pdf";
+/// The PDF of all pages an archive may hold.
+pub const PDF_FILE: &str = "project.pdf";
 const MANIFEST_FILE: &str = "manifest.json";
 
 /// Writes the PDF of a project, drawn with the host's analysis (its reports).
@@ -259,7 +260,10 @@ pub fn read_project(bytes: &[u8]) -> Result<(Project, Conversion), String> {
 }
 
 /// The reports the PDF of an archive is drawn with (built-in and of plugins).
-pub type Reports = Vec<crate::ext::Report>;
+pub type Reports = Vec<Report>;
+
+/// A report the PDF of an archive is drawn with.
+pub type Report = crate::ext::Report;
 
 /// The PDF of an archive, drawn by the host's writer with the reports of its registry.
 pub(crate) fn pdf_with(pdf: PdfWriter, prj: &Project, reports: Reports) -> String {

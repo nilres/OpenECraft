@@ -31,6 +31,7 @@ Angle	Vinkel
 Apply	Verkställ
 Approve	Godkänn
 Approvers	Godkännare
+Area	Område
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Som på alla webbplatser får servern som levererar sidan din enhets IP-adress för att kunna svara.
 Aspect	Aspekt
 At rest	I vila
@@ -68,7 +69,7 @@ Cannot write {}: {}	Det går inte att skriva {}: {}
 Catalog	Katalog
 Catalog id	Katalog-ID
 Category	Kategori
-Category, e.g. Motors	Kategori, t.ex. Motorer
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategori; \" / \" skiljer dess nivåer åt, t.ex. Motorer / Stjärna-triangel
 Centre point	Centrum
 Centred	Centrerad
 Certificates	Certifikat
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Jordtagsresistans RA (Ω)
 Edit	Redigera
 Editor	Redigerare
+Electrical engineering	Elektroteknik
 Electrical separation	Elektrisk separation
 Electro-fluid cross reference	Elektro-fluid-korsreferens
 Email	E-post
@@ -415,6 +417,7 @@ No protection {}	Inget skydd {}
 No protective measure of its own	Ingen egen skyddsåtgärd
 No report block named {}	Inget rapportblock med namnet {}
 No report block {}	Inget rapportblock {}
+No routed wire {} – {}	Ingen dragen ledning {} – {}
 No rule {}	Ingen regel {}
 No scenario named {}	Inget scenario med namnet {}
 No segment {}	Inget segment {}
@@ -427,6 +430,7 @@ No such roof	Inget sådant tak
 No such section	Avsnittet finns inte
 No symbol with id {}	Ingen symbol med ID {}
 No terminal {} on strip {}	Ingen plint {} på plintraden {}
+No title block named {}	Ingen namnruta med namnet {}
 No title block of the project named {}	Ingen namnruta i projektet med namnet {}
 No user defined property {}	Ingen användardefinierad egenskap {}
 No wire with id {}	Ingen ledning med ID {}
@@ -461,6 +465,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Drifttryck
 Option {}: {} is not one of its choices	Alternativ {}: {} är inte ett av dess val
 Order number	Beställningsnummer
+Orientation	Orientering
 Other	Övrigt
 Other aspect	Annan aspekt
 Outer diameter	Ytterdiameter
@@ -754,6 +759,7 @@ The plugin Project management is switched off	Tillägget Projekthantering är av
 The plugin Sheets is switched off	Tillägget Blad är avstängt
 The project changed: the simulation starts at rest again	Projektet har ändrats: simuleringen börjar om i vila
 The project has no circuits fed from the mains	Projektet har inga kretsar som matas från nätet
+The project name is empty	Projektnamnet är tomt
 The reference drawing {} has no linked file	Referensritningen {} har ingen länkad fil
 The scheme needs a name	Schemat behöver ett namn
 The sign-in was cancelled	Inloggningen avbröts
@@ -807,6 +813,7 @@ User name	Användarnamn
 Users	Användare
 VAT ID	Momsregistreringsnummer
 Value	Värde
+Variant	Variant
 Variant of the macro (default: its first)	Makrots variant (standard: den första)
 Version	Version
 Viewer	Visare

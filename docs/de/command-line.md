@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Auf der Kommandozeile wird jede Änderung sofort nach `--project` zurückgeschrieben. In
   einer MCP-Sitzung bleibt das Projekt im Speicher geöffnet: `save_project` schreibt es,
   `undo` / `redo` nehmen einzelne Werkzeugaufrufe zurück (`help mcp`); die Kommandozeile
-  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein als
+  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein Speichern, das Betriebsmitteln
+  ihre verborgenen IDs gibt, ist ein eigener Rückgängig-Schritt: `undo` direkt nach `save_project` nimmt nur diese IDs zurück. Ein als
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).
@@ -49,6 +50,29 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Format hat, und bewahrt es ebenso auf. `batch_project_properties` schreibt eine solche
   Datei nicht neu und sagt, wie sie zu konvertieren ist (`upgrade`; ein Probelauf listet
   ihre Änderungen).
+- **Projekte kopieren**: `copy_project --folder <Ordner> --files "a.oec;b.oecproj"`
+  kopiert mehrere Projekte (Projektdateien, Projektordner, geteilte Projekte oder
+  Archive) in einen Ordner, jedes so gespeichert wie das Original; ohne `--files` kopiert
+  es das offene Projekt unter dem Dateinamen des Originals (ein Projekt ohne Datei wird
+  nach dem Projekt benannt). `--scope` wählt, was die Kopie enthält: `full` (Vorgabe),
+  `without_reports`, `header` (nur Kopfdaten) oder `interactive` (Kopfdaten und
+  interaktive Seiten); `--name` benennt die Kopie eines Projekts und ihre Datei um (eine
+  Projektendung wie `.oec` am Ende entfällt). Die Kopie eines Projektordners behält
+  dessen Dateien in `models/` und `library/`, eine vollständige Kopie auch `history/`.
+  Die Kopie eines Archivs trägt das heutige Datum und behält das PDF des Originals; ihr
+  Kommentar sagt, dass sie eine Kopie ist (welchen Umfangs, des Archivs von welchem
+  Tag), gefolgt vom Kommentar des Originals. Nichts wird überschrieben.
+- **Namen von Dateien aus einem Projektnamen**: Der Name eines Projekts (`new_project`,
+  `set_project_info`) darf jedes Zeichen enthalten. Eine Datei oder ein Ordner, die nach
+  einem Projekt benannt werden (Speichern unter, Exporte, der Vault, neue Projektordner
+  und Kopien), erhalten `_` anstelle der Zeichen, die Dateisysteme ablehnen, und
+  anstelle von `;`, das die Dateien einer Liste trennt (`\ / : * ? " < > | ;` und
+  Steuerzeichen), verlieren Punkte und Leerzeichen am Anfang und Ende, und ein Name, den
+  die Dateisysteme für ein Gerät reservieren (`CON`, `NUL`, …), erhält ein `_` davor. Ein
+  Punkt im Namen ist keine Endung: `Linie 4.2` wird als `Linie 4.2.oecproj` gespeichert.
+  Nur `copy_project --name` lehnt einen solchen Namen ab, mit einer Liste der Zeichen.
+- **Ersteller und Datum eines neuen Projekts**: `new_project` nimmt jetzt auch
+  `--creator` und `--date`; leer bleiben die der Vorlage.
 - **Projektvorlagen**: `list_project_templates` listet die mitgelieferten Vorlagen und
   die des Vorlagenordners (`--templates <Ordner>`, `OPENECRAFT_TEMPLATES`, sonst
   `OpenECraft/data/templates` im Datenordner des Benutzers, den auch der Editor nutzt).
@@ -73,6 +97,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Einstellung ist `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
   neu zu verbinden); die übrigen des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
+- **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
+  Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Anschlusspunkte, Definition,
+  Symbol und Variante bei einem Symbol, `1.10.20.10.2.0.1.A` für den Schließer).
+  `list_numbering_schemes` listet die Schemata mit ihren Segmenten, `library_items --kind
+  symbol --prefix 1.10` die mitgelieferten Elemente einer Art mit ihren Nummern, nach
+  Nummer geordnet; ein Symbol nennt auch seinen Symbolsatz (`set`), da seine Kopien in den
+  anderen Sätzen seine Nummer teilen. Beide laufen ohne Projekt. `list_macros` gibt die
+  Nummer jedes Makros einer Makrobibliotheksdatei an (die Ebenen seiner Kategorie, dann
+  sein Name). Die Nummern werden abgeleitet, die Projektdateien ändern sich nicht.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   3D-Makros, Seitenvorlagen und die Plotstiltabelle werden über ihren Schlüssel in der
   ersten Norm gesucht, die sie hat, bis hinunter zu General (die übrigen
@@ -227,13 +260,41 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (Betriebsmittel- und Kabelkennzeichen, Seitenname, Verbindungsnummer,
   Strukturkennzeichen), `find_device` die Datei, die Zeile und den Datensatz eines
   Betriebsmittels nach seinem vollständigen Kennzeichen (`=PLANT+CAB1-K1`) oder aller
-  Betriebsmittel eines Namens (`-K1`). Eine Prüfung der Dateien mit `check` (Schemas,
-  IDs, Verweise) und ein Pre-Commit-Hook folgen später.
+  Betriebsmittel eines Namens (`-K1`). `check_files` prüft die Dateien eines Projekts
+  (`--path`) und nennt jedes Problem mit Datei und Zeile (`Datei:Zeile: Meldung (Art)`):
+  Dateien, die kein gültiges JSON sind, beide Seiten eines Merge-Konflikts enthalten,
+  mit einer Byte-Reihenfolge-Markierung beginnen oder nicht die Form haben, die der Leser
+  annimmt (zum Beispiel eine Reihenfolge, die keine Liste von Texten ist), ein in einem
+  Objekt zweimal geschriebener Schlüssel, ein abgebrochenes Speichern eines geteilten
+  Projekts und ein Projekt, das sich aus ihnen nicht öffnen lässt, genannt bei seinem
+  Index (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text aus Ziffern geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
+  Datensatz nennen (`malformed_id`), mehrfach verwendete IDs und ein in einer Map- oder Gruppendatei zweimal
+  geschriebener Datensatzschlüssel (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
+  Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
+  (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
+  (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
+  Schlüssel oder ihre ID nennt (`wrong_file`). Es schlägt fehl, wenn es welche gibt,
+  mit den Befunden als JSON in der letzten Zeile (`file`, `line`, `problem`,
+  `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
+  Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
+  gelesen wird. Die Artikel und Symbole der Bibliothek eines Projektordners werden nur
+  geparst. Solange eine Datei kein gültiges JSON ist, werden in verschiedenen Dateien mehrfach
+  verwendete IDs nicht geprüft, ebenso wenig, solange ein genanntes Problem das Öffnen des Projekts
+  verhindert; solange das Manifest oder der Index kein gültiges JSON ist, oder bei einem
+  Projekt einer älteren Version, werden nur die Dateien genannt, die kein gültiges JSON
+  sind: Führen Sie es nach der Korrektur erneut aus. IDs werden dort
+  geprüft, wo die eigenen Objekte des Projekts sind: nicht in den Eigenschaften, nicht in
+  den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
+  `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
+  Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
+  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen
