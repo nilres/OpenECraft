@@ -183,7 +183,7 @@ const ROWS: &[Row] = {
         ("fn.horn", tr_const!("Horn / buzzer"), C::Signal, K::Signal, "P", &["horn"]),
         ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter"]),
         ("fn.ct", tr_const!("Current transformer"), C::Measuring, K::CurrentTransformer, "T", &["ct"]),
-        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "sl_meter"]),
+        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "sl_meter", "wh_meter"]),
         ("fn.energy_meter_ct", tr_const!("Energy meter, transformer-operated"), C::Measuring, K::Meter, "P", &["kwh3_ct"]),
         ("fn.psu", tr_const!("Power supply"), C::PowerSupply, K::PowerSupply, "T", &["psu"]),
         ("fn.transformer", tr_const!("Transformer"), C::PowerSupply, K::Transformer, "T", &["trafo", "sl_trafo"]),
@@ -295,6 +295,20 @@ pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String
     d.through.as_deref().map(|t| check_through(t, points)).transpose()
 }
 
+/// The pairs of `d`, edited from `base` (the definition it was, or the one it is derived from):
+/// pairs left as `base` had them, those of the built-in definition of its symbol, follow a
+/// new symbol or new connection points (inherited); then [`refit_through`] refuses explicit
+/// pairs that no longer fit.
+pub fn follow_through(prj: &Project, base: &FunctionDef, d: &mut FunctionDef) -> Result<(), String> {
+    let moved = d.symbol != base.symbol || d.pins != base.pins;
+    let builtin_pairs = base.through.as_deref().is_some_and(|t| !t.is_empty() && t == builtin_through(&base.symbol));
+    if moved && builtin_pairs && d.through == base.through {
+        d.through = None;
+    }
+    d.through = refit_through(d, &through_points(prj, d))?;
+    Ok(())
+}
+
 /// The built-in function definitions.
 pub fn builtin() -> &'static [FunctionDef] {
     static DEFS: OnceLock<Vec<FunctionDef>> = OnceLock::new();
@@ -307,7 +321,7 @@ pub fn builtin() -> &'static [FunctionDef] {
                 kind,
                 letter: letter.into(),
                 symbol: syms.first().map(|s| s.to_string()).unwrap_or_default(),
-                through: Some(THROUGH.iter().find(|t| t.0 == key).map(|t| t.1.to_string()).unwrap_or_default()),
+                through: THROUGH.iter().find(|t| t.0 == key).map(|t| t.1.to_string()),
                 builtin: true,
                 ..Default::default()
             })

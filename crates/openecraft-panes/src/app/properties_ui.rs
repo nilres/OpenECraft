@@ -1091,8 +1091,10 @@ pub fn open_edit(session: &mut Session, edit: Edit) -> Result<(), String> {
     let before = session.prj.property_db.clone();
     let mut after = before.clone();
     match edit {
-        Edit::Function(def) => {
+        Edit::Function(mut def) => {
             let at = after.functions.iter().position(|d| d.key == def.key).ok_or_else(stale)?;
+            // The rules of `define_function`: a refused edit stays out of the project.
+            functions::follow_through(&session.prj, &after.functions[at], &mut def)?;
             after.functions[at] = def;
         }
         Edit::Scheme(scheme) => {
@@ -1250,26 +1252,29 @@ pub fn run_steps(session: &mut Session, plugins: &Plugins, st: &mut PropertiesUi
 
 /// The field of the pairs a definition's current passes through.
 fn through_field(ui: &mut egui::Ui, def: &mut FunctionDef, points: &[String]) {
-    // The typed text stays while the field has focus; the definition keeps its pairs until it
-    // is valid. Stored once edited, empty included: none. Without focus the stored pairs show,
-    // marked where they do not fit the symbol and points (`functions::refit_through`).
+    // While the field has focus the typed text stays, with the stored pairs it was typed over;
+    // the definition keeps its pairs until the text is valid. Stored once edited, empty
+    // included: none. The typed text goes when the stored pairs change otherwise (undo), and
+    // without focus the stored pairs show, marked where they do not fit the symbol and points.
     let id = ui.make_persistent_id(("fn_through", def.key.as_str()));
     let typed = id.with("typed");
-    let focused = ui.memory(|m| m.has_focus(id));
-    let mut text = focused.then(|| ui.data(|m| m.get_temp::<String>(typed))).flatten().unwrap_or_else(|| def.through_effective().0.to_string());
+    let stored = def.through_effective().0.to_string();
+    let kept = ui.memory(|m| m.has_focus(id)).then(|| ui.data(|m| m.get_temp::<(String, String)>(typed))).flatten().filter(|(_, base)| *base == stored);
+    let (mut text, mut base) = kept.unwrap_or_else(|| (stored.clone(), stored));
     let r = ui.add(egui::TextEdit::singleline(&mut text).id(id)).on_hover_text(tr("Pairs of connection points the current passes through, e.g. 1:2 3:4 5:6 N:N' (a direct energy meter); empty: none"));
     let checked = functions::check_through(&text, points);
     if let (Ok(norm), true) = (&checked, r.changed()) {
         def.through = Some(norm.clone());
+        base = def.through_effective().0.to_string();
     }
+    let error = if r.has_focus() { checked.err() } else { functions::refit_through(def, points).err() };
     if r.has_focus() {
-        ui.data_mut(|m| m.insert_temp(typed, text));
+        ui.data_mut(|m| m.insert_temp(typed, (text, base)));
     } else {
-        ui.data_mut(|m| m.remove::<String>(typed));
+        ui.data_mut(|m| m.remove::<(String, String)>(typed));
     }
-    let invalid = if r.has_focus() { checked.is_err() } else { functions::refit_through(def, points).is_err() };
-    if invalid {
-        r.on_hover_text(tr("Invalid value"));
+    if let Some(e) = error {
+        r.on_hover_text(e);
     }
 }
 

@@ -106,7 +106,11 @@ fn a_direct_energy_meter_declares_the_pairs_the_current_passes_a_transformer_ope
     assert!(pairs.iter().all(|(a, b)| pins.contains(a) && pins.contains(b)), "{pins:?}");
     let ct = default_for_symbol(&prj, "kwh3_ct");
     assert_eq!((ct.key.as_str(), ct.kind, ct.through_effective().0), ("fn.energy_meter_ct", FnKind::Meter, ""));
-    assert!(builtin().iter().filter(|d| d.key != "fn.energy_meter").all(|d| d.through_effective().0.is_empty()));
+    // Built-in definitions without pairs declare none at all: a copy inherits those of its symbol.
+    assert!(builtin().iter().filter(|d| d.key != "fn.energy_meter").all(|d| d.through.is_none() && d.through_effective() == ("", false)));
+    // The two-pin IEC watt-hour meter is a direct one too: 1 to 2.
+    assert_eq!(builtin_through("wh_meter"), direct.through.as_deref().unwrap());
+    assert_eq!(default_for_symbol(&prj, "wh_meter").key, "fn.energy_meter");
 }
 
 #[test]

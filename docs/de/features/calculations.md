@@ -47,18 +47,18 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
   Artikels `Characteristic`, `Breaking capacity`, `Making capacity`, `Instantaneous
   trip`, `Let-through energy`, `Pre-arcing energy`), ersetzt durch die Kennlinien des
   Herstellers, wo sie angegeben sind (`Trip curve min` / `Trip curve max`: `1.5: 600; 3:
-  20; 10: 0.01` in Vielfachen von In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`).
-  Die Bänder der Sicherungen enden bei 4 ms, eine Herstellerkurve bei ihrer letzten
-  Zeit: ein Fehlerstrom jenseits davon schaltet schneller ab (`< 0.004` s), die
-  Durchlassenergie wird bei dieser Zeit angesetzt. Geprüft werden: Ausschaltvermögen
-  gegen den Kurzschlussstrom und Einschaltvermögen gegen dessen Stoßwert (κ aus R/X),
-  Abschaltung beim kleinsten Fehlerstrom am Ende jedes Stromkreises innerhalb der Zeiten
-  der Tabelle 41.1 nach U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
-  Verteilerstromkreise 5 s / 1 s; TT: Fehlerstrom-Schutzeinrichtung erforderlich; IT:
-  der zweite Fehler, bei U oder mit verteiltem Neutralleiter bei U0), k²S²-Festigkeit
-  der Kabel, Selektivität zur vorgelagerten Einrichtung (voll / teilweise bis zu einem
-  Strom) aus der Koordinationstabelle des Herstellers, gG-Sicherungen im Verhältnis 1,6,
-  der Schmelzenergie einer vorgelagerten Sicherung oder den Zeit-Strom-Bändern;
+  20; 10: 0.01` in Vielfachen von In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Die
+  Bänder der Sicherungen enden bei 4 ms, eine Herstellerkurve bei ihrer letzten Zeit: ein
+  Fehlerstrom jenseits davon schaltet schneller ab (`< 0.004` s), die Durchlassenergie
+  wird bei dieser Zeit angesetzt. Geprüft werden: Ausschaltvermögen gegen den
+  Kurzschlussstrom und Einschaltvermögen gegen dessen Stoßwert (κ aus R/X), Abschaltung
+  beim kleinsten Fehlerstrom am Ende jedes Stromkreises innerhalb der Zeiten der Tabelle
+  41.1 nach U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
+  Verteilerstromkreise 5 s / 1 s; TT: Fehlerstrom-Schutzeinrichtung erforderlich; IT: der
+  zweite Fehler, bei U oder mit verteiltem Neutralleiter bei U0), k²S²-Festigkeit der
+  Kabel, Selektivität zur vorgelagerten Einrichtung (voll / teilweise bis zu einem Strom)
+  aus der Koordinationstabelle des Herstellers, gG-Sicherungen im Verhältnis 1,6, der
+  Schmelzenergie einer vorgelagerten Sicherung oder den Zeit-Strom-Bändern;
   Back-up-Schutz aus der Koordinationstabelle deckt ein zu geringes Ausschaltvermögen
   ab. Die Koordinationstabellen (Selektivitäts- und Back-up-Grenzen in kA nach
   Artikelnummer) werden im Fenster und mit `coordination_table` bearbeitet. Auswertungen
@@ -117,15 +117,16 @@ einem Leitungsschutzschalter –, ist durch diese gegen Überlast geschützt
   Auswertung *Erwärmungsnachweis (IEC 61439-1)*; die Prüfung warnt, wenn die
   Verlustleistung oder die Luft an einem Betriebsmittel zu hoch ist, der Befehl
   `temperature_rise` gibt die Faktoren aus;
--  *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
+- *Lastberechnung*: Motoren, Antriebe, Heizungen, Netzgeräte und Transformatoren des
   Netzes mit Wirk- / Scheinleistung und Strom (`Power`, `Current`, `Power factor`,
-  `Efficiency`; ein Netzgerät mit einer Bemessung in VA als Scheinleistung), die Last
-  jeder Schutzeinrichtung (ihr am stärksten belasteter Außenleiter, jeder mit dem
-  Belastungsfaktor seiner eigenen Lasten; eine Last zwischen zwei Außenleitern zählt auf
-  beiden), Bedarf mit dem Bemessungsbelastungsfaktor der IEC 61439-1 (Tabelle 101) oder
-  einem eingestellten Faktor, Außenleiterströme und Unsymmetrie sowie die Lastbilanz
-  jedes 24-V-Netzgeräts (`Coil power`, `Current consumption`); Auswertungen
-  *Lastberechnung*, *Lastbilanz der Netzgeräte*;
+  `Efficiency`; ein Netzgerät mit einer Bemessung in VA als Scheinleistung), die
+  Last jeder Schutzeinrichtung (ihr am stärksten belasteter Außenleiter, jeder mit
+  dem Belastungsfaktor seiner eigenen Lasten; eine Last zwischen zwei Außenleitern
+  zählt auf beiden, mit der Außenleiterspannung, auch in den Außenleiterströmen und
+  der Unsymmetrie), Bedarf mit dem Bemessungsbelastungsfaktor der IEC 61439-1
+  (Tabelle 101) oder einem eingestellten Faktor, Außenleiterströme und Unsymmetrie
+  sowie die Lastbilanz jedes 24-V-Netzgeräts (`Coil power`, `Current consumption`);
+  Auswertungen *Lastberechnung*, *Lastbilanz der Netzgeräte*;
 - *EMV*: Motorkabel von Frequenzumrichtern beidseitig geschirmt, Analogsignale in
   geschirmten Kabeln, keine Leistungs- und Signalleiter in einem Kabel,
   Überspannungsschutz;

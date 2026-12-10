@@ -153,26 +153,27 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
             return decimal(t);
         }
     }
-    for &i in &starts {
-        let t = run(i, GROUP);
-        if !unit(i, t).starts_with('A') {
-            continue;
-        }
-        // Groups of three digits after the first: thousands.
+    // Groups of three digits after the first: thousands; other groups after a separator: none.
+    let amount = |t: &str| {
         let groups: Vec<&str> = t.split(|c: char| GROUP.contains(&c) || c == ',' || c == '.').collect();
-        let thousands = groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3);
-        let amps = if thousands {
+        if groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3) {
             groups.concat().parse::<f32>().ok()
         } else if t.contains(GROUP) {
             None
         } else {
             decimal(t)
-        };
-        if let Some(a) = amps {
+        }
+    };
+    for &i in &starts {
+        let t = run(i, GROUP);
+        if !unit(i, t).starts_with('A') {
+            continue;
+        }
+        if let Some(a) = amount(t) {
             return Some(a / 1000.0);
         }
     }
-    let n = decimal(run(*starts.first()?, &[]))?;
+    let n = amount(run(*starts.first()?, GROUP))?;
     Some(if n >= 1000.0 { n / 1000.0 } else { n })
 }
 

@@ -621,12 +621,10 @@ fn define_function(prj: &mut Project, a: &Args) -> Result<Value, String> {
         }
         d.scheme = v.into();
     }
-    // Without `through` the pairs of the base stay (`functions::define` refuses those that
-    // no longer fit); a built-in base's follow its symbol: those of the new one, inherited.
+    // Without `through` the pairs of the base stay or follow the symbol (`functions::follow_through`).
     match a.str("through") {
         Some(v) => d.through = Some(v.into()),
-        None if base.builtin && (d.symbol != base.symbol || d.pins != base.pins) => d.through = None,
-        None => {}
+        None => functions::follow_through(prj, &base, &mut d)?,
     }
     if let Some(v) = a.str("description") {
         d.description = v.into();

@@ -361,3 +361,34 @@ fn a_placement_changing_between_infinity_and_not_a_number_is_an_edit() {
     session.undo();
     assert!(props::scheme(&session.prj, "Plate").unwrap().entries[0].offset.x.is_infinite());
 }
+
+#[test]
+fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_does() {
+    let (mut session, mut st) = (session(), PropertiesUi::default());
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter_ct".into()));
+    let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+    def.symbol = "kwh3".into();
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    let args = serde_json::json!({ "key": "user.by_command", "from": "fn.energy_meter_ct", "symbol": "kwh3" });
+    openecraft_panes::app::plugins_ui::run_named(&mut session, &plugins(), "define_function", args).unwrap();
+    let pane = functions::get(&session.prj, &st.function).unwrap();
+    let command = functions::get(&session.prj, "user.by_command").unwrap();
+    assert_eq!((pane.through.as_deref(), pane.through_effective()), (command.through.as_deref(), command.through_effective()));
+    assert_eq!(pane.through_effective(), ("1:2 3:4 5:6 N:N'", true));
+    // Pairs of the built-in definition follow the new symbol in the pane too; pairs that no longer fit are refused.
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));
+    let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+    def.symbol = "kwh3_ct".into();
+    open_edit(&mut session, Edit::Function(def.clone())).unwrap();
+    session.commit(true);
+    assert_eq!(functions::get(&session.prj, &st.function).unwrap().through_effective(), ("", true));
+    let mut own = functions::get(&session.prj, &st.function).unwrap().clone();
+    own.symbol = "kwh3".into();
+    own.through = Some("1:2".into());
+    open_edit(&mut session, Edit::Function(own.clone())).unwrap();
+    session.commit(true);
+    own.symbol = "kwh3_ct".into();
+    assert!(open_edit(&mut session, Edit::Function(own)).unwrap_err().contains("1"));
+    assert_eq!(functions::get(&session.prj, &st.function).unwrap().symbol, "kwh3");
+}
