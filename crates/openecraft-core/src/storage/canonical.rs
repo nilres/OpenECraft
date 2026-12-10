@@ -215,7 +215,7 @@ fn json<T: Serialize + ?Sized>(text: &mut Vec<u8>, value: &T) {
 }
 
 /// A whole number of a float as a whole number: `60`, not `60.0`. -0.0 keeps its sign.
-fn whole(v: f64) -> Option<i64> {
+pub(crate) fn whole(v: f64) -> Option<i64> {
     (v.is_finite() && v.fract() == 0.0 && v.abs() < EXACT && !(v == 0.0 && v.is_sign_negative())).then_some(v as i64)
 }
 

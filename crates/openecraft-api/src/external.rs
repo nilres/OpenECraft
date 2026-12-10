@@ -131,6 +131,14 @@ struct CommandDesc {
     params: Vec<Param>,
     #[serde(default)]
     effect: Effect,
+    /// `false` for a command that reads no project (only data of its own): it runs before a
+    /// project is open.
+    #[serde(default = "yes")]
+    needs_project: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 #[derive(Deserialize)]
@@ -314,6 +322,7 @@ pub const PROJECT_FEATURES: &[&str] = &[
     "title_block_images",
     "form_customization",
     "simulation_scenarios",
+    "library_standards",
 ];
 
 /// Sends a request; `{"error": …}` becomes an error. Every request names the
@@ -409,6 +418,9 @@ impl Plugin for External {
                 Ok(answer.get_mut("result").map(Value::take).unwrap_or(Value::Null))
             })
             .effect(c.effect);
+            if !c.needs_project {
+                reg.without_project();
+            }
         }
         for c in desc.checks {
             let (t, name) = (self.transport.clone(), c.name.clone());

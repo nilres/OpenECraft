@@ -57,6 +57,7 @@ Accuracy	Dokładność
 Accuracy class	Klasa dokładności
 Activate option {} first: it hides content of these pages	Najpierw aktywuj opcję {}: ukrywa ona zawartość tych stron
 Activate option {} in the subproject first	Najpierw aktywuj opcję {} w podprojekcie
+Activate option {} in the target project first	Najpierw aktywuj opcję {} w projekcie docelowym
 Actuated by	Uruchamiane przez
 Actuation	Uruchamianie
 Actuator type	Typ elementu uruchamiającego
@@ -245,7 +246,9 @@ Changeover switch, roller operated	Przełącznik, sterowany rolką
 Check valve	Zawór zwrotny
 Checked	Sprawdzone
 Checked by	Sprawdził
+Choose the objects to copy	Wybierz obiekty do skopiowania
 Choose the pages of the subproject	Wybierz strony podprojektu
+Choose the pages to copy	Wybierz strony do skopiowania
 Circuit breaker (single-line)	Wyłącznik nadprądowy (jednokreskowy)
 Circuit breaker 1-pole	Wyłącznik nadprądowy 1-biegunowy
 Circuit breaker 1-pole (NFPA)	Wyłącznik nadprądowy 1-biegunowy (NFPA)
@@ -267,6 +270,8 @@ Circuit diagrams	Schematy obwodów
 Circuits, protective devices, switches and terminals labelled	Obwody, zabezpieczenia, łączniki i zaciski oznaczone
 Circular milling	Frezowanie po okręgu
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasy wydania z 2019 roku według funkcji właściwej: -KF1 przekaźnik, -QA1 stycznik, -SJ1 przycisk
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Numer klienta {} jest przypisany do komputera {} po tej stronie i do komputera {} po drugiej: kopia jednej z tych dwóch gałęzi musi uruchomić resolve_client_clash przed scaleniem
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Numer klienta {} tej kopii roboczej został porzucony przy rozwiązywaniu kolizji: otwórz projekt ponownie
 Clip / snap-on	Zatrzask
 Clockwise	Obroty w prawo
 Cloud	Chmurka
@@ -275,6 +280,7 @@ Clutch (electromagnetic)	Sprzęgło (elektromagnetyczne)
 Coil and timing	Cewka i charakterystyka czasowa
 Coil voltage type	Rodzaj napięcia cewki
 Coils / Relays	Cewki / przekaźniki
+Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
 Collision	Kolizja
 Column Segment is missing	Brak kolumny Segment
@@ -355,6 +361,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Szyna miedziana {
 Copper bar {}: {} mm are too thick for {}	Szyna miedziana {}: {} mm to zbyt duża grubość dla {}
 Copper bar {}: {} segments need {} bends	Szyna miedziana {}: {} odcinków wymaga {} gięć
 Copper-bonded steel	Stal miedziowana
+Copy ({}) of the archive of {}	Kopia ({}) archiwum z {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) archiwum z {}: {}
 Core {} occurs more than once on cable {}	Żyła {} występuje w kablu {} więcej niż raz
 Cores used	Użyte żyły
 Cores × cross-section	Żyły × przekrój
@@ -413,6 +421,7 @@ Data sheet	Karta katalogowa
 Date of the approval of the last revision	Data zatwierdzenia ostatniej rewizji
 Date of the last revision	Data ostatniej rewizji
 Default {} ({})	Domyślnie {} ({})
+Definition	Definicja
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
@@ -568,10 +577,14 @@ Energy	Energia
 Energy limitation class	Klasa ograniczenia energii
 Engineered	Zaprojektowana
 Engineering unit	Jednostka fizyczna
+Entire project	Cały projekt
+Entire project without reports	Cały projekt bez raportów
 Environment	Środowisko
 Equipment accessible for operation, inspection and maintenance	Urządzenia dostępne do obsługi, kontroli i konserwacji
 Equipment and protective measures suit the external influences	Urządzenia i środki ochrony dostosowane do wpływów zewnętrznych
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Przewody ochronne muszą być zielone (NFPA 79, 13.2.2)
+Every page and all data of the project	Wszystkie strony i wszystkie dane projektu
+Every page but the report pages; the report blocks stay to generate them again	Wszystkie strony oprócz stron raportów; bloki raportów pozostają, aby wygenerować je ponownie
 Excel workbook	Skoroszyt programu Excel
 Exhaust {} open to the atmosphere (no silencer)	Odpowietrzenie {} otwarte do atmosfery (brak tłumika)
 Explosion protection marking	Oznakowanie przeciwwybuchowe
@@ -739,6 +752,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Wiązka {}: po�
 Harnesses and cable accessories bound to the device of their tag	Wiązki przewodów i akcesoria kabli powiązane z urządzeniem swojego oznaczenia
 Harnesses in 3D (SolidCraft)	Wiązki w 3D (SolidCraft)
 Hazardous area zone	Strefa zagrożenia wybuchem
+Header data and interactive pages	Dane nagłówkowe i strony interaktywne
+Header data only	Tylko dane nagłówkowe
 Heat exchanger	Wymiennik ciepła
 Heater	Grzałka
 Heating (W)	Ogrzewanie (W)
@@ -834,6 +849,7 @@ Inspection and test report: data	Protokół z badań odbiorczych: dane
 Inspection and test report: summary	Protokół z badań odbiorczych: podsumowanie
 Installation altitude	Wysokość ustawienia
 Installation date	Data montażu
+Installation device	Aparat instalacyjny
 Installation devices	Aparatura instalacyjna
 Installation method	Sposób ułożenia
 Installation of {}	Instalacja {}
@@ -867,6 +883,7 @@ Isolating and switching devices in the right places	Urządzenia odłączające i
 Item	Element
 Item ID	Identyfikator pozycji
 Items	Elementy
+Items from standards further down the list	Elementy z norm niżej na liście
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Dżul
 Jumpers	Mostki
@@ -1008,6 +1025,7 @@ Measuring range start	Początek zakresu pomiarowego
 Measuring transducer	Przetwornik pomiarowy
 Mechanical data	Dane mechaniczne
 Mechanical endurance (operating cycles)	Trwałość mechaniczna (cykle łączeniowe)
+Mechanics and panel layout	Mechanika i zabudowa szafy
 Medium temperature range	Zakres temperatury medium
 Medium voltage	Średnie napięcie
 Medium voltage switchgear	Rozdzielnica średniego napięcia
@@ -1072,6 +1090,7 @@ Motor starter star-delta	Rozrusznik silnika gwiazda-trójkąt
 Motor, electronically commutated (brushless DC)	Silnik komutowany elektronicznie (bezszczotkowy DC)
 Motors	Silniki
 Motors / Loads	Silniki / odbiorniki
+Motors and drives	Silniki i napędy
 Mounting arrangement	Forma wykonania
 Mounting clearance	Odstęp montażowy
 Mounting diameter	Średnica montażowa
@@ -1119,6 +1138,7 @@ Neutral and protective conductors identified	Przewody neutralne i ochronne oznac
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Przewody neutralne muszą być jasnoniebieskie (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nowy własny punkt oględzin
 Nibbling	Nadkrawanie
+No client number is left for this working copy	Nie pozostał żaden numer klienta dla tej kopii roboczej
 No connection {}	Brak połączenia {}
 No core {} on cable {}	Brak żyły {} w kablu {}
 No devices to add to the single-line diagram	Brak urządzeń do dodania do schematu jednokreskowego
@@ -1130,7 +1150,6 @@ No known column in the header row	Brak znanej kolumny w wierszu nagłówka
 No layer {}	Brak warstwy {}
 No option {}	Brak opcji {}
 No page or page item with id {}	Brak strony lub elementu strony o identyfikatorze {}
-No page with id {}	Brak strony o identyfikatorze {}
 No pin {} on plug {}	Brak pinu {} we wtyku {}
 No plugs	Brak złączy
 No reference drawing {} on the page	Brak rysunku referencyjnego {} na stronie
@@ -1189,6 +1208,7 @@ Number of switch positions	Liczba położeń łącznika
 Number of symbols	Liczba symboli
 Numbers (1, 2, 3)	Liczby (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nie OK lub Nie dotyczy
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Obiekty są kopiowane tylko na stronę schematu, przeglądu lub grafiki; strona {} nie jest żadną z nich
 Ohm	Om
 Ohmmeter	Omomierz
 Oil resistant	Olejoodporny
@@ -1293,7 +1313,6 @@ Page designation	Oznaczenie strony
 Page designation (=A1+CAB1&EFS)	Oznaczenie strony (=A1+CAB1&EFS)
 Page name	Nazwa strony
 Page name as shown by list_pages (default: all pages)	Nazwa strony wyświetlana przez list_pages (domyślnie: wszystkie strony)
-Page name {} is used more than once: cross references are ambiguous	Nazwa strony {} jest używana więcej niż raz: odsyłacze są niejednoznaczne
 Page number	Numer strony
 Page order	Kolejność stron
 Page property of the property database (by key)	Właściwość strony z bazy danych właściwości (według klucza)
@@ -1302,10 +1321,12 @@ Page {} has no single-line symbols	Strona {} nie zawiera symboli jednokreskowych
 Page {} has two PDM document links, the older one by its name is kept apart	Strona {} ma dwa powiązania dokumentu PDM, starsze (po nazwie) jest przechowywane osobno
 Page {} is locked	Strona {} jest zablokowana
 Page {} is out in subproject {}: insert or discard the subproject first	Strona {} jest wydzielona do podprojektu {}: najpierw wstaw podprojekt z powrotem lub go odrzuć
+Page {} is released: it cannot be changed	Strona {} jest wydana: nie można jej zmienić
 Page {} is released: unlock it to rename its devices	Strona {} jest wydana: odblokuj ją, aby zmienić nazwy jej urządzeń
 Page {} shows an enclosure that no longer exists	Strona {} pokazuje obudowę, która już nie istnieje
 Page {}: its enclosure no longer exists	Strona {}: jej obudowa już nie istnieje
 Page {}: mounting layout pages stay in the main project	Strona {}: strony zabudowy szafy pozostają w projekcie głównym
+Page {}: pages of the panel layout and of buildings stay in their project	Strona {}: strony zabudowy szafy i budynków pozostają w swoim projekcie
 Page {}: unknown symbol {}	Strona {}: nieznany symbol {}
 Pages of subproject {} cannot be taken out again	Stron podprojektu {} nie można ponownie wydzielić
 Panel 1	Szafa 1
@@ -1320,12 +1341,14 @@ Panel layout in 3D (glTF)	Zabudowa szafy w 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Zabudowa szafy w 3D dla FreeCAD (makro)
 Panel layout settings	Ustawienia zabudowy szafy
 Panel legend	Legenda szafy
+Paper size	Format papieru
 Parallel to the roof on roof hooks	Równolegle do dachu na hakach dachowych
 Part accessories	Akcesoria części
 Part description	Opis artykułu
 Part differs	Inny artykuł
 Part note	Uwaga do artykułu
 Part numbers	Numery artykułów
+Part numbers that differ only in case	Numery artykułów różniące się tylko wielkością liter
 Part {} is {} in the PLM system (used by {})	Artykuł {} ma w systemie PLM stan {} (używany przez {})
 Partial	Częściowa
 Partition {}	Przegroda {}
@@ -1366,6 +1389,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Tworzywo sztuczne
 Plastic enclosure	Obudowa z tworzywa sztucznego
 Plate {}	Płyta {}
+Plot frame {} comes from standard {}, further down the list than {}	Ramka rysunku {} pochodzi z normy {}, niżej na liście niż {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Złącza z ich częściami: czujnik na M12 i zawór na M8, wentylator i jego termostat na złączach lotniczych GX16 i GX12, brzęczyk na D-sub 9 oraz panel operatora na taśmie między dwoma złączami IDC; okno złączy pokazuje rozkład pinów każdego złącza na jego stronach styku z kolorami przewodów i żył.
 Plug data of {} without pins	Dane wtyku {} bez pinów
 Plug female socket	Gniazdo żeńskie wtyku
@@ -1458,6 +1482,7 @@ Program default	Domyślne programu
 Project description	Opis projektu
 Project description on one line	Opis projektu w jednym wierszu
 Project number	Numer projektu
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Właściwości projektu, ustawienia, formularze, symbole i artykuły; jedna pusta strona, bez urządzeń i kabli
 Project property of the property database (by key)	Właściwość projektu z bazy danych właściwości (według klucza)
 Project revision	Rewizja projektu
 Project symbols	Symbole projektu
@@ -1561,6 +1586,8 @@ Remote I/O	Rozproszone wejścia/wyjścia
 Remote I/O {} has no controller	Rozproszone wejścia/wyjścia {} nie mają sterownika
 Replace needs the text to find	Zamiana wymaga tekstu do wyszukania
 Replacement part number	Numer artykułu zamiennego
+Report form	Formularz raportu
+Report kind	Rodzaj raportu
 Report pages	Strony raportów
 Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
 Residual current device	Wyłącznik różnicowoprądowy
@@ -1801,9 +1828,11 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ident
 Structure identifiers	Identyfikatory struktury
 Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
+Subgroup	Podgrupa
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
 Subproject {} is being edited outside (since {})	Podprojekt {} jest edytowany zewnętrznie (od {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Podprojekt {} jest wyjęty z identyfikatorami kolidującego numeru klienta: najpierw go wstaw, potem rozwiąż kolizję
 Subproject {} was not taken out of this project	Podprojekt {} nie został wydzielony z tego projektu
 Subproject {}: {} of its pages no longer exist	Podprojekt {}: strony, które już nie istnieją: {}
 Substation 1	Podstacja 1
@@ -1878,6 +1907,7 @@ Termination (from)	Zakończenie (od)
 Termination (to)	Zakończenie (do)
 Text file	Plik tekstowy
 Texts of symbols that show a parameter of the placed symbol	Teksty symboli pokazujące parametr umieszczonego symbolu
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Makro 3D {} pochodzi z normy {}: aby zmienić makro projektu, usuń je z normy lub usuń normę z listy
 The DXF file contains nothing that can be imported	Plik DXF nie zawiera niczego, co można zaimportować
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	Dokument FreeCAD nie zawiera urządzeń z OpenECraft (obiektów z właściwością OEC_Tag)
 The KiCad symbol library has no symbols	Biblioteka symboli KiCad nie zawiera symboli
@@ -1901,6 +1931,7 @@ The cable of {} needs at least {} cores	Kabel {} wymaga co najmniej {} żył
 The change would change what {} stands for in another element	Zmiana zmieniłaby znaczenie {} w innym elemencie
 The codes set class by class for this project; a project template passes them on	Kody ustawione klasa po klasie dla tego projektu; szablon projektu przekazuje je dalej
 The comment does not end	Komentarz nie jest zakończony
+The computer ID does not belong to project {}	Identyfikator komputera nie należy do projektu {}
 The configuration is not a JSON object	Konfiguracja nie jest obiektem JSON
 The connection point at {} has no name.	Punkt połączenia w {} nie ma nazwy.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Przenośnik po pierwszym wydaniu: wydana i zablokowana rewizja, zmiany oznaczone od tego czasu, komentarze z przeglądu z oznaczeniami na czerwono, wniosek o zmianę, rewizja B w procesie zatwierdzania i stan bazowy do porównania.
@@ -1932,13 +1963,20 @@ The macro box has no items left	Ramka makra nie zawiera już żadnych elementów
 The netlist has no component {} with connected pins	Lista połączeń nie zawiera komponentu {} z podłączonymi pinami
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Lista połączeń nie zawiera złączy (oznaczenia J, P, X, CN, TB): podaj komponenty, których piny są przyłączami płytki
 The next free id is already in use	Następny wolny identyfikator jest już zajęty
+The operation journal cannot be written ({}): {}	Nie można zapisać dziennika operacji ({}): {}
+The operation journal stopped: its lines are not written	Dziennik operacji zatrzymał się: jego wiersze nie są zapisywane
 The option needs a name	Opcja wymaga nazwy
 The page needs a number	Strona wymaga numeru
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Strona {} jest pełna: następny łącznik jego układu schodowego musi być narysowany na tej samej stronie
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Szablon strony {} pochodzi z normy {}: aby zmienić szablon projektu, usuń go z normy lub usuń normę z listy
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Strony rysowane ręcznie wraz z ich urządzeniami; bez stron raportów, wzorów wierceń i widoków modelu
 The pages were changed after the submission; submit the revision again	Strony zostały zmienione po przesłaniu; prześlij rewizję ponownie
+The part numbers {} differ only in case	Numery artykułów {} różnią się tylko wielkością liter
 The plot boundary crosses itself	Granica działki przecina samą siebie
 The plot boundary encloses no area	Granica działki nie obejmuje żadnej powierzchni
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Granica działki nie jest wielokątem: przecina samą siebie lub ma mniej niż trzy narożniki
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ramka rysunku {} pochodzi z normy {}: aby zmienić ramkę projektu, usuń ją z normy lub usuń normę z listy
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Tabela stylów wydruku pochodzi z normy {}: aby zmienić tabelę projektu, usuń ją z normy lub usuń normę z listy
 The project cannot be written as files: {}	Projektu nie można zapisać jako plików: {}
 The project file {} is missing	Brak pliku projektu {}
 The project folder holds a backup of {}: {}	Folder projektu zawiera kopię zapasową z {}: {}
@@ -1946,6 +1984,9 @@ The project folder is too large for the daily backup (more than {} MB)	Folder pr
 The project has no panel layout	Projekt nie ma zabudowy szafy
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projekt jest w formacie pliku {}, zapisanym przez nowszą wersję OpenECraft; ta wersja ({}) otwiera formaty plików do {}. Zaktualizuj OpenECraft, aby go otworzyć.
 The project is in the older file format {}: upgrade it first	Projekt ma starszy format pliku {}: najpierw go przekonwertuj
+The project name must not contain these characters: {}	Nazwa projektu nie może zawierać tych znaków: {}
+The project name must not end in a dot or a space	Nazwa projektu nie może kończyć się kropką ani spacją
+The project name must not start with a dot	Nazwa projektu nie może zaczynać się od kropki
 The project was written by a newer version (file layout {})	Projekt został zapisany przez nowszą wersję (układ plików {})
 The property needs a name	Właściwość wymaga nazwy
 The protective measure is SELV, PELV, electrical separation or none, not {}	Środek ochrony to SELV, PELV, separacja elektryczna lub brak, nie {}
@@ -1979,6 +2020,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termometr / pirometr
+This computer has no ID in the project	Ten komputer nie ma identyfikatora w projekcie
+This computer is registered in the client table of neither side	Ten komputer nie jest zarejestrowany w tabeli klientów żadnej ze stron
 This format needs a page	Ten format wymaga strony
 This is subproject {} of {}	To jest podprojekt {} projektu {}
 This project is not a subproject	Ten projekt nie jest podprojektem
@@ -2018,6 +2061,7 @@ Total price	Cena całkowita
 Total weight	Masa całkowita
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
+Trade	Branża
 Transformation ratio	Przekładnia
 Transformer (single-line)	Transformator (jednokreskowy)
 Transformer 1	Transformator 1
@@ -2074,6 +2118,7 @@ Unexpected {}	Nieoczekiwane: {}
 Unit of measurement	Jednostka miary
 Unit price	Cena jednostkowa
 Unknown cable {}	Nieznany kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Nieznany zakres kopii {}: podaj full, without_reports, header lub interactive
 Unknown function {}	Nieznana funkcja {}
 Unknown function {} in the formula	Nieznana funkcja {} w formule
 Unknown job {}	Nieznane zlecenie {}
@@ -2299,6 +2344,7 @@ yellow	żółty
 {} does not take these values	{} nie przyjmuje tych wartości
 {} does not take {} and {}	{} nie przyjmuje {} i {}
 {} duplicate ids renumbered	Przenumerowano zduplikowane identyfikatory: {}
+{} exists already: nothing was written over	{} już istnieje: niczego nie nadpisano
 {} expected at the end of the program	Na końcu programu oczekiwano {}
 {} expected instead of {}	Oczekiwano {} zamiast {}
 {} fits none of the parts of {}	{} nie pasuje do żadnej części {}
@@ -2316,12 +2362,14 @@ yellow	żółty
 {} has no input {}	{} nie ma wejścia {}
 {} has nothing to manufacture	{} nie ma nic do wyprodukowania
 {} has three phases: it needs a three-phase protective device	{} ma trzy fazy: wymaga trójfazowego urządzenia zabezpieczającego
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} zawiera konflikt scalania git: dwie kopie robocze wzięły ten sam numer klienta. Przerwij scalanie (git merge --abort), uruchom resolve_client_clash w kopii jednej z dwóch gałęzi, zatwierdź i scal ponownie (scalanie, nie rebase: git pull --no-rebase); skonfiguruj sterownik scalania; wybór jednej wersji pozostawiłby identyfikatory użyte dwukrotnie
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} zawiera nierozwiązany konflikt scalania git: plik został scalony jako tekst. Wybierz jedną wersję pliku (git checkout --ours lub --theirs), a następnie skonfiguruj sterownik scalania dla projektów podzielonych (merge_project_file) przed ponownym scaleniem
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} zawiera obie strony konfliktu scalania: rozwiąż konflikt w git, a następnie ponownie otwórz projekt
 {} is a built-in function definition	{} jest wbudowaną definicją funkcji
 {} is a built-in property	{} jest wbudowaną właściwością
 {} is a built-in scheme	{} jest wbudowanym schematem
 {} is a busbar machine and makes no sheets	{} jest maszyną do obróbki szyn i nie obrabia blach
+{} is a name the file system keeps for a device	{} to nazwa zarezerwowana przez system plików dla urządzenia
 {} is above the last step	{} leży powyżej ostatniego progu
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} leży w katalogu głównym dysku: obok nie można zachować kopii oryginału; najpierw przenieś projekt do własnego folderu
 {} is damaged: {}	{} jest uszkodzony: {}

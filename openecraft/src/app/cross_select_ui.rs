@@ -64,20 +64,45 @@ impl App {
     /// worked in, otherwise the one of the page (its devices with their functions on
     /// all pages and their places; the other items of the page as Delete does).
     pub(super) fn delete_completely(&mut self, ctx: &egui::Context) {
-        let done = if self.active_doc == Pane::LayoutView {
-            self.panel_ui.delete_selection_completely(self.session.prj.legacy_mut())
+        self.delete_completely_in(ctx, self.active_doc == Pane::LayoutView);
+    }
+
+    /// The context menus of the layout and the 3D view only ask for Delete completely; the deletion is the one of the
+    /// command, for the panel layout.
+    pub(super) fn run_delete_request(&mut self, ctx: &egui::Context) {
+        if self.panel_ui.take_delete_request() {
+            self.delete_completely_in(ctx, true);
+        }
+    }
+
+    /// [`App::delete_completely`] for the panel layout (`layout`) or the page.
+    fn delete_completely_in(&mut self, ctx: &egui::Context, layout: bool) {
+        let step = if layout {
+            self.panel_ui.completely_selected(&self.session.prj).map(Step::Layout)
         } else {
             let page = self.session.page;
-            let sel: Vec<(usize, u64)> = self.editor.selection.iter().map(|id| (page, *id)).collect();
-            let items = self.editor.items(&self.session.prj, page);
-            let done = cross_select::delete_completely(self.session.prj.legacy_mut(), &[], &sel);
-            if self.page_editable() {
-                openecraft_core::ops::delete(&mut self.session.prj.legacy_mut().pages[page], &items);
-            }
-            self.editor.selection.clear();
-            done
+            Some(Step::Page {
+                page,
+                id: self.session.prj.pages.get(page).map_or(0, |p| p.id),
+                selected: self.editor.selection.iter().copied().collect(),
+                items: self.editor.items(&self.session.prj, page),
+                editable: self.page_editable(),
+            })
         };
-        self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(done));
+        // Without an enclosure in the layout there is nothing to delete and nothing to clear.
+        let Some(step) = step else { return self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(Default::default())) };
+        let on_layout = matches!(step, Step::Layout(_));
+        match delete_step(&mut self.session, step) {
+            Ok(done) => {
+                if on_layout {
+                    self.panel_ui.deleted_completely(done);
+                } else {
+                    self.editor.selection.clear();
+                }
+                self.notify(ctx, crate::panel_ui::PanelUi::deleted_text(done));
+            }
+            Err(e) => self.notify(ctx, e),
+        }
     }
 
     /// Shows page `page` with the items `ids` selected, the first one in the middle (in

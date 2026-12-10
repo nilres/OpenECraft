@@ -41,3 +41,21 @@ fn a_harness_connector_and_a_cable_accessory_set_to_existing_devices_pass_the_da
     let harness = "A harness or a cable accessory shows a tag other than the name of its device";
     assert!(v["findings"].as_array().unwrap().iter().all(|f| f["message"] != harness), "{v}");
 }
+
+#[test]
+fn a_floor_plan_import_is_one_named_step() {
+    let mut s = demo();
+    run(&mut s, "add_building", json!({ "name": "+B1" })).unwrap();
+    let file = temp_dir("floor-plan-step").join("plan.png");
+    // A picture of 4 by 2 grey pixels.
+    std::fs::write(&file, [
+        0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52, 0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x02, 0x08, 0x00, 0x00, 0x00, 0x00, 0x5a, 0xc3, 0x22, 0xbf, 0x00, 0x00, 0x00, 0x12, 0x49, 0x44, 0x41, 0x54,
+        0x78, 0x9c, 0x63, 0x38, 0x61, 0x64, 0x74, 0x82, 0xc1, 0xe8, 0xc4, 0x09, 0x23, 0x00, 0x13, 0x92, 0x03, 0xe9, 0x5d, 0xb4, 0xc4, 0xc6, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82,
+    ]).unwrap();
+    let path = file.to_str().unwrap();
+    let r = one_step(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B1", "level": "L0", "scale": 100 }), "import_floor_plan");
+    assert_eq!((r["pages"].as_u64(), r["pixels"].clone()), (Some(1), json!([4, 2])));
+    refused(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B9", "level": "L0" }));
+    refused(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B1", "level": "L9" }));
+    refused(&mut s, "import_floor_plan", json!({ "path": path, "building": "+B1", "level": "L0", "page": 2 }));
+}
