@@ -71,16 +71,19 @@ Commands `list_foreign_keys` (by system or object) and `set_foreign_key` / `remo
 A check: a key whose object is gone (kept, not deleted with the object: a re-import reports it). Texts in the four
 languages. Tests: undo and redo, uniqueness, save and load, the data of a shared project, paste and macros.
 
-**PR 2 (M). Proposal and the import extension.** `Proposal` with its rows and `Proposal::apply` as one transaction;
+**PR 2 (M, done). Proposal and the import extension.** `Proposal` with its rows and `Proposal::apply` as one transaction;
 the extension kind in `Registry`, `Plugins`, `external.rs` and `docs/plugins.md` (backwards compatible: a new
 message); `import_into` on the command line and MCP with `dry_run` (default true). Matching by foreign key first,
 then by the scheme key, else new; ambiguous matches listed, never guessed. A test plugin imports a CSV of devices
 twice: the second run matches every row by foreign key and proposes only the changed values (the done-when).
 
-**PR 3 (M). Diff in the editor.** A pane that shows a proposal (rows grouped by added, changed, deleted, with old and
+**PR 3 (M, done). Diff in the editor.** A pane that shows a proposal (rows grouped by added, changed, deleted, with old and
 new value, a filter, rows that can be unticked); accept applies the ticked rows as one undo step. The pane's state
 and drawing in `openecraft-panes` (`app::<pane>`); command, ribbon place and `ToolPane` per `openecraft-shell`; texts
-in the four languages.
+in the four languages. Done as *File › Import › Import into open project*: the file is read once per value of the
+parameters, an edit of the project only matches again. Left for later: a dropped file or one opened by *File › Open*
+opening the preview, and a choice between two imports of one extension (the pane takes the first, `import_into` has
+`merger`).
 
 **PR 4 (M). Import schemes and the first users.** Schemes with key, field assignment, conversion and the rules of
 AG-22, stored in the project until 3.4 makes them library items. ERP/PLM import (`integration`) moves onto
@@ -108,7 +111,8 @@ after PR 1. 4.1 can record EPLAN object IDs as soon as PR 1 is merged.
 
 ## Open questions
 
-1. Name of the new extension kind (`Merger`, `ImportInto`, or `Importer` with a mode).
+1. Name of the new extension kind (`Merger`, `ImportInto`, or `Importer` with a mode). Answered by PR 2: `Merger`
+   (`Registry::merger`, the request `merge`), the command `import_into`.
 2. Whether schemes wait for 3.4 or live in the project first (proposed: in the project, moved by 3.4).
 3. Whether `import_sources` gets a link to the object whose record it keeps (useful for 4.17), or stays keyed by
    the importer.

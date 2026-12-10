@@ -15,6 +15,7 @@ pub mod fluid;
 pub mod harness;
 pub mod index;
 pub mod installation;
+pub mod interchange;
 pub mod letter_codes;
 pub mod loads;
 pub mod macro_boxes;

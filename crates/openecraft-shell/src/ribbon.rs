@@ -452,7 +452,7 @@ impl Page {
             Page::Start => &[C::NewProject, C::ProjectWizard, C::Open, C::OpenDemo, C::NewFromTemplateFile, C::OpenExample, C::StartPage],
             Page::New => &[C::NewProject, C::ProjectWizard, C::NewFromTemplateFile, C::OpenDemo, C::OpenExample],
             Page::Open => &[C::Open, C::OpenInNewWindow, C::ProjectServer, C::Vault, C::ProjectManagement],
-            Page::Import => &[C::ImportProject, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates],
+            Page::Import => &[C::ImportProject, C::ImportInto, C::ImportDrawing, C::ImportKicadBoard, C::NewDocumentPage, C::ImportSettings, C::ImportPlotStyles, C::ImportParts, C::ImportMacros, C::ImportSymbols, C::ImportPageTemplates],
             Page::Export => &[C::ExportSettings, C::PdfInLanguage, C::CheckInVault],
             Page::Print => &[C::PrintAll, C::PrintPage],
             Page::Info => &[C::ProjectProperties, C::ProjectMaintenance, C::ProjectManagement, C::MessagesPane, C::Revisions, C::NewProjectId],

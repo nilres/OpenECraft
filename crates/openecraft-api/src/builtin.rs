@@ -186,6 +186,7 @@ impl Plugin for ProjectImports {
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.importers.extend(openecraft_formats::importers::builtin());
+        reg.mergers.extend(openecraft_formats::importers::mergers());
         Ok(())
     }
 }

@@ -34,6 +34,8 @@ pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sy
 pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
 /// A check that declares what it reads ([`Declared`]).
 pub type DeclaredFn = dyn Fn(&Reader) -> Result<Vec<Issue>, String> + Send + Sync;
+/// Reads a file into records to import into the open project ([`Merger`]).
+pub type MergeFn = dyn Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync;
 pub type NotesFn = dyn Fn(&[u8]) -> Result<Vec<String>, String> + Send + Sync;
 pub type PromptFn = dyn Fn(&Project, &Args) -> Result<String, String> + Send + Sync;
 
@@ -337,6 +339,28 @@ impl Importer {
     }
 }
 
+/// Reads a file of another system into records that are imported into the open project
+/// (command line and MCP: `import_into`): it never writes; the records are matched to the
+/// objects of the project by foreign key, then by key, and shown as a proposal before they
+/// are applied (`crate::interchange`).
+#[derive(Clone)]
+pub struct Merger {
+    pub name: String,
+    pub title: Text,
+    /// File extensions without the dot, in lower case.
+    pub extensions: Vec<String>,
+    pub params: Vec<Param>,
+    pub run: Arc<MergeFn>,
+}
+
+impl Merger {
+    /// Whether the merger reads files with this name.
+    pub fn reads(&self, file: &str) -> bool {
+        let extension = file.rsplit_once('.').map_or("", |(_, e)| e).to_lowercase();
+        self.extensions.contains(&extension)
+    }
+}
+
 /// A task for an AI assistant: the text of a request, written from the project and the
 /// parameters (editor: `/name` in the AI assistant, MCP: `prompts/get`, command line:
 /// `get_prompt`). The text is for the model and stays English; the model answers in
@@ -360,6 +384,8 @@ pub struct Registry {
     pub reports: Vec<Report>,
     pub exporters: Vec<Exporter>,
     pub importers: Vec<Importer>,
+    /// Imports into the open project.
+    pub mergers: Vec<Merger>,
     /// Letter codes of device tags a project can choose (`crate::letter_codes`).
     pub letter_schemes: Vec<LetterScheme>,
     pub prompts: Vec<Prompt>,
@@ -540,13 +566,27 @@ impl Registry {
         self
     }
 
+    /// A reader of files whose records are imported into the open project ([`Merger`]).
+    pub fn merger(
+        &mut self,
+        name: impl Into<String>,
+        title: impl Into<Text>,
+        extensions: &[&str],
+        params: Vec<Param>,
+        run: impl Fn(&[u8], &Args) -> Result<crate::interchange::Incoming, String> + Send + Sync + 'static,
+    ) -> &mut Self {
+        let extensions = extensions.iter().map(|e| e.trim_start_matches('.').to_lowercase()).collect();
+        self.mergers.push(Merger { name: name.into(), title: title.into(), extensions, params, run: Arc::new(run) });
+        self
+    }
+
     /// Names of everything registered, with the kind (for the uniqueness check).
     pub fn names(&self) -> impl Iterator<Item = (&'static str, &str)> {
         let c = self.commands.iter().map(|x| ("command", x.name.as_str()));
         let k = self.checks.iter().map(|x| ("check", x.name.as_str()));
         let r = self.reports.iter().map(|x| ("report", x.name.as_str()));
         let e = self.exporters.iter().map(|x| ("exporter", x.name.as_str()));
-        let i = self.importers.iter().map(|x| ("importer", x.name.as_str()));
+        let i = self.importers.iter().map(|x| ("importer", x.name.as_str())).chain(self.mergers.iter().map(|x| ("merger", x.name.as_str())));
         let l = self.letter_schemes.iter().map(|x| ("letter_scheme", x.name.as_str()));
         let p = self.prompts.iter().map(|x| ("prompt", x.name.as_str()));
         let m = self.device_models.iter().map(|x| ("device_model", x.name.as_str()));

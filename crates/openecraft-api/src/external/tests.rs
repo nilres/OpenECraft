@@ -78,7 +78,12 @@ fn fake(log: Arc<Mutex<Vec<Value>>>) -> External {
                         { "name": "title_file", "title": "Title file", "extensions": [".TTL"], "params": [{ "name": "upper", "kind": "bool", "required": false }], "notes": true },
                         { "name": "plain_file", "extensions": ["pln"] },
                     ],
+                    "mergers": [{ "name": "erp_list", "title": "ERP list", "extensions": ["erp"], "params": [{ "name": "system", "kind": "str", "required": false }] }],
                 }),
+                ("merge", _) => {
+                    let text = String::from_utf8(openecraft_core::document::base64_decode(req["data"].as_str().unwrap()).unwrap()).unwrap();
+                    json!({ "system": req["params"]["system"].as_str().unwrap_or("erp"), "records": [{ "foreign": "1", "key": text, "fields": { "part": "3RT2015" } }] })
+                }
                 ("command", Some("fail")) => json!({ "error": "failed on purpose" }),
                 ("command", _) => {
                     let mut prj = req["project"].clone();
@@ -607,4 +612,19 @@ fn external_exporters_declare_their_characters_and_list_the_changed_names() {
     assert_eq!(got, json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] }));
     let plain_args = json!({ "format": "plain_list" }).as_object().unwrap().clone();
     assert_eq!((answer.run)(&p, Some(&mut prj), &Args(&plain_args), &mut files).unwrap(), json!("Motor 1\n"));
+}
+
+#[test]
+fn external_plugins_import_into_the_open_project() {
+    let log = Arc::new(Mutex::new(Vec::new()));
+    let mut p = Plugins::default();
+    p.add(&fake(log.clone()), Origin::External("fake".into())).unwrap();
+    let merger = p.merger_for("list.ERP").unwrap();
+    assert_eq!(merger.name, "erp_list");
+    let options = json!({ "system": "sap" }).as_object().unwrap().clone();
+    let incoming = (merger.run)(b"-K1", &Args(&options)).unwrap();
+    assert_eq!(log.lock().unwrap().last().unwrap()["method"], "merge");
+    assert_eq!((incoming.system.as_str(), incoming.records[0].key.as_str(), incoming.records[0].fields["part"].as_str()), ("sap", "-K1", "3RT2015"));
+    let proposal = openecraft_core::interchange::propose(&demo_project(), &incoming).unwrap();
+    assert_eq!(proposal.rows.len(), 1);
 }

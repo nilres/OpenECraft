@@ -355,6 +355,7 @@ Change project properties of the selected projects	A kijelölt projektek projekt
 Change request	Módosítási kérelem
 Change requests	Módosítási kérelmek
 Change requests (CSV, JSON)	Módosítási kérelmek (CSV, JSON)
+Changed	Módosítva
 Changed against the frozen routes:	Módosult a rögzített nyomvonalakhoz képest:
 Changed by another user before you got the lock	Egy másik felhasználó módosította, mielőtt megkapta a zárolást
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Időközben egy másik felhasználó módosította: {}. Az Ön változata megmarad a Projektszerver panelen.
