@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	A módosításból ne
 The open project has unsaved changes: save it first or pass discard	A megnyitott projektnek nem mentett változtatásai vannak: előbb mentse, vagy adja meg a discard paramétert
 The part number must not be empty	A cikkszám nem lehet üres
 The parts server has no form library yet	Az alkatrészkiszolgálón még nincs űrlapkönyvtár
-The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The project has no file yet: pass a path	A projektnek még nincs fájlja: adjon meg elérési utat
 The project has no title blocks, report schemes or plot frames of its own	A projektnek nincsenek saját szövegmezői, jelentéssémái vagy rajzkeretei
 The project is not a project folder or split project	A projekt nem projektmappa és nem osztott projekt

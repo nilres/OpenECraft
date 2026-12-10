@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	Zmiana nie mogła zos
 The open project has unsaved changes: save it first or pass discard	Otwarty projekt ma niezapisane zmiany: najpierw go zapisz lub podaj discard
 The part number must not be empty	Numer artykułu nie może być pusty
 The parts server has no form library yet	Serwer części nie ma jeszcze biblioteki formularzy
-The plugin Project management is switched off	Wtyczka Zarządzanie projektem jest wyłączona
 The project has no file yet: pass a path	Projekt nie ma jeszcze pliku: podaj ścieżkę
 The project has no title blocks, report schemes or plot frames of its own	Projekt nie ma własnych tabliczek, schematów raportów ani ramek
 The project is not a project folder or split project	Projekt nie jest ani folderem projektu, ani projektem dzielonym

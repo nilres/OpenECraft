@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	Ändringen kunde inte
 The open project has unsaved changes: save it first or pass discard	Det öppna projektet har osparade ändringar: spara det först eller ange discard
 The part number must not be empty	Artikelnumret får inte vara tomt
 The parts server has no form library yet	Artikelservern har inget formulärbibliotek än
-The plugin Project management is switched off	Insticksprogrammet Projekthantering är avstängt
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt

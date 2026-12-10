@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	Изменение н
 The open project has unsaved changes: save it first or pass discard	В открытом проекте есть несохранённые изменения: сначала сохраните его или укажите discard
 The part number must not be empty	Номер изделия не может быть пустым
 The parts server has no form library yet	На сервере изделий ещё нет библиотеки форм
-The plugin Project management is switched off	Плагин «Управление проектом» отключён
 The project has no file yet: pass a path	У проекта ещё нет файла: укажите путь
 The project has no title blocks, report schemes or plot frames of its own	У проекта нет собственных основных надписей, схем отчётов или рамок
 The project is not a project folder or split project	Проект не является ни папкой проекта, ни разделённым проектом

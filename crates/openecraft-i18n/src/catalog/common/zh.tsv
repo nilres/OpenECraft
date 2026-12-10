@@ -740,6 +740,7 @@ The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The plugin Project management is switched off	项目管理插件已关闭
 The plugin Sheets is switched off	插件图纸已关闭
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路

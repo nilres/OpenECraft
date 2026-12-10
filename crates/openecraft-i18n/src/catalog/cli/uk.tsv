@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	Зміну не вд�
 The open project has unsaved changes: save it first or pass discard	Відкритий проєкт має незбережені зміни: спочатку збережіть його або передайте discard
 The part number must not be empty	Номер виробу не може бути порожнім
 The parts server has no form library yet	На сервері виробів ще немає бібліотеки форм
-The plugin Project management is switched off	Плагін «Керування проєктом» вимкнено
 The project has no file yet: pass a path	Проєкт ще не має файлу: передайте шлях
 The project has no title blocks, report schemes or plot frames of its own	Проєкт не має власних основних написів, схем звітів чи рамок
 The project is not a project folder or split project	Проєкт не є ні текою проєкту, ні розділеним проєктом

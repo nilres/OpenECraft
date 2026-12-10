@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	Değişiklik bir geri
 The open project has unsaved changes: save it first or pass discard	Açık projede kaydedilmemiş değişiklikler var: önce kaydedin veya discard verin
 The part number must not be empty	Parça numarası boş olamaz
 The parts server has no form library yet	Parça sunucusunda henüz form kütüphanesi yok
-The plugin Project management is switched off	Proje yönetimi eklentisi kapalı
 The project has no file yet: pass a path	Projenin henüz dosyası yok: bir yol verin
 The project has no title blocks, report schemes or plot frames of its own	Projenin kendi antetleri, rapor şemaları veya çizim çerçeveleri yok
 The project is not a project folder or split project	Proje bir proje klasörü veya bölünmüş proje değil

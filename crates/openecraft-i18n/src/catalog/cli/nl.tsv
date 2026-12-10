@@ -298,7 +298,6 @@ The change could not be made an undo step and was not made	De wijziging kon geen
 The open project has unsaved changes: save it first or pass discard	Het geopende project heeft niet-opgeslagen wijzigingen: sla het eerst op of geef discard op
 The part number must not be empty	Het artikelnummer mag niet leeg zijn
 The parts server has no form library yet	De onderdelenserver heeft nog geen formulierbibliotheek
-The plugin Project management is switched off	De plug-in Projectbeheer is uitgeschakeld
 The project has no file yet: pass a path	Het project heeft nog geen bestand: geef een pad op
 The project has no title blocks, report schemes or plot frames of its own	Het project heeft geen eigen titelblokken, rapportschema's of plotkaders
 The project is not a project folder or split project	Het project is geen projectmap en geen gesplitst project
