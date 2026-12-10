@@ -76,3 +76,9 @@ fn part_database_round_trip_retains_surface_colors() {
     let loaded = PartsDb::from_json(&db.to_json()).unwrap();
     assert_eq!(loaded.parts[0].model_3d.as_ref().unwrap().colors, expected);
 }
+
+#[test]
+fn predefined_colours_are_read() {
+    let mesh = styled_cube("#9010 = DRAUGHTING_PRE_DEFINED_COLOUR('blue');\n#9011 = FILL_AREA_STYLE_COLOUR('',#9010);\n#9012 = STYLED_ITEM('',(#9011),#25);");
+    assert_eq!(mesh.colors.iter().filter(|&&c| c == [0, 0, 255]).count(), 2);
+}

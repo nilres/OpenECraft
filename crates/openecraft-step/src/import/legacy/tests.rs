@@ -30,3 +30,39 @@ fn arcs_get_their_range_from_their_vertices() {
         assert!((got[0] - want[0]).abs() < 1e-9 && (got[1] - want[1]).abs() < 1e-9, "{got:?} != {want:?}");
     }
 }
+
+#[test]
+fn placements_written_from_the_assembly_to_the_part_are_found() {
+    use super::super::tests::turned_assembly;
+    // As SolidWorks writes them: the transformation from the placement in the assembly
+    // to the origin of the part (`import::tests`).
+    let mut file = turned_assembly()
+        .replacen("#10 = SHAPE_REPRESENTATION('', (#16), #11);", "#10 = SHAPE_REPRESENTATION('', (#16,#980), #11);\n#980 = AXIS2_PLACEMENT_3D('',#1006,#1007,#1008);", 1)
+        .replace("REPRESENTATION_RELATIONSHIP('','',#10,#1004)", "REPRESENTATION_RELATIONSHIP('','',#1004,#10)");
+    for placement in [1101, 1111] {
+        file = file.replacen(&format!("ITEM_DEFINED_TRANSFORMATION('','',#1009,#{placement});"), &format!("ITEM_DEFINED_TRANSFORMATION('','',#{placement},#980);"), 1);
+    }
+    assert_eq!(reversed_placements(&entities(&file)), HashSet::from([1102, 1112]));
+    assert!(reversed_placements(&entities(&turned_assembly())).is_empty());
+    assert_size(&read(file.as_bytes(), &|_| false).unwrap(), [50.0, 20.0, 30.0]);
+}
+
+#[test]
+fn products_linked_through_a_further_representation_are_found() {
+    use super::super::tests::{assembly_file, CUBOID_MM};
+    // As CADENAS and CATIA write them (`import::tests`).
+    let indirect = CUBOID_MM.replacen(
+        "#10 = SHAPE_REPRESENTATION('', (#16), #11);",
+        "#10 = SHAPE_REPRESENTATION('', (#990), #11);\n#990 = AXIS2_PLACEMENT_3D('',#993,#994,#995);\n#993 = CARTESIAN_POINT('',(0.,0.,0.));\n#994 = DIRECTION('',(0.,0.,1.));\n#995 = DIRECTION('',(1.,0.,0.));\n#991 = ADVANCED_BREP_SHAPE_REPRESENTATION('',(#16),#11);\n#992 = SHAPE_REPRESENTATION_RELATIONSHIP('','',#10,#991);",
+        1,
+    );
+    assert_ne!(indirect, CUBOID_MM);
+    assert_eq!(representation_links(&entities(&indirect)).get(&7), Some(&vec![990, 16]));
+    assert_size(&read(assembly_file(&indirect, &[0.0, 50.0]).as_bytes(), &|_| false).unwrap(), [60.0, 20.0, 30.0]);
+}
+
+fn assert_size(mesh: &Mesh3d, expected: [f32; 3]) {
+    for (actual, expected) in mesh.size().into_iter().zip(expected) {
+        assert!((actual - expected).abs() < 0.05, "{:?}", mesh.size());
+    }
+}

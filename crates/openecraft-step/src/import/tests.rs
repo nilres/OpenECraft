@@ -1,7 +1,7 @@
 use super::*;
 
 /// A cuboid of 10 × 20 × 30 mm from the origin, written by monstertruck.
-const CUBOID_MM: &str = include_str!("cuboid_mm.step");
+pub(super) const CUBOID_MM: &str = include_str!("cuboid_mm.step");
 /// The same cuboid in metres (`SI_UNIT($,.METRE.)`).
 const CUBOID_M: &str = include_str!("cuboid_m.step");
 
@@ -29,7 +29,7 @@ fn lengths_are_converted_to_millimetres() {
 /// The cuboid file plus a top product that uses its part (`#5`, shape
 /// representation `#10`) once per offset: the AP214 assembly structure with
 /// `NEXT_ASSEMBLY_USAGE_OCCURRENCE` and `ITEM_DEFINED_TRANSFORMATION`.
-fn assembly_file(part: &str, offsets: &[f64]) -> String {
+pub(super) fn assembly_file(part: &str, offsets: &[f64]) -> String {
     let mut entities = vec![
         "#1000 = PRODUCT('top','top','',(#8));".to_string(),
         "#1001 = PRODUCT_DEFINITION_FORMATION('','',#1000);".into(),
@@ -75,7 +75,7 @@ fn assemblies_place_their_parts() {
 
 /// The second use of the part turned a quarter about z (its x along y) and moved 50 mm
 /// along x: the part of 10 × 20 from the origin then lies at x 30 … 50 and y 0 … 10.
-fn turned_assembly() -> String {
+pub(super) fn turned_assembly() -> String {
     assembly_file(CUBOID_MM, &[0.0, 50.0]).replacen("#1111 = AXIS2_PLACEMENT_3D('',#1110,#1007,#1008);", "#1111 = AXIS2_PLACEMENT_3D('',#1110,#1007,#1012);\n#1012 = DIRECTION('',(0.,1.,0.));", 1)
 }
 
@@ -203,5 +203,7 @@ fn cyclic_assembly_is_refused_even_beside_a_valid_root() {
         "#1005 = SHAPE_DEFINITION_REPRESENTATION(#1003,#1004);",
         "#1005 = SHAPE_DEFINITION_REPRESENTATION(#1003,#1004);\n#1200 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('cycle','cycle','',#5,#5,$);",
     );
-    assert!(parse_step(source.as_bytes()).unwrap_err().contains("cyclic STEP assembly"));
+    // The native reader refuses it; the file then goes to the cadmpeg reader, as before.
+    let error = native::read_native(source.as_bytes(), &|_| false).err().unwrap();
+    assert!(error.contains("cyclic STEP assembly"), "{error}");
 }

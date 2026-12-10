@@ -67,13 +67,13 @@ fn inch_conversion_based_units_are_read() {
 fn missing_face_is_not_silently_dropped() {
     let source = CUBOID.replace("#18 = ADVANCED_FACE('', (#19), #80, .T.);", "");
     assert_ne!(source, CUBOID);
-    assert!(read(source.as_bytes(), &|_| false).is_err());
+    assert!(read_native(source.as_bytes(), &|_| false).is_err());
 }
 
 #[test]
 fn cyclic_units_are_refused() {
     let source = CUBOID.replace("#12 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );", "#12 = ( CONVERSION_BASED_UNIT('cycle',#990) LENGTH_UNIT() NAMED_UNIT(*) );\n#990 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.),#12);");
-    assert!(read(source.as_bytes(), &|_| false)
+    assert!(read_native(source.as_bytes(), &|_| false)
         .unwrap_err()
         .contains("cyclic STEP length unit"));
 }
@@ -102,6 +102,64 @@ fn mapped_representations_keep_the_existing_reader() {
         "#10 = SHAPE_REPRESENTATION('', (#16), #11);",
         "#10 = SHAPE_REPRESENTATION('', (#995), #11);\n#990 = AXIS2_PLACEMENT_3D('',#993,#994,#997);\n#991 = REPRESENTATION_MAP(#990,#992);\n#992 = SHAPE_REPRESENTATION('body',(#16),#11);\n#993 = CARTESIAN_POINT('',(0.,0.,0.));\n#994 = DIRECTION('',(0.,0.,1.));\n#995 = MAPPED_ITEM('',#991,#990);\n#997 = DIRECTION('',(1.,0.,0.));",
     );
+    size(
+        &read(source.as_bytes(), &|_| false).unwrap(),
+        [10., 20., 30.],
+    );
+}
+
+/// A cone of radius 5 and height 10 below the origin: its apex bounds the conical face
+/// with a vertex loop, which monstertruck reports as a degenerate loss.
+#[test]
+fn cone_apex_vertex_loop_is_read() {
+    let prefix = CUBOID.split("#16 = MANIFOLD_SOLID_BREP").next().unwrap();
+    let source = format!(
+        "{prefix}{}",
+        r#"
+#16 = MANIFOLD_SOLID_BREP('',#17);
+#17 = CLOSED_SHELL('',(#18,#40));
+#18 = ADVANCED_FACE('',(#19,#30),#36,.T.);
+#19 = FACE_OUTER_BOUND('',#20,.T.);
+#20 = EDGE_LOOP('',(#21));
+#21 = ORIENTED_EDGE('',*,*,#22,.F.);
+#22 = EDGE_CURVE('',#23,#23,#24,.T.);
+#23 = VERTEX_POINT('',#25);
+#24 = CIRCLE('',#26,5.);
+#25 = CARTESIAN_POINT('',(5.,0.,0.));
+#26 = AXIS2_PLACEMENT_3D('',#27,#28,#29);
+#27 = CARTESIAN_POINT('',(0.,0.,0.));
+#28 = DIRECTION('',(0.,0.,1.));
+#29 = DIRECTION('',(1.,0.,0.));
+#30 = FACE_BOUND('',#31,.T.);
+#31 = VERTEX_LOOP('',#32);
+#32 = VERTEX_POINT('',#33);
+#33 = CARTESIAN_POINT('',(0.,0.,-10.));
+#36 = CONICAL_SURFACE('',#26,5.,0.463647609000806);
+#40 = ADVANCED_FACE('',(#41),#44,.T.);
+#41 = FACE_OUTER_BOUND('',#42,.T.);
+#42 = EDGE_LOOP('',(#43));
+#43 = ORIENTED_EDGE('',*,*,#22,.T.);
+#44 = PLANE('',#26);
+ENDSEC;
+END-ISO-10303-21;
+"#
+    );
+    let mesh = read_native(source.as_bytes(), &|_| false).unwrap().unwrap();
+    // The circle is tessellated, so its width along y is a little short of 10.
+    for (actual, expected) in mesh.size().into_iter().zip([10., 10., 10.]) {
+        assert!((actual - expected).abs() < 0.1, "{:?}", mesh.size());
+    }
+}
+
+#[test]
+fn files_the_native_reader_refuses_fall_back_to_the_existing_reader() {
+    // A record unrelated to the solid that the native reader cannot deserialize.
+    let source = CUBOID.replace(
+        "#10 = SHAPE_REPRESENTATION('', (#16), #11);",
+        "#10 = SHAPE_REPRESENTATION('', (#16), #11);\n#990 = CARTESIAN_POINT($,(0.,0.,0.));",
+    );
+    assert_ne!(source, CUBOID);
+    assert!(read_native(source.as_bytes(), &|_| false).is_err());
     size(
         &read(source.as_bytes(), &|_| false).unwrap(),
         [10., 20., 30.],

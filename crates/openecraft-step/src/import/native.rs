@@ -1,6 +1,7 @@
 use super::*;
 use monstertruck_io::step::load::{
     convert::StepCompressedTrimmedShell,
+    report::LossReason,
     step_p21::{
         self,
         ast::{EntityInstance, Name, Parameter, Record},
@@ -8,7 +9,8 @@ use monstertruck_io::step::load::{
     },
     ItemDefinedTransformationHolder, Table,
 };
-use std::collections::{BTreeMap, HashSet};
+use std::borrow::Cow;
+use std::collections::{BTreeMap, HashMap, HashSet};
 
 mod color;
 
@@ -19,6 +21,14 @@ struct PaintedShell {
 
 struct Source<'a> {
     records: BTreeMap<u64, Vec<&'a Record>>,
+    /// Ids of the records of each entity name, ascending.
+    kinds: HashMap<&'a str, Vec<u64>>,
+    /// `NEXT_ASSEMBLY_USAGE_OCCURRENCE`s by their parent product definition.
+    usages: HashMap<u64, Vec<u64>>,
+    /// The first `CONTEXT_DEPENDENT_SHAPE_REPRESENTATION` relation of each usage.
+    placements: HashMap<u64, u64>,
+    /// Shape representations related without a transformation, both ways.
+    links: HashMap<u64, Vec<u64>>,
 }
 
 fn list(p: &Parameter) -> &[Parameter] {
@@ -55,8 +65,57 @@ impl<'a> Source<'a> {
                 EntityInstance::Simple { id, record } => (*id, vec![record]),
                 EntityInstance::Complex { id, subsuper } => (*id, subsuper.0.iter().collect()),
             })
-            .collect();
-        Self { records }
+            .collect::<BTreeMap<u64, Vec<&'a Record>>>();
+        let mut kinds: HashMap<&'a str, Vec<u64>> = HashMap::new();
+        for (&id, parts) in &records {
+            for record in parts {
+                kinds.entry(record.name.as_str()).or_default().push(id);
+            }
+        }
+        let mut source = Self {
+            records,
+            kinds,
+            usages: HashMap::new(),
+            placements: HashMap::new(),
+            links: HashMap::new(),
+        };
+        let mut usages: HashMap<u64, Vec<u64>> = HashMap::new();
+        for (id, p) in source.all("NEXT_ASSEMBLY_USAGE_OCCURRENCE") {
+            if let Some(parent) = p.get(3).and_then(reference) {
+                usages.entry(parent).or_default().push(id);
+            }
+        }
+        let mut placements = HashMap::new();
+        for (_, p) in source.all("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION") {
+            let usage = p
+                .get(1)
+                .and_then(reference)
+                .and_then(|shape| source.part(shape, "PRODUCT_DEFINITION_SHAPE"))
+                .and_then(|shape| shape.get(2))
+                .and_then(reference);
+            if let (Some(usage), Some(relation)) = (usage, p.first().and_then(reference)) {
+                placements.entry(usage).or_insert(relation);
+            }
+        }
+        let mut links: HashMap<u64, Vec<u64>> = HashMap::new();
+        for (id, p) in source.all("SHAPE_REPRESENTATION_RELATIONSHIP") {
+            if source
+                .part(id, "REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION")
+                .is_some()
+            {
+                continue;
+            }
+            if let [_, _, a, b, ..] = p {
+                if let (Some(a), Some(b)) = (reference(a), reference(b)) {
+                    links.entry(a).or_default().push(b);
+                    links.entry(b).or_default().push(a);
+                }
+            }
+        }
+        source.usages = usages;
+        source.placements = placements;
+        source.links = links;
+        source
     }
     fn part(&self, id: u64, kind: &str) -> Option<&[Parameter]> {
         self.records
@@ -66,9 +125,21 @@ impl<'a> Source<'a> {
             .map(|r| list(&r.parameter))
     }
     fn all<'s>(&'s self, kind: &'s str) -> impl Iterator<Item = (u64, &'s [Parameter])> + 's {
-        self.records
-            .keys()
+        self.kinds
+            .get(kind)
+            .into_iter()
+            .flatten()
             .filter_map(move |&id| self.part(id, kind).map(|p| (id, p)))
+    }
+    fn usages(&self, parent: u64) -> impl Iterator<Item = (u64, &[Parameter])> + '_ {
+        self.usages
+            .get(&parent)
+            .into_iter()
+            .flatten()
+            .filter_map(move |&id| {
+                self.part(id, "NEXT_ASSEMBLY_USAGE_OCCURRENCE")
+                    .map(|p| (id, p))
+            })
     }
     fn representation(&self, id: u64) -> Option<&[Parameter]> {
         self.records
@@ -91,22 +162,7 @@ impl<'a> Source<'a> {
                 continue;
             }
             items.extend(self.items(rep));
-            for (id, p) in self.all("SHAPE_REPRESENTATION_RELATIONSHIP") {
-                if self
-                    .part(id, "REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION")
-                    .is_some()
-                {
-                    continue;
-                }
-                if let [_, _, a, b, ..] = p {
-                    if reference(a) == Some(rep) {
-                        pending.extend(reference(b));
-                    }
-                    if reference(b) == Some(rep) {
-                        pending.extend(reference(a));
-                    }
-                }
-            }
+            pending.extend(self.links.get(&rep).into_iter().flatten());
         }
         items.sort_unstable();
         items.dedup();
@@ -225,18 +281,9 @@ impl<'a> Source<'a> {
         parent: u64,
         child: u64,
     ) -> Result<Matrix4, String> {
-        let relation = self
-            .all("CONTEXT_DEPENDENT_SHAPE_REPRESENTATION")
-            .find_map(|(_, p)| {
-                let shape = p.get(1).and_then(reference)?;
-                (self
-                    .part(shape, "PRODUCT_DEFINITION_SHAPE")?
-                    .get(2)
-                    .and_then(reference)
-                    == Some(usage))
-                .then(|| p.first().and_then(reference))
-                .flatten()
-            })
+        let relation = *self
+            .placements
+            .get(&usage)
             .ok_or("missing STEP assembly placement")?;
         let transform = self
             .part(relation, "REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION")
@@ -313,9 +360,14 @@ fn shells(
                 return Err(format!("missing STEP shell #{id}"));
             }
             .map_err(|e| e.to_string())?;
-            report
-                .require_lossless()
-                .map_err(|e| format!("STEP shell #{id}: {e}"))?;
+            // A vertex loop at a cone apex or a sphere pole is reported as lost, but the
+            // kernel needs no edge there.
+            if report
+                .losses()
+                .any(|(_, reason, _)| reason != LossReason::DegenerateVertexLoop)
+            {
+                return Err(format!("STEP shell #{id}: {report}"));
+            }
             let original = table
                 .shell
                 .get(&id)
@@ -355,7 +407,9 @@ struct Reader<'a, 'b> {
     products: BTreeMap<u64, u64>,
     skip: &'a dyn Fn(&str) -> bool,
     colors: BTreeMap<u64, [u8; 3]>,
-    placed: Vec<(PaintedShell, Matrix4)>,
+    /// The shells of each body and colour, converted once, with their placements.
+    bodies: Vec<(Vec<PaintedShell>, Vec<Matrix4>)>,
+    converted: HashMap<(u64, Option<[u8; 3]>), usize>,
 }
 impl Reader<'_, '_> {
     fn add(
@@ -366,10 +420,18 @@ impl Reader<'_, '_> {
         default: Option<[u8; 3]>,
     ) -> Result<(), String> {
         let default = self.colors.get(&id).copied().or(default);
-        for shell in shells(self.table, id, self.source, &self.colors, default)? {
-            self.placed
-                .push((shell, matrix * Matrix4::from_scale(scale)));
-        }
+        let index = match self.converted.get(&(id, default)) {
+            Some(&index) => index,
+            None => {
+                let shells = shells(self.table, id, self.source, &self.colors, default)?;
+                self.bodies.push((shells, Vec::new()));
+                self.converted.insert((id, default), self.bodies.len() - 1);
+                self.bodies.len() - 1
+            }
+        };
+        self.bodies[index]
+            .1
+            .push(matrix * Matrix4::from_scale(scale));
         Ok(())
     }
     fn visit(
@@ -399,13 +461,7 @@ impl Reader<'_, '_> {
                     self.colors.get(&rep).copied(),
                 )?;
             }
-            let children: Vec<_> = self
-                .source
-                .all("NEXT_ASSEMBLY_USAGE_OCCURRENCE")
-                .filter(|(_, p)| p.get(3).and_then(reference) == Some(definition))
-                .map(|(id, p)| (id, p.to_vec()))
-                .collect();
-            for (usage, p) in children {
+            for (usage, p) in self.source.usages(definition) {
                 if p.iter().take(3).filter_map(string).any(self.skip) {
                     continue;
                 }
@@ -426,11 +482,31 @@ impl Reader<'_, '_> {
     }
 }
 
+/// Reads with the native reader; files it cannot read, or refuses as incomplete, go to
+/// the cadmpeg reader, which read them before. The native error is kept when both fail.
 pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, String> {
+    match read_native(bytes, skip) {
+        Ok(Some(mesh)) => Ok(mesh),
+        Ok(None) => super::legacy::read(bytes, skip),
+        Err(e) => super::legacy::read(bytes, skip).map_err(|_| e),
+    }
+}
+
+/// The native reader; `None` for files with representation maps, which it leaves to
+/// the cadmpeg reader.
+pub(super) fn read_native(
+    bytes: &[u8],
+    skip: &dyn Fn(&str) -> bool,
+) -> Result<Option<Mesh3d>, String> {
     let text = match std::str::from_utf8(bytes) {
-        Ok(s) => s.to_owned(),
-        Err(_) => bytes.iter().map(|&b| b as char).collect(),
+        Ok(s) => Cow::Borrowed(s),
+        Err(_) => Cow::Owned(bytes.iter().map(|&b| b as char).collect()),
     };
+    // Rendering the unplaced source solids of a representation map would silently change
+    // their layout; looked for in the text, so these files are parsed only once.
+    if text.contains("MAPPED_ITEM") {
+        return Ok(None);
+    }
     let exchange =
         step_p21::parser::parse(&text).map_err(|e| format!("not a readable STEP file: {e}"))?;
     let table = Table::from_iter(exchange.data.iter().flat_map(|d| &d.entities));
@@ -439,11 +515,6 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, 
         .require_empty()
         .map_err(|e| e.to_string())?;
     let source = Source::new(exchange.data.iter().flat_map(|d| &d.entities));
-    // Keep the existing representation-map handling until native mapping is supported.
-    // Rendering the unplaced source solids here would silently change their layout.
-    if source.all("MAPPED_ITEM").next().is_some() {
-        return super::legacy::read(bytes, skip);
-    }
     let products = source.products();
     let owned: HashSet<_> = products
         .values()
@@ -496,7 +567,8 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, 
         products,
         skip,
         colors: source.colors(),
-        placed: Vec::new(),
+        bodies: Vec::new(),
+        converted: HashMap::new(),
     };
     for definition in roots {
         reader.visit(definition, Matrix4::identity(), &mut HashSet::new())?;
@@ -516,37 +588,42 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, 
     for relative in TOLERANCES {
         let result = (|| {
             let mut builder = MeshBuilder::new();
-            for (shell, matrix) in &reader.placed {
-                let tolerance = shell.geometry.relative_tolerance(relative).max(TOLERANCE);
-                let meshed = shell.geometry.robust_triangulation(tolerance);
-                if meshed.faces.iter().any(|f| f.surface.is_none()) {
-                    return Err("STEP surface could not be triangulated".into());
-                }
-                for (index, face_mesh) in meshed.faces.iter().enumerate() {
-                    let surface = face_mesh
-                        .surface
-                        .as_ref()
-                        .ok_or("STEP surface could not be triangulated")?;
-                    let mesh = if face_mesh.orientation {
-                        surface.clone()
-                    } else {
-                        surface.inverse()
-                    };
-                    for face in mesh.face_iter() {
-                        for k in 1..face.len().saturating_sub(1) {
-                            let point = |i: usize| {
-                                let q = matrix.transform_point(mesh.positions()[face[i].pos]);
-                                [q.x as f32, q.y as f32, q.z as f32]
-                            };
-                            if let Some(color) = shell.colors[index] {
-                                builder.painted_triangle(
-                                    point(0),
-                                    point(k),
-                                    point(k + 1),
-                                    color,
-                                )?;
-                            } else {
-                                builder.triangle(point(0), point(k), point(k + 1))?;
+            for (shells, matrices) in &reader.bodies {
+                for shell in shells {
+                    let tolerance = shell.geometry.relative_tolerance(relative).max(TOLERANCE);
+                    let meshed = shell.geometry.robust_triangulation(tolerance);
+                    let mut faces = Vec::with_capacity(meshed.faces.len());
+                    for face_mesh in &meshed.faces {
+                        let surface = face_mesh
+                            .surface
+                            .as_ref()
+                            .ok_or("STEP surface could not be triangulated")?;
+                        faces.push(if face_mesh.orientation {
+                            surface.clone()
+                        } else {
+                            surface.inverse()
+                        });
+                    }
+                    for matrix in matrices {
+                        for (mesh, color) in faces.iter().zip(&shell.colors) {
+                            for face in mesh.face_iter() {
+                                for k in 1..face.len().saturating_sub(1) {
+                                    let point = |i: usize| {
+                                        let q =
+                                            matrix.transform_point(mesh.positions()[face[i].pos]);
+                                        [q.x as f32, q.y as f32, q.z as f32]
+                                    };
+                                    if let Some(color) = *color {
+                                        builder.painted_triangle(
+                                            point(0),
+                                            point(k),
+                                            point(k + 1),
+                                            color,
+                                        )?;
+                                    } else {
+                                        builder.triangle(point(0), point(k), point(k + 1))?;
+                                    }
+                                }
                             }
                         }
                     }
@@ -555,7 +632,7 @@ pub(super) fn read(bytes: &[u8], skip: &dyn Fn(&str) -> bool) -> Result<Mesh3d, 
             builder.finish()
         })();
         match result {
-            Ok(mesh) => return Ok(mesh),
+            Ok(mesh) => return Ok(Some(mesh)),
             Err(e) if e.contains(&MAX_TRIANGLES.to_string()) => last = e,
             Err(e) => return Err(e),
         }
