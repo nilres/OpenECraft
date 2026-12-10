@@ -1228,12 +1228,12 @@ L'assistant détermine d'abord ce dont l'installation a besoin sans fabricant : 
 emplacements de compteur et la fixation des compteurs, un disjoncteur de branchement
 sélectif avant chaque compteur, un interrupteur principal après lui là où les règles
 l'exigent, un comptage sur transformateurs au-delà de la limite du comptage direct, les
-circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis
-il cherche les articles dans les catalogues des fabricants choisis. Les disjoncteurs
-sont choisis selon le courant de court-circuit de l'alimentation : un du fabricant qui
-le coupe, sinon le meilleur du fabricant, que la vérification signale. Le projet reçoit
-une page de garde, le schéma unifilaire, l'alimentation principale avec les compteurs,
-une page par interrupteur différentiel, les armoires avec leurs panneaux de comptage, de
+circuits derrière des interrupteurs différentiels et les modules qu'ils occupent. Puis il
+cherche les articles dans les catalogues des fabricants choisis. Les disjoncteurs sont
+choisis selon le courant de court-circuit de l'alimentation : un du fabricant qui le
+coupe, sinon le meilleur du fabricant, que la vérification signale. Le projet reçoit une
+page de garde, le schéma unifilaire, l'alimentation principale avec les compteurs, une
+page par interrupteur différentiel, les armoires avec leurs panneaux de comptage, de
 distribution et multimédia (les disjoncteurs de branchement sélectifs sur le jeu de
 barres de l'espace de raccordement avant le compteur, les interrupteurs principaux sur
 le rail de l'espace de raccordement après lui, les appareils de la distribution sur les

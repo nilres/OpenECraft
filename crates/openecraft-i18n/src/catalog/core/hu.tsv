@@ -1961,7 +1961,7 @@ The subproject needs a name	Az alprojekthez név szükséges
 The symbol has no connection points.	A szimbólumnak nincsenek csatlakozási pontjai.
 The symbol has no name.	A szimbólumnak nincs neve.
 The workbook has no sheet	A munkafüzetben nincs munkalap
-There is no connection point {}	Nincs {} csatlakozási pont
+There is no connection point {}	Nem létezik {} csatlakozási pont
 There is no element at place {}	A(z) {}. helyen nincs elem
 Thermal overload relay	Hőkioldós túlterhelésrelé
 Thermal overload relay 1-pole	Termikus túlterhelésrelé, 1 pólusú

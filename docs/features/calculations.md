@@ -4,49 +4,48 @@ Conductor sizing, short circuit and protection coordination, load calculation, E
 
 ## Electrical sizing
 
-**Electrical sizing** (IEC 60204-1): the wires behind a protective device – from its
-load side through main contacts and overload relays – must carry its rated current (part
+**Electrical sizing** (IEC 60204-1): the wires behind a protective device – from its load
+side through main contacts and overload relays – must carry its rated current (part
 `Current`, the upper value of a setting range; current-carrying capacity per table 6,
 method B2); cables get their voltage drop to the load with the highest rated current at
 their ends (√3 for three cores, copper at operating temperature), report *Cable sizing*;
 the check reports too thin wires and cables (errors) and voltage drops above 5 %. The
-capacity is corrected for ambient temperature, bunched circuits (IEC 60364-5-52,
-B.52.17), aluminium and XLPE insulation. A fuse switch disconnector fitted with solid
-links (part subgroup `Solid link`, the isolation before and after the transformers of a
-metering) isolates only: it protects nothing, has no selectivity of its own and the
-current passes it; the load of a cable is the rated current of the part providing the
-function at its end (the motor operator on a circuit breaker, not the breaker). The
-current passes the primaries of current transformers and direct energy meters, by the
-pairs of connection points their function definition declares (*Current passes through*,
-`1:2 3:4 5:6 N:N'`); a transformer-operated meter does not. The line side of a device is
-the one facing the supply: the odd designations (1, 3, 5), the even ones (2, 4, 6) of a
-device fed at them, such as a fuse switch turned over. A conductor that ends at a
-smaller protective device – a tap from a busbar to a circuit breaker – is protected
-against overload by that device (IEC 60364-4-43, 433.2.2), unless it feeds a contact or
-a switch too.
+capacity is corrected for ambient temperature, bunched circuits (IEC 60364-5-52, B.52.17),
+aluminium and XLPE insulation. A fuse switch disconnector fitted with solid links (part
+subgroup `Solid link`, the isolation before and after the transformers of a metering)
+isolates only: it protects nothing, has no selectivity of its own and the current passes
+it; the load of a cable is the rated current of the part providing the function at its end
+(the motor operator on a circuit breaker, not the breaker). The current passes the
+primaries of current transformers and direct energy meters, by the pairs of connection
+points their function definition declares (*Current passes through*, `1:2 3:4 5:6 N:N'`);
+a transformer-operated meter does not. The line side of a device is the one facing the
+supply: the odd designations (1, 3, 5), the even ones (2, 4, 6) of a device fed at them,
+such as a fuse switch turned over. A conductor that ends at a smaller protective device –
+a tap from a busbar to a circuit breaker – is protected against overload by that device
+(IEC 60364-4-43, 433.2.2), unless it feeds a contact or a switch too.
 
 ## Electrical calculations and verification
 
 **Electrical calculations and verification** (*Tools › Electrical calculations…*):
 - *Supply*: voltage, earthing system (TN-S, TN-C, TN-C-S, TT, IT), highest and lowest
   short-circuit current at the supply point, rated current;
-- *Short circuit and protection coordination* (IEC 60909-0 for radial networks, IEC
-  60364-4-41, -4-43): the source from the short-circuit currents at the supply point
-  (with its R/X) or from a transformer (rated power, uk, load losses, correction factor
-  KT) and the network upstream (S''kQ); the cables from the supply to each protective
-  device and on to the end of its circuit (through fuse switch disconnectors, the
-  primaries of current transformers and direct energy meters); asynchronous motors on
-  the mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
-  supply's current. The protective devices of the mains with their time-current bands
-  (IEC 60898-1 B / C / D / K / Z, motor protection class 10, gG / aM fuses, electronic
-  LSI trip units with `Long-time delay`, `Short-time pickup`, `Short-time delay`; part
-  tech data `Characteristic`, `Breaking capacity`, `Making capacity`, `Instantaneous
-  trip`, `Let-through energy`, `Pre-arcing energy`), replaced by the manufacturer's
-  curves where given (`Trip curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01`
-  in multiples of In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). The bands of the
-  fuses end at 4 ms, a manufacturer's curve at its last time: a fault current beyond
-  them disconnects faster (`< 0.004` s), the let-through energy is taken at that time.
-  Checked: breaking capacity against the short-circuit current and making capacity
+- *Short circuit and protection coordination* (IEC 60909-0 for radial networks,
+  IEC 60364-4-41, -4-43): the source from the short-circuit currents at the supply
+  point (with its R/X) or from a transformer (rated power, uk, load losses, correction
+  factor KT) and the network upstream (S''kQ); the cables from the supply to each
+  protective device and on to the end of its circuit (through fuse switch
+  disconnectors, the primaries of current transformers and direct energy meters);
+  asynchronous motors on the mains add ILR / IrM = 5 (or `Locked rotor current`) when they
+  exceed 1 % of the supply's current. The protective devices of the mains with their
+  time-current bands (IEC 60898-1 B / C / D / K / Z, motor protection class 10, gG / aM
+  fuses, electronic LSI trip units with `Long-time delay`, `Short-time pickup`,
+  `Short-time delay`; part tech data `Characteristic`, `Breaking capacity`, `Making
+  capacity`, `Instantaneous trip`, `Let-through energy`, `Pre-arcing energy`), replaced by
+  the manufacturer's curves where given (`Trip curve min` / `Trip curve max`: `1.5: 600;
+  3: 20; 10: 0.01` in multiples of In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). The
+  bands of the fuses end at 4 ms, a manufacturer's curve at its last time: a fault current
+  beyond them disconnects faster (`< 0.004` s), the let-through energy is taken at that
+  time. Checked: breaking capacity against the short-circuit current and making capacity
   against its peak (κ from R/X), disconnection at the lowest fault current at the end of
   each circuit within the times of table 41.1 by U0 (TN 0.8 / 0.4 / 0.2 / 0.1 s, TT 0.3
   / 0.2 / 0.07 / 0.04 s, distribution circuits 5 s / 1 s; TT: residual current device
@@ -106,7 +105,7 @@ a switch too.
   interpolated linearly. Report
   *Temperature-rise verification (IEC 61439-1)*; the check warns when the loss or a
   device's air is too high, the command `temperature_rise` gives the factors;
-- *Load calculation*: motors, drives, heaters, power supplies and transformers of the
+-  *Load calculation*: motors, drives, heaters, power supplies and transformers of the
   mains with active / apparent power and current (`Power`, `Current`, `Power factor`,
   `Efficiency`; a power supply rated in VA as apparent power), the load of each
   protective device (its most loaded phase, each phase with the diversity factor of its

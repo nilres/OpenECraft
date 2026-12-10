@@ -19,12 +19,12 @@ después de los transformadores de una medida) solo secciona: no protege nada, n
 selectividad propia y la corriente lo atraviesa; la carga de un cable es la corriente
 asignada del artículo que aporta la función en su extremo (el mando motorizado de un
 interruptor automático, no el interruptor). La corriente atraviesa el primario de los
-transformadores de corriente y los contadores de energía directos, por los pares de puntos
-de conexión que declara su definición de función (*Corriente pasante*, `1:2 3:4 5:6
-N:N'`); un contador por transformadores no. El lado de red de un dispositivo es el que
-mira al suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un
-dispositivo alimentado por ellas, como un interruptor-seccionador con fusibles montado al
-revés. Un conductor que termina en un dispositivo de protección más pequeño – una
+transformadores de corriente y los contadores de energía directos, por los pares de
+puntos de conexión que declara su definición de función (*Corriente pasante*, `1:2 3:4
+5:6 N:N'`); un contador por transformadores no. El lado de red de un dispositivo es el
+que mira al suministro: las designaciones impares (1, 3, 5), las pares (2, 4, 6) de un
+dispositivo alimentado por ellas, como un interruptor-seccionador con fusibles montado
+al revés. Un conductor que termina en un dispositivo de protección más pequeño – una
 derivación de un embarrado a un interruptor automático – queda protegido contra
 sobrecargas por ese dispositivo (IEC 60364-4-43, 433.2.2), salvo que alimente también un
 contacto o un interruptor.
@@ -35,37 +35,38 @@ contacto o un interruptor.
 - *Suministro*: tensión, esquema de conexión a tierra (TN-S, TN-C, TN-C-S, TT, IT),
   corriente de cortocircuito máxima y mínima en el punto de suministro, corriente
   asignada;
-- *Cortocircuito y coordinación de protecciones* (IEC 60909-0 para redes radiales, IEC
-  60364-4-41, -4-43): la fuente a partir de las corrientes de cortocircuito en el punto de
-  suministro (con su R/X) o de un transformador (potencia asignada, uk, pérdidas en carga,
-  factor de corrección KT) y de la red aguas arriba (S''kQ); los cables desde el
-  suministro hasta cada dispositivo de protección y hasta el final de su circuito (a
-  través de los interruptores-seccionadores con fusibles y el primario de los
-  transformadores de corriente y de los contadores de energía directos); los motores
+- *Cortocircuito y coordinación de protecciones* (IEC 60909-0 para redes radiales,
+  IEC 60364-4-41, -4-43): la fuente a partir de las corrientes de cortocircuito en el
+  punto de suministro (con su R/X) o de un transformador (potencia asignada, uk,
+  pérdidas en carga, factor de corrección KT) y de la red aguas arriba (S''kQ); los
+  cables desde el suministro hasta cada dispositivo de protección y hasta el final de su
+  circuito (a través de los interruptores-seccionadores con fusibles y el primario de
+  los transformadores de corriente y de los contadores de energía directos); los motores
   asíncronos conectados a la red añaden ILR / IrM = 5 (o `Locked rotor current`) cuando
-  superan el 1 % de la corriente del suministro. Los dispositivos de protección de la red
-  con sus bandas tiempo-corriente (IEC 60898-1 B / C / D / K / Z, protección de motores
-  clase 10, fusibles gG / aM, disparadores electrónicos LSI con `Long-time delay`,
-  `Short-time pickup`, `Short-time delay`; datos técnicos del artículo `Characteristic`,
-  `Breaking capacity`, `Making capacity`, `Instantaneous trip`, `Let-through energy`,
-  `Pre-arcing energy`), sustituidas por las curvas del fabricante cuando se indican (`Trip
-  curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01` en múltiplos de In,
-  `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Las bandas de los fusibles terminan en 4
-  ms, una curva del fabricante en su último tiempo: una corriente de defecto más allá
-  desconecta más rápido (`< 0.004` s), la energía de paso se toma en ese tiempo. Se
-  comprueba: el poder de corte frente a la corriente de cortocircuito y el poder de cierre
-  frente a su valor de cresta (κ a partir de R/X), la desconexión con la corriente de
-  defecto mínima al final de cada circuito dentro de los tiempos de la tabla 41.1 según U0
-  (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s, circuitos de distribución 5 s
-  / 1 s; TT: se necesita un dispositivo diferencial; IT: el segundo defecto, a U o, con
-  neutro distribuido, a U0), la resistencia k²S² de los cables, la selectividad con el
-  dispositivo aguas arriba (total / parcial hasta una corriente) a partir de la tabla de
-  coordinación del fabricante, fusibles gG con una relación de 1,6, la energía de prearco
-  de un fusible aguas arriba o las bandas tiempo-corriente; la protección de
-  acompañamiento de la tabla de coordinación cubre un poder de corte demasiado bajo. Las
-  tablas de coordinación (límites de selectividad y de protección de acompañamiento en kA
-  por número de artículo) se editan en la ventana y con `coordination_table`. Informes
-  *Cortocircuito y desconexión*, *Selectividad* (con su fundamento);
+  superan el 1 % de la corriente del suministro. Los dispositivos de protección de la
+  red con sus bandas tiempo-corriente (IEC 60898-1 B / C / D / K / Z, protección de
+  motores clase 10, fusibles gG / aM, disparadores electrónicos LSI con `Long-time
+  delay`, `Short-time pickup`, `Short-time delay`; datos técnicos del artículo
+  `Characteristic`, `Breaking capacity`, `Making capacity`, `Instantaneous trip`,
+  `Let-through energy`, `Pre-arcing energy`), sustituidas por las curvas del fabricante
+  cuando se indican (`Trip curve min` / `Trip curve max`: `1.5: 600; 3: 20; 10: 0.01` en
+  múltiplos de In, `Let-through energy: 1 kA: 8000; 6 kA: 25000`). Las bandas de los
+  fusibles terminan en 4 ms, una curva del fabricante en su último tiempo: una corriente
+  de defecto más allá desconecta más rápido (`< 0.004` s), la energía de paso se toma en
+  ese tiempo. Se comprueba: el poder de corte frente a la corriente de cortocircuito y
+  el poder de cierre frente a su valor de cresta (κ a partir de R/X), la desconexión con
+  la corriente de defecto mínima al final de cada circuito dentro de los tiempos de la
+  tabla 41.1 según U0 (TN 0,8 / 0,4 / 0,2 / 0,1 s, TT 0,3 / 0,2 / 0,07 / 0,04 s,
+  circuitos de distribución 5 s / 1 s; TT: se necesita un dispositivo diferencial; IT:
+  el segundo defecto, a U o, con neutro distribuido, a U0), la resistencia k²S² de los
+  cables, la selectividad con el dispositivo aguas arriba (total / parcial hasta una
+  corriente) a partir de la tabla de coordinación del fabricante, fusibles gG con una
+  relación de 1,6, la energía de prearco de un fusible aguas arriba o las bandas
+  tiempo-corriente; la protección de acompañamiento de la tabla de coordinación cubre un
+  poder de corte demasiado bajo. Las tablas de coordinación (límites de selectividad y
+  de protección de acompañamiento en kA por número de artículo) se editan en la ventana
+  y con `coordination_table`. Informes *Cortocircuito y desconexión*, *Selectividad*
+  (con su fundamento);
 - *Valores asignados de los embarrados* (IEC 61439-1): cada sistema de embarrado del
   diseño del armario frente a las corrientes de cortocircuito en sus barras (las de los
   equipos alimentados desde ellas, si no las del dispositivo aguas arriba o de la

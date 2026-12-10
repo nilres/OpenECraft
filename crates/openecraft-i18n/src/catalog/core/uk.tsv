@@ -1961,7 +1961,7 @@ The subproject needs a name	Підпроєкту потрібна назва
 The symbol has no connection points.	Символ не має точок підключення.
 The symbol has no name.	Символ не має назви.
 The workbook has no sheet	Книга не містить аркушів
-There is no connection point {}	Немає точки підключення {}
+There is no connection point {}	Точки підключення {} немає
 There is no element at place {}	На позиції {} немає елемента
 Thermal overload relay	Теплове реле перевантаження
 Thermal overload relay 1-pole	Теплове реле перевантаження, 1-полюсне
