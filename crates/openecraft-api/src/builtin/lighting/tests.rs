@@ -212,3 +212,46 @@ fn a_luminaire_is_moved_on_the_floor_plan() {
     });
     assert!(*s.project().unwrap() == before);
 }
+
+#[test]
+fn a_field_of_luminaires_is_estimated_and_arranged() {
+    const LAMP: &str = "GEN.LAMP-CEILING-LED";
+    let (mut s, item) = lit_room();
+    let ask = |keep: bool| json!({ "room": "+R1", "part": LAMP, "keep": keep });
+    // A room that asks for nothing needs the illuminance said.
+    assert!(run(&mut s, "estimate_luminaires", ask(false)).unwrap_err().contains("no use and no required illuminance"));
+    let said = run(&mut s, "estimate_luminaires", json!({ "room": "+R1", "part": LAMP, "required": 100 })).unwrap();
+    assert_eq!((said["required"].as_f64(), &said["required_uniformity"], said["reached"].as_bool()), (Some(100.0), &Value::Null, Some(true)));
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    let est = run(&mut s, "estimate_luminaires", ask(false)).unwrap();
+    let n = est["luminaires"].as_u64().unwrap();
+    assert!(n > said["luminaires"].as_u64().unwrap());
+    assert_eq!((est["room"].as_str(), est["part"].as_str(), est["kept"].as_u64(), est["estimated"].as_bool()), (Some("+R1"), Some(LAMP), Some(0), Some(false)));
+    assert_eq!((est["required"].as_f64(), est["required_uniformity"].as_f64(), est["reached"].as_bool(), est["flux"].as_f64()), (Some(500.0), Some(0.6), Some(true), Some(2000.0)));
+    assert!(est["average"].as_f64().unwrap() >= 500.0 && est["minimum"].as_f64().unwrap() > 0.0 && est["uniformity"].as_f64().unwrap() >= 0.6, "{est}");
+    assert_eq!((est["columns"].as_u64().unwrap() * est["rows"].as_u64().unwrap(), est["places"].as_array().unwrap().len() as u64), (n, n));
+    // Rounded to a tenth of a millimetre.
+    assert!((est["spacing_x"].as_f64().unwrap() * est["columns"].as_f64().unwrap() - 4000.0).abs() < 0.5 && (est["spacing_z"].as_f64().unwrap() * est["rows"].as_f64().unwrap() - 3000.0).abs() < 0.5, "{est}");
+    assert_eq!(est["power"].as_f64(), Some(18.0 * n as f64));
+    assert!(est["utilisation"].as_f64().unwrap() > 0.3 && est["power_density"].as_f64().unwrap() > 0.0, "{est}");
+    // The estimate changed nothing.
+    let lights = |s: &mut Session| run(s, "list_lighting", json!({ "room": "+R1" })).unwrap()[0]["luminaires"].as_array().unwrap().clone();
+    assert_eq!(lights(&mut s).len(), 1);
+    // Arranged, the field takes the place of the luminaire on the ceiling and the room reaches its values.
+    let done = run(&mut s, "arrange_luminaires", ask(false)).unwrap();
+    let items = done["items"].as_array().unwrap();
+    assert_eq!((done["luminaires"].as_u64(), items.len() as u64, done["places"] == est["places"]), (Some(n), n, true));
+    let now = lights(&mut s);
+    assert_eq!(now.len() as u64, n);
+    assert!(now.iter().all(|l| l["item"].as_u64() != Some(item) && items.contains(&l["item"])));
+    let c = &run(&mut s, "calculate_lighting", json!({ "room": "+R1" })).unwrap()[0];
+    assert_eq!((c["reached"].as_bool(), &c["average"], &c["uniformity"]), (Some(true), &done["average"], &done["uniformity"]));
+    // With the field kept, a brighter room gets a second one beside it.
+    let more = run(&mut s, "arrange_luminaires", json!({ "room": "+R1", "part": LAMP, "required": 800, "keep": true })).unwrap();
+    assert_eq!(more["kept"].as_u64(), Some(n));
+    assert_eq!(lights(&mut s).len() as u64, n + more["luminaires"].as_u64().unwrap());
+    // What is no luminaire for the ceiling, no part or no room is refused.
+    for bad in [json!({ "room": "+R1", "part": "GEN.LAMP-WALL-LED" }), json!({ "room": "+R1", "part": "NO.SUCH" }), json!({ "room": "+NONE", "part": LAMP }), json!({ "room": "+R1", "part": LAMP, "required": -5 })] {
+        assert!(run(&mut s, "arrange_luminaires", bad.clone()).is_err() && run(&mut s, "estimate_luminaires", bad.clone()).is_err(), "{bad}");
+    }
+}

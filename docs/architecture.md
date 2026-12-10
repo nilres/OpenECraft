@@ -344,7 +344,8 @@ refer to each other (the registry kinds take an `&Analysis`).
   `openecraft_session::simulator`, so the editor and the website run the same one.
 - The lighting area (roadmap 6.5) is four layers: `openecraft_core::lighting` calculates a room
   (`Scene`, `Calculation`, `isolines`; the light the surfaces reflect is `indirect`, a radiosity that gives
-  a result before every round), `openecraft_core::render::lighting_plan` draws the rooms of a level
+  a result before every round; `arrange` finds the regular field of luminaires a room needs by calculating
+  fields), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown

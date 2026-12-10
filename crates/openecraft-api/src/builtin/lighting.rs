@@ -1,13 +1,15 @@
 //! Lighting commands: what the lighting calculation knows of the rooms – their use, the
 //! light that use asks for, working plane and reflectances – and of their luminaires
-//! with their light distributions, a check of these inputs and the calculation of the
-//! light on the working plane ([`openecraft_core::lighting`]).
+//! with their light distributions, a check of these inputs, the calculation of the
+//! light on the working plane and the field of luminaires that gives a room its light
+//! ([`openecraft_core::lighting`]).
 
 use super::rooms::room_index;
 use super::{add_ctx_commands, info, CtxSpec};
 use crate::builtin::common::{int_in, num_in, NO_LIMIT, NO_MAX};
-use crate::params::{optional, param, Args, Kind};
+use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
+use openecraft_core::lighting::arrange::{self, Field};
 use openecraft_core::lighting::{self, RoomLighting};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -33,6 +35,14 @@ impl Plugin for Lighting {
 
 const ROOM: &str = tr_const!("Room (location, e.g. +ROOM1)");
 
+/// What a field of luminaires is asked for with.
+const FIELD: &[Param] = &[
+    param("room", Kind::Str, ROOM),
+    param("part", Kind::Str, tr_const!("Part number of a luminaire for the ceiling")),
+    optional("required", Kind::Num, tr_const!("Illuminance on the working plane the field is to reach, in lx; without: what the room asks for")),
+    optional("keep", Kind::Bool, tr_const!("The luminaires on the ceiling of the room stay and shine with the field; without: the field takes their place")),
+];
+
 /// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
 /// others change the project as typed ops.
 pub static CTX_COMMANDS: &[CtxSpec] = &[
@@ -47,6 +57,18 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         help: tr_const!("Calculates the light of the luminaires in the rooms: the maintained illuminance on the working plane on average, at its darkest and at its brightest point (lx), the uniformity (darkest over average), whether the room reaches what its use asks for, the reflected light in these values on average (lx), the illuminance of ceiling, walls and floor on average (lx), luminous flux (lm) and power (W, W/m²), and the grid of the points (mm). With points: the illuminance at every point, row by row along x, null outside the working plane"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid"))],
         run: |ctx, a| calculate_lighting(ctx.project(), a),
+    },
+    CtxSpec {
+        name: "estimate_luminaires",
+        help: tr_const!("Finds the smallest regular field of luminaires of a part on the ceiling of a room that reaches the illuminance asked for, by calculating fields of rows and columns: the number of luminaires, the columns, the rows and their spacing (mm), the places in the floor plan of the room (x, z in mm) and what the room gets with them: the maintained illuminance on average and at the darkest point (lx), the uniformity, whether illuminance and uniformity are reached, the share of the luminous flux that is on the working plane and the power (W, W/m²). Luminaires on the walls stay and count. Changes nothing"),
+        params: FIELD,
+        run: |ctx, a| estimate_luminaires(ctx.project(), a),
+    },
+    CtxSpec {
+        name: "arrange_luminaires",
+        help: tr_const!("Puts the smallest regular field of luminaires of a part that reaches the illuminance asked for (see estimate_luminaires) on the ceiling of a room, in place of the luminaires that hang there; gives the field and the items placed"),
+        params: FIELD,
+        run: arrange_luminaires,
     },
     CtxSpec {
         name: "list_lighting_uses",
@@ -196,6 +218,54 @@ pub fn calculation_json(prj: &Project, ri: usize, points: bool) -> Value {
 fn calculate_lighting(prj: &Project, a: &Args) -> Result<Value, String> {
     let points = a.flag("points");
     Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| calculation_json(prj, ri, points)).collect()))
+}
+
+/// The field of luminaires the arguments ask for, with its room.
+fn field_of(prj: &Project, a: &Args) -> Result<(usize, Field, bool), String> {
+    let ri = room_index(prj, a.req("room"))?;
+    let keep = a.flag("keep");
+    let field = arrange::field(prj, ri, a.req("part"), num_in(a, "required", 0.0, NO_MAX)?, keep)?;
+    Ok((ri, field, keep))
+}
+
+fn field_json(prj: &Project, ri: usize, f: &Field) -> Value {
+    json!({
+        "room": prj.layout.enclosures[ri].name,
+        "part": f.part,
+        "luminaires": f.places.len(),
+        "columns": f.columns,
+        "rows": f.rows,
+        "spacing_x": rounded(f64::from(f.spacing[0]), 1),
+        "spacing_z": rounded(f64::from(f.spacing[1]), 1),
+        "places": f.places.iter().map(|q| json!({ "x": rounded(f64::from(q[0]), 1), "z": rounded(f64::from(q[1]), 1) })).collect::<Vec<_>>(),
+        "kept": f.kept,
+        "required": rounded(f.required, 1),
+        "required_uniformity": Some(rounded(f.required_uniformity, 2)).filter(|u| *u > 0.0),
+        "average": rounded(f.average, 1),
+        "minimum": rounded(f.minimum, 1),
+        "uniformity": rounded(f.uniformity, 2),
+        "reached": f.reached,
+        "flux": f.flux.round(),
+        "estimated": f.estimated,
+        "utilisation": rounded(f.utilisation, 2),
+        "power": rounded(f.power, 1),
+        "power_density": rounded(f.power_density, 2),
+    })
+}
+
+fn estimate_luminaires(prj: &Project, a: &Args) -> Result<Value, String> {
+    let (ri, field, _) = field_of(prj, a)?;
+    Ok(field_json(prj, ri, &field))
+}
+
+fn arrange_luminaires(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let (ri, field, keep) = field_of(prj, a)?;
+        let items = arrange::apply(prj, ri, &field, keep)?;
+        let mut out = field_json(prj, ri, &field);
+        out["items"] = json!(items);
+        Ok(out)
+    })
 }
 
 fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

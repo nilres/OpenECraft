@@ -35,3 +35,10 @@
   room or a luminaire and the pointer reads the surface under it. The bands of colour
   on the map follow the light between the points of the calculation instead of the
   squares around them.
+- **Lighting, a field of luminaires:** with a room picked, the pane *Lighting data*
+  offers the luminaires for the ceiling, and *Arrange* (also in the tab *Lighting*)
+  puts the smallest regular field of the chosen one that reaches the required
+  illuminance on the ceiling, in one undo step; the luminaires that hang there make way
+  for it or stay and count. The number is found by calculating fields of rows and
+  columns, not from a table. `estimate_luminaires` gives such a field with what the
+  room gets from it and changes nothing, `arrange_luminaires` places it.

@@ -187,3 +187,46 @@ fn the_view_gets_the_results_of_all_levels_it_shows() {
     st.view.set_level(level);
     assert_eq!(ids(&st), vec![second]);
 }
+
+#[test]
+fn a_field_of_luminaires_is_arranged_in_the_room_picked() {
+    let (mut s, id, item) = session();
+    let plugins = plugins();
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    // Without a room picked there is nothing to arrange in.
+    assert!(!st.can_arrange());
+    assert!(st.arrange(&mut s, &plugins).is_some());
+    st.view.picked = Some(Picked::Room(id));
+    assert!(st.can_arrange());
+    // The pane offers the luminaires for the ceiling, the first one chosen.
+    frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui));
+    assert!(st.field_parts(&s).iter().any(|p| p.0 == LAMP));
+    assert!(st.field_part(&s).is_some());
+    // A room that asks for nothing: the command says so, nothing is placed.
+    let rev = s.history.rev;
+    assert!(st.arrange(&mut s, &plugins).unwrap().contains("required illuminance"));
+    assert_eq!((s.history.rev, st.field.done.is_none()), (rev, true));
+    // An office: the field takes the place of the luminaire, in one step.
+    run(&mut s, &plugins, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    st.field.part = LAMP.into();
+    assert_eq!(st.arrange(&mut s, &plugins), None);
+    let lights = lighting::luminaires(&s.prj, 0);
+    assert!(lights.len() > 4 && lights.iter().all(|l| l.item != item && l.part == LAMP));
+    assert!(lighting::calculate(&s.prj, 0).unwrap().meets(&lighting::target(&s.prj.layout.enclosures[0].lighting).unwrap()));
+    let (room, text) = st.field.done.clone().unwrap();
+    assert_eq!(room, id);
+    assert!(text.starts_with(&format!("Luminaires: {} (", lights.len())) && text.contains(" lx on average, uniformity 0."), "{text}");
+    // One step back and the luminaire of before hangs alone again.
+    s.undo();
+    assert_eq!(lighting::luminaires(&s.prj, 0).iter().map(|l| l.item).collect::<Vec<_>>(), vec![item]);
+    s.redo();
+    assert_eq!(lighting::luminaires(&s.prj, 0).len(), lights.len());
+    // Kept, the luminaires stay when a field is arranged again.
+    st.field.keep = true;
+    assert_eq!(st.arrange(&mut s, &plugins), None);
+    assert!(lighting::luminaires(&s.prj, 0).len() > lights.len());
+    // Another project: what the last field gave is not told for it.
+    st.follow_project();
+    assert!(st.field.done.is_none());
+}

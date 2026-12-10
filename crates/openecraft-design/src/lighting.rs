@@ -4,7 +4,8 @@
 //! wrong in them ([`problems`]). The calculation ([`calculate`]): a room becomes a
 //! [`scene::Scene`], its working plane a [`grid::Grid`] of points, the light of the
 //! luminaires reaches them directly ([`direct`]) and reflected by the surfaces of the
-//! room ([`indirect`]), summed up as a [`Calculation`] ([`result`]).
+//! room ([`indirect`]), summed up as a [`Calculation`] ([`result`]). A regular field of
+//! luminaires that gives a room its illuminance is found by trying ([`arrange`]).
 //!
 //! **Requirements** ([`USES`]): for workplaces the values commonly published from
 //! EN 12464-1 (maintained illuminance on the working plane, uniformity, limit of the
@@ -26,6 +27,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 
 pub use crate::model::lighting::RoomLighting;
 
+pub mod arrange;
 pub mod direct;
 pub mod grid;
 pub mod indirect;

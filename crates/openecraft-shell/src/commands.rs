@@ -360,6 +360,7 @@ pub enum Cmd {
     SimulationExport,
     // Lighting
     LightingCalculate,
+    LightingArrange,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1130,6 +1131,8 @@ pub static ALL: &[Def] = &[
     d(C::LightingCalculate, "lighting_calculate", tr_const!("Calculate"), I::Play)
         .toggle()
         .tip(tr_const!("The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out")),
+    d(C::LightingArrange, "lighting_arrange", tr_const!("Arrange"), I::Grid)
+        .tip(tr_const!("Puts a regular field of the luminaire chosen in the pane Lighting data on the ceiling of the room picked: the smallest one that reaches the required illuminance")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),

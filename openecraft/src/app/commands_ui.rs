@@ -50,6 +50,7 @@ impl App {
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
+            Cmd::LightingArrange => self.lighting.can_arrange(),
             Cmd::DeleteCompletely if self.active_doc == Pane::LayoutView => !self.panel_ui.selection.is_empty(),
             Cmd::DeleteCompletely => has_sel && !self.remote.viewer(),
             Cmd::Quit | Cmd::FullScreen => FileIo::has_own_window(),
@@ -788,6 +789,12 @@ impl App {
             // ------------------------------------------------------------ lighting
             Cmd::LightingCalculate => self.lighting.toggle_calculation(),
             Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::LightingArrange => {
+                self.show_pane(Pane::Tool(ToolPane::Lighting));
+                if let Some(e) = self.lighting.arrange(&mut self.session, &self.plugins) {
+                    self.notify_error(ctx, e);
+                }
+            }
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,

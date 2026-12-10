@@ -403,6 +403,25 @@ towards its neighbours; the patches are 0.25 to 0.5 m, in a hall larger.
 `estimate_luminaires` and `arrange_luminaires` (a regular field for a required illuminance, written as items),
 the Arrange button. Test: the arranged room reaches its requirement in the calculation.
 
+**As built.** `lighting::arrange`: `field` tries fields of rows and columns of one part on the ceiling with
+the calculation itself (no table of utilisation factors): a first guess from half the luminous flux on the
+working plane, the number scaled by what the guess gave, then field by field to the smallest one whose
+average is bright enough; when the room also asks for a uniformity that field misses, up to three larger
+ones are tried, and if none reaches it the field says so (`reached`). The fields are rows × columns that
+come nearest to squares, half a spacing from the sides of the box around the room; places beside the floor
+plan (an L-shaped room) or in an inner wall are left out; at most 400 luminaires. The luminaire tried is what
+placing the part makes of it (placed once in a room of its own), so the arranged room gives the numbers the
+field promised: `apply` places the items and moves each exactly to its place (placing snaps to the grid of
+the ceiling). Luminaires on the ceiling make way for the field unless they are kept; those on walls always
+stay and count. `estimate_luminaires` (reads) and `arrange_luminaires` share their parameters (`room`,
+`part`, `required`, `keep`). In the editor the pane *Lighting data* has the section *Field of luminaires* for
+a room (the luminaires for the ceiling of the project, the generic and the bundled catalogs that have a
+light; keep; *Arrange*), and the tab has *Luminaires › Arrange*, enabled with a room picked; both run the
+command, one undo step. A try takes as long as a few calculations of the room (commit 6: tens of
+milliseconds each on a desktop), on the thread of the window. **Not done**: the luminaires all have the turn
+of placing (a long luminaire is not turned along its row), the field is not offset for a room that is not a
+box, and no estimate is shown before *Arrange* is pressed (undo takes a field back).
+
 #### Commit 9: Report, example, documentation
 Report `lighting`, exporter of the lighting report (each room: plan with the map, table, inputs, the note that it
 is an estimate) to PDF and SVG, an example project "Office lighting" (next level of `EXAMPLES`, README row, its

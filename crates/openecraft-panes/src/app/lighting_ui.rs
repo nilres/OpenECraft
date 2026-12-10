@@ -8,6 +8,7 @@ use egui::RichText;
 use openecraft_api::Plugins;
 use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
+use openecraft_core::lighting::arrange;
 use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -34,6 +35,19 @@ enum Edit {
     Luminaire(u64, Placing),
 }
 
+/// What a field of luminaires is arranged with in the pane of a room.
+#[derive(Default)]
+struct FieldChoice {
+    /// Part number of the luminaire; empty: the first of the list.
+    part: String,
+    /// The luminaires on the ceiling stay.
+    keep: bool,
+    /// The luminaires to choose from, as of a revision of the project.
+    parts: Option<(u64, Vec<(String, String)>)>,
+    /// The room of the last field (its id) and what it gave.
+    done: Option<(u64, String)>,
+}
+
 /// The state of the lighting area.
 #[derive(Default)]
 pub struct LightingPanes {
@@ -42,6 +56,7 @@ pub struct LightingPanes {
     /// The history revision the results were asked for.
     rev: Option<u64>,
     edit: Option<Edit>,
+    field: FieldChoice,
 }
 
 impl LightingPanes {
@@ -63,6 +78,56 @@ impl LightingPanes {
     pub fn follow_project(&mut self) {
         self.rev = None;
         self.edit = None;
+        self.field.parts = None;
+        self.field.done = None;
+    }
+
+    /// A room is picked: a field of luminaires can be arranged in it.
+    pub fn can_arrange(&self) -> bool {
+        matches!(self.view.picked, Some(Picked::Room(_)))
+    }
+
+    /// The luminaires a field can be made of, read again when the project changed.
+    fn field_parts(&mut self, session: &Session) -> &[(String, String)] {
+        let rev = session.history.rev;
+        if self.field.parts.as_ref().is_none_or(|p| p.0 != rev) {
+            self.field.parts = Some((rev, arrange::parts(&session.prj)));
+        }
+        self.field.parts.as_ref().map_or(&[], |p| &p.1)
+    }
+
+    /// The luminaire a field is made of: the one chosen, else the first of the list.
+    fn field_part(&mut self, session: &Session) -> Option<String> {
+        let chosen = self.field.part.clone();
+        let parts = self.field_parts(session);
+        parts.iter().find(|p| p.0 == chosen).or(parts.first()).map(|p| p.0.clone())
+    }
+
+    /// Puts the smallest field of the luminaire chosen that reaches what the room picked
+    /// asks for on its ceiling. Gives the message of a command that failed.
+    pub fn arrange(&mut self, session: &mut Session, plugins: &Plugins) -> Option<String> {
+        let Some(Picked::Room(id)) = self.view.picked else {
+            return Some(tr("Pick a room in the lighting view first").to_string());
+        };
+        let name = session.prj.layout.enclosures[room_index(&session.prj, id)?].name.clone();
+        let Some(part) = self.field_part(session) else {
+            return Some(tr("No luminaire for the ceiling with a light distribution or a luminous flux is known").to_string());
+        };
+        self.field.done = None;
+        match run(session, plugins, "arrange_luminaires", json!({ "room": name, "part": part, "keep": self.field.keep })) {
+            Ok(out) => {
+                let number = |key: &str, digits: usize| format!("{:.*}", digits, out[key].as_f64().unwrap_or(0.0));
+                let (n, columns, rows) = (number("luminaires", 0), number("columns", 0), number("rows", 0));
+                let text = if out["reached"].as_bool() == Some(true) {
+                    tr_fmt!("Luminaires: {} ({} × {}), {} lx on average, uniformity {}", n, columns, rows, number("average", 0), number("uniformity", 2))
+                } else {
+                    tr_fmt!("Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}", n, columns, rows, number("average", 0), number("uniformity", 2))
+                };
+                self.field.done = Some((id, text));
+                None
+            }
+            Err(e) => Some(e),
+        }
     }
 
     /// Stops the running calculations, or starts those again that were stopped.
@@ -284,13 +349,44 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     room_form(ui, &mut l, e.height);
     ui.separator();
     room_result(ui, &now, st.results.get(id));
+    ui.separator();
+    let arrange = field_form(session, st, ui, id);
     st.edit = (l != now).then(|| Edit::Room(id, l.clone()));
+    let mut error = None;
     // A field being dragged writes when it is let go.
-    if l == now || ui.ctx().egui_is_using_pointer() {
-        return None;
+    if l != now && !ui.ctx().egui_is_using_pointer() {
+        st.edit = None;
+        error = run(session, plugins, "set_room_lighting", room_args(&name, &now, &l)).err();
     }
-    st.edit = None;
-    run(session, plugins, "set_room_lighting", room_args(&name, &now, &l)).err()
+    if arrange && error.is_none() {
+        error = st.arrange(session, plugins);
+    }
+    error
+}
+
+/// What a field of luminaires is made of in room `id`, and the button that arranges it;
+/// true when it was pressed.
+fn field_form(session: &Session, st: &mut LightingPanes, ui: &mut egui::Ui, id: u64) -> bool {
+    ui.strong(tr("Field of luminaires"));
+    let chosen = st.field_part(session);
+    let parts: Vec<(String, String)> = st.field_parts(session).to_vec();
+    let Some(chosen) = chosen else {
+        ui.label(RichText::new(tr("No luminaire for the ceiling with a light distribution or a luminous flux is known")).weak());
+        return false;
+    };
+    egui::ComboBox::from_id_salt("lighting_field_part").selected_text(&chosen).width(230.0).show_ui(ui, |ui| {
+        for (number, description) in &parts {
+            if ui.selectable_label(*number == chosen, number).on_hover_text(description).clicked() {
+                st.field.part = number.clone();
+            }
+        }
+    });
+    ui.checkbox(&mut st.field.keep, tr("Keep the luminaires on the ceiling")).on_hover_text(tr("They stay and shine with the field; otherwise the field takes their place"));
+    let pressed = ui.button(tr("Arrange")).on_hover_text(tr("Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room")).clicked();
+    if let Some((_, text)) = st.field.done.as_ref().filter(|d| d.0 == id) {
+        ui.label(RichText::new(text).weak());
+    }
+    pressed
 }
 
 fn luminaire_form(ui: &mut egui::Ui, v: &mut Placing, lum: &lighting::Luminaire, height: f32) {

@@ -302,6 +302,7 @@ Arc	Bogen	Arc	Arco
 Archive and version	Archiv und Version	Archive et version	Archivo y versión
 Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyecto…
 Arms	Arme	Bras	Brazos
+Arrange	Anordnen	Disposer	Distribuir
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
@@ -1187,6 +1188,7 @@ Field	Feld	Champ	Campo
 Field (name, description, company, creator, date, revision) or project property	Feld (name, description, company, creator, date, revision) oder Projekteigenschaft	Champ (name, description, company, creator, date, revision) ou propriété de projet	Campo (name, description, company, creator, date, revision) o propiedad de proyecto
 Field cables	Feldkabel	Câbles de terrain	Cables de campo
 Field length	Feldlänge	Longueur sur site	Longitud en campo
+Field of luminaires	Leuchtenfeld	Champ de luminaires	Campo de luminarias
 Field widths and rows of meter and distribution cabinets	Feldbreiten und Reihen von Zähler- und Verteilerschränken	Colonnes et rangées des armoires de comptage et de distribution	Columnas y filas de los armarios de contadores y de distribución
 Field; tech:<name> for tech data of parts, prop:<name> for project properties	Feld; tech:<Name> für technische Daten von Artikeln, prop:<Name> für Projekteigenschaften	Champ ; tech:<nom> pour les données techniques des articles, prop:<nom> pour les propriétés du projet	Campo; tech:<nombre> para datos técnicos de artículos, prop:<nombre> para propiedades del proyecto
 Fields	Felder	Colonnes	Columnas
@@ -1584,6 +1586,7 @@ Keep on this page	Auf dieser Seite behalten	Conserver sur cette page	Mantener en
 Keep sub-pages (3.a, 3.1) with the page before	Unterseiten (3.a, 3.1) bei der vorherigen Seite lassen	Garder les sous-pages (3.a, 3.1) avec la page précédente	Mantener las subpáginas (3.a, 3.1) con la página anterior
 Keep the degree of protection	Schutzart erhalten	Conserver l'indice de protection	Mantener el grado de protección
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Schlüssel in der Anmeldeinformationsverwaltung des Systems behalten; sonst gilt er, bis der Editor schließt	Conserver la clé dans le gestionnaire d'identifiants du système ; sinon elle est valable jusqu'à la fermeture de l'éditeur	Conservar la clave en el almacén de credenciales del sistema; si no, dura hasta que se cierre el editor
+Keep the luminaires on the ceiling	Leuchten an der Decke behalten	Conserver les luminaires au plafond	Conservar las luminarias del techo
 Keep this route when recalculating, as long as it is still possible	Diese Verlegung beim Neuberechnen beibehalten, solange sie möglich ist	Conserver ce tracé lors du recalcul tant qu'il reste possible	Mantener este recorrido al recalcular mientras siga siendo posible
 Keep working on a local copy	Mit einer lokalen Kopie weiterarbeiten	Continuer sur une copie locale	Seguir trabajando en una copia local
 Keeps the page where it is: cross references and jumps from the navigators open their target in a second page	Hält die Seite fest: Querverweise und Sprünge aus den Navigatoren öffnen ihr Ziel in einer zweiten Seite	Garde la page telle quelle : les renvois et les sauts depuis les navigateurs ouvrent leur cible dans une deuxième page	Mantiene la página donde está: las referencias cruzadas y los saltos desde los navegadores abren su destino en una segunda página
@@ -1727,6 +1730,8 @@ Lowest: the highest open-circuit voltage	Niedrigste: die höchste Leerlaufspannu
 Luminaires	Leuchten	Luminaires	Luminarias
 Luminaires that shine, and those that stay dark for lack of data	Leuchten, die leuchten, und solche, die mangels Daten dunkel bleiben	Luminaires qui éclairent, et ceux qui restent éteints faute de données	Luminarias que alumbran y las que permanecen apagadas por falta de datos
 Luminaires without a light distribution and without a luminous flux stay dark: {}	Leuchten ohne Lichtverteilung und ohne Lichtstrom bleiben dunkel: {}	Les luminaires sans distribution lumineuse ni flux lumineux restent éteints : {}	Las luminarias sin distribución luminosa ni flujo luminoso permanecen apagadas: {}
+Luminaires: {} ({} × {}), {} lx on average, but the uniformity is only {}	Leuchten: {} ({} × {}), {} lx im Mittel, aber die Gleichmäßigkeit beträgt nur {}	Luminaires : {} ({} × {}), {} lx en moyenne, mais l'uniformité n'est que de {}	Luminarias: {} ({} × {}), {} lx de media, pero la uniformidad es solo de {}
+Luminaires: {} ({} × {}), {} lx on average, uniformity {}	Leuchten: {} ({} × {}), {} lx im Mittel, Gleichmäßigkeit {}	Luminaires : {} ({} × {}), {} lx en moyenne, uniformité {}	Luminarias: {} ({} × {}), {} lx de media, uniformidad {}
 Luminous flux	Lichtstrom	Flux lumineux	Flujo luminoso
 Macro boxes	Makrokästen	Boîtes de macro	Cajas de macro
 Macro boxes ({})	Makrokästen ({})	Boîtes de macro ({})	Cajas de macro ({})
@@ -1994,6 +1999,7 @@ No jump: plain crossing, connections have dots	Kein Sprung: einfache Kreuzung, V
 No light	Kein Licht	Pas de lumière	Sin luz
 No local recovery copy of these changes has been written yet	Von diesen Änderungen wurde noch keine lokale Wiederherstellungskopie geschrieben	Aucune copie de récupération locale de ces modifications n'a encore été écrite	Aún no se ha escrito ninguna copia de recuperación local de estos cambios
 No longer reported	Wird nicht mehr gemeldet	N'est plus signalé	Ya no se notifica
+No luminaire for the ceiling with a light distribution or a luminous flux is known	Es ist keine Deckenleuchte mit Lichtverteilung oder Lichtstrom bekannt	Aucun luminaire de plafond avec une distribution lumineuse ou un flux lumineux n'est connu	No se conoce ninguna luminaria de techo con distribución luminosa o flujo luminoso
 No macros yet. Select items in a schematic and save them as a macro.	Noch keine Makros. Wählen Sie Elemente in einem Schaltplan und speichern Sie sie als Makro.	Aucune macro pour l'instant. Sélectionnez des éléments dans un schéma et enregistrez-les comme macro.	Aún no hay macros. Selecciona elementos en un esquema y guárdalos como macro.
 No modules: plug in PLC cards of the schematic.	Keine Baugruppen: Stecken Sie SPS-Karten des Schaltplans.	Aucun module : insérez des cartes automate du schéma.	No hay módulos: inserte tarjetas PLC del esquema.
 No numbers for	Keine Nummern für	Pas de numéros pour	Sin números para
@@ -2327,6 +2333,7 @@ Permissible power loss	Zulässige Verlustleistung	Puissance dissipée admissible
 Persistent sign-in is available on Windows. Browser and other desktop sessions stay signed in only while the app is open.	Dauerhaftes Anmelden ist unter Windows verfügbar. Im Browser und auf anderen Desktop-Systemen bleibt die Anmeldung nur bestehen, solange die Anwendung geöffnet ist.	La connexion persistante est disponible sous Windows. Dans le navigateur et sur les autres systèmes de bureau, la connexion reste active uniquement tant que l'application est ouverte.	El inicio de sesión persistente está disponible en Windows. En el navegador y en otros sistemas de escritorio, la sesión solo permanece iniciada mientras la aplicación está abierta.
 Pick	Wählen	Choisir	Elegir
 Pick a part in the list.	Einen Artikel in der Liste wählen.	Choisir un article dans la liste.	Elija un artículo de la lista.
+Pick a room in the lighting view first	Wählen Sie zuerst einen Raum in der Beleuchtungsansicht	Choisissez d'abord une salle dans la vue d'éclairage	Elija primero una sala en la vista de iluminación
 Pick a room or a luminaire in the lighting view	Wählen Sie in der Beleuchtungsansicht einen Raum oder eine Leuchte	Choisissez une salle ou un luminaire dans la vue d'éclairage	Elija una sala o una luminaria en la vista de iluminación
 Picture of	Bild von	Image de	Imagen de
 Pie of a circle: centre, start point and end point	Kreissektor: Mittelpunkt, Startpunkt und Endpunkt	Secteur de cercle : centre, point de départ et point d'arrivée	Sector circular: centro, punto inicial y punto final
@@ -2509,11 +2516,13 @@ Put the pane back into the main window	Den Bereich wieder im Hauptfenster andock
 Put the pane back into the workspace	Das Fenster wieder im Arbeitsbereich andocken	Remettre le panneau dans l'espace de travail	Volver a acoplar el panel en el espacio de trabajo
 Put under the level	Unter die Ebene legen	Placer sous le niveau	Colocar bajo el nivel
 Puts a pane hidden to an edge back into the workspace	Setzt ein an den Rand ausgeblendetes Fenster wieder in den Arbeitsbereich	Remet dans l'espace de travail un panneau masqué sur un bord	Vuelve a poner en el espacio de trabajo un panel oculto en un borde
+Puts a regular field of the luminaire chosen in the pane Lighting data on the ceiling of the room picked: the smallest one that reaches the required illuminance	Setzt ein regelmäßiges Feld der im Fenster Beleuchtungsdaten gewählten Leuchte an die Decke des gewählten Raums: das kleinste, das die geforderte Beleuchtungsstärke erreicht	Place au plafond de la salle choisie un champ régulier du luminaire choisi dans le volet Données d'éclairage : le plus petit qui atteint l'éclairement requis	Coloca en el techo de la sala elegida un campo regular de la luminaria elegida en el panel Datos de iluminación: el más pequeño que alcanza la iluminancia requerida
 Puts every device of the simulation back to rest and its time to zero	Setzt jedes Betriebsmittel der Simulation in den Ruhezustand und ihre Zeit auf null zurück	Remet chaque appareil de la simulation au repos et son temps à zéro	Devuelve cada dispositivo de la simulación al reposo y su tiempo a cero
 Puts the DXF / DWG drawing of another trade under the page, linked to its file and placed by its origin at the page's scale; its elements cannot be edited	Legt die DXF- / DWG-Zeichnung eines anderen Gewerks unter die Seite, mit ihrer Datei verknüpft und an ihrem Ursprung im Maßstab der Seite platziert; ihre Elemente lassen sich nicht bearbeiten	Place le dessin DXF / DWG d'un autre corps de métier sous la page, lié à son fichier et placé par son origine à l'échelle de la page ; ses éléments ne sont pas modifiables	Coloca el dibujo DXF / DWG de otro oficio bajo la página, vinculado a su archivo y colocado por su origen a la escala de la página; sus elementos no se pueden editar
 Puts the page back into the main window	Legt die Seite zurück ins Hauptfenster	Remet la page dans la fenêtre principale	Devuelve la página a la ventana principal
 Puts the panes of this workspace back at their default places and closes its floating panes	Setzt die Fenster dieses Arbeitsbereichs an ihre Standardplätze zurück und schließt seine schwebenden Fenster	Remet les panneaux de cet espace de travail à leur place par défaut et ferme ses panneaux flottants	Devuelve los paneles de este espacio de trabajo a su lugar predeterminado y cierra sus paneles flotantes
 Puts the project into the folder it was opened from	Legt das Projekt in dem Ordner ab, aus dem es geöffnet wurde	Place le projet dans le dossier d'où il a été ouvert	Coloca el proyecto en la carpeta desde la que se abrió
+Puts the smallest regular field of this luminaire that reaches the required illuminance on the ceiling of the room	Setzt das kleinste regelmäßige Feld dieser Leuchte, das die geforderte Beleuchtungsstärke erreicht, an die Decke des Raums	Place au plafond de la salle le plus petit champ régulier de ce luminaire qui atteint l'éclairement requis	Coloca en el techo de la sala el campo regular más pequeño de esta luminaria que alcanza la iluminancia requerida
 Quick guide	Kurzanleitung	Guide rapide	Guía rápida
 Quick guide, tutorial and shortcuts; F1 opens the help of the pane in use	Kurzanleitung, Tutorial und Tastenkürzel; F1 öffnet die Hilfe des verwendeten Bereichs	Guide rapide, tutoriel et raccourcis ; F1 ouvre l'aide du volet utilisé	Guía rápida, tutorial y atajos; F1 abre la ayuda del panel en uso
 Quit	Beenden	Quitter	Salir
@@ -3475,6 +3484,7 @@ There are several segments {}: rename one of them	Es gibt mehrere Segmente {}: b
 There is nothing to import	Es gibt nichts zu importieren	Il n'y a rien à importer	No hay nada que importar
 These options came along without their configurator condition, which the target does not have or does not meet: {}	Diese Optionen kamen ohne ihre Konfiguratorbedingung mit, die das Ziel nicht hat oder nicht erfüllt: {}	Ces options ont été reprises sans leur condition de configurateur, que la cible n'a pas ou ne remplit pas : {}	Estas opciones se copiaron sin su condición del configurador, que el destino no tiene o no cumple: {}
 These settings are edited in their panes:	Diese Einstellungen werden in ihren Fenstern bearbeitet:	Ces paramètres se modifient dans leurs panneaux :	Estos ajustes se editan en sus paneles:
+They stay and shine with the field; otherwise the field takes their place	Sie bleiben und leuchten mit dem Feld; sonst tritt das Feld an ihre Stelle	Ils restent et éclairent avec le champ ; sinon le champ prend leur place	Permanecen e iluminan junto con el campo; si no, el campo ocupa su lugar
 Thickness	Dicke	Épaisseur	Grosor
 Thinner air needs more air flow	Dünnere Luft braucht mehr Luftvolumenstrom	Un air plus rare demande plus de débit d'air	El aire más enrarecido necesita más caudal de aire
 This change would edit the released pages {}.	Diese Änderung würde die freigegebenen Seiten {} ändern.	Cette modification changerait les pages libérées {}.	Este cambio modificaría las páginas liberadas {}.
