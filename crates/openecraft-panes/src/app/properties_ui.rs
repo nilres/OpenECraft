@@ -993,6 +993,7 @@ fn origin_hint(origin: Origin) -> Option<String> {
     Some(match origin {
         Origin::FunctionDefinition => tr("From the function definition").into(),
         Origin::Part => tr("From the part data").into(),
+        Origin::Region => tr("From a region that contains it").into(),
         Origin::Project => tr("Set for the project").into(),
         Origin::User => level(SettingLevel::User),
         Origin::Workstation => level(SettingLevel::Workstation),

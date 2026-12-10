@@ -65,3 +65,58 @@ fn origin_text_names_the_level() {
         assert_eq!(origin_text(SettingLevel::Default), "From: Program default");
     });
 }
+
+fn project(session: &crate::session::Session) -> openecraft_core::model::Project {
+    openecraft_core::model::Project::clone(&session.prj)
+}
+
+#[test]
+fn drawing_the_project_tools_twice_writes_nothing() {
+    for plugin_on in [true, false] {
+        let ctx = Context::default();
+        let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+        app.plugins.set_enabled("management", plugin_on);
+        app.settings.open_at(Node::ProjectTools);
+        let (rev, writes, before) = (app.session.history.rev, app.session.prj.writes(), project(&app.session));
+        for n in 0..2 {
+            let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, egui::vec2(1280.0, 900.0))), time: Some(f64::from(n) * 0.1), ..Default::default() };
+            ctx.run_ui(input, |ui| app.settings_window(ui.ctx())).drop_without_applying_deltas();
+        }
+        assert_eq!((app.session.history.rev, app.session.prj.writes(), app.session.has_open_ops()), (rev, writes, false), "plugin on: {plugin_on}");
+        assert_eq!(project(&app.session), before);
+        assert_eq!(accept_properties_on(&app.plugins), plugin_on);
+    }
+}
+
+#[test]
+fn the_choice_for_macro_properties_is_one_step_of_the_command_with_exact_undo_and_redo() {
+    use openecraft_core::properties::AcceptProperties;
+    let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    let mut session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    for accept in [AcceptProperties::Always, AcceptProperties::Never] {
+        let (before, rev) = (project(&session), session.history.rev);
+        assert_ne!(session.prj.accept_properties_from_macros, accept);
+        set_accept_properties(&mut session, &plugins, accept).unwrap();
+        assert_eq!(session.prj.accept_properties_from_macros, accept);
+        assert_eq!(session.history.rev, rev + 1, "one undo step");
+        assert_eq!(session.history.log().entries().last().unwrap().txn.command, "set_accept_properties_from_macros");
+        let after = project(&session);
+        session.undo();
+        assert_eq!(project(&session), before);
+        session.redo();
+        assert_eq!(project(&session), after);
+    }
+}
+
+#[test]
+fn the_choice_with_the_management_plugin_switched_off_is_refused_and_changes_nothing() {
+    let mut plugins = openecraft_api::Plugins::new(Vec::<String>::new());
+    plugins.set_enabled("management", false);
+    assert!(!accept_properties_on(&plugins));
+    let mut session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    let (before, rev, writes) = (project(&session), session.history.rev, session.prj.writes());
+    let accept = openecraft_core::properties::AcceptProperties::Never;
+    assert_ne!(session.prj.accept_properties_from_macros, accept);
+    assert!(set_accept_properties(&mut session, &plugins, accept).is_err());
+    assert_eq!((project(&session), session.history.rev, session.prj.writes()), (before, rev, writes));
+}

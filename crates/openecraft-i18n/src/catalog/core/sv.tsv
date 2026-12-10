@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revisioner, granskning och ändringsbegäranden
 8 · Control cabinets in a line-up	8 · Apparatskåp i rad
 9 · Electrical room	9 · Elrum
+A corner of the region is no finite number	Ett hörn i området är inget ändligt tal
+A corner of the region lies more than {} mm from the origin	Ett hörn av området ligger mer än {} mm från origo
 A device tag must not be empty	En apparatbeteckning får inte vara tom
 A harness or a cable accessory shows a tag other than the name of its device	En kabelstam eller ett kabeltillbehör visar en annan beteckning än namnet på sin apparat
 A let line is a variable, not an element	En let-rad är en variabel, inte ett element
@@ -30,6 +32,9 @@ A name expected instead of {}	Ett namn förväntas i stället för {}
 A pipe run turns at right angles	En rörgata svänger i räta vinklar
 A plot boundary has at least three corners	En tomtgräns har minst tre hörn
 A port cannot be connected to itself	En port kan inte anslutas till sig själv
+A region cannot belong to a model option	Ett område kan inte höra till ett modellalternativ
+A region has at most {} corners	Ett område har högst {} hörn
+A region needs at least 3 corners	Ett område behöver minst 3 hörn
 A room goes before or after another room	Ett rum flyttas före eller efter ett annat rum
 A room needs at least four walls	Ett rum behöver minst fyra väggar
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	En sparning av projektet avbröts innan den var klar. Öppna projektet en gång i skrivbordsprogrammet, som slutför sparningen, och öppna det sedan här igen.
@@ -83,6 +88,7 @@ Ammeter	Amperemeter
 Ammeter, reactive current	Amperemeter, reaktiv ström
 Ampere	Ampere
 Ampere-hour meter	Amperetimmätare
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	Ett ID för klient {}, som saknar filen {} ({} ID:n för denna klient i filerna)
 An address expected instead of {}	En adress förväntas i stället för {}
 An enclosure or panel item shows a tag other than the name of its device	En kapsling eller ett layoutobjekt visar en annan beteckning än namnet på sin apparat
 An option cannot hide all pages	Ett alternativ kan inte dölja alla sidor
@@ -213,6 +219,7 @@ Cam profile switch NC	Kurvbrytare, brytande
 Cam profile switch NO	Kurvbrytare, slutande
 Cam switch NC	Kambrytare, brytande
 Cam switch NO	Kambrytare, slutande
+Cannot be read at this line	Kan inte läsas på den här raden
 Cannot delete {}: {}	Det går inte att ta bort {}: {}
 Cannot read the DWG file: {}	Det går inte att läsa DWG-filen: {}
 Cannot read the position switch: {}	Det går inte att läsa lägesbrytaren: {}
@@ -277,6 +284,7 @@ Clutch (electromagnetic)	Koppling (elektromagnetisk)
 Coil and timing	Spole och tidsförlopp
 Coil voltage type	Typ av spolspänning
 Coils / Relays	Spolar / reläer
+Coils and contacts	Spolar och kontakter
 Coils, valves, lamps, heaters and motors	Spolar, ventiler, lampor, värmare och motorer
 Collision	Kollision
 Column Segment is missing	Kolumnen Segment saknas
@@ -354,6 +362,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -411,6 +421,7 @@ Data sheet	Datablad
 Date of the approval of the last revision	Datum för godkännandet av den senaste revisionen
 Date of the last revision	Datum för den senaste revisionen
 Default {} ({})	Standard {} ({})
+Definition	Definition
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -484,6 +495,7 @@ Document number	Dokumentnummer
 Document reference	Dokumentreferens
 Documentation language	Dokumentationsspråk
 Does not match	Matchar inte
+Does not parse as JSON: {}	Är inte giltig JSON: {}
 Door (front view)	Dörr (frontvy)
 Door and walls	Dörr och väggar
 Door handle and document holder	Dörrhandtag och ritningsficka
@@ -566,10 +578,14 @@ Energy	Energi
 Energy limitation class	Energibegränsningsklass
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
+Entire project	Hela projektet
+Entire project without reports	Hela projektet utan rapporter
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Skyddsjordledare måste vara gröna (NFPA 79, 13.2.2)
+Every page and all data of the project	Alla sidor och alla data i projektet
+Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
 Excel workbook	Excel-arbetsbok
 Exhaust {} open to the atmosphere (no silencer)	Avluft {} öppen mot atmosfären (ingen ljuddämpare)
 Explosion protection marking	Ex-märkning
@@ -736,6 +752,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: f
 Harnesses and cable accessories bound to the device of their tag	Kabelstammar och kabeltillbehör bundna till apparaten för sin beteckning
 Harnesses in 3D (SolidCraft)	Kabelstammar i 3D (SolidCraft)
 Hazardous area zone	Ex-zon
+Header data and interactive pages	Huvuddata och interaktiva sidor
+Header data only	Endast huvuddata
 Heat exchanger	Värmeväxlare
 Heater	Värmare
 Heating (W)	Värme (W)
@@ -753,6 +771,7 @@ Hinged right, opens outwards	Gångjärn till höger, öppnas utåt
 Hip roof	Valmat tak
 Hold-up time	Hålltid vid nätbortfall
 Holding power	Hålleffekt
+Holds both sides of a merge conflict of git	Innehåller båda sidorna av en sammanslagningskonflikt i git
 Horizontal, above the floor	Horisontell, över golvet
 Horizontal, below the ceiling	Horisontell, under taket
 Horn (NFPA)	Signalhorn (NFPA)
@@ -829,6 +848,7 @@ Inspection and test report: data	Besiktnings- och provningsprotokoll: data
 Inspection and test report: summary	Besiktnings- och provningsprotokoll: sammanfattning
 Installation altitude	Installationshöjd
 Installation date	Installationsdatum
+Installation device	Installationsapparat
 Installation devices	Installationsapparater
 Installation method	Förläggningssätt
 Installation of {}	Installation av {}
@@ -858,6 +878,7 @@ Invalid property key: {}	Ogiltig egenskapsnyckel: {}
 Inverter / charger	Växelriktare / laddare
 Inverter DC/AC	Växelriktare DC/AC
 Inverter, DC/DC converter, charge controller	Växelriktare, DC/DC-omvandlare, laddregulator
+Is UTF-16: save the file as UTF-8	Är UTF-16: spara filen som UTF-8
 Isolating and switching devices in the right places	Frånskiljande och manöverdon på rätt platser
 Item	Objekt
 Item ID	Artikel-ID
@@ -1004,6 +1025,7 @@ Measuring range start	Mätområdets början
 Measuring transducer	Mätomvandlare
 Mechanical data	Mekaniska data
 Mechanical endurance (operating cycles)	Mekanisk livslängd (kopplingscykler)
+Mechanics and panel layout	Mekanik och skåplayout
 Medium temperature range	Medietemperaturområde
 Medium voltage	Mellanspänning
 Medium voltage switchgear	Mellanspänningsställverk
@@ -1068,6 +1090,7 @@ Motor starter star-delta	Motorstartare Y/D-start
 Motor, electronically commutated (brushless DC)	Motor, elektroniskt kommuterad (borstlös DC)
 Motors	Motorer
 Motors / Loads	Motorer / laster
+Motors and drives	Motorer och drivenheter
 Mounting arrangement	Monteringsform
 Mounting clearance	Monteringsavstånd
 Mounting diameter	Monteringsdiameter
@@ -1109,6 +1132,12 @@ NO contact, on-delay KT (GOST)	Slutande kontakt, tillslagsfördröjd KT (GOST)
 NO contact, on-delay TLR (JIS)	Slutande kontakt, tillslagsfördröjd TLR (JIS)
 NO contact, timed closing (NFPA)	Slutande kontakt, tidsfördröjd slutning (NFPA)
 Nailboard {}	Spikbräde {}
+Names building level {}, which the files do not have	Nämner våningen {}, som filerna inte har
+Names enclosure {}, which the files do not have	Nämner kapslingen {}, som filerna inte har
+Names panel item {}, which the files do not have	Nämner skåpsdelen {}, som filerna inte har
+Names section {}, which the files do not have	Nämner avsnittet {}, som filerna inte har
+Names structure identifier row {}, which the files do not have	Nämner rad {} i strukturbeteckningarna, som filerna inte har
+Names {}, which the files do not have	Nämner {}, som filerna inte har
 Network (m)	Nät (m)
 Neutral (N)	Neutralledare (N)
 Neutral and protective conductors identified	Neutral- och skyddsledare märkta
@@ -1168,6 +1197,7 @@ Not actuated	Opåverkad
 Not an Excel workbook (.xlsx)	Inte en Excel-arbetsbok (.xlsx)
 Not connected	Inte ansluten
 Not in the single-line diagram	Inte i enlinjeschemat
+Not of the form the reader takes: {}	Inte i den form som läsaren tar emot: {}
 Number of NC contacts	Antal brytande kontakter
 Number of NO contacts	Antal slutande kontakter
 Number of changeover contacts	Antal växlande kontakter
@@ -1288,7 +1318,6 @@ Page / column (3.4.1)	Sida / kolumn (3.4.1)
 Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
-Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
 Page number	Sidnummer
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
@@ -1299,6 +1328,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sidan {}
 Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sida {}: en strukturbeteckning för sidan, en strukturruta eller ett område anger rad {}, som saknas i filen: ange den igen
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
 Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
@@ -1316,6 +1346,7 @@ Panel layout in 3D (glTF)	Skåplayout i 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Skåplayout i 3D för FreeCAD (makro)
 Panel layout settings	Inställningar för skåplayout
 Panel legend	Teckenförklaring för skåp
+Paper size	Pappersformat
 Parallel to the roof on roof hooks	Parallellt med taket på takkrokar
 Part accessories	Artikeltillbehör
 Part description	Artikelbeskrivning
@@ -1456,6 +1487,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaper, inställningar, formulär, symboler och artiklar; en tom sida, inga apparater eller kablar
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
@@ -1537,6 +1569,14 @@ Redline	Redline
 Redundancy	Redundans
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referensritning (namn eller id): sidan som har den i sina koordinater, för att den andra disciplinen ska ta in den som extern referens
 Reference to another page	Hänvisning till en annan sida
+Region	Område
+Region {} and structure box {} on page {} overlap without one lying inside the other	Området {} och strukturrutan {} på sidan {} överlappar utan att den ena ligger i den andra
+Region {} on page {} encloses no area	Området {} på sidan {} omsluter ingen yta
+Region {} on page {} has a corner more than {} mm from the origin	Området {} på sidan {} har ett hörn mer än {} mm från origo
+Region {} on page {} has a corner that is no finite number	Området {} på sidan {} har ett hörn som inte är ett ändligt tal
+Region {} on page {} has fewer than 3 corners	Området {} på sidan {} har färre än 3 hörn
+Region {} on page {} has more than {} corners	Området {} på sidan {} har mer än {} hörn
+Regions {} and {} on page {} overlap without one lying inside the other	Områdena {} och {} på sidan {} överlappar utan att det ena ligger i det andra
 Relay / contactor coil	Relä- / kontaktorspole
 Relay coil (NFPA)	Reläspole (NFPA)
 Relay coil K (GOST)	Reläspole K (GOST)
@@ -1560,6 +1600,8 @@ Remote I/O {} has no controller	Distribuerad I/O {} har ingen styrenhet
 Reopen the last project at start	Öppna det senaste projektet igen vid start
 Replace needs the text to find	Ersätt behöver texten som ska sökas
 Replacement part number	Artikelnummer för ersättningsartikel
+Report form	Rapportformulär
+Report kind	Rapporttyp
 Report pages	Rapportsidor
 Report {} is not available: the plugin that provides it is not loaded	Rapporten {} är inte tillgänglig: insticksprogrammet som tillhandahåller den är inte inläst
 Residual current device	Jordfelsbrytare
@@ -1767,6 +1809,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Startdatum
 Starting current ratio	Startströmsförhållande
 Starting torque	Startmoment
+Starts with a byte order mark: save the file as UTF-8 without one	Börjar med en byteordningsmarkering: spara filen som UTF-8 utan den
 State of the project: draft, in review, approved, released	Projektets status: utkast, under granskning, godkänd, släppt
 Station 10: feeding	Station 10: inmatning
 Station 20: assembly	Station 20: montering
@@ -1797,6 +1840,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struk
 Structure identifiers	Strukturbeteckningar
 Structure overview	Strukturöversikt
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Underklasser i utgåvan från 2009: -KF1 relä, -QA1 kontaktor, -SF1 tryckknapp
+Subgroup	Undergrupp
 Subnet mask	Nätmask
 Subproject {} is already out	Delprojekt {} är redan utlyft
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeras externt (sedan {})
@@ -1878,6 +1922,7 @@ Texts of symbols that show a parameter of the placed symbol	Texter i symboler so
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makrot {} kommer från standarden {}: för att ändra projektets eget, ta bort det från standarden eller ta bort standarden ur listan
 The DXF file contains nothing that can be imported	DXF-filen innehåller inget som kan importeras
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet innehåller inga apparater från OpenECraft (objekt med egenskapen OEC_Tag)
+The ID {} ({}) is used more than once	ID {} ({}) används mer än en gång
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket innehåller inga symboler
 The PDF has no pages that can be read	PDF-filen har inga sidor som kan läsas
 The PLC has no input or output {}	PLC:n har ingen ingång eller utgång {}
@@ -1910,6 +1955,7 @@ The embedded copy of the reference drawing is damaged	Referensritningens inbädd
 The embedded document {} is damaged	Det inbäddade dokumentet {} är skadat
 The file is damaged or not a project of Elektroplanung	Filen är skadad eller inget projekt från Elektroplanung
 The file is empty	Filen är tom
+The file is named after client {}, which has no file {}	Filen är namngiven efter klient {}, som saknar filen {}
 The first column must be Key	Den första kolumnen måste vara Key
 The first value of a variable has to be a constant	Startvärdet för en variabel måste vara en konstant
 The folder {} already holds the project {}: a split project needs a folder of its own	Mappen {} innehåller redan projektet {}: ett delat projekt behöver en egen mapp
@@ -1919,6 +1965,8 @@ The formula ends too early	Formeln slutar för tidigt
 The function definition needs a key and a name	Funktionsdefinitionen behöver en nyckel och ett namn
 The index of the project names no file layout: it was not written by OpenECraft	Projektets index anger ingen fillayout: det har inte skrivits av OpenECraft
 The item is no frame in an opening of a side wall	Elementet är ingen ram i en öppning i en sidovägg
+The key {} is no ID of the form client.counter	Nyckeln {} är inget ID av formen client.counter
+The key {} is written more than once	Nyckeln {} står mer än en gång
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Typen av de apparater som ritats som {} i planritningar: de står i sina rum som apparatanslutningsdosor
 The last page cannot be deleted	Den sista sidan kan inte tas bort
 The letter code scheme needs a name	Schemat för bokstavskoder behöver ett namn
@@ -1932,27 +1980,40 @@ The next free id is already in use	Nästa lediga ID används redan
 The operation journal cannot be written ({}): {}	Operationsjournalen kan inte skrivas ({}): {}
 The operation journal stopped: its lines are not written	Operationsjournalen har stoppats: dess rader skrivs inte
 The option needs a name	Alternativet behöver ett namn
+The outline of region {} on page {} crosses itself	Konturen av området {} på sidan {} korsar sig själv
+The outline of the region crosses itself	Områdets kontur korsar sig själv
+The outline of the region encloses no area	Områdets kontur omsluter ingen yta
+The page has no ID	Sidan har inget ID
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sidmallen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The page {} belongs in {}	Sidan {} hör hemma i {}
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
+The part {} belongs in {}	Artikeln {} hör hemma i {}
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
 The plot boundary encloses no area	Tomtgränsen omsluter ingen yta
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Tomtgränsen är ingen polygon: den korsar sig själv eller har färre än tre hörn
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Ritningsramen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstilstabellen kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
 The project cannot be written as files: {}	Projektet kan inte skrivas som filer: {}
+The project does not open: {}	Projektet går inte att öppna: {}
 The project file {} is missing	Projektfilen {} saknas
 The project folder holds a backup of {}: {}	Projektmappen innehåller en säkerhetskopia från {}: {}
 The project folder is too large for the daily backup (more than {} MB)	Projektmappen är för stor för den dagliga säkerhetskopian (mer än {} MB)
 The project has no panel layout	Projektet har ingen skåplayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
+The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
+The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
+The project name must not start with a dot	Projektnamnet får inte börja med en punkt
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	Pumpstationen inbyggd i två sammanbyggda golvskåp: skensystem, skenor och kabelkanaler, dörrapparater och handtag, filterfläkt, belysning, PE-skena, kabelförskruvningar, en kabelgenomföring, klimatberäkning, kanalfyllnad och 3D-dragning.
+The record of the key {} has the ID {}	Posten för nyckeln {} har ID {}
+The record {} belongs in {}	Posten {} hör hemma i {}
 The reference drawing has no scale	Referensritningen har ingen skala
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	Reläkretsen från nivå 2 inbyggd i ett skåp med två monteringsnivåer: dvärgbrytare och plintrad på monteringsplåten, reläet på en plåt på distanser framför den med egen monteringsskena och kabelkanal, tryckknappar och lampor i dörren; ledarna mellan de två nivåerna dras i 3D runt plåten och ger sina längder, plåten har sin egen borrbild och dess distanser borras i monteringsplåten.
 The result of a format needs at least one part	Resultatet av ett format behöver minst en del
@@ -2022,6 +2083,7 @@ Total price	Totalpris
 Total weight	Total vikt
 Touch sensor, 2-wire	Beröringsgivare, 2-tråds
 Touch sensor, 3-wire	Beröringsgivare, 3-tråds
+Trade	Fackområde
 Transformation ratio	Omsättning
 Transformer (single-line)	Transformator (enlinje)
 Transformer 1	Transformator 1
@@ -2078,6 +2140,7 @@ Unexpected {}	Oväntat: {}
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
 Unknown job {}	Okänd order {}
@@ -2303,6 +2366,7 @@ yellow	gul
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
 {} duplicate ids renumbered	{} dubblerade ID:n omnumrerade
+{} exists already: nothing was written over	{} finns redan: ingenting skrevs över
 {} expected at the end of the program	{} förväntas i slutet av programmet
 {} expected instead of {}	{} förväntas i stället för {}
 {} fits none of the parts of {}	{} passar inte till någon artikel i {}
@@ -2327,13 +2391,16 @@ yellow	gul
 {} is a built-in property	{} är en inbyggd egenskap
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
+{} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} är en inställning för den här datorn: ange den under Inställningar › Vid start eller med set_setting_level
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}
 {} is declared twice	{} är deklarerad två gånger
 {} is defined twice	{} är definierad två gånger
+{} is inside the region {} but has another structure	{} ligger i området {} men har en annan struktur
 {} is neither the protective device nor a device of the circuit of {}	{} är varken skyddsdonet eller en apparat i gruppen för {}
+{} is no ID: an ID is a whole number of a client and a counter	{} är inget ID: ett ID är ett heltal av en klient och en räknare
 {} is no cabinet: only cabinets have mounting planes	{} är inget skåp: bara skåp har monteringsplan
 {} is no valid name: letters, digits and _, not starting with a digit	{} är inget giltigt namn: bokstäver, siffror och _, får inte börja med en siffra
 {} is not a busbar machine	{} är inte en skenbearbetningsmaskin
@@ -2354,8 +2421,9 @@ yellow	gul
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} är selektiv mot {} endast upp till {} A (kortslutningsström {} A)
 {} is used already	{} används redan
 {} is used before it is defined	{} används innan det definieras
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} behåller sin struktur: dess huvudfunktioner ligger i olika strukturrutor eller områden ({})
 {} keeps its structure: {} exists already	{} behåller sin struktur: {} finns redan
+{} lies on the common edge of the regions {} and {}, which give it different values	{} ligger på den gemensamma kanten mellan områdena {} och {}, som ger det olika värden
 {} lies outside page {}	{} ligger utanför sida {}
 {} min {} s	{} min {} s
 {} mounting marks belong to items that no longer exist	{} monteringsmarkeringar hör till objekt som inte längre finns
@@ -2368,6 +2436,7 @@ yellow	gul
 {} planned devices are not in the schematic yet	{} planerade apparater finns ännu inte i kretsschemat
 {} poles	{} poler
 {} protective devices of the mains have no breaking capacity data	{} skyddsdon i nätet saknar data om brytförmåga
+{} regions were left out: a region cannot belong to a model option	{} områden utelämnades: ett område kan inte höra till ett modellalternativ
 {} report references converted to report names	{} rapportreferenser konverterade till rapportnamn
 {} rooms, doors and devices of floor plans that found no place in the layout	{} rum, dörrar och apparater från planritningar som inte fick plats i monteringsutrymmet
 {} s	{} s

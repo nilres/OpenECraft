@@ -181,6 +181,9 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         let ink = if opts.selected.contains(&b.id) { Ink::Selected } else { b.color.map(Ink::Color).unwrap_or(Ink::Line) };
         draw_structure_box(d, b, ink);
     }
+    for r in &page.regions {
+        draw_region(d, r, if opts.selected.contains(&r.id) { Ink::Selected } else { Ink::Line });
+    }
     let dots = netlist::junctions(prj, page);
     let bent = draw_sheet_wires(d, prj, an, page, opts, &dots);
     let style = &prj.wire_settings;
@@ -202,7 +205,7 @@ pub fn draw_page_with_core_labels(d: &mut dyn Draw, prj: &Project, idx: &Index, 
         draw_junction_with(d, prj, page, j, ink, &links);
     }
     draw_wire_labels(d, prj, an, page_i, labels);
-    let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
+    let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     for s in &page.symbols {
         let Some(def) = prj.symbol(&s.sym) else { continue };
         let ink = if opts.selected.contains(&s.id) { Ink::Selected } else { opts.symbol_inks.get(&s.id).copied().unwrap_or(Ink::Line) };
@@ -366,25 +369,49 @@ pub fn draw_structure_box(d: &mut dyn Draw, b: &structure::StructureBox, ink: In
     }
 }
 
+/// Outline of a region (dash-dot) with its name and the identifiers it gives inside it at its
+/// top left ([`crate::model::region::Region::label_pos`]).
+pub fn draw_region(d: &mut dyn Draw, r: &crate::model::region::Region, ink: Ink) {
+    let n = r.polygon.len();
+    if n < 2 {
+        return;
+    }
+    for i in 0..n {
+        dash_dot(d, r.polygon[i], r.polygon[(i + 1) % n], SYMBOL_W, ink);
+    }
+    let at = r.label_pos();
+    let lines = [r.identifiers(), r.name.clone()];
+    for (i, l) in lines.iter().filter(|l| !l.is_empty()).enumerate() {
+        d.text(p(at.x, at.y + i as f32 * TAG_SIZE * 1.35), l, TAG_SIZE, Anchor::Left, VAnchor::Top, ink);
+    }
+}
+
 /// Dash-dot line (long dash, gap, dot, gap) as single strokes, so that every back end
 /// draws it alike.
 fn dash_dot(d: &mut dyn Draw, a: P, b: P, width: f32, ink: Ink) {
-    let len = a.dist(b);
-    if len <= 0.0 {
+    // One pattern is a dash and a dot with their gaps; positions are counted from the start in
+    // f64, so a long edge neither loses its steps nor loops, and an edge longer than the most
+    // patterns (a file written without the limits of the outline) is drawn solid.
+    const PATTERN: f64 = 8.8;
+    const MAX_PATTERNS: f64 = 20_000.0;
+    let len = (a.dist(b)) as f64;
+    if !len.is_finite() || len <= 0.0 {
         return;
     }
-    let dir = (b - a) * (1.0 / len);
-    let pattern = [(6.0, true), (1.2, false), (0.4, true), (1.2, false)];
-    let mut t = 0.0;
-    let mut i = 0;
-    while t < len {
-        let (l, ink_on) = pattern[i % pattern.len()];
-        let e = (t + l).min(len);
-        if ink_on {
-            d.line(a + dir * t, a + dir * e, width, ink, false);
+    if len / PATTERN > MAX_PATTERNS {
+        d.line(a, b, width, ink, false);
+        return;
+    }
+    let at = |t: f64| a + (b - a) * ((t / len) as f32);
+    for k in 0..(len / PATTERN).ceil() as u32 {
+        let base = k as f64 * PATTERN;
+        for (start, l) in [(0.0, 6.0), (7.2, 0.4)] {
+            let s = base + start;
+            if s >= len {
+                break;
+            }
+            d.line(at(s), at((s + l).min(len)), width, ink, false);
         }
-        t = e;
-        i += 1;
     }
 }
 
@@ -588,7 +615,7 @@ pub fn symbol_links(prj: &Project, idx: &Index, page_i: usize, def: &SymbolDef, 
         }
     }
     let page = &prj.pages[page_i];
-    let structured = !structure::page_structure(page).is_empty() || !page.structure_boxes.is_empty();
+    let structured = !structure::page_structure(page).is_empty() || structure::has_givers(page);
     let mut links = Links(Vec::new());
     draw_page_symbol(&mut links, prj, idx, page_i, structured, false, def, s, Ink::Line);
     links.0

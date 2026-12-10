@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - En ligne de commande, chaque modification est aussitôt réécrite dans `--project`. Dans une
   session MCP, le projet reste ouvert en mémoire : `save_project` l'écrit, `undo` / `redo`
   annulent ou rétablissent des appels d'outils isolés (`help mcp`) ; la ligne de commande
-  refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Une archive donnée
+  refuse `undo` / `redo`, car elle rouvre le projet pour chaque commande. Un enregistrement qui donne aux appareils
+  leurs identifiants cachés est une étape d'annulation à part : `undo` juste après `save_project` n'annule que ces identifiants. Une archive donnée
   comme `--project` reste inchangée : enregistrez le projet comme fichier de projet
   (`save_project --path <file>.oec`) ou convertissez l'archive (`convert_project`).
 - **Anciens formats de fichier :** un projet d'un ancien format de fichier s'ouvre et se
@@ -47,6 +48,30 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `upgrade` quand le projet local à `path` est d'un ancien format, et le conserve de la
   même façon. `batch_project_properties` ne réécrit pas un tel fichier et indique comment
   le convertir (`upgrade` ; une simulation liste ses modifications).
+- **Copier des projets** : `copy_project --folder <dossier> --files "a.oec;b.oecproj"`
+  copie plusieurs projets (fichiers de projet, dossiers de projet, projets fractionnés ou
+  archives) dans un dossier, chacun enregistré comme son original ; sans `--files` il
+  copie le projet ouvert sous le nom de fichier de l'original (un projet sans fichier est
+  nommé d'après le projet). `--scope` choisit ce que contient la copie : `full` (par
+  défaut), `without_reports`, `header` (données d'en-tête uniquement) ou `interactive`
+  (données d'en-tête et pages interactives) ; `--name` renomme la copie d'un projet et
+  son fichier (une extension de projet comme `.oec` à la fin est omise). La copie d'un
+  dossier de projet garde ses fichiers `models/` et `library/`, une copie complète aussi
+  `history/`. La copie d'une archive est datée du jour et garde le PDF de l'original ; son
+  commentaire dit qu'elle est une copie (de quelle étendue, de l'archive de quel jour),
+  suivi du commentaire de l'original. Rien n'est écrasé.
+- **Noms de fichiers tirés d'un nom de projet** : le nom d'un projet (`new_project`,
+  `set_project_info`) peut contenir n'importe quel caractère. Un fichier ou un dossier
+  nommé d'après un projet (Enregistrer sous, exports, le coffre, nouveaux dossiers de
+  projet et copies) reçoit `_` à la place des caractères que les systèmes de fichiers
+  refusent et de `;`, qui sépare les fichiers d'une liste (`\ / : * ? " < > | ;` et
+  caractères de contrôle), perd les points et espaces au début et à la fin, et un nom que
+  les systèmes de fichiers réservent à un périphérique (`CON`, `NUL`, …) reçoit un `_`
+  devant. Un point dans un nom n'est pas une extension : `Ligne 4.2` est enregistré sous
+  `Ligne 4.2.oecproj`. Seul `copy_project --name` refuse un tel nom, avec la liste des
+  caractères.
+- **Auteur et date d'un nouveau projet** : `new_project` prend maintenant aussi
+  `--creator` et `--date` ; vides, ceux du modèle restent.
 - **Modèles de projet** : `list_project_templates` liste les modèles fournis et ceux du
   dossier des modèles (`--templates <dossier>`, `OPENECRAFT_TEMPLATES`, sinon
   `OpenECraft/data/templates` dans le dossier de données de l'utilisateur, que l'éditeur
@@ -76,6 +101,16 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   encore ouvert, et `set_setting` les refuse) ; d'autres de la boîte de dialogue des
   paramètres suivront. Dans le navigateur,
   seuls la valeur par défaut du programme et le projet comptent.
+- **Numéros d'élément** : chaque élément de bibliothèque livré a un numéro selon le
+  schéma de numérotation de son type (corps de métier, zone, catégorie, groupe, points de
+  connexion, définition, symbole et variante pour un symbole, `1.10.20.10.2.0.1.A` pour le contact
+  NO). `list_numbering_schemes` liste les schémas avec leurs segments,
+  `library_items --kind symbol --prefix 1.10` les éléments livrés d'un type avec leurs
+  numéros, dans l'ordre des numéros ; un symbole nomme aussi son jeu de symboles (`set`),
+  car ses copies dans les autres jeux partagent son numéro. Les deux fonctionnent sans
+  projet. `list_macros` donne le numéro de chaque macro d'un fichier de bibliothèque de
+  macros (les niveaux de sa catégorie, puis son nom). Les numéros sont dérivés, les
+  fichiers du projet ne changent pas.
 - **Normes** : un projet liste ses normes dans un ordre, et les cadres, les macros 3D, les
   modèles de page et la table de styles de tracé sont cherchés par leur clé dans la première
   norme qui les a, jusqu'à General (les autres éléments de bibliothèque n'appartiennent pour
@@ -226,13 +261,40 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   fichier d'un projet avec le nom après chaque ID d'objet (repère d'appareil et de câble,
   nom de page, numéro de fil, identifiant de structure), `find_device` le fichier, la
   ligne et l'enregistrement d'un appareil par son repère complet (`=PLANT+CAB1-K1`) ou de
-  tous les appareils d'un nom (`-K1`). Une vérification des fichiers par `check`
-  (schémas, ID, références) et un hook de pré-commit viendront plus tard.
+  tous les appareils d'un nom (`-K1`). `check_files` vérifie les fichiers d'un projet
+  (`--path`) et nomme chaque problème avec son fichier et sa ligne
+  (`fichier:ligne: message (type)`) : fichiers qui ne sont pas du JSON valide, contiennent les deux côtés d'un
+  conflit de fusion, commencent par une marque d'ordre des octets ou n'ont pas la forme
+  que le lecteur accepte (un ordre qui n'est pas une liste de textes, par exemple), clé
+  écrite deux fois dans un objet, enregistrement d'un projet fractionné interrompu, et
+  projet qui ne s'ouvre pas à partir d'eux, nommé à son index (`parse`), ID qui ne sont pas un nombre entier formé
+  d'un client et d'un compteur (aussi les ID écrits comme texte de chiffres), pages sans ID et clés
+  d'un fichier de groupe qui ne nomment pas leur enregistrement (`malformed_id`), ID utilisés plusieurs fois et clé d'enregistrement écrite deux fois dans
+  un fichier de table ou de groupe (`duplicate_id`), références à des sections, enveloppes, éléments d'implantation, niveaux du bâtiment,
+  lignes des identifiants de structure, pages et enregistrements que les fichiers n'ont
+  pas (`missing_object`), ID d'un numéro de client sans son fichier dans `data/clients/`
+  (`client_without_file`) et enregistrements dans un autre fichier que celui que nomme
+  leur clé ou leur ID (`wrong_file`). Il échoue s'il y en a, avec les problèmes en JSON
+  sur la dernière ligne (`file`, `line`, `problem`, `message`), et, comme `fmt`, ne
+  prend que les fichiers d'un projet de cette version ; un manifeste ou un index qui
+  n'est pas du JSON valide est nommé avant que sa version soit lue. Les articles et
+  symboles de la bibliothèque d'un dossier de projet sont seulement analysés. Tant qu'un fichier n'est pas du JSON valide, les ID utilisés plusieurs fois dans des
+  fichiers différents ne sont pas vérifiés,
+  pas plus que tant qu'un problème nommé empêche d'ouvrir le projet ; tant que le
+  manifeste ou l'index n'est pas du JSON valide, ou pour un projet d'une version plus
+  ancienne, seuls les fichiers qui ne sont pas du JSON valide sont nommés : relancez-le après les avoir corrigés. Les ID sont vérifiés là où
+  sont les objets propres du projet : ni dans les propriétés, ni dans les enregistrements
+  que les importations gardent sous la forme de leur source (`data/import_sources/`,
+  `source_data`), ni là où un type d'objet a des textes comme ID (vérifications, règles).
+  Un problème n'a pas de colonne : dans un fichier écrit sur une ligne, tous les problèmes
+  sont à la ligne 1, et le même problème deux fois sur une ligne est nommé une fois. La vérification des fichiers par
+  rapport à leurs schémas et un hook de pré-commit viendront plus tard.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **Identifiants des nouveaux objets.** Chaque ordinateur qui modifie un projet fractionné

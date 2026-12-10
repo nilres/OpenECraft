@@ -40,6 +40,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             param("cable", Kind::Str, tr_const!("Cable tag")),
             param("tag", Kind::Str, tr_const!("New tag")),
+            optional("id", Kind::Int, tr_const!("Id of the cable, for cables that share the tag (old files)")),
         ],
         run: |c, a| c.edit(|prj| rename_cable(prj, a)),
     },
@@ -78,6 +79,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("pattern", Kind::Str, tr_const!("Regular expression a value has to match")),
             optional("overrides", Kind::Str, tr_const!("Levels at which a value may be set, separated by commas: project, function, object (default: all; library: none)")),
             optional("format", Kind::Str, tr_const!("Format that computes the value (a block property); an empty text removes it, without it a format stays as it is. A value set at an allowed override level wins over it")),
+            optional("inherit_from_region", Kind::Bool, tr_const!("An object without a value of its own takes the value of the innermost region that contains it and has one")),
         ],
         run: |c, a| c.edit(|prj| define_property(prj, a)),
     },
@@ -293,6 +295,7 @@ fn def_json(d: &PropDef) -> Value {
         "indices": d.indices,
         "read_only": d.read_only,
         "format": d.format.text,
+        "inherit_from_region": d.inherit_from_region,
         "builtin": d.builtin,
         "overrides": OverrideLevel::ALL.into_iter().filter(|l| d.allows(*l)).map(OverrideLevel::key).collect::<Vec<_>>(),
     })
@@ -368,8 +371,17 @@ fn define_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
             },
             ..Default::default()
         },
+        // Left out keeps the flag, like the format.
+        inherit_from_region: match a.value("inherit_from_region").filter(|v| !v.is_null()) {
+            Some(_) => a.flag("inherit_from_region"),
+            None => properties::def(prj, key).is_some_and(|d| d.inherit_from_region),
+        },
         ..Default::default()
     };
+    // Asked for, the flag must take effect; kept from before, `define` drops it when it no longer can.
+    if a.value("inherit_from_region").is_some_and(|v| v.as_bool() == Some(true)) && !(properties::inherits_from_regions(&d) && d.format.is_empty()) {
+        return Err(tr_fmt!("{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can", key));
+    }
     properties::define(prj, d)?;
     Ok(def_json(properties::def(prj, key).unwrap()))
 }
@@ -482,6 +494,7 @@ fn origin_key(o: Origin) -> &'static str {
         Origin::Model => "model",
         Origin::FunctionDefinition => "function_definition",
         Origin::Device => "device",
+        Origin::Region => "region",
         Origin::Part => "part",
         Origin::Page => "page",
         Origin::Project => "project",
@@ -880,7 +893,13 @@ fn not_editable(prj: &Project, pi: usize) -> String {
 
 fn rename_cable(prj: &mut Project, a: &Args) -> Result<Value, String> {
     let tag = a.req("cable");
-    let id = prj.cable(tag).ok_or_else(|| tr_fmt!("No cable {}", tag))?.id;
+    // By its id where cables share the tag: the cable of the id must carry it.
+    let id = match a.int("id") {
+        Some(id) => prj.cables.iter().find(|c| i64::try_from(c.id) == Ok(id) && c.tag == tag),
+        None => prj.cable(tag),
+    }
+    .ok_or_else(|| tr_fmt!("No cable {}", tag))?
+    .id;
     let changed = openecraft_core::ops::rename_project_cable(prj, id, a.req("tag"))?;
     Ok(json!({ "id": id, "tag": a.req("tag").trim(), "changed": changed }))
 }

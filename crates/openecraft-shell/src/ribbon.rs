@@ -139,6 +139,7 @@ pub static TABS: &[Tab] = &[
                 &[S(C::AutoConnect), S(C::KeepConnections), S(C::Route), S(C::AutoConnectSelection), S(C::JoinCollinear), S(C::ApplyConnDefs)],
             ),
             g("object_snap", tr_const!("Object snap"), &[S(C::SnapEndpoint), S(C::SnapMidpoint), S(C::SnapIntersection), S(C::SnapPerpendicular), S(C::SnapTangent), S(C::SnapCentre)]),
+            g("coordinates", tr_const!("Coordinates"), &[L(C::EnterCoordinates), S(C::SetBasePoint), S(C::ResetBasePoint), S(C::Increment), S(C::GridUnits)]),
             g("layer", tr_const!("Layer"), &[L(C::ActiveLayer), S(C::LayersPane)]),
             g("properties", tr_const!("Properties"), &[L(C::Properties), S(C::PropertiesPane)]),
         ],
@@ -171,6 +172,8 @@ pub static TABS: &[Tab] = &[
                 ],
             ),
             g("appearance", tr_const!("Appearance"), &[S(C::Theme), S(C::UiScale), S(C::Language), S(C::MinimizeRibbon)]),
+            // Last, so that the key tips of the groups before stay as they were.
+            g("history", tr_const!("History"), &[S(C::ViewBack), S(C::ViewForward)]),
         ],
     },
     Tab {
@@ -401,6 +404,7 @@ pub static BACKSTAGE: &[Entry] = &[
     Entry::Command(C::SaveAs),
     Entry::Command(C::SaveAsSplit),
     Entry::Command(C::SaveAsProjectTemplate),
+    Entry::Command(C::CopyProject),
     Entry::Command(C::ShareLink),
     Entry::Command(C::CloseProject),
     Entry::Page(Page::Import),

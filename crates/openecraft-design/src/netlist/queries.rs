@@ -180,7 +180,9 @@ impl NetQueries {
             }
             list.push((key, p.kind == PageKind::Schematic));
         }
-        // shortcut: the inputs of removed pages stay in the database, upgrade when a session shows the memory.
+        // A removed page takes its input and the results read from it along.
+        let gone: Vec<u64> = self.pages.keys().filter(|key| !seen.contains(*key)).copied().collect();
+        self.db.remove_inputs("page", &gone);
         self.pages.retain(|key, _| seen.contains(key));
         self.db.set_input("pages", &(), list, Durability::Low);
     }
@@ -200,6 +202,11 @@ impl NetQueries {
         self.db.recomputed(name)
     }
 
+    /// The inputs and the results the database holds.
+    pub fn entries(&self) -> (usize, usize) {
+        (self.db.inputs(), self.db.memos())
+    }
+
     /// The netlist with the terminal sides bridged and the one with them apart, of the
     /// project last synced (`prj`; the build of the legacy path takes over if a query fails).
     pub fn netlists(&self, prj: &Project) -> (Netlist, Netlist) {
@@ -210,11 +217,13 @@ impl NetQueries {
         (get(1), get(0))
     }
 
-    /// The connections of the project last synced, from `nl` and `open` of [`NetQueries::netlists`].
-    pub fn connections(&self, prj: &Project, nl: &Netlist, open: &Netlist) -> Vec<Connection> {
+    /// The connections of the project last synced, from `nl` and `open` of [`NetQueries::netlists`]: the same
+    /// `Arc` as the call before while they stay equal (the query keeps its value), so that a reader tells them
+    /// unchanged by the pointer.
+    pub fn connections(&self, prj: &Project, nl: &Netlist, open: &Netlist) -> Arc<Vec<Connection>> {
         match self.db.get(&CONNECTIONS, ()) {
-            Ok(c) => (*c).clone(),
-            Err(_) => connections(prj, nl, open),
+            Ok(c) => c,
+            Err(_) => Arc::new(connections(prj, nl, open)),
         }
     }
 }

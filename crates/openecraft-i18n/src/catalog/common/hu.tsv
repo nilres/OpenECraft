@@ -4,6 +4,7 @@
 (no structure)	(nincs struktúra)
 (optional)	(nem kötelező)
 --json needs a JSON object	A --json JSON-objektumot vár
+2D view	2D nézet
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet
@@ -31,6 +32,7 @@ Angle	Szög
 Apply	Alkalmaz
 Approve	Jóváhagyás
 Approvers	Jóváhagyók
+Area	Terület
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
@@ -68,7 +70,7 @@ Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
-Category, e.g. Motors	Kategória, pl. Motorok
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
@@ -145,6 +147,7 @@ DXF drawing	DXF-rajz
 Dark	Sötét
 Data portal	Adatportál
 Data type	Adattípus
+Datasheet	Adatlap
 Date	Dátum
 Default value	Alapértelmezett érték
 Degree of protection	Védettségi fokozat
@@ -186,10 +189,12 @@ Drag to turn the model	Húzással forgathatja a modellt
 Drawing	Rajz
 Drawings	Rajzok
 EMC clearance	EMC-távolság
+EPLAN macro	EPLAN makró
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	Az EPLAN, a TIA Portal és más nevek a tulajdonosaik védjegyei. Az OpenECraft független projekt.
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
 Editor	Szerkesztő
+Electrical engineering	Villamosmérnöki terület
 Electrical separation	Villamos elválasztás
 Electro-fluid cross reference	Elektro-fluid kereszthivatkozások
 Email	E-mail
@@ -415,6 +420,7 @@ No protection {}	Nincs védelem: {}
 No protective measure of its own	Nincs saját védelmi intézkedés
 No report block named {}	Nincs {} nevű kimutatásblokk
 No report block {}	Nincs {} kimutatásblokk
+No routed wire {} – {}	Nincs fektetett vezeték: {} – {}
 No rule {}	Nincs {} szabály
 No scenario named {}	Nincs {} nevű forgatókönyv
 No segment {}	Nincs ilyen szegmens: {}
@@ -427,6 +433,7 @@ No such roof	Nincs ilyen tető
 No such section	Nincs ilyen szakasz
 No symbol with id {}	Nincs {} azonosítójú szimbólum
 No terminal {} on strip {}	Nincs {} sorkapocs a(z) {} lécen
+No title block named {}	Nincs {} nevű szövegmező
 No title block of the project named {}	A projektben nincs {} nevű szövegmező
 No user defined property {}	Nincs ilyen felhasználói tulajdonság: {}
 No wire with id {}	Nincs {} azonosítójú vezeték
@@ -461,6 +468,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
+Orientation	Tájolás
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
@@ -483,6 +491,7 @@ Packaging quantity	Csomagolási egység
 Page	Oldal
 Page description	Oldalleírás
 Page name as shown by list_pages	Oldalnév a list_pages kimenete szerint
+Page name as shown by list_pages (default: all pages)	Oldalnév, ahogy a list_pages megjeleníti (alapértelmezés: minden oldal)
 Page name {} is used more than once: cross references are ambiguous	A(z) {} oldalnév többször szerepel: a kereszthivatkozások nem egyértelműek
 Page names, separated by ','	Oldalnevek, ',' karakterrel elválasztva
 Page properties	Oldaltulajdonságok
@@ -663,6 +672,7 @@ Select a part in the tree or create a new one.	Válasszon egy alkatrészt a fáb
 Selection list	Választéklista
 Sensor	Érzékelő
 Sensors, switches, pushbuttons	Érzékelők, kapcsolók, nyomógombok
+Series	Sorozat
 Server	Szerver
 Service space	Szervizterület
 Settings	Beállítások
@@ -751,9 +761,11 @@ The identifier must not be empty	Az azonosító nem lehet üres
 The long side of the modules along the rows	A modulok hosszabb oldala a sorok mentén
 The macro needs a name	A makrónak névre van szüksége
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	A teljes szélesség és magasság méretezve (felülnézetben a mélység; izometrikus nézetben nem)
+The plugin Project management is switched off	A Projektkezelés bővítmény ki van kapcsolva
 The plugin Sheets is switched off	A Rajzlapok bővítmény ki van kapcsolva
 The project changed: the simulation starts at rest again	A projekt megváltozott: a szimuláció újra nyugalmi állapotból indul
 The project has no circuits fed from the mains	A projektben nincs hálózatról táplált áramkör
+The project name is empty	A projekt neve üres
 The reference drawing {} has no linked file	A(z) {} referenciarajznak nincs kapcsolt fájlja
 The scheme needs a name	A sémához név szükséges
 The sign-in was cancelled	A bejelentkezés megszakadt
@@ -807,6 +819,7 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
 Viewer	Megtekintő

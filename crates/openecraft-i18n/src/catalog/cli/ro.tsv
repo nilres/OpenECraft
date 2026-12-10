@@ -1,6 +1,8 @@
 # English<TAB>Română – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(doar serverul MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	O îmbinare, un rebase sau un cherry-pick este în curs: anulați-l mai întâi (git merge --abort, git rebase --abort sau git cherry-pick --abort), apoi rulați resolve_client_clash
+A name is given to the copy of one project only	Un nume se dă doar copiei unui singur proiect
+A save of the project was stopped: the next open finishes it, check the files after that	O salvare a proiectului a fost întreruptă: următoarea deschidere o termină, verificați fișierele după aceea
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	O îmbinare squash, un revert sau fișiere încă neîmbinate sunt în curs: anulați-le mai întâi (git reset --merge sau git revert --abort), apoi rulați resolve_client_clash
 A template needs a name	Un șablon are nevoie de un nume
 Access token for changes	Token de acces pentru modificări
@@ -37,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Modifică numărul unui articol pe serverul de articole
 Check scheme file (JSON)	Fișier de schemă de verificare (JSON)
 Check-in comment	Comentariu de check-in
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Verifică fișierele unui dosar de proiect sau ale unui proiect împărțit și numește fiecare problemă cu fișierul și rândul ei: fișiere care nu sunt JSON valid sau conțin ambele părți ale unui conflict de îmbinare git, ID-uri greșite sau folosite de două ori, chei scrise de mai multe ori, referințe la obiecte pe care fișierele nu le au, ID-uri ale unui număr de client fără fișierul său în data/clients/ și înregistrări în alt fișier decât cel indicat de cheia sau ID-ul lor. Eșuează dacă există, cu problemele ca JSON pe ultimul rând
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Numărul de client {} a fost luat de două copii de lucru, ale calculatoarelor {} și {}: anulați îmbinarea, rulați resolve_client_clash într-o copie a uneia dintre cele două ramuri și faceți commit, apoi îmbinați din nou (o îmbinare, nu un rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stă doar în fața unui server de piese OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Maparea coloanelor {cod câmp: nume coloană} (adăugată la cea a profilului)
@@ -47,6 +50,7 @@ Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer):
 Convert the archive with convert_project first	Convertiți mai întâi arhiva cu convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Convertește un proiect în formatul de fișier curent sau în altă formă de stocare: fișier de proiect, proiect divizat (un dosar pentru controlul versiunilor) sau arhivă
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Copiază pagini dintr-un alt fișier de proiect în acest proiect, cu ID-uri noi, desenate după standardul acestui proiect: simbolurile, piesele, chenarele, cartușele, schemele de rapoarte și straturile cu același nume rămân cele ale acestui proiect; se copiază doar cele care lipsesc. Paginile amplasării în tablou și ale clădirilor alese după structură sunt omise
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copiază proiecte într-un dosar, întregul proiect sau o parte din el (scope); fără files se copiază proiectul deschis
 Creates a new project (optionally the demo project) and saves it if a path is given	Creează un proiect nou (opțional proiectul demonstrativ) și îl salvează dacă se indică o cale
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Creează sau modifică un catalog pe serverul de articole (ID, nume, producător, versiune, descriere)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Creează sau modifică un bloc de raport (pagini de raport generate împreună, de ex. o schemă de borne pentru fiecare șir)
@@ -58,6 +62,7 @@ DWG file	Fișier DWG
 DXF file	Fișier DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro sau Other (implicit: după numele fișierului)
 Date for the exchange log	Data pentru jurnalul de schimb
+Date of the project	Data proiectului
 Defines, changes or deletes a role of the parts server (administrators only)	Definește, modifică sau șterge un rol al serverului de articole (numai administratori)
 Delete the role	Ștergerea rolului
 Deletes a catalog without parts from the parts server	Șterge de pe serverul de articole un catalog fără articole
@@ -93,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Găsește elementele Vault ale articolelor proiectului (după numărul elementului sau proprietatea Part Number) și listează modificările ID-ului de articol, reviziei și stării ciclului de viață; cu apply sunt preluate
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Găsește fișierele și liniile unui dispozitiv: un identificator complet precum =PLANT+CAB1-K1 sau un identificator fără structură precum -K1 pentru fiecare dispozitiv cu acest nume
 Folder id (default root)	ID folder (implicit root)
+Folder the copies go into	Dosarul în care ajung copiile
 Folder with project files	Folder cu fișiere de proiect
 Folder with project files (instead of a database; default: the current folder)	Folder cu fișiere de proiect (în locul unei baze de date; implicit: folderul curent)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formular: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (scheme de borne și de cabluri ca desene), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -104,6 +110,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	Revizia git a celeilalte părți (implicit: ramura upstream a celei curente)
 Give a device tag	Indicați un identificator de dispozitiv
 Give either template or path	Indicați fie template, fie path
+Give the folder the copies go into	Indicați dosarul în care ajung copiile
 Give the project (path) or its files (files)	Indicați proiectul (path) sau fișierele sale (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Acordă unui utilizator sau grup un rol pentru un producător (domeniu) al serverului de articole, cu deny îi retrage drepturile, cu revoke elimină atribuiri (numai administratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupe de generat, caractere joker permise (-X*, -W1); gol: toate
@@ -136,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Listează sistemele de carcase cu dimensiunile standard, grosimea peretelui, soclul și dacă pot fi alăturate
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Listează proiectele exemplu, de la un prim circuit la o instalație întreagă, cu funcțiile pe care le arată fiecare
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listează folderele și fișierele unui folder Vault sau caută în proprietățile fișierelor de sub acesta (sau în întregul vault)
-Lists the macros of a macro library file with their kind, variants and placeholders	Listează macro-urile unui fișier de bibliotecă de macro-uri cu tipul, variantele și substituenții lor
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Listează macro-urile unui fișier de bibliotecă de macro-uri cu numărul de element, tipul, variantele și substituenții lor
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listează șabloanele de proiect (cele integrate și cele din folderul de șabloane: --templates / OPENECRAFT_TEMPLATES) cu parametrii, formulele lor și paginile pe care le omite o condiție
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listează schemele de coduri literale pentru identificatorii de dispozitiv (IEC 81346-2 și cele ale pluginurilor) și schema proiectului; cu scheme alege schema pe care o primesc dispozitivele noi și cu care verificarea compară identificatorii
 Lists the users of the parts server (administrators only)	Listează utilizatorii serverului de articole (numai administratori)
@@ -154,6 +161,7 @@ Maximum number of hits (default 50)	Număr maxim de rezultate (implicit 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Îmbină două versiuni ale unui fișier dintr-un proiect divizat înregistrare cu înregistrare (driverul de îmbinare git): rezultatul înlocuiește fișierul acestei părți; acolo unde părțile diferă, valorile ei rămân și comanda eșuează
 Name of a built-in template (list_structure_templates)	Numele unui șablon integrat (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Numele unui șablon (list_project_templates) sau un fișier de șablon
+Name of the copy and its file (one project only), without the characters file systems refuse	Numele copiei și al fișierului ei (un singur proiect), fără caracterele refuzate de sistemele de fișiere
 Name of the importer (default: chosen by the extension)	Numele importatorului (implicit: ales după extensie)
 Name of the knowledge vault (default Vault)	Numele seifului de cunoștințe (implicit Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Numele schemei de ales; none = literele simbolurilor, fără verificare
@@ -211,6 +219,7 @@ Password of the Vault user	Parola utilizatorului Vault
 Password of the user	Parola utilizatorului
 Path of the file in the project (%P of git): its name says how it is merged	Calea fișierului în proiect (%P din git): numele lui arată cum este îmbinat
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Redă pași pe simularea proiectului deschis și returnează rezultatul lor și starea de după ei. Primul apel pornește simularea din repaus, fiecare apel următor continuă de unde s-a încheiat ultimul; modificările proiectului apar când simularea pornește din nou
+Problems in the files of the project ({}):\n{}	Probleme în fișierele proiectului ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Grupă principală de produse: Electrical, Fluid, Mechanics sau Process
 Profile whose column mapping is used	Profilul a cărui mapare a coloanelor este folosită
 Project database file (JSON)	Fișierul bazei de date de proiecte (JSON)
@@ -219,6 +228,7 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Fișierul de proiect care primește paginile
 Project file to copy from	Fișierul de proiect din care se copiază
 Project file to write (default: the file itself; archives: next to it as .oec)	Fișierul de proiect de scris (implicit: fișierul însuși; arhive: alături, ca .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Fișiere de proiect, dosare de proiect, proiecte divizate sau arhive de copiat, separate prin ';'
 Project files, separated by ';'	Fișiere de proiect, separate prin ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Dosar de proiect, fișierul său .oecproj sau indexul unui proiect divizat (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Dosar de proiect, fișierul său .oecproj sau indexul unui proiect divizat (.oecp): toate fișierele sale
@@ -301,7 +311,6 @@ The change could not be made an undo step and was not made	Modificarea nu a putu
 The open project has unsaved changes: save it first or pass discard	Proiectul deschis are modificări nesalvate: salvați-l mai întâi sau transmiteți discard
 The part number must not be empty	Numărul de articol nu poate fi gol
 The parts server has no form library yet	Serverul de piese nu are încă o bibliotecă de formulare
-The plugin Project management is switched off	Pluginul Gestionarea proiectului este dezactivat
 The project has no file yet: pass a path	Proiectul nu are încă un fișier: indicați o cale
 The project has no title blocks, report schemes or plot frames of its own	Proiectul nu are cartușe, scheme de rapoarte sau chenare proprii
 The project is not a project folder or split project	Proiectul nu este nici un dosar de proiect, nici un proiect divizat
@@ -333,8 +342,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Valori de setat (nume: valoare; o valoare goală elimină o proprietate)
 Variant (default A): another variant of a macro of this name	Variantă (implicit A): o altă variantă a unui macro cu acest nume
 Vault user name (signs in)	Nume de utilizator Vault (pentru conectare)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Ce conține copia: full (implicit), without_reports, header (numai date de antet) sau interactive (date de antet și pagini interactive)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Ce se scrie: oec (fișier de proiect), oecproj (dosar de proiect într-un dosar propriu), oecp (proiect divizat într-un dosar propriu) sau oecz (arhivă); implicit: după extensia ieșirii
+Who creates the project (Created by)	Cine creează proiectul (Creat de)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calculează valorile unui șablon de proiect pentru parametrii dați (curent nominal, domenii de reglaj, articole) fără a porni un proiect
 Write the table as CSV to this file	Scriere tabel ca CSV în acest fișier
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Nu scrie nimic: listează fișierele care nu sunt în forma canonică și eșuează dacă există
@@ -367,5 +378,6 @@ wire {} on page {}	conductorul {} pe pagina {}
 {} is no project folder or split project	{} nu este un dosar de proiect și nici un proiect divizat
 {} is not a device of the circuit	{} nu este un dispozitiv al circuitului
 {} on page {}	{} pe pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} a fost scris de o versiune mai veche: deschideți-l cu editorul sau cu linia de comandă, salvați-l o dată, apoi verificați-i fișierele
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} a fost scris de o versiune mai veche: deschideți-l cu editorul sau cu linia de comandă și salvați-l o dată, apoi rulați fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicte, valorile acestei părți au fost păstrate: {}

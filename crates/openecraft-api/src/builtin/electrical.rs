@@ -6,7 +6,7 @@ use openecraft_core::electrical::ConditionsExt;
 use crate::builtin::common::{int_in, num_in, NO_MAX};
 use crate::params::{optional, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::electrical::{Coordination, Earthing, Insulation, Material, Transformer};
 use openecraft_core::shortcircuit::Basis;
@@ -26,13 +26,14 @@ impl Plugin for Electrical {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "coordination_table",
         help: tr_const!("Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry"),
         params: &[
@@ -42,13 +43,8 @@ pub static COMMANDS: &[Spec] = &[
             optional("backup_ka", Kind::Num, tr_const!("Back-up protection up to this short-circuit current in kA (0: not given)")),
             optional("remove", Kind::Bool, tr_const!("Remove the entry of upstream and downstream")),
         ],
-        run: coordination_table,
+        run: |c, a| c.edit(|prj| coordination_table(prj, a)),
     },
-];
-
-/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
-/// others change the project as typed ops.
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "short_circuit",
         help: tr_const!("Short-circuit currents, breaking capacities, disconnection times, short-circuit withstand of the cables and selectivity of the protective devices"),

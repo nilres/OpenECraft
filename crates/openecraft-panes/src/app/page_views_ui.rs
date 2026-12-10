@@ -19,6 +19,19 @@ pub struct Slot {
     pub tabs: Vec<u64>,
 }
 
+impl Slot {
+    /// Turns to page `page` (id), with a page tab for it (ten at most).
+    pub fn turn_to(&mut self, page: u64) {
+        self.page = page;
+        if !self.tabs.contains(&page) {
+            self.tabs.push(page);
+            if self.tabs.len() > 10 {
+                self.tabs.remove(0);
+            }
+        }
+    }
+}
+
 /// The page panes of the main project.
 #[derive(Default)]
 pub struct Views {
@@ -26,4 +39,7 @@ pub struct Views {
     pub slots: Vec<Slot>,
     /// The pages of the second pages when the editor was closed last (number, page id).
     pub stored: Vec<(u32, u64)>,
+    /// The page pane that took the last jump of the frozen one worked in: View back and
+    /// View forward act on it until another page pane is worked in.
+    pub jumped: Option<u32>,
 }

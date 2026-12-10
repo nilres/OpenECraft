@@ -8,6 +8,7 @@
 (empty)	(비어 있음)
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
+(no category)	(범주 없음)
 (no part)	(부품 없음)
 (none)	(없음)
 (project default)	(프로젝트 기본값)
@@ -17,6 +18,7 @@
 (standard columns)	(표준 열)
 (top level)	(최상위)
 (whole project)	(전체 프로젝트)
+(your grid size)	(사용자 그리드 크기)
 * (all)	*(모두)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = 단일 값, 그렇지 않으면 값 [1] … [n]
@@ -72,6 +74,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	하나의 프로젝트 파일 대신 페이지, 장치 및 부품마다 작은 파일이 하나 있는 폴더, git과 같은 버전 관리용
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	문 뒤에서 경첩으로 회전하는 프레임: 3D 보기에서 캐비닛(또는 표시된 면)을 클릭하여 넣은 다음 그립을 끌어 이동하십시오
 A further view of the model beside the others, at the same scale	다른 뷰 옆에 같은 축척으로 모델의 뷰 하나 더
+A grid size the page keeps as its own; (your grid size): the page uses yours	페이지가 자체적으로 유지하는 그리드 크기. (사용자 그리드 크기): 페이지는 사용자의 크기를 사용합니다
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	모든 페이지에 걸친 큰 텍스트(예: 개정 준비 중 '초안'). 자리 표시자 사용 가능, 비어 있음 = 없음.
 A level on top of the highest one	가장 높은 층 위의 층
 A local file opens locally, a server project is opened on the project server again	로컬 파일은 로컬에서 열리고, 서버 프로젝트는 프로젝트 서버에서 다시 열립니다
@@ -202,6 +205,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	EPLAN Electric P8의 방식을 따르는 개방형 전기 CAE 편집기입니다.
 Another gesture for the same function	같은 기능의 다른 제스처
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	이 이름을 가진 기존 매크로의 다른 변형(예: B), 삽입 시 선택
+Answer the open question first, then drop the project again	먼저 열린 질문에 답한 다음 프로젝트를 다시 놓으세요
 Any project file: its settings, forms, structure, potentials and pages start the new project	모든 프로젝트 파일: 해당 설정, 양식, 구조, 전위 및 페이지로 새 프로젝트를 시작합니다
 Appearance	모양
 Applies to all wires of this connection; automatic numbering keeps manual numbers	이 연결의 모든 전선에 적용됩니다. 자동 번호 지정은 수동 번호를 유지합니다
@@ -218,6 +222,7 @@ Approvals needed	필요한 승인 수
 Approved	승인됨
 Approving needs an approver; you are \"{}\".	승인자만 승인할 수 있습니다. 현재 사용자는 \"{}\"입니다.
 Arc	호
+Archive	아카이브
 Archive and version	아카이브 및 버전
 Archive project…	프로젝트 아카이브…
 Arms	가지
@@ -272,6 +277,8 @@ Back-up up to (kA)	백업 한계(kA)
 Background	배경
 Ballast	밸러스트
 Ballast per module	모듈당 밸러스트
+Base point: page origin	기준점: 페이지 원점
+Base point: {} / {} mm	기준점: {} / {} mm
 Baseline {}	기준선 {}
 Baseline {} created	기준선 {} 만들어짐
 Baseline {} {}	기준선 {} {}
@@ -415,6 +422,7 @@ Click on the 4 mm grid	4mm 그리드를 클릭하세요
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	캐비닛의 장착 플레이트, 벽, 지붕 또는 바닥을 클릭하십시오
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	장착 플레이트, 벽, 지붕 또는 바닥을 클릭: 그 앞에 장착면 배치 · Esc: 종료 · 끌기: 궤도 회전 · 휠: 확대/축소
 Click on the wall: the part goes there at its mounting height	벽을 클릭하십시오: 부품이 설치 높이에 놓입니다
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	좌표의 기준이 되는 기준점을 클릭하거나 입력 (입력한 x y 는 현재 기준점에서, !x y 는 페이지의 점) · Esc로 취소
 Click or window: add to the selection or take out of it	클릭 또는 창: 선택에 추가하거나 선택에서 제거
 Click start and end point	시작점과 끝점을 클릭하세요
 Click the corners of a machine or building, double-click to finish	기계 또는 건물의 모서리를 클릭하고 두 번 클릭하여 완료
@@ -529,11 +537,15 @@ Control point {} of {} moved: routing again…	경유점 {}({}) 이동됨: 다�
 Control points: {}	경유점: {}
 Cooling estimate (IEC 60890)	냉각 추정(IEC 60890)
 Coordinate reference system	좌표 참조계
+Coordinates	좌표
+Coordinates in grid units	그리드 단위 좌표
 Copied project folder	복사된 프로젝트 폴더
+Copied the project to {}	프로젝트를 {}에 복사했습니다
 Copies	복사본
 Copies function texts between both representations where one is empty	한쪽이 비어 있는 경우 두 표현 간에 기능 텍스트를 복사합니다
 Copies in rows and columns	행과 열로 복사
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	보고서 페이지를 고정 페이지로 다른 프로젝트 파일에 복사합니다. 이전에 이 프로젝트에서 출력된 페이지는 교체됩니다
+Copies the selected projects into a folder, each stored as its original	선택한 프로젝트를 폴더에 복사하며, 각각 원본과 같은 형식으로 저장합니다
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	페이지의 선택 항목(선택 항목이 없으면 현재 페이지)을 새 ID로 다른 열린 프로젝트에 복사하고 해당 프로젝트의 표준으로 그립니다. 선택 항목은 다른 프로젝트의 창에 표시된 페이지(회로도, 개요 또는 그래픽 페이지)의 원래 페이지와 같은 위치에 놓입니다. 페이지 목록에서 페이지를 다른 프로젝트의 창으로 끌어 놓을 수도 있습니다. 두 번째 프로젝트를 별도의 창에서 열어 두어야 합니다(보기 › 창 › 새 창에서 프로젝트 열기…)
 Copies the selection several times; devices get new tags, terminals new numbers.	선택 항목을 여러 번 복사합니다. 장치에는 새 태그가, 단자에는 새 번호가 지정됩니다.
 Copies to {}	{}(으)로 복사합니다
@@ -545,7 +557,10 @@ Copy built-in…	기본 제공 항목 복사…
 Copy of	복사 원본
 Copy project	프로젝트 복사
 Copy project…	프로젝트 복사…
+Copy selected…	선택 항목 복사…
 Copy to project	프로젝트로 복사
+Copying failed: {}	복사 실패: {}
+Copy…	복사…
 Core designations separated by blanks	공백으로 구분된 심선 명칭
 Core labels placed by hand	수동으로 배치된 심선 레이블
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	교차된 전선에 심선 1, 2, 3 …, 그리고 GNYE
@@ -848,6 +863,8 @@ Enclosures, devices to place and placed devices	외함, 배치할 장치와 배�
 End	끝
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	단자 부품의 기술 데이터(End bracket, End plate)에서 가져온 엔드 브래킷과 엔드 플레이트
 Enter a user name: other users see it on your locks.	사용자 이름을 입력하세요. 다른 사용자가 내 잠금에서 이 이름을 봅니다.
+Enter coordinates	좌표 입력
+Enter coordinates…	좌표 입력…
 Entry	항목
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	장착 플레이트 앞의 추정 공기 온도(장치의 전력 손실, 기후)
@@ -952,6 +969,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
+Form	형식
 Format of cross references, structure of the target page, interruption points, contact images	상호 참조 형식, 대상 페이지의 구조, 중단점, 접점 이미지
 Format…	형식…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	분기 길이와 커넥터의 핀 표가 포함된 하네스의 실척 폼보드 도면
@@ -975,6 +993,7 @@ Freeze page	페이지 고정
 Freeze page: cross references and jumps from the navigators open their target in a second page	페이지 고정: 상호 참조와 탐색기에서의 이동은 대상을 두 번째 페이지에서 엽니다
 Freeze route	경로 고정
 From / to	시작 / 끝
+From a region that contains it	그것을 포함하는 영역에서
 From a template file…	템플릿 파일에서…
 From row to row; 0: free of shade in winter	열에서 열까지; 0: 겨울에 그늘 없음
 From the function definition	기능 정의에서
@@ -1021,6 +1040,8 @@ Go back to before this request: the project and the chat	이 요청 이전으로
 Go on working locally; Save saves to a local file	로컬에서 계속 작업. 저장은 로컬 파일에 저장합니다
 Go to page	페이지로 이동
 Goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아감
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	이전 보기로 돌아갑니다: 맞춤, 다른 페이지나 요소로의 이동, 또는 확대/축소와 이동 전에 표시된 페이지와 배율
+Goes forward to the view left by View back	이전 보기 이후의 보기로 이동합니다
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	열려 있는 모든 창 중 다음 창으로 이동합니다: 다른 탭 뒤의 탭, 분리된 창, 자체 창에 있는 창, 가장자리에 숨긴 창
 Graphic line	그래픽 선
 Graphic rectangle	그래픽 사각형
@@ -1031,6 +1052,7 @@ Greatest distance of the roof hooks along a rail	레일을 따른 지붕 후크�
 Grid	그리드
 Grid north	도북
 Grid size	그리드 크기
+Grid size ({} mm)	그리드 크기 ({} mm)
 Grid {} mm	그리드 {} mm
 Group as assembly	어셈블리로 그룹화
 Group column	그룹 열
@@ -1149,6 +1171,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	프로젝트 내
 In the structure of the current page	현재 페이지의 구조로
 Include manually set numbers	수동으로 설정한 번호 포함
+Increment	증분
 Index	인덱스
 Indices	인덱스
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	최초 검사 (IEC 60364-6, DIN VDE 0100-600): 회로도에서 채워지고 결과는 여기에 입력합니다
@@ -1206,6 +1229,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	정
 K, Q, MM …	K, Q, MM …
 Keep	유지
 Keep connections	연결 유지
+Keep on this page	이 페이지에 유지
 Keep sub-pages (3.a, 3.1) with the page before	하위 페이지(3.a, 3.1)를 이전 페이지와 함께 유지
 Keep the degree of protection	보호 등급 유지
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	키를 시스템 자격 증명 저장소에 보관(그렇지 않으면 편집기를 닫을 때까지 유효)
@@ -1407,6 +1431,10 @@ Move right	오른쪽으로 이동
 Move right in the 3D view (held)	3D 보기에서 오른쪽으로 이동(누른 채로)
 Move selection by	선택 항목 이동 거리
 Move selection by…	선택 항목 이동…
+Move selection down by one increment	선택 항목을 한 증분 아래로 이동
+Move selection left by one increment	선택 항목을 한 증분 왼쪽으로 이동
+Move selection right by one increment	선택 항목을 한 증분 오른쪽으로 이동
+Move selection up by one increment	선택 항목을 한 증분 위로 이동
 Move the devices of this page into the new structure	이 페이지의 장치를 새 구조로 이동
 Move to section	구역으로 이동
 Move to window	창으로 이동
@@ -1433,6 +1461,7 @@ NC data of this face (DWG)	이 면의 NC 데이터(DWG)
 NC data of this face (DXF)	이 면의 NC 데이터(DXF)
 Nailboard (SVG)…	네일보드(SVG)…
 Name and cross reference	이름 및 상호 참조
+Name of the copy	사본 이름
 Name on the server	서버의 이름
 Name the inspector in the report data first.	먼저 보고서 데이터에 검사자를 입력하십시오.
 Name, parameters, formulas and page conditions of the project as a template	템플릿으로서 프로젝트의 이름, 매개 변수, 수식 및 페이지 조건
@@ -1567,7 +1596,7 @@ Node	노드
 None – draw it with the redline / greenline tools of the toolbar.	없음 – 도구 모음의 레드라인 / 그린라인 도구로 그리세요.
 None – editing a page or the project data locks it.	없음 – 페이지나 프로젝트 데이터를 편집하면 잠깁니다.
 Not a page template file: {}	페이지 템플릿 파일이 아님: {}
-Not a point: type x y, @dx dy or @length<angle	점이 아닙니다. x y, @dx dy 또는 @길이<각도를 입력하세요
+Not a point: type x y, @dx dy, @length<angle or !x y	점이 아닙니다: x y, @dx dy, @길이<각도 또는 !x y 를 입력
 Not a symbol library: {}	심볼 라이브러리가 아님: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	잠금이 거부되어 변경되지 않음: {}. 내 버전은 프로젝트 서버 창에 보관됩니다.
 Not changed: {}	변경되지 않음: {}
@@ -1694,7 +1723,6 @@ Options	옵션
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
 Ordinary cable	일반 케이블
-Orientation	방향
 Origin	출처
 Origin of the plant	설비 원점
 Origin x	원점 x
@@ -1807,6 +1835,7 @@ Pause	일시 정지
 Peak power	피크 전력
 Pick a part in the list.	목록에서 부품을 선택하세요.
 Picture of	이미지 출처
+Pin to the top of the list	목록 위쪽에 고정
 Pin-out	핀 배치
 Pipe run	배관 경로
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	방의 벽, 천장 또는 바닥에 있는 배관 경로로, 호스, 튜브, 배관이 이를 따라 배선됩니다: 모서리를 클릭하고 두 번 클릭하거나 Enter로 완료
@@ -1874,6 +1903,9 @@ Portrait	세로
 Position X {} mm, Y {} mm	위치 X {} mm, Y {} mm
 Position in the parts list	부품 목록 내 위치
 Position of the cursor	커서 위치
+Position of the cursor from the base point	기준점에서의 커서 위치
+Position of the cursor from the base point, in steps of the grid ({} mm)	기준점에서의 커서 위치, 그리드 단계로 ({} mm)
+Position of the cursor in steps of the grid ({} mm)	커서 위치, 그리드 단계로 ({} mm)
 Position of the device tag (instead of the tag block)	장치 태그의 위치(태그 블록 대신)
 Position of the label (terminal number, address …)	레이블의 위치(단자 번호, 주소 …)
 Position: {} %	위치: {} %
@@ -1915,6 +1947,7 @@ Project default: {}	프로젝트 기본값: {}
 Project default; pages can choose their own in the page properties	프로젝트 기본값. 페이지 속성에서 페이지별로 선택할 수 있습니다
 Project file	프로젝트 파일
 Project file…	프로젝트 파일…
+Project folder	프로젝트 폴더
 Project information	프로젝트 정보
 Project of another program	다른 프로그램의 프로젝트
 Project on the project server	프로젝트 서버의 프로젝트
@@ -2077,6 +2110,7 @@ Reservations	예약
 Reserve per cable end	케이블 끝당 여유 길이
 Reset	재설정
 Reset all to the defaults	모두 기본값으로 재설정
+Reset base point	기준점 초기화
 Reset pane layout	창 배치 재설정
 Reset the ribbon	리본 초기화
 Reset to automatic placement	자동 배치로 되돌리기
@@ -2206,6 +2240,7 @@ Saved the properties of {} (revision {})	{}의 속성을 저장했습니다(개�
 Saved to	저장 위치
 Saved to the project server (revision {})	프로젝트 서버에 저장됨(개정 {})
 Saved workspaces	저장된 작업 공간
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	프로젝트 사본을 다른 이름으로 저장합니다: 전체 프로젝트, 보고서 제외, 헤더 데이터만 또는 헤더 데이터와 대화형 페이지
 Saves the layers with their settings as a settings scheme for other projects	레이어와 그 설정을 다른 프로젝트용 설정 스키마로 저장합니다
 Saves the pages in the simulated state, the timing diagram or the recorded values	시뮬레이션 상태의 페이지, 타임 차트 또는 기록된 값을 저장합니다
 Saves the placed properties as a placement scheme of the project	배치된 속성을 프로젝트의 배치 스키마로 저장합니다
@@ -2287,6 +2322,7 @@ Server project properties	서버 프로젝트 속성
 Server type	서버 유형
 Servers	서버
 Service space in front	전면 서비스 공간
+Set base point	기준점 설정
 Set by hand	수동으로 설정
 Set the cable lengths to the planned cut lengths	케이블 길이를 계획된 절단 길이로 설정
 Set value	값 설정
@@ -2401,11 +2437,13 @@ Special text	특수 텍스트
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	특수 텍스트: {page} 또는 {prop:Name} 같은 프로젝트 및 페이지 속성은 페이지를 그릴 때 채워집니다
 Speed: {} %	속도: {} %
 Split down	아래로 분할
+Split project	분할 프로젝트
 Split right	오른쪽으로 분할
 Stairs	계단
 Stamp	도장
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
+Standard symbols	표준 기호
 Standard workspaces	표준 작업 공간
 Standoff height	스탠드오프 높이
 Star a command in Plugin commands to pin it here	플러그인 명령에서 별표를 누르면 여기에 고정됩니다
@@ -2540,6 +2578,7 @@ The check warns about cable ducts filled above this level	이 한계를 초과�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	검사는 레이아웃 검사에 설정된 대로 클래스 간 거리를 유지하고 클래스 간 겹침을 허용합니다
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	모든 플러그인의 명령을 플러그인별로 검색과 함께 표시합니다. 별표를 누르면 명령이 플러그인 탭에 고정됩니다
 The comment or markup is no longer in the project	주석 또는 마크업이 더 이상 프로젝트에 없습니다
+The coordinates start from the page origin again	좌표가 다시 페이지 원점에서 시작합니다
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	사본은 프로젝트 서버에 저장된 상태로 만들어집니다. 다른 사용자가 아직 저장하지 않은 변경 내용은 포함되지 않습니다. 세션, 잠금 및 액세스 권한은 복사되지 않으며 원본은 그대로 유지됩니다.
 The crossed wires get free cores of the cable in order	교차된 전선이 케이블의 빈 심선을 순서대로 받습니다
 The current page belongs to option {}.	현재 페이지는 옵션 {}에 속합니다.
@@ -2576,6 +2615,7 @@ The linked file changed since it was read	연결된 파일이 읽은 후 변경�
 The linked file is not found; the embedded copy is drawn	연결된 파일을 찾을 수 없습니다. 포함된 사본을 그립니다
 The list changed since it was shown	목록이 표시된 이후 변경되었습니다
 The list changed since it was shown. Try again.	표시된 이후 목록이 변경되었습니다. 다시 시도하세요.
+The list changed since it was shown; nothing was changed.	표시된 이후 목록이 변경되었습니다. 변경된 내용이 없습니다.
 The local recovery copy is of {}: your latest changes are not in it yet	로컬 복구 사본은 {} 시점의 것입니다: 최신 변경 내용이 아직 들어 있지 않습니다
 The lock was refused	잠금이 거부됨
 The logo is fitted into this area keeping its aspect ratio	로고는 가로세로 비율을 유지하며 이 영역에 맞춰집니다
@@ -2595,18 +2635,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	{} 이름이 두 번 사용되었습니다. 하나의 이름을 변경하세요
 The names of its pages follow	페이지 이름도 함께 변경됩니다
 The new features of every version of OpenECraft, one page per version	OpenECraft 각 버전의 새 기능, 버전마다 한 페이지
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	다음 클릭이나 입력한 점이 이 페이지의 기준점이 됩니다: 상태 표시줄은 그 점에 대한 좌표를 표시하고 입력한 x y 는 그 점에서 시작합니다; !x y 는 페이지의 점을 입력합니다
 The object has changed in the meantime	그 사이에 개체가 변경되었습니다
 The open project already has your version	열린 프로젝트에 이미 내 버전이 있습니다
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	열린 프로젝트에 아직 프로젝트 서버에 저장되지 않은 변경 내용이 있습니다. 먼저 저장할지 묻습니다. 저장된 변경 내용만 사본에 포함됩니다.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	열린 프로젝트는 이 프로젝트의 로컬 복구 사본입니다. 그 변경 내용은 프로젝트 서버에 없으며 사본에 포함되지 않습니다.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	열린 프로젝트는 로컬 복구 사본입니다. 변경 사항은 프로젝트 서버에 저장되지 않았습니다. 공유 프로젝트를 열기 전에 로컬에 저장할지 버릴지 결정합니다.
 The page has changed	페이지가 변경되었습니다
+The page keeps this grid size; the other pages use yours	이 페이지는 이 그리드 크기를 유지하고, 다른 페이지는 사용자의 크기를 사용합니다
 The page name gets the section number	페이지 이름에 구역 번호가 붙습니다
 The page shown goes along with the request	표시된 페이지를 요청과 함께 보냅니다
 The page type, plot frame, title block, structure, description and the whole content are saved.	페이지 유형, 플롯 프레임, 표제란, 구조, 설명 및 전체 내용이 저장됩니다.
 The pages are already in the order of their designation	페이지가 이미 식별자순으로 정렬되어 있습니다
 The pages it generated stay	생성된 페이지는 유지됩니다
 The pages, page templates, plot frames and page types that chose it get the default	이를 선택한 페이지, 페이지 템플릿, 플롯 프레임, 페이지 유형은 기본값을 받습니다
+The part of the placed symbol could not be assigned.	배치한 기호의 부품을 할당할 수 없습니다.
+The part picture is no longer in the symbol	부품 이미지가 더 이상 심볼에 없습니다
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	부품 데이터베이스는 모든 프로젝트가 공유합니다. 부품은 장치에 지정될 때 프로젝트로 복사됩니다.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	패널의 플라스틱 커버입니다. 없으면 프레임, 레일과 그 뒤의 배선이 보입니다
 The plastic covers of all panels of the field grid of this enclosure	이 외함의 필드 그리드에 있는 모든 패널의 플라스틱 커버
@@ -2615,7 +2659,6 @@ The plugin Buildings is switched off	플러그인 건물이 꺼져 있습니다
 The plugin Devices is switched off	플러그인 '장치'가 꺼져 있습니다
 The plugin Field wiring is switched off	필드 배선 플러그인이 꺼져 있습니다
 The plugin Harnesses is switched off	하네스 플러그인이 꺼져 있습니다
-The plugin Project management is switched off	플러그인 프로젝트 관리가 꺼져 있습니다
 The plugin Properties is switched off	플러그인 '속성'이 꺼져 있습니다
 The plugin of integration is switched off	통합 플러그인이 꺼져 있습니다
 The plugin of process engineering is switched off	프로세스 엔지니어링 플러그인이 꺼져 있습니다
@@ -2666,6 +2709,9 @@ The side of {} is open	{}의 측면이 개방되어 있습니다
 The standard {} has a template of this name: choose another name	표준 {}에 이 이름의 템플릿이 있습니다. 다른 이름을 선택하십시오
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	저장 상태는 상태 표시줄과 프로젝트 서버 창에 표시됩니다: 저장됨, 아직 저장되지 않음, 저장 중, 서버 대기 중, 실패 또는 일부 저장됨. 로컬 복구 사본은 별도로 보관되며 프로젝트 서버에 저장한 것이 아닙니다.
 The states of the devices and the values at the probes over the time of the simulation	시뮬레이션 시간에 따른 장치의 상태와 측정점의 값
+The status bar counts the coordinates in steps of the grid instead of mm	상태 표시줄은 좌표를 mm 대신 그리드 단계로 셉니다
+The step of the arrow keys that move the selection: the grid size or a step of its own	선택 항목을 이동하는 화살표 키의 증분: 그리드 크기 또는 별도의 값
+The symbol is no longer in the library	심볼이 더 이상 라이브러리에 없습니다
 The symbol is placed in the project	심볼이 프로젝트에 배치되어 있습니다
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	시스템이 창의 위치를 알려 주지 않습니다. 페이지의 오른쪽 클릭 메뉴 › 프로젝트로 복사로 복사하세요.
 The target languages changed meanwhile	그동안 대상 언어가 변경되었습니다
@@ -2695,6 +2741,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	이 프�
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	이 프로젝트는 {1}의 하위 프로젝트 {0}입니다({2}에 반출). 작업이 끝나면 저장한 후 주 프로젝트에 삽입하세요.
 This value is no longer followed	이 값은 더 이상 추적되지 않습니다
 This value is set by hand	이 값은 수동으로 설정되었습니다
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	이 창에는 여러 프로젝트의 창이 표시됩니다: 프로젝트를 기본 창이나 프로젝트의 창에 놓으세요
 Three fingers	세 손가락
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	여기에서 세 연결선이 만나야 합니다: 하나는 그 방향으로, 둘은 가로로. 그때까지 연결은 회로도 순서로 연결됩니다.
 Three-phase short-circuit current at the supply point	전원 공급점의 3상 단락 전류
@@ -2733,7 +2780,7 @@ Two fingers	두 손가락
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	두 날개, 각각 바깥쪽 가장자리에 경첩. 도어의 장치는 중심 아래의 날개와 함께 움직입니다
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	여기에서 두 연결선이 직각으로 만나야 합니다. 자동 연결이 켜져 있으면 그 가지를 마주하는 접속점이 여기에 배선됩니다.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	상태 표시줄에 편집기 또는 플러그인의 명령을 이름이나 짧은 별칭(l 선, rec 사각형, sa 저장)으로 입력하고 Enter 키를 누르세요
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	점을 입력하고 Enter 키를 누르세요: x y(mm), 마지막 점 기준 상대 좌표 @dx dy 또는 @길이<각도(도). 현재 도구로 클릭한 것과 같이 동작합니다
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	점을 입력하고 Enter: 기준점에서 x y (mm), 마지막 점에 대한 @dx dy, @길이<각도 (도) 또는 페이지의 !x y; 현재 도구의 클릭처럼 작동
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	UI 배율
 Understood	확인
@@ -2745,6 +2792,7 @@ Ungroup	그룹 해제
 Unknown connection	알 수 없는 연결
 Unknown harness	알 수 없는 하네스
 Unlock all	모두 잠금 해제
+Unpin from the top of the list	목록 위쪽 고정 해제
 Unplaced	배치되지 않음
 Unplaced ({})	배치되지 않음 ({})
 Update all	모두 업데이트
@@ -2785,7 +2833,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	변수
 Variable of the program	프로그램의 변수
 Variables	변수 목록
-Variant	변형
 Variant {} of macro {} replaced	매크로 {1}의 변형 {0} 교체됨
 Variant {} of macro {} saved	매크로 {1}의 변형 {0} 저장됨
 Vault	Vault
@@ -2806,7 +2853,9 @@ Vertical position	수직 위치
 Vertically	세로
 Via:	경유:
 View	보기
+View back	이전 보기
 View buttons	보기 버튼
+View forward	다음 보기
 View {}	뷰 {}
 Visible	표시
 Voltage (line to line)	전압(선간)
@@ -2830,6 +2879,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	회로도에서 선택한 것이 패널 레이아웃과 3D 뷰에서도 선택되며 그 반대도 마찬가지입니다: 장치, 단자, 전선 및 케이블
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	장치의 용도(IEC 81346-2): 프로젝트 체계의 문자를 부여하고 검사에서 태그를 비교할 수 있게 합니다
 What should be checked or changed?	무엇을 검사하거나 변경해야 합니까?
+What the copy holds	사본에 포함되는 내용
 What's new in OpenECraft {}	OpenECraft {}의 새로운 기능
 Wheel and touch	휠 및 터치
 Wheel: zoom · drag: move · click on a room: its floor plan	휠: 확대/축소 · 끌기: 이동 · 실 클릭: 평면도
@@ -2844,6 +2894,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	3D 보기에서 지붕을 클릭한 위치
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	장치 구조의 출처: 기호 주변 구조와 같은 측면은 상속되며 기호를 구조 박스 안으로 또는 밖으로 이동하면 함께 변경됩니다. 다른 측면은 장치 고유의 것으로 유지됩니다.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	전선이 시작하고 끝나는 곳: 부품 데이터의 연결 지점, 기능 템플릿에서 생성된 연결 지점 또는 일치하는 연결 지점이 없으면 장치 중심
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	도구가 점을 기다리는 동안: mm 로 기준점에서 x y, 마지막 점에서 @dx dy 또는 @길이<각도, 페이지에서 !x y 를 입력; 클릭처럼 작동
 Who created the project on the project server and when; not the drawing author below	프로젝트 서버에서 프로젝트를 만든 사람과 시간입니다. 아래의 도면 작성자가 아닙니다
 Whole building	건물 전체
 Whole line-up	전체 열
@@ -2947,7 +2998,7 @@ e.g. CAB1, FIELD	예: CAB1, FIELD
 e.g. EFS	예: EFS
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	예: IEC 61355-1 (DCC)
-e.g. Motors	예: 모터
+e.g. Motors / Star-delta	예: 모터 / 스타-델타
 e.g. NAME=Pump; POWER={POWER}	예: NAME=펌프; POWER={POWER}
 e.g. PRD, UTIL	예: PRD, UTIL
 e.g. S1, OPT2	예: S1, OPT2
@@ -2966,6 +3017,7 @@ from the parts	부품에서
 horizontal	수평
 if	만약
 inherited	상속됨
+inherited from region {}	영역 {}에서 상속됨
 inherited from structure box {}	구조 박스 {}에서 상속됨
 inherited from the page	페이지에서 상속됨
 inherited: {}	상속됨: {}
@@ -3015,6 +3067,7 @@ value set…	값 세트…
 vertical	수직
 with bus cables	버스 케이블 포함
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	기준점에서 x y · 마지막 점에서 @dx dy 또는 @길이<각도 · 페이지의 !x y (항상 mm, 그리드 단위에서도; 시계 반대 방향 각도) · 빈 필드에서 Enter 는 도형을 끝냄
 {}   {} m east, {} m north of the reference point	{}   기준점에서 동쪽 {} m, 북쪽 {} m
 {}  (door)	{}  (도어)
 {}  (free)	{}  (빈 항목)
@@ -3055,6 +3108,8 @@ x y	x y
 {} addresses changed	주소 {}개 변경됨
 {} air-termination rods	피뢰침 {}개
 {} already exists on the project server.	{}이(가) 프로젝트 서버에 이미 있습니다.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{}은(는) 모두 프로젝트 파일이 아닙니다: 열려면 프로젝트 파일(.oec, .oecz)을 놓으세요. 폴더는 파일 › 열기로 엽니다
+{} are not projects: drop a project file or folder to open one	{}은(는) 모두 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
 {} attached to {}	{}을(를) {}에 연결했습니다
 {} bundles, {} branch points	번들 {}개, 분기점 {}개
 {} bundles, {} branch points, {} cable ties	번들 {}개, 분기점 {}개, 케이블 타이 {}개
@@ -3084,6 +3139,7 @@ x y	x y
 {} connections numbered	연결 {}개 번호 지정됨
 {} connections removed from their harness	연결 {}개가 하네스에서 제거됨
 {} copies placed	복사본 {}개 배치됨
+{} copy	{} - 사본
 {} corner points	꺾임점 {}개
 {} corners	꼭짓점 {}개
 {} corners, {} m², {} m round	꼭짓점 {}개, {} m², 둘레 {} m
@@ -3125,6 +3181,8 @@ x y	x y
 {} installation plan pages added	설치 평면도 페이지 {}개를 추가했습니다
 {} is in the schematic: cable {} from {}	{}은(는) 회로도에 있습니다: 케이블 {}, 시작점 {}
 {} is neither in the parts database nor on the parts server	{}은(는) 부품 데이터베이스와 부품 서버 어디에도 없습니다
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{}은(는) 프로젝트 파일이 아닙니다: 열려면 프로젝트 파일(.oec, .oecz)을 놓으세요. 폴더는 파일 › 열기로 엽니다
+{} is not a project: drop a project file or folder to open it	{}은(는) 프로젝트가 아닙니다: 열려면 프로젝트 파일이나 폴더를 놓으세요
 {} is not an enclosure: only enclosures can be dropped here	{}은(는) 외함이 아닙니다. 여기에는 외함만 놓을 수 있습니다
 {} is not available now	{}은(는) 지금 사용할 수 없습니다
 {} is not in the disk image	디스크 이미지에 {}이(가) 없습니다
@@ -3246,6 +3304,7 @@ x y	x y
 {}, freestanding	{}, 지상형
 {}, {} (copy of {}, revision {})	{}, {}({}의 사본, 개정 {})
 {}: click to show its floor plan	{}: 클릭하면 평면도를 표시합니다
+{}: copied to {}	{}: {}에 복사했습니다
 {}: crimp together with the wire to {}	{}: {}(으)로 가는 전선과 함께 압착
 {}: drag to move it, R turns it, a double-click opens it	{}: 드래그하여 이동, R로 회전, 두 번 클릭하여 열기
 {}: drag to move it, a double-click shows the floor	{}: 드래그하여 이동, 두 번 클릭하여 바닥 표시
