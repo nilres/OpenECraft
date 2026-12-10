@@ -335,6 +335,23 @@ zoom, and are not saved in the project; opening or creating a project forgets th
 point. F8 and the window work for a page in the main window and are off while the page
 worked in is in a window of its own; there, use the coordinate field of the status bar.
 
+**Keyboard cursor** (*Edit › Coordinates › Keyboard cursor*, F9): a point on the page
+that the keys move, drawn as a square with four arms, apart from the crosshair of the
+pointer. The arrow keys move it by the increment. While something is selected and the
+cursor is hidden they move the selection as before; otherwise the first arrow key shows
+the cursor at the pointer (else at the last point or in the middle of the page), on the
+steps of the increment from the base point. Shift with an arrow key jumps to the next
+insertion or element point that way: insertion and connection points of symbols,
+junctions, wire ends, texts and the points of shapes, the nearest one within 45 degrees
+of the direction first (Alt with an arrow key stays *View back* and *View forward*).
+Enter clicks at the cursor with the tool in use: it selects, places a symbol or a text or
+adds a point to a wire or shape; Enter again on the point placed last ends the wire,
+polyline or polygon. The status bar shows the position of the cursor, relative to the
+base point, and the view follows the cursor when it leaves the page pane. Moving or
+pressing the mouse over the page gives the page back to the pointer; F9 shows or hides
+the cursor. The keys stay with a text field that has the keyboard; they can be changed in
+*File › Settings › Keys and gestures*.
+
 ## Texts
 
 Free texts with rotation (0 … 359°, e.g. reading upwards along a terminal

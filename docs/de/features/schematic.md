@@ -382,6 +382,25 @@ Rastereinheiten gehören wie der Zoom zum Editor und werden nicht im Projekt ges
 eine Seite im Hauptfenster und sind aus, solange die bearbeitete Seite in einem eigenen
 Fenster ist; dort dient das Koordinatenfeld der Statusleiste.
 
+**Tastaturcursor** (*Bearbeiten › Koordinaten › Tastaturcursor*, F9): ein Punkt auf der
+Seite, den die Tasten bewegen, gezeichnet als Quadrat mit vier Armen, unterscheidbar vom
+Fadenkreuz des Mauszeigers. Die Pfeiltasten bewegen ihn um die Schrittweite. Ist etwas
+ausgewählt und der Cursor ausgeblendet, verschieben sie wie bisher die Auswahl; sonst
+zeigt die erste Pfeiltaste den Cursor am Mauszeiger (sonst am letzten Punkt oder in der
+Mitte der Seite), auf den Schritten der Schrittweite ab dem Basispunkt. Umschalt mit
+einer Pfeiltaste springt zum nächsten Einfüge- oder Elementpunkt in diese Richtung:
+Einfüge- und Anschlusspunkte von Symbolen, Verbindungspunkte, Verbindungsenden, Texte und
+die Punkte von Formen, zuerst der nächste innerhalb von 45 Grad zur Richtung (Alt mit
+einer Pfeiltaste bleibt *Ansicht zurück* und *Ansicht vorwärts*). Eingabe klickt am
+Cursor mit dem aktiven Werkzeug: Sie wählt aus, platziert ein Symbol oder einen Text oder
+fügt einer Verbindung oder Form einen Punkt hinzu; Eingabe noch einmal auf dem zuletzt
+gesetzten Punkt beendet die Verbindung, Polylinie oder das Polygon. Die Statusleiste
+zeigt die Position des Cursors relativ zum Basispunkt, und die Ansicht folgt dem Cursor,
+wenn er den Seitenbereich verlässt. Die Maus über der Seite zu bewegen oder zu drücken
+gibt die Seite an den Mauszeiger zurück; F9 zeigt oder verbirgt den Cursor. Die Tasten
+bleiben bei einem Textfeld, das die Tastatur hat; sie lassen sich unter *Datei ›
+Einstellungen › Tasten und Gesten* ändern.
+
 ## Texte
 
 Freie Texte mit Drehung (0 … 359°, z. B. aufwärts lesend entlang einer

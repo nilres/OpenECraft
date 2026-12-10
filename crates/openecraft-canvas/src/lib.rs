@@ -6,7 +6,8 @@
 //! mouse gestures and colours come from `openecraft-shell`. [`jobs`] runs work that
 //! would hold up the window on another thread. [`handles`] draws and picks the grips and
 //! the turning handle of a selected item in the flat views. [`view_history`] keeps the
-//! views of the page editor for View › History › View back and View forward.
+//! views of the page editor for View › History › View back and View forward;
+//! [`key_cursor`] the keyboard cursor the arrow keys move over a page.
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
@@ -14,6 +15,7 @@ pub mod coords;
 pub mod editor;
 pub mod handles;
 pub mod jobs;
+pub mod key_cursor;
 pub mod page_grid;
 pub mod panel_ui;
 #[cfg(test)]
