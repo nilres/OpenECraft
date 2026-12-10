@@ -62,15 +62,36 @@ ID = client × 2⁴⁷ + counter      (16-bit client number in the high bits, 47
   written before the files that hold new IDs, which are not written when it cannot be. A run whose record cannot be
   kept at all takes an unused number for itself and registers none. A working copy never takes client 0, so two
   computers that open a project from before 3.28 do not clash; a single project file and a subproject stay client 0,
-  and the split files of a client-0 project (also in an archive) keep its counter in `data/next_id.json`. The open block of each kind is added with kind blocks (3.25a), the renumbering of a
-  clash with the second pull request of 3.28; until then a clash shows as a conflict of the client file in the merge.
+  and the split files of a client-0 project (also in an archive) keep its counter in `data/next_id.json`. The open block of each kind is added with kind blocks (plan 3.25 PR 5: `Project::new_id`
+  takes every id from one counter until then, so there is no open block to keep).
   Copies on one computer share its number and counter: two copies edited at the same time (two worktrees open in
   two editors) each go on from the counter the record held when they were opened, so their new objects can get the
-  same IDs; this too waits for the second pull request.
+  same IDs; this waits for a number per open session, left to a later pull request of 3.28.
 - **A clash** (two working copies picked the same number before either pushed) is found when a pull or merge brings
-  in a `data/clients/<n>.json` with another computer ID. Before merging, the editor, `openecraft-cli` or the merge
-  driver gives the local copy a new client number and renumbers its objects that were not pushed yet, with every
-  reference to them, and then merges. Pushed objects are never renumbered.
+  in a `data/clients/<n>.json` that registers a number of this computer to another computer ID, or objects of such
+  a number this copy does not have (every number registered to the computer is checked, so a resolve that was undone
+  is found again). Ids are taken only from where the model keeps them (its object list and `id` fields); texts and
+  property values are never read or rewritten as ids. Before merging, `openecraft-cli resolve_client_clash` (project
+  folders and split projects) reads the other side and the merge base from git, refuses while a merge, rebase or
+  cherry-pick is under way or in a shallow clone, and runs the built-in command `renumber_working_copy` (also over
+  MCP and in the Plugins tab, `working_copy::resolve_here`): the local copy takes a new client number (the one the
+  other side registers to this computer, one it registered here, or an unused one) and its objects and custom
+  property ids (the range `(client + 1) << 16`) the base does not have are renumbered, with every reference to
+  them, as one change (`Project::resolve_clash`). The ids the project keeps as text are renumbered at their known
+  places: the page ids of the export baseline (`|page_id`) and the item of accepted check messages. It refuses when
+  no number is left and when a subproject taken out holds ids to renumber (its file keeps the old ids). The client
+  file moves to the new number; the computer's record is read again for the counters and marks the old number as
+  given up, so an editor or MCP session still open as it stops writing on every save (`Installed::keep`) and a
+  reopened copy and a later resolve do not take it again. The clash of two other computers is an error naming
+  both. Limits: split projects share the key `*` in the record, so their numbers are not marked and their open
+  sessions are not stopped; a program built before 3.28 writes the record without the numbers given up; pushed
+  means what the merge base with the revision given has, so objects pushed only to another branch are renumbered;
+  a resolve under another computer record (WSL, another account) does not see the number the copy used and names
+  the two computers instead; other clones on the computer take a number of their own when opened, not the one the
+  resolve took. The merge then succeeds; it must be a merge, since a rebase replays the commits
+  from before the renumbering. The merge driver cannot renumber a whole project from one file: it fails on the
+  client file and names the command (`merge::client_clash`), and a client file git merged as text names it on
+  opening (`merge::client_conflict`). The editor has no git pane yet (3.29) and leaves the step to the command line.
 - **Server:** each user, device, agent or branch that joins a project gets the lowest unused client number of the
   project's client table and keeps it. It can then create objects offline without ever colliding with another
   client. This replaces today's project server, which reserves a block of 1,000,000 counters per session.
@@ -168,3 +189,45 @@ are the one exception: they are named, not numbered (below).
   [Manual order](object-model.md#manual-order)). Dragging an item or a whole group to another place in the Insert center or a library
   changes only its sort key, never its number, so a tree that was not planned ahead can still be put in the right
   order. Without a sort key, items sort by number.
+
+**The shipped numbers (roadmap 3.7, first slice).** The numbers of the shipped items are derived and never stored, so
+project files do not change; the schemes are data of `openecraft_model::item_schemes`, the numbers come from
+`openecraft_core::item_numbers`, and the Insert center builds its symbol and macro trees from them: the symbols per
+symbol set (the standard symbols open; the single-line symbols, NFPA and the national sets closed beside them; a search
+that finds one set shows its trades at the top), each set by trade › area › category (the deeper segments only sort
+the entries), the macros by their category paths.
+
+- **Function definitions** have their number as a column of their table (`functions::ROWS`).
+- **Symbols** have frozen numbers in `item_schemes/symbols.tsv`: the number of the definition the symbol was filed
+  under (its default definition, or the one the table `FILED` of the example `number_items` names for a symbol whose
+  default does not fit it, so that installation, fluid and NFPA symbols lie in their trade), then the symbol in
+  steps of 1 and the variant `A`. The example appends the numbers of new symbols and never changes a line: the frozen
+  number is the symbol's own, so a later change of the table of definitions (a symbol listed under another
+  definition) does not renumber it, and the tests only ask that its first six segments are the number of a definition.
+- **One number per function, one symbol per set.** The national copies (GB, GOST, JIS) and the NFPA twin of a symbol
+  take the number of its IEC symbol; numbers are unique within a symbol set, which tells them apart until the
+  standards of 3.6 resolve a number to the symbol of the project's standard. The single-line symbols of overview
+  pages are a set of their own with numbers of their own.
+- **Macros are numbered by their name path:** the levels of the category, separated by ` / ` with blanks (a slash
+  without blanks, `I/O modules`, stays part of the level), then the name as one segment, dots and all, such as
+  `Motors.Star-delta.Fan` for the macro `Fan` of the category `Motors / Star-delta`; the last segment of a macro number
+  is always the whole name, so the number of `Fan 1.5 kW` shows a dot that is no level. The name, blanks and all, is the macro's key
+  in its library, so no two macros have the same number; printed, a name with dots can read like a deeper path
+  (`A` › `B.C` and `A` › `B` › `C` both print `A.B.C`), so the Insert center shows the number in its node and
+  `list_macros` gives the name beside it. No macro of the macro library is shipped; the 3D macros of the panel layout
+  are the kind `panel_macro`, numbered by their name.
+- **Counted kinds:** a plot frame by paper, orientation and its count among the frames of the same paper and
+  orientation (`A3.landscape.1`), title blocks, page templates, property arrangements, letter schemes and numbering
+  schemes `<kind>.<n>`. These counts are frozen in `item_numbers/frozen.tsv`, so an item inserted before others in
+  the shipped lists takes the next free count of its group and the others keep theirs.
+- **The other kinds** follow from what an item is: a report form `<report kind>.1`, a part by the EPLAN product groups
+  of its classification and its part number (the last segment holds the part number, dots and all), a property by its
+  dotted name.
+- **User symbols** have no number in this slice; slice 2 stores numbers of the user's own items.
+- **Command line and MCP:** `list_numbering_schemes` and `library_items` of the plugin `numbering`, which need no open
+  project; the prefix of `library_items` is compared as text at a dot, so a printed part number or the start of one
+  finds the part, and a symbol record names its set. `list_macros` gives the numbers of a macro library file.
+- **Search:** the Insert center finds an entry by its texts, the titles of the nodes it lies in (and a symbol by the title
+  of its symbol category) and, word by word, by its number: a word with a dot is the start of the number in whole
+  segments (`1.10`, any case) or a pattern with `*` / `?`, so `1.10.20 nc` finds the NC contacts; a digit alone would
+  find a whole trade.

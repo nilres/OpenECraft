@@ -670,26 +670,33 @@ fn the_dashboard_from_the_index_matches_the_whole_parts() {
 }
 
 /// The yes/no filters (3D model, datasheet, …) give in lists and in searches over a
-/// few numbers (favorites) what they give over the whole parts.
+/// few numbers (favorites) what they give over the whole parts; lists with a limit
+/// take them from the search index.
 #[test]
 fn the_yes_filters_work_in_lists_and_on_favorites() {
-    use openecraft_parts::portal::{HAS_3D, HAS_DATASHEET, YES};
+    use openecraft_parts::portal::{HAS_2D, HAS_3D, HAS_DATASHEET, HAS_MACRO, YES};
     let numbers: Vec<String> = ["D-1", "D-2", "D-3", "D-5"].map(String::from).to_vec();
     for keep in [true, false] {
         for mut store in stores() {
             store.set_search_index(keep);
-            store.put_parts("test", dashboard_parts()).unwrap();
+            let mut parts = dashboard_parts();
+            parts.push(Part { eplan_macro: r"$(MD_MACROS)\Acme\D-6.ema".into(), ..part("D-6") });
+            store.put_parts("test", parts).unwrap();
             let all = store.all().unwrap();
+            let with_macro = PartQuery { attributes: vec![(HAS_MACRO.into(), YES.into())], limit: Some(10), ..Default::default() };
             let queries = [
                 PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], ..Default::default() },
                 PartQuery { attributes: vec![(HAS_DATASHEET.into(), YES.into())], brief: true, ..Default::default() },
                 PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], numbers: numbers.clone(), brief: true, ..Default::default() },
                 PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() },
+                PartQuery { attributes: vec![(HAS_2D.into(), YES.into())], limit: Some(10), brief: true, ..Default::default() },
+                with_macro.clone(),
             ];
             for q in queries {
                 assert_eq!(store.list(&q).unwrap(), q.apply(&all), "{q:?}");
                 assert_eq!(store.search(&q).unwrap(), q.search(&all, store.revision), "{q:?}");
             }
+            assert!(store.list(&with_macro).unwrap().1.iter().any(|p| p.number == "D-6"), "the macro is noted in the index");
             let favorites = PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() };
             let r = store.search(&favorites).unwrap();
             assert!(r.attributes.iter().any(|f| f.name == HAS_3D), "the 3D model facet among favorites");

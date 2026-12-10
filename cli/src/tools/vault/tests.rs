@@ -104,6 +104,20 @@ fn exports_and_files_are_added() {
 }
 
 #[test]
+fn files_put_into_the_vault_are_named_after_the_project_as_the_editor_names_them() {
+    let vault = FakeVault::default();
+    let mut s = connected(&vault);
+    run(&mut s, "new_project", json!({ "name": "Plant 1.2", "demo": true })).unwrap();
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "format": "wire_list" })).unwrap();
+    assert_eq!(up["name"], openecraft_core::projects::file_name("Plant 1.2", "csv"));
+    assert_eq!(up["name"], "Plant 1.2.csv");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root", "connector": "pdm" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2_pdm.json");
+    let up = run(&mut s, "vault_upload", json!({ "folder": "root" })).unwrap();
+    assert_eq!(up["name"], "Plant 1.2.oec");
+}
+
+#[test]
 fn item_links_are_taken_over_from_vault_items() {
     let vault = FakeVault::default();
     let mut s = connected(&vault);
@@ -182,4 +196,30 @@ fn a_local_project_folder_or_split_project_of_an_older_format_is_kept_whole() {
         run(&mut s, "vault_open", args).unwrap();
         assert_eq!(relative_bytes(&dir.join(format!("plant.format{}.bak", FORMAT - 1))), before, "{name}");
     }
+}
+
+#[test]
+fn the_vault_tools_that_change_the_project_are_named_steps() {
+    let vault = FakeVault::default();
+    let mut s = connected(&vault);
+    run(&mut s, "new_project", json!({ "name": "Demo", "demo": true })).unwrap();
+    // The export of a connector notes what it exported, as one step of the project.
+    let up = one_step(&mut s, "vault_upload", json!({ "folder": "root", "connector": "pdm" }), "vault_upload");
+    assert_eq!(up["name"], "Demo_pdm.json");
+    // The exchange file and the project itself only read.
+    let steps = s.steps();
+    run(&mut s, "vault_upload", json!({ "folder": "root", "connector": "exchange" })).unwrap();
+    run(&mut s, "vault_upload", json!({ "folder": "root", "name": "Plant.oec" })).unwrap();
+    assert_eq!(s.steps(), steps);
+    refused(&mut s, "vault_upload", json!({ "folder": "root", "connector": "sap" }));
+    // The baseline of an export is no step when nothing was uploaded.
+    refused(&mut s, "vault_upload", json!({ "file": "999", "connector": "pdm" }));
+
+    let numbers: Vec<String> = s.project().unwrap().parts.iter().map(|p| p.number.clone()).collect();
+    vault.items.borrow_mut().push(json!({ "id": "1", "number": numbers[0], "revision": "B", "state": "Released", "version": 3 }));
+    let steps = s.steps();
+    run(&mut s, "vault_sync_items", json!({})).unwrap();
+    assert_eq!(s.steps(), steps, "a preview records no step");
+    let applied = one_step(&mut s, "vault_sync_items", json!({ "apply": true, "date": "2026-10-25" }), "vault_sync_items");
+    assert!(applied["applied"].as_u64().unwrap() > 0);
 }

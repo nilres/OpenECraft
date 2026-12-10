@@ -17,6 +17,8 @@ use std::collections::BTreeMap;
 pub struct EngineeringUi {
     pub show_macros: bool,
     pub macro_filter: String,
+    /// The macro list as the tree of the Insert center (`insert_center::macro_tree`).
+    pub macro_tree: crate::insert_center::CatalogCache,
     /// Name of the selected macro.
     pub macro_sel: Option<String>,
     /// Placeholder values for the next insertion.

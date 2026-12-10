@@ -426,6 +426,21 @@ fn reading_on_all_cores_ends_when_every_worker_fails() {
     assert_eq!(result, Err("cannot read".to_string()));
 }
 
+/// When every worker panics, the channel closes with the last one: the reading stops
+/// and an error is returned instead of waiting for a full channel forever.
+#[test]
+fn reading_on_all_cores_ends_when_every_worker_panics() {
+    let (done, finished) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 19999) INSERT INTO t SELECT i FROM n;").unwrap();
+        let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, _| -> io::Result<()> { panic!("cannot read") });
+        done.send(result.map(|states| states.len()).map_err(|e| e.to_string())).unwrap();
+    });
+    let result = finished.recv_timeout(std::time::Duration::from_secs(30)).expect("the reading ended");
+    assert_eq!(result, Err("database: a worker stopped unexpectedly".to_string()));
+}
+
 /// A failing row among many: the others are still read by the workers that did not
 /// fail, and the error is returned.
 #[test]

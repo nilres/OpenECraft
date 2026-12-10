@@ -58,7 +58,7 @@ Rules:
   | --- | --- | --- |
   | 1 | Own | The object's own value |
   | 2 | Device | The device the object belongs to |
-  | 3 | Region | The containing region, innermost first, only for properties that opt in (*Inherit from region*); placed by the user on this page, so it comes before symbol and part; not built yet |
+  | 3 | Region | The containing region, innermost first, only for properties that opt in (*Inherit from region*); placed by the user on this page, so it comes before symbol and part (`model::region`, roadmap 2.37) |
   | 4 | Symbol | The symbol's value |
   | 5 | Part | The part's value |
   | 6 | Page | The page's value |

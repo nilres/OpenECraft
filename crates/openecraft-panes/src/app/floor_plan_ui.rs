@@ -3,8 +3,11 @@
 //! a known distance), place and area, the walls, doors, windows and rooms found in it
 //! and the rooms made of them (`openecraft_core::panel::floorplan`).
 
+use super::buildings_ui::{buildings_step, same, Change, Step};
 use crate::panel_ui::site_plan;
+use crate::session::Session;
 use egui::{vec2, Pos2, RichText, Sense, Stroke};
+use openecraft_api::Plugins;
 use openecraft_core::model::Project;
 use openecraft_core::panel::{buildings as bld, floorplan, FloorPlan};
 use openecraft_core::wallscan::{GapKind, Scan};
@@ -42,13 +45,33 @@ pub fn level_name(prj: &Project, id: u64) -> String {
     bld::level_by_id(&prj.layout, id).map(|l| l.name.clone()).unwrap_or_default()
 }
 
+/// The floor plan of `sheet` of file `name` for level `level`: a plan put again keeps its
+/// scale, place, turn and opacity.
+pub fn plan_of_sheet(prj: &Project, level: u64, name: &str, sheet: &Sheet) -> FloorPlan {
+    let mut plan = floorplan::new_plan(name, &sheet.img, sheet.paper);
+    if let Some(old) = floorplan::plan_of(&prj.layout, level) {
+        (plan.scale, plan.x, plan.z, plan.angle, plan.opacity) = (old.scale, old.x, old.z, old.angle, old.opacity);
+    }
+    plan
+}
+
+/// Whether `a` and `b` hold the same floor plan, a value that is not a number too: the
+/// settings compare by their text, the picture by its content (never as text).
+pub fn same_plan(a: &FloorPlan, b: &FloorPlan) -> bool {
+    let settings = |p: &FloorPlan| FloorPlan { image: Default::default(), ..p.clone() };
+    a == b || (a.image == b.image && same(&settings(a), &settings(b)))
+}
+
 impl FloorPlanUi {
-    /// The sheets of a file read for level `level`: a single one goes under it, of
-    /// several the page is chosen in the pane. Gives the message to show.
-    pub fn read(&mut self, prj: &mut Project, level: u64, name: String, mut sheets: Vec<Sheet>) -> String {
+    /// The sheets of a file read for level `level`: a single one goes under it as one
+    /// undo step, of several the page is chosen in the pane. Gives the message to show.
+    pub fn read(&mut self, session: &mut Session, plugins: &Plugins, level: u64, name: String, sheets: Vec<Sheet>) -> String {
         if sheets.len() == 1 {
-            let sheet = sheets.remove(0);
-            return self.put(prj, level, &name, &sheet);
+            let plan = plan_of_sheet(&session.prj, level, &name, &sheets[0]);
+            let command = "put_floor_plan";
+            let done = buildings_step(session, plugins, Step::FloorPlan { level, plan: Some(Box::new(plan)), command });
+            self.done(command, level, done.map(|d| d.note));
+            return std::mem::take(&mut self.status);
         }
         let n = sheets.len();
         self.pending = Some((level, name.clone(), sheets));
@@ -56,24 +79,41 @@ impl FloorPlanUi {
         tr_fmt!("{} has {} pages: choose one in the Buildings pane", name, n)
     }
 
-    pub fn put(&mut self, prj: &mut Project, level: u64, name: &str, sheet: &Sheet) -> String {
-        // A plan put again keeps its scale, place and turn.
-        let mut plan = floorplan::new_plan(name, &sheet.img, sheet.paper);
-        if let Some(old) = floorplan::plan_of(&prj.layout, level) {
-            (plan.scale, plan.x, plan.z, plan.angle, plan.opacity) = (old.scale, old.x, old.z, old.angle, old.opacity);
-        }
-        self.found = None;
-        self.pick = Pick::None;
-        match floorplan::set_plan(prj, level, Some(plan)) {
-            Ok(()) => tr_fmt!("Floor plan {} put under level {}", name, level_name(prj, level)),
-            Err(e) => e,
+    /// What a step of the floor plans (named `command`) of level `level` did: on `Ok` its
+    /// message, what it finished is done; on an error the pane stays as it was and shows why.
+    pub fn done(&mut self, command: &str, level: u64, result: Result<String, String>) {
+        match result {
+            Ok(note) => {
+                if matches!(command, "put_floor_plan" | "remove_floor_plan" | "trace_floor_plan") && self.found.as_ref().is_some_and(|f| f.0 == level) {
+                    self.found = None;
+                }
+                match command {
+                    "put_floor_plan" => {
+                        if self.pending.as_ref().is_some_and(|p| p.0 == level) {
+                            self.pending = None;
+                        }
+                        self.pick = Pick::None;
+                    }
+                    "remove_floor_plan" => self.pick = Pick::None,
+                    "calibrate_floor_plan" | "set_floor_plan_area" => self.stop_picking(),
+                    _ => {}
+                }
+                self.status = note;
+            }
+            Err(e) => {
+                // The corners of an area are picked again rather than tried every frame.
+                if command == "set_floor_plan_area" {
+                    self.points.clear();
+                }
+                self.status = e;
+            }
         }
     }
 
     /// The floor plan of level `level` with its settings and actions; gives whether a
     /// file is to be opened for it.
     #[allow(clippy::too_many_lines)]
-    pub fn section(&mut self, ui: &mut egui::Ui, prj: &mut Project, level: u64) -> bool {
+    pub fn section(&mut self, ui: &mut egui::Ui, prj: &Project, level: u64, steps: &mut Vec<Step>, changes: &mut Vec<Change>) -> bool {
         let mut open = false;
         ui.label(RichText::new(tr("Floor plan on paper")).strong());
         if let Some((l, name, sheets)) = &self.pending {
@@ -94,10 +134,9 @@ impl FloorPlanUi {
                         cancel = true;
                     }
                 });
-                if let Some(k) = chosen {
-                    if let Some((_, _, sheets)) = self.pending.take() {
-                        self.status = self.put(prj, level, &name, &sheets[k]);
-                    }
+                if let Some(sheet) = chosen.and_then(|k| sheets.get(k)) {
+                    let plan = plan_of_sheet(prj, level, &name, sheet);
+                    steps.push(Step::FloorPlan { level, plan: Some(Box::new(plan)), command: "put_floor_plan" });
                 } else if cancel {
                     self.pending = None;
                 }
@@ -113,6 +152,8 @@ impl FloorPlanUi {
             return open;
         };
         let mut plan = fp.clone();
+        // A button that changes the plan names its undo step; typing and dragging stay open.
+        let mut clicked = None;
         egui::Grid::new("bldfloorplan").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
             ui.label(tr("File"));
             ui.horizontal(|ui| {
@@ -151,6 +192,7 @@ impl FloorPlanUi {
                 ui.add(egui::DragValue::new(&mut plan.angle).speed(0.5).suffix("°"));
                 if icons::button(ui, Icon::Rotate, tr("Turn a quarter counter-clockwise")).clicked() {
                     plan.angle = (plan.angle + 90.0).rem_euclid(360.0);
+                    clicked = Some("turn_floor_plan");
                 }
             });
             ui.end_row();
@@ -170,6 +212,7 @@ impl FloorPlanUi {
                 }
                 if plan.area.is_some() && ui.button(tr("All")).clicked() {
                     plan.area = None;
+                    clicked = Some("set_floor_plan_area");
                 }
             });
             ui.end_row();
@@ -188,22 +231,16 @@ impl FloorPlanUi {
                     match floorplan::calibrated(&plan, self.points[0], self.points[1], self.distance) {
                         Ok(scale) => {
                             plan.scale = scale;
-                            self.pick = Pick::None;
-                            self.points.clear();
+                            clicked = Some("calibrate_floor_plan");
                         }
                         Err(e) => self.status = e,
                     }
                 }
             });
         }
-        if plan != fp {
-            match floorplan::set_plan(prj, level, Some(plan.clone())) {
-                Ok(()) => self.status.clear(),
-                Err(e) => self.status = e,
-            }
-        }
+        plan_edit(level, &plan, &fp, clicked, steps, changes);
         // Found in the plan as it is now.
-        let current = self.found.as_ref().filter(|(l, p, _)| *l == level && *p == plan).map(|f| &f.2);
+        let current = self.found.as_ref().filter(|(l, p, _)| *l == level && same_plan(p, &plan)).map(|f| &f.2);
         let mut find = false;
         let mut make = false;
         let mut remove = false;
@@ -232,22 +269,12 @@ impl FloorPlanUi {
             }
         }
         if make {
-            if let Some((_, p, scan)) = self.found.take() {
-                match floorplan::trace_scan(prj, level, &p, &scan) {
-                    Ok(t) => {
-                        self.status = tr_fmt!("{} rooms made with {} doors and {} windows", t.rooms.len(), t.doors, t.windows);
-                        if !t.skipped.is_empty() {
-                            self.status = format!("{} ({})", self.status, tr_fmt!("{} rooms not made: {}", t.skipped.len(), t.skipped.join("; ")));
-                        }
-                    }
-                    Err(e) => self.status = e,
-                }
+            if let Some((_, p, scan)) = &self.found {
+                steps.push(Step::MakeRooms { level, plan: Box::new(p.clone()), scan: Box::new(scan.clone()) });
             }
         }
         if remove {
-            let _ = floorplan::set_plan(prj, level, None);
-            self.found = None;
-            self.pick = Pick::None;
+            steps.push(Step::FloorPlan { level, plan: None, command: "remove_floor_plan" });
         }
         if !self.status.is_empty() {
             ui.weak(self.status.as_str());
@@ -265,7 +292,7 @@ impl FloorPlanUi {
         let plan = site_plan::level_plan(prj, bi, level);
         site_plan::paint(ui, size, prj, &plan, None);
         let Some(fp) = fp else { return (resp, size) };
-        if let Some((_, _, scan)) = self.found.as_ref().filter(|(l, p, _)| *l == level && *p == fp) {
+        if let Some((_, _, scan)) = self.found.as_ref().filter(|(l, p, _)| *l == level && same_plan(p, &fp)) {
             site_plan::paint_scan(ui, size, prj, &plan, bi, &fp, scan);
         }
         if !picking {
@@ -313,17 +340,29 @@ impl FloorPlanUi {
         self.points.clear();
     }
 
-    /// The area picked, once both corners are: taken into the plan of `level`.
-    pub fn take_area(&mut self, prj: &mut Project, level: u64) {
+    /// The area picked, once both corners are: a step that takes it into the plan of
+    /// `level`.
+    pub fn take_area(&mut self, prj: &Project, level: u64, steps: &mut Vec<Step>) {
         if self.pick != Pick::Area || self.points.len() != 2 {
             return;
         }
+        let Some(mut plan) = floorplan::plan_of(&prj.layout, level).cloned() else {
+            self.stop_picking();
+            return;
+        };
         let [a, b] = [self.points[0], self.points[1]];
-        let area = [a[0].min(b[0]), a[1].min(b[1]), a[0].max(b[0]), a[1].max(b[1])].map(|v| v.round() as u32);
-        if let Err(e) = floorplan::edit_plan(prj, level, |p| p.area = Some(area)) {
-            self.status = e;
-        }
-        self.pick = Pick::None;
-        self.points.clear();
+        plan.area = Some([a[0].min(b[0]), a[1].min(b[1]), a[0].max(b[0]), a[1].max(b[1])].map(|v| v.round() as u32));
+        steps.push(Step::FloorPlan { level, plan: Some(Box::new(plan)), command: "set_floor_plan_area" });
+    }
+}
+
+/// The floor plan of level `level` as the pane left it (`plan`, drawn from `fp`): a
+/// button clicked (`clicked`, the command it runs) is a step, also when it changed
+/// nothing, so that what it finishes ends; typing and dragging stay an open edit.
+pub fn plan_edit(level: u64, plan: &FloorPlan, fp: &FloorPlan, clicked: Option<&'static str>, steps: &mut Vec<Step>, changes: &mut Vec<Change>) {
+    match clicked {
+        Some(command) => steps.push(Step::FloorPlan { level, plan: Some(Box::new(plan.clone())), command }),
+        None if !same_plan(plan, fp) => changes.push(Change::Plan(level, Box::new(plan.clone()))),
+        None => {}
     }
 }

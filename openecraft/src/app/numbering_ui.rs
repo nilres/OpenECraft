@@ -19,10 +19,11 @@ impl App {
         let mut apply = false;
         let mut cancel = false;
         let page = self.session.page;
+        let can = self.plugins.command("renumber_devices").is_some();
         let st = &mut self.numbering_ui;
         st.devices.pages = if st.current_page { vec![page] } else { Vec::new() };
         st.devices.letters = st.letters.split(',').map(str::trim).filter(|s| !s.is_empty()).map(String::from).collect();
-        let plan = numbering::plan_devices(&self.session.prj, &st.devices);
+        let plan = numbering::plan_devices(&self.session.prj, &effective(&st.devices));
         window.open(&mut open).resizable(true).default_width(420.0).show(ctx, |ui| {
             ui.label(tr("Numbers the device tags per structure and identifying letter in schematic order (page, column, top to bottom)"));
             ui.add_space(4.0);
@@ -68,14 +69,17 @@ impl App {
                 });
             }
             ui.horizontal(|ui| {
-                apply = ui.add_enabled(!plan.is_empty(), egui::Button::new(tr("Number devices"))).clicked();
+                let button = ui.add_enabled(can && !plan.is_empty(), egui::Button::new(tr("Number devices")));
+                apply = if can { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Devices"))) }.clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
         if apply {
             let opts = self.numbering_ui.devices.clone();
-            let n = numbering::renumber_devices(self.session.prj.legacy_mut(), &opts).len();
-            self.notify(ctx, if n == 1 { tr("1 device renamed").to_string() } else { tr_fmt!("{} devices renamed", n) });
+            match number_devices(&mut self.session, &self.plugins, &opts) {
+                Ok(n) => self.notify(ctx, if n == 1 { tr("1 device renamed").to_string() } else { tr_fmt!("{} devices renamed", n) }),
+                Err(e) => self.notify_error(ctx, e),
+            }
         }
         self.numbering_ui.show_devices = open && !cancel;
     }
@@ -88,6 +92,7 @@ impl App {
         let mut open = !esc;
         let mut apply = false;
         let mut cancel = false;
+        let can = self.plugins.command("renumber_pages").is_some();
         let st = &mut self.numbering_ui;
         let plan = numbering::plan_pages(&self.session.prj, &st.pages);
         let sectioned = !self.session.prj.sections.is_empty();
@@ -110,15 +115,21 @@ impl App {
             ui.separator();
             ui.label(if plan.len() == 1 { tr("1 page gets a new name").to_string() } else { tr_fmt!("{} pages get a new name", plan.len()) });
             ui.horizontal(|ui| {
-                apply = ui.add_enabled(!plan.is_empty(), egui::Button::new(tr("Renumber pages"))).clicked();
+                let button = ui.add_enabled(can && !plan.is_empty(), egui::Button::new(tr("Renumber pages")));
+                apply = if can { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Pages"))) }.clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });
         if apply {
             let opts = self.numbering_ui.pages.clone();
-            let n = numbering::renumber_pages(self.session.prj.legacy_mut(), &opts);
-            self.notify(ctx, if n == 1 { tr("1 page renamed").to_string() } else { tr_fmt!("{} pages renamed", n) });
+            match number_pages(&mut self.session, &self.plugins, &opts) {
+                Ok(n) => self.notify(ctx, if n == 1 { tr("1 page renamed").to_string() } else { tr_fmt!("{} pages renamed", n) }),
+                Err(e) => self.notify_error(ctx, e),
+            }
         }
         self.numbering_ui.show_pages = open && !cancel;
     }
 }
+
+#[cfg(test)]
+mod tests;

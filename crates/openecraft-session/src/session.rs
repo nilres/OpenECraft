@@ -3,6 +3,7 @@
 //! page, when the analysis is rebuilt) are unit tested; `App` adds the windows.
 
 use openecraft_core::store::split_folder::Tracked;
+use openecraft_core::store::parts_index::{Narrowing, PartsIndex};
 use openecraft_core::store::{layout, ProjectFolderStore, ProjectStore};
 use openecraft_api::{Check, Plugins, Report};
 use openecraft_core::analysis::{self, Analysis, QueryDb, Issue, Progress, Step};
@@ -180,6 +181,11 @@ pub struct Session {
     /// The history revision and language whose 3D routing is being searched
     /// elsewhere ([`Session::routing_asked`]).
     asked: Option<(u64, openecraft_i18n::Lang)>,
+    /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
+    /// state of the project of a file; none inside without a folder or index.
+    parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
+    /// The narrowing of the parts by it ([`Session::parts_narrowing`]) at a history state.
+    parts_narrowing: Option<(u64, Option<String>, Arc<Narrowing>)>,
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
@@ -329,6 +335,8 @@ impl Session {
             route_here: false,
             elsewhere: false,
             asked: None,
+            parts_index: None,
+            parts_narrowing: None,
             structure_kept: Vec::new(),
             probe: Default::default(),
         }
@@ -473,6 +481,15 @@ impl Session {
         self.mark_saved();
     }
 
+    /// Changes the project by `f` as a change the user did not make (the server of a shared project refused
+    /// edits, or gave the id counter): into the project and its undo and redo steps (`History::rebase`,
+    /// logged as one `Op::Rebase`), the route the server's newer states take. It is no undo step of its
+    /// own, so undo never brings back an edit the server refused. An edit still open stays open.
+    pub fn sync(&mut self, f: impl Fn(&Project) -> Project) {
+        self.history.rebase(&mut self.prj.project, f);
+        self.clamp_page();
+    }
+
     /// The project was just read from, or saved to, its folder (`.oecproj`): from now on
     /// every committed change is written to it ([`Session::commit`]). Without a folder
     /// the project is saved only by Save.
@@ -603,6 +620,36 @@ impl Session {
             Some((key, _)) => working_copy::keep_here(&self.prj, key),
             None => Ok(()),
         }
+    }
+
+    /// The search index of the parts of the project folder (`.cache/parts-index.json`, roadmap
+    /// 3.10), brought up to date with the part files once per history state. A search narrows by
+    /// [`PartsIndex::narrowing`] of the parts as they are when it runs, so a part edited since
+    /// (also before a commit) or changed by another program is always searched. None without a
+    /// folder, or when the folder cannot hold the index. Reads the folder: call it only for a
+    /// search.
+    pub fn parts_index(&mut self) -> Option<Arc<PartsIndex>> {
+        let state = self.history.state();
+        if !self.parts_index.as_ref().is_some_and(|(at, file, _)| *at == state && *file == self.file_name) {
+            let folder = self.file_name.as_deref().filter(|_| self.stored.is_some()).and_then(|f| ProjectFolderStore::open(std::path::Path::new(f)).ok());
+            let index = folder.and_then(|store| store.parts_index()).map(|(index, _)| Arc::new(index));
+            self.parts_index = Some((state, self.file_name.clone(), index));
+        }
+        self.parts_index.as_ref().and_then(|(_, _, index)| index.clone())
+    }
+
+    /// [`PartsIndex::narrowing`] of the parts of the project by [`Session::parts_index`], kept
+    /// per history state and built again when an edit not committed yet (the parts pane edits
+    /// between commits) changed the searched text of a part ([`Narrowing::fits`]). None as
+    /// for the index.
+    pub fn parts_narrowing(&mut self) -> Option<Arc<Narrowing>> {
+        let index = self.parts_index()?;
+        let state = self.history.state();
+        let keep = self.parts_narrowing.as_ref().is_some_and(|(at, file, narrowing)| *at == state && *file == self.file_name && narrowing.fits(&self.prj.parts));
+        if !keep {
+            self.parts_narrowing = Some((state, self.file_name.clone(), Arc::new(index.narrowing(&self.prj.parts))));
+        }
+        self.parts_narrowing.as_ref().map(|(_, _, narrowing)| narrowing.clone())
     }
 
     /// Changes since the last save (undo back to the saved state leaves none).
@@ -792,9 +839,9 @@ impl Session {
             return false;
         }
         // Typed ops alone since the last commit: they name the pages they changed, so the commit
-        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
-        // rename devices on other pages: with them the whole project is compared.
-        let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+        // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes and regions that give
+        // identifiers rename devices on other pages: with them the whole project is compared.
+        let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
         let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
             .flatten();
@@ -1288,6 +1335,17 @@ impl Session {
         self.shown = self.waiting.is_some();
     }
 
+    /// Refreshes until the project just opened is analysed, as the window does while it
+    /// shows the loading screen (benchmarks and tests that start from an open project).
+    pub fn wait_opened(&mut self, plugins: &Plugins) {
+        self.refresh(plugins, false);
+        while self.opening().is_some() {
+            self.opening_shown();
+            std::thread::sleep(std::time::Duration::from_millis(10));
+            self.refresh(plugins, false);
+        }
+    }
+
     /// Starts building the analysis of the project on another thread, or (without
     /// threads) has the next `refresh` build it once the loading screen was shown
     /// ([`Session::opening_shown`]).
@@ -1451,7 +1509,7 @@ impl Session {
     /// an empty page is deleted without asking.
     pub fn page_items(&self, page: usize) -> usize {
         let Some(p) = self.prj.pages.get(page) else { return 0 };
-        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + usize::from(p.document.is_some())
+        p.symbols.len() + p.wires.len() + p.texts.len() + p.shapes.len() + p.dimensions.len() + p.images.len() + p.conn_defs.len() + p.cable_defs.len() + p.junctions.len() + p.macro_boxes.len() + p.structure_boxes.len() + p.regions.len() + usize::from(p.document.is_some())
     }
 }
 

@@ -428,14 +428,18 @@ pub fn attributes(part: &Part) -> Vec<(String, String)> {
 }
 
 /// A technical value as a filter shows it, or `None` for one that says nothing: empty,
-/// a placeholder (`-`, `0`) or a file path that an import put in the wrong field
-/// (`$(MD_MACROS)\…`). HTML entities of imported texts (`&le;`) are decoded.
+/// a placeholder (`-`, `?`; `0` is a value) or a file path that an import put in the
+/// wrong field (`$(MD_MACROS)\…`). HTML entities of imported texts (`&le;`) are decoded.
 fn clean_value(value: &str) -> Option<String> {
     let v = value.trim().trim_start_matches(':').trim();
-    if v.is_empty() || matches!(v, "-" | "--" | "?") || v.starts_with("$(") || v.contains('\\') || v.to_ascii_lowercase().ends_with(".ema") {
+    let macro_file = v.len() >= 4 && v.as_bytes()[v.len() - 4..].eq_ignore_ascii_case(b".ema");
+    if v.is_empty() || matches!(v, "-" | "--" | "?") || v.starts_with("$(") || v.contains('\\') || macro_file {
         return None;
     }
     let mut v = v.to_string();
+    if !v.contains('&') {
+        return Some(v);
+    }
     for (entity, c) in [("&le;", "≤"), ("&ge;", "≥"), ("&lt;", "<"), ("&gt;", ">"), ("&quot;", "\""), ("&nbsp;", " "), ("&deg;", "°"), ("&plusmn;", "±"), ("&amp;", "&")] {
         if v.contains(entity) {
             v = v.replace(entity, c);
@@ -713,8 +717,11 @@ impl PartQuery {
             .iter()
             .enumerate()
             .filter(|&(i, p)| {
-                let attrs = if self.attributes.is_empty() { Vec::new() } else { search_attributes(p, has(i)) };
-                self.matches_base(p) && self.matches_facets(p, &attrs, Skip::None)
+                // The attributes only of the parts the text and the numbers keep.
+                self.matches_base(p) && {
+                    let attrs = if self.attributes.is_empty() { Vec::new() } else { search_attributes(p, has(i)) };
+                    self.matches_facets(p, &attrs, Skip::None)
+                }
             })
             .map(|(_, p)| p)
             .collect();

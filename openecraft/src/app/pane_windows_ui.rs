@@ -51,6 +51,10 @@ impl App {
                 self.shell.windows.ids().into_iter().find(|w| viewport_id(*w) == v)
             }
         });
+        self.projects.keep_raised(&self.shell.windows);
+        if let Some(w) = self.focused_window {
+            self.projects.raise((w != crate::pane_windows::MAIN_WINDOW).then_some(w));
+        }
     }
 
     /// The title of a window of panes: the panes it shows.
@@ -134,6 +138,11 @@ impl App {
                     let v = i.viewport();
                     Shown { outer: v.outer_rect, inner: v.inner_rect, maximized: v.maximized, fullscreen: v.fullscreen, minimized: v.minimized, pixels_per_point: i.pixels_per_point }
                 }));
+                // Files dropped onto the window open after the frame, in its project.
+                let dropped = vctx.input(|i| i.raw.dropped_files.clone());
+                if !dropped.is_empty() {
+                    self.window_drops.push((id, dropped));
+                }
                 // The keys of the commands work in the window too.
                 self.drawing_window = Some(id);
                 self.window_keys(&vctx);

@@ -374,7 +374,8 @@ fn the_search_filters_by_series_and_by_what_parts_have() {
     // Told by `search_with` (parts without models, as the server keeps them).
     let slim: Vec<Part> = all.iter().map(|p| Part { model_3d: None, ..p.clone() }).collect();
     assert_eq!(q.search_with(&slim, 1, |i| Has::of(&all[i])).total, 1);
-    assert_eq!(q.search(&slim, 1).total, 0);    let numbers = |(n, parts): (usize, Vec<Part>)| (n, parts.into_iter().map(|p| p.number).collect::<Vec<_>>());
+    assert_eq!(q.search(&slim, 1).total, 0);
+    let numbers = |(n, parts): (usize, Vec<Part>)| (n, parts.into_iter().map(|p| p.number).collect::<Vec<_>>());
     assert_eq!(numbers(q.apply_with(&slim, |i| Has::of(&all[i]))), numbers(q.apply(&all)), "the list told alike");
 }
 
