@@ -100,12 +100,11 @@ take an equal size and time for an unchanged file. So `MirrorFs` reports no chan
 `modified: None`): every stamp check hashes the file, as it does for a folder that was only read. The open cache
 (3.27) and the quick check of the stamps need the real times of the files from the worker's snapshot
 (`File.lastModified`), which needs a `MemoryFs` method to set a time (after #642, which changes `fsys.rs`): slice 3.
-Until then `stamps::now` still writes and removes its clock file (`.oecclock.tmp`) at every save of a split folder,
-two changes for the worker for a time it cannot read; giving the mirror real times in slice 3 makes the probe useful
-again (`stamps.rs` is left alone here, open pull requests change it). The journal's `append` (#642) is a whole write
-in the log until the mirror overrides it with an `Append` change (a new tag, wire version 2). The module doc of
-`fsys.rs` still names the browser's file system as to come; it gets `mirror::MirrorFs` beside `Native` and
-`MemoryFs` once #642, which changes that file, is in.
+Until then `stamps::now` still makes and removes its clock file (`.oecclock.tmp`, then, as no time is read, a second
+one named by the nonce) at every save of a split folder, four changes for the worker for a time it cannot read;
+giving the mirror real times in slice 3 makes the probe useful again (`stamps.rs` is left alone here). The journal's
+`append` (#642) is a whole write in the log until the mirror overrides it with an `Append` change (a new tag, wire
+version 2). The module doc of `fsys.rs` names `mirror::MirrorFs` beside `Native` and `MemoryFs`.
 
 ## Slices
 
