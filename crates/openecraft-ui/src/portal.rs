@@ -695,21 +695,27 @@ pub fn browser(ui: &mut egui::Ui, b: &mut Browser, client: &mut ServerClient, lo
                     for a in &p.attachments {
                         ui.horizontal(|ui| {
                             ui.label(RichText::new(tr(a.kind.title())).weak());
-                            ui.add(egui::Label::new(&a.name).truncate());
-                            if a.size > 0 {
-                                ui.label(RichText::new(size_text(a.size)).weak());
-                            }
-                            if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
-                                client.download_file(&ctx, &a.id, &a.name, FileUse::Save);
-                            }
-                            if a.kind == openecraft_parts::portal::AttachmentKind::Macro
-                                && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
-                            {
-                                client.download_file(&ctx, &a.id, &a.name, FileUse::Macros);
-                            }
-                            if let Some(link) = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l)) {
-                                ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
-                            }
+                            // The buttons first, from the right: the name gets what is left
+                            // and is shortened, so that a long name cannot widen the window.
+                            ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                                if let Some(link) = client.file_link(&a.id).filter(|l| openecraft_parts::api::is_web_link(l)) {
+                                    ui.hyperlink_to("🔗", link).on_hover_text(tr("Open in the browser"));
+                                }
+                                if a.kind == openecraft_parts::portal::AttachmentKind::Macro
+                                    && ui.add_enabled(!busy, egui::Button::new(tr("Use macros")).small()).on_hover_text(tr("Adds the macros of the file to the macro library")).clicked()
+                                {
+                                    client.download_file(&ctx, &a.id, &a.name, FileUse::Macros);
+                                }
+                                if ui.add_enabled_ui(!busy, |ui| icons::button(ui, Icon::Save, tr("Save the file"))).inner.clicked() {
+                                    client.download_file(&ctx, &a.id, &a.name, FileUse::Save);
+                                }
+                                if a.size > 0 {
+                                    ui.label(RichText::new(size_text(a.size)).weak());
+                                }
+                                ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
+                                    ui.add(egui::Label::new(&a.name).truncate());
+                                });
+                            });
                         });
                     }
                 }

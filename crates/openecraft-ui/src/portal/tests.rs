@@ -1,6 +1,6 @@
 use super::*;
 use openecraft_parts::api::Session;
-use openecraft_parts::portal::{FacetValue, UpdateKind, User};
+use openecraft_parts::portal::{Attachment, AttachmentKind, FacetValue, UpdateKind, User};
 use openecraft_parts::TopGroup;
 
 fn result(total: usize, numbers: &[&str]) -> SearchResult {
@@ -175,25 +175,44 @@ fn long_details_wrap_instead_of_widening_the_window() {
     let long = "Contactor, 3 main contacts, 1 auxiliary contact, coil 24 V DC, screw terminals, 4 kW at 400 V, AC-3, suppressor diode, for mounting rail".repeat(2);
     let mut b = Browser { result: Some(result(2, &["SIE.3RT2015", "A.2"])), ..Default::default() };
     b.selected = Some("SIE.3RT2015".into());
-    let part = Part { number: "SIE.3RT2015".into(), description: long.clone(), mounting: long.clone(), accessories: vec![long.clone()], ..Default::default() };
+    let name = format!("{}.edz", long.replace([',', ' '], "_"));
+    let attachments = vec![
+        Attachment { id: "f1".into(), name: name.clone(), kind: AttachmentKind::Macro, size: 123_456 },
+        Attachment { id: "f2".into(), name, kind: AttachmentKind::Datasheet, size: 0 },
+    ];
+    let part = Part { number: "SIE.3RT2015".into(), description: long.clone(), mounting: long.clone(), accessories: vec![long.clone()], attachments, ..Default::default() };
+    assert_eq!(b.detail_due().as_deref(), Some("SIE.3RT2015"));
     b.apply(&Reply::Detail(part.number.clone(), Ok(Some(Box::new(part.clone())))), &[]);
+    assert!(b.selected_detail().is_some_and(|p| p.attachments.len() == 2));
     let accessories = (0..20).map(|i| Part { number: format!("SIE.3RT29{i:02}"), description: long.clone(), ..Default::default() }).collect();
     b.apply(&Reply::Accessories(part.number.clone(), Ok(Accessories { accessories, fits: Vec::new() })), &[]);
     let mut client = ServerClient::default();
     client.status = format!("Parts server: connection error: server name unknown {long}");
     let mut widths = Vec::new();
+    let mut window = egui::Rect::NOTHING;
+    // Keeps the widgets' texts, to find the Save buttons below.
+    ctx.all_styles_mut(|s| s.debug.show_interactive_widgets = true);
     for _ in 0..6 {
         let input = egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(1706.0, 928.0))), ..Default::default() };
         let mut out = ctx.run_ui(input, |ui| {
             let r = egui::Window::new("portal").default_size([900.0, 420.0]).max_size([1500.0, 1100.0]).show(ui.ctx(), |ui| {
                 browser(ui, &mut b, &mut client, &[]);
             });
-            widths.push(r.map(|r| r.response.rect.width()).unwrap_or_default());
+            window = r.map_or(egui::Rect::NOTHING, |r| r.response.rect);
+            widths.push(window.width());
         });
         out.textures_delta.clear();
     }
     let (first, last) = (widths[1], *widths.last().unwrap());
     assert!(last <= first + 1.0 && last < 1200.0, "the window grew: {widths:?}");
+    // The buttons beside a long file name stay inside the window's width (the details
+    // scroll, so they may be below it).
+    let saves: Vec<egui::Rect> = ctx.viewport(|v| {
+        let w = &v.this_pass.widgets;
+        w.layers().flat_map(|(_, list)| list.iter()).filter(|r| w.info(r.id).and_then(|i| i.label.as_deref()) == Some(tr("Save the file"))).map(|r| r.rect).collect()
+    });
+    assert_eq!(saves.len(), 2, "a Save button per file");
+    assert!(saves.iter().all(|r| window.x_range().contains(r.left()) && window.x_range().contains(r.right())), "a Save button left the window {window:?}: {saves:?}");
 }
 
 #[test]
