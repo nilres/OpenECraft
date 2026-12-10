@@ -320,9 +320,12 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
     if pts.len() < 2 {
         return;
     }
+    let pieces = graphics::spline_pieces(s);
     if s.fill && closed && ink != Ink::Ghost {
         if graphics::is_sector(s) {
             d.fan(pts[0], &pts[1..], ink);
+        } else if !pieces.is_empty() {
+            d.curve(&pieces, true, 0.0, ink, true);
         } else {
             d.poly(&pts, true, 0.0, ink, true);
         }
@@ -339,6 +342,8 @@ fn draw_shape_on_layer(d: &mut dyn Draw, s: &Shape, ink: Ink, look: graphics::Lo
                 d.line(a, b, width, ink, dashed);
             }
         }
+    } else if !pieces.is_empty() {
+        d.curve(&pieces, closed, width, ink, false);
     } else {
         d.poly(&pts, closed, width, ink, false);
     }
