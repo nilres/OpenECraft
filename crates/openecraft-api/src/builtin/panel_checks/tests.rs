@@ -114,3 +114,27 @@ fn the_panel_check_commands_make_typed_steps_that_undo() {
     step(&p, &prj, "set_enclosure_elevation", json!({ "enclosure": "+CAB1", "elevation": 1900 }), true, &[]);
     step(&p, &prj, "set_enclosure_site", json!({ "enclosure": "+CAB1", "x": 2000, "z": 500, "angle": 180 }), true, &[]);
 }
+
+#[test]
+fn the_panel_checks_read_through_a_context_and_make_no_step() {
+    use crate::builtin::step_testing::{read, refused};
+    let p = Plugins::new(Vec::<String>::new());
+    let mut prj = demo_project();
+    prj.normalize();
+    for (name, args) in [("check_panel", json!({})), ("check_panel", json!({ "enclosure": "+CAB1" })), ("panel_thermal", json!({ "enclosure": "+CAB1" }))] {
+        let got = read(&p, &prj, name, args.clone()).unwrap();
+        let map = args.as_object().unwrap();
+        let direct = if name == "check_panel" { check_panel(&prj, &crate::Args(map)) } else { panel_thermal(&prj, &crate::Args(map)) };
+        assert_eq!(got, direct.unwrap(), "{name}");
+    }
+    assert!(refused(&p, &prj, "check_panel", json!({ "enclosure": "+CAB9" })).contains("+CAB9"));
+    assert!(refused(&p, &prj, "panel_thermal", json!({ "enclosure": "+CAB9" })).contains("+CAB9"));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["check_panel", "panel_thermal"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

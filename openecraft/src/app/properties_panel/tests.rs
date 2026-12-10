@@ -68,3 +68,96 @@ fn a_long_designation_gets_a_field_wide_enough() {
         assert!(pin_column_widths(&[width], padding, 200.0)[0] >= 120.0);
     }
 }
+
+fn app() -> (App, egui::Context) {
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.session = crate::session::Session::new(openecraft_core::sample::demo_project(), None);
+    app.set_workspace(crate::workspaces::Workspace::Schematic);
+    (app, ctx)
+}
+
+/// One frame of the pane for the selection of the app.
+fn draw(app: &mut App, ctx: &egui::Context) {
+    // The pointer moves over the pane: a frame with input, as the user makes them.
+    let events = vec![egui::Event::PointerMoved(egui::pos2(100., 100.))];
+    ctx.run_ui(egui::RawInput { screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, egui::vec2(500., 900.))), events, ..Default::default() }, |ui| {
+        let idx = std::mem::take(&mut app.session.index);
+        egui::ScrollArea::vertical().show(ui, |ui| app.properties(ui, &idx));
+        app.session.index = idx;
+    })
+    .drop_without_applying_deltas();
+}
+
+/// The ids selected: the first symbol with the tag, the wires of the cable, ...
+fn select(app: &mut App, ids: &[u64]) {
+    app.editor.selection = ids.iter().copied().collect();
+}
+
+#[test]
+fn showing_the_pane_writes_nothing() {
+    let (mut app, ctx) = app();
+    let prj = &app.session.prj;
+    let page = prj.pages.iter().position(|pg| pg.symbols.iter().any(|s| s.tag == "-K1") && pg.wires.iter().any(|w| w.cable == "-W1")).unwrap_or(1);
+    let symbols: Vec<u64> = prj.pages[page].symbols.iter().filter(|s| !s.tag.is_empty()).map(|s| s.id).collect();
+    let wires: Vec<u64> = prj.pages[page].wires.iter().map(|w| w.id).collect();
+    let cabled: Vec<u64> = prj.pages[page].wires.iter().filter(|w| !w.cable.is_empty()).map(|w| w.id).collect();
+    let before = Project::clone(&app.session.prj);
+    app.session.page = page;
+    let mut selections: Vec<Vec<u64>> = vec![Vec::new(), cabled.clone(), wires.iter().copied().take(3).collect(), symbols.iter().copied().take(2).collect()];
+    selections.extend(symbols.iter().map(|&id| vec![id]));
+    selections.extend(wires.iter().take(8).map(|&id| vec![id]));
+    for selection in selections {
+        select(&mut app, &selection);
+        for tab in [PropTab::Device, PropTab::Display, PropTab::Parts, PropTab::Properties, PropTab::Connections] {
+            app.props_tab = tab;
+            // Twice: the second frame sees what the first one left behind.
+            draw(&mut app, &ctx);
+            draw(&mut app, &ctx);
+            assert!(!app.session.has_open_ops(), "{selection:?} {tab:?}");
+        }
+    }
+    assert_eq!(Project::clone(&app.session.prj), before);
+    assert!(!app.session.can_undo());
+}
+
+#[test]
+fn showing_the_pane_writes_nothing_in_a_project_with_numbers_that_are_not_numbers() {
+    let (mut app, ctx) = app();
+    let mut prj = Project::clone(&app.session.prj);
+    let page = 1;
+    prj.pages[page].symbols[0].pos = openecraft_core::geom::p(f32::NAN, 0.0);
+    let (wire, symbol) = (prj.pages[page].wires[0].id, prj.pages[page].symbols.iter().find(|s| !s.tag.is_empty()).unwrap().id);
+    prj.pages[page].wires[0].core_offset = Some(openecraft_core::geom::p(f32::NAN, 1.0));
+    app.session = crate::session::Session::new(prj, None);
+    app.session.page = page;
+    for id in [wire, symbol] {
+        select(&mut app, &[id]);
+        for tab in [PropTab::Device, PropTab::Properties] {
+            app.props_tab = tab;
+            draw(&mut app, &ctx);
+            draw(&mut app, &ctx);
+            assert!(!app.session.has_open_ops(), "{id} {tab:?}");
+        }
+    }
+    assert!(!app.session.can_undo());
+}
+
+#[test]
+fn the_pane_with_the_devices_and_properties_plugins_off_writes_nothing_and_draws() {
+    let (mut app, ctx) = app();
+    app.plugins.set_enabled("devices", false);
+    app.plugins.set_enabled("properties", false);
+    let prj = &app.session.prj;
+    let (page, id) = prj.pages.iter().enumerate().find_map(|(i, pg)| pg.symbols.iter().find(|s| s.tag == "-K1").map(|s| (i, s.id))).unwrap();
+    let before = Project::clone(prj);
+    app.session.page = page;
+    select(&mut app, &[id]);
+    for tab in [PropTab::Device, PropTab::Properties] {
+        app.props_tab = tab;
+        draw(&mut app, &ctx);
+        draw(&mut app, &ctx);
+    }
+    assert!(!app.session.has_open_ops() && !app.session.can_undo());
+    assert_eq!(Project::clone(&app.session.prj), before);
+}

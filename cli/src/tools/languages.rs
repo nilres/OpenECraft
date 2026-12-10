@@ -1,7 +1,7 @@
 //! Project language tools: source and target languages of the project texts and the
 //! translation dictionary. Output per language: `export` with `language`.
 
-use super::{optional, Args, Kind, Tool};
+use super::{edit_copy, optional, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::translation::{self};
 use openecraft_i18n::{tr_const, tr_fmt};
@@ -27,7 +27,7 @@ fn import_dictionary(s: &mut Session, a: &Args) -> Result<Value, String> {
         (None, Some(path)) => std::fs::read_to_string(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?,
         (None, None) => return Err(tr_fmt!("Missing parameter: {}", "path")),
     };
-    let n = translation::from_csv(s.legacy_mut()?, &text)?;
+    let n = edit_copy(s, "import_dictionary", |prj| translation::from_csv(prj, &text))?;
     let mut v = list(s.project()?)?;
     v["imported"] = n.into();
     Ok(v)

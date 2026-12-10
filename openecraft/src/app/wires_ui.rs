@@ -6,7 +6,8 @@ pub(crate) use openecraft_panes::app::wires_ui::*;
 
 impl App {
     pub(super) fn wires_body(&mut self, ui: &mut egui::Ui) {
-        let s = &mut self.session.prj.legacy_mut().wire_settings;
+        let mut edited = self.session.prj.wire_settings.clone();
+        let s = &mut edited;
         ui.label(RichText::new(tr("Wires crossing without connection")).strong());
         for v in JumpStyle::ALL {
             ui.radio_value(&mut s.jump, *v, jump_title(*v));
@@ -33,8 +34,14 @@ impl App {
         ui.separator();
         ui.label(RichText::new(tr("Moving")).strong());
         ui.checkbox(&mut s.reroute, tr("Route the connections of moved items anew"));
+        if let Err(e) = open_wire_settings(&mut self.session, edited) {
+            self.notify_error(ui.ctx(), e);
+        }
         ui.weak(tr("Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners."));
         self.setting_row(ui, openecraft_core::settings::WARN_MOVED, tr("List a warning per line instead of reconnecting moved devices"));
         ui.weak(tr("Moving a device leaves its lines where they are; the check \"Lines left by a move\" lists each one that still ends open."));
     }
 }
+
+#[cfg(test)]
+mod tests;

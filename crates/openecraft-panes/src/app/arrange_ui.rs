@@ -1,8 +1,13 @@
 //! Editing aids: typed coordinates, grid size, align and distribute, move the
 //! selection by a distance, multiple copy.
 
+use std::collections::BTreeSet;
 use openecraft_i18n::tr;
-use openecraft_core::arrange::Align;
+use openecraft_core::arrange::{self, Align};
+use openecraft_core::geom::p;
+use openecraft_core::{ops, render, routing};
+use super::edit_copy;
+use crate::session::Session;
 
 /// Grid sizes offered (mm).
 pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
@@ -39,4 +44,81 @@ pub fn align_title(a: Align) -> &'static str {
         Align::Middle => tr("Vertical centres"),
         Align::Bottom => tr("Bottom edges"),
     }
+}
+
+/// An action of the arrange windows: one undo step each. Every one names the page by row and id.
+pub enum Step {
+    /// Places the core labels of the cable definition (id), above / left of its line or below / right of it,
+    /// with the clearance (mm).
+    AlignCoreLabels { page: usize, page_id: u64, definition: u64, before: bool, gap: f32 },
+    /// Moves the items by a distance (mm), keeping their connections or not.
+    MoveSelection { page: usize, page_id: u64, items: BTreeSet<u64>, by: (f32, f32), keep: bool },
+    /// Copies the items `count` times, each copy a distance (mm) further.
+    MultipleCopy { page: usize, page_id: u64, items: BTreeSet<u64>, count: usize, by: (f32, f32) },
+}
+
+/// What a step did.
+#[derive(Debug, PartialEq)]
+pub enum Done {
+    /// Nothing changed: no item of the action is left.
+    Nothing,
+    /// How many core labels were placed.
+    Aligned(usize),
+    Moved,
+    /// The ids of the copies.
+    Copied(BTreeSet<u64>),
+}
+
+fn finite(by: (f32, f32)) -> Result<(), String> {
+    if by.0.is_finite() && by.1.is_finite() {
+        Ok(())
+    } else {
+        Err(tr("The distance must be a finite number").to_string())
+    }
+}
+
+/// The items that are still on the page of the row and the id; an error when that page is gone.
+fn present(prj: &openecraft_core::model::Project, page: usize, page_id: u64, items: &BTreeSet<u64>) -> Result<BTreeSet<u64>, String> {
+    let Some(pg) = prj.pages.get(page).filter(|pg| pg.id == page_id) else { return Err(tr("No such page").to_string()) };
+    let ids: BTreeSet<u64> = ops::all_ids(pg).into_iter().collect();
+    Ok(items.intersection(&ids).copied().collect())
+}
+
+/// Runs the action `step` as one undo step; a refusal gives the reason and changes nothing.
+pub fn arrange_step(session: &mut Session, step: Step) -> Result<Done, String> {
+    let mut done = Done::Nothing;
+    match step {
+        Step::AlignCoreLabels { page, page_id, definition, before, gap } => {
+            edit_copy(session, "align_wire_core_labels", |prj| {
+                present(prj, page, page_id, &BTreeSet::new())?;
+                if !prj.pages[page].cable_defs.iter().any(|d| d.id == definition) {
+                    return Ok(());
+                }
+                done = Done::Aligned(render::align_core_labels(prj, page, definition, before, gap));
+                Ok(())
+            })?;
+        }
+        Step::MoveSelection { page, page_id, items, by, keep } => {
+            finite(by)?;
+            edit_copy(session, "move_selection", |prj| {
+                let items = present(prj, page, page_id, &items)?;
+                if !items.is_empty() {
+                    routing::move_selection_keeping(prj, page, &items, p(by.0, by.1), keep);
+                    done = Done::Moved;
+                }
+                Ok(())
+            })?;
+        }
+        Step::MultipleCopy { page, page_id, items, count, by } => {
+            finite(by)?;
+            edit_copy(session, "multiple_copy", |prj| {
+                let items = present(prj, page, page_id, &items)?;
+                if !items.is_empty() {
+                    done = Done::Copied(arrange::multiple_copy(prj, page, &items, count, p(by.0, by.1)));
+                }
+                Ok(())
+            })?;
+        }
+    }
+    Ok(done)
 }

@@ -92,6 +92,19 @@ fn colliding_ids_are_renumbered() {
 }
 
 #[test]
+fn a_colliding_reference_drawing_id_is_renumbered() {
+    let mut prj = demo_project();
+    let ids = select_pages(&prj, &["4".into()], "").unwrap();
+    let mut sub = extract(&mut prj, "PLC", "", &ids, "").unwrap();
+    let other = prj.pages[1].symbols[0].id;
+    sub.pages[0].graphics_mut().ref_drawings_mut().push(crate::model::RefDrawing { id: other, name: "xref".into(), ..Default::default() });
+    let r = insert(&mut prj, &sub, "").unwrap();
+    assert_eq!(r.renumbered, 1);
+    let x = prj.pages[3].graphics().ref_drawings().iter().find(|r| r.name == "xref").unwrap().id;
+    assert_ne!(x, other);
+}
+
+#[test]
 fn discarding_unlocks_the_pages() {
     let mut prj = demo_project();
     prj.pages[2].locked = true;
@@ -192,4 +205,12 @@ fn client_0_skips_the_ids_a_working_copy_reserved_for_a_subproject() {
     back.normalize();
     assert_eq!(back.client, 0);
     assert!(back.new_id() >= sub.next_id + ID_RANGE);
+}
+
+#[test]
+fn the_tags_of_pages_take_cables_of_connection_definitions_and_no_empty_tag() {
+    let mut pg = Page::new(1, "1", "", PageKind::Schematic);
+    pg.conn_defs.push(ConnDef { id: 2, cable: "-W7".into(), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 3, ..Default::default() });
+    assert_eq!(tags_of(&[pg]), BTreeSet::from(["-W7".to_string()]));
 }
