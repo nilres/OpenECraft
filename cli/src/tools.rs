@@ -68,6 +68,16 @@ const READ: &[&str] = &["project_info", "show_file", "find_device", "template_va
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
 
+/// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
+/// ([`Session::edit_typed`]); a failure changes nothing.
+pub fn edit_copy<R>(s: &mut Session, command: &str, f: impl FnOnce(&mut openecraft_core::model::Project) -> Result<R, String>) -> Result<R, String> {
+    s.edit_typed(command, |prj| {
+        let mut next = prj.clone();
+        let r = f(&mut next)?;
+        Ok((next, r))
+    })
+}
+
 pub fn find(name: &str) -> Option<&'static Tool> {
     all().find(|t| t.name == name)
 }

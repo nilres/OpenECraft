@@ -524,6 +524,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` und `set_page --condition`.
 
+**Projekte anlegen, öffnen und kopieren:** Ein Projekt aus einer Vorlage fragt nach
+Name, Ersteller und Datum, vorbelegt mit dem Ersteller der Vorlage (sonst dem Namen des
+Benutzers) und heute; leer gelassen heißt es *Neues Projekt* (oder wie eine Vorlage mit
+Parametern es berechnet), mit dem Ersteller der Vorlage und dem heutigen Datum; die
+zuletzt benutzten Vorlagen stehen vorn. Eine Projektdatei oder ein Projektordner, die auf
+ein Fenster gezogen werden, ersetzen das Projekt dieses Fensters. Im Browser lassen sich
+nur Dateien hineinziehen (einen Ordner öffnet *Datei › Öffnen*), und *Speichern* lädt ein
+hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unter Linux
+braucht das Hineinziehen X11 oder XWayland, bis die Fensterbibliothek es unter Wayland
+kann: Starten Sie das Programm ohne `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
+openecraft`), das Flatpak mit `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Datei › Öffnen* geht überall. Die zuletzt
+verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
+jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
+geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
+kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie enthalten soll:
+das gesamte Projekt, das gesamte Projekt ohne Auswertungen, nur die Kopfdaten
+(Eigenschaften, Einstellungen, Formulare, Symbole und Artikel, eine leere Seite) oder die
+Kopfdaten und interaktiven Seiten (keine Auswertungsseiten, Bohrbilder oder
+Modellansichten). Eine Kopie, die Seiten eines Unterprojekts weglässt, ist kein
+Unterprojekt mehr. Die Kopie eines Projektordners behält dessen Modelle (und die des
+gesamten Projekts dessen Historie). Die Projektdatenbank kopiert die ausgewählten Projekte
+ebenso in einen Ordner; Kommandozeile: `copy_project`. Ein Projektname darf jedes Zeichen
+enthalten; eine nach ihm benannte Datei erhält `_` anstelle der Zeichen, die
+Dateisysteme ablehnen, und anstelle von `;` (`\ / : * ? " < > | ;`), und die
+Kommandozeile lehnt einen Namen für die Datei einer Kopie, der eines enthält, mit einer
+Liste dieser Zeichen ab. Nichts wird überschrieben.
+
 ## Speicherung
 
 JSON-Projektdateien (`.oec`); das aktuelle Projekt und die

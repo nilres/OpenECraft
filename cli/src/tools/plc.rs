@@ -1,7 +1,7 @@
 //! PLC hardware tools: stations with racks and modules, bus systems and their port
 //! connections, device descriptions, automatic configuration and AutomationML import.
 
-use super::{param, Args, Kind, Tool};
+use super::{edit_copy, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::devdesc;
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -31,7 +31,7 @@ fn import_device_descriptions(s: &mut Session, a: &Args) -> Result<Value, String
     let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
     let list = devdesc::import(&text, file)?;
     let out: Vec<Value> = list.iter().map(description_json).collect();
-    let added = s.edit("import_plc_descriptions", |p| p.plc.add_descriptions(list))?;
+    let added = edit_copy(s, "import_plc_descriptions", |prj| Ok(prj.plc.add_descriptions(list)))?;
     Ok(json!({ "added": added, "descriptions": out }))
 }
 

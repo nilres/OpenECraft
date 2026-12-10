@@ -340,15 +340,17 @@ impl Registry {
 
     /// Like [`Registry::command`] for a body that takes a [`Ctx`]: every change it makes is a
     /// typed op, so the step it makes in a history keeps the ids of what it creates, deletes
-    /// and moves.
-    pub fn command_ctx(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: fn(&mut Ctx, &Args) -> Result<Value, String>) -> &mut Self {
+    /// and moves. The body may capture (the simulation keeps the device models of its host).
+    pub fn command_ctx(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Ctx, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
+        let run = Arc::new(run);
+        let plain = run.clone();
         self.commands.push(Command {
             name: name.into(),
             help: help.into(),
             params,
             effect: Effect::default(),
-            run: Arc::new(move |prj, args| run(&mut Ctx::new(prj), args)),
-            ctx: Some(Arc::new(run)),
+            run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
+            ctx: Some(run),
         });
         self
     }
