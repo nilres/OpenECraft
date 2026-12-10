@@ -63,6 +63,11 @@ macro_rules! page_objects {
             None
         }
 
+        /// How many objects (pages included) hold the id.
+        pub fn id_count(p: &Project, id: u64) -> usize {
+            p.pages.iter().map(|pg| usize::from(pg.id == id) $(+ pg.$f.iter().filter(|x| x.id == id).count())*).sum()
+        }
+
         fn exists(p: &Project, id: u64) -> bool {
             p.pages.iter().any(|pg| pg.id == id $(|| pg.$f.iter().any(|x| x.id == id))*)
         }
@@ -234,6 +239,7 @@ page_objects!(
     Junction(Junction) => junctions,
     StructureBox(structure::StructureBox) => structure_boxes,
     MacroBox(macro_box::MacroBox) => macro_boxes,
+    Region(region::Region) => regions,
 );
 
 /// A known field of a kind of object. Until the property paths of roadmap 2.6 exist, this
@@ -254,6 +260,7 @@ pub enum PropRef {
     PageTitleBlock,
     PageFrame,
     PageScale,
+    PageGrid,
     PagePlan,
     PageModel,
     SymbolTag,
@@ -283,7 +290,7 @@ pub enum Value {
 
 impl PropRef {
     /// The fields of a page.
-    pub const PAGE: [PropRef; 15] = [
+    pub const PAGE: [PropRef; 16] = [
         PropRef::PageName,
         PropRef::PageDescription,
         PropRef::PageSection,
@@ -297,6 +304,7 @@ impl PropRef {
         PropRef::PageTitleBlock,
         PropRef::PageFrame,
         PropRef::PageScale,
+        PropRef::PageGrid,
         PropRef::PagePlan,
         PropRef::PageModel,
     ];
@@ -321,6 +329,7 @@ impl PropRef {
             PropRef::PageTitleBlock => Value::Text(pg.title_block.clone()),
             PropRef::PageFrame => Value::Text(pg.frame.clone()),
             PropRef::PageScale => Value::Num(pg.scale),
+            PropRef::PageGrid => Value::Num(pg.grid),
             PropRef::PagePlan => Value::Plan(Box::new(pg.plan.clone())),
             PropRef::PageModel => Value::Model(Box::new(pg.model.clone())),
             _ => unreachable!("{self:?} is no page field"),
@@ -360,6 +369,7 @@ impl PropRef {
             (PropRef::PageTitleBlock, Value::Text(t)) => pg.title_block = t.clone(),
             (PropRef::PageFrame, Value::Text(t)) => pg.frame = t.clone(),
             (PropRef::PageScale, Value::Num(x)) => pg.scale = *x,
+            (PropRef::PageGrid, Value::Num(x)) => pg.grid = *x,
             (PropRef::PagePlan, Value::Plan(x)) => pg.plan = (**x).clone(),
             (PropRef::PageModel, Value::Model(x)) => pg.model = (**x).clone(),
             _ => return Err(wrong()),
@@ -525,6 +535,10 @@ impl TypedOp {
                     return Ok(());
                 }
                 let (at, _) = find(p, *object).ok_or(EngineError::Missing(*object))?;
+                // The insert after the remove fails only for an id held twice: refused before anything changes.
+                if id_count(p, *object) != 1 {
+                    return Err(EngineError::Invalid(format!("object {object} exists already")));
+                }
                 remove(p, at, before)?;
                 insert(p, at, after)
             }
@@ -610,5 +624,6 @@ fn count(pg: &Page, kind: ObjectKind) -> usize {
         ObjectKind::Junction => pg.junctions.len(),
         ObjectKind::StructureBox => pg.structure_boxes.len(),
         ObjectKind::MacroBox => pg.macro_boxes.len(),
+        ObjectKind::Region => pg.regions.len(),
     }
 }

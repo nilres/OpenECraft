@@ -405,3 +405,24 @@ fn set_project_info_writes_a_setting_as_set_setting_does() {
     run(&mut s, "set_project_info", json!({ "properties": { "project.warn_moved": "" } })).unwrap();
     assert!(!project_values(s.project().unwrap()).contains_key(WARN_MOVED));
 }
+
+#[test]
+fn the_project_info_is_one_named_step() {
+    let mut s = new_session();
+    let dir = temp_dir("project-info-step");
+    let mut png = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+    png.extend_from_slice(&120u32.to_be_bytes());
+    png.extend_from_slice(&40u32.to_be_bytes());
+    let logo = dir.join("company.png");
+    std::fs::write(&logo, &png).unwrap();
+    let v = one_step(&mut s, "set_project_info", json!({ "name": "Plant", "company": "ACME", "properties": { "order": "4711" }, "logo": logo.to_str().unwrap() }), "set_project_info");
+    assert_eq!((v["name"].as_str(), v["logo"]["name"].as_str()), (Some("Plant"), Some("company.png")));
+    one_step(&mut s, "set_project_info", json!({ "logo": "" }), "set_project_info");
+    // A change that is refused is not made in part.
+    refused(&mut s, "set_project_info", json!({ "name": "Other", "properties": { "order": [1] } }));
+    refused(&mut s, "set_project_info", json!({ "name": "Other", "logo": dir.join("none.png").to_str().unwrap() }));
+    // Changing nothing records no step.
+    let steps = s.steps();
+    run(&mut s, "set_project_info", json!({})).unwrap();
+    assert_eq!(s.steps(), steps);
+}

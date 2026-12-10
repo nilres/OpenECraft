@@ -146,6 +146,11 @@ impl R {
         q.x >= self.min.x && q.x <= self.max.x && q.y >= self.min.y && q.y <= self.max.y
     }
 
+    /// The corners, clockwise from `min` (page coordinates, y down).
+    pub fn corners(&self) -> [P; 4] {
+        [self.min, p(self.max.x, self.min.y), self.max, p(self.min.x, self.max.y)]
+    }
+
     pub fn contains_rect(&self, o: &R) -> bool {
         self.contains(o.min) && self.contains(o.max)
     }

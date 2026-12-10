@@ -96,7 +96,7 @@ impl App {
     pub(super) fn simulation_click(&mut self, ctx: &egui::Context, page: usize, at: openecraft_core::geom::P) {
         self.editor.selection.clear();
         let (hold, probe) = ctx.input(|i| (i.modifiers.shift, i.modifiers.alt));
-        let hit = self.editor.hit(&self.session.prj, page, at);
+        let hit = self.editor.hit_for_action(&self.session.prj, page, at);
         if probe {
             let message = match hit.and_then(|id| self.simulation.sim.probe(&self.session.analysis, id)) {
                 Some(true) => tr("The timing diagram follows this value now"),

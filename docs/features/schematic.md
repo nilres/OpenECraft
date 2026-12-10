@@ -78,6 +78,32 @@ from. Boxes are copied, pasted and saved in macros with their devices; the check
 devices inside a box whose tag has another value for an aspect the box sets.
 Commands `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Regions** do the same with an outline of any shape: a polygon of at least three
+corners that does not cross itself. A device whose main function lies inside takes the
+aspects the region gives, as in a structure box; regions and boxes nest by their
+geometry, the innermost wins (of two of the same size the region; of two regions the one
+added first, of two boxes the one added later), and moving a device into or out of a
+region renames it in the same undo step. A region also gives property values: a user
+property of devices, functions, terminals or PLC points that allows a value per object
+and is defined with `inherit_from_region` takes, for an object without a value of its own, the
+value of the innermost region around it that has one (the properties show *From a region
+that contains it*); these values are not stored on the objects but follow from where
+they lie. Regions are copied, pasted and saved in macros and page templates with their
+devices. A region has a type, the `kind` given to `add_region` (`structure_box` by
+default); for now the type only groups regions for the overlap check, and every type
+gives structure identifiers like a structure box. The check *Structure identifiers*
+reports outlines that are no region (fewer than three or more than 1000 corners, a
+corner that is no number or lies more than 1000000 mm from the origin, no area, edges
+that cross, touch or run over each other); regions that overlap without one lying inside
+the other while they are of one type, give one aspect or give a value of one property;
+regions that overlap a structure box so while both set one aspect; devices on the common
+edge of two regions that give them different values; and devices inside a region whose
+tag has another value for an aspect the region gives. Regions are drawn with a dash-dot
+outline; they cannot be clicked yet, a selection window across their outline selects
+them, and drawing them in the editor follows. A project with regions is written in file
+format 10. Commands `add_region`, `update_region`, `delete_region`, `list_regions`,
+`get_regions_at`.
+
 **Aspects and levels.** Besides function and location, pages and structure boxes can
 carry a functional assignment (`==`), an installation site (`++`), another aspect
 (`#`) and a higher-level product (`-`), in the order of a tag
@@ -272,7 +298,7 @@ disconnect one end, select the wire and drag the square handle at that end: only
 end moves, it connects to what it is dropped on and the wire stays square. Commands:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View);
+Editing aids: *Edit › Object snap* has six toggles (endpoint, midpoint, intersection, centre, perpendicular, tangent) and shows a marker at the snapped point; perpendicular and tangent start from the last point; grid sizes 1, 2, 4, 8 and 16 mm (View), which a schematic, overview or graphics page keeps as its own with *Keep on this page* or the *Grid* row of the page properties (`set_page --grid`); on such a page the *Grid size* menu changes the page's size, an edit that *Undo* takes back and that a released page refuses;
 connection points and wire ends off that grid (imported drawings, device boxes of any
 size) add invisible grid lines through them, so the pointer snaps to them where they
 are nearer than the grid, wires can start at such points and things can be connected
@@ -465,6 +491,30 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `save_project_template`, `delete_project_template` and the commands `get_template`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` and `set_page --condition`.
+
+**Creating, opening and copying projects:** a project started from a template asks for
+its name, creator and date, filled with the template's creator (otherwise the user's
+name) and today; left blank, the name is *New project* (or the one a template with
+parameters computes), the creator the template's own and the date today; the templates
+used lately come first. A project file or folder dropped onto a window replaces the
+project of that window. In the browser only files can be dropped (a folder opens with
+*File › Open*), and *Save* downloads a dropped project again instead of writing the file
+back. On Linux dropping needs X11 or XWayland until the window library supports it under
+Wayland: start the program with `WAYLAND_DISPLAY` unset (`env -u WAYLAND_DISPLAY
+openecraft`), the Flatpak with `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *File › Open* works everywhere. The recent
+projects of *File › Open* and the start page show the day each was last opened and how
+it is stored (project folder, project file, split project, archive); the star pins one
+to the top of the list. *File › Copy project…* saves a copy under another name with what
+it is to hold: the entire project, the entire project without reports, the header data
+only (properties, settings, forms, symbols and parts, one empty page) or the header data
+and interactive pages (no report pages, drilling patterns or model views). A copy that
+leaves pages out of a subproject is no subproject any more. The copy of a project folder
+keeps its models (and, of the entire project, its history). The project database copies
+the selected projects into a folder the same way; command line: `copy_project`. A
+project name may hold any character; a file named after it gets `_` in place of the
+characters file systems refuse and of `;` (`\ / : * ? " < > | ;`), and the command line
+refuses a name given to a copy's file that holds one, with a list of them. Nothing is
+written over.
 
 ## Storage
 

@@ -5,7 +5,7 @@
 use crate::builtin::common::{int_in};
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_core::analysis::Analysis;
 use openecraft_core::model::{JumperKind, Project};
 use openecraft_core::panel;
@@ -21,30 +21,27 @@ impl Plugin for Terminals {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
 const STRIP: crate::params::Param = param("strip", Kind::Str, tr_const!("Tag of the terminal strip, e.g. -X1"));
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "list_strips",
         help: tr_const!("Lists the terminal strips with their number of terminals and length on the rail"),
         params: &[],
-        run: list_strips,
+        run: |c, a| list_strips(c.project(), a),
     },
-    Spec {
+    CtxSpec {
         name: "get_strip",
         help: tr_const!("Shows a terminal strip: terminals in strip order with level, jumper and targets, the blocks on the rail and the jumpers"),
         params: &[STRIP],
-        run: get_strip,
+        run: |c, a| get_strip(c.project(), a),
     },
-];
-
-/// The commands that change a strip, through a [`Ctx`].
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "set_terminal",
         help: tr_const!("Sets the level (multi-level terminals) or jumper number of a terminal"),
@@ -111,7 +108,7 @@ fn existing(prj: &Project, strip: &str) -> Result<(), String> {
     }
 }
 
-fn list_strips(prj: &mut Project, _: &Args) -> Result<Value, String> {
+fn list_strips(prj: &Project, _: &Args) -> Result<Value, String> {
     let list: Vec<Value> = strips::strip_tags(prj)
         .into_iter()
         .map(|tag| {
@@ -123,7 +120,7 @@ fn list_strips(prj: &mut Project, _: &Args) -> Result<Value, String> {
     Ok(Value::Array(list))
 }
 
-fn get_strip(prj: &mut Project, a: &Args) -> Result<Value, String> {
+fn get_strip(prj: &Project, a: &Args) -> Result<Value, String> {
     let strip = a.req("strip").trim();
     existing(prj, strip)?;
     let an = Analysis::build(prj);

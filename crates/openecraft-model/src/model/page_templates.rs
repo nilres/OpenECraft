@@ -23,6 +23,9 @@ pub struct PageTemplate {
     /// Drawing scale of the page (real length per millimetre).
     #[serde(skip_serializing_if = "super::is_unit")]
     pub scale: f32,
+    /// Grid size of the page in mm (`Page::grid`); 0: none of its own.
+    #[serde(skip_serializing_if = "super::no_grid_size", deserialize_with = "super::grid_size")]
+    pub grid: f32,
     pub structure: Dt,
     /// Initial editable page properties, including fields of imported frames.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
@@ -40,6 +43,7 @@ impl Default for PageTemplate {
             title_block: String::new(),
             description: String::new(),
             scale: 1.0,
+            grid: 0.0,
             structure: Dt::default(),
             values: Default::default(),
             content: Clip::default(),

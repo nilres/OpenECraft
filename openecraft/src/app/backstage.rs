@@ -112,33 +112,43 @@ impl App {
         });
     }
 
-    /// Projects opened or saved lately (desktop: open by click).
+    /// Projects opened or saved lately (desktop: open by click), pinned ones first, each
+    /// with the day it was last opened and how it is stored.
     pub(super) fn recent_list(&mut self, ui: &mut egui::Ui) {
         ui.label(RichText::new(tr("Recent projects")).strong());
         if self.recent.is_empty() {
             ui.weak(tr("Projects you open or save appear here."));
             return;
         }
-        let mut open = None;
-        let mut forget = None;
-        for path in &self.recent {
+        let (mut open, mut forget, mut pin) = (None, None, None);
+        for r in &self.recent {
             ui.horizontal(|ui| {
-                icons::show(ui, Icon::File, 16.0);
-                let r = ui.link(io::short_name(path)).on_hover_text(path);
-                if r.clicked() {
-                    open = Some(path.clone());
+                let (icon, tip) = if r.pinned { (Icon::StarFilled, tr("Unpin from the top of the list")) } else { (Icon::Star, tr("Pin to the top of the list")) };
+                if icons::button(ui, icon, tip).clicked() {
+                    pin = Some((r.path.clone(), !r.pinned));
+                }
+                let link = ui.link(io::short_name(&r.path)).on_hover_text(&r.path);
+                if link.clicked() {
+                    open = Some(r.path.clone());
                 }
                 if icons::button(ui, Icon::Close, tr("Remove from the list")).clicked() {
-                    forget = Some(path.clone());
+                    forget = Some(r.path.clone());
                 }
-                ui.add(egui::Label::new(RichText::new(path).weak()).truncate());
+                ui.weak(r.mode());
+                if !r.date.is_empty() {
+                    ui.weak(&r.date);
+                }
+                ui.add(egui::Label::new(RichText::new(&r.path).weak()).truncate());
             });
         }
         if let Some(p) = open {
             self.request_replace(&ui.ctx().clone(), Replace::Path(p));
         }
         if let Some(p) = forget {
-            self.recent.retain(|x| *x != p);
+            crate::recent::forget(&mut self.recent, &p);
+        }
+        if let Some((p, on)) = pin {
+            crate::recent::pin(&mut self.recent, &p, on);
         }
     }
 

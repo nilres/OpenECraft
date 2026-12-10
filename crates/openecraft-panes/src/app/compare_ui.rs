@@ -3,8 +3,8 @@
 //! deleted here.
 
 use openecraft_ui::icons::{self, Icon};
+use super::edit_copy;
 use crate::session::Session;
-use openecraft_core::engine::Origin;
 use openecraft_core::compare::{self, Difference, Item};
 use openecraft_core::model::Project;
 use openecraft_core::revision::ChangeKind;
@@ -20,7 +20,8 @@ pub struct CompareUi {
     pub diffs: Vec<Difference>,
     /// History revision the differences were computed for.
     pub diff_rev: u64,
-    pub checked: BTreeSet<usize>,
+    /// The differences ticked, by the element: a tick follows its difference when the differences are found again.
+    pub checked: BTreeSet<Item>,
     pub baseline_name: String,
     pub baseline_description: String,
 }
@@ -71,6 +72,19 @@ pub struct CompareOut {
     pub open_file: bool,
     /// Select the page (index).
     pub jump: Option<usize>,
+    /// Reasons a click could not be done.
+    pub errors: Vec<String>,
+}
+
+/// A click of the pane: one undo step each.
+#[derive(Debug, PartialEq)]
+pub enum Step {
+    /// A baseline of the name, the date, the author and the description.
+    AddBaseline { name: String, date: String, author: String, description: String },
+    /// Deletes the baseline of the row, the name and the date.
+    DeleteBaseline(usize, String, String),
+    /// Takes the items over from the source; the number is the revision of the history the differences were found at.
+    TakeOver(u64, Vec<Item>),
 }
 
 /// Draws the pane; `user` is the author of a new baseline.
@@ -80,15 +94,13 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
         if st.diff_rev != session.history.rev {
             st.diffs = compare::diff(&session.prj, other);
             st.diff_rev = session.history.rev;
-            let n = st.diffs.len();
-            st.checked.retain(|i| *i < n);
+            let items: BTreeSet<&Item> = st.diffs.iter().map(|d| &d.item).collect();
+            st.checked.retain(|i| items.contains(i));
         }
     }
     let mut source = None;
     let mut open_file = false;
-    let mut add_baseline = false;
-    let mut delete_baseline = None;
-    let mut take = false;
+    let mut steps = Vec::new();
     let mut jump = None;
     ui.scope(|ui| {
         ui.horizontal_wrapped(|ui| {
@@ -119,7 +131,7 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
                     ui.label(&b.author);
                     ui.label(&b.description);
                     if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                        delete_baseline = Some(i);
+                        steps.push(Step::DeleteBaseline(i, b.name.clone(), b.date.clone()));
                     }
                     ui.end_row();
                 }
@@ -127,7 +139,10 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
             ui.horizontal(|ui| {
                 ui.add(egui::TextEdit::singleline(&mut st.baseline_name).hint_text(tr("Name")).desired_width(120.0));
                 ui.add(egui::TextEdit::singleline(&mut st.baseline_description).hint_text(tr("Description")).desired_width(220.0));
-                add_baseline = ui.add_enabled(!st.baseline_name.trim().is_empty(), egui::Button::new(tr("Create baseline"))).clicked();
+                if ui.add_enabled(!st.baseline_name.trim().is_empty(), egui::Button::new(tr("Create baseline"))).clicked() {
+                    let (name, description) = (st.baseline_name.trim().to_string(), st.baseline_description.trim().to_string());
+                    steps.push(Step::AddBaseline { name, date: openecraft_ui::io::today(), author: user.to_string(), description });
+                }
             });
         });
         ui.separator();
@@ -143,26 +158,30 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
         ui.horizontal(|ui| {
             ui.label(RichText::new(tr_fmt!("{} differences to {}", diffs.len(), name)).strong());
             if ui.small_button(tr("All")).clicked() {
-                st.checked = (0..diffs.len()).collect();
+                st.checked = diffs.iter().map(|d| d.item.clone()).collect();
             }
             if ui.small_button(tr("None")).clicked() {
                 st.checked.clear();
             }
             let n = st.checked.len();
-            take = ui
+            let take = ui
                 .add_enabled(n > 0, egui::Button::new(tr_fmt!("Take over selected ({})", n)))
                 .on_hover_text(tr("Make the selected elements of this project equal to the compared ones"))
                 .clicked();
+            if take {
+                let items = diffs.iter().map(|d| d.item.clone()).filter(|i| st.checked.contains(i)).collect();
+                steps.push(Step::TakeOver(st.diff_rev, items));
+            }
         });
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for (i, d) in diffs.iter().enumerate() {
                 ui.horizontal(|ui| {
-                    let mut on = st.checked.contains(&i);
+                    let mut on = st.checked.contains(&d.item);
                     if ui.checkbox(&mut on, "").on_hover_text(take_text(d.kind)).changed() {
                         if on {
-                            st.checked.insert(i);
+                            st.checked.insert(d.item.clone());
                         } else {
-                            st.checked.remove(&i);
+                            st.checked.remove(&d.item);
                         }
                     }
                     ui.label(RichText::new(d.kind.title()).color(kind_color(d.kind)));
@@ -201,25 +220,53 @@ pub fn compare_pane(session: &mut Session, st: &mut CompareUi, user: &str, ui: &
         st.set_source(name, prj);
     }
     let mut out = CompareOut { open_file, jump, ..Default::default() };
-    if add_baseline {
-        let name = st.baseline_name.trim().to_string();
-        let (date, description) = (openecraft_ui::io::today(), st.baseline_description.trim().to_string());
-        session.edit(Origin::Editor, "add_baseline", |prj| compare::add_baseline(prj, &name, &date, user, &description));
-        st.baseline_name.clear();
-        st.baseline_description.clear();
-        out.notice = Some(tr_fmt!("Baseline {} created", name));
-    }
-    if let Some(i) = delete_baseline {
-        session.edit(Origin::Editor, "delete_baseline", |prj| _ = prj.baselines.remove(i));
-    }
-    if take {
-        if let Some((_, other)) = &st.source {
-            let items: Vec<Item> = st.checked.iter().filter_map(|i| st.diffs.get(*i)).map(|d| d.item.clone()).collect();
-            let msg = session.edit(Origin::Editor, "take_over_differences", |prj| compare::take_all(prj, other, &items));
-            st.checked.clear();
-            session.page = session.page.min(session.prj.pages.len().saturating_sub(1));
-            out.notice = Some(msg);
+    for step in steps {
+        match compare_step(session, st, step) {
+            Ok(notice) => out.notice = notice.or(out.notice),
+            Err(error) => out.errors.push(error),
         }
     }
     out
+}
+
+/// Runs the click `step` as one undo step named like the click did before (`add_baseline`, `delete_baseline`,
+/// `take_over_differences`); gives the message of a baseline created or of a take-over. A step whose row changed
+/// meanwhile is refused with the reason and changes nothing; the pane keeps its fields and ticks then.
+pub fn compare_step(session: &mut Session, st: &mut CompareUi, step: Step) -> Result<Option<String>, String> {
+    match step {
+        Step::AddBaseline { name, date, author, description } => {
+            if name.trim().is_empty() {
+                return Err(tr("A baseline needs a name").to_string());
+            }
+            edit_copy(session, "add_baseline", |prj| {
+                compare::add_baseline(prj, &name, &date, &author, &description);
+                Ok(())
+            })?;
+            st.baseline_name.clear();
+            st.baseline_description.clear();
+            Ok(Some(tr_fmt!("Baseline {} created", name)))
+        }
+        Step::DeleteBaseline(i, name, date) => edit_copy(session, "delete_baseline", |prj| {
+            if !prj.baselines.get(i).is_some_and(|b| b.name == name && b.date == date) {
+                return Err(tr("The baselines changed meanwhile").to_string());
+            }
+            prj.baselines.remove(i);
+            Ok(())
+        })
+        .map(|()| None),
+        Step::TakeOver(rev, items) => {
+            let Some((_, other)) = &st.source else { return Err(tr("The differences changed meanwhile").to_string()) };
+            if rev != st.diff_rev || st.diff_rev != session.history.rev || !items.iter().all(|i| st.diffs.iter().any(|d| d.item == *i)) {
+                return Err(tr("The differences changed meanwhile").to_string());
+            }
+            let mut msg = String::new();
+            edit_copy(session, "take_over_differences", |prj| {
+                msg = compare::take_all(prj, other, &items);
+                Ok(())
+            })?;
+            st.checked.clear();
+            session.page = session.page.min(session.prj.pages.len().saturating_sub(1));
+            Ok(Some(msg))
+        }
+    }
 }

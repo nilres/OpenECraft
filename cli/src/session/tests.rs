@@ -216,7 +216,7 @@ fn a_save_over_a_project_file_another_version_rewrote_is_refused() {
     s.save(Some(file.to_str().unwrap())).unwrap();
     // A pull brings the file upgraded by a newer version.
     let mut value: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
-    value["format"] = serde_json::json!(openecraft_core::model::FORMAT + 1);
+    value["format"] = serde_json::json!(openecraft_core::model::NEWEST_FORMAT + 1);
     let text = value.to_string();
     std::fs::write(&file, &text).unwrap();
     s.legacy_mut().unwrap().info.name = "Changed".into();
@@ -229,7 +229,7 @@ fn a_save_over_a_project_file_another_version_rewrote_is_refused() {
 fn a_project_of_a_newer_format_is_not_opened() {
     use serde_json::json;
     let dir = temp_dir("session-newer");
-    let newer = openecraft_core::model::FORMAT + 1;
+    let newer = openecraft_core::model::NEWEST_FORMAT + 1;
     let refused = |err: String| assert!(err.contains("newer version") && err.contains(&format!("format {newer}")), "{err}");
     let mut value: serde_json::Value = serde_json::from_str(&Project::default().to_json()).unwrap();
     value["format"] = json!(newer);
@@ -307,4 +307,59 @@ fn the_project_option_reads_an_older_format_but_does_not_write_it() {
     assert!(e.contains("convert_project") && !e.contains("with upgrade"), "{e}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
     assert!(!dir.join("old.oec.format0.bak").exists());
+}
+
+#[test]
+fn the_ids_a_save_gives_devices_are_one_named_step_and_a_failed_save_records_none() {
+    use crate::testing::{new_session, one_step, refused, run};
+    use serde_json::json;
+    let dir = temp_dir("session-save-ids");
+    let mut s = new_session();
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100 })).unwrap();
+    let mut synced = s.project().unwrap().clone();
+    synced.sync_device_ids();
+    assert!(synced != *s.project().unwrap(), "the new device has no id yet");
+    refused(&mut s, "save_project", json!({ "path": dir.join("missing").join("plant.oec").to_str().unwrap() }));
+    let file = dir.join("plant.oec");
+    let r = one_step(&mut s, "save_project", json!({ "path": file.to_str().unwrap() }), "sync_device_ids");
+    assert_eq!(r, json!({ "path": file.display().to_string() }));
+    assert!(*s.project().unwrap() == synced, "the project is the one written");
+    assert!(!s.unsaved());
+    let steps = s.steps().len();
+    run(&mut s, "save_project", json!({})).unwrap();
+    assert_eq!(s.steps().len(), steps, "nothing left to give an id: no step");
+}
+
+/// The demo project with a part whose price is no number: `==` never finds it equal to itself.
+fn with_nan_part() -> Project {
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
+    prj
+}
+
+#[test]
+fn a_save_of_a_project_with_a_value_that_is_no_number_stands() {
+    use crate::testing::run;
+    use serde_json::json;
+    let dir = temp_dir("session-save-nan");
+    let mut s = session();
+    s.replace(with_nan_part(), None);
+    assert!(s.project().unwrap().device_ids_current());
+    let file = dir.join("plant.oec");
+    let r = run(&mut s, "save_project", json!({ "path": file.to_str().unwrap() })).unwrap();
+    assert_eq!(r, json!({ "path": file.display().to_string() }), "ids as they were: no step, no warning");
+    // A device without its id: the step of the ids cannot be recorded, the file is written all the same.
+    let tag = s.project().unwrap().device_tags().into_iter().next().unwrap().to_string();
+    s.legacy_mut().unwrap().names.remove(&tag);
+    assert!(!s.project().unwrap().device_ids_current());
+    let before = s.project().unwrap().clone();
+    let other = dir.join("other.oec");
+    let r = run(&mut s, "save_project", json!({ "path": other.to_str().unwrap() })).unwrap();
+    assert_eq!(r["path"], other.display().to_string());
+    assert!(r["warning"].is_string(), "{r}");
+    assert_eq!(s.path.as_deref(), Some(other.as_path()));
+    assert!(other.is_file());
+    let written = s.saved.as_ref().unwrap();
+    assert!(written.device_ids_current() && written.names.contains_key(&tag), "kept as saved: the project with the ids, as written");
+    assert!(s.project().unwrap().names == before.names, "the project as it was");
 }

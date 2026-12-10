@@ -12,7 +12,10 @@
 pub mod editor;
 pub mod handles;
 pub mod jobs;
+pub mod page_grid;
 pub mod panel_ui;
+#[cfg(test)]
+mod raster;
 pub mod simulation;
 
 use openecraft_shell::{commands, gestures, shortcuts, style};

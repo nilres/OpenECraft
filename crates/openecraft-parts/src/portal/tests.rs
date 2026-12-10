@@ -1,4 +1,5 @@
 use super::*;
+use crate::Mesh3d;
 
 fn part(number: &str, manufacturer: &str, group: &str, tech: &str) -> Part {
     Part { number: number.into(), manufacturer: manufacturer.into(), group: group.into(), tech_data: tech.into(), ..Default::default() }
@@ -218,4 +219,188 @@ fn roles_and_file_kinds_are_read_in_either_case() {
     assert_eq!(serde_json::from_str::<Role>(r#""Editor""#).unwrap(), Role::Editor);
     assert_eq!(serde_json::from_str::<AttachmentKind>(r#""model3d""#).unwrap(), AttachmentKind::Model3d);
     assert_eq!(serde_json::to_string(&Role::Admin).unwrap(), r#""Admin""#);
+}
+
+/// The search as it was written before it read text and attributes once per part:
+/// every facet filters all parts again. Must give the same result.
+fn search_by_reference(q: &PartQuery, parts: &[Part], revision: u64) -> SearchResult {
+    let mut hits: Vec<&Part> = parts.iter().filter(|p| q.matches(p)).collect();
+    q.sort(&mut hits);
+    let total = hits.len();
+    let facets = FACETS
+        .iter()
+        .map(|name| Facet { name: name.to_string(), values: count(parts.iter().filter(|p| q.matches_except(p, Skip::Facet(name))).map(|p| facet_value(p, name))) })
+        .collect();
+    let mut frequency: BTreeMap<String, (String, usize)> = BTreeMap::new();
+    for p in &hits {
+        for (k, _) in search_attributes(p, Has::of(p)) {
+            tally(&mut frequency, &k, 1);
+        }
+    }
+    for (k, _) in &q.attributes {
+        frequency.entry(k.to_lowercase()).or_insert((k.clone(), usize::MAX));
+    }
+    let mut names: Vec<(String, usize)> = frequency.into_values().collect();
+    names.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
+    let attributes = names
+        .into_iter()
+        .take(MAX_ATTRIBUTE_FACETS)
+        .map(|(name, _)| {
+            let values = count(parts.iter().filter(|p| q.matches_except(p, Skip::Attribute(&name))).filter_map(|p| {
+                search_attributes(p, Has::of(p)).into_iter().find(|(k, _)| k.eq_ignore_ascii_case(&name)).map(|(_, v)| v)
+            }));
+            Facet { name, values }
+        })
+        .collect();
+    SearchResult { revision, total, offset: q.offset.unwrap_or(0), parts: q.page(hits), facets, attributes }
+}
+
+#[test]
+fn search_counts_like_the_reference() {
+    let queries = [
+        PartQuery::default(),
+        PartQuery { q: Some("abb".into()), ..Default::default() },
+        PartQuery { q: Some("relays 24".into()), ..Default::default() },
+        PartQuery { manufacturer: Some("siemens".into()), ..Default::default() },
+        PartQuery { group: Some("Relays, contactors".into()), attributes: vec![("Poles".into(), "3".into())], ..Default::default() },
+        PartQuery { attributes: vec![("Voltage".into(), "24 V DC".into()), ("Poles".into(), "3".into())], ..Default::default() },
+        PartQuery { lifecycle: Some(Lifecycle::Discontinued), ..Default::default() },
+        PartQuery { numbers: vec!["ABB.K2".into(), "SIE.Q1".into()], ..Default::default() },
+        PartQuery { changed_since: Some(0), sort: Sort::Manufacturer, descending: true, offset: Some(1), limit: Some(2), ..Default::default() },
+        PartQuery { catalog: Some("ABB_2026".into()), brief: true, ..Default::default() },
+    ];
+    let parts: Vec<Part> = parts().into_iter().enumerate().map(|(i, p)| Part { revision: i as u64, ..p }).collect();
+    for q in queries {
+        assert_eq!(q.search(&parts, 3), search_by_reference(&q, &parts, 3), "{q:?}");
+    }
+}
+
+#[test]
+fn sorting_by_keys_orders_like_the_comparison() {
+    let numbers = ["A-10", "A-9", "A-01", "A-1", "a-1", "B", "", "10", "9x", "x9", "-K2", "-K10", "A-1-2", "A-1-10", "\u{c4}-1", "18446744073709551616"];
+    let mut parts: Vec<Part> = Vec::new();
+    for (i, n) in numbers.iter().enumerate() {
+        let price = [1.0, -0.0, 0.0, -2.5, f32::NAN, 1.0][i % 6];
+        parts.push(Part { number: n.to_string(), manufacturer: ["Acme", "acme", "Beta"][i % 3].into(), description: ["relay", "Fuse", ""][i % 3].into(), price, modified: (i % 4) as u64, ..Default::default() });
+    }
+    for sort in [Sort::Number, Sort::Manufacturer, Sort::Description, Sort::Price, Sort::Modified] {
+        for descending in [false, true] {
+            let q = PartQuery { sort, descending, ..Default::default() };
+            let mut by_keys: Vec<&Part> = parts.iter().collect();
+            q.sort(&mut by_keys);
+            let mut by_cmp: Vec<&Part> = parts.iter().collect();
+            by_cmp.sort_by(|a, b| q.compare(a, b));
+            if descending {
+                by_cmp.reverse();
+            }
+            let n = |v: &[&Part]| v.iter().map(|p| p.number.clone()).collect::<Vec<_>>();
+            assert_eq!(n(&by_keys), n(&by_cmp), "{sort:?} {descending}");
+        }
+    }
+    for a in numbers {
+        for b in numbers {
+            assert_eq!(crate::text::NaturalKey::new(a).cmp(&crate::text::NaturalKey::new(b)), crate::text::natural_cmp(a, b), "{a} {b}");
+        }
+    }
+}
+
+#[test]
+fn series_of_type_numbers() {
+    let cases = [
+        ("3RT2015-1BB41", Some("3RT20")),
+        ("3KD3034-0NE40-0", Some("3KD30")),
+        ("NA1-3200A-3200A-M/4", Some("NA1")),
+        ("NM8S-630R/315/3/M", Some("NM8S")),
+        ("3G3MX2-AB004-P-E", Some("3G3MX2")),
+        ("FB 10- 8", Some("FB")),
+        ("ÖLFLEX® CLASSIC 100", Some("ÖLFLEX")),
+        ("SZ.2327000", Some("SZ")),
+        ("CL09D400MWJ", Some("CL09")),
+        ("140EHC10500", Some("140EHC")),
+        ("20F", Some("20F")),
+        ("a22l-gg", Some("A22L")),
+        ("", None),
+        ("  ", None),
+    ];
+    for (type_number, expected) in cases {
+        assert_eq!(series(type_number).as_deref(), expected, "{type_number}");
+    }
+}
+
+#[test]
+fn technical_values_without_content_are_left_out() {
+    let p = Part {
+        voltage: r"$(MD_MACROS)\OEZ\CONTEO_OD-SM1".into(),
+        current: "-".into(),
+        power: "&le; 0.2".into(),
+        tech_data: "Colour: $(MD_MACROS)\\Wieland\\x.ema\nMounting holes: : 2,33; 48,45\nNC contacts: 0\nPoles: ?\nRated current: 32 A".into(),
+        ..Default::default()
+    };
+    // `0` is data ("no NC contact"), `-` and `?` are placeholders.
+    assert_eq!(
+        attributes(&p),
+        vec![
+            ("Power".to_string(), "≤ 0.2".to_string()),
+            ("Mounting holes".to_string(), "2,33; 48,45".to_string()),
+            ("NC contacts".to_string(), "0".to_string()),
+            ("Rated current".to_string(), "32 A".to_string())
+        ]
+    );
+}
+
+#[test]
+fn the_search_filters_by_series_and_by_what_parts_have() {
+    let with_3d = Part {
+        type_number: "3RT2015-1BB41".into(),
+        model_3d: Some(Mesh3d { triangles: vec![[0, 1, 2]], vertices: vec![[0.0; 3]; 3], ..Default::default() }.into()),
+        eplan_macro: r"$(MD_MACROS)\Siemens\3RT2015.ema".into(),
+        ..part("SIE.3RT2015-1BB41", "SIE", "Relays, contactors", "")
+    };
+    let with_sheet = Part { type_number: "3RT2016-1BB41".into(), datasheet: "https://example.com/3RT2016.pdf".into(), ..part("SIE.3RT2016-1BB41", "SIE", "Relays, contactors", "") };
+    let other = Part { type_number: "3RV2011-1AA10".into(), ..part("SIE.3RV2011-1AA10", "SIE", "Protection devices", "Datasheet: 3RV2 manual") };
+    let all = vec![with_3d, with_sheet, other];
+    let r = PartQuery::default().search(&all, 1);
+    let values = |name: &str| r.attributes.iter().find(|f| f.name == name).map(|f| f.values.iter().map(|v| (v.value.clone(), v.count)).collect::<Vec<_>>());
+    assert_eq!(values(SERIES), Some(vec![("3RT20".to_string(), 2), ("3RV20".to_string(), 1)]));
+    assert_eq!(values(HAS_3D), Some(vec![(YES.to_string(), 1)]));
+    assert_eq!(values(HAS_DATASHEET), Some(vec![(YES.to_string(), 1)]));
+    assert_eq!(values(HAS_MACRO), Some(vec![(YES.to_string(), 1)]));
+    assert_eq!(values(HAS_2D), None, "no part has a 2D view: no filter");
+
+    let q = PartQuery { attributes: vec![(SERIES.into(), "3rt20".into()), (HAS_3D.into(), YES.into())], ..Default::default() };
+    let r = q.search(&all, 1);
+    assert_eq!(r.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["SIE.3RT2015-1BB41"]);
+    assert_eq!(q.apply(&all).0, 1, "the list filters alike");
+    // Told by `search_with` (parts without models, as the server keeps them).
+    let slim: Vec<Part> = all.iter().map(|p| Part { model_3d: None, ..p.clone() }).collect();
+    assert_eq!(q.search_with(&slim, 1, |i| Has::of(&all[i])).total, 1);
+    assert_eq!(q.search(&slim, 1).total, 0);
+    let numbers = |(n, parts): (usize, Vec<Part>)| (n, parts.into_iter().map(|p| p.number).collect::<Vec<_>>());
+    assert_eq!(numbers(q.apply_with(&slim, |i| Has::of(&all[i]))), numbers(q.apply(&all)), "the list told alike");
+}
+
+/// A part's own Series line (the connectors of the bundled catalog) wins over the
+/// series read from its type number.
+#[test]
+fn a_parts_own_series_wins_over_the_derived_one() {
+    let gx12 = Part { type_number: "CON-GX12-2M".into(), ..part("CON-GX12-2M", "Generic", "Connectors", "Series: GX12\nPoles: 2") };
+    let rj45 = Part { type_number: "CON-RJ45-8".into(), ..part("CON-RJ45-8", "Generic", "Connectors", "Series: RJ45") };
+    let plain = Part { type_number: "CON-X-1".into(), ..part("CON-X-1", "Generic", "Connectors", "") };
+    let all = vec![gx12, rj45, plain];
+    let r = PartQuery::default().search(&all, 1);
+    let series = r.attributes.iter().find(|f| f.name == SERIES).unwrap();
+    assert_eq!(series.values.iter().map(|v| v.value.as_str()).collect::<Vec<_>>(), ["CON", "GX12", "RJ45"]);
+    let q = PartQuery { attributes: vec![(SERIES.into(), "GX12".into())], ..Default::default() };
+    assert_eq!(q.search(&all, 1).parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["CON-GX12-2M"]);
+}
+
+/// Of more values than a facet lists, the most frequent are kept (in natural order).
+#[test]
+fn a_long_facet_keeps_its_most_frequent_values() {
+    let mut values: Vec<String> = (0..200).map(|i| format!("M{i:03}")).collect();
+    values.extend(std::iter::repeat_n("Z-frequent".to_string(), 5));
+    let counted = count(values.into_iter());
+    assert_eq!(counted.len(), MAX_FACET_VALUES);
+    assert!(counted.iter().any(|v| v.value == "Z-frequent" && v.count == 5), "kept although last in the alphabet");
+    assert!(counted.windows(2).all(|w| natural_cmp(&w[0].value, &w[1].value).is_le()));
 }

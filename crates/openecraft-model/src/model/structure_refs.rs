@@ -1,4 +1,4 @@
-//! The two written forms of the structure identifiers of pages and structure boxes
+//! The two written forms of the structure identifiers of pages, structure boxes and regions
 //! (roadmap 2.2a PR 3, `docs/architecture.md`).
 //!
 //! In memory a page keeps its identifiers as text (`Page::function` …), the only copy.
@@ -67,7 +67,7 @@ impl Rows {
     /// has the same row (or none) in both.
     pub fn agree(&self, other: &Rows, page: &Page) -> bool {
         let same = |a: Aspect, text: &str| text.is_empty() || self.id(a, text) == other.id(a, text);
-        Aspect::ALL.into_iter().all(|a| same(a, page_text(page, a))) && page.structure_boxes.iter().all(|b| Aspect::ALL.into_iter().all(|a| same(a, b.structure.get(a))))
+        Aspect::ALL.into_iter().all(|a| same(a, page_text(page, a))) && page.area_structures().all(|dt| Aspect::ALL.into_iter().all(|a| same(a, dt.get(a))))
     }
 }
 
@@ -174,6 +174,15 @@ pub(crate) fn reading<T>(read: impl FnOnce() -> Result<T, String>, finish: impl 
     Ok(value)
 }
 
+/// Reads a part of a project file on this thread as [`reading`] reads a whole one (the open
+/// cache reads its pages on all threads): ids of rows in the holders of its pages wait for
+/// [`Project::resolve_parts`]. Returns the part and the number of them.
+pub fn reading_part<T>(read: impl FnOnce() -> Result<T, String>) -> Result<(T, usize), String> {
+    let mut waiting = 0;
+    let value = reading(read, |_| waiting = PENDING.with(Cell::get))?;
+    Ok((value, waiting))
+}
+
 fn active() -> bool {
     SCOPE.with(Cell::get) > 0 && STORE.with(|s| s.borrow().is_some())
 }
@@ -239,13 +248,13 @@ pub fn is_missing_row(text: &str) -> bool {
     missing_row(text).is_some()
 }
 
-/// The rows the identifiers of the page and of its structure boxes name without the project
+/// The rows the identifiers of the page and of its structure boxes and regions name without the project
 /// having them ([`missing_row_text`]), each once.
 pub fn missing_rows(pg: &Page) -> Vec<u64> {
     let mut ids: Vec<u64> = Aspect::ALL
         .into_iter()
         .map(|a| page_text(pg, a))
-        .chain(pg.structure_boxes.iter().flat_map(|b| Aspect::ALL.into_iter().map(move |a| b.structure.get(a))))
+        .chain(pg.area_structures().flat_map(|dt| Aspect::ALL.into_iter().map(move |a| dt.get(a))))
         .filter_map(missing_row)
         .collect();
     ids.sort_unstable();
@@ -253,12 +262,12 @@ pub fn missing_rows(pg: &Page) -> Vec<u64> {
     ids
 }
 
-/// The number of structure identifiers a page and its structure boxes hold.
+/// The number of structure identifiers a page and its structure boxes and regions hold.
 pub fn held_on(pg: &Page) -> usize {
-    Aspect::ALL.into_iter().filter(|a| !page_text(pg, *a).is_empty()).count() + pg.structure_boxes.iter().map(|b| Aspect::ALL.into_iter().filter(|a| !b.structure.get(*a).is_empty()).count()).sum::<usize>()
+    Aspect::ALL.into_iter().filter(|a| !page_text(pg, *a).is_empty()).count() + pg.area_structures().map(|dt| Aspect::ALL.into_iter().filter(|a| !dt.get(*a).is_empty()).count()).sum::<usize>()
 }
 
-/// The number of structure identifiers the pages and structure boxes of the project hold.
+/// The number of structure identifiers the pages, structure boxes and regions of the project hold.
 pub fn held(prj: &Project) -> usize {
     prj.pages.iter().map(held_on).sum()
 }
@@ -398,6 +407,15 @@ pub mod box_structure {
 }
 
 impl Project {
+    /// Resolves a project assembled from parts read with [`reading_part`], `waiting` the sum of
+    /// the numbers they returned: what [`Project::read_json`] does at the end of a file.
+    pub fn resolve_parts(&mut self, waiting: usize) {
+        let before = PENDING.with(|p| p.replace(waiting));
+        self.resolve_structure_refs();
+        PENDING.with(|p| p.set(before));
+        self.resolve_names();
+    }
+
     /// Replaces what stands for a row in the pages of the project by the identifier of the row;
     /// a row the project lacks gives [`missing_row_text`]. Nothing to do (and no cost) for a
     /// file whose pages hold texts.
@@ -436,9 +454,9 @@ pub fn carry<'a>(from: &Structures, to: &Structures, pages: impl IntoIterator<It
         for a in Aspect::ALL {
             carrier.fix(a, page_field(pg, a));
         }
-        for b in &mut pg.structure_boxes {
+        for dt in pg.area_structures_mut() {
             for a in Aspect::ALL {
-                carrier.fix(a, b.structure.get_mut(a));
+                carrier.fix(a, dt.get_mut(a));
             }
         }
     }

@@ -41,13 +41,17 @@ fn other_parts_are_not_dropped_and_unknown_ones_are_fetched() {
     let mut ui = PanelUi::default();
     let breaker = parts::catalog().iter().find(|p| !parts::is_enclosure(p)).unwrap().number.clone();
     assert!(ui.drop_part(&mut prj, &db, &breaker, None).is_err());
-    ui.part_dropped(&mut prj, &db, &breaker, None);
+    ui.part_dropped(&prj, &db, &breaker, None);
     assert!(prj.layout.enclosures.is_empty());
     assert!(!ui.status.is_empty());
     // Not in any parts list: the application asks the parts server for it.
-    ui.part_dropped(&mut prj, &db, "XYZ.UNKNOWN", Some(3));
+    ui.part_dropped(&prj, &db, "XYZ.UNKNOWN", Some(3));
     assert_eq!(ui.fetch_part, Some(PartDrop { number: "XYZ.UNKNOWN".into(), room: Some(3) }));
     assert!(prj.layout.enclosures.is_empty());
+    // One of a parts list: the application makes it as one undo step; nothing is written here.
+    ui.part_dropped(&prj, &db, CABINET, Some(1));
+    assert_eq!(ui.drop_enclosure, Some(PartDrop { number: CABINET.into(), room: Some(1) }));
+    assert!(prj.layout.enclosures.is_empty() && prj.parts.is_empty());
 }
 
 #[test]

@@ -82,6 +82,11 @@ impl Plugins {
                 }
             }
         }
+        // Without a project a command runs on an empty one that is thrown away: only one that
+        // reads may say it needs none, so that no change is lost without a word.
+        if let Some(c) = registry.commands.iter().find(|c| !c.needs_project && c.effect != crate::Effect::Read) {
+            return Err(tr_fmt!("Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project", info.id, c.name));
+        }
         let mut seen: Vec<(&str, &str)> = Vec::new();
         for (kind, name) in registry.names() {
             let taken = seen.contains(&(kind, name))
@@ -248,6 +253,15 @@ impl Plugins {
         result.map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
     }
 
+    /// Like [`Plugins::run`] for a command that only reads: it runs on one copy of `prj`,
+    /// which stays as it is whatever the command does.
+    pub fn run_read(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Result<Value, String> {
+        let args = crate::builtin::current_names(&command.name, args);
+        params::check(&command.params, &args)?;
+        openecraft_core::model::released::clear();
+        (command.run)(&mut prj.clone(), &Args(&args)).map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
+    }
+
     /// Like [`Plugins::run`], as one transaction of `history` named after the command and
     /// made by `origin`: a failing command changes neither the project nor the log, a
     /// successful one is one undo step together with the fixups that follow it (ids of new
@@ -354,8 +368,8 @@ impl Plugins {
                 if result.is_ok() {
                     let before = history.committed();
                     let mut done = None;
-                    // Without structure boxes the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
-                    let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+                    // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
+                    let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
                     if named.is_some() {
                         ctx.beside_pages();

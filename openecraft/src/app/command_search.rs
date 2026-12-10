@@ -31,6 +31,15 @@ impl App {
         out
     }
 
+    /// The command an entry of the Align and Distribute menus runs is there (its plugin is not switched off).
+    fn entry_runs(&self, entry: &Entry) -> bool {
+        match entry {
+            Entry::Align(_) => self.plugins.command("align_items").is_some(),
+            Entry::Distribute(_) => self.plugins.command("distribute_items").is_some(),
+            _ => true,
+        }
+    }
+
     /// Where a command is in the ribbon: `Insert › Graphics`.
     fn cmd_place(&self, cmd: Cmd) -> String {
         for t in ribbon::TABS {
@@ -97,7 +106,7 @@ impl App {
                                 let d = commands::def(*c);
                                 (d.icon, tr(d.title).to_string(), self.cmd_place(*c), self.editor.shortcuts.cmd_text(*c), self.cmd_enabled(*c))
                             }
-                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_commands_enabled()),
+                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_command_enabled(c)),
                             sub => {
                                 let c = sub.cmd().unwrap_or(Cmd::Align);
                                 let title = match sub {
@@ -107,7 +116,7 @@ impl App {
                                     Entry::NewPage(k) => new_page_entries().iter().find(|(kind, _)| kind == k).map(|(_, t)| tr(t).to_string()).unwrap_or_default(),
                                     Entry::Cmd(_) | Entry::Plugin(_) => String::new(),
                                 };
-                                (commands::def(c).icon, title, self.cmd_place(c), String::new(), self.cmd_enabled(c))
+                                (commands::def(c).icon, title, self.cmd_place(c), String::new(), self.cmd_enabled(c) && self.entry_runs(sub))
                             }
                         };
                         let selected = i == self.search.selected;
@@ -123,6 +132,9 @@ impl App {
                             })
                             .inner
                         });
+                        if !self.entry_runs(&h.item) {
+                            r.inner.clone().on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing")));
+                        }
                         if selected {
                             r.inner.scroll_to_me(None);
                         }
@@ -143,8 +155,8 @@ impl App {
         }
         if enter {
             run = hits.get(self.search.selected).map(|h| h.item.clone()).filter(|e| match e {
-                Entry::Plugin(_) => self.plugin_commands_enabled(),
-                e => e.cmd().is_none_or(|c| self.cmd_enabled(c)),
+                Entry::Plugin(c) => self.plugin_command_enabled(c),
+                e => e.cmd().is_none_or(|c| self.cmd_enabled(c)) && self.entry_runs(e),
             });
         }
         if esc || !open {
@@ -157,10 +169,14 @@ impl App {
                 Entry::Cmd(c) => self.run(ctx, c),
                 Entry::Plugin(c) => self.start_plugin_command(c),
                 Entry::Align(a) => {
-                    openecraft_core::arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
+                    if let Err(e) = align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
+                        self.notify_error(ctx, e);
+                    }
                 }
                 Entry::Distribute(horizontal) => {
-                    openecraft_core::arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
+                    if let Err(e) = distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
+                        self.notify_error(ctx, e);
+                    }
                 }
                 Entry::NewPage(kind) => self.add_page(kind),
             }
@@ -203,7 +219,7 @@ impl App {
             match command_line::best(&text, |d| tr(d.title).to_string(), &names) {
                 Some(Hit::Cmd(c)) if self.cmd_enabled(c) => self.run(&ctx, c),
                 Some(Hit::Cmd(c)) => self.notify(&ctx, tr_fmt!("{} is not available now", tr(commands::def(c).title))),
-                Some(Hit::Plugin(i)) if self.plugin_commands_enabled() => self.start_plugin_command(plugin_cmds[i].clone()),
+                Some(Hit::Plugin(i)) if self.plugin_command_enabled(&plugin_cmds[i]) => self.start_plugin_command(plugin_cmds[i].clone()),
                 Some(Hit::Plugin(i)) => self.notify(&ctx, tr_fmt!("{} is not available now", super::ribbon_ui::humanize(&plugin_cmds[i].name))),
                 None if text.trim().is_empty() => {}
                 None => self.notify(&ctx, tr_fmt!("Unknown command: {}", text.trim())),
@@ -233,3 +249,6 @@ impl App {
         }
     }
 }
+
+#[cfg(test)]
+mod tests;

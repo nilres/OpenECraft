@@ -8,7 +8,7 @@ Eine Revision speichert einen Schnappschuss aller Seiten und kann sie freigeben
 (sperren); gesperrte Seiten sind schreibgeschützt. Änderungen seit der letzten
 freigegebenen Revision (hinzugefügte / geänderte /
 entfernte Symbole, Drähte, Texte, Grafiken, Bemaßungen, Bilder, Verbindungs- und
-Kabeldefinitionen, Seiten und ihre Eigenschaften) werden aufgelistet, auf den Seiten
+Kabeldefinitionen, T-Stücke, Regionen, Seiten und ihre Eigenschaften) werden aufgelistet, auf den Seiten
 mit einem Revisionsdreieck markiert und in der *Revisionsübersicht* ausgewertet;
 geänderte Elemente nennen die geänderten Eigenschaften mit altem und neuem Wert
 (`Device tag: -K1 › -K2; Position`).
