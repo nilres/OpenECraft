@@ -350,6 +350,7 @@ Change project properties of the selected projects	選択したプロジェク�
 Change request	変更依頼
 Change requests	変更依頼
 Change requests (CSV, JSON)	変更依頼 (CSV、JSON)
+Changed	変更
 Changed against the frozen routes:	固定されたルートからの変更:
 Changed by another user before you got the lock	ロックを取得する前に別のユーザーが変更しました
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	その間に別のユーザーが変更しました: {}。あなたの版はプロジェクトサーバーのペインに保管されています。

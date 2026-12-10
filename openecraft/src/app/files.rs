@@ -817,6 +817,7 @@ impl App {
             },
             Purpose::Forms => self.import_forms(ctx, &loaded.text()),
             Purpose::ImportProject => self.import_project(ctx, &loaded),
+            Purpose::ImportInto => self.import_into_loaded(ctx, &loaded),
             Purpose::Drawing => self.import_drawing(ctx, &loaded),
             Purpose::RefDrawing(target) => self.ref_drawing_file(ctx, target, &loaded),
             Purpose::KicadBoard => self.import_kicad_board(ctx, &loaded),
@@ -938,6 +939,17 @@ impl App {
         }
     }
 
+    /// A file of another system read for the import preview: the import that reads it is
+    /// chosen by its name; the preview shows what it would change before anything is imported.
+    fn import_into_loaded(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        let name = io::short_name(&loaded.name);
+        let Some(merger) = self.plugins.merger_for(name).cloned() else {
+            return self.notify_error(ctx, tr_fmt!("No import reads {}", name));
+        };
+        self.import_preview.set_file(merger, name, loaded.bytes.clone());
+        self.show_pane(Pane::Tool(ToolPane::ImportPreview));
+    }
+
     /// The window with the parameters of an import.
     pub(super) fn import_form_window(&mut self, ctx: &egui::Context) {
         let Some(ImportForm { importer, name, bytes, mut texts, notes }) = self.import_form.take() else { return };
@@ -964,17 +976,7 @@ impl App {
                 ui.separator();
             }
             for (p, t) in importer.params.iter().zip(texts.iter_mut()) {
-                if p.kind == openecraft_api::params::Kind::Bool {
-                    let mut on = t.trim() == "true";
-                    if ui.checkbox(&mut on, text(&p.help)).changed() {
-                        *t = on.to_string();
-                    }
-                } else {
-                    ui.horizontal(|ui| {
-                        ui.label(super::ribbon_ui::humanize(&p.name)).on_hover_text(text(&p.help));
-                        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0));
-                    });
-                }
+                super::plugins_ui::param_row(ui, p, t);
             }
             ui.horizontal(|ui| {
                 run = icons::text_button(ui, Icon::Download, tr("Import")).clicked();

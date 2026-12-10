@@ -62,6 +62,26 @@ pub fn form_args(params: &[Param], texts: &[String]) -> Result<Map<String, Value
     Ok(out)
 }
 
+/// One parameter of an import as it is filled in (the project import and the import into
+/// the open project): a checkbox for a yes or no, else a text field with its name. Gives
+/// whether the value was committed: ticked, or its field left.
+pub fn param_row(ui: &mut egui::Ui, p: &Param, t: &mut String) -> bool {
+    use openecraft_api::params::{text, Kind};
+    if p.kind == Kind::Bool {
+        let mut on = t.trim() == "true";
+        let changed = ui.checkbox(&mut on, text(&p.help)).changed();
+        if changed {
+            *t = on.to_string();
+        }
+        return changed;
+    }
+    ui.horizontal(|ui| {
+        ui.label(super::ribbon_ui::humanize(&p.name)).on_hover_text(text(&p.help));
+        ui.add(egui::TextEdit::singleline(t).hint_text(text(&p.help)).desired_width(320.0)).lost_focus()
+    })
+    .inner
+}
+
 /// Runs the command `name` of `plugins` as one undo step of the editor (an edit still open is
 /// committed first, see `Session::run_command`); a command that is not there, as when its
 /// plugin is switched off, is an error.

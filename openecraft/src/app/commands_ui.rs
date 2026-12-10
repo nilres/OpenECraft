@@ -284,6 +284,9 @@ impl App {
                 self.set_workspace(Workspace::Panel);
             }
             self.show_pane(pane);
+            if cmd == Cmd::ImportInto && self.import_preview.source.is_none() {
+                self.io.open(ctx, Purpose::ImportInto);
+            }
             return;
         }
         if commands::acts_in_layout_view(cmd) && !self.workspace.is_workshop() {
