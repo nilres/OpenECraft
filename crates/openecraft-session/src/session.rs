@@ -194,6 +194,11 @@ pub struct Session {
     checks_wanted: Option<(u64, openecraft_i18n::Lang)>,
     /// The job of the worker checking: its number, the history revision and the language.
     checks_asked: Option<(u64, u64, openecraft_i18n::Lang)>,
+    /// The history revision and language whose checks were cancelled ([`Session::cancel_checks`]):
+    /// a build of the same state (the routing came) does not send them again.
+    checks_cancelled: Option<(u64, openecraft_i18n::Lang)>,
+    /// The history revision and language the issues shown were found for ([`Session::issues_current`]).
+    issues_of: Option<(u64, openecraft_i18n::Lang)>,
     /// The search index of the parts of the folder ([`Session::parts_index`]) at a history
     /// state of the project of a file; none inside without a folder or index.
     parts_index: Option<(u64, Option<String>, Option<Arc<PartsIndex>>)>,
@@ -356,6 +361,8 @@ impl Session {
             checks_refused: false,
             checks_wanted: None,
             checks_asked: None,
+            checks_cancelled: None,
+            issues_of: None,
             parts_index: None,
             parts_narrowing: None,
             structure_kept: Vec::new(),
@@ -389,6 +396,7 @@ impl Session {
         self.checking.cancel(&());
         self.checks_wanted = None;
         self.checks_asked = None;
+        self.checks_cancelled = None;
         // A refusal of the worker was of the project before.
         self.checks_refused = false;
         self.checks_elsewhere = self.checks_offered;
@@ -1073,21 +1081,19 @@ impl Session {
         }
         let before = ((self.threaded || self.elsewhere) && !std::mem::take(&mut self.route_here)).then(|| self.earlier_routing(false));
         match runner {
-            // The worker of the front end checks the project as it is now; the issues of before stay until then,
-            // those that point at a place only while the places of the project are the same.
+            // The worker of the front end checks the project as it is now, unless its checks were cancelled.
             None if self.checks_elsewhere => {
-                let shape = self.shown_shape;
-                let issues = std::mem::take(&mut self.analysis.issues);
-                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {});
-                self.analysis.issues = issues;
-                self.drop_misplaced(shape);
-                self.checks_wanted = Some((self.history.rev, lang));
+                self.build_keeping_issues(plugins, before);
+                if self.checks_cancelled != Some((self.history.rev, lang)) {
+                    self.checks_wanted = Some((self.history.rev, lang));
+                }
             }
-            None => self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {}),
+            None => {
+                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |p, a, q| plugins.check_in(q, p, a), &|_| {});
+                self.issues_of = Some((self.history.rev, lang));
+            }
             Some(runner) => {
-                let issues = std::mem::take(&mut self.analysis.issues);
-                self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {});
-                self.analysis.issues = issues;
+                self.build_keeping_issues(plugins, before);
                 // The copy is taken after the build: the project has not changed since, so the build of the job
                 // takes everything from the queries (no change to compute) and is quick.
                 let mut queries = self.cache.clone();
@@ -1108,6 +1114,16 @@ impl Session {
         }
         // A runner that runs at once (no threads) has the issues ready now.
         self.take_checked(plugins);
+    }
+
+    /// Builds the analysis without its checks: the issues of before stay until the checks end,
+    /// those that point at a place only while the places of the project are the same.
+    fn build_keeping_issues(&mut self, plugins: &Plugins, before: Option<openecraft_core::routing3d::Routing>) {
+        let shape = self.shown_shape;
+        let issues = std::mem::take(&mut self.analysis.issues);
+        self.analysis = analyse(&self.prj, &mut self.cache, before.as_ref(), plugins.reports().cloned(), |_, _, _| Vec::new(), &|_| {});
+        self.analysis.issues = issues;
+        self.drop_misplaced(shape);
     }
 
     /// Builds the structure of the analysis on a worker of `runner` ([`Session::set_runner`]), for the
@@ -1343,6 +1359,7 @@ impl Session {
             Ok(mut issues) if shown => {
                 issues.sort_by_key(|i| i.severity);
                 self.analysis.issues = issues;
+                self.issues_of = Some((rev, lang));
             }
             Ok(_) => self.drop_misplaced(self.shown_shape),
             Err(error) => {
@@ -1378,8 +1395,9 @@ impl Session {
     /// it): the issues shown stay those of an earlier state until the next change checks
     /// the project again.
     pub fn cancel_checks(&mut self) {
-        self.checks_wanted = None;
-        self.checks_asked = None;
+        if self.checks_wanted.take().is_some() | self.checks_asked.take().is_some() {
+            self.checks_cancelled = Some((self.analysis_rev, self.analysis_lang));
+        }
         self.drop_misplaced(self.shown_shape);
     }
 
@@ -1397,6 +1415,23 @@ impl Session {
         let mut issues = plugins.check_in(self.cache.checks_mut(), &self.prj, &self.analysis);
         issues.sort_by_key(|i| i.severity);
         self.analysis.issues = issues;
+        self.issues_of = Some((self.analysis_rev, self.analysis_lang));
+    }
+
+    /// The issues shown were found in the analysis shown: false while its checks run or
+    /// after they were cancelled, when they are those of an earlier state (or fewer), so
+    /// that an accepted issue missing from them may still hold.
+    pub fn issues_current(&self) -> bool {
+        self.issues_of == Some((self.analysis_rev, self.analysis_lang))
+    }
+
+    /// The ids of the accepted issues the checks no longer report; none while the issues
+    /// shown are not those of the analysis shown ([`Session::issues_current`]).
+    pub fn stale_accepted(&self) -> Vec<String> {
+        if !self.issues_current() {
+            return Vec::new();
+        }
+        openecraft_core::checks::stale_accepted(&self.prj, &self.analysis.issues).into_iter().map(|a| a.id.clone()).collect()
     }
 
     /// Starts the checks of the analysis just built on `snapshot` (the project, the queries and the routing
@@ -1437,6 +1472,7 @@ impl Session {
                     *self.cache.checks_mut() = c.queries;
                     if c.rev == self.analysis_rev && c.lang == self.analysis_lang {
                         self.analysis.issues = c.issues;
+                        self.issues_of = Some((c.rev, c.lang));
                     }
                 }
                 Outcome::Cancelled => {}
@@ -1575,9 +1611,11 @@ impl Session {
                     self.analysis_lang = lang;
                     self.shown_shape = Some(shape::of(&self.prj));
                     self.replaced = false;
-                    if checks_elsewhere && self.checks_elsewhere {
+                    if !checks_elsewhere {
+                        self.issues_of = Some((rev, lang));
+                    } else if self.checks_elsewhere {
                         self.checks_wanted = Some((rev, lang));
-                    } else if checks_elsewhere {
+                    } else {
                         // The worker stopped meanwhile: the next build checks here.
                         self.invalidate();
                     }

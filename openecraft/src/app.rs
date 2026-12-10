@@ -1581,8 +1581,8 @@ impl eframe::App for App {
         self.check_elsewhere(&ctx);
         self.session.refresh(&self.plugins, editing);
         self.simulation_frame(&ctx);
-        // The routes searched in the background show as soon as they are ready.
-        if self.session.routing() {
+        // The routes searched in the background show as soon as they are ready; checks waiting for the worker are sent.
+        if self.session.routing() || (self.session.checks_in_worker() && self.session.checks_asked().is_none()) {
             ctx.request_repaint_after(std::time::Duration::from_millis(100));
         }
         // A project just opened shows once it is analysed; until then only what is

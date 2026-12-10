@@ -2648,7 +2648,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder has a new project ID	프로젝트 폴더에 새 프로젝트 ID가 부여되었습니다
 The project has no reference drawings	프로젝트에 참조 도면이 없습니다
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	프로젝트를 백그라운드에서 분석하고 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 분석이 필요한 보기가 완료될 때까지 비어 있습니다.
-The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until then.	프로젝트를 페이지 옆의 worker에서 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 배선을 추가하거나 삭제한 후에는 위치를 가리키는 메시지가 그때까지 숨겨집니다.
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until then.	프로젝트를 페이지 옆의 worker에서 검사합니다. 끝날 때까지 표시된 결과는 이전 상태의 것입니다. 페이지, 장치 또는 전선을 추가하거나 삭제한 후에는 위치를 가리키는 메시지가 그때까지 숨겨집니다.
 The project server does not answer: changes are not saved on it until the connection is back	프로젝트 서버가 응답하지 않습니다: 연결이 돌아올 때까지 변경 사항이 서버에 저장되지 않습니다
 The project server has confirmed no save of this session yet	프로젝트 서버가 이 세션의 저장을 아직 확인하지 않았습니다
 The project server {} could not open {}.	프로젝트 서버 {}에서 {}을(를) 열 수 없습니다.

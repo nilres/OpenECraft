@@ -191,7 +191,7 @@ impl App {
     pub(super) fn check_settings_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
-        let stale: Vec<String> = checks::stale_accepted(&self.session.prj, &self.session.analysis.issues).into_iter().map(|a| a.id.clone()).collect();
+        let stale = self.session.stale_accepted();
         let (mut export, mut import) = (false, false);
         let commands = commands_on(&self.plugins);
         // Typing a note edits the copy (an open edit, see `open_check_settings`), the clicks become steps.

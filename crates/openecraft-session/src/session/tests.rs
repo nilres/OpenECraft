@@ -2491,6 +2491,48 @@ fn issues_that_point_at_a_place_go_when_the_pages_change_while_the_worker_checks
 }
 
 #[test]
+fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_cancel() {
+    let (mut s, plugins) = checked_elsewhere();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    assert!(!s.issues_current(), "the issues are of the state before");
+    let (job, input) = s.check_request(&plugins).unwrap();
+    s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
+    assert!(s.issues_current());
+    let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().fingerprint();
+    // Accepting a message that points at a place, and a text added: the places change.
+    s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
+        p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
+        p.pages[0].texts.push(Default::default());
+    });
+    s.refresh(&plugins, false);
+    s.cancel_checks();
+    assert!(!openecraft_core::checks::stale_accepted(&s.prj, &s.analysis.issues).is_empty(), "the message is hidden, not gone");
+    assert!(openecraft_core::checks::stale_accepted(&s.prj, &found_here(&s, &plugins)).is_empty());
+    assert!(!s.issues_current() && s.stale_accepted().is_empty(), "so it is not offered for removal");
+}
+
+#[test]
+fn a_routing_found_after_cancel_does_not_check_again() {
+    let (mut s, plugins) = checked_elsewhere();
+    s.search_routing_elsewhere(true);
+    let ei = s.prj.layout.enclosures.iter().position(|e| e.items.iter().any(|i| i.tag == "-K1")).unwrap();
+    s.prj.legacy_mut().layout.enclosures[ei].items.iter_mut().find(|i| i.tag == "-K1").unwrap().x += 25.0;
+    s.commit(true);
+    s.refresh(&plugins, false);
+    assert!(s.analysis.routes_pending && s.routing_wanted());
+    let found = search_routing(&serde_json::to_string(&*s.prj).unwrap(), openecraft_i18n::lang().code(), "").unwrap();
+    s.routing_asked();
+    s.cancel_checks();
+    s.routing_found(Some(&found));
+    s.refresh(&plugins, false);
+    assert!(!s.checks_in_worker() && s.check_request(&plugins).is_none(), "cancelled until the next change");
+    rename(&mut s, "After");
+    s.refresh(&plugins, false);
+    assert!(s.checks_in_worker(), "the next change is checked");
+}
+
+#[test]
 fn an_opened_project_and_another_language_are_checked_in_the_worker() {
     let plugins = crate::worker::plugins(None);
     let mut s = Session::new(crate::testing::with_errors(), None);
