@@ -2548,8 +2548,10 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     s.refresh(&plugins, false);
     assert!(!s.issues_current(), "the issues are of the state before");
     let (job, input) = s.check_request(&plugins).unwrap();
+    assert!(!s.issues_current() && s.checking() && !s.issues_outdated(), "while the worker checks, the issues are not current");
+    assert!(s.stale_accepted().is_none(), "nor is known which accepted message is still reported");
     s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
-    assert!(s.issues_current());
+    assert!(s.issues_current() && s.stale_accepted().is_some());
     let placed = s.analysis.issues.iter().find(|i| i.target.is_some()).unwrap().fingerprint();
     // Accepting a message that points at a place, and a text added: the places change.
     s.edit(openecraft_core::engine::Origin::default(), "accept", |p| {
@@ -2560,7 +2562,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
     s.cancel_checks();
     assert!(!openecraft_core::checks::stale_accepted(&s.prj, &s.analysis.issues).is_empty(), "the message is hidden, not gone");
     assert!(openecraft_core::checks::stale_accepted(&s.prj, &found_here(&s, &plugins)).is_empty());
-    assert!(!s.issues_current() && s.stale_accepted().is_empty(), "so it is not offered for removal");
+    assert!(!s.issues_current() && s.stale_accepted().is_none(), "so it is neither offered for removal nor shown as still reported");
     assert!(s.issues_outdated(), "nothing checks: the front ends mark the results and offer Check again");
 }
 
@@ -2595,7 +2597,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
         p.check_settings.accepted.push(openecraft_core::model::checks::Accepted { id: placed.clone(), message: String::new(), note: String::new(), user: String::new(), date: String::new() });
     });
     s.refresh(&plugins, false);
-    assert!(s.issues_current() && s.stale_accepted().is_empty());
+    assert!(s.issues_current() && s.stale_accepted().is_some_and(|v| v.is_empty()));
     let (runner, queue) = queued();
     s.set_runner(Some(runner));
     s.threaded = true;
@@ -2603,7 +2605,7 @@ fn accepted_issues_are_not_offered_as_gone_while_the_analysis_is_built_beside_th
     s.edit(openecraft_core::engine::Origin::default(), "text", |p| p.pages[0].texts.push(Default::default()));
     s.refresh(&plugins, false);
     assert_eq!(s.analysis.id, 0);
-    assert!(!s.issues_current() && s.stale_accepted().is_empty(), "the accepted message is not offered for removal");
+    assert!(!s.issues_current() && s.stale_accepted().is_none(), "the accepted message is not offered for removal");
     drop(queue);
 }
 

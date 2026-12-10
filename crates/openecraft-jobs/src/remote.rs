@@ -6,8 +6,8 @@
 
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
-/// A kind of job that runs elsewhere: its name, the message field the worker finds it by,
-/// and the work from its input to its output.
+/// A kind of job that runs elsewhere: its name, which the worker finds it by, and the work
+/// from its input to its output.
 #[derive(Clone, Copy)]
 pub struct Kind {
     pub name: &'static str,

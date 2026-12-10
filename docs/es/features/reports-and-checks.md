@@ -229,8 +229,9 @@ barra de estado la detiene al instante. Los resultados mostrados son entonces lo
 estado anterior: los contadores de la barra de estado y el título del panel Mensajes
 llevan un "?", el panel no los exporta y *Comprobar de nuevo* comprueba el proyecto en
 su estado actual. Tras añadir o eliminar páginas, aparatos o hilos, los mensajes que
-señalan un lugar se ocultan hasta la siguiente comprobación; hasta entonces, los ajustes
-no marcan los mensajes aceptados como ya no notificados.
+señalan un lugar se ocultan hasta la siguiente comprobación. En todas las plataformas,
+mientras se ejecuta una comprobación o después de cancelarla, los ajustes de comprobación
+no indican si un mensaje aceptado se sigue notificando.
 
 **Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, macros 3D,
 plantillas de página y su tabla de estilos de trazado en una lista ordenada de normas

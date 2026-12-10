@@ -1559,15 +1559,11 @@ struct Job {
     input: String,
 }
 
-/// How long a job of an earlier state may run on while a newer one waits, in seconds:
-/// shorter jobs end, longer ones are stopped with the worker, which starts again.
-const GRACE: f64 = 1.0;
-
 /// What a [`JobWorker`] was sent and what came back, shared with the handlers of its messages.
 #[derive(Default)]
 struct Jobs {
-    /// The job the worker runs and when it was sent.
-    running: Option<(u64, f64)>,
+    /// The job the worker runs.
+    running: Option<u64>,
     /// The job to send next: the newest, one at most.
     queued: Option<Job>,
     /// The job waiting is of another project: the one running is stopped at once.
@@ -1590,25 +1586,26 @@ impl Jobs {
     /// The worker answered job `id`; an answer of a worker stopped since is not kept.
     #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
     fn answer(&mut self, id: u64, answer: Answer) {
-        if self.running.is_some_and(|(r, _)| r == id) {
+        if self.running == Some(id) {
             self.running = None;
             self.answers.insert(id, answer);
         }
     }
 
-    /// The job to send at `now` (seconds), and whether the worker is stopped first: when
-    /// it is free at once; while it runs a job of an earlier state, once that ran for
-    /// [`GRACE`] or at once for another project.
-    fn next(&mut self, now: f64) -> Option<(Job, bool)> {
+    /// The job to send, and whether the worker is stopped first: once it is free, or at once
+    /// when the job waiting is of another project. A job of an earlier state of the same
+    /// project ends first: each job builds the analysis anew, so one stopped for every
+    /// newer one would never end while edits come quicker than a check.
+    fn next(&mut self) -> Option<(Job, bool)> {
         self.queued.as_ref()?;
         let stop = match self.running {
             None => false,
-            Some((_, sent)) if std::mem::take(&mut self.urgent) || now - sent >= GRACE => true,
+            Some(_) if self.urgent => true,
             Some(_) => return None,
         };
         let job = self.queued.take()?;
         self.urgent = false;
-        self.running = Some((job.id, now));
+        self.running = Some(job.id);
         Some((job, stop))
     }
 
@@ -1618,7 +1615,7 @@ impl Jobs {
     }
 
     fn knows(&self, id: u64) -> bool {
-        self.running.is_some_and(|(r, _)| r == id) || self.queued.as_ref().is_some_and(|j| j.id == id) || self.answers.contains_key(&id)
+        self.running == Some(id) || self.queued.as_ref().is_some_and(|j| j.id == id) || self.answers.contains_key(&id)
     }
 
     fn clear(&mut self) {
@@ -1634,9 +1631,8 @@ impl Jobs {
 /// page) that runs jobs of a named kind on a text input (`openecraft_session::worker`):
 /// the checks of the project, which would stop the page, as a page has one thread. It
 /// runs one job at a time and keeps its module from job to job: a job sent while another
-/// runs waits, a newer one in its place; a job of an earlier state that runs on longer
-/// than [`GRACE`], or one of another project, is stopped with the worker, and a new one
-/// (its module from the cache) runs the job waiting. It is started by the first job;
+/// runs waits, a newer one in its place, until it ends; a job of another project stops the
+/// worker, and a new one (its module from the cache) runs it. It is started by the first job;
 /// [`JobWorker::cancel`] and a trap stop it too. None on the desktop, which has threads.
 pub struct JobWorker {
     jobs: Arc<Mutex<Jobs>>,
@@ -1660,21 +1656,21 @@ impl JobWorker {
         }
     }
 
-    /// Sends job number `job` of kind `kind` with its input at `now` (seconds); `lang`: the
-    /// code of the language of its texts, whose catalog the worker fetches if its module
-    /// lacks it; `replaced`: the job is of another project than the jobs before. While the
-    /// worker runs another job (of an earlier state) it waits ([`JobWorker::poll`]).
-    pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str, now: f64, replaced: bool) {
+    /// Sends job number `job` of kind `kind` with its input; `lang`: the code of the language
+    /// of its texts, whose catalog the worker fetches if its module lacks it; `replaced`: the
+    /// job is of another project than the jobs before. While the worker runs another job
+    /// (of an earlier state) it waits ([`JobWorker::poll`]).
+    pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str, replaced: bool) {
         let job = Job { id: job, kind: kind.into(), lang: lang.into(), input: input.into() };
         if let Ok(mut j) = self.jobs.lock() {
             j.submit(job, replaced);
         }
-        self.poll(now);
+        self.poll();
     }
 
     /// Sends the job that waited once the worker is free or the job it runs is to stop.
-    pub fn poll(&mut self, now: f64) {
-        let next = self.jobs.lock().ok().and_then(|mut j| j.next(now));
+    pub fn poll(&mut self) {
+        let next = self.jobs.lock().ok().and_then(|mut j| j.next());
         if let Some((job, stop)) = next {
             self.post(job, stop);
         }

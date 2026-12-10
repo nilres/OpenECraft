@@ -246,8 +246,9 @@ Statusleiste beendet sie sofort. Die angezeigten Ergebnisse sind dann die eines 
 Stands: Die Zahlen in der Statusleiste und der Titel des Bereichs Meldungen tragen ein
 "?", der Bereich exportiert sie nicht, und *Erneut prüfen* prüft das Projekt im
 jetzigen Stand. Nach dem Hinzufügen oder Löschen von Seiten, Geräten oder Leitungen sind
-Meldungen, die auf eine Stelle zeigen, bis zur nächsten Prüfung ausgeblendet; bis dahin
-kennzeichnen die Einstellungen akzeptierte Meldungen nicht als nicht mehr gemeldet.
+Meldungen, die auf eine Stelle zeigen, bis zur nächsten Prüfung ausgeblendet. Auf jeder
+Plattform zeigen die Prüfeinstellungen, solange eine Prüfung läuft oder nachdem sie
+abgebrochen wurde, nicht an, ob eine akzeptierte Meldung noch gemeldet wird.
 
 **Normen** (Prüfung `standards`): Ein Projekt kann seine Plotrahmen, 3D-Makros,
 Seitenvorlagen und die Plotstiltabelle in einer geordneten Liste von Normen vor General

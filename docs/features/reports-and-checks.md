@@ -202,8 +202,8 @@ it at once. The results shown are then those of an earlier state: the counts in 
 status bar and the title of the Messages pane carry a "?", the pane does not export
 them, and *Check again* checks the project as it is now. After pages, devices or wires
 were added or deleted, messages that point at a place are hidden until the project is
-checked again; until then the settings do not mark accepted messages as no longer
-reported.
+checked again. On every platform, while a check runs or after it was cancelled, the
+check settings do not tell whether an accepted message is still reported.
 
 **Standards** (check `standards`): a project can look its plot frames, 3D macros, page
 templates and plot style table up in an ordered list of standards in front of General

@@ -64,9 +64,10 @@ Stable Rust only: no WASM threads (they need nightly `-Z build-std` and a cross-
   `openecraft/src/main.rs`): another instance of `worker.js`, so that stopping it leaves the routing worker alone. It
   is started by the first job and keeps its module from job to job, with the jobs sent and the answers by number. A job
   sent while another runs (of an earlier state) waits, a newer one in its place, so that typing does not load the
-  module again for every key; once the job running ran for a second (`GRACE`), or at once when the job waiting is of
-  another project (`Session::checks_of_another_project`), the worker is stopped and a new one, its module from the
-  cache of the browser, runs the job waiting. **Cancel** terminates the worker (`Worker::terminate`), which stops the
+  module again for every key. The job running is never stopped for a newer one of the same project: each job builds the
+  analysis anew, so on a large project with edits quicker than a check, a job stopped for every newer one would never
+  end. Only when the job waiting is of another project (`Session::checks_of_another_project`) is the worker stopped at
+  once and a new one, its module from the cache of the browser, runs the job waiting. **Cancel** terminates the worker (`Worker::terminate`), which stops the
   check at once whatever it is doing, so the 100 ms of the done-when hold without a cancel check inside the checks; the
   next job starts a new worker.
 - **The editor** `App::check_elsewhere` runs each frame before `Session::refresh` (like `route_elsewhere`); the status
@@ -85,9 +86,10 @@ Stable Rust only: no WASM threads (they need nightly `-Z build-std` and a cross-
   (as `rebuild_here` does without a runner); building it in the worker too needs the analysis sent back or a view of it.
 - **Serialising the project** for every job costs time on the page's thread in proportion to the project; sending only
   the changes (the operations of 2.3) to a worker that keeps the project is the next step.
-- **No queries kept in the worker:** each job analyses the project from scratch; the worker keeps no `QueryDb`, so the
-  incremental checks of 2.4 (only what an edit changed is checked again) are lost there. A worker that keeps the
-  project and its queries between jobs, fed with the changes, brings them back.
+- **An incremental `QueryDb` in the worker:** each job analyses the project from scratch; the worker keeps no `QueryDb`,
+  so the incremental checks of 2.4 (only what an edit changed is checked again) are lost there, and on a large project
+  the result of a check lags the edits by up to two checks. A worker that keeps the project and its queries between
+  jobs, fed with the changes, brings them back.
 - **Other kinds of job:** exports and imports of large files, reports, the 3D routing (moving `RoutingWorker` onto
   `JobWorker`).
 - **Progress from the worker:** the worker posts progress messages that `JobWorker` hands to a `Progress` of the status

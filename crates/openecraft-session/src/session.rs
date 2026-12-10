@@ -1483,13 +1483,11 @@ impl Session {
         !self.issues_current() && !self.checking()
     }
 
-    /// The ids of the accepted issues the checks no longer report; none while the issues
-    /// shown are not those of the analysis shown ([`Session::issues_current`]).
-    pub fn stale_accepted(&self) -> Vec<String> {
-        if !self.issues_current() {
-            return Vec::new();
-        }
-        openecraft_core::checks::stale_accepted(&self.prj, &self.analysis.issues).into_iter().map(|a| a.id.clone()).collect()
+    /// The ids of the accepted issues the checks no longer report; `None` while the issues
+    /// shown are not those of the analysis shown ([`Session::issues_current`]): then it is not
+    /// known whether an accepted issue is still reported.
+    pub fn stale_accepted(&self) -> Option<Vec<String>> {
+        self.issues_current().then(|| openecraft_core::checks::stale_accepted(&self.prj, &self.analysis.issues).into_iter().map(|a| a.id.clone()).collect())
     }
 
     /// Starts the checks of the analysis just built on `snapshot` (the project, the queries and the routing
