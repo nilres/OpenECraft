@@ -26,8 +26,9 @@ impl App {
             let selected = se.sel.as_ref().and_then(|k| prj.symbols.iter().position(|u| &u.key == k));
             let mut edited = selected.map(|si| prj.symbols[si].clone());
             if let (Some(si), Some(u)) = (selected, edited.as_mut()) {
-                let (min, default, max) = PROPS_WIDTH;
-                egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
+                let (min, default, _) = PROPS_WIDTH;
+                let max = props_max(ui.available_width(), ui.spacing().item_spacing.x);
+                let panel = egui::Panel::right("symbol_editor_props").resizable(true).default_size(default).size_range(min..=max).show(ui, |ui| {
                     let usage = symlib::usage(prj, &prj.symbols[si].key);
                     egui::ScrollArea::vertical().id_salt("symprops").show(ui, |ui| {
                         symbol_properties(ui, prj, u);
@@ -54,11 +55,12 @@ impl App {
                         });
                     });
                 });
+                se.props = panel.response.rect;
             }
             ui.allocate_ui_with_layout(ui.available_size(), egui::Layout::left_to_right(egui::Align::Min), |ui| {
                 // ------------------------------------------------ symbol list
-                ui.vertical(|ui| {
-                    ui.set_width(180.0);
+                let list = ui.vertical(|ui| {
+                    ui.set_width(ui.available_width().min(LIST_WIDTH));
                     ui.horizontal_wrapped(|ui| {
                         if icons::text_button(ui, Icon::Plus, tr("New")).clicked() {
                             let mut u = UserSymbol::default();
@@ -125,6 +127,7 @@ impl App {
                         }
                     });
                 });
+                se.list = list.response.rect;
                 ui.separator();
                 if let Some(u) = edited.as_mut() {
                     ui.vertical(|ui| {
@@ -144,8 +147,8 @@ impl App {
                         let reserve = ui.text_style_height(&egui::TextStyle::Body) + ui.spacing().item_spacing.y;
                         canvas(ui, se, u, canvas_size(ui.available_size(), reserve));
                         // One line whatever the width, so that the room kept for it is the room it takes.
-                    let hint = tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid");
-                    ui.add(egui::Label::new(RichText::new(hint).weak()).truncate()).on_hover_text(hint);
+                        let hint = tr("Wheel: zoom · right click: cancel · graphics snap to 0.5 mm, connection points to the 4 mm grid");
+                        ui.add(egui::Label::new(RichText::new(hint).weak()).truncate()).on_hover_text(hint);
                     });
                 }
             });
@@ -213,7 +216,7 @@ impl App {
                 let shown = u.clone();
                 self.symbol_step(ctx, Step::Add { command: "create_symbol_from_image", symbol: Box::new(u) });
                 if self.symed.sel.as_ref() == Some(&shown.key) {
-                    self.symed.fit(&shown);
+                    self.symed.fit_pending = true;
                 }
             }
             Err(e) => self.notify_error(ctx, e),
