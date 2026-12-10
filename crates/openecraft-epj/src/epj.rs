@@ -259,7 +259,8 @@ fn frame_of(project: &mut Project, (w, h): (f32, f32)) -> String {
         return f.name;
     }
     let name = format!("{} x {} mm", w, h);
-    frame::set(project, PlotFrame { name: name.clone(), paper: Paper::Custom, landscape: true, custom: [w, h], ..Default::default() });
+    // A project being read has no standards: nothing shadows the frame.
+    let _ = frame::set(project, PlotFrame { name: name.clone(), paper: Paper::Custom, landscape: true, custom: [w, h], ..Default::default() });
     name
 }
 

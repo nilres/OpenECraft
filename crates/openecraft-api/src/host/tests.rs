@@ -57,6 +57,16 @@ fn commands_check_their_arguments_and_change_the_project() {
 }
 
 #[test]
+fn a_command_run_to_read_leaves_the_project_as_it_is() {
+    let p = plugins();
+    let prj = demo_project();
+    let cmd = p.command("rename").unwrap();
+    assert!(p.run_read(cmd, &prj, &args(json!({}))).is_err(), "the arguments are checked");
+    assert_eq!(p.run_read(cmd, &prj, &args(json!({ "name": "X" }))).unwrap(), "X");
+    assert_eq!(prj.info.name, demo_project().info.name);
+}
+
+#[test]
 fn checks_add_issues_and_report_failures() {
     let p = plugins();
     let prj = demo_project();

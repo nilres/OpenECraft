@@ -4,7 +4,9 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
+use super::edit_copy;
 use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::engine::Origin;
 use openecraft_core::tables::{self, TableKind};
 use egui::RichText;
@@ -208,4 +210,18 @@ pub fn tables_pane(session: &mut Session, st: &mut TablesUi, ui: &mut egui::Ui) 
         out.notices.push(if problems.len() > 1 { tr_fmt!("{} (and {} more)", p, problems.len() - 1) } else { p.clone() });
     }
     out
+}
+
+/// Applies the CSV file `text` to the table `kind` it was exported from (`tables::apply_csv`) as one undo step named
+/// `import_table`, from the analysis as it is now. Gives the number of changed cells and the problems of single rows.
+/// A file that is refused as a whole (empty, no key column) changes nothing and makes no step.
+pub fn import_csv(session: &mut Session, plugins: &Plugins, kind: TableKind, text: &str) -> Result<(usize, Vec<String>), String> {
+    session.analysis_now(plugins);
+    let (netlist, open) = (session.analysis.netlist.clone(), session.analysis.open.clone());
+    let mut done = (0, Vec::new());
+    edit_copy(session, "import_table", |prj| {
+        done = tables::apply_csv(prj, &netlist, &open, kind, text)?;
+        Ok(())
+    })?;
+    Ok(done)
 }

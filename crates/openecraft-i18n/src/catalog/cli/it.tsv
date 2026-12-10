@@ -1,5 +1,8 @@
 # English<TAB>Italiano – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(solo server MCP)
+A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	È in corso un merge, un rebase o un cherry-pick: interromperlo prima (git merge --abort, git rebase --abort o git cherry-pick --abort), poi eseguire resolve_client_clash
+A name is given to the copy of one project only	Un nome viene dato solo alla copia di un unico progetto
+A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Sono in corso un merge squash, un revert o file non ancora uniti: annullarli prima (git reset --merge o git revert --abort), poi eseguire resolve_client_clash
 A template needs a name	Un modello richiede un nome
 Access token for changes	Token di accesso per le modifiche
 Access token of a Vault session or an Autodesk account instead of user and password	Token di accesso di una sessione Vault o di un account Autodesk invece di utente e password
@@ -21,18 +24,21 @@ Archive file (.oecz)	File di archivio (.oecz)
 Assigns a part to a device (from the project, the built-in catalog or the parts server)	Assegna un articolo a un dispositivo (dal progetto, dal catalogo integrato o dal server articoli)
 Author of comments without one (default: the user name)	Autore dei commenti senza autore (predefinito: il nome utente)
 AutomationML file	File AutomationML
+Before a merge of a project folder or split project in git, after git fetch or after a pull that stopped on the client file and was aborted: when the other side took the client number of this working copy too (two copies that took it before either pushed), this copy takes a new number and renumbers its objects that were not pushed (that the merge base with the revision given does not have: objects pushed only to another branch are renumbered too), with every reference to them; commit the changed files, then merge (git pull --no-rebase: a rebase replays the commits from before the renumbering)	Prima di un merge di una cartella di progetto o di un progetto suddiviso in git, dopo git fetch o dopo un pull fermatosi sul file client e interrotto: se l'altro lato ha preso anch'esso il numero client di questa copia di lavoro (due copie che lo hanno preso prima di qualsiasi push), questa copia prende un nuovo numero e rinumera i suoi oggetti non inviati (che la base di merge con la revisione indicata non ha: anche gli oggetti inviati solo a un altro ramo vengono rinumerati), con tutti i riferimenti a essi; fare commit dei file modificati, poi il merge (git pull --no-rebase: un rebase riapplica i commit precedenti alla rinumerazione)
 CSV content instead of a file	Contenuto CSV invece di un file
 CSV file	File CSV
 CSV or Excel file	File CSV o Excel
 CSV or JSON file, KiCad netlist (.net) or FreeCAD document (.FCStd)	File CSV o JSON, netlist KiCad (.net) o documento FreeCAD (.FCStd)
 CSV, JSON, BMEcat, EPLAN XML or EDZ file	File CSV, JSON, BMEcat, EPLAN XML o EDZ
 CSV, JSON, BMEcat, EPLAN XML, EDZ or ZIP file	File CSV, JSON, BMEcat, EPLAN XML, EDZ o ZIP
+Cannot run git: {}	Impossibile eseguire git: {}
 Catalog data; without id it is derived from the name	Dati del catalogo; senza ID viene derivato dal nome
 Changes project properties	Modifica le proprietà del progetto
 Changes project properties in many project files at once (fields name, description, company, creator, date, revision or project properties)	Modifica le proprietà di progetto in molti file di progetto contemporaneamente (campi name, description, company, creator, date, revision o proprietà di progetto)
 Changes the number of a part on the parts server	Modifica il codice di un articolo sul server articoli
 Check scheme file (JSON)	File dello schema di verifica (JSON)
 Check-in comment	Commento del check-in
+Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Il numero client {} è stato preso da due copie di lavoro, dei computer {} e {}: interrompere il merge, eseguire resolve_client_clash in una copia di uno di questi due rami e fare commit, poi ripetere il merge (un merge, non un rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access si trova solo davanti a un server dei componenti OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mappatura delle colonne {codice campo: nome colonna} (aggiunta a quella del profilo)
 Comment stored in the archive	Commento salvato nell'archivio
@@ -41,6 +47,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Si connette ad Autodesk Vault (Vault Data API, Vault Professional 2025.2 o successivo): accede con un account Vault o usa un token di accesso e mostra la connessione
 Convert the archive with convert_project first	Converti prima l'archivio con convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converte un progetto nel formato di file attuale o in un'altra forma di archiviazione: file di progetto, progetto suddiviso (una cartella per il controllo di versione) o archivio
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Copia pagine di un altro file di progetto in questo progetto con nuovi ID, disegnate secondo lo standard di questo progetto: simboli, articoli, cornici di stampa, cartigli, schemi di report e livelli con lo stesso nome restano quelli di questo progetto; vengono copiati solo quelli mancanti. Le pagine del layout del quadro e degli edifici scelte per struttura vengono saltate
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Copia progetti in una cartella, il progetto intero o una sua parte (scope); senza files viene copiato il progetto aperto
 Creates a new project (optionally the demo project) and saves it if a path is given	Crea un nuovo progetto (facoltativamente il progetto demo) e lo salva se viene indicato un percorso
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Crea o modifica un catalogo sul server articoli (ID, nome, produttore, versione, descrizione)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Crea o modifica un blocco di report (pagine di report generate insieme, ad es. uno schema morsetti per morsettiera)
@@ -52,6 +60,7 @@ DWG file	File DWG
 DXF file	File DXF
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro o Other (predefinito: per nome file)
 Date for the exchange log	Data per il registro di scambio
+Date of the project	Data del progetto
 Defines, changes or deletes a role of the parts server (administrators only)	Definisce, modifica o elimina un ruolo del server articoli (solo amministratori)
 Delete the role	Elimina il ruolo
 Deletes a catalog without parts from the parts server	Elimina un catalogo senza articoli dal server articoli
@@ -87,6 +96,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Cerca gli elementi di Vault degli articoli del progetto (tramite il numero dell'elemento o la proprietà Part Number) ed elenca le modifiche di ID elemento, revisione e stato del ciclo di vita; con apply vengono applicate
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Trova i file e le righe di un dispositivo: una sigla completa come =PLANT+CAB1-K1, o una sigla senza struttura come -K1 per ogni dispositivo con quel nome
 Folder id (default root)	ID cartella (predefinito root)
+Folder the copies go into	Cartella in cui vanno le copie
 Folder with project files	Cartella con i file di progetto
 Folder with project files (instead of a database; default: the current folder)	Cartella con i file di progetto (invece di un database; predefinita: la cartella corrente)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Modulo: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (schemi di morsettiere e cavi come disegni), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -95,8 +105,10 @@ Further parameters of the export as name=value, separated by commas	Altri parame
 GSDML or ESI file	File GSDML o ESI
 Generates a schematic page per planned device that has a page macro and is not in the schematic yet	Genera una pagina di schema per ogni dispositivo pianificato che ha una macro di pagina e non è ancora nello schema
 Generates the pages of the report blocks again (replacing the pages they generated before)	Rigenera le pagine dei blocchi di report (sostituendo le pagine generate in precedenza)
+Git revision of the other side (default: the upstream branch of the current one)	Revisione git dell'altro lato (predefinita: il ramo upstream di quello attuale)
 Give a device tag	Indicare una sigla di dispositivo
 Give either template or path	Indica template oppure path
+Give the folder the copies go into	Indicare la cartella in cui vanno le copie
 Give the project (path) or its files (files)	Indicare il progetto (path) o i suoi file (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Assegna a un utente o gruppo un ruolo su un produttore (ambito) del server articoli, con deny ne revoca i diritti, con revoke rimuove le assegnazioni (solo amministratori)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Gruppi da generare, caratteri jolly consentiti (-X*, -W1); vuoto: tutti
@@ -147,6 +159,7 @@ Maximum number of hits (default 50)	Numero massimo di risultati (predefinito 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Unisce due versioni di un file di un progetto suddiviso record per record (il driver di merge di git): il risultato sostituisce il file di questo lato; dove i due lati differiscono, i suoi valori restano e il comando fallisce
 Name of a built-in template (list_structure_templates)	Nome di un modello integrato (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Nome di un modello (list_project_templates) o un file di modello
+Name of the copy and its file (one project only), without the characters file systems refuse	Nome della copia e del suo file (un solo progetto), senza i caratteri che i file system rifiutano
 Name of the importer (default: chosen by the extension)	Nome dell'importatore (predefinito: scelto in base all'estensione)
 Name of the knowledge vault (default Vault)	Nome del vault (predefinito Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Nome dello schema da scegliere; none = le lettere dei simboli, non verificate
@@ -163,6 +176,7 @@ No profile named {}	Nessun profilo denominato {}
 No role {} defined	Nessun ruolo {} definito
 No simulation is running: simulation_step starts one	Nessuna simulazione in corso: simulation_step ne avvia una
 No templates folder: pass --templates <folder> or set OPENECRAFT_TEMPLATES	Nessuna cartella dei modelli: indica --templates <cartella> o imposta OPENECRAFT_TEMPLATES
+Not a git revision: {}	Non è una revisione git: {}
 Not a valid catalog: {}	Non è un catalogo valido: {}
 Not a valid part: {}	Articolo non valido: {}
 Not connected to a vault: use vault_connect first	Non connesso a un vault: usa prima vault_connect
@@ -189,6 +203,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	File PDF con commenti
 PNG or JPEG file kept in the title block (default: the project logo)	File PNG o JPEG salvato nel cartiglio (predefinito: il logo del progetto)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	File PNG o JPEG del logo del progetto (frontespizio, cartigli); vuoto lo rimuove
+Page after which the copies are inserted (default: at the end)	Pagina dopo la quale vengono inserite le copie (predefinito: alla fine)
 Page of the export	Pagina dell'esportazione
 Page {} has no embedded document	La pagina {} non ha un documento incorporato
 Pages whose structure starts with this, e.g. =A1+CAB1	Pagine la cui struttura inizia con questo, ad es. =A1+CAB1
@@ -208,7 +223,9 @@ Project database file (JSON)	File del database dei progetti (JSON)
 Project database file (JSON) to update	File del database dei progetti (JSON) da aggiornare
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	File di progetto (.oec), cartella di progetto (.oecproj), indice di un progetto suddiviso (.oecp) o archivio (.oecz)
 Project file that gets the pages	File di progetto che riceve le pagine
+Project file to copy from	File di progetto da cui copiare
 Project file to write (default: the file itself; archives: next to it as .oec)	File di progetto da scrivere (predefinito: il file stesso; archivi: accanto come .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	File di progetto, cartelle di progetto, progetti suddivisi o archivi da copiare, separati da ';'
 Project files, separated by ';'	File di progetto, separati da ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Cartella di progetto, il suo file .oecproj o l'indice di un progetto suddiviso (.oecp): tutti i suoi file
@@ -287,14 +304,18 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Testo da sostituire
 Text to search for	Testo da cercare
 The catalog needs a name	Il catalogo richiede un nome
+The change could not be made an undo step and was not made	La modifica non ha potuto diventare un passo di annullamento e non è stata fatta
 The open project has unsaved changes: save it first or pass discard	Il progetto aperto contiene modifiche non salvate: salvalo prima o indica discard
 The part number must not be empty	Il codice articolo non può essere vuoto
 The parts server has no form library yet	Il server articoli non ha ancora una libreria dei moduli
 The project has no file yet: pass a path	Il progetto non ha ancora un file: indica un percorso
 The project has no title blocks, report schemes or plot frames of its own	Il progetto non ha cartigli, schemi di report o cornici propri
+The project is not a project folder or split project	Il progetto non è né una cartella di progetto né un progetto suddiviso
+The repository is shallow, so the objects that were pushed cannot be told: fetch its history first (git fetch --unshallow)	Il repository è superficiale, quindi gli oggetti inviati non si possono riconoscere: recuperarne prima la cronologia (git fetch --unshallow)
 The state of the running simulation: devices with voltage, current and power, potentials and the changes of state so far	Lo stato della simulazione in corso: dispositivi con tensione, corrente e potenza, potenziali e i cambi di stato avvenuti finora
 The value; empty removes the value of the level	Il valore; vuoto rimuove il valore del livello
 This command needs a project: --project <file>	Questo comando richiede un progetto: --project <file>
+This computer keeps no record of its working copies	Questo computer non tiene un registro delle sue copie di lavoro
 Title block of the project (list_title_blocks)	Cartiglio del progetto (list_title_blocks)
 Top edge in mm from the top of the title block area	Bordo superiore in mm dall'alto dell'area del cartiglio
 Trims the history of all parts on the parts server, removes the files nothing uses any more and compacts the database (administrators only)	Riduce la cronologia di tutti gli articoli sul server degli articoli, rimuove i file non più usati e compatta il database (solo amministratori)
@@ -318,8 +339,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Valori da impostare (nome: valore; un valore vuoto rimuove una proprietà)
 Variant (default A): another variant of a macro of this name	Variante (predefinito A): un'altra variante di una macro con questo nome
 Vault user name (signs in)	Nome utente Vault (esegue l'accesso)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Cosa contiene la copia: full (predefinito), without_reports, header (solo dati di intestazione) o interactive (dati di intestazione e pagine interattive)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Che cosa viene scritto: oec (file di progetto), oecproj (cartella di progetto in una cartella propria), oecp (progetto suddiviso in una cartella propria) o oecz (archivio); predefinito: in base all'estensione dell'output
+Who creates the project (Created by)	Chi crea il progetto (Creato da)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Calcola i valori di un modello di progetto per i parametri indicati (corrente nominale, campi di regolazione, articoli) senza avviare un progetto
 Write the table as CSV to this file	Scrivi la tabella come CSV in questo file
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Non scrive nulla: elenca i file che non sono nella forma canonica e fallisce se ce ne sono
@@ -333,6 +356,7 @@ Writes the structure management (aspects, identifiers, codes of the page aspects
 csv (default) or eplan_xml	csv (predefinito) o eplan_xml
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad or freecad	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad o freecad
 erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad or exchange	erp, pdm, plm, ecad, mcad, procurement, wiring_machine, kicad, freecad o exchange
+git {} failed: {}	git {} non riuscito: {}
 mcp --attach needs the address and the token of the editor (AI assistant settings): --attach <url> --token <token> or OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN	mcp --attach richiede l'indirizzo e il token dell'editor (impostazioni dell'assistente IA): --attach <url> --token <token> o OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN
 on page {}	nella pagina {}
 openecraft-cli mcp --attach <url> --token <token>\n\nPasses the messages on to the MCP server of the running editor (address and token in its AI assistant settings, also OPENECRAFT_EDITOR_URL and OPENECRAFT_EDITOR_TOKEN): the agent works on the project open in the editor.\n	openecraft-cli mcp --attach <url> --token <token>\n\nInoltra i messaggi al server MCP dell'editor in esecuzione (indirizzo e token nelle impostazioni del suo assistente IA, anche OPENECRAFT_EDITOR_URL e OPENECRAFT_EDITOR_TOKEN): l'agente lavora sul progetto aperto nell'editor.\n

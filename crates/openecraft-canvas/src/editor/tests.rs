@@ -2084,3 +2084,13 @@ fn symbols_of_the_devices_selected_elsewhere_are_drawn_highlighted() {
     frame(&mut ed, &ctx, &mut prj, page, Vec::new());
     assert!(ed.linked.contains(&id) && ed.selection.is_empty(), "drawn without selecting it");
 }
+
+#[test]
+fn leaving_the_page_ends_the_wire_begun_and_the_selection() {
+    let mut ed = Editor { tool: Tool::Wire, wire_start: Some(p(10., 10.)), pts: vec![p(20., 20.)], ..Default::default() };
+    ed.selection.insert(7);
+    assert!(ed.busy());
+    ed.leave_page();
+    assert!(!ed.busy() && ed.selection.is_empty());
+    assert_eq!(ed.tool, Tool::Wire, "the tool stays chosen");
+}

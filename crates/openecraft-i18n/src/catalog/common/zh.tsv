@@ -47,6 +47,7 @@ Brake	制动器
 Breaking capacity	分断能力
 Breaking capacity of {} below the fault current at the origin	{} 的分断能力低于电源进线处的故障电流
 Bridge	桥接
+Buildings	建筑
 Built-in scheme: copy it to change it.	内置方案：复制后才能更改。
 Bundles	线缆束
 Busbar	母线
@@ -179,6 +180,7 @@ Download	下载
 Download the report as an Excel workbook	将报告下载为 Excel 工作簿
 Downloading {}…	正在下载 {}…
 Drag to turn the model	拖动以旋转模型
+Drawing	图纸
 Drawings	图纸
 EMC clearance	EMC 间距
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN、TIA Portal 和其他名称是其所有者的商标。OpenECraft 是一个独立项目。
@@ -391,12 +393,14 @@ No circuits found	未找到回路
 No connection point {}	没有连接点 {}
 No device {}	没有设备 {}
 No enclosure {}	没有机柜 {}
+No fixing {}	没有固定件 {}
 No item with id {}	没有 ID 为 {} 的元素
 No items to save in {}	{} 中没有要保存的元素
 No labeling scheme named {}	没有名为 {} 的标记方案
 No machine {}	机器 {} 不存在
 No macro named {}	没有名为 {} 的宏
 No page named {}	没有名为 {} 的页
+No page with id {}	不存在 ID 为 {} 的页
 No page {}	页 {} 不存在
 No part {}	没有部件 {}
 No part {} in the project	项目中没有部件 {}
@@ -404,19 +408,25 @@ No parts found	未找到部件
 No planned device {}	已规划设备 {} 不存在
 No plug {}	没有插头 {}
 No project is open: use open_project or new_project first	未打开项目：请先使用 open_project 或 new_project
+No protection {}	没有保护 {}
 No protective measure of its own	没有自身的保护措施
 No report block named {}	没有名为 {} 的报表块
 No report block {}	没有报表块 {}
+No rule {}	没有规则 {}
 No scenario named {}	没有名为 {} 的场景
 No segment {}	规划段 {} 不存在
 No station {}	没有站 {}
 No such PV array	没有此光伏阵列
+No such building	没有此建筑
+No such level	没有此楼层
 No such page	该页不存在
+No such roof	没有此屋顶
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block of the project named {}	项目中没有名为 {} 的标题栏
 No user defined property {}	用户定义属性 {} 不存在
+No wire with id {}	没有 ID 为 {} 的导线
 Nominal size	公称尺寸
 None	无
 Not OK	不合格
@@ -471,6 +481,7 @@ Packaging quantity	包装数量
 Page	页
 Page description	页描述
 Page name as shown by list_pages	list_pages 显示的页名
+Page name {} is used more than once: cross references are ambiguous	页名 {} 被多次使用：交叉引用不明确
 Page names, separated by ','	页名，以 ',' 分隔
 Page properties	页属性
 Page templates	页模板
@@ -580,6 +591,7 @@ Reason for the test	测试原因
 Rectangle	矩形
 Rectangular	矩形
 Redo	重做
+Reference drawings	参考图纸
 Refresh	刷新
 Register entry	注册登记
 Reject	拒绝
@@ -685,6 +697,7 @@ Sort by	排序方式
 Source	来源
 Stand-offs	支座
 Standard	标准
+Standards	标准
 Start	开始
 Start page	开始页
 Started	已开始
@@ -734,9 +747,11 @@ The identifier must not be empty	标识符不能为空
 The long side of the modules along the rows	组件长边沿行方向
 The macro needs a name	宏需要名称
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	标注总宽度和总高度（顶视图中为深度；等轴测视图中不标注）
+The plugin Project management is switched off	项目管理插件已关闭
 The plugin Sheets is switched off	插件图纸已关闭
 The project changed: the simulation starts at rest again	项目已更改：仿真重新从初始状态开始
 The project has no circuits fed from the mains	项目中没有由电网供电的回路
+The project name is empty	项目名称为空
 The reference drawing {} has no linked file	参考图纸 {} 没有关联文件
 The scheme needs a name	方案需要名称
 The sign-in was cancelled	登录已取消
@@ -770,6 +785,7 @@ Unknown field: {}	未知字段：{}
 Unknown format: {}	未知格式：{}
 Unknown function definition: {}	未知功能定义：{}
 Unknown language: {}	未知语言：{}
+Unknown node: {}	未知节点：{}
 Unknown option {}	未知选项 {}
 Unknown parameter: {}	未知参数：{}
 Unknown part: {}	未知部件：{}
@@ -778,6 +794,7 @@ Unknown report scheme: {}	未知报表方案：{}
 Unknown report: {}	未知报表：{}
 Unknown scheme: {}	未知方案：{}
 Unknown segment	未知规划段
+Unknown segment: {}	未知布线段：{}
 Unknown setting: {}	未知设置：{}
 Unknown symbol {}	未知符号 {}
 Unknown symbol: {}	未知符号：{}
