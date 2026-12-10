@@ -521,6 +521,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` y `set_page --condition`.
 
+**Crear, abrir y copiar proyectos:** un proyecto creado a partir de una plantilla pide su
+nombre, su creador y su fecha, rellenados con el creador de la plantilla (si no, el
+nombre del usuario) y la fecha de hoy; en blanco, el nombre es *Nuevo proyecto* (o el que
+calcula una plantilla con parámetros), el creador el de la plantilla y la fecha la de
+hoy; las plantillas usadas últimamente van primero. Un archivo o una carpeta de proyecto
+que se suelta sobre una ventana sustituye el proyecto de esa ventana. En el navegador
+solo se pueden soltar archivos (una carpeta se abre con *Archivo › Abrir*), y *Guardar*
+vuelve a descargar un proyecto soltado en lugar de escribir el archivo. En Linux, soltar
+requiere X11 o XWayland hasta que la biblioteca de ventanas lo admita en Wayland: inicie
+el programa sin `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`), el Flatpak con
+`flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
+*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
+dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
+Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto
+completo, el proyecto completo sin informes, solo los datos de cabecera (propiedades,
+ajustes, formularios, símbolos y artículos, una página vacía) o los datos de cabecera y
+páginas interactivas (sin páginas de informe, patrones de taladrado ni vistas del modelo).
+Una copia que deja fuera páginas de un subproyecto ya no es un subproyecto. La copia de
+una carpeta de proyecto conserva sus modelos (y la del proyecto completo, su historial).
+La base de datos de proyectos copia del mismo modo los proyectos seleccionados en una
+carpeta; línea de comandos: `copy_project`. Un nombre de proyecto puede contener
+cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los caracteres que
+rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
+comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
+de esos caracteres. No se sobrescribe nada.
+
 ## Almacenamiento
 
 Archivos de proyecto JSON (`.oec`); el proyecto actual y la base de datos de

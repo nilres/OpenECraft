@@ -1,7 +1,7 @@
 use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
-use openecraft_core::arrange::{self, Align};
+use openecraft_core::arrange::Align;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
@@ -31,6 +31,7 @@ impl App {
             Cmd::Rotate => has_sel || matches!(self.editor.tool, Tool::Place(_) | Tool::Junction(_)),
             Cmd::Cut | Cmd::Copy | Cmd::Delete | Cmd::Mirror | Cmd::MoveBy | Cmd::MultipleCopy | Cmd::SaveSelectionAsMacro | Cmd::AutoConnectSelection => has_sel,
             Cmd::Paste => self.editor.clip.is_some(),
+            Cmd::CopyToProject => self.active_doc != Pane::LayoutView && !self.copy_targets().is_empty() && self.copy_source_ok(),
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
@@ -268,13 +269,18 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
-            || (cmd == Cmd::OpenExample && self.pending_example.is_some());
-        if replaces {
+        if self.replaces(cmd) {
             self.request_replace(ctx, Replace::Cmd(cmd));
         } else {
             self.exec(ctx, cmd);
         }
+    }
+
+    /// Whether `cmd` replaces the project, so `run` asks about unsaved changes first. A
+    /// template file is asked about when its Start dialog replaces the project
+    /// (`Replace::Template`), once, as a template of the library.
+    pub(super) fn replaces(&self, cmd: Cmd) -> bool {
+        matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject) || (cmd == Cmd::OpenExample && self.pending_example.is_some())
     }
 
     /// Runs a command without asking (`run` asked before one that replaces the project).
@@ -312,6 +318,7 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(),
@@ -789,6 +796,7 @@ impl App {
         }
         match cmd {
             Cmd::SimulationSpeed => self.simulation_speed_menu(ui),
+            Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {
                 for (label, kind) in [
@@ -860,17 +868,25 @@ impl App {
                 });
             }
             Cmd::Align => {
+                let runs = self.plugins.command("align_items").is_some();
                 for a in Align::ALL {
-                    if ui.button(super::arrange_ui::align_title(a)).clicked() {
-                        arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
+                    let button = ui.add_enabled(runs, egui::Button::new(super::arrange_ui::align_title(a)));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }
             }
             Cmd::Distribute => {
+                let runs = self.plugins.command("distribute_items").is_some();
                 for (label, horizontal) in [(tr("Horizontally"), true), (tr("Vertically"), false)] {
-                    if ui.button(label).clicked() {
-                        arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
+                    let button = ui.add_enabled(runs, egui::Button::new(label));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }

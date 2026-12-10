@@ -164,7 +164,9 @@ de trabajo de revisiones y quién aprobó la última revisión.
 (izquierda y derecha, arriba y abajo por separado si hace falta), las columnas y filas de
 las referencias cruzadas y sus bandas, también repetidas a la derecha del área de dibujo
 y debajo de ella (*Rótulos de filas también a la derecha*, *Rótulos de columnas también
-abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`).
+abajo*; `set_frame` con `margin_y`, `right_strip`, `bottom_strip`). Un marco tomado de una
+norma del proyecto (*Normas* abajo) se lista con su norma y no se puede editar: cópielo para
+cambiarlo.
 **Sello**: un texto grande que cruza cada página y sigue el flujo de trabajo de
 revisiones, p. ej. BORRADOR mientras se prepara una revisión, PARA APROBACIÓN en
 revisión, nada (o SEGÚN CONSTRUCCIÓN) cuando está liberada (*Formularios › Cajetines ›
@@ -172,7 +174,8 @@ Sello*, `set_stamp`).
 **Biblioteca de la empresa**: los cajetines, los esquemas de informe y los marcos
 propios del proyecto se publican en el servidor de artículos y se cargan en otros
 proyectos (*Cajetines › Biblioteca de la empresa*, `parts_company_forms` (`publish`);
-publicar requiere el derecho a editar catálogos). Los formularios de informe eligen las
+publicar requiere el derecho a editar catálogos); los marcos que tiene una norma del
+proyecto se dejan fuera de la carga y se nombran. Los formularios de informe eligen las
 columnas, su orden (comando `move_report_column` para los informes integrados), el
 encabezado y las filas por página de informe, la alineación de
 cada columna, las columnas sumadas en una fila de totales bajo la última fila (con la
@@ -219,3 +222,11 @@ proyectos. Comandos:
 `list_checks`, `check_settings`, `set_check`, `set_message_level`, `accept_message`;
 herramientas `export_check_scheme`, `import_check_scheme`; `check` muestra los códigos y
 las huellas.
+
+**Normas** (comprobación `standards`): un proyecto puede buscar sus marcos, macros 3D,
+plantillas de página y su tabla de estilos de trazado en una lista ordenada de normas
+delante de General (`set_standards`). La comprobación avisa cuando un marco que usan las
+páginas viene de una norma más abajo en la lista que la
+primera que tiene elementos de su tipo, para que no se tome por error un marco de una norma
+inferior; un elemento fijado a una norma (`pin_library_item`), también a General, es
+intencionado y no se notifica.

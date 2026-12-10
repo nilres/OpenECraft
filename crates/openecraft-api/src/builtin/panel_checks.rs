@@ -32,17 +32,17 @@ impl Plugin for PanelChecks {
         reg.check("panel_layout", tr_const!("Panel layout checks"), |prj, _| {
             Ok(prj.layout.enclosures.iter().flat_map(|e| panel::validate(prj, e)).map(|f| Issue::plain(f.severity, f.message, None)).collect())
         })
-        .command(
+        .command_ctx(
             "check_panel",
             tr_const!("Checks the panel layout: collisions, clearances (mounting, ventilation, EMC), service space, heights above the floor, collision classes, temperatures and manufacturability"),
             vec![optional("enclosure", Kind::Str, ENCLOSURE)],
-            |prj, a| check_panel(prj, a),
+            |c, a| check_panel(c.project(), a),
         )
-        .command(
+        .command_ctx(
             "panel_thermal",
             tr_const!("Thermal simulation of the mounting plate: air temperatures, hot spot, heat sources and the temperature at every device"),
             vec![param("enclosure", Kind::Str, ENCLOSURE)],
-            |prj, a| panel_thermal(prj, a),
+            |c, a| panel_thermal(c.project(), a),
         )
         .command_ctx(
             "panel_rules",

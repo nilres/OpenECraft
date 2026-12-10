@@ -101,8 +101,7 @@ pub fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str,
     });
     apply_inspection(session, st, user, changes, &report);
     let excel = excel.then(|| {
-        let name: String = session.prj.info.name.chars().map(|c| if c.is_alphanumeric() || c == '-' { c } else { '_' }).collect();
-        (format!("{}-inspection.xlsx", if name.is_empty() { "project" } else { &name }), insp::workbook(&report))
+        (format!("{}-inspection.xlsx", openecraft_core::projects::file_stem(&session.prj.info.name)), insp::workbook(&report))
     });
     InspectionOut { jump, reports, excel }
 }

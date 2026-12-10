@@ -5,7 +5,7 @@ use crate::vault::{Origin, Reply, Use};
 use egui::RichText;
 use openecraft_api::params::text;
 use openecraft_client::vault::{item_records, Entry, FileVersion};
-use openecraft_integration::integration::{self, CONNECTORS};
+use openecraft_integration::integration::CONNECTORS;
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_ui::part_editor::{self as pe, ModelKind};
 use serde_json::Map;
@@ -283,11 +283,11 @@ impl App {
     }
 
     /// File name in the vault for `what`.
-    fn vault_name_for(&self, what: &What) -> String {
+    pub(super) fn vault_name_for(&self, what: &What) -> String {
         match what {
             What::Project => self.vault.origin.as_ref().map(|o| o.name.clone()).unwrap_or_else(|| self.suggested_name(PROJECT_EXT)),
             What::Export(name) => self.plugins.exporter(name).map(|e| self.suggested_name(&e.extension)).unwrap_or_default(),
-            What::Connector(i) => CONNECTORS.get(*i).map(|c| self.suggested_name(c.extension).replacen('.', &format!("_{}.", c.id), 1)).unwrap_or_default(),
+            What::Connector(i) => CONNECTORS.get(*i).map(|c| c.file_name(&openecraft_core::projects::file_stem(&self.session.prj.info.name))).unwrap_or_default(),
         }
     }
 
@@ -356,8 +356,10 @@ impl App {
             What::Connector(i) => {
                 let c = CONNECTORS.get(*i).ok_or_else(|| tr_fmt!("Unknown connector: {}", i))?;
                 let today = self.today();
-                self.session.analysis_now(&self.plugins);
-                Ok(integration::export(self.session.prj.legacy_mut(), &self.session.analysis, c, &today).into_bytes())
+                match crate::app::integration_ui::integration_step(&mut self.session, &self.plugins, crate::app::integration_ui::Step::Export(c, today))? {
+                    crate::app::integration_ui::Done::Text(text) => Ok(text.into_bytes()),
+                    _ => Err("the export gave no file".to_string()),
+                }
             }
         }
     }
@@ -407,3 +409,6 @@ impl App {
         })
     }
 }
+
+#[cfg(test)]
+mod tests;

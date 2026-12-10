@@ -164,6 +164,20 @@ fn apply_over_adds_the_fixups_as_typed_ops() {
 }
 
 #[test]
+fn apply_over_refuses_a_working_copy_with_a_value_that_is_not_equal_to_itself() {
+    // What `Session::edit_typed` does with the copy a tool made: the ops of its diff, then `apply_over`.
+    let before = project();
+    let mut working = before.clone();
+    working.parts.push(openecraft_core::model::Part { number: "X".into(), price: f32::NAN, ..Default::default() });
+    let ops = diff(&before, &working).into_iter().map(Op::Typed).collect();
+    let txn = Txn::new(ClientId::default(), Origin::Cli, "import", 0, ops);
+    let mut e = Engine::new(before.clone());
+    assert!(e.apply_over(txn, &working).is_err(), "refused, not a panic");
+    assert_eq!(*e.project(), before, "the ops that ran are taken back");
+    assert!(e.log().entries().is_empty());
+}
+
+#[test]
 fn set_create_and_delete_apply_to_the_project_and_record_ops() {
     let mut prj = project();
     let (page, other) = (prj.pages[0].id, prj.pages[1].id);

@@ -52,3 +52,43 @@ fn table_shows_a_defined_quantity_in_the_unit_asked_and_sets_it() {
     let t = run(&mut s, "table_get", json!({ "table": "devices", "filter": "-M1" })).unwrap();
     assert_eq!(motor(&t), "2 kW");
 }
+
+#[test]
+fn a_table_import_is_one_named_step() {
+    let mut s = demo();
+    run(&mut s, "table_set", json!({ "table": "devices", "key": "-K1", "column": "description", "value": "Main contactor" })).unwrap();
+    let file = temp_dir("table-step").join("devices.csv");
+    run(&mut s, "table_get", json!({ "table": "devices", "path": file.to_str().unwrap() })).unwrap();
+    let csv = std::fs::read_to_string(&file).unwrap();
+    std::fs::write(&file, csv.replace("Main contactor", "Spare contactor")).unwrap();
+    let r = one_step(&mut s, "table_import", json!({ "table": "devices", "path": file.to_str().unwrap() }), "table_import");
+    assert!(r["changed"].as_u64().unwrap() >= 1);
+    refused(&mut s, "table_import", json!({ "table": "rockets", "path": file.to_str().unwrap() }));
+    refused(&mut s, "table_import", json!({ "table": "devices", "path": file.with_extension("none").to_str().unwrap() }));
+    // The same file again changes nothing and makes no step.
+    let steps = s.steps();
+    assert_eq!(run(&mut s, "table_import", json!({ "table": "devices", "path": file.to_str().unwrap() })).unwrap()["changed"], 0);
+    assert_eq!(s.steps(), steps);
+}
+
+#[test]
+fn a_price_that_is_not_a_number_is_reported_not_stored() {
+    let mut s = demo();
+    let file = temp_dir("table-nan").join("parts.csv");
+    run(&mut s, "table_get", json!({ "table": "parts", "path": file.to_str().unwrap() })).unwrap();
+    let csv = std::fs::read_to_string(&file).unwrap();
+    let mut lines: Vec<String> = csv.lines().map(String::from).collect();
+    let header: Vec<&str> = lines[0].split(';').collect();
+    let col = header.iter().position(|h| *h == "Price").expect("a price column");
+    for bad in ["nan", "NaN", "inf"] {
+        let mut cells: Vec<String> = lines[1].split(';').map(String::from).collect();
+        cells[col] = bad.into();
+        lines[1] = cells.join(";");
+        std::fs::write(&file, lines.join("\n")).unwrap();
+        let (before, steps) = (s.project().unwrap().clone(), s.steps());
+        let r = run(&mut s, "table_import", json!({ "table": "parts", "path": file.to_str().unwrap() })).unwrap();
+        assert_eq!(r["changed"], 0, "{bad}");
+        assert!(r["problems"][0].as_str().unwrap().contains("Not a number"), "{bad}: {r}");
+        assert!(*s.project().unwrap() == before && s.steps() == steps, "{bad}: nothing stored, no step");
+    }
+}

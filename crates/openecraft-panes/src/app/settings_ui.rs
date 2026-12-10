@@ -11,9 +11,9 @@ pub fn accept_properties_on(plugins: &openecraft_api::Plugins) -> bool {
     plugins.command(ACCEPT_PROPERTIES).is_some()
 }
 
-/// Why the choice of the property definitions of macros is unavailable.
+/// Why the choice of the property definitions of macros is unavailable (the text of the projects pane).
 pub fn management_off() -> &'static str {
-    tr("The plugin Project management is switched off")
+    super::projects_ui::plugin_off()
 }
 
 const ACCEPT_PROPERTIES: &str = "set_accept_properties_from_macros";

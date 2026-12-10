@@ -305,8 +305,15 @@ pub enum Replace {
     Cmd(Cmd),
     /// A project at hand (built-in template, wizard, link) and its file.
     Project(Box<Project>, Option<String>),
+    /// A project started from a template and the name of the template, which counts as
+    /// used lately once the project is replaced.
+    Template(Box<Project>, String),
     /// A project file to load (recent list, file given at the start).
     Path(String),
+    /// A project file or folder dropped onto a window: the number of the project it
+    /// replaces (of the window it landed on), the file to open (on the desktop the one
+    /// found in a dropped folder) and the dropped file (read in the browser).
+    Dropped(u32, String, egui::DroppedFileHandle),
     /// A project of the project server.
     Shared(String),
     /// The copy of a project of the project server (`Remote::draft`), created and opened.
@@ -341,7 +348,12 @@ pub struct ImportForm {
 /// removed or renamed keeping their ids; an edit still open is committed first. When `f` fails or the ops do not fit
 /// nothing changes and the error is given.
 pub fn edit_copy(session: &mut Session, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
-    session.edit_typed(openecraft_core::engine::Origin::Editor, command, |prj| {
+    edit_copy_as(session, openecraft_core::engine::Origin::Editor, command, f)
+}
+
+/// Like [`edit_copy`] for a change made by `origin` (an AI agent: `Origin::Mcp`).
+pub fn edit_copy_as(session: &mut Session, origin: openecraft_core::engine::Origin, command: &str, f: impl FnOnce(&mut Project) -> Result<(), String>) -> Result<(), String> {
+    session.edit_typed(origin, command, |prj| {
         let mut next = prj.clone();
         f(&mut next)?;
         next.follow_library_ids(prj);

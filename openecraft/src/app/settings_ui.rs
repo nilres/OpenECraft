@@ -94,7 +94,7 @@ impl App {
         }
         if accept != self.session.prj.accept_properties_from_macros {
             if let Err(e) = set_accept_properties(&mut self.session, &self.plugins, accept) {
-                self.notify(&ui.ctx().clone(), e);
+                self.notify_error(&ui.ctx().clone(), e);
             }
         }
         ui.separator();
@@ -172,9 +172,9 @@ impl App {
                     ui.add(egui::TextEdit::singleline(path).desired_width(360.0));
                     let r = ui.add_enabled(!self.recent.is_empty(), egui::Button::new(tr("Recent projects")));
                     egui::Popup::menu(&r).show(|ui| {
-                        for p in &self.recent {
-                            if ui.button(p.as_str()).clicked() {
-                                *path = p.clone();
+                        for r in &self.recent {
+                            if ui.button(r.path.as_str()).clicked() {
+                                *path = r.path.clone();
                             }
                         }
                     });
