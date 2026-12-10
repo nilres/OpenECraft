@@ -8,6 +8,7 @@
 (empty)	(порожньо)
 (included)	(включено)
 (no cable highlighted)	(жоден кабель не виділено)
+(no category)	(без категорії)
 (no part)	(без виробу)
 (none)	(немає)
 (project default)	(стандарт проєкту)
@@ -17,6 +18,7 @@
 (standard columns)	(стандартні стовпці)
 (top level)	(верхній рівень)
 (whole project)	(увесь проєкт)
+(your grid size)	(ваш крок сітки)
 * (all)	* (усі)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = одне значення; інакше значення [1] … [n]
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Папка з одним невеликим файлом на кожну сторінку, пристрій і виріб замість одного файлу проєкту, для систем керування версіями, як-от git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Рама за дверима, що повертається на петлях: клацніть по шафі у 3D-вигляді (або по показаній поверхні), щоб установити її, потім перетягніть маркери, щоб перемістити
 A further view of the model beside the others, at the same scale	Ще один вигляд моделі поруч з іншими, у тому самому масштабі
+A grid size the page keeps as its own; (your grid size): the page uses yours	Крок сітки, який сторінка залишає за собою; (ваш крок сітки): сторінка використовує ваш
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Великий текст через кожну сторінку, наприклад ЧЕРНЕТКА, поки готується зміна; тексти приймають заповнювачі, порожньо: без штампа.
 A level on top of the highest one	Поверх над найвищим
 A local file opens locally, a server project is opened on the project server again	Локальний файл відкривається локально, проєкт сервера знову відкривається на сервері проєктів
@@ -204,6 +207,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	Відкритий електротехнічний САПР-редактор у дусі EPLAN Electric P8.
 Another gesture for the same function	Ще один жест для тієї ж функції
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	Інший варіант наявного макросу з цією назвою (напр. B), вибирається під час вставлення
+Answer the open question first, then drop the project again	Спочатку дайте відповідь на відкрите запитання, потім знову перетягніть проєкт
 Any project file: its settings, forms, structure, potentials and pages start the new project	Будь-який файл проєкту: його параметри, форми, структура, потенціали та сторінки стають основою нового проєкту
 Appearance	Вигляд інтерфейсу
 Applies to all wires of this connection; automatic numbering keeps manual numbers	Стосується всіх проводів цього з’єднання; автоматична нумерація зберігає ручні номери
@@ -220,6 +224,7 @@ Approvals needed	Потрібно погоджень
 Approved	Затверджено
 Approving needs an approver; you are \"{}\".	Погоджувати може лише погоджувач; ви – «{}».
 Arc	Дуга
+Archive	Архів
 Archive and version	Архів і версія
 Archive project…	Архівувати проєкт…
 Arms	Плечі
@@ -274,6 +279,8 @@ Back-up up to (kA)	Резервний захист до (kA)
 Background	Фон
 Ballast	Баласт
 Ballast per module	Баласт на модуль
+Base point: page origin	Базова точка: початок сторінки
+Base point: {} / {} mm	Базова точка: {} / {} mm
 Baseline {}	Базова версія {}
 Baseline {} created	Базову версію {} створено
 Baseline {} {}	Базова версія {} {}
@@ -422,6 +429,7 @@ Click on the 4 mm grid	Клацніть на сітці 4 мм
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Клацніть по монтажній панелі, стінці, даху або дну шафи
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Клацніть по монтажній панелі, стінці, даху або дну: розмістити перед нею монтажну площину · Esc: завершити · перетягування: обертання · колесо: масштаб
 Click on the wall: the part goes there at its mounting height	Клацніть на стіну: виріб стане там на свою висоту монтажу
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Клацніть або введіть базову точку, від якої відраховуються координати (введені x y від поточної базової точки, !x y на сторінці) · Esc для скасування
 Click or window: add to the selection or take out of it	Клацання або рамка: додати до вибору або прибрати з нього
 Click start and end point	Клацніть початкову й кінцеву точки
 Click the corners of a machine or building, double-click to finish	Клацайте кути машини або будівлі, двічі клацніть для завершення
@@ -537,11 +545,15 @@ Control point {} of {} moved: routing again…	Опорну точку {} для
 Control points: {}	Опорні точки: {}
 Cooling estimate (IEC 60890)	Оцінка охолодження (IEC 60890)
 Coordinate reference system	Система координат
+Coordinates	Координати
+Coordinates in grid units	Координати в одиницях сітки
 Copied project folder	Скопійована папка проєкту
+Copied the project to {}	Проєкт скопійовано до {}
 Copies	Копії
 Copies function texts between both representations where one is empty	Копіює тексти функцій між обома поданнями там, де одне порожнє
 Copies in rows and columns	Копії в рядках і стовпцях
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	Копіює сторінки звітів як фіксовані сторінки в інший файл проєкту; сторінки, раніше виведені з цього проєкту, замінюються
+Copies the selected projects into a folder, each stored as its original	Копіює вибрані проєкти до папки, кожен у тому вигляді, у якому зберігається оригінал
 Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	Копіює виділення сторінки, а без виділення — поточну сторінку, до іншого відкритого проєкту з новими ідентифікаторами, відображаючи її за стандартом цього проєкту; виділення потрапляє на сторінку, показану у вікні іншого проєкту (сторінку схеми, огляду або графіки), на те саме місце, що й на своїй сторінці; сторінку також можна перетягнути зі списку сторінок у вікно іншого проєкту. Потрібен другий проєкт в окремому вікні (Вигляд › Вікна › Відкрити проєкт у новому вікні…)
 Copies the selection several times; devices get new tags, terminals new numbers.	Копіює вибране кілька разів; пристрої отримують нові позначення, клеми – нові номери.
 Copies to {}	Копіює до {}
@@ -553,7 +565,10 @@ Copy built-in…	Копіювати вбудований…
 Copy of	Копія проєкту
 Copy project	Копіювати проєкт
 Copy project…	Копіювати проєкт…
+Copy selected…	Копіювати вибрані…
 Copy to project	Копіювати до проєкту
+Copying failed: {}	Не вдалося скопіювати: {}
+Copy…	Копіювати…
 Core designations separated by blanks	Позначення жил, розділені пробілами
 Core labels placed by hand	Написи жил розміщено вручну
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	Жили 1, 2, 3 … для перетнутих проводів, плюс GNYE
@@ -861,6 +876,8 @@ Enclosures, devices to place and placed devices	Шафи, пристрої дл�
 End	Кінець
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Кінцеві фіксатори та кінцеві кришки з технічних даних виробів клем (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Введіть ім’я користувача: інші користувачі бачать його на ваших блокуваннях.
+Enter coordinates	Ввести координати
+Enter coordinates…	Ввести координати…
 Entry	Запис
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Розрахункова температура повітря перед монтажною панеллю (втрати потужності пристроїв, клімат)
@@ -967,6 +984,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для виробів без Stock length; довші профілі потрібно стикувати
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для виробів без даних про температуру (Max temperature, Operating temperature); 0: не перевіряється
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для імпорту в керування виробами EPLAN (атрибути P_ARTICLE_*, тексти в en_US)
+Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перехресних посилань, структура цільової сторінки, точки розриву, відображення контактів
 Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Креслення шаблону джгута в масштабі з довжинами відгалужень і таблицями штирів роз’ємів
@@ -990,6 +1008,7 @@ Freeze page	Закріпити сторінку
 Freeze page: cross references and jumps from the navigators open their target in a second page	Закріпити сторінку: перехресні посилання та переходи з навігаторів відкривають ціль на другій сторінці
 Freeze route	Зафіксувати трасу
 From / to	Від / до
+From a region that contains it	З області, що його містить
 From a template file…	Із файлу шаблону…
 From row to row; 0: free of shade in winter	Від ряду до ряду; 0: без затінення взимку
 From the 3D routing	З 3D-трасування
@@ -1047,6 +1066,7 @@ Greatest distance of the roof hooks along a rail	Найбільша відста
 Grid	Сітка
 Grid north	Північ сітки
 Grid size	Крок сітки
+Grid size ({} mm)	Крок сітки ({} mm)
 Grid {} mm	Сітка {} мм
 Group as assembly	Згрупувати як збірку
 Group column	Стовпець групування
@@ -1166,6 +1186,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	У проєкті
 In the structure of the current page	У структурі поточної сторінки
 Include manually set numbers	Враховувати вручну задані номери
+Increment	Крок переміщення
 Index	Індекс
 Indices	Індекси
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Первинна перевірка (IEC 60364-6, DIN VDE 0100-600): заповнена за схемою, результати вводяться тут
@@ -1225,6 +1246,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	В�
 K, Q, MM …	K, Q, MM …
 Keep	Залишити
 Keep connections	Зберігати з'єднання
+Keep on this page	Залишити на цій сторінці
 Keep sub-pages (3.a, 3.1) with the page before	Залишати підсторінки (3.a, 3.1) з попередньою сторінкою
 Keep the degree of protection	Зберігати ступінь захисту
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Зберігати ключ у сховищі облікових даних системи; інакше він діє до закриття редактора
@@ -1432,6 +1454,10 @@ Move right	Перемістити праворуч
 Move right in the 3D view (held)	Рухатися праворуч у 3D-вигляді (утримувати)
 Move selection by	Перемістити вибране на
 Move selection by…	Перемістити вибране на…
+Move selection down by one increment	Зсунути виділення на один крок вниз
+Move selection left by one increment	Зсунути виділення на один крок ліворуч
+Move selection right by one increment	Зсунути виділення на один крок праворуч
+Move selection up by one increment	Зсунути виділення на один крок вгору
 Move the devices of this page into the new structure	Перемістити пристрої цієї сторінки в нову структуру
 Move to section	Перемістити до розділу
 Move to window	Перемістити у вікно
@@ -1458,6 +1484,7 @@ NC data of this face (DWG)	Дані ЧПК цієї грані (DWG)
 NC data of this face (DXF)	Дані ЧПК цієї грані (DXF)
 Nailboard (SVG)…	Шаблон джгута (SVG)…
 Name and cross reference	Ім'я та перехресне посилання
+Name of the copy	Назва копії
 Name on the server	Назва на сервері
 Name the inspector in the report data first.	Спочатку вкажіть перевіряльника в даних протоколу.
 Name, parameters, formulas and page conditions of the project as a template	Назва, параметри, формули та умови сторінок проєкту як шаблону
@@ -1595,7 +1622,7 @@ Node	Вузол
 None – draw it with the redline / greenline tools of the toolbar.	Немає – малюйте її інструментами червоної / зеленої розмітки на панелі інструментів.
 None – editing a page or the project data locks it.	Немає – редагування сторінки або даних проєкту блокує їх.
 Not a page template file: {}	Не файл шаблонів сторінок: {}
-Not a point: type x y, @dx dy or @length<angle	Не є точкою: введіть x y, @dx dy або @довжина<кут
+Not a point: type x y, @dx dy, @length<angle or !x y	Не точка: введіть x y, @dx dy, @довжина<кут або !x y
 Not a symbol library: {}	Не бібліотека символів: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Не змінено, блокування відхилено: {}. Вашу версію збережено на панелі «Сервер проєктів».
 Not changed: {}	Не змінено: {}
@@ -1724,7 +1751,6 @@ Options	Параметри
 Orbit direction	Напрямок обертання
 Orbit the 3D view	Обертати 3D-вигляд
 Ordinary cable	Звичайний кабель
-Orientation	Орієнтація
 Origin	Походження
 Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
@@ -1838,6 +1864,7 @@ Pause	Пауза
 Peak power	Пікова потужність
 Pick a part in the list.	Виберіть виріб у списку.
 Picture of	Зображення з
+Pin to the top of the list	Закріпити вгорі списку
 Pin-out	Розпіновка
 Pipe run	Траса трубопроводу
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	Траса трубопроводу на стіні, стелі або підлозі приміщення, уздовж якої прокладаються шланги, трубки та труби: клацніть кути, подвійне клацання або Enter – завершити
@@ -1907,6 +1934,9 @@ Portrait	Книжкова
 Position X {} mm, Y {} mm	Позиція X {} мм, Y {} мм
 Position in the parts list	Позиція в переліку елементів
 Position of the cursor	Положення курсору
+Position of the cursor from the base point	Положення курсора від базової точки
+Position of the cursor from the base point, in steps of the grid ({} mm)	Положення курсора від базової точки, в кроках сітки ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Положення курсора в кроках сітки ({} mm)
 Position of the device tag (instead of the tag block)	Положення позначення пристрою (замість блоку позначення)
 Position of the label (terminal number, address …)	Положення мітки (номер клеми, адреса …)
 Position: {} %	Положення: {} %
@@ -1948,6 +1978,7 @@ Project default: {}	Стандарт проєкту: {}
 Project default; pages can choose their own in the page properties	Стандарт проєкту; сторінки можуть вибрати власний у властивостях сторінки
 Project file	Файл проєкту
 Project file…	Файл проєкту…
+Project folder	Папка проєкту
 Project information	Відомості про проєкт
 Project of another program	Проєкт іншої програми
 Project on the project server	Проєкт на сервері проєктів
@@ -2114,6 +2145,7 @@ Reservations	Резервування
 Reserve per cable end	Запас на кінець кабелю
 Reset	Скинути
 Reset all to the defaults	Скинути все до стандартних значень
+Reset base point	Скинути базову точку
 Reset pane layout	Скинути розташування панелей
 Reset the ribbon	Скинути стрічку
 Reset to automatic placement	Повернути автоматичне розміщення
@@ -2245,6 +2277,7 @@ Saved to the project server (revision {})	Збережено на сервері
 Saved workspaces	Збережені робочі простори
 Saved {}, but the changes of another program could not be read: {}	Збережено: {}, але зміни іншої програми не вдалося прочитати: {}
 Saved {}. Another program changed files of the project meanwhile ({}): the project was read again with their changes	Збережено: {}. Інша програма тим часом змінила файли проєкту ({}): проєкт прочитано знову з їхніми змінами
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	Зберігає копію проєкту під іншою назвою: увесь проєкт, без звітів, лише дані заголовка або дані заголовка з інтерактивними сторінками
 Saves the layers with their settings as a settings scheme for other projects	Зберігає шари з їхніми параметрами як схему параметрів для інших проєктів
 Saves the pages in the simulated state, the timing diagram or the recorded values	Зберігає сторінки зі станом симуляції, часову діаграму або записані значення
 Saves the placed properties as a placement scheme of the project	Зберігає розміщені властивості як схему розміщення проєкту
@@ -2327,6 +2360,7 @@ Server project properties	Властивості проєкту сервера
 Server type	Тип сервера
 Servers	Сервери
 Service space in front	Простір для обслуговування спереду
+Set base point	Задати базову точку
 Set by hand	Задати вручну
 Set the cable lengths to the planned cut lengths	Установити довжини кабелів відповідно до запланованих довжин відрізання
 Set value	Установити значення
@@ -2445,11 +2479,13 @@ Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки
 Speed: {} %	Швидкість обертання: {} %
 Split down	Розділити донизу
+Split project	Розділений проєкт
 Split right	Розділити праворуч
 Stairs	Сходи
 Stamp	Штамп
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
+Standard symbols	Стандартні символи
 Standard workspaces	Стандартні робочі простори
 Standoff height	Висота дистанційних стійок
 Star a command in Plugin commands to pin it here	Позначте команду зірочкою у вікні «Команди плагінів», щоб закріпити її тут
@@ -2584,6 +2620,7 @@ The check warns about cable ducts filled above this level	Перевірка п�
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Перевірки дотримуються відстаней між класами й дозволяють класам перекриватися, як задано в розділі «Перевірки компонування»
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Команди всіх плагінів за плагінами, з пошуком; зірочка закріплює команду на вкладці «Плагіни»
 The comment or markup is no longer in the project	Коментаря або позначки більше немає в проєкті
+The coordinates start from the page origin again	Координати знову відраховуються від початку сторінки
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	Копія створюється зі стану, збереженого на сервері проєктів. Зміни, які інші користувачі ще не зберегли, до неї не входять. Сеанси, блокування та права доступу не копіюються; оригінал лишається як є.
 The crossed wires get free cores of the cable in order	Перетнуті проводи по черзі отримують вільні жили кабелю
 The current page belongs to option {}.	Поточна сторінка належить до опції {}.
@@ -2617,6 +2654,7 @@ The linked file changed since it was read	Пов’язаний файл змі�
 The linked file is not found; the embedded copy is drawn	Пов’язаний файл не знайдено; малюється вбудована копія
 The list changed since it was shown	Список змінився відтоді, як його було показано
 The list changed since it was shown. Try again.	Список змінився з моменту показу. Повторіть спробу.
+The list changed since it was shown; nothing was changed.	Список змінився після показу; нічого не змінено.
 The local recovery copy is of {}: your latest changes are not in it yet	Локальна копія відновлення від {}: ваших останніх змін у ній ще немає
 The lock was refused	Блокування відхилено
 The logo is fitted into this area keeping its aspect ratio	Логотип вписується в цю область зі збереженням пропорцій
@@ -2636,18 +2674,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	Ім'я {} використовується двічі: перейменуйте одне з них
 The names of its pages follow	Імена його сторінок змінюються разом із ним
 The new features of every version of OpenECraft, one page per version	Нові функції кожної версії OpenECraft, по сторінці на версію
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Наступне клацання або введена точка стає базовою точкою цієї сторінки: рядок стану показує координати відносно неї, введені x y відраховуються від неї; !x y вводить точку сторінки
 The object has changed in the meantime	Об'єкт тим часом змінився
 The open project already has your version	Відкритий проєкт уже містить вашу версію
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	У відкритому проєкті є зміни, ще не збережені на сервері проєктів. Вас запитають, чи зберегти їх спочатку; до копії входять лише збережені зміни.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	Відкритий проєкт — локальна копія відновлення цього проєкту. Його змін немає на сервері проєктів, і до копії вони не входять.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Відкритий проєкт – локальна копія відновлення. Його зміни не збережено на сервері проєктів; перед відкриттям спільного проєкту ви вирішуєте, зберегти їх локально чи відкинути.
 The page has changed	Сторінка змінилася
+The page keeps this grid size; the other pages use yours	Сторінка зберігає цей крок сітки; інші сторінки використовують ваш
 The page name gets the section number	Ім'я сторінки отримує номер розділу
 The page shown goes along with the request	Показана сторінка додається до запиту
 The page type, plot frame, title block, structure, description and the whole content are saved.	Зберігаються тип сторінки, рамка аркуша, основний напис, структура, опис і весь вміст.
 The pages are already in the order of their designation	Сторінки вже розташовані в порядку їхнього позначення
 The pages it generated stay	Згенеровані ним сторінки залишаються
 The pages, page templates, plot frames and page types that chose it get the default	Сторінки, шаблони сторінок, рамки аркушів й типи сторінок, що його вибрали, отримують типовий
+The part of the placed symbol could not be assigned.	Не вдалося призначити виріб розміщеного символу.
+The part picture is no longer in the symbol	Зображення виробу більше немає в символі
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	База даних виробів спільна для всіх проєктів. Вироби копіюються в проєкт, коли їх призначають пристрою.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Пластикова кришка панелі; без неї видно раму, рейки та проводку за нею
 The plastic covers of all panels of the field grid of this enclosure	Пластикові кришки всіх полів сітки полів цієї шафи
@@ -2707,6 +2749,9 @@ The side of {} is open	Сторона {} відкрита
 The standard {} has a template of this name: choose another name	У стандарті {} є шаблон із цією назвою: виберіть іншу назву
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Стан збереження показано в рядку стану та на панелі «Сервер проєктів»: збережено, ще не збережено, збереження, очікування сервера, помилка або збережено частково. Локальна копія відновлення ведеться додатково; вона не є збереженням на сервері проєктів.
 The states of the devices and the values at the probes over the time of the simulation	Стани пристроїв і значення в точках вимірювання за часом симуляції
+The status bar counts the coordinates in steps of the grid instead of mm	Рядок стану рахує координати в кроках сітки замість мм
+The step of the arrow keys that move the selection: the grid size or a step of its own	Крок клавіш зі стрілками, що переміщують виділення: крок сітки або власний крок
+The symbol is no longer in the library	Символу більше немає в бібліотеці
 The symbol is placed in the project	Символ використовується в проєкті
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Система не повідомляє, де розташовані вікна: скопіюйте сторінку через її контекстне меню › Копіювати до проєкту.
 The target languages changed meanwhile	Цільові мови тим часом змінилися
@@ -2737,6 +2782,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	Ця па
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	Цей проєкт є підпроєктом {} проєкту {} (винесено {}). Після завершення роботи збережіть його та вставте в основний проєкт.
 This value is no longer followed	Це значення більше не відстежується
 This value is set by hand	Це значення задано вручну
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	Це вікно показує панелі кількох проєктів: перетягніть проєкт у головне вікно або у вікно проєкту
 Three fingers	Три пальці
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	Тут мають сходитися три проводи: один у його напрямку і два впоперек. До того з'єднання вибудовується в порядку схеми.
 Three-phase short-circuit current at the supply point	Трифазний струм короткого замикання в точці живлення
@@ -2775,7 +2821,7 @@ Two fingers	Два пальці
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Дві стулки, кожна на завісах біля своєї зовнішньої кромки; прилади на дверях рухаються зі стулкою під їхньою серединою
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Тут мають сходитися два проводи під прямим кутом. За ввімкненого автоз'єднання точки підключення навпроти його плечей з'єднуються з ним.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Введіть у рядку стану команду редактора або плагіна за назвою чи коротким псевдонімом (l лінія, rec прямокутник, sa зберегти) і натисніть Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Введіть точку й натисніть Enter: x y у мм, @dx dy відносно останньої точки або @довжина<кут (градуси); діє як клацання поточним інструментом
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Введіть точку й натисніть Enter: x y в мм від базової точки, @dx dy відносно останньої точки, @довжина<кут (градуси) або !x y на сторінці; діє як клацання поточного інструмента
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} В, I {} А, {} кВт пік
 UI scale	Масштаб інтерфейсу
 Understood	Зрозуміло
@@ -2787,6 +2833,7 @@ Ungroup	Розгрупувати
 Unknown connection	Невідоме з'єднання
 Unknown harness	Невідомий джгут
 Unlock all	Розблокувати все
+Unpin from the top of the list	Відкріпити від верху списку
 Unplaced	Не розміщено
 Unplaced ({})	Не розміщено ({})
 Update all	Оновити все
@@ -2828,7 +2875,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Змінна
 Variable of the program	Змінна програми
 Variables	Змінні
-Variant	Варіант
 Variant {} of macro {} replaced	Варіант {} макросу {} замінено
 Variant {} of macro {} saved	Варіант {} макросу {} збережено
 Vault	Vault
@@ -2873,6 +2919,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	Вибране на схемі вибирається й у компонуванні шафи та в 3D-виді, і навпаки: пристрої, клеми, проводи та кабелі
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	Для чого служать його пристрої (IEC 81346-2): дає їм літери схеми проєкту й дозволяє перевірці порівнювати їхні позначення
 What should be checked or changed?	Що слід перевірити або змінити?
+What the copy holds	Що містить копія
 What's new in OpenECraft {}	Що нового в OpenECraft {}
 Wheel and touch	Коліщатко та дотик
 Wheel: zoom · drag: move · click on a room: its floor plan	Коліщатко: масштаб · перетягування: зсув · клац по приміщенню: його план
@@ -2887,6 +2934,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Де у 3D-вигляді клацнули по даху
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Звідки береться структура пристрою: аспекти, що збігаються зі структурою навколо символу, успадковуються і змінюються, коли він переміщується в рамку структури або з неї; інші аспекти належать пристрою і зберігаються.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Де провід починається й закінчується: точка підключення з даних виробу, згенерована із шаблону функцій або центр пристрою, якщо жодна точка підключення не підходить
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Поки інструмент чекає на точку: введіть її в мм як x y від базової точки, @dx dy або @довжина<кут від останньої точки чи !x y на сторінці; діє як клацання
 Who created the project on the project server and when; not the drawing author below	Хто і коли створив проєкт на сервері проєктів; це не автор креслення нижче
 Whole building	Уся будівля
 Whole line-up	Увесь ряд
@@ -2990,7 +3038,7 @@ e.g. CAB1, FIELD	напр. CAB1, FIELD
 e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
-e.g. Motors	напр. Двигуни
+e.g. Motors / Star-delta	напр. Двигуни / Зірка-трикутник
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	напр. PRD, UTIL
 e.g. S1, OPT2	напр. S1, OPT2
@@ -3010,6 +3058,7 @@ given	задана
 horizontal	горизонтально
 if	якщо
 inherited	успадковується
+inherited from region {}	успадковано від області {}
 inherited from structure box {}	успадковано від рамки структури {}
 inherited from the page	успадковано від сторінки
 inherited: {}	успадковується: {}
@@ -3061,6 +3110,7 @@ value set…	набір значень…
 vertical	вертикально
 with bus cables	із шинними кабелями
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y від базової точки · @dx dy або @довжина<кут від останньої точки · !x y на сторінці (завжди мм, також в одиницях сітки; градуси проти годинникової стрілки) · Enter у порожньому полі завершує фігуру
 {}   {} m east, {} m north of the reference point	{}   {} м на схід, {} м на північ від опорної точки
 {}  (door)	{}  (двері)
 {}  (free)	{}  (вільна)
@@ -3103,6 +3153,8 @@ x y	x y
 {} addresses changed	Змінено адрес: {}
 {} air-termination rods	Блискавкоприймальних стрижнів: {}
 {} already exists on the project server.	{} уже існує на сервері проєктів.
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} не є файлами проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
+{} are not projects: drop a project file or folder to open one	{} не є проєктами: перетягніть файл або папку проєкту, щоб відкрити його
 {} attached to {}	{} прибудовано до {}
 {} bundles, {} branch points	Пучків: {}, точок відгалуження: {}
 {} bundles, {} branch points, {} cable ties	Пучків: {}, точок відгалуження: {}, кабельних стяжок: {}
@@ -3132,6 +3184,7 @@ x y	x y
 {} connections numbered	Пронумеровано з’єднань: {}
 {} connections removed from their harness	Вилучено з’єднань із їхнього джгута: {}
 {} copies placed	Розміщено копій: {}
+{} copy	{} - копія
 {} corner points	Кутових точок: {}
 {} corners	Кутів: {}
 {} corners, {} m², {} m round	{} кутів, {} м², периметр {} м
@@ -3174,6 +3227,8 @@ x y	x y
 {} is in the schematic	{} є на схемі
 {} is in the schematic: cable {} from {}	{} на схемі: кабель {} від {}
 {} is neither in the parts database nor on the parts server	{} немає ні в базі даних виробів, ні на сервері виробів
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} не є файлом проєкту: перетягніть файл проєкту (.oec, .oecz), щоб відкрити його; папка відкривається через Файл › Відкрити
+{} is not a project: drop a project file or folder to open it	{} не є проєктом: перетягніть файл або папку проєкту, щоб відкрити його
 {} is not an enclosure: only enclosures can be dropped here	{} не є корпусом: сюди можна перетягувати лише корпуси
 {} is not available now	{} зараз недоступно
 {} is not in the disk image	{} немає в образі диска
@@ -3295,6 +3350,7 @@ x y	x y
 {}, freestanding	{}, наземне
 {}, {} (copy of {}, revision {})	{}, {} (копія {}, ревізія {})
 {}: click to show its floor plan	{}: клацніть, щоб показати план
+{}: copied to {}	{}: скопійовано до {}
 {}: crimp together with the wire to {}	{}: обтиснути разом із проводом до {}
 {}: drag to move it, R turns it, a double-click opens it	{}: перетягніть, щоб перемістити, R повертає, подвійне клацання відкриває
 {}: drag to move it, a double-click shows the floor	{}: перетягніть, щоб перемістити, подвійне клацання показує підлогу

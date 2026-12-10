@@ -811,6 +811,34 @@ fn window_and_crossing_selection_edge_cases() {
 }
 
 #[test]
+fn a_crossing_window_selects_structure_boxes_and_regions_only_across_their_outline() {
+    use openecraft_core::model::region::Region;
+    use openecraft_core::structure::StructureBox;
+    let mut prj = Project::default();
+    prj.pages[0].structure_boxes.push(StructureBox { id: 7, a: p(20.0, 20.0), b: p(80.0, 80.0), ..Default::default() });
+    // An L with the bottom right cut away.
+    let l = vec![p(100.0, 100.0), p(200.0, 100.0), p(200.0, 150.0), p(150.0, 150.0), p(150.0, 200.0), p(100.0, 200.0)];
+    prj.pages[0].regions.push(Region { id: 8, polygon: l, ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    // From the right inside the box and inside the region: neither is selected.
+    drag(&mut ed, &ctx, &mut prj, 0, p(60.0, 40.0), p(40.0, 60.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    drag(&mut ed, &ctx, &mut prj, 0, p(130.0, 110.0), p(110.0, 130.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    // In the cut-away corner of the region: inside its bounds, outside its outline.
+    drag(&mut ed, &ctx, &mut prj, 0, p(190.0, 170.0), p(170.0, 190.0));
+    assert!(ed.selection.is_empty(), "{:?}", ed.selection);
+    // Across the outlines: selected.
+    drag(&mut ed, &ctx, &mut prj, 0, p(90.0, 40.0), p(70.0, 60.0));
+    assert_eq!(ed.selection, BTreeSet::from([7]));
+    drag(&mut ed, &ctx, &mut prj, 0, p(160.0, 90.0), p(140.0, 110.0));
+    assert_eq!(ed.selection, BTreeSet::from([8]));
+}
+
+#[test]
 fn hints_name_the_device_and_the_users_keys() {
     let mut ed = Editor::default();
     ed.set_tool(Tool::Place("coil"));
@@ -2071,6 +2099,141 @@ fn a_second_page_gets_the_settings_and_takes_over_the_tool() {
     second.selection.insert(9);
     second.hand_over(&mut main);
     assert_eq!(second.selection, BTreeSet::from([9]));
+
+    // Picking the base point and the coordinate window go along like the tool.
+    main.coords.picking_base = true;
+    main.coords.open_entry();
+    main.hand_over(&mut second);
+    assert!(second.coords.picking_base && second.coords.entry.is_some());
+    assert!(!main.coords.picking_base && main.coords.entry.is_none());
+}
+
+#[test]
+fn the_arrow_keys_step_by_the_increment() {
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(coil(8, p(104.0, 140.0), "-K2"));
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor { autoconnect: false, ..Default::default() };
+    ready(&mut ed, &ctx, &mut prj);
+    ed.selection = BTreeSet::from([8]);
+    ed.coords.increment = Some(0.5);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowRight)]);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(104.5, 140.0));
+    ed.coords.increment = None;
+    frame(&mut ed, &ctx, &mut prj, 0, vec![key(Key::ArrowLeft)]);
+    assert_eq!(prj.pages[0].symbols[0].pos, p(100.5, 140.0), "the grid size without an increment");
+}
+
+#[test]
+fn a_base_point_picked_while_placing_snaps_to_the_point_not_to_the_symbol() {
+    let mut prj = Project::default();
+    // A wire end off the grid: the pointer snaps onto it, a symbol to place by its pins.
+    prj.pages[0].wires.push(Wire { id: 500, a: p(101.0, 99.0), b: p(101.0, 140.0), ..Default::default() });
+    prj.fix_next_id();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Place("coil"));
+    ed.coords.picking_base = true;
+    click(&mut ed, &ctx, &mut prj, 0, p(101.0, 99.0));
+    assert_eq!(ed.coords.base_on(prj.pages[0].id), Some(p(101.0, 99.0)));
+    assert!(prj.pages[0].symbols.is_empty(), "nothing placed");
+}
+
+#[test]
+fn cancel_step_cancels_picking_then_the_shape_then_nothing() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Wire);
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    ed.coords.picking_base = true;
+    assert!(ed.cancel_step() && !ed.coords.picking_base);
+    assert!(ed.busy(), "the wire stays started");
+    assert!(ed.cancel_step() && !ed.busy(), "the wire is dropped");
+    assert_eq!(ed.tool, Tool::Wire, "the tool stays");
+    assert!(!ed.cancel_step(), "nothing left: the window closes");
+}
+
+#[test]
+fn another_tool_or_cancel_ends_picking_the_base_point() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.coords.picking_base = true;
+    ed.set_tool(Tool::Line);
+    assert!(!ed.coords.picking_base);
+    // The new tool gets the first click.
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    assert!(ed.busy() && ed.coords.base.is_none());
+    ed.coords.picking_base = true;
+    ed.cancel();
+    assert!(!ed.coords.picking_base && !ed.busy());
+}
+
+#[test]
+fn a_picked_base_point_belongs_to_its_page_and_no_tool_sees_the_click() {
+    let mut prj = Project::default();
+    ops::add_page(&mut prj, PageKind::Schematic, 1);
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Line);
+    ed.coords.picking_base = true;
+    click(&mut ed, &ctx, &mut prj, 0, p(40.0, 40.0));
+    let (first, second) = (prj.pages[0].id, prj.pages[1].id);
+    assert_eq!(ed.coords.base_on(first), Some(p(40.0, 40.0)));
+    assert_eq!(ed.coords.base_on(second), None, "the origin on the other pages");
+    assert!(!ed.coords.picking_base);
+    // The line tool did not take the click as its start point.
+    click(&mut ed, &ctx, &mut prj, 0, p(80.0, 40.0));
+    assert!(prj.pages[0].shapes.is_empty());
+    // A typed base point is one too, measured from the base point shown before.
+    ed.coords.picking_base = true;
+    ed.typed = ed.coords.parse(first, "10 0", None);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert_eq!(ed.coords.base_on(first), Some(p(50.0, 40.0)));
+    assert!(prj.pages[0].shapes.is_empty());
+    // Select tool: the click is no click for the application (simulation, review).
+    ed.set_tool(Tool::Select);
+    ed.coords.picking_base = true;
+    let at = ed.w2s(SCREEN, p(60.0, 60.0));
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::PointerMoved(at)]);
+    frame(&mut ed, &ctx, &mut prj, 0, vec![button(at, true)]);
+    let out = frame(&mut ed, &ctx, &mut prj, 0, vec![button(at, false)]);
+    assert_eq!(out.clicked, None);
+    assert_eq!(ed.coords.base_on(first), Some(p(60.0, 60.0)));
+}
+
+#[test]
+fn enter_on_the_empty_coordinate_field_ends_the_polyline() {
+    let mut prj = Project::default();
+    let ctx = egui::Context::default();
+    let mut ed = Editor::default();
+    ready(&mut ed, &ctx, &mut prj);
+    ed.set_tool(Tool::Polyline);
+    for q in [p(40.0, 40.0), p(80.0, 40.0), p(80.0, 80.0)] {
+        click(&mut ed, &ctx, &mut prj, 0, q);
+    }
+    ed.coords.finish = true;
+    frame(&mut ed, &ctx, &mut prj, 0, vec![]);
+    assert!(!ed.coords.finish);
+    assert_eq!(prj.pages[0].shapes.len(), 1);
+}
+
+#[test]
+fn a_new_project_forgets_the_base_point() {
+    let mut ed = Editor::default();
+    ed.coords.set_base(1, p(40.0, 40.0));
+    ed.coords.picking_base = true;
+    ed.coords.open_entry();
+    ed.coords.increment = Some(1.0);
+    ed.project_replaced();
+    assert_eq!((ed.coords.base, ed.coords.picking_base, ed.coords.entry.is_none()), (None, false, true));
+    assert_eq!(ed.coords.increment, Some(1.0), "the user's setting stays");
 }
 
 #[test]
@@ -2083,6 +2246,101 @@ fn symbols_of_the_devices_selected_elsewhere_are_drawn_highlighted() {
     ed.linked.insert(id);
     frame(&mut ed, &ctx, &mut prj, page, Vec::new());
     assert!(ed.linked.contains(&id) && ed.selection.is_empty(), "drawn without selecting it");
+}
+
+#[test]
+fn drawn_items_are_hit_framed_and_found_in_a_clip_through_the_graphics_accessors() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 2, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.texts.push(TextItem { id: 4, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.symbols.push(coil(5, p(250., 100.), "-K1"));
+    let ed = Editor { zoom: 8., ..Default::default() };
+    let line = graphics::dim_geom(&prj.pages[0].graphics().dimensions()[0]).line;
+    for (at, id, what) in [(p(10., 15.), 1, "shape outline"), ((line.0 + line.1) * 0.5, 2, "dimension line"), (p(120., 115.), 3, "image"), (p(250., 100.), 5, "symbol")] {
+        assert_eq!(ed.hit(&prj, 0, at), Some(id), "hover hit: {what}");
+        assert_eq!(ed.hit_for_action(&prj, 0, at), Some(id), "action hit: {what}");
+    }
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    assert_eq!(ready_bounds(&symbols, page, 1), Some(R::from_points(p(10., 10.), p(30., 20.))), "frame of the shape");
+    let dim = ready_bounds(&symbols, page, 2).expect("frame of the dimension");
+    for q in [p(10., 60.), p(50., 60.), line.0, line.1] {
+        assert!(dim.expand(0.001).contains(q), "the frame of the dimension holds its ends and its line");
+    }
+    assert_eq!(ready_bounds(&symbols, page, 3), Some(R::from_points(p(100., 100.), p(140., 130.))), "frame of the image");
+    for id in [4, 5] {
+        assert!(ready_bounds(&symbols, page, id).is_some(), "item {id} is framed");
+        assert_eq!(ready_bounds(&symbols, page, id), ops::item_bounds(&symbols, page, id), "item {id} is framed as ops frames it");
+    }
+    assert_eq!(ready_bounds(&symbols, page, 99), None, "no item, no frame");
+    let drawn = ops::copy(page, &BTreeSet::from([1, 3]));
+    assert!(holds_copy(page, &drawn) && holds_drawn_copy(page, &drawn), "a clip of drawn items on the page holds a drawn copy");
+    let text = ops::copy(page, &BTreeSet::from([4]));
+    assert!(holds_copy(page, &text), "the text is on the page");
+    assert!(!holds_drawn_copy(page, &text), "a clip without drawn items holds no drawn copy");
+}
+
+// While the drawn fields of a page are loaded (always, until a later part of PR 7 can keep
+// them on disk), `ready_bounds` is `ops::item_bounds`; its branch for fields that are not
+// loaded cannot be reached by a test yet, as `graphics_ready` never returns none. The hit
+// test is covered for that state through `hit_with`.
+
+/// Each kind of item known today, framed as ops frames it (a new kind is not seen here).
+#[test]
+fn ready_bounds_frames_each_kind_of_item_of_today_as_ops_does() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.symbols.push(coil(1, p(250., 100.), "-K1"));
+    pg.wires.push(Wire { id: 2, a: p(10., 150.), b: p(60., 150.), ..Default::default() });
+    pg.texts.push(TextItem { id: 3, pos: p(200., 200.), text: "A".into(), ..Default::default() });
+    pg.junctions.push(Junction { id: 4, pos: p(30., 150.), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 5, pos: p(50., 150.), ..Default::default() });
+    pg.structure_boxes.push(StructureBox { id: 6, a: p(300., 10.), b: p(380., 60.), ..Default::default() });
+    pg.cable_defs.push(CableDef { id: 7, a: p(100., 180.), b: p(140., 180.), ..Default::default() });
+    pg.graphics_mut().shapes_mut().push(Shape { id: 8, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().dimensions_mut().push(Dimension { id: 9, a: p(10., 60.), b: p(50., 60.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 10, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.regions.push(openecraft_core::model::region::Region { id: 11, polygon: vec![p(400., 10.), p(480., 10.), p(440., 70.)], ..Default::default() });
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    let ids = ops::all_ids(page);
+    assert_eq!(ids.iter().copied().collect::<BTreeSet<_>>(), (1..=11).collect(), "the page holds an item of every kind ops knows");
+    for id in ids {
+        let bounds = ops::item_bounds(&symbols, page, id);
+        assert!(bounds.is_some(), "ops frames item {id}");
+        assert_eq!(ready_bounds(&symbols, page, id), bounds, "item {id} is framed as ops frames it");
+    }
+}
+
+#[test]
+fn ready_bounds_frames_an_id_shared_by_a_shape_and_a_connection_definition_as_ops_does() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 5, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.conn_defs.push(ConnDef { id: 5, pos: p(200., 150.), ..Default::default() });
+    let symbols = prj.symbol_table();
+    let page = &prj.pages[0];
+    assert_eq!(ready_bounds(&symbols, page, 5), ops::item_bounds(&symbols, page, 5));
+    assert_eq!(ready_bounds(&symbols, page, 5), Some(R::from_points(p(10., 10.), p(30., 20.))), "the shape is framed, as before Verify renumbers");
+}
+
+#[test]
+fn without_the_drawn_fields_the_hit_test_skips_drawn_items_and_finds_the_others() {
+    let mut prj = Project::default();
+    let pg = &mut prj.pages[0];
+    pg.graphics_mut().shapes_mut().push(Shape { id: 1, kind: ShapeKind::Rect, a: p(10., 10.), b: p(30., 20.), ..Default::default() });
+    pg.graphics_mut().images_mut().push(ImageItem { id: 3, a: p(100., 100.), b: p(140., 130.), ..Default::default() });
+    pg.symbols.push(coil(5, p(250., 100.), "-K1"));
+    let ed = Editor { zoom: 8., ..Default::default() };
+    let drawn = Some(prj.pages[0].graphics());
+    for (at, id) in [(p(10., 15.), 1), (p(120., 115.), 3)] {
+        assert_eq!(ed.hit_with(&prj, 0, at, drawn), Some(id), "item {id} with the drawn fields");
+        assert_eq!(ed.hit_with(&prj, 0, at, None), None, "item {id} without the drawn fields");
+    }
+    assert_eq!(ed.hit_with(&prj, 0, p(250., 100.), None), Some(5), "a symbol is hit without the drawn fields");
 }
 
 #[test]

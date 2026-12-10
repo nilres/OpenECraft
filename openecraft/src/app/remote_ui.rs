@@ -894,7 +894,11 @@ impl App {
                 super::windows::info_rows(ui, &mut d.info);
             });
             ui.separator();
-            ui.add_enabled_ui(blocked.is_none(), |ui| super::windows::property_list(ui, &mut d.info.properties, 140.0));
+            let actions = ui.add_enabled_ui(blocked.is_none(), |ui| super::windows::property_list(ui, &mut d.info.properties, 140.0)).inner;
+            // A draft: a rename onto a name that is taken keeps the old name, as the field shows.
+            for a in actions {
+                _ = a.apply(&mut d.info.properties);
+            }
             ui.separator();
             match &blocked {
                 Some(Blocked::Rights) => {

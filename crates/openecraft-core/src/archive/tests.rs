@@ -437,3 +437,40 @@ fn file_format_reads_the_top_level_format() {
     assert_eq!(file_format(b"PK not json"), 0);
     assert!(refuse_newer_file(format!("{{ \"format\": {} }}", crate::model::NEWEST_FORMAT + 1).as_bytes()).is_err());
 }
+
+#[test]
+fn only_a_project_with_regions_is_written_in_the_newest_format() {
+    use crate::model::{NEWEST_FORMAT, STANDARDS_FORMAT};
+    let region = || crate::model::region::Region { id: 900_001, polygon: vec![crate::geom::p(0.0, 0.0), crate::geom::p(10.0, 0.0), crate::geom::p(10.0, 10.0)], ..Default::default() };
+    // Without regions: the format before, opened without a conversion.
+    let mut prj = crate::model::Project::default();
+    assert_eq!(prj.file_format(), FORMAT);
+    let (_, conv) = convert(&prj.to_json()).unwrap();
+    assert!(!conv.converted());
+    // With a region: the newest, which a version of the format before refuses instead of
+    // dropping the rows of the region; read back by this one.
+    prj.pages[0].regions.push(region());
+    let text = prj.to_json();
+    assert!(text.contains(&format!("\"format\": {NEWEST_FORMAT},")), "{}", &text[..200]);
+    let (back, conv) = convert(&text).unwrap();
+    assert!(!conv.converted());
+    assert_eq!(back.pages[0].regions.len(), 1);
+    assert!(refuse_newer(NEWEST_FORMAT).is_ok() && refuse_newer(NEWEST_FORMAT + 1).is_err());
+    // The region gone, the format before again; a region on a parked page keeps the newest.
+    prj.pages[0].regions.clear();
+    assert_eq!(prj.file_format(), FORMAT);
+    let mut parked = prj.clone();
+    let mut page = parked.pages[0].clone();
+    page.regions.push(region());
+    parked.model_options.options.push(crate::model::options::ModelOption { name: "Off".into(), parked: vec![crate::model::options::Parked { page: page.id, index: 0, item: crate::model::options::Item::Page(Box::new(page)), order: Vec::new() }], ..Default::default() });
+    assert_eq!(parked.file_format(), NEWEST_FORMAT);
+    // Standards alone keep format 9, which the builds of that format open and this one reads;
+    // with a region besides, the newest.
+    let mut standards = prj.clone();
+    standards.standards.libraries.entry("iec".into()).or_default().plot_frame.push(Default::default());
+    assert_eq!(standards.file_format(), STANDARDS_FORMAT);
+    let (back, conv) = convert(&standards.to_json()).unwrap();
+    assert!(!conv.converted() && !back.standards.libraries.is_empty());
+    standards.pages[0].regions.push(region());
+    assert_eq!(standards.file_format(), NEWEST_FORMAT);
+}

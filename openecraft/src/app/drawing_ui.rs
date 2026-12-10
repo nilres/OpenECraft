@@ -54,8 +54,8 @@ impl App {
         let devices: Vec<String> = pg
             .symbols
             .iter()
-            .filter(|s| !s.tag.is_empty() && structure::boxes_at(pg, s.pos).last().is_some_and(|i| i.id == id))
-            .filter(|s| matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+            .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(id)))
             .map(|s| structure::relative_at(pg, s.pos, &s.tag))
             .collect();
         let used = prj.structures.page_aspects();
@@ -484,7 +484,7 @@ impl App {
         let mut def = before.clone();
         let crossed = cabledef::crossed_wires(&self.session.prj.pages[pi], def.a, def.b);
         if let Some(cable) = self.session.prj.cable(&def.cable).map(|c| c.id) {
-            if ui.button(tr("Rename cable…")).clicked() { self.open_cable_rename(cable); }
+            if ui.add_enabled(self.can_rename_cable(), egui::Button::new(tr("Rename cable…"))).clicked() { self.open_cable_rename(cable); }
         }
         let (mut picked, mut number_cores, mut assign) = (None, false, false);
         // Picking a cable and numbering its cores assign the crossed wires too: they need the command.
@@ -1019,6 +1019,7 @@ impl App {
         let mut jump = None;
         let mut draw = None;
         let mut rename = None;
+        let can_rename = self.can_rename_cable();
         let mut moved: Option<(String, usize, bool)> = None;
         egui::ScrollArea::vertical().auto_shrink([false, false]).show(ui, |ui| {
             for c in &self.session.prj.cables {
@@ -1068,7 +1069,7 @@ impl App {
                     }
                 });
                 header.header_response.context_menu(|ui| {
-                    if ui.button(tr("Rename cable…")).clicked() {
+                    if ui.add_enabled(can_rename, egui::Button::new(tr("Rename cable…"))).clicked() {
                         rename = Some(c.id);
                         ui.close();
                     }

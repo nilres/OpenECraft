@@ -1,5 +1,7 @@
 # English<TAB>简体中文 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	（仅限 MCP 服务器）
+A name is given to the copy of one project only	仅在复制单个项目时才能为副本指定名称
+A save of the project was stopped: the next open finishes it, check the files after that	项目的一次保存被中断：下次打开时会完成它，之后再检查文件
 A template needs a name	模板需要名称
 Access token for changes	用于更改的访问令牌
 Access token of a Vault session or an Autodesk account instead of user and password	Vault 会话或 Autodesk 帐户的访问令牌，代替用户和密码
@@ -32,6 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	更改部件服务器上部件的编号
 Check scheme file (JSON)	检查方案文件 (JSON)
 Check-in comment	签入注释
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	检查项目文件夹或拆分项目的文件，并按文件和行列出每个问题：不是有效 JSON 或包含 git 合并冲突两侧内容的文件、格式错误或重复使用的 ID、被写了多次的键、引用文件中不存在的对象、在 data/clients/ 中没有文件的客户端编号的 ID，以及不在其键或 ID 所指文件中的记录。如有问题则失败，并在最后一行以 JSON 列出问题
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access 只位于 OpenECraft 部件服务器前面
 Column mapping {field code: column name} (added to the profile's)	列映射 {字段代码: 列名}（添加到配置文件的映射中）
 Comment stored in the archive	存储在归档中的注释
@@ -41,6 +44,7 @@ Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer):
 Convert the archive with convert_project first	请先使用 convert_project 转换归档
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	将项目转换为当前文件格式，或转换为另一种存储方式：项目文件、拆分项目（用于版本控制的文件夹）或归档
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	将另一个项目文件的页以新 ID 复制到本项目，并按本项目的标准绘制：同名的符号、部件、图框、标题栏、报表方案和图层保持本项目的；只复制本项目缺少的。按结构选择的安装板布局页和建筑页会被跳过
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	将项目复制到一个文件夹，可复制整个项目或其一部分 (scope)；未指定 files 时复制已打开的项目
 Creates a new project (optionally the demo project) and saves it if a path is given	新建项目（也可以是演示项目），如果指定了路径则保存
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	在部件服务器上创建或更改目录（ID、名称、制造商、版本、描述）
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	创建或更改报表块（一起生成的报表页，例如每个端子排一个端子图）
@@ -52,6 +56,7 @@ DWG file	DWG 文件
 DXF file	DXF 文件
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro 或 Other（默认：按文件名）
 Date for the exchange log	交换日志的日期
+Date of the project	项目日期
 Defines, changes or deletes a role of the parts server (administrators only)	定义、更改或删除部件服务器的角色（仅限管理员）
 Delete the role	删除该角色
 Deletes a catalog without parts from the parts server	从部件服务器删除不含部件的目录
@@ -84,6 +89,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	查找项目部件对应的 Vault 项（按项编号或 Part Number 属性），并列出物料 ID、修订和生命周期状态的更改；使用 apply 时采用这些更改
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	查找设备的文件和行：完整标识符（例如 =PLANT+CAB1-K1），或不带结构的标识符（例如 -K1，用于该名称的每个设备）
 Folder id (default root)	文件夹 ID（默认 root）
+Folder the copies go into	副本所在的文件夹
 Folder with project files	包含项目文件的文件夹
 Folder with project files (instead of a database; default: the current folder)	包含项目文件的文件夹（代替数据库；默认：当前文件夹）
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	表格：title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic（以图形方式绘制的端子图和电缆图）, totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -94,6 +100,7 @@ Generates a schematic page per planned device that has a page macro and is not i
 Generates the pages of the report blocks again (replacing the pages they generated before)	重新生成报表块的页（替换之前生成的页）
 Give a device tag	请指定设备标识符
 Give either template or path	请指定 template 或 path 之一
+Give the folder the copies go into	请指定副本所在的文件夹
 Give the project (path) or its files (files)	请指定项目（path）或其文件（files）
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	为用户或组授予部件服务器某制造商（范围）上的角色，使用 deny 时收回其权限，使用 revoke 时删除授权（仅限管理员）
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	要生成的组，允许使用通配符（-X*、-W1）；空：全部
@@ -126,7 +133,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	列出机柜系统及其标准尺寸、壁厚、底座以及是否可并柜
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	列出从第一个电路到整个工厂的示例项目以及每个项目展示的功能
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	列出 Vault 文件夹中的文件夹和文件，或搜索其下（或整个 Vault）的文件属性
-Lists the macros of a macro library file with their kind, variants and placeholders	列出宏库文件中的宏及其类型、变体和占位符
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	列出宏库文件中的宏及其条目编号、类型、变体和占位符
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	列出项目模板（内置模板和模板文件夹中的模板：--templates / OPENECRAFT_TEMPLATES）及其参数、公式和被条件省略的页
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	列出设备标识符的字母代码方案（IEC 81346-2 及插件提供的方案）和项目的方案；使用 scheme 时选择新设备使用、检查用来比较标识符的方案
 Lists the users of the parts server (administrators only)	列出部件服务器的用户（仅限管理员）
@@ -143,6 +150,7 @@ Manufacturer whose parts a manufacturer user maintains	制造商用户所维护�
 Maximum number of hits (default 50)	最大命中数（默认 50）
 Name of a built-in template (list_structure_templates)	内置模板的名称 (list_structure_templates)
 Name of a template (list_project_templates) or a template file	模板名称 (list_project_templates) 或模板文件
+Name of the copy and its file (one project only), without the characters file systems refuse	副本及其文件的名称（仅限单个项目），不含文件系统拒绝的字符
 Name of the importer (default: chosen by the extension)	导入器的名称（默认：按扩展名选择）
 Name of the knowledge vault (default Vault)	知识库名称（默认 Vault）
 Name of the scheme to choose; none = the letters of the symbols, unchecked	要选择的方案名称；none = 使用符号的字母，不检查
@@ -198,6 +206,7 @@ Password (needed for new users; empty keeps the current one)	密码（新用户�
 Password of the Vault user	Vault 用户的密码
 Password of the user	用户的密码
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	在已打开项目的仿真上运行步骤，并返回其结果和之后的状态。第一次调用从初始状态启动仿真，之后每次调用都从上次结束处继续；项目的更改在仿真重新启动时生效
+Problems in the files of the project ({}):\n{}	项目文件中的问题（{}）：\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	产品主组：Electrical, Fluid, Mechanics 或 Process
 Profile whose column mapping is used	使用其列映射的配置文件
 Project database file (JSON)	项目数据库文件 (JSON)
@@ -206,6 +215,7 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	接收这些页的项目文件
 Project file to copy from	要从中复制的项目文件
 Project file to write (default: the file itself; archives: next to it as .oec)	要写入的项目文件（默认：文件本身；归档：在其旁边另存为 .oec）
+Project files, project folders, split projects or archives to copy, separated by ';'	要复制的项目文件、项目文件夹、拆分项目或归档，以 ';' 分隔
 Project files, separated by ';'	项目文件，以 ';' 分隔
 Project folder, its .oecproj file or the index of a split project (.oecp)	项目文件夹、其 .oecproj 文件或拆分项目的索引（.oecp）
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	项目文件夹、其 .oecproj 文件或拆分项目的索引（.oecp）：其所有文件
@@ -315,8 +325,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	要设置的值（名称: 值；值为空时删除属性）
 Variant (default A): another variant of a macro of this name	变体（默认 A）：同名宏的另一个变体
 Vault user name (signs in)	Vault 用户名（用于登录）
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	副本包含的内容：full（默认）、without_reports、header（仅表头数据）或 interactive（表头数据和交互式页）
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	写入的内容：oec（项目文件）、oecproj（单独文件夹中的项目文件夹）、oecp（单独文件夹中的拆分项目）或 oecz（归档）；默认：按输出的扩展名
+Who creates the project (Created by)	项目的创建者 (创建者)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	计算项目模板在给定参数下的值（额定电流、设定范围、部件），无需新建项目
 Write the table as CSV to this file	将表格以 CSV 格式写入此文件
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	不写入任何内容：列出不是规范格式的文件，如有则失败
@@ -348,4 +360,5 @@ wire {} on page {}	页 {1} 上的导线 {0}
 {} is no project folder or split project	{} 不是项目文件夹或拆分项目
 {} is not a device of the circuit	{} 不是电路中的设备
 {} on page {}	页 {1} 上的 {0}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} 由旧版本写入：请用编辑器或命令行打开并保存一次，然后检查其文件
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} 由旧版本写入：请用编辑器或命令行打开并保存一次，然后运行 fmt

@@ -297,6 +297,16 @@ in the catalog (decided 2026-12-03):
 - `show_file` prints a file with every ID followed by its name; `find_device` finds a full tag's file and line.
 - A pre-commit hook (`openecraft-cli check --staged`, optionally `fmt`) that the editor installs when git is set up
   for a project ([3.29](../phase-3-project-file.md#3-29)) refuses a commit with broken files.
+- **Result (PR 7, second slice):** the check is the tool `check_files` (the name `check` runs the
+  engineering checks of a project), its logic `storage::file_check` in `openecraft-core`. It reads the files
+  themselves with the line of every value, so it also names what keeps a project from opening; only the IDs used
+  twice come from the project read from the files (`Project::object_ids`, as the verification counts them). The
+  references it follows are those whose target the files hold by ID: the section of a page and the enclosure or building level of its kind, the
+  structure rows of pages, report blocks, pre-planning and device names, the parent of a section, the panel items,
+  enclosures and building levels of the panel layout, the pages of the index, the records of the order files and
+  the page of a graphics file; baselines and revisions, copies of the project as it was, are left out, and a reference
+  into a file that does not parse is not followed. The parts and symbols of a project folder's library are only parsed. Schemas
+  (3.21) and the hook (3.29) are not part of it.
 
 **Conversion.** Every PR that raises `LAYOUT` reads the layout before it and writes the new one with the next save;
 the folder raises `FOLDER_LAYOUT` with it so an older build refuses the folder instead of reading it half. `.oec` and

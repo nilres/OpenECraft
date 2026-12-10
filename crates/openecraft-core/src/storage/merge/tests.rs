@@ -1145,7 +1145,7 @@ fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name
 
 #[test]
 fn a_merged_index_takes_the_format_its_standards_need() {
-    use crate::model::{FORMAT, NEWEST_FORMAT};
+    use crate::model::{FORMAT, STANDARDS_FORMAT};
     let frame = |name: &str| crate::model::frame::PlotFrame { name: name.into(), ..Default::default() };
     let mut base = demo_project();
     base.standards.libraries.entry("iec".into()).or_default().plot_frame.push(frame("A"));
@@ -1158,7 +1158,7 @@ fn a_merged_index_takes_the_format_its_standards_need() {
     assert_eq!(conflicts, ["project.oecp: project.standards"]);
     let merged = join(&files).unwrap().0;
     assert!(merged.standards.libraries.contains_key("nfpa"));
-    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(NEWEST_FORMAT));
+    assert_eq!(crate::storage::index_format(&files[INDEX]), Some(STANDARDS_FORMAT));
     // Both sides without standards: the older format stays.
     let plain = demo_project();
     let mut renamed = plain.clone();

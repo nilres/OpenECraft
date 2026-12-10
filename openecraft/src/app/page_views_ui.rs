@@ -40,7 +40,8 @@ impl App {
         id.and_then(|id| self.session.prj.pages.iter().find(|p| p.id == id)).map(structure::page_full_name).unwrap_or_default()
     }
 
-    fn page_id(&self) -> Option<u64> {
+    /// The id of the page worked in (None without pages).
+    pub(super) fn page_id(&self) -> Option<u64> {
         self.session.prj.pages.get(self.session.page).map(|p| p.id)
     }
 

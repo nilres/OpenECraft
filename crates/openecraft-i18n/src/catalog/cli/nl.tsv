@@ -1,6 +1,8 @@
 # English<TAB>Nederlands – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(alleen MCP-server)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Er is een merge, rebase of cherry-pick bezig: breek die eerst af (git merge --abort, git rebase --abort of git cherry-pick --abort) en voer dan resolve_client_clash uit
+A name is given to the copy of one project only	Een naam wordt alleen aan de kopie van één project gegeven
+A save of the project was stopped: the next open finishes it, check the files after that	Een opslag van het project is afgebroken: de volgende keer openen maakt hem af, controleer de bestanden daarna
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Er is een squash-merge, een revert of nog niet gemergede bestanden bezig: maak dat eerst ongedaan (git reset --merge of git revert --abort) en voer dan resolve_client_clash uit
 A template needs a name	Een sjabloon heeft een naam nodig
 Access token for changes	Toegangstoken voor wijzigingen
@@ -37,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Wijzigt het nummer van een artikel op de artikelserver
 Check scheme file (JSON)	Controleschemabestand (JSON)
 Check-in comment	Opmerking bij inchecken
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Controleert de bestanden van een projectmap of gesplitst project en noemt elk probleem met zijn bestand en regel: bestanden die geen geldige JSON zijn of beide kanten van een mergeconflict van git bevatten, ID's die misvormd zijn of twee keer gebruikt worden, sleutels die er meer dan eens staan, verwijzingen naar objecten die de bestanden niet hebben, ID's van een clientnummer zonder zijn bestand in data/clients/ en records in een ander bestand dan het bestand dat hun sleutel of ID noemt. Mislukt als die er zijn, met de problemen als JSON op de laatste regel
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Clientnummer {} is door twee werkkopieën genomen, van de computers {} en {}: breek de merge af, voer resolve_client_clash uit in een kopie van een van die twee branches en commit, merge dan opnieuw (een merge, geen rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access staat alleen voor een OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolomtoewijzing {veldcode: kolomnaam} (aanvulling op die van het profiel)
@@ -47,6 +50,7 @@ Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer):
 Convert the archive with convert_project first	Converteer het archief eerst met convert_project
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Converteert een project naar de huidige bestandsindeling of naar een andere opslagvorm: projectbestand, gesplitst project (een map voor versiebeheer) of archief
 Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopieert pagina's van een ander projectbestand met nieuwe ID's naar dit project, getekend volgens de norm van dit project: symbolen, artikelen, plotkaders, titelblokken, rapportschema's en lagen met dezelfde naam blijven die van dit project; alleen ontbrekende worden gekopieerd. Op structuur gekozen pagina's van de kastlay-out en van gebouwen worden overgeslagen
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopieert projecten naar een map, het volledige project of een deel ervan (scope); zonder files wordt het geopende project gekopieerd
 Creates a new project (optionally the demo project) and saves it if a path is given	Maakt een nieuw project (optioneel het demoproject) en slaat het op als een pad is opgegeven
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Maakt een catalogus op de artikelserver of wijzigt deze (ID, naam, fabrikant, versie, beschrijving)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Maakt of wijzigt een rapportblok (rapportpagina's die samen worden gegenereerd, bijv. één klemmenplan per klemmenstrook)
@@ -58,6 +62,7 @@ DWG file	DWG-bestand
 DXF file	DXF-bestand
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro of Other (standaard: op bestandsnaam)
 Date for the exchange log	Datum voor het uitwisselingslogboek
+Date of the project	Datum van het project
 Defines, changes or deletes a role of the parts server (administrators only)	Definieert, wijzigt of verwijdert een rol van de artikelserver (alleen beheerders)
 Delete the role	De rol verwijderen
 Deletes a catalog without parts from the parts server	Verwijdert een catalogus zonder artikelen van de artikelserver
@@ -93,6 +98,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Zoekt de Vault-items van de projectartikelen (op itemnummer of de eigenschap Part Number) en toont de wijzigingen van item-ID, revisie en levenscyclusstatus; met apply worden ze overgenomen
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Vindt de bestanden en regels van een apparaat: een volledige aanduiding zoals =PLANT+CAB1-K1, of een aanduiding zonder structuur zoals -K1 voor elk apparaat met die naam
 Folder id (default root)	Map-ID (standaard root)
+Folder the copies go into	Map waarin de kopieën komen
 Folder with project files	Map met projectbestanden
 Folder with project files (instead of a database; default: the current folder)	Map met projectbestanden (in plaats van een database; standaard: de huidige map)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulier: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (klem- en kabelschema's als tekening), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -104,6 +110,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	Git-revisie van de andere kant (standaard: de upstream-branch van de huidige)
 Give a device tag	Geef een apparaataanduiding op
 Give either template or path	Geef template of path op
+Give the folder the copies go into	Geef de map op waarin de kopieën komen
 Give the project (path) or its files (files)	Geef het project (path) of zijn bestanden (files) op
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Geeft een gebruiker of groep een rol voor een fabrikant (bereik) van de artikelserver, ontneemt met deny de rechten ervan, verwijdert met revoke toekenningen (alleen beheerders)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Te genereren groepen, jokertekens toegestaan (-X*, -W1); leeg: alle
@@ -136,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Geeft een lijst van de behuizingssystemen met hun standaardformaten, wanddikte, sokkel en of ze kunnen worden gekoppeld
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Toont de voorbeeldprojecten, van een eerste stroomkring tot een hele installatie, met de functies die elk laat zien
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Toont de mappen en bestanden van een Vault-map, of doorzoekt de bestandseigenschappen daaronder (of in de hele vault)
-Lists the macros of a macro library file with their kind, variants and placeholders	Toont de macro's van een macrobibliotheekbestand met hun soort, varianten en tijdelijke aanduidingen
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Toont de macro's van een macrobibliotheekbestand met hun itemnummer, soort, varianten en tijdelijke aanduidingen
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Toont de projectsjablonen (de meegeleverde en die van de sjablonenmap: --templates / OPENECRAFT_TEMPLATES) met hun parameters, formules en de pagina's die een voorwaarde weglaat
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Toont de schema's van lettercodes voor apparaataanduidingen (IEC 81346-2 en die van plug-ins) en dat van het project; met scheme kiest het het schema dat nieuwe apparaten krijgen en waarmee de controle de aanduidingen vergelijkt
 Lists the users of the parts server (administrators only)	Toont de gebruikers van de artikelserver (alleen beheerders)
@@ -154,6 +161,7 @@ Maximum number of hits (default 50)	Maximaal aantal resultaten (standaard 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Voegt twee versies van een bestand van een gesplitst project record voor record samen (het merge-stuurprogramma van git): het resultaat vervangt het bestand van deze kant; waar beide kanten verschillen, blijven de waarden ervan staan en mislukt de opdracht
 Name of a built-in template (list_structure_templates)	Naam van een ingebouwde sjabloon (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Naam van een sjabloon (list_project_templates) of een sjabloonbestand
+Name of the copy and its file (one project only), without the characters file systems refuse	Naam van de kopie en het bestand ervan (slechts één project), zonder de tekens die bestandssystemen weigeren
 Name of the importer (default: chosen by the extension)	Naam van de importeerder (standaard: gekozen op basis van de extensie)
 Name of the knowledge vault (default Vault)	Naam van de knowledge vault (standaard Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Naam van het te kiezen schema; none = de letters van de symbolen, ongecontroleerd
@@ -211,6 +219,7 @@ Password of the Vault user	Wachtwoord van de Vault-gebruiker
 Password of the user	Wachtwoord van de gebruiker
 Path of the file in the project (%P of git): its name says how it is merged	Pad van het bestand in het project (%P van git): de naam bepaalt hoe het wordt samengevoegd
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Speelt stappen af op de simulatie van het geopende project en retourneert wat ze opleverden en de toestand daarna. De eerste aanroep start de simulatie in rust, elke volgende gaat verder waar de vorige eindigde; wijzigingen van het project worden zichtbaar wanneer de simulatie opnieuw start
+Problems in the files of the project ({}):\n{}	Problemen in de bestanden van het project ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Producthoofdgroep: Electrical, Fluid, Mechanics of Process
 Profile whose column mapping is used	Profiel waarvan de kolomtoewijzing wordt gebruikt
 Project database file (JSON)	Projectdatabasebestand (JSON)
@@ -219,6 +228,7 @@ Project file (.oec), project folder (.oecproj), index of a split project (.oecp)
 Project file that gets the pages	Projectbestand dat de pagina's ontvangt
 Project file to copy from	Projectbestand waaruit gekopieerd wordt
 Project file to write (default: the file itself; archives: next to it as .oec)	Te schrijven projectbestand (standaard: het bestand zelf; archieven: ernaast als .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Projectbestanden, projectmappen, gesplitste projecten of archieven om te kopiëren, gescheiden door ';'
 Project files, separated by ';'	Projectbestanden, gescheiden door ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projectmap, het .oecproj-bestand ervan of de index van een gesplitst project (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projectmap, het .oecproj-bestand ervan of de index van een gesplitst project (.oecp): al zijn bestanden
@@ -332,8 +342,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	In te stellen waarden (naam: waarde; een lege waarde verwijdert een eigenschap)
 Variant (default A): another variant of a macro of this name	Variant (standaard A): een andere variant van een macro met deze naam
 Vault user name (signs in)	Vault-gebruikersnaam (meldt aan)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Wat de kopie bevat: full (standaard), without_reports, header (alleen kopgegevens) of interactive (kopgegevens en interactieve pagina's)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Wat er wordt geschreven: oec (projectbestand), oecproj (projectmap in een eigen map), oecp (gesplitst project in een eigen map) of oecz (archief); standaard: volgens de extensie van de uitvoer
+Who creates the project (Created by)	Wie het project maakt (Gemaakt door)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Berekent de waarden van een projectsjabloon voor de opgegeven parameters (nominale stroom, instelbereiken, artikelen) zonder een project te starten
 Write the table as CSV to this file	De tabel als CSV naar dit bestand schrijven
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Schrijft niets: somt de bestanden op die niet in de canonieke vorm zijn en mislukt als er zijn
@@ -366,5 +378,6 @@ wire {} on page {}	draad {} op pagina {}
 {} is no project folder or split project	{} is geen projectmap en geen gesplitst project
 {} is not a device of the circuit	{} is geen apparaat van de schakeling
 {} on page {}	{} op pagina {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel, sla het één keer op en controleer daarna de bestanden
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} is geschreven door een oudere versie: open het met de editor of de opdrachtregel en sla het eenmaal op, voer daarna fmt uit
 {}: {} conflicts, the values of this side were kept: {}	{}: {} conflicten, de waarden van deze kant zijn behouden: {}

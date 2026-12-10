@@ -186,6 +186,17 @@ impl History {
         self.record();
     }
 
+    /// Joins the newest undo step into the one before it, so that undo takes both back at once: a change that follows
+    /// from the last one and was made a typed step of its own (pages of report blocks that follow a command). Nothing to
+    /// join without two steps.
+    pub fn join_last(&mut self) {
+        if self.engine.undo_steps(self.client) > 1 {
+            self.engine.join_last(self.client);
+            // The state between the two steps is one no undo reaches any more.
+            self.undo.pop();
+        }
+    }
+
     fn new_state(&mut self) -> u64 {
         self.next_state += 1;
         self.next_state - 1

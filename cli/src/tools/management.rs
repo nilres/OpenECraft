@@ -4,6 +4,7 @@
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_core::archive::{self, ArchiveOptions, ARCHIVE_EXT};
+use openecraft_core::project_copy;
 use openecraft_core::projects::{self, Batch, Database, Entry};
 use openecraft_core::storage::{merge, INDEX_EXT};
 use openecraft_core::store::{layout, is_split_index, FolderStore, ProjectFolder, ProjectFolderStore};
@@ -54,6 +55,18 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: batch_project_properties,
+    },
+    Tool {
+        name: "copy_project",
+        help: tr_const!("Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied"),
+        params: &[
+            param("folder", Kind::Str, tr_const!("Folder the copies go into")),
+            optional("files", Kind::Str, tr_const!("Project files, project folders, split projects or archives to copy, separated by ';'")),
+            optional("scope", Kind::Str, tr_const!("What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)")),
+            optional("name", Kind::Str, tr_const!("Name of the copy and its file (one project only), without the characters file systems refuse")),
+        ],
+        needs_project: false,
+        run: copy_project,
     },
     Tool {
         name: "archive_project",
@@ -250,6 +263,48 @@ fn batch_project_properties(_: &mut Session, a: &Args) -> Result<Value, String> 
                 out.push(item);
             }
         }
+    }
+    Ok(json!(out))
+}
+
+fn copy_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let folder = a.req("folder").trim();
+    if folder.is_empty() {
+        return Err(tr("Give the folder the copies go into").into());
+    }
+    let to = Path::new(folder);
+    // Empty values, as MCP clients send for those not given, are none.
+    let given = |key: &str| a.str(key).filter(|v| !v.trim().is_empty());
+    let scope = project_copy::Scope::parse(given("scope").unwrap_or("full"))?;
+    let name = given("name");
+    let files: Vec<PathBuf> = a.str("files").unwrap_or_default().split(';').map(str::trim).filter(|f| !f.is_empty()).map(PathBuf::from).collect();
+    if files.len() > 1 && name.is_some() {
+        return Err(tr("A name is given to the copy of one project only").into());
+    }
+    // The copy of an archive with a PDF gets a PDF again.
+    let opts = ArchiveOptions { date: today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
+    let reports: Vec<_> = s.plugins.reports().cloned().collect();
+    if files.is_empty() {
+        // The open project as it is now, unsaved changes included; an open archive is
+        // copied as an archive; without a file it is named after the project.
+        let prj = s.project()?;
+        let src = s.path.clone().or_else(|| s.archive.clone()).unwrap_or_else(|| PathBuf::from(projects::file_name(&prj.info.name, layout::EXT)));
+        let bytes = s.archive.as_deref().filter(|a| *a == src).and_then(|a| std::fs::read(a).ok()).filter(|b| archive::is_archive(b));
+        let copy = project_copy::copy(prj, scope);
+        let pages = copy.pages.len();
+        let original = project_copy::Original { path: &src, archive: bytes.as_deref() };
+        let path = project_copy::write_copy(copy, &original, scope, to, name, &opts, &reports)?;
+        return Ok(json!([{ "file": path.display().to_string(), "scope": scope.key(), "pages": pages }]));
+    }
+    let mut out = Vec::new();
+    for file in files {
+        // A project folder or split project by the folder it is in.
+        let file = if file.is_dir() { projects::dropped_project(&file, |_| false).unwrap_or(file) } else { file };
+        let item = match project_copy::copy_into(&file, to, scope, name, &opts, &reports) {
+            Ok(path) => json!({ "from": file.display().to_string(), "file": path.display().to_string(), "scope": scope.key() }),
+            Err(e) => json!({ "from": file.display().to_string(), "error": e }),
+        };
+        out.push(item);
     }
     Ok(json!(out))
 }

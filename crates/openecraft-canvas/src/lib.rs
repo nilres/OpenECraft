@@ -9,9 +9,11 @@
 
 #![cfg_attr(not(test), warn(clippy::too_many_lines))]
 
+pub mod coords;
 pub mod editor;
 pub mod handles;
 pub mod jobs;
+pub mod page_grid;
 pub mod panel_ui;
 #[cfg(test)]
 mod raster;
