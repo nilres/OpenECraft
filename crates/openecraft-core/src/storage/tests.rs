@@ -260,7 +260,7 @@ fn the_standards_of_a_project_are_kept_in_the_index() {
     // In the index (no new layout), in the format older builds refuse: they would draw
     // General's items instead.
     assert!(text(&files, INDEX).contains("\"standards\"") && text(&files, INDEX).contains("\"iec\""));
-    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::NEWEST_FORMAT)));
+    assert!(text(&files, INDEX).contains(&format!("\"format\": {},", crate::model::STANDARDS_FORMAT)));
     let (back, _) = join(&files).unwrap();
     assert!(back == prj);
     assert_eq!(back.resolve("plot_frame", "Client").unwrap().standard, "general");
@@ -1109,4 +1109,17 @@ fn a_client_file_with_conflict_markers_names_the_clash_command() {
     files.insert(client.clone(), b"<<<<<<< HEAD\n{}\n=======\n{}\n>>>>>>> theirs\n".to_vec());
     let err = join(&files).unwrap_err();
     assert!(err.contains(&client) && err.contains("resolve_client_clash") && !err.contains("--ours"), "{err}");
+}
+
+#[test]
+fn foreign_keys_are_kept_in_the_index() {
+    assert!(!text(&split(&demo_project()).unwrap(), INDEX).contains("foreign_keys"), "nothing is written without keys");
+    let mut prj = demo_project();
+    let page = prj.pages[0].id;
+    prj.foreign_keys.put("eplan", "P1", Some(page));
+    prj.foreign_keys.put("erp", "4711", Some(page));
+    let files = split(&prj).unwrap();
+    assert!(text(&files, INDEX).contains("\"foreign_keys\""));
+    let (back, _) = join(&files).unwrap();
+    assert_eq!(back.foreign_keys, prj.foreign_keys);
 }

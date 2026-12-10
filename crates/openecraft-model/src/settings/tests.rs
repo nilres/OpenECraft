@@ -119,3 +119,38 @@ fn the_full_key_wins_over_the_short_name_with_a_note() {
     assert_eq!(read, values(&[(WARN_MOVED, "false")]));
     assert_eq!(notes.len(), 1);
 }
+
+#[test]
+fn the_start_settings_are_read_from_a_level_file() {
+    let (read, notes) = parse(r#"{ "reopen_last_project": true, "project.reopen_last_page": "yes" }"#).unwrap();
+    assert_eq!(read, values(&[(REOPEN_PAGE, "true"), (REOPEN_PROJECT, "true")]));
+    assert!(notes.is_empty(), "{notes:?}");
+    let user = Levels { user: read, ..Default::default() };
+    with_levels(user, || {
+        assert_eq!(outer(REOPEN_PROJECT), Some(("true".to_string(), SettingLevel::User)));
+        assert_eq!(outer(REOPEN_PAGE).map(|v| v.1), Some(SettingLevel::User));
+    });
+    assert_eq!(parse(r#"{ "reopen_last_page": "maybe" }"#).unwrap().1.len(), 1);
+}
+
+#[test]
+fn the_start_settings_are_refused_at_the_project_level() {
+    let mut prj = Project::default();
+    for key in [REOPEN_PROJECT, "reopen_last_page"] {
+        let e = set(&mut prj, key, "true").unwrap_err();
+        assert!(e.contains("set_setting_level") && e.contains("On startup"), "{e}");
+    }
+    // The Properties pane, key pickers and placeholders do not offer them for the project.
+    let keys = crate::properties::keys_of(&prj, &Object::Project, false, false);
+    assert!(!keys.iter().any(|(k, _)| machine_only(k)), "machine-only keys listed");
+    assert!(keys.iter().any(|(k, _)| k == WARN_MOVED), "the other settings stay");
+    // Removing is no value either way; the project lists none of them.
+    assert!(reset(&mut prj, REOPEN_PROJECT).is_ok());
+    assert!(!project_values(&prj).contains_key(REOPEN_PROJECT));
+    // Only the levels of this computer give them a value.
+    let user = Levels { user: values(&[(REOPEN_PROJECT, "true")]), ..Default::default() };
+    with_levels(user, || {
+        assert_eq!(resolve(&prj, REOPEN_PROJECT), ("true".to_string(), SettingLevel::User));
+        assert!(machine_only(REOPEN_PAGE) && !machine_only(WARN_MOVED));
+    });
+}

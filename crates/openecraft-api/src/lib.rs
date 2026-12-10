@@ -19,7 +19,8 @@ pub mod params {
 }
 
 pub use host::{run_checks, run_checks_in, run_checks_until, Loaded, Origin, Plugins, PLUGIN_PATH_VAR, START_REVISION};
-pub use openecraft_core::ext::{title, Check, Command, Effect, Export, Exporter, Imported, Importer, LetterScheme, Prompt, Reads, Registry, Report, Scope};
+pub use openecraft_core::ext::{title, Check, Command, Effect, Export, Exported, Exporter, Imported, Importer, LetterScheme, Prompt, Reads, Registry, Report, Scope};
+pub use openecraft_core::charset::{Changed, Charset};
 pub use openecraft_core::engine::Ctx;
 pub use openecraft_core::simulation::models::{Declared as DeclaredDeviceModel, Model as DeviceModel};
 pub use openecraft_core::table::Table;

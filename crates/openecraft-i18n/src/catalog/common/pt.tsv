@@ -31,6 +31,7 @@ Angle	Ângulo
 Apply	Aplicar
 Approve	Aprovar
 Approvers	Aprovadores
+Area	Área
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Como em todo site, o servidor que entrega esta página recebe o endereço IP do seu dispositivo para poder responder.
 Aspect	Aspecto
 At rest	Em repouso
@@ -68,7 +69,7 @@ Cannot write {}: {}	Não é possível gravar {}: {}
 Catalog	Catálogo
 Catalog id	ID do catálogo
 Category	Categoria
-Category, e.g. Motors	Categoria, p. ex. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categoria; \" / \" separa seus níveis, ex.: Motores / Estrela-triângulo
 Centre point	Centro
 Centred	Centralizado
 Certificates	Certificados
@@ -145,6 +146,7 @@ DXF drawing	Desenho DXF
 Dark	Escuro
 Data portal	Portal de dados
 Data type	Tipo de dados
+Datasheet	Folha de dados
 Date	Data
 Default value	Valor padrão
 Degree of protection	Grau de proteção
@@ -190,6 +192,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Resistência do eletrodo de aterramento RA (Ω)
 Edit	Editar
 Editor	Editor
+Electrical engineering	Engenharia elétrica
 Electrical separation	Separação elétrica
 Electro-fluid cross reference	Referência cruzada eletrofluídica
 Email	E-mail
@@ -415,6 +418,7 @@ No protection {}	Nenhuma proteção {}
 No protective measure of its own	Sem medida de proteção própria
 No report block named {}	Nenhum bloco de relatório chamado {}
 No report block {}	Nenhum bloco de relatório {}
+No routed wire {} – {}	Nenhum fio roteado {} – {}
 No rule {}	Nenhuma regra {}
 No scenario named {}	Nenhum cenário chamado {}
 No segment {}	Nenhum segmento {}
@@ -422,11 +426,13 @@ No station {}	Nenhuma estação {}
 No such PV array	Sistema fotovoltaico inexistente
 No such building	Edifício inexistente
 No such level	Pavimento inexistente
+No such object: {}	Objeto inexistente: {}
 No such page	Página inexistente
 No such roof	Telhado inexistente
 No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
+No title block named {}	Nenhum selo chamado {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
 No user defined property {}	Nenhuma propriedade definida pelo usuário {}
 No wire with id {}	Nenhum fio com o ID {}
@@ -461,6 +467,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Pressão de operação
 Option {}: {} is not one of its choices	Opção {}: {} não é uma de suas opções
 Order number	Número de pedido
+Orientation	Orientação
 Other	Outro
 Other aspect	Outro aspecto
 Outer diameter	Diâmetro externo
@@ -483,6 +490,7 @@ Packaging quantity	Quantidade por embalagem
 Page	Página
 Page description	Descrição da página
 Page name as shown by list_pages	Nome da página conforme exibido por list_pages
+Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
 Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
 Page names, separated by ','	Nomes de página, separados por ','
 Page properties	Propriedades da página
@@ -673,6 +681,7 @@ Short-circuit current	Corrente de curto-circuito
 Short-circuit voltage	Tensão de curto-circuito
 Show history	Mostrar histórico
 Show the logos of the catalogs	Mostrar os logotipos dos catálogos
+Show the page that was open last in the reopened project	Mostrar a página aberta por último no projeto reaberto
 Show the row after the column	Mostrar a linha após a coluna
 Side	Lado
 Sign in	Entrar
@@ -809,6 +818,7 @@ User name	Nome de usuário
 Users	Usuários
 VAT ID	Número de IVA
 Value	Valor
+Variant	Variante
 Variant of the macro (default: its first)	Variante da macro (padrão: a primeira)
 Version	Versão
 Viewer	Visualizador

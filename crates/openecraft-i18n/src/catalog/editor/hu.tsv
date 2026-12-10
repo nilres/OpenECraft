@@ -8,6 +8,7 @@
 (empty)	(üres)
 (included)	(tartalmazza)
 (no cable highlighted)	(nincs kiemelt kábel)
+(no category)	(nincs kategória)
 (no part)	(nincs alkatrész)
 (none)	(nincs)
 (project default)	(projekt alapértelmezése)
@@ -17,6 +18,7 @@
 (standard columns)	(szabványos oszlopok)
 (top level)	(legfelső szint)
 (whole project)	(teljes projekt)
+(your grid size)	(az Ön rácsmérete)
 * (all)	* (mind)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = egyetlen érték; egyébként [1] … [n] értékek
@@ -73,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Mappa oldalanként, készülékenként és cikkenként egy kis fájllal egyetlen projektfájl helyett, verziókezeléshez, például githez
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Az ajtó mögötti keret, amely a zsanérjain kifordul: kattintson a 3D nézetben a szekrényre (vagy a megjelenített felületre) a behelyezéséhez, majd a fogantyúk húzásával mozgassa
 A further view of the model beside the others, at the same scale	A modell egy további nézete a többi mellett, azonos léptékben
+A grid size the page keeps as its own; (your grid size): the page uses yours	Az oldal által sajátként megtartott rácsméret; (az Ön rácsmérete): az oldal az Önét használja
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Nagy szöveg minden oldalon keresztben, pl. TERVEZET, amíg egy revízió készül; a szövegek helyőrzőket fogadnak, üres: nincs bélyegző.
 A level on top of the highest one	Egy szint a legfelső fölé
 A local file opens locally, a server project is opened on the project server again	A helyi fájl helyben nyílik meg, a kiszolgálóprojekt újra a projektkiszolgálón nyílik meg
@@ -276,6 +279,8 @@ Back-up up to (kA)	Tartalékvédelem eddig (kA)
 Background	Háttér
 Ballast	Ballaszt
 Ballast per module	Ballaszt modulonként
+Base point: page origin	Bázispont: a lap origója
+Base point: {} / {} mm	Bázispont: {} / {} mm
 Baseline {}	{} alapállapot
 Baseline {} created	A(z) {} alapállapot létrehozva
 Baseline {} {}	{} {} alapállapot
@@ -424,8 +429,10 @@ Click on the 4 mm grid	Kattintson a 4 mm-es rácsra
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Kattintson a szerelőlapra, egy falra, a tetőre vagy a szekrény fenekére
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Kattintson a szerelőlapra, egy falra, a tetőre vagy a fenékre: a szerelősík elé kerül · Esc: befejezés · húzás: körbeforgatás · görgő: nagyítás
 Click on the wall: the part goes there at its mounting height	Kattintson a falra: az alkatrész ott a szerelési magasságába kerül
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Kattintson vagy írja be a bázispontot, amelyhez a koordináták viszonyulnak (beírt x y a jelenlegi bázisponttól, !x y a lapon) · Esc a megszakításhoz
 Click or window: add to the selection or take out of it	Kattintás vagy ablak: hozzáadás a kijelöléshez vagy kivétel belőle
 Click start and end point	Kattintson a kezdő- és a végpontra
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Kattintson a körcikk középpontjára, kezdőpontjára és végpontjára (az óramutatóval ellentétesen) · Esc vagy jobb kattintás a befejezéshez
 Click the corners of a machine or building, double-click to finish	Kattintson egy gép vagy épület sarkaira, a befejezéshez kattintson duplán
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Kattintson a telekhatár sarkaira · az elsőre kattintás, dupla kattintás vagy Enter: lezárás · Backspace: vissza · Esc: befejezés
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Kattintson a belső falak végeire; minden kattintás a következőt kezdi, a fal közelében lévő végek a falhoz illeszkednek. Esc, Enter vagy dupla kattintás befejezi a láncot, újabb Esc az eszközt.
@@ -540,6 +547,8 @@ Control point {} of {} moved: routing again…	{}. támpont ({}) áthelyezve: ú
 Control points: {}	Támpontok: {}
 Cooling estimate (IEC 60890)	Hűtési becslés (IEC 60890)
 Coordinate reference system	Koordináta-rendszer
+Coordinates	Koordináták
+Coordinates in grid units	Koordináták rácsegységben
 Copied project folder	Másolt projektmappa
 Copied the project to {}	A projekt átmásolva ide: {}
 Copies	Másolatok
@@ -870,6 +879,8 @@ Enclosures, devices to place and placed devices	Szekrények, elhelyezendő és e
 End	Vég
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Végbakok és zárófedelek a sorkapocs-alkatrészek műszaki adataiból (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Adjon meg egy felhasználónevet: a többi felhasználó ezt látja az Ön zárolásain.
+Enter coordinates	Koordináták megadása
+Enter coordinates…	Koordináták megadása…
 Entry	Bejegyzés
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Becsült léghőmérséklet a szerelőlap előtt (a készülékek veszteségi teljesítménye, klíma)
@@ -976,6 +987,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Hőmérsékleti adatok nélküli alkatrészekhez (Max temperature, Operating temperature); 0: nincs ellenőrzés
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Az EPLAN alkatrészkezelésbe való importáláshoz (P_ARTICLE_* attribútumok, en_US nyelvű szövegek)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Kereszthivatkozások formátuma, a céloldal struktúrája, megszakítási pontok, érintkezőtükrök
 Format…	Formátum…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	A kábelköteg méretarányos szögestábla-rajza az elágazási hosszakkal és a csatlakozók érintkezőtű-táblázataival
@@ -999,6 +1011,7 @@ Freeze page	Oldal rögzítése
 Freeze page: cross references and jumps from the navigators open their target in a second page	Oldal rögzítése: a kereszthivatkozások és a navigátorokból induló ugrások egy második oldalon nyitják meg a céljukat
 Freeze route	Nyomvonal rögzítése
 From / to	Forrás / cél
+From a region that contains it	Az őt tartalmazó tartományból
 From a template file…	Sablonfájlból…
 From row to row; 0: free of shade in winter	Sortól sorig; 0: télen árnyékmentes
 From the 3D routing	A 3D-nyomvonalból
@@ -1046,6 +1059,8 @@ Go back to before this request: the project and the chat	Visszatérés a kérés
 Go on working locally; Save saves to a local file	Munka folytatása helyben; a Mentés helyi fájlba ment
 Go to page	Ugrás az oldalra
 Goes back by itself while nothing moves it forward	Magától visszatér, amíg semmi sem mozgatja előre
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Visszatér az előző nézethez: az illesztés, egy másik oldalra vagy elemre ugrás, illetve a nagyítás és mozgatás előtti oldal és nagyítás
+Goes forward to the view left by View back	Az Előző nézet által elhagyott nézetre lép
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Az összes nyitott panel közül a következőre lép: mások mögötti lapok, lebegő panelek, saját ablakban lévő panelek és szélre elrejtett panelek
 Graphic line	Grafikus vonal
 Graphic rectangle	Grafikus téglalap
@@ -1056,6 +1071,7 @@ Greatest distance of the roof hooks along a rail	A tetőkampók legnagyobb távo
 Grid	Rács
 Grid north	Hálózati észak
 Grid size	Rácsméret
+Grid size ({} mm)	Rácsméret ({} mm)
 Grid {} mm	Rács {} mm
 Group as assembly	Csoportosítás szerelvényként
 Group column	Csoportosító oszlop
@@ -1175,6 +1191,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	A projektben
 In the structure of the current page	Az aktuális oldal struktúrájában
 Include manually set numbers	Kézzel megadott számok bevonása
+Increment	Lépésköz
 Index	Index
 Indices	Indexek
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Első ellenőrzés (IEC 60364-6, DIN VDE 0100-600): a kapcsolási rajzból kitöltve, az eredmények itt rögzítve
@@ -1234,6 +1251,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Kö
 K, Q, MM …	K, Q, MM …
 Keep	Megtartás
 Keep connections	Kapcsolatok megtartása
+Keep on this page	Megtartás ezen az oldalon
 Keep sub-pages (3.a, 3.1) with the page before	Az aloldalak (3.a, 3.1) az előző oldalnál maradnak
 Keep the degree of protection	A védettségi fokozat megtartása
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	A kulcs megőrzése a rendszer hitelesítőadat-tárolójában; különben a szerkesztő bezárásáig érvényes
@@ -1441,6 +1459,10 @@ Move right	Mozgatás jobbra
 Move right in the 3D view (held)	Jobbra a 3D nézetben (nyomva tartva)
 Move selection by	Kijelölés mozgatása ennyivel
 Move selection by…	Kijelölés mozgatása…
+Move selection down by one increment	Kijelölés mozgatása egy lépésközzel lefelé
+Move selection left by one increment	Kijelölés mozgatása egy lépésközzel balra
+Move selection right by one increment	Kijelölés mozgatása egy lépésközzel jobbra
+Move selection up by one increment	Kijelölés mozgatása egy lépésközzel felfelé
 Move the devices of this page into the new structure	Az oldal készülékeinek áthelyezése az új struktúrába
 Move to section	Áthelyezés szakaszba
 Move to window	Áthelyezés ablakba
@@ -1605,7 +1627,7 @@ Node	Csomópont
 None – draw it with the redline / greenline tools of the toolbar.	Nincs – rajzolja meg az eszköztár redline / greenline eszközeivel.
 None – editing a page or the project data locks it.	Nincs – egy oldal vagy a projektadatok szerkesztése zárolja azokat.
 Not a page template file: {}	Nem oldalsablonfájl: {}
-Not a point: type x y, @dx dy or @length<angle	Nem pont: írja be: x y, @dx dy vagy @hossz<szög
+Not a point: type x y, @dx dy, @length<angle or !x y	Nem pont: írja be: x y, @dx dy, @hossz<szög vagy !x y
 Not a symbol library: {}	Nem szimbólumkönyvtár: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Nem módosult, a zárolást elutasították: {}. Az Ön változata megmarad a Projektszerver panelen.
 Not changed: {}	Nem módosult: {}
@@ -1734,7 +1756,6 @@ Options	Opciók
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Ordinary cable	Normál kábel
-Orientation	Tájolás
 Origin	Eredet
 Origin of the plant	A létesítmény origója
 Origin x	Eredet x
@@ -1848,6 +1869,7 @@ Pause	Szünet
 Peak power	Csúcsteljesítmény
 Pick a part in the list.	Válasszon alkatrészt a listából.
 Picture of	Kép forrása
+Pie of a circle: centre, start point and end point	Körcikk: középpont, kezdőpont és végpont
 Pin to the top of the list	Rögzítés a lista tetején
 Pin-out	Lábkiosztás
 Pipe run	Csővezeték-nyomvonal
@@ -1918,6 +1940,9 @@ Portrait	Álló
 Position X {} mm, Y {} mm	Pozíció: X {} mm, Y {} mm
 Position in the parts list	Pozíció az alkatrészlistában
 Position of the cursor	A kurzor helyzete
+Position of the cursor from the base point	A kurzor helyzete a bázisponttól
+Position of the cursor from the base point, in steps of the grid ({} mm)	A kurzor helyzete a bázisponttól, rácslépésekben ({} mm)
+Position of the cursor in steps of the grid ({} mm)	A kurzor helyzete rácslépésekben ({} mm)
 Position of the device tag (instead of the tag block)	A készülékazonosító pozíciója (az azonosítóblokk helyett)
 Position of the label (terminal number, address …)	A felirat pozíciója (sorkapocsszám, cím …)
 Position: {} %	Pozíció: {} %
@@ -2126,6 +2151,7 @@ Reservations	Foglalások
 Reserve per cable end	Ráhagyás kábelvégenként
 Reset	Alaphelyzet
 Reset all to the defaults	Az összes visszaállítása alapértelmezésre
+Reset base point	Bázispont visszaállítása
 Reset pane layout	A panelek elrendezésének visszaállítása
 Reset the ribbon	A menüszalag visszaállítása
 Reset to automatic placement	Automatikus elhelyezés visszaállítása
@@ -2298,6 +2324,7 @@ Section properties	Szakasz tulajdonságai
 Section properties…	Szakasz tulajdonságai…
 Section {} is now section {}	A(z) {} szakasz most a(z) {} szakasz
 Section, exploded view and dimensions below belong to view 1.	Az alábbi metszet, robbantott nézet és méretek az 1. nézethez tartoznak.
+Sector	Körcikk
 See-through PV modules	Átlátszó PV modulok
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	A csatlakozó felületek felől nézve; a színek a lábakon lévő vezetékek és kábelerek színei.
 Segment {}	{} szegmens
@@ -2340,6 +2367,7 @@ Server project properties	A szerverprojekt tulajdonságai
 Server type	Szervertípus
 Servers	Kiszolgálók
 Service space in front	Szervizterület elöl
+Set base point	Bázispont beállítása
 Set by hand	Kézi beállítás
 Set the cable lengths to the planned cut lengths	A kábelhosszak beállítása a tervezett vágási hosszakra
 Set value	Érték beállítása
@@ -2464,6 +2492,7 @@ Stairs	Lépcsők
 Stamp	Bélyegző
 Standard form of the report	A kimutatás szabványos űrlapja
 Standard size	Szabványos méret
+Standard symbols	Szabványos szimbólumok
 Standard workspaces	Alapértelmezett munkaterületek
 Standoff height	Távtartó magassága
 Star a command in Plugin commands to pin it here	Jelöljön meg egy parancsot csillaggal a Bővítményparancsok ablakban, hogy ide kerüljön
@@ -2517,6 +2546,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	A szekrényajtó kinyitása vagy becsukása (az ajtón lévő készülékek és vezetékeik vele mozognak); a szög a jobb kattintás menüjében van
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	A lengőkeretek kifordítása a nyitott szekrényből vagy vissza: ami a keretre van szerelve, vele fordul, vezetékei a zsanérig
 Switch off the check \"{}\"	A(z) \"{}\" ellenőrzés kikapcsolása
+Switched off for this installation ({})	Ennél a telepítésnél kikapcsolva ({})
 Switched off on this computer ({})	Ezen a számítógépen kikapcsolva ({})
 Switches	Kapcsolók
 Switches the options with a condition by the configurator options	A feltétellel rendelkező opciókat a konfigurátoropciók szerint kapcsolja
@@ -2598,6 +2628,7 @@ The check warns about cable ducts filled above this level	Az ellenőrzés figyel
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Az ellenőrzések betartják az osztályok közötti távolságokat, és az Elrendezési ellenőrzésekben beállítottak szerint engedik az osztályok átfedését
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	Az összes bővítmény parancsai bővítményenként, kereséssel; a csillag a Bővítmények lapra tűzi a parancsot
 The comment or markup is no longer in the project	A megjegyzés vagy a jelölés már nincs a projektben
+The coordinates start from the page origin again	A koordináták ismét a lap origójától indulnak
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	A másolat a projektszerveren mentett állapotból készül. Azok a módosítások, amelyeket más felhasználók még nem mentettek, nem részei. A munkamenetek, zárolások és hozzáférési jogok nem másolódnak; az eredeti változatlan marad.
 The crossed wires get free cores of the cable in order	A keresztezett vezetékek sorban megkapják a kábel szabad ereit
 The current page belongs to option {}.	Az aktuális oldal a(z) {} opcióhoz tartozik.
@@ -2622,6 +2653,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	A f
 The format is empty: add its first part.	A formátum üres: adja hozzá az első részét.
 The horizontal wire	A vízszintes vezeték
 The input reads its connection again, the output follows the program	A bemenet ismét a csatlakozását olvassa, a kimenet a programot követi
+The installation file {} could not be read and switches nothing	A(z) {} telepítési fájl nem olvasható, és semmit sem kapcsol
+The installation file {} has a value of update_check OpenECraft does not know: {}	A(z) {} telepítési fájlban az update_check értéke olyan, amelyet az OpenECraft nem ismer: {}
+The installation file {} has settings OpenECraft does not know: {}	A(z) {} telepítési fájlban olyan beállítások vannak, amelyeket az OpenECraft nem ismer: {}
 The items are selected and moved together	Az elemek kijelölése és mozgatása együtt történik
 The items selected on the page go along with the request	Az oldalon kijelölt elemek a kéréssel együtt mennek
 The key {} cannot be written in a format.	A(z) {} kulcs nem írható formátumba.
@@ -2651,18 +2685,22 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	A(z) {} név kétszer szerepel: nevezze át az egyiket
 The names of its pages follow	Oldalainak neve is változik
 The new features of every version of OpenECraft, one page per version	Az OpenECraft minden verziójának új funkciói, verziónként egy oldal
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	A következő kattintás vagy beírt pont lesz ennek a lapnak a bázispontja: az állapotsor ehhez képest mutatja a koordinátákat, a beírt x y innen indul; !x y a lap egy pontját adja meg
 The object has changed in the meantime	Az objektum közben megváltozott
 The open project already has your version	A megnyitott projekt már az Ön változatát tartalmazza
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	A megnyitott projektben olyan módosítások vannak, amelyek még nincsenek mentve a projektszerverre. A program megkérdezi, hogy előbb mentse-e őket; csak a mentett módosítások részei a másolatnak.
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	A megnyitott projekt ennek a projektnek a helyi helyreállítási másolata. Módosításai nincsenek a projektszerveren, és nem részei a másolatnak.
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	A megnyitott projekt helyi helyreállítási másolat. A módosításai nincsenek mentve a projektkiszolgálón; mielőtt a megosztott projekt megnyílik, eldöntheti, hogy helyben menti vagy elveti őket.
 The page has changed	Az oldal megváltozott
+The page keeps this grid size; the other pages use yours	Az oldal megtartja ezt a rácsméretet; a többi oldal az Önét használja
 The page name gets the section number	Az oldal neve megkapja a szakasz számát
 The page shown goes along with the request	A megjelenített oldal a kéréssel együtt megy
 The page type, plot frame, title block, structure, description and the whole content are saved.	Az oldal típusa, rajzkerete, szövegmezője, struktúrája, leírása és teljes tartalma mentésre kerül.
 The pages are already in the order of their designation	Az oldalak már a jelölésük sorrendjében vannak
 The pages it generated stay	Az általa generált oldalak megmaradnak
 The pages, page templates, plot frames and page types that chose it get the default	Az azt választó oldalak, oldalsablonok, rajzkeretek és oldaltípusok az alapértelmezést kapják
+The part of the placed symbol could not be assigned.	Az elhelyezett szimbólum alkatrészét nem sikerült hozzárendelni.
+The part picture is no longer in the symbol	Az alkatrész képe már nincs a szimbólumban
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Az alkatrész-adatbázis minden projekt számára közös. Az alkatrészek akkor kerülnek be egy projektbe, amikor egy készülékhez rendelik őket.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	A mező műanyag burkolata; nélküle látszik a keret, a sínek és a mögötte lévő huzalozás
 The plastic covers of all panels of the field grid of this enclosure	A szekrény mezőrácsa összes mezőjének műanyag burkolata
@@ -2721,6 +2759,9 @@ The side of {} is open	{} oldala nyitott
 The standard {} has a template of this name: choose another name	A(z) {} szabványban van ilyen nevű sablon: válasszon másik nevet
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	A mentés állapota az állapotsorban és a Projektszerver panelen látható: mentve, még nincs mentve, mentés folyamatban, várakozás a szerverre, sikertelen vagy részben mentve. A helyi helyreállítási másolat emellett készül; az nem mentés a projektszerverre.
 The states of the devices and the values at the probes over the time of the simulation	A készülékek állapotai és a mérőpontokon mért értékek a szimuláció ideje alatt
+The status bar counts the coordinates in steps of the grid instead of mm	Az állapotsor mm helyett rácslépésekben számolja a koordinátákat
+The step of the arrow keys that move the selection: the grid size or a step of its own	A kijelölést mozgató nyílbillentyűk lépésköze: a rács mérete vagy saját lépésköz
+The symbol is no longer in the library	A szimbólum már nincs a könyvtárban
 The symbol is placed in the project	A szimbólum használatban van a projektben
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	A rendszer nem adja meg, hol vannak az ablakok: másolja az oldalt a helyi menüjéből › Másolás projektbe.
 The target languages changed meanwhile	A célnyelvek időközben megváltoztak
@@ -2790,7 +2831,7 @@ Two fingers	Két ujj
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Két szárny, mindegyik a külső élén zsanérozva; az ajtón lévő eszközök a közepük alatti szárnnyal mozognak
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Itt két vezetéknek kell derékszögben találkoznia. Bekapcsolt automatikus csatlakoztatással a karjaival szemközti csatlakozási pontok hozzá vezetékeződnek.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Írja be az állapotsorba a szerkesztő vagy egy bővítmény parancsát a nevével vagy egy rövid álnévvel (l vonal, rec téglalap, sa mentés), és nyomja le az Enter billentyűt
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Írjon be egy pontot, és nyomja le az Enter billentyűt: x y mm-ben, @dx dy az utolsó ponthoz képest, vagy @hossz<szög (fok); úgy működik, mint az aktuális eszközzel végzett kattintás
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Írjon be egy pontot és nyomja meg az Entert: x y mm-ben a bázisponttól, @dx dy az utolsó ponthoz képest, @hossz<szög (fok) vagy !x y a lapon; az aktuális eszköz kattintásaként hat
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	A felület mérete
 Understood	Értem
@@ -2810,6 +2851,7 @@ Update part links from Vault items	Alkatrészhivatkozások frissítése Vault-el
 Update report blocks	Kimutatásblokkok frissítése
 Update {} changed macros	{} módosult makró frissítése
 Updates	Frissítések
+Updates are looked for at every start of this installation ({})	A frissítéseket e telepítés minden indításakor keresi ({})
 Updates the project parts with the current database data	Frissíti a projektalkatrészeket az adatbázis aktuális adataival
 Updating the 3D routing	3D nyomvonalvezetés frissítése
 Upgrade	Átalakítás
@@ -2844,7 +2886,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Változó
 Variable of the program	A program változója
 Variables	Változók
-Variant	Változat
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve
 Vault	Vault
@@ -2865,7 +2906,9 @@ Vertical position	Függőleges helyzet
 Vertically	Függőlegesen
 Via:	Érintendő:
 View	Nézet
+View back	Előző nézet
 View buttons	Nézetgombok
+View forward	Következő nézet
 View {}	{}. nézet
 Visible	Látható
 Voltage (line to line)	Feszültség (vonali)
@@ -2904,6 +2947,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Ahol a 3D nézetben a tetőre kattintottak
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Honnan származik a készülék struktúrája: a szimbólum körüli struktúrával egyező aspektusok öröklődnek, és követik, ha a szimbólum struktúrakeretbe kerül vagy kikerül onnan; a többi aspektus a készülék sajátja és megmarad.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	A vezeték kezdete és vége: az alkatrészadatokból származó csatlakozási pont, a funkciósablonból generált pont, vagy a készülék közepe, ha egyik csatlakozási pont sem egyezik
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Amíg egy eszköz pontra vár: írja be mm-ben x y-ként a bázisponttól, @dx dy vagy @hossz<szög alakban az utolsó ponttól, vagy !x y-ként a lapon; kattintásként hat
 Who created the project on the project server and when; not the drawing author below	Ki és mikor hozta létre a projektet a projektszerveren; nem a lenti rajz szerzője
 Whole building	Egész épület
 Whole line-up	Teljes sor
@@ -3007,7 +3051,7 @@ e.g. CAB1, FIELD	pl. CAB1, FIELD
 e.g. EFS	pl. EFS
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
-e.g. Motors	pl. Motorok
+e.g. Motors / Star-delta	pl. Motorok / Csillag-delta
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
 e.g. PRD, UTIL	pl. PRD, UTIL
 e.g. S1, OPT2	pl. S1, OPT2
@@ -3027,6 +3071,7 @@ given	megadott
 horizontal	vízszintes
 if	ha
 inherited	öröklött
+inherited from region {}	a(z) {} tartománytól öröklött
 inherited from structure box {}	a(z) {} struktúrakerettől öröklött
 inherited from the page	az oldaltól öröklött
 inherited: {}	öröklött: {}
@@ -3078,6 +3123,7 @@ value set…	értékkészlet…
 vertical	függőleges
 with bus cables	buszkábelekkel
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y a bázisponttól · @dx dy vagy @hossz<szög az utolsó ponttól · !x y a lapon (mindig mm, rácsegységben is; fok az óramutatóval ellentétesen) · Enter az üres mezőben befejezi az alakzatot
 {}   {} m east, {} m north of the reference point	{}   {} m-re keletre, {} m-re északra a referenciaponttól
 {}  (door)	{}  (ajtó)
 {}  (free)	{}  (szabad)
@@ -3229,6 +3275,9 @@ x y	x y
 {} objects pasted	{} objektum beillesztve
 {} objects selected	{} objektum kijelölve
 {} objects, {} pages	{} objektum, {} oldal
+{} of the last session is gone.	Az utolsó munkamenet {} fájlja már nem létezik.
+{} of the last session is gone; OpenECraft starts without a project.	Az utolsó munkamenet {} fájlja már nem létezik; az OpenECraft projekt nélkül indul.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	Az utolsó munkamenet {} fájlja már nem létezik; a nem mentett módosítások nyitva maradnak, a Mentés megkérdezi, hová kerüljenek.
 {} of {} approvals	{} / {} jóváhagyás
 {} of {} connections numbered	{} / {} összeköttetés számozva
 {} of {} enclosures	{} / {} szekrény

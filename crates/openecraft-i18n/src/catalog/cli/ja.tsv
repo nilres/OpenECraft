@@ -1,6 +1,7 @@
 # English<TAB>日本語 – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(MCP サーバーのみ)
 A name is given to the copy of one project only	名前を付けられるのは 1 つのプロジェクトのコピーだけです
+A save of the project was stopped: the next open finishes it, check the files after that	プロジェクトの保存が中断されました: 次に開くと完了します。その後でファイルをチェックしてください
 A template needs a name	テンプレートには名前が必要です
 Access token for changes	変更用のアクセストークン
 Access token of a Vault session or an Autodesk account instead of user and password	ユーザーとパスワードの代わりに使用する、Vault セッションまたは Autodesk アカウントのアクセストークン
@@ -33,6 +34,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	部品サーバー上の部品の番号を変更します
 Check scheme file (JSON)	チェックスキームファイル (JSON)
 Check-in comment	チェックインのコメント
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	プロジェクトフォルダーまたは分割プロジェクトのファイルをチェックし、各問題をファイルと行とともに示します: 有効な JSON でないファイルや git のマージ競合の両側を含むファイル、不正な ID や二重に使われた ID、複数回書かれたキー、ファイルにないオブジェクトへの参照、data/clients/ にファイルのないクライアント番号の ID、キーまたは ID が示すものとは別のファイルにあるレコード。問題があれば失敗し、最後の行に問題を JSON で示します
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access は OpenECraft 部品サーバーの前にのみあります
 Column mapping {field code: column name} (added to the profile's)	列マッピング {フィールドコード: 列名} (プロファイルのマッピングに追加)
 Comment stored in the archive	アーカイブに保存するコメント
@@ -131,7 +133,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	エンクロージャーシステムを、標準サイズ、壁厚、台座、連結可否と共に一覧表示します
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	最初の回路からプラント全体までのサンプルプロジェクトを、それぞれが示す機能とともに一覧表示します
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault フォルダーのフォルダーとファイルを一覧表示するか、その下 (または Vault 全体) のファイルプロパティを検索します
-Lists the macros of a macro library file with their kind, variants and placeholders	マクロライブラリファイルのマクロを、種類、バリアント、プレースホルダーとともに一覧表示します
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	マクロライブラリファイルのマクロを、項目番号、種類、バリアント、プレースホルダーとともに一覧表示します
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	プロジェクトテンプレート (組み込みのものとテンプレートフォルダーのもの: --templates / OPENECRAFT_TEMPLATES) を、パラメーター、数式、条件によって除外されるページとともに一覧表示します
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	デバイスタグの英字コード方式（IEC 81346-2 とプラグインのもの）とプロジェクトの方式を一覧表示します。scheme を指定すると、新しいデバイスが使い、チェックがタグと比較する方式を選択します
 Lists the users of the parts server (administrators only)	部品サーバーのユーザーを一覧表示します (管理者のみ)
@@ -204,6 +206,7 @@ Password (needed for new users; empty keeps the current one)	パスワード (�
 Password of the Vault user	Vault ユーザーのパスワード
 Password of the user	ユーザーのパスワード
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	開いているプロジェクトのシミュレーションでステップを実行し、その結果と実行後の状態を返します。最初の呼び出しでシミュレーションを初期状態から開始し、以降の呼び出しは前回の終了時点から続行します。プロジェクトの変更は、シミュレーションを新たに開始したときに反映されます
+Problems in the files of the project ({}):\n{}	プロジェクトのファイルの問題 ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	製品トップグループ: Electrical、Fluid、Mechanics または Process
 Profile whose column mapping is used	列マッピングを使用するプロファイル
 Project database file (JSON)	プロジェクトデータベースファイル (JSON)
@@ -256,7 +259,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	検索条件 (例: com
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Vault のアイテム (番号、タイトル、リビジョン、ライフサイクル状態、部品番号) を検索します
 Segment path (default: all segments)	セグメントパス (既定: すべてのセグメント)
 Server URL, e.g. http://127.0.0.1:8090	サーバー URL (例: http://127.0.0.1:8090)
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	このコンピューターのすべてのプロジェクトの設定を指定します。ユーザー、ワークステーション、または会社の設定ファイル（OPENECRAFT_COMPANY_SETTINGS）に書き込みます。プロジェクト自身の値が優先されます（このコンピューターの設定を除く）
 Sets the parts server (URL and access token, or user and password) and shows its state	部品サーバー (URL とアクセストークン、またはユーザーとパスワード) を設定し、その状態を表示します
 Settings scheme file (JSON)	設定スキームファイル (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	プロジェクトフォルダーまたは分割プロジェクトのファイルを、各オブジェクト ID の後にその名前を付けて表示します (デバイスとケーブルのタグ、ページ名、電線番号、構造の識別子)
@@ -357,4 +360,5 @@ wire {} on page {}	ページ {1} 上の電線 {0}
 {} is no project folder or split project	{} はプロジェクトフォルダーでも分割プロジェクトでもありません
 {} is not a device of the circuit	{} は回路のデバイスではありません
 {} on page {}	ページ {1} 上の {0}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから、ファイルをチェックしてください
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} は古いバージョンで書き込まれました: エディターまたはコマンドラインで開いて一度保存してから fmt を実行してください

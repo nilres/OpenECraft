@@ -137,3 +137,14 @@ fn the_changes_found_on_open_do_not_replace_those_the_command_reports() {
     add_found_changes(&mut text, json!({}));
     assert_eq!(text, json!("done"));
 }
+
+#[test]
+fn an_export_that_changed_names_prints_the_file_as_it_is() {
+    let answer = json!({ "content": "Motor_1\n", "changed": [{ "from": "Motor 1", "to": "Motor_1" }] });
+    assert_eq!(file_content(answer), json!("Motor_1\n"));
+    assert!(changed_names(&json!([{ "from": "Motor 1", "to": "Motor_1" }])).ends_with("\nMotor 1 -> Motor_1\n"));
+    // Written to a file, or a plain text: the answer stays.
+    let written = json!({ "path": "p.sdf", "bytes": 3, "changed": [] });
+    assert_eq!(file_content(written.clone()), written);
+    assert_eq!(file_content(json!("Motor 1\n")), json!("Motor 1\n"));
+}

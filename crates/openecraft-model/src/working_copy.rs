@@ -621,6 +621,10 @@ fn renumber_props(json: &mut serde_json::Value, map: &BTreeMap<u32, u32>) {
 /// baseline ([`BASELINE_PAGE_ID`]) and the object a check message accepted was about (the
 /// last part of `Issue::fingerprint`, `code:hash:item`).
 fn renumber_texts(prj: &mut Project, map: &BTreeMap<u64, u64>) {
+    // The protections are keyed by id (roadmap 2.36).
+    for m in [&mut prj.protection.objects, &mut prj.protection.devices] {
+        *m = std::mem::take(m).into_iter().map(|(id, s)| (map.get(&id).copied().unwrap_or(id), s)).collect();
+    }
     let new = |text: &str| text.parse::<u64>().ok().and_then(|id| map.get(&id)).map(u64::to_string);
     for values in prj.integration.baseline.values_mut() {
         for (_, value) in values.iter_mut().filter(|(k, _)| k.ends_with(BASELINE_PAGE_ID)) {

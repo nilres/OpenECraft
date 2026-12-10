@@ -7,7 +7,7 @@ use openecraft_ui::part_editor as pe;
 /// What an export or import on another thread brings back.
 pub enum Done {
     /// The file name, the file type (title and extension) and the content.
-    Export { name: String, title: String, extension: String, out: Result<Vec<u8>, String> },
+    Export { name: String, title: String, extension: String, out: Result<(Vec<u8>, Vec<openecraft_api::Changed>), String> },
     /// A model file read for the part it was chosen for.
     Model { name: String, model: Result<pe::Model, String> },
     /// Parts read from a parts file; `merge`: EPLAN data (EDZ, parts XML, enclosure
@@ -21,7 +21,7 @@ pub enum Done {
 
 /// Runs the exporter `e` on the project with its texts in `lang` (and an analysis in
 /// that language).
-pub fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openecraft_api::Exporter, lang: &str, args: &Map<String, serde_json::Value>) -> Result<openecraft_api::Export, String> {
+pub fn export_in(prj: &Project, reports: Vec<openecraft_api::Report>, e: &openecraft_api::Exporter, lang: &str, args: &Map<String, serde_json::Value>) -> Result<openecraft_api::Exported, String> {
     translation::with_language(prj, lang, |prj| {
         let mut an = Analysis::build(prj);
         an.set_reports(reports);

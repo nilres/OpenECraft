@@ -339,6 +339,7 @@ fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
                 };
                 // A setting is checked as `set_setting` checks it, before a property is written.
                 if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
+                    openecraft_core::settings::check_project(&d.key, &text)?;
                     d.check(&text)?;
                 }
                 values.push((k.clone(), text));

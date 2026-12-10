@@ -182,11 +182,14 @@ async function search() {
   renderResults(r);
 }
 
+// The "yes" of the filters the server derives (3D model, datasheet, ...) is shown translated.
+function attrValue(v) { return v === "yes" ? t("yes") : v; }
+
 function renderFacets(r) {
   let html = "";
   const chips = [];
   for (const f of FIXED) if (query[f]) chips.push({ label: t(TITLES[f]) + ": " + shown(f, query[f]), clear: () => { query[f] = null; } });
-  query.attributes.forEach(([k, v], i) => chips.push({ label: k + ": " + v, clear: () => { query.attributes.splice(i, 1); } }));
+  query.attributes.forEach(([k, v], i) => chips.push({ label: t(k) + ": " + attrValue(v), clear: () => { query.attributes.splice(i, 1); } }));
   if (chips.length) {
     html += '<div class="chips">' + chips.map((c, i) => '<span class="chip" data-chip="' + i + '">' + esc(c.label) + " ✕</span>").join("") + '<span class="chip" data-chip="all">' + esc(t("Clear filters")) + "</span></div>";
   }
@@ -194,7 +197,7 @@ function renderFacets(r) {
     if (!values.length) return "";
     const open = expanded[name] || values.length <= 8;
     const list = (open ? values : values.slice(0, 8)).map((v, i) =>
-      '<li class="' + (selected === v.value ? "sel" : "") + '" data-facet="' + esc(name) + '" data-attr="' + (attribute ? 1 : 0) + '" data-i="' + i + '"><span>' + esc(attribute ? v.value : shown(name, v.value)) + '</span><span class="count">' + v.count + "</span></li>").join("");
+      '<li class="' + (selected === v.value ? "sel" : "") + '" data-facet="' + esc(name) + '" data-attr="' + (attribute ? 1 : 0) + '" data-i="' + i + '"><span>' + esc(attribute ? attrValue(v.value) : shown(name, v.value)) + '</span><span class="count">' + v.count + "</span></li>").join("");
     const more = open ? "" : '<li class="more" data-more="' + esc(name) + '">… ' + (values.length - 8) + "</li>";
     return '<div class="facet"><h3>' + esc(title) + "</h3><ul>" + list + more + "</ul></div>";
   };

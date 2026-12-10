@@ -117,3 +117,61 @@ fn the_analysis_takes_its_index_from_the_queries() {
     let again = cache.analyse(&prj);
     assert_same(&prj, &again.index, "second analysis");
 }
+
+fn fresh_entries(prj: &Project) -> (usize, usize) {
+    let mut db = IndexDb::default();
+    db.build(prj);
+    db.entries()
+}
+
+#[test]
+fn removed_pages_take_their_inputs_and_results_along() {
+    let mut prj = sample::bench_project(30, 1);
+    let mut db = IndexDb::default();
+    db.build(&prj);
+    let before = db.entries();
+    assert_eq!(before, (32, 31), "symbols, page keys and a page each; a result per page and the merge");
+    prj.pages.drain(3..13);
+    assert_same(&prj, &db.build(&prj), "removed");
+    assert_eq!(db.entries(), (22, 21));
+    assert_eq!(db.entries(), fresh_entries(&prj));
+    // Keys by position (ids missing) replace the keys by id: none of those stays.
+    for p in &mut prj.pages {
+        p.id = 0;
+    }
+    assert_same(&prj, &db.build(&prj), "ids missing");
+    assert_eq!(db.entries(), fresh_entries(&prj));
+    prj.pages.truncate(5);
+    assert_same(&prj, &db.build(&prj), "fewer by position");
+    assert_eq!(db.entries(), (7, 6));
+}
+
+#[test]
+fn a_page_that_comes_back_under_its_key_is_indexed_from_its_new_content() {
+    let mut prj = sample::bench_project(12, 3);
+    let mut db = IndexDb::default();
+    db.build(&prj);
+    let page = prj.pages.remove(4);
+    assert_same(&prj, &db.build(&prj), "removed");
+    let mut back = prj.pages[6].clone();
+    back.id = page.id;
+    for s in &mut back.symbols {
+        if !s.tag.is_empty() {
+            s.tag.push_str("-NEW");
+        }
+    }
+    prj.pages.insert(4, back);
+    let ran = db.recomputed("page_index");
+    assert_same(&prj, &db.build(&prj), "back with other content");
+    assert_eq!(db.recomputed("page_index"), ran + 1);
+}
+
+#[test]
+fn a_project_replaced_by_a_smaller_one_keeps_nothing_of_the_old_pages() {
+    let mut db = IndexDb::default();
+    db.build(&sample::demo_project());
+    db.build(&sample::bench_project(40, 1));
+    let small = sample::bench_project(6, 2);
+    assert_same(&small, &db.build(&small), "small");
+    assert_eq!(db.entries(), fresh_entries(&small));
+}

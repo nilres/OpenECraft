@@ -739,3 +739,16 @@ fn renaming_and_deleting_a_scheme_follow_its_blocks_and_report_pages_parked_ones
     assert!(rename_scheme(&mut prj, kind, "S2", "Workshop"));
     assert_eq!(chosen(&prj), [""; 3].map(String::from));
 }
+
+#[test]
+fn the_default_title_block_is_one_of_the_project_and_the_standard_one_is_kept_as_none() {
+    let mut prj = Project::new_default();
+    let other = names(&prj).into_iter().find(|n| n != STANDARD).unwrap();
+    set_default_title_block(&mut prj, &other).unwrap();
+    assert_eq!(prj.forms.default_title_block, other);
+    set_default_title_block(&mut prj, STANDARD).unwrap();
+    assert!(prj.forms.default_title_block.is_empty());
+    let before = prj.clone();
+    assert!(set_default_title_block(&mut prj, "Nothing").unwrap_err().contains("Nothing"));
+    assert_eq!(prj, before);
+}

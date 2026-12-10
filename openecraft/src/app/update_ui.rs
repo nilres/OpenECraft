@@ -149,13 +149,32 @@ impl App {
         for policy in Policy::ALL {
             ui.radio_value(&mut self.shell.updates, policy, policy.title());
         }
-        if !crate::updater::allowed_at_start() {
+        // What the start does, as the start decides it: the variable, then the installation file.
+        let installation = crate::updater::Installation::get();
+        let env_off = !crate::updater::allowed_at_start();
+        let at_start = crate::updater::at_start(self.shell.updates, installation.update_check, env_off);
+        let file = installation.file.as_ref().map(|f| f.display().to_string()).unwrap_or_default();
+        if env_off {
             ui.colored_label(crate::style::warning(), tr_fmt!("Switched off on this computer ({})", crate::updater::DISABLE_VAR));
+        } else if installation.update_check == Some(false) {
+            ui.colored_label(crate::style::warning(), tr_fmt!("Switched off for this installation ({})", file));
+        } else if installation.update_check == Some(true) && self.shell.updates == Policy::Off {
+            ui.weak(tr_fmt!("Updates are looked for at every start of this installation ({})", file));
         }
-        ui.label(match (self.shell.updates, self.updater.install()) {
-            (Policy::Off, _) => tr("OpenECraft does not look for new releases on its own; Check for updates looks when you ask."),
+        if let Some(error) = &installation.error {
+            ui.colored_label(crate::style::warning(), tr_fmt!("The installation file {} could not be read and switches nothing", file)).on_hover_text(error.as_str());
+        }
+        if let Some(value) = &installation.bad_value {
+            ui.colored_label(crate::style::warning(), tr_fmt!("The installation file {} has a value of update_check OpenECraft does not know: {}", file, value));
+        }
+        if !installation.unknown.is_empty() {
+            ui.colored_label(crate::style::warning(), tr_fmt!("The installation file {} has settings OpenECraft does not know: {}", file, installation.unknown.join(", ")));
+        }
+        ui.label(match (at_start, self.updater.install()) {
+            (None, _) => tr("OpenECraft does not look for new releases on its own; Check for updates looks when you ask."),
             (_, Install::Other) => tr("This installation is updated by its package manager or by hand: OpenECraft only tells of a new release."),
-            (Policy::Ask, _) => tr("A new release is shown in the status bar; Install update downloads and installs it."),
+            // `at_start` never looks with Off: a check forced by the installation file asks.
+            (Some(Policy::Ask), _) => tr("A new release is shown in the status bar; Install update downloads and installs it."),
             (_, Install::WindowsSetup(_)) => tr("A new release is downloaded in the background and installed when you close OpenECraft."),
             (_, Install::AppImage(_) | Install::MacBundle(_)) => tr("A new release is downloaded in the background and replaces this installation; it is used from the next start."),
         });

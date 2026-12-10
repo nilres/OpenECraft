@@ -282,13 +282,60 @@ impl PropDef {
         self.override_levels.is_empty() || self.override_levels.iter().any(|l| l == level.key())
     }
 
-    /// The value can be changed (stored or written to its model field).
+    /// The value can be changed in the editor (stored or written to its model field): not
+    /// for a protected property, which only imports, scripts and plugins (`ReadOnly`) or no
+    /// one (`Locked`) change.
     pub fn editable(&self) -> bool {
-        !self.read_only && (self.format.is_empty() || self.allows(OverrideLevel::Object))
+        self.settable() && self.protection.is_none()
     }
 
-    /// Checks and normalises a value for this property ("" = no value).
+    /// The value can be changed by imports, scripts, plugins and the command line: also
+    /// for a read only property, not for a locked one.
+    pub fn settable(&self) -> bool {
+        !self.read_only && !self.locked() && (self.format.is_empty() || self.allows(OverrideLevel::Object))
+    }
+
+    /// Checks and normalises a value for this property ("" = no value): its type, then its
+    /// bounds and pattern (roadmap 2.36).
     pub fn check(&self, value: &str) -> Result<String, String> {
+        let v = self.check_type(value)?;
+        self.check_limits(&v)?;
+        Ok(v)
+    }
+
+    /// Checks a value as stored (a quantity in SI) against the bounds and the pattern.
+    pub fn check_limits(&self, v: &str) -> Result<(), String> {
+        if v.is_empty() {
+            return Ok(());
+        }
+        if let Some(b) = self.bounds {
+            // A quantity is compared in SI, as it is stored and as its bounds are given.
+            let number = match self.ty {
+                DataType::Quantity | DataType::Integer | DataType::Real => v.parse::<f64>().ok(),
+                _ => None,
+            };
+            if let Some(x) = number {
+                if b.min.is_some_and(|m| x < m) {
+                    return Err(tr_fmt!("{}: {} is below the lowest value {}", self.title(), v, value::number_text(b.min.unwrap_or_default())));
+                }
+                if b.max.is_some_and(|m| x > m) {
+                    return Err(tr_fmt!("{}: {} is above the highest value {}", self.title(), v, value::number_text(b.max.unwrap_or_default())));
+                }
+            }
+        }
+        if !self.pattern.is_empty() && !crate::format_lang::matches_whole(&self.pattern, v)? {
+            return Err(tr_fmt!("{}: \"{}\" does not match the pattern {}", self.title(), v, self.pattern));
+        }
+        Ok(())
+    }
+
+    /// The value can be changed by no one: a locked property (roadmap 2.36).
+    pub fn locked(&self) -> bool {
+        matches!(self.protection, Protection::Locked | Protection::Unknown)
+    }
+
+    /// Checks and normalises a value by the type of this property ("" = no value).
+    pub fn check_type(&self, value: &str) -> Result<String, String> {
         let v = value.trim();
         if v.is_empty() {
             return Ok(String::new());
@@ -653,6 +700,9 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     if !d.unit_group.is_empty() && d.unit_group().is_none() {
         return Err(tr_fmt!("Unknown unit group: {}", d.unit_group));
     }
+    if !d.pattern.is_empty() {
+        crate::format_lang::matches_whole(&d.pattern, "")?;
+    }
     let mut d = PropDef { builtin: false, read_only: false, field: false, fallback: String::new(), ..d };
     // A format has one text for the whole definition; its names are bound below, once the
     // property has its id (it may read itself, which evaluation reports as a cycle).
@@ -673,16 +723,28 @@ pub fn define(prj: &mut Project, d: PropDef) -> Result<(), String> {
     if !d.override_levels.is_empty() {
         d.override_levels = OverrideLevel::parse_list(&d.override_levels.join(","))?;
     }
+    // A definition that can no longer take region values drops the flag instead of being refused,
+    // so that a draft carrying it along (the editor shows no control for it) still saves.
+    d.inherit_from_region &= inherits_from_regions(&d) && format_text.trim().is_empty();
     // The default is stored like a value: a quantity in SI, so the text API never mixes units.
     // The stored default itself is not read again (a re-save would take SI as the display unit).
     let old = prj.property_db.properties.iter().find(|x| x.key == d.key);
     if old.is_none_or(|o| o.default != d.default || o.ty != d.ty || o.unit_group != d.unit_group) {
         d.default = d.check(&d.default)?;
     }
+    // Bounds or a pattern given later hold for a default kept as it is too.
+    d.check_limits(&d.default)?;
     if let Some(old) = old {
         // Values in SI of one group are not values of another: refuse instead of rereading them.
         if quantity_group(old) != quantity_group(&d) && has_values(prj, old) {
             return Err(tr_fmt!("{} has values: remove them before changing its unit group or type", d.key));
+        }
+    }
+    if old.is_none() {
+        // Values regions kept from an earlier definition of the key ([`undefine`]) stay where the
+        // new definition accepts them.
+        for r in prj.pages.iter_mut().flat_map(|pg| pg.regions.iter_mut()) {
+            r.values.retain(|k, v| split_key(k).0 != d.key || d.check(v).map(|c| *v = c).is_ok());
         }
     }
     match prj.property_db.properties.iter_mut().find(|x| x.key == d.key) {
@@ -747,6 +809,12 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
         let old = prj.property_db.properties.iter().find(|x| x.key == d.key || (!d.id.is_none() && x.id == d.id));
         old.is_none_or(|o| quantity_group(o) == quantity_group(d) || !has_values(prj, o))
     });
+    // A pattern that is no regular expression would refuse every value: it is not taken over.
+    for d in &mut lib.properties {
+        if !d.pattern.is_empty() && crate::format_lang::matches_whole(&d.pattern, "").is_err() {
+            d.pattern.clear();
+        }
+    }
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
@@ -791,6 +859,17 @@ fn quantity_group(p: &PropDef) -> Option<String> {
     (p.ty == DataType::Quantity).then(|| p.unit_group.trim().to_string())
 }
 
+/// Whether the definition can take values of regions ([`PropDef::inherit_from_region`]): a
+/// property of devices, functions, terminals or PLC points without a format (a format is computed, not inherited) that
+/// allows a value per object: a region gives its objects a value as if it was their own, so it
+/// never wins over a value the definition keeps to the project or the function definitions.
+pub fn inherits_from_regions(d: &PropDef) -> bool {
+    let classes = if d.kinds.is_empty() { std::slice::from_ref(&d.class) } else { &d.kinds[..] };
+    classes.iter().all(|c| matches!(c, ObjectClass::Device | ObjectClass::Function | ObjectClass::Terminal | ObjectClass::PlcPoint))
+        && d.format.is_empty()
+        && d.allows(OverrideLevel::Object)
+}
+
 /// Whether any object has a value of the user defined property, as a row or as text.
 fn has_values(prj: &Project, d: &PropDef) -> bool {
     let has = |v: &Values| v.keys().any(|k| split_key(k).0 == d.key);
@@ -798,7 +877,7 @@ fn has_values(prj: &Project, d: &PropDef) -> bool {
         || has(&prj.property_db.project_defaults)
         || prj.property_db.functions.iter().any(|f| has(&f.defaults))
         || has(&prj.info.properties)
-        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)))
+        || prj.pages.iter().any(|pg| has(&pg.values) || pg.symbols.iter().any(|s| has(&s.values)) || pg.regions.iter().any(|r| has(&r.values)))
         || prj.devices.values().any(|x| has(&x.values))
         || prj.cables.iter().any(|c| has(&c.values))
 }
@@ -934,15 +1013,24 @@ pub fn unknown_rows(prj: &Project) -> usize {
     prj.property_rows.unknown(|id| schema.by_id(id).is_some())
 }
 
+/// Removes the rows [`unknown_rows`] counts. Returns how many.
+pub fn remove_unknown_rows(prj: &mut Project) -> usize {
+    let schema = crate::schema::Schema::of(prj);
+    let known: std::collections::BTreeSet<_> = prj.property_rows.props().into_iter().filter(|id| schema.by_id(*id).is_some()).collect();
+    prj.property_rows.remove_unknown(|id| known.contains(&id))
+}
+
 /// Removes a user defined property and its values in the `values` maps. Its rows stay,
 /// hidden (their id is not given again, see [`define`]), so the values come back when
-/// the definition is restored from a library. Returns the number of values removed or
-/// hidden.
+/// the definition is restored from a library; so do the values of regions, which nothing
+/// reads without the definition (a definition of the key keeps those it accepts). Returns the
+/// number of values removed or hidden.
 pub fn undefine(prj: &mut Project, key: &str) -> Result<usize, String> {
     let Some(i) = prj.property_db.properties.iter().position(|d| d.key == key) else {
         return Err(tr_fmt!("No user defined property {}", key));
     };
-    let hidden = prj.property_rows.count_prop(prj.property_db.properties[i].id);
+    let in_regions = |k: &String| split_key(k).0 == key;
+    let hidden = prj.property_rows.count_prop(prj.property_db.properties[i].id) + prj.pages.iter().flat_map(|pg| pg.regions.iter()).map(|r| r.values.keys().filter(|k| in_regions(k)).count()).sum::<usize>();
     prj.property_db.properties.remove(i);
     let mut n = 0;
     let mut purge = |v: &mut Values| {
@@ -1156,6 +1244,9 @@ pub enum Level {
     Own,
     /// The device of a function.
     Device,
+    /// The innermost region containing the object that has a value (roadmap 2.37), for
+    /// properties that opt in ([`PropDef::inherit_from_region`]).
+    Region,
     /// Default of the function definition.
     Symbol,
     /// The property's fallback (part data).
@@ -1170,22 +1261,37 @@ pub enum Level {
     Default,
 }
 
-/// The order in which the levels are asked; fixed here, data cannot change it. The slot
-/// of the region (2.37) is added when regions exist. The symbol stays before the part,
-/// as the function definition's defaults always were. No built-in property reads the
-/// device or the page level yet. Only a setting is asked at the outer levels.
-pub const CHAIN: [Level; 8] = [Level::Own, Level::Device, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
+/// The order in which the levels are asked; fixed here, data cannot change it. The region
+/// is placed by the user on the object's page, so it comes before the symbol and the part.
+/// The symbol stays before the part, as the function definition's defaults always were. No
+/// built-in property reads the device or the page level yet. Only a setting is asked at the
+/// outer levels.
+pub const CHAIN: [Level; 9] = [Level::Own, Level::Device, Level::Region, Level::Symbol, Level::Part, Level::Page, Level::Project, Level::Outer, Level::Default];
+
+/// The value of `key` the innermost region containing the object gives: a function by the
+/// insertion point of its symbol, a device by that of its main function.
+fn region_value(prj: &Project, obj: &Object, key: &str) -> Option<String> {
+    let (pi, s) = match obj {
+        Object::Function(id) => find_symbol(prj, *id)?,
+        Object::Device(tag) => device_symbols(prj, tag).first().copied()?,
+        _ => return None,
+    };
+    prj.pages[pi].regions_at(s.pos).into_iter().find_map(|r| r.values.get(key).filter(|v| !v.is_empty()).cloned())
+}
 
 fn provide(level: Level, prj: &Project, obj: &Object, d: &PropDef, key: &str) -> Option<String> {
     match level {
         Level::Own if d.setting => crate::settings::project_value(prj, key),
         Level::Own => stored(prj, obj, key).map(|v| v.into_owned()),
+        Level::Region if d.inherit_from_region && d.allows(OverrideLevel::Object) => region_value(prj, obj, key),
         Level::Symbol => function_def(prj, obj).and_then(|f| f.defaults.get(key)).filter(|v| !v.is_empty()).cloned(),
         Level::Part if !d.fallback.is_empty() => Some(get(prj, obj, &d.fallback)).filter(|v| !v.is_empty()),
+        // A setting of this computer has no project value, also not one stored by hand.
+        Level::Project if d.setting && crate::settings::machine_only(&d.key) => None,
         Level::Project => prj.property_db.project_defaults.get(key).filter(|v| !v.is_empty()).cloned(),
         Level::Outer if d.setting => crate::settings::outer(key).map(|(v, _)| v),
         Level::Default => Some(d.default.clone()).filter(|v| !v.is_empty()),
-        Level::Model | Level::Device | Level::Page | Level::Part | Level::Outer => None,
+        Level::Model | Level::Device | Level::Region | Level::Page | Level::Part | Level::Outer => None,
     }
 }
 
@@ -1284,6 +1390,8 @@ pub enum Origin {
     FunctionDefinition,
     /// From the device of the object.
     Device,
+    /// From a region that contains the object.
+    Region,
     /// From part data (the property's fallback).
     Part,
     /// From the page of the object.
@@ -1312,6 +1420,7 @@ pub fn get_origin(prj: &Project, obj: &Object, key: &str) -> (String, Origin) {
         Level::Model => Origin::Model,
         Level::Own => Origin::Stored,
         Level::Device => Origin::Device,
+        Level::Region => Origin::Region,
         Level::Symbol => Origin::FunctionDefinition,
         Level::Part => Origin::Part,
         Level::Page => Origin::Page,
@@ -1340,6 +1449,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
     if d.read_only {
         return Err(tr_fmt!("{} cannot be changed", d.title()));
     }
+    if d.locked() {
+        return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));
+    }
     if d.class == ObjectClass::Part {
         return set_part(prj, obj, &d, value);
     }
@@ -1348,6 +1460,9 @@ fn set_as(prj: &mut Project, obj: &Object, key: &str, value: &str, check: fn(&Pr
             return Err(tr_fmt!("{} is computed by its format and cannot be changed for a single object", d.title()));
         }
         return Err(tr_fmt!("{} cannot be changed for a single object", d.title()));
+    }
+    if d.setting {
+        crate::settings::check_project(&d.key, value)?;
     }
     let v = check(&d, value)?;
     if let Object::Function(id)=obj {
@@ -1415,8 +1530,14 @@ pub fn set_project_default(prj: &mut Project, key: &str, value: &str) -> Result<
     if d.read_only || d.field || d.class == ObjectClass::Part || crate::model::plc_hw::bindings::property(key).is_some() {
         return Err(tr_fmt!("{} cannot be changed", d.title()));
     }
+    if d.locked() {
+        return Err(tr_fmt!("{} is locked and cannot be changed", d.title()));
+    }
     if !value.trim().is_empty() && !d.allows(OverrideLevel::Project) {
         return Err(tr_fmt!("{} cannot be changed for the project", d.title()));
+    }
+    if d.setting {
+        crate::settings::check_project(&d.key, value)?;
     }
     let v = d.check(value)?;
     if v.is_empty() {
@@ -1521,7 +1642,8 @@ pub fn keys_of<'a>(prj: &'a Project, obj: &Object, relevant: bool, filled: bool)
     let groups = function_def(prj, obj).map(|f| f.category.groups());
     let channels=if let Object::Function(id)=obj {find_symbol(prj,*id).and_then(|(_,s)|prj.symbol(&s.sym)).map(|d|d.plc_channels.len()).unwrap_or(0)} else {0};
     let mut out = Vec::new();
-    for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c))) {
+    // A setting of this computer is no property of the project to show or pick.
+    for d in all_defs(prj).filter(|d| classes.iter().any(|c| crate::schema::applies(d, *c)) && !(d.setting && crate::settings::machine_only(&d.key))) {
         if relevant && !d.group.is_common() && !(channels>0 && d.group==Group::Plc) && groups.is_some_and(|g| !g.contains(&d.group)) {
             continue;
         }
@@ -1895,6 +2017,7 @@ pub fn statistics(prj: &Project) -> BTreeMap<ObjectClass, usize> {
     count(&prj.info.properties);
     prj.pages.iter().for_each(|p| count(&p.values));
     prj.pages.iter().flat_map(|p| p.symbols.iter()).for_each(|s| count(&s.values));
+    prj.pages.iter().flat_map(|p| p.regions.iter()).for_each(|r| count(&r.values));
     prj.devices.values().for_each(|d| count(&d.values));
     prj.cables.iter().for_each(|c| count(&c.values));
     let schema = crate::schema::Schema::of(prj);

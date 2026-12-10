@@ -35,6 +35,18 @@ pub fn is_split_index(path: &Path) -> bool {
     folder::is_index(path)
 }
 
+/// The files of the split project of `index` as its reader lists them, read without finishing
+/// a save that was stopped: for tools that check the files themselves.
+pub fn split_files(index: &Path) -> Result<Files, String> {
+    folder::files_of(index)
+}
+
+/// The journal of a save of the split project of `index` that was stopped (its name in the
+/// folder), which the next open finishes; none when there is none.
+pub fn split_stopped_save(index: &Path) -> Option<&'static str> {
+    folder::stopped_save(index).then_some(folder::JOURNAL)
+}
+
 /// Keeps the original of a project of an older format before it is written over: a
 /// project folder or split project as a copy of its folder (`<folder>.format<N>.bak`), a
 /// project file or archive as `<file>.format<N>.bak` ([`backup_path`]). `read`: the bytes

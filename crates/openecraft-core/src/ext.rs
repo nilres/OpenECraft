@@ -9,6 +9,7 @@ pub use crate::model::structure::LetterScheme;
 use crate::model::Project;
 use crate::params::{Args, Param, Text};
 use crate::analysis::Analysis;
+use crate::charset::{Changed, Charset};
 use crate::issue::Issue;
 use crate::report_queries::{Area, Reader};
 use crate::simulation::Model;
@@ -27,7 +28,7 @@ pub type ReportFn = dyn Fn(&Project, &Analysis) -> Result<Table, String> + Send 
 pub type ReadsFn = dyn Fn(&Reader) -> Result<Table, String> + Send + Sync;
 /// What a report reads that is neither the project nor its analysis: a number that is another when it changed.
 pub type StampFn = dyn Fn() -> u64 + Send + Sync;
-pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync;
+pub type ExportFn = dyn Fn(&Project, &Analysis, &Args) -> Result<Exported, String> + Send + Sync;
 pub type ImportFn = dyn Fn(&[u8], &Args) -> Result<Imported, String> + Send + Sync;
 /// What a check of [`Check::declared`] reads of the project, compared by value.
 pub type SliceFn = dyn Fn(&Project) -> Slice + Send + Sync;
@@ -66,6 +67,31 @@ impl Export {
             Export::Text(t) => Some(t),
             Export::Binary(_) => None,
         }
+    }
+}
+
+/// What an exporter produced with the names it had to change for its target
+/// ([`Exporter::accepts`]): the front ends show them, so no name is changed silently.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Exported {
+    pub content: Export,
+    pub changed: Vec<Changed>,
+}
+
+impl From<Export> for Exported {
+    fn from(content: Export) -> Exported {
+        Exported { content, changed: Vec::new() }
+    }
+}
+
+impl Exported {
+    pub fn into_bytes(self) -> Vec<u8> {
+        self.content.into_bytes()
+    }
+
+    /// The content of a text export; `None` for a binary one.
+    pub fn text(self) -> Option<String> {
+        self.content.text()
     }
 }
 
@@ -112,6 +138,11 @@ pub struct Command {
     /// The body of a command that makes typed ops through a [`Ctx`] (`Registry::command_ctx`):
     /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
     pub ctx: Option<Arc<CtxFn>>,
+    /// The command reads the project (the default). One that only reads shipped data
+    /// ([`Registry::without_project`]) runs in the editor (File › Start), on the command line
+    /// and in the MCP server before a project is open, on an empty project; only a command
+    /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
+    pub needs_project: bool,
 }
 
 /// Adds its issues to the project check.
@@ -267,6 +298,10 @@ pub struct Exporter {
     /// The export is binary (it can only be written to a file).
     pub binary: bool,
     pub params: Vec<Param>,
+    /// The characters the target accepts in the names the export writes (PLC tags,
+    /// block names); `None` if it takes every name as it is. The export maps the rest
+    /// and lists every name it changed ([`Exported::changed`]).
+    pub accepts: Option<Charset>,
     pub run: Arc<ExportFn>,
 }
 
@@ -334,7 +369,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true });
         self
     }
 
@@ -351,7 +386,17 @@ impl Registry {
             effect: Effect::default(),
             run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
             ctx: Some(run),
+            needs_project: true,
         });
+        self
+    }
+
+    /// Says that the command added last needs no project: it only reads shipped data. Its
+    /// effect must be [`Effect::Read`], or the plugin is refused when it is added.
+    pub fn without_project(&mut self) -> &mut Self {
+        if let Some(c) = self.commands.last_mut() {
+            c.needs_project = false;
+        }
         self
     }
 
@@ -418,16 +463,25 @@ impl Registry {
     }
 
     /// An export with parameters, binary if `binary`.
-    pub fn exporter_with(
+    pub fn exporter_with<R: Into<Exported>>(
         &mut self,
         name: impl Into<String>,
         title: impl Into<Text>,
         extension: impl Into<String>,
         binary: bool,
         params: Vec<Param>,
-        run: impl Fn(&Project, &Analysis, &Args) -> Result<Export, String> + Send + Sync + 'static,
+        run: impl Fn(&Project, &Analysis, &Args) -> Result<R, String> + Send + Sync + 'static,
     ) -> &mut Self {
-        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, run: Arc::new(run) });
+        let run = move |prj: &Project, an: &Analysis, args: &Args| run(prj, an, args).map(Into::into);
+        self.exporters.push(Exporter { name: name.into(), title: title.into(), extension: extension.into(), binary, params, accepts: None, run: Arc::new(run) });
+        self
+    }
+
+    /// Declares the characters the target of the exporter added last accepts in names.
+    pub fn accepts(&mut self, charset: Charset) -> &mut Self {
+        if let Some(e) = self.exporters.last_mut() {
+            e.accepts = Some(charset);
+        }
         self
     }
 

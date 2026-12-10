@@ -22,7 +22,7 @@ fn every_built_in_export_runs_on_the_demo_project() {
         }
         openecraft_core::params::check(&e.params, &a).unwrap();
         let out = (e.run)(&prj, &an, &Args(&a)).unwrap_or_else(|err| panic!("{}: {err}", e.name));
-        match out {
+        match out.content {
             Export::Binary(b) => assert!(e.binary && !b.is_empty(), "{}", e.name),
             Export::Text(t) => assert!(!e.binary && !t.is_empty(), "{}", e.name),
         }
@@ -100,7 +100,7 @@ fn the_exports_write_sheets_on_request() {
     let export = |name: &str, sheets: bool| {
         let e = builtin().into_iter().find(|e| e.name == name).unwrap();
         let args = serde_json::json!({ "sheets": sheets });
-        (e.run)(&demo, &an, &openecraft_core::params::Args(args.as_object().unwrap())).unwrap()
+        (e.run)(&demo, &an, &openecraft_core::params::Args(args.as_object().unwrap())).unwrap().content
     };
     let (openecraft_core::ext::Export::Text(sheets), openecraft_core::ext::Export::Text(side_by_side)) = (export("dxf", true), export("dxf", false)) else { panic!() };
     assert!(sheets.contains("AC1018") && side_by_side.contains("AC1018"));
@@ -116,7 +116,7 @@ fn the_exports_explode_symbols_on_request() {
         let e = builtin().into_iter().find(|e| e.name == "dxf").unwrap();
         let mut args = options.as_object().unwrap().clone();
         args.insert("page".into(), page.clone().into());
-        let openecraft_core::ext::Export::Text(t) = (e.run)(&demo, &an, &openecraft_core::params::Args(&args)).unwrap() else { panic!() };
+        let openecraft_core::ext::Export::Text(t) = (e.run)(&demo, &an, &openecraft_core::params::Args(&args)).unwrap().content else { panic!() };
         t
     };
     for sheets in [false, true] {

@@ -1,6 +1,5 @@
 use openecraft_i18n::tr_fmt;
 use super::App;
-use openecraft_core::engine::Origin;
 use crate::io;
 use openecraft_core::report_blocks::{self};
 pub(crate) use openecraft_panes::app::report_blocks_ui::*;
@@ -16,7 +15,7 @@ impl App {
         self.session.analysis_now(&self.plugins);
         // The analysis is only read; it is moved out while the session commits.
         let analysis = std::mem::take(&mut self.session.analysis);
-        let result = self.session.edit(Origin::Editor, "generate_report_block", |prj| report_blocks::generate(prj, &analysis, i));
+        let result = generate_block(&mut self.session, &analysis, i, &name);
         self.session.analysis = analysis;
         result.map(|n| tr_fmt!("Report block {}: {} pages generated", name, n))
     }
@@ -25,7 +24,7 @@ impl App {
         if self.session.has_open_ops() {
             self.session.commit(true);
         }
-        match report_blocks::generate_all_with(self.session.prj.legacy_mut(), openecraft_analysis::reports::builtin()) {
+        match generate_all(&mut self.session) {
             Ok(n) => self.notify(ctx, tr_fmt!("Report blocks updated: {} pages", n)),
             Err(e) => self.notify_error(ctx, e),
         }

@@ -31,6 +31,7 @@ Angle	Hoek
 Apply	Toepassen
 Approve	Goedkeuren
 Approvers	Goedkeurders
+Area	Gebied
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -68,7 +69,7 @@ Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
-Category, e.g. Motors	Categorie, bijv. Motoren
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -145,6 +146,7 @@ DXF drawing	DXF-tekening
 Dark	Donker
 Data portal	Dataportaal
 Data type	Gegevenstype
+Datasheet	Gegevensblad
 Date	Datum
 Default value	Standaardwaarde
 Degree of protection	Beschermingsgraad
@@ -190,6 +192,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Aardingsweerstand RA (Ω)
 Edit	Bewerken
 Editor	Bewerker
+Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
 Electro-fluid cross reference	Elektro-fluïdum-kruisverwijzingen
 Email	E-mail
@@ -415,6 +418,7 @@ No protection {}	Geen beveiliging {}
 No protective measure of its own	Geen eigen beschermingsmaatregel
 No report block named {}	Geen rapportblok met de naam {}
 No report block {}	Geen rapportblok {}
+No routed wire {} – {}	Geen gerouteerde draad {} – {}
 No rule {}	Geen regel {}
 No scenario named {}	Geen scenario met de naam {}
 No segment {}	Geen segment {}
@@ -422,11 +426,13 @@ No station {}	Geen station {}
 No such PV array	Geen dergelijk PV-veld
 No such building	Geen dergelijk gebouw
 No such level	Geen dergelijke verdieping
+No such object: {}	Object bestaat niet: {}
 No such page	Deze pagina bestaat niet
 No such roof	Geen dergelijk dak
 No such section	Sectie bestaat niet
 No symbol with id {}	Geen symbool met id {}
 No terminal {} on strip {}	Geen klem {} op strook {}
+No title block named {}	Geen titelblok met de naam {}
 No title block of the project named {}	Geen titelblok van het project met de naam {}
 No user defined property {}	Geen door de gebruiker gedefinieerde eigenschap {}
 No wire with id {}	Geen draad met id {}
@@ -461,6 +467,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
+Orientation	Oriëntatie
 Other	Overig
 Other aspect	Ander aspect
 Outer diameter	Buitendiameter
@@ -483,6 +490,7 @@ Packaging quantity	Verpakkingseenheid
 Page	Pagina
 Page description	Paginabeschrijving
 Page name as shown by list_pages	Paginanaam zoals weergegeven door list_pages
+Page name as shown by list_pages (default: all pages)	Paginanaam zoals weergegeven door list_pages (standaard: alle pagina's)
 Page name {} is used more than once: cross references are ambiguous	Paginanaam {} wordt meer dan eens gebruikt: kruisverwijzingen zijn niet eenduidig
 Page names, separated by ','	Paginanamen, gescheiden door ','
 Page properties	Pagina-eigenschappen
@@ -673,6 +681,7 @@ Short-circuit current	Kortsluitstroom
 Short-circuit voltage	Kortsluitspanning
 Show history	Geschiedenis weergeven
 Show the logos of the catalogs	De logo's van de catalogi weergeven
+Show the page that was open last in the reopened project	De laatst geopende pagina in het heropende project tonen
 Show the row after the column	De rij na de kolom weergeven
 Side	Zijde
 Sign in	Aanmelden
@@ -808,6 +817,7 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
 Viewer	Kijker

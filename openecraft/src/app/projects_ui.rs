@@ -75,6 +75,7 @@ impl App {
         let define = matches!(step, Step::Define(_));
         match projects_step(&mut self.session, &self.plugins, step) {
             Ok(Done::Switched(n)) => self.notify(ctx, tr_fmt!("{} options switched", n)),
+            Ok(Done::Note(note)) => self.notify(ctx, note),
             Ok(Done::Repaired(repaired)) => {
                 self.projects_ui.repaired = repaired;
                 self.projects_ui.result = Some(verify::verify_with(&self.session.prj, &openecraft_analysis::checked_analysis(&self.session.prj)));

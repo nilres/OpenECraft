@@ -2,6 +2,7 @@
 (MCP server only)	(endast MCP-server)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
 A name is given to the copy of one project only	Ett namn ges bara till kopian av ett enda projekt
+A save of the project was stopped: the next open finishes it, check the files after that	En sparning av projektet avbröts: nästa öppning slutför den, kontrollera filerna efter det
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-sammanslagning, en revert eller ännu inte sammanslagna filer pågår: ångra det först (git reset --merge eller git revert --abort) och kör sedan resolve_client_clash
 A template needs a name	En mall behöver ett namn
 Access token for changes	Åtkomsttoken för ändringar
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ändrar numret för en artikel på artikelservern
 Check scheme file (JSON)	Kontrollschemafil (JSON)
 Check-in comment	Incheckningskommentar
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontrollerar filerna i en projektmapp eller ett delat projekt och nämner varje problem med fil och rad: filer som inte är giltig JSON eller innehåller båda sidorna av en sammanslagningskonflikt i git, ID:n som är felaktiga eller används två gånger, nycklar som står mer än en gång, referenser till objekt som filerna inte har, ID:n för ett klientnummer utan dess fil i data/clients/ och poster i en annan fil än den som deras nyckel eller ID anger. Misslyckas om det finns några, med problemen som JSON på sista raden
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Klientnummer {} togs av två arbetskopior, på datorerna {} och {}: avbryt sammanslagningen, kör resolve_client_clash i en kopia av en av de två grenarna och checka in, slå sedan samman igen (en sammanslagning, inte en rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står bara framför en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolumnmappning {fältkod: kolumnnamn} (läggs till profilens)
@@ -141,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Listar kapslingssystemen med deras standardstorlekar, väggtjocklek, sockel och om de kan byggas samman
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Listar exempelprojekten, från en första krets till en hel anläggning, med de funktioner vart och ett visar
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Listar mapparna och filerna i en Vault-mapp, eller söker i filegenskaperna under den (eller i hela valvet)
-Lists the macros of a macro library file with their kind, variants and placeholders	Listar makrona i en makrobiblioteksfil med deras typ, varianter och platshållare
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Listar makrona i en makrobiblioteksfil med deras objektnummer, typ, varianter och platshållare
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Listar projektmallarna (de medföljande och de i mallmappen: --templates / OPENECRAFT_TEMPLATES) med deras parametrar, formler och de sidor som ett villkor utelämnar
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Listar scheman för bokstavskoder i apparatbeteckningar (IEC 81346-2 och insticksprogrammens) och projektets; med scheme väljs det som nya apparater får och som kontrollen jämför beteckningarna med
 Lists the users of the parts server (administrators only)	Listar användarna på artikelservern (endast administratörer)
@@ -217,6 +219,7 @@ Password of the Vault user	Vault-användarens lösenord
 Password of the user	Användarens lösenord
 Path of the file in the project (%P of git): its name says how it is merged	Filens sökväg i projektet (%P i git): namnet avgör hur den slås ihop
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Spelar upp steg i simuleringen av det öppna projektet och returnerar vad de gav och tillståndet efter dem. Det första anropet startar simuleringen i vila, varje följande fortsätter där det förra slutade; ändringar i projektet syns när simuleringen startar om
+Problems in the files of the project ({}):\n{}	Problem i projektets filer ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthuvudgrupp: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil vars kolumnmappning används
 Project database file (JSON)	Projektdatabasfil (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Söktermer, t.ex. comp
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Söker bland valvets objekt (nummer, titel, revision, livscykelstatus, artikelnummer)
 Segment path (default: all segments)	Segmentsökväg (standard: alla segment)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, t.ex. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Anger en inställning för varje projekt på den här datorn: i inställningsfilen för användaren, arbetsstationen eller företaget (OPENECRAFT_COMPANY_SETTINGS); projektets eget värde går före
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Anger en inställning för varje projekt på den här datorn: i inställningsfilen för användaren, arbetsstationen eller företaget (OPENECRAFT_COMPANY_SETTINGS); projektets eget värde går före, utom för inställningar för den här datorn
 Sets the parts server (URL and access token, or user and password) and shows its state	Anger artikelservern (URL och åtkomsttoken, eller användare och lösenord) och visar dess status
 Settings scheme file (JSON)	Inställningsschemafil (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Visar en fil i en projektmapp eller ett delat projekt med namnet efter varje objekt-ID (apparat- och kabelbeteckning, sidnamn, ledningsnummer, strukturbeteckning)
@@ -375,5 +378,6 @@ wire {} on page {}	ledning {} på sida {}
 {} is no project folder or split project	{} är ingen projektmapp och inget delat projekt
 {} is not a device of the circuit	{} är ingen apparat i kretsen
 {} on page {}	{} på sida {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} skrevs av en äldre version: öppna det med editorn eller kommandoraden, spara det en gång och kontrollera sedan dess filer
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} skrevs av en äldre version: öppna det med editorn eller kommandoraden och spara det en gång, kör sedan fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, den här sidans värden behölls: {}
