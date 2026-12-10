@@ -371,6 +371,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Keskustelut
 Check	Tarkistus
 Check ({} errors)	Tarkistus ({} virhettä)
+Check again	Tarkista uudelleen
 Check all	Valitse kaikki
 Check cancelled: the results shown are those of an earlier state	Tarkistus peruttu: näytetyt tulokset ovat aiemmasta tilasta
 Check for updates	Tarkista päivitykset
@@ -382,6 +383,7 @@ Check scheme (JSON)	Tarkistusskeema (JSON)
 Check scheme taken over	Tarkistusskeema otettiin käyttöön
 Check settings: checks, message levels, accepted messages	Tarkistusasetukset: tarkistukset, ilmoitustasot, hyväksytyt ilmoitukset
 Check settings…	Tarkistusasetukset…
+Check the project as it is now	Tarkista projekti nykyisessä tilassaan
 Checked in {} as version {}	{} kirjattiin sisään versiona {}
 Checked out	Uloskirjattu
 Checking the saved sign-in…	Tarkistetaan tallennettua kirjautumista…
@@ -2158,6 +2160,7 @@ Restart and update	Käynnistä uudelleen ja päivitä
 Restore	Palauta
 Restore down	Palauta
 Resulting: {} · {} · {} · {} m	Tulos: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Aiemman tilan tulokset: projekti on muuttunut viimeisen tarkistuksen jälkeen
 Results of the project check	Projektin tarkistuksen tulokset
 Retry connection	Yritä yhteyttä uudelleen
 Return path	Paluujohdin

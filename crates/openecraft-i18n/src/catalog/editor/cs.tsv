@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chaty
 Check	Kontrola
 Check ({} errors)	Kontrola (chyby: {})
+Check again	Zkontrolovat znovu
 Check all	Zaškrtnout vše
 Check cancelled: the results shown are those of an earlier state	Kontrola zrušena: zobrazené výsledky odpovídají dřívějšímu stavu
 Check for updates	Zkontrolovat aktualizace
@@ -380,6 +381,7 @@ Check scheme (JSON)	Schéma kontroly (JSON)
 Check scheme taken over	Schéma kontroly převzato
 Check settings: checks, message levels, accepted messages	Nastavení kontroly: kontroly, úrovně hlášení, přijatá hlášení
 Check settings…	Nastavení kontroly…
+Check the project as it is now	Zkontrolovat projekt v aktuálním stavu
 Checked in {} as version {}	{} vráceno se změnami jako verze {}
 Checked out	Rezervováno
 Checklist	Kontrolní seznam
@@ -2135,6 +2137,7 @@ Restart and update	Restartovat a aktualizovat
 Restore	Obnovit
 Restore down	Obnovit
 Resulting: {} · {} · {} · {} m	Výsledek: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Výsledky dřívějšího stavu: projekt se od poslední kontroly změnil
 Results of the project check	Výsledky kontroly projektu
 Retry connection	Zkusit připojení znovu
 Return path	Zpětný vodič

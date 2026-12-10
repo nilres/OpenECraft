@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chats
 Check	Kontrol
 Check ({} errors)	Kontrol ({} fejl)
+Check again	Kontrollér igen
 Check all	Markér alle
 Check cancelled: the results shown are those of an earlier state	Kontrollen blev annulleret: de viste resultater er fra en tidligere tilstand
 Check for updates	Søg efter opdateringer
@@ -380,6 +381,7 @@ Check scheme (JSON)	Kontrolskema (JSON)
 Check scheme taken over	Kontrolskema overtaget
 Check settings: checks, message levels, accepted messages	Kontrolindstillinger: kontroller, meddelelsesniveauer, accepterede meddelelser
 Check settings…	Kontrolindstillinger…
+Check the project as it is now	Kontrollér projektet, som det er nu
 Checked in {} as version {}	{} er tjekket ind som version {}
 Checked out	Tjekket ud
 Checklist	Tjekliste
@@ -2135,6 +2137,7 @@ Restart and update	Genstart og opdater
 Restore	Gendan
 Restore down	Gendan
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultater fra en tidligere tilstand: projektet er ændret siden sidste kontrol
 Results of the project check	Resultater af projektkontrollen
 Retry connection	Prøv forbindelsen igen
 Return path	Returleder

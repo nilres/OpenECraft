@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chats
 Check	Controle
 Check ({} errors)	Controle ({} fouten)
+Check again	Opnieuw controleren
 Check all	Alles aanvinken
 Check cancelled: the results shown are those of an earlier state	Controle geannuleerd: de getoonde resultaten zijn die van een eerdere toestand
 Check for updates	Controleren op updates
@@ -380,6 +381,7 @@ Check scheme (JSON)	Controleschema (JSON)
 Check scheme taken over	Controleschema overgenomen
 Check settings: checks, message levels, accepted messages	Controle-instellingen: controles, meldingsniveaus, geaccepteerde meldingen
 Check settings…	Controle-instellingen…
+Check the project as it is now	Het project in de huidige toestand controleren
 Checked in {} as version {}	{} ingecheckt als versie {}
 Checked out	Uitgecheckt
 Checklist	Checklist
@@ -2135,6 +2137,7 @@ Restart and update	Opnieuw starten en bijwerken
 Restore	Herstellen
 Restore down	Vorig formaat
 Resulting: {} · {} · {} · {} m	Resultaat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultaten van een eerdere toestand: het project is gewijzigd sinds de laatste controle
 Results of the project check	Resultaten van de projectcontrole
 Retry connection	Verbinding opnieuw proberen
 Return path	Retourgeleider

@@ -1683,6 +1683,14 @@ impl Session {
         self.stale = true;
     }
 
+    /// The plugins were switched on or off, or the user asks to check again: the next
+    /// `refresh` builds and checks the project, also after its checks were cancelled
+    /// ([`Session::cancel_checks`]).
+    pub fn plugins_changed(&mut self) {
+        self.checks_cancelled = None;
+        self.invalidate();
+    }
+
     /// Takes back the last step and drops the edit still open. With no step to take back the open
     /// edit alone is dropped: the project goes back to the committed one.
     pub fn undo(&mut self) {

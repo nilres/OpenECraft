@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chat
 Check	Verifica
 Check ({} errors)	Verifica ({} errori)
+Check again	Verifica di nuovo
 Check all	Seleziona tutto
 Check cancelled: the results shown are those of an earlier state	Verifica annullata: i risultati mostrati sono quelli di uno stato precedente
 Check for updates	Cerca aggiornamenti
@@ -380,6 +381,7 @@ Check scheme (JSON)	Schema di verifica (JSON)
 Check scheme taken over	Schema di verifica applicato
 Check settings: checks, message levels, accepted messages	Impostazioni della verifica: verifiche, livelli dei messaggi, messaggi accettati
 Check settings…	Impostazioni della verifica…
+Check the project as it is now	Verifica il progetto nello stato attuale
 Checked in {} as version {}	Check-in di {} eseguito come versione {}
 Checked out	Check-out eseguito
 Checklist	Lista di controllo
@@ -2135,6 +2137,7 @@ Restart and update	Riavvia e aggiorna
 Restore	Ripristina
 Restore down	Ripristina
 Resulting: {} · {} · {} · {} m	Risultato: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Risultati di uno stato precedente: il progetto è cambiato dall'ultima verifica
 Results of the project check	Risultati della verifica del progetto
 Retry connection	Riprova la connessione
 Return path	Conduttore di ritorno

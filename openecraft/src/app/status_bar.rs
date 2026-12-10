@@ -180,9 +180,16 @@ impl App {
                 let n = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Error && !i.accepted).count();
                 let w = self.session.analysis.issues.iter().filter(|i| i.severity == Severity::Warning && !i.accepted).count();
                 let c = crate::style::colors(self.dark);
-                let r = ui.add(egui::Button::new(RichText::new(super::errors_warnings(n, w)).color(if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() })).frame(false));
-                if r.on_hover_text(tr("Results of the project check")).clicked() {
+                // After a cancelled check the counts are of an earlier state, or of fewer messages.
+                let outdated = !self.session.issues_current() && !self.session.checking();
+                let (text, color) = if outdated { (format!("{} ?", super::errors_warnings(n, w)), ui.visuals().weak_text_color()) } else { (super::errors_warnings(n, w), if n > 0 { c.error } else if w > 0 { c.warning } else { ui.visuals().weak_text_color() }) };
+                let r = ui.add(egui::Button::new(RichText::new(text).color(color)).frame(false));
+                let why = if outdated { tr("Results of an earlier state: the project changed since it was last checked") } else { tr("Results of the project check") };
+                if r.on_hover_text(why).clicked() {
                     self.show_tab(LeftTab::Check);
+                }
+                if outdated && ui.add(egui::Button::new(RichText::new(tr("Check again")).small()).frame(false)).on_hover_text(tr("Check the project as it is now")).clicked() {
+                    self.session.plugins_changed();
                 }
                 ui.separator();
                 if on_page {

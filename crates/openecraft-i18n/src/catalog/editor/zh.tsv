@@ -364,6 +364,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	对话
 Check	检查
 Check ({} errors)	检查（{} 个错误）
+Check again	重新检查
 Check all	全部勾选
 Check cancelled: the results shown are those of an earlier state	检查已取消：显示的结果属于较早的状态
 Check for updates	检查更新
@@ -375,6 +376,7 @@ Check scheme (JSON)	检查方案 (JSON)
 Check scheme taken over	已采用检查方案
 Check settings: checks, message levels, accepted messages	检查设置：检查、消息级别、已接受的消息
 Check settings…	检查设置…
+Check the project as it is now	按当前状态检查项目
 Checked in {} as version {}	已将 {} 签入为版本 {}
 Checked out	已签出
 Checklist	检查清单
@@ -2101,6 +2103,7 @@ Restart and update	重新启动并更新
 Restore	恢复
 Restore down	向下还原
 Resulting: {} · {} · {} · {} m	结果：{} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	较早状态的结果：自上次检查以来项目已更改
 Results of the project check	项目检查的结果
 Retry connection	重试连接
 Return path	回线

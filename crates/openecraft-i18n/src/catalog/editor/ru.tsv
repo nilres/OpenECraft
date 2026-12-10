@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Чаты
 Check	Проверка
 Check ({} errors)	Проверка (ошибок: {})
+Check again	Проверить снова
 Check all	Отметить все
 Check cancelled: the results shown are those of an earlier state	Проверка отменена: показаны результаты для более раннего состояния
 Check for updates	Проверить обновления
@@ -380,6 +381,7 @@ Check scheme (JSON)	Схема проверки (JSON)
 Check scheme taken over	Схема проверки принята
 Check settings: checks, message levels, accepted messages	Настройки проверки: проверки, уровни сообщений, принятые сообщения
 Check settings…	Настройки проверки…
+Check the project as it is now	Проверить проект в текущем состоянии
 Checked in {} as version {}	{} возвращён как версия {}
 Checked out	Извлечён
 Checklist	Контрольный список
@@ -2134,6 +2136,7 @@ Restart and update	Перезапустить и обновить
 Restore	Восстановить
 Restore down	Восстановить
 Resulting: {} · {} · {} · {} m	Итог: {} · {} · {} · {} м
+Results of an earlier state: the project changed since it was last checked	Результаты более раннего состояния: проект изменился после последней проверки
 Results of the project check	Результаты проверки проекта
 Retry connection	Повторить подключение
 Return path	Обратный проводник

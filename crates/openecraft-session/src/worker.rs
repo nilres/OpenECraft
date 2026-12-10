@@ -84,7 +84,6 @@ pub fn check_input(prj: &Project, plugins: &Plugins, queries: &QueryDb, lang: op
 pub fn check(input: &str) -> Result<String, String> {
     let input: CheckInput = serde_json::from_str(input).map_err(|e| e.to_string())?;
     let lang = openecraft_i18n::Lang::from_code(input.lang).ok_or_else(|| format!("unknown language: {}", input.lang))?;
-    let prj = Project::read_json(input.project.get()).map_err(|e| format!("{UNREADABLE}{e}"))?;
     let mut plugins = plugins(None);
     for id in &input.disabled {
         plugins.set_enabled(id, false);
@@ -93,6 +92,7 @@ pub fn check(input: &str) -> Result<String, String> {
     if names != input.checks {
         return Err(OTHER_CHECKS.to_string());
     }
+    let prj = Project::read_json(input.project.get()).map_err(|e| format!("{UNREADABLE}{e}"))?;
     let mut cache = QueryDb::default();
     if let Some(routing) = &input.routing {
         // One that cannot be read is searched.

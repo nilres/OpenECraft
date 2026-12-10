@@ -363,6 +363,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	채팅
 Check	검사
 Check ({} errors)	검사(오류 {}개)
+Check again	다시 검사
 Check all	모두 선택
 Check cancelled: the results shown are those of an earlier state	검사가 취소되었습니다: 표시된 결과는 이전 상태의 것입니다
 Check for updates	업데이트 확인
@@ -374,6 +375,7 @@ Check scheme (JSON)	검사 스키마(JSON)
 Check scheme taken over	검사 스키마를 적용했습니다
 Check settings: checks, message levels, accepted messages	검사 설정: 검사, 메시지 수준, 승인된 메시지
 Check settings…	검사 설정…
+Check the project as it is now	현재 상태의 프로젝트 검사
 Checked in {} as version {}	{}을(를) 버전 {}(으)로 체크 인했습니다
 Checked out	체크 아웃됨
 Checklist	체크리스트
@@ -2097,6 +2099,7 @@ Restart and update	다시 시작하여 업데이트
 Restore	복원
 Restore down	이전 크기로 복원
 Resulting: {} · {} · {} · {} m	결과: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	이전 상태의 결과입니다. 마지막 검사 이후 프로젝트가 변경되었습니다
 Results of the project check	프로젝트 검사 결과
 Retry connection	연결 다시 시도
 Return path	리턴 경로

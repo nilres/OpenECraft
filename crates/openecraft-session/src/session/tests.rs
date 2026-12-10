@@ -2513,6 +2513,26 @@ fn accepted_issues_are_not_offered_as_gone_while_the_worker_checks_or_after_canc
 }
 
 #[test]
+fn a_plugin_switched_off_or_check_again_after_cancel_checks_in_the_worker() {
+    let (mut s, mut plugins) = checked_elsewhere();
+    plugins.add(&crate::testing::Extra, openecraft_api::Origin::BuiltIn).unwrap();
+    place_twice(&mut s);
+    s.refresh(&plugins, false);
+    s.cancel_checks();
+    plugins.set_enabled("extra", false);
+    s.plugins_changed();
+    s.refresh(&plugins, false);
+    assert!(s.checks_in_worker(), "the plugins changed: the project is checked again");
+    s.cancel_checks();
+    assert!(!s.issues_current());
+    s.plugins_changed();
+    s.refresh(&plugins, false);
+    let (job, input) = s.check_request(&plugins).expect("Check again sends the checks");
+    s.checks_found(job, crate::worker::run(crate::worker::CHECK, &input), &plugins);
+    assert!(s.issues_current());
+}
+
+#[test]
 fn a_routing_found_after_cancel_does_not_check_again() {
     let (mut s, plugins) = checked_elsewhere();
     s.search_routing_elsewhere(true);

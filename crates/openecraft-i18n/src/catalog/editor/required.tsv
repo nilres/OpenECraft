@@ -475,6 +475,7 @@ ChatGPT subscription (Codex)	ChatGPT-Abo (Codex)	Abonnement ChatGPT (Codex)	Susc
 Chats	Chats	Discussions	Chats
 Check	Prüfung	Contrôle	Revisión
 Check ({} errors)	Prüfung ({} Fehler)	Contrôle ({} erreurs)	Comprobación ({} errores)
+Check again	Erneut prüfen	Vérifier à nouveau	Comprobar de nuevo
 Check all	Alle auswählen	Tout cocher	Marcar todo
 Check cancelled: the results shown are those of an earlier state	Prüfung abgebrochen: Die angezeigten Ergebnisse sind die eines früheren Stands	Vérification annulée : les résultats affichés sont ceux d'un état antérieur	Comprobación cancelada: los resultados mostrados son los de un estado anterior
 Check for updates	Nach Updates suchen	Rechercher des mises à jour	Buscar actualizaciones
@@ -486,6 +487,7 @@ Check scheme (JSON)	Prüfschema (JSON)	Schéma de vérification (JSON)	Esquema d
 Check scheme taken over	Prüfschema übernommen	Schéma de vérification repris	Esquema de comprobación aplicado
 Check settings: checks, message levels, accepted messages	Prüfeinstellungen: Prüfungen, Meldungsstufen, akzeptierte Meldungen	Réglages de vérification : vérifications, niveaux des messages, messages acceptés	Ajustes de comprobación: comprobaciones, niveles de mensajes, mensajes aceptados
 Check settings…	Prüfeinstellungen…	Réglages de vérification…	Ajustes de comprobación…
+Check the project as it is now	Das Projekt im jetzigen Stand prüfen	Vérifier le projet dans son état actuel	Comprobar el proyecto en su estado actual
 Checked against the supply, the incoming and outgoing circuits and the short-circuit currents at the incoming terminals (check Assembly ratings)	Geprüft gegen die Einspeisung, die Einspeise- und Abgangsstromkreise und die Kurzschlussströme an den Einspeiseklemmen (Prüfung Bemessungswerte der Schaltgerätekombination)	Vérifiées par rapport à l'alimentation, aux circuits d'arrivée et de départ et aux courants de court-circuit aux bornes d'arrivée (vérification Caractéristiques assignées de l'ensemble)	Comprobados frente a la alimentación, los circuitos de entrada y de salida y las corrientes de cortocircuito en los bornes de entrada (comprobación Valores asignados del conjunto)
 Checked against: {}	Geprüft gegen: {}	Vérifié selon : {}	Comprobado según: {}
 Checked in {} as version {}	{} als Version {} eingecheckt	{} archivé en version {}	{} protegido como versión {}
@@ -2609,6 +2611,7 @@ Restart and update	Neu starten und aktualisieren	Redémarrer et mettre à jour	R
 Restore	Wiederherstellen	Restaurer	Restaurar
 Restore down	Verkleinern	Restaurer	Restaurar
 Resulting: {} · {} · {} · {} m	Ergebnis: {} · {} · {} · {} m	Résultat : {} · {} · {} · {} m	Resultado: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Ergebnisse eines früheren Stands: Das Projekt wurde seit der letzten Prüfung geändert	Résultats d'un état antérieur : le projet a changé depuis la dernière vérification	Resultados de un estado anterior: el proyecto cambió desde la última comprobación
 Results of the project check	Ergebnisse der Projektprüfung	Résultats du contrôle du projet	Resultados de la revisión del proyecto
 Retry connection	Verbindung erneut versuchen	Réessayer la connexion	Reintentar la conexión
 Return path	Rückleiter	Conducteur de retour	Conductor de retorno

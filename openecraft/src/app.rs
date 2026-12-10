@@ -602,7 +602,7 @@ impl App {
             example: None,
             routing_worker: openecraft_ui::io::RoutingWorker::start(&cc.egui_ctx),
             routing_search: 0,
-            job_worker: openecraft_ui::io::JobWorker::start(&cc.egui_ctx),
+            job_worker: openecraft_ui::io::JobWorker::new(&cc.egui_ctx),
             in_dock: false,
             windows_busy: false,
             ribbon_window: false,
@@ -1116,6 +1116,8 @@ impl App {
         if let Some((job, input)) = self.session.check_request(&self.plugins) {
             worker.run(job, openecraft_session::worker::CHECK, openecraft_i18n::lang().code(), &input);
         }
+        // A job that waited for the one before goes once the worker answered it.
+        worker.poll();
     }
 
     /// Cancels the checks running in the worker of the page: it is stopped at once.

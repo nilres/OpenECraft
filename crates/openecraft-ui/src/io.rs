@@ -1512,10 +1512,7 @@ mod web_worker {
             };
             if let Ok(mut j) = jobs.lock() {
                 j.restart |= get("trap").is_truthy();
-                // An answer to a job of a worker stopped since is not kept.
-                if j.sent.remove(&job) {
-                    j.answers.insert(job, answer);
-                }
+                j.answer(job, answer);
             }
         })
     }
@@ -1553,11 +1550,22 @@ mod web_worker {
 /// The answer of a job of a [`JobWorker`]: its output, or why it failed.
 pub type Answer = Result<String, String>;
 
+/// A job for a [`JobWorker`]: its number, kind, language and input.
+#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+struct Job {
+    id: u64,
+    kind: String,
+    lang: String,
+    input: String,
+}
+
 /// What a [`JobWorker`] was sent and what came back, shared with the handlers of its messages.
 #[derive(Default)]
 struct Jobs {
-    /// Jobs sent and not answered yet.
-    sent: std::collections::BTreeSet<u64>,
+    /// The job the worker runs.
+    running: Option<u64>,
+    /// The job to send once the worker answered the one it runs: the newest, one at most.
+    queued: Option<Job>,
     answers: std::collections::HashMap<u64, Answer>,
     failed: bool,
     /// A job trapped there: the module is broken (a panic stops it), so the next job starts
@@ -1565,12 +1573,56 @@ struct Jobs {
     restart: bool,
 }
 
+impl Jobs {
+    /// `job` to send now, or none while the worker runs another: then it waits in place of
+    /// the one that waited.
+    fn submit(&mut self, job: Job) -> Option<Job> {
+        if self.running.is_some() {
+            self.queued = Some(job);
+            return None;
+        }
+        self.running = Some(job.id);
+        Some(job)
+    }
+
+    /// The worker answered job `id`; an answer of a worker stopped since is not kept.
+    #[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
+    fn answer(&mut self, id: u64, answer: Answer) {
+        if self.running == Some(id) {
+            self.running = None;
+            self.answers.insert(id, answer);
+        }
+    }
+
+    /// The job that waited, to send now that the worker is free.
+    fn next(&mut self) -> Option<Job> {
+        if self.running.is_some() {
+            return None;
+        }
+        let job = self.queued.take()?;
+        self.running = Some(job.id);
+        Some(job)
+    }
+
+    fn knows(&self, id: u64) -> bool {
+        self.running == Some(id) || self.queued.as_ref().is_some_and(|j| j.id == id) || self.answers.contains_key(&id)
+    }
+
+    fn clear(&mut self) {
+        self.running = None;
+        self.queued = None;
+        self.answers.clear();
+        self.restart = false;
+    }
+}
+
 /// A worker of the web page with a second instance of the module (`worker.js` beside the
 /// page) that runs jobs of a named kind on a text input (`openecraft_session::worker`):
 /// the checks of the project, which would stop the page, as a page has one thread. It
-/// runs one job at a time; [`JobWorker::cancel`] stops it at once and the next job starts
-/// a new one. None on the desktop, which has threads, and in a browser without module
-/// workers.
+/// runs one job at a time and keeps its module from job to job: a job sent while another
+/// runs waits for its answer, and a newer one takes its place. It is started by the first
+/// job; [`JobWorker::cancel`] and a trap stop it, and the next job starts a new one. None
+/// on the desktop, which has threads.
 pub struct JobWorker {
     jobs: Arc<Mutex<Jobs>>,
     #[cfg(target_arch = "wasm32")]
@@ -1580,8 +1632,8 @@ pub struct JobWorker {
 }
 
 impl JobWorker {
-    /// Starts the worker with the module of the page; a repaint follows each answer.
-    pub fn start(ctx: &egui::Context) -> Option<JobWorker> {
+    /// A worker for the jobs of the page, started by the first one; a repaint follows each answer.
+    pub fn new(ctx: &egui::Context) -> Option<JobWorker> {
         #[cfg(not(target_arch = "wasm32"))]
         {
             let _ = ctx;
@@ -1589,32 +1641,41 @@ impl JobWorker {
         }
         #[cfg(target_arch = "wasm32")]
         {
-            let jobs = Arc::new(Mutex::new(Jobs::default()));
-            let web = web_worker::start_jobs(ctx, Arc::clone(&jobs))?;
-            Some(JobWorker { jobs, ctx: ctx.clone(), web: Some(web) })
+            Some(JobWorker { jobs: Arc::default(), ctx: ctx.clone(), web: None })
         }
     }
 
     /// Sends job number `job` of kind `kind` with its input; `lang`: the code of the
-    /// language of its texts, whose catalog the worker fetches if its module lacks it. A
-    /// job still running is of an earlier state: the worker is stopped and a new one runs
-    /// this job; so it does after a job failed there.
+    /// language of its texts, whose catalog the worker fetches if its module lacks it. While
+    /// the worker runs another job (of an earlier state) it waits for its answer.
     pub fn run(&mut self, job: u64, kind: &str, lang: &str, input: &str) {
-        let busy = self.jobs.lock().map_or(true, |j| !j.sent.is_empty() || j.restart);
-        if busy {
-            self.cancel();
+        let job = Job { id: job, kind: kind.into(), lang: lang.into(), input: input.into() };
+        let now = self.jobs.lock().ok().and_then(|mut j| j.submit(job));
+        if let Some(job) = now {
+            self.post(job);
         }
-        if let Ok(mut j) = self.jobs.lock() {
-            j.sent.insert(job);
+    }
+
+    /// Sends the job that waited once the worker answered the one before.
+    pub fn poll(&mut self) {
+        let next = self.jobs.lock().ok().and_then(|mut j| j.next());
+        if let Some(job) = next {
+            self.post(job);
         }
+    }
+
+    fn post(&mut self, job: Job) {
         #[cfg(not(target_arch = "wasm32"))]
-        let _ = (kind, lang, input);
+        let _ = job;
         #[cfg(target_arch = "wasm32")]
         {
+            if self.jobs.lock().is_ok_and(|mut j| std::mem::take(&mut j.restart)) {
+                self.web = None;
+            }
             if self.web.is_none() {
                 self.web = web_worker::start_jobs(&self.ctx, Arc::clone(&self.jobs));
             }
-            let sent = self.web.as_ref().is_some_and(|web| web.run(job, kind, lang, input).is_ok());
+            let sent = self.web.as_ref().is_some_and(|web| web.run(job.id, &job.kind, &job.lang, &job.input).is_ok());
             if !sent {
                 if let Ok(mut j) = self.jobs.lock() {
                     j.failed = true;
@@ -1628,9 +1689,9 @@ impl JobWorker {
         self.jobs.lock().ok()?.answers.remove(&job)
     }
 
-    /// Job `job` was sent and is running or answered: not lost to a [`JobWorker::cancel`].
+    /// Job `job` was sent and is running, waiting or answered: not lost to a [`JobWorker::cancel`].
     pub fn knows(&self, job: u64) -> bool {
-        self.jobs.lock().is_ok_and(|j| j.sent.contains(&job) || j.answers.contains_key(&job))
+        self.jobs.lock().is_ok_and(|j| j.knows(job))
     }
 
     /// Drops the answers to the other jobs than `job` (of an earlier state).
@@ -1643,9 +1704,7 @@ impl JobWorker {
     /// Stops the worker at once with the job it runs; the next job starts a new one.
     pub fn cancel(&mut self) {
         if let Ok(mut j) = self.jobs.lock() {
-            j.sent.clear();
-            j.answers.clear();
-            j.restart = false;
+            j.clear();
         }
         #[cfg(target_arch = "wasm32")]
         {

@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Sohbetler
 Check	Kontrol
 Check ({} errors)	Kontrol ({} hata)
+Check again	Yeniden denetle
 Check all	Tümünü işaretle
 Check cancelled: the results shown are those of an earlier state	Denetim iptal edildi: gösterilen sonuçlar önceki bir duruma ait
 Check for updates	Güncellemeleri denetle
@@ -380,6 +381,7 @@ Check scheme (JSON)	Kontrol şeması (JSON)
 Check scheme taken over	Kontrol şeması devralındı
 Check settings: checks, message levels, accepted messages	Kontrol ayarları: kontroller, mesaj seviyeleri, kabul edilen mesajlar
 Check settings…	Kontrol ayarları…
+Check the project as it is now	Projeyi şu anki haliyle denetle
 Checked in {} as version {}	{} sürüm {} olarak iade edildi
 Checked out	Kullanıma alındı
 Checklist	Kontrol listesi
@@ -2135,6 +2137,7 @@ Restart and update	Yeniden başlat ve güncelle
 Restore	Geri yükle
 Restore down	Önceki boyut
 Resulting: {} · {} · {} · {} m	Sonuç: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Önceki bir durumun sonuçları: proje son denetimden bu yana değişti
 Results of the project check	Proje kontrolünün sonuçları
 Retry connection	Bağlantıyı yeniden dene
 Return path	Dönüş iletkeni

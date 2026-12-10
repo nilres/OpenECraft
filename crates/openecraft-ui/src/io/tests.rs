@@ -152,3 +152,25 @@ fn a_web_page_starts_with_the_servers_of_its_operator_unless_the_user_chose_othe
     assert_eq!(site_or_stored(None, Some(default.into()), default).as_deref(), Some(default), "without a site setting nothing changes");
     assert_eq!(site_or_stored(None, None, default), None);
 }
+
+fn job(id: u64) -> Job {
+    Job { id, kind: "check".into(), lang: "en".into(), input: String::new() }
+}
+
+#[test]
+fn a_job_sent_while_the_worker_runs_waits_and_a_newer_one_takes_its_place() {
+    let mut jobs = Jobs::default();
+    assert_eq!(jobs.submit(job(1)).map(|j| j.id), Some(1), "a free worker runs it at once");
+    assert!(jobs.submit(job(2)).is_none() && jobs.next().is_none(), "it waits while the worker runs job 1");
+    assert!(jobs.submit(job(3)).is_none());
+    assert!(jobs.knows(1) && !jobs.knows(2) && jobs.knows(3), "the newer job took the place of the one that waited");
+    jobs.answer(1, Ok("old".into()));
+    assert_eq!(jobs.next().map(|j| j.id), Some(3));
+    assert!(jobs.next().is_none());
+    jobs.answer(7, Ok("of a worker stopped since".into()));
+    assert!(!jobs.knows(7));
+    jobs.answer(3, Err("failed".into()));
+    assert!(jobs.knows(1) && jobs.knows(3));
+    jobs.clear();
+    assert!(!jobs.knows(3) && jobs.submit(job(4)).is_some(), "cancelled: the next job runs at once");
+}

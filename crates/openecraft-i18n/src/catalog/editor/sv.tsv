@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Chattar
 Check	Kontroll
 Check ({} errors)	Kontroll ({} fel)
+Check again	Kontrollera igen
 Check all	Markera alla
 Check cancelled: the results shown are those of an earlier state	Kontrollen avbröts: resultaten som visas gäller ett tidigare tillstånd
 Check for updates	Sök efter uppdateringar
@@ -380,6 +381,7 @@ Check scheme (JSON)	Kontrollschema (JSON)
 Check scheme taken over	Kontrollschemat överfört
 Check settings: checks, message levels, accepted messages	Kontrollinställningar: kontroller, meddelandenivåer, godkända meddelanden
 Check settings…	Kontrollinställningar…
+Check the project as it is now	Kontrollera projektet som det är nu
 Checked in {} as version {}	{} incheckad som version {}
 Checked out	Utcheckad
 Checklist	Checklista
@@ -2135,6 +2137,7 @@ Restart and update	Starta om och uppdatera
 Restore	Återställ
 Restore down	Återställ
 Resulting: {} · {} · {} · {} m	Resultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Resultat från ett tidigare tillstånd: projektet har ändrats sedan den senaste kontrollen
 Results of the project check	Resultat av projektkontrollen
 Retry connection	Försök ansluta igen
 Return path	Återledare

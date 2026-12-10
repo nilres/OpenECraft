@@ -364,6 +364,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	チャット
 Check	チェック
 Check ({} errors)	チェック ({} 件のエラー)
+Check again	再チェック
 Check all	すべて選択
 Check cancelled: the results shown are those of an earlier state	チェックを取り消しました：表示中の結果は以前の状態のものです
 Check for updates	更新を確認
@@ -375,6 +376,7 @@ Check scheme (JSON)	チェックスキーム (JSON)
 Check scheme taken over	チェックスキームを取り込みました
 Check settings: checks, message levels, accepted messages	チェックの設定: チェック、メッセージレベル、承認済みメッセージ
 Check settings…	チェックの設定…
+Check the project as it is now	現在の状態でプロジェクトをチェック
 Checked in {} as version {}	{} をバージョン {} としてチェックインしました
 Checked out	チェックアウト済み
 Checklist	チェックリスト
@@ -2100,6 +2102,7 @@ Restart and update	再起動して更新
 Restore	復元
 Restore down	元のサイズに戻す
 Resulting: {} · {} · {} · {} m	結果: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	以前の状態の結果です。前回のチェック以降にプロジェクトが変更されました
 Results of the project check	プロジェクトのチェック結果
 Retry connection	接続を再試行
 Return path	帰路
@@ -2651,7 +2654,7 @@ The project database needs the desktop version: the browser cannot search folder
 The project folder has a new project ID	プロジェクトフォルダーに新しいプロジェクト ID が付きました
 The project has no reference drawings	プロジェクトに参照図面はありません
 The project is analysed and checked in the background; the results shown are those of an earlier state until that ends. After pages, devices or wires were added or deleted, the views that need the analysis stay empty until it is done.	プロジェクトはバックグラウンドで分析およびチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後、分析が必要なビューは完了するまで空のままです。
-The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until then.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、機器、ワイヤを追加または削除した後は、場所を指すメッセージはそれまで非表示になります。
+The project is checked in a worker beside the page; the results shown are those of an earlier state until it ends. After pages, devices or wires were added or deleted, messages that point at a place are hidden until then.	プロジェクトはページの横の worker でチェックされます。終了するまで、表示中の結果は以前の状態のものです。ページ、デバイス、またはワイヤを追加または削除した後は、場所を指すメッセージはそれまで非表示になります。
 The project server does not answer: changes are not saved on it until the connection is back	プロジェクトサーバーが応答しません：接続が戻るまで変更はサーバーに保存されません
 The project server has confirmed no save of this session yet	プロジェクトサーバーはこのセッションの保存をまだ確認していません
 The project server {} could not open {}.	プロジェクトサーバー {} は {} を開けませんでした。

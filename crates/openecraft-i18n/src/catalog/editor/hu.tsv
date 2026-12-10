@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Csevegések
 Check	Ellenőrzés
 Check ({} errors)	Ellenőrzés ({} hiba)
+Check again	Újraellenőrzés
 Check all	Összes bejelölése
 Check cancelled: the results shown are those of an earlier state	Ellenőrzés megszakítva: a megjelenített eredmények egy korábbi állapotra vonatkoznak
 Check for updates	Frissítések keresése
@@ -380,6 +381,7 @@ Check scheme (JSON)	Ellenőrzési séma (JSON)
 Check scheme taken over	Ellenőrzési séma átvéve
 Check settings: checks, message levels, accepted messages	Ellenőrzési beállítások: ellenőrzések, üzenetszintek, elfogadott üzenetek
 Check settings…	Ellenőrzési beállítások…
+Check the project as it is now	A projekt ellenőrzése a jelenlegi állapotában
 Checked in {} as version {}	{} beadva {} verzióként
 Checked out	Kivéve
 Checklist	Ellenőrzőlista
@@ -2135,6 +2137,7 @@ Restart and update	Újraindítás és frissítés
 Restore	Visszaállítás
 Restore down	Előző méret
 Resulting: {} · {} · {} · {} m	Eredmény: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Egy korábbi állapot eredményei: a projekt az utolsó ellenőrzés óta megváltozott
 Results of the project check	A projekt ellenőrzésének eredményei
 Retry connection	Kapcsolódás újra
 Return path	Visszavezető

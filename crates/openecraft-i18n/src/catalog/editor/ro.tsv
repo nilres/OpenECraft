@@ -369,6 +369,7 @@ Chat with an AI model of your choice that reads the project and changes it with 
 Chats	Discuții
 Check	Verificare
 Check ({} errors)	Verificare ({} erori)
+Check again	Verifică din nou
 Check all	Bifare totală
 Check cancelled: the results shown are those of an earlier state	Verificare anulată: rezultatele afișate sunt ale unei stări anterioare
 Check for updates	Caută actualizări
@@ -380,6 +381,7 @@ Check scheme (JSON)	Schemă de verificare (JSON)
 Check scheme taken over	Schemă de verificare preluată
 Check settings: checks, message levels, accepted messages	Setări de verificare: verificări, niveluri de mesaj, mesaje acceptate
 Check settings…	Setări de verificare…
+Check the project as it is now	Verifică proiectul în starea actuală
 Checked in {} as version {}	{} a fost înregistrat (check-in) ca versiunea {}
 Checked out	În check-out
 Checklist	Listă de verificare
@@ -2135,6 +2137,7 @@ Restart and update	Repornește și actualizează
 Restore	Restaurare
 Restore down	Restabilire
 Resulting: {} · {} · {} · {} m	Rezultat: {} · {} · {} · {} m
+Results of an earlier state: the project changed since it was last checked	Rezultatele unei stări anterioare: proiectul s-a schimbat de la ultima verificare
 Results of the project check	Rezultatele verificării proiectului
 Retry connection	Reîncearcă conexiunea
 Return path	Conductor de întoarcere
