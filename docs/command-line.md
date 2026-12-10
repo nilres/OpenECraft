@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - On the command line every change is written back to `--project` at once. In an MCP
   session the project stays open in memory: `save_project` writes it, `undo` / `redo`
   revert single tool calls (`help mcp`); the command line refuses `undo` / `redo`, as it
-  opens the project anew for every command. An archive given as `--project` stays
+  opens the project anew for every command. A save that gives devices their hidden ids is
+  an undo step of its own: `undo` right after `save_project` takes back only those ids. An archive given as `--project` stays
   unchanged: save the project as a project file (`save_project --path <file>.oec`) or
   convert the archive (`convert_project`).
 - **Older file formats:** a project of an older file format opens and is read like any
@@ -46,6 +47,28 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   in place. `vault_open --path` asks for `upgrade` when the local project at `path` is of
   an older format, and keeps it the same way. `batch_project_properties` does not rewrite
   such a file and says how to upgrade it (`upgrade`; a dry run lists its changes).
+- **Copying projects**: `copy_project --folder <folder> --files "a.oec;b.oecproj"` copies
+  several projects (project files, project folders, split projects or archives) into a
+  folder, each stored as its original; without `--files` it copies the open project
+  under the file name of the original (a project without a file is named after the
+  project). `--scope` chooses what the copy holds: `full` (default), `without_reports`,
+  `header` (header data only) or `interactive` (header data and interactive pages);
+  `--name` renames the copy of one project and its file (a project extension such as
+  `.oec` at its end is left out). The copy of a project folder keeps its `models/` and
+  `library/` files, and an entire copy its `history/` too. The copy of an archive is
+  dated today and keeps the original's PDF; its comment says that it is a copy (of which
+  scope, of the archive of which day) followed by the original comment. Nothing is
+  written over.
+- **Names of files made from a project name**: the name of a project (`new_project`,
+  `set_project_info`) may hold any character. A file or folder named after a project
+  (Save as, exports, the vault, new project folders and copies) gets `_` in place of the
+  characters file systems refuse and of `;`, which separates the files of a list
+  (`\ / : * ? " < > | ;` and control characters), loses dots and spaces at its start and
+  end, and a name the file systems keep for a device (`CON`, `NUL`, …) gets a `_` in
+  front. A dot in a name is no extension: `Line 4.2` is saved as `Line 4.2.oecproj`.
+  Only `copy_project --name` refuses such a name, with a list of the characters.
+- **Creator and date of a new project**: `new_project` now also takes `--creator` and
+  `--date`; left empty, those of the template stay.
 - **Project templates**: `list_project_templates` lists the bundled templates and those of
   the templates folder (`--templates <folder>`, `OPENECRAFT_TEMPLATES`, otherwise
   `OpenECraft/data/templates` in the data folder of the user, which the editor uses
@@ -67,8 +90,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `settings/workstation.json` in its local data folder, and for the company the file
   `OPENECRAFT_COMPANY_SETTINGS` names; the editor and the command line read them at
   start, the project never stores them. The first setting is `project.warn_moved`
-  (a warning per line instead of reconnecting moved devices); the others of the
-  settings dialog follow. In the browser only the program default and the project count.
+  (a warning per line instead of reconnecting moved devices); `project.reopen_last_project` and
+  `project.reopen_last_page` make the editor reopen the project of the last session at
+  start, on the page shown last (only the levels of this computer count for them: no
+  project is open yet, and `set_setting` refuses them); more of the settings dialog are
+  to follow. In the browser only the program default and the project count.
+- **Item numbers**: every shipped library item has a number by the numbering scheme of
+  its kind (trade, area, category, group, connection points, definition, symbol and variant for a
+  symbol, `1.10.20.10.2.0.1.A` for the NO contact). `list_numbering_schemes` lists the
+  schemes with their segments, `library_items --kind symbol --prefix 1.10` the shipped
+  items of a kind with their numbers in number order; a symbol also names its symbol set
+  (`set`), as its copies in the other sets share its number. Both run without a project.
+  `list_macros` gives the number of every macro of a macro library file (its category
+  levels, then its name). The numbers are derived, the project files do not change.
 - **Standards**: a project lists its standards in order, and the plot frames, 3D macros,
   page templates and the plot style table are looked up by their key in the first standard
   that has it, down to General (the other library items are General's alone for now).
@@ -211,13 +245,41 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   command line and save it once first. `show_file` prints a file of a project with the
   name after every object ID (device and cable tag, page name, wire number, structure
   identifier), `find_device` the file, the line and the record of a device by its full
-  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). A `check` of the files
-  (schemas, IDs, references) and a pre-commit hook come later.
+  tag (`=PLANT+CAB1-K1`) or of every device of a name (`-K1`). `check_files` checks the
+  files of a project (`--path`) and names each problem with its file and line
+  (`file:line: message (kind)`): files that do not parse, hold both sides of a merge
+  conflict, start with a byte order mark or are not of the form the reader takes (an
+  order that is no list of texts, for example), a key written twice in an object, a save
+  of a split project that was stopped, and a project that does not open from them, named
+  at its index (`parse`),
+  IDs that are no whole number of a client and a counter (also IDs written as a text of digits),
+  pages without an ID and keys of a group file that do not name their record
+  (`malformed_id`), IDs used more than once and a record key written twice in a map or group
+  file (`duplicate_id`), references to sections, enclosures, panel items, building levels,
+  structure identifier rows, pages and records the files do not have
+  (`missing_object`), IDs of a client number without its file in `data/clients/`
+  (`client_without_file`) and records in another file than the one their key or ID
+  names (`wrong_file`). It fails if there are any, with the findings as JSON on the last
+  line (`file`, `line`, `problem`, `message`), and, like `fmt`, takes the files of a
+  project of this version; a manifest or an index that does not parse is named before
+  its version is read. The parts and symbols of a project folder's library are only
+  parsed. While a file does not parse, IDs used more than once in different files are not
+  checked, and
+  neither are they while a problem it names keeps the project from opening; while the
+  manifest or the index does not parse, or for a project of an older version, only the
+  files that do not parse are named: run it again after fixing them. IDs are checked where
+  the project's own objects are: not in the properties, nor in the records importers keep
+  in the form of their source (`data/import_sources/`, `source_data`), nor where a kind
+  of object has IDs that are texts (checks, rules). A finding has no column: in a file
+  written on one line all findings are at line 1, and the same finding twice on a line
+  is named once. Checking the files against their schemas and a pre-commit
+  hook come later.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **Ids of new objects.** Every computer that edits a split project or project folder

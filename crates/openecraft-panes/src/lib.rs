@@ -15,6 +15,7 @@ pub mod parts_ui;
 pub mod insert_center;
 pub mod plugin_commands;
 pub mod frame_stats;
+pub mod recent;
 pub mod stored;
 pub mod vault;
 pub mod assistant;

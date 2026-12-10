@@ -62,6 +62,7 @@ Also renumber terminal strips, plugs and PLC cards	Klemens şeritlerini, fişler
 Also renumber wires with a fixed number	Sabit numaralı telleri de yeniden numaralandır
 Altitude of the site in m	m cinsinden kurulum yeri rakımı
 Ambient temperature of the conductors in °C	°C cinsinden iletkenlerin ortam sıcaklığı
+An object without a value of its own takes the value of the innermost region that contains it and has one	Kendi değeri olmayan bir nesne, onu içeren ve bir değeri olan en içteki bölgenin değerini alır
 An outline needs {} points at least	Bir dış hat için en az {} nokta gerekli
 Anchor along the axis: free, start:<mm>, center:<mm>, end:<mm> or stretch:<mm>,<mm>	Eksen boyunca ankraj: free, start:<mm>, center:<mm>, end:<mm> veya stretch:<mm>,<mm>
 Angle in degrees, counter-clockwise	Derece cinsinden açı, saat yönünün tersine
@@ -114,6 +115,7 @@ Changes a cell of a table: device tag, function text, description, part; wire nu
 Changes a door or a window of a room: how it opens (hinged left or right, inwards or outwards, or sliding), its place along the wall, its size and sill	Bir odanın kapısını veya penceresini değiştirir: nasıl açıldığı (menteşe solda veya sağda, içe veya dışa, ya da sürgülü), duvar boyunca yeri, boyutu ve denizliği
 Changes a placed symbol; when it moves, connected wire ends follow	Yerleştirilmiş bir sembolü değiştirir; sembol taşındığında bağlı tel uçları onu izler
 Changes a reference drawing: name, linked file, placement (origin, scale, angle), how faint it is drawn and which of its layers are shown and printed	Bir referans çizimi değiştirir: ad, ilişkilendirilmiş dosya, yerleşim (köken, ölçek, açı), ne kadar soluk çizildiği ve hangi katmanlarının gösterilip yazdırıldığı
+Changes a region (only the given properties); the devices in it follow	Bir bölgeyi değiştirir (yalnızca verilen özellikler); içindeki cihazlar takip eder
 Changes a text (only the given properties)	Bir metni değiştirir (yalnızca verilen özellikleri)
 Changes an earth electrode of a building: its place, length, distance from the walls, depth, mesh, part or busbar; renames or removes it	Bir binanın topraklama elektrodunu değiştirir: yer, uzunluk, duvarlara uzaklık, derinlik, göz, parça veya bara; yeniden adlandırır veya kaldırır
 Changes devices with phased out or discontinued parts over to the successor parts (the successors must be project parts)	Üretimden kalkan veya üretimi durdurulan parçalara sahip cihazları halef parçalara geçirir (halefler proje parçası olmalıdır)
@@ -168,6 +170,7 @@ Core designation	Damar tanımı
 Core designation to put it before; without it: at the end	Önüne konacağı damarın tanımı; olmadan: sona
 Corner points in metres	Metre cinsinden köşe noktaları
 Corner points on the mounting plate in mm	mm cinsinden montaj plakası üzerindeki köşe noktaları
+Corners of the outline in mm, at least 3, e.g. 0,0 100,0 100,80	Dış hattın köşeleri mm cinsinden, en az 3, ör. 0,0 100,0 100,80
 Correction of the time estimate	Süre tahmini düzeltmesi
 Cost of free air against ducts and routing paths	Kanallara ve yönlendirme yollarına göre serbest havanın maliyeti
 Counting step (default 1)	Sayma adımı (varsayılan 1)
@@ -226,6 +229,7 @@ Deletes a page	Bir sayfayı siler
 Deletes a page template of the project	Projenin bir sayfa şablonunu siler
 Deletes a plot frame of the project that no page uses	Projenin hiçbir sayfanın kullanmadığı bir çizim çerçevesini siler
 Deletes a potential definition	Bir potansiyel tanımını siler
+Deletes a region; the devices in it take the structure of the place around	Bir bölgeyi siler; içindeki cihazlar çevresindeki yerin yapısını alır
 Deletes a simulation scenario	Bir simülasyon senaryosunu siler
 Deletes a title block of the project; the pages, page templates, plot frames and page types that chose it get the default	Projenin bir antedini siler; onu seçen sayfalar, sayfa şablonları, çizim çerçeveleri ve sayfa türleri varsayılanı alır
 Deletes a work area	Bir çalışma alanını siler
@@ -275,9 +279,9 @@ Draw the contact image of coils and overload relays (default true)	Bobinlerin ve
 Draw the junction as a connection dot; its routing stays	Parçayı bağlantı noktası olarak çiz; yönlendirmesi kalır
 Draw wires in their colour	Telleri kendi renklerinde çiz
 Draw wires to the connection points facing its free arms	Boş kollarına bakan bağlantı noktalarına tel çiz
-Drawing	Çizim
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Çizim ölçeği: sayfadaki milimetre başına gerçek uzunluk, ör. 1 : 50 için 50 (şekillerin boyutları, yeni ölçülendirmeler)
 Draws a circuit from a description on a new page	Bir açıklamaya göre yeni bir sayfaya devre çizer
+Draws a region with an outline of any shape: the devices whose main function lies in it take its structure identifiers instead of the page's	Herhangi bir şekilde dış hattı olan bir bölge çizer: ana fonksiyonu içinde olan cihazlar sayfanınkiler yerine onun yapı tanımlayıcılarını alır
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	İki bağlantı noktası arasına tel çizer, ör. -K1:A1 ile -S1:14 arası (belirsiz olanlar için #id:pin, potansiyeller için ad, tanımı olmayan noktalar için 1, 2…)
 Draws a wire through two or more points	İki veya daha fazla noktadan geçen bir tel çizer
 Draws the wires in their colour on the schematic pages and in PDF / SVG export, or in black	Telleri şema sayfalarında ve PDF / SVG dışa aktarımında kendi renklerinde veya siyah çizer
@@ -291,7 +295,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Döner çer�
 Edge length of the routing grid in mm	mm cinsinden yönlendirme ızgarasının kenar uzunluğu
 Edge the door is hinged at, seen from the front: left or right	Kapının menteşeli olduğu kenar, önden bakıldığında: left veya right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Virgül veya boşlukla ayrılmış elektrik cihazı etiketleri (boş = ilişkileri kaldır)
-Electrical engineering	Elektrik mühendisliği
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Antet alanının sol üst köşesinden mm cinsinden öğeler (Line, Rect, Text, Image), items dizisinde
 Enclosure (location, e.g. +CAB1)	Pano (konum, ör. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Ayarları değişecek pano (konum, ör. +CAB1)
@@ -352,10 +355,12 @@ Freezes routes for production (kept by the recalculation while possible) or rele
 Frequency in Hz	Hz cinsinden frekans
 Frequent tasks for AI assistants: review the project, fix its errors, explain a page, draw a circuit	Yapay zeka asistanları için sık görevler: projeyi incelemek, hatalarını düzeltmek, bir sayfayı açıklamak, devre çizmek
 Function (= without the sign; empty: the parent's)	Fonksiyon (= işareti olmadan; boş: üst segmentinki)
+Function (=) the region gives; empty = inherited	Bölgenin verdiği fonksiyon (=); boş = devralınır
 Function aspect (=) of the page; the devices on the page move along	Sayfanın fonksiyon yönü (=); sayfadaki cihazlar da birlikte taşınır
 Function definition key	Fonksiyon tanımı anahtarı
 Function filter (= A1, A*; empty = any)	Fonksiyon filtresi (= A1, A*; boş = herhangi)
 Functional assignment (==) the box sets; empty = inherited	Kutunun belirlediği fonksiyonel atama (==); boş = devralınır
+Functional assignment (==) the region gives; empty = inherited	Bölgenin verdiği fonksiyonel atama (==); boş = devralınır
 Functional assignment aspect (==) of the page; the devices on the page move along	Sayfanın fonksiyonel atama yönü (==); sayfadaki cihazlar da birlikte taşınır
 Functional assignment filter (==)	Fonksiyonel atama filtresi (==)
 Further device tags of the loop, separated by commas or blanks	Döngünün diğer cihaz etiketleri, virgül veya boşlukla ayrılmış
@@ -371,9 +376,11 @@ Generates the multi-line schematic (power symbols, conductors, contactor coils) 
 Generates the program of the busbar machine: cuts, punched holes and bends	Bara işleme makinesinin programını oluşturur: kesimler, zımbalanmış delikler ve bükümler
 Give a device tag or a part number	Bir cihaz etiketi veya parça numarası girin
 Give either a page or a building and a level	Ya bir sayfa ya da bir bina ve bir seviye verin
+Give x and y or a symbol	x ve y ya da bir sembol verin
 Gives a building a lightning protection system or changes it: its class, the number of its down conductors and the part of its conductors; air-termination conductors on the ridges and hips (a mesh on flat roofs), down conductors with test joints to the earth electrodes; or removes it	Bir binaya yıldırımdan korunma sistemi verir veya değiştirir: sınıfı, iniş iletkenlerinin sayısı ve iletkenlerin parçası; mahyalarda ve kırma çizgilerinde yakalama iletkenleri (düz çatılarda bir göz ağı), topraklama elektrotlarına ölçü klemensli iniş iletkenleri; veya kaldırır
 Greatest distance of the conductor holders, mm (default 1000)	İletken tutucularının en büyük aralığı, mm (varsayılan 1000)
 Greatest distance of the roof hooks along a rail (freestanding: of the posts along a table) in mm	Bir ray boyunca çatı kancalarının en büyük aralığı (arazi tipi: bir masa boyunca direklerin), mm
+Grid size of the page in mm, one of the editor's grid sizes (View › Grid size), which the editor snaps to on it (schematic, overview and graphics pages only); 0: none of its own, the user's grid size applies	Sayfanın mm cinsinden ızgara boyutu, düzenleyicinin ızgara boyutlarından biri (Görünüm › Izgara boyutu), düzenleyici bu sayfada ona yaslar (yalnızca şema, genel bakış ve grafik sayfaları); 0: kendine ait yok, kullanıcının ızgara boyutu geçerlidir
 Groups items into an assembly that is selected and moved together; without a name the items leave their assemblies	Öğeleri birlikte seçilen ve taşınan bir montaj grubunda toplar; ad verilmezse öğeler montaj gruplarından çıkar
 Hands the programs of an enclosure off to production as a job: manifest and programs of all its faces and copper bars	Bir panonun programlarını iş emri olarak üretime teslim eder: tüm yüzeylerinin ve bakır baralarının manifestosu ve programları
 Has a divider between power and signal cables	Güç ve sinyal kabloları arasında ayırıcı var
@@ -403,10 +410,13 @@ How contact images are drawn: mirror (the contacts with their connection points,
 Hyperlink (URL)	Köprü (URL)
 IP address or bus address	IP adresi veya bus adresi
 IT system with distributed neutral	Nötrü dağıtılmış IT sistemi
+Id of a symbol on the page: the regions at its insertion point are listed	Sayfadaki bir sembolün kimliği: ekleme noktasındaki bölgeler listelenir
 Id of one terminal symbol (see get_strip): its level is set on that symbol alone, so terminals with the same designation on several levels can differ; a jumper belongs to the key of the terminal (designation@level)	Bir klemens sembolünün kimliği (bkz. get_strip): katı yalnızca o sembolde ayarlanır, böylece aynı tanımlı çok katlı klemensler farklı olabilir; köprü klemensin anahtarına aittir (tanım@kat)
+Id of the cable, for cables that share the tag (old files)	Aynı etiketi paylaşan kablolar için kablo kimliği (eski dosyalar)
 Id of the door or window (as listed by list_rooms)	Kapı veya pencerenin kimliği (list_rooms listesindeki gibi)
 Id of the panel item (from mounting_list)	Pano öğesinin kimliği (mounting_list çıktısından)
 Id of the path or reservation	Yolun veya ayrılmış alanın kimliği
+Id of the region	Bölgenin kimliği
 Id of the text	Metnin kimliği
 Identifier or code of the same level to put it before; empty: at the end	Önüne konacağı aynı seviyedeki tanımlayıcı veya kod; boş: sona
 Identifier, e.g. A1 or CAB1	Tanımlayıcı, ör. A1 veya CAB1
@@ -420,12 +430,15 @@ Inner width in mm (0 = no limit)	mm cinsinden iç genişlik (0 = sınırsız)
 Inserts a 3D macro as an assembly: anchored items at their place, the others relative to x / y on the face	Bir 3D makroyu montaj grubu olarak ekler: ankrajlı öğeler yerlerine, diğerleri yüzeydeki x / y konumuna göre
 Inserts a native macro with its symbol definitions: a window macro on a page as a macro box, a page macro as a new page after it	Yerel bir makroyu sembol tanımlarıyla birlikte ekler: pencere makrosunu bir sayfaya makro kutusu olarak, sayfa makrosunu ondan sonra yeni bir sayfa olarak
 Installation plan: the aspects of the device tags shown, comma separated (assignment, function, installation, location, other, product or ==, =, ++, +, #, -); all: the full tag	Tesisat planı: gösterilen cihaz etiketi yönleri, virgülle ayrılmış (assignment, function, installation, location, other, product veya ==, =, ++, +, #, -); all: etiketin tamamı
+Installation site (++) the region gives; empty = inherited	Bölgenin verdiği kurulum yeri (++); boş = devralınır
 Installation site aspect (++) of the page; the devices on the page move along	Sayfanın kurulum yeri yönü (++); sayfadaki cihazlar da birlikte taşınır
 Installation site filter (++)	Kurulum yeri filtresi (++)
 Integration profiles and status	Entegrasyon profilleri ve durumu
 Interruption point {} is not vertical: its texts already run along the conductor	{} kesme noktası dikey değil: metinleri zaten iletken boyunca uzanıyor
 Interruption points refer to: all (default), star, pairs or chain	Kesme noktalarının referansı: all (varsayılan), star, pairs veya chain
 Invalid answer of the plugin: {}	Eklentiden geçersiz yanıt: {}
+Invalid item number: {}	Geçersiz öğe numarası: {}
+Invalid region type: {}	Geçersiz bölge türü: {}
 Invalid segment name: {}	Geçersiz segment adı: {}
 Invalid title block elements: {}	Geçersiz antet öğeleri: {}
 Invalid value for {}: {}	{} için geçersiz değer: {}
@@ -433,6 +446,7 @@ It goes back by itself while nothing moves it forward	Hiçbir şey ileri hareket
 Item id	Öğe kimliği
 Item id of the frame	Çerçevenin öğe kimliği
 Item ids	Öğe kimlikleri
+Item numbers	Öğe numaraları
 Jumper number	Köprü numarası
 Jumper number (terminals with the same number are bridged); 0 removes it	Köprü numarası (aynı numaralı klemensler köprülenir); 0 kaldırır
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Bağlantıları koru (varsayılan): bağlı teller uzar, taşınan teller bittikleri bağlantı noktalarında ve tellerde kalır; false onları ayırır
@@ -448,6 +462,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Kartın KiCad net listesi (.net dosyasının içeriği)
 KiCad symbol library: the content of a .kicad_sym	KiCad sembol kütüphanesi (.kicad_sym dosyasının içeriği)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Bir standardın içerebileceği kütüphane öğesi türü: plot_frame, macro, page_template veya plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes tarafından adlandırıldığı şekliyle kütüphane öğesi türü, ör. symbol, function_definition, part, plot_frame (bir makro kütüphanesi dosyasındaki makroların numaraları: list_macros)
 Kind: machining, punching or busbar	Tür: machining, punching veya busbar
 Known length of the cable in m (taken instead of the 3D route)	Kablonun m cinsinden bilinen uzunluğu (3D güzergah yerine kullanılır)
 Label shown when the value is asked for	Değer sorulduğunda gösterilen yazı
@@ -516,6 +531,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Harf kodu sınıflarını sembollerinin harfleri ve projenin düzenindeki kodlarıyla listeler
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Projenin kütüphane öğelerini tür, anahtar, kimlik ve içerik özetiyle listeler; özet, öğe kendi adını içeriyorsa yeniden adlandırma dahil öğenin her değişikliğinde değişir
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Panoların montaj düzlemlerini yüzeyleri, sacları ve mesafe parçalarıyla listeler
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Kütüphane öğelerinin numaralandırma şemalarını listeler: tür, segmentler ve ağacın düzeyleri
 Lists the page templates (built-in and the project's own)	Sayfa şablonlarını listeler (yerleşik ve projenin kendi şablonları)
 Lists the pages of the project	Projenin sayfalarını listeler
 Lists the placement schemes with their properties and the number of symbols using them	Yerleştirme şemalarını özellikleri ve bunları kullanan sembol sayısıyla birlikte listeler
@@ -527,12 +543,14 @@ Lists the prompts of the plugins: tasks for an AI assistant with their parameter
 Lists the properties of an object with their values and where they come from	Bir nesnenin özelliklerini değerleri ve kaynaklarıyla birlikte listeler
 Lists the property definitions (built-in and user defined) with object class, group, type and unit	Özellik tanımlarını (yerleşik ve kullanıcı tanımlı) nesne sınıfı, grup, tür ve birimle birlikte listeler
 Lists the reference drawings (DXF / DWG of other trades) of the pages and the levels with their placement and layers	Sayfaların ve seviyelerin referans çizimlerini (başka disiplinlerin DXF / DWG dosyaları) yerleşimleri ve katmanlarıyla listeler
+Lists the regions of a page (or of all pages) with their outline, what they give and the devices that take it	Bir sayfanın (veya tüm sayfaların) bölgelerini dış hatları, verdikleri ve bunu alan cihazlarla listeler
 Lists the report blocks with their report, scheme, groups and generated pages	Rapor bloklarını raporu, düzeni, grupları ve oluşturulan sayfalarıyla listeler
 Lists the report schemes (named report forms) with their settings	Rapor düzenlerini (adlandırılmış rapor formları) ayarlarıyla listeler
 Lists the reports (built-in and of plugins): name for report and title	Raporları listeler (yerleşik ve eklentilere ait): report için ad ve başlık
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Pano yerleşiminin yönlendirilmiş tellerini uç işlemi, durum ve ilerleme ile bir kablolama kontrol listesi olarak listeler
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Segmentleri ağaç sırasına göre yapı, planlanan güç ve planlanmış cihazlarla birlikte şemadaki durumlarıyla listeler
 Lists the settings with their value and the level it comes from	Ayarları değerleri ve değerin geldiği düzeyle listeler
+Lists the shipped library items of a kind with their item numbers, in number order	Bir türün birlikte gelen kütüphane öğelerini öğe numaralarıyla numara sırasına göre listeler
 Lists the simulation scenarios of the project with their steps	Projenin simülasyon senaryolarını adımlarıyla birlikte listeler
 Lists the source and target languages of the project texts with the number of untranslated lines	Proje metinlerinin kaynak ve hedef dillerini çevrilmemiş satır sayısıyla listeler
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Yapı yönetimini listeler: sayfaların yönleri, tanımlı ve kullanılan tanımlayıcılar, çalışma alanları
@@ -549,6 +567,7 @@ Load losses of the transformer in W (0: typical)	Transformatörün W cinsinden y
 Loads of the mains, load of each protective device, demand with the diversity factor, phase balance and power supply budgets	Şebekenin yükleri, her koruma cihazının yükü, eş zamanlılık faktörüyle talep, faz dengesi ve güç kaynağı bilançoları
 Loads the potential definitions of a standard (replaces those of the same name)	Bir standardın potansiyel tanımlarını yükler (aynı adlı olanları değiştirir)
 Location (+ without the sign; empty: the parent's)	Konum (+ işareti olmadan; boş: üst segmentinki)
+Location (+) the region gives; empty = inherited	Bölgenin verdiği konum (+); boş = devralınır
 Location aspect (+) of the page; the devices on the page move along	Sayfanın konum yönü (+); sayfadaki cihazlar da birlikte taşınır
 Location filter (+)	Konum filtresi (+)
 Location or device tag	Konum veya cihaz etiketi
@@ -622,6 +641,7 @@ Name of the mounting plane	Montaj düzleminin adı
 Name of the page	Sayfanın adı
 Name of the placeholder, e.g. POWER_KW for {POWER_KW}: letters, digits and _	Yer tutucunun adı, ör. {POWER_KW} için POWER_KW: harfler, rakamlar ve _
 Name of the prompt	İstemin adı
+Name of the region	Bölgenin adı
 Name of the report scheme (empty: the standard form of the report)	Rapor düzeninin adı (boş: raporun standart formu)
 Name of the safety function to remove	Kaldırılacak güvenlik fonksiyonunun adı
 Name of the scenario	Senaryonun adı
@@ -637,6 +657,7 @@ Name, e.g. the location +M1	Ad, ör. +M1 konumu
 Name, parameters, formulas and page conditions of a project template	Bir proje şablonunun adı, parametreleri, formülleri ve sayfa koşulları
 Name: rotation in degrees counter-clockwise (90 reads from bottom to top); without offsets, 90 or 270 on a vertical point lays it along the conductor, another angle turns it about its anchor	Ad: saatin tersi yönde derece cinsinden dönüş (90 aşağıdan yukarı okunur); kaydırma olmadan dikey bir noktada 90 veya 270 metni iletken boyunca yerleştirir, başka bir açı onu çapası etrafında döndürür
 Native macro JSON, or a macro library (JSON) with the macro given by name	JSON biçiminde yerel makro veya makronun adıyla belirtildiği bir makro kütüphanesi (JSON)
+New corners of the outline in mm	Dış hattın mm cinsinden yeni köşeleri
 New device tag	Yeni cihaz etiketi
 New identifier	Yeni tanımlayıcı
 New name of the title block	Antedin yeni adı
@@ -667,12 +688,11 @@ No plot frame named {}	{} adlı çizim çerçevesi yok
 No potential definition {}	{} potansiyel tanımı yok
 No project function definition {}	{} proje fonksiyon tanımı yok
 No reference drawing {}	{} referans çizimi yok
+No region with id {}	{} kimlikli bölge yok
 No routed item {}	{} yönlendirilmiş öğesi yok
-No routed wire {} – {}	Yönlendirilmiş tel yok {} – {}
 No routing path or reservation {}	{} yönlendirme yolu veya ayrılmış alanı yok
 No rule for {} and {}	{} ve {} için kural yok
 No rule library or rule set {}	{} kural kütüphanesi veya kural seti yok
-No rule {}	{} kuralı yok
 No safety function {}	{} güvenlik fonksiyonu yok
 No source {}	{} kaynağı yok
 No standard of the project has {} {}	Projenin hiçbir standardında {} {} yok
@@ -680,7 +700,6 @@ No standard size of {} holds the layout of {}	{0} standart boyutlarından hiçbi
 No terminal strip {}	{} klemens şeridi yok
 No text with id {}	{} kimlikli metin yok
 No three wires meet at {} / {} mm: give the direction of the stem	{} / {} mm'de üç tel birleşmiyor: gövdenin yönünü belirtin
-No title block named {}	{} adında antet yok
 No transformer: set {} first	Transformatör yok: önce {} ayarlayın
 No wire at {} / {} mm	{} / {} mm konumunda tel yok
 No work area named {}	{} adlı çalışma alanı yok
@@ -705,6 +724,7 @@ Number of indexed values (0 = a single value)	İndeksli değer sayısı (0 = tek
 Number of rows	Satır sayısı
 Number of the control point along the route, from 1	Güzergâh boyunca ara noktanın numarası, 1'den başlar
 Number of the control point along the route, from 1 (all if missing)	Güzergâh boyunca ara noktanın numarası, 1'den başlar (yoksa tümü)
+Numbering schemes of the library items and the shipped items in number order	Kütüphane öğelerinin numaralandırma şemaları ve numara sırasına göre birlikte gelen öğeler
 Numbers the pages with a start value and step; released pages keep their name	Sayfaları başlangıç değeri ve adımla numaralandırır; yayımlanmış sayfalar adlarını korur
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Bir şeridin klemenslerini şerit sırasına göre 1 … n olarak numaralandırır; PE gibi sayısal olmayan tanımlar kalır
 Numbers the wires by the numbering scheme of the project	Telleri projenin numaralandırma şemasına göre numaralandırır
@@ -722,9 +742,11 @@ Only for pages of this type: schematic, cover, report, mounting, overview, graph
 Only for this kind of library item (e.g. plot_frame): general alone gives it General alone, an empty order takes it back to the project's list	Yalnızca bu kütüphane öğesi türü için (ör. plot_frame): tek başına general ona yalnızca General verir, boş bir sıra onu projenin listesine geri döndürür
 Only lines without a translation into this language	Yalnızca bu dile çevirisi olmayan satırlar
 Only list the new tags, change nothing	Yalnızca yeni etiketleri listele, hiçbir şeyi değiştirme
+Only schematic, overview and graphics pages keep a grid size	Yalnızca şema, genel bakış ve grafik sayfaları bir ızgara boyutu tutar
 Only shows the package, no job is recorded	Yalnızca paketi gösterir, iş emri kaydedilmez
 Only shows what would change	Yalnızca nelerin değişeceğini gösterir
 Only the items of this kind, e.g. part, symbol or title_block	Yalnızca bu türdeki öğeler, ör. part, symbol veya title_block
+Only the items whose number starts with these segments, e.g. 1.10	Yalnızca numarası bu segmentlerle başlayan öğeler, ör. 1.10
 Only the pages of this work area (list_structure)	Yalnızca bu çalışma alanının sayfaları (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Yalnızca bu düzeyden gelen ayarlar: default, company, workstation, user veya project
 Only these identifying letters (separated by commas, e.g. K,Q)	Yalnızca bu tanıtıcı harfler (virgülle ayrılmış, ör. K,Q)
@@ -745,12 +767,14 @@ Option {} needs the form name=value	{} seçeneği ad=değer biçiminde olmalı
 Options and rules of the configurator	Yapılandırıcının seçenekleri ve kuralları
 Other aspect (#) of the page; the devices on the page move along	Sayfanın diğer yönü (#); sayfadaki cihazlar da birlikte taşınır
 Other aspect (#) the box sets; empty = inherited	Kutunun belirlediği diğer yön (#); boş = devralınır
+Other aspect (#) the region gives; empty = inherited	Bölgenin verdiği diğer yön (#); boş = devralınır
 Other aspect filter (#)	Diğer yön filtresi (#)
 Other end of the wire, e.g. -X1:3: only this wire	Telin diğer ucu, ör. -X1:3: yalnızca bu tel
 Other end, e.g. -X1:3	Diğer uç, ör. -X1:3
 Other main functions (motor protection switches, circuit breakers …) draw a contact image of their auxiliary contacts too (default false)	Diğer ana işlevler (motor koruma şalterleri, devre kesiciler …) de yardımcı kontaklarının kontak görüntüsünü çizer (varsayılan false)
 Outer diameter in mm, 0 = estimated	mm cinsinden dış çap, 0 = tahmin edilir
 Outer lengths of the straight segments, mm, e.g. 200, 150, 300	Düz segmentlerin dış uzunlukları, mm, ör. 200, 150, 300
+Outlines on a page whose objects take their structure identifiers and property values	Nesneleri yapı tanımlayıcılarını ve özellik değerlerini alan sayfa üzerindeki dış hatlar
 Overlap of nibbling hits (0 … 0.9)	Nibbling vuruşlarının bindirmesi (0 … 0.9)
 PCT loop {} already exists	PCT döngüsü {} zaten var
 PLC hardware: stations, cards, bus systems and port connections	PLC donanımı: istasyonlar, kartlar, bus sistemleri ve port bağlantıları
@@ -829,6 +853,7 @@ Plug tag, e.g. -X10	Fiş etiketi, ör. -X10
 Plugin id '{}' is not snake_case	'{}' eklenti kimliği snake_case değil
 Plugin {} is loaded twice	{} eklentisi iki kez yüklendi
 Plugin {} needs a newer OpenECraft (API {})	{} eklentisi daha yeni bir OpenECraft gerektiriyor (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Eklenti {}: {} komutu proje gerektirmiyor ancak onu değiştirebilir; proje olmadan yalnızca etkisi read olan bir komut çalışabilir
 Plugin {}: the name '{}' is invalid or already taken	{} eklentisi: '{}' adı geçersiz veya zaten kullanılıyor
 Plugin {}: {}	{} eklentisi: {}
 Plugs and their pins	Fişler ve pinleri
@@ -848,6 +873,7 @@ Potential name, e.g. L1 or +24V	Potansiyel adı, ör. L1 veya +24V
 Potential {} already exists	Potansiyel {} zaten var
 Pre-planning (CSV)	Ön planlama (CSV)
 Pre-planning (Excel)	Ön planlama (Excel)
+Product (-) the region gives; empty = inherited	Bölgenin verdiği ürün (-); boş = devralınır
 Product filter (-)	Ürün filtresi (-)
 Production status	Üretim durumu
 Profile name, e.g. SAP	Profil adı, ör. SAP
@@ -866,6 +892,8 @@ Prompts	İstemler
 Property and function definitions, property values and placement schemes	Özellik ve fonksiyon tanımları, özellik değerleri ve yerleştirme şemaları
 Property key	Özellik anahtarı
 Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}	Özellik anahtarları ve değerleri, ör. {\"device.rated_power\": \"5.5\"}
+Property values the objects inside take while they have none of their own (properties defined with inherit_from_region), e.g. {\"user.zone\": \"Z1\"}; an empty value removes one	İçerideki nesnelerin kendi değerleri olmadığı sürece aldığı özellik değerleri (inherit_from_region ile tanımlanan özellikler), ör. {\"user.zone\": \"Z1\"}; boş bir değer birini kaldırır
+Property {} is not inherited from regions	{} özelliği bölgelerden devralınmaz
 Put in front of the numbers, e.g. W	Numaraların önüne konur, ör. W
 Puts a device of the schematic into an enclosure (on the mounting plate, on a rail there, or on the door): its size from its part, snapped onto a rail it fits; placed elsewhere before, it moves	Şemadaki bir cihazı bir pano içine yerleştirir (montaj plakasına, oradaki bir raya veya kapıya): boyutu parçasından alınır, sığdığı bir raya oturtulur; daha önce başka yere yerleştirilmişse taşınır
 Puts a drawing of another trade, given as DXF text, under a page or a level as a reference drawing (the tool add_reference_drawing reads it from a DXF or DWG file)	DXF metni olarak verilen başka bir disiplinin çizimini referans çizimi olarak bir sayfanın veya seviyenin altına koyar (add_reference_drawing aracı bunu bir DXF veya DWG dosyasından okur)
@@ -880,6 +908,8 @@ Rated power of the transformer feeding the supply in kVA (0: none, the short-cir
 Rear left corner of the line-up in mm, to the right	Pano dizisinin mm cinsinden arka sol köşesi, sağa doğru
 Rear left corner of the line-up in mm, towards the front	Pano dizisinin mm cinsinden arka sol köşesi, öne doğru
 Reference drawing: its id, or its name if no other has it	Referans çizimi: kimliği veya başka hiçbirinde yoksa adı
+Region type: structure_box (default), device_box, macro_box, mounting_panel or a key of your own; for now it only groups regions for the overlap check, every type gives structure identifiers like a structure box	Bölge türü: structure_box (varsayılan), device_box, macro_box, mounting_panel veya kendi anahtarınız; şimdilik yalnızca örtüşme kontrolü için bölgeleri gruplar, her tür bir yapı kutusu gibi yapı tanımlayıcıları verir
+Regions	Bölgeler
 Relative humidity of the ambient air in % (0: no condensation check)	% cinsinden ortam havasının bağıl nemi (0: yoğuşma kontrolü yok)
 Release instead of freeze	Dondurmak yerine serbest bırak
 Released pages keep their names: {}	Yayımlanmış sayfalar adlarını korur: {}
@@ -910,6 +940,7 @@ Removes the bus connection of a port	Bir portun bus bağlantısını kaldırır
 Removes the bus system with its connections	Bus sistemini bağlantılarıyla birlikte kaldırır
 Removes the definition of a structure identifier (pages and devices keep it)	Bir yapı tanımlayıcısının tanımını kaldırır (sayfalar ve cihazlar tanımlayıcıyı korur)
 Removes the machine from the project	Makineyi projeden kaldırır
+Removes the mounting marks of panel items that no longer exist	Artık var olmayan pano öğelerinin montaj işaretlerini kaldırır
 Removes the project's value, so the setting resolves from the level above	Projenin değerini kaldırır; ayar bir üst düzeyden gelir
 Removes the rule	Kuralı kaldırır
 Removes the wiring marks of wires that no longer exist	Artık var olmayan tellerin kablolama işaretlerini kaldırır
@@ -964,7 +995,7 @@ Segments not to use, comma separated	Kullanılmayacak segmentler, virgülle ayr�
 Selective up to this short-circuit current in kA (0: not given)	kA cinsinden bu kısa devre akımına kadar seçici (0: verilmemiş)
 Selectivity and back-up protection of device pairs from the manufacturers' tables, by part number; adds, replaces or removes an entry	Üretici tablolarından cihaz çiftlerinin seçicilik ve yedek koruması, parça numarasına göre; bir giriş ekler, değiştirir veya kaldırır
 Separator: semicolon, comma or tab	Ayırıcı: semicolon, comma veya tab
-Sets a setting for the project; the project level wins over user, workstation and company	Proje için bir ayar belirler; proje düzeyi kullanıcı, iş istasyonu ve şirket düzeylerinden önce gelir
+Sets a setting for the project; the project level wins over user, workstation and company (settings of this computer such as project.reopen_last_project excepted)	Proje için bir ayar belirler; proje düzeyi kullanıcı, iş istasyonu ve şirket düzeylerinden önce gelir (project.reopen_last_project gibi bu bilgisayarın ayarları hariç)
 Sets how cross references are shown (only the given settings) and shows the settings	Çapraz referansların nasıl gösterileceğini ayarlar (yalnızca verilen ayarlar) ve ayarları gösterir
 Sets how the terminals of a jumper are bridged	Bir köprünün klemenslerinin nasıl köprüleneceğini ayarlar
 Sets how wire ends without a chosen termination are terminated: with ferrules or bare, and with twin ferrules where two wires share a connection point	Sonlandırması seçilmemiş tel uçlarının nasıl sonlandırılacağını belirler: yüksüklü veya çıplak, iki telin bir bağlantı noktasını paylaştığı yerlerde ikiz yüksüklü
@@ -1153,6 +1184,7 @@ The project has no letter codes: choose a scheme or set the codes of the classes
 The project of the merge base, as the JSON of a project file (none: nothing was shared)	Birleştirme tabanının projesi, bir proje dosyasının JSON'u olarak (yok: hiçbir şey paylaşılmadı)
 The project of the other side, as the JSON of a project file	Diğer tarafın projesi, bir proje dosyasının JSON'u olarak
 The reference drawing {} has no layer {}	{} referans çiziminde {} katmanı yok
+The regions that contain a point or a symbol, innermost first, and the structure in effect there	Bir noktayı veya sembolü içeren bölgeler, en içteki önce, ve orada geçerli olan yapı
 The rotation must be 0, 90, 180 or 270	Döndürme 0, 90, 180 veya 270 olmalıdır
 The standard to copy it from (default: the one it resolves from)	Kopyalanacağı standart (varsayılan: çözüldüğü standart)
 The standard to copy it into	Kopyalanacağı hedef standart
@@ -1165,6 +1197,7 @@ The text height must be at least 0.5 mm	Metin yüksekliği en az 0,5 mm olmalıd
 The time of a motion has to be between 0.01 and 3600 s	Bir hareketin süresi 0,01 ile 3600 s arasında olmalıdır
 The two arms of a corner, vertical and horizontal, e.g. down left (default: from the wires there, else down right)	Bir köşenin dikey ve yatay iki kolu, örn. down left (varsayılan: oradaki tellere göre, yoksa down right)
 The value must be a number	Değer bir sayı olmalıdır
+The value of {} must be a text, a number or true/false	{} değeri bir metin, bir sayı veya true/false olmalıdır
 The value; empty removes the project's value	Değer; boş bırakılırsa projenin değeri kaldırılır
 The width factor must be from 0.1 to 10	Genişlik faktörü 0,1 ile 10 arasında olmalıdır
 The wire has no length	Bağlantının uzunluğu yok
@@ -1219,6 +1252,7 @@ Unknown insulation: {}	Bilinmeyen yalıtım: {}
 Unknown jump style: {}	Bilinmeyen atlama stili: {}
 Unknown jumper kind: {}	Bilinmeyen köprü türü: {}
 Unknown jumping wire: {}	Bilinmeyen atlayan tel: {}
+Unknown kind of library item: {}	Bilinmeyen kütüphane öğesi türü: {}
 Unknown kind of library item: {} (kinds: {})	Bilinmeyen kütüphane öğesi türü: {} (türler: {})
 Unknown kind of library item: {} (one of {})	Bilinmeyen kütüphane öğesi türü: {} ({} içinden biri)
 Unknown kind of mounting plane: {}	Bilinmeyen montaj düzlemi türü: {}
@@ -1360,6 +1394,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} and {} are needed together	{} ve {} birlikte gerekli
 {} cannot be bayed to itself	{} kendisine yan yana bağlanamaz
 {} cannot be mounted on the {}	{}, {} üzerine monte edilemez
+{} cannot take the value of a region: only properties of devices, functions, terminals and PLC points without a format that allow a value per object can	{} bir bölgenin değerini alamaz: bunu yalnızca formatı olmayan ve nesne başına değere izin veren cihaz, fonksiyon, klemens ve PLC bağlantı noktası özellikleri yapabilir
 {} exists already: pass merge to make both one identifier	{} zaten var: ikisini tek tanımlayıcıda birleştirmek için merge belirtin
 {} has no enclosure bayed to its right side	{} panosunun sağ tarafına yan yana bağlı pano yok
 {} has no enclosure system; give one	{} için pano sistemi yok; bir tane belirtin
@@ -1376,6 +1411,7 @@ z of the foot of the rod in the floor plan of the building, mm	Çubuğun ayağı
 {} is not a message fingerprint as shown by check (code:hash:item)	{}, check tarafından gösterilen bir mesaj parmak izi değil (code:hash:item)
 {} is not in that section	{} o bölümde değil
 {} is the source language	{} kaynak dildir
+{} must be 0 or one of {}	{}, 0 veya {} değerlerinden biri olmalıdır
 {} must be at least {}	{} en az {} olmalıdır
 {} must be between {} and {}	{}, {} ile {} arasında olmalıdır
 {} names several reference drawings; give its id	{} birkaç referans çizimini adlandırıyor; kimliğini verin

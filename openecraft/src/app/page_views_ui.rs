@@ -40,7 +40,8 @@ impl App {
         id.and_then(|id| self.session.prj.pages.iter().find(|p| p.id == id)).map(structure::page_full_name).unwrap_or_default()
     }
 
-    fn page_id(&self) -> Option<u64> {
+    /// The id of the page worked in (None without pages).
+    pub(super) fn page_id(&self) -> Option<u64> {
         self.session.prj.pages.get(self.session.page).map(|p| p.id)
     }
 
@@ -81,6 +82,7 @@ impl App {
         if worked_in {
             slot.editor.hand_over(&mut self.editor);
             self.views.state.focus(n);
+            self.views.jumped = None;
         } else {
             self.views.state.focus = n;
         }
@@ -96,6 +98,9 @@ impl App {
         let n = page_views::view_of(pane)?;
         let focus = self.views.state.focus;
         if self.current != MAIN || n == focus {
+            if pressed {
+                self.views.jumped = None;
+            }
             self.editor.linked = self.probed_on_page();
             return None;
         }
@@ -115,8 +120,11 @@ impl App {
 
     /// After a page pane is drawn: the page pane worked in is back in place.
     pub(super) fn leave_page_view(&mut self, back: Option<u32>) {
-        if let Some(focus) = back {
-            self.swap_view(focus, false);
+        match back {
+            Some(focus) => self.swap_view(focus, false),
+            // The page pane worked in changed its own view: View back is its own again.
+            None if self.editor.take_view_moved() => self.views.jumped = None,
+            None => {}
         }
     }
 
@@ -135,6 +143,7 @@ impl App {
             return;
         }
         self.swap_view(0, true);
+        self.views.jumped = None;
         for s in std::mem::take(&mut self.views.slots) {
             self.views.state.forget(s.view);
         }
@@ -229,6 +238,7 @@ impl App {
             Target::View(n) => Some(n),
             Target::New => self.open_second_page(Place::Right, pid),
         };
+        self.views.jumped = view.filter(|n| *n != self.views.state.focus);
         match view {
             Some(n) if n != self.views.state.focus => {
                 // The page pane that receives the page goes to the window marked as main
@@ -250,15 +260,45 @@ impl App {
     /// in stays the one worked in.
     fn show_in_view(&mut self, n: u32, page: usize, id: u64, select: Vec<u64>) {
         let mut slot = self.take_slot(n);
-        slot.page = self.session.prj.pages[page].id;
-        if !slot.tabs.contains(&slot.page) {
-            slot.tabs.push(slot.page);
-            if slot.tabs.len() > 10 {
-                slot.tabs.remove(0);
-            }
-        }
+        slot.turn_to(self.session.prj.pages[page].id);
         slot.editor.show_item(&self.session.prj, page, id);
         slot.editor.selection.extend(select);
+        self.views.slots.push(slot);
+        let doc = self.active_doc;
+        self.show_pane(page_views::pane(n));
+        self.active_doc = doc;
+    }
+
+    /// The page pane View back and View forward act on when it is not the one worked
+    /// in: the one that took the last jump of the frozen page pane worked in.
+    fn stepped_view(&self) -> Option<u32> {
+        let open = |n: &u32| self.open_views().contains(n) && self.views.slots.iter().any(|s| s.view == *n);
+        self.views.jumped.filter(|n| self.current == MAIN && *n != self.views.state.focus && open(n))
+    }
+
+    /// View back (`forward`: View forward) can go somewhere in the page pane it acts on.
+    pub(super) fn can_step_view(&self, forward: bool) -> bool {
+        let editor = self.stepped_view().and_then(|n| self.views.slots.iter().find(|s| s.view == n)).map_or(&self.editor, |s| &s.editor);
+        editor.can_step_view(&self.session.prj, forward)
+    }
+
+    /// View back (`forward`: View forward) in the page pane it acts on; a view of another
+    /// page turns that pane to it.
+    pub(super) fn step_view(&mut self, forward: bool) {
+        let Some(n) = self.stepped_view() else {
+            if let Some(to) = self.editor.step_view(&self.session.prj, forward).filter(|to| *to != self.session.page) {
+                self.turn_page(to, 0);
+            }
+            return;
+        };
+        let mut slot = self.take_slot(n);
+        if let Some(to) = slot.editor.step_view(&self.session.prj, forward) {
+            let id = self.session.prj.pages[to].id;
+            if id != slot.page {
+                slot.editor.show_item(&self.session.prj, to, 0);
+            }
+            slot.turn_to(id);
+        }
         self.views.slots.push(slot);
         let doc = self.active_doc;
         self.show_pane(page_views::pane(n));

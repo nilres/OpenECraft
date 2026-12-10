@@ -140,8 +140,10 @@ impl IndexDb {
         let ids: std::collections::BTreeSet<u64> = prj.pages.iter().map(|p| p.id).collect();
         let keyed = ids.len() == prj.pages.len() && !ids.contains(&0);
         let keys: Vec<PageKey> = prj.pages.iter().enumerate().map(|(i, p)| if keyed { (0, p.id) } else { (1, i as u64) }).collect();
-        // shortcut: inputs of removed pages stay in the database, upgrade when sessions run long on projects that lose many pages.
+        // A removed page (or one whose key changed) takes its input and its results along.
         let live: std::collections::BTreeSet<PageKey> = keys.iter().copied().collect();
+        let gone: Vec<PageKey> = self.pages.keys().filter(|k| !live.contains(*k)).copied().collect();
+        self.db.remove_inputs("page", &gone);
         self.pages.retain(|k, _| live.contains(k));
         if changes.is_none_or(ChangeSet::beyond_pages) {
             self.db.set_input("symbols", &(), SymbolsIn(prj.symbol_table()), Durability::High);
@@ -175,5 +177,10 @@ impl IndexDb {
     /// How often the query of this name ran (`page_index`, `project_index`), for tests.
     pub fn recomputed(&self, query: &str) -> usize {
         self.db.recomputed(query)
+    }
+
+    /// The inputs and the results the database holds.
+    pub fn entries(&self) -> (usize, usize) {
+        (self.db.inputs(), self.db.memos())
     }
 }

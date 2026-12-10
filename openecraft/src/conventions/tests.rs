@@ -375,6 +375,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("names", &["issue", "model", "structure"]),
     ("potentials", &["model", "netlist", "wirenum"]),
     ("functions", &["model", "parts", "properties", "props", "symbols"]),
+    ("item_schemes", &["functions", "item_number", "model", "symbols"]),
     ("properties", &["block_format", "frame", "functions", "model", "parts", "props", "references", "schema", "sections", "settings", "sizing", "structure", "symbols", "units"]),
     ("settings", &["model", "properties"]),
     ("block_format", &["format_lang", "model", "properties", "schema"]),
@@ -438,6 +439,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("document", &["draw", "frame", "geom", "model", "ops", "render", "symbols"]),
     ("forms", &["frame", "geom", "graphics", "model", "params", "properties", "qr", "render", "revision", "schema", "structure", "symbols", "table", "text"]),
     ("report_blocks", &["analysis", "ext", "forms", "model", "ops", "strips", "symbols", "table"]),
+    ("item_numbers", &["forms", "frame", "functions", "item_number", "item_schemes", "letter_codes", "model", "page_templates", "panel", "properties", "props", "symbols"]),
     ("testkit", &["analysis", "geom", "model", "parts", "symbols"]),
     // 6 derived data, checks, reports, registry
     ("analysis", &["changes", "ext", "field", "harness", "index", "issue", "model", "netlist", "panel", "parallel", "production", "report_queries", "revision", "routing3d", "table"]),
@@ -482,6 +484,7 @@ const CORE_RULES: &[(&str, &[&str])] = &[
     ("storage", &["archive", "document", "fsys", "model", "objectid", "parallel"]),
     ("store", &["archive", "engine", "fsys", "model", "parallel", "storage", "uuid", "working_copy", "zip"]),
     ("projects", &["archive", "index", "issue", "model", "properties", "storage", "store", "verify"]),
+    ("project_copy", &["archive", "model", "projects", "store"]),
     ("share", &["archive", "model", "parts"]),
     ("project_wizard", &["geom", "grid", "model", "panel", "parts", "potentials", "sample", "sections", "sizing", "structure"]),
     ("project_templates", &["archive", "config", "formula", "geom", "model", "panel", "parts", "potentials", "sample", "structure"]),

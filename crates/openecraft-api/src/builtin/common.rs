@@ -186,6 +186,9 @@ pub fn page_json(pg: &Page) -> Value {
             v[key] = value.clone().into();
         }
     }
+    if let Some(g) = pg.own_grid() {
+        v["grid"] = g.into();
+    }
     if !pg.condition.is_empty() {
         v["condition"] = pg.condition.clone().into();
     }

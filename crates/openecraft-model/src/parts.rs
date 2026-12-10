@@ -212,6 +212,13 @@ pub fn assign_placed_function_part(prj: &mut Project, db: &PartsDb, page: usize,
 /// A channel can be placed directly from the symbol library. Recover its physical
 /// article only if one catalog part owns all the imported PLC variants on the tag.
 pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Option<&str>) {
+    for (tag, number) in unassigned_plc_links(prj, db, only_tag) {
+        add_to_device(prj, db, &tag, &number, 1);
+    }
+}
+
+/// The links [`link_unassigned_plc_parts`] would make: the tags and the part number each gets.
+pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>) -> Vec<(String, String)> {
     use std::collections::BTreeSet;
     let mut channels: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
     for s in prj.pages.iter().flat_map(|p| &p.symbols) {
@@ -227,7 +234,7 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
         }
     }
     if channels.is_empty() {
-        return;
+        return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
     for p in prj.parts.iter().chain(&db.parts) {
@@ -249,9 +256,7 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
             links.push((tag.to_owned(), (*number).to_owned()));
         }
     }
-    for (tag, number) in links {
-        add_to_device(prj, db, &tag, &number, 1);
-    }
+    links
 }
 
 /// Resolves a part: project parts first, then the database.

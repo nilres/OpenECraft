@@ -75,7 +75,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
   pages once; the packages and the images take those builds (`OPENECRAFT_BIN_DIR` of
   the installer scripts) while the tests run beside them (`docs/releasing.md#jobs`)
 - Releases: a tag `v<version>` builds a draft GitHub release (`docs/releasing.md`);
-  `CHANGELOG.md` gets an entry for user-visible changes
+  user-visible changes reach `CHANGELOG.md` through `changelog.d` fragments (see Commits)
 - The web target needs `rustup target add wasm32-unknown-unknown` and `cargo install trunk --locked`.
 
 ## Workspace layout
@@ -83,7 +83,7 @@ cargo clippy -p openecraft -p openecraft-parts-manager -p openecraft-website --t
 | Crate | Path | Purpose |
 | --- | --- | --- |
 | `openecraft` | `openecraft/` | Editor (desktop + web), built by trunk (own `index.html` / `Trunk.toml`): `App`, its `impl App` items and the composition of the crates below |
-| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, uuid, raster, wallscan, fsys, sort_key), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
+| `openecraft-base` | `crates/openecraft-base` | Foundation modules of the project model (geom, xml, zip, sexpr, xlsx, params, table, issue, keywords, formula, ttf, parallel, qr, units, uuid, raster, wallscan, fsys, sort_key, item_number), re-exported by `openecraft-core` under their old paths (`openecraft_core::geom`, `openecraft_core::issue!`); depends on nothing else of the model; no UI |
 | `openecraft-model` | `crates/openecraft-model` | The data model of a project below core: the project and its pages, symbols and symbol libraries, object ids, operations engine and undo history, structure, identity and names of devices, graphics, documents, properties and their schema, block formats, translation, the working copy; core re-exports its modules (`openecraft_core::model`); no UI |
 | `openecraft-design` | `crates/openecraft-design` | The design functions below core: netlist and device index, potentials and wire numbers, edits (`ops`, macros, wire routing, boxes), electrical sizing, protection and short circuit, PLC, fluid, plugs and terminal strips, harnesses, panel layout, production and manufacturing, 3D routing, climate, building installation; feature methods on model types are extension traits (`panel::LayoutExt`); core re-exports its modules; no UI |
 | `openecraft-core` | `crates/openecraft-core` | Headless project model on top of `openecraft-model` and `openecraft-design` (re-exported under their old paths): the analysis and the registry kinds of checks, reports and exports, rendering, SVG and 3D exports, report blocks, reviews and revisions, storage and the project store, sample and example projects, templates, simulation, the storage benchmark of the file formats (`benches/storage.rs`) |
@@ -344,23 +344,22 @@ violations. Do not weaken or delete that test to make a change pass.
   `parts-manager/src/session.rs` (no UI code, unit tested); `app.rs` only draws.
 - **Style:** match the surrounding code; keep comments as sparse as the existing ones.
 
-## Working on develop
+## Working on master
 
-- Start from `develop`. Claim an item on the board (https://github.com/users/nilres/projects/1)
+- Start from `master`. Claim an item on the board (https://github.com/users/nilres/projects/1)
   by a comment or by assigning it, before the work begins.
-- Open a draft pull request into `develop` with the label `agent` on the first day: one roadmap
+- Open a draft pull request into `master` with the label `agent` on the first day: one roadmap
   item per pull request, its description saying what was tested.
 - Request the review of another contributor, a different one in turn.
 - Approved pull requests labelled `ready` are merged in batches, after the full checks above
   pass on Windows and Linux.
-- `master` is merged into `develop` once a week.
 
 ## Commits
 
 - Commit only when asked. Use an imperative summary line and a short body listing
   the changes.
 - Never commit IDE folders (`.idea/` is ignored) or build output (`target/`, `dist/`).
-- On `develop`, a user-visible change adds a fragment
+- A user-visible change adds a fragment
   `changelog.d/<branch-key>.md` instead of editing `CHANGELOG.md`;
   `python changelog.d/assemble.py` moves the fragments into `CHANGELOG.md` before a
   release (`changelog.d/README.md`).

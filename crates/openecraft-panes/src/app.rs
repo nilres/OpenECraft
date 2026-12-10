@@ -134,6 +134,9 @@ pub struct ShellState {
     pub placement: crate::dock::Placement,
     /// The pages of the second pages (number, page id).
     pub page_views: Vec<(u32, u64)>,
+    /// The id of the page shown when the editor ended (0: none), shown again at the start
+    /// with the setting `project.reopen_last_page` on.
+    pub last_page: u64,
     /// Placement and floating panes of the other workspaces.
     pub sides: crate::dock::Sides,
     /// Windows of their own with panes (current workspace).
@@ -185,6 +188,10 @@ pub struct ShellState {
     pub startup: crate::startup::Startup,
     /// Reopen last project, the default of earlier versions, became File › Start.
     pub startup_migrated: bool,
+    /// The user picked a choice of Settings › On startup: it wins over a workstation or
+    /// company value of `project.reopen_last_project`, also the start page. Stores of
+    /// earlier versions have none; there a choice other than the start page counts as made.
+    pub startup_chosen: bool,
     /// The version that was started last (What's new shows what came since).
     pub seen_version: String,
     /// Automatic saving of shared projects to the project server.
@@ -206,6 +213,7 @@ impl Default for ShellState {
             docks: Vec::new(),
             placement: crate::dock::Placement::default(),
             page_views: Vec::new(),
+            last_page: 0,
             sides: crate::dock::Sides::default(),
             windows: crate::pane_windows::PaneWindows::default(),
             hidden: crate::dock::Hidden::default(),
@@ -229,6 +237,7 @@ impl Default for ShellState {
             wheel_source_policy_migrated: false,
             startup: crate::startup::Startup::default(),
             startup_migrated: false,
+            startup_chosen: false,
             seen_version: String::new(),
             server_autosave: crate::server_save::Settings::default(),
         }
@@ -305,8 +314,15 @@ pub enum Replace {
     Cmd(Cmd),
     /// A project at hand (built-in template, wizard, link) and its file.
     Project(Box<Project>, Option<String>),
+    /// A project started from a template and the name of the template, which counts as
+    /// used lately once the project is replaced.
+    Template(Box<Project>, String),
     /// A project file to load (recent list, file given at the start).
     Path(String),
+    /// A project file or folder dropped onto a window: the number of the project it
+    /// replaces (of the window it landed on), the file to open (on the desktop the one
+    /// found in a dropped folder) and the dropped file (read in the browser).
+    Dropped(u32, String, egui::DroppedFileHandle),
     /// A project of the project server.
     Shared(String),
     /// The copy of a project of the project server (`Remote::draft`), created and opened.
@@ -352,6 +368,33 @@ pub fn edit_copy_as(session: &mut Session, origin: openecraft_core::engine::Orig
         next.follow_library_ids(prj);
         Ok(openecraft_core::engine::diff(prj, &next))
     })
+}
+
+/// Why a click on a row that no longer holds what the pane showed does nothing.
+pub fn stale_list() -> &'static str {
+    tr("The list changed since it was shown; nothing was changed.")
+}
+
+/// Shows the refusal kept under `key` (see [`keep_refusal`]) on top of a pane.
+pub fn show_refusal(ui: &mut egui::Ui, key: &str) {
+    if let Some(error) = ui.data(|d| d.get_temp::<String>(egui::Id::unique(key))) {
+        ui.colored_label(crate::style::error(), error);
+    }
+}
+
+/// Keeps the refusal `error` of this frame under `key` for the next frames. It stays until the user does something
+/// new (`acted`: a click ran or typing was applied), so an idle repaint does not erase it.
+pub fn keep_refusal(ctx: &egui::Context, key: &str, error: Option<String>, acted: bool) {
+    let id = egui::Id::unique(key);
+    match error {
+        Some(e) => {
+            ctx.data_mut(|d| d.insert_temp(id, e));
+        }
+        None if acted => {
+            ctx.data_mut(|d| d.remove_temp::<String>(id));
+        }
+        None => {}
+    }
 }
 
 /// A count as a whole sentence of the catalog: `one` for 1, `many` (with the number)

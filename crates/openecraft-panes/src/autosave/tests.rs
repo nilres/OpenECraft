@@ -211,3 +211,87 @@ fn a_recovery_copy_that_cannot_be_read_stays_in_the_store_until_the_project_chan
     let saved = stored(&store).unwrap();
     assert_eq!(openecraft_core::archive::unpack(&String::from_utf8_lossy(&saved)).unwrap().info.name, "edited");
 }
+
+/// A project with a PLC card whose four channels are placed bare as `-A3`, and a parts database whose card fits them.
+fn bare_channels() -> (Project, PartsDb) {
+    use openecraft_core::model::SymbolInst;
+    use openecraft_core::symbols::{Func, PlcChannel};
+    use openecraft_core::symlib::UserSymbol;
+    let mut prj = Project::new_default();
+    let mut card = openecraft_parts::Part { number: "BEC.EL3174".into(), width: 12., height: 100., depth: 68., ..Default::default() };
+    for i in 0..4 {
+        let key = format!("user:ema:test:1:{i}");
+        let channel = PlcChannel {
+            family: "test".into(),
+            input: true,
+            index: i,
+            designation: format!("U{}", i + 1),
+            address: String::new(),
+            function_text: String::new(),
+            analog: None,
+            digital_terminal: None,
+        };
+        prj.symbols.push(UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+        card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+        prj.pages[0].symbols.push(SymbolInst { id: u64::from(i) + 2, sym: key, tag: "-A3".into(), ..Default::default() });
+    }
+    (prj, PartsDb { parts: vec![card] })
+}
+
+fn last_command(session: &Session) -> String {
+    session.history.log().entries().last().unwrap().txn.command.clone()
+}
+
+fn arrived(name: &str) -> Autosave {
+    // Nothing stored: both values arrive empty at once.
+    Autosave::start(store(name), &egui::Context::default(), &PartsDb::default())
+}
+
+#[test]
+fn a_part_linked_when_the_stored_values_arrived_is_one_named_step() {
+    let (prj, mut parts) = bare_channels();
+    let mut session = Session::new(prj, None);
+    let (before, rev) = (Project::clone(&session.prj), session.history.rev);
+    assert!(session.prj.devices.get("-A3").is_none_or(|d| d.parts.is_empty()));
+    let mut autosave = arrived("link");
+    assert!(!autosave.poll(&mut session, &mut parts));
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!(last_command(&session), "link_unassigned_plc_parts");
+    assert_eq!(session.prj.devices["-A3"].parts.len(), 1);
+    let after = Project::clone(&session.prj);
+    session.undo();
+    assert_eq!(*session.prj, before);
+    session.redo();
+    assert_eq!(*session.prj, after);
+    // Later polls link nothing more and write nothing.
+    let (rev, writes) = (session.history.rev, session.prj.writes());
+    autosave.poll(&mut session, &mut parts);
+    assert_eq!((session.history.rev, session.prj.writes()), (rev, writes));
+}
+
+#[test]
+fn nothing_to_link_writes_nothing_and_leaves_an_open_edit_open() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut session = Session::new(named("plain"), None);
+    let (rev, writes) = (session.history.rev, session.prj.writes());
+    assert!(!arrived("nothing").poll(&mut session, &mut PartsDb::default()));
+    assert_eq!((session.history.rev, session.prj.writes(), session.has_open_ops()), (rev, writes, false));
+    // A user's edit that is still open is not committed early by the start-up.
+    session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::wire_colors(session.prj.wire_colors), FieldValue::wire_colors(!session.prj.wire_colors)))]).unwrap();
+    assert!(!arrived("nothing-open").poll(&mut session, &mut PartsDb::default()));
+    assert!(session.has_open_ops());
+    assert_eq!(session.history.rev, rev);
+}
+
+#[test]
+fn a_cable_length_that_is_not_a_number_does_not_count_as_a_change_of_the_link() {
+    use openecraft_core::engine::{FieldValue, Op, TypedOp};
+    let mut prj = named("nan");
+    prj.cables.push(openecraft_core::model::Cable { tag: "-W1".into(), length: f32::NAN, ..Default::default() });
+    let mut session = Session::new(prj, None);
+    let rev = session.history.rev;
+    session.apply_ops(vec![Op::Typed(TypedOp::set_field(FieldValue::wire_colors(session.prj.wire_colors), FieldValue::wire_colors(!session.prj.wire_colors)))]).unwrap();
+    assert!(!arrived("nan-open").poll(&mut session, &mut PartsDb::default()));
+    assert!(session.has_open_ops(), "the typing is not cut into two steps");
+    assert_eq!(session.history.rev, rev);
+}

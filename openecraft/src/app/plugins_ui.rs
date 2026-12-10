@@ -8,15 +8,16 @@ use serde_json::Value;
 pub(crate) use openecraft_panes::app::plugins_ui::*;
 
 impl App {
-    /// The commands of the plugins act on the open project: without one they are
-    /// greyed out (File › Start).
-    pub(super) fn plugin_commands_enabled(&self) -> bool {
-        !self.closed
+    /// The commands of the plugins act on the open project: without one they are greyed out
+    /// (File › Start), except those that need none (`Command::needs_project`), which run on
+    /// the empty project behind File › Start.
+    pub(super) fn plugin_command_enabled(&self, c: &Command) -> bool {
+        !self.closed || !c.needs_project
     }
 
     /// Opens the parameter form of a command (runs it at once when it has none).
     pub(super) fn start_plugin_command(&mut self, c: Command) {
-        if !self.plugin_commands_enabled() {
+        if !self.plugin_command_enabled(&c) {
             return;
         }
         self.plugin_cmds.used(&c.name);
@@ -151,7 +152,7 @@ impl App {
                                     }
                                 }
                             }
-                            let enabled = self.plugin_commands_enabled();
+                            let enabled = self.plugin_command_enabled(c);
                             let r = ui.add_enabled_ui(enabled, |ui| icons::text_button(ui, Icon::Plugin, &super::ribbon_ui::humanize(&c.name))).inner;
                             if r.on_hover_text(text(&c.help)).on_disabled_hover_text(tr("Open or create a project first")).clicked() {
                                 start = Some(c.clone());

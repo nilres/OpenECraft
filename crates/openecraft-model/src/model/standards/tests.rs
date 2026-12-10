@@ -1,5 +1,5 @@
 use super::*;
-use crate::model::{FORMAT, NEWEST_FORMAT};
+use crate::model::{FORMAT, STANDARDS_FORMAT};
 use serde_json::{json, Value};
 
 /// The key of the test item of `kind`.
@@ -225,8 +225,8 @@ fn a_project_without_standards_loads_resolves_and_writes_as_before() {
     // With items in a standard, they round-trip, in the format older builds refuse.
     prj.standards.libraries.insert("iec".into(), library("iec"));
     prj.standards.pins.entry("macro".into()).or_default().insert("user:k".into(), GENERAL.into());
-    assert_eq!(prj.file_format(), NEWEST_FORMAT);
-    assert!(prj.to_json().contains(&format!("\"format\": {NEWEST_FORMAT},")));
+    assert_eq!(prj.file_format(), STANDARDS_FORMAT);
+    assert!(prj.to_json().contains(&format!("\"format\": {STANDARDS_FORMAT},")));
     let back: Project = serde_json::from_value(serde_json::to_value(&prj).unwrap()).unwrap();
     assert_eq!(back.standards, prj.standards);
 }

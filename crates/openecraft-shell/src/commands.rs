@@ -24,6 +24,7 @@ pub enum Cmd {
     SaveAs,
     SaveAsSplit,
     SaveAsProjectTemplate,
+    CopyProject,
     ShareLink,
     CloseProject,
     CheckInVault,
@@ -121,6 +122,11 @@ pub enum Cmd {
     SnapPerpendicular,
     SnapTangent,
     SnapCentre,
+    EnterCoordinates,
+    SetBasePoint,
+    ResetBasePoint,
+    Increment,
+    GridUnits,
     AutoConnectSelection,
     JoinCollinear,
     ApplyConnDefs,
@@ -138,6 +144,8 @@ pub enum Cmd {
     ZoomActual,
     ZoomIn,
     ZoomOut,
+    ViewBack,
+    ViewForward,
     PreviousPage,
     NextPage,
     NextPane,
@@ -549,6 +557,8 @@ pub static ALL: &[Def] = &[
         .tip(tr_const!("A folder with one small file per page, device and part instead of one project file, for version control such as git")),
     d(C::SaveAsProjectTemplate, "save_as_project_template", tr_const!("Save as project template…"), I::Template)
         .tip(tr_const!("Saves the project without revisions, baselines, review and wiring marks as a template for new projects, in the templates folder beside the bundled ones")),
+    d(C::CopyProject, "copy_project", tr_const!("Copy project…"), I::Copy)
+        .tip(tr_const!("Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages")),
     d(C::ShareLink, "share_link", tr_const!("Copy share link"), I::Copy)
         .tip(tr_const!("Copies an address of the web editor that holds the whole project: whoever opens it sees the project in the browser, without a server or an account")),
     d(C::CloseProject, "close_project", tr_const!("Close project"), I::Close).keys("Ctrl+Shift+F4")
@@ -680,6 +690,15 @@ pub static ALL: &[Def] = &[
     d(C::SnapPerpendicular, "snap_perpendicular", tr_const!("Perpendicular"), I::SnapPerpendicular).toggle().tip(tr_const!("Snap to the point where a line from the last point meets a wire or line at a right angle")),
     d(C::SnapTangent, "snap_tangent", tr_const!("Tangent"), I::SnapTangent).toggle().tip(tr_const!("Snap to the point where a line from the last point touches a circle or arc")),
     d(C::SnapCentre, "snap_centre", tr_const!("Centre point"), I::SnapCentre).toggle().tip(tr_const!("Snap to the centre of circles, arcs and ellipses")),
+    d(C::EnterCoordinates, "enter_coordinates", tr_const!("Enter coordinates…"), I::Keyboard)
+        .keys("F8")
+        .tip(tr_const!("While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click")),
+    d(C::SetBasePoint, "set_base_point", tr_const!("Set base point"), I::Pin)
+        .toggle()
+        .tip(tr_const!("The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point")),
+    d(C::ResetBasePoint, "reset_base_point", tr_const!("Reset base point"), I::Home).tip(tr_const!("The coordinates start from the page origin again")),
+    d(C::Increment, "increment", tr_const!("Increment"), I::Move).menu().tip(tr_const!("The step of the arrow keys that move the selection: the grid size or a step of its own")),
+    d(C::GridUnits, "grid_units", tr_const!("Coordinates in grid units"), I::Grid).toggle().tip(tr_const!("The status bar counts the coordinates in steps of the grid instead of mm")),
     d(C::AutoConnectSelection, "auto_connect_selection", tr_const!("Auto-connect selection"), I::AutoConnect)
         .tip(tr_const!("Connects free connection points of the selected symbols with facing ones")),
     d(C::JoinCollinear, "join_collinear", tr_const!("Join collinear wires"), I::Join).tip(tr_const!("Joins wire pieces in a line where nothing else connects (current page)")),
@@ -704,6 +723,10 @@ pub static ALL: &[Def] = &[
     d(C::ZoomActual, "zoom_actual", tr_const!("Zoom 100 %"), I::Scale).tip(tr_const!("Real size on a 96 dpi screen")),
     d(C::ZoomIn, "zoom_in", tr_const!("Zoom in"), I::ZoomIn),
     d(C::ZoomOut, "zoom_out", tr_const!("Zoom out"), I::ZoomOut),
+    d(C::ViewBack, "view_back", tr_const!("View back"), I::ChevronLeft)
+        .keys("Alt+Left")
+        .tip(tr_const!("Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning")),
+    d(C::ViewForward, "view_forward", tr_const!("View forward"), I::ChevronRight).keys("Alt+Right").tip(tr_const!("Goes forward to the view left by View back")),
     d(C::PreviousPage, "previous_page", tr_const!("Previous page"), I::Previous).keys("PageUp"),
     d(C::NextPage, "next_page", tr_const!("Next page"), I::Next).keys("PageDown"),
     d(C::NextPane, "next_pane", tr_const!("Next pane"), I::Panes).keys("F6"),

@@ -20,6 +20,9 @@ pub enum Purpose {
     Project,
     /// A project to open in a window of its own beside the open ones.
     ProjectInWindow,
+    /// A project dropped onto the window of a project (its number): it replaces that
+    /// project, whichever is in front when it has been read.
+    Dropped(u32),
     /// Import into the parts database.
     Parts,
     /// 2D / 3D model of a part.
@@ -114,7 +117,7 @@ impl FileKind for Purpose {
 
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            Purpose::Project | Purpose::ProjectInWindow => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
@@ -199,6 +202,13 @@ pub fn install_settings() {
 /// Keeps a setting as the user's default for every project: the user's settings file.
 pub fn set_user_setting(key: &str, value: &str) -> Result<(), String> {
     openecraft_client::places::set_setting_level(openecraft_core::settings::SettingLevel::User, key, value).map(|_| ())
+}
+
+/// `path` with the extension `ext` unless it ends in a project extension
+/// ([`openecraft_core::projects::with_ext`]): the save dialogs of Linux leave out the one
+/// of the filter when the user types a name without it.
+pub fn with_ext(path: &str, ext: &str) -> String {
+    openecraft_core::projects::with_ext(path, ext)
 }
 
 /// The path names the index file of a split project.
