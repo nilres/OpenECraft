@@ -14,6 +14,8 @@ pub mod editor;
 pub mod handles;
 pub mod jobs;
 pub mod panel_ui;
+#[cfg(test)]
+mod raster;
 pub mod simulation;
 pub mod view_history;
 
