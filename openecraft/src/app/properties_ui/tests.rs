@@ -388,7 +388,37 @@ fn a_duplicated_definition_given_another_symbol_takes_its_pairs_as_the_command_d
     own.through = Some("1:2".into());
     open_edit(&mut session, Edit::Function(own.clone())).unwrap();
     session.commit(true);
+    // Pairs that no longer fit stay with the new symbol, marked by the field; the command refuses them.
     own.symbol = "kwh3_ct".into();
-    assert!(open_edit(&mut session, Edit::Function(own)).unwrap_err().contains("1"));
-    assert_eq!(functions::get(&session.prj, &st.function).unwrap().symbol, "kwh3");
+    open_edit(&mut session, Edit::Function(own)).unwrap();
+    session.commit(true);
+    let moved = functions::get(&session.prj, &st.function).unwrap();
+    assert_eq!((moved.symbol.as_str(), moved.through.as_deref()), ("kwh3_ct", Some("1:2")));
+    assert!(functions::refit_through(moved, &functions::through_points(&session.prj, moved)).is_err());
+}
+
+#[test]
+fn connection_points_typed_over_explicit_pairs_are_kept_letter_by_letter() {
+    let (mut session, mut st) = (session(), PropertiesUi::default());
+    one_step(&mut session, &mut st, "derive_function_definition", Step::DeriveFunction("fn.energy_meter".into()));
+    let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+    def.through = Some("1:2 N:N'".into());
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    let typed = "L L' N N'";
+    for end in 1..=typed.len() {
+        let mut def = functions::get(&session.prj, &st.function).unwrap().clone();
+        def.pins = typed[..end].into();
+        open_edit(&mut session, Edit::Function(def)).unwrap();
+    }
+    session.commit(true);
+    let def = functions::get(&session.prj, &st.function).unwrap().clone();
+    assert_eq!((def.pins.as_str(), def.through.as_deref()), (typed, Some("1:2 N:N'")));
+    assert!(functions::refit_through(&def, &functions::through_points(&session.prj, &def)).is_err(), "marked by the field");
+    // Rewritten for the new points: valid again.
+    let mut def = def;
+    def.through = Some("L:L' N:N'".into());
+    open_edit(&mut session, Edit::Function(def)).unwrap();
+    session.commit(true);
+    assert_eq!(functions::get(&session.prj, &st.function).unwrap().through.as_deref(), Some("L:L' N:N'"));
 }

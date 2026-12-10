@@ -167,7 +167,7 @@ fn pairs_are_read_split_by_blanks_commas_and_semicolons() {
 }
 
 #[test]
-fn imported_pairs_are_normalised_and_invalid_ones_become_none() {
+fn imported_pairs_are_normalised_and_invalid_ones_kept_as_written() {
     let mut prj = Project::default();
     let d = derive(&prj, builtin_def("fn.energy_meter").unwrap());
     let mut lib = crate::properties::Library::default();
@@ -175,7 +175,29 @@ fn imported_pairs_are_normalised_and_invalid_ones_become_none() {
     lib.functions.push(FunctionDef { key: "user.bad".into(), through: Some("1:9".into()), ..d.clone() });
     crate::properties::merge_library(&mut prj, lib);
     assert_eq!(get(&prj, &d.key).unwrap().through.as_deref(), Some("1:2 N:N'"));
-    // Invalid pairs: none, not those of the built-in definition of the symbol.
+    // Invalid pairs stay as written, where the pane marks them; the point that is missing joins nothing.
     let bad = get(&prj, "user.bad").unwrap();
-    assert_eq!((bad.through.as_deref(), bad.through_pairs("kwh3").count()), (Some(""), 0));
+    assert_eq!(bad.through.as_deref(), Some("1:9"));
+    assert!(refit_through(bad, &through_points(&prj, bad)).is_err());
+}
+
+#[test]
+fn only_meters_and_generic_functions_declare_pairs() {
+    let mut prj = Project::default();
+    let breaker = derive(&prj, builtin_def("fn.cb3").unwrap());
+    let err = define(&mut prj, FunctionDef { through: Some("1:2 3:4 5:6".into()), ..breaker.clone() }).unwrap_err();
+    assert!(err.contains("Only meters"), "{err}");
+    define(&mut prj, FunctionDef { through: Some(String::new()), ..breaker.clone() }).unwrap();
+    // Pairs a breaker carries anyway (an older library) are not used.
+    let carried = FunctionDef { through: Some("1:2".into()), ..breaker };
+    assert_eq!((carried.through_pairs("cb3").count(), carried.through_effective()), (0, ("", false)));
+    assert!(passes_through(FnKind::Meter) && passes_through(FnKind::Generic) && !passes_through(FnKind::Heater));
+}
+
+#[test]
+fn unlabelled_connection_points_can_be_any() {
+    let prj = Project::default();
+    let d = FunctionDef { symbol: "sl_meter".into(), ..derive(&prj, builtin_def("fn.meter").unwrap()) };
+    assert!(through_points(&prj, &d).is_empty());
+    assert_eq!(default_for_symbol(&prj, "sl_meter").key, "fn.meter");
 }

@@ -750,8 +750,10 @@ pub fn merge_library_bound(prj: &mut Project, mut lib: Library, bound: Vec<Bound
     // A function default at a level its property does not allow is not taken over.
     let own = lib.properties.clone();
     for f in &mut lib.functions {
-        // Pairs that are not written right or name points the symbol lacks: none, not inherited.
-        f.through = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)).unwrap_or(Some(String::new()));
+        // Pairs written right are normalised; others stay as written, marked where shown.
+        if let Ok(t) = crate::functions::refit_through(f, &crate::functions::through_points(prj, f)) {
+            f.through = t;
+        }
         f.defaults.retain(|k, v| {
             let name = split_key(k).0;
             let pd = own.iter().find(|d| d.key == name).or_else(|| valid_key(prj, k));

@@ -1207,6 +1207,7 @@ One schematic page with +24V / 0V potentials, push buttons, a selector switch, l
 One schematic page, the potentials of IEC 60204-1	O pagină de schemă, potențialele conform IEC 60204-1
 One-way flow control valve	Supapă de reglare a debitului unidirecțională
 Only another enclosure can be bayed there	Acolo se poate alătura doar o altă carcasă
+Only meters and generic functions declare pairs of connection points the current passes through	Doar aparatele de măsură și funcțiile generice declară perechi de puncte de conectare prin care trece curentul
 Only revisions that are not released can be submitted	Pot fi trimise doar reviziile care nu sunt aprobate
 Only symbols of the symbol library can be scaled	Doar simbolurile din biblioteca de simboluri pot fi scalate
 Only {}	Doar {}

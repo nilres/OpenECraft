@@ -128,52 +128,71 @@ const GROUP: &[char] = &[' ', '\'', '\u{a0}', '\u{202f}', '\u{2009}'];
 /// number, in A from 1000.
 pub fn kilo_amps(text: &str) -> Option<f32> {
     let decimal = |t: &str| t.replace(',', ".").parse::<f32>().ok();
-    // Where the numbers start: not inside one, nor on a group after a separator (`4 500`).
+    let digits = |t: &str| t.chars().take_while(char::is_ascii_digit).count();
+    // Where the numbers start: not inside one, nor on a group of three digits after a
+    // separator and a first group of one to three (`4 500`; `60898 6` are two numbers).
     let starts: Vec<usize> = text
         .char_indices()
         .filter(|&(i, c)| {
             let mut before = text[..i].chars().rev();
-            let prev = before.next();
-            c.is_ascii_digit()
-                && !prev.is_some_and(|p| p.is_ascii_digit() || p == '.' || p == ',')
-                && !(prev.is_some_and(|p| GROUP.contains(&p)) && before.next().is_some_and(|p| p.is_ascii_digit()))
+            match before.next() {
+                _ if !c.is_ascii_digit() => false,
+                Some(p) if p.is_ascii_digit() || p == '.' || p == ',' => false,
+                Some(p) if GROUP.contains(&p) => {
+                    let group = before.take_while(char::is_ascii_digit).count();
+                    !((1..=3).contains(&group) && digits(&text[i..]) == 3)
+                }
+                _ => true,
+            }
         })
         .map(|(i, _)| i)
         .collect();
-    let run = |i: usize, more: &[char]| -> &str {
+    let run = |i: usize| -> &str {
         let t = &text[i..];
-        let end = t.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',' || more.contains(&c))).unwrap_or(t.len());
-        t[..end].trim_end_matches(|c: char| GROUP.contains(&c) || c == '.' || c == ',')
+        let end = t.find(|c: char| !(c.is_ascii_digit() || c == '.' || c == ',')).unwrap_or(t.len());
+        t[..end].trim_end_matches(['.', ','])
+    };
+    // The number from `i` with its groups of three digits; refused where a separator other
+    // than a blank is followed by another group (`4'5000`).
+    let number = |i: usize| -> Option<&str> {
+        let t = &text[i..];
+        let mut end = run(i).len();
+        while let Some(sep) = t[end..].chars().next().filter(|c| GROUP.contains(c)) {
+            let n = digits(&t[end + sep.len_utf8()..]);
+            if n == 3 && (1..=3).contains(&digits(t)) {
+                end += sep.len_utf8() + 3;
+            } else if n > 0 && sep != ' ' {
+                return None;
+            } else {
+                break;
+            }
+        }
+        Some(&t[..end])
     };
     let unit = |i: usize, t: &str| text[i + t.len()..].trim_start().to_string();
     for &i in &starts {
-        let t = run(i, &[]);
+        let t = run(i);
         let u = unit(i, t);
         if u.starts_with(['k', 'K']) && u[1..].starts_with('A') {
             return decimal(t);
         }
     }
-    // Groups of three digits after the first: thousands; other groups after a separator: none.
+    // Groups of three digits after the first: thousands.
     let amount = |t: &str| {
         let groups: Vec<&str> = t.split(|c: char| GROUP.contains(&c) || c == ',' || c == '.').collect();
         if groups.len() > 1 && (1..=3).contains(&groups[0].len()) && groups[1..].iter().all(|g| g.len() == 3) {
             groups.concat().parse::<f32>().ok()
-        } else if t.contains(GROUP) {
-            None
         } else {
             decimal(t)
         }
     };
     for &i in &starts {
-        let t = run(i, GROUP);
-        if !unit(i, t).starts_with('A') {
-            continue;
-        }
-        if let Some(a) = amount(t) {
-            return Some(a / 1000.0);
+        let t = number(i)?;
+        if unit(i, t).starts_with('A') {
+            return amount(t).map(|a| a / 1000.0);
         }
     }
-    let n = amount(run(*starts.first()?, GROUP))?;
+    let n = amount(number(*starts.first()?)?)?;
     Some(if n >= 1000.0 { n / 1000.0 } else { n })
 }
 

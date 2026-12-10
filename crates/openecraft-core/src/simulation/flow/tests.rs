@@ -126,3 +126,16 @@ fn the_current_passes_a_meter_with_renamed_designations() {
     let found = flows(&k, &[]);
     assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
 }
+
+/// Pairs a load carries anyway (an older library): it stays a load, no link (#644).
+#[test]
+fn a_load_with_declared_pairs_stays_a_load() {
+    let (mut k, wires) = behind_a_meter(None);
+    let lamp = k.prj.pages[0].symbols.iter().find(|s| s.tag == "-P1").unwrap().clone();
+    let base = crate::functions::of_symbol(&k.prj, &lamp).unwrap().clone();
+    let pins = k.prj.symbol(&lamp.sym).unwrap().pins.iter().map(|p| p.label.to_string()).collect::<Vec<_>>().join(":");
+    k.prj.property_db.functions.push(crate::functions::FunctionDef { key: "user.lamp".into(), through: Some(pins), builtin: false, ..base });
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.tag == "-P1").unwrap().function_def = "user.lamp".into();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}

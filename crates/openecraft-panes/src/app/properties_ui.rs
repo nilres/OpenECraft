@@ -573,7 +573,7 @@ pub fn function_details(ui: &mut egui::Ui, prj: &Project, st: &mut PropertiesUi,
         ui.end_row();
         ui.label(tr("Current passes through"));
         let points = functions::through_points(prj, &def);
-        through_field(ui, &mut def, &points);
+        ui.horizontal(|ui| through_field(ui, &mut def, &points));
         ui.end_row();
         ui.label(tr("Placement scheme"));
         let shown = schemes.iter().find(|s| s.0 == def.scheme).map(|s| s.1.clone()).unwrap_or_else(|| tr("(none)").into());
@@ -1093,8 +1093,9 @@ pub fn open_edit(session: &mut Session, edit: Edit) -> Result<(), String> {
     match edit {
         Edit::Function(mut def) => {
             let at = after.functions.iter().position(|d| d.key == def.key).ok_or_else(stale)?;
-            // The rules of `define_function`: a refused edit stays out of the project.
-            functions::follow_through(&session.prj, &after.functions[at], &mut def)?;
+            // The rules of `define_function`, but pairs that no longer fit stay while the symbol or
+            // the points are typed: the field marks them.
+            functions::follow_through(&session.prj, &after.functions[at], &mut def).ok();
             after.functions[at] = def;
         }
         Edit::Scheme(scheme) => {
@@ -1273,8 +1274,12 @@ fn through_field(ui: &mut egui::Ui, def: &mut FunctionDef, points: &[String]) {
     } else {
         ui.data_mut(|m| m.remove::<(String, String)>(typed));
     }
+    let inherited = !r.has_focus() && def.through_effective().1;
     if let Some(e) = error {
         r.on_hover_text(e);
+    }
+    if inherited {
+        ui.weak(tr("inherited"));
     }
 }
 

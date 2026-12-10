@@ -103,6 +103,7 @@ impl FunctionDef {
     /// declared them, those of the built-in definition of the symbol.
     pub fn through_pairs<'a>(&'a self, symbol: &str) -> impl Iterator<Item = (&'a str, &'a str)> {
         let text = match &self.through {
+            _ if !passes_through(self.kind) => "",
             Some(own) => own.as_str(),
             None if self.builtin => "",
             None => builtin_through(symbol),
@@ -114,6 +115,7 @@ impl FunctionDef {
     /// from its built-in definition (a definition stored before it declared them).
     pub fn through_effective(&self) -> (&str, bool) {
         match &self.through {
+            _ if !passes_through(self.kind) => ("", false),
             Some(own) => (own, false),
             None if self.builtin => ("", false),
             None => (builtin_through(&self.symbol), true),
@@ -181,9 +183,9 @@ const ROWS: &[Row] = {
         ("fn.soft_starter", tr_const!("Soft starter"), C::Drives, K::SoftStarter, "Q", &["softstarter"]),
         ("fn.lamp", tr_const!("Indicator lamp"), C::Signal, K::Signal, "P", &["lamp", "nfpa_lamp"]),
         ("fn.horn", tr_const!("Horn / buzzer"), C::Signal, K::Signal, "P", &["horn"]),
-        ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter"]),
+        ("fn.meter", tr_const!("Measuring instrument"), C::Measuring, K::Meter, "P", &["ammeter", "voltmeter", "sl_meter"]),
         ("fn.ct", tr_const!("Current transformer"), C::Measuring, K::CurrentTransformer, "T", &["ct"]),
-        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "sl_meter", "wh_meter"]),
+        ("fn.energy_meter", tr_const!("Energy meter"), C::Measuring, K::Meter, "P", &["kwh3", "wh_meter"]),
         ("fn.energy_meter_ct", tr_const!("Energy meter, transformer-operated"), C::Measuring, K::Meter, "P", &["kwh3_ct"]),
         ("fn.psu", tr_const!("Power supply"), C::PowerSupply, K::PowerSupply, "T", &["psu"]),
         ("fn.transformer", tr_const!("Transformer"), C::PowerSupply, K::Transformer, "T", &["trafo", "sl_trafo"]),
@@ -253,6 +255,13 @@ fn builtin_through(symbol: &str) -> &'static str {
     ROWS.iter().find(|r| r.5.contains(&symbol)).and_then(|r| THROUGH.iter().find(|t| t.0 == r.0)).map_or("", |t| t.1)
 }
 
+/// Whether a function of the kind may declare pairs the current passes through: only one
+/// without a model of its own in the calculations and the simulation (meters, generic
+/// functions); switching, protective devices and loads keep theirs.
+pub fn passes_through(kind: FnKind) -> bool {
+    matches!(kind, FnKind::Meter | FnKind::Generic)
+}
+
 fn through_tokens(text: &str) -> impl Iterator<Item = &str> {
     text.split(|c: char| c.is_whitespace() || c == ',' || c == ';').filter(|t| !t.is_empty())
 }
@@ -264,7 +273,8 @@ pub fn through_points(prj: &Project, d: &FunctionDef) -> Vec<String> {
         return d.pin_list();
     }
     let Some(sym) = (!d.symbol.is_empty()).then(|| prj.symbol(&d.symbol)).flatten() else { return Vec::new() };
-    sym.pins.iter().map(|p| p.label.to_string()).collect()
+    // Unlabelled connection points cannot be named: none named means any.
+    sym.pins.iter().filter(|p| !p.label.is_empty()).map(|p| p.label.to_string()).collect()
 }
 
 /// Pairs of connection points the current passes through as written by the user (`1:2 3:4`,
@@ -292,6 +302,9 @@ pub fn check_through(text: &str, points: &[String]) -> Result<String, String> {
 /// inherited ones (`None`) follow the symbol; explicit ones, none included, stay and are
 /// refused where they no longer fit `points` ([`through_points`]).
 pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String>, String> {
+    if d.through.as_deref().is_some_and(|t| !t.trim().is_empty()) && !passes_through(d.kind) {
+        return Err(tr("Only meters and generic functions declare pairs of connection points the current passes through").into());
+    }
     d.through.as_deref().map(|t| check_through(t, points)).transpose()
 }
 
@@ -305,6 +318,7 @@ pub fn follow_through(prj: &Project, base: &FunctionDef, d: &mut FunctionDef) ->
     if moved && builtin_pairs && d.through == base.through {
         d.through = None;
     }
+    // Refused pairs stay as written: the caller refuses the edit or marks them.
     d.through = refit_through(d, &through_points(prj, d))?;
     Ok(())
 }

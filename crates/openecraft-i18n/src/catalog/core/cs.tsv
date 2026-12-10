@@ -1207,6 +1207,7 @@ One schematic page with +24V / 0V potentials, push buttons, a selector switch, l
 One schematic page, the potentials of IEC 60204-1	Jedna stránka schématu, potenciály podle IEC 60204-1
 One-way flow control valve	Jednosměrný škrticí ventil
 Only another enclosure can be bayed there	Připojit se tam dá jen jiná skříň
+Only meters and generic functions declare pairs of connection points the current passes through	Pouze měřicí přístroje a obecné funkce deklarují páry přípojných bodů, kterými prochází proud
 Only revisions that are not released can be submitted	Předložit lze jen revize, které nejsou uvolněny
 Only symbols of the symbol library can be scaled	Měnit měřítko lze jen u symbolů z knihovny symbolů
 Only {}	Jen {}

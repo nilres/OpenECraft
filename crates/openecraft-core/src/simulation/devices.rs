@@ -314,7 +314,7 @@ fn declared_links(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Vec<Path> {
 }
 
 /// Devices the current only passes: frequency converters and soft starters in their
-/// main circuit, current transformers, meters and the devices whose function definition
+/// main circuit, current transformers, meters and generic functions whose definition
 /// declares pairs of connection points the current passes through.
 pub fn passing(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> {
     use FnKind as K;
@@ -323,8 +323,9 @@ pub fn passing(prj: &Project, s: &SymbolInst, def: &SymbolDef) -> Option<Shape> 
         K::FrequencyConverter | K::SoftStarter => Shape::new(kind, links(def), Drive::None),
         K::CurrentTransformer if def.pins.len() >= 2 => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
         K::Meter if s.sym.starts_with("ammeter") => Shape::new(kind, vec![Path::Link { a: 0, b: 1 }], Drive::None),
-        // Any other kind whose function definition declares pairs, as the calculations take them.
-        _ => Shape::new(kind, declared_links(prj, s, def), Drive::None),
+        // Meters and generic functions whose definition declares pairs (`functions::passes_through`).
+        K::Meter | K::Generic => Shape::new(kind, declared_links(prj, s, def), Drive::None),
+        _ => return None,
     }
     .usable()
 }
