@@ -57,6 +57,7 @@ Accuracy	Nøjagtighed
 Accuracy class	Nøjagtighedsklasse
 Activate option {} first: it hides content of these pages	Aktivér først option {}: den skjuler indhold på disse sider
 Activate option {} in the subproject first	Aktivér først option {} i delprojektet
+Activate option {} in the target project first	Aktivér først option {} i målprojektet
 Actuated by	Aktiveret af
 Actuation	Aktivering
 Actuator type	Aktuatortype
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Omskifter, rulleaktiveret
 Check valve	Kontraventil
 Checked	Kontrolleret
 Checked by	Kontrolleret af
+Choose the objects to copy	Vælg de objekter, der skal kopieres
 Choose the pages of the subproject	Vælg delprojektets sider
+Choose the pages to copy	Vælg de sider, der skal kopieres
 Circuit breaker (single-line)	Effektafbryder (enstreget)
 Circuit breaker 1-pole	Automatsikring 1-polet
 Circuit breaker 1-pole (NFPA)	Automatsikring 1-polet (NFPA)
@@ -264,6 +267,8 @@ Circuit diagrams	Strømskemaer
 Circuits, protective devices, switches and terminals labelled	Kredse, beskyttelsesudstyr, afbrydere og klemmer mærket
 Circular milling	Cirkulær fræsning
 Classes of the edition of 2019 after the inherent function: -KF1 relay, -QA1 contactor, -SJ1 push button	Klasser i udgaven fra 2019 efter den iboende funktion: -KF1 relæ, -QA1 kontaktor, -SJ1 trykknap
+Client number {} is registered to the computer {} on this side and to the computer {} on the other: a copy of one of those two branches has to run resolve_client_clash before the merge	Klientnummer {} er registreret til computeren {} på denne side og til computeren {} på den anden: en kopi af en af de to grene skal køre resolve_client_clash før fletningen
+Client number {} of this working copy was given up when a clash was resolved: open the project again	Klientnummer {} for denne arbejdskopi blev opgivet, da en konflikt blev løst: åbn projektet igen
 Clip / snap-on	Clips / snap-on
 Clockwise	Med uret
 Cloud	Sky
@@ -349,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kobberskinne {}: 
 Copper bar {}: {} mm are too thick for {}	Kobberskinne {}: {} mm er for tykt til {}
 Copper bar {}: {} segments need {} bends	Kobberskinne {}: {} afsnit kræver {} bukninger
 Copper-bonded steel	Forkobret stål
+Copy ({}) of the archive of {}	Kopi ({}) af arkivet fra {}
+Copy ({}) of the archive of {}: {}	Kopi ({}) af arkivet fra {}: {}
 Core {} occurs more than once on cable {}	Leder {} forekommer mere end én gang i kabel {}
 Cores used	Ledere i brug
 Cores × cross-section	Ledere × tværsnit
@@ -561,11 +568,15 @@ Energy	Energi
 Energy limitation class	Energibegrænsningsklasse
 Engineered	Projekteret
 Engineering unit	Fysisk enhed
+Entire project	Hele projektet
+Entire project without reports	Hele projektet uden rapporter
 Entries in the list of recent projects	Poster i listen over seneste projekter
 Environment	Miljø
 Equipment accessible for operation, inspection and maintenance	Materiel tilgængeligt for betjening, eftersyn og vedligeholdelse
 Equipment and protective measures suit the external influences	Materiel og beskyttelsesforanstaltninger passer til de ydre påvirkninger
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Beskyttelsesledere skal være grønne (NFPA 79, 13.2.2)
+Every page and all data of the project	Alle sider og alle data i projektet
+Every page but the report pages; the report blocks stay to generate them again	Alle sider undtagen rapportsiderne; rapportblokkene bliver, så de kan genereres igen
 Excel workbook	Excel-projektmappe
 Exhaust {} open to the atmosphere (no silencer)	Udluftningen {} er åben mod atmosfæren (ingen lyddæmper)
 Explosion protection marking	Ex-mærkning
@@ -732,6 +743,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Ledningsnet {}:
 Harnesses and cable accessories bound to the device of their tag	Ledningsnet og kabeltilbehør bundet til enheden for deres betegnelse
 Harnesses in 3D (SolidCraft)	Kabelbundter i 3D (SolidCraft)
 Hazardous area zone	Ex-zone
+Header data and interactive pages	Hoveddata og interaktive sider
+Header data only	Kun hoveddata
 Heat exchanger	Varmeveksler
 Heater	Varmelegeme
 Heating (W)	Opvarmning (W)
@@ -858,6 +871,7 @@ Isolating and switching devices in the right places	Adskillelses- og koblingsuds
 Item	Element
 Item ID	Vare-id
 Items	Elementer
+Items from standards further down the list	Elementer fra standarder længere nede i listen
 JIS (JIS C 0617)	JIS (JIS C 0617)
 Joule	Joule
 Jumpers	Broer
@@ -1111,6 +1125,7 @@ Neutral and protective conductors identified	Nul- og beskyttelsesledere mærket
 Neutral conductors must be light blue (IEC 60204-1, 13.2.3)	Nulledere skal være lyseblå (IEC 60204-1, 13.2.3)
 New own item of the visual inspection	Nyt eget punkt i den visuelle kontrol
 Nibbling	Nibling
+No client number is left for this working copy	Der er intet klientnummer tilbage til denne arbejdskopi
 No connection {}	Ingen forbindelse {}
 No core {} on cable {}	Ingen leder {} i kabel {}
 No devices to add to the single-line diagram	Ingen enheder at føje til enstregsdiagrammet
@@ -1121,7 +1136,6 @@ No known column in the header row	Ingen kendt kolonne i overskriftsrækken
 No layer {}	Intet lag {}
 No option {}	Ingen option {}
 No page or page item with id {}	Ingen side eller sideelement med id {}
-No page with id {}	Ingen side med id {}
 No pin {} on plug {}	Intet ben {} på stik {}
 No plugs	Ingen stik
 No reference drawing {} on the page	Ingen referencetegning {} på siden
@@ -1181,6 +1195,7 @@ Number of symbols	Antal symboler
 Number of undo steps	Antal fortryd-trin
 Numbers (1, 2, 3)	Tal (1, 2, 3)
 OK, Not OK or Not applicable	OK, Ikke OK eller Ikke relevant
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekter kopieres kun til en diagram-, oversigts- eller grafikside; side {} er ingen af dem
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oliebestandig
@@ -1285,7 +1300,6 @@ Page designation	Sidebetegnelse
 Page designation (=A1+CAB1&EFS)	Sidebetegnelse (=A1+CAB1&EFS)
 Page name	Sidenavn
 Page name as shown by list_pages (default: all pages)	Sidenavn som vist af list_pages (standard: alle sider)
-Page name {} is used more than once: cross references are ambiguous	Sidenavnet {} bruges mere end én gang: krydsreferencer er tvetydige
 Page number	Sidenummer
 Page order	Siderækkefølge
 Page property of the property database (by key)	Sideegenskab i egenskabsdatabasen (via nøgle)
@@ -1293,10 +1307,12 @@ Page structure (=A1+CAB1)	Sidestruktur (=A1+CAB1)
 Page {} has no single-line symbols	Side {} har ingen enstregede symboler
 Page {} is locked	Side {} er låst
 Page {} is out in subproject {}: insert or discard the subproject first	Side {} er udtaget i delprojektet {}: indsæt eller kassér delprojektet først
+Page {} is released: it cannot be changed	Side {} er frigivet: den kan ikke ændres
 Page {} is released: unlock it to rename its devices	Siden {} er frigivet: lås den op for at omdøbe dens enheder
 Page {} shows an enclosure that no longer exists	Side {} viser en kapsling, der ikke længere findes
 Page {}: its enclosure no longer exists	Side {}: Dens kapsling findes ikke længere
 Page {}: mounting layout pages stay in the main project	Side {}: sider med monteringslayout forbliver i hovedprojektet
+Page {}: pages of the panel layout and of buildings stay in their project	Side {}: sider med tavlelayout og bygninger forbliver i deres projekt
 Page {}: unknown symbol {}	Side {}: ukendt symbol {}
 Pages of subproject {} cannot be taken out again	Sider i delprojekt {} kan ikke udtages igen
 Panel 1	Tavle 1
@@ -1317,6 +1333,7 @@ Part description	Artikelbeskrivelse
 Part differs	Artikel afviger
 Part note	Artikelbemærkning
 Part numbers	Artikelnumre
+Part numbers that differ only in case	Artikelnumre, der kun adskiller sig ved store og små bogstaver
 Part {} is {} in the PLM system (used by {})	Artikel {} er {} i PLM-systemet (bruges af {})
 Partial	Delvis
 Partition {}	Skillevæg {}
@@ -1357,6 +1374,7 @@ Plant structure after IEC 81346 (functions and locations), page sections, single
 Plastic	Plast
 Plastic enclosure	Plastkapsling
 Plate {}	Plade {}
+Plot frame {} comes from standard {}, further down the list than {}	Plotrammen {} kommer fra standarden {}, længere nede i listen end {}
 Plug connectors with their parts: a sensor on M12 and a valve on M8, a fan and its thermostat on GX16 and GX12 aviation connectors, a buzzer on a D-sub 9 and an operator panel on a ribbon cable between two IDC sockets; the plugs window shows the pin-out of each plug on its mating faces with the wire and core colours.	Stik med deres artikler: en sensor på M12 og en ventil på M8, en ventilator og dens termostat på GX16- og GX12-stik, en summer på et D-sub 9 og et betjeningspanel på et fladkabel mellem to IDC-bøsninger; stikvinduet viser benforbindelsen for hvert stik på dets stiksider med ledernes farver.
 Plug data of {} without pins	Stikdata for {} uden ben
 Plug female socket	Stik hunbøsning
@@ -1449,6 +1467,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivelse
 Project description on one line	Projektbeskrivelse på én linje
 Project number	Projektnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaber, indstillinger, formularer, symboler og artikler; én tom side, ingen enheder eller kabler
 Project property of the property database (by key)	Projektegenskab i egenskabsdatabasen (via nøgle)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
@@ -1793,6 +1812,7 @@ Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	
 Subnet mask	Undernetmaske
 Subproject {} is already out	Delprojekt {} er allerede udtaget
 Subproject {} is being edited outside (since {})	Delprojekt {} redigeres eksternt (siden {})
+Subproject {} is taken out with ids of the clashing client number: insert it first, then resolve the clash	Delprojektet {} er taget ud med ID'er fra det kolliderende klientnummer: indsæt det først, og løs derefter konflikten
 Subproject {} was not taken out of this project	Delprojekt {} blev ikke udtaget fra dette projekt
 Subproject {}: {} of its pages no longer exist	Delprojekt {}: {} af dets sider findes ikke længere
 Substation 1	Transformerstation 1
@@ -1867,6 +1887,7 @@ Termination (from)	Afslutning (fra)
 Termination (to)	Afslutning (til)
 Text file	Tekstfil
 Texts of symbols that show a parameter of the placed symbol	Tekster i symboler, der viser en parameter for det placerede symbol
+The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D-makroen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The DXF file contains nothing that can be imported	DXF-filen indeholder intet, der kan importeres
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD-dokumentet indeholder ingen enheder fra OpenECraft (objekter med egenskaben OEC_Tag)
 The KiCad symbol library has no symbols	KiCad-symbolbiblioteket indeholder ingen symboler
@@ -1888,6 +1909,7 @@ The cable of {} needs at least {} cores	Kablet til {} skal have mindst {} ledere
 The change would change what {} stands for in another element	Ændringen ville ændre, hvad {} står for i et andet element
 The codes set class by class for this project; a project template passes them on	Koderne angivet klasse for klasse for dette projekt; en projektskabelon giver dem videre
 The comment does not end	Kommentaren afsluttes ikke
+The computer ID does not belong to project {}	Computer-ID'et hører ikke til projektet {}
 The configuration is not a JSON object	Konfigurationen er ikke et JSON-objekt
 The connection point at {} has no name.	Tilslutningspunktet ved {} har intet navn.
 The conveyor after its first release: a released and locked revision, changes marked since, review comments with redlining, a change request, revision B in the approval workflow and a baseline to compare with.	Transportbåndet efter den første frigivelse: en frigivet og låst revision, ændringer markeret siden, gennemgangskommentarer med rødmarkering, en ændringsanmodning, revision B i godkendelsesforløbet og en baseline at sammenligne med.
@@ -1919,13 +1941,20 @@ The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben
 The netlist has no connectors (references J, P, X, CN, TB): name the components whose pins are the connections of the board	Netlisten har ingen stik (referencer J, P, X, CN, TB): angiv de komponenter, hvis ben er printkortets tilslutninger
 The next free id is already in use	Det næste ledige id er allerede i brug
+The operation journal cannot be written ({}): {}	Operationsjournalen kan ikke skrives ({}): {}
+The operation journal stopped: its lines are not written	Operationsjournalen er stoppet: dens linjer skrives ikke
 The option needs a name	Optionen skal have et navn
 The page needs a number	Siden skal have et nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Siden for {} er fuld: den næste afbryder i dens korrespondanceafbrydning skal tegnes på samme side
+The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sideskabelonen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De håndtegnede sider med deres enheder; ingen rapportsider, boremønstre eller modelvisninger
 The pages were changed after the submission; submit the revision again	Siderne blev ændret efter indsendelsen; send revisionen igen
+The part numbers {} differ only in case	Artikelnumrene {} adskiller sig kun ved store og små bogstaver
 The plot boundary crosses itself	Grundgrænsen krydser sig selv
 The plot boundary encloses no area	Grundgrænsen omslutter intet areal
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Grundgrænsen er ingen polygon: den krydser sig selv eller har færre end tre hjørner
+The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotrammen {} kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
+The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Plotstiltabellen kommer fra standarden {}: for at ændre projektets egen skal du fjerne den fra standarden eller tage standarden ud af listen
 The project cannot be written as files: {}	Projektet kan ikke skrives som filer: {}
 The project file {} is missing	Projektfilen {} mangler
 The project folder holds a backup of {}: {}	Projektmappen indeholder en sikkerhedskopi fra {}: {}
@@ -1933,6 +1962,9 @@ The project folder is too large for the daily backup (more than {} MB)	Projektma
 The project has no panel layout	Projektet har intet tavlelayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrevet af en nyere version af OpenECraft; denne version ({}) åbner filformater op til {}. Opdater OpenECraft for at åbne det.
 The project is in the older file format {}: upgrade it first	Projektet har det ældre filformat {}: opgrader det først
+The project name must not contain these characters: {}	Projektnavnet må ikke indeholde disse tegn: {}
+The project name must not end in a dot or a space	Projektnavnet må ikke ende med et punktum eller et mellemrum
+The project name must not start with a dot	Projektnavnet må ikke begynde med et punktum
 The project was written by a newer version (file layout {})	Projektet er skrevet af en nyere version (fillayout {})
 The property needs a name	Egenskaben skal have et navn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Beskyttelsesforanstaltningen er SELV, PELV, elektrisk adskillelse eller ingen, ikke {}
@@ -1966,6 +1998,8 @@ Thermistor (PTC)	Termistor (PTC)
 Thermistor NTC	Termistor NTC
 Thermistor PTC	Termistor PTC
 Thermometer / pyrometer	Termometer / pyrometer
+This computer has no ID in the project	Denne computer har intet ID i projektet
+This computer is registered in the client table of neither side	Denne computer er ikke registreret i klienttabellen på nogen af siderne
 This format needs a page	Dette format kræver en side
 This is subproject {} of {}	Dette er delprojekt {} af {}
 This project is not a subproject	Dette projekt er ikke et delprojekt
@@ -2059,6 +2093,7 @@ Unexpected {}	Uventet: {}
 Unit of measurement	Måleenhed
 Unit price	Stykpris
 Unknown cable {}	Ukendt kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Ukendt kopiomfang {}: angiv full, without_reports, header eller interactive
 Unknown function {}	Ukendt funktion {}
 Unknown function {} in the formula	Ukendt funktion {} i formlen
 Unknown job {}	Ukendt ordre {}
@@ -2284,6 +2319,7 @@ yellow	gul
 {} does not take these values	{} accepterer ikke disse værdier
 {} does not take {} and {}	{} accepterer ikke {} og {}
 {} duplicate ids renumbered	{} dublerede id'er omnummereret
+{} exists already: nothing was written over	{} findes allerede: intet blev overskrevet
 {} expected at the end of the program	Der forventes {} i slutningen af programmet
 {} expected instead of {}	Der forventes {} i stedet for {}
 {} fits none of the parts of {}	{} passer ikke til nogen artikel i {}
@@ -2301,12 +2337,14 @@ yellow	gul
 {} has no input {}	{} har ingen indgang {}
 {} has nothing to manufacture	{} har intet at producere
 {} has three phases: it needs a three-phase protective device	{} har tre faser: det skal have en trefaset beskyttelsesenhed
+{} holds a merge conflict of git: two working copies took the same client number. Abort the merge (git merge --abort), run resolve_client_clash in a copy of one of the two branches, commit and merge again (a merge, not a rebase: git pull --no-rebase); set up the merge driver; taking one version would keep ids used twice	{} indeholder en flettekonflikt fra git: to arbejdskopier tog det samme klientnummer. Afbryd fletningen (git merge --abort), kør resolve_client_clash i en kopi af en af de to grene, commit og flet igen (en fletning, ikke en rebase: git pull --no-rebase); opsæt flettedriveren; at tage én version ville beholde ID'er brugt to gange
 {} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again	{} indeholder en uløst flettekonflikt fra git: filen blev flettet som tekst. Tag én version af filen (git checkout --ours eller --theirs), og sæt derefter flettedriveren til opdelte projekter op (merge_project_file), før du fletter igen
 {} holds both sides of a merge conflict: resolve the conflict in git, then open the project again	{} indeholder begge sider af en flettekonflikt: løs konflikten i git, og åbn derefter projektet igen
 {} is a built-in function definition	{} er en indbygget funktionsdefinition
 {} is a built-in property	{} er en indbygget egenskab
 {} is a built-in scheme	{} er et indbygget skema
 {} is a busbar machine and makes no sheets	{} er en skinnebearbejdningsmaskine og fremstiller ingen plader
+{} is a name the file system keeps for a device	{} er et navn, som filsystemet reserverer til en enhed
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} er en indstilling for denne computer: angiv den i indstillingsdialogen eller med set_setting_level
 {} is above the last step	{} ligger over det sidste trin
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roden af et drev: ingen kopi af originalen kan bevares ved siden af; flyt først projektet til en mappe for sig

@@ -248,6 +248,15 @@ impl Plugins {
         result.map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
     }
 
+    /// Like [`Plugins::run`] for a command that only reads: it runs on one copy of `prj`,
+    /// which stays as it is whatever the command does.
+    pub fn run_read(&self, command: &Command, prj: &Project, args: &Map<String, Value>) -> Result<Value, String> {
+        let args = crate::builtin::current_names(&command.name, args);
+        params::check(&command.params, &args)?;
+        openecraft_core::model::released::clear();
+        (command.run)(&mut prj.clone(), &Args(&args)).map_err(|e| openecraft_core::model::released::take(&e).map_or(e, |r| r.command_message()))
+    }
+
     /// Like [`Plugins::run`], as one transaction of `history` named after the command and
     /// made by `origin`: a failing command changes neither the project nor the log, a
     /// successful one is one undo step together with the fixups that follow it (ids of new

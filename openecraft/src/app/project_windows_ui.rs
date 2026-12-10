@@ -26,10 +26,14 @@ impl App {
         let Some(p) = self.parked.iter_mut().find(|p| p.project == project) else { return };
         std::mem::swap(&mut self.session, &mut p.session);
         std::mem::swap(&mut self.editor, &mut p.editor);
+        std::mem::swap(&mut self.review_ui, &mut p.review_ui);
         p.project = std::mem::replace(&mut self.current, project);
         // Keys and gestures are settings of the user, not of a project: they go along.
         self.editor.shortcuts = p.editor.shortcuts.clone();
         self.editor.gestures = p.editor.gestures.clone();
+        // What the Review pane lists and the markup the tools draw are the user's choices too.
+        let (shown, parked) = (&mut self.review_ui, &p.review_ui);
+        (shown.all_pages, shown.show_done, shown.pen, shown.markup_text) = (parked.all_pages, parked.show_done, parked.pen, parked.markup_text.clone());
     }
 
     /// Runs `f` with the main project in `session`: the project server and the vault
@@ -119,7 +123,7 @@ impl App {
         editor.gestures = self.editor.gestures.clone();
         editor.fit_pending = true;
         let n = self.projects.add();
-        self.parked.push(Parked { project: n, session, editor });
+        self.parked.push(Parked { project: n, session, editor, review_ui: Default::default() });
         if let Some(id) = self.shell.windows.open(&mut self.dock, Pane::Project(n)) {
             self.raise_window = Some(id);
         }

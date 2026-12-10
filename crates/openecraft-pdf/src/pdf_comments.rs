@@ -247,7 +247,8 @@ impl Parser<'_> {
                     }
                     self.i = back;
                 }
-                let n = std::str::from_utf8(&w).ok()?.parse::<f64>().ok();
+                // "-nan" and "+inf" parse as numbers; none of them is one of a drawing.
+                let n = std::str::from_utf8(&w).ok()?.parse::<f64>().ok().filter(|v| v.is_finite());
                 if n.is_none() {
                     self.i = start + 1;
                 }

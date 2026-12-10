@@ -25,3 +25,14 @@ fn checks_find_no_errors_or_warnings() {
     let problems: Vec<String> = Analysis::build(&prj).issues.iter().filter(|i| i.severity <= Severity::Warning).map(|i| i.message()).collect();
     assert!(problems.is_empty(), "{problems:#?}");
 }
+
+#[test]
+fn big_page_has_its_entities() {
+    let prj = big_page_project(3);
+    assert_eq!(prj.pages.len(), 1);
+    let pg = &prj.pages[0];
+    let drawn = crate::ref_drawing::geometry(&pg.graphics().ref_drawings()[0]).as_ref().as_ref().expect("drawing").items.len();
+    assert_eq!((pg.symbols.len(), pg.wires.len(), pg.texts.len(), drawn), (10_000, 50_000, 20_000, 20_000));
+    assert_eq!(pg.symbols.len() + pg.wires.len() + pg.texts.len() + drawn, BIG_PAGE_ENTITIES);
+    assert!(crate::frame::of_page(&prj, 0).size().0 > 1000.0, "an A0 page");
+}

@@ -6,6 +6,28 @@
 use super::*;
 use crate::gestures::MouseAction;
 
+/// The command that sets the property definitions of macros is there (the plugin of the project management is switched on).
+pub fn accept_properties_on(plugins: &openecraft_api::Plugins) -> bool {
+    plugins.command(ACCEPT_PROPERTIES).is_some()
+}
+
+/// Why the choice of the property definitions of macros is unavailable (the text of the projects pane).
+pub fn management_off() -> &'static str {
+    super::projects_ui::plugin_off()
+}
+
+const ACCEPT_PROPERTIES: &str = "set_accept_properties_from_macros";
+
+/// Sets whether macros bring their property definitions along by the command of the management plugin, as one undo
+/// step (an edit still open is committed first). With the plugin switched off it gives [`management_off`] and changes
+/// nothing (the dialog disables the choice).
+pub fn set_accept_properties(session: &mut Session, plugins: &openecraft_api::Plugins, accept: openecraft_core::properties::AcceptProperties) -> Result<(), String> {
+    if !accept_properties_on(plugins) {
+        return Err(management_off().to_string());
+    }
+    super::plugins_ui::run_named(session, plugins, ACCEPT_PROPERTIES, serde_json::json!({ "value": accept.key() })).map(|_| ())
+}
+
 /// UI scales offered.
 pub const SCALES: [f32; 7] = [0.75, 0.9, 1.0, 1.1, 1.25, 1.5, 2.0];
 

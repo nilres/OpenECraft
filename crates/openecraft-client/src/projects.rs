@@ -96,7 +96,7 @@ impl ProjectEndpoint {
 
     /// POST /api/v1/projects: stores a new project and opens it.
     pub fn create(&self, name: &str, user: &str, project: &Project) -> ehttp::Request {
-        let req = CreateRequest { name: name.into(), user: user.into(), project: project.clone() };
+        let req = CreateRequest { name: name.into(), user: user.into(), project: stamped(project) };
         self.json("POST", &format!("{API_PREFIX}/projects"), &req)
     }
 
@@ -118,7 +118,7 @@ impl ProjectEndpoint {
     /// PUT /api/v1/projects/{name}: saves what the session changed since `base_revision`
     /// (the revision last loaded): what it has locked and what is free.
     pub fn save(&self, name: &str, session: &Session, project: &Project, release: Vec<Target>, base_revision: u64) -> ehttp::Request {
-        let req = SaveRequest { session: session.clone(), project: project.clone(), release, base_revision, strict: false };
+        let req = SaveRequest { session: session.clone(), project: stamped(project), release, base_revision, strict: false };
         self.json("PUT", &project_path(name), &req)
     }
 
@@ -206,6 +206,14 @@ impl ProjectEndpoint {
     pub fn save_access(&self, policy: &Policy<ProjectRight>) -> ehttp::Request {
         self.json("PUT", &format!("{API_PREFIX}/access"), policy)
     }
+}
+
+/// A copy of `project` with the file format its content needs ([`Project::file_format`]): a
+/// server of an older version refuses one it would lose parts of instead of storing it.
+fn stamped(project: &Project) -> Project {
+    let mut project = project.clone();
+    project.format = project.file_format();
+    project
 }
 
 #[cfg(test)]

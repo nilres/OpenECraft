@@ -19,6 +19,8 @@ impl App {
             crate::pane_windows::PaneWindows::place_projects(&mut projects, &layout.project_windows);
             self.shell.windows = crate::pane_windows::PaneWindows::from_json(&layout.pane_windows, &self.dock);
             self.shell.windows.adopt(projects);
+            // The windows got new ids: the focus orders them again.
+            self.projects.forget_raised();
             self.shell.hidden = layout.hidden.clone();
             self.shell.hidden.tidy(&self.dock);
             self.peek.close();

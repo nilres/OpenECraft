@@ -20,6 +20,9 @@ pub enum Purpose {
     Project,
     /// A project to open in a window of its own beside the open ones.
     ProjectInWindow,
+    /// A project dropped onto the window of a project (its number): it replaces that
+    /// project, whichever is in front when it has been read.
+    Dropped(u32),
     /// Import into the parts database.
     Parts,
     /// 2D / 3D model of a part.
@@ -114,7 +117,7 @@ impl FileKind for Purpose {
 
     fn filter(self) -> (&'static str, &'static [&'static str]) {
         match self {
-            Purpose::Project | Purpose::ProjectInWindow => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => (tr("OpenECraft project or archive"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::ProjectTemplate => (tr("OpenECraft project template"), &[PROJECT_EXT, "oecz", INDEX_EXT, layout::EXT, "json"]),
             Purpose::Compare | Purpose::Subproject => (tr("OpenECraft project"), &[PROJECT_EXT, INDEX_EXT, layout::EXT, "json"]),
             Purpose::OutputTarget => (tr("OpenECraft project"), &[PROJECT_EXT, "json"]),
@@ -201,15 +204,24 @@ pub fn set_user_setting(key: &str, value: &str) -> Result<(), String> {
     openecraft_client::places::set_setting_level(openecraft_core::settings::SettingLevel::User, key, value).map(|_| ())
 }
 
+/// `path` with the extension `ext` unless it ends in a project extension
+/// ([`openecraft_core::projects::with_ext`]): the save dialogs of Linux leave out the one
+/// of the filter when the user types a name without it.
+pub fn with_ext(path: &str, ext: &str) -> String {
+    openecraft_core::projects::with_ext(path, ext)
+}
+
 /// The path names the index file of a split project.
 pub fn is_split(path: &str) -> bool {
     folder::is_index(Path::new(path))
 }
 
 /// The project of a file the user opened: a project file or an archive (`true`)
-/// from its content, a split project from the folder of its index file.
+/// from its content, a split project from the folder of its index file. Only read (a
+/// comparison, a template, a subproject): a project folder is peeked at, its files are not
+/// remembered for a save and its open cache is not written.
 pub fn read_project(name: &str, bytes: &[u8]) -> Result<(Project, Conversion, bool), String> {
-    open_project(name, bytes).map(|o| (o.project, o.conversion, o.archive))
+    open_as(name, bytes, false).map(|o| (o.project, o.conversion, o.archive))
 }
 
 /// A project opened to edit ([`open_project`]).
@@ -227,11 +239,17 @@ pub struct Opened {
 /// Like [`read_project`], for the project to edit: with the files of a split
 /// project as they were read, for saving it.
 pub fn open_project(name: &str, bytes: &[u8]) -> Result<Opened, String> {
+    open_as(name, bytes, true)
+}
+
+/// [`open_project`] (`edit`: a project folder is loaded for its saves) or [`read_project`].
+fn open_as(name: &str, bytes: &[u8], edit: bool) -> Result<Opened, String> {
     if layout::is_manifest(Path::new(name)) {
         if !openecraft_ui::io::has_file_system() {
             return Err(tr("A project folder is a folder of files: the browser cannot open it. Convert it to a project file (.oec) first.").into());
         }
-        let loaded = ProjectFolderStore::open(Path::new(name))?.load()?;
+        let store = ProjectFolderStore::open(Path::new(name))?;
+        let loaded = if edit { store.load()? } else { store.peek()? };
         return Ok(Opened { project: loaded.project, conversion: loaded.conversion, archive: false, tracked: None, changed: loaded.changed });
     }
     if !is_split(name) {

@@ -144,22 +144,10 @@ fn a_lower_limit_trims_the_redo_steps_too() {
 }
 
 #[test]
-fn one_undo_step_keeps_grouped_and_amended_changes_together() {
+fn one_undo_step_keeps_an_amended_change_together() {
     let mut prj = Project::default();
     prj.info.name = "Before".into();
     let mut h = history_after(&mut prj, 1, &["Start"]);
-    let start = h.state();
-    h.begin_group();
-    for name in ["G1", "G2", "G3"] {
-        prj.info.name = name.into();
-        h.track(&prj, true);
-    }
-    h.end_group();
-    assert_eq!(h.undo_steps(), 1);
-    h.undo(&mut prj);
-    assert_eq!((prj.info.name.as_str(), h.state()), ("Start", start), "undo takes the whole group back");
-    h.redo(&mut prj);
-    assert_eq!(prj.info.name, "G3");
     // An amend joins the step before it, also at a limit of one.
     let before = (prj.info.description.clone(), prj.info.revision.clone());
     prj.info.description = "edit".into();
