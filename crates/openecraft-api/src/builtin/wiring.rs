@@ -132,6 +132,12 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: mark_mounted,
     },
     CtxSpec {
+        name: "remove_old_mounting_marks",
+        help: tr_const!("Removes the mounting marks of panel items that no longer exist"),
+        params: &[],
+        run: remove_old_mounting_marks,
+    },
+    CtxSpec {
         name: "set_termination",
         help: tr_const!("Chooses how wire ends are terminated: bare, with a ferrule or a crimped terminal; at a connection point, at all connection points of a device or for one wire only"),
         params: &[
@@ -388,6 +394,10 @@ fn mark_mounted(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn remove_old_mounting_marks(ctx: &mut Ctx, _: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| Ok(json!({ "removed": openecraft_core::mounting::remove_stale(prj) })))
+}
+
 fn status_code(s: Status) -> &'static str {
     match s {
         Status::Open => "open",
@@ -460,12 +470,19 @@ fn mark_wire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         let w = an
             .wiring
             .iter()
-            .find(|w| (w.from == from && w.to == to) || (w.from == to && w.to == from))
+            .find(|w| ends_match(w, from, to))
             .ok_or_else(|| tr_fmt!("No routed wire {} – {}", from, to))?;
         wiring::set_mark(prj, w, mark, a.str("note").unwrap_or_default());
         let p = wiring::progress(prj, &an.wiring, None);
         Ok(json!({ "from": w.from, "to": w.to, "status": status_code(wiring::status(prj, w)), "wired": p.done - p.changed, "total": p.total }))
     })
+}
+
+/// Whether the routed wire `w` runs between the ends `from` and `to`, in either direction; blanks around
+/// the ends are not compared.
+fn ends_match(w: &openecraft_core::panel::RoutedWire, from: &str, to: &str) -> bool {
+    let (f, t, from, to) = (w.from.trim(), w.to.trim(), from.trim(), to.trim());
+    (f == from && t == to) || (f == to && t == from)
 }
 
 /// A wire end with its termination, stripping length and part, and the other wire

@@ -54,7 +54,7 @@ fn rows(csv: &str) -> Vec<Row> {
             let get = |k: usize| field.get(k).copied().unwrap_or_default().to_string();
             Some(Row {
                 number: number.to_string(),
-                quantity: get(1).replace(',', ".").parse().unwrap_or(1.0),
+                quantity: get(1).replace(',', ".").parse().ok().filter(|q: &f32| q.is_finite()).unwrap_or(1.0),
                 unit: get(2),
                 description: get(3),
                 ean: get(4),

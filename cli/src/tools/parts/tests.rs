@@ -665,3 +665,118 @@ fn a_catalog_of_many_small_parts_is_imported_with_few_requests() {
     assert_eq!(count("/attachments"), 300);
     assert_eq!(requests.len(), 302);
 }
+
+#[test]
+fn project_changes_of_the_parts_tools_are_one_named_step() {
+    use crate::testing::{one_step, refused};
+    let srv = server();
+    let mut s = session_with(&srv);
+    run(&mut s, "new_project", json!({})).unwrap();
+    refused(&mut s, "parts_company_forms", json!({}));
+    refused(&mut s, "parts_company_forms", json!({ "library": "grid_operators" }));
+    run(&mut s, "set_title_block", json!({ "name": "Company", "based_on": "Compact" })).unwrap();
+    run(&mut s, "parts_company_forms", json!({ "publish": true })).unwrap();
+    let mine = json!([{ "id": "de-local", "name": "Local grid", "country": "DE", "rules": { "apz": false } }]);
+    run(&mut s, "import_grid_profiles", json!({ "json": mine.to_string() })).unwrap();
+    run(&mut s, "parts_company_forms", json!({ "library": "grid_operators", "publish": true })).unwrap();
+
+    run(&mut s, "new_project", json!({ "discard": true })).unwrap();
+    let r = one_step(&mut s, "parts_company_forms", json!({}), "parts_company_forms");
+    assert_eq!((r["title_blocks"].as_u64(), r["frames"].as_u64()), (Some(1), Some(0)));
+    let r = one_step(&mut s, "parts_company_forms", json!({ "library": "grid_operators" }), "import_grid_operators");
+    assert_eq!(r, json!({ "imported": ["de-local"] }));
+
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "coil", "x": 100, "y": 100 })).unwrap();
+    run(&mut s, "assign_part", json!({ "tag": "-K1", "number": "ACME.K2" })).unwrap();
+    {
+        let mut parts = srv.parts.borrow_mut();
+        let k2 = parts.iter_mut().find(|p| p.number == "ACME.K2").unwrap();
+        k2.description = "newer".into();
+        k2.revision = 5;
+    }
+    let steps = s.steps();
+    assert_eq!(run(&mut s, "parts_check_updates", json!({})).unwrap()["applied"], 0);
+    assert_eq!(s.steps(), steps, "a check without apply makes no step");
+    let r = one_step(&mut s, "parts_check_updates", json!({ "apply": true }), "parts_check_updates");
+    assert_eq!(r["applied"], 1);
+}
+
+#[test]
+fn eplan_symbols_are_one_named_step_and_a_failed_import_changes_nothing() {
+    use crate::testing::{one_step, refused};
+    let dir = temp_dir("eplan-symbols-step");
+    let file = dir.join("plant.epj");
+    std::fs::write(
+        &file,
+        r#"<EplanPxfRoot Name="Plant" Type="Project"><ESymLib Name="LAMPS" ID="0"/>
+<O46 A1="46/1"><O20 A1="20/1" A241="LMP" A242="5"><O45 A1="45/1"><S48x823 A861="0" A862="0/4" A863="1"/><S48x823 A861="1" A862="0/-4" A863="4"/></O45></O20></O46></EplanPxfRoot>"#,
+    )
+    .unwrap();
+    let mut s = new_session();
+    let path = file.to_str().unwrap();
+    refused(&mut s, "import_eplan_symbols", json!({ "path": path }));
+    let r = one_step(&mut s, "import_eplan_symbols", json!({ "path": path, "symbols": "LAMPS/5" }), "import_eplan_symbols");
+    assert_eq!(r["keys"], json!(["user:eplan-lib:LAMPS:5:0"]));
+    let junk = dir.join("junk.bin");
+    std::fs::write(&junk, b"no archive").unwrap();
+    assert!(refused(&mut s, "import_eplan_symbols", json!({ "path": junk.to_str().unwrap() })).contains("EPLAN archive"));
+}
+
+#[test]
+fn a_part_with_a_value_that_is_no_number_is_refused_without_stopping_the_server() {
+    use crate::testing::refused;
+    let dir = temp_dir("eplan-symbols-nan");
+    let xml = dir.join("acme.xml");
+    std::fs::write(&xml, r#"<partsmanagement><part P_ARTICLE_PARTNR="ACME.NAN" P_ARTICLE_TYPENR="NAN" P_ARTICLE_MANUFACTURER="ACME" P_ARTICLE_WIDTH="NaN"/></partsmanagement>"#).unwrap();
+    let mut s = new_session();
+    refused(&mut s, "import_eplan_symbols", json!({ "path": xml.to_str().unwrap() }));
+}
+
+#[test]
+fn the_parts_of_a_project_folder_are_searched_through_its_index() {
+    let dir = temp_dir("parts-index");
+    let manifest = dir.join("plant.oecproj");
+    let mut s = crate::testing::session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    s.legacy_mut().unwrap().parts.extend([part("ACME.CB-16", "Breakers"), part("ACME.Relay-24", "Relays")]);
+    run(&mut s, "save_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let mut s = crate::testing::session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let search = |s: &mut Session, query: &str| run(s, "parts_search", json!({ "local": true, "query": query, "full": true })).unwrap();
+    let index = dir.join(".cache/parts-index.json");
+    let hits = search(&mut s, "acme breakers");
+    assert!(index.is_file());
+    assert_eq!(hits["parts"].as_array().unwrap().iter().map(|p| p["number"].as_str().unwrap()).collect::<Vec<_>>(), ["ACME.CB-16"]);
+    let all = search(&mut s, "");
+    std::fs::remove_file(&index).unwrap();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    assert_eq!(search(&mut s, ""), all);
+    assert!(!index.is_file(), "a search without words needs no index");
+    assert_eq!(search(&mut s, "acme breakers"), hits);
+    assert!(index.is_file(), "rebuilt");
+    // An edit not written yet is searched without the index.
+    s.legacy_mut().unwrap().parts.iter_mut().find(|p| p.number == "ACME.Relay-24").unwrap().group = "Wombat relays".into();
+    assert_eq!(search(&mut s, "wombat")["total"], 1);
+}
+
+#[test]
+fn a_part_file_another_program_changed_is_searched_as_the_open_project_holds_it() {
+    let dir = temp_dir("parts-index-foreign");
+    let manifest = dir.join("plant.oecproj");
+    let mut s = crate::testing::session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    s.legacy_mut().unwrap().parts.extend([part("ACME.CB-16", "Breakers"), part("ACME.Relay-24", "Relays")]);
+    run(&mut s, "save_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    let mut s = crate::testing::session();
+    run(&mut s, "open_project", json!({ "path": manifest.to_str().unwrap() })).unwrap();
+    // Another program (a pull) changes the part file behind the open session, before the
+    // first search reads the index.
+    let mut theirs = openecraft_core::store::ProjectFolderStore::open(&manifest).unwrap().peek().unwrap().project;
+    theirs.parts.iter_mut().find(|p| p.number == "ACME.CB-16").unwrap().group = "Kiwis".into();
+    openecraft_core::store::ProjectFolderStore::save_to(&manifest, &theirs).unwrap();
+    let numbers = |hits: Value| hits["parts"].as_array().unwrap().iter().map(|p| p["number"].as_str().unwrap().to_string()).collect::<Vec<_>>();
+    let search = |s: &mut Session, query: &str| run(s, "parts_search", json!({ "local": true, "query": query })).unwrap();
+    assert_eq!(numbers(search(&mut s, "acme breakers")), ["ACME.CB-16"], "the old text, as the session holds it");
+    assert!(numbers(search(&mut s, "kiwis")).is_empty());
+    assert!(dir.join(".cache/parts-index.json").is_file());
+}

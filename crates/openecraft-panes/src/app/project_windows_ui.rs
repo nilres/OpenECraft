@@ -12,4 +12,6 @@ pub struct Parked {
     pub project: u32,
     pub session: Session,
     pub editor: Editor,
+    /// The selection and the typed reply of the Review pane belong to the project.
+    pub review_ui: super::review_ui::ReviewUi,
 }

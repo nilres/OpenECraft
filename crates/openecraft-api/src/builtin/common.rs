@@ -179,12 +179,15 @@ pub fn page_json(pg: &Page) -> Value {
         "locked": pg.locked,
         "frame": pg.frame,
         "scale": pg.scale,
-        "document": pg.document.as_ref().map(|d| d.name.clone()),
+        "document": pg.graphics().document().map(|d| d.name.clone()),
     });
     for (key, value) in [("assignment", &pg.assignment), ("other", &pg.other)] {
         if !value.is_empty() {
             v[key] = value.clone().into();
         }
+    }
+    if let Some(g) = pg.own_grid() {
+        v["grid"] = g.into();
     }
     if !pg.condition.is_empty() {
         v["condition"] = pg.condition.clone().into();
