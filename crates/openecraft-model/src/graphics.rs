@@ -181,13 +181,18 @@ pub fn rename_layer(prj: &mut Project, old: &str, new: &str) {
     });
 }
 
+/// The layers as the Layers pane shows them: the defined ones, then a default layer for each name only items use.
+pub fn layer_rows(prj: &Project) -> Vec<Layer> {
+    let mut rows = prj.layers.clone();
+    rows.extend(layer_names(prj).into_iter().skip(rows.len()).map(|name| Layer::new(&name)));
+    rows
+}
+
 /// Moves the layer `name` before the layer `before`, or to the end of the list (`None`).
 /// Layers only used by items are defined first, as the Layers pane does. The order is the
 /// one of the lists; it does not change what draws on top.
 pub fn move_layer(prj: &mut Project, name: &str, before: Option<&str>) -> Result<(), String> {
-    for used in layer_names(prj).into_iter().skip(prj.layers.len()) {
-        prj.layers.push(Layer::new(&used));
-    }
+    prj.layers = layer_rows(prj);
     let index = |n: &str| prj.layers.iter().position(|l| !n.is_empty() && l.name == n).ok_or_else(|| openecraft_i18n::tr_fmt!("No layer {}", n));
     let i = index(name)?;
     let at = before.map(index).transpose()?;

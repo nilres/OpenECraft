@@ -205,3 +205,21 @@ fn a_placement_changing_between_infinity_and_not_a_number_is_a_change_of_the_pro
     assert_eq!(changed_beside_objects(&inf, &nan).iter().map(|c| c.field()).collect::<Vec<_>>(), ["property_db"]);
     assert!(nan.property_db.same(&nan.property_db.clone()));
 }
+
+#[test]
+fn a_route_network_with_a_measure_that_is_not_a_number_is_no_change() {
+    use crate::model::field::{Node, Outline};
+    let mut a = Project::default();
+    a.field.nodes.push(Node { id: 1, x: f32::NAN, ..Default::default() });
+    a.field.outlines.push(Outline { id: 2, points: vec![[0.0, f32::NAN]], ..Default::default() });
+    let b = a.clone();
+    assert!(Patch::between(&a, &b).is_none());
+    assert!(changed_beside_objects(&a, &b).is_empty());
+    assert!(crate::engine::diff(&a, &b).is_empty());
+    assert!(FieldValue::field(b.field.clone()).is_in(&a));
+    // A real change of the field is still one.
+    let mut c = a.clone();
+    c.field.nodes[0].name = "N".into();
+    assert_eq!(changed_beside_objects(&a, &c).iter().map(|c| c.field()).collect::<Vec<_>>(), ["field"]);
+    assert!(!FieldValue::field(c.field.clone()).is_in(&a));
+}

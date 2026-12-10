@@ -57,6 +57,7 @@ Accuracy	Exatidão
 Accuracy class	Classe de exatidão
 Activate option {} first: it hides content of these pages	Ative primeiro a opção {}: ela oculta conteúdo destas páginas
 Activate option {} in the subproject first	Ative primeiro a opção {} no subprojeto
+Activate option {} in the target project first	Ative primeiro a opção {} no projeto de destino
 Actuated by	Acionado por
 Actuation	Acionamento
 Actuator type	Tipo de atuador
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Comutador, acionado por rolete
 Check valve	Válvula de retenção
 Checked	Verificado
 Checked by	Verificado por
+Choose the objects to copy	Escolha os objetos a copiar
 Choose the pages of the subproject	Escolha as páginas do subprojeto
+Choose the pages to copy	Escolha as páginas a copiar
 Circuit breaker (single-line)	Disjuntor (unifilar)
 Circuit breaker 1-pole	Minidisjuntor 1 polo
 Circuit breaker 1-pole (NFPA)	Disjuntor unipolar (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Barra de cobre {}
 Copper bar {}: {} mm are too thick for {}	Barra de cobre {}: {} mm é espesso demais para {}
 Copper bar {}: {} segments need {} bends	Barra de cobre {}: {} trechos precisam de {} dobras
 Copper-bonded steel	Aço cobreado
+Copy ({}) of the archive of {}	Cópia ({}) do arquivo de {}
+Copy ({}) of the archive of {}: {}	Cópia ({}) do arquivo de {}: {}
 Core {} occurs more than once on cable {}	A veia {} aparece mais de uma vez no cabo {}
 Cores used	Veias usadas
 Cores × cross-section	Veias × seção
@@ -563,10 +568,14 @@ Energy	Energia
 Energy limitation class	Classe de limitação de energia
 Engineered	Projetado
 Engineering unit	Unidade de engenharia
+Entire project	Projeto inteiro
+Entire project without reports	Projeto inteiro sem relatórios
 Environment	Ambiente
 Equipment accessible for operation, inspection and maintenance	Equipamentos acessíveis para operação, inspeção e manutenção
 Equipment and protective measures suit the external influences	Equipamentos e medidas de proteção adequados às influências externas
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Os condutores de aterramento do equipamento devem ser verdes (NFPA 79, 13.2.2)
+Every page and all data of the project	Todas as páginas e todos os dados do projeto
+Every page but the report pages; the report blocks stay to generate them again	Todas as páginas, exceto as páginas de relatório; os blocos de relatório permanecem para gerá-las novamente
 Excel workbook	Pasta de trabalho do Excel
 Exhaust {} open to the atmosphere (no silencer)	Escape {} aberto para a atmosfera (sem silenciador)
 Explosion protection marking	Marcação de proteção contra explosão
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Chicote {}: a c
 Harnesses and cable accessories bound to the device of their tag	Chicotes e acessórios de cabo vinculados ao dispositivo do seu identificador
 Harnesses in 3D (SolidCraft)	Chicotes em 3D (SolidCraft)
 Hazardous area zone	Zona de área classificada
+Header data and interactive pages	Dados de cabeçalho e páginas interativas
+Header data only	Somente dados de cabeçalho
 Heat exchanger	Trocador de calor
 Heater	Aquecedor
 Heating (W)	Aquecimento (W)
@@ -1123,7 +1134,6 @@ No known column in the header row	Nenhuma coluna conhecida na linha de cabeçalh
 No layer {}	Nenhuma camada {}
 No option {}	Nenhuma opção {}
 No page or page item with id {}	Nenhuma página ou item de página com o ID {}
-No page with id {}	Nenhuma página com o ID {}
 No pin {} on plug {}	Nenhum pino {} no plugue {}
 No plugs	Sem conectores
 No reference drawing {} on the page	Nenhum desenho de referência {} na página
@@ -1182,6 +1192,7 @@ Number of switch positions	Número de posições de comutação
 Number of symbols	Número de símbolos
 Numbers (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Não OK ou Não aplicável
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Os objetos só são copiados para uma página de esquema elétrico, visão geral ou gráficos; a página {} não é nenhuma delas
 Ohm	Ohm
 Ohmmeter	Ohmímetro
 Oil resistant	Resistente a óleo
@@ -1286,7 +1297,6 @@ Page designation	Designação da página
 Page designation (=A1+CAB1&EFS)	Designação da página (=A1+CAB1&EFS)
 Page name	Nome da página
 Page name as shown by list_pages (default: all pages)	Nome da página conforme mostrado por list_pages (padrão: todas as páginas)
-Page name {} is used more than once: cross references are ambiguous	O nome de página {} é usado mais de uma vez: as referências cruzadas são ambíguas
 Page number	Número da página
 Page order	Ordem das páginas
 Page property of the property database (by key)	Propriedade de página do banco de dados de propriedades (pela chave)
@@ -1294,10 +1304,12 @@ Page structure (=A1+CAB1)	Estrutura da página (=A1+CAB1)
 Page {} has no single-line symbols	A página {} não tem símbolos unifilares
 Page {} is locked	A página {} está bloqueada
 Page {} is out in subproject {}: insert or discard the subproject first	A página {} está fora no subprojeto {}: insira ou descarte primeiro o subprojeto
+Page {} is released: it cannot be changed	A página {} está liberada: não pode ser alterada
 Page {} is released: unlock it to rename its devices	A página {} está liberada: desbloqueie-a para renomear seus dispositivos
 Page {} shows an enclosure that no longer exists	A página {} mostra um gabinete que não existe mais
 Page {}: its enclosure no longer exists	Página {}: seu gabinete não existe mais
 Page {}: mounting layout pages stay in the main project	Página {}: as páginas de layout de montagem permanecem no projeto principal
+Page {}: pages of the panel layout and of buildings stay in their project	Página {}: as páginas do layout do painel e de edifícios permanecem em seu projeto
 Page {}: unknown symbol {}	Página {}: símbolo desconhecido {}
 Pages of subproject {} cannot be taken out again	As páginas do subprojeto {} não podem ser retiradas novamente
 Panel 1	Painel 1
@@ -1452,6 +1464,7 @@ Program default	Padrão do programa
 Project description	Descrição do projeto
 Project description on one line	Descrição do projeto em uma linha
 Project number	Número do projeto
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Propriedades do projeto, configurações, formulários, símbolos e peças; uma página vazia, sem dispositivos nem cabos
 Project property of the property database (by key)	Propriedade de projeto do banco de dados de propriedades (pela chave)
 Project revision	Revisão do projeto
 Project symbols	Símbolos do projeto
@@ -1930,6 +1943,7 @@ The option needs a name	A opção precisa de um nome
 The page needs a number	A página precisa de um número
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	A página de {} está cheia: o próximo interruptor do seu circuito paralelo tem de ser desenhado na mesma página
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	O modelo de página {} vem da norma {}: para alterar o do projeto, remova-o da norma ou tire a norma da lista
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	As páginas desenhadas à mão com seus dispositivos; sem páginas de relatório, padrões de furação nem vistas de modelo
 The pages were changed after the submission; submit the revision again	As páginas foram alteradas após o envio; envie a revisão novamente
 The part numbers {} differ only in case	Os números de peça {} diferem apenas em maiúsculas e minúsculas
 The plot boundary crosses itself	O limite do terreno cruza-se a si mesmo
@@ -1944,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	A pasta d
 The project has no panel layout	O projeto não tem layout do painel
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	O projeto está no formato de arquivo {}, gravado por uma versão mais recente do OpenECraft; esta versão ({}) abre formatos de arquivo até {}. Atualize o OpenECraft para abri-lo.
 The project is in the older file format {}: upgrade it first	O projeto está no formato de arquivo antigo {}: converta-o primeiro
+The project name must not contain these characters: {}	O nome do projeto não pode conter estes caracteres: {}
+The project name must not end in a dot or a space	O nome do projeto não pode terminar em ponto nem em espaço
+The project name must not start with a dot	O nome do projeto não pode começar com um ponto
 The project was written by a newer version (file layout {})	O projeto foi gravado por uma versão mais recente (estrutura de arquivos {})
 The property needs a name	A propriedade precisa de um nome
 The protective measure is SELV, PELV, electrical separation or none, not {}	A medida de proteção é SELV, PELV, separação elétrica ou nenhuma, não {}
@@ -2073,6 +2090,7 @@ Unexpected {}	Inesperado: {}
 Unit of measurement	Unidade de medida
 Unit price	Preço unitário
 Unknown cable {}	Cabo desconhecido {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Escopo de cópia {} desconhecido: informe full, without_reports, header ou interactive
 Unknown function {}	Função desconhecida {}
 Unknown function {} in the formula	Função desconhecida {} na fórmula
 Unknown job {}	Ordem desconhecida {}
@@ -2298,6 +2316,7 @@ yellow	amarelo
 {} does not take these values	{} não aceita esses valores
 {} does not take {} and {}	{} não aceita {} e {}
 {} duplicate ids renumbered	{} IDs duplicados renumerados
+{} exists already: nothing was written over	{} já existe: nada foi sobrescrito
 {} expected at the end of the program	{} é esperado no fim do programa
 {} expected instead of {}	{} é esperado em vez de {}
 {} fits none of the parts of {}	{} não serve para nenhuma peça de {}
@@ -2322,6 +2341,7 @@ yellow	amarelo
 {} is a built-in property	{} é uma propriedade integrada
 {} is a built-in scheme	{} é um esquema integrado
 {} is a busbar machine and makes no sheets	{} é uma máquina de processamento de barramentos e não fabrica chapas
+{} is a name the file system keeps for a device	{} é um nome que o sistema de arquivos reserva para um dispositivo
 {} is above the last step	{} está acima do último degrau
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} está na raiz de uma unidade: nenhuma cópia do original pode ser mantida ao lado; mova primeiro o projeto para uma pasta própria
 {} is damaged: {}	{} está danificado: {}

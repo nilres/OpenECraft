@@ -113,7 +113,7 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
 - Built so far (3.4): the project folder writes parts, symbols, title blocks, plot frames, macros, report schemes,
   property arrangements, function definitions, property definitions, global replacement tables, page templates,
   layers, the forms of the report kinds (`report_form`), rule sets (`rule_set`), the plot style table
-  (`plot_style_table`) and the dictionary (`dictionary`)
+  (`plot_style_table`), the dictionary (`dictionary`) and the labeling schemes (`labeling_scheme`)
   as `library/general/<kind>/<stem>.json`, the order of a kind in `library/general/<kind>.order.json`. The hidden
   ID the project keeps by kind and key (`Project::library_ids`) follows a rename of the key, while the file name
   follows the key. An item added gets a UUIDv7; an item the project has no ID for (one of a folder of the first
@@ -141,10 +141,39 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   the first save or commit moves them, with the IDs derived from their keys. A merge with a branch of such a layout
   can leave items in both places: reading takes the items of the record whose key has no file (a list's after
   those of the files, an entry of a map, what a single value holds beyond its file, such as further entries of the
-  dictionary), and the next save moves them; the item of a file wins over a record item of the same key, and a
-  single value that the record holds otherwise than its file (a translation both changed) refuses to open, naming
-  both files. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
+  dictionary), and the next save moves them; a record item the file of its key holds as well is taken once, and an
+  item or a single value that the record holds otherwise than its file (a translation both changed, an item both
+  branches added under one key) refuses to open, naming both files. Items are compared as the model reads them, so
+  a field written out at its default is no difference; and a differing item refuses only beside an index this
+  version wrote (`"library": 1`, `library::INDEX_LIBRARY`) whose record keys are unique and not empty, the keys it
+  would have moved: otherwise the record may be one an interrupted save left before the index was written, and the
+  files win (a single value takes what the record holds beyond its file, the file's value where both hold one). A
+  write marks the index only if the folder's index was marked before or the write covers every record of
+  `library::record_files` the folder has, none of them kept as another program's (a commit of the index alone after
+  an interrupted upgrade leaves it unmarked); `ProjectFolderStore::pages_stale` holds an unmarked index stale, so the
+  first commit after reading it writes every file. The page templates, a record kept as a whole file
+  (`data/page_templates.json`), are removed after the index is written: such a file is never taken for a merge
+  leftover, its files win. Older builds refuse a folder of layout 10 by its layout and an archive of it by the archive version 5
   (`ARCHIVE_VERSION`; 3 and 4 are still read): version 4 readers would take such an archive without these items.
+- Third slice (folder layout 11): the labeling schemes of the marking export (`marking::Settings::schemes`) are a
+  list keyed by name, held inside the marking settings of `project.json` (`marking.schemes`); a kind's list may be
+  such a field of an object field (`marking/schemes`). The schemes leave the marking settings, which keep the rest,
+  and come back after the other settings when read. A
+  repeated name keeps them in the marking settings and their IDs in `project.json`, as for rule sets; their files
+  merge as those of the first slice. Folders of layout 10 and before keep the schemes in `project.json`; they are
+  read as before and the first save or commit moves them, with the IDs derived from their names; a scheme a merge
+  with such a branch left in `project.json` without a file is kept, after those of the files, and moved by the next
+  save. A save of layout 11 lists the names of the schemes it moved into files in `project.json`
+  (`"filed": {"labeling_scheme": [<name>, …]}`, merged by name): the merge driver reports a scheme the base held in its
+  record that one branch neither holds nor files, since it removed it, while the other branch filed it
+  (`project.marking.schemes[<name>]`), since git would take the file of the other branch and bring it back. A
+  branch that still holds a scheme in its record (a repeated name) or removed it as well is no conflict. Only the
+  labeling schemes are traced so: their record is the index itself, which the driver merges with `filed` in one
+  file; the record of another kind (`data/electrical.json`, `data/forms.json`) is merged apart from the index, so a
+  removal on a branch of layout 9 or 10 while the other branch moved the item into a file still brings it back. The order files of every kind are merged by the driver as orders
+  (`library/*/*.order.json merge=openecraft`, added to the `.gitattributes` of an older folder by its first save or
+  commit), so two branches that each add an item of a kind merge without a conflict. Older builds refuse a folder of
+  layout 11 by its layout and an archive of it by the archive version 6 (3 to 5 are still read).
 - Standards (3.6): the project's ordered list of standards, the lists of single kinds, the pinned items and
   the items of the standards other than General are the field `Project::standards`, kept in the index
   (`project.json`; none while General is alone, so the layout stays); General's items stay the project's own
@@ -155,10 +184,10 @@ its kind, written as readable JSON. Every standard folder can hold every kind:
   folders are kept as they are and not read, the manifest's `standards` stays `["general"]`, the whole field is
   written again with the index on every save of a folder project, and a merge of two branches that both
   changed it conflicts on it.
-- Not built yet: report definitions (3.20), views (navigator, tree, list filter, property overview) and stored
-  scripts, which the model has no kind for; the labeling schemes (`marking::Settings::schemes`, named lists held
-  inside the marking settings, a later slice); the project template (`Project::template`) is not a library item
-  either.
+- Not built yet: report definitions (3.20). Not library items: views (navigator, tree, list filter, property
+  overview) and stored scripts, which the model has no kind for yet (their files come with the features that make
+  them); the project template (`Project::template`), which is what makes this project a template (its name,
+  parameters and formulas), one per project and part of no library a project could share.
 - No hash, revision or changed date in the item file (decided 2026-12-03): two branches that edit an item in
   parallel would always conflict on those lines, and GitHub's merge button does not run the merge driver. The hash
   is computed from the content (and kept in the open cache); the revisions, with their previous hash, date and
@@ -344,8 +373,9 @@ record names before it (`library/general/part/` and at most 82 characters). In a
 `library/general/part/`, which holds the part file as its `item`; the order of the parts stays in
 `data/parts/order.json` and `library/general/part.order.json`. The merge driver merges a part file and its library
 file field by field as a part and the order by name; the first save or commit of a folder before layout 9 adds the
-two lines that give the library files of the parts the driver (`library/*/part/**/*.json merge=openecraft`,
-`library/*/part.order.json merge=openecraft`) to its `.gitattributes`, keeping the user's lines. Older part files
+lines that give the library files of the parts the driver (`library/*/part/**/*.json merge=openecraft`, and
+`library/*/*.order.json merge=openecraft` for the orders of every kind; folders of layout 9 and 10 have a line
+`library/*/part.order.json merge=openecraft` of their own, which stays) to its `.gitattributes`, keeping the user's lines. Older part files
 (`data/parts/<x>/<name>~<hash>.json`, the library file without the folder) are read, and the first save or commit
 that writes the parts removes them; older builds refuse the result by its index layout, archives included, so the
 archive version stays. A part in an old file and in its file of this layout (a merge of a branch of each layout,

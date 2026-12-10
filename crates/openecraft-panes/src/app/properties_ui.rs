@@ -794,17 +794,8 @@ impl GridEdit {
     }
 }
 
-/// All properties of an object, grouped, with editors for the changeable ones; the edits are made at once.
-pub fn property_grid(ui: &mut egui::Ui, prj: &mut Project, obj: &Object, st: &mut GridState, id_source: &str) {
-    for edit in property_grid_edits(ui, prj, obj, st, id_source) {
-        st.error = match edit {
-            GridEdit::Set(k, v) => openecraft_core::tables::set_property(prj, obj, &k, &v).err(),
-            GridEdit::Freeze(k) => properties::freeze(prj, obj, &k).err(),
-        };
-    }
-}
-
-/// [`property_grid`] without writing: gives what the user asked for.
+/// All properties of an object, grouped, with editors for the changeable ones; reads the project and gives what the
+/// user asked for.
 pub fn property_grid_edits(ui: &mut egui::Ui, prj: &Project, obj: &Object, st: &mut GridState, id_source: &str) -> Vec<GridEdit> {
     let mut edits = Vec::new();
     ui.horizontal_wrapped(|ui| {
@@ -1061,9 +1052,9 @@ pub fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], 
     picked
 }
 
-/// Function definition of a symbol, with the definitions it can take.
-pub fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id: u64) {
-    let Some((_, s)) = properties::find_symbol(prj, symbol_id) else { return };
+/// Function definition of a symbol, with the definitions it can take; gives the key of the one picked.
+pub fn function_def_combo(ui: &mut egui::Ui, prj: &Project, symbol_id: u64) -> Option<String> {
+    let (_, s) = properties::find_symbol(prj, symbol_id)?;
     let current = functions::of_symbol(prj, s).map(|d| (d.key.clone(), d.title())).unwrap_or_default();
     let options: Vec<(String, String, bool)> = functions::fitting(prj, s).into_iter().map(|d| (d.key.clone(), d.title(), d.builtin)).collect();
     let mut chosen = None;
@@ -1075,9 +1066,7 @@ pub fn function_def_combo(ui: &mut egui::Ui, prj: &mut Project, symbol_id: u64) 
             }
         }
     });
-    if let Some(k) = chosen {
-        let _ = functions::assign(prj, symbol_id, &k);
-    }
+    chosen
 }
 
 // ------------------------------------------------------------------------ steps

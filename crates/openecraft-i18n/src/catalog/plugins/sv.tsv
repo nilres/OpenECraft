@@ -275,7 +275,6 @@ Draw the contact image of coils and overload relays (default true)	Rita kontakta
 Draw the junction as a connection dot; its routing stays	Rita T-stycket som en förbindelsepunkt; dess dragning behålls
 Draw wires in their colour	Rita ledningar i deras färg
 Draw wires to the connection points facing its free arms	Rita ledare till anslutningspunkterna som är vända mot dess fria armar
-Drawing	Ritning
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	Ritningsskala: verklig längd per millimeter på sidan, t.ex. 50 för 1 : 50 (storlekar på former, nya måttsättningar)
 Draws a circuit from a description on a new page	Ritar en krets utifrån en beskrivning på en ny sida
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	Ritar en ledning mellan två anslutningspunkter, t.ex. -K1:A1 till -S1:14 (#id:pin för tvetydiga, namnet för potentialer, 1, 2… för punkter utan beteckning)
@@ -672,7 +671,6 @@ No routed wire {} – {}	Ingen dragen ledning {} – {}
 No routing path or reservation {}	Ingen dragningsväg eller reservation {}
 No rule for {} and {}	Ingen regel för {} och {}
 No rule library or rule set {}	Inget regelbibliotek eller regelverk {}
-No rule {}	Ingen regel {}
 No safety function {}	Ingen säkerhetsfunktion {}
 No source {}	Ingen källa {}
 No standard of the project has {} {}	Ingen standard i projektet har {} {}
@@ -683,7 +681,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	Inga tre ledar
 No title block named {}	Ingen namnruta med namnet {}
 No transformer: set {} first	Ingen transformator: ange {} först
 No wire at {} / {} mm	Ingen ledning vid {} / {} mm
-No wire with id {}	Ingen ledning med ID {}
 No work area named {}	Inget arbetsområde med namnet {}
 No {} {} is pinned	Ingen {} {} är fäst
 Node name or id	Nodnamn eller ID
@@ -1232,7 +1229,6 @@ Unknown marker category: {}	Okänd märkningskategori: {}
 Unknown material: {}	Okänt material: {}
 Unknown medium: {}	Okänt medium: {}
 Unknown method {}	Okänd metod {}
-Unknown node: {}	Okänd nod: {}
 Unknown numbering scheme: {}	Okänt numreringsschema: {}
 Unknown object class: {}	Okänd objektklass: {}
 Unknown order: {}	Okänd ordning: {}
@@ -1246,7 +1242,6 @@ Unknown preset: {}	Okänd förinställning: {}
 Unknown program format {}	Okänt programformat {}
 Unknown prompt: {}	Okänd prompt: {}
 Unknown segment kind: {}	Okänd avsnittstyp: {}
-Unknown segment: {}	Okänt avsnitt: {}
 Unknown separator: {}	Okänd avgränsare: {}
 Unknown shield ends: {}	Okända skärmändar: {}
 Unknown side of a rack: {} (front or rear)	Okänd sida av ett rack: {} (front eller rear)

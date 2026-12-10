@@ -293,3 +293,21 @@ fn plain_rows_of_earlier_versions_are_read_and_compacted() {
     drop(db);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
+
+#[test]
+fn numbers_in_other_case_are_found_through_the_index() {
+    let store = |numbers: &[&str]| {
+        let mut s = Store::with_backend(Box::new(SqliteBackend::in_memory().unwrap()), Vec::new()).unwrap();
+        s.put_parts("u", numbers.iter().map(|n| Part { number: n.to_string(), ..Default::default() }).collect()).unwrap();
+        s
+    };
+    let s = store(&["TEST-1", "Rel A 2", "\u{c4}B-1"]);
+    assert_eq!(s.other_case("test-1").unwrap().as_deref(), Some("TEST-1"));
+    assert_eq!(s.other_case("TEST-1").unwrap(), None);
+    assert_eq!(s.other_case("rel a 2").unwrap().as_deref(), Some("Rel A 2"));
+    assert_eq!(s.other_case("TEST-2").unwrap(), None);
+    assert_eq!(s.other_case("\u{e4}b-1").unwrap().as_deref(), Some("\u{c4}B-1"));
+    let db = SqliteBackend::in_memory().unwrap();
+    let plan: String = db.conn.query_row("EXPLAIN QUERY PLAN SELECT number FROM parts WHERE lower(number) = lower('x')", [], |r| r.get(3)).unwrap();
+    assert!(plan.contains("parts_number_lower"), "{plan}");
+}

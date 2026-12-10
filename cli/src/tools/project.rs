@@ -1,6 +1,6 @@
 //! Project tools: files, project properties, undo / redo.
 
-use super::{optional, param, Args, Kind, Param, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Param, Tool};
 use crate::session::{Session, Upgrade};
 use openecraft_core::index::Index;
 use openecraft_core::model::*;
@@ -19,6 +19,8 @@ pub static TOOLS: &[Tool] = &[
         params: &[
             optional("path", Kind::Str, tr_const!("File to save the project to (.oec; .oecproj: a project folder; .oecp: a split project in the folder of the file)")),
             optional("name", Kind::Str, tr_const!("Project name")),
+            optional("creator", Kind::Str, tr_const!("Who creates the project (Created by)")),
+            optional("date", Kind::Str, tr_const!("Date of the project")),
             optional("demo", Kind::Bool, tr_const!("Start from the demo project")),
             optional("example", Kind::Str, tr_const!("Start from an example project (names: list_examples)")),
             optional("template", Kind::Str, tr_const!("Start from a project template (list_project_templates: the bundled ones such as Machine or Motor starter direct on line, and those of the templates folder) or a template file")),
@@ -158,10 +160,18 @@ fn new_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     if let Some(name) = a.str("name") {
         prj.info.name = name.into();
     }
+    // Empty values, as MCP clients send for those not given, keep the template's.
+    if let Some(creator) = a.str("creator").filter(|v| !v.trim().is_empty()) {
+        prj.info.creator = creator.into();
+    }
+    if let Some(date) = a.str("date").filter(|v| !v.trim().is_empty()) {
+        prj.info.date = date.into();
+    }
     s.replace(prj, None);
     if let Some(path) = a.str("path") {
-        // A new project is a project folder unless the name asks for a file.
-        let path = if std::path::Path::new(path).extension().is_some() { path.to_string() } else { format!("{path}.{}", openecraft_core::store::layout::EXT) };
+        // A new project is a project folder unless the name asks for a file (a project
+        // extension or `.json`); a dot in a name is no extension.
+        let path = if path.to_lowercase().ends_with(".json") { path.to_string() } else { openecraft_core::projects::with_ext(path, openecraft_core::store::layout::EXT) };
         s.save(Some(&path))?;
     }
     summary(s)
@@ -298,53 +308,58 @@ fn project_info(s: &mut Session, _: &Args) -> Result<Value, String> {
 }
 
 fn set_project_info(s: &mut Session, a: &Args) -> Result<Value, String> {
-    let prj = s.legacy_mut()?;
-    let info = &mut prj.info;
-    for (name, field) in [
-        ("name", &mut info.name),
-        ("description", &mut info.description),
-        ("company", &mut info.company),
-        ("creator", &mut info.creator),
-        ("date", &mut info.date),
-        ("revision", &mut info.revision),
-    ] {
-        if let Some(v) = a.str(name) {
-            *field = v.into();
-        }
-    }
-    if let Some(Value::Object(props)) = a.value("properties") {
-        let mut values = Vec::new();
-        for (k, v) in props {
-            let text = match v {
-                Value::String(s) => s.clone(),
-                Value::Number(n) => n.to_string(),
-                Value::Bool(b) => b.to_string(),
-                Value::Null => String::new(),
-                _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
-            };
-            // A setting is checked as `set_setting` checks it, before a property is written.
-            if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
-                d.check(&text)?;
+    let logo = match a.str("logo") {
+        Some("") => Some(None),
+        Some(path) => Some(Some(super::sheets::read_picture(path)?)),
+        None => None,
+    };
+    edit_copy(s, "set_project_info", |prj| {
+        let info = &mut prj.info;
+        for (name, field) in [
+            ("name", &mut info.name),
+            ("description", &mut info.description),
+            ("company", &mut info.company),
+            ("creator", &mut info.creator),
+            ("date", &mut info.date),
+            ("revision", &mut info.revision),
+        ] {
+            if let Some(v) = a.str(name) {
+                *field = v.into();
             }
-            values.push((k.clone(), text));
         }
-        for (k, v) in values {
-            if openecraft_core::settings::defs().any(|d| d.key == k) {
-                openecraft_core::settings::set(prj, &k, &v)?;
-                continue;
+        if let Some(Value::Object(props)) = a.value("properties") {
+            let mut values = Vec::new();
+            for (k, v) in props {
+                let text = match v {
+                    Value::String(s) => s.clone(),
+                    Value::Number(n) => n.to_string(),
+                    Value::Bool(b) => b.to_string(),
+                    Value::Null => String::new(),
+                    _ => return Err(tr_fmt!("Property {} needs a text or a number", k)),
+                };
+                // A setting is checked as `set_setting` checks it, before a property is written.
+                if let Some(d) = openecraft_core::settings::defs().find(|d| d.key == *k) {
+                    d.check(&text)?;
+                }
+                values.push((k.clone(), text));
             }
-            let info = &mut prj.info;
-            match v.trim() {
-                "" => info.properties.remove(&k),
-                _ => info.properties.insert(k, v),
-            };
+            for (k, v) in values {
+                if openecraft_core::settings::defs().any(|d| d.key == k) {
+                    openecraft_core::settings::set(prj, &k, &v)?;
+                    continue;
+                }
+                let info = &mut prj.info;
+                match v.trim() {
+                    "" => info.properties.remove(&k),
+                    _ => info.properties.insert(k, v),
+                };
+            }
         }
-    }
-    match a.str("logo") {
-        Some("") => s.legacy_mut()?.info.logo = None,
-        Some(path) => s.legacy_mut()?.info.logo = Some(super::sheets::read_picture(path)?),
-        None => {}
-    }
+        if let Some(logo) = logo {
+            prj.info.logo = logo;
+        }
+        Ok(())
+    })?;
     summary(s)
 }
 

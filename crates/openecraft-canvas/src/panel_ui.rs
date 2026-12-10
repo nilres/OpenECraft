@@ -731,6 +731,9 @@ pub struct PanelUi {
     /// A part dropped into the navigator that the application imports from the parts
     /// server first (then [`PanelUi::drop_part`]).
     pub fetch_part: Option<PartDrop>,
+    /// An enclosure of a parts list of the editor dropped into the navigator, to be made by the application as one
+    /// undo step ([`PanelUi::drop_part_in`], [`PanelUi::enclosure_made`]).
+    pub drop_enclosure: Option<PartDrop>,
     /// The part being dragged over the views, for the places it fits.
     dragged: accessory_drop::Dragged,
     pub status: String,
@@ -989,6 +992,7 @@ impl Default for PanelUi {
             new_enclosure: None,
             enclosure_filter: None,
             fetch_part: None,
+            drop_enclosure: None,
             dragged: None,
             status: String::new(),
             delete_requested: false,

@@ -1,6 +1,7 @@
 # English<TAB>Svenska – the command line and MCP server (texts without a line are shown in English). Sorted by the English text: cargo run -p openecraft-i18n --example tidy
 (MCP server only)	(endast MCP-server)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En sammanslagning, rebase eller cherry-pick pågår: avbryt den först (git merge --abort, git rebase --abort eller git cherry-pick --abort) och kör sedan resolve_client_clash
+A name is given to the copy of one project only	Ett namn ges bara till kopian av ett enda projekt
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-sammanslagning, en revert eller ännu inte sammanslagna filer pågår: ångra det först (git reset --merge eller git revert --abort) och kör sedan resolve_client_clash
 A template needs a name	En mall behöver ett namn
 Access token for changes	Åtkomsttoken för ändringar
@@ -46,6 +47,8 @@ Connector export instead: erp, pdm, plm, ecad, mcad, procurement, wiring_machine
 Connects to Autodesk Vault (Vault Data API, Vault Professional 2025.2 or newer): signs in with a Vault account or uses an access token, and shows the connection	Ansluter till Autodesk Vault (Vault Data API, Vault Professional 2025.2 eller senare): loggar in med ett Vault-konto eller använder en åtkomsttoken och visar anslutningen
 Convert the archive with convert_project first	Konvertera arkivet med convert_project först
 Converts a project to the current file format, or to another way of storing it: project file, split project (a folder for version control) or archive	Konverterar ett projekt till det aktuella filformatet eller till en annan lagringsform: projektfil, delat projekt (en mapp för versionshantering) eller arkiv
+Copies pages of another project file into this project with new ids, drawn in this project's standard: symbols, parts, plot frames, title blocks, report schemes and layers of the same name stay this project's; only those it lacks are copied. Pages of the panel layout and of buildings chosen by structure are skipped	Kopierar sidor från en annan projektfil till det här projektet med nya id:n, ritade enligt det här projektets standard: symboler, artiklar, plotramar, titelblock, rapportscheman och lager med samma namn förblir det här projektets; bara de som saknas kopieras. Sidor för skåplayout och byggnader som valts efter struktur hoppas över
+Copies projects into a folder, the whole project or a part of it (scope); without files the open project is copied	Kopierar projekt till en mapp, hela projektet eller en del av det (scope); utan files kopieras det öppna projektet
 Creates a new project (optionally the demo project) and saves it if a path is given	Skapar ett nytt projekt (valfritt demoprojektet) och sparar det om en sökväg anges
 Creates or changes a catalog on the parts server (id, name, manufacturer, version, description)	Skapar eller ändrar en katalog på artikelservern (ID, namn, tillverkare, version, beskrivning)
 Creates or changes a report block (report pages generated together, e.g. one terminal diagram per strip)	Skapar eller ändrar ett rapportblock (rapportsidor som genereras tillsammans, t.ex. ett plintschema per plintrad)
@@ -57,6 +60,7 @@ DWG file	DWG-fil
 DXF file	DXF-fil
 Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro or Other (default: by file name)	Datasheet, Image, Manual, Certificate, Drawing, Model3d, Macro eller Other (standard: efter filnamn)
 Date for the exchange log	Datum för utbytesloggen
+Date of the project	Projektets datum
 Defines, changes or deletes a role of the parts server (administrators only)	Definierar, ändrar eller tar bort en roll på artikelservern (endast administratörer)
 Delete the role	Ta bort rollen
 Deletes a catalog without parts from the parts server	Tar bort en katalog utan artiklar från artikelservern
@@ -92,6 +96,7 @@ Finds projects in the project database or a folder: terms separated by ';', each
 Finds the Vault items of the project parts (by item number or Part Number property) and lists the changes of item ID, revision and lifecycle state; with apply they are taken over	Söker Vault-objekten för projektartiklarna (via objektnummer eller egenskapen Part Number) och listar ändringarna av artikel-ID, revision och livscykelstatus; med apply överförs de
 Finds the files and lines of a device: a full tag such as =PLANT+CAB1-K1, or a tag without structure such as -K1 for every device of that name	Hittar filerna och raderna för en apparat: en fullständig beteckning som =PLANT+CAB1-K1, eller en beteckning utan struktur som -K1 för varje apparat med det namnet
 Folder id (default root)	Mapp-ID (standard root)
+Folder the copies go into	Mapp som kopiorna hamnar i
 Folder with project files	Mapp med projektfiler
 Folder with project files (instead of a database; default: the current folder)	Mapp med projektfiler (i stället för en databas; standard: aktuell mapp)
 Form: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (terminal and cable diagrams as drawings), totals [columns], shade_rows, align {column: Left, Center or Right}	Formulär: title, columns, rows, filters [{column, op, value}], sort [{column, descending}], group, blank_repeats, widths, text_size, graphic (plint- och kabelscheman som ritningar), totals [columns], shade_rows, align {column: Left, Center or Right}
@@ -103,6 +108,7 @@ Generates the pages of the report blocks again (replacing the pages they generat
 Git revision of the other side (default: the upstream branch of the current one)	Git-revision för den andra sidan (standard: uppströmsgrenen för den aktuella)
 Give a device tag	Ange en apparatbeteckning
 Give either template or path	Ange antingen template eller path
+Give the folder the copies go into	Ange mappen som kopiorna hamnar i
 Give the project (path) or its files (files)	Ange projektet (path) eller dess filer (files)
 Gives a user or group a role on a manufacturer (scope) of the parts server, with deny takes its rights away, with revoke removes grants (administrators only)	Ger en användare eller grupp en roll för en tillverkare (omfång) på artikelservern, tar med deny bort dess behörigheter, tar med revoke bort tilldelningar (endast administratörer)
 Groups to generate, wildcards allowed (-X*, -W1); empty: all	Grupper att generera, jokertecken tillåtna (-X*, -W1); tomt: alla
@@ -153,6 +159,7 @@ Maximum number of hits (default 50)	Maximalt antal träffar (standard 50)
 Merges two versions of a file of a split project record by record (the merge driver of git): the result replaces the file of this side; where both sides differ its values stay and the command fails	Slår ihop två versioner av en fil i ett delat projekt post för post (gits sammanslagningsdrivrutin): resultatet ersätter den här sidans fil; där sidorna skiljer sig behålls dess värden och kommandot misslyckas
 Name of a built-in template (list_structure_templates)	Namn på en inbyggd mall (list_structure_templates)
 Name of a template (list_project_templates) or a template file	Namn på en mall (list_project_templates) eller en mallfil
+Name of the copy and its file (one project only), without the characters file systems refuse	Namn på kopian och dess fil (endast ett projekt), utan de tecken som filsystem inte godtar
 Name of the importer (default: chosen by the extension)	Importörens namn (standard: väljs efter filändelsen)
 Name of the knowledge vault (default Vault)	Namn på kunskapsvalvet (standard Vault)
 Name of the scheme to choose; none = the letters of the symbols, unchecked	Namn på schemat som väljs; none = symbolernas bokstäver, okontrollerat
@@ -196,6 +203,7 @@ Outputs report pages as fixed pages into another project file; pages output from
 PDF file with comments	PDF-fil med kommentarer
 PNG or JPEG file kept in the title block (default: the project logo)	PNG- eller JPEG-fil som sparas i namnrutan (standard: projektets logotyp)
 PNG or JPEG file of the project logo (cover page, title blocks); empty removes it	PNG- eller JPEG-fil med projektets logotyp (försättsblad, namnrutor); tomt tar bort den
+Page after which the copies are inserted (default: at the end)	Sida som kopiorna infogas efter (standard: i slutet)
 Page of the export	Sida för exporten
 Page {} has no embedded document	Sida {} har inget inbäddat dokument
 Pages whose structure starts with this, e.g. =A1+CAB1	Sidor vars struktur börjar med det här, t.ex. =A1+CAB1
@@ -215,7 +223,9 @@ Project database file (JSON)	Projektdatabasfil (JSON)
 Project database file (JSON) to update	Projektdatabasfil (JSON) som ska uppdateras
 Project file (.oec), project folder (.oecproj), index of a split project (.oecp) or archive (.oecz)	Projektfil (.oec), projektmapp (.oecproj), index för ett delat projekt (.oecp) eller arkiv (.oecz)
 Project file that gets the pages	Projektfil som får sidorna
+Project file to copy from	Projektfil att kopiera från
 Project file to write (default: the file itself; archives: next to it as .oec)	Projektfil som ska skrivas (standard: själva filen; arkiv: bredvid som .oec)
+Project files, project folders, split projects or archives to copy, separated by ';'	Projektfiler, projektmappar, delade projekt eller arkiv att kopiera, åtskilda med ';'
 Project files, separated by ';'	Projektfiler, åtskilda med ';'
 Project folder, its .oecproj file or the index of a split project (.oecp)	Projektmapp, dess .oecproj-fil eller index för ett delat projekt (.oecp)
 Project folder, its .oecproj file or the index of a split project (.oecp): all its files	Projektmapp, dess .oecproj-fil eller index för ett delat projekt (.oecp): alla dess filer
@@ -294,10 +304,10 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Text som ska ersättas
 Text to search for	Text att söka efter
 The catalog needs a name	Katalogen behöver ett namn
+The change could not be made an undo step and was not made	Ändringen kunde inte bli ett ångra-steg och gjordes inte
 The open project has unsaved changes: save it first or pass discard	Det öppna projektet har osparade ändringar: spara det först eller ange discard
 The part number must not be empty	Artikelnumret får inte vara tomt
 The parts server has no form library yet	Artikelservern har inget formulärbibliotek än
-The plugin Project management is switched off	Insticksprogrammet Projekthantering är avstängt
 The project has no file yet: pass a path	Projektet har ingen fil ännu: ange en sökväg
 The project has no title blocks, report schemes or plot frames of its own	Projektet har inga egna namnrutor, rapportscheman eller ritningsramar
 The project is not a project folder or split project	Projektet är varken en projektmapp eller ett delat projekt
@@ -329,8 +339,10 @@ Values of the parameters of the template (name: value, e.g. POWER_KW: 7.5); the 
 Values to set (name: value; an empty value removes a property)	Värden som ska anges (namn: värde; ett tomt värde tar bort en egenskap)
 Variant (default A): another variant of a macro of this name	Variant (standard A): ytterligare en variant av ett makro med detta namn
 Vault user name (signs in)	Vault-användarnamn (loggar in)
+What the copy holds: full (default), without_reports, header (header data only) or interactive (header data and interactive pages)	Vad kopian innehåller: full (standard), without_reports, header (endast huvuddata) eller interactive (huvuddata och interaktiva sidor)
 What to write: oec (project file), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
 What to write: oec (project file), oecproj (project folder in a folder of its own), oecp (split project in a folder of its own) or oecz (archive); default: by the extension of the output	Vad som skrivs: oec (projektfil), oecproj (projektmapp i en egen mapp), oecp (delat projekt i en egen mapp) eller oecz (arkiv); standard: enligt utdatafilens filändelse
+Who creates the project (Created by)	Vem som skapar projektet (Skapad av)
 Works out the values of a project template for the given parameters (rated current, setting ranges, parts) without starting a project	Beräknar värdena i en projektmall för de angivna parametrarna (märkström, inställningsområden, artiklar) utan att starta ett projekt
 Write the table as CSV to this file	Skriv tabellen som CSV till den här filen
 Writes nothing: lists the files that are not in the canonical form and fails if there are any	Skriver ingenting: listar filerna som inte är i kanonisk form och misslyckas om det finns några

@@ -272,7 +272,6 @@ Draw the contact image of coils and overload relays (default true)	绘制线圈�
 Draw the junction as a connection dot; its routing stays	将节点绘制为连接点；其走向保持不变
 Draw wires in their colour	按导线颜色绘制导线
 Draw wires to the connection points facing its free arms	向正对其空闲分支的连接点绘制连接线
-Drawing	图纸
 Drawing scale: real length per millimetre on the page, e.g. 50 for 1 : 50 (sizes of shapes, new dimensions)	图纸比例：页上每毫米对应的实际长度，例如 1 : 50 为 50（形状尺寸、新尺寸标注）
 Draws a circuit from a description on a new page	根据描述在新页上绘制回路
 Draws a wire between two connection points, e.g. -K1:A1 to -S1:14 (#id:pin for ambiguous ones, the name for potentials, 1, 2… for points without designation)	在两个连接点之间绘制导线，例如从 -K1:A1 到 -S1:14（不明确的使用 #id:pin，电位使用名称，无标识的连接点使用 1、2…）
@@ -664,7 +663,6 @@ No routed wire {} – {}	没有已布线的导线 {} – {}
 No routing path or reservation {}	没有布线路径或预留 {}
 No rule for {} and {}	没有 {} 和 {} 的规则
 No rule library or rule set {}	没有规则库或规则集 {}
-No rule {}	没有规则 {}
 No safety function {}	没有安全功能 {}
 No source {}	没有电源 {}
 No standard of the project has {} {}	项目的标准中都没有 {} {}
@@ -675,7 +673,6 @@ No three wires meet at {} / {} mm: give the direction of the stem	在 {} / {} mm
 No title block named {}	没有名为 {} 的标题栏
 No transformer: set {} first	无变压器：请先设置 {}
 No wire at {} / {} mm	{} / {} mm 处没有导线
-No wire with id {}	没有 ID 为 {} 的导线
 No work area named {}	没有名为 {} 的工作区
 No {} {} is pinned	没有固定的 {} {}
 Node name or id	节点名称或 ID
@@ -1217,7 +1214,6 @@ Unknown marker category: {}	未知标记类别：{}
 Unknown material: {}	未知材料：{}
 Unknown medium: {}	未知介质：{}
 Unknown method {}	未知方法 {}
-Unknown node: {}	未知节点：{}
 Unknown numbering scheme: {}	未知编号方案：{}
 Unknown object class: {}	未知对象类别：{}
 Unknown order: {}	未知顺序：{}
@@ -1231,7 +1227,6 @@ Unknown preset: {}	未知预设：{}
 Unknown program format {}	未知程序格式 {}
 Unknown prompt: {}	未知提示词：{}
 Unknown segment kind: {}	未知布线段类型：{}
-Unknown segment: {}	未知布线段：{}
 Unknown separator: {}	未知分隔符：{}
 Unknown shield ends: {}	未知屏蔽端：{}
 Unknown side of a rack: {} (front or rear)	未知的机架侧：{}（front 或 rear）

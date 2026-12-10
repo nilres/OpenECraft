@@ -243,3 +243,9 @@ fn names_of_standards_are_folder_names() {
     let s = Standards { order: vec!["acme".into(), GENERAL.into(), "acme".into(), "iec".into()], ..Default::default() };
     assert_eq!(s.list("plot_frame"), ["acme", "iec", GENERAL]);
 }
+
+#[test]
+fn the_kinds_are_those_of_the_library_files() {
+    let kinds: Vec<&str> = Project::default().library_keys().iter().map(|(kind, _)| *kind).collect();
+    assert_eq!(KINDS.to_vec(), kinds);
+}

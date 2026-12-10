@@ -7,10 +7,11 @@ use crate::vault::Vault;
 use openecraft_core::archive::{self, Conversion};
 use openecraft_api::Plugins;
 use openecraft_core::analysis::{Analysis, QueryDb};
+use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
-use openecraft_core::store::{layout, split_folder as folder, FolderStore, Loaded, ProjectFolderStore, ProjectStore, Saved};
+use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
 use openecraft_parts::api::{PartQuery, SearchResult};
@@ -142,17 +143,50 @@ impl Session {
         self.project.as_mut().ok_or_else(no_project)
     }
 
+    /// Whether the project is a project folder (its path is a manifest).
+    fn is_folder(&self) -> bool {
+        self.path.as_deref().is_some_and(layout::is_manifest)
+    }
+
     /// Changes the project by `f` and commits it at once as one undo step named `command`.
     pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
-        let origin = self.origin;
+        let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;
         let r = f(prj);
+        fixups(prj, folder, self.history.as_ref());
         if let Some(h) = &mut self.history {
-            let before = std::mem::replace(&mut h.origin, origin);
-            h.track_as(prj, true, command);
-            h.origin = before;
+            with_origin(h, origin, |h| h.track_as(prj, true, command));
         }
         Ok(r)
+    }
+
+    /// Makes the copy of the open project `build` returns one undo step named `command`, made of the typed ops of what it
+    /// changed (`engine::diff`) with the fixups of [`Session::commit`]. No change makes no step. When `build` fails or the
+    /// step is refused nothing changes and the error is given. `build` only reads the project, so no write bypasses an op.
+    pub fn edit_typed<R>(&mut self, command: &str, build: impl FnOnce(&Project) -> Result<(Project, R), String>) -> Result<R, String> {
+        let (origin, folder) = (self.origin, self.is_folder());
+        let prj = self.project.as_mut().ok_or_else(no_project)?;
+        let (mut next, r) = build(prj)?;
+        fixups(&mut next, folder, self.history.as_ref());
+        if let Some(h) = &mut self.history {
+            let ops: Vec<Op> = engine::diff(h.committed(), &next).into_iter().map(Op::Typed).collect();
+            // The ops are all that differs from the committed project.
+            let done = ops.is_empty() || with_origin(h, origin, |h| {
+                h.set_known(true);
+                h.track_ops(&next, ops, command)
+            });
+            if !done {
+                return Err(tr("The change could not be made an undo step and was not made").to_string());
+            }
+        }
+        *prj = next;
+        Ok(r)
+    }
+
+    /// The steps done in the log of the history (not their undo and redo), oldest first: where each came from and its name.
+    #[cfg(test)]
+    pub fn steps(&self) -> Vec<(engine::Origin, String)> {
+        self.history.iter().flat_map(|h| h.log().entries()).filter(|e| e.kind == engine::Kind::Do).map(|e| (e.txn.origin, e.txn.command.clone())).collect()
     }
 
     /// The plugins and the open project, for the tools of `openecraft_api::output`;
@@ -518,16 +552,9 @@ impl Session {
 
     /// Makes the changes of a tool one undo step.
     pub fn commit(&mut self) {
-        let folder = self.path.as_deref().is_some_and(layout::is_manifest);
+        let folder = self.is_folder();
         if let Some(prj) = &mut self.project {
-            // Devices placed in any way get their hidden id now, so it stays the same in every write.
-            if folder {
-                prj.sync_device_ids();
-            }
-            // Library items added, removed or renamed get and keep their ids, as in the editor.
-            if let Some(h) = &self.history {
-                prj.follow_library_ids(h.committed());
-            }
+            fixups(prj, folder, self.history.as_ref());
         }
         if let (Some(h), Some(prj)) = (&mut self.history, &self.project) {
             h.track(prj, true);
@@ -564,29 +591,33 @@ impl Session {
 /// Reads a project file, the index of a split project or an archive (`true`), only to read
 /// it: a project folder gets no open cache and is not remembered for a save.
 pub fn read_project(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    read_project_as(path, false)
+    openecraft_core::projects::peek_path(path)
 }
 
 /// [`read_project`] of a project written over next (`vault_open`, `convert_project` in place):
 /// the files of a project folder are remembered for the save that follows, its open cache is
-/// not written ([`ProjectFolderStore::load_to_save`]).
+/// not written ([`openecraft_core::projects::read_path`]).
 pub fn read_project_to_write(path: &Path) -> Result<(Project, Conversion, bool), String> {
-    read_project_as(path, true)
+    openecraft_core::projects::read_path(path)
 }
 
-fn read_project_as(path: &Path, write: bool) -> Result<(Project, Conversion, bool), String> {
-    if folder::is_index(path) {
-        let Loaded { project: prj, conversion: conv, .. } = FolderStore::open(path)?.load()?;
-        return Ok((prj, conv, false));
+/// The fixups after every change of a tool: devices placed in any way get their hidden id now (project folders), so it
+/// stays the same in every write; library items added, removed or renamed get and keep their ids, as in the editor.
+fn fixups(prj: &mut Project, folder: bool, history: Option<&History>) {
+    if folder {
+        prj.sync_device_ids();
     }
-    if layout::is_manifest(path) {
-        let store = ProjectFolderStore::open(path)?;
-        let Loaded { project: prj, conversion: conv, .. } = if write { store.load_to_save()? } else { store.peek()? };
-        return Ok((prj, conv, false));
+    if let Some(h) = history {
+        prj.follow_library_ids(h.committed());
     }
-    let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path.display(), openecraft_i18n::io_error(&e)))?;
-    let (prj, conv) = archive::read_project(&bytes)?;
-    Ok((prj, conv, archive::is_archive(&bytes)))
+}
+
+/// Runs `f` with the steps it makes coming from `origin`.
+fn with_origin<T>(h: &mut History, origin: engine::Origin, f: impl FnOnce(&mut History) -> T) -> T {
+    let own = std::mem::replace(&mut h.origin, origin);
+    let r = f(h);
+    h.origin = own;
+    r
 }
 
 fn no_project() -> String {

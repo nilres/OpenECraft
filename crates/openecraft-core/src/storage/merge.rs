@@ -142,7 +142,8 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
     let name = path.rsplit(['/', '\\']).next().unwrap_or(path);
     // The order of a list, also that of a kind of the library (`library/general/part.order.json`).
     let index = name.ends_with(&format!(".{}", super::INDEX_EXT));
-    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order: index || name == "project.json", group, at: Vec::new(), conflicts: Vec::new() };
+    let page_order = index || name == "project.json";
+    let mut m = Merge { order: name == "order.json" || name.ends_with(".order.json"), index, page_order, filed: page_order, group, at: Vec::new(), conflicts: Vec::new() };
     // The index of a split project, or `project.json` of a project folder (its pages are
     // merged as the order of the pages like those of the index, `page_order`; `m.index`
     // stays off for it).
@@ -210,9 +211,11 @@ pub fn merge_file(path: &str, base: &[u8], ours: &[u8], theirs: &[u8]) -> Result
             }
         }
     }
+    // The labeling schemes one side removed while the other moved them into files (`lost_schemes`).
     // The file format of the merged index: the newer of the two sides, and the newest when the
     // merged standards hold items (one side added them, the other wrote the older format).
     if m.index || name == "project.json" {
+        lost_schemes(base.as_ref(), &ours, &theirs, &mut m.conflicts);
         let newest = [&ours, &theirs].into_iter().filter_map(format_of).max();
         let content = holds_standards(&merged).then_some(crate::model::NEWEST_FORMAT);
         if let (Some(format), Node::Map(fields)) = (newest.max(content), &mut merged) {
@@ -327,6 +330,55 @@ fn part_order(path: &str) -> bool {
     matches!(parts[..], [.., "data", "parts", "order.json"] | [.., super::library::DIR, _, "part.order.json"])
 }
 
+/// The field `name` of an object.
+fn field_named<'a>(node: &'a Node, name: &str) -> Option<&'a Node> {
+    match node {
+        Node::Map(fields) => fields.iter().find(|(key, _)| key == name).map(|(_, value)| value),
+        _ => None,
+    }
+}
+
+/// The names of the labeling schemes the index of a project folder holds in the marking settings.
+fn held_schemes(index: &Node) -> BTreeSet<&str> {
+    let list = field_named(index, "project").and_then(|project| field_named(project, "marking")).and_then(|marking| field_named(marking, "schemes"));
+    let Some(Node::List(list)) = list else { return BTreeSet::new() };
+    list.iter()
+        .filter_map(|scheme| match field_named(scheme, "name") {
+            Some(Node::Value(Value::String(name))) => Some(name.as_str()),
+            _ => None,
+        })
+        .collect()
+}
+
+/// The names of the labeling schemes the index of a project folder names as library files (`filed`).
+fn filed_schemes(index: &Node) -> BTreeSet<&str> {
+    match field_named(index, "filed").and_then(|filed| field_named(filed, "labeling_scheme")) {
+        Some(Node::List(keys)) => keys
+            .iter()
+            .filter_map(|key| match key {
+                Node::Value(Value::String(key)) => Some(key.as_str()),
+                _ => None,
+            })
+            .collect(),
+        _ => BTreeSet::new(),
+    }
+}
+
+/// The labeling schemes the base held in `project.json` (a folder before layout 11) that one side
+/// removed while the other moved them into library files: a conflict each, so that the removal is not
+/// lost without a word (git takes the library files the other side added, which bring them back).
+fn lost_schemes(base: Option<&Node>, ours: &Node, theirs: &Node, conflicts: &mut Vec<String>) {
+    let Some(base) = base else { return };
+    let (base_filed, sides) = (filed_schemes(base), [(held_schemes(ours), filed_schemes(ours)), (held_schemes(theirs), filed_schemes(theirs))]);
+    for name in held_schemes(base).into_iter().filter(|name| !base_filed.contains(name)) {
+        let gone = |(held, filed): &(BTreeSet<&str>, BTreeSet<&str>)| !held.contains(name) && !filed.contains(name);
+        let moved = |(_, filed): &(BTreeSet<&str>, BTreeSet<&str>)| filed.contains(name);
+        if (gone(&sides[0]) && moved(&sides[1])) || (gone(&sides[1]) && moved(&sides[0])) {
+            conflicts.push(format!("project.marking.schemes[{name}]"));
+        }
+    }
+}
+
 /// An order of the parts that names part files (`SIE/3RT2015-1BB41`, layout 6 and later), not
 /// only the files of the older names (`<name>~<hash>`).
 fn part_stems(node: &Node) -> bool {
@@ -438,6 +490,9 @@ struct Merge {
     /// The `pages` of the file are the order of the pages: the index, or `project.json` of a
     /// project folder.
     page_order: bool,
+    /// The file is the index or `project.json` of a project folder: the lists of its `filed` are
+    /// names (`storage::Filed`).
+    filed: bool,
     /// The file is a group file: its entries are records ([`group_file`]).
     group: bool,
     /// Path to what is merged.
@@ -480,7 +535,7 @@ impl Merge {
                     Some(Node::List(b)) => b.as_slice(),
                     _ => &[],
                 };
-                let names = self.order || (self.page_order && self.at == ["pages"]);
+                let names = self.order || (self.page_order && self.at == ["pages"]) || (self.filed && self.at.len() == 2 && self.at[0] == "filed");
                 match (keyed(base_list, names), keyed(o, names), keyed(t, names)) {
                     (Some(b), Some(o), Some(t)) => Node::List(self.entries(b, o, t, |key| format!("[{key}]"), true).into_iter().map(|(_, node)| node).collect()),
                     _ => {

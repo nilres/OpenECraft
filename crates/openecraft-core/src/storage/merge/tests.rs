@@ -961,6 +961,188 @@ fn a_dictionary_both_branches_add_merges_without_a_conflict() {
     assert_eq!(join_folder(&out).languages.dictionary.keys().collect::<Vec<_>>(), ["Motor", "Pump"]);
 }
 
+/// A labeling scheme named `name`.
+fn labeling_scheme(name: &str) -> crate::model::marking::Scheme {
+    crate::model::marking::Scheme { name: name.into(), ..Default::default() }
+}
+
+#[test]
+fn two_branches_that_change_different_labeling_schemes_merge_cleanly() {
+    let mut base = demo_project();
+    base.marking.schemes = vec![labeling_scheme("A"), labeling_scheme("B")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.marking.schemes[0].separator = ",".into();
+    theirs.marking.schemes[1].header = false;
+    // A scheme each side adds is a file of its own.
+    ours.marking.schemes.push(labeling_scheme("Ours"));
+    ours.sync_library_ids(&base);
+    let (out, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let merged = join_folder(&out);
+    let mut both = ours.clone();
+    both.marking.schemes[1].header = false;
+    assert_eq!(merged.marking, both.marking);
+    assert_eq!(merged.library_ids["labeling_scheme"], both.library_ids["labeling_scheme"]);
+    // The same scheme changed on both sides is a conflict of its file.
+    theirs.marking.schemes[0].separator = "|".into();
+    let (_, conflicts) = merge_files(&folder_files(&base), &folder_files(&ours), &folder_files(&theirs));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].starts_with("library/general/labeling_scheme/"), "{conflicts:?}");
+}
+
+#[test]
+fn a_branch_of_layout_10_that_added_labeling_schemes_merges_with_a_branch_of_their_library_files() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.device_material = "OWN.MARK".into();
+    // Ours is of this version: its schemes are library files; theirs keeps them in the marking settings.
+    let mut ours = base.clone();
+    ours.marking.schemes.push(labeling_scheme("Ours"));
+    let mut theirs = base.clone();
+    theirs.marking.schemes.push(labeling_scheme("Theirs"));
+    for (o, t) in [(folder_files(&ours), old(&theirs)), (old(&theirs), folder_files(&ours))] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        // Read: the schemes of both, those of the marking settings after those of the files.
+        let merged = join_folder(&out);
+        let names: Vec<&str> = merged.marking.schemes.iter().map(|s| s.name.as_str()).collect();
+        assert_eq!(names, ["Ours", "Theirs"]);
+        assert_eq!(merged.marking.device_material, "OWN.MARK");
+    }
+    // A scheme of the base that one side moved and the other changed in the marking settings: a conflict, not a loss.
+    let mut base = base.clone();
+    base.marking.schemes.push(labeling_scheme("Shared"));
+    let mut changed = base.clone();
+    changed.marking.schemes[0].bom = false;
+    let (_, conflicts) = merge_files(&old(&base), &folder_files(&base), &old(&changed));
+    assert_eq!(conflicts.len(), 1, "{conflicts:?}");
+    assert!(conflicts[0].ends_with("marking.schemes"), "{conflicts:?}");
+}
+
+#[test]
+fn the_last_labeling_scheme_removed_on_a_branch_of_layout_10_is_a_conflict_with_an_upgraded_branch() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.device_material = "OWN.MARK".into();
+    base.marking.schemes.push(labeling_scheme("Shared"));
+    // Theirs is still of layout 10 and removed the only scheme; ours was saved by this version.
+    let mut emptied = base.clone();
+    emptied.marking.schemes.clear();
+    let index = crate::storage::INDEX;
+    for (o, t) in [(folder_files(&base), old(&emptied)), (old(&emptied), folder_files(&base))] {
+        let (_, conflicts) = merge_files(&old(&base), &o, &t);
+        assert_eq!(conflicts, [format!("{index}: project.marking.schemes[Shared]")]);
+    }
+    // Two upgraded branches, or a branch of layout 10 that kept the scheme, merge cleanly.
+    let mut kept = base.clone();
+    kept.pages[0].description = "Theirs".into();
+    for theirs in [folder_files(&kept), old(&kept)] {
+        let (_, conflicts) = merge_files(&old(&base), &folder_files(&base), &theirs);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+    }
+}
+
+#[test]
+fn a_labeling_scheme_added_under_one_name_on_branches_of_layout_10_and_11_does_not_open_without_a_word() {
+    let old = crate::storage::library::layout_10_files;
+    let base = demo_project();
+    let mut ours = base.clone();
+    ours.marking.schemes.push(crate::model::marking::Scheme { name: "Printer".into(), separator: ",".into(), ..Default::default() });
+    let mut theirs = base.clone();
+    theirs.marking.schemes.push(crate::model::marking::Scheme { name: "Printer".into(), separator: "|".into(), ..Default::default() });
+    // The files merge (the library file is new on one side), and reading names both places.
+    let (out, conflicts) = merge_files(&old(&base), &folder_files(&ours), &old(&theirs));
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let library: crate::storage::Files = out.iter().filter(|(p, _)| crate::storage::library::is_file(p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let mut rest: crate::storage::Files = out.iter().filter(|(p, _)| !library.contains_key(*p)).map(|(p, c)| (p.clone(), c.clone())).collect();
+    let err = crate::storage::library::restore(&mut rest, &library).unwrap_err();
+    assert!(err.contains("project.json: project.marking.schemes[Printer] differs from library/general/labeling_scheme/"), "{err}");
+}
+
+#[test]
+fn two_branches_that_each_add_a_labeling_scheme_merge_the_order_of_the_kind() {
+    let mut base = demo_project();
+    base.marking.schemes = vec![labeling_scheme("A")];
+    base.sync_library_ids(&demo_project());
+    let (mut ours, mut theirs) = (base.clone(), base.clone());
+    ours.marking.schemes.push(labeling_scheme("Ours"));
+    theirs.marking.schemes.push(labeling_scheme("Theirs"));
+    ours.sync_library_ids(&base);
+    theirs.sync_library_ids(&base);
+    let order = "library/general/labeling_scheme.order.json";
+    let (b, o, t) = (folder_files(&base), folder_files(&ours), folder_files(&theirs));
+    // Both sides changed the order file: the driver merges it as an order.
+    let merged = merge_file(order, &b[order], &o[order], &t[order]).unwrap();
+    assert!(merged.conflicts.is_empty(), "{:?}", merged.conflicts);
+    let mut stems: Vec<String> = serde_json::from_slice(&merged.content).unwrap();
+    assert_eq!(stems[0], crate::storage::file_stem("A"));
+    stems.sort();
+    let mut all = ["A", "Ours", "Theirs"].map(crate::storage::file_stem);
+    all.sort();
+    assert_eq!(stems, all);
+    let (out, conflicts) = merge_files(&b, &o, &t);
+    assert!(conflicts.is_empty(), "{conflicts:?}");
+    let mut names: Vec<String> = join_folder(&out).marking.schemes.into_iter().map(|s| s.name).collect();
+    names.sort();
+    assert_eq!(names, ["A", "Ours", "Theirs"]);
+}
+
+#[test]
+fn labeling_schemes_both_branches_removed_are_no_conflict() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.device_material = "OWN.MARK".into();
+    base.marking.schemes = vec![labeling_scheme("A"), labeling_scheme("B")];
+    let mut emptied = base.clone();
+    emptied.marking.schemes.clear();
+    // Upgraded or not, a branch that removed the schemes as well brings no file back.
+    for (o, t) in [(folder_files(&emptied), old(&emptied)), (old(&emptied), folder_files(&emptied)), (folder_files(&emptied), folder_files(&emptied))] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert!(join_folder(&out).marking.schemes.is_empty());
+    }
+    // Two upgraded branches where one removed the schemes and the other moved them: a conflict.
+    let index = crate::storage::INDEX;
+    let (_, conflicts) = merge_files(&old(&base), &folder_files(&emptied), &folder_files(&base));
+    assert_eq!(conflicts, [format!("{index}: project.marking.schemes[A]"), format!("{index}: project.marking.schemes[B]")]);
+}
+
+#[test]
+fn a_labeling_scheme_the_upgraded_branch_removed_as_well_is_no_conflict() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.device_material = "OWN.MARK".into();
+    base.marking.schemes = vec![labeling_scheme("A"), labeling_scheme("B")];
+    let mut emptied = base.clone();
+    emptied.marking.schemes.clear();
+    // Ours, upgraded, removed A and moved B into a file; theirs, of layout 10, removed both.
+    let mut ours = base.clone();
+    ours.marking.schemes.remove(0);
+    let index = crate::storage::INDEX;
+    for (o, t) in [(folder_files(&ours), old(&emptied)), (old(&emptied), folder_files(&ours))] {
+        let (_, conflicts) = merge_files(&old(&base), &o, &t);
+        assert_eq!(conflicts, [format!("{index}: project.marking.schemes[B]")]);
+    }
+}
+
+#[test]
+fn labeling_schemes_an_upgraded_branch_keeps_in_its_record_under_a_repeated_name_are_no_conflict() {
+    let old = crate::storage::library::layout_10_files;
+    let mut base = demo_project();
+    base.marking.schemes = vec![labeling_scheme("A"), labeling_scheme("A")];
+    let mut emptied = base.clone();
+    emptied.marking.schemes.clear();
+    // The upgraded branch keeps them in the marking settings and moves no file: git takes the removal.
+    let upgraded = folder_files(&base);
+    assert!(!upgraded.keys().any(|p| p.starts_with("library/general/labeling_scheme/")));
+    for (o, t) in [(upgraded.clone(), old(&emptied)), (old(&emptied), upgraded.clone())] {
+        let (out, conflicts) = merge_files(&old(&base), &o, &t);
+        assert!(conflicts.is_empty(), "{conflicts:?}");
+        assert!(join_folder(&out).marking.schemes.is_empty());
+    }
+}
+
 #[test]
 fn a_merged_index_takes_the_format_its_standards_need() {
     use crate::model::{FORMAT, NEWEST_FORMAT};

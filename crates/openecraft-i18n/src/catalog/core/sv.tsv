@@ -57,6 +57,7 @@ Accuracy	Noggrannhet
 Accuracy class	Noggrannhetsklass
 Activate option {} first: it hides content of these pages	Aktivera alternativet {} först: det döljer innehåll på de här sidorna
 Activate option {} in the subproject first	Aktivera alternativet {} i delprojektet först
+Activate option {} in the target project first	Aktivera alternativet {} i målprojektet först
 Actuated by	Manövreras av
 Actuation	Manövrering
 Actuator type	Manöverdonstyp
@@ -242,7 +243,9 @@ Changeover switch, roller operated	Omkopplare, rullmanövrerad
 Check valve	Backventil
 Checked	Kontrollerad
 Checked by	Kontrollerad av
+Choose the objects to copy	Välj objekten som ska kopieras
 Choose the pages of the subproject	Välj sidorna för delprojektet
+Choose the pages to copy	Välj sidorna som ska kopieras
 Circuit breaker (single-line)	Effektbrytare (enlinje)
 Circuit breaker 1-pole	Dvärgbrytare 1-polig
 Circuit breaker 1-pole (NFPA)	Dvärgbrytare 1-polig (NFPA)
@@ -351,6 +354,8 @@ Copper bar {}: {} mm are longer than the stock length of {} mm	Kopparskena {}: {
 Copper bar {}: {} mm are too thick for {}	Kopparskena {}: {} mm är för tjockt för {}
 Copper bar {}: {} segments need {} bends	Kopparskena {}: {} avsnitt kräver {} bockningar
 Copper-bonded steel	Förkopprat stål
+Copy ({}) of the archive of {}	Kopia ({}) av arkivet från {}
+Copy ({}) of the archive of {}: {}	Kopia ({}) av arkivet från {}: {}
 Core {} occurs more than once on cable {}	Ledaren {} förekommer mer än en gång i kabeln {}
 Cores used	Använda ledare
 Cores × cross-section	Ledare × tvärsnitt
@@ -563,10 +568,14 @@ Energy	Energi
 Energy limitation class	Energibegränsningsklass
 Engineered	Projekterad
 Engineering unit	Teknisk enhet
+Entire project	Hela projektet
+Entire project without reports	Hela projektet utan rapporter
 Environment	Miljö
 Equipment accessible for operation, inspection and maintenance	Materiel åtkomlig för manövrering, kontroll och underhåll
 Equipment and protective measures suit the external influences	Materiel och skyddsåtgärder passar de yttre förhållandena
 Equipment grounding conductors must be green (NFPA 79, 13.2.2)	Skyddsjordledare måste vara gröna (NFPA 79, 13.2.2)
+Every page and all data of the project	Alla sidor och alla data i projektet
+Every page but the report pages; the report blocks stay to generate them again	Alla sidor utom rapportsidorna; rapportblocken finns kvar för att generera dem igen
 Excel workbook	Excel-arbetsbok
 Exhaust {} open to the atmosphere (no silencer)	Avluft {} öppen mot atmosfären (ingen ljuddämpare)
 Explosion protection marking	Ex-märkning
@@ -733,6 +742,8 @@ Harness {}: connection {} – {} does not exist in the schematic	Kabelstam {}: f
 Harnesses and cable accessories bound to the device of their tag	Kabelstammar och kabeltillbehör bundna till apparaten för sin beteckning
 Harnesses in 3D (SolidCraft)	Kabelstammar i 3D (SolidCraft)
 Hazardous area zone	Ex-zon
+Header data and interactive pages	Huvuddata och interaktiva sidor
+Header data only	Endast huvuddata
 Heat exchanger	Värmeväxlare
 Heater	Värmare
 Heating (W)	Värme (W)
@@ -1123,7 +1134,6 @@ No known column in the header row	Ingen känd kolumn i rubrikraden
 No layer {}	Inget lager {}
 No option {}	Inget alternativ {}
 No page or page item with id {}	Ingen sida och inget sidobjekt med ID {}
-No page with id {}	Ingen sida med ID {}
 No pin {} on plug {}	Inget stift {} i kontaktdonet {}
 No plugs	Inga kontakter
 No reference drawing {} on the page	Ingen referensritning {} på sidan
@@ -1182,6 +1192,7 @@ Number of switch positions	Antal kopplingslägen
 Number of symbols	Antal symboler
 Numbers (1, 2, 3)	Siffror (1, 2, 3)
 OK, Not OK or Not applicable	OK, Inte OK eller Ej tillämplig
+Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekt kopieras endast till en kretsschema-, översikts- eller grafiksida; sida {} är ingen av dem
 Ohm	Ohm
 Ohmmeter	Ohmmeter
 Oil resistant	Oljebeständig
@@ -1286,7 +1297,6 @@ Page designation	Sidbeteckning
 Page designation (=A1+CAB1&EFS)	Sidbeteckning (=A1+CAB1&EFS)
 Page name	Sidnamn
 Page name as shown by list_pages (default: all pages)	Sidnamn som det visas av list_pages (standard: alla sidor)
-Page name {} is used more than once: cross references are ambiguous	Sidnamnet {} används mer än en gång: korsreferenserna är tvetydiga
 Page number	Sidnummer
 Page order	Sidordning
 Page property of the property database (by key)	Sidegenskap i egenskapsdatabasen (via nyckeln)
@@ -1294,10 +1304,12 @@ Page structure (=A1+CAB1)	Sidstruktur (=A1+CAB1)
 Page {} has no single-line symbols	Sidan {} har inga enlinjesymboler
 Page {} is locked	Sida {} är låst
 Page {} is out in subproject {}: insert or discard the subproject first	Sidan {} är utlyft i delprojektet {}: infoga eller kasta delprojektet först
+Page {} is released: it cannot be changed	Sida {} är frisläppt: den kan inte ändras
 Page {} is released: unlock it to rename its devices	Sidan {} är frisläppt: lås upp den för att döpa om dess apparater
 Page {} shows an enclosure that no longer exists	Sida {} visar en kapsling som inte längre finns
 Page {}: its enclosure no longer exists	Sida {}: dess kapsling finns inte längre
 Page {}: mounting layout pages stay in the main project	Sida {}: monteringslayoutsidor stannar i huvudprojektet
+Page {}: pages of the panel layout and of buildings stay in their project	Sida {}: sidor för skåplayout och byggnader stannar i sitt projekt
 Page {}: unknown symbol {}	Sida {}: okänd symbol {}
 Pages of subproject {} cannot be taken out again	Sidorna i delprojekt {} kan inte lyftas ut igen
 Panel 1	Skåp 1
@@ -1452,6 +1464,7 @@ Program default	Programmets standard
 Project description	Projektbeskrivning
 Project description on one line	Projektbeskrivning på en rad
 Project number	Projektnummer
+Project properties, settings, forms, symbols and parts; one empty page, no devices or cables	Projektegenskaper, inställningar, formulär, symboler och artiklar; en tom sida, inga apparater eller kablar
 Project property of the property database (by key)	Projektegenskap i egenskapsdatabasen (via nyckeln)
 Project revision	Projektrevision
 Project symbols	Projektsymboler
@@ -1930,6 +1943,7 @@ The option needs a name	Alternativet behöver ett namn
 The page needs a number	Sidan behöver ett nummer
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	Sidan för {} är full: nästa brytare i dess trappkoppling måste ritas på samma sida
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sidmallen {} kommer från standarden {}: för att ändra projektets egen, ta bort den från standarden eller ta bort standarden ur listan
+The pages drawn by hand with their devices; no report pages, drilling patterns or model views	De handritade sidorna med sina apparater; inga rapportsidor, borrmönster eller modellvyer
 The pages were changed after the submission; submit the revision again	Sidorna ändrades efter att de skickades; skicka revisionen igen
 The part numbers {} differ only in case	Artikelnumren {} skiljer sig bara i versaler och gemener
 The plot boundary crosses itself	Tomtgränsen korsar sig själv
@@ -1944,6 +1958,9 @@ The project folder is too large for the daily backup (more than {} MB)	Projektma
 The project has no panel layout	Projektet har ingen skåplayout
 The project is in file format {}, written by a newer version of OpenECraft; this version ({}) opens file formats up to {}. Update OpenECraft to open it.	Projektet har filformat {}, skrivet av en nyare version av OpenECraft; den här versionen ({}) öppnar filformat upp till {}. Uppdatera OpenECraft för att öppna det.
 The project is in the older file format {}: upgrade it first	Projektet har det äldre filformatet {}: uppgradera det först
+The project name must not contain these characters: {}	Projektnamnet får inte innehålla dessa tecken: {}
+The project name must not end in a dot or a space	Projektnamnet får inte sluta med en punkt eller ett blanksteg
+The project name must not start with a dot	Projektnamnet får inte börja med en punkt
 The project was written by a newer version (file layout {})	Projektet har skrivits av en nyare version (fillayout {})
 The property needs a name	Egenskapen behöver ett namn
 The protective measure is SELV, PELV, electrical separation or none, not {}	Skyddsåtgärden är SELV, PELV, elektrisk separation eller ingen, inte {}
@@ -2073,6 +2090,7 @@ Unexpected {}	Oväntat: {}
 Unit of measurement	Måttenhet
 Unit price	Enhetspris
 Unknown cable {}	Okänd kabel {}
+Unknown copy scope {}: give full, without_reports, header or interactive	Okänt kopieringsomfång {}: ange full, without_reports, header eller interactive
 Unknown function {}	Okänd funktion {}
 Unknown function {} in the formula	Okänd funktion {} i formeln
 Unknown job {}	Okänd order {}
@@ -2298,6 +2316,7 @@ yellow	gul
 {} does not take these values	{} accepterar inte dessa värden
 {} does not take {} and {}	{} accepterar inte {} och {}
 {} duplicate ids renumbered	{} dubblerade ID:n omnumrerade
+{} exists already: nothing was written over	{} finns redan: ingenting skrevs över
 {} expected at the end of the program	{} förväntas i slutet av programmet
 {} expected instead of {}	{} förväntas i stället för {}
 {} fits none of the parts of {}	{} passar inte till någon artikel i {}
@@ -2322,6 +2341,7 @@ yellow	gul
 {} is a built-in property	{} är en inbyggd egenskap
 {} is a built-in scheme	{} är ett inbyggt schema
 {} is a busbar machine and makes no sheets	{} är en skenbearbetningsmaskin och tillverkar inga plåtar
+{} is a name the file system keeps for a device	{} är ett namn som filsystemet reserverar för en enhet
 {} is above the last step	{} ligger över det sista steget
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} ligger i roten av en enhet: ingen kopia av originalet kan behållas bredvid; flytta först projektet till en egen mapp
 {} is damaged: {}	{} är skadad: {}

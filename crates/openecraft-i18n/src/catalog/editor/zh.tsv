@@ -38,8 +38,15 @@
 1 connection drawn automatically	已自动绘制 1 个连接
 1 device	1 个设备
 1 door	1 扇门
+1 object copied to {}	已将 1 个对象复制到 {}
+1 object copied to {}, with 1 definition it lacked	已将 1 个对象复制到 {}，并添加了 1 个缺少的定义
+1 object copied to {}, with {} definitions it lacked	已将 1 个对象复制到 {}，并添加了 {} 个缺少的定义
+1 page copied to {}	已将 1 页复制到 {}
+1 page copied to {}, with 1 definition it lacked	已将 1 页复制到 {}，并添加了 1 个缺少的定义
+1 page copied to {}, with {} definitions it lacked	已将 1 页复制到 {}，并添加了 {} 个缺少的定义
 1 project on the server	服务器上有 1 个项目
 1 rail	1 根导轨
+1 reference drawing lost the link to its file: link it again.	1 个参考图纸丢失了与其文件的链接：请重新链接。
 1 window	1 扇窗
 1. File › New creates a project (or open the demo from File › Start).	1. 文件 › 新建创建一个项目（或从文件 › 开始打开演示项目）。
 3D macro	3D 宏
@@ -195,6 +202,7 @@ An old drawing as graphics on a new schematic page (lines, arcs, texts, blocks)	
 An open electrical CAE editor in the spirit of EPLAN Electric P8.	一款秉承 EPLAN Electric P8 理念的开放式电气 CAE 编辑器。
 Another gesture for the same function	同一功能的另一个动作
 Another variant of an existing macro with this name (e.g. B), chosen when inserting	具有此名称的现有宏的另一个变体（例如 B），可在插入时选择
+Answer the open question first, then drop the project again	请先回答未决的问题，然后再次拖放项目
 Any project file: its settings, forms, structure, potentials and pages start the new project	任何项目文件：其设置、表格、结构、电位和页将作为新项目的起点
 Appearance	外观
 Applies to all wires of this connection; automatic numbering keeps manual numbers	适用于此连接的所有导线；自动编号会保留手动编号
@@ -211,6 +219,7 @@ Approvals needed	所需审批数
 Approved	已批准
 Approving needs an approver; you are \"{}\".	只有审批人才能批准；你是 \"{}\"。
 Arc	圆弧
+Archive	归档
 Archive and version	归档和版本
 Archive project…	归档项目…
 Arms	分支
@@ -526,11 +535,15 @@ Control points: {}	控制点：{}
 Cooling estimate (IEC 60890)	冷却估算 (IEC 60890)
 Coordinate reference system	坐标参考系
 Copied project folder	已复制的项目文件夹
+Copied the project to {}	已将项目复制到 {}
 Copies	副本数
 Copies function texts between both representations where one is empty	在两种表示之间复制功能文本（仅当一方为空时）
 Copies in rows and columns	按行和列复制
 Copies the report pages as fixed pages into another project file; pages output from this project before are replaced	将报表页作为固定页复制到另一个项目文件中；之前从此项目输出的页将被替换
+Copies the selected projects into a folder, each stored as its original	将所选项目复制到一个文件夹，每个项目按其原始形式存储
+Copies the selection of the page, or the current page without one, into another open project with new ids, drawn in that project's standard; the selection goes onto the page shown in the other project's window (a schematic, overview or graphics page), where it was on its own page; a page can also be dragged from the page list onto the window of the other project. Needs a second project in a window of its own (View › Windows › Open project in new window…)	将页的选择（无选择时为当前页）以新 ID 复制到另一个已打开的项目，并按该项目的标准绘制；选择内容放到另一个项目窗口中显示的页（原理图页、概览页或图形页）上，位置与原页相同；也可以将页从页列表拖到另一个项目的窗口上。需要在单独的窗口中打开第二个项目（视图 › 窗口 › 在新窗口中打开项目…）
 Copies the selection several times; devices get new tags, terminals new numbers.	多次复制所选内容；设备获得新标识符，端子获得新编号。
+Copies to {}	复制到 {}
 Copper busbar system: click start and end point	铜母线系统：单击起点和终点
 Copy	复制
 Copy / cut / paste (devices get new tags)	复制 / 剪切 / 粘贴（设备获得新标识符）
@@ -539,6 +552,10 @@ Copy built-in…	复制内置项…
 Copy of	复制自
 Copy project	复制项目
 Copy project…	复制项目…
+Copy selected…	复制所选项…
+Copy to project	复制到项目
+Copying failed: {}	复制失败：{}
+Copy…	复制…
 Core designations separated by blanks	以空格分隔的芯线标识
 Core labels placed by hand	手动放置的芯线标注
 Cores 1, 2, 3 … for the wires crossed, plus GNYE	穿过的导线使用芯线 1、2、3 …，另加 GNYE
@@ -1033,6 +1050,8 @@ Group the devices by their type (%, the type number of their part)	按类型对�
 Groups shown	显示的组
 HEATER=yes	HEATER=yes
 Hardware configuration and PLC tags for TIA Portal and other PLC tools	用于 TIA Portal 和其他 PLC 工具的硬件组态和 PLC 变量
+Harness {} cannot be told from another one by its tag: rename it	线束 {} 无法通过标记与另一个线束区分：请重命名
+Harness {} has blanks around its tag: remove them	线束 {} 的标记前后有空格：请删除
 Head (CPU / coupler)	头模块（CPU / 耦合器）
 Header row	标题行
 Heat map	热分布图
@@ -1425,6 +1444,7 @@ NC data of this face (DWG)	此面的 NC 数据 (DWG)
 NC data of this face (DXF)	此面的 NC 数据 (DXF)
 Nailboard (SVG)…	钉板图 (SVG)…
 Name and cross reference	名称和交叉引用
+Name of the copy	副本名称
 Name on the server	服务器上的名称
 Name the inspector in the report data first.	请先在报告数据中填写检验员。
 Name, parameters, formulas and page conditions of the project as a template	项目作为模板的名称、参数、公式和页条件
@@ -1464,6 +1484,7 @@ New project	新建项目
 New project ID	新的项目 ID
 New project from template	从模板新建项目
 New project from {}	从 {} 新建项目
+New project in new window	在新窗口中新建项目
 New project scheme from the selected one	根据所选方案新建项目方案
 New project, not saved yet	新项目，尚未保存
 New report page	新建报表页
@@ -1627,6 +1648,7 @@ Open link	打开链接
 Open local recovery copy	打开本地恢复副本
 Open or create a project first	请先打开或新建一个项目
 Open project	打开项目
+Open project in new window…	在新窗口中打开项目…
 Open project server	打开项目服务器
 Open projects and files from Autodesk Vault, put the project, exports and 3D models into the vault	从 Autodesk Vault 打开项目和文件，将项目、导出和 3D 模型放入 Vault
 Open the disk image	打开磁盘映像
@@ -1744,11 +1766,14 @@ Page templates (JSON) from another project	来自其他项目的页模板 (JSON)
 Page tree	页树
 Page {} (deleted)	页 {}（已删除）
 Page {} ({})	页 {}（{}）
+Page {} cannot be told apart by its name, rename it first	无法按名称区分第{}页，请先重命名
+Page {} is locked by {}: nothing can be copied onto it.	页 {} 已被 {} 锁定：无法向其复制任何内容。
 Page {} is now page {}	页 {} 现在是页 {}
 Page {} locked	页 {} 已锁定
 Page {} – {}	页 {} – {}
 Pages and templates using the frame follow	使用该图框的页和模板随之更新
 Pages of revision {}	修订 {} 的页
+Pages of the panel layout and of buildings stay in their project	安装板布局页和建筑页保留在其项目中
 Pages of the selected block	所选块的页
 Pages sorted by designation	已按标识排序的页
 Pages, panel layout and plans	页面、安装板布局和平面图
@@ -1795,6 +1820,7 @@ Peak power	峰值功率
 Pick a part in the list.	请在列表中选择部件。
 Picture of	图片来源
 Pie of a circle: centre, start point and end point	扇形：圆心、起点和终点
+Pin to the top of the list	固定到列表顶部
 Pin-out	引脚分配
 Pipe run	管道走线
 Pipe run on a wall, the ceiling or the floor of the room, along which hoses, tubes and pipes are routed: click the corners, double-click or Enter to finish	房间墙面、顶部或地面上的管道走线，软管、管子和管道沿其布线：单击各个角点，双击或按 Enter 完成
@@ -1904,6 +1930,7 @@ Project default: {}	项目默认值：{}
 Project default; pages can choose their own in the page properties	项目默认值；页可在页属性中选择自己的设置
 Project file	项目文件
 Project file…	项目文件…
+Project folder	项目文件夹
 Project information	项目信息
 Project of another program	其他程序的项目
 Project on the project server	项目服务器上的项目
@@ -2195,6 +2222,7 @@ Saved the properties of {} (revision {})	已保存 {} 的属性（修订 {}）
 Saved to	保存位置
 Saved to the project server (revision {})	已保存到项目服务器（修订 {}）
 Saved workspaces	已保存的工作区
+Saves a copy of the project under another name: the whole project, without reports, the header data only or the header data with the interactive pages	以另一个名称保存项目副本：整个项目、不含报表、仅表头数据或表头数据及交互式页
 Saves the layers with their settings as a settings scheme for other projects	将图层及其设置保存为设置方案，供其他项目使用
 Saves the pages in the simulated state, the timing diagram or the recorded values	保存仿真状态下的页、时序图或记录的值
 Saves the placed properties as a placement scheme of the project	将已放置的属性保存为项目的放置方案
@@ -2285,6 +2313,7 @@ Settings scheme	设置方案
 Settings scheme (JSON)	设置方案 (JSON)
 Settings taken over: {}	已采用设置：{}
 Settings…	设置…
+Several windows lie under the pointer: click the one to drop the page into and drag the page again.	指针下有多个窗口：请单击要放入该页的窗口，然后再次拖动该页。
 Shade every second row	隔行加底色
 Share of the capacity kept free for later additions	为日后扩展保留的容量比例
 Shared project {} – revision {}, user {}	共享项目 {} – 修订 {}，用户 {}
@@ -2389,6 +2418,7 @@ Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}
 Speed: {} %	转速：{} %
 Split down	向下拆分
+Split project	拆分项目
 Split right	向右拆分
 Stairs	楼梯
 Stamp	水印
@@ -2558,7 +2588,9 @@ The last save failed: {}. Your changes are not saved on the project server; the 
 The levels of the pages grouped by structure: navigator, PDF bookmarks, table of contents and sorting. Without levels the pages are grouped by their whole designation.	按结构分组的页的层级：导航器、PDF 书签、目录和排序。没有层级时，页按其完整标识分组。
 The linked file changed since it was read	关联文件自读取后已更改
 The linked file is not found; the embedded copy is drawn	找不到关联文件；绘制嵌入副本
+The list changed since it was shown	列表在显示后已更改
 The list changed since it was shown. Try again.	列表在显示后已更改。请重试。
+The list changed since it was shown; nothing was changed.	列表自显示以来已更改；未做任何更改。
 The local recovery copy is of {}: your latest changes are not in it yet	本地恢复副本的时间为 {}：尚不包含您最新的更改
 The lock was refused	锁定被拒绝
 The logo is fitted into this area keeping its aspect ratio	标志按原比例缩放到此区域中
@@ -2566,6 +2598,7 @@ The logo of the project properties, e.g. the customer's	项目属性中的标志
 The logos of the manufacturers' catalogs on the parts server, beside the details of a part	部件服务器上制造商目录的标志，显示在部件详细信息旁边
 The macro library has no page macros (Macros › Save page as macro…).	宏库没有页宏（宏 › 将页另存为宏…）。
 The macro {} is not a page macro	宏 {} 不是页宏
+The main project is closed: nothing can be copied into it.	主项目已关闭：无法向其中复制任何内容。
 The messages of the project check go along with the request	项目检查的消息随请求一起发送
 The middle of the view on the page in mm from the top left corner of the drawing area; otherwise beside the other views	视图中心在页面上的位置（mm，从绘图区左上角起算）；否则在其他视图旁边
 The model declined the request.	模型拒绝了请求。
@@ -2574,8 +2607,10 @@ The modifiers that turn the wheel sideways or make it zoom are set under Modifie
 The modules no string takes yet in series, on the first inverter	尚未分配到组串的组件串联，接到第一台逆变器
 The name is empty or used by another report block	名称为空，或已被其他报表块使用
 The name on the server needs letters, digits, space, - _ . (up to 64 characters).	服务器上的名称由字母、数字、空格、- _ . 组成（最多 64 个字符）。
+The name {} is used twice: rename one of them	名称 {} 被使用了两次：请重命名其中一个
 The names of its pages follow	其页的名称随之改变
 The new features of every version of OpenECraft, one page per version	OpenECraft 每个版本的新功能，每个版本一页
+The object has changed in the meantime	对象在此期间已更改
 The open project already has your version	打开的项目已包含你的版本
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	打开的项目有尚未保存到项目服务器的更改。系统会询问是否先保存；只有已保存的更改才包含在副本中。
 The open project is a local recovery copy of this project. Its changes are not on the project server and not part of the copy.	打开的项目是此项目的本地恢复副本。其更改不在项目服务器上，也不包含在副本中。
@@ -2592,12 +2627,17 @@ The plastic cover of the panel; without it the frame, the rails and the wiring b
 The plastic covers of all panels of the field grid of this enclosure	此机柜区域网格中所有面板的塑料盖板
 The plastic covers of all panels of the field grids of every enclosure	每个机柜区域网格中所有面板的塑料盖板
 The plugin Buildings is switched off	插件建筑已关闭
-The plugin Project management is switched off	项目管理插件已关闭
+The plugin Devices is switched off	插件“设备”已关闭
+The plugin Field wiring is switched off	现场接线插件已关闭
+The plugin Harnesses is switched off	线束插件已关闭
+The plugin Properties is switched off	插件“属性”已关闭
 The plugin of integration is switched off	集成插件已关闭
 The plugin of process engineering is switched off	过程工程插件已关闭
 The plugin of properties is switched off	属性插件已关闭
 The plugin of the simulation is switched off	仿真插件已关闭
+The plugin of this command is switched off	此命令的插件已关闭
 The plugin of wiring is switched off	接线插件已关闭
+The plugin {} is switched off	插件{}已关闭
 The point's coordinates in the coordinate reference system	该点在坐标参考系中的坐标
 The post; its accessories are the table beams, rails and clamps	立柱；其附件为支架横梁、导轨和夹具
 The pre-planning plugin is switched off	预规划插件已关闭
@@ -2607,6 +2647,7 @@ The project changed since the search.	自搜索以来项目已更改。
 The project check	项目检查
 The project could not be restored to before this request: {}	无法将项目恢复到此请求之前的状态：{}
 The project data is locked by {}: the properties cannot be changed now.	项目数据已被 {} 锁定：现在无法更改属性。
+The project data of {} is locked by {}: nothing can be copied into it.	{} 的项目数据已被 {} 锁定：无法向其中复制任何内容。
 The project database needs the desktop version: the browser cannot search folders.	项目数据库需要桌面版：浏览器无法搜索文件夹。
 The project folder has a new project ID	项目文件夹已有新的项目 ID
 The project has no reference drawings	项目没有参考图纸
@@ -2640,6 +2681,7 @@ The standard {} has a template of this name: choose another name	标准 {} 已�
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	保存状态显示在状态栏和“项目服务器”窗格中：已保存、尚未保存、正在保存、等待服务器、失败或部分保存。本地恢复副本另行保留；它不是保存到项目服务器。
 The states of the devices and the values at the probes over the time of the simulation	仿真时间内设备的状态和测量点处的值
 The symbol is placed in the project	该符号已在项目中使用
+The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	系统未提供窗口的位置：请通过页的右键菜单 › 复制到项目 复制该页。
 The target languages changed meanwhile	目标语言在此期间已更改
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	端子部件未指定终端固定件或终端盖板（技术数据 End bracket、End plate）。
 The text has an error: correct it on the Text tab to edit its elements.	文本有错误：请在“文本”选项卡中更正后再编辑其元素。
@@ -2654,6 +2696,7 @@ Their places, sizes and busbars are set in the Buildings pane.	其位置、尺�
 Theme	主题
 There are several planned devices {} in the segment: change the tag of one of them	规划段中有多个已规划设备 {}：请更改其中一个的位号
 There are several segments {}: rename one of them	有多个规划段 {}：请重命名其中一个
+These options came along without their configurator condition, which the target does not have or does not meet: {}	这些选项已复制，但不带配置器条件，因为目标没有该条件或不满足该条件：{}
 These settings are edited in their panes:	这些设置在各自的窗格中编辑：
 Thickness	厚度
 Thinner air needs more air flow	空气越稀薄，所需风量越大
@@ -2667,6 +2710,7 @@ This project folder looks like a copy of {}. Give it a new project ID?	此项目
 This project is subproject {} of {} (taken out {}). Save it and insert it into the main project when the work is done.	此项目是 {1} 的子项目 {0}（移出于 {2}）。完成工作后，请保存并将其插入主项目。
 This value is no longer followed	不再跟踪此值
 This value is set by hand	此值为手动设置
+This window shows panes of several projects: drop the project onto the main window or onto the window of a project	此窗口显示多个项目的窗格：请将项目拖放到主窗口或某个项目的窗口上
 Three fingers	三指
 Three wires must meet here: one in its direction and two across. Until then the connection is chained in schematic order.	此处必须有三条连接线相交：一条沿其方向，两条横向。在此之前连接按原理图顺序串接。
 Three-phase short-circuit current at the supply point	电源进线点的三相短路电流
@@ -2714,7 +2758,10 @@ Undo list	撤销列表
 Undo {} steps	撤销 {} 步
 Unexpected answer of the service: {}	服务返回意外的回答：{}
 Ungroup	取消组合
+Unknown connection	未知连接
+Unknown harness	未知线束
 Unlock all	全部解锁
+Unpin from the top of the list	从列表顶部取消固定
 Unplaced	未放置
 Unplaced ({})	未放置 ({})
 Update all	全部更新
@@ -2798,6 +2845,7 @@ What is selected in the panel layout or the 3D view on its page of the schematic
 What is selected in the schematic is selected in the panel layout and the 3D view too, and the other way round: devices, terminals, wires and cables	在原理图中选中的内容也会在安装板布局和三维视图中选中，反过来也一样：设备、端子、导线和电缆
 What its devices are for (IEC 81346-2): gives them the letters of the project's scheme and lets the check compare their tags	其设备的作用（IEC 81346-2）：为其分配项目方案的字母，并使检查能比较其标识符
 What should be checked or changed?	应检查或更改什么？
+What the copy holds	副本包含的内容
 What's new in OpenECraft {}	OpenECraft {} 的新功能
 Wheel and touch	滚轮和触摸
 Wheel: zoom · drag: move · click on a room: its floor plan	滚轮：缩放 · 拖动：移动 · 单击房间：其平面图
@@ -2879,6 +2927,7 @@ Writing…	正在编写…
 X {}  Y {} mm · {}	X {}  Y {} mm · {}
 YYYY-MM-DD	YYYY-MM-DD
 You may only view this project.	您只能查看此项目。
+You may only view {}: nothing can be copied into it.	您只能查看 {}：无法向其中复制任何内容。
 You may review this project: comments, markup and approvals, no other changes.	您可以审阅此项目：批注、标记和审批，不可进行其他更改。
 You use OpenECraft {}. Each version has a page with its changes.	您正在使用 OpenECraft {}。每个版本都有一页列出其更改。
 Your unsaved changes of it are taken back	你对其所做的未保存更改将被撤回
@@ -3022,6 +3071,8 @@ x y	x y
 {} addresses changed	已更改 {} 个地址
 {} air-termination rods	{} 根接闪杆
 {} already exists on the project server.	{} 已存在于项目服务器上。
+{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} 都不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
+{} are not projects: drop a project file or folder to open one	{} 都不是项目：拖放项目文件或文件夹即可打开
 {} attached to {}	已将 {} 并接到 {}
 {} bundles, {} branch points	{} 个线缆束，{} 个分支点
 {} bundles, {} branch points, {} cable ties	{} 个线缆束，{} 个分支点，{} 条扎带
@@ -3051,6 +3102,7 @@ x y	x y
 {} connections numbered	已为 {} 个连接编号
 {} connections removed from their harness	已从线束中移除 {} 个连接
 {} copies placed	已放置 {} 个副本
+{} copy	{} - 副本
 {} corner points	{} 个拐点
 {} corners	{} 个角点
 {} corners, {} m², {} m round	{} 个角点，{} m²，周长 {} m
@@ -3083,6 +3135,7 @@ x y	x y
 {} generated pages in the project (changes on them are replaced)	项目中有 {} 个生成的页（对其所做的更改将被替换）
 {} grants on the project	项目上的 {} 项授权
 {} has no function with a symbol; assign it to a device in its properties	{} 没有带符号的功能；请在设备属性中将其分配给设备
+{} has no page to copy the objects onto.	{} 中没有可供复制对象的页。
 {} has tripped at {} A	{} 已在 {} A 时脱扣
 {} has unsaved changes. Discard them?	{} 有未保存的更改。是否放弃？
 {} imported into the parts database and added as enclosure {}	{0} 已导入部件数据库并添加为机柜 {1}
@@ -3091,6 +3144,8 @@ x y	x y
 {} installation plan pages added	已添加 {} 个安装平面图页
 {} is in the schematic: cable {} from {}	{} 已在原理图中：电缆 {} 来自 {}
 {} is neither in the parts database nor on the parts server	{} 不在部件数据库中，也不在部件服务器上
+{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open	{} 不是项目文件：拖放项目文件 (.oec, .oecz) 即可打开，文件夹请通过文件 › 打开来打开
+{} is not a project: drop a project file or folder to open it	{} 不是项目：拖放项目文件或文件夹即可打开
 {} is not an enclosure: only enclosures can be dropped here	{} 不是机柜：此处只能拖放机柜
 {} is not available now	{} 当前不可用
 {} is not in the disk image	磁盘映像中没有 {}
@@ -3115,8 +3170,12 @@ x y	x y
 {} modules	{} 块组件
 {} modules, {} kWp	{} 块组件，{} kWp
 {} moved	已移动 {}
+{} names were taken there and were given new ones.	{} 个名称在目标中已被占用，已改用新名称。
 {} new texts in the dictionary	词典中有 {} 个新文本
 {} notes	{} 个提示
+{} objects copied to {}	已将 {} 个对象复制到 {}
+{} objects copied to {}, with 1 definition it lacked	已将 {} 个对象复制到 {}，并添加了 1 个缺少的定义
+{} objects copied to {}, with {} definitions it lacked	已将 {} 个对象复制到 {}，并添加了 {} 个缺少的定义
 {} objects pasted	已粘贴 {} 个对象
 {} objects selected	已选择 {} 个对象
 {} objects, {} pages	{} 个对象，{} 页
@@ -3135,6 +3194,9 @@ x y	x y
 {} on released pages were left as they are	已发布页上的 {} 个保持不变
 {} on {}	{}（{}）
 {} options switched	已切换 {} 个选项
+{} pages copied to {}	已将 {} 页复制到 {}
+{} pages copied to {}, with 1 definition it lacked	已将 {} 页复制到 {}，并添加了 1 个缺少的定义
+{} pages copied to {}, with {} definitions it lacked	已将 {} 页复制到 {}，并添加了 {} 个缺少的定义
 {} pages generated	已生成 {} 页
 {} pages generated; page macros not found: {}	已生成 {} 页；未找到页宏：{}
 {} pages get a new name	{} 页将获得新名称
@@ -3159,6 +3221,7 @@ x y	x y
 {} property definitions with {} values including the indexed ones	{} 个属性定义，含 {} 个值（包括索引值）
 {} rails	{} 根导轨
 {} records, {} changes, {} conflicts, {} not found in the project	{} 条记录，{} 处更改，{} 个冲突，{} 个未在项目中找到
+{} reference drawings lost the link to their files: link them again.	{} 个参考图纸丢失了与其文件的链接：请重新链接。
 {} removed	已删除 {}
 {} renamed: {} pages and devices	已重命名 {}：{} 个页和设备
 {} report pages output to {}	已将 {} 个报表页输出到 {}
@@ -3181,6 +3244,7 @@ x y	x y
 {} was changed on the project server meanwhile. Your entries are kept; create the copy again to copy the current saved state.	{} 已在项目服务器上被更改。您输入的内容已保留；请再次创建副本以复制当前保存的状态。
 {} was imported into the parts database; its page no longer exists	{} 已导入部件数据库；其页面已不存在
 {} was not opened: the original could not be kept.	未打开 {}：无法保留原文件。
+{} was taken there and is now {}.	{} 在目标中已被占用，现在为 {}。
 {} windows	{} 个窗口
 {} wire pieces joined	已合并 {} 段导线
 {} wires are cores of the cable	{} 条导线是电缆的芯线
@@ -3201,6 +3265,7 @@ x y	x y
 {}, freestanding	{}，地面安装
 {}, {} (copy of {}, revision {})	{}，{}（{} 的副本，修订 {}）
 {}: click to show its floor plan	{}：单击以显示其平面图
+{}: copied to {}	{}：已复制到 {}
 {}: crimp together with the wire to {}	{}：与通往 {} 的导线一起压接
 {}: drag to move it, R turns it, a double-click opens it	{}：拖动以移动，R 旋转，双击打开
 {}: drag to move it, a double-click shows the floor	{}：拖动以移动，双击显示地面

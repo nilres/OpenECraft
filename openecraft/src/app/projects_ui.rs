@@ -60,6 +60,11 @@ impl App {
                 self.export_bytes(ctx, self.suggested_name(archive::ARCHIVE_EXT), (tr("OpenECraft project archive"), archive::ARCHIVE_EXT), &bytes);
             }
             Some(Action::Batch(paths)) => self.run_batch(ctx, paths),
+            Some(Action::Copy(paths)) => {
+                if let Some(folder) = fs::pick_folder() {
+                    self.copy_projects(&paths, &folder);
+                }
+            }
             Some(Action::Step(step)) => self.run_projects_step(ctx, step),
             None => {}
         }
@@ -195,6 +200,14 @@ impl App {
                     }
                 }
             }
+            egui::ComboBox::from_id_salt("copy_scope").selected_text(st.copy_scope.title()).show_ui(ui, |ui| {
+                for scope in openecraft_core::project_copy::Scope::ALL {
+                    ui.selectable_value(&mut st.copy_scope, scope, scope.title()).on_hover_text(scope.tip());
+                }
+            });
+            if ui.add_enabled(!selected.is_empty(), egui::Button::new(tr("Copy selected…"))).on_hover_text(tr("Copies the selected projects into a folder, each stored as its original")).clicked() {
+                action = Some(Action::Copy(selected.clone()));
+            }
         });
         ui.separator();
         ui.strong(tr("Change project properties of the selected projects"));
@@ -244,6 +257,24 @@ impl App {
             });
         }
         action
+    }
+
+    /// Copies the projects of `paths` with the scope chosen into `folder`; the log says
+    /// where each went or why it was not copied.
+    pub(super) fn copy_projects(&mut self, paths: &[String], folder: &str) {
+        let scope = self.projects_ui.copy_scope;
+        // The copy of an archive with a PDF gets a PDF again.
+        let opts = ArchiveOptions { date: fs::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
+        let reports: Vec<_> = self.plugins.reports().cloned().collect();
+        let mut log = Vec::new();
+        for path in paths {
+            // The whole path: projects of the same name in different folders are told apart.
+            match openecraft_core::project_copy::copy_into(std::path::Path::new(path), std::path::Path::new(folder), scope, None, &opts, &reports) {
+                Ok(to) => log.push(tr_fmt!("{}: copied to {}", path, to.display())),
+                Err(e) => log.push(format!("{path}: {e}")),
+            }
+        }
+        self.projects_ui.log = log;
     }
 
     fn run_batch(&mut self, ctx: &egui::Context, paths: Vec<String>) {
@@ -380,8 +411,7 @@ impl App {
             Ok(s) => s,
             Err(e) => return self.notify_error(ctx, e),
         };
-        let name: String = st.sub_name.chars().map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' }).collect();
-        match self.io.save_as(&format!("{name}.{}", crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
+        match self.io.save_as(&projects::file_name(&st.sub_name, crate::io::PROJECT_EXT), (tr("OpenECraft project"), crate::io::PROJECT_EXT), &sub.to_json()) {
             Ok(Some(path)) => {
                 let step = Step::Extract { name: st.sub_name.clone(), description: st.sub_description.clone(), pages, date };
                 if let Err(e) = projects_step(&mut self.session, &self.plugins, step) {

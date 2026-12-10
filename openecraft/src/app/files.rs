@@ -25,15 +25,10 @@ pub(super) struct Upgrade {
 }
 
 impl App {
+    /// The file a save or export suggests: named after the project, as every file named
+    /// after a project is ([`openecraft_core::projects::file_stem`]).
     pub(super) fn suggested_name(&self, ext: &str) -> String {
-        let base: String = self
-            .session.prj
-            .info
-            .name
-            .chars()
-            .map(|c| if c.is_alphanumeric() || c == '-' || c == '_' { c } else { '_' })
-            .collect();
-        format!("{}.{ext}", if base.is_empty() { "project".into() } else { base })
+        openecraft_core::projects::file_name(&self.session.prj.info.name, ext)
     }
 
     pub(super) fn save(&mut self, ctx: &egui::Context, save_as: bool) {
@@ -67,7 +62,7 @@ impl App {
             (Some(path), false) if FileIo::can_save_in_place() => io::write_project(&self.io, path, &self.session.prj, &mut self.session.tracked).map(|foreign| Some((path.clone(), foreign))),
             // On the desktop the file name decides: an index file saves a split project.
             _ if FileIo::can_save_in_place() => match self.io.pick_save(&self.save_name(ext), filter) {
-                Some(path) => self.write_project_as(path).map(Some),
+                Some(path) => self.write_project_as(io::with_ext(&path, ext)).map(Some),
                 None => Ok(None),
             },
             _ => self.io.save_as(&self.save_name(ext), filter, &self.session.prj.to_json()).map(|path| path.map(|p| (p, 0))),
@@ -188,7 +183,7 @@ impl App {
     /// control (desktop only).
     pub(super) fn save_split(&mut self, ctx: &egui::Context) {
         let Some(path) = self.io.pick_save(&self.save_name(io::INDEX_EXT), (tr("OpenECraft split project"), io::INDEX_EXT)) else { return };
-        let result = self.write_project_as(std::path::Path::new(&path).with_extension(io::INDEX_EXT).display().to_string());
+        let result = self.write_project_as(format!("{}.{}", openecraft_core::projects::without_ext(&path), io::INDEX_EXT));
         self.saved(ctx, result.map(Some));
     }
 
@@ -270,6 +265,98 @@ impl App {
         match self.session.new_project_id() {
             Ok(_) => self.notify_ok(ctx, tr("The project folder has a new project ID")),
             Err(e) => self.notify_error(ctx, e),
+        }
+    }
+
+    /// File › Copy project: the name of the copy and what it holds; the copy of the
+    /// project the dialog was opened for is saved where the user chooses (downloaded in
+    /// the browser), under a file name made from its name; the project stays open.
+    pub(super) fn copy_project_window(&mut self, ctx: &egui::Context) {
+        let Some((project, mut c)) = self.copy_project.take() else { return };
+        // Its project was closed.
+        if self.session_of(project).is_none() {
+            return;
+        }
+        let (window, esc) = self.dialogs.window(ctx, tr("Copy project"), "copy_project", None);
+        let mut open = !esc;
+        let (mut copy, mut cancel) = (false, false);
+        window.open(&mut open).resizable(false).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(tr("Name of the copy"));
+                ui.add(egui::TextEdit::singleline(&mut c.name).desired_width(260.0));
+            });
+            let problem = c.problem();
+            if let Some(p) = &problem {
+                ui.colored_label(crate::style::lock(), p);
+            }
+            ui.add_space(4.0);
+            ui.label(RichText::new(tr("What the copy holds")).strong());
+            for scope in openecraft_core::project_copy::Scope::ALL {
+                ui.radio_value(&mut c.scope, scope, scope.title()).on_hover_text(scope.tip());
+            }
+            ui.add_space(4.0);
+            ui.horizontal(|ui| {
+                copy = ui.add_enabled(problem.is_none(), egui::Button::new(tr("Copy…"))).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if copy {
+            let path = if FileIo::can_save_in_place() {
+                let ext = self.with_project(project, |app| app.project_ext());
+                self.io.pick_save(&c.file_name(ext), (tr("OpenECraft project"), ext)).map(|p| io::with_ext(&p, ext))
+            } else {
+                None
+            };
+            if path.is_some() || !FileIo::can_save_in_place() {
+                self.copy_with(ctx, project, &c, path);
+            } else {
+                self.copy_project = Some((project, c));
+            }
+        } else if open && !cancel {
+            self.copy_project = Some((project, c));
+        }
+    }
+
+    /// Runs `f` with the project `project` in front; the project in front before comes
+    /// back after it.
+    fn with_project<R>(&mut self, project: u32, f: impl FnOnce(&mut Self) -> R) -> R {
+        let before = self.current;
+        self.activate(project);
+        let r = f(self);
+        self.activate(before);
+        r
+    }
+
+    /// Writes the copy `c` of the project `project` (whichever is in front) to `path`
+    /// ([`App::write_copy`]).
+    pub(super) fn copy_with(&mut self, ctx: &egui::Context, project: u32, c: &CopyProject, path: Option<String>) {
+        self.with_project(project, |app| app.write_copy(ctx, c, path));
+    }
+
+    /// Writes the copy `c` of the open project to `path` (a project folder or split project
+    /// in a folder of its own), without one downloads it. Nothing is written over: not
+    /// the open project's own file, nor any other.
+    pub(super) fn write_copy(&mut self, ctx: &egui::Context, c: &CopyProject, path: Option<String>) {
+        let copy = match c.copy(&self.session.prj) {
+            Ok(copy) => copy,
+            Err(e) => return self.notify_error(ctx, e),
+        };
+        let result = match path {
+            Some(path) => {
+                // As the command line and the project database write a copy: an archive with
+                // a PDF of the reports of the plugins, the files beside a project folder kept.
+                let opts = openecraft_core::archive::ArchiveOptions { date: openecraft_ui::io::today(), pdf: Some(openecraft_pdf::pdf::document_with), ..Default::default() };
+                let reports: Vec<_> = self.plugins.reports().cloned().collect();
+                let file = self.session.file_name.clone();
+                let original = file.as_deref().map(|f| openecraft_core::project_copy::Original { path: std::path::Path::new(f), archive: None });
+                openecraft_core::project_copy::write_at(&copy, original.as_ref(), c.scope, std::path::Path::new(&path), &opts, &reports).map(|p| Some(p.display().to_string()))
+            }
+            None => self.io.save_as(&c.file_name(io::PROJECT_EXT), (tr("OpenECraft project"), io::PROJECT_EXT), &copy.to_json()),
+        };
+        match result {
+            Ok(Some(path)) => self.notify_ok(ctx, tr_fmt!("Copied the project to {}", io::short_name(&path))),
+            Ok(None) => {}
+            Err(e) => self.notify_error(ctx, tr_fmt!("Copying failed: {}", e)),
         }
     }
 
@@ -515,15 +602,14 @@ impl App {
         if current_page && takes("page") && !args.contains_key("page") {
             args.insert("page".into(), self.session.prj.pages[self.session.page].name.clone().into());
         }
-        let base = self.suggested_name("x");
-        let base = base.trim_end_matches(".x");
+        let base = openecraft_core::projects::file_stem(&self.session.prj.info.name);
         let page = args.get("page").filter(|_| takes("page")).map(|p| p.as_str().map_or_else(|| p.to_string(), String::from));
         let mut stem = if let Some(page) = page {
             format!("{base}_page_{page}")
         } else if e.extension == "csv" {
             format!("{base}_{}", e.name)
         } else {
-            base.to_string()
+            base
         };
         if let Some(l) = lang.filter(|l| *l != self.session.prj.languages.source) {
             stem = format!("{stem}_{l}");
@@ -586,20 +672,82 @@ impl App {
         }
     }
 
+    /// Files dropped onto a window (`None`: the main window): the first project among
+    /// them (a project file or folder, or the file of another program an importer reads)
+    /// replaces the project of that window like one of the recent list, after the
+    /// questions about unsaved changes and an older format. Other files are named, and so
+    /// is a window of panes of several projects, where no project is meant.
+    pub(super) fn open_dropped(&mut self, ctx: &egui::Context, dropped: Vec<egui::DroppedFileHandle>, window: Option<u32>) {
+        if dropped.is_empty() {
+            return;
+        }
+        // A question waits for its answer: the action it is about stays.
+        if self.discard.pending().is_some() || self.upgrade.pending().is_some() {
+            return self.notify_error(ctx, tr("Answer the open question first, then drop the project again"));
+        }
+        let plugins = &self.plugins;
+        let found = dropped.iter().find_map(|f| openecraft_core::projects::dropped_project(f.path(), |name| plugins.importer_for(io::short_name(name)).is_some()).map(|p| (p, f.clone())));
+        let Some((path, file)) = found else {
+            let names: Vec<String> = dropped.iter().map(|f| io::short_name(&f.path().display().to_string()).to_string()).collect();
+            let browser = !openecraft_ui::io::has_file_system();
+            let text = match (names.len() > 1, browser) {
+                (false, false) => tr_fmt!("{} is not a project: drop a project file or folder to open it", names.join(", ")),
+                (true, false) => tr_fmt!("{} are not projects: drop a project file or folder to open one", names.join(", ")),
+                (false, true) => tr_fmt!("{} is not a project file: drop a project file (.oec, .oecz) to open it, a folder opens with File › Open", names.join(", ")),
+                (true, true) => tr_fmt!("{} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open", names.join(", ")),
+            };
+            return self.notify_error(ctx, text);
+        };
+        let project = match self.dropped_onto(window) {
+            Ok(project) => project,
+            // A window closed meanwhile: what was dropped onto it goes with it.
+            Err(false) => return,
+            Err(true) => return self.notify_error(ctx, tr("This window shows panes of several projects: drop the project onto the main window or onto the window of a project")),
+        };
+        // The project of the window it was dropped onto comes to the front: the question
+        // about unsaved changes and the project replaced are about it.
+        self.bring_to_front(project);
+        let viewport = window.map_or(egui::ViewportId::ROOT, crate::app::pane_windows_ui::viewport_id);
+        ctx.send_viewport_cmd_to(viewport, egui::ViewportCommand::Focus);
+        self.request_replace(ctx, Replace::Dropped(project, path.display().to_string(), file));
+    }
+
+    /// The project `project` in front, if it is open.
+    pub(super) fn bring_to_front(&mut self, project: u32) {
+        if self.session_of(project).is_some() {
+            self.projects.front = project;
+            self.activate(project);
+        }
+    }
+
+    /// The project a file dropped onto `window` (`None`: the main window) replaces: of the
+    /// main window the main project, of a window the project it shows. `Err(true)` for a
+    /// window of panes of several projects, `Err(false)` for a window that is gone.
+    fn dropped_onto(&self, window: Option<u32>) -> Result<u32, bool> {
+        let Some(id) = window else { return Ok(crate::projects::MAIN) };
+        let w = self.shell.windows.get(id).ok_or(false)?;
+        if let Some(p) = w.project() {
+            return Ok(p);
+        }
+        let shown: std::collections::BTreeSet<u32> = w.panes().into_iter().map(|p| self.projects.shown(&self.shell.windows, p)).collect();
+        match shown.len() {
+            1 => shown.into_iter().next().ok_or(true),
+            _ => Err(true),
+        }
+    }
+
     pub(super) fn poll_loaded(&mut self, ctx: &egui::Context) {
         let Some(loaded) = self.io.poll() else { return };
         match loaded.purpose {
-            Purpose::Project | Purpose::ProjectInWindow => {
+            Purpose::Project | Purpose::ProjectInWindow | Purpose::Dropped(_) => {
                 let mut loaded = loaded;
                 let new_window = loaded.purpose == Purpose::ProjectInWindow;
                 self.open_loaded_project(ctx, &mut loaded, new_window);
                 self.release_handles();
             }
+            // Asked for like a template of the library: name, creator, date and parameters.
             Purpose::ProjectTemplate => match io::read_project(&loaded.name, &loaded.bytes) {
-                Ok((t, _, _)) => {
-                    let prj = openecraft_core::project_templates::from_template(&t, tr("New project"), &openecraft_ui::io::today());
-                    self.replace_project(prj, None);
-                }
+                Ok((t, _, _)) => self.ask_start(t),
                 Err(e) => self.notify_failure(ctx, tr_fmt!("{} is not an OpenECraft project template.", io::short_name(&loaded.name)), e),
             },
             Purpose::Parts => self.import_parts(ctx, &loaded.name, &loaded.bytes),
@@ -839,6 +987,16 @@ impl App {
     /// A project file or archive replaces the open project; the file of another
     /// program an importer reads is imported.
     pub(super) fn open_loaded_project(&mut self, ctx: &egui::Context, loaded: &mut Loaded, new_window: bool) {
+        // A dropped project replaces the project of the window it landed on, also when an
+        // upgrade is agreed to later in the main window; only the load of the dropped file
+        // knows that project, so no other load (nor a failed read) takes it.
+        let target = match loaded.purpose {
+            Purpose::Dropped(p) if !new_window => self.session_of(p).is_some().then_some(p),
+            _ => None,
+        };
+        if let Some(p) = target {
+            self.bring_to_front(p);
+        }
         if self.plugins.importer_for(io::short_name(&loaded.name)).is_some() {
             return self.import_project(ctx, loaded);
         }
@@ -886,6 +1044,9 @@ impl App {
                 let file = (!is_archive).then(|| loaded.name.clone());
                 let (name, handle) = (loaded.name.clone(), loaded.handle);
                 let open = Box::new(move |app: &mut App, ctx: &egui::Context| {
+                    if let Some(p) = target {
+                        app.bring_to_front(p);
+                    }
                     app.opened = tracked;
                     if new_window {
                         app.open_project_window(prj, file);

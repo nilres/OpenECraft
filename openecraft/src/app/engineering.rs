@@ -816,7 +816,9 @@ impl App {
             });
         });
         if data != before {
-            plc::set_card(self.session.prj.legacy_mut(), &card, data);
+            if let Err(e) = openecraft_panes::app::plc_ui::open_card(&mut self.session, &card, data) {
+                self.notify_error(ctx, e);
+            }
         }
         for (point,address,symbolic,comment) in edits {
             if let Err(problem)=plc::edit_point(self.session.prj.legacy_mut(),&point,&address,&symbolic,&comment) {
