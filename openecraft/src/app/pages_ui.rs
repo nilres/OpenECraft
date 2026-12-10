@@ -20,14 +20,20 @@ impl App {
             pu.rename = pu.frame.clone();
         }
         let default = if prj.forms.default_frame.is_empty() { frame::DEFAULT.to_string() } else { prj.forms.default_frame.clone() };
-        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame);
+        // The project's own frame, editable while no standard shadows it.
+        let shadowed = prj.shadowed("plot_frame", &pu.frame).map(str::to_string);
+        let custom = prj.forms.frames.iter().position(|f| f.name == pu.frame).filter(|_| shadowed.is_none());
         let title_blocks = openecraft_core::forms::names(prj);
         ui.horizontal_wrapped(|ui| {
             ui.label(tr("Plot frame"));
             egui::ComboBox::from_id_salt("frame_sel").selected_text(frame::display_name(&pu.frame)).width(200.0).show_ui(ui, |ui| {
                 for n in &names {
-                    let tag = if frame::is_builtin(n) { tr("  (built-in)") } else { "" };
-                    if ui.selectable_label(&pu.frame == n, format!("{}{tag}", frame::display_name(n))).clicked() {
+                    let label = match prj.shadowed("plot_frame", n) {
+                        Some(standard) => tr_fmt!("{} (standard {})", frame::display_name(n), standard),
+                        None if frame::is_builtin(n) && prj.library_plot_frame(n).is_none() => tr_fmt!("{} (built-in)", frame::display_name(n)),
+                        None => frame::display_name(n),
+                    };
+                    if ui.selectable_label(&pu.frame == n, label).clicked() {
                         pu.frame = n.clone();
                         pu.rename = n.clone();
                     }
@@ -56,6 +62,9 @@ impl App {
             return;
         }
         ui.weak(tr_fmt!("Project default: {}", frame::display_name(&default)));
+        if let Some(standard) = &shadowed {
+            ui.weak(tr_fmt!("From the standard {}: copy it to change it", standard));
+        }
         ui.separator();
         let mut f = frame::find(prj, &pu.frame);
         let used = prj.pages.iter().enumerate().filter(|(i, _)| frame::page_frame_name(prj, *i) == pu.frame).count();
@@ -224,9 +233,14 @@ impl App {
                 ui.label("");
                 ui.end_row();
                 for t in page_templates::all(&self.session.prj) {
-                    let own = self.session.prj.page_templates.iter().any(|x| x.name == t.name);
+                    let standard = self.session.prj.shadowed("page_template", &t.name).map(str::to_string);
+                    let own = standard.is_none() && self.session.prj.page_templates.iter().any(|x| x.name == t.name);
                     let name = page_templates::display_name(&t.name);
-                    ui.label(if own { RichText::new(&name).strong() } else { RichText::new(tr_fmt!("{} (built-in)", name)) });
+                    ui.label(match &standard {
+                        Some(standard) => RichText::new(tr_fmt!("{} (standard {})", name, standard)),
+                        None if own => RichText::new(&name).strong(),
+                        None => RichText::new(tr_fmt!("{} (built-in)", name)),
+                    });
                     ui.label(t.kind.label());
                     ui.label(if t.frame.is_empty() { tr("(project default)").to_string() } else { frame::display_name(&t.frame) });
                     ui.label(&t.description);
@@ -287,17 +301,20 @@ impl App {
         let mut save = false;
         let mut cancel = false;
         let exists = self.session.prj.page_templates.iter().any(|t| t.name == name.trim());
+        let shadowed = self.session.prj.shadowed("page_template", name.trim()).map(str::to_string);
         window.open(&mut open).resizable(false).show(ctx, |ui| {
             ui.label(tr("The page type, plot frame, title block, structure, description and the whole content are saved."));
             ui.horizontal(|ui| {
                 ui.label(tr("Name"));
                 ui.text_edit_singleline(&mut name);
             });
-            if exists {
+            if let Some(standard) = &shadowed {
+                ui.colored_label(crate::style::lock(), tr_fmt!("The standard {} has a template of this name: choose another name", standard));
+            } else if exists {
                 ui.colored_label(crate::style::lock(), tr("A template of this name is replaced."));
             }
             ui.horizontal(|ui| {
-                save = ui.add_enabled(!name.trim().is_empty(), egui::Button::new(tr("Save"))).clicked();
+                save = ui.add_enabled(!name.trim().is_empty() && shadowed.is_none(), egui::Button::new(tr("Save"))).clicked();
                 cancel = ui.button(tr("Cancel")).clicked();
             });
         });

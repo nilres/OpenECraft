@@ -29,11 +29,13 @@
 //! project saved before.
 
 pub mod canonical;
+pub mod file_check;
 pub mod folder;
 pub mod graphics;
 pub mod library;
 pub mod merge;
 pub mod part_file;
+pub mod sections;
 pub mod stamps;
 
 pub use canonical::canonical;
@@ -87,7 +89,7 @@ pub const ALONE_ABOVE: usize = 64 * 1024;
 /// little at the limit.
 pub const BACK_BELOW: usize = 48 * 1024;
 
-const PAGES: &str = "pages";
+pub(crate) const PAGES: &str = "pages";
 /// The folder of the part files and the field that names them.
 pub(crate) const PARTS: &str = "data/parts";
 const PARTS_FOLDER: &str = "data/parts/";
@@ -184,10 +186,22 @@ fn same_fields(a: &Project, b: &Project) -> Vec<&'static str> {
 #[serde(default)]
 struct Index {
     layout: u32,
+    /// The version of the library files of a project folder ([`library::INDEX_LIBRARY`]); none in a
+    /// split project and in a folder before layout 11.
+    #[serde(skip_serializing_if = "is_zero")]
+    library: u32,
+    /// The keys of the items of a traced kind that a project folder holds as library files, by kind
+    /// (`library::Kind::traced`): the merge driver tells by them a branch that moved items out of
+    /// their record from one that removed them (`merge::lost_schemes`).
+    #[serde(skip_serializing_if = "BTreeMap::is_empty")]
+    filed: Filed,
     /// Page files in the order of the pages.
     pages: Vec<String>,
     project: Fields,
 }
+
+/// The keys of the items of a kind held as library files, by kind.
+pub(crate) type Filed = BTreeMap<String, BTreeSet<String>>;
 
 /// Calls `f` with the fields of the project that the index `content` holds and returns
 /// the index with them as `f` left them (`storage::library`: the ids and the layers of
@@ -196,6 +210,44 @@ pub(crate) fn edit_index<T>(content: &[u8], f: impl FnOnce(&mut BTreeMap<String,
     let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
     let out = f(&mut index.project)?;
     Ok((canonical(&index)?, out))
+}
+
+fn is_zero(n: &u32) -> bool {
+    *n == 0
+}
+
+/// What the index of a project folder names of its library files.
+#[derive(Default, Deserialize)]
+#[serde(default)]
+struct Named {
+    library: u32,
+    filed: Filed,
+}
+
+/// The version of the library files the index `content` names (none: 0).
+pub(crate) fn index_library(content: &[u8]) -> Result<u32, String> {
+    serde_json::from_slice::<Named>(content).map(|named| named.library).map_err(|e| e.to_string())
+}
+
+/// The index `content` naming the version `library` of the library files and the items `filed`,
+/// if it names others.
+pub(crate) fn index_with_library(content: &[u8], library: u32, filed: Filed) -> Result<Option<Vec<u8>>, String> {
+    let named: Named = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    if named.library == library && named.filed == filed {
+        return Ok(None);
+    }
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = library;
+    index.filed = filed;
+    canonical(&index).map(Some)
+}
+
+/// The index `content` without the version of the library files: it no longer claims that every
+/// record was written without the items of the library files (`library::restore`).
+pub(crate) fn index_unmarked(content: &[u8]) -> Result<Vec<u8>, String> {
+    let mut index: Index = serde_json::from_slice(content).map_err(|e| e.to_string())?;
+    index.library = 0;
+    canonical(&index)
 }
 
 /// The fields of the project that the index `content` holds, read without writing it again.
@@ -286,6 +338,11 @@ pub fn refuse_newer_index(index: Option<&[u8]>) -> Result<(), String> {
     head(index).map_or(Ok(()), |(_, format)| archive::refuse_newer(format))
 }
 
+/// The file format an index names (none: it cannot be read).
+pub fn index_format(index: &[u8]) -> Option<u32> {
+    head(Some(index)).map(|(_, format)| format)
+}
+
 /// The layout and the format an index names (none: it cannot be read).
 fn head(index: Option<&[u8]>) -> Option<(u32, u32)> {
     #[derive(Default, Deserialize)]
@@ -323,6 +380,12 @@ pub fn split_in(prj: &Project, present: Present) -> Result<Files, String> {
     split_since_in(prj, None, false, present).map(|(files, _)| files)
 }
 
+/// The files of the fields `only` of the project and of the index, without the pages and the
+/// other records: what [`split`] writes for them (`storage::library::items`).
+pub fn split_only(prj: &Project, only: &[&str]) -> Result<Files, String> {
+    crate::model::split_form(|| split_files(prj, None, &nothing_present, Some(only))).map(|(files, _)| files)
+}
+
 /// The project cannot be written as files (nothing is written then: an empty set
 /// of files would take the place of the project).
 fn unwritable(e: impl std::fmt::Display) -> String {
@@ -346,7 +409,7 @@ pub fn split_since_as(prj: &Project, last: Option<&Project>, upgrade: bool) -> R
 /// [`split_since_as`] for the store whose files `present` names.
 pub fn split_since_in(prj: &Project, last: Option<&Project>, upgrade: bool, present: Present) -> Result<(Files, Kept), String> {
     let last = last.filter(|_| !upgrade);
-    crate::model::split_form(|| split_files(prj, last, present)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
+    crate::model::split_form(|| split_files(prj, last, present, None)).map(|(files, kept)| (files, Kept { embedded: upgrade || kept.embedded, ..kept }))
 }
 
 /// The files of the project as layout 2 wrote them: one line each, the values at their
@@ -356,7 +419,7 @@ pub(crate) fn layout_2_files(prj: &Project) -> Files {
     fn line<T: Serialize + ?Sized>(value: &T) -> Vec<u8> {
         format!("{}\n", serde_json::to_string(value).unwrap()).into_bytes()
     }
-    let (mut spelled, _) = split_files(prj, None, &nothing_present).unwrap();
+    let (mut spelled, _) = split_files(prj, None, &nothing_present, None).unwrap();
     ungroup(&mut spelled);
     let rows = Rows::of_project(&prj.complete());
     let mut old = Files::new();
@@ -481,10 +544,14 @@ pub(crate) fn layout_3_files(prj: &Project) -> Files {
     files
 }
 
-fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Result<(Files, Kept), String> {
+/// With `only` the pages and the records of the fields not in `only` are left out.
+fn split_files(prj: &Project, last: Option<&Project>, present: Present, only: Option<&[&str]>) -> Result<(Files, Kept), String> {
     let completed = prj.complete();
     let prj = &*completed;
     let mut kept = Kept { embedded: last.is_some(), fields: last.map(|last| same_fields(prj, last)).unwrap_or_default(), ..Default::default() };
+    if let Some(only) = only {
+        kept.fields.extend(RULES.iter().map(|(field, _)| *field).filter(|field| !only.contains(field)));
+    }
     if let Some(last) = last.filter(|last| last.library_ids != prj.library_ids) {
         let other = library::fields_with_other_ids(&last.library_ids, &prj.library_ids);
         kept.fields.retain(|field| !other.contains(field));
@@ -507,7 +574,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
     let unchanged = |pg: &Page, was: &Page| pg == was && last_rows.as_ref().is_none_or(|last| rows.agree(last, pg));
     let mut project = structure_refs::store_form(&rows, || {
         with_writer(Box::new(move |doc| take_out(doc, &mut sink.borrow_mut())), || {
-            if own_pages {
+            if own_pages && only.is_none() {
                 for pg in &prj.pages {
                     let (name, drawn) = (format!("{PAGES}/{}.json", pg.id), graphics::path(pg.id));
                     let was = before.get(&pg.id);
@@ -539,7 +606,7 @@ fn split_files(prj: &Project, last: Option<&Project>, present: Present) -> Resul
                     index.pages.push(pg.id.to_string());
                 }
             }
-            let skip = |field: &str| (own_pages && field == PAGES) || kept.fields.contains(&field);
+            let skip = |field: &str| ((own_pages || only.is_some()) && field == PAGES) || kept.fields.contains(&field);
             prj.serialize(Capture { skip: &skip }).map_err(unwritable)
         })
     })?;
@@ -814,13 +881,12 @@ pub fn join(files: &Files) -> Result<(Project, Conversion), String> {
     let missing = Rc::new(RefCell::new(None::<String>));
     // The reader must own what it reads from: the files the project names are
     // encoded before, found by their names in the JSON files.
-    let named = format!("\"{FILE_REF}{EMBEDDED}");
     for (_, content) in files.iter().filter(|(name, _)| !name.starts_with(EMBEDDED)) {
         let Ok(text) = std::str::from_utf8(content) else { continue };
-        for (at, _) in text.match_indices(&named) {
-            let path = text[at + 1 + FILE_REF.len()..].split('"').next().unwrap_or_default();
-            if let Some(bytes) = files.get(path).filter(|_| !embedded.borrow().contains_key(path)) {
-                embedded.borrow_mut().insert(path.to_string(), base64_encode(bytes).into());
+        for name in embedded_refs(text) {
+            let path = format!("{EMBEDDED}{name}");
+            if let Some(bytes) = files.get(&path).filter(|_| !embedded.borrow().contains_key(&path)) {
+                embedded.borrow_mut().insert(path, base64_encode(bytes).into());
             }
         }
     }
@@ -945,7 +1011,9 @@ fn missing_file(path: &str) -> String {
 fn parse<'a, T: Deserialize<'a>>(files: &'a Files, path: &str) -> Result<T, String> {
     let bytes = files.get(path).ok_or_else(|| missing_file(path))?;
     serde_json::from_slice(bytes).map_err(|e| {
-        if conflict_markers(bytes) {
+        if conflict_markers(bytes) && merge::client_file(path) {
+            merge::client_conflict(path)
+        } else if conflict_markers(bytes) {
             tr_fmt!("{} holds an unresolved merge conflict of git: the file was merged as text. Take one version of the file (git checkout --ours or --theirs), then set up the merge driver for split projects (merge_project_file) before merging again", path)
         } else {
             tr_fmt!("Not a valid project file: {}", format!("{path}: {e}"))
@@ -955,8 +1023,22 @@ fn parse<'a, T: Deserialize<'a>>(files: &'a Files, path: &str) -> Result<T, Stri
 
 /// Git wrote both versions of a conflict into the file.
 fn conflict_markers(bytes: &[u8]) -> bool {
-    let mut lines = bytes.split(|b| *b == b'\n');
-    lines.any(|l| l.starts_with(b"<<<<<<< ")) && bytes.split(|b| *b == b'\n').any(|l| l.starts_with(b">>>>>>> "))
+    conflict_line(bytes).is_some()
+}
+
+/// The line (from 1) of the first mark git leaves where a merge kept both sides of a conflict:
+/// `<<<<<<<`, `|||||||` or `>>>>>>>` alone or before a space, or `=======` (the rule of the
+/// check of a project folder, `store::integrity`, which keeps a copy of it until its next change
+/// takes this one).
+pub fn conflict_line(bytes: &[u8]) -> Option<usize> {
+    let marker = |line: &[u8]| {
+        let mut line = line;
+        while let Some(rest) = line.strip_suffix(b"\r") {
+            line = rest;
+        }
+        line == b"=======" || [b"<<<<<<<", b"|||||||", b">>>>>>>"].iter().any(|m| line.strip_prefix(*m).is_some_and(|rest| rest.is_empty() || rest.starts_with(b" ")))
+    };
+    bytes.split(|b| *b == b'\n').position(marker).map(|at| at + 1)
 }
 
 fn raw<T: Serialize>(value: &T) -> Raw {
@@ -1424,6 +1506,38 @@ fn join_pages(files: &Files, order: &[String]) -> Result<Vec<Raw>, String> {
         pages.push(raw(&page));
     }
     Ok(pages)
+}
+
+/// Whether `name` (without `files/`) is the name [`embedded_path`] gives an embedded file:
+/// a SHA-256 hash in lowercase hex, a dot and an extension of 1 to 8 lowercase letters and
+/// digits. The open cache reads only these from `documents/`.
+pub fn is_embedded_name(name: &str) -> bool {
+    let Some((hash, ext)) = name.split_once('.') else { return false };
+    hash.len() == 64
+        && hash.bytes().all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
+        && (1..=8).contains(&ext.len())
+        && ext.bytes().all(|b| b.is_ascii_digit() || b.is_ascii_lowercase())
+}
+
+/// Whether `name` (without `files/`) can name a file of `documents/` at all: one plain
+/// component, no folder, `..`, drive or stream (`:`). Any version may have written such a
+/// name; [`is_embedded_name`] is the one this version gives.
+pub fn is_document_name(name: &str) -> bool {
+    let mut parts = std::path::Path::new(name).components();
+    !name.contains(['/', '\\', ':']) && matches!((parts.next(), parts.next()), (Some(std::path::Component::Normal(_)), None))
+}
+
+/// The embedded files (`files/<name>`, [`is_document_name`]) the JSON `content` names.
+pub fn named_embedded(content: &[u8]) -> BTreeSet<String> {
+    let Ok(text) = std::str::from_utf8(content) else { return BTreeSet::new() };
+    embedded_refs(text).into_iter().filter(|name| is_document_name(name)).map(|name| format!("{EMBEDDED}{name}")).collect()
+}
+
+/// The names (without `files/`) of the embedded files the JSON `text` names, as written:
+/// [`join`] takes any its files hold, a folder reads only [`is_document_name`] ones.
+fn embedded_refs(text: &str) -> Vec<&str> {
+    let named = format!("\"{FILE_REF}{EMBEDDED}");
+    text.match_indices(&named).map(|(at, _)| text[at + named.len()..].split('"').next().unwrap_or_default()).collect()
 }
 
 /// The hash and the path (`files/<hash>.<ext>`) of an embedded file.

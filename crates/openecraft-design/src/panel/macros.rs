@@ -87,11 +87,28 @@ pub fn builtin_macros(prj: &Project) -> Vec<PanelMacro> {
     ]
 }
 
-/// All macros: the project's own, then the built-in ones.
+/// All macros: the project's own and those of its standards, then the built-in ones.
 pub fn all_macros(prj: &Project) -> Vec<PanelMacro> {
-    let mut v = prj.layout.macros.clone();
+    let mut v: Vec<PanelMacro> = prj.resolved_items("macro", |s| s.macros, |m| &m.name).into_iter().cloned().collect();
     v.extend(builtin_macros(prj));
     v
+}
+
+/// Saves a macro of the project, replacing the one of its name; refused for one a standard
+/// shadows ([`Project::refuse_shadowed`]).
+pub fn save_macro(prj: &mut Project, m: PanelMacro) -> Result<(), String> {
+    prj.refuse_shadowed("macro", &m.name)?;
+    prj.layout.macros.retain(|x| x.name != m.name);
+    prj.layout.macros.push(m);
+    Ok(())
+}
+
+/// Removes the project's macro `name`; refused for one a standard shadows.
+pub fn remove_macro(prj: &mut Project, name: &str) -> Result<(), String> {
+    prj.refuse_shadowed("macro", name)?;
+    prj.layout.macros.retain(|m| m.name != name);
+    prj.drop_general_pin("macro", name);
+    Ok(())
 }
 
 /// The ids of the items of a group.

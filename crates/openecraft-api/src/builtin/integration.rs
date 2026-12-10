@@ -5,7 +5,7 @@
 
 use crate::params::{optional, param, Args, Kind};
 use crate::{Ctx, Info, Plugin, Registry};
-use super::{add_commands, add_ctx_commands, info, CtxSpec, Spec};
+use super::{add_ctx_commands, info, CtxSpec};
 use openecraft_integration::integration::{self, Profile, Unplaced};
 use openecraft_kicad::kicad;
 use openecraft_core::model::Project;
@@ -21,13 +21,14 @@ impl Plugin for Integration {
     }
 
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
-        add_commands(reg, COMMANDS)?;
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
 
-pub static COMMANDS: &[Spec] = &[
-    Spec {
+/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
+/// others change the project as typed ops.
+pub static CTX_COMMANDS: &[CtxSpec] = &[
+    CtxSpec {
         name: "import_kicad_board",
         help: tr_const!("Adds a board designed in KiCad as a device: a device box on a new schematic page with a connection point for every pin of its connectors (J1.1), named with the nets of the board, and a part for it"),
         params: &[
@@ -37,22 +38,17 @@ pub static COMMANDS: &[Spec] = &[
             optional("connectors", Kind::Str, tr_const!("References (J1) or reference prefixes (J) of the components whose pins become connection points, separated by commas (default: the connectors)")),
             optional("after", Kind::Str, tr_const!("Insert after this page (default: at the end)")),
         ],
-        run: import_kicad_board,
+        run: |c, a| c.edit(|prj| import_kicad_board(prj, a)),
     },
-    Spec {
+    CtxSpec {
         name: "import_kicad_symbols",
         help: tr_const!("Adds the symbols of a KiCad symbol library to the symbols of the project; symbols read before are replaced"),
         params: &[
             param("symbols", Kind::Str, tr_const!("KiCad symbol library: the content of a .kicad_sym")),
             optional("library", Kind::Str, tr_const!("Library the symbols are listed under (default: KiCad)")),
         ],
-        run: import_kicad_symbols,
+        run: |c, a| c.edit(|prj| import_kicad_symbols(prj, a)),
     },
-];
-
-/// The commands of the area, run through a [`Ctx`]: those that read take `ctx.project()`, the
-/// others change the project as typed ops.
-pub static CTX_COMMANDS: &[CtxSpec] = &[
     CtxSpec {
         name: "integration_status",
         help: tr_const!("Shows the data of the other systems stored in the project (part links, documents) and the exchange log"),

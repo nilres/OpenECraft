@@ -1,0 +1,44 @@
+plot_frame	A0 landscape	A0.landscape.1
+plot_frame	A1 landscape	A1.landscape.1
+plot_frame	A2 landscape	A2.landscape.1
+plot_frame	A3 landscape	A3.landscape.1
+plot_frame	A3 portrait	A3.portrait.1
+plot_frame	A4 landscape	A4.landscape.1
+plot_frame	A4 portrait	A4.portrait.1
+plot_frame	Letter landscape	Letter.landscape.1
+plot_frame	Tabloid landscape	Tabloid.landscape.1
+title_block	Standard	title_block.1
+title_block	Compact	title_block.2
+title_block	None	title_block.3
+page_template	Schematic	page_template.1
+page_template	Schematic A4 portrait	page_template.2
+page_template	Overview	page_template.3
+page_template	Graphics A4 portrait	page_template.4
+page_template	Cover sheet	page_template.5
+page_template	Document A4 portrait	page_template.6
+property_scheme	Description	property_scheme.1
+property_scheme	Description and part	property_scheme.2
+property_scheme	Part data	property_scheme.3
+property_scheme	Technical data	property_scheme.4
+property_scheme	Motor data	property_scheme.5
+property_scheme	Protection setting	property_scheme.6
+property_scheme	PLC data	property_scheme.7
+property_scheme	Terminal data	property_scheme.8
+letter_scheme	iec_81346_2009	letter_scheme.1
+letter_scheme	iec_81346_2009_two_letters	letter_scheme.2
+letter_scheme	iec_81346_2019	letter_scheme.3
+letter_scheme	din_40719	letter_scheme.4
+numbering_scheme	symbol	numbering_scheme.1
+numbering_scheme	function_definition	numbering_scheme.2
+numbering_scheme	part	numbering_scheme.3
+numbering_scheme	plot_frame	numbering_scheme.4
+numbering_scheme	report_form	numbering_scheme.5
+numbering_scheme	macro	numbering_scheme.6
+numbering_scheme	property	numbering_scheme.7
+numbering_scheme	title_block	numbering_scheme.8
+numbering_scheme	page_template	numbering_scheme.9
+numbering_scheme	report_scheme	numbering_scheme.10
+numbering_scheme	property_scheme	numbering_scheme.11
+numbering_scheme	letter_scheme	numbering_scheme.12
+numbering_scheme	numbering_scheme	numbering_scheme.13
+numbering_scheme	panel_macro	numbering_scheme.14

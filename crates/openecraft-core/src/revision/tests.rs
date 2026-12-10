@@ -212,6 +212,17 @@ fn released_demo() -> Project {
 }
 
 #[test]
+fn a_changed_reference_drawing_is_named_as_a_change_of_the_page() {
+    let mut prj = released_demo();
+    let id = prj.new_id();
+    prj.pages[1].graphics_mut().ref_drawings_mut().push(crate::model::RefDrawing { id, name: "xref".into(), ..Default::default() });
+    let changes = pending(&prj);
+    let page = changes.iter().find(|pc| pc.page_id == prj.pages[1].id).expect("the page is changed");
+    let details: Vec<&str> = page.changes.iter().filter(|c| c.what == "Page").flat_map(|c| c.details.iter().map(|d| d.field)).collect();
+    assert_eq!(details, ["Reference drawings"]);
+}
+
+#[test]
 fn the_next_revision_keeps_the_released_pages_and_unlocks_only_the_named_ones() {
     let mut prj = released_demo();
     let id = prj.pages[1].id;

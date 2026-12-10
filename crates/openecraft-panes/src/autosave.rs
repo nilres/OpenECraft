@@ -92,7 +92,17 @@ impl Autosave {
             }
         }
         if waiting && !self.awaiting_project && self.awaiting_parts.is_none() {
-            openecraft_core::parts::link_unassigned_plc_parts(session.prj.legacy_mut(), parts, None);
+            // An undo step only when a part gets linked, as before; nothing to link: nothing is written (an edit still
+            // open stays open).
+            let before: &openecraft_core::model::Project = &session.prj;
+            let mut linked = before.clone();
+            openecraft_core::parts::link_unassigned_plc_parts(&mut linked, parts, None);
+            if !openecraft_core::engine::diff(before, &linked).is_empty() {
+                let _ = crate::app::edit_copy(session, "link_unassigned_plc_parts", |prj| {
+                    openecraft_core::parts::link_unassigned_plc_parts(prj, parts, None);
+                    Ok(())
+                });
+            }
         }
         replaced
     }

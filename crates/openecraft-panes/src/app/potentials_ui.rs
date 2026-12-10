@@ -5,7 +5,8 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::tr;
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use super::{edit_copy, keep_refusal, show_refusal, stale_list};
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::potentials::{self, PotentialDef, PotentialKind, Preset, Source, WireProps};
 use egui::{Color32, RichText};
 use std::collections::HashMap;
@@ -85,26 +86,40 @@ pub struct Draft {
     pub wire_defaults: potentials::WireDefaults,
 }
 
+/// Where the pane keeps the reason of a refused click.
+pub const ERROR_KEY: &str = "potentials_error";
+
+/// A click of the pane that changes the list: one undo step each.
+pub enum Step {
+    /// A new potential, named after the number of the potentials.
+    Add,
+    /// Removes the potential of the row and the name; refused when the row holds another name now.
+    Remove(usize, String),
+    /// Replaces the definitions by a preset.
+    Preset(Preset),
+}
+
 /// Draws the pane; true when the potential overview report is asked for. The fields edit a copy that
-/// becomes one edit of the session when it changed.
+/// becomes an edit of the session while it is typed (one undo step when the typing ends); the clicks that
+/// change the list are steps of their own, a refused one shows its reason on top of the pane.
 pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
+    show_refusal(ui, ERROR_KEY);
     let mut wires: HashMap<&str, usize> = HashMap::new();
     for net in session.analysis.netlist.nets.iter().filter(|n| n.named) {
         *wires.entry(net.name.as_str()).or_default() += net.wires.len();
     }
-    let mut remove = None;
-    let mut preset = None;
+    let mut steps = Vec::new();
     let mut overview = false;
     let mut prj = Draft { potentials: session.prj.potentials.clone(), wire_colors: session.prj.wire_colors, wire_defaults: session.prj.wire_defaults.clone() };
     ui.scope(|ui| {
         ui.horizontal_wrapped(|ui| {
             if icons::text_button(ui, Icon::Plus, tr("New potential")).clicked() {
-                prj.potentials.push(PotentialDef { name: format!("P{}", prj.potentials.len() + 1), ..Default::default() });
+                steps.push(Step::Add);
             }
             ui.menu_button(tr("Load preset"), |ui| {
                 for p in Preset::ALL {
                     if ui.button(p.title()).clicked() {
-                        preset = Some(p);
+                        steps.push(Step::Preset(p));
                         ui.close();
                     }
                 }
@@ -137,7 +152,7 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
                     ui.add(egui::TextEdit::singleline(&mut d.description).desired_width(180.0));
                     ui.label(wires.get(d.name.as_str()).copied().unwrap_or(0).to_string());
                     if icons::button(ui, Icon::Delete, tr("Delete")).clicked() {
-                        remove = Some(i);
+                        steps.push(Step::Remove(i, d.name.clone()));
                     }
                     ui.end_row();
                 }
@@ -152,19 +167,54 @@ pub fn potentials_pane(session: &mut Session, ui: &mut egui::Ui) -> bool {
             ui.add(egui::TextEdit::singleline(&mut prj.wire_defaults.cross_section).hint_text(tr("e.g. 1.5 mm²")).desired_width(80.0));
         });
     });
-    let changed = prj.potentials != session.prj.potentials || prj.wire_colors != session.prj.wire_colors || prj.wire_defaults != session.prj.wire_defaults;
-    if changed || remove.is_some() || preset.is_some() {
-        session.edit(Origin::Editor, "edit_potentials", |p| {
-            p.potentials = prj.potentials;
-            p.wire_colors = prj.wire_colors;
-            p.wire_defaults = prj.wire_defaults;
-            if let Some(i) = remove {
-                p.potentials.remove(i);
-            }
-            if let Some(pr) = preset {
-                p.apply_preset(pr);
-            }
-        });
+    let writes = session.prj.writes();
+    let mut error = open_potentials(session, prj).err();
+    let acted = !steps.is_empty() || session.prj.writes() != writes;
+    for step in steps {
+        if let Err(e) = potentials_step(session, step) {
+            error = Some(e);
+        }
     }
+    keep_refusal(ui.ctx(), ERROR_KEY, error, acted);
     overview
+}
+
+/// The fields `after` instead of the project's, as an edit that stays open while the user types: one undo step at
+/// the commit after the gesture.
+pub fn open_potentials(session: &mut Session, after: Draft) -> Result<(), String> {
+    let prj = &session.prj;
+    let mut ops = Vec::new();
+    if after.potentials != prj.potentials {
+        ops.push(TypedOp::set_field(FieldValue::potentials(prj.potentials.clone()), FieldValue::potentials(after.potentials)));
+    }
+    if after.wire_colors != prj.wire_colors {
+        ops.push(TypedOp::set_field(FieldValue::wire_colors(prj.wire_colors), FieldValue::wire_colors(after.wire_colors)));
+    }
+    if after.wire_defaults != prj.wire_defaults {
+        ops.push(TypedOp::set_field(FieldValue::wire_defaults(prj.wire_defaults.clone()), FieldValue::wire_defaults(after.wire_defaults)));
+    }
+    if ops.is_empty() {
+        return Ok(());
+    }
+    session.apply_ops(ops.into_iter().map(Op::Typed).collect()).map_err(|e| e.to_string())
+}
+
+/// Runs the click `step` as one undo step (an edit still open is committed first); a refused one changes nothing.
+pub fn potentials_step(session: &mut Session, step: Step) -> Result<(), String> {
+    edit_copy(session, "edit_potentials", |prj| {
+        match step {
+            Step::Add => {
+                let name = format!("P{}", prj.potentials.len() + 1);
+                prj.potentials.push(PotentialDef { name, ..Default::default() });
+            }
+            Step::Remove(i, name) => {
+                if prj.potentials.get(i).is_none_or(|d| d.name != name) {
+                    return Err(stale_list().to_string());
+                }
+                prj.potentials.remove(i);
+            }
+            Step::Preset(preset) => prj.apply_preset(preset),
+        }
+        Ok(())
+    })
 }
