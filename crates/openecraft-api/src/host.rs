@@ -285,6 +285,17 @@ impl Plugins {
             }
         }
         let (result, ops, fixups) = run;
+        // A step that changes a protected object or device is taken back (roadmap 2.36).
+        let result = match result.map(|v| (v, openecraft_core::model::protection::refused(history.committed(), prj, &command.name))) {
+            Ok((_, Some(reason))) => {
+                if before.is_none() {
+                    let undo: Vec<_> = ops.iter().flatten().rev().map(openecraft_core::engine::Op::inverse).collect();
+                    prj.apply_step(&undo).map_err(|e| e.to_string())?;
+                }
+                Err(reason)
+            }
+            r => r.map(|(v, _)| v),
+        };
         let mut value = match result {
             Ok(v) => v,
             Err(e) => {

@@ -1621,8 +1621,8 @@ impl eframe::App for App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
-        for kept in std::mem::take(&mut self.session.structure_kept) {
-            self.notify_warning(&ctx, kept);
+        for note in self.session.take_notes() {
+            self.notify_warning(&ctx, note);
         }
         if let Some(e) = self.session.take_save_error() {
             self.notify_error(&ctx, tr_fmt!("The changes could not be saved: {}", e));

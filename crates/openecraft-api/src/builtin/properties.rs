@@ -170,6 +170,16 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |c, a| c.edit(|prj| freeze_property(prj, a)),
     },
     CtxSpec {
+        name: openecraft_core::model::protection::SET_PROTECTION,
+        help: tr_const!("Protects a page, a function or a device, or removes its protection: a protected object cannot be changed or deleted, a protected device keeps its parts and its functions"),
+        params: &[
+            param("object", Kind::Str, tr_const!("page:<name>, function:<id> or device:<tag>")),
+            optional("off", Kind::Bool, tr_const!("Remove the protection instead")),
+            optional("source", Kind::Str, tr_const!("manual (default) or automatic: an automatic change never removes a manual protection")),
+        ],
+        run: |c, a| c.edit(|prj| set_protection(prj, a)),
+    },
+    CtxSpec {
         name: "set_project_defaults",
         help: tr_const!("Sets property values for the whole project, below the function definition and the object's own value; an empty value removes it"),
         params: &[param("values", Kind::Object, tr_const!("Property keys and values, e.g. {\"device.rated_power\": \"5.5\"}"))],
@@ -553,6 +563,31 @@ fn freeze_property(prj: &mut Project, a: &Args) -> Result<Value, String> {
         frozen.insert(k.to_string(), Value::String(text));
     }
     Ok(json!({ "object": obj.title(prj), "values": frozen }))
+}
+
+fn set_protection(prj: &mut Project, a: &Args) -> Result<Value, String> {
+    use openecraft_core::model::protection::Source;
+    let source = match a.str("source").unwrap_or("manual") {
+        "manual" => Source::Manual,
+        "automatic" => Source::Automatic,
+        s => return Err(tr_fmt!("Unknown source {} (use manual or automatic)", s)),
+    };
+    let obj = Object::parse(prj, a.req("object"))?;
+    let (table, id) = match &obj {
+        Object::Page(id) | Object::Function(id) => (&mut prj.protection.objects, *id),
+        Object::Device(tag) => {
+            let id = *prj.names.get(tag.as_str()).ok_or_else(|| tr_fmt!("No such object: {}", a.req("object")))?;
+            (&mut prj.protection.devices, id)
+        }
+        _ => return Err(tr_fmt!("Only pages, functions and devices can be protected: {}", a.req("object"))),
+    };
+    if !a.flag("off") {
+        table.insert(id, source);
+    } else if source == Source::Manual || table.get(&id).is_none_or(|s| *s == source) {
+        table.remove(&id);
+    }
+    let protected = table.contains_key(&id);
+    Ok(json!({ "object": obj.title(prj), "protected": protected }))
 }
 
 fn set_project_defaults(prj: &mut Project, a: &Args) -> Result<Value, String> {

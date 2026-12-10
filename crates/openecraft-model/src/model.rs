@@ -47,6 +47,7 @@ pub mod review;
 pub mod inspection;
 pub mod revision;
 pub mod released;
+pub mod protection;
 pub mod compare;
 pub mod properties;
 pub mod prop_value;
@@ -252,6 +253,9 @@ pub struct Project {
     /// Checks switched off, message levels and accepted messages of the project check.
     #[serde(skip_serializing_if = "checks::CheckSettings::is_default")]
     pub check_settings: checks::CheckSettings,
+    /// Protected objects and devices (roadmap 2.36).
+    #[serde(skip_serializing_if = "protection::Protections::is_empty")]
+    pub protection: protection::Protections,
     /// Links to ERP, PDM, PLM, ECAD, MCAD, procurement and wiring machines.
     #[serde(skip_serializing_if = "integration::Integration::is_empty")]
     pub integration: integration::Integration,
@@ -306,7 +310,7 @@ impl Project {
     /// A copy without its pages, for the queries of the analysis that hold the pages apart.
     /// Lists every field, so a new one is a compile error here until it is copied.
     pub fn without_pages(&self) -> Project {
-        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
+        let Project { format, info, pages: _, sections, parts, import_sources, devices, layout, cables, wire_numbering, potentials, wire_defaults, wire_colors, wire_settings, strips, plugs, plc_cards, plc, revisions, harnesses, symbols, forms, report_blocks, configuration, template, marking, fluid, pct_loops, languages, wiring_marks, mounting_marks, preplanning, structures, page_templates, layers, default_layers, plot_table, workflow, baselines, review, inspection, electrical, grid, property_db, accept_properties_from_macros, field, subprojects, model_options, xref, check_settings, protection, integration, clients, names, stored_names: _, library_ids, standards, property_rows, simulation, next_id, client, id_floor, symbol_cache, extra } = self;
         Project {
             format: *format,
             info: info.clone(),
@@ -358,6 +362,7 @@ impl Project {
             model_options: model_options.clone(),
             xref: xref.clone(),
             check_settings: check_settings.clone(),
+            protection: protection.clone(),
             simulation: simulation.clone(),
             integration: integration.clone(),
             clients: clients.clone(),
@@ -426,6 +431,7 @@ impl Default for Project {
             subprojects: Default::default(),
             model_options: Default::default(),
             check_settings: Default::default(),
+            protection: protection::Protections::default(),
             xref: Default::default(),
             accept_properties_from_macros: Default::default(),
             integration: Default::default(),

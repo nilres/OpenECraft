@@ -550,6 +550,7 @@ fn the_property_commands_make_typed_steps_that_undo() {
     c.step("reset_property", json!({ "object": "device:-M1", "keys": "user.customer_code" }));
     c.step("define_property", json!({ "key": "user.label", "name": "Label", "class": "device", "format": "\"K:\" & user.customer_code" }));
     c.step("freeze_property", json!({ "object": "device:-M1", "keys": "user.label" }));
+    c.step("set_protection", json!({ "object": "device:-M1" }));
     c.step("remove_property_definition", json!({ "key": "user.customer_code" }));
     c.step("define_replacement_table", json!({ "name": "colours", "entries": { "PE": "green-yellow" } }));
     c.step("remove_replacement_table", json!({ "name": "colours" }));
@@ -643,4 +644,34 @@ fn ids_that_repeat_are_refused_without_a_change_until_they_are_repaired() {
         let id = prj.pages[0].symbols[0].id;
         assert!(matches!(txn(&prj, "place_property", json!({ "id": id, "key": "device.rated_power" })), (Ok(()), false, 1)));
     }
+}
+
+#[test]
+fn protected_pages_functions_and_devices_refuse_changes_until_their_protection_is_removed() {
+    let (p, prj) = crate::builtin::step_testing::setup();
+    let mut work = prj.clone();
+    let mut h = openecraft_core::history::History::new(&work);
+    let go = |work: &mut Project, h: &mut openecraft_core::history::History, name: &str, args: Value| {
+        p.run_txn(p.command(name).unwrap(), h, work, openecraft_core::engine::Origin::Cli, true, args.as_object().unwrap())
+    };
+    let page = prj.pages.last().unwrap().name.clone();
+    assert_eq!(go(&mut work, &mut h, "set_protection", json!({"object": format!("page:{page}")})).unwrap().0["protected"], true);
+    let protected = work.clone();
+    let refused = go(&mut work, &mut h, "delete_page", json!({"page": page})).unwrap_err();
+    assert!(refused.contains("protected"), "{refused}");
+    assert_eq!(work, protected);
+    go(&mut work, &mut h, "set_protection", json!({"object": format!("page:{page}"), "off": true})).unwrap();
+    go(&mut work, &mut h, "delete_page", json!({"page": page})).unwrap();
+
+    // A device: its functions stay, an automatic change does not lift the user's protection.
+    let (pg, s) = work.pages.iter().find_map(|pg| pg.symbols.iter().find(|s| s.device.id().is_some()).map(|s| (pg.name.clone(), s.clone()))).unwrap();
+    let tag = work.names.tag_of(s.device.id().unwrap()).unwrap().to_string();
+    go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}")})).unwrap();
+    let kept = go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "off": true, "source": "automatic"})).unwrap();
+    assert_eq!(kept.0["protected"], true);
+    let before = work.clone();
+    assert!(go(&mut work, &mut h, "delete_items", json!({"page": pg, "ids": [s.id]})).is_err());
+    assert!(go(&mut work, &mut h, "delete_device", json!({"tag": tag})).is_err());
+    assert_eq!(work, before);
+    assert!(go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "source": "by_rule"})).is_err());
 }

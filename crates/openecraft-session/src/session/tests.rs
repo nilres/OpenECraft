@@ -2358,3 +2358,20 @@ fn a_review_value_changed_and_back_in_one_gesture_is_no_step_with_a_position_tha
     assert_eq!(s.history.rev, rev);
     assert!(!s.dirty());
 }
+
+#[test]
+fn an_edit_of_a_protected_page_is_taken_back_with_its_reason() {
+    use openecraft_core::model::protection::Source;
+    let mut prj = openecraft_core::sample::demo_project();
+    let id = prj.pages[0].id;
+    prj.protection.objects.insert(id, Source::Manual);
+    let mut s = Session::new(prj, None);
+    let before = s.prj.pages[0].clone();
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    assert!(s.commit(true));
+    assert_eq!(s.prj.pages[0], before);
+    assert_eq!(std::mem::take(&mut s.refused).len(), 1);
+    assert!(!s.history.can_undo(), "no step was made");
+    s.prj.legacy_mut().pages[1].name.push_str(" (edited)");
+    assert!(s.commit(true) && s.refused.is_empty());
+}

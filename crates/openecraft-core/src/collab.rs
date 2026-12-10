@@ -953,6 +953,7 @@ fn with_data(out: &mut Project, src: &Project) {
         model_options,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -1021,6 +1022,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.property_rows = property_rows.clone();
     out.extra = extra.clone();
     out.check_settings = check_settings.clone();
+    out.protection = protection.clone();
     out.simulation = simulation.clone();
     out.xref = xref.clone();
     out.mounting_marks = mounting_marks.clone();
@@ -1078,6 +1080,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         format: _,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -1144,6 +1147,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *extra == b.extra
         && *standards == b.standards
         && *check_settings == b.check_settings
+        && *protection == b.protection
         && *simulation == b.simulation
         && *xref == b.xref
         && *mounting_marks == b.mounting_marks

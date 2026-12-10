@@ -189,6 +189,8 @@ pub struct Session {
     /// Devices that could not follow the structure box they were moved into (see
     /// `openecraft_core::structure_boxes::follow`), to be shown once.
     pub structure_kept: Vec<String>,
+    /// Edits taken back because they changed a protected object or device (roadmap 2.36), to be shown once.
+    pub refused: Vec<String>,
     /// The device probed in the views (schematic, layout, 3D, bill of materials, PLC).
     pub probe: openecraft_core::cross_select::probe::Probe,
 }
@@ -338,6 +340,7 @@ impl Session {
             parts_index: None,
             parts_narrowing: None,
             structure_kept: Vec::new(),
+            refused: Vec::new(),
             probe: Default::default(),
         }
     }
@@ -820,6 +823,13 @@ impl Session {
         Ok(value)
     }
 
+    /// The warnings to show once: devices kept out of structure boxes, edits of protected objects taken back.
+    pub fn take_notes(&mut self) -> Vec<String> {
+        let mut notes = std::mem::take(&mut self.structure_kept);
+        notes.append(&mut self.refused);
+        notes
+    }
+
     /// Makes the finished edits one undo step (`can_commit` is false while the user
     /// is still dragging or typing).
     /// Returns whether a change was committed (the shell shows it at once). Devices
@@ -863,6 +873,14 @@ impl Session {
             openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
             prj.sync_device_ids();
+        }
+        if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
+            self.open.clear();
+            self.history.drop_uncommitted(&mut self.prj.project);
+            self.committed_writes = self.prj.writes();
+            self.committed_legacy = self.prj.legacy_writes();
+            self.refused.push(reason);
+            return true;
         }
         let changed = if !self.open.is_empty() {
             let ops = std::mem::take(&mut self.open);

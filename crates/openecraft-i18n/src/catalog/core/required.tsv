@@ -37,6 +37,7 @@ A device box needs a width and a height of at least one grid step (4 mm)	Eine Ge
 A device name names row {}, which the file lacks	Ein Betriebsmittelname nennt die Zeile {}, die in der Datei fehlt	Un nom d'appareil désigne la ligne {}, que le fichier n'a pas	Un nombre de aparato nombra la fila {}, que falta en el archivo
 A device tag must not be empty	Ein Betriebsmittelkennzeichen darf nicht leer sein	Un repère d'appareil ne doit pas être vide	Una designación de dispositivo no debe estar vacía
 A fax image of the PDF file cannot be read	Ein Faxbild der PDF-Datei kann nicht gelesen werden	Une image fax du fichier PDF ne peut pas être lue	No se puede leer una imagen de fax del archivo PDF
+A function of {}	Eine Funktion von {}	Une fonction de {}	Una función de {}
 A global replacement table has no next level to fall back to	Eine globale Ersetzungstabelle hat keine nächste Ebene, auf die sie zurückfallen könnte	Une table de remplacement globale n'a pas de niveau suivant vers lequel se replier	Una tabla de sustitución global no tiene un nivel siguiente al que recurrir
 A harness or a cable accessory shows a tag other than the name of its device	Ein Kabelbaum oder ein Kabelzubehör zeigt ein anderes Kennzeichen als der Name seines Betriebsmittels	Un faisceau ou un accessoire de câble affiche un repère autre que le nom de son appareil	Un mazo o un accesorio de cable muestra una designación distinta del nombre de su aparato
 A layer needs a name	Eine Ebene braucht einen Namen	Un calque doit avoir un nom	Una capa necesita un nombre
@@ -549,6 +550,7 @@ Device tag {} must not contain blanks or the separators ; | , :	Betriebsmittelke
 Device tag {} must start with -, =, + or #	Betriebsmittelkennzeichen {} muss mit -, =, + oder # beginnen	Le repère {} doit commencer par -, =, + ou #	La designación {} debe empezar por -, =, + o #
 Device {} already exists	Betriebsmittel {} existiert bereits	L'appareil {} existe déjà	El equipo {} ya existe
 Device {} does not exist	Betriebsmittel {} existiert nicht	L'appareil {} n'existe pas	El equipo {} no existe
+Device {} is protected: its parts cannot be changed and its functions cannot be deleted	Betriebsmittel {} ist geschützt: Seine Artikel können nicht geändert und seine Funktionen nicht gelöscht werden	L'appareil {} est protégé : ses articles ne peuvent pas être modifiés ni ses fonctions supprimées	El equipo {} está protegido: sus artículos no se pueden cambiar ni sus funciones borrar
 Devices and connection points	Geräte und Anschlüsse	Appareils et points de connexion	Dispositivos y puntos de conexión
 Devices should have a part (IEC 60204-1, 17.2: parts list)	Betriebsmittel sollten einen Artikel haben (IEC 60204-1, 17.2: Stückliste)	Les appareils devraient avoir un article (IEC 60204-1, 17.2 : liste des pièces)	Los equipos deberían tener un artículo (IEC 60204-1, 17.2: lista de piezas)
 Devices without power loss	Betriebsmittel ohne Verlustleistung	Appareils sans puissance dissipée	Equipos sin potencia disipada
@@ -1366,7 +1368,6 @@ No routed wire, cable or tube {}	Keine verlegte Leitung, kein verlegtes Kabel un
 No segment template named {}	Keine Segmentvorlage namens {}	Aucun modèle de segment nommé {}	No hay ninguna plantilla de segmento llamada {}
 No subproject {}	Kein Teilprojekt {}	Aucun sous-projet {}	No hay ningún subproyecto {}
 No such inner wall	Keine solche Innenwand	Aucun mur intérieur de ce type	No existe esa pared interior
-No such object: {}	Kein solches Objekt: {}	Objet inexistant : {}	No existe el objeto: {}
 No such page or level	Keine solche Seite oder keine solche Etage	Page ou niveau introuvable	No existe esa página o nivel
 No such reference drawing on the page	Keine solche Referenzzeichnung auf der Seite	Aucun dessin de référence de ce type sur la page	No existe ese dibujo de referencia en la página
 No surge arrester in the main supply ({})	Kein Überspannungsableiter in der Hauptstromversorgung ({})	Pas de parafoudre dans l'alimentation principale ({})	Ningún descargador de sobretensiones en la alimentación principal ({})
@@ -1439,6 +1440,7 @@ Number of symbols	Anzahl Symbole	Nombre de symboles	Número de símbolos
 Numbers (0, 1, 2)	Zahlen (0, 1, 2)	Nombres (0, 1, 2)	Números (0, 1, 2)
 Numbers (1, 2, 3)	Zahlen (1, 2, 3)	Chiffres (1, 2, 3)	Números (1, 2, 3)
 OK, Not OK or Not applicable	OK, Nicht OK oder Entfällt	OK, Non conforme ou Sans objet	OK, No conforme o No aplicable
+Object {}	Objekt {}	Objet {}	Objeto {}
 Objects are copied onto a schematic, overview or graphics page only; page {} is none of them	Objekte werden nur auf eine Schaltplan-, Übersichts- oder Grafikseite kopiert; Seite {} ist keine davon	Les objets ne sont copiés que sur une page de schéma, de vue d'ensemble ou graphique ; la page {} n'en est pas une	Los objetos solo se copian en una página de esquema, de vista general o gráfica; la página {} no es ninguna de ellas
 Ohm	Ohm	Ohm	Ohmio
 Ohmmeter	Widerstandsmesser	Ohmmètre	Óhmetro
@@ -1452,6 +1454,7 @@ One-way flow control valve	Drosselrückschlagventil	Réducteur de débit unidire
 Only another enclosure can be bayed there	Dort kann nur ein anderes Gehäuse angereiht werden	Seule une autre enveloppe peut y être juxtaposée	Solo se puede alinear allí otra envolvente
 Only revisions that are not released can be submitted	Nur nicht freigegebene Revisionen können eingereicht werden	Seules les révisions non diffusées peuvent être soumises	Solo se pueden enviar revisiones no liberadas
 Only symbols of the symbol library can be scaled	Nur Symbole der Symbolbibliothek können skaliert werden	Seuls les symboles de la bibliothèque de symboles peuvent être mis à l'échelle	Solo se pueden escalar los símbolos de la biblioteca de símbolos
+Only the command {} changes what is protected	Nur der Befehl {} ändert, was geschützt ist	Seule la commande {} modifie ce qui est protégé	Solo el comando {} cambia lo que está protegido
 Only the last name of {} may have an index	Nur der letzte Name von {} darf einen Index haben	Seul le dernier nom de {} peut avoir un indice	Solo el último nombre de {} puede tener un índice
 Only {}	Nur {}	Seulement {}	Solo {}
 Open	Offen	Ouvert	Pendiente
@@ -2880,6 +2883,7 @@ yellow	gelb	jaune	amarillo
 {} is on page {}, which is released: renaming it would change the page	{} liegt auf Seite {}, die freigegeben ist: Umbenennen würde die Seite ändern	{} se trouve sur la page {}, qui est validée : le renommer modifierait la page	{} está en la página {}, que está liberada: renombrarlo cambiaría la página
 {} is placed at the missing node {}	{} ist am fehlenden Knoten {} platziert	{} est placé au nœud manquant {}	{} está colocado en el nodo inexistente {}
 {} is planned twice ({} and {})	{} ist doppelt geplant ({} und {})	{} est planifié deux fois ({} et {})	{} está planificado dos veces ({} y {})
+{} is protected: remove its protection to change or delete it	{} ist geschützt: Heben Sie den Schutz auf, um es zu ändern oder zu löschen	{} est protégé : retirez sa protection pour le modifier ou le supprimer	{} está protegido: quite su protección para cambiarlo o borrarlo
 {} is selective to {} only up to {} A (short-circuit current {} A)	{} ist zu {} nur bis {} A selektiv (Kurzschlussstrom {} A)	{} n'est sélectif avec {} que jusqu'à {} A (courant de court-circuit {} A)	{} es selectivo con {} solo hasta {} A (corriente de cortocircuito {} A)
 {} is too large for an address	{} ist für eine Adresse zu groß	{} est trop grand pour une adresse	{} es demasiado grande para una dirección
 {} is used already	{} ist schon vergeben	{} est déjà utilisé	{} ya está en uso
