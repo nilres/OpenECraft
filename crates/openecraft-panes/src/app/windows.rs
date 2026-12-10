@@ -636,12 +636,20 @@ pub fn open_page(session: &mut Session, page: PageAt, before: &PageFields, after
     }
     let pi = page.find(&session.prj)?;
     fits(session)?;
-    // The ops of the page alone, found on projects of that page: the project is not copied.
     let was = session.prj.pages[pi].clone();
     let mut now = was.clone();
     after.put_changed(before, &mut now);
-    let one = |pg: Page| Project { pages: vec![pg], ..Project::default() };
-    let ops = openecraft_core::engine::ctx::page_set_ops(&one(was), &one(now), &[page.id]).ok_or_else(|| tr_fmt!("No page with id {}", page.id))?;
+    let ops = if session.prj.pages.iter().filter(|p| p.id == page.id).count() > 1 {
+        // Old files repeat page ids: an op by id would land on the first page that holds it, so the project is
+        // compared, which sets the pages whole where ids repeat.
+        let mut next = Project::clone(&session.prj);
+        next.pages[pi] = now;
+        openecraft_core::engine::diff(&session.prj, &next)
+    } else {
+        // The ops of the page alone, found on projects of that page: the project is not copied.
+        let one = |pg: Page| Project { pages: vec![pg], ..Project::default() };
+        openecraft_core::engine::ctx::page_set_ops(&one(was), &one(now), &[page.id]).ok_or_else(|| tr_fmt!("No page with id {}", page.id))?
+    };
     if ops.is_empty() {
         return Ok(());
     }

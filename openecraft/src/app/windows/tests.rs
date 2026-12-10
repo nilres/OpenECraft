@@ -334,6 +334,28 @@ fn typing_in_the_page_properties_is_one_undo_step_and_keeps_what_was_not_typed()
     assert!(!session.has_open_ops());
 }
 
+#[test]
+fn typing_on_a_page_whose_id_another_page_repeats_changes_that_page_alone() {
+    // Old files repeat page ids: the second page of the id is typed on, the first one has the same description.
+    let mut prj = rich_project(false);
+    prj.pages[2].id = prj.pages[1].id;
+    prj.pages[1].description.clear();
+    prj.pages[2].description.clear();
+    let mut session = Session::new(prj, None);
+    let page = PageAt::of(&session.prj, 2);
+    let (prj_before, rev) = (project(&session), session.history.rev);
+    for text in ["M", "Mo", "Motor"] {
+        let before = PageFields::of(&session.prj.pages[2]);
+        let after = PageFields { description: text.into(), ..before.clone() };
+        open_page(&mut session, page, &before, &after).unwrap();
+    }
+    assert!(session.commit(true));
+    assert_eq!(session.history.rev, rev + 1, "one undo step");
+    assert_eq!((session.prj.pages[1].description.as_str(), session.prj.pages[2].description.as_str()), ("", "Motor"));
+    session.undo();
+    assert_eq!(project(&session), prj_before);
+}
+
 /// A session of the rich project whose report page is the first page of a report block.
 fn block_page() -> (Session, PageAt) {
     let mut session = Session::new(rich_project(false), None);
