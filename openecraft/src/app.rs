@@ -1095,8 +1095,9 @@ impl App {
     /// In the browser the checks of the project run in the worker of the page
     /// ([`openecraft_ui::io::JobWorker`]), so that the page goes on while they run and
     /// Cancel stops them at once; without a worker (or once it failed) and where the
-    /// checks run on threads they run as before.
-    fn check_elsewhere(&mut self) {
+    /// checks run on threads they run as before ([`App::checks_beside`], first).
+    fn check_elsewhere(&mut self, ctx: &egui::Context) {
+        self.checks_beside(ctx);
         let Some(worker) = &mut self.job_worker else { return };
         if worker.failed() || self.session.has_runner() {
             self.session.check_elsewhere(false);
@@ -1577,8 +1578,7 @@ impl eframe::App for App {
         // progress (mouse down, text field focused, drag) it is rebuilt every frame.
         let editing = self.input_busy(&ctx) || windows_were_busy;
         self.route_elsewhere();
-        self.checks_beside(&ctx);
-        self.check_elsewhere();
+        self.check_elsewhere(&ctx);
         self.session.refresh(&self.plugins, editing);
         self.simulation_frame(&ctx);
         // The routes searched in the background show as soon as they are ready.
