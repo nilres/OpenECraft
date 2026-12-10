@@ -11,7 +11,8 @@ use crate::ext::{Report, Slice};
 use crate::index::Index;
 use crate::model::forms::Forms;
 use crate::model::project_template::TemplateDefinition;
-use crate::model::{Layout, Page, Project, Section};
+use crate::model::standards::Standards;
+use crate::model::{Layout, Page, Project, ProjectInfo, Section};
 use crate::netlist::{Connection, Netlist};
 use crate::parts::Part;
 use crate::production::Ends;
@@ -25,7 +26,7 @@ use std::sync::{Arc, Mutex};
 /// [`crate::ext::Declared::areas`]).
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 pub enum Area {
-    /// The panel layout (`Project::layout`).
+    /// The panel layout (`Project::layout`), with the standards its macros resolve through (`Project::standards`).
     Layout,
     /// The parts of the project (`Project::parts`).
     Parts,
@@ -46,10 +47,12 @@ pub enum Area {
     Index,
     /// `Analysis::ends`: the wires ending at each connection point.
     Ends,
-    /// The title blocks and report forms (`Project::forms`), not part of [`Area::Rest`].
+    /// The title blocks, plot frames and report forms (`Project::forms`) with the standards the plot frames resolve through, not part of [`Area::Rest`].
     Forms,
     /// The project template: its parameters and formulas (`Project::template`), not part of [`Area::Rest`].
     Template,
+    /// The project information (`Project::info`), not part of [`Area::Rest`]: a property can show it through its format.
+    Info,
 }
 
 /// The pages and the sections, one input.
@@ -133,21 +136,23 @@ impl<'a> Reader<'a> {
     }
 
     /// A project that has only the project `areas` ([`Area::Layout`], [`Area::Parts`], [`Area::Pages`],
-    /// [`Area::Rest`], [`Area::Forms`] and [`Area::Template`]): a report or check cannot read more than it
+    /// [`Area::Rest`], [`Area::Forms`], [`Area::Template`] and [`Area::Info`]): a report or check cannot read more than it
     /// declared, the rest is empty. [`Area::Rest`] has of the forms only the plot frames and the default frame:
     /// one that reads the title blocks, the report forms or the parameters of the template declares
-    /// [`Area::Forms`] or [`Area::Template`]. The areas of the analysis are read by [`Reader::netlist`],
-    /// [`Reader::open`], [`Reader::connections`], [`Reader::index`] and [`Reader::ends`].
+    /// [`Area::Forms`] or [`Area::Template`], one that reads the project information [`Area::Info`]. The areas of
+    /// the analysis are read by [`Reader::netlist`], [`Reader::open`], [`Reader::connections`], [`Reader::index`]
+    /// and [`Reader::ends`].
     pub fn view(&self, areas: &[Area]) -> Project {
         areas.iter().for_each(|a| self.read(*a));
         let mut view = if areas.contains(&Area::Rest) { rest(self.prj) } else { Project::default() };
         for a in areas {
             match a {
-                Area::Layout => view.layout = self.prj.layout.clone(),
+                Area::Layout => (view.layout, view.standards) = (self.prj.layout.clone(), self.prj.standards.clone()),
                 Area::Parts => view.parts = self.prj.parts.clone(),
                 Area::Pages => (view.pages, view.sections) = (self.prj.pages.clone(), self.prj.sections.clone()),
-                Area::Forms => view.forms = self.prj.forms.clone(),
+                Area::Forms => (view.forms, view.standards) = (self.prj.forms.clone(), self.prj.standards.clone()),
                 Area::Template => view.template = self.prj.template.clone(),
+                Area::Info => view.info = self.prj.info.clone(),
                 Area::Rest | Area::Netlist | Area::Open | Area::Connections | Area::Index | Area::Ends => {}
             }
         }
@@ -235,7 +240,9 @@ fn report(db: &Db, name: String) -> Result<Table, Error> {
 /// The copies of what the declared reports or checks read, as they were last compared.
 #[derive(Clone, Default)]
 struct Copies {
-    layout: Option<Arc<Layout>>,
+    // The macros of the layout and the plot frames of the forms resolve through the standards
+    // (`Project::resolve_with`): they are compared with them.
+    layout: Option<Arc<(Layout, Standards)>>,
     parts: Option<Arc<Vec<Part>>>,
     pages: Option<Arc<Pages>>,
     rest: Option<Arc<Project>>,
@@ -244,8 +251,9 @@ struct Copies {
     connections: Option<Arc<Vec<Connection>>>,
     index: Option<Arc<Index>>,
     ends: Option<Arc<Ends>>,
-    forms: Option<Arc<Forms>>,
+    forms: Option<Arc<(Forms, Standards)>>,
     template: Option<Arc<TemplateDefinition>>,
+    info: Option<Arc<ProjectInfo>>,
 }
 
 /// Takes a new copy when `same` says the held one is not what the project has now; true when it did.
@@ -255,6 +263,18 @@ fn keep<V>(held: &mut Option<Arc<V>>, same: impl FnOnce(&V) -> bool, now: impl F
     }
     *held = Some(Arc::new(now()));
     true
+}
+
+/// Like [`keep`] for an area the analysis holds in an `Arc` it keeps while the area stays equal: the same `Arc` is
+/// the same area, without a comparison; an equal one is taken without a copy, so the next comparison is by pointer.
+fn keep_shared<V: PartialEq>(held: &mut Option<Arc<V>>, now: &Arc<V>) -> bool {
+    let changed = match held {
+        Some(h) if Arc::ptr_eq(h, now) => return false,
+        Some(h) => **h != **now,
+        None => true,
+    };
+    *held = Some(now.clone());
+    changed
 }
 
 /// The areas of a project and its analysis as inputs of a query database: each area is the input
@@ -279,7 +299,7 @@ impl Areas {
                 continue;
             }
             let new = match area {
-                Area::Layout => keep(&mut c.layout, |l| *l == prj.layout, || prj.layout.clone()),
+                Area::Layout => keep(&mut c.layout, |(l, s)| *l == prj.layout && *s == prj.standards, || (prj.layout.clone(), prj.standards.clone())),
                 Area::Parts => keep(&mut c.parts, |p| *p == prj.parts, || prj.parts.clone()),
                 Area::Pages => keep(&mut c.pages, |(p, s)| *p == prj.pages && *s == prj.sections, || (prj.pages.clone(), prj.sections.clone())),
                 Area::Rest => {
@@ -287,13 +307,14 @@ impl Areas {
                     let same = c.rest.as_deref() == Some(&now);
                     keep(&mut c.rest, |_| same, || now)
                 }
-                Area::Forms => keep(&mut c.forms, |f| *f == prj.forms, || prj.forms.clone()),
+                Area::Forms => keep(&mut c.forms, |(f, s)| *f == prj.forms && *s == prj.standards, || (prj.forms.clone(), prj.standards.clone())),
                 Area::Template => keep(&mut c.template, |t| *t == prj.template, || prj.template.clone()),
                 Area::Netlist => keep(&mut c.netlist, |v| *v == an.netlist, || an.netlist.clone()),
                 Area::Open => keep(&mut c.open, |v| *v == an.open, || an.open.clone()),
-                Area::Connections => keep(&mut c.connections, |v| *v == an.connections, || an.connections.clone()),
+                Area::Connections => keep_shared(&mut c.connections, &an.connections),
                 Area::Index => keep(&mut c.index, |v| *v == an.index, || an.index.clone()),
                 Area::Ends => keep(&mut c.ends, |v| *v == an.ends, || an.ends.clone()),
+                Area::Info => keep(&mut c.info, |i| *i == prj.info, || prj.info.clone()),
             };
             if new {
                 *self.numbers.entry(*area).or_default() += 1;

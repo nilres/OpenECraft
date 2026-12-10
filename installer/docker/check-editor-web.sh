@@ -4,11 +4,15 @@
 # the worker, the routings of the examples, the legal notice of the operator and the
 # public address from the environment; used by the CI workflows (ci.yml, docker-web.yml).
 #
-#   bash installer/docker/check-editor-web.sh [image] [port]
+#   bash installer/docker/check-editor-web.sh [image] [port] [build ID]
+#
+# The build ID (else OPENECRAFT_BUILD_ID, as CI sets it) must be the one the WebAssembly
+# was built with (crates/openecraft-core/src/store/cache.rs, `build_id`).
 set -euo pipefail
 
 image=${1:-openecraft-web:ci}
 port=${2:-8080}
+build_id=${3:-${OPENECRAFT_BUILD_ID:-}}
 name=openecraft-web-check
 work=$(mktemp -d)
 trap 'docker rm -f "$name" > /dev/null 2>&1 || true; rm -rf "$work"' EXIT
@@ -62,6 +66,13 @@ curl -fsS -o "$work/wasm.gz" -D "$work/headers.txt" -H 'Accept-Encoding: gzip' "
 grep -qi '^content-encoding: gzip' "$work/headers.txt"
 grep -qi '^cache-control: .*immutable' "$work/headers.txt"
 gzip -t "$work/wasm.gz"
+# The build ID the page was built with (Help > About shows it).
+if [ -n "$build_id" ]; then
+  gzip -dc "$work/wasm.gz" > "$work/page.wasm"
+  grep -aqF "$build_id" "$work/page.wasm" || { echo "$wasm was not built with the build ID $build_id" >&2; exit 1; }
+else
+  echo "no build ID given: the build ID of $wasm is not checked"
+fi
 curl -fsS -o "$work/wasm.br" -D "$work/headers.txt" -H 'Accept-Encoding: gzip, deflate, br, zstd' "http://127.0.0.1:$port/$wasm"
 grep -qi '^content-encoding: br' "$work/headers.txt"
 grep -qi '^content-type: application/wasm' "$work/headers.txt"

@@ -6,7 +6,7 @@
 //! (`openecraft_core::inspection`); edits change the project (undo as usual).
 
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use super::edit_copy;
 use egui::collapsing_header::CollapsingState;
 use egui::{Color32, RichText, TextEdit};
 use openecraft_core::inspection::{self as insp, Field, HeaderField, Report, SourceField, Verdict};
@@ -101,14 +101,14 @@ pub fn inspection_pane(session: &mut Session, st: &mut InspectionUi, user: &str,
     });
     apply_inspection(session, st, user, changes, &report);
     let excel = excel.then(|| {
-        let name: String = session.prj.info.name.chars().map(|c| if c.is_alphanumeric() || c == '-' { c } else { '_' }).collect();
-        (format!("{}-inspection.xlsx", if name.is_empty() { "project" } else { &name }), insp::workbook(&report))
+        (format!("{}-inspection.xlsx", openecraft_core::projects::file_stem(&session.prj.info.name)), insp::workbook(&report))
     });
     InspectionOut { jump, reports, excel }
 }
 
-/// Takes the changes over into the project; a new circuit gets who tests, the date
-/// and the test voltage of the standard with its first value.
+/// Takes the changes over into the project, each as one undo step; a new circuit gets who tests, the date
+/// and the test voltage of the standard with its first value. A change that is refused changes nothing and gives
+/// its reason in `st.error` (the others go on).
 pub fn apply_inspection(session: &mut Session, st: &mut InspectionUi, user: &str, changes: Vec<Change>, report: &Report) {
     if changes.is_empty() {
         return;
@@ -117,39 +117,44 @@ pub fn apply_inspection(session: &mut Session, st: &mut InspectionUi, user: &str
         let h = &session.prj.inspection.header;
         if h.inspector.trim().is_empty() { user.to_string() } else { h.inspector.clone() }
     };
-    let result = session.edit(Origin::Editor, "edit_inspection", |prj| {
-        let mut result = Ok(());
-        for change in changes {
-            let done = match change {
-                Change::Header(key, value) => insp::set_header(prj, &key, &value),
-                Change::Source(device, field, value) => insp::set_source(prj, &device, field, &value),
-                Change::Circuit(circuit, field, value) => {
-                    let new = prj.inspection.result(&circuit).is_none();
-                    let done = insp::set(prj, &circuit, field, &value);
-                    if new && matches!(done, Ok(true)) {
-                        let today = openecraft_ui::io::today();
-                        let voltage = report.insulation_voltage.round().to_string();
-                        for (f, v) in [(Field::Tester, who.as_str()), (Field::Date, today.as_str()), (Field::InsulationVoltage, voltage.as_str())] {
-                            if f != field && f.get(prj.inspection.result(&circuit).unwrap_or(&Default::default())).is_empty() && !v.is_empty() {
-                                let _ = insp::set(prj, &circuit, f, v);
-                            }
+    let mut result = Ok(());
+    for change in changes {
+        if let Err(e) = inspection_step(session, report, &who, change) {
+            result = Err(e);
+        }
+    }
+    st.error = result.err();
+}
+
+/// Runs one change as one undo step (an edit still open is committed first). A refused value or a signature
+/// without an inspector (`who`) gives the reason and changes nothing. The circuits and sources are those of the
+/// report drawn in the same frame, nothing writes in between, so no row can be stale here.
+pub fn inspection_step(session: &mut Session, report: &Report, who: &str, change: Change) -> Result<(), String> {
+    edit_copy(session, "edit_inspection", |prj| {
+        match change {
+            Change::Header(key, value) => insp::set_header(prj, &key, &value).map(|_| ()),
+            Change::Source(device, field, value) => insp::set_source(prj, &device, field, &value).map(|_| ()),
+            Change::Circuit(circuit, field, value) => {
+                let new = prj.inspection.result(&circuit).is_none();
+                let done = insp::set(prj, &circuit, field, &value);
+                if new && matches!(done, Ok(true)) {
+                    let today = openecraft_ui::io::today();
+                    let voltage = report.insulation_voltage.round().to_string();
+                    for (f, v) in [(Field::Tester, who), (Field::Date, today.as_str()), (Field::InsulationVoltage, voltage.as_str())] {
+                        if f != field && f.get(prj.inspection.result(&circuit).unwrap_or(&Default::default())).is_empty() && !v.is_empty() {
+                            let _ = insp::set(prj, &circuit, f, v);
                         }
                     }
-                    done
                 }
-                Change::Sign if who.trim().is_empty() => Err(tr("Name the inspector in the report data first.").to_string()),
-                Change::Sign => {
-                    let today = openecraft_ui::io::today();
-                    insp::set_header_all(prj, [("signed_by", who.as_str()), ("signed_on", today.as_str())])
-                }
-            };
-            if let Err(e) = done {
-                result = Err(e);
+                done.map(|_| ())
+            }
+            Change::Sign if who.trim().is_empty() => Err(tr("Name the inspector in the report data first.").to_string()),
+            Change::Sign => {
+                let today = openecraft_ui::io::today();
+                insp::set_header_all(prj, [("signed_by", who), ("signed_on", today.as_str())]).map(|_| ())
             }
         }
-        result
-    });
-    st.error = result.err();
+    })
 }
 
 pub fn verdict_color(ui: &egui::Ui, v: Verdict) -> Color32 {
@@ -477,3 +482,6 @@ pub fn circuit_card(ui: &mut egui::Ui, st: &mut InspectionUi, c: &insp::Circuit,
 pub fn translated(en: &str) -> String {
     openecraft_i18n::translation(en, openecraft_i18n::lang()).map_or_else(|| en.to_string(), str::to_string)
 }
+
+#[cfg(test)]
+mod tests;

@@ -91,6 +91,35 @@ que uno esté dentro del otro, y los dispositivos dentro de un recuadro cuyo
 identificador tiene otro valor para un aspecto que el recuadro fija.
 Comandos `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+Las **regiones** hacen lo mismo con un contorno de cualquier forma: un polígono de al
+menos tres esquinas que no se cruza a sí mismo. Un dispositivo cuya función principal
+está dentro toma los aspectos que da la región, como en un recuadro de estructura;
+regiones y recuadros se anidan según su geometría, gana el más interior (de dos del
+mismo tamaño la región; de dos regiones la añadida primero, de dos recuadros el añadido
+después), y mover un dispositivo dentro o fuera de una región lo renombra en el mismo
+paso de deshacer. Una región también da valores de propiedades: una propiedad de usuario
+de dispositivos, funciones, bornes o puntos de conexión de PLC que permite un valor por
+objeto, definida con `inherit_from_region` toma, para un objeto sin valor propio, el
+valor de la región más interior a su alrededor que tenga uno (las propiedades muestran
+*De una región que lo contiene*); estos valores no se guardan en los objetos, sino que
+se deducen de dónde están. Las regiones se copian, se pegan y se guardan en macros y
+plantillas de página con sus dispositivos. Una región tiene un tipo, el `kind` dado a
+`add_region` (`structure_box` por defecto); por ahora el tipo solo agrupa las regiones
+para la comprobación de solapes, y cada tipo da identificadores de estructura como un
+recuadro de estructura. La comprobación *Identificadores de estructura* notifica los
+contornos que no son una región (menos de tres o más de 1000 esquinas, una esquina que
+no es un número o está a más de 1000000 mm del origen, sin superficie, lados que se
+cruzan, se tocan o se superponen); las regiones que se solapan sin que una esté dentro
+de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una misma
+propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
+mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
+distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
+para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
+punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
+selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
+`list_regions`, `get_regions_at`.
+
 **Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de
 estructura pueden llevar una asignación funcional (`==`), un lugar de instalación
 (`++`), otro aspecto (`#`) y un producto de nivel superior (`-`), en el orden de un
@@ -520,6 +549,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `save_project_template`, `delete_project_template` y los comandos `get_template`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` y `set_page --condition`.
+
+**Crear, abrir y copiar proyectos:** un proyecto creado a partir de una plantilla pide su
+nombre, su creador y su fecha, rellenados con el creador de la plantilla (si no, el
+nombre del usuario) y la fecha de hoy; en blanco, el nombre es *Nuevo proyecto* (o el que
+calcula una plantilla con parámetros), el creador el de la plantilla y la fecha la de
+hoy; las plantillas usadas últimamente van primero. Un archivo o una carpeta de proyecto
+que se suelta sobre una ventana sustituye el proyecto de esa ventana. En el navegador
+solo se pueden soltar archivos (una carpeta se abre con *Archivo › Abrir*), y *Guardar*
+vuelve a descargar un proyecto soltado en lugar de escribir el archivo. En Linux, soltar
+requiere X11 o XWayland hasta que la biblioteca de ventanas lo admita en Wayland: inicie
+el programa sin `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`), el Flatpak con
+`flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
+*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
+dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
+Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto
+completo, el proyecto completo sin informes, solo los datos de cabecera (propiedades,
+ajustes, formularios, símbolos y artículos, una página vacía) o los datos de cabecera y
+páginas interactivas (sin páginas de informe, patrones de taladrado ni vistas del modelo).
+Una copia que deja fuera páginas de un subproyecto ya no es un subproyecto. La copia de
+una carpeta de proyecto conserva sus modelos (y la del proyecto completo, su historial).
+La base de datos de proyectos copia del mismo modo los proyectos seleccionados en una
+carpeta; línea de comandos: `copy_project`. Un nombre de proyecto puede contener
+cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los caracteres que
+rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
+comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
+de esos caracteres. No se sobrescribe nada.
 
 ## Almacenamiento
 

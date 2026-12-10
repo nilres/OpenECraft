@@ -1902,3 +1902,20 @@ fn a_tag_block_moved_off_its_usual_side_keeps_clear_of_the_card_tag() {
     assert!(!block.overlaps(&card_tag), "{block:?} {card_tag:?}");
     assert!(block.max.y < 95.5, "above the point: {block:?}");
 }
+
+#[test]
+fn a_dash_dot_edge_takes_bounded_strokes_however_long_it_is() {
+    use crate::model::region::Region;
+    let count = |x: f32| {
+        let mut draw = Rec::default();
+        let r = Region { polygon: vec![p(0.0, 0.0), p(x, 0.0), p(x, x), p(0.0, x)], ..Default::default() };
+        draw_region(&mut draw, &r, Ink::Line);
+        draw.lines.len()
+    };
+    // A 100 mm edge is dashed: 11 patterns of a dash and a dot and the start of a 12th.
+    assert!((4 * 2 * 11..=4 * 2 * 12).contains(&count(100.0)), "{}", count(100.0));
+    // Long edges stay within the most patterns; far beyond (a file written without the limit of
+    // an outline) each edge is one solid stroke.
+    assert!(count(1.0e5) <= 4 * 2 * 20_000);
+    assert_eq!(count(2.0e8), 4);
+}

@@ -267,3 +267,165 @@ fn device_box_tags_typed_inside_a_box_take_its_structure() {
     let outside = add_box(&mut prj, 0, p(20.0, 20.0), p(60.0, 44.0), "-A2", "").unwrap();
     assert_eq!(tag(&prj, outside), "=SYS+CAB1-A2");
 }
+
+fn region(prj: &mut Project, poly: &[(f32, f32)], kind: &str, structure: &str) -> u64 {
+    let id = prj.new_id();
+    let polygon = poly.iter().map(|(x, y)| p(*x, *y)).collect();
+    prj.pages[0].regions.push(Region { id, kind: kind.into(), polygon, assigns: Dt::parse_structure(structure), ..Default::default() });
+    id
+}
+
+fn messages(prj: &Project) -> Vec<String> {
+    problems(prj).iter().map(|i| i.message().to_string()).collect()
+}
+
+#[test]
+fn regions_of_other_kinds_and_boxes_that_overlap_with_one_aspect_are_reported() {
+    let mut prj = project();
+    // A device box region and a structure box region giving one aspect, half on top of each
+    // other along shared edge lines.
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "device_box", "=A1");
+    region(&mut prj, &[(50.0, 300.0), (150.0, 300.0), (150.0, 380.0), (50.0, 380.0)], "", "=A2");
+    assert_eq!(messages(&prj).len(), 1, "{:?}", messages(&prj));
+    // A region crossing the structure box +FIELD and giving a location too.
+    region(&mut prj, &[(150.0, 50.0), (250.0, 50.0), (250.0, 150.0), (150.0, 150.0)], "mounting_panel", "+CAB2");
+    let found = messages(&prj);
+    assert!(found.iter().any(|m| m.contains("+CAB2") && m.contains("+FIELD")), "{found:?}");
+    // A region of another kind giving another aspect does not compete.
+    let mut prj = project();
+    region(&mut prj, &[(150.0, 50.0), (250.0, 50.0), (250.0, 150.0), (150.0, 150.0)], "mounting_panel", "=A3");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+}
+
+#[test]
+fn the_warning_names_the_giver_that_sets_the_differing_aspect() {
+    let mut prj = project();
+    // A region with values only inside the box +FIELD.
+    let id = region(&mut prj, &[(120.0, 120.0), (180.0, 120.0), (180.0, 180.0), (120.0, 180.0)], "", "");
+    prj.pages[0].regions[0].name = "Zone A".into();
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "A".into());
+    sym(&mut prj, "no", 150.0, 150.0, "=SYS+OTHER-K1");
+    assert_eq!(messages(&prj), ["=SYS+OTHER-K1 is inside the structure box +FIELD but has another structure"]);
+    prj.pages[0].regions.retain(|r| r.id != id);
+    region(&mut prj, &[(120.0, 120.0), (180.0, 120.0), (180.0, 180.0), (120.0, 180.0)], "", "+YARD");
+    assert_eq!(messages(&prj), ["=SYS+OTHER-K1 is inside the region +YARD but has another structure"]);
+}
+
+#[test]
+fn a_device_on_the_common_edge_of_two_regions_is_reported() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "", "+Z1");
+    region(&mut prj, &[(100.0, 300.0), (200.0, 300.0), (200.0, 380.0), (100.0, 380.0)], "", "+Z2");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    // The lower id wins: the first region.
+    sym(&mut prj, "no", 100.0, 340.0, "=SYS+Z1-K1");
+    let found = messages(&prj);
+    assert_eq!(found, ["=SYS+Z1-K1 lies on the common edge of the regions +Z1 and +Z2, which give it different values"]);
+}
+
+#[test]
+fn select_all_moves_regions_and_page_macros_keep_them() {
+    let mut prj = project();
+    let r = region(&mut prj, &[(300.0, 300.0), (400.0, 300.0), (350.0, 380.0)], "", "+YARD");
+    let coil = sym(&mut prj, "coil", 350.0, 330.0, "=SYS+YARD-K1");
+    let all: BTreeSet<u64> = crate::ops::all_ids(&prj.pages[0]).into_iter().collect();
+    assert!(all.contains(&r));
+    assert_eq!(crate::ops::item_bounds(&prj.symbol_table(), &prj.pages[0], r).map(|b| b.min), Some(p(300.0, 300.0)));
+    let before = prj.clone();
+    crate::ops::translate(&mut prj.pages[0], &all, &[], p(100.0, 0.0));
+    assert!(follow(&mut prj, &before).is_empty());
+    assert_eq!(prj.pages[0].regions[0].polygon[0], p(400.0, 300.0));
+    assert_eq!(tag(&prj, coil), "=SYS+YARD-K1");
+    // A page macro keeps the region; pasted, it gets a new id.
+    let m = crate::macros::from_page(&prj.pages[0], "page");
+    assert_eq!(m.clip.regions.len(), 1);
+    assert!(!crate::ops::Clip { regions: m.clip.regions.clone(), ..Default::default() }.is_empty());
+    let mut target = Project::default();
+    let ids = crate::ops::paste(&mut target, 0, &m.clip, m.clip.bounds().min);
+    let pasted = &target.pages[0].regions;
+    assert_eq!(pasted.len(), 1);
+    assert!(ids.contains(&pasted[0].id));
+    assert_eq!(pasted[0].assigns.location, "YARD");
+    // Deleting the selection deletes it.
+    crate::ops::delete(&mut prj.pages[0], &all);
+    assert!(prj.pages[0].regions.is_empty());
+}
+
+#[test]
+fn a_crossing_window_selects_a_region_only_across_its_outline() {
+    let mut prj = project();
+    // An L with the bottom right cut away, and a structure box.
+    let r = region(&mut prj, &[(100.0, 100.0), (200.0, 100.0), (200.0, 150.0), (150.0, 150.0), (150.0, 200.0), (100.0, 200.0)], "", "+YARD");
+    let pg = &prj.pages[0];
+    let w = |x0: f32, y0: f32, x1: f32, y1: f32| R { min: p(x0, y0), max: p(x1, y1) };
+    // Inside: its devices, not the region.
+    assert!(window_passes_over(pg, r, w(110.0, 110.0, 130.0, 130.0), true));
+    // In the cut-away corner: within the bounds only.
+    assert!(window_passes_over(pg, r, w(170.0, 170.0, 190.0, 190.0), true));
+    // Across the outline.
+    assert!(!window_passes_over(pg, r, w(140.0, 90.0, 160.0, 110.0), true));
+    assert!(!window_passes_over(pg, r, w(90.0, 90.0, 110.0, 110.0), true));
+    // A window that encloses it (not crossing) is not left out here either.
+    assert!(!window_passes_over(pg, r, w(50.0, 50.0, 250.0, 250.0), false));
+}
+
+#[test]
+fn a_macro_with_a_region_brings_the_definitions_of_its_values() {
+    use crate::properties::{self, PropDef};
+    let mut prj = project();
+    properties::define(&mut prj, PropDef { key: "user.zone".into(), name: "Zone".into(), class: crate::properties::ObjectClass::Function, inherit_from_region: true, ..Default::default() }).unwrap();
+    let r = region(&mut prj, &[(100.0, 100.0), (200.0, 100.0), (200.0, 200.0)], "", "");
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "Z1".into());
+    let m = crate::macros::capture(&prj, 0, Some(&BTreeSet::from([r])), "zone").unwrap();
+    assert!(m.properties.iter().any(|d| d.key == "user.zone" && d.inherit_from_region));
+    let mut target = Project::default();
+    crate::macros::import_properties(&mut target, &m, false);
+    assert!(properties::def(&target, "user.zone").is_some_and(|d| d.inherit_from_region));
+}
+
+#[test]
+fn regions_side_by_side_that_give_different_aspects_or_keys_do_not_clash() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "device_box", "=A1");
+    region(&mut prj, &[(100.0, 300.0), (200.0, 300.0), (200.0, 380.0), (100.0, 380.0)], "mounting_panel", "+L1");
+    sym(&mut prj, "no", 100.0, 340.0, "=A1+L1-K1");
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    // Different keys do not clash either; one key with two values does.
+    prj.pages[0].regions[0].values.insert("user.zone".into(), "Z".into());
+    prj.pages[0].regions[1].values.insert("user.hall".into(), "H".into());
+    assert!(problems(&prj).is_empty(), "{:?}", messages(&prj));
+    prj.pages[0].regions[1].values.insert("user.zone".into(), "Y".into());
+    assert_eq!(messages(&prj).len(), 1, "{:?}", messages(&prj));
+}
+
+#[test]
+fn each_fault_of_an_outline_has_its_own_message() {
+    let mut prj = project();
+    region(&mut prj, &[(0.0, 300.0), (10.0, 300.0)], "", "+A");
+    region(&mut prj, &[(0.0, 300.0), (20.0, 310.0), (20.0, 300.0), (0.0, 320.0)], "", "+B");
+    region(&mut prj, &[(0.0, 300.0), (2.0e8, 300.0), (2.0e8, 310.0)], "", "+C");
+    let found = messages(&prj);
+    assert!(found.contains(&"Region +A on page 1 has fewer than 3 corners".to_string()), "{found:?}");
+    assert!(found.contains(&"The outline of region +B on page 1 crosses itself".to_string()), "{found:?}");
+    assert!(found.contains(&"Region +C on page 1 has a corner more than 1000000 mm from the origin".to_string()), "{found:?}");
+    // The template is kept, the arguments hold no translated text.
+    let issue = problems(&prj).into_iter().find(|i| i.message().contains("+A")).unwrap();
+    assert!(issue.args().iter().all(|a| a == "+A" || a == "1"), "{:?}", issue.args());
+}
+
+#[test]
+fn regions_of_one_name_and_boxes_without_identifiers_are_told_apart() {
+    let mut prj = project();
+    let a = region(&mut prj, &[(0.0, 300.0), (100.0, 300.0), (100.0, 380.0), (0.0, 380.0)], "", "");
+    let b = region(&mut prj, &[(50.0, 300.0), (150.0, 300.0), (150.0, 380.0), (50.0, 380.0)], "", "");
+    for r in &mut prj.pages[0].regions {
+        r.name = "Field".into();
+    }
+    let found = messages(&prj);
+    assert_eq!(found, ["Regions Field [1, 301] and Field [51, 301] on page 1 overlap without one lying inside the other"], "{a} {b}");
+    // Without a name or identifiers: where the label is, never the hidden id.
+    for r in &mut prj.pages[0].regions {
+        r.name.clear();
+    }
+    assert_eq!(messages(&prj), ["Regions [1, 301] and [51, 301] on page 1 overlap without one lying inside the other"]);
+}

@@ -719,6 +719,7 @@ fn the_order_of_the_chain_is_fixed_in_code() {
     assert_eq!(pos(Level::Own), 0);
     assert_eq!(pos(Level::Default), CHAIN.len() - 1);
     assert!(pos(Level::Device) < pos(Level::Symbol) && pos(Level::Symbol) < pos(Level::Part) && pos(Level::Part) < pos(Level::Page));
+    assert!(pos(Level::Device) < pos(Level::Region) && pos(Level::Region) < pos(Level::Symbol), "a region is placed by the user on the page: before the symbol and the part");
     assert!(pos(Level::Page) < pos(Level::Project) && pos(Level::Project) + 1 == pos(Level::Outer), "the project default sits just above the levels of this computer");
     assert_eq!(pos(Level::Outer) + 1, pos(Level::Default), "the levels of this computer sit just above the definition default");
 }

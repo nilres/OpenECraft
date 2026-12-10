@@ -63,10 +63,20 @@ pub fn names() -> impl Iterator<Item = &'static str> {
 /// Tools of this crate that only read (the project, files, the parts server, the
 /// vault) and whose name does not start with `list_` or `get_`. A tool that can write
 /// a file (`report`, `table_get`) is not one of them.
-const READ: &[&str] = &["project_info", "show_file", "find_device", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
+const READ: &[&str] = &["project_info", "check_files", "show_file", "find_device", "template_values", "archive_info", "enclosure_systems", "integration_connectors", "parts_search", "parts_history", "parts_catalogs", "parts_users", "parts_get", "vault_browse", "vault_items", "simulation_step", "stop_simulation"];
 
 /// Tools outside the areas `parts_…` and `vault_…` that ask the parts server.
 const SERVER: &[&str] = &["assign_part"];
+
+/// Runs `f` on a copy of the open project and makes what it changed one undo step named `command`
+/// ([`Session::edit_typed`]); a failure changes nothing.
+pub fn edit_copy<R>(s: &mut Session, command: &str, f: impl FnOnce(&mut openecraft_core::model::Project) -> Result<R, String>) -> Result<R, String> {
+    s.edit_typed(command, |prj| {
+        let mut next = prj.clone();
+        let r = f(&mut next)?;
+        Ok((next, r))
+    })
+}
 
 pub fn find(name: &str) -> Option<&'static Tool> {
     all().find(|t| t.name == name)
@@ -147,7 +157,7 @@ impl Entry {
         match self {
             Entry::Tool(t) => t.needs_project,
             Entry::Output(t) => t.needs_project,
-            Entry::Plugin(_) => true,
+            Entry::Plugin(c) => c.needs_project,
         }
     }
 }
@@ -171,16 +181,14 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     let entry = entry.into();
     let values = &openecraft_api::builtin::current_names(entry.name(), values);
     params::check(entry.params(), values)?;
+    session.take_warnings();
     let before = match &entry {
         Entry::Tool(t) if t.needs_project => Some(session.project()?.clone()),
         _ => None,
     };
     let result = match &entry {
         Entry::Tool(t) => (t.run)(session, &Args(values)),
-        Entry::Output(t) => {
-            let (plugins, prj) = session.plugins_and_project();
-            (t.run)(plugins, prj, &Args(values), &mut output::Disk)
-        }
+        Entry::Output(t) => session.run_output(t, &Args(values), &mut output::Disk),
         // A transaction of the history: undone together with the fixups after it.
         Entry::Plugin(c) => session.run_command(c, values),
     };
@@ -188,12 +196,11 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     if let (Err(_), Some(prj)) = (&result, before) {
         session.restore(prj);
     }
-    if let (Ok(_), Entry::Plugin(_)) = (&result, &entry) {
-        session.follow_report_blocks()?;
-    }
     session.commit();
-    // A change of a project folder that may not be written yet is no silent loss.
-    match (result, session.unwritten()) {
+    // A change of a project folder that may not be written yet is no silent loss, nor is a change that could not be
+    // recorded after a file was written or report pages that could not follow.
+    let warnings: Vec<String> = session.take_warnings().into_iter().chain(session.unwritten()).collect();
+    match (result, (!warnings.is_empty()).then(|| warnings.join("\n"))) {
         (Ok(Value::Object(mut out)), Some(warning)) => {
             out.insert("warning".into(), warning.into());
             Ok(Value::Object(out))

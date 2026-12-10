@@ -17,6 +17,24 @@ fn cable_rename_is_available_through_the_registry_and_rejects_duplicates() {
 }
 
 #[test]
+fn cable_rename_by_id_reaches_the_second_of_two_cables_that_share_a_tag() {
+    use openecraft_core::model::Cable;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.cables = vec![Cable { id: 10, tag: "-W1".into(), ..Default::default() }, Cable { id: 11, tag: "-W1".into(), ..Default::default() }];
+    let before = prj.clone();
+    // The id must carry the tag given.
+    for id in [12, 10] {
+        let tag = if id == 10 { "-W5" } else { "-W1" };
+        assert!(run(&mut s, "rename_cable", json!({"cable":tag,"tag":"-W2","id":id})).is_err());
+    }
+    assert_eq!(s.project_mut().unwrap(), &before);
+    run(&mut s, "rename_cable", json!({"cable":"-W1","tag":"-W2","id":11})).unwrap();
+    let tags: Vec<&str> = s.project_mut().unwrap().cables.iter().map(|c| c.tag.as_str()).collect();
+    assert_eq!(tags, ["-W1", "-W2"]);
+}
+
+#[test]
 fn live_function_references_are_read_only_and_queryable_through_the_registry() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
@@ -599,9 +617,9 @@ fn property_values_bounds_and_offsets_that_are_no_finite_number_are_refused() {
         assert!(run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": bad })).is_err(), "{bad}");
     }
     let before = s.project().unwrap().clone();
-    // The error names the range of an offset, not the lower end of the f32 range.
+    // The error names the value too large for an offset, not the lower end of the f32 range (`common::num_in`, #607).
     let err = run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e39 })).unwrap_err();
-    assert!(err.contains("dx must be between -1000000 and 1000000"), "{err}");
+    assert!(err.contains("dx: 1e+39 is too large"), "{err}");
     assert!(run(&mut s, "arrange_symbol_text", json!({ "id": id, "target": "pin_labels", "settings": { "dy": -1e39 } })).is_err());
     assert_eq!(s.project().unwrap(), &before);
     run(&mut s, "place_property", json!({ "id": id, "key": "device.rated_power", "dx": 1e6 })).unwrap();

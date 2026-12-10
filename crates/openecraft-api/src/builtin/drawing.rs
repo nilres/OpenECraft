@@ -119,7 +119,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             PAGE,
             optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
             param("name", Kind::Str, tr_const!("Macro name")),
-            optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
+            optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
         ],
         run: |c, a| make_macro(c.project(), a),
