@@ -21,17 +21,21 @@ of a target) becomes a field of the export profile.
 Not in this item: library items as files (3.4; shipped profiles move there when it lands), the format language (2.7;
 scheme keys start as a fixed list), the operation journal (3.26), the EPLAN formats themselves (4.1, 4.17).
 
-## Current state (`develop`, 2026-12-09)
+## Current state (`master`, 2026-12-10)
 
 - **No foreign keys.** Objects have ObjectIds (`objectid`, `Project::names` for devices, `id` of pages, symbols,
-  cables, harnesses); nothing records the ID another system gave them.
-- **`Project::import_sources`** (`Rule::Map` in `storage.rs`): source records an importer keeps for data without a
-  native field, by a key of the importer. Untyped JSON, no link to an object.
-- **Importers** (`ext::Importer`, `importers::builtin`, `.epr`; plugins add more) read a file as a **new project**
-  (`Imported { project, left_out }`). Nothing imports into the open project through the registry.
-- **Imports into the open project** exist outside it, each with its own matching: ERP/PLM (`integration::import`
-  builds a `Preview` of `Change`s with old and new value and conflicts, `integration::apply` writes them), AutomationML
-  (`aml::import(&mut Project, …)`, writes at once), devices from CSV and DXF blocks.
+  cables, harnesses; all in `openecraft-model`); nothing records the ID another system gave them. Typed ops are
+  `TypedOp` in `openecraft-model` (`engine/object.rs`).
+- **`Project::import_sources`** (`Rule::Map` in `storage.rs` of `openecraft-core`): source records an importer keeps
+  for data without a native field, by a key of the importer. Untyped JSON, no link to an object.
+- **Importers** (`ext::Importer` of `openecraft-core`; `openecraft_formats::importers::builtin`: `.epr` and `.epj`;
+  plugins add more) read a file as a **new project** (`Imported { project, left_out }`). Nothing imports into the open
+  project through the registry.
+- **Imports into the open project** exist outside it, each with its own matching: ERP/PLM (`openecraft-integration`:
+  `integration::import` builds a `Preview` of `Change`s with old and new value and conflicts, `integration::apply`
+  writes them), AutomationML (`openecraft-aml`: `aml::import(&mut Project, …)`, writes at once), tables from CSV
+  (`openecraft-panes`: `app::tables_ui::import_csv`) and DXF blocks as symbols with tags (`openecraft-dxf`:
+  `dxf_import::import_page`).
 - **Exporters** (`ext::Exporter`) take `Args`; AutomationML derives GUIDs from names (`aml::guid`), so a rename
   changes the GUID.
 
@@ -68,8 +72,9 @@ then by the scheme key, else new; ambiguous matches listed, never guessed. A tes
 twice: the second run matches every row by foreign key and proposes only the changed values (the done-when).
 
 **PR 3 (M). Diff in the editor.** A pane that shows a proposal (rows grouped by added, changed, deleted, with old and
-new value, a filter, rows that can be unticked); accept applies the ticked rows as one undo step. Command and ribbon
-place per `openecraft-shell`; texts in the four languages.
+new value, a filter, rows that can be unticked); accept applies the ticked rows as one undo step. The pane's state
+and drawing in `openecraft-panes` (`app::<pane>`); command, ribbon place and `ToolPane` per `openecraft-shell`; texts
+in the four languages.
 
 **PR 4 (M). Import schemes and the first users.** Schemes with key, field assignment, conversion and the rules of
 AG-22, stored in the project until 3.4 makes them library items. ERP/PLM import (`integration`) moves onto
