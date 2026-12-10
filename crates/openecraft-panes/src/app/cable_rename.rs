@@ -1,6 +1,8 @@
 //! Quick cable renaming from the schematic and the cable navigator.
 
 use crate::remote::Remote;
+use crate::session::Session;
+use openecraft_api::Plugins;
 use openecraft_core::{collab::{self, ProjectRight, Target}, model::*, ops};
 use openecraft_i18n::{tr, tr_fmt};
 use std::collections::BTreeSet;
@@ -69,4 +71,24 @@ pub fn locks(remote: &Remote, before: &Project, after: &Project) -> Result<Vec<T
         if !shared.owned().contains(target) { free.push(target); }
     }
     Ok(free)
+}
+
+/// Why no cable can be renamed: the command is missing.
+pub fn plugin_off() -> String {
+    tr("The plugin Properties is switched off").into()
+}
+
+/// Renames the cable of `draft` by the command `rename_cable` of the properties plugin, as one undo step (an edit
+/// still open committed first). Gives the new tag. The cable is named by its id, so one of several cables that share
+/// a tag (old files) is renamed too. A cable that is not the draft's any more (its id with its tag) or a tag refused
+/// changes nothing and makes no step; so does the plugin switched off.
+pub fn rename_step(session: &mut Session, plugins: &Plugins, draft: &Draft) -> Result<String, String> {
+    if plugins.command("rename_cable").is_none() {
+        return Err(plugin_off());
+    }
+    if !session.prj.cables.iter().any(|c| c.id == draft.id && c.tag == draft.old) {
+        return Err(tr("The cable changed while this dialog was open. Reopen it to rename the cable.").into());
+    }
+    let answer = super::plugins_ui::run_named(session, plugins, "rename_cable", serde_json::json!({ "cable": draft.old, "tag": draft.text, "id": draft.id }))?;
+    Ok(answer["tag"].as_str().unwrap_or(draft.text.trim()).to_string())
 }

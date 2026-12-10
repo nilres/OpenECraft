@@ -663,6 +663,15 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         caller.need(&name, ProjectRight::EditPages)?;
     }
     let merged = merge(&stored, &req.project, &owned);
+    // A newer file format (standards that now hold items, regions) is taken only while no other session has
+    // the project open: a session of an older build would go on with it without a word.
+    let others = server.sessions.others(&name, &req.session.session);
+    if merged.file_format() > stored.file_format() && others > 0 {
+        return Err(AppError(
+            StatusCode::CONFLICT,
+            format!("not saved: the project would change to file format {}, which older versions cannot read; the {others} other open sessions of it must close first", merged.file_format()),
+        ));
+    }
     // The signed-in user, otherwise the user the session was opened as (not the one sent).
     let user = caller.user.clone().or_else(|| server.sessions.user(&req.session.session).map(String::from)).unwrap_or_default();
     let revision = server.store.save(&name, merged, &user, openecraft_auth::unix_now())?;

@@ -82,6 +82,9 @@ impl App {
                     Section::About => {
                         ui.heading(PRODUCT);
                         ui.label(tr_fmt!("Version {}", env!("CARGO_PKG_VERSION")));
+                        if let Some(build) = openecraft_core::store::cache::build_id().filter(|build| *build != env!("CARGO_PKG_VERSION")) {
+                            ui.label(tr_fmt!("Build {}", build));
+                        }
                         ui.label(tr("An open electrical CAE editor in the spirit of EPLAN Electric P8."));
                         ui.hyperlink("https://github.com/nilres/OpenECraft");
                     }

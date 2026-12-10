@@ -1,9 +1,10 @@
 //! The file system layer (roadmap 3.30): the project folder store, the split folder
-//! store and the working copy record read and write files through [`FileSystem`],
-//! never through `std::fs` (a convention test); the operation journal (roadmap 3.26),
-//! the open cache (3.27) and the browser's private file system are to come. [`Native`]
+//! store, the working copy record and the writer of the operation journal (roadmap 3.26,
+//! `store::journal`) read and write files through [`FileSystem`], never through
+//! `std::fs` (a convention test), as does the open cache (3.27, `store::cache`). [`Native`]
 //! is the file system of the desktop; [`MemoryFs`] keeps the files in memory (tests,
-//! stores kept in memory).
+//! stores kept in memory); [`mirror::MirrorFs`] is the browser's: files in memory whose
+//! changes a worker writes to the private file system (OPFS) in order.
 
 use std::collections::BTreeMap;
 use std::fmt;
@@ -13,6 +14,8 @@ use std::hash::{BuildHasher, Hasher};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+pub mod mirror;
 
 /// A file system shared by the stores of one application.
 pub type Fs = Arc<dyn FileSystem>;
@@ -117,6 +120,18 @@ pub trait FileSystem: Send + Sync + fmt::Debug {
 
     fn exists(&self, path: &Path) -> bool {
         self.stat(path).is_ok()
+    }
+
+    /// Adds `bytes` to the end of the file, made if missing (the folder must exist). The
+    /// default reads the file and writes it whole; the desktop appends.
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        let mut all = match self.read(path) {
+            Ok(old) => old,
+            Err(e) if e.kind() == ErrorKind::NotFound => Vec::new(),
+            Err(e) => return Err(e),
+        };
+        all.extend_from_slice(bytes);
+        self.write(path, &all)
     }
 
     /// Copies a file; returns the number of bytes.
@@ -236,6 +251,11 @@ impl FileSystem for Native {
         std::fs::rename(from, to)
     }
 
+    fn append(&self, path: &Path, bytes: &[u8]) -> io::Result<()> {
+        use std::io::Write;
+        std::fs::OpenOptions::new().append(true).create(true).open(path)?.write_all(bytes)
+    }
+
     fn remove_file(&self, path: &Path) -> io::Result<()> {
         std::fs::remove_file(path)
     }
@@ -286,14 +306,45 @@ impl FileSystem for Native {
         Ok(Box::new(file))
     }
 
+    /// A folder as far as the system can: Windows opens none as a file (its renames are
+    /// flushed with the files), and some file systems refuse it ([`flush_unsupported`]).
     fn flush(&self, path: &Path) -> io::Result<()> {
         if std::fs::metadata(path)?.is_dir() {
-            // Windows opens no folder as a file; its renames are flushed with the files.
-            return std::fs::File::open(path).map_or(Ok(()), |dir| dir.sync_all());
+            return match std::fs::File::open(path).map(|dir| dir.sync_all()) {
+                Ok(Err(e)) if !flush_unsupported(&e) => Err(e),
+                _ => Ok(()),
+            };
         }
         // Windows flushes only a file opened for writing.
-        std::fs::OpenOptions::new().write(true).open(path)?.sync_all()
+        let file = std::fs::OpenOptions::new().write(true).open(path)?;
+        match file.sync_all() {
+            Err(e) if flush_unsupported(&e) => plain_fsync(&file).map_err(|_| e),
+            done => done,
+        }
     }
+}
+
+/// A flush the file system does not offer (`EINVAL`, `ENOTSUP`, `ENOTTY`): network shares,
+/// FAT mounts, folders on some systems.
+pub fn flush_unsupported(e: &io::Error) -> bool {
+    matches!(e.kind(), ErrorKind::Unsupported | ErrorKind::InvalidInput) || (cfg!(unix) && e.raw_os_error() == Some(25))
+}
+
+/// Apple's `sync_all` is `F_FULLFSYNC`, which shares and external disks may refuse; the
+/// plain `fsync` is what they offer (as SQLite does).
+#[cfg(target_vendor = "apple")]
+fn plain_fsync(file: &std::fs::File) -> io::Result<()> {
+    use std::os::fd::AsRawFd;
+    // SAFETY: the descriptor belongs to `file`, open for the call.
+    match unsafe { libc::fsync(file.as_raw_fd()) } {
+        0 => Ok(()),
+        _ => Err(io::Error::last_os_error()),
+    }
+}
+
+#[cfg(not(target_vendor = "apple"))]
+fn plain_fsync(_: &std::fs::File) -> io::Result<()> {
+    Err(ErrorKind::Unsupported.into())
 }
 
 #[derive(Clone, Debug)]

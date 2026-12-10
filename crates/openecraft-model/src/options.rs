@@ -67,18 +67,43 @@ impl ModelOptions {
 
 /// Ids of a page's items (not the page itself).
 pub fn item_ids(pg: &Page) -> Vec<u64> {
+    item_ids_with(pg, pg.graphics())
+}
+
+/// Ids of a page's items, the drawn ones read from `g`, the graphics of `pg` (of
+/// [`Page::with_graphics`] for a reader of the whole project); in the order of [`item_ids_mut`].
+pub fn item_ids_with(pg: &Page, g: page_graphics::PageGraphics<'_>) -> Vec<u64> {
     let mut ids: Vec<u64> = pg.symbols.iter().map(|x| x.id).collect();
     ids.extend(pg.wires.iter().map(|x| x.id));
     ids.extend(pg.texts.iter().map(|x| x.id));
-    ids.extend(pg.shapes.iter().map(|x| x.id));
-    ids.extend(pg.dimensions.iter().map(|x| x.id));
-    ids.extend(pg.images.iter().map(|x| x.id));
-    ids.extend(pg.ref_drawings.iter().map(|x| x.id));
+    ids.extend(g.shapes().iter().map(|x| x.id));
+    ids.extend(g.dimensions().iter().map(|x| x.id));
+    ids.extend(g.images().iter().map(|x| x.id));
+    ids.extend(g.ref_drawings().iter().map(|x| x.id));
     ids.extend(pg.conn_defs.iter().map(|x| x.id));
     ids.extend(pg.cable_defs.iter().map(|x| x.id));
     ids.extend(pg.junctions.iter().map(|x| x.id));
     ids.extend(pg.structure_boxes.iter().map(|x| x.id));
+    ids.extend(pg.regions.iter().map(|x| x.id));
     ids
+}
+
+/// Hands the id of every item of a page to `f`, in the order of [`item_ids`]: the one walk of
+/// those that give items new ids (the repair of duplicate ids, a page taken from another
+/// project, an inserted subproject).
+pub fn item_ids_mut(pg: &mut Page, mut f: impl FnMut(&mut u64)) {
+    pg.symbols.iter_mut().for_each(|x| f(&mut x.id));
+    pg.wires.iter_mut().for_each(|x| f(&mut x.id));
+    pg.texts.iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().shapes_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().dimensions_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().images_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.graphics_mut().ref_drawings_mut().iter_mut().for_each(|x| f(&mut x.id));
+    pg.conn_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.cable_defs.iter_mut().for_each(|x| f(&mut x.id));
+    pg.junctions.iter_mut().for_each(|x| f(&mut x.id));
+    pg.structure_boxes.iter_mut().for_each(|x| f(&mut x.id));
+    pg.regions.iter_mut().for_each(|x| f(&mut x.id));
 }
 
 fn option_mut<'a>(prj: &'a mut Project, name: &str) -> Result<&'a mut ModelOption, String> {
@@ -127,6 +152,14 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
             return Err(tr_fmt!("No page or page item with id {}", id));
         }
     }
+    // A region gives structure and values to what lies in it: it stays in effect, so it is left
+    // out (it follows its page); a selection around devices often holds one.
+    let regions = regions_among(prj, ids);
+    let ids: Vec<u64> = ids.iter().copied().filter(|id| !regions.contains(id)).collect();
+    if ids.is_empty() && !regions.is_empty() {
+        return Err(tr("A region cannot belong to a model option").into());
+    }
+    let ids = &ids[..];
     for o in &mut prj.model_options.options {
         for id in ids {
             o.members.remove(id);
@@ -143,6 +176,17 @@ pub fn assign(prj: &mut Project, name: &str, ids: &[u64]) -> Result<usize, Strin
         option_mut(prj, name)?.parked.extend(parked);
     }
     Ok(ids.len())
+}
+
+/// The ids among `ids` that are regions: [`assign`] leaves them out.
+pub fn regions_among(prj: &Project, ids: &[u64]) -> BTreeSet<u64> {
+    let all: BTreeSet<u64> = prj.pages.iter().flat_map(|pg| pg.regions.iter().map(|r| r.id)).collect();
+    ids.iter().copied().filter(|id| all.contains(id)).collect()
+}
+
+/// The note for regions [`assign`] left out (none for none).
+pub fn regions_left_out(n: usize) -> Option<String> {
+    (n > 0).then(|| tr_fmt!("{} regions were left out: a region cannot belong to a model option", n))
 }
 
 /// Content no longer belongs to an option; parked content is put back.

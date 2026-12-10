@@ -89,6 +89,37 @@ chevauchent sans que l'un soit à l'intérieur de l'autre, et les appareils à l
 d'un cadre dont le repère a une autre valeur pour un aspect que le cadre fixe.
 Commandes `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+Les **régions** font de même avec un contour de forme quelconque : un polygone d'au
+moins trois sommets qui ne se croise pas lui-même. Un appareil dont la fonction
+principale s'y trouve prend les aspects que donne la région, comme dans un cadre de
+structure ; régions et cadres s'imbriquent selon leur géométrie, le plus intérieur
+l'emporte (de deux de même taille la région ; de deux régions celle ajoutée en premier,
+de deux cadres celui ajouté en dernier), et déplacer un appareil dans une région ou hors
+d'elle le renomme dans la même étape d'annulation. Une région donne aussi des valeurs de
+propriétés : une propriété utilisateur d'appareils, de fonctions, de bornes ou de points
+de raccordement d'automate qui autorise une valeur par objet, définie avec
+`inherit_from_region` prend, pour un objet sans valeur propre, la valeur de la région la
+plus intérieure autour de lui qui en a une (les propriétés affichent *D'une région qui
+le contient*) ; ces valeurs ne sont pas enregistrées sur les objets mais découlent de
+l'endroit où ils se trouvent. Les régions sont copiées, collées et enregistrées dans des
+macros et des modèles de page avec leurs appareils. Une région a un type, le `kind`
+donné à `add_region` (`structure_box` par défaut) ; pour l'instant le type ne fait que
+grouper les régions pour la vérification des chevauchements, et chaque type donne des
+identifiants de structure comme un cadre de structure. La vérification *Identifiants de
+structure* signale les contours qui ne forment pas de région (moins de trois ou plus de
+1000 sommets, un sommet qui n'est pas un nombre ou se trouve à plus de 1000000 mm de
+l'origine, aucune surface, côtés qui se croisent, se touchent ou se superposent) ; les
+régions qui se chevauchent sans que l'une soit à l'intérieur de l'autre lorsqu'elles
+sont d'un même type, donnent un même aspect ou une valeur d'une même propriété ; les
+régions qui chevauchent ainsi un cadre de structure lorsque tous deux fixent un même
+aspect ; les appareils sur le bord commun de deux régions qui leur donnent des valeurs
+différentes ; et les appareils à l'intérieur d'une région dont le repère a une autre
+valeur pour un aspect que la région donne. Les régions sont dessinées avec un contour en
+trait mixte ; on ne peut pas encore cliquer dessus, un cadre de sélection qui traverse
+leur contour les sélectionne, et leur dessin dans l'éditeur suivra. Un projet avec des
+régions est écrit au format de fichier 10. Commandes `add_region`, `update_region`,
+`delete_region`, `list_regions`, `get_regions_at`.
+
 **Aspects et niveaux.** Outre la fonction et l'emplacement, les pages et les cadres de
 structure peuvent porter une affectation fonctionnelle (`==`), un lieu d'installation
 (`++`), un autre aspect (`#`) et un produit de niveau supérieur (`-`), dans l'ordre
@@ -307,7 +338,7 @@ extrémité se déplace, elle se connecte à ce sur quoi elle est déposée et l
 orthogonal. Commandes :
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage) ;
+Aides à l'édition : *Édition › Accrochage aux objets* a six bascules (extrémité, milieu, intersection, centre, perpendiculaire, tangente) et montre un repère au point accroché ; perpendiculaire et tangente partent du dernier point ; tailles de grille de 1, 2, 4, 8 et 16 mm (Affichage), qu'une page de schéma, de vue d'ensemble ou graphique conserve comme la sienne avec *Conserver sur cette page* ou la ligne *Grille* des propriétés de la page (`set_page --grid`) ; sur une telle page, le menu *Taille de la grille* change la taille de la page, une modification qu'*Annuler* reprend et qu'une page validée refuse ;
 les points de connexion et les extrémités de fil hors de cette grille (dessins importés,
 boîtes d'appareil de taille quelconque) ajoutent des lignes de grille invisibles qui les
 traversent, de sorte que le pointeur s'y accroche là où elles sont plus proches que la
@@ -521,6 +552,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `save_project_template`, `delete_project_template` et les commandes `get_template`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` et `set_page --condition`.
+
+**Créer, ouvrir et copier des projets :** un projet créé à partir d'un modèle demande
+son nom, son créateur et sa date, préremplis avec le créateur du modèle (sinon le nom de
+l'utilisateur) et la date du jour ; laissé vide, le nom est *Nouveau projet* (ou celui
+que calcule un modèle à paramètres), le créateur celui du modèle et la date celle du
+jour ; les modèles utilisés récemment viennent en premier. Un fichier ou un dossier de
+projet déposé sur une fenêtre remplace le projet de cette fenêtre. Dans le navigateur,
+seuls des fichiers peuvent être déposés (un dossier s'ouvre avec *Fichier › Ouvrir*), et
+*Enregistrer* télécharge de nouveau un projet déposé au lieu de réécrire le fichier. Sous
+Linux, le dépôt demande X11 ou XWayland tant que la bibliothèque des fenêtres ne le gère
+pas sous Wayland : lancez le programme sans `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
+openecraft`), le Flatpak avec `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft` ; *Fichier › Ouvrir* fonctionne partout. Les
+projets récents de *Fichier › Ouvrir* et de la page d'accueil montrent le jour où chacun
+a été ouvert pour la dernière fois et comment il est enregistré (dossier de projet,
+fichier de projet, projet fractionné, archive) ; l'étoile en épingle un en haut de la
+liste. *Fichier › Copier le projet…* enregistre une copie sous un autre nom avec ce
+qu'elle doit contenir : le projet entier, le projet entier sans rapports, les données
+d'en-tête uniquement (propriétés, paramètres, formulaires, symboles et articles, une page
+vide) ou les données d'en-tête et pages interactives (ni pages de rapport, ni plans de
+perçage, ni vues du modèle). Une copie qui laisse de côté des pages d'un sous-projet n'est
+plus un sous-projet. La copie d'un dossier de projet garde ses modèles (et celle du projet
+entier son historique). La base de données de projets copie de même les projets
+sélectionnés dans un dossier ; ligne de commande : `copy_project`. Un nom de projet peut
+contenir n'importe quel caractère ; un fichier nommé d'après lui reçoit `_` à la place
+des caractères que les systèmes de fichiers refusent et de `;` (`\ / : * ? " < > | ;`),
+et la ligne de commande refuse un nom donné au fichier d'une copie qui en contient un,
+avec la liste de ces caractères. Rien n'est écrasé.
 
 ## Enregistrement
 

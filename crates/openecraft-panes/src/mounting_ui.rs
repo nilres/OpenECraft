@@ -9,7 +9,24 @@ use openecraft_core::model::panel::PanelItem;
 use openecraft_core::analysis::Analysis;
 use openecraft_core::mounting::{self, Mark, Phase, Status, Step};
 use crate::panel_ui::PanelUi;
+use crate::session::Session;
+use openecraft_api::Plugins;
+use openecraft_core::engine::TypedOp;
 use egui::{vec2, Color32, RichText};
+
+/// A click of the assistant that changes the project: one undo step each, run by the app
+/// after drawing ([`MountingUi::apply`]).
+#[derive(Clone, Debug, PartialEq)]
+pub enum Action {
+    /// Marks the item of the id as mounted or as a problem with the note, or as open again
+    /// (`None`); with `advance` the next item that needs work becomes the current one.
+    Mark { id: u64, mark: Option<Mark>, note: String, advance: bool },
+    /// Removes the marks of items that no longer exist.
+    RemoveStale,
+    /// What the 3D view changed (a drag, a drop, a deletion), as the ops from the project it
+    /// was drawn on.
+    View(Vec<TypedOp>),
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
 pub enum Filter {
@@ -101,11 +118,36 @@ impl MountingUi {
         panel.focus_item(prj, s.enclosure, s.id);
     }
 
-    fn advance(&mut self, prj: &Project, panel: &mut PanelUi, at: usize) {
+    /// Goes on with the next item that needs work after the item `id`.
+    fn advance(&mut self, prj: &Project, panel: &mut PanelUi, id: u64) {
         let steps = self.steps(prj);
-        match mounting::next_open(&steps, Some(at)) {
+        let at = steps.iter().position(|s| s.id == id);
+        match mounting::next_open(&steps, at) {
             Some(i) => self.select(prj, panel, &steps[i]),
             None => self.current = None,
+        }
+    }
+
+    /// Runs the click `action` as one undo step: a mark by the command `mark_mounted`, the
+    /// removal of old marks by `remove_old_mounting_marks`, the edits of the 3D view as an
+    /// edit still open. An item that is gone is refused by the command; a refused action
+    /// changes nothing.
+    pub fn apply(&mut self, session: &mut Session, plugins: &Plugins, panel: &mut PanelUi, action: Action) -> Result<(), String> {
+        match action {
+            Action::Mark { id, mark, note, advance } => {
+                let state = match mark {
+                    Some(Mark::Done) => "mounted",
+                    Some(Mark::Problem) => "problem",
+                    None => "open",
+                };
+                crate::app::plugins_ui::run_named(session, plugins, "mark_mounted", serde_json::json!({ "item": id, "state": state, "note": note }))?;
+                if advance {
+                    self.advance(&session.prj, panel, id);
+                }
+                Ok(())
+            }
+            Action::RemoveStale => crate::app::plugins_ui::run_named(session, plugins, "remove_old_mounting_marks", serde_json::json!({})).map(|_| ()),
+            Action::View(ops) => crate::wiring_ui::view_edit(session, ops),
         }
     }
 
@@ -134,8 +176,10 @@ impl MountingUi {
         panel.done_items = steps.iter().filter(|s| matches!(s.status, Status::Done | Status::Changed)).map(|s| s.id).collect();
     }
 
-    /// Progress, filters and the checklist grouped by phase (left side).
-    pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &mut Project, panel: &mut PanelUi) {
+    /// Progress, filters and the checklist grouped by phase (left side); gives the clicks
+    /// that change the project.
+    pub fn checklist(&mut self, ui: &mut egui::Ui, prj: &Project, panel: &mut PanelUi) -> Vec<Action> {
+        let mut actions = Vec::new();
         touch_spacing(ui);
         let prog = mounting::progress(prj, self.enclosure);
         ui.heading(tr("Mounting"));
@@ -200,9 +244,9 @@ impl MountingUi {
             }
         });
         if let Some(i) = toggled {
-            let it = item_of(prj, &steps[i]).clone();
-            let mark = if steps[i].status == Status::Open { Some(Mark::Done) } else { None };
-            mounting::set_mark(prj, &it, mark, "");
+            let s = &steps[i];
+            let mark = if s.status == Status::Open { Some(Mark::Done) } else { None };
+            actions.push(Action::Mark { id: s.id, mark, note: String::new(), advance: false });
         }
         if let Some(i) = clicked {
             self.select(prj, panel, &steps[i]);
@@ -214,22 +258,25 @@ impl MountingUi {
             }
             let stale = mounting::stale(prj).len();
             if stale > 0 && ui.button(tr_fmt!("Remove {} old marks", stale)).on_hover_text(tr("Marks of items that no longer exist")).clicked() {
-                mounting::remove_stale(prj);
+                actions.push(Action::RemoveStale);
             }
         });
+        actions
     }
 
-    /// The current item in large print with its actions, above the 3D view.
-    pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, panel: &mut PanelUi) {
+    /// The current item in large print with its actions, above the 3D view; gives the clicks
+    /// that change the project.
+    pub fn workbench(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Vec<Action> {
         touch_spacing(ui);
+        let mut actions = Vec::new();
         let steps = self.steps(prj);
         let Some(at) = self.current_step(&steps) else {
             ui.add_space(8.0);
             let done = !steps.is_empty() && mounting::progress(prj, self.enclosure).fraction() >= 1.0;
             ui.heading(if done { tr("✔ All items are mounted.") } else { tr("Select an item in the list or in the 3D view.") });
             ui.separator();
-            self.view(ui, prj, an, panel);
-            return;
+            actions.extend(self.view(ui, prj, an, panel));
+            return actions;
         };
         let s = steps[at].clone();
         let it = item_of(prj, &s).clone();
@@ -268,16 +315,15 @@ impl MountingUi {
             }
             ui.horizontal_wrapped(|ui| {
                 let big = |t: &str| RichText::new(t).size(20.0);
+                let mark = |mark: Option<Mark>, note: &str, advance: bool| Action::Mark { id: s.id, mark, note: note.to_string(), advance };
                 if ui.add(egui::Button::new(big(tr("✔ Mounted"))).fill(crate::style::ok()).min_size(vec2(160.0, 52.0))).clicked() {
-                    mounting::set_mark(prj, &it, Some(Mark::Done), &self.note);
-                    self.advance(prj, panel, at);
+                    actions.push(mark(Some(Mark::Done), &self.note, true));
                 }
                 if ui.add(egui::Button::new(big(tr("⚠ Problem"))).min_size(vec2(130.0, 52.0))).on_hover_text(tr("Mark as not mountable; describe the problem in the note")).clicked() {
-                    mounting::set_mark(prj, &it, Some(Mark::Problem), &self.note);
-                    self.advance(prj, panel, at);
+                    actions.push(mark(Some(Mark::Problem), &self.note, true));
                 }
                 if s.status != Status::Open && ui.add(egui::Button::new(big(tr("Reset"))).min_size(vec2(100.0, 52.0))).on_hover_text(tr("Mark as open")).clicked() {
-                    mounting::set_mark(prj, &it, None, "");
+                    actions.push(mark(None, "", false));
                 }
                 let n = steps.len();
                 if n > 1 {
@@ -295,10 +341,13 @@ impl MountingUi {
                 ui.add(egui::TextEdit::singleline(&mut self.note).desired_width(f32::INFINITY).hint_text(tr("e.g. cutout too small, part missing")));
             });
         });
-        self.view(ui, prj, an, panel);
+        actions.extend(self.view(ui, prj, an, panel));
+        actions
     }
 
-    fn view(&mut self, ui: &mut egui::Ui, prj: &mut Project, an: &Analysis, panel: &mut PanelUi) {
+    /// The 3D view of the current enclosure; it is drawn on a copy of the project, whose
+    /// changes it gives as [`Action::View`].
+    fn view(&mut self, ui: &mut egui::Ui, prj: &Project, an: &Analysis, panel: &mut PanelUi) -> Option<Action> {
         ui.horizontal(|ui| {
             panel.door_button(ui);
             if icons::text_button(ui, Icon::Fit, tr("Fit")).clicked() {
@@ -310,8 +359,9 @@ impl MountingUi {
         });
         let show = panel.show_wires;
         panel.show_wires = false;
-        panel.view_3d_current(ui, prj, an);
+        let after = crate::wiring_ui::view_3d(ui, prj, an, panel);
         panel.show_wires = show;
+        after.map(Action::View)
     }
 }
 

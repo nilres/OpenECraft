@@ -49,9 +49,9 @@ fn items(symbols: &Symbols, page: &Page, sel: &BTreeSet<u64>) -> Vec<(u64, R)> {
         .iter()
         .map(|s| s.id)
         .chain(page.texts.iter().map(|t| t.id))
-        .chain(page.shapes.iter().map(|s| s.id))
-        .chain(page.dimensions.iter().map(|d| d.id))
-        .chain(page.images.iter().map(|i| i.id));
+        .chain(page.graphics().shapes().iter().map(|s| s.id))
+        .chain(page.graphics().dimensions().iter().map(|d| d.id))
+        .chain(page.graphics().images().iter().map(|i| i.id));
     ids.filter(|id| sel.contains(id)).filter_map(|id| ops::item_bounds(symbols, page, id).map(|b| (id, b))).collect()
 }
 
