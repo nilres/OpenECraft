@@ -8,7 +8,7 @@ fn disk_folder(name: &str) -> PathBuf {
 }
 
 /// The behaviour every implementation shares, in the new folder `dir`.
-fn contract(fs: &dyn FileSystem, dir: &Path) {
+pub(super) fn contract(fs: &dyn FileSystem, dir: &Path) {
     fs.create_dir_all(dir).unwrap();
     let dir = dir.to_path_buf();
     let a = dir.join("a.json");
@@ -70,7 +70,7 @@ fn contract(fs: &dyn FileSystem, dir: &Path) {
     assert_eq!(fs.remove_file(&moved).unwrap_err().kind(), ErrorKind::NotFound);
 }
 
-fn locks(fs: Fs, dir: &Path) {
+pub(super) fn locks(fs: Fs, dir: &Path) {
     fs.create_dir_all(dir).unwrap();
     let path = dir.join(".lock");
     let lock = Lock::take(&fs, &path, "first").unwrap();

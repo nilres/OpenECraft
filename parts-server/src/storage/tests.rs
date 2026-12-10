@@ -255,9 +255,6 @@ impl Backend for Counting {
     fn part(&self, number: &str) -> io::Result<Option<Part>> {
         self.0.part(number)
     }
-    fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()> {
-        self.0.each_part(f)
-    }
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>> {
         self.0.catalog_counts()
     }
@@ -542,5 +539,167 @@ fn trimming_removes_the_files_only_old_versions_used() {
         assert_eq!(store.trim_history(HistoryRetention { keep: 1, max_age_days: None }).unwrap(), (2, 1));
         assert!(store.file(&id).unwrap().is_none());
         assert_eq!(store.history("A").unwrap().len(), 1);
+    }
+}
+
+/// Searches and lists over the in-memory index give what the whole parts give.
+#[test]
+fn the_search_index_answers_like_the_whole_parts() {
+    let parts = || {
+        vec![
+            Part { manufacturer: "Acme".into(), description: "Relay 24 V".into(), group: "Relays".into(), voltage: "24 V".into(), tech_data: "Poles: 2\nWidth: 6 mm".into(), price: 3.0, ..part("B-10") },
+            Part { manufacturer: "Beta".into(), description: "Contactor".into(), group: "Contactors".into(), voltage: "230 V".into(), tech_data: "Poles: 3".into(), price: 1.0, ..part("B-9") },
+            Part { manufacturer: "acme".into(), description: "relay 230 V".into(), group: "Relays".into(), voltage: "230 V".into(), lifecycle: Lifecycle::PhaseOut, ..part("A-1") },
+            Part { manufacturer: "Gamma".into(), description: "Fuse".into(), note: "only in the note: relay".into(), ..part("C-1") },
+        ]
+    };
+    let queries = |revision: u64| {
+        vec![
+            PartQuery::default(),
+            PartQuery { q: Some("relay".into()), ..Default::default() },
+            PartQuery { q: Some("ACME relay".into()), brief: true, ..Default::default() },
+            PartQuery { manufacturer: Some("ACME".into()), sort: openecraft_parts::portal::Sort::Description, descending: true, ..Default::default() },
+            PartQuery { attributes: vec![("voltage".into(), "230 v".into())], ..Default::default() },
+            PartQuery { attributes: vec![("Poles".into(), "2".into())], group: Some("relays".into()), ..Default::default() },
+            PartQuery { lifecycle: Some(Lifecycle::PhaseOut), ..Default::default() },
+            PartQuery { sort: openecraft_parts::portal::Sort::Price, offset: Some(1), limit: Some(2), brief: true, ..Default::default() },
+            // A limit lists from the index (pages read in batches, with their models
+            // unless brief); without one a list scans the database.
+            PartQuery { q: Some("relay".into()), limit: Some(50), ..Default::default() },
+            PartQuery { manufacturer: Some("ACME".into()), offset: Some(1), limit: Some(1), ..Default::default() },
+            PartQuery { changed_since: Some(revision.saturating_sub(1)), ..Default::default() },
+            PartQuery { numbers: vec!["B-9".into(), "nope".into()], ..Default::default() },
+        ]
+    };
+    // Kept in memory (the default) and built for each request (`search_index = false`).
+    for (mut store, keep) in stores().into_iter().map(|s| (s, true)).chain(stores().into_iter().map(|s| (s, false))) {
+        store.set_search_index(keep);
+        let check = |store: &Store| {
+            let all = store.all_parts().unwrap();
+            for q in queries(store.revision) {
+                assert_eq!(store.search(&q).unwrap(), q.search(&all, store.revision), "{q:?}");
+                assert_eq!(store.list(&q).unwrap(), q.apply(&all), "{q:?}");
+            }
+        };
+        store.warm_up().unwrap();
+        store.put_parts("u", parts()).unwrap();
+        check(&store);
+        store.put_parts("u", vec![Part { manufacturer: "Delta".into(), description: "Relay socket".into(), ..part("B-9") }]).unwrap();
+        assert!(store.delete("u", "A-1").unwrap());
+        check(&store);
+        assert_eq!(store.search(&PartQuery { manufacturer: Some("delta".into()), ..Default::default() }).unwrap().total, 1);
+    }
+}
+
+/// Accessories found in the search index are those found among the whole parts, and
+/// stay current when a part's lists change.
+#[test]
+fn accessories_from_the_index_match_the_whole_parts() {
+    for (mut store, keep) in stores().into_iter().map(|s| (s, true)).chain(stores().into_iter().map(|s| (s, false))) {
+        store.set_search_index(keep);
+        store
+            .put_parts(
+                "test",
+                vec![
+                    Part { accessories: vec!["ACC-2".into(), "ACC-1".into()], ..part("MAIN") },
+                    part("ACC-1"),
+                    part("ACC-2"),
+                    Part { fits: vec!["MAIN".into(), "OTHER".into()], ..part("ACC-3") },
+                    Part { accessories: vec!["ACC-3".into()], ..part("OTHER") },
+                ],
+            )
+            .unwrap();
+        let check = |store: &Store| {
+            let all = store.all().unwrap();
+            for number in ["MAIN", "ACC-1", "ACC-3", "OTHER", "B-1"] {
+                let Some(p) = store.get(number).unwrap() else { continue };
+                assert_eq!(store.accessories(&p).unwrap(), Accessories::of(&all, &p), "{number}");
+            }
+        };
+        check(&store);
+        assert_eq!(
+            store.accessories(&store.get("MAIN").unwrap().unwrap()).unwrap().accessories.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(),
+            ["ACC-2", "ACC-1", "ACC-3"]
+        );
+        store.put_parts("test", vec![Part { fits: vec![], ..part("ACC-3") }]).unwrap();
+        check(&store);
+        assert_eq!(store.accessories(&store.get("MAIN").unwrap().unwrap()).unwrap().accessories.len(), 2, "the index followed the change");
+    }
+}
+
+/// Parts with and without models, files, datasheets and dimensions.
+pub(crate) fn dashboard_parts() -> Vec<Part> {
+    use openecraft_parts::portal::{Attachment, AttachmentKind};
+    use openecraft_parts::{Mesh3d, Model2d};
+    let line = openecraft_parts::Prim2d::Line { a: [0.0, 0.0], b: [1.0, 1.0] };
+    let front = Some(Model2d { width: 10.0, height: 20.0, prims: vec![line] }.into());
+    let mesh = Some(Mesh3d { vertices: vec![[0.0; 3]; 3], triangles: vec![[0, 1, 2]], colors: vec![] }.into());
+    let file = |kind, size| Attachment { id: format!("{size}"), name: "f".into(), kind, size };
+    vec![
+        Part { model_2d: front.clone(), manufacturer: "Acme".into(), width: 6.0, height: 45.0, price: 2.0, ..part("D-1") },
+        Part { model_3d: mesh.clone(), attachments: vec![file(AttachmentKind::Datasheet, 100)], ..part("D-2") },
+        Part { model_2d: front, model_3d: mesh, datasheet: "https://example.com/d3.pdf".into(), ..part("D-3") },
+        Part { model_2d: Some(Model2d::default().into()), attachments: vec![file(AttachmentKind::Image, 50), file(AttachmentKind::Other, 7)], ..part("D-4") },
+        // A datasheet only as a link.
+        Part { links: vec![openecraft_parts::PartLink { kind: openecraft_parts::LinkKind::Datasheet, url: "https://example.com/d5.pdf".into(), title: String::new() }], ..part("D-5") },
+    ]
+}
+
+/// The dashboard counted in the search index equals the dashboard of the whole parts,
+/// also after parts change or are deleted.
+#[test]
+fn the_dashboard_from_the_index_matches_the_whole_parts() {
+    for mut store in stores() {
+        let figures = |store: &Store| {
+            let d = store.dashboard(now()).unwrap();
+            (d.coverage.model_2d, d.coverage.model_3d, d.coverage.datasheet, d.files, d.coverage.links)
+        };
+        let (m2, m3, ds, files, links) = figures(&store);
+        store.put_parts("test", dashboard_parts()).unwrap();
+        let check = |store: &Store| {
+            let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), now());
+            assert_eq!(store.dashboard(now()).unwrap(), whole);
+        };
+        check(&store);
+        assert_eq!(figures(&store), (m2 + 2, m3 + 2, ds + 3, files + 3, links + 1), "an empty front view is no model, a datasheet link is a datasheet");
+        store.put_parts("test", vec![Part { model_3d: None, ..store.get("D-3").unwrap().unwrap() }]).unwrap();
+        store.delete("test", "D-2").unwrap();
+        check(&store);
+        assert_eq!(figures(&store).1, m3, "the index followed the changes");
+    }
+}
+
+/// The yes/no filters (3D model, datasheet, …) give in lists and in searches over a
+/// few numbers (favorites) what they give over the whole parts; lists with a limit
+/// take them from the search index.
+#[test]
+fn the_yes_filters_work_in_lists_and_on_favorites() {
+    use openecraft_parts::portal::{HAS_2D, HAS_3D, HAS_DATASHEET, HAS_MACRO, YES};
+    let numbers: Vec<String> = ["D-1", "D-2", "D-3", "D-5"].map(String::from).to_vec();
+    for keep in [true, false] {
+        for mut store in stores() {
+            store.set_search_index(keep);
+            let mut parts = dashboard_parts();
+            parts.push(Part { eplan_macro: r"$(MD_MACROS)\Acme\D-6.ema".into(), ..part("D-6") });
+            store.put_parts("test", parts).unwrap();
+            let all = store.all().unwrap();
+            let with_macro = PartQuery { attributes: vec![(HAS_MACRO.into(), YES.into())], limit: Some(10), ..Default::default() };
+            let queries = [
+                PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], ..Default::default() },
+                PartQuery { attributes: vec![(HAS_DATASHEET.into(), YES.into())], brief: true, ..Default::default() },
+                PartQuery { attributes: vec![(HAS_3D.into(), YES.into())], numbers: numbers.clone(), brief: true, ..Default::default() },
+                PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() },
+                PartQuery { attributes: vec![(HAS_2D.into(), YES.into())], limit: Some(10), brief: true, ..Default::default() },
+                with_macro.clone(),
+            ];
+            for q in queries {
+                assert_eq!(store.list(&q).unwrap(), q.apply(&all), "{q:?}");
+                assert_eq!(store.search(&q).unwrap(), q.search(&all, store.revision), "{q:?}");
+            }
+            assert!(store.list(&with_macro).unwrap().1.iter().any(|p| p.number == "D-6"), "the macro is noted in the index");
+            let favorites = PartQuery { numbers: numbers.clone(), brief: true, ..Default::default() };
+            let r = store.search(&favorites).unwrap();
+            assert!(r.attributes.iter().any(|f| f.name == HAS_3D), "the 3D model facet among favorites");
+        }
     }
 }

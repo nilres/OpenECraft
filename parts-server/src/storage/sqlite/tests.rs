@@ -293,3 +293,163 @@ fn plain_rows_of_earlier_versions_are_read_and_compacted() {
     drop(db);
     std::fs::remove_dir_all(path.parent().unwrap()).ok();
 }
+
+#[test]
+fn the_start_up_clean_up_is_skipped_until_something_changes() {
+    let path = temp_file("noted-clean-up.sqlite");
+    let orphan = |id: &str| {
+        let db = SqliteBackend::open(&path).unwrap();
+        db.conn.execute("INSERT INTO files (id, name, data) VALUES (?1, 'x.png', x'00')", [id]).unwrap();
+    };
+    let open = || Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    drop(open());
+    orphan("o1");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), Some(1), "first start: cleaned up");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), None, "nothing changed: skipped");
+    orphan("o2");
+    assert_eq!(open().collect_garbage_if_changed().unwrap(), Some(1), "a new file: cleaned up again");
+    let mut store = open();
+    store.put_parts("test", vec![macro_part("K9")]).unwrap();
+    assert!(store.collect_garbage_if_changed().unwrap().is_some(), "a new revision: cleaned up again");
+    assert_eq!(store.collect_garbage_if_changed().unwrap(), None);
+    // History entries removed at the start (same revision): not skipped.
+    store.put_parts("test", vec![Part { description: "changed".into(), ..macro_part("K9") }]).unwrap();
+    store.collect_garbage_if_changed().unwrap();
+    assert_eq!(store.collect_garbage_if_changed().unwrap(), None);
+    let (entries, _) = store.trim_history(HistoryRetention { keep: 1, max_age_days: None }).unwrap();
+    assert!(entries > 0);
+    assert!(store.collect_garbage_if_changed().unwrap().is_some(), "history removed: cleaned up again");
+    drop(store);
+    // A clean-up noted by another version of the server is not taken as done.
+    let state = SqliteBackend::open(&path).unwrap().note("garbage_collected").unwrap().unwrap();
+    assert!(state.starts_with(concat!(env!("CARGO_PKG_VERSION"), " ")), "{state}");
+    SqliteBackend::open(&path).unwrap().set_note("garbage_collected", &state.replacen(env!("CARGO_PKG_VERSION"), "0.0.0", 1)).unwrap();
+    assert!(open().collect_garbage_if_changed().unwrap().is_some(), "another version: cleaned up again");
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+#[test]
+fn numbers_in_other_case_are_found_through_the_index() {
+    let store = |numbers: &[&str]| {
+        let mut s = Store::with_backend(Box::new(SqliteBackend::in_memory().unwrap()), Vec::new()).unwrap();
+        s.put_parts("u", numbers.iter().map(|n| Part { number: n.to_string(), ..Default::default() }).collect()).unwrap();
+        s
+    };
+    let s = store(&["TEST-1", "Rel A 2", "\u{c4}B-1"]);
+    assert_eq!(s.other_case("test-1").unwrap().as_deref(), Some("TEST-1"));
+    assert_eq!(s.other_case("TEST-1").unwrap(), None);
+    assert_eq!(s.other_case("rel a 2").unwrap().as_deref(), Some("Rel A 2"));
+    assert_eq!(s.other_case("TEST-2").unwrap(), None);
+    assert_eq!(s.other_case("\u{e4}b-1").unwrap().as_deref(), Some("\u{c4}B-1"));
+    let db = SqliteBackend::in_memory().unwrap();
+    let plan: String = db.conn.query_row("EXPLAIN QUERY PLAN SELECT number FROM parts WHERE lower(number) = lower('x')", [], |r| r.get(3)).unwrap();
+    assert!(plan.contains("parts_number_lower"), "{plan}");
+}
+
+/// A database of an earlier version has no model flags: they are noted once, and the
+/// dashboard counts the models from then on.
+#[test]
+fn model_flags_of_earlier_databases_are_noted_once() {
+    let path = temp_file("model-flags.sqlite");
+    std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+    {
+        let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+        store.put_parts("test", crate::storage::tests::dashboard_parts()).unwrap();
+    }
+    SqliteBackend::open(&path).unwrap().conn.execute("DELETE FROM part_models", []).unwrap();
+    let mut store = Store::with_backend(Box::new(SqliteBackend::open(&path).unwrap()), Vec::new()).unwrap();
+    assert_eq!(store.dashboard(crate::storage::now()).unwrap().coverage.model_3d, 0, "not noted yet");
+    assert_eq!(store.fill_model_flags().unwrap(), 5);
+    assert_eq!(store.fill_model_flags().unwrap(), 0, "once");
+    let whole = openecraft_parts::dashboard::dashboard(&store.all().unwrap(), crate::storage::now());
+    assert_eq!(store.dashboard(crate::storage::now()).unwrap(), whole);
+    assert_eq!((whole.coverage.model_2d, whole.coverage.model_3d), (2, 2));
+    drop(store);
+    std::fs::remove_dir_all(path.parent().unwrap()).ok();
+}
+
+/// The search for unused files runs on all cores in batches: across many batches of
+/// parts and history, exactly the files nothing names are found, in the given order.
+#[test]
+fn unused_files_are_found_exactly_across_many_batches() {
+    let mut db = SqliteBackend::in_memory().unwrap();
+    let ids: Vec<String> = (0..2000).map(|i| crate::auth::sha256_hex(format!("file {i}").as_bytes())).collect();
+    let parts = (0..1000).map(|i| Part { number: format!("P{i}"), note: format!("see {}", ids[i]), ..Default::default() }).collect();
+    let history = (1000..1500)
+        .map(|i| Snapshot { number: format!("P{}", i - 1000), entry: HistoryEntry::default(), part: Some(Part { number: format!("P{}", i - 1000), note: ids[i].clone(), ..Default::default() }) })
+        .collect();
+    db.commit(Change { revision: 1, parts, history, ..Default::default() }).unwrap();
+    assert_eq!(db.unused_files(&ids).unwrap(), ids[1500..].to_vec());
+}
+
+/// The quick reading of the models gives the flags reading them in full gives.
+#[test]
+fn model_flags_read_quickly_equal_the_full_reading() {
+    let mut jsons: Vec<String> = crate::storage::tests::dashboard_parts()
+        .iter()
+        .filter_map(|p| crate::storage::split_models(p).1.map(|m| serde_json::to_string(&m).unwrap()))
+        .collect();
+    jsons.extend(
+        [
+            "{}",
+            r#"{"model_2d":null,"model_3d":null}"#,
+            r#"{"model_2d":{"width":1.0}}"#,
+            r#"{"model_3d":{"vertices":[[0,0,0]],"triangles":[]}}"#,
+            r#"{"model_3d":{"triangles":[[0,1,2],[1,2,3]]},"model_2d":{"prims":[]}}"#,
+            r#"{"model_2d":{"prims":null}}"#,
+            r#"{"connection_points":[],"eplan_variants":[],"model_2d":{"prims":[{"type":"line","a":[0,0],"b":[1,1]}]}}"#,
+            // An element of a later version: neither reading counts the front view.
+            r#"{"model_2d":{"prims":[{"type":"from_the_future"}]}}"#,
+            r#"{"model_2d":{"prims":[{"type":"line","a":[0,0],"b":[1,1]},{"type":"from_the_future"}]},"model_3d":{"triangles":[[0,1,2]]}}"#,
+        ]
+        .map(String::from),
+    );
+    for json in &jsons {
+        let full = crate::storage::model_flags(&crate::storage::join_models(Part::default(), Some(json)));
+        assert_eq!(crate::storage::model_flags_of_json(json), full, "{json}");
+    }
+}
+
+/// When every worker fails, the reading stops and the error is returned: the start
+/// logs it and goes on instead of waiting for a full channel forever.
+#[test]
+fn reading_on_all_cores_ends_when_every_worker_fails() {
+    let (done, finished) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 19999) INSERT INTO t SELECT i FROM n;").unwrap();
+        let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, _| Err(io::Error::other("cannot read")));
+        done.send(result.map(|states| states.len()).map_err(|e| e.to_string())).unwrap();
+    });
+    let result = finished.recv_timeout(std::time::Duration::from_secs(30)).expect("the reading ended");
+    assert_eq!(result, Err("cannot read".to_string()));
+}
+
+/// When every worker panics, the channel closes with the last one: the reading stops
+/// and an error is returned instead of waiting for a full channel forever.
+#[test]
+fn reading_on_all_cores_ends_when_every_worker_panics() {
+    let (done, finished) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let conn = Connection::open_in_memory().unwrap();
+        conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 19999) INSERT INTO t SELECT i FROM n;").unwrap();
+        let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, _| -> io::Result<()> { panic!("cannot read") });
+        done.send(result.map(|states| states.len()).map_err(|e| e.to_string())).unwrap();
+    });
+    let result = finished.recv_timeout(std::time::Duration::from_secs(30)).expect("the reading ended");
+    assert_eq!(result, Err("database: a worker stopped unexpectedly".to_string()));
+}
+
+/// A failing row among many: the others are still read by the workers that did not
+/// fail, and the error is returned.
+#[test]
+fn one_failing_row_on_all_cores_gives_its_error() {
+    let conn = Connection::open_in_memory().unwrap();
+    conn.execute_batch("CREATE TABLE t (x INTEGER); WITH RECURSIVE n(i) AS (SELECT 0 UNION ALL SELECT i + 1 FROM n WHERE i < 4999) INSERT INTO t SELECT i FROM n;").unwrap();
+    let result = on_all_cores(&conn, "SELECT x FROM t", 1, || 0usize, |_, row| match row[0] {
+        Value::Integer(4321) => Err(io::Error::other("row 4321")),
+        _ => Ok(()),
+    });
+    assert_eq!(result.map(|s| s.len()).map_err(|e| e.to_string()), Err("row 4321".to_string()));
+}

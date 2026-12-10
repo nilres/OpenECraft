@@ -316,7 +316,7 @@ impl Studio {
     /// keeps a push button pressed.
     pub fn simulation_click(&mut self, at: P, hold: bool) {
         let prj = &self.session.prj;
-        match self.editor.hit(prj, self.session.page, at).and_then(|id| self.sim.target(prj, id, at)) {
+        match self.editor.hit_for_action(prj, self.session.page, at).and_then(|id| self.sim.target(prj, id, at)) {
             Some(Target::Point(point)) => {
                 if self.sim.run().is_some_and(|r| !r.circuit().points[point].analog()) {
                     self.sim.force_point(point);

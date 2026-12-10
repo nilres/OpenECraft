@@ -17,6 +17,24 @@ fn cable_rename_is_available_through_the_registry_and_rejects_duplicates() {
 }
 
 #[test]
+fn cable_rename_by_id_reaches_the_second_of_two_cables_that_share_a_tag() {
+    use openecraft_core::model::Cable;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.cables = vec![Cable { id: 10, tag: "-W1".into(), ..Default::default() }, Cable { id: 11, tag: "-W1".into(), ..Default::default() }];
+    let before = prj.clone();
+    // The id must carry the tag given.
+    for id in [12, 10] {
+        let tag = if id == 10 { "-W5" } else { "-W1" };
+        assert!(run(&mut s, "rename_cable", json!({"cable":tag,"tag":"-W2","id":id})).is_err());
+    }
+    assert_eq!(s.project_mut().unwrap(), &before);
+    run(&mut s, "rename_cable", json!({"cable":"-W1","tag":"-W2","id":11})).unwrap();
+    let tags: Vec<&str> = s.project_mut().unwrap().cables.iter().map(|c| c.tag.as_str()).collect();
+    assert_eq!(tags, ["-W1", "-W2"]);
+}
+
+#[test]
 fn live_function_references_are_read_only_and_queryable_through_the_registry() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();

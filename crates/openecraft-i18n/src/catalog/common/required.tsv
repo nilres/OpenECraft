@@ -4,6 +4,7 @@
 (no structure)	(keine Struktur)	(sans structure)	(sin estructura)
 (optional)	(optional)	(facultatif)	(opcional)
 --json needs a JSON object	--json erwartet ein JSON-Objekt	--json attend un objet JSON	--json necesita un objeto JSON
+2D view	2D-Ansicht	Vue 2D	Vista 2D
 3D model	3D-Modell	Modèle 3D	Modelo 3D
 3D routing	3D-Verlegung	Routage 3D	Enrutado 3D
 3D view	3D-Ansicht	Vue 3D	Vista 3D
@@ -34,6 +35,7 @@ Applies to	Gilt für	S'applique à	Se aplica a
 Apply	Übernehmen	Appliquer	Aplicar
 Approve	Genehmigen	Approuver	Aprobar
 Approvers	Genehmiger	Approbateurs	Aprobadores
+Area	Bereich	Zone	Zona
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Wie bei jeder Website erhält der Server, der diese Seite ausliefert, die IP-Adresse Ihres Geräts, um antworten zu können.	Comme pour tout site web, le serveur qui délivre cette page reçoit l'adresse IP de votre appareil afin de pouvoir répondre.	Como en cualquier sitio web, el servidor que entrega esta página recibe la dirección IP de su dispositivo para poder responder.
 Aspect	Aspekt	Aspect	Aspecto
 Assembly ratings (IEC 61439)	Bemessungswerte der Schaltgerätekombination (IEC 61439)	Caractéristiques assignées de l'ensemble (IEC 61439)	Valores asignados del conjunto (IEC 61439)
@@ -76,7 +78,7 @@ Cannot write {}: {}	{} kann nicht geschrieben werden: {}	Impossible d'écrire {}
 Catalog	Katalog	Catalogue	Catálogo
 Catalog id	Katalog-ID	Identifiant du catalogue	ID del catálogo
 Category	Kategorie	Catégorie	Categoría
-Category, e.g. Motors	Kategorie, z. B. Motoren	Catégorie, p. ex. Moteurs	Categoría, p. ej. Motores
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" trennt ihre Ebenen, z. B. Motoren / Stern-Dreieck	Catégorie ; \" / \" sépare ses niveaux, p. ex. Moteurs / Étoile-triangle	Categoría; \" / \" separa sus niveles, p. ej. Motores / Estrella-triángulo
 Centre point	Zentrum	Centre	Centro
 Centred	Zentriert	Centré	Centrado
 Certificates	Zertifikate	Certificats	Certificados
@@ -156,6 +158,7 @@ DXF drawing	DXF-Zeichnung	Dessin DXF	Dibujo DXF
 Dark	Dunkel	Sombre	Oscuro
 Data portal	Data Portal	Portail de données	Portal de datos
 Data type	Datentyp	Type de données	Tipo de datos
+Datasheet	Datenblatt	Fiche technique	Hoja de datos
 Date	Datum	Date	Fecha
 Default value	Vorgabewert	Valeur par défaut	Valor por defecto
 Degree of protection	Schutzart	Indice de protection	Grado de protección
@@ -196,14 +199,17 @@ Download	Herunterladen	Télécharger	Descargar
 Download the report as an Excel workbook	Das Protokoll als Excel-Arbeitsmappe herunterladen	Télécharger le rapport comme classeur Excel	Descargar el informe como libro de Excel
 Downloading {}…	{} wird heruntergeladen…	Téléchargement de {}…	Descargando {}…
 Drag to turn the model	Ziehen, um das Modell zu drehen	Faites glisser pour tourner le modèle	Arrastre para girar el modelo
+Drawing	Zeichnung	Dessin	Dibujo
 Drawings	Zeichnungen	Dessins	Dibujos
 Drilling pattern	Bohrbild	Plan de perçage	Patrón de taladrado
 Drilling pattern {}	Bohrbild {}	Plan de perçage {}	Patrón de taladrado {}
 EMC clearance	EMV-Abstand	Distance CEM	Distancia CEM
+EPLAN macro	EPLAN-Makro	Macro EPLAN	Macro de EPLAN
 EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is an independent project.	EPLAN, TIA Portal und andere Namen sind Marken ihrer Inhaber. OpenECraft ist ein unabhängiges Projekt.	EPLAN, TIA Portal et les autres noms sont des marques de leurs propriétaires. OpenECraft est un projet indépendant.	EPLAN, TIA Portal y otros nombres son marcas de sus propietarios. OpenECraft es un proyecto independiente.
 Earth electrode resistance RA (Ω)	Erdungswiderstand RA (Ω)	Résistance de la prise de terre RA (Ω)	Resistencia del electrodo de tierra RA (Ω)
 Edit	Bearbeiten	Édition	Edición
 Editor	Bearbeiter	Éditeur	Editor
+Electrical engineering	Elektrotechnik	Électrotechnique	Electrotecnia
 Electrical separation	Schutztrennung	Séparation électrique	Separación eléctrica
 Electro-fluid cross reference	Elektro-Fluid-Querverweise	Renvois électro-fluidiques	Referencias cruzadas electro-fluidos
 Email	E-Mail	E-mail	Correo electrónico
@@ -457,6 +463,8 @@ No protection {}	Kein Schutz {}	Aucune protection {}	Ninguna protección {}
 No protective measure of its own	Keine eigene Schutzmaßnahme	Pas de mesure de protection propre	Sin medida de protección propia
 No report block named {}	Kein Auswertungsblock namens {}	Aucun bloc de rapports nommé {}	Ningún bloque de informes llamado {}
 No report block {}	Kein Auswertungsblock {}	Aucun bloc de rapports {}	Ningún bloque de informes {}
+No routed wire {} – {}	Kein verlegter Draht {} – {}	Aucun fil acheminé {} – {}	Ningún cable enrutado {} – {}
+No rule {}	Keine Regel {}	Aucune règle {}	No hay regla {}
 No scenario named {}	Kein Szenario mit dem Namen {}	Aucun scénario nommé {}	No hay ningún escenario llamado {}
 No segment {}	Kein Segment {}	Aucun segment {}	No hay ningún segmento {}
 No socket outlet, switch or light {}	Keine Steckdose, kein Schalter und keine Leuchte {}	Aucune prise, aucun interrupteur ni luminaire {}	Ninguna toma, interruptor ni luminaria {}
@@ -469,6 +477,7 @@ No such roof	Kein solches Dach	Toit introuvable	No existe esa cubierta
 No such section	Abschnitt nicht vorhanden	Section introuvable	No existe esa sección
 No symbol with id {}	Kein Symbol mit der ID {}	Aucun symbole avec l'ID {}	Ningún símbolo con el ID {}
 No terminal {} on strip {}	Keine Klemme {} auf Leiste {}	Aucune borne {} sur le bornier {}	Ningún borne {} en la regleta {}
+No title block named {}	Kein Schriftfeld namens {}	Aucun cartouche nommé {}	No hay ningún cajetín llamado {}
 No title block of the project named {}	Kein Schriftfeld des Projekts namens {}	Aucun cartouche du projet nommé {}	No hay ningún cajetín del proyecto llamado {}
 No user defined property {}	Keine benutzerdefinierte Eigenschaft {}	Aucune propriété utilisateur {}	No hay propiedad de usuario {}
 No wire with id {}	Keine Verbindung mit der ID {}	Aucun fil avec l'ID {}	Ningún cable con el ID {}
@@ -505,6 +514,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Betriebsdruck	Pression de service	Presión de servicio
 Option {}: {} is not one of its choices	Option {}: {} ist keiner ihrer Auswahlwerte	Option {} : {} ne fait pas partie de ses choix	Opción {}: {} no es una de sus opciones
 Order number	Bestellnummer	Référence de commande	Número de pedido
+Orientation	Ausrichtung	Orientation	Orientación
 Other	Sonstiges	Autre	Otro
 Other aspect	Sonstiger Aspekt	Autre aspect	Otro aspecto
 Outer diameter	Außendurchmesser	Diamètre extérieur	Diámetro exterior
@@ -527,6 +537,7 @@ Packaging quantity	Verpackungseinheit	Quantité par conditionnement	Cantidad por
 Page	Seite	Page	Página
 Page description	Seitenbeschreibung	Description de la page	Descripción de la página
 Page name as shown by list_pages	Seitenname wie von list_pages angezeigt	Nom de page tel qu'affiché par list_pages	Nombre de página como lo muestra list_pages
+Page name as shown by list_pages (default: all pages)	Seitenname wie von list_pages angezeigt (Standard: alle Seiten)	Nom de la page tel qu'affiché par list_pages (par défaut : toutes les pages)	Nombre de la página como lo muestra list_pages (por defecto: todas las páginas)
 Page name {} is used more than once: cross references are ambiguous	Der Seitenname {} wird mehrfach verwendet: Querverweise sind nicht eindeutig	Le nom de page {} est utilisé plusieurs fois : les renvois sont ambigus	El nombre de página {} se usa más de una vez: las referencias cruzadas son ambiguas
 Page names, separated by ','	Seitennamen, durch ',' getrennt	Noms de page, séparés par ','	Nombres de página, separados por ','
 Page properties	Seiteneigenschaften	Propriétés de la page	Propiedades de la página
@@ -716,6 +727,7 @@ Select a part in the tree or create a new one.	Wählen Sie einen Artikel im Baum
 Selection list	Auswahlliste	Liste de sélection	Lista de selección
 Sensor	Sensor	Capteur	Sensor
 Sensors, switches, pushbuttons	Sensorik, Schalter und Taster	Capteurs, interrupteurs, boutons-poussoirs	Sensores, conmutadores y pulsadores
+Series	Baureihe	Série	Serie
 Server	Server	Serveur	Servidor
 Service space	Serviceraum	Espace de service	Espacio de servicio
 Settings	Einstellungen	Paramètres	Ajustes
@@ -725,6 +737,7 @@ Short-circuit current	Kurzschlussstrom	Courant de court-circuit	Corriente de cor
 Short-circuit voltage	Kurzschlussspannung	Tension de court-circuit	Tensión de cortocircuito
 Show history	Verlauf anzeigen	Afficher l'historique	Mostrar historial
 Show the logos of the catalogs	Logos der Kataloge anzeigen	Afficher les logos des catalogues	Mostrar los logotipos de los catálogos
+Show the page that was open last in the reopened project	Im wieder geöffneten Projekt die zuletzt gezeigte Seite zeigen	Afficher la page affichée en dernier dans le projet rouvert	Mostrar la página mostrada por última vez en el proyecto reabierto
 Show the row after the column	Zeile nach der Spalte anzeigen	Afficher la ligne après la colonne	Mostrar la fila después de la columna
 Side	Seite	Côté	Lado
 Sign in	Anmelden	Se connecter	Iniciar sesión
@@ -811,6 +824,7 @@ The plugin Project management is switched off	Das Plugin Projektverwaltung ist a
 The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugin Feuilles est désactivé	El plugin Hojas está desactivado
 The project changed: the simulation starts at rest again	Das Projekt wurde geändert: Die Simulation beginnt wieder im Ruhezustand	Le projet a changé : la simulation reprend au repos	El proyecto ha cambiado: la simulación vuelve a empezar en reposo
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
+The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
 The reference drawing {} has no linked file	Die Referenzzeichnung {} hat keine verknüpfte Datei	Le dessin de référence {} n'a pas de fichier lié	El dibujo de referencia {} no tiene archivo vinculado
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x
 The scheme needs a name	Das Schema braucht einen Namen	Le schéma a besoin d'un nom	El esquema necesita un nombre
@@ -868,6 +882,7 @@ User name	Benutzername	Nom d'utilisateur	Nombre de usuario
 Users	Benutzer	Utilisateurs	Usuarios
 VAT ID	Umsatzsteuer-ID	Numéro de TVA	NIF-IVA
 Value	Wert	Valeur	Valor
+Variant	Variante	Variante	Variante
 Variant of the macro (default: its first)	Variante des Makros (Standard: seine erste)	Variante de la macro (par défaut : la première)	Variante de la macro (por defecto: la primera)
 Verified	Nachgewiesen	Vérifié	Verificado
 Version	Version	Version	Versión

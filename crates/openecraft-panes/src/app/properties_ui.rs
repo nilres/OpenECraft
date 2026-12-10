@@ -1013,6 +1013,7 @@ fn origin_hint(origin: Origin) -> Option<String> {
     Some(match origin {
         Origin::FunctionDefinition => tr("From the function definition").into(),
         Origin::Part => tr("From the part data").into(),
+        Origin::Region => tr("From a region that contains it").into(),
         Origin::Project => tr("Set for the project").into(),
         Origin::User => level(SettingLevel::User),
         Origin::Workstation => level(SettingLevel::Workstation),
@@ -1040,7 +1041,7 @@ pub fn key_picker_at(ui: &mut egui::Ui, prj: &Project, classes: &[ObjectClass], 
         let fl = f.to_lowercase();
         egui::ScrollArea::vertical().max_height(380.0).show(ui, |ui| {
             for c in classes {
-                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| d.class == *c && (!editable || (!d.read_only && !d.field)) && level.is_none_or(|l| d.allows(l)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
+                let defs: Vec<&PropDef> = properties::all_defs(prj).filter(|d| d.class == *c && (!editable || (!d.read_only && !d.field)) && !openecraft_core::settings::machine_only(&d.key) && level.is_none_or(|l| d.allows(l)) && (fl.is_empty() || d.title().to_lowercase().contains(&fl) || d.key.contains(&fl))).collect();
                 if defs.is_empty() {
                     continue;
                 }

@@ -92,6 +92,36 @@ liegt, und Betriebsmittel in einem Kasten, deren Kennzeichen für einen Aspekt, 
 Kasten setzt, einen anderen Wert hat.
 Befehle `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+**Regionen** tun dasselbe mit einem Umriss beliebiger Form: einem Polygon mit mindestens
+drei Ecken, das sich nicht selbst kreuzt. Ein Betriebsmittel, dessen Hauptfunktion darin
+liegt, erhält die Aspekte, die die Region gibt, wie bei einem Strukturkasten; Regionen
+und Kästen schachteln sich nach ihrer Geometrie, das innerste gewinnt (von zwei gleich
+großen die Region; von zwei Regionen die zuerst hinzugefügte, von zwei Kästen der
+zuletzt hinzugefügte), und das Schieben eines Betriebsmittels in eine Region hinein oder
+heraus benennt es im selben Rückgängig-Schritt um. Eine Region gibt auch
+Eigenschaftswerte: eine mit `inherit_from_region` definierte Benutzereigenschaft von
+Betriebsmitteln, Funktionen, Klemmen oder SPS-Anschlüssen, die einen Wert je Objekt
+erlaubt, erhält für ein Objekt ohne eigenen Wert den Wert der innersten umgebenden
+Region, die einen hat (die Eigenschaften zeigen *Aus einer Region, die es enthält*);
+diese Werte werden nicht an den Objekten gespeichert, sondern folgen daraus, wo sie
+liegen. Regionen werden mit ihren Betriebsmitteln kopiert, eingefügt und in Makros und
+Seitenvorlagen gespeichert. Eine Region hat einen Typ, den an `add_region` übergebenen
+`kind` (standardmäßig `structure_box`); vorerst ordnet der Typ Regionen nur für die
+Überlappungsprüfung, und jeder Typ gibt Strukturkennzeichen wie ein Strukturkasten. Die
+Prüfung *Strukturkennzeichen* meldet Umrisse, die keine Region sind (weniger als drei
+oder mehr als 1000 Ecken, eine Ecke, die keine Zahl ist oder mehr als 1000000 mm vom
+Ursprung liegt, keine Fläche, Kanten, die sich kreuzen, berühren oder übereinander
+laufen); Regionen, die sich überlappen, ohne dass eine in der anderen liegt, wenn sie
+vom selben Typ sind, denselben Aspekt geben oder einen Wert derselben Eigenschaft geben;
+Regionen, die einen Strukturkasten so überlappen, wenn beide denselben Aspekt setzen;
+Betriebsmittel auf der gemeinsamen Kante zweier Regionen, die ihnen verschiedene Werte
+geben; und Betriebsmittel in einer Region, deren Kennzeichen für einen Aspekt, den die
+Region gibt, einen anderen Wert hat. Regionen werden strichpunktiert umrandet
+gezeichnet; sie lassen sich noch nicht anklicken, ein Auswahlrahmen über ihren Umriss
+wählt sie aus, und das Zeichnen im Editor folgt. Ein Projekt mit Regionen wird im
+Dateiformat 10 geschrieben. Befehle `add_region`, `update_region`, `delete_region`,
+`list_regions`, `get_regions_at`.
+
 **Aspekte und Ebenen.** Neben Funktion und Ort können Seiten und Strukturkästen eine
 funktionale Zuordnung (`==`), einen Aufstellungsort (`++`), einen sonstigen Aspekt
 (`#`) und ein übergeordnetes Produkt (`-`) tragen, in der Reihenfolge eines
@@ -308,7 +338,7 @@ quadratischen Griff an diesem Ende ziehen: Nur dieses Ende bewegt sich, es verbi
 mit dem, worauf es abgelegt wird, und die Leitung bleibt rechtwinklig. Befehle:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht);
+Bearbeitungshilfen: *Bearbeiten › Objektfang* hat sechs Schalter (Endpunkt, Mittelpunkt, Schnittpunkt, Zentrum, Senkrecht, Tangente) und zeigt eine Markierung am gefangenen Punkt; Senkrecht und Tangente gehen vom letzten Punkt aus; Rastergrößen 1, 2, 4, 8 und 16 mm (Ansicht), die eine Schaltplan-, Übersichts- oder Grafikseite mit *Auf dieser Seite behalten* oder der Zeile *Raster* der Seiteneigenschaften als eigene behält (`set_page --grid`); auf einer solchen Seite ändert das Menü *Rastergröße* die Größe der Seite, eine Änderung, die *Rückgängig* zurücknimmt und die eine freigegebene Seite ablehnt;
 Anschlusspunkte und Leitungsenden abseits dieses Rasters (importierte Zeichnungen,
 Geräteboxen beliebiger Größe) fügen unsichtbare Rasterlinien durch sie hinzu, sodass der
 Mauszeiger dort an ihnen fängt, wo sie näher sind als das Raster, Leitungen an solchen
@@ -317,12 +347,40 @@ Symbol, das platziert oder verschoben wird, fängt von seinen eigenen Anschlussp
 (und eine verschobene Leitung von ihren Enden), sodass sie auf solchen Linien landen und
 Autoverbinden sie
 verbindet; ein
-Koordinatenfeld in der Werkzeugleiste (`x y` absolut oder `@dx dy` relativ zum letzten
-Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs); *Start ›
+Koordinatenfeld in der Statusleiste (`x y` vom Basispunkt oder `@dx dy` relativ zum letzten
+Punkt, `@Länge<Winkel` in Grad, die Eingabetaste wirkt wie ein Klick des aktuellen Werkzeugs, im leeren Feld beendet sie die Form); *Start ›
 Ausrichten* (Kanten oder Mitten), *Verteilen* (gleichmäßig, horizontal oder vertikal),
 *Auswahl verschieben um…* und *Mehrfach kopieren…* (n Kopien in festem Abstand, neue
 Kennzeichen und Klemmennummern);
 angehängte Leitungsenden folgen. Befehle: `align_items`, `distribute_items`, `copy_items`.
+
+**Koordinaten** (*Bearbeiten › Koordinaten*): *Koordinaten eingeben…* (F8) öffnet ein
+kleines Fenster, während ein Werkzeug zum Platzieren oder Zeichnen oder *Basispunkt
+setzen* auf der bearbeiteten Seite auf einen Punkt wartet: `x y` und `Länge<Winkel` gehen
+vom Basispunkt aus, `@dx dy` und `@Länge<Winkel` vom letzten Punkt und `!x y` vom Ursprung
+der Seite (immer mm, auch wenn die Statusleiste in Rastereinheiten zählt; Grad gegen den
+Uhrzeigersinn). Leerzeichen, Komma oder Semikolon trennen x und y, Dezimalstellen stehen
+daher nach einem Punkt: `12.5 7.5`. Jeder eingegebene Punkt wirkt wie ein Klick, und das
+Fenster bleibt offen, solange das Werkzeug auf den nächsten wartet. Enter im leeren Feld
+beendet eine Leitung, Polylinie oder ein Polygon; Esc bricht zuerst das Setzen des
+Basispunkts oder die gezeichnete Leitung oder Form ab, wie auf der Seite, und schließt das
+Fenster erst, wenn nichts mehr abzubrechen ist. Das Fenster schließt sich, wenn das
+Werkzeug endet, nach einem mit dem Auswahlwerkzeug eingegebenen Basispunkt und wenn ein
+anderes Dokument bearbeitet wird. *Basispunkt setzen* (aktiv, solange es wartet; ein
+anderes Werkzeug oder Dokument beendet es) nimmt den nächsten Klick oder eingegebenen
+Punkt als Basispunkt des Seitenbereichs, auf der Seite durch ein Kreuz im Kreis markiert
+(ein eingegebenes `x y` geht vom zuvor gezeigten Basispunkt aus, wie die Statusleiste
+zählte; `!x y` ist ein Punkt der Seite). Ein Seitenbereich hat einen Basispunkt: auf einer
+anderen Seite gesetzt, wandert er dorthin, und ein zweiter Seitenbereich hat seinen
+eigenen. Die Statusleiste zeigt die Position des Cursors auf dieser Seite dann relativ zu
+ihm, mit Δ markiert, bis *Basispunkt zurücksetzen*. *Koordinaten in Rastereinheiten*
+zählt die Koordinaten der Statusleiste in Rasterschritten, markiert mit × und der
+Rastergröße. *Schrittweite* ist der Schritt der Pfeiltasten, die die Auswahl verschieben:
+die Rastergröße, sofern keine andere gewählt ist. Basispunkt, Schrittweite und
+Rastereinheiten gehören wie der Zoom zum Editor und werden nicht im Projekt gespeichert;
+Öffnen oder Anlegen eines Projekts vergisst den Basispunkt. F8 und das Fenster wirken für
+eine Seite im Hauptfenster und sind aus, solange die bearbeitete Seite in einem eigenen
+Fenster ist; dort dient das Koordinatenfeld der Statusleiste.
 
 ## Texte
 
@@ -344,7 +402,8 @@ MCP: `add_text`, `update_text`.
 
 ## Schaltplangrafik
 
-Linien, Rechtecke, Kreise, Ellipsen, Bögen, Polylinien und
+Linien, Rechtecke, Kreise, Ellipsen, Bögen, Kreissektoren (*Einfügen › Grafik › Kreissektor*:
+Mittelpunkt, Startpunkt und Endpunkt, durch die beiden Radien geschlossen), Polylinien und
 Polygone (Breite, Farbe, gestrichelt, gefüllt), Bemaßungen (ausgerichtet / horizontal /
 vertikal, Maßstab, Einheit), PNG- / JPEG-Bilder (auch im PDF- und SVG-Export). **Ebenen**
 (Navigator › Ebenen): sichtbar, gesperrt, gedruckt, Farbe, Linienart, Linienstärke, Texthöhe,
@@ -359,13 +418,13 @@ Ein ausgewähltes Element zeigt **Griffe**, die beim Ziehen seine Größe oder F
 im Raster: die Ecken und Kantenmitten von Rechtecken, Ellipsen, Strukturkästen und
 Geräteboxen, die Ecken von Bildern (das Seitenverhältnis bleibt), die Enden und Eckpunkte
 von Linien, Polylinien, Polygonen und Bemaßungen, vier Punkte eines Kreises für seinen
-Radius und beide Enden eines Bogens. Ein runder **Drehgriff** über einer ausgewählten
+Radius und beide Enden eines Bogens oder Kreissektors. Ein runder **Drehgriff** über einer ausgewählten
 Form, einem Bild oder einem Text dreht es um seine Mitte, in Schritten von 15° (1° mit
 gehaltener Alt-Taste), der Winkel steht neben dem Mauszeiger; Rechtecke, Ellipsen und
 Bilder behalten den Winkel (*Drehung* in ihren Eigenschaften) und ihre Griffe folgen ihm,
 die übrigen Formen drehen ihre Punkte. Die Eigenschaften einer Form zeigen ihre Größe:
 Breite und Höhe von Rechtecken und Ellipsen, die Länge von Linien und der Radius von
-Kreisen lassen sich eintippen, Größe und Umrisslänge der übrigen werden angezeigt. Der
+Kreisen, Bögen und Kreissektoren lassen sich eintippen, Größe und Umrisslänge der übrigen werden angezeigt. Der
 **Maßstab** einer Seite (Seiteneigenschaften, `set_page scale`, 1 : 50 ist 50) ist die
 reale Länge je Millimeter auf der Seite: die Größen von Formen werden darin angezeigt und
 neue Bemaßungen messen darin, für einfache maßstäbliche Aufstellungspläne und Grundrisse.
@@ -523,6 +582,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `save_project_template`, `delete_project_template` und die Befehle `get_template`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` und `set_page --condition`.
+
+**Projekte anlegen, öffnen und kopieren:** Ein Projekt aus einer Vorlage fragt nach
+Name, Ersteller und Datum, vorbelegt mit dem Ersteller der Vorlage (sonst dem Namen des
+Benutzers) und heute; leer gelassen heißt es *Neues Projekt* (oder wie eine Vorlage mit
+Parametern es berechnet), mit dem Ersteller der Vorlage und dem heutigen Datum; die
+zuletzt benutzten Vorlagen stehen vorn. Eine Projektdatei oder ein Projektordner, die auf
+ein Fenster gezogen werden, ersetzen das Projekt dieses Fensters. Im Browser lassen sich
+nur Dateien hineinziehen (einen Ordner öffnet *Datei › Öffnen*), und *Speichern* lädt ein
+hineingezogenes Projekt erneut herunter, statt die Datei zurückzuschreiben. Unter Linux
+braucht das Hineinziehen X11 oder XWayland, bis die Fensterbibliothek es unter Wayland
+kann: Starten Sie das Programm ohne `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY
+openecraft`), das Flatpak mit `flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Datei › Öffnen* geht überall. Die zuletzt
+verwendeten Projekte unter *Datei › Öffnen* und auf der Startseite zeigen den Tag, an dem
+jedes zuletzt geöffnet wurde, und wie es gespeichert ist (Projektordner, Projektdatei,
+geteiltes Projekt, Archiv); der Stern heftet eines oben in der Liste an. *Datei › Projekt
+kopieren…* speichert eine Kopie unter einem anderen Namen mit dem, was sie enthalten soll:
+das gesamte Projekt, das gesamte Projekt ohne Auswertungen, nur die Kopfdaten
+(Eigenschaften, Einstellungen, Formulare, Symbole und Artikel, eine leere Seite) oder die
+Kopfdaten und interaktiven Seiten (keine Auswertungsseiten, Bohrbilder oder
+Modellansichten). Eine Kopie, die Seiten eines Unterprojekts weglässt, ist kein
+Unterprojekt mehr. Die Kopie eines Projektordners behält dessen Modelle (und die des
+gesamten Projekts dessen Historie). Die Projektdatenbank kopiert die ausgewählten Projekte
+ebenso in einen Ordner; Kommandozeile: `copy_project`. Ein Projektname darf jedes Zeichen
+enthalten; eine nach ihm benannte Datei erhält `_` anstelle der Zeichen, die
+Dateisysteme ablehnen, und anstelle von `;` (`\ / : * ? " < > | ;`), und die
+Kommandozeile lehnt einen Namen für die Datei einer Kopie, der eines enthält, mit einer
+Liste dieser Zeichen ab. Nichts wird überschrieben.
 
 ## Speicherung
 

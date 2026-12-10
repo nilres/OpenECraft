@@ -60,3 +60,54 @@ fn move_report_column_refuses_unknown_reports_schemes_and_columns() {
         assert_eq!(work, prj);
     }
 }
+
+/// The demo project with the report page K9 (a terminal diagram).
+fn with_report_page() -> (crate::Plugins, Project) {
+    use openecraft_core::model::{PageKind, ReportKind};
+    let (p, mut prj) = setup();
+    let at = prj.pages.len();
+    openecraft_core::ops::add_page(&mut prj, PageKind::Report(ReportKind::TerminalDiagram.into()), at);
+    prj.pages[at].name = "K9".into();
+    (p, prj)
+}
+
+#[test]
+fn the_report_page_commands_are_one_named_step_with_exact_undo() {
+    use crate::builtin::step_testing::attempt;
+    let (p, prj) = with_report_page();
+    for name in ["set_report_page", "continue_report_page"] {
+        assert!(p.command(name).unwrap().ctx.is_some(), "{name} has no context body");
+    }
+    let args = json!({ "page": "K9", "groups": "-X1", "hidden_columns": "Location, Function text", "tag_parts": "product", "graphic": "table", "colors": true, "direct": true });
+    assert_eq!(attempt(&p, &prj, "set_report_page", args.clone()).2, 1);
+    let set = step(&p, &prj, "set_report_page", args, true, &[]);
+    let part = set.pages.iter().find(|pg| pg.name == "K9").unwrap().report.clone().unwrap();
+    assert_eq!((part.groups.as_str(), part.view.hidden.len(), part.view.colors, part.view.potential), ("-X1", 2, true, false));
+    // The page becomes a report block that follows the project: the block and its pages are one step.
+    assert_eq!(attempt(&p, &set, "continue_report_page", json!({ "page": "K9" })).2, 1);
+    let block = step(&p, &set, "continue_report_page", json!({ "page": "K9", "per_group": true }), true, &[]);
+    assert_eq!(block.report_blocks.len(), 1);
+    // The groups, the form and the pages of the block change together.
+    let grouped = step(&p, &block, "set_report_page", json!({ "page": "K9", "per_group": false, "follow": false, "groups": "-X2" }), true, &[]);
+    assert_eq!((grouped.report_blocks[0].per_group, grouped.report_blocks[0].auto, grouped.report_blocks[0].groups.as_str()), (false, false, "-X2"));
+}
+
+#[test]
+fn a_failing_report_page_command_changes_nothing_and_makes_no_step() {
+    use crate::builtin::step_testing::refused;
+    let (p, prj) = with_report_page();
+    assert!(refused(&p, &prj, "set_report_page", json!({ "page": "K9", "groups": "-X2", "hidden_columns": "Nope" })).contains("Nope"));
+    assert!(refused(&p, &prj, "set_report_page", json!({ "page": "K9", "tree": true, "graphic": "maybe" })).contains("maybe"));
+    assert!(refused(&p, &prj, "set_report_page", json!({ "page": "1", "tree": true })).contains("no report page"));
+    assert!(refused(&p, &prj, "set_report_page", json!({ "page": "K9", "tree": true, "per_group": true })).contains("continue_report_page"));
+    assert!(refused(&p, &prj, "set_report_page", json!({ "page": "No such page" })).contains("No such page"));
+    assert!(refused(&p, &prj, "continue_report_page", json!({ "page": "1" })).contains("no report page"));
+}
+
+#[test]
+fn the_context_commands_of_the_area_are_typed() {
+    let p = crate::Plugins::new(Vec::<String>::new());
+    for name in ["set_report_page", "continue_report_page"] {
+        assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
+    }
+}

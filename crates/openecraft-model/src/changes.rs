@@ -101,7 +101,7 @@ impl ChangeSet {
             return self.of_typed(&TypedOp::RenameSegment { id, before: String::new(), after: after.into() });
         };
         let holds = |text: &str| at_or_below(aspect, text, after);
-        let page_holds = |pg: &Page| holds(Dt::of_page(pg).get(aspect)) || pg.structure_boxes.iter().any(|b| holds(b.structure.get(aspect)));
+        let page_holds = |pg: &Page| holds(Dt::of_page(pg).get(aspect)) || pg.area_structures().any(|dt| holds(dt.get(aspect)));
         self.0.extend(prj.pages.iter().filter(|pg| page_holds(pg)).map(|pg| Input::Page(pg.id)));
         self.0.insert(Input::Area("structures"));
         let level = |a: Aspect, text: &str| a == aspect && holds(text);

@@ -82,6 +82,11 @@ impl Plugins {
                 }
             }
         }
+        // Without a project a command runs on an empty one that is thrown away: only one that
+        // reads may say it needs none, so that no change is lost without a word.
+        if let Some(c) = registry.commands.iter().find(|c| !c.needs_project && c.effect != crate::Effect::Read) {
+            return Err(tr_fmt!("Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project", info.id, c.name));
+        }
         let mut seen: Vec<(&str, &str)> = Vec::new();
         for (kind, name) in registry.names() {
             let taken = seen.contains(&(kind, name))
@@ -363,8 +368,8 @@ impl Plugins {
                 if result.is_ok() {
                     let before = history.committed();
                     let mut done = None;
-                    // Without structure boxes the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
-                    let boxes = |p: &Project| p.pages.iter().any(|pg| !pg.structure_boxes.is_empty());
+                    // Without structure boxes or regions that give identifiers the devices do not follow them, and the glands look at the pages the ops name only: no copy of the project.
+                    let boxes = |p: &Project| p.pages.iter().any(openecraft_core::structure::has_givers);
                     let named = (!boxes(ctx.project()) && !boxes(before)).then(|| openecraft_core::changes::ChangeSet::of_ops_in(ctx.ops(), ctx.project()).only_pages()).flatten();
                     if named.is_some() {
                         ctx.beside_pages();

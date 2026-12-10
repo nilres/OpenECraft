@@ -91,6 +91,35 @@ que uno esté dentro del otro, y los dispositivos dentro de un recuadro cuyo
 identificador tiene otro valor para un aspecto que el recuadro fija.
 Comandos `add_structure_box`, `update_structure_box`, `list_structure_boxes`.
 
+Las **regiones** hacen lo mismo con un contorno de cualquier forma: un polígono de al
+menos tres esquinas que no se cruza a sí mismo. Un dispositivo cuya función principal
+está dentro toma los aspectos que da la región, como en un recuadro de estructura;
+regiones y recuadros se anidan según su geometría, gana el más interior (de dos del
+mismo tamaño la región; de dos regiones la añadida primero, de dos recuadros el añadido
+después), y mover un dispositivo dentro o fuera de una región lo renombra en el mismo
+paso de deshacer. Una región también da valores de propiedades: una propiedad de usuario
+de dispositivos, funciones, bornes o puntos de conexión de PLC que permite un valor por
+objeto, definida con `inherit_from_region` toma, para un objeto sin valor propio, el
+valor de la región más interior a su alrededor que tenga uno (las propiedades muestran
+*De una región que lo contiene*); estos valores no se guardan en los objetos, sino que
+se deducen de dónde están. Las regiones se copian, se pegan y se guardan en macros y
+plantillas de página con sus dispositivos. Una región tiene un tipo, el `kind` dado a
+`add_region` (`structure_box` por defecto); por ahora el tipo solo agrupa las regiones
+para la comprobación de solapes, y cada tipo da identificadores de estructura como un
+recuadro de estructura. La comprobación *Identificadores de estructura* notifica los
+contornos que no son una región (menos de tres o más de 1000 esquinas, una esquina que
+no es un número o está a más de 1000000 mm del origen, sin superficie, lados que se
+cruzan, se tocan o se superponen); las regiones que se solapan sin que una esté dentro
+de la otra cuando son de un mismo tipo, dan un mismo aspecto o un valor de una misma
+propiedad; las regiones que solapan así un recuadro de estructura cuando ambos fijan un
+mismo aspecto; los dispositivos en el borde común de dos regiones que les dan valores
+distintos; y los dispositivos dentro de una región cuyo identificador tiene otro valor
+para un aspecto que la región da. Las regiones se dibujan con un contorno de trazo y
+punto; aún no se pueden pulsar, un marco de selección que cruza su contorno las
+selecciona, y su dibujo en el editor vendrá después. Un proyecto con regiones se escribe
+en el formato de archivo 10. Comandos `add_region`, `update_region`, `delete_region`,
+`list_regions`, `get_regions_at`.
+
 **Aspectos y niveles.** Además de la función y el lugar, las páginas y los recuadros de
 estructura pueden llevar una asignación funcional (`==`), un lugar de instalación
 (`++`), otro aspecto (`#`) y un producto de nivel superior (`-`), en el orden de un
@@ -309,7 +338,7 @@ el hilo y arrastre el tirador cuadrado de ese extremo: solo se mueve ese extremo
 conecta a aquello sobre lo que se suelta y el hilo sigue ortogonal. Comandos:
 `move_items` (`keep_connections`), `move_wire_end`.
 
-Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver);
+Ayudas de edición: *Edición › Referencia a objetos* tiene seis interruptores (extremo, punto medio, intersección, centro, perpendicular, tangente) y muestra una marca en el punto capturado; perpendicular y tangente parten del último punto; tamaños de rejilla de 1, 2, 4, 8 y 16 mm (Ver), que una página de esquema, de vista general o gráfica conserva como propio con *Mantener en esta página* o la fila *Cuadrícula* de las propiedades de la página (`set_page --grid`); en una página así, el menú *Tamaño de rejilla* cambia el tamaño de la página, un cambio que *Deshacer* revierte y que una página liberada rechaza;
 los puntos de conexión y los extremos de hilo fuera de esa rejilla (dibujos importados,
 cajas de dispositivo de cualquier tamaño) añaden líneas de rejilla invisibles que pasan
 por ellos, de modo que el puntero se ajusta a ellos donde están más cerca que la
@@ -317,12 +346,39 @@ rejilla, los hilos pueden empezar en tales puntos y se pueden conectar cosas a t
 hilos; un símbolo que se coloca o se mueve se ajusta desde sus propios puntos de
 conexión (y un hilo movido desde sus extremos), de modo que caen sobre tales líneas y la
 autoconexión los une; un
-campo de coordenadas en la barra de herramientas (`x y` absoluto o `@dx dy` relativo al
-último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual); *Inicio › Alinear*
+campo de coordenadas en la barra de estado (`x y` desde el punto base o `@dx dy` relativo al
+último punto, `@longitud<ángulo` en grados, Enter actúa como un clic de la herramienta actual, en el campo vacío termina la forma); *Inicio › Alinear*
 (bordes o centros), *Distribuir* (uniformemente, en horizontal o en vertical), *Mover la
 selección…* y *Copia múltiple…* (n copias a una distancia fija, identificadores y
 números de borne nuevos); los extremos de hilo unidos siguen. Comandos: `align_items`,
 `distribute_items`, `copy_items`.
+
+**Coordenadas** (*Edición › Coordenadas*): *Introducir coordenadas…* (F8) abre una
+pequeña ventana mientras una herramienta de colocar o dibujar, o *Fijar punto base*,
+espera un punto en la página en uso: `x y` y `longitud<ángulo` parten del punto base,
+`@dx dy` y `@longitud<ángulo` del último punto y `!x y` del origen de la página (siempre
+en mm, también cuando la barra de estado cuenta en unidades de rejilla; grados en sentido
+antihorario). Un espacio, una coma o un punto y coma separa x e y, así que los decimales
+llevan punto: `12.5 7.5`. Cada punto escrito actúa como un clic, y la ventana queda
+abierta mientras la herramienta espera el siguiente. Intro en el campo vacío termina un
+hilo, una polilínea o un polígono; Esc cancela primero la fijación del punto base o el
+hilo o la forma en curso, como en la página, y solo cierra la ventana cuando no queda nada
+que cancelar. La ventana se cierra cuando termina la herramienta, tras un punto base
+escrito con la herramienta de selección y cuando se trabaja en otro documento. *Fijar
+punto base* (activo mientras espera; elegir una herramienta u otro documento lo termina)
+toma el siguiente clic o punto escrito como punto base del panel de página, marcado en la
+página con una cruz en un círculo (un `x y` escrito parte del punto base mostrado antes,
+como contaba la barra de estado; `!x y` es un punto de la página). Un panel de página
+tiene un punto base: fijado en otra página, se mueve allí, y un segundo panel de página
+tiene el suyo. La barra de estado muestra entonces la posición del cursor en esa página
+respecto a él, marcada con Δ, hasta *Restablecer punto base*. *Coordenadas en unidades de
+rejilla* cuenta las coordenadas de la barra de estado en pasos de la rejilla, marcadas con
+× y el tamaño de la rejilla. *Incremento* es el paso de las teclas de flecha que mueven la
+selección: el tamaño de la rejilla, salvo que se elija otro paso. El punto base, el
+incremento y las unidades de rejilla pertenecen al editor, como el zoom, y no se guardan
+en el proyecto; abrir o crear un proyecto olvida el punto base. F8 y la ventana actúan
+para una página de la ventana principal y están desactivados mientras la página en uso
+está en una ventana propia; allí, use el campo de coordenadas de la barra de estado.
 
 ## Textos
 
@@ -344,7 +400,8 @@ MCP: `add_text`, `update_text`.
 
 ## Gráficos del esquema
 
-Líneas, rectángulos, círculos, elipses, arcos, polilíneas y
+Líneas, rectángulos, círculos, elipses, arcos, sectores (*Insertar › Gráficos › Sector*:
+centro, punto inicial y punto final, cerrado por los dos radios), polilíneas y
 polígonos (grosor, color, discontinuo, relleno), cotas (alineadas / horizontales /
 verticales, escala, unidad), imágenes PNG / JPEG (también en la exportación PDF y SVG).
 **Capas** (navegador › Capas): visible, bloqueada, impresa, color, tipo de línea, grosor, altura de texto,
@@ -358,13 +415,13 @@ Un elemento seleccionado muestra **tiradores** que cambian su tamaño o su forma
 arrastrarlos, sobre la rejilla: las esquinas y los centros de los bordes de rectángulos,
 elipses, recuadros de estructura y cajas de dispositivo, las esquinas de las imágenes (se
 mantiene la relación de aspecto), los extremos y vértices de líneas, polilíneas, polígonos
-y cotas, cuatro puntos de un círculo para su radio y ambos extremos de un arco. Un
+y cotas, cuatro puntos de un círculo para su radio y ambos extremos de un arco o de un sector. Un
 **tirador de giro** redondo sobre una forma, imagen o texto seleccionado lo gira
 alrededor de su centro, en pasos de 15° (1° con Alt pulsada), con el ángulo junto al
 puntero; los rectángulos, elipses e imágenes guardan el ángulo (*Rotación* en sus
 propiedades) y sus tiradores lo siguen, las demás formas giran sus puntos. Las
 propiedades de una forma muestran su tamaño: el ancho y el alto de rectángulos y elipses,
-la longitud de las líneas y el radio de los círculos se escriben, el tamaño y la longitud
+la longitud de las líneas y el radio de los círculos, arcos y sectores se escriben, el tamaño y la longitud
 del contorno de las demás se muestran. La **escala** de una página (propiedades de la
 página, `set_page scale`, 1 : 50 es 50) es la longitud real por milímetro en la página:
 los tamaños de las formas se muestran en ella y las cotas nuevas miden en ella, para
@@ -520,6 +577,33 @@ direct on line" --values '{"POWER_KW": 7.5}'`, `new_project --edit`,
 `save_project_template`, `delete_project_template` y los comandos `get_template`,
 `set_template`, `set_template_parameter`, `set_template_formula`,
 `remove_template_parameter` y `set_page --condition`.
+
+**Crear, abrir y copiar proyectos:** un proyecto creado a partir de una plantilla pide su
+nombre, su creador y su fecha, rellenados con el creador de la plantilla (si no, el
+nombre del usuario) y la fecha de hoy; en blanco, el nombre es *Nuevo proyecto* (o el que
+calcula una plantilla con parámetros), el creador el de la plantilla y la fecha la de
+hoy; las plantillas usadas últimamente van primero. Un archivo o una carpeta de proyecto
+que se suelta sobre una ventana sustituye el proyecto de esa ventana. En el navegador
+solo se pueden soltar archivos (una carpeta se abre con *Archivo › Abrir*), y *Guardar*
+vuelve a descargar un proyecto soltado en lugar de escribir el archivo. En Linux, soltar
+requiere X11 o XWayland hasta que la biblioteca de ventanas lo admita en Wayland: inicie
+el programa sin `WAYLAND_DISPLAY` (`env -u WAYLAND_DISPLAY openecraft`), el Flatpak con
+`flatpak run --nosocket=wayland --socket=x11 io.github.nilres.OpenECraft`; *Archivo › Abrir* funciona en todas partes. Los proyectos recientes de
+*Archivo › Abrir* y de la página de inicio muestran el día en que cada uno se abrió por
+última vez y cómo está guardado (carpeta de proyecto, archivo de proyecto, proyecto
+dividido, archivo comprimido); la estrella fija uno al principio de la lista. *Archivo ›
+Copiar proyecto…* guarda una copia con otro nombre con lo que debe contener: el proyecto
+completo, el proyecto completo sin informes, solo los datos de cabecera (propiedades,
+ajustes, formularios, símbolos y artículos, una página vacía) o los datos de cabecera y
+páginas interactivas (sin páginas de informe, patrones de taladrado ni vistas del modelo).
+Una copia que deja fuera páginas de un subproyecto ya no es un subproyecto. La copia de
+una carpeta de proyecto conserva sus modelos (y la del proyecto completo, su historial).
+La base de datos de proyectos copia del mismo modo los proyectos seleccionados en una
+carpeta; línea de comandos: `copy_project`. Un nombre de proyecto puede contener
+cualquier carácter; un archivo nombrado según él recibe `_` en lugar de los caracteres que
+rechazan los sistemas de archivos y de `;` (`\ / : * ? " < > | ;`), y la línea de
+comandos rechaza un nombre dado al archivo de una copia que contenga alguno, con la lista
+de esos caracteres. No se sobrescribe nada.
 
 ## Almacenamiento
 

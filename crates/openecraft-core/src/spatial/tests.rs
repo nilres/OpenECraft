@@ -100,6 +100,18 @@ fn arc_has_its_ends_and_only_its_own_sweep() {
 }
 
 #[test]
+fn a_sector_snaps_to_its_centre_its_ends_and_the_middles_of_its_radii() {
+    let sector = Shape { id: 101, kind: ShapeKind::Arc, a: p(0.0, 0.0), b: p(10.0, 0.0), sweep: 90.0, pie: true, ..Default::default() };
+    let ix = page_with(&[], vec![sector]);
+    let end = only(SnapKind::Endpoint);
+    assert!(near(ix.snap(p(10.2, 0.2), 1.0, None, end).unwrap().point, p(10.0, 0.0)));
+    assert!(near(ix.snap(p(0.2, -10.2), 1.0, None, end).unwrap().point, p(0.0, -10.0)));
+    assert!(near(ix.snap(p(0.2, 0.2), 1.0, None, end).unwrap().point, p(0.0, 0.0)));
+    assert!(near(ix.snap(p(5.2, 0.2), 1.0, None, only(SnapKind::Midpoint)).unwrap().point, p(5.0, 0.0)));
+    assert!(near(ix.snap(p(0.2, -5.2), 1.0, None, only(SnapKind::Midpoint)).unwrap().point, p(0.0, -5.0)));
+}
+
+#[test]
 fn points_win_over_perpendicular_and_kinds_off_find_nothing() {
     let ix = page_with(&[(p(0.0, 0.0), p(10.0, 0.0))], vec![]);
     let both = only(SnapKind::Endpoint).toggled(SnapKind::Perpendicular);

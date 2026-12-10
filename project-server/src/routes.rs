@@ -663,7 +663,7 @@ async fn save(State(state): State<AppState>, headers: HeaderMap, Path(name): Pat
         caller.need(&name, ProjectRight::EditPages)?;
     }
     let merged = merge(&stored, &req.project, &owned);
-    // A newer file format (standards that now hold items) is taken only while no other session has
+    // A newer file format (standards that now hold items, regions) is taken only while no other session has
     // the project open: a session of an older build would go on with it without a word.
     let others = server.sessions.others(&name, &req.session.session);
     if merged.file_format() > stored.file_format() && others > 0 {

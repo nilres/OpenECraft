@@ -34,6 +34,7 @@ fn every_page_field_has_a_side() {
         title_block: "engineering",
         frame: "engineering",
         scale: "engineering",
+        grid: "engineering",
         document: "graphics",
         kind: "engineering",
         plan: "engineering",
@@ -52,6 +53,7 @@ fn every_page_field_has_a_side() {
         values: "engineering",
         macro_boxes: "engineering",
         structure_boxes: "engineering",
+        regions: "engineering",
         moved_lines: "engineering",
         extra: "engineering",
     );

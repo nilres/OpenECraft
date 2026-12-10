@@ -28,5 +28,5 @@ Betriebsmittel, Zubehör, dann Tür und Wände – mit dem aktuellen Element in 
 hervorgehoben, seinem Platz, seiner Größe und seinem Artikel sowie dem Fortschritt.
 Elemente werden als montiert oder als Problem (mit einer Notiz) markiert; Elemente, die
 verschoben wurden oder einen anderen Artikel erhalten haben, nachdem sie montiert
-waren, werden von der Prüfung gemeldet. Befehle `mounting_list` und `mark_mounted`;
+waren, werden von der Prüfung gemeldet. Befehle `mounting_list`, `mark_mounted` und `remove_old_mounting_marks`;
 Checkliste mit Status als CSV.

@@ -346,6 +346,15 @@ fn the_panel_commands_make_typed_steps_that_undo() {
     c.step("add_mounting_plane", json!({ "enclosure": "+CAB2", "name": "Chain plane", "width": 200, "height": 200, "distance": 50 }));
     c.step("set_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane", "distance": 80 }));
     c.step("remove_mounting_plane", json!({ "enclosure": "+CAB2", "plane": "Chain plane" }));
+    let reads = [
+        ("get_panel_points", json!({ "enclosure": "+CAB1" })),
+        ("list_enclosures", json!({})),
+        ("list_compartments", json!({ "enclosure": "+CAB1" })),
+        ("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })),
+        ("list_panel_macros", json!({})),
+        ("list_mounting_planes", json!({})),
+    ];
+    c.reads(CTX_COMMANDS, &reads);
     c.covers(CTX_COMMANDS);
 }
 
@@ -431,4 +440,29 @@ fn the_form_of_separation_is_set_and_the_compartments_are_listed() {
     assert!(run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "5" })).is_err());
     let cleared = run(&mut s, "set_enclosure", json!({ "enclosure": "+C1", "separation": "" })).unwrap();
     assert_eq!(cleared["separation"], Value::Null);
+}
+
+#[test]
+fn the_panel_reads_answer_as_before_and_a_failing_one_changes_nothing() {
+    use crate::builtin::step_testing::{attempt, refused, setup};
+    let (p, prj) = setup();
+    let read = |name: &str, args| attempt(&p, &prj, name, args).0.unwrap();
+    let enclosures = read("list_enclosures", json!({}));
+    assert_eq!(enclosures.as_array().unwrap().len(), prj.layout.enclosures.len());
+    let one = read("list_enclosures", json!({ "enclosure": "+CAB1" }));
+    assert_eq!((one.as_array().unwrap().len(), one[0]["name"].as_str()), (1, Some("+CAB1")));
+    let points = read("get_panel_points", json!({ "enclosure": "+CAB1" }));
+    let items = prj.layout.enclosures.iter().find(|e| e.name == "+CAB1").unwrap().items.len();
+    assert_eq!(points.as_array().unwrap().len(), items);
+    assert!(read("list_compartments", json!({ "enclosure": "+CAB1" }))[0]["compartments"].is_array());
+    let macros = read("list_panel_macros", json!({}));
+    assert!(macros.as_array().unwrap().iter().any(|m| m["name"] == "Cable entry 5 x M25" && m["built_in"] == true));
+    assert!(read("list_mounting_planes", json!({})).is_array());
+    assert!(read("fitting_places", json!({ "enclosure": "+CAB1", "part": "GEN.GLAND-M25" })).is_array());
+    // A failing read changes nothing and makes no step.
+    for name in ["list_enclosures", "get_panel_points", "list_compartments", "list_mounting_planes"] {
+        assert!(refused(&p, &prj, name, json!({ "enclosure": "+NONE" })).contains("+NONE"), "{name}");
+    }
+    assert!(refused(&p, &prj, "fitting_places", json!({ "enclosure": "+NONE", "part": "GEN.GLAND-M25" })).contains("+NONE"));
+    assert!(refused(&p, &prj, "fitting_places", json!({ "enclosure": "+CAB1", "part": "NO.SUCH.PART" })).contains("NO.SUCH.PART"));
 }

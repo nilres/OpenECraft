@@ -287,6 +287,31 @@ pub fn backup_original(manifest: &Path, conv: &Conversion) -> Result<Option<Path
     Ok(Some(backup))
 }
 
+/// Reorganises a project folder (roadmap 3.23): keeps a copy of the folder beside it as
+/// `<folder>.reorganized-<date>.bak` (`-2`, `-3`, … when that is there; `.git` left out),
+/// reads the project and writes every file again in the current layout and format, so
+/// files of pages and records the project no longer has are removed. Returns the copy,
+/// what the save did and the project as read again from the files written.
+pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
+    let fs: &dyn FileSystem = &fsys::Native;
+    let dir = fs.canonicalize(folder_of(manifest)).map_err(|e| cannot_read(manifest, &e))?;
+    let Some(name) = dir.file_name().map(|n| n.to_string_lossy().into_owned()) else {
+        return Err(tr_fmt!("{} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first", manifest.display()));
+    };
+    let today = openecraft_parts::date_from_unix(now());
+    let backup = (1..).map(|n| dir.with_file_name(if n == 1 { format!("{name}.reorganized-{today}.bak") } else { format!("{name}.reorganized-{today}-{n}.bak") })).find(|b| !fs.exists(b)).unwrap_or_default();
+    // Read first: a folder that cannot be read (or is of a newer format) leaves no copy behind.
+    let folder = ProjectFolder::open(manifest)?;
+    let mut loaded = folder.load_to_save()?;
+    copy_dir(fs, &dir, &backup)?;
+    let saved = folder.save(&loaded.project)?;
+    // The project as the files now hold it, so that a check sees what was written: read from the
+    // files, not from the open cache the save wrote, by the folder as the save left it.
+    let ((written, _), _) = ProjectFolder::open(manifest)?.read(None)?;
+    loaded.project = written.project;
+    Ok((backup, saved, loaded))
+}
+
 /// Where the copy of the folder of `manifest` (a project folder or split project) of the
 /// format `from` goes: `<folder>.format<N>.bak` beside it, or `<folder>.format<N>.<k>.bak`
 /// when that holds another original (an earlier copy stays; a copy of the same files is
@@ -920,7 +945,7 @@ impl ProjectFolder {
         match self.disk_manifest() {
             Err(_) => saved.foreign += 1,
             Ok(base) => {
-                let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
+                let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..base.unwrap_or_else(|| self.manifest.clone()) };
                 let json = serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n";
                 if fs.read(&self.manifest_path).map_or(true, |old| old != json.as_bytes()) {
                     write_atomic(fs, &self.manifest_path, json.as_bytes())?;
@@ -1077,7 +1102,7 @@ impl ProjectFolder {
         // The files as the folder has them: a large record in the file of its own it has there.
         let mut split = storage::split_in(&prj, &|name| self.fs.is_file(&self.dir().join(disk_name(name))))?;
         library::extract(&mut split)?;
-        let manifest = Manifest { name: prj.info.name.clone(), format: prj.format, layout: FOLDER_LAYOUT, ..self.manifest.clone() };
+        let manifest = Manifest { name: prj.info.name.clone(), format: prj.file_format(), layout: FOLDER_LAYOUT, ..self.manifest.clone() };
         let manifest_name = self.manifest_path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_else(|| format!("{}.{EXT}", file_stem(&prj.info.name)));
         let mut entries: Vec<(String, Vec<u8>)> = vec![(manifest_name, (serde_json::to_string_pretty(&manifest).map_err(|e| e.to_string())? + "\n").into_bytes())];
         entries.extend(split.get_key_value(storage::INDEX).into_iter().chain(split.iter().filter(|(n, _)| *n != storage::INDEX)).map(|(n, c)| (disk_name(n), c.clone())));
@@ -1102,7 +1127,7 @@ impl ProjectFolder {
         let info = archive::Manifest {
             generator: format!("OpenECraft {}", env!("CARGO_PKG_VERSION")),
             version: archive::ARCHIVE_VERSION,
-            format: prj.format,
+            format: prj.file_format(),
             name: prj.info.name.clone(),
             description: prj.info.description.clone(),
             revision: prj.info.revision.clone(),
@@ -1114,6 +1139,34 @@ impl ProjectFolder {
         };
         zip.add(MANIFEST_FILE, serde_json::to_string_pretty(&info).unwrap_or_default().as_bytes());
         Ok(zip.finish())
+    }
+
+    /// Copies the files of this folder that are not the project ([`is_beside_project`]:
+    /// `models/`, the `library/` files that are no records and, with `history`,
+    /// `history/`) into the folder of the manifest `to`: a copy of the project keeps them.
+    fn copy_beside_project(&self, to: &Path, history: bool) -> Result<(), String> {
+        let fs = &*self.fs;
+        for top in [MODELS, LIBRARY, "history"] {
+            for path in walk(fs, &self.dir().join(top)) {
+                let rel = rel_path(self.dir(), &path);
+                if is_beside_project(&rel, history) {
+                    write_atomic(fs, &folder_of(to).join(&rel), &fs.read(&path).map_err(|e| cannot_read(&path, &e))?)?;
+                }
+            }
+        }
+        Ok(())
+    }
+
+    /// The archive of a new project folder (a project ID of its own) holding `prj` and,
+    /// of the `entries` of the archive of another project folder, the files that are not
+    /// the project ([`is_beside_project`]): the copy of a folder archive. Built in memory.
+    fn archive_copy(prj: &Project, entries: &[(String, Vec<u8>)], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Result<Vec<u8>, String> {
+        let fs: Fs = std::sync::Arc::new(fsys::MemoryFs::new());
+        let folder = ProjectFolder::create_in(&fs, Path::new("/copy"), prj)?;
+        for (rel, content) in entries.iter().filter(|(rel, _)| is_beside_project(rel, history)) {
+            write_atomic(&*fs, &folder.dir().join(rel), content)?;
+        }
+        folder.archive_with(prj, opts, reports)
     }
 
     /// Unpacks an archive of a project folder into the new or empty folder `dir` (every
@@ -1246,6 +1299,42 @@ fn in_folder(name: &str) -> bool {
     !name.ends_with('/') && !volatile(name) && (top || (!name.contains('/') && name != MANIFEST_FILE && name != PDF_FILE))
 }
 
+/// Where a new project chosen at `chosen` goes: a split project or project folder chosen
+/// among other files in a folder of its own ([`split_folder::place`], [`place`]), any other
+/// file as chosen.
+pub fn place_new(chosen: &Path) -> PathBuf {
+    if crate::store::is_split_index(chosen) {
+        split_folder::place(chosen)
+    } else if is_manifest(chosen) {
+        place(chosen)
+    } else {
+        chosen.to_path_buf()
+    }
+}
+
+/// Copies the files beside the project of the folder of the manifest `from` (`models/`,
+/// the `library/` files that are no records and, with `history`, `history/`) into the
+/// folder of the manifest `to`, the copy of that project.
+pub fn copy_beside_project(from: &Path, to: &Path, history: bool) -> Result<(), String> {
+    ProjectFolder::open(from)?.copy_beside_project(to, history)
+}
+
+/// The copy holding `prj` of the archive `bytes` if it is the archive of a project folder:
+/// the archive of a new folder (a project ID of its own) with the files beside the project
+/// of the original (`history/` with `history`). None for another archive.
+pub fn archive_copy(prj: &Project, bytes: &[u8], history: bool, opts: &ArchiveOptions, reports: archive::Reports) -> Option<Result<Vec<u8>, String>> {
+    let entries = zip::read_zip(bytes).ok()?;
+    entries.iter().any(|(n, _)| !n.contains('/') && is_manifest(Path::new(n))).then(|| ProjectFolder::archive_copy(prj, &entries, history, opts, reports))
+}
+
+/// A file of a project folder (path in the folder) that a copy of the project takes beside
+/// the project itself: below `models/`, below `library/` if no record and, with
+/// `history`, below `history/`.
+fn is_beside_project(rel: &str, history: bool) -> bool {
+    let below = |top: &str| rel.strip_prefix(top).is_some_and(|r| r.starts_with('/') && r.len() > 1);
+    !volatile(rel) && !rel.contains(['\\', ':']) && !rel.split('/').any(|c| c == "..") && (below(MODELS) || (below(LIBRARY) && !library::is_file(rel)) || (history && below("history")))
+}
+
 /// Files that are no part of a project: locks, files of a save in progress, journals and
 /// caches of the folder.
 fn volatile(rel: &str) -> bool {
@@ -1279,6 +1368,20 @@ pub(crate) enum Opened {
     Written,
     /// The open cache.
     Cache,
+}
+
+/// The files of the project folder of `manifest` as its reader lists them (the index as
+/// [`storage::INDEX`], the pages, the data and the items of the library, [`listed_files`]),
+/// read without the checks of the reader: for tools that check the files themselves.
+pub fn files_of(manifest: &Path) -> Result<Files, String> {
+    let fs = fsys::native();
+    let dir = folder_of(manifest);
+    let mut files = Files::new();
+    for file in listed_files(&*fs, dir)? {
+        let content = fs.read(&file.path).map_err(|e| cannot_read(&file.path, &e))?;
+        files.insert(if file.name == INDEX_FILE { storage::INDEX.to_string() } else { file.name }, content);
+    }
+    Ok(files)
 }
 
 /// Version of the folder format. 1 was the split layout 1 without library files; 2 the
@@ -1526,14 +1629,35 @@ fn cannot_write(path: &Path, e: &std::io::Error) -> String {
     tr_fmt!("Cannot write {}: {}", path.display(), io_error(e))
 }
 
-/// The name of the manifest: the project name without characters a file name cannot hold.
-fn file_stem(name: &str) -> String {
-    let stem: String = name.chars().map(|c| if c.is_alphanumeric() || matches!(c, ' ' | '-' | '_' | '.') { c } else { '_' }).collect();
-    let stem = stem.trim().trim_matches('.');
-    if stem.is_empty() {
-        "project".into()
+/// Characters a project name must not hold where a file or folder is named after it: the
+/// file systems refuse them, and `;` separates the files of a list on the command line
+/// (`copy_project --files`).
+pub const FORBIDDEN: &str = "\\/:*?\"<>|;";
+
+/// Names the file systems keep for devices (Windows): no project file can be named so.
+const RESERVED: [&str; 32] = [
+    "CON", "PRN", "AUX", "NUL", "CONIN$", "CONOUT$", "COM0", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9", "COM\u{b9}", "COM\u{b2}", "COM\u{b3}", "LPT0", "LPT1", "LPT2",
+    "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9", "LPT\u{b9}", "LPT\u{b2}", "LPT\u{b3}",
+];
+
+/// Whether `stem` (a file name without its extension) is a name the file systems keep
+/// for a device.
+pub(crate) fn is_reserved(stem: &str) -> bool {
+    RESERVED.iter().any(|r| r.eq_ignore_ascii_case(stem))
+}
+
+/// A file name made from the project name `name` (a display name may hold any
+/// character), the one rule for every file or folder named after a project: the
+/// characters [`FORBIDDEN`] and control characters become `_`, no dot or space at the
+/// start or the end (a file starting with a dot is hidden), no device name.
+pub fn file_stem(name: &str) -> String {
+    let stem: String = name.chars().map(|c| if c.is_control() || FORBIDDEN.contains(c) { '_' } else { c }).collect();
+    let stem = stem.trim_matches(|c: char| c == '.' || c.is_whitespace());
+    let stem = if stem.is_empty() { "project".to_string() } else { stem.to_string() };
+    if is_reserved(stem.split('.').next().unwrap_or_default().trim()) {
+        format!("_{stem}")
     } else {
-        stem.into()
+        stem
     }
 }
 

@@ -498,6 +498,7 @@ impl Macro {
                     .flat_map(|s| s.values.keys())
                     .chain(clip.devices.values().flat_map(|d| d.values.keys()))
                     .chain(clip.cables.iter().flat_map(|c| c.values.keys()))
+                    .chain(clip.regions.iter().flat_map(|r| r.values.keys()))
             })
             .map(|k| crate::properties::split_key(k).0)
             .collect();

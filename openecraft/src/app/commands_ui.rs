@@ -1,7 +1,7 @@
 use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
-use openecraft_core::arrange::{self, Align};
+use openecraft_core::arrange::Align;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
@@ -35,6 +35,8 @@ impl App {
             Cmd::AlignCoreLabels => self.core_label_definition().is_some(),
             Cmd::Align => self.editor.selection.len() >= 2,
             Cmd::Distribute => self.editor.selection.len() >= 3,
+            // The views of the page editor, while it is the document worked in.
+            Cmd::ViewBack | Cmd::ViewForward => matches!(self.active_doc, Pane::Page | Pane::PageView(_) | Pane::Project(_)) && self.can_step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => page > 0,
             Cmd::NextPage => page + 1 < pages,
             Cmd::MovePageUp => page > 0 && openecraft_core::sections::of_page(&self.session.prj, page - 1) == openecraft_core::sections::of_page(&self.session.prj, page),
@@ -44,7 +46,7 @@ impl App {
             Cmd::PdfInLanguage => !self.session.prj.languages.targets.is_empty(),
             Cmd::UpdateReportBlocks => !self.session.prj.report_blocks.is_empty(),
             Cmd::RenameDevice | Cmd::PartSelection => self.selected_tag().is_some(),
-            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer(),
+            Cmd::RenameCable => self.selected_cable().is_some() && self.page_editable() && !self.remote.viewer() && self.can_rename_cable(),
             Cmd::EditFormat => !self.remote.viewer() && format_ui::formattable(&self.session.prj).next().is_some(),
             Cmd::ShowInLayout | Cmd::ShowIn3d => self.page_pick_shown() || self.selected_tag().is_some_and(|t| openecraft_core::panel::locate(&self.session.prj, &t).is_some()),
             Cmd::ShowInSchematic => !self.panel_ui.pick().is_empty(),
@@ -96,6 +98,11 @@ impl App {
             Cmd::LayoutLineup | Cmd::LayoutSite | Cmd::LayoutHideFrontWalls | Cmd::LayoutHideCeiling | Cmd::LayoutHidePvModules | Cmd::LayoutSeeThroughPv | Cmd::LayoutOpenDucts => self.panel_ui.view == crate::panel_ui::View::ThreeD,
             Cmd::SimulationPause | Cmd::SimulationReset | Cmd::SimulationExport => self.simulation.sim.running(),
             Cmd::SimulationStep => self.simulation.sim.running() && self.simulation.sim.paused,
+            // A point is typed while a tool waits for one (or for the base point), on a page
+            // in the main window: the window opens there, where the keys reach it.
+            Cmd::EnterCoordinates => self.cmd_enabled(Cmd::SetBasePoint) && self.shell.windows.find(self.active_doc).is_none() && (self.editor.tool != Tool::Select || self.editor.coords.picking_base),
+            Cmd::SetBasePoint => pages > 0 && self.active_doc.is_page() && !self.closed,
+            Cmd::ResetBasePoint => self.page_id().is_some_and(|id| self.editor.coords.base_on(id).is_some()),
             _ => true,
         }
     }
@@ -105,6 +112,23 @@ impl App {
     pub(super) fn page_editable(&self) -> bool {
         let page = self.session.page;
         !self.simulation.sim.running() && self.session.may_edit_page(page, self.page_held_by_other(page) || self.remote.viewer())
+    }
+
+    /// The grid size of the session's page: its own or the user's. Worked out from the session, not
+    /// read from the editor, which follows the page only while it draws it.
+    pub(super) fn page_grid(&self) -> f32 {
+        self.editor.grid_for(self.session.prj.pages.get(self.session.page).and_then(Page::own_grid))
+    }
+
+    /// Sets the grid size the page worked on keeps (0: none of its own) as one undo step.
+    fn set_page_grid(&mut self, grid: f32) {
+        use openecraft_core::engine::{Origin, PropRef, TypedOp, Value, PROJECT};
+        let page = self.session.page;
+        // Made from the page's own field: the op fits.
+        _ = self.session.edit_typed(Origin::Editor, "set_page", |prj| {
+            let pg = &prj.pages[page];
+            Ok(if pg.grid == grid { Vec::new() } else { vec![TypedOp::SetProp { object: pg.id, page: PROJECT, prop: PropRef::PageGrid, before: Value::Num(pg.grid), after: Value::Num(grid) }] })
+        });
     }
 
     /// Whether a toggle is on; `None` for commands that are no toggles.
@@ -124,6 +148,8 @@ impl App {
             Cmd::SnapPerpendicular => self.editor.snap_kinds.has(SnapKind::Perpendicular),
             Cmd::SnapTangent => self.editor.snap_kinds.has(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds.has(SnapKind::Centre),
+            Cmd::GridUnits => self.editor.coords.grid_units,
+            Cmd::SetBasePoint => self.editor.coords.picking_base,
             Cmd::Grid => self.editor.show_grid,
             Cmd::FreezePage => self.page_frozen(),
             Cmd::ConnectionPoints => self.editor.show_pins,
@@ -157,6 +183,7 @@ impl App {
             Cmd::CircleTool => *tool == Tool::Circle,
             Cmd::EllipseTool => *tool == Tool::Ellipse,
             Cmd::ArcTool => *tool == Tool::Arc,
+            Cmd::SectorTool => *tool == Tool::Sector,
             Cmd::PolylineTool => *tool == Tool::Polyline,
             Cmd::PolygonTool => *tool == Tool::Polygon,
             Cmd::CommentTool => *tool == Tool::Comment,
@@ -269,13 +296,18 @@ impl App {
             self.search.menu = Some(cmd);
             return;
         }
-        let replaces = matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::NewFromTemplateFile | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject)
-            || (cmd == Cmd::OpenExample && self.pending_example.is_some());
-        if replaces {
+        if self.replaces(cmd) {
             self.request_replace(ctx, Replace::Cmd(cmd));
         } else {
             self.exec(ctx, cmd);
         }
+    }
+
+    /// Whether `cmd` replaces the project, so `run` asks about unsaved changes first. A
+    /// template file is asked about when its Start dialog replaces the project
+    /// (`Replace::Template`), once, as a template of the library.
+    pub(super) fn replaces(&self, cmd: Cmd) -> bool {
+        matches!(cmd, Cmd::NewProject | Cmd::CloseProject | Cmd::OpenDemo | Cmd::Open | Cmd::ImportProject) || (cmd == Cmd::OpenExample && self.pending_example.is_some())
     }
 
     /// Runs a command without asking (`run` asked before one that replaces the project).
@@ -313,6 +345,7 @@ impl App {
             Cmd::SaveAs => self.save(ctx, true),
             Cmd::SaveAsSplit => self.save_split(ctx),
             Cmd::SaveAsProjectTemplate => self.save_as_template(),
+            Cmd::CopyProject => self.copy_project = Some((self.current, files::CopyProject::new(&self.session.prj))),
             Cmd::NewProjectId => self.new_project_id(ctx),
             Cmd::ShareLink => self.copy_share_link(ctx),
             Cmd::CheckInVault => self.check_in_project(),
@@ -339,6 +372,7 @@ impl App {
                 }
             }
             Cmd::ProjectProperties => self.show_project = true,
+            Cmd::ProjectMaintenance => self.open_maintenance(),
             Cmd::Settings => self.settings.open(),
             Cmd::Tutorial => self.help_chapter(1),
             Cmd::About => self.help_about(),
@@ -388,7 +422,7 @@ impl App {
                 self.pages_ui.replace_document = None;
                 self.io.open(ctx, Purpose::Document);
             }
-            Cmd::NewSection => self.new_section(),
+            Cmd::NewSection => self.new_section(ctx),
             Cmd::RenumberPages => self.numbering_ui.show_pages = true,
             Cmd::SortPages => {
                 let id = self.session.prj.pages[page].id;
@@ -402,8 +436,10 @@ impl App {
             Cmd::MovePageUp => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page - 1),
             Cmd::MovePageDown => self.session.page = ops::move_page(self.session.prj.legacy_mut(), page, page + 1),
             // A page with contents is deleted after the confirmation (`delete_page_window`).
-            Cmd::DeletePage if self.session.page_items(page) > 0 => self.confirm_delete_page = Some(self.session.prj.pages[page].id),
-            Cmd::DeletePage => self.delete_page(ctx, page),
+            Cmd::DeletePage => match self.session.page_items(page) {
+                0 => self.delete_page(ctx, page),
+                items => self.confirm_delete_page = Some((self.session.prj.pages[page].id, items)),
+            },
             Cmd::SavePageAsTemplate => self.open_save_template(),
             Cmd::Undo => self.undo(1),
             Cmd::Redo => self.redo(),
@@ -468,6 +504,7 @@ impl App {
             Cmd::CircleTool => self.set_tool(Tool::Circle),
             Cmd::EllipseTool => self.set_tool(Tool::Ellipse),
             Cmd::ArcTool => self.set_tool(Tool::Arc),
+            Cmd::SectorTool => self.set_tool(Tool::Sector),
             Cmd::PolylineTool => self.set_tool(Tool::Polyline),
             Cmd::PolygonTool => self.set_tool(Tool::Polygon),
             Cmd::InsertImage => self.io.open(ctx, Purpose::Image),
@@ -483,6 +520,13 @@ impl App {
             Cmd::SnapPerpendicular => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Perpendicular),
             Cmd::SnapTangent => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Tangent),
             Cmd::SnapCentre => self.editor.snap_kinds = self.editor.snap_kinds.toggled(SnapKind::Centre),
+            Cmd::EnterCoordinates => self.editor.coords.open_entry(),
+            Cmd::SetBasePoint => self.editor.coords.picking_base = !self.editor.coords.picking_base,
+            Cmd::ResetBasePoint => {
+                self.editor.coords.base = None;
+                self.editor.coords.picking_base = false;
+            }
+            Cmd::GridUnits => self.editor.coords.grid_units = !self.editor.coords.grid_units,
             Cmd::KeepConnections => self.editor.keep_connections = !self.editor.keep_connections,
             Cmd::Route => {
                 self.editor.autoroute = !self.editor.autoroute;
@@ -536,6 +580,7 @@ impl App {
             Cmd::ZoomActual => self.editor.zoom_center(crate::editor::ZOOM_ACTUAL / self.editor.zoom),
             Cmd::ZoomIn => self.editor.zoom_center(1.25),
             Cmd::ZoomOut => self.editor.zoom_center(0.8),
+            Cmd::ViewBack | Cmd::ViewForward => self.step_view(cmd == Cmd::ViewForward),
             Cmd::PreviousPage => self.turn_page(page - 1, 0),
             Cmd::NextPage => self.turn_page(page + 1, 0),
             Cmd::NextPane | Cmd::PreviousPane => self.cycle_pane(cmd == Cmd::NextPane),
@@ -862,17 +907,25 @@ impl App {
                 });
             }
             Cmd::Align => {
+                let runs = self.plugins.command("align_items").is_some();
                 for a in Align::ALL {
-                    if ui.button(super::arrange_ui::align_title(a)).clicked() {
-                        arrange::align(self.session.prj.legacy_mut(), page, &self.editor.selection, a);
+                    let button = ui.add_enabled(runs, egui::Button::new(super::arrange_ui::align_title(a)));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::align_selection(&mut self.session, &self.plugins, page, &self.editor.selection, a) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }
             }
             Cmd::Distribute => {
+                let runs = self.plugins.command("distribute_items").is_some();
                 for (label, horizontal) in [(tr("Horizontally"), true), (tr("Vertically"), false)] {
-                    if ui.button(label).clicked() {
-                        arrange::distribute(self.session.prj.legacy_mut(), page, &self.editor.selection, horizontal);
+                    let button = ui.add_enabled(runs, egui::Button::new(label));
+                    if (if runs { button } else { button.on_disabled_hover_text(tr_fmt!("The plugin {} is switched off", tr("Drawing"))) }).clicked() {
+                        if let Err(e) = openecraft_panes::app::command_search::distribute_selection(&mut self.session, &self.plugins, page, &self.editor.selection, horizontal) {
+                            self.notify_error(&ctx, e);
+                        }
                         ui.close();
                     }
                 }
@@ -901,6 +954,13 @@ impl App {
                     }
                 }
             }
+            Cmd::Increment => {
+                let grid = self.page_grid();
+                ui.selectable_value(&mut self.editor.coords.increment, None, tr_fmt!("Grid size ({} mm)", grid));
+                for i in openecraft_canvas::coords::INCREMENTS {
+                    ui.selectable_value(&mut self.editor.coords.increment, Some(i), format!("{i} mm"));
+                }
+            }
             Cmd::ActiveLayer => {
                 ui.selectable_value(&mut self.editor.active_layer, String::new(), tr("(default)"));
                 for n in graphics::layer_names(&self.session.prj).into_iter().filter(|n| !n.is_empty()) {
@@ -913,8 +973,26 @@ impl App {
                 self.cmd_button(ui, Cmd::LayersPane);
             }
             Cmd::GridSize => {
-                for g in super::arrange_ui::GRIDS {
-                    ui.selectable_value(&mut self.editor.grid, g, format!("{g:.0} mm"));
+                // A page that keeps a grid size of its own changes it; any other page the user's.
+                let own = self.session.prj.pages.get(page).and_then(Page::own_grid);
+                let shown = self.page_grid();
+                let editable = self.page_editable();
+                for g in Page::GRIDS {
+                    let r = ui.add_enabled(editable || own.is_none(), egui::Button::selectable(shown == g, format!("{g:.0} mm")));
+                    if r.clicked() {
+                        if own.is_some() {
+                            self.set_page_grid(g);
+                        } else {
+                            self.editor.set_user_grid(g);
+                        }
+                    }
+                }
+                ui.separator();
+                let mut keep = own.is_some();
+                let r = ui.add_enabled(editable, egui::Checkbox::new(&mut keep, tr("Keep on this page")))
+                    .on_hover_text(tr("The page keeps this grid size; the other pages use yours"));
+                if r.changed() {
+                    self.set_page_grid(if keep { shown } else { 0.0 });
                 }
             }
             Cmd::Panes => {
@@ -1083,6 +1161,7 @@ impl App {
     /// (`page_active`).
     fn shortcut_commands(&mut self, ctx: &egui::Context, page_active: bool) {
         let typing = ctx.egui_wants_keyboard_input();
+        let text = ctx.text_edit_focused();
         let sc = self.editor.shortcuts.clone();
         let mut hit = Vec::new();
         ctx.input_mut(|i| {
@@ -1096,7 +1175,9 @@ impl App {
                 if (typing && !keys.iter().any(|k| k.command || k.alt)) || (plain && !page_active) {
                     continue;
                 }
-                if sc.consume(i, d.id) {
+                // The keys a text field edits with stay with it (Alt+Left, Ctrl+Delete).
+                if let Some(k) = keys.iter().find(|k| k.pressed(i) && !(text && k.edits_text())) {
+                    i.consume_key(k.modifiers(), k.key);
                     hit.push(d.cmd);
                 }
             }

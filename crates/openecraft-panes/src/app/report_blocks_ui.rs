@@ -238,6 +238,32 @@ pub fn report_blocks_pane(session: &mut Session, st: &mut ReportBlocksUi, report
     out
 }
 
+/// Generates the pages of the block of the row `i` named `name` from `analysis` as one undo step; gives how many. A
+/// block that is not at its row with its name any more, or pages that cannot be generated (locked), change nothing and
+/// make no step.
+pub fn generate_block(session: &mut Session, analysis: &openecraft_core::analysis::Analysis, i: usize, name: &str) -> Result<usize, String> {
+    if session.prj.report_blocks.get(i).is_none_or(|b| b.name != name) {
+        return Err(tr_fmt!("No report block {}", name));
+    }
+    let mut n = 0;
+    edit_copy(session, "generate_report_block", |prj| {
+        n = report_blocks::generate(prj, analysis, i)?;
+        Ok(())
+    })?;
+    Ok(n)
+}
+
+/// Generates the pages of every report block again as one undo step; gives how many. When one block cannot be
+/// generated nothing changes and no step is made.
+pub fn generate_all(session: &mut Session) -> Result<usize, String> {
+    let mut n = 0;
+    edit_copy(session, "generate_report_blocks", |prj| {
+        n = report_blocks::generate_all_with(prj, openecraft_analysis::reports::builtin())?;
+        Ok(())
+    })?;
+    Ok(n)
+}
+
 /// The report blocks `after` instead of the project's, as an edit that stays open while the user types or picks:
 /// one undo step at the commit after the gesture.
 pub fn open_report_blocks(session: &mut Session, after: Vec<ReportBlock>) -> Result<(), String> {

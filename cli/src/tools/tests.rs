@@ -32,8 +32,10 @@ fn tool_and_parameter_names_are_unique_snake_case() {
     // disk, which a plugin command never sees; 112: `set_setting_level` writes a settings
     // file of this computer; 113: `resolve_client_clash` reads the other side of a merge
     // from git and the record of this computer; 114: `copy_pages_from_project` reads
-    // another project file.
-    assert!(all().count() <= 114, "the project commands are plugin commands: {}", all().count());
+    // another project file; 115: `copy_project` reads and writes project files on disk;
+    // 116: `check_files` reads the files of a project on disk too; 117: `reorganize_project`
+    // rewrites the files of a project folder after copying it beside the folder.
+    assert!(all().count() <= 117, "the project commands are plugin commands: {}", all().count());
 }
 
 #[test]
@@ -59,6 +61,22 @@ fn call_checks_the_parameters() {
     assert!(matches!(list_pages, Entry::Plugin(_)), "project operations are plugin commands");
     let err = call(&mut s, list_pages, &Map::new()).unwrap_err();
     assert!(err.starts_with("No project is open"), "{err}");
+}
+
+/// Plugin commands that read only shipped data run before a project is open.
+#[test]
+fn library_commands_run_without_a_project() {
+    let mut s = session();
+    assert!(s.project().is_err());
+    for name in ["list_numbering_schemes", "library_items"] {
+        assert!(!lookup(&s, name).unwrap().needs_project(), "{name}");
+    }
+    let (items, schemes) = (lookup(&s, "library_items").unwrap(), lookup(&s, "list_numbering_schemes").unwrap());
+    let found = call(&mut s, items, &args(json!({ "kind": "symbol", "prefix": "1.10" }))).unwrap();
+    assert!(found["count"].as_u64().unwrap() > 0);
+    assert!(call(&mut s, schemes, &Map::new()).unwrap()["schemes"].is_array());
+    assert!(s.project().is_err(), "no project was opened");
+    assert!(help(lookup(&s, "library_items").unwrap()).lines().next().is_some_and(|l| !l.contains("--project")));
 }
 
 #[test]
@@ -143,4 +161,78 @@ fn tools_that_only_read_are_tools_and_leave_the_project_as_it_is() {
         }
     }
     assert!(ran > 40, "{ran}");
+}
+
+#[test]
+fn a_page_of_add_page_is_one_named_step_and_a_tool_that_reads_makes_none() {
+    use crate::testing::{new_session, one_step, refused, run};
+    let mut s = new_session();
+    let r = one_step(&mut s, "add_page", json!({ "name": "9", "description": "Added" }), "add_page");
+    assert_eq!(r["name"], "9");
+    refused(&mut s, "add_page", json!({ "kind": "nonsense" }));
+    refused(&mut s, "add_page", json!({ "frame": "No such frame" }));
+    let steps = s.steps();
+    run(&mut s, "check", json!({})).unwrap();
+    run(&mut s, "report", json!({ "kind": "device_list" })).unwrap();
+    assert_eq!(s.steps(), steps, "tools that only read make no step");
+}
+
+#[test]
+fn pages_a_report_block_follows_a_command_with_are_in_its_undo_step() {
+    use crate::testing::run;
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    run(&mut s, "set_report_scheme", json!({ "name": "Short", "kind": "device_list", "form": { "rows": 2 } })).unwrap();
+    run(&mut s, "set_report_block", json!({ "name": "Devices", "kind": "device_list", "scheme": "Short", "per_group": false })).unwrap();
+    run(&mut s, "generate_report_blocks", json!({})).unwrap();
+    run(&mut s, "add_page", json!({ "name": "S1" })).unwrap();
+    let first = run(&mut s, "list_report_blocks", json!({})).unwrap()[0]["pages"][0].clone();
+    run(&mut s, "set_report_page", json!({ "page": first, "follow": true })).unwrap();
+    let pages = |s: &Session| s.project().unwrap().pages.len();
+    // Two rows a page: one of two new devices starts a page.
+    let mut followed = false;
+    for y in [100, 140] {
+        let (before, n) = (s.project().unwrap().clone(), pages(&s));
+        run(&mut s, "place_symbol", json!({ "page": "S1", "symbol": "coil", "x": 100, "y": y })).unwrap();
+        if pages(&s) > n {
+            followed = true;
+            let after = s.project().unwrap().clone();
+            run(&mut s, "undo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == before, "one undo takes back the device and the page");
+            run(&mut s, "redo", json!({})).unwrap();
+            assert!(*s.project().unwrap() == after);
+            break;
+        }
+    }
+    assert!(followed, "the block got a page");
+}
+
+#[test]
+fn a_report_whose_file_was_written_stands_when_its_step_cannot_be_recorded() {
+    use crate::testing::{run, temp_dir};
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.parts.push(openecraft_core::model::Part { number: "ACME.NAN".into(), price: f32::NAN, ..Default::default() });
+    let mut s = session();
+    s.replace(prj, None);
+    let path = temp_dir("report-nan").join("devices.xlsx");
+    let r = run(&mut s, "report", json!({ "kind": "device_list", "format": "xlsx", "path": path.to_str().unwrap() })).unwrap();
+    assert_eq!(r["path"], path.to_str().unwrap());
+    assert!(path.is_file());
+    assert!(r["warning"].is_string(), "{r}");
+}
+
+#[test]
+fn a_typed_edit_that_fails_or_changes_nothing_changes_nothing() {
+    let mut s = crate::testing::new_session();
+    let (before, steps) = (s.project().unwrap().clone(), s.steps());
+    let r: Result<(), String> = edit_copy(&mut s, "import_plot_styles", |prj| {
+        prj.wire_colors = !prj.wire_colors;
+        prj.check_settings.disabled.push("cables".into());
+        Err("refused".into())
+    });
+    assert_eq!(r, Err("refused".to_string()));
+    assert!(*s.project().unwrap() == before, "the copy is dropped");
+    assert_eq!(s.steps(), steps, "a failure records no step");
+    edit_copy(&mut s, "import_plot_styles", |_| Ok(())).unwrap();
+    assert_eq!(s.steps(), steps, "no change, no step");
 }

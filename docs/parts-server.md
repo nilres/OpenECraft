@@ -136,6 +136,16 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
   (`"dashboard": false` in the access settings, `PUT /api/v1/dashboard/settings`); the
   start option `--dashboard true|false`, `OPENECRAFT_DASHBOARD` or `dashboard` in the
   configuration file fix it.
+- Search index: searches, lists, the dashboard and the accessories of a part are
+  answered from the parts reduced to what a search reads, kept in memory (about 1.5 to
+  2 kB a part: some 0.5 to 0.7 GB for 350,000 parts, a few MB for the bundled
+  catalogs) and built at startup. On a host with little memory the start option
+  `--search-index false`, `OPENECRAFT_SEARCH_INDEX` or `search_index` in the
+  configuration file builds it for each such request and drops it afterwards: little
+  memory at rest, but every search reads all parts. The index is resident memory the
+  server keeps for as long as it runs: count it in when sizing a container or a small
+  host. A search without filters needs more for as long as it runs, since it holds the
+  technical attributes of every part to count them.
 - Exports carry the version of the server, so that a later version can convert them
   when they are imported: `GET /export.json` is an object with `export` (`format`,
   `format_version`, `server`, `server_version`, `revision`, `exported`) and `parts`
@@ -174,7 +184,10 @@ ghcr.io/nilres/openecraft-parts-server` (see [installation](installation.md)).
 - Search (`POST /search`): text (every word must occur), top group, group, subgroup,
   manufacturer, catalog, lifecycle and technical data (voltage, current, power and the
   `Name: value` lines of the technical data), sorted and paged, with facets that count
-  the matching parts per value.
+  the matching parts per value (at most 150 values per facet, the most frequent). The technical data
+  also offer *Series* (the product series from the type number, `3RT2015-1BB41` →
+  `3RT20`, where the part has no *Series* line of its own) and *3D model*, *2D view*, *Datasheet* and *EPLAN macro* (`yes` for the
+  parts that have one); values without content (`-`, `?`, file paths) are left out.
 - Web page: `http://<server>:8090/` – dashboard, search with facets, part details with
   files, links to the manufacturer's pages and files (product page, manuals, EDZ, 3D
   models, …) and history, catalogs with the manufacturer's download pages, sign-in and favorites, in English, German, French and

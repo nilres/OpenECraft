@@ -158,13 +158,13 @@ fn with_graphics(app: &mut App) -> Vec<u64> {
         };
         for kind in [ShapeKind::Line, ShapeKind::Rect, ShapeKind::Circle, ShapeKind::Ellipse, ShapeKind::Arc, ShapeKind::Polyline, ShapeKind::Polygon] {
             let pts = vec![p(10.0, 10.0), p(30.0, 12.0), p(20.0, 30.0)];
-            prj.pages[page].shapes.push(Shape { id: next(), kind, a: p(10.0, 10.0), b: p(40.0, 30.0), pts, sweep: 90.0, ..Default::default() });
+            prj.pages[page].graphics_mut().shapes_mut().push(Shape { id: next(), kind, a: p(10.0, 10.0), b: p(40.0, 30.0), pts, sweep: 90.0, ..Default::default() });
         }
         for kind in [DimKind::Aligned, DimKind::Horizontal, DimKind::Vertical] {
-            prj.pages[page].dimensions.push(Dimension { id: next(), kind, a: p(10.0, 10.0), b: p(50.0, 40.0), ..Default::default() });
+            prj.pages[page].graphics_mut().dimensions_mut().push(Dimension { id: next(), kind, a: p(10.0, 10.0), b: p(50.0, 40.0), ..Default::default() });
         }
         let file = openecraft_core::document::Document::new("x.png", &[1, 2, 3]);
-        prj.pages[page].images.push(ImageItem { id: next(), a: p(10.0, 10.0), b: p(30.0, 20.0), file, px: [20, 10], ..Default::default() });
+        prj.pages[page].graphics_mut().images_mut().push(ImageItem { id: next(), a: p(10.0, 10.0), b: p(30.0, 20.0), file, px: [20, 10], ..Default::default() });
         for kind in [JunctionKind::Tee, JunctionKind::Corner, JunctionKind::Crossing, JunctionKind::Bridge] {
             prj.pages[page].junctions.push(Junction { id: next(), pos: p(60.0, 60.0), kind, ..Default::default() });
         }
@@ -177,7 +177,7 @@ fn with_graphics(app: &mut App) -> Vec<u64> {
 }
 
 fn page_of(app: &App, id: u64) -> usize {
-    let has = |pg: &Page| pg.texts.iter().any(|t| t.id == id) || pg.shapes.iter().any(|t| t.id == id) || pg.dimensions.iter().any(|t| t.id == id) || pg.images.iter().any(|t| t.id == id) || pg.junctions.iter().any(|t| t.id == id) || pg.structure_boxes.iter().any(|t| t.id == id);
+    let has = |pg: &Page| pg.texts.iter().any(|t| t.id == id) || pg.graphics().shapes().iter().any(|t| t.id == id) || pg.graphics().dimensions().iter().any(|t| t.id == id) || pg.graphics().images().iter().any(|t| t.id == id) || pg.junctions.iter().any(|t| t.id == id) || pg.structure_boxes.iter().any(|t| t.id == id);
     app.session.prj.pages.iter().position(has).unwrap()
 }
 

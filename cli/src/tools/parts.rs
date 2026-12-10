@@ -2,7 +2,7 @@
 //! (faceted search, catalogs, files, users, roles and grants, favorites, update check)
 //! without a window.
 
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_client::{Endpoint, PortalKind};
 use openecraft_i18n::{tr, tr_const, tr_fmt};
@@ -480,7 +480,7 @@ fn company_forms(s: &mut Session, a: &Args) -> Result<Value, String> {
     }
     let json = s.server.library(openecraft_parts::api::FORMS_LIBRARY)?.ok_or_else(|| tr("The parts server has no form library yet").to_string())?;
     let lib = FormLibrary::from_json(&json).map_err(|e| tr_fmt!("Not a title block file: {}", e))?;
-    let n = forms::merge(s.legacy_mut()?, lib);
+    let n = edit_copy(s, "parts_company_forms", |prj| Ok(forms::merge(prj, lib)))?;
     Ok(json!({ "title_blocks": n.title_blocks, "schemes": n.schemes, "frames": n.frames, "shadowed": n.shadowed }))
 }
 
@@ -507,7 +507,7 @@ fn grid_profiles(s: &mut Session, a: &Args) -> Result<Value, String> {
     let json = s.server.library(grid::LIBRARY)?.ok_or_else(|| tr("The parts server has no grid operator profiles yet").to_string())?;
     let profiles = grid::import(&json)?;
     let ids: Vec<String> = profiles.iter().map(|p| p.id.clone()).collect();
-    s.edit("import_grid_operators", |prj| grid::add_profiles(prj, profiles))?;
+    edit_copy(s, "import_grid_operators", |prj| Ok(grid::add_profiles(prj, profiles)))?;
     Ok(json!({ "imported": ids }))
 }
 
@@ -667,7 +667,7 @@ fn check_updates(s: &mut Session, a: &Args) -> Result<Value, String> {
     let local = s.server.kind.update_candidates(&s.project()?.parts);
     let remote = s.server.versions(&local)?;
     let updates = portal::check_updates(&local, &remote);
-    let applied = if a.flag("apply") { portal::apply_updates(&mut s.legacy_mut()?.parts, &remote, &updates) } else { 0 };
+    let applied = if a.flag("apply") { edit_copy(s, "parts_check_updates", |prj| Ok(portal::apply_updates(&mut prj.parts, &remote, &updates)))? } else { 0 };
     Ok(json!({ "updates": updates, "applied": applied }))
 }
 
@@ -720,19 +720,23 @@ fn delete(s: &mut Session, a: &Args) -> Result<Value, String> {
 }
 
 fn import_eplan_symbols(s: &mut Session, a: &Args) -> Result<Value, String> {
-    use openecraft_core::symlib::ema;
     let path = std::path::absolute(a.req("path")).map_err(|e| e.to_string())?;
     let part = a.str("part").filter(|n| !n.is_empty());
-    let project = s.legacy_mut()?;
-    if path.is_file() && is_project_export(&path) {
-        return symbol_definitions(project, &path, a);
+    edit_copy(s, "import_eplan_symbols", |project| eplan_symbols(project, &path, part, a))
+}
+
+/// The symbols of `path` into the project (see [`import_eplan_symbols`]).
+fn eplan_symbols(project: &mut openecraft_core::model::Project, path: &std::path::Path, part: Option<&str>, a: &Args) -> Result<Value, String> {
+    use openecraft_core::symlib::ema;
+    if path.is_file() && is_project_export(path) {
+        return symbol_definitions(project, path, a);
     }
     if path.is_dir() && part.is_none() {
-        return import_macro_folder(project, &path);
+        return import_macro_folder(project, path);
     }
     let mut model = None;
     let (parts, variants) = if path.extension().is_some_and(|ext| ext.eq_ignore_ascii_case("ema")) && path.is_file() {
-        let bytes = openecraft_edz::folder::bytes(&path)?;
+        let bytes = openecraft_edz::folder::bytes(path)?;
         let text = openecraft_edz::decode_text(&bytes);
         let variants = ema::decode_with_library(&text, &project.symbols)?;
         model = macro_model(project, &text, part)?;
@@ -740,13 +744,13 @@ fn import_eplan_symbols(s: &mut Session, a: &Args) -> Result<Value, String> {
     } else {
         let package = if path.is_dir() {
             let number = part.unwrap_or_default();
-            openecraft_edz::folder::index(&path)?.part_with_library(number,&project.symbols)?
+            openecraft_edz::folder::index(path)?.part_with_library(number,&project.symbols)?
         } else {
-            let data = std::fs::read(&path).map_err(|e| e.to_string())?;
+            let data = std::fs::read(path).map_err(|e| e.to_string())?;
             if !openecraft_edz::is_edz(&data) && !path.extension().is_some_and(|s| s.eq_ignore_ascii_case("xml")) {
                 return Err(tr("Expected an EPLAN archive, window macro or article XML").to_string());
             }
-            openecraft_edz::folder::read_with_library(&path, &data, &project.symbols)?
+            openecraft_edz::folder::read_with_library(path, &data, &project.symbols)?
         };
         let variants =
             package.parts.iter().flat_map(|p| &p.eplan_variants).filter_map(|v| serde::Deserialize::deserialize(v.as_ref()).ok()).collect();

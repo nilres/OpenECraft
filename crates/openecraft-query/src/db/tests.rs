@@ -298,3 +298,141 @@ fn incremental_equals_full_recompute_on_random_graphs() {
     }
     assert!(db.recomputed("node") < 300 * QUERIES as usize, "incremental work stayed below full work");
 }
+
+fn item(db: &Db, n: u64) -> Result<u64, Error> {
+    Ok(*db.input::<_, u64>("item", &n)? * 10)
+}
+const ITEM: Query<u64, u64> = Query { name: "item_x10", run: item };
+fn shown(db: &Db, n: u64) -> Result<u64, Error> {
+    Ok(*db.get(&ITEM, n)? + 1)
+}
+const SHOWN: Query<u64, u64> = Query { name: "shown", run: shown };
+fn items(db: &Db, _: u64) -> Result<u64, Error> {
+    let mut total = 0;
+    for n in db.input::<_, Vec<u64>>("items", &())?.iter() {
+        total += *db.get(&ITEM, *n)?;
+    }
+    Ok(total)
+}
+const ITEMS: Query<u64, u64> = Query { name: "items", run: items };
+
+fn db_items(keys: &[u64]) -> Db {
+    let mut db = Db::new();
+    for &n in keys {
+        db.set_input("item", &n, n, LOW);
+    }
+    db.set_input("items", &(), keys.to_vec(), LOW);
+    db
+}
+
+#[test]
+fn removing_an_input_drops_its_readers_and_theirs() {
+    let mut db = db_items(&[1, 2, 3]);
+    for n in [1, 2, 3] {
+        db.get(&SHOWN, n).unwrap();
+    }
+    assert_eq!(*db.get(&ITEMS, 0).unwrap(), 60);
+    assert_eq!((db.inputs(), db.memos()), (4, 7));
+    db.set_input("items", &(), vec![1u64, 3], LOW);
+    db.remove_input("item", &2u64);
+    // `item(2)`, `shown(2)` and the sum that read it are gone.
+    assert_eq!((db.inputs(), db.memos()), (3, 4));
+    assert_eq!(*db.get(&ITEMS, 0).unwrap(), 40);
+    assert_eq!(*db.get(&SHOWN, 3).unwrap(), 31);
+    assert_eq!((db.recomputed("item_x10"), db.recomputed("shown")), (3, 3), "the results of the other keys are kept");
+}
+
+#[test]
+fn removing_inputs_raises_the_revision_once_and_an_absent_one_not_at_all() {
+    let mut db = db_items(&[1, 2, 3]);
+    let rev = db.revision();
+    db.remove_inputs("item", [&1u64, &2, &9]);
+    assert_eq!((db.revision(), db.inputs()), (Revision(rev.0 + 1), 2));
+    db.remove_input("item", &9u64);
+    db.remove_input("other", &());
+    assert_eq!(db.revision(), Revision(rev.0 + 1));
+}
+
+#[test]
+fn a_removed_input_is_missing_even_for_a_durable_result() {
+    fn lib(db: &Db, _: u64) -> Result<u64, Error> {
+        x(db, "lib")
+    }
+    const LIB: Query<u64, u64> = Query { name: "lib", run: lib };
+    let mut db = Db::new();
+    db.set_input("lib", &(), 1u64, HIGH);
+    db.set_input("other", &(), 1u64, HIGH);
+    assert_eq!(*db.get(&LIB, 0).unwrap(), 1);
+    db.remove_input("lib", &());
+    assert_eq!(db.get(&LIB, 0), Err(Error::MissingInput("lib")));
+    db.set_input("lib", &(), 1u64, HIGH);
+    assert_eq!(*db.get(&LIB, 0).unwrap(), 1);
+    assert_eq!(db.recomputed("lib"), 3);
+}
+
+#[test]
+fn a_key_that_comes_back_is_computed_from_its_new_value() {
+    let mut db = db_items(&[1, 2]);
+    assert_eq!(*db.get(&SHOWN, 2).unwrap(), 21);
+    assert_eq!(*db.get(&ITEMS, 0).unwrap(), 30);
+    db.remove_input("item", &2u64);
+    db.set_input("item", &2u64, 5u64, LOW);
+    assert_eq!(*db.get(&SHOWN, 2).unwrap(), 51);
+    assert_eq!(*db.get(&ITEMS, 0).unwrap(), 60);
+    // The same value again is a new input too: computed, never taken from before.
+    db.remove_input("item", &2u64);
+    db.set_input("item", &2u64, 5u64, LOW);
+    assert_eq!(*db.get(&SHOWN, 2).unwrap(), 51);
+    assert_eq!(db.recomputed("shown"), 3);
+}
+
+#[test]
+fn a_copy_keeps_what_the_original_removes() {
+    let mut db = db_items(&[1, 2]);
+    db.get(&ITEMS, 0).unwrap();
+    let copy = db.clone();
+    db.remove_input("item", &2u64);
+    assert_eq!((copy.inputs(), copy.memos()), (3, 3));
+    assert_eq!(*copy.get(&ITEMS, 0).unwrap(), 30);
+    assert_eq!((db.inputs(), db.memos()), (2, 1));
+}
+
+/// Random removals and returns of keys: the values equal a fresh database of the keys
+/// that are there, and nothing is held for a key that is gone.
+#[test]
+fn incremental_with_removals_equals_a_fresh_database() {
+    const KEYS: u64 = 12;
+    let mut seed = 0x2545_f491_4f6c_dd1du64;
+    let mut next = move || {
+        seed ^= seed << 13;
+        seed ^= seed >> 7;
+        seed ^= seed << 17;
+        seed
+    };
+    let mut live: BTreeMap<u64, u64> = (0..KEYS).map(|n| (n, n)).collect();
+    let mut db = db_items(&live.keys().copied().collect::<Vec<_>>());
+    let ask = |db: &Db, live: &BTreeMap<u64, u64>| -> Vec<u64> {
+        let mut out = vec![*db.get(&ITEMS, 0).unwrap()];
+        out.extend(live.keys().map(|n| *db.get(&SHOWN, *n).unwrap()));
+        out
+    };
+    for _ in 0..200 {
+        let n = next() % KEYS;
+        if live.remove(&n).is_some() && next() % 2 == 0 {
+            db.remove_input("item", &n);
+        } else {
+            let v = next() % 4;
+            live.insert(n, v);
+            db.set_input("item", &n, v, LOW);
+        }
+        let keys: Vec<u64> = live.keys().copied().collect();
+        db.set_input("items", &(), keys.clone(), LOW);
+        let mut fresh = Db::new();
+        for (k, v) in &live {
+            fresh.set_input("item", k, *v, LOW);
+        }
+        fresh.set_input("items", &(), keys, LOW);
+        assert_eq!(ask(&db, &live), ask(&fresh, &live));
+        assert_eq!((db.inputs(), db.memos()), (fresh.inputs(), fresh.memos()));
+    }
+}
