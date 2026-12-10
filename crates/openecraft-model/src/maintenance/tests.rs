@@ -47,11 +47,15 @@ fn compress_refuses_what_a_released_revision_needs() {
     let mut prj = cluttered();
     let mut page = Page { location: "SPARE".into(), ..Default::default() };
     page.texts.push(TextItem { text: "Old text".into(), ..Default::default() });
+    // A part only the revision names stays and is listed.
+    page.texts.push(TextItem { text: "OLD-1".into(), ..Default::default() });
     prj.revisions.push(Revision { name: "A".into(), pages: Snapshot(Arc::new(vec![page])), ..Default::default() });
     let done = compress(&mut prj, &Opts::default());
     assert_eq!(done.kept.structure, ["+SPARE"]);
     assert_eq!(done.kept.translations, ["Old text"]);
-    assert!(done.remove.structure.is_empty() && done.remove.translations.is_empty());
+    assert_eq!(done.kept.parts, ["OLD-1"]);
+    assert!(done.remove.structure.is_empty() && done.remove.translations.is_empty() && done.remove.parts.is_empty());
+    assert!(prj.parts.iter().any(|p| p.number == "OLD-1"));
     assert!(prj.languages.dictionary.contains_key("Old text"));
     assert!(structure::overview(&prj).iter().any(|u| u.id == "SPARE" && u.defined));
 }

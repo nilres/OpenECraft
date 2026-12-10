@@ -305,8 +305,10 @@ pub fn reorganize(manifest: &Path) -> Result<(PathBuf, Saved, Loaded), String> {
     let mut loaded = folder.load_to_save()?;
     copy_dir(fs, &dir, &backup)?;
     let saved = folder.save(&loaded.project)?;
-    // The project as the files now hold it, so that a check sees what was written.
-    loaded.project = folder.peek()?.project;
+    // The project as the files now hold it, so that a check sees what was written: read from the
+    // files, not from the open cache the save wrote, by the folder as the save left it.
+    let ((written, _), _) = ProjectFolder::open(manifest)?.read(None)?;
+    loaded.project = written.project;
     Ok((backup, saved, loaded))
 }
 

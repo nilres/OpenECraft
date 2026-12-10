@@ -11,6 +11,8 @@ use serde_json::{json, Value};
 pub struct Maintenance {
     opts: Opts,
     plan: Plan,
+    /// The state of the history the plan was made for: an undo or another change makes it again.
+    state: u64,
 }
 
 /// The arguments of `compress_project` that remove what `opts` names.
@@ -22,10 +24,16 @@ impl App {
     pub(super) fn open_maintenance(&mut self) {
         // Values of a newer version are only removed when asked for.
         let opts = Opts { unknown: false, ..Opts::default() };
-        self.maintenance = Some(Maintenance { plan: maintenance::plan(&self.session.prj, &Opts::default()), opts });
+        self.maintenance = Some(Maintenance { plan: maintenance::plan(&self.session.prj, &Opts::default()), opts, state: self.session.history.state() });
     }
 
     pub(super) fn maintenance_window(&mut self, ctx: &egui::Context) {
+        // The counts show every kind, also those left out, of the project as it is now.
+        let state = self.session.history.state();
+        if let Some(m) = self.maintenance.as_mut().filter(|m| m.state != state) {
+            m.plan = maintenance::plan(&self.session.prj, &Opts::default());
+            m.state = state;
+        }
         let Some(m) = &mut self.maintenance else { return };
         let (window, esc) = self.dialogs.window(ctx, tr("Project maintenance"), "project_maintenance", None);
         let mut open = !esc;
@@ -66,9 +74,9 @@ impl App {
             Some(Err(e)) => self.notify_error(ctx, e),
             None => {}
         }
-        // The counts show every kind, also those left out.
         if let (true, Some(m)) = (compress || resolved, &mut self.maintenance) {
             m.plan = maintenance::plan(&self.session.prj, &Opts::default());
+            m.state = self.session.history.state();
         }
     }
 }

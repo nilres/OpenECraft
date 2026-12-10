@@ -55,7 +55,7 @@ pub fn plan(prj: &Project, opts: &Opts) -> Plan {
     let shown = Project { pages: prj.revisions.iter().flat_map(|r| r.pages.0.iter().cloned()).collect(), ..Default::default() };
     let mut p = Plan::default();
     if opts.parts {
-        p.remove.parts = parts::unused(prj);
+        (p.remove.parts, p.kept.parts) = parts::unused_and_shown(prj);
     }
     if opts.structure {
         let in_revisions: BTreeSet<(Aspect, String)> = structure::overview(&shown).into_iter().filter(|u| u.pages > 0 || u.devices > 0).map(|u| (u.aspect, u.id)).collect();

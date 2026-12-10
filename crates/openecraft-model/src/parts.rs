@@ -341,8 +341,15 @@ pub fn purge_unused(prj: &mut Project) -> usize {
 }
 
 /// The numbers of the project parts nothing in the project names (devices, enclosures,
-/// rails, ducts, cables, …), nor as an accessory of a part it uses.
+/// rails, ducts, cables, the pages of its revisions, …), nor as an accessory of a part it uses.
 pub fn unused(prj: &Project) -> Vec<String> {
+    unused_and_shown(prj).0
+}
+
+/// The project parts nothing in the project beside its revisions names: those nothing names at
+/// all ([`unused`]) and, apart from them, those only the pages of a revision name (a revision
+/// shows them).
+pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
     // shortcut: any text of the project equal to a part number counts as a use, since the fields that name parts are spread over many types; upgrade to a list of those fields once there is one
     fn texts(v: &serde_json::Value, out: &mut std::collections::BTreeSet<String>) {
         match v {
@@ -355,13 +362,28 @@ pub fn unused(prj: &Project) -> Vec<String> {
         }
     }
     // A project that cannot be read as JSON keeps all its parts.
-    let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return Vec::new() };
+    let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return (Vec::new(), Vec::new()) };
     // The parts themselves, and the baselines, which hold projects of their own.
     m.remove("parts");
     m.remove("baselines");
+    let revisions = m.remove("revisions");
     let mut used = std::collections::BTreeSet::new();
     m.values().for_each(|v| texts(v, &mut used));
-    // What a used part names (accessories, components of an assembly, its successor) is used too, at any depth.
+    let used = with_named(prj, used);
+    let mut shown = std::collections::BTreeSet::new();
+    if let Some(r) = &revisions {
+        texts(r, &mut shown);
+    }
+    let shown = with_named(prj, shown);
+    let (mut unused, mut kept) = (Vec::new(), Vec::new());
+    for p in prj.parts.iter().filter(|p| !used.contains(&p.number)) {
+        if shown.contains(&p.number) { &mut kept } else { &mut unused }.push(p.number.clone());
+    }
+    (unused, kept)
+}
+
+/// `used` with what its parts name (accessories, components of an assembly, the successor), at any depth.
+fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> std::collections::BTreeSet<String> {
     let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
     while let Some(n) = todo.pop() {
         for p in prj.parts.iter().filter(|p| p.number == n) {
@@ -373,7 +395,7 @@ pub fn unused(prj: &Project) -> Vec<String> {
             }
         }
     }
-    prj.parts.iter().filter(|p| !used.contains(&p.number)).map(|p| p.number.clone()).collect()
+    used
 }
 
 // ---------------------------------------------------------------------- accessories
