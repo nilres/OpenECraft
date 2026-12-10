@@ -8,6 +8,7 @@
 (empty)	(空)
 (included)	(付属)
 (no cable highlighted)	(強調表示されたケーブルなし)
+(no category)	(カテゴリなし)
 (no part)	(部品なし)
 (none)	(なし)
 (project default)	(プロジェクトの既定値)
@@ -961,6 +962,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length のない部品用。これより長いプロファイルは継ぎ足す必要があります
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	温度データ (Max temperature, Operating temperature) のない部品用。0: チェックしない
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 部品管理へのインポート用 (P_ARTICLE_* 属性、テキストは en_US)
+Form	形式
 Format of cross references, structure of the target page, interruption points, contact images	相互参照の書式、参照先ページの構造、中断ポイント、接点イメージ
 Format…	書式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	分岐長とコネクターのピン表を含む、縮尺どおりのハーネス布線板図
@@ -1705,7 +1707,6 @@ Options	オプション
 Orbit direction	回転方向
 Orbit the 3D view	3D ビューを回転
 Ordinary cable	通常のケーブル
-Orientation	向き
 Origin	発生元
 Origin of the plant	設備の原点
 Origin x	原点 x
@@ -2422,6 +2423,7 @@ Stairs	階段
 Stamp	印
 Standard form of the report	レポートの標準フォーム
 Standard size	標準サイズ
+Standard symbols	標準シンボル
 Standard workspaces	標準のワークスペース
 Standoff height	スタンドオフの高さ
 Star a command in Plugin commands to pin it here	プラグインコマンドで星を付けるとここに固定されます
@@ -2800,7 +2802,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	変数
 Variable of the program	プログラムの変数
 Variables	変数一覧
-Variant	バリアント
 Variant {} of macro {} replaced	マクロ {1} のバリアント {0} を置換しました
 Variant {} of macro {} saved	マクロ {1} のバリアント {0} を保存しました
 Vault	Vault
@@ -2964,7 +2965,7 @@ e.g. CAB1, FIELD	例: CAB1、FIELD
 e.g. EFS	例: EFS
 e.g. HALL1, PLANT2	例: HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例: IEC 61355-1 (DCC)
-e.g. Motors	例: モーター
+e.g. Motors / Star-delta	例: モーター / スターデルタ
 e.g. NAME=Pump; POWER={POWER}	例: NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例: PRD、UTIL
 e.g. S1, OPT2	例: S1、OPT2

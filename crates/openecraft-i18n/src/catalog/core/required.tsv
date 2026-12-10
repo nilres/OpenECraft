@@ -363,6 +363,7 @@ Clutch (electromagnetic)	Kupplung (elektromagnetisch)	Embrayage (électromagnét
 Coil and timing	Spule und Zeitverhalten	Bobine et temporisation	Bobina y temporización
 Coil voltage type	Spulenspannungsart	Type de tension de bobine	Tipo de tensión de bobina
 Coils / Relays	Spulen / Relais	Bobines / Relais	Bobinas / Relés
+Coils and contacts	Spulen und Kontakte	Bobines et contacts	Bobinas y contactos
 Coils, valves, lamps, heaters and motors	Spulen, Ventile, Leuchten, Heizungen und Motoren	Bobines, vannes, voyants, chauffages et moteurs	Bobinas, válvulas, lámparas, calefactores y motores
 Collecting the connections	Verbindungen werden gesammelt	Collecte des connexions	Reuniendo las conexiones
 Collision	Kollision	Collision	Colisión
@@ -513,6 +514,7 @@ Date and time	Datum und Uhrzeit	Date et heure	Fecha y hora
 Date of the approval of the last revision	Datum der Freigabe der letzten Revision	Date de l'approbation de la dernière révision	Fecha de la aprobación de la última revisión
 Date of the last revision	Datum der letzten Revision	Date de la dernière révision	Fecha de la última revisión
 Default {} ({})	Vorgabe {} ({})	Par défaut {} ({})	Por defecto {} ({})
+Definition	Definition	Définition	Definición
 Degree	Grad	Degré	Grado
 Degree Celsius	Grad Celsius	Degré Celsius	Grado Celsius
 Degree Fahrenheit	Grad Fahrenheit	Degré Fahrenheit	Grado Fahrenheit
@@ -1005,6 +1007,7 @@ Installation altitude	Aufstellhöhe	Altitude d'installation	Altitud de instalaci
 Installation circuits	Installationsstromkreise	Circuits d'installation	Circuitos de instalación
 Installation circuits (cable lengths, voltage drop)	Installationsstromkreise (Kabellängen, Spannungsfall)	Circuits d'installation (longueurs de câble, chute de tension)	Circuitos de instalación (longitudes de cable, caída de tensión)
 Installation date	Einbaudatum	Date d'installation	Fecha de instalación
+Installation device	Installationsgerät	Appareil d'installation	Aparato de instalación
 Installation devices	Installationsgeräte	Appareils d'installation	Aparatos de instalación
 Installation method	Verlegeart	Mode de pose	Método de instalación
 Installation of {}	Installation von {}	Installation de {}	Instalación de {}
@@ -1215,6 +1218,7 @@ Measuring range start	Messbereichsanfang	Début de la plage de mesure	Inicio del
 Measuring transducer	Messumformer	Transmetteur de mesure	Transmisor de medida
 Mechanical data	Mechanische Daten	Données mécaniques	Datos mecánicos
 Mechanical endurance (operating cycles)	Mechanische Lebensdauer (Schaltspiele)	Endurance mécanique (manœuvres)	Vida mecánica (maniobras)
+Mechanics and panel layout	Mechanik und Schaltschrankaufbau	Mécanique et implantation d'armoire	Mecánica y disposición del armario
 Medium temperature range	Mediumstemperaturbereich	Plage de température du fluide	Rango de temperatura del medio
 Medium voltage	Mittelspannung	Moyenne tension	Media tensión
 Medium voltage switchgear	Mittelspannungsschaltanlage	Appareillage moyenne tension	Aparamenta de media tensión
@@ -1283,6 +1287,7 @@ Motor, electronically commutated (brushless DC)	Motor, elektronisch kommutiert (
 Motor-operated valve	Motorventil	Vanne motorisée	Válvula motorizada
 Motors	Motoren	Moteurs	Motores
 Motors / Loads	Motoren / Lasten	Moteurs / charges	Motores / cargas
+Motors and drives	Motoren und Antriebe	Moteurs et entraînements	Motores y accionamientos
 Mounting arrangement	Bauform	Forme de construction	Forma constructiva
 Mounting clearance	Montageabstand	Distance de montage	Distancia de montaje
 Mounting diameter	Einbaudurchmesser	Diamètre de montage	Diámetro de montaje
@@ -1594,6 +1599,7 @@ Panel layout in 3D (glTF)	Schaltschrankaufbau in 3D (glTF)	Implantation d'armoir
 Panel layout in 3D for FreeCAD (macro)	Schaltschrankaufbau in 3D für FreeCAD (Makro)	Implantation d'armoire en 3D pour FreeCAD (macro)	Diseño de armario en 3D para FreeCAD (macro)
 Panel layout settings	Einstellungen Schaltschrankaufbau	Paramètres d'implantation d'armoire	Ajustes del montaje del armario
 Panel legend	Schaltschranklegende	Légende de l'armoire	Leyenda del armario
+Paper size	Papierformat	Format de papier	Tamaño de papel
 Parallel to the roof on roof hooks	Parallel zum Dach auf Dachhaken	Parallèle au toit sur crochets de toit	Paralelo a la cubierta sobre ganchos de tejado
 Part accessories	Artikelzubehör	Accessoires d'articles	Accesorios de artículos
 Part description	Artikelbeschreibung	Description de l'article	Descripción del artículo
@@ -1861,6 +1867,8 @@ Remote I/O	Dezentrale Peripherie	E/S déportées	E/S remotas
 Remote I/O {} has no controller	Dezentrale Peripherie {} hat keine Steuerung	Les E/S déportées {} n'ont pas de contrôleur	Las E/S remotas {} no tienen controlador
 Replace needs the text to find	Ersetzen braucht den zu suchenden Text	Remplacer nécessite le texte à rechercher	Reemplazar necesita el texto a buscar
 Replacement part number	Ersatzartikelnummer	Référence de remplacement	Número de artículo de sustitución
+Report form	Berichtsformular	Formulaire de rapport	Formulario de informe
+Report kind	Berichtsart	Type de rapport	Tipo de informe
 Report pages	Auswertungsseiten	Pages de rapport	Páginas de informe
 Report {} is not available: the plugin that provides it is not loaded	Auswertung {} ist nicht verfügbar: Das Plugin, das sie liefert, ist nicht geladen	Le rapport {} n'est pas disponible : le plugin qui le fournit n'est pas chargé	El informe {} no está disponible: el plugin que lo proporciona no está cargado
 Require explicit wire junctions	Explizite Drahtverbindungen verlangen	Exiger des jonctions explicites	Exigir uniones explícitas
@@ -2134,6 +2142,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struk
 Structure identifiers	Strukturkennzeichen	Identifiants de structure	Identificadores de estructura
 Structure overview	Strukturkennzeichenübersicht	Vue d'ensemble des identifiants de structure	Resumen de identificadores de estructura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Unterklassen der Ausgabe von 2009: -KF1 Relais, -QA1 Schütz, -SF1 Taster	Sous-classes de l'édition de 2009 : -KF1 relais, -QA1 contacteur, -SF1 bouton-poussoir	Subclases de la edición de 2009: -KF1 relé, -QA1 contactor, -SF1 pulsador
+Subgroup	Untergruppe	Sous-groupe	Subgrupo
 Subnet mask	Subnetzmaske	Masque de sous-réseau	Máscara de subred
 Subproject {} is already out	Teilprojekt {} ist bereits ausgelagert	Le sous-projet {} est déjà extrait	El subproyecto {} ya está extraído
 Subproject {} is being edited outside (since {})	Teilprojekt {} wird extern bearbeitet (seit {})	Le sous-projet {} est modifié à l'extérieur (depuis {})	El subproyecto {} se está editando fuera (desde {})
@@ -2450,6 +2459,7 @@ Total price	Gesamtpreis	Prix total	Precio total
 Total weight	Gesamtgewicht	Poids total	Peso total
 Touch sensor, 2-wire	Berührungssensor, 2-Leiter	Capteur tactile, 2 fils	Sensor táctil, 2 hilos
 Touch sensor, 3-wire	Berührungssensor, 3-Leiter	Capteur tactile, 3 fils	Sensor táctil, 3 hilos
+Trade	Gewerk	Corps de métier	Disciplina
 Transformation ratio	Übersetzungsverhältnis	Rapport de transformation	Relación de transformación
 Transformer (single-line)	Transformator (einpolig dargestellt)	Transformateur (unifilaire)	Transformador (unifilar)
 Transformer 1	Transformator 1	Transformateur 1	Transformador 1

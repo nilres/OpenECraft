@@ -31,6 +31,7 @@ Angle	각도
 Apply	적용
 Approve	승인
 Approvers	승인자
+Area	영역
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	모든 웹사이트와 마찬가지로, 이 페이지를 제공하는 서버는 응답하기 위해 사용자 기기의 IP 주소를 받습니다.
 Aspect	측면
 At rest	초기 상태
@@ -66,7 +67,7 @@ Cannot write {}: {}	{0}을(를) 쓸 수 없음: {1}
 Catalog	카탈로그
 Catalog id	카탈로그 ID
 Category	범주
-Category, e.g. Motors	범주, 예: 모터
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	범주. \" / \"로 수준을 구분합니다. 예: 모터 / 스타-델타
 Centre point	중심
 Centred	가운데
 Certificates	인증서
@@ -186,6 +187,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	접지 전극 저항 RA (Ω)
 Edit	편집
 Editor	편집자
+Electrical engineering	전기 공학
 Electrical separation	전기적 분리
 Electro-fluid cross reference	전기-유체 상호 참조
 Email	이메일
@@ -456,6 +458,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	작동 압력
 Option {}: {} is not one of its choices	옵션 {0}: {1}은(는) 선택 항목에 없습니다
 Order number	주문 번호
+Orientation	방향
 Other	기타
 Other aspect	기타 측면
 Outer diameter	외경
@@ -802,6 +805,7 @@ User name	사용자 이름
 Users	사용자
 VAT ID	부가가치세 번호
 Value	값
+Variant	변형
 Variant of the macro (default: its first)	매크로의 변형(기본값: 첫 번째)
 Version	버전
 Viewer	뷰어

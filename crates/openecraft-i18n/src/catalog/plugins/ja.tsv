@@ -287,7 +287,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	スイング
 Edge length of the routing grid in mm	配線グリッドの辺の長さ (mm)
 Edge the door is hinged at, seen from the front: left or right	正面から見た扉のヒンジ側の端: left または right
 Electrical device tags separated by commas or blanks (empty = remove the links)	電気デバイスのタグ (カンマまたはスペース区切り、空 = リンクを削除)
-Electrical engineering	電気工学
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	要素（Line、Rect、Text、Image）。表題欄領域の左上隅からの mm 単位で、items 配列に指定します
 Enclosure (location, e.g. +CAB1)	エンクロージャー (取付場所、例: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	設定を変更するエンクロージャー (取付場所、例: +CAB1)
@@ -422,12 +421,14 @@ Integration profiles and status	統合プロファイルとステータス
 Interruption point {} is not vertical: its texts already run along the conductor	割り込み点 {} は垂直ではありません。そのテキストは既に導体に沿っています
 Interruption points refer to: all (default), star, pairs or chain	中断ポイントの参照先: all (既定)、star、pairs または chain
 Invalid answer of the plugin: {}	プラグインの応答が無効です: {}
+Invalid item number: {}	無効な項目番号: {}
 Invalid segment name: {}	無効なセグメント名: {}
 Invalid title block elements: {}	無効な表題欄要素: {}
 It goes back by itself while nothing moves it forward	前進させるものがない間は自動的に戻ります
 Item id	アイテム ID
 Item id of the frame	フレームの要素 ID
 Item ids	アイテム ID
+Item numbers	項目番号
 Jumper number	ジャンパー番号
 Jumper number (terminals with the same number are bridged); 0 removes it	ジャンパー番号 (同じ番号の端子が橋絡されます)。0 で削除
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	接続を保持 (既定): 接続された電線は伸縮し、移動した電線は端のある接続ポイントと電線に留まります。false で切り離します
@@ -440,6 +441,7 @@ Key, e.g. user.coupling_relay	キー (例: user.coupling_relay)
 Key, e.g. user.customer_code	キー (例: user.customer_code)
 Keys of the routes, comma separated (all if missing)	ルートのキー (カンマ区切り、省略時はすべて)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	規格が含められるライブラリ項目の種類: plot_frame、macro、page_template、plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes が示すライブラリ項目の種類。例: symbol, function_definition, part, plot_frame (マクロライブラリファイルのマクロの番号: list_macros)
 Kind: machining, punching or busbar	種類: machining、punching または busbar
 Known length of the cable in m (taken instead of the 3D route)	ケーブルの既知の長さ m（3D ルートの代わりに使用）
 Label shown when the value is asked for	値の入力時に表示されるラベル
@@ -507,6 +509,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	英字コードのクラスを、シンボルの文字とプロジェクトのスキームでのコードとともに一覧表示します
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	プロジェクトのライブラリ項目を種類、キー、ID、コンテンツハッシュとともに一覧表示します。ハッシュは、項目が名前を持つ場合は名前の変更を含め、項目が変更されるたびに変わります
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	エンクロージャーの取付面を、その面、板、スペーサーとともに一覧表示します
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	ライブラリ項目の番号体系を一覧表示します: 種類、セグメント、ツリーのレベル
 Lists the page templates (built-in and the project's own)	ページテンプレート (組み込みとプロジェクト独自のもの) を一覧表示します
 Lists the pages of the project	プロジェクトのページを一覧表示します
 Lists the placement schemes with their properties and the number of symbols using them	配置スキームをそのプロパティおよび使用しているシンボルの数とともに一覧表示します
@@ -524,6 +527,7 @@ Lists the reports (built-in and of plugins): name for report and title	レポー
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	盤レイアウトの配線ルートが設定された電線を、端末処理、状態、進捗付きの配線チェックリストとして一覧表示します
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	セグメントをツリー順に、構造、計画電力、および回路図での状態付きの計画済みデバイスとともに一覧表示します
 Lists the settings with their value and the level it comes from	設定とその値、値の取得元のレベルを一覧表示します
+Lists the shipped library items of a kind with their item numbers, in number order	種類ごとの同梱ライブラリ項目を項目番号とともに番号順で一覧表示します
 Lists the simulation scenarios of the project with their steps	プロジェクトのシミュレーションシナリオをステップとともに一覧表示します
 Lists the source and target languages of the project texts with the number of untranslated lines	プロジェクトテキストのソース言語とターゲット言語を、未翻訳の行数と共に一覧表示します
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	構造管理を一覧表示します: ページのアスペクト、定義済みおよび使用中の識別子、作業領域
@@ -695,6 +699,7 @@ Number of indexed values (0 = a single value)	インデックス付きの値の�
 Number of rows	行数
 Number of the control point along the route, from 1	ルートに沿った経由点の番号 (1 から)
 Number of the control point along the route, from 1 (all if missing)	ルートに沿った経由点の番号 (1 から、省略時はすべて)
+Numbering schemes of the library items and the shipped items in number order	ライブラリ項目の番号体系と、番号順の同梱項目
 Numbers the pages with a start value and step; released pages keep their name	開始値と増分でページに番号を付けます。リリース済みのページは名前を維持します
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	端子台の端子に端子台の順序で 1 … n の番号を付けます。PE などの数字以外の名称はそのまま残ります
 Numbers the wires by the numbering scheme of the project	プロジェクトの番号付けスキームで電線に番号を付けます
@@ -715,6 +720,7 @@ Only list the new tags, change nothing	新しいタグを一覧表示するだ�
 Only shows the package, no job is recorded	パッケージを表示するだけで、ジョブは記録しません
 Only shows what would change	変更内容の表示のみ
 Only the items of this kind, e.g. part, symbol or title_block	この種類の項目のみ（例: part、symbol、title_block）
+Only the items whose number starts with these segments, e.g. 1.10	番号がこれらのセグメントで始まる項目のみ。例: 1.10
 Only the pages of this work area (list_structure)	この作業領域のページのみ (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	このレベルからの設定のみ: default、company、workstation、user または project
 Only these identifying letters (separated by commas, e.g. K,Q)	これらの識別文字のみ (カンマ区切り、例: K,Q)
@@ -818,6 +824,7 @@ Plug tag, e.g. -X10	プラグタグ (例: -X10)
 Plugin id '{}' is not snake_case	プラグイン ID「{}」は snake_case ではありません
 Plugin {} is loaded twice	プラグイン {} が 2 回読み込まれています
 Plugin {} needs a newer OpenECraft (API {})	プラグイン {} には新しい OpenECraft (API {}) が必要です
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	プラグイン {}: コマンド {} はプロジェクトを必要としませんが変更する可能性があります。プロジェクトなしで実行できるのは効果が read のコマンドだけです
 Plugin {}: the name '{}' is invalid or already taken	プラグイン {}: 名前「{}」は無効か、すでに使用されています
 Plugin {}: {}	プラグイン {}: {}
 Plugs and their pins	プラグとそのピン
@@ -1202,6 +1209,7 @@ Unknown insulation: {}	不明な絶縁: {}
 Unknown jump style: {}	不明なジャンプスタイル: {}
 Unknown jumper kind: {}	不明なジャンパーの種類: {}
 Unknown jumping wire: {}	不明なジャンプする配線: {}
+Unknown kind of library item: {}	不明なライブラリ項目の種類: {}
 Unknown kind of library item: {} (kinds: {})	不明なライブラリ項目の種類: {}（種類: {}）
 Unknown kind of library item: {} (one of {})	不明なライブラリ項目の種類: {} ({} のいずれか)
 Unknown kind of mounting plane: {}	不明な取付面の種類: {}

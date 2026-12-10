@@ -131,7 +131,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	エンクロージャーシステムを、標準サイズ、壁厚、台座、連結可否と共に一覧表示します
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	最初の回路からプラント全体までのサンプルプロジェクトを、それぞれが示す機能とともに一覧表示します
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault フォルダーのフォルダーとファイルを一覧表示するか、その下 (または Vault 全体) のファイルプロパティを検索します
-Lists the macros of a macro library file with their kind, variants and placeholders	マクロライブラリファイルのマクロを、種類、バリアント、プレースホルダーとともに一覧表示します
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	マクロライブラリファイルのマクロを、項目番号、種類、バリアント、プレースホルダーとともに一覧表示します
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	プロジェクトテンプレート (組み込みのものとテンプレートフォルダーのもの: --templates / OPENECRAFT_TEMPLATES) を、パラメーター、数式、条件によって除外されるページとともに一覧表示します
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	デバイスタグの英字コード方式（IEC 81346-2 とプラグインのもの）とプロジェクトの方式を一覧表示します。scheme を指定すると、新しいデバイスが使い、チェックがタグと比較する方式を選択します
 Lists the users of the parts server (administrators only)	部品サーバーのユーザーを一覧表示します (管理者のみ)

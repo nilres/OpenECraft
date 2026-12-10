@@ -8,6 +8,7 @@
 (empty)	(gol)
 (included)	(inclus)
 (no cable highlighted)	(niciun cablu evidențiat)
+(no category)	(fără categorie)
 (no part)	(fără articol)
 (none)	(niciunul)
 (project default)	(implicit proiect)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pentru articole fără Stock length; profilele mai lungi trebuie îmbinate
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pentru articole fără date de temperatură (Max temperature, Operating temperature); 0: neverificat
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pentru importul în administrarea articolelor EPLAN (atribute P_ARTICLE_*, texte în en_US)
+Form	Formă
 Format of cross references, structure of the target page, interruption points, contact images	Formatul referințelor încrucișate, structura paginii țintă, puncte de întrerupere, imagini ale contactelor
 Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desen de planșetă al cablajului la scară, cu lungimile ramificațiilor și tabelele de pini ale conectorilor
@@ -1734,7 +1736,6 @@ Options	Opțiuni
 Orbit direction	Direcția de rotire
 Orbit the 3D view	Rotirea vederii 3D
 Ordinary cable	Cablu obișnuit
-Orientation	Orientare
 Origin	Origine
 Origin of the plant	Originea instalației
 Origin x	Origine x
@@ -2464,6 +2465,7 @@ Stairs	Scări
 Stamp	Ștampilă
 Standard form of the report	Formularul standard al raportului
 Standard size	Dimensiune standard
+Standard symbols	Simboluri standard
 Standard workspaces	Spații de lucru standard
 Standoff height	Înălțime distanțier
 Star a command in Plugin commands to pin it here	Marcați o comandă cu steaua în Comenzi plugin pentru a o fixa aici
@@ -2845,7 +2847,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabilă
 Variable of the program	Variabilă a programului
 Variables	Variabile
-Variant	Variantă
 Variant {} of macro {} replaced	Varianta {} a macro-ului {} a fost înlocuită
 Variant {} of macro {} saved	Varianta {} a macro-ului {} a fost salvată
 Vault	Vault
@@ -3009,7 +3010,7 @@ e.g. CAB1, FIELD	de ex. CAB1, FIELD
 e.g. EFS	de ex. EFS
 e.g. HALL1, PLANT2	de ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	de ex. IEC 61355-1 (DCC)
-e.g. Motors	de ex. Motoare
+e.g. Motors / Star-delta	de ex. Motoare / Stea-triunghi
 e.g. NAME=Pump; POWER={POWER}	de ex. NAME=Pompă; POWER={POWER}
 e.g. PRD, UTIL	de ex. PRD, UTIL
 e.g. S1, OPT2	de ex. S1, OPT2

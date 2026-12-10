@@ -8,6 +8,7 @@
 (empty)	(leeg)
 (included)	(inbegrepen)
 (no cable highlighted)	(geen kabel gemarkeerd)
+(no category)	(geen categorie)
 (no part)	(geen artikel)
 (none)	(geen)
 (project default)	(projectstandaard)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Voor artikelen zonder Stock length; langere profielen moeten worden samengevoegd
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Voor artikelen zonder temperatuurgegevens (Max temperature, Operating temperature); 0: niet gecontroleerd
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Voor de import in het EPLAN-artikelbeheer (P_ARTICLE_*-attributen, teksten in en_US)
+Form	Vorm
 Format of cross references, structure of the target page, interruption points, contact images	Indeling van kruisverwijzingen, structuur van de doelpagina, onderbrekingspunten, contactspiegels
 Format…	Indeling…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spijkerbordtekening van de kabelboom op schaal met aftaklengten en de pintabellen van de connectors
@@ -1734,7 +1736,6 @@ Options	Opties
 Orbit direction	Draairichting
 Orbit the 3D view	De 3D-weergave draaien
 Ordinary cable	Gewone kabel
-Orientation	Oriëntatie
 Origin	Herkomst
 Origin of the plant	Oorsprong van de installatie
 Origin x	Oorsprong x
@@ -2464,6 +2465,7 @@ Stairs	Trappen
 Stamp	Stempel
 Standard form of the report	Standaardformulier van het rapport
 Standard size	Standaardformaat
+Standard symbols	Standaardsymbolen
 Standard workspaces	Standaardwerkruimten
 Standoff height	Afstandshoogte
 Star a command in Plugin commands to pin it here	Markeer een opdracht met de ster in Pluginopdrachten om hem hier vast te zetten
@@ -2846,7 +2848,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabele
 Variable of the program	Variabele van het programma
 Variables	Variabelen
-Variant	Variant
 Variant {} of macro {} replaced	Variant {} van macro {} vervangen
 Variant {} of macro {} saved	Variant {} van macro {} opgeslagen
 Vault	Vault
@@ -3010,7 +3011,7 @@ e.g. CAB1, FIELD	bijv. CAB1, FIELD
 e.g. EFS	bijv. EFS
 e.g. HALL1, PLANT2	bijv. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	bijv. IEC 61355-1 (DCC)
-e.g. Motors	bijv. Motoren
+e.g. Motors / Star-delta	bijv. Motoren / Ster-driehoek
 e.g. NAME=Pump; POWER={POWER}	bijv. NAME=Pomp; POWER={POWER}
 e.g. PRD, UTIL	bijv. PRD, UTIL
 e.g. S1, OPT2	bijv. S1, OPT2

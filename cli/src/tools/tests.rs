@@ -61,6 +61,22 @@ fn call_checks_the_parameters() {
     assert!(err.starts_with("No project is open"), "{err}");
 }
 
+/// Plugin commands that read only shipped data run before a project is open.
+#[test]
+fn library_commands_run_without_a_project() {
+    let mut s = session();
+    assert!(s.project().is_err());
+    for name in ["list_numbering_schemes", "library_items"] {
+        assert!(!lookup(&s, name).unwrap().needs_project(), "{name}");
+    }
+    let (items, schemes) = (lookup(&s, "library_items").unwrap(), lookup(&s, "list_numbering_schemes").unwrap());
+    let found = call(&mut s, items, &args(json!({ "kind": "symbol", "prefix": "1.10" }))).unwrap();
+    assert!(found["count"].as_u64().unwrap() > 0);
+    assert!(call(&mut s, schemes, &Map::new()).unwrap()["schemes"].is_array());
+    assert!(s.project().is_err(), "no project was opened");
+    assert!(help(lookup(&s, "library_items").unwrap()).lines().next().is_some_and(|l| !l.contains("--project")));
+}
+
 #[test]
 fn command_line_values_follow_the_parameter_type() {
     let pair = |n: &str, v: Option<&str>| (n.to_string(), v.map(String::from));

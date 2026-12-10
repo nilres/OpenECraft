@@ -131,7 +131,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	列出机柜系统及其标准尺寸、壁厚、底座以及是否可并柜
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	列出从第一个电路到整个工厂的示例项目以及每个项目展示的功能
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	列出 Vault 文件夹中的文件夹和文件，或搜索其下（或整个 Vault）的文件属性
-Lists the macros of a macro library file with their kind, variants and placeholders	列出宏库文件中的宏及其类型、变体和占位符
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	列出宏库文件中的宏及其条目编号、类型、变体和占位符
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	列出项目模板（内置模板和模板文件夹中的模板：--templates / OPENECRAFT_TEMPLATES）及其参数、公式和被条件省略的页
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	列出设备标识符的字母代码方案（IEC 81346-2 及插件提供的方案）和项目的方案；使用 scheme 时选择新设备使用、检查用来比较标识符的方案
 Lists the users of the parts server (administrators only)	列出部件服务器的用户（仅限管理员）

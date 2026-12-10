@@ -280,6 +280,7 @@ Clutch (electromagnetic)	Sprzęgło (elektromagnetyczne)
 Coil and timing	Cewka i charakterystyka czasowa
 Coil voltage type	Rodzaj napięcia cewki
 Coils / Relays	Cewki / przekaźniki
+Coils and contacts	Cewki i styki
 Coils, valves, lamps, heaters and motors	Cewki, zawory, lampki, grzałki i silniki
 Collision	Kolizja
 Column Segment is missing	Brak kolumny Segment
@@ -420,6 +421,7 @@ Data sheet	Karta katalogowa
 Date of the approval of the last revision	Data zatwierdzenia ostatniej rewizji
 Date of the last revision	Data ostatniej rewizji
 Default {} ({})	Domyślnie {} ({})
+Definition	Definicja
 Degree	Stopień
 Degree Celsius	Stopień Celsjusza
 Degree Fahrenheit	Stopień Fahrenheita
@@ -848,6 +850,7 @@ Inspection and test report: data	Protokół z badań odbiorczych: dane
 Inspection and test report: summary	Protokół z badań odbiorczych: podsumowanie
 Installation altitude	Wysokość ustawienia
 Installation date	Data montażu
+Installation device	Aparat instalacyjny
 Installation devices	Aparatura instalacyjna
 Installation method	Sposób ułożenia
 Installation of {}	Instalacja {}
@@ -1023,6 +1026,7 @@ Measuring range start	Początek zakresu pomiarowego
 Measuring transducer	Przetwornik pomiarowy
 Mechanical data	Dane mechaniczne
 Mechanical endurance (operating cycles)	Trwałość mechaniczna (cykle łączeniowe)
+Mechanics and panel layout	Mechanika i zabudowa szafy
 Medium temperature range	Zakres temperatury medium
 Medium voltage	Średnie napięcie
 Medium voltage switchgear	Rozdzielnica średniego napięcia
@@ -1087,6 +1091,7 @@ Motor starter star-delta	Rozrusznik silnika gwiazda-trójkąt
 Motor, electronically commutated (brushless DC)	Silnik komutowany elektronicznie (bezszczotkowy DC)
 Motors	Silniki
 Motors / Loads	Silniki / odbiorniki
+Motors and drives	Silniki i napędy
 Mounting arrangement	Forma wykonania
 Mounting clearance	Odstęp montażowy
 Mounting diameter	Średnica montażowa
@@ -1339,6 +1344,7 @@ Panel layout in 3D (glTF)	Zabudowa szafy w 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Zabudowa szafy w 3D dla FreeCAD (makro)
 Panel layout settings	Ustawienia zabudowy szafy
 Panel legend	Legenda szafy
+Paper size	Format papieru
 Parallel to the roof on roof hooks	Równolegle do dachu na hakach dachowych
 Part accessories	Akcesoria części
 Part description	Opis artykułu
@@ -1583,6 +1589,8 @@ Remote I/O	Rozproszone wejścia/wyjścia
 Remote I/O {} has no controller	Rozproszone wejścia/wyjścia {} nie mają sterownika
 Replace needs the text to find	Zamiana wymaga tekstu do wyszukania
 Replacement part number	Numer artykułu zamiennego
+Report form	Formularz raportu
+Report kind	Rodzaj raportu
 Report pages	Strony raportów
 Report {} is not available: the plugin that provides it is not loaded	Raport {} jest niedostępny: wtyczka, która go dostarcza, nie jest załadowana
 Residual current device	Wyłącznik różnicowoprądowy
@@ -1824,6 +1832,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ident
 Structure identifiers	Identyfikatory struktury
 Structure overview	Przegląd struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podklasy wydania z 2009 roku: -KF1 przekaźnik, -QA1 stycznik, -SF1 przycisk
+Subgroup	Podgrupa
 Subnet mask	Maska podsieci
 Subproject {} is already out	Podprojekt {} jest już wydzielony
 Subproject {} is being edited outside (since {})	Podprojekt {} jest edytowany zewnętrznie (od {})
@@ -2056,6 +2065,7 @@ Total price	Cena całkowita
 Total weight	Masa całkowita
 Touch sensor, 2-wire	Czujnik dotykowy, 2-przewodowy
 Touch sensor, 3-wire	Czujnik dotykowy, 3-przewodowy
+Trade	Branża
 Transformation ratio	Przekładnia
 Transformer (single-line)	Transformator (jednokreskowy)
 Transformer 1	Transformator 1

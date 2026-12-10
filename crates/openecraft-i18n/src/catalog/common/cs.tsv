@@ -31,6 +31,7 @@ Angle	Úhel
 Apply	Použít
 Approve	Schválit
 Approvers	Schvalovatelé
+Area	Oblast
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jako u každého webu obdrží server, který tuto stránku doručuje, IP adresu vašeho zařízení, aby mohl odpovědět.
 Aspect	Aspekt
 At rest	V klidu
@@ -68,7 +69,7 @@ Cannot write {}: {}	Nelze zapsat {}: {}
 Catalog	Katalog
 Catalog id	ID katalogu
 Category	Kategorie
-Category, e.g. Motors	Kategorie, např. Motory
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategorie; \" / \" odděluje její úrovně, např. Motory / Hvězda-trojúhelník
 Centre point	Střed
 Centred	Na střed
 Certificates	Certifikáty
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Odpor uzemnění RA (Ω)
 Edit	Úpravy
 Editor	Editor
+Electrical engineering	Elektrotechnika
 Electrical separation	Elektrické oddělení
 Electro-fluid cross reference	Elektro-tekutinové křížové odkazy
 Email	E-mail
@@ -461,6 +463,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Provozní tlak
 Option {}: {} is not one of its choices	Volba {}: {} není jednou z jejích možností
 Order number	Objednací číslo
+Orientation	Orientace
 Other	Ostatní
 Other aspect	Jiný aspekt
 Outer diameter	Vnější průměr
@@ -808,6 +811,7 @@ User name	Uživatelské jméno
 Users	Uživatelé
 VAT ID	DIČ
 Value	Hodnota
+Variant	Varianta
 Variant of the macro (default: its first)	Varianta makra (výchozí: první)
 Version	Verze
 Viewer	Prohlížející

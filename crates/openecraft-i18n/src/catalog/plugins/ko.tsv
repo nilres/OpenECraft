@@ -287,7 +287,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	회전 프�
 Edge length of the routing grid in mm	배선 경로 그리드의 모서리 길이(mm)
 Edge the door is hinged at, seen from the front: left or right	정면에서 본 도어 힌지 쪽 가장자리: left 또는 right
 Electrical device tags separated by commas or blanks (empty = remove the links)	쉼표나 공백으로 구분된 전기 장치 태그(비우면 연결 제거)
-Electrical engineering	전기 공학
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	요소(Line, Rect, Text, Image), 표제란 영역의 왼쪽 위 모서리부터 mm 단위, items 배열에 지정
 Enclosure (location, e.g. +CAB1)	외함(위치, 예: +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	설정을 변경할 외함(위치, 예: +CAB1)
@@ -422,12 +421,14 @@ Integration profiles and status	통합 프로필 및 상태
 Interruption point {} is not vertical: its texts already run along the conductor	중단점 {}은(는) 수직이 아닙니다. 해당 텍스트는 이미 도체를 따라갑니다
 Interruption points refer to: all (default), star, pairs or chain	중단점의 참조 대상: all(기본값), star, pairs 또는 chain
 Invalid answer of the plugin: {}	플러그인의 응답이 잘못되었습니다: {}
+Invalid item number: {}	잘못된 항목 번호: {}
 Invalid segment name: {}	잘못된 세그먼트 이름: {}
 Invalid title block elements: {}	잘못된 표제란 요소: {}
 It goes back by itself while nothing moves it forward	전진시키는 것이 없는 동안 스스로 되돌아갑니다
 Item id	항목 ID
 Item id of the frame	프레임의 항목 ID
 Item ids	항목 ID
+Item numbers	항목 번호
 Jumper number	점퍼 번호
 Jumper number (terminals with the same number are bridged); 0 removes it	점퍼 번호(번호가 같은 단자는 서로 연결됨). 0이면 제거
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	연결 유지(기본값): 연결된 전선은 늘어나고, 이동한 전선은 끝이 있는 연결 지점과 전선에 남습니다. false이면 연결을 해제합니다
@@ -440,6 +441,7 @@ Key, e.g. user.coupling_relay	키(예: user.coupling_relay)
 Key, e.g. user.customer_code	키(예: user.customer_code)
 Keys of the routes, comma separated (all if missing)	쉼표로 구분된 경로 키(없으면 모두)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	표준에 넣을 수 있는 라이브러리 항목 종류: plot_frame, macro, page_template 또는 plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	list_numbering_schemes가 부르는 라이브러리 항목 종류, 예: symbol, function_definition, part, plot_frame (매크로 라이브러리 파일의 매크로 번호: list_macros)
 Kind: machining, punching or busbar	종류: machining, punching 또는 busbar
 Known length of the cable in m (taken instead of the 3D route)	케이블의 알려진 길이 m(3D 경로 대신 사용)
 Label shown when the value is asked for	값을 입력받을 때 표시되는 레이블
@@ -507,6 +509,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	문자 코드 클래스를 기호의 문자 및 프로젝트 스키마의 코드와 함께 나열합니다
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	프로젝트의 라이브러리 항목을 종류, 키, ID, 내용 해시와 함께 나열합니다. 해시는 항목이 이름을 가진 경우 이름 변경을 포함해 항목이 변경될 때마다 달라집니다
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	외함의 장착면을 면, 판, 스페이서와 함께 나열합니다
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	라이브러리 항목의 번호 체계를 나열합니다: 종류, 세그먼트 및 트리 수준
 Lists the page templates (built-in and the project's own)	페이지 템플릿을 나열합니다(기본 제공 및 프로젝트 고유)
 Lists the pages of the project	프로젝트의 페이지를 나열합니다
 Lists the placement schemes with their properties and the number of symbols using them	배치 스키마를 해당 속성 및 이를 사용하는 심볼 수와 함께 나열합니다
@@ -524,6 +527,7 @@ Lists the reports (built-in and of plugins): name for report and title	보고서
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	패널 레이아웃의 배선 경로가 지정된 전선을 끝단 처리, 상태 및 진행률이 포함된 배선 작업 체크리스트로 나열합니다
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	세그먼트를 트리 순서대로 구조, 계획된 전력 및 계획된 장치(회로도 내 상태 포함)와 함께 나열합니다
 Lists the settings with their value and the level it comes from	설정과 그 값, 값이 나온 수준을 나열합니다
+Lists the shipped library items of a kind with their item numbers, in number order	한 종류의 제공 라이브러리 항목을 항목 번호와 함께 번호 순서로 나열합니다
 Lists the simulation scenarios of the project with their steps	프로젝트의 시뮬레이션 시나리오를 단계와 함께 나열합니다
 Lists the source and target languages of the project texts with the number of untranslated lines	미번역 줄 수와 함께 프로젝트 텍스트의 원본 언어와 대상 언어를 나열합니다
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	구조 관리를 나열합니다: 페이지의 측면, 정의된 식별자와 사용된 식별자, 작업 영역
@@ -695,6 +699,7 @@ Number of indexed values (0 = a single value)	인덱스 값의 수(0 = 단일 �
 Number of rows	행 수
 Number of the control point along the route, from 1	경로를 따른 경유점 번호(1부터)
 Number of the control point along the route, from 1 (all if missing)	경로를 따른 경유점 번호(1부터, 생략 시 전부)
+Numbering schemes of the library items and the shipped items in number order	라이브러리 항목의 번호 체계와 번호 순서의 제공 항목
 Numbers the pages with a start value and step; released pages keep their name	시작 값과 간격으로 페이지 번호를 매깁니다. 릴리스된 페이지는 이름을 유지합니다
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	단자대 순서에 따라 단자 번호를 1 … n으로 매깁니다. PE 같은 숫자가 아닌 명칭은 유지됩니다
 Numbers the wires by the numbering scheme of the project	프로젝트의 번호 지정 체계에 따라 전선 번호를 지정합니다
@@ -715,6 +720,7 @@ Only list the new tags, change nothing	새 태그만 나열하고 아무것도 �
 Only shows the package, no job is recorded	패키지만 표시하고 작업은 기록하지 않음
 Only shows what would change	변경될 내용만 표시
 Only the items of this kind, e.g. part, symbol or title_block	이 종류의 항목만 (예: part, symbol 또는 title_block)
+Only the items whose number starts with these segments, e.g. 1.10	번호가 이 세그먼트로 시작하는 항목만, 예: 1.10
 Only the pages of this work area (list_structure)	이 작업 영역의 페이지만(list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	이 수준에서 온 설정만: default, company, workstation, user 또는 project
 Only these identifying letters (separated by commas, e.g. K,Q)	이 식별 문자만(쉼표로 구분, 예: K,Q)
@@ -818,6 +824,7 @@ Plug tag, e.g. -X10	플러그 태그(예: -X10)
 Plugin id '{}' is not snake_case	플러그인 ID '{}'이(가) snake_case가 아닙니다
 Plugin {} is loaded twice	플러그인 {}이(가) 두 번 로드되었습니다
 Plugin {} needs a newer OpenECraft (API {})	플러그인 {}에는 최신 OpenECraft(API {})가 필요합니다
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	플러그인 {}: 명령 {}은(는) 프로젝트가 필요 없지만 변경할 수 있습니다. 프로젝트 없이 실행할 수 있는 것은 효과가 read인 명령뿐입니다
 Plugin {}: the name '{}' is invalid or already taken	플러그인 {}: 이름 '{}'이(가) 잘못되었거나 이미 사용 중입니다
 Plugin {}: {}	플러그인 {}: {}
 Plugs and their pins	플러그 및 해당 핀
@@ -1202,6 +1209,7 @@ Unknown insulation: {}	알 수 없는 절연: {}
 Unknown jump style: {}	알 수 없는 점프 스타일: {}
 Unknown jumper kind: {}	알 수 없는 점퍼 종류: {}
 Unknown jumping wire: {}	알 수 없는 점프 전선: {}
+Unknown kind of library item: {}	알 수 없는 라이브러리 항목 종류: {}
 Unknown kind of library item: {} (kinds: {})	알 수 없는 라이브러리 항목 종류: {} (종류: {})
 Unknown kind of library item: {} (one of {})	알 수 없는 라이브러리 항목 종류: {} ({} 중 하나)
 Unknown kind of mounting plane: {}	알 수 없는 장착면 종류: {}

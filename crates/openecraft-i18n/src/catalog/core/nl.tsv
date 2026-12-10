@@ -277,6 +277,7 @@ Clutch (electromagnetic)	Koppeling (elektromagnetisch)
 Coil and timing	Spoel en tijdgedrag
 Coil voltage type	Type spoelspanning
 Coils / Relays	Spoelen / relais
+Coils and contacts	Spoelen en contacten
 Coils, valves, lamps, heaters and motors	Spoelen, ventielen, lampen, verwarmingselementen en motoren
 Collision	Botsing
 Column Segment is missing	Kolom Segment ontbreekt
@@ -413,6 +414,7 @@ Data sheet	Gegevensblad
 Date of the approval of the last revision	Datum van de goedkeuring van de laatste revisie
 Date of the last revision	Datum van de laatste revisie
 Default {} ({})	Standaard {} ({})
+Definition	Definitie
 Degree	Graad
 Degree Celsius	Graad Celsius
 Degree Fahrenheit	Graad Fahrenheit
@@ -838,6 +840,7 @@ Inspection and test report: data	Inspectie- en testrapport: gegevens
 Inspection and test report: summary	Inspectie- en testrapport: samenvatting
 Installation altitude	Opstellingshoogte
 Installation date	Installatiedatum
+Installation device	Installatieapparaat
 Installation devices	Installatieapparaten
 Installation method	Installatiemethode
 Installation of {}	Installatie van {}
@@ -1013,6 +1016,7 @@ Measuring range start	Begin meetbereik
 Measuring transducer	Meetomvormer
 Mechanical data	Mechanische gegevens
 Mechanical endurance (operating cycles)	Mechanische levensduur (schakelcycli)
+Mechanics and panel layout	Mechanica en kastopbouw
 Medium temperature range	Temperatuurbereik medium
 Medium voltage	Middenspanning
 Medium voltage switchgear	Middenspanningsinstallatie
@@ -1076,6 +1080,7 @@ Motor starter star-delta	Motorstarter ster-driehoek
 Motor, electronically commutated (brushless DC)	Motor, elektronisch gecommuteerd (borstelloze gelijkstroommotor)
 Motors	Motoren
 Motors / Loads	Motoren / belastingen
+Motors and drives	Motoren en aandrijvingen
 Mounting arrangement	Bouwvorm
 Mounting clearance	Montageafstand
 Mounting diameter	Inbouwdiameter
@@ -1328,6 +1333,7 @@ Panel layout in 3D (glTF)	Kastlay-out in 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kastlay-out in 3D voor FreeCAD (macro)
 Panel layout settings	Instellingen kastlay-out
 Panel legend	Kastlegenda
+Paper size	Papierformaat
 Parallel to the roof on roof hooks	Parallel aan het dak op dakhaken
 Part accessories	Artikeltoebehoren
 Part description	Artikelbeschrijving
@@ -1572,6 +1578,8 @@ Remote I/O	Decentrale I/O
 Remote I/O {} has no controller	Decentrale I/O {} heeft geen controller
 Replace needs the text to find	Vervangen heeft de te zoeken tekst nodig
 Replacement part number	Artikelnummer vervangend artikel
+Report form	Rapportformulier
+Report kind	Rapportsoort
 Report pages	Rapportpagina's
 Report {} is not available: the plugin that provides it is not loaded	Rapport {} is niet beschikbaar: de plug-in die het levert is niet geladen
 Residual current device	Aardlekschakelaar
@@ -1810,6 +1818,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Struc
 Structure identifiers	Structuuraanduidingen
 Structure overview	Structuuroverzicht
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subklassen van de uitgave van 2009: -KF1 relais, -QA1 magneetschakelaar, -SF1 drukknop
+Subgroup	Subgroep
 Subnet mask	Subnetmasker
 Subproject {} is already out	Deelproject {} is al afgesplitst
 Subproject {} is being edited outside (since {})	Deelproject {} wordt extern bewerkt (sinds {})
@@ -2039,6 +2048,7 @@ Total price	Totale prijs
 Total weight	Totaal gewicht
 Touch sensor, 2-wire	Aanraaksensor, 2-draads
 Touch sensor, 3-wire	Aanraaksensor, 3-draads
+Trade	Vakgebied
 Transformation ratio	Overzetverhouding
 Transformer (single-line)	Transformator (eenlijnig)
 Transformer 1	Transformator 1

@@ -31,6 +31,7 @@ Angle	Szög
 Apply	Alkalmaz
 Approve	Jóváhagyás
 Approvers	Jóváhagyók
+Area	Terület
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Mint minden webhelynél, az oldalt kiszolgáló szerver megkapja az Ön eszközének IP-címét, hogy válaszolni tudjon.
 Aspect	Aspektus
 At rest	Nyugalomban
@@ -68,7 +69,7 @@ Cannot write {}: {}	{} nem írható: {}
 Catalog	Katalógus
 Catalog id	Katalógusazonosító
 Category	Kategória
-Category, e.g. Motors	Kategória, pl. Motorok
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategória; a \" / \" választja el a szintjeit, pl. Motorok / Csillag-delta
 Centre point	Középpont
 Centred	Középre igazítva
 Certificates	Tanúsítványok
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Földelési ellenállás RA (Ω)
 Edit	Szerkesztés
 Editor	Szerkesztő
+Electrical engineering	Villamosmérnöki terület
 Electrical separation	Villamos elválasztás
 Electro-fluid cross reference	Elektro-fluid kereszthivatkozások
 Email	E-mail
@@ -461,6 +463,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Üzemi nyomás
 Option {}: {} is not one of its choices	{} opció: a(z) {} nem tartozik a választható értékei közé
 Order number	Rendelési szám
+Orientation	Tájolás
 Other	Egyéb
 Other aspect	Egyéb aspektus
 Outer diameter	Külső átmérő
@@ -808,6 +811,7 @@ User name	Felhasználónév
 Users	Felhasználók
 VAT ID	Közösségi adószám
 Value	Érték
+Variant	Változat
 Variant of the macro (default: its first)	A makró változata (alapértelmezés: az első)
 Version	Verzió
 Viewer	Megtekintő

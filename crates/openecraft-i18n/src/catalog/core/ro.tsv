@@ -277,6 +277,7 @@ Clutch (electromagnetic)	Cuplaj (electromagnetic)
 Coil and timing	Bobină și temporizare
 Coil voltage type	Tipul tensiunii bobinei
 Coils / Relays	Bobine / relee
+Coils and contacts	Bobine și contacte
 Coils, valves, lamps, heaters and motors	Bobine, supape, lămpi, încălzitoare și motoare
 Collision	Coliziune
 Column Segment is missing	Lipsește coloana Segment
@@ -413,6 +414,7 @@ Data sheet	Fișă tehnică
 Date of the approval of the last revision	Data aprobării ultimei revizii
 Date of the last revision	Data ultimei revizii
 Default {} ({})	Implicit {} ({})
+Definition	Definiție
 Degree	Grad
 Degree Celsius	Grad Celsius
 Degree Fahrenheit	Grad Fahrenheit
@@ -838,6 +840,7 @@ Inspection and test report: data	Raport de verificare: date
 Inspection and test report: summary	Raport de verificare: rezumat
 Installation altitude	Altitudine de instalare
 Installation date	Data instalării
+Installation device	Aparat de instalații
 Installation devices	Aparataj de instalații
 Installation method	Mod de pozare
 Installation of {}	Instalația {}
@@ -1013,6 +1016,7 @@ Measuring range start	Începutul domeniului de măsurare
 Measuring transducer	Traductor de măsură
 Mechanical data	Date mecanice
 Mechanical endurance (operating cycles)	Durabilitate mecanică (cicluri de comutare)
+Mechanics and panel layout	Mecanică și amplasare în tablou
 Medium temperature range	Domeniu de temperatură a mediului
 Medium voltage	Medie tensiune
 Medium voltage switchgear	Aparataj de medie tensiune
@@ -1077,6 +1081,7 @@ Motor starter star-delta	Demaror de motor stea-triunghi
 Motor, electronically commutated (brushless DC)	Motor cu comutație electronică (c.c. fără perii)
 Motors	Motoare
 Motors / Loads	Motoare / sarcini
+Motors and drives	Motoare și acționări
 Mounting arrangement	Formă constructivă
 Mounting clearance	Distanță de montaj
 Mounting diameter	Diametru de montare
@@ -1327,6 +1332,7 @@ Panel layout in 3D (glTF)	Amplasare în tablou în 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Amplasare în tablou în 3D pentru FreeCAD (macro)
 Panel layout settings	Setări amplasare în tablou
 Panel legend	Legendă tablou
+Paper size	Format hârtie
 Parallel to the roof on roof hooks	Paralel cu acoperișul pe cârlige de acoperiș
 Part accessories	Accesorii ale articolelor
 Part description	Descriere articol
@@ -1571,6 +1577,8 @@ Remote I/O	I/O descentralizate
 Remote I/O {} has no controller	I/O descentralizate {} nu au controler
 Replace needs the text to find	Înlocuirea necesită textul de căutat
 Replacement part number	Număr articol de înlocuire
+Report form	Formular de raport
+Report kind	Tip de raport
 Report pages	Pagini de raport
 Report {} is not available: the plugin that provides it is not loaded	Raportul {} nu este disponibil: pluginul care îl furnizează nu este încărcat
 Residual current device	Dispozitiv diferențial rezidual
@@ -1809,6 +1817,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ident
 Structure identifiers	Identificatori de structură
 Structure overview	Prezentare structură
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasele ediției din 2009: -KF1 releu, -QA1 contactor, -SF1 buton
+Subgroup	Subgrupă
 Subnet mask	Mască de subrețea
 Subproject {} is already out	Subproiectul {} este deja extras
 Subproject {} is being edited outside (since {})	Subproiectul {} este editat în exterior (de la {})
@@ -2038,6 +2047,7 @@ Total price	Preț total
 Total weight	Greutate totală
 Touch sensor, 2-wire	Senzor tactil, 2 fire
 Touch sensor, 3-wire	Senzor tactil, 3 fire
+Trade	Domeniu
 Transformation ratio	Raport de transformare
 Transformer (single-line)	Transformator (monofilar)
 Transformer 1	Transformatorul 1

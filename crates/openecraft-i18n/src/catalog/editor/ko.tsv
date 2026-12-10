@@ -8,6 +8,7 @@
 (empty)	(비어 있음)
 (included)	(포함됨)
 (no cable highlighted)	(강조 표시된 케이블 없음)
+(no category)	(범주 없음)
 (no part)	(부품 없음)
 (none)	(없음)
 (project default)	(프로젝트 기본값)
@@ -959,6 +960,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length가 없는 부품용. 이보다 긴 프로파일은 이어 붙여야 합니다
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	온도 데이터(Max temperature, Operating temperature)가 없는 부품용. 0: 검사 안 함
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	EPLAN 부품 관리로 가져오기용(P_ARTICLE_* 특성, en_US 텍스트)
+Form	형식
 Format of cross references, structure of the target page, interruption points, contact images	상호 참조 형식, 대상 페이지의 구조, 중단점, 접점 이미지
 Format…	형식…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	분기 길이와 커넥터의 핀 표가 포함된 하네스의 실척 폼보드 도면
@@ -1703,7 +1705,6 @@ Options	옵션
 Orbit direction	회전 방향
 Orbit the 3D view	3D 보기 회전
 Ordinary cable	일반 케이블
-Orientation	방향
 Origin	출처
 Origin of the plant	설비 원점
 Origin x	원점 x
@@ -2419,6 +2420,7 @@ Stairs	계단
 Stamp	도장
 Standard form of the report	보고서의 표준 양식
 Standard size	표준 크기
+Standard symbols	표준 기호
 Standard workspaces	표준 작업 공간
 Standoff height	스탠드오프 높이
 Star a command in Plugin commands to pin it here	플러그인 명령에서 별표를 누르면 여기에 고정됩니다
@@ -2796,7 +2798,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	변수
 Variable of the program	프로그램의 변수
 Variables	변수 목록
-Variant	변형
 Variant {} of macro {} replaced	매크로 {1}의 변형 {0} 교체됨
 Variant {} of macro {} saved	매크로 {1}의 변형 {0} 저장됨
 Vault	Vault
@@ -2960,7 +2961,7 @@ e.g. CAB1, FIELD	예: CAB1, FIELD
 e.g. EFS	예: EFS
 e.g. HALL1, PLANT2	예: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	예: IEC 61355-1 (DCC)
-e.g. Motors	예: 모터
+e.g. Motors / Star-delta	예: 모터 / 스타-델타
 e.g. NAME=Pump; POWER={POWER}	예: NAME=펌프; POWER={POWER}
 e.g. PRD, UTIL	예: PRD, UTIL
 e.g. S1, OPT2	예: S1, OPT2

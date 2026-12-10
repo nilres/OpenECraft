@@ -89,10 +89,10 @@ impl App {
             window.open(&mut open).resizable(false).show(ctx, |ui| {
                 egui::Grid::new("movesel").num_columns(2).show(ui, |ui| {
                     ui.label(tr("Horizontal (mm)"));
-                    ui.add(egui::DragValue::new(&mut st.move_by.0).range(-1e6..=1e6).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.move_by.0).range(-1e6..=1e6).clamp_existing_to_range(false).speed(1.0));
                     ui.end_row();
                     ui.label(tr("Vertical (mm, downwards)"));
-                    ui.add(egui::DragValue::new(&mut st.move_by.1).range(-1e6..=1e6).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.move_by.1).range(-1e6..=1e6).clamp_existing_to_range(false).speed(1.0));
                     ui.end_row();
                 });
                 ui.horizontal(|ui| {
@@ -124,10 +124,10 @@ impl App {
                     ui.add(egui::DragValue::new(&mut st.count).range(1..=100).clamp_existing_to_range(false));
                     ui.end_row();
                     ui.label(tr("Horizontal (mm)"));
-                    ui.add(egui::DragValue::new(&mut st.copy_by.0).range(-1e6..=1e6).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.copy_by.0).range(-1e6..=1e6).clamp_existing_to_range(false).speed(1.0));
                     ui.end_row();
                     ui.label(tr("Vertical (mm, downwards)"));
-                    ui.add(egui::DragValue::new(&mut st.copy_by.1).range(-1e6..=1e6).speed(1.0));
+                    ui.add(egui::DragValue::new(&mut st.copy_by.1).range(-1e6..=1e6).clamp_existing_to_range(false).speed(1.0));
                     ui.end_row();
                 });
                 ui.horizontal(|ui| {

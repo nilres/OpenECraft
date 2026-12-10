@@ -8,6 +8,7 @@
 (empty)	(tom)
 (included)	(ingår)
 (no cable highlighted)	(ingen kabel markerad)
+(no category)	(ingen kategori)
 (no part)	(ingen artikel)
 (none)	(ingen)
 (project default)	(projektstandard)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	För artiklar utan Stock length; längre profiler måste skarvas
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	För artiklar utan temperaturdata (Max temperature, Operating temperature); 0: kontrolleras inte
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	För import i EPLAN-artikelhanteringen (P_ARTICLE_*-attribut, texter på en_US)
+Form	Form
 Format of cross references, structure of the target page, interruption points, contact images	Format för korsreferenser, målsidans struktur, avbrottspunkter, kontaktavbildningar
 Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Spikbräderitning av kabelstammen i skala med grenlängder och stifttabellerna för kontaktdonen
@@ -1734,7 +1736,6 @@ Options	Alternativ
 Orbit direction	Rotationsriktning
 Orbit the 3D view	Rotera 3D-vyn
 Ordinary cable	Vanlig kabel
-Orientation	Orientering
 Origin	Ursprung
 Origin of the plant	Anläggningens origo
 Origin x	Ursprung x
@@ -2116,7 +2117,7 @@ Report block {}: {} pages generated	Rapportblock {}: {} sidor genererade
 Report blocks start new pages for every value of this column	Rapportblock börjar nya sidor för varje värde i den här kolumnen
 Report blocks updated: {} pages	Rapportblock uppdaterade: {} sidor
 Report blocks…	Rapportblock…
-Report forms	Rapportformulär
+Report forms	Rapportformulären
 Report name (page heading)	Rapportnamn (sidrubrik)
 Report with all harness wires	Rapport med alla kabelstamsledningar
 Representation	Framställning
@@ -2464,6 +2465,7 @@ Stairs	Trappor
 Stamp	Stämpel
 Standard form of the report	Rapportens standardformulär
 Standard size	Standardstorlek
+Standard symbols	Standardsymboler
 Standard workspaces	Standardarbetsytor
 Standoff height	Distanshöjd
 Star a command in Plugin commands to pin it here	Markera ett kommando med stjärnan i Plugin-kommandon för att fästa det här
@@ -2846,7 +2848,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variabel
 Variable of the program	Variabel i programmet
 Variables	Variabler
-Variant	Variant
 Variant {} of macro {} replaced	Variant {} av makro {} ersatt
 Variant {} of macro {} saved	Variant {} av makro {} sparad
 Vault	Vault
@@ -3010,7 +3011,7 @@ e.g. CAB1, FIELD	t.ex. CAB1, FIELD
 e.g. EFS	t.ex. EFS
 e.g. HALL1, PLANT2	t.ex. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	t.ex. IEC 61355-1 (DCC)
-e.g. Motors	t.ex. Motorer
+e.g. Motors / Star-delta	t.ex. Motorer / Stjärna-triangel
 e.g. NAME=Pump; POWER={POWER}	t.ex. NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	t.ex. PRD, UTIL
 e.g. S1, OPT2	t.ex. S1, OPT2

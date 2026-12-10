@@ -31,6 +31,7 @@ Angle	Unghi
 Apply	Aplicare
 Approve	Avizare
 Approvers	Avizatori
+Area	Zonă
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Ca la orice site web, serverul care livrează această pagină primește adresa IP a dispozitivului dvs. pentru a putea răspunde.
 Aspect	Aspect
 At rest	În repaus
@@ -68,7 +69,7 @@ Cannot write {}: {}	{} nu poate fi scris: {}
 Catalog	Catalog
 Catalog id	ID catalog
 Category	Categorie
-Category, e.g. Motors	Categorie, de ex. Motoare
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" îi separă nivelurile, de ex. Motoare / Stea-triunghi
 Centre point	Centru
 Centred	Centrat
 Certificates	Certificate
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Rezistența prizei de pământ RA (Ω)
 Edit	Editare
 Editor	Editor
+Electrical engineering	Electrotehnică
 Electrical separation	Separare electrică
 Electro-fluid cross reference	Referințe încrucișate electro-fluid
 Email	E-mail
@@ -461,6 +463,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Presiune de lucru
 Option {}: {} is not one of its choices	Opțiunea {}: {} nu este una dintre opțiunile sale de alegere
 Order number	Număr de comandă
+Orientation	Orientare
 Other	Altele
 Other aspect	Alt aspect
 Outer diameter	Diametru exterior
@@ -808,6 +811,7 @@ User name	Nume de utilizator
 Users	Utilizatori
 VAT ID	Cod de TVA
 Value	Valoare
+Variant	Variantă
 Variant of the macro (default: its first)	Varianta macro-ului (implicit: prima)
 Version	Versiune
 Viewer	Vizualizator

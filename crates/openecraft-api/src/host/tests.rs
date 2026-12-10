@@ -648,3 +648,35 @@ fn a_command_that_renames_or_removes_a_library_item_takes_its_id_along_and_undo_
     h.redo(&mut prj);
     assert_eq!(prj.library_ids["property"].get("user.b"), Some(&id));
 }
+
+/// A command without a project runs on an empty one that is thrown away: one that may change
+/// the project cannot say it needs none, so no change is lost without a word.
+#[test]
+fn only_a_command_that_reads_runs_without_a_project() {
+    use crate::Effect;
+    struct Free(Effect);
+    impl Plugin for Free {
+        fn info(&self) -> Info {
+            Info { id: "free".into(), name: Text::Borrowed("Free"), version: "1".into(), description: Text::Borrowed("") }
+        }
+
+        fn register(&self, reg: &mut Registry) -> Result<(), String> {
+            reg.command("stamp_title", "Stamps the title", vec![], |prj, _| {
+                prj.info.name = "Stamped".into();
+                Ok(Value::Null)
+            })
+            .effect(self.0)
+            .without_project();
+            Ok(())
+        }
+    }
+    for effect in [Effect::Change, Effect::Add] {
+        let mut p = Plugins::default();
+        let err = p.add(&Free(effect), Origin::External(std::path::PathBuf::from("free"))).unwrap_err();
+        assert!(err.contains("stamp_title"), "{err}");
+        assert!(p.command("stamp_title").is_none());
+    }
+    let mut p = Plugins::default();
+    p.add(&Free(Effect::Read), Origin::External(std::path::PathBuf::from("free"))).unwrap();
+    assert!(!p.command("stamp_title").unwrap().needs_project);
+}

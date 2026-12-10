@@ -8,6 +8,7 @@
 (empty)	(üres)
 (included)	(tartalmazza)
 (no cable highlighted)	(nincs kiemelt kábel)
+(no category)	(nincs kategória)
 (no part)	(nincs alkatrész)
 (none)	(nincs)
 (project default)	(projekt alapértelmezése)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Stock length nélküli alkatrészekhez; a hosszabb profilokat toldani kell
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Hőmérsékleti adatok nélküli alkatrészekhez (Max temperature, Operating temperature); 0: nincs ellenőrzés
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Az EPLAN alkatrészkezelésbe való importáláshoz (P_ARTICLE_* attribútumok, en_US nyelvű szövegek)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Kereszthivatkozások formátuma, a céloldal struktúrája, megszakítási pontok, érintkezőtükrök
 Format…	Formátum…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	A kábelköteg méretarányos szögestábla-rajza az elágazási hosszakkal és a csatlakozók érintkezőtű-táblázataival
@@ -1734,7 +1736,6 @@ Options	Opciók
 Orbit direction	Forgatási irány
 Orbit the 3D view	A 3D nézet forgatása
 Ordinary cable	Normál kábel
-Orientation	Tájolás
 Origin	Eredet
 Origin of the plant	A létesítmény origója
 Origin x	Eredet x
@@ -2464,6 +2465,7 @@ Stairs	Lépcsők
 Stamp	Bélyegző
 Standard form of the report	A kimutatás szabványos űrlapja
 Standard size	Szabványos méret
+Standard symbols	Szabványos szimbólumok
 Standard workspaces	Alapértelmezett munkaterületek
 Standoff height	Távtartó magassága
 Star a command in Plugin commands to pin it here	Jelöljön meg egy parancsot csillaggal a Bővítményparancsok ablakban, hogy ide kerüljön
@@ -2845,7 +2847,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Változó
 Variable of the program	A program változója
 Variables	Változók
-Variant	Változat
 Variant {} of macro {} replaced	A(z) {1} makró {0} változata lecserélve
 Variant {} of macro {} saved	A(z) {1} makró {0} változata mentve
 Vault	Vault
@@ -3009,7 +3010,7 @@ e.g. CAB1, FIELD	pl. CAB1, FIELD
 e.g. EFS	pl. EFS
 e.g. HALL1, PLANT2	pl. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	pl. IEC 61355-1 (DCC)
-e.g. Motors	pl. Motorok
+e.g. Motors / Star-delta	pl. Motorok / Csillag-delta
 e.g. NAME=Pump; POWER={POWER}	pl. NAME=Szivattyú; POWER={POWER}
 e.g. PRD, UTIL	pl. PRD, UTIL
 e.g. S1, OPT2	pl. S1, OPT2

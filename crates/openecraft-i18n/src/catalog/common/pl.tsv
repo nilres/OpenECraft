@@ -31,6 +31,7 @@ Angle	Kąt
 Apply	Zastosuj
 Approve	Zatwierdź
 Approvers	Zatwierdzający
+Area	Obszar
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Jak w przypadku każdej witryny, serwer dostarczający tę stronę otrzymuje adres IP Twojego urządzenia, aby móc odpowiedzieć.
 Aspect	Aspekt
 At rest	W spoczynku
@@ -68,7 +69,7 @@ Cannot write {}: {}	Nie można zapisać {}: {}
 Catalog	Katalog
 Catalog id	Identyfikator katalogu
 Category	Kategoria
-Category, e.g. Motors	Kategoria, np. Silniki
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Kategoria; \" / \" oddziela jej poziomy, np. Silniki / Gwiazda-trójkąt
 Centre point	Środek
 Centred	Wyśrodkowane
 Certificates	Certyfikaty
@@ -193,6 +194,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Rezystancja uziemienia RA (Ω)
 Edit	Edycja
 Editor	Redaktor
+Electrical engineering	Elektrotechnika
 Electrical separation	Separacja elektryczna
 Electro-fluid cross reference	Odsyłacze elektryczno-płynowe
 Email	E-mail
@@ -465,6 +467,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Ciśnienie robocze
 Option {}: {} is not one of its choices	Opcja {}: {} nie jest jedną z jej wartości do wyboru
 Order number	Numer zamówieniowy
+Orientation	Orientacja
 Other	Inne
 Other aspect	Inny aspekt
 Outer diameter	Średnica zewnętrzna
@@ -812,6 +815,7 @@ User name	Nazwa użytkownika
 Users	Użytkownicy
 VAT ID	NIP UE
 Value	Wartość
+Variant	Wariant
 Variant of the macro (default: its first)	Wariant makra (domyślnie: pierwszy)
 Version	Wersja
 Viewer	Przeglądający

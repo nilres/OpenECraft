@@ -8,6 +8,7 @@
 (empty)	（空）
 (included)	（已包含）
 (no cable highlighted)	（未突出显示电缆）
+(no category)	(无类别)
 (no part)	（无部件）
 (none)	（无）
 (project default)	（项目默认值）
@@ -962,6 +963,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	适用于无 Stock length 的部件；更长的型材必须拼接
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	适用于无温度数据的部件 (Max temperature, Operating temperature)；0：不检查
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	用于导入 EPLAN 部件管理（P_ARTICLE_* 属性，文本为 en_US）
+Form	形式
 Format of cross references, structure of the target page, interruption points, contact images	交叉引用的格式、目标页的结构、中断点、触点映像
 Format…	格式…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	按比例绘制的线束钉板图，含分支长度和连接器的插针表
@@ -1706,7 +1708,6 @@ Options	选项
 Orbit direction	旋转方向
 Orbit the 3D view	旋转 3D 视图
 Ordinary cable	普通电缆
-Orientation	方向
 Origin	来源
 Origin of the plant	设施原点
 Origin x	原点 x
@@ -2422,6 +2423,7 @@ Stairs	楼梯
 Stamp	水印
 Standard form of the report	报表的标准表单
 Standard size	标准尺寸
+Standard symbols	标准符号
 Standard workspaces	标准工作区
 Standoff height	支撑高度
 Star a command in Plugin commands to pin it here	在插件命令中点击星标即可将命令固定到此处
@@ -2800,7 +2802,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	变量
 Variable of the program	程序的变量
 Variables	变量列表
-Variant	变体
 Variant {} of macro {} replaced	已替换宏 {1} 的变体 {0}
 Variant {} of macro {} saved	已保存宏 {1} 的变体 {0}
 Vault	Vault
@@ -2963,7 +2964,7 @@ e.g. CAB1, FIELD	例如 CAB1、FIELD
 e.g. EFS	例如 EFS
 e.g. HALL1, PLANT2	例如 HALL1、PLANT2
 e.g. IEC 61355-1 (DCC)	例如 IEC 61355-1 (DCC)
-e.g. Motors	例如 电机
+e.g. Motors / Star-delta	例如 电机 / 星三角
 e.g. NAME=Pump; POWER={POWER}	例如 NAME=Pump; POWER={POWER}
 e.g. PRD, UTIL	例如 PRD、UTIL
 e.g. S1, OPT2	例如 S1、OPT2

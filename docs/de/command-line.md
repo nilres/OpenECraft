@@ -110,6 +110,15 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   neu zu verbinden) und die Einstellungen des Benutzers oben; weitere des
   Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
+- **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
+  Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Anschlusspunkte, Definition,
+  Symbol und Variante bei einem Symbol, `1.10.20.10.2.0.1.A` für den Schließer).
+  `list_numbering_schemes` listet die Schemata mit ihren Segmenten, `library_items --kind
+  symbol --prefix 1.10` die mitgelieferten Elemente einer Art mit ihren Nummern, nach
+  Nummer geordnet; ein Symbol nennt auch seinen Symbolsatz (`set`), da seine Kopien in den
+  anderen Sätzen seine Nummer teilen. Beide laufen ohne Projekt. `list_macros` gibt die
+  Nummer jedes Makros einer Makrobibliotheksdatei an (die Ebenen seiner Kategorie, dann
+  sein Name). Die Nummern werden abgeleitet, die Projektdateien ändern sich nicht.
 - **Normen**: Ein Projekt listet seine Normen in einer Reihenfolge, und Plotrahmen,
   3D-Makros, Seitenvorlagen und die Plotstiltabelle werden über ihren Schlüssel in der
   ersten Norm gesucht, die sie hat, bis hinunter zu General (die übrigen

@@ -277,6 +277,7 @@ Clutch (electromagnetic)	Embreagem (eletromagnética)
 Coil and timing	Bobina e temporização
 Coil voltage type	Tipo de tensão da bobina
 Coils / Relays	Bobinas / relés
+Coils and contacts	Bobinas e contatos
 Coils, valves, lamps, heaters and motors	Bobinas, válvulas, lâmpadas, aquecedores e motores
 Collision	Colisão
 Column Segment is missing	A coluna Segment está ausente
@@ -413,6 +414,7 @@ Data sheet	Folha de dados
 Date of the approval of the last revision	Data da aprovação da última revisão
 Date of the last revision	Data da última revisão
 Default {} ({})	Padrão {} ({})
+Definition	Definição
 Degree	Grau
 Degree Celsius	Grau Celsius
 Degree Fahrenheit	Grau Fahrenheit
@@ -838,6 +840,7 @@ Inspection and test report: data	Relatório de inspeção e ensaio: dados
 Inspection and test report: summary	Relatório de inspeção e ensaio: resumo
 Installation altitude	Altitude de instalação
 Installation date	Data de instalação
+Installation device	Dispositivo de instalação
 Installation devices	Dispositivos de instalação
 Installation method	Método de instalação
 Installation of {}	Instalação de {}
@@ -1013,6 +1016,7 @@ Measuring range start	Início da faixa de medição
 Measuring transducer	Transdutor de medição
 Mechanical data	Dados mecânicos
 Mechanical endurance (operating cycles)	Vida útil mecânica (ciclos de manobra)
+Mechanics and panel layout	Mecânica e layout do painel
 Medium temperature range	Faixa de temperatura do meio
 Medium voltage	Média tensão
 Medium voltage switchgear	Painel de média tensão
@@ -1077,6 +1081,7 @@ Motor starter star-delta	Partida de motor estrela-triângulo
 Motor, electronically commutated (brushless DC)	Motor com comutação eletrônica (CC sem escovas)
 Motors	Motores
 Motors / Loads	Motores / cargas
+Motors and drives	Motores e acionamentos
 Mounting arrangement	Forma construtiva
 Mounting clearance	Distância de montagem
 Mounting diameter	Diâmetro de montagem
@@ -1327,6 +1332,7 @@ Panel layout in 3D (glTF)	Layout do painel em 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Layout do painel em 3D para FreeCAD (macro)
 Panel layout settings	Configurações do layout do painel
 Panel legend	Legenda do painel
+Paper size	Tamanho do papel
 Parallel to the roof on roof hooks	Paralelo ao telhado sobre ganchos
 Part accessories	Acessórios de peças
 Part description	Descrição da peça
@@ -1571,6 +1577,8 @@ Remote I/O	E/S remota
 Remote I/O {} has no controller	A E/S remota {} não tem controlador
 Replace needs the text to find	Substituir precisa do texto a localizar
 Replacement part number	Número da peça substituta
+Report form	Formulário de relatório
+Report kind	Tipo de relatório
 Report pages	Páginas de relatório
 Report {} is not available: the plugin that provides it is not loaded	O relatório {} não está disponível: o plugin que o fornece não está carregado
 Residual current device	Dispositivo DR
@@ -1809,6 +1817,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	O ide
 Structure identifiers	Identificadores de estrutura
 Structure overview	Visão geral da estrutura
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Subclasses da edição de 2009: -KF1 relé, -QA1 contator, -SF1 botão
+Subgroup	Subgrupo
 Subnet mask	Máscara de sub-rede
 Subproject {} is already out	O subprojeto {} já foi retirado
 Subproject {} is being edited outside (since {})	O subprojeto {} está sendo editado externamente (desde {})
@@ -2038,6 +2047,7 @@ Total price	Preço total
 Total weight	Peso total
 Touch sensor, 2-wire	Sensor de toque, 2 fios
 Touch sensor, 3-wire	Sensor de toque, 3 fios
+Trade	Disciplina
 Transformation ratio	Relação de transformação
 Transformer (single-line)	Transformador (unifilar)
 Transformer 1	Transformador 1

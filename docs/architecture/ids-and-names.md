@@ -189,3 +189,45 @@ are the one exception: they are named, not numbered (below).
   [Manual order](object-model.md#manual-order)). Dragging an item or a whole group to another place in the Insert center or a library
   changes only its sort key, never its number, so a tree that was not planned ahead can still be put in the right
   order. Without a sort key, items sort by number.
+
+**The shipped numbers (roadmap 3.7, first slice).** The numbers of the shipped items are derived and never stored, so
+project files do not change; the schemes are data of `openecraft_model::item_schemes`, the numbers come from
+`openecraft_core::item_numbers`, and the Insert center builds its symbol and macro trees from them: the symbols per
+symbol set (the standard symbols open; the single-line symbols, NFPA and the national sets closed beside them; a search
+that finds one set shows its trades at the top), each set by trade › area › category (the deeper segments only sort
+the entries), the macros by their category paths.
+
+- **Function definitions** have their number as a column of their table (`functions::ROWS`).
+- **Symbols** have frozen numbers in `item_schemes/symbols.tsv`: the number of the definition the symbol was filed
+  under (its default definition, or the one the table `FILED` of the example `number_items` names for a symbol whose
+  default does not fit it, so that installation, fluid and NFPA symbols lie in their trade), then the symbol in
+  steps of 1 and the variant `A`. The example appends the numbers of new symbols and never changes a line: the frozen
+  number is the symbol's own, so a later change of the table of definitions (a symbol listed under another
+  definition) does not renumber it, and the tests only ask that its first six segments are the number of a definition.
+- **One number per function, one symbol per set.** The national copies (GB, GOST, JIS) and the NFPA twin of a symbol
+  take the number of its IEC symbol; numbers are unique within a symbol set, which tells them apart until the
+  standards of 3.6 resolve a number to the symbol of the project's standard. The single-line symbols of overview
+  pages are a set of their own with numbers of their own.
+- **Macros are numbered by their name path:** the levels of the category, separated by ` / ` with blanks (a slash
+  without blanks, `I/O modules`, stays part of the level), then the name as one segment, dots and all, such as
+  `Motors.Star-delta.Fan` for the macro `Fan` of the category `Motors / Star-delta`; the last segment of a macro number
+  is always the whole name, so the number of `Fan 1.5 kW` shows a dot that is no level. The name, blanks and all, is the macro's key
+  in its library, so no two macros have the same number; printed, a name with dots can read like a deeper path
+  (`A` › `B.C` and `A` › `B` › `C` both print `A.B.C`), so the Insert center shows the number in its node and
+  `list_macros` gives the name beside it. No macro of the macro library is shipped; the 3D macros of the panel layout
+  are the kind `panel_macro`, numbered by their name.
+- **Counted kinds:** a plot frame by paper, orientation and its count among the frames of the same paper and
+  orientation (`A3.landscape.1`), title blocks, page templates, property arrangements, letter schemes and numbering
+  schemes `<kind>.<n>`. These counts are frozen in `item_numbers/frozen.tsv`, so an item inserted before others in
+  the shipped lists takes the next free count of its group and the others keep theirs.
+- **The other kinds** follow from what an item is: a report form `<report kind>.1`, a part by the EPLAN product groups
+  of its classification and its part number (the last segment holds the part number, dots and all), a property by its
+  dotted name.
+- **User symbols** have no number in this slice; slice 2 stores numbers of the user's own items.
+- **Command line and MCP:** `list_numbering_schemes` and `library_items` of the plugin `numbering`, which need no open
+  project; the prefix of `library_items` is compared as text at a dot, so a printed part number or the start of one
+  finds the part, and a symbol record names its set. `list_macros` gives the numbers of a macro library file.
+- **Search:** the Insert center finds an entry by its texts, the titles of the nodes it lies in (and a symbol by the title
+  of its symbol category) and, word by word, by its number: a word with a dot is the start of the number in whole
+  segments (`1.10`, any case) or a pattern with `*` / `?`, so `1.10.20 nc` finds the NC contacts; a digit alone would
+  find a whole trade.

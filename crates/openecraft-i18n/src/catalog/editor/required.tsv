@@ -9,6 +9,7 @@
 (fixed)	(fest)	(fixe)	(fijo)
 (included)	(enthalten)	(inclus)	(incluido)
 (no cable highlighted)	(kein Kabel hervorgehoben)	(aucun câble en surbrillance)	(ningún cable resaltado)
+(no category)	(keine Kategorie)	(sans catégorie)	(sin categoría)
 (no part)	(kein Artikel)	(pas d'article)	(sin pieza)
 (none)	(keines)	(aucun)	(ninguno)
 (not docked)	(nicht angedockt)	(non ancré)	(sin acoplar)
@@ -295,7 +296,6 @@ Arc	Bogen	Arc	Arco
 Archive	Archiv	Archive	Archivo comprimido
 Archive and version	Archiv und Version	Archive et version	Archivo y versión
 Archive project…	Projekt archivieren…	Archiver le projet…	Archivar proyecto…
-Area	Bereich	Zone	Zona
 Arms	Arme	Bras	Brazos
 Arrangement of {}	Anordnung von {}	Disposition de {}	Disposición de {}
 Array	Feld	Champ	Campo
@@ -2131,7 +2131,6 @@ Orbit direction	Drehrichtung	Sens de rotation	Dirección de giro
 Orbit the 3D view	3D-Ansicht drehen	Faire pivoter la vue 3D	Orbitar la vista 3D
 Order follows the line start. Existing assignments stay in place.	Die Reihenfolge beginnt am Linienanfang. Vorhandene Zuordnungen bleiben bestehen.	L'ordre suit le début de la ligne. Les affectations existantes sont conservées.	El orden sigue el inicio de la línea. Las asignaciones existentes se conservan.
 Ordinary cable	Normales Kabel	Câble ordinaire	Cable normal
-Orientation	Ausrichtung	Orientation	Orientación
 Origin	Herkunft	Origine	Origen
 Origin of the building's floor plan in the plant; its rooms move with it	Ursprung des Gebäudegrundrisses in der Anlage; seine Räume bewegen sich mit	Origine du plan du bâtiment dans l'installation ; ses pièces le suivent	Origen de la planta del edificio en la instalación; sus salas se mueven con él
 Origin of the plant	Ursprung der Anlage	Origine de l'installation	Origen de la instalación
@@ -3002,6 +3001,7 @@ Stairs	Treppen	Escaliers	Escaleras
 Stamp	Stempel	Tampon	Sello
 Standard form of the report	Standardformular der Auswertung	Formulaire standard du rapport	Formulario estándar del informe
 Standard size	Standardgröße	Taille standard	Tamaño estándar
+Standard symbols	Standardsymbole	Symboles standard	Símbolos estándar
 Standard workspaces	Standard-Arbeitsbereiche	Espaces de travail standard	Espacios de trabajo estándar
 Standoff height	Abstandshöhe	Hauteur d'entretoise	Altura del distanciador
 Star a command in Plugin commands to pin it here	Einen Befehl in Plugin-Befehle mit dem Stern markieren, um ihn hier anzuheften	Marquez une commande d'une étoile dans Commandes de plugin pour l'épingler ici	Marque un comando con la estrella en Comandos de plugin para fijarlo aquí
@@ -3478,7 +3478,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variable	Variable	Variable
 Variable of the program	Variable des Programms	Variable du programme	Variable del programa
 Variables	Variablen	Variables	Variables
-Variant	Variante	Variante	Variante
 Variant {} of macro {} replaced	Variante {} von Makro {} ersetzt	Variante {} de la macro {} remplacée	Variante {} de la macro {} reemplazada
 Variant {} of macro {} saved	Variante {} von Makro {} gespeichert	Variante {} de la macro {} enregistrée	Variante {} de la macro {} guardada
 Vault	Vault	Coffre	Almacén
@@ -3675,7 +3674,7 @@ e.g. CAB1, FIELD	z. B. CAB1, FIELD	p. ex. CAB1, FIELD	p. ej. CAB1, FIELD
 e.g. EFS	z. B. EFS	p. ex. EFS	p. ej. EFS
 e.g. HALL1, PLANT2	z. B. HALL1, PLANT2	p. ex. HALL1, PLANT2	p. ej. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	z. B. IEC 61355-1 (DCC)	p. ex. IEC 61355-1 (DCC)	p. ej. IEC 61355-1 (DCC)
-e.g. Motors	z. B. Motoren	p. ex. Moteurs	p. ej. Motores
+e.g. Motors / Star-delta	z. B. Motoren / Stern-Dreieck	p. ex. Moteurs / Étoile-triangle	p. ej. Motores / Estrella-triángulo
 e.g. NAME=Pump; POWER={POWER}	z. B. NAME=Pumpe; POWER={POWER}	p. ex. NAME=Pompe; POWER={POWER}	p. ej. NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	z. B. PRD, UTIL	p. ex. PRD, UTIL	p. ej. PRD, UTIL
 e.g. S1, OPT2	z. B. S1, OPT2	p. ex. S1, OPT2	p. ej. S1, OPT2

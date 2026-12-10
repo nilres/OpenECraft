@@ -31,6 +31,7 @@ Angle	Hoek
 Apply	Toepassen
 Approve	Goedkeuren
 Approvers	Goedkeurders
+Area	Gebied
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Zoals bij elke website ontvangt de server die deze pagina levert het IP-adres van uw apparaat om te kunnen antwoorden.
 Aspect	Aspect
 At rest	In rust
@@ -68,7 +69,7 @@ Cannot write {}: {}	Kan {} niet schrijven: {}
 Catalog	Catalogus
 Catalog id	Catalogus-ID
 Category	Categorie
-Category, e.g. Motors	Categorie, bijv. Motoren
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Categorie; \" / \" scheidt de niveaus, bijv. Motoren / Ster-driehoek
 Centre point	Centrum
 Centred	Gecentreerd
 Certificates	Certificaten
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Aardingsweerstand RA (Ω)
 Edit	Bewerken
 Editor	Bewerker
+Electrical engineering	Elektrotechniek
 Electrical separation	Elektrische scheiding
 Electro-fluid cross reference	Elektro-fluïdum-kruisverwijzingen
 Email	E-mail
@@ -461,6 +463,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Werkdruk
 Option {}: {} is not one of its choices	Optie {}: {} is geen van de keuzes
 Order number	Bestelnummer
+Orientation	Oriëntatie
 Other	Overig
 Other aspect	Ander aspect
 Outer diameter	Buitendiameter
@@ -807,6 +810,7 @@ User name	Gebruikersnaam
 Users	Gebruikers
 VAT ID	Btw-nummer
 Value	Waarde
+Variant	Variant
 Variant of the macro (default: its first)	Variant van de macro (standaard: de eerste)
 Version	Versie
 Viewer	Kijker

@@ -8,6 +8,7 @@
 (empty)	(tyhjä)
 (included)	(sisältyy)
 (no cable highlighted)	(ei korostettua kaapelia)
+(no category)	(ei luokkaa)
 (no part)	(ei osaa)
 (none)	(ei mitään)
 (project default)	(projektin oletus)
@@ -986,6 +987,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Osille, joilla ei ole arvoa Stock length; pidemmät profiilit on jatkettava
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Osille, joilla ei ole lämpötilatietoja (Max temperature, Operating temperature); 0: ei tarkisteta
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Tuontiin EPLANin osien hallintaan (P_ARTICLE_*-attribuutit, tekstit kielellä en_US)
+Form	Muoto
 Format of cross references, structure of the target page, interruption points, contact images	Ristiviittausten muoto, kohdesivun rakenne, katkoskohdat, kosketinkuviot
 Format…	Muoto…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Johtosarjan naulalautapiirustus mittakaavassa haarojen pituuksineen ja liittimien nastataulukoineen
@@ -1753,7 +1755,6 @@ Options	Vaihtoehdot
 Orbit direction	Kiertosuunta
 Orbit the 3D view	Kierrä 3D-näkymää
 Ordinary cable	Tavallinen kaapeli
-Orientation	Suunta
 Origin	Alkuperä
 Origin of the plant	Laitoksen origo
 Origin x	Origo x
@@ -2493,6 +2494,7 @@ Stairs	Portaat
 Stamp	Leima
 Standard form of the report	Raportin vakiolomake
 Standard size	Vakiokoko
+Standard symbols	Vakiosymbolit
 Standard workspaces	Vakiotyötilat
 Standoff height	Välikekorkeus
 Star a command in Plugin commands to pin it here	Kiinnitä komento tähän tähdellä kohdassa Laajennusten komennot
@@ -2888,7 +2890,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Muuttuja
 Variable of the program	Ohjelman muuttuja
 Variables	Muuttujat
-Variant	Muunnelma
 Variant {} of macro {} replaced	Makron {1} muunnelma {0} korvattu
 Variant {} of macro {} saved	Makron {1} muunnelma {0} tallennettu
 Vault	Vault
@@ -3053,7 +3054,7 @@ e.g. CAB1, FIELD	esim. CAB1, FIELD
 e.g. EFS	esim. EFS
 e.g. HALL1, PLANT2	esim. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	esim. IEC 61355-1 (DCC)
-e.g. Motors	esim. Moottorit
+e.g. Motors / Star-delta	esim. Moottorit / Tähti-kolmio
 e.g. NAME=Pump; POWER={POWER}	esim. NAME=Pumppu; POWER={POWER}
 e.g. PRD, UTIL	esim. PRD, UTIL
 e.g. S1, OPT2	esim. S1, OPT2

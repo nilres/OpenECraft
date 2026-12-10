@@ -290,7 +290,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Az él, amel
 Edge length of the routing grid in mm	A nyomvonalrács élhossza mm-ben
 Edge the door is hinged at, seen from the front: left or right	Az él, amelyen az ajtó zsanérjai vannak, elölről nézve: left vagy right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Villamos készülékazonosítók vesszővel vagy szóközzel elválasztva (üres = a kapcsolatok eltávolítása)
-Electrical engineering	Villamosmérnöki terület
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elemek (Line, Rect, Text, Image) mm-ben a szövegmező területének bal felső sarkától egy items tömbben
 Enclosure (location, e.g. +CAB1)	Szekrény (szerelési hely, pl. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Szekrény (szerelési hely, pl. +CAB1), amelynek beállításai módosulnak
@@ -425,6 +424,7 @@ Integration profiles and status	Integrációs profilok és állapot
 Interruption point {} is not vertical: its texts already run along the conductor	A(z) {} megszakítási pont nem függőleges: a szövegei már a vezető mentén futnak
 Interruption points refer to: all (default), star, pairs or chain	A megszakítási pontok hivatkozása: all (alapértelmezett), star, pairs vagy chain
 Invalid answer of the plugin: {}	Érvénytelen bővítményválasz: {}
+Invalid item number: {}	Érvénytelen tételszám: {}
 Invalid segment name: {}	Érvénytelen szegmensnév: {}
 Invalid title block elements: {}	Érvénytelen szövegmező-elemek: {}
 Invalid value for {}: {}	Érvénytelen érték ehhez: {}: {}
@@ -432,6 +432,7 @@ It goes back by itself while nothing moves it forward	Magától visszatér, amí
 Item id	Elemazonosító
 Item id of the frame	A keret elemazonosítója
 Item ids	Elemazonosítók
+Item numbers	Tételszámok
 Jumper number	Áthidalásszám
 Jumper number (terminals with the same number are bridged); 0 removes it	Áthidalásszám (az azonos számú sorkapcsok át vannak hidalva); 0 eltávolítja
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Kapcsolatok megtartása (alapértelmezett): a csatlakozó vezetékek megnyúlnak, az áthelyezett vezetékek azokon a csatlakozási pontokon és vezetékeken maradnak, ahol végződnek; false leválasztja őket
@@ -447,6 +448,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	A NYÁK KiCad hálózati listája (a .net fájl tartalma)
 KiCad symbol library: the content of a .kicad_sym	KiCad szimbólumkönyvtár (a .kicad_sym fájl tartalma)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	A szabványban tárolható könyvtárelem fajtája: plot_frame, macro, page_template vagy plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	A könyvtárelem fajtája, ahogy a list_numbering_schemes nevezi, pl. symbol, function_definition, part, plot_frame (egy makrókönyvtár-fájl makróinak számai: list_macros)
 Kind: machining, punching or busbar	Típus: machining, punching vagy busbar
 Known length of the cable in m (taken instead of the 3D route)	A kábel ismert hossza m-ben (a 3D nyomvonal helyett ezt használja)
 Label shown when the value is asked for	A felirat, amely az érték lekérdezésekor jelenik meg
@@ -515,6 +517,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Felsorolja a betűkód-osztályokat a szimbólumaik betűivel és a projekt sémájában lévő kódjukkal
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Felsorolja a projekt könyvtárelemeit fajtával, kulccsal, azonosítóval és tartalom-hash-sel; a hash az elem minden változásával változik, átnevezéskor is, ha az elem tartalmazza a nevét
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Felsorolja a szekrények szerelősíkjait felületeikkel, lemezeikkel és távtartóikkal
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Felsorolja a könyvtárelemek számozási sémáit: fajta, szegmensek és a fa szintjei
 Lists the page templates (built-in and the project's own)	Felsorolja az oldalsablonokat (a beépítetteket és a projekt sajátjait)
 Lists the pages of the project	Felsorolja a projekt oldalait
 Lists the placement schemes with their properties and the number of symbols using them	Felsorolja az elhelyezési sémákat a tulajdonságaikkal és az őket használó szimbólumok számával
@@ -532,6 +535,7 @@ Lists the reports (built-in and of plugins): name for report and title	Felsorolj
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Felsorolja a szekrényelrendezés fektetett vezetékeit huzalozási ellenőrzőlistaként végkezeléssel, állapottal és előrehaladással
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Felsorolja a szegmenseket fa sorrendben a struktúrával, a tervezett teljesítménnyel és a tervezett készülékekkel, azok kapcsolási rajzbeli állapotával együtt
 Lists the settings with their value and the level it comes from	Felsorolja a beállításokat az értékükkel és a szinttel, ahonnan az érték származik
+Lists the shipped library items of a kind with their item numbers, in number order	Felsorolja egy fajta szállított könyvtárelemeit a tételszámukkal, számsorrendben
 Lists the simulation scenarios of the project with their steps	Felsorolja a projekt szimulációs forgatókönyveit a lépéseikkel
 Lists the source and target languages of the project texts with the number of untranslated lines	Felsorolja a projektszövegek forrás- és célnyelveit a le nem fordított sorok számával
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Felsorolja a struktúrakezelés adatait: az oldalak aspektusai, definiált és használt azonosítók, munkaterületek
@@ -703,6 +707,7 @@ Number of indexed values (0 = a single value)	Indexelt értékek száma (0 = egy
 Number of rows	Sorok száma
 Number of the control point along the route, from 1	A támpont sorszáma a nyomvonal mentén, 1-től
 Number of the control point along the route, from 1 (all if missing)	A támpont sorszáma a nyomvonal mentén, 1-től (az összes, ha hiányzik)
+Numbering schemes of the library items and the shipped items in number order	A könyvtárelemek számozási sémái és a szállított elemek számsorrendben
 Numbers the pages with a start value and step; released pages keep their name	Számozza az oldalakat kezdőértékkel és lépésközzel; a kiadott oldalak megtartják a nevüket
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Lécsorrendben 1 … n számozza egy léc sorkapcsait; a nem numerikus megnevezések, például PE, megmaradnak
 Numbers the wires by the numbering scheme of the project	A projekt számozási sémája szerint számozza a vezetékeket
@@ -723,6 +728,7 @@ Only list the new tags, change nothing	Csak az új azonosítók listázása, sem
 Only shows the package, no job is recorded	Csak a csomagot jeleníti meg, megbízás nem kerül rögzítésre
 Only shows what would change	Csak megjeleníti, mi változna
 Only the items of this kind, e.g. part, symbol or title_block	Csak az ilyen fajtájú elemek, pl. part, symbol vagy title_block
+Only the items whose number starts with these segments, e.g. 1.10	Csak azok az elemek, amelyek száma ezekkel a szegmensekkel kezdődik, pl. 1.10
 Only the pages of this work area (list_structure)	Csak ennek a munkaterületnek az oldalai (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Csak az erről a szintről származó beállítások: default, company, workstation, user vagy project
 Only these identifying letters (separated by commas, e.g. K,Q)	Csak ezek a kódbetűk (vesszővel elválasztva, pl. K,Q)
@@ -827,6 +833,7 @@ Plug tag, e.g. -X10	Csatlakozódugó-azonosító, pl. -X10
 Plugin id '{}' is not snake_case	A(z) '{}' bővítményazonosító nem snake_case formátumú
 Plugin {} is loaded twice	A(z) {} bővítmény kétszer van betöltve
 Plugin {} needs a newer OpenECraft (API {})	A(z) {} bővítményhez újabb OpenECraft szükséges (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Bővítmény {}: a(z) {} parancsnak nem kell projekt, de módosíthatja azt; projekt nélkül csak read hatású parancs futhat
 Plugin {}: the name '{}' is invalid or already taken	{} bővítmény: a(z) '{}' név érvénytelen vagy már foglalt
 Plugin {}: {}	{} bővítmény: {}
 Plugs and their pins	Csatlakozódugók és érintkezőtűik
@@ -1217,6 +1224,7 @@ Unknown insulation: {}	Ismeretlen szigetelés: {}
 Unknown jump style: {}	Ismeretlen átugrási stílus: {}
 Unknown jumper kind: {}	Ismeretlen áthidalástípus: {}
 Unknown jumping wire: {}	Ismeretlen átugró vezeték: {}
+Unknown kind of library item: {}	Ismeretlen könyvtárelem-fajta: {}
 Unknown kind of library item: {} (kinds: {})	Ismeretlen könyvtárelem-fajta: {} (fajták: {})
 Unknown kind of library item: {} (one of {})	Ismeretlen könyvtárelem-fajta: {} ({} egyike)
 Unknown kind of mounting plane: {}	Ismeretlen szerelősíkfajta: {}

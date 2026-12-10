@@ -31,6 +31,7 @@ Angle	Угол
 Apply	Применить
 Approve	Утвердить
 Approvers	Утверждающие
+Area	Область
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	Как и на любом сайте, сервер, отдающий эту страницу, получает IP-адрес вашего устройства, чтобы ответить.
 Aspect	Аспект
 At rest	В покое
@@ -68,7 +69,7 @@ Cannot write {}: {}	Не удаётся записать {}: {}
 Catalog	Каталог
 Catalog id	ID каталога
 Category	Категория
-Category, e.g. Motors	Категория, напр. Двигатели
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	Категория; \" / \" разделяет её уровни, например, Двигатели / Звезда-треугольник
 Centre point	Центр
 Centred	По центру
 Certificates	Сертификаты
@@ -190,6 +191,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	Сопротивление заземлителя RA (Ом)
 Edit	Правка
 Editor	Редактор
+Electrical engineering	Электротехника
 Electrical separation	Электрическое разделение
 Electro-fluid cross reference	Перекрёстные ссылки электрика – гидропневматика
 Email	Эл. почта
@@ -461,6 +463,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	Рабочее давление
 Option {}: {} is not one of its choices	Параметр {}: {} не входит в его варианты выбора
 Order number	Номер для заказа
+Orientation	Ориентация
 Other	Прочее
 Other aspect	Прочий аспект
 Outer diameter	Наружный диаметр
@@ -808,6 +811,7 @@ User name	Имя пользователя
 Users	Пользователи
 VAT ID	Номер плательщика НДС
 Value	Значение
+Variant	Вариант
 Variant of the macro (default: its first)	Вариант макроса (по умолчанию: первый)
 Version	Версия
 Viewer	Наблюдатель

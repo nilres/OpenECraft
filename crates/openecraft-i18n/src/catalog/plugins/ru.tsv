@@ -290,7 +290,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Край, н
 Edge length of the routing grid in mm	Длина ребра сетки прокладки в мм
 Edge the door is hinged at, seen from the front: left or right	Край, на котором навешена дверь, вид спереди: left или right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Обозначения электрических устройств через запятую или пробел (пусто = удалить связи)
-Electrical engineering	Электротехника
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Элементы (Line, Rect, Text, Image) в мм от левого верхнего угла области основной надписи в массиве items
 Enclosure (location, e.g. +CAB1)	Корпус (место установки, например +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Корпус (место установки, например +CAB1), настройки которого изменяются
@@ -425,6 +424,7 @@ Integration profiles and status	Профили и состояние интег�
 Interruption point {} is not vertical: its texts already run along the conductor	Точка разрыва {} не вертикальна: её тексты уже идут вдоль проводника
 Interruption points refer to: all (default), star, pairs or chain	Точки разрыва ссылаются на: all (по умолчанию), star, pairs или chain
 Invalid answer of the plugin: {}	Недопустимый ответ плагина: {}
+Invalid item number: {}	Недопустимый номер элемента: {}
 Invalid segment name: {}	Недопустимое имя сегмента: {}
 Invalid title block elements: {}	Недопустимые элементы основной надписи: {}
 Invalid value for {}: {}	Недопустимое значение для {}: {}
@@ -432,6 +432,7 @@ It goes back by itself while nothing moves it forward	Оно возвращае�
 Item id	ID элемента
 Item id of the frame	Идентификатор элемента рамки
 Item ids	ID элементов
+Item numbers	Номера элементов
 Jumper number	Номер перемычки
 Jumper number (terminals with the same number are bridged); 0 removes it	Номер перемычки (клеммы с одинаковым номером соединены перемычкой); 0 удаляет его
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Сохранять соединения (по умолчанию): присоединённые провода растягиваются, перемещаемые провода остаются на точках подключения и проводах, где они заканчиваются; false отсоединяет их
@@ -447,6 +448,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	Список цепей KiCad платы (содержимое файла .net)
 KiCad symbol library: the content of a .kicad_sym	Библиотека символов KiCad (содержимое файла .kicad_sym)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Вид элемента библиотеки, который может содержать стандарт: plot_frame, macro, page_template или plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Вид элемента библиотеки, как его называет list_numbering_schemes, например, symbol, function_definition, part, plot_frame (номера макросов файла библиотеки макросов: list_macros)
 Kind: machining, punching or busbar	Тип: machining, punching или busbar
 Known length of the cable in m (taken instead of the 3D route)	Известная длина кабеля в m (берётся вместо 3D-трассы)
 Label shown when the value is asked for	Надпись, показываемая при запросе значения
@@ -515,6 +517,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Выводит классы буквенных кодов с буквами их символов и их кодом в системе проекта
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Выводит элементы библиотеки проекта с видом, ключом, ID и хешем содержимого; хеш меняется при каждом изменении элемента, включая переименование, если элемент содержит своё имя
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Перечисляет монтажные плоскости шкафов с их поверхностями, листами и стойками
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Выводит схемы нумерации элементов библиотеки: вид, сегменты и уровни дерева
 Lists the page templates (built-in and the project's own)	Выводит список шаблонов листов (встроенных и собственных шаблонов проекта)
 Lists the pages of the project	Выводит список листов проекта
 Lists the placement schemes with their properties and the number of symbols using them	Выводит список схем размещения с их свойствами и числом использующих их символов
@@ -532,6 +535,7 @@ Lists the reports (built-in and of plugins): name for report and title	Выво�
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Выводит проложенные провода компоновки шкафа в виде контрольного списка монтажа с обработкой концов, состоянием и ходом выполнения
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Выводит список сегментов в порядке дерева со структурой, запланированной мощностью и запланированными устройствами с их состоянием на схеме
 Lists the settings with their value and the level it comes from	Перечисляет настройки с их значением и уровнем, из которого оно взято
+Lists the shipped library items of a kind with their item numbers, in number order	Выводит поставляемые элементы библиотеки одного вида с их номерами элементов в порядке номеров
 Lists the simulation scenarios of the project with their steps	Выводит список сценариев симуляции проекта с их шагами
 Lists the source and target languages of the project texts with the number of untranslated lines	Выводит исходный и целевые языки текстов проекта с числом непереведённых строк
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Выводит управление структурой: аспекты листов, определённые и используемые идентификаторы, рабочие области
@@ -703,6 +707,7 @@ Number of indexed values (0 = a single value)	Число индексирова�
 Number of rows	Число строк
 Number of the control point along the route, from 1	Номер опорной точки вдоль трассы, начиная с 1
 Number of the control point along the route, from 1 (all if missing)	Номер опорной точки вдоль трассы, начиная с 1 (все, если не указан)
+Numbering schemes of the library items and the shipped items in number order	Схемы нумерации элементов библиотеки и поставляемые элементы в порядке номеров
 Numbers the pages with a start value and step; released pages keep their name	Нумерует листы с начальным значением и шагом; выпущенные листы сохраняют своё имя
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Нумерует клеммы колодки 1 … n в порядке колодки; нечисловые обозначения, например PE, сохраняются
 Numbers the wires by the numbering scheme of the project	Нумерует провода по схеме нумерации проекта
@@ -723,6 +728,7 @@ Only list the new tags, change nothing	Только вывести новые о
 Only shows the package, no job is recorded	Только показывает пакет, задание не создаётся
 Only shows what would change	Только показывает, что изменится
 Only the items of this kind, e.g. part, symbol or title_block	Только элементы этого вида, например part, symbol или title_block
+Only the items whose number starts with these segments, e.g. 1.10	Только элементы, номер которых начинается с этих сегментов, например, 1.10
 Only the pages of this work area (list_structure)	Только листы этой рабочей области (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Только настройки этого уровня: default, company, workstation, user или project
 Only these identifying letters (separated by commas, e.g. K,Q)	Только эти буквенные коды (через запятую, например K,Q)
@@ -827,6 +833,7 @@ Plug tag, e.g. -X10	Обозначение штекера, например -X10
 Plugin id '{}' is not snake_case	Идентификатор плагина «{}» не в формате snake_case
 Plugin {} is loaded twice	Плагин {} загружен дважды
 Plugin {} needs a newer OpenECraft (API {})	Плагину {} требуется более новая версия OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Плагин {}: команде {} не нужен проект, но она может его изменить; без проекта может выполняться только команда с эффектом read
 Plugin {}: the name '{}' is invalid or already taken	Плагин {}: имя «{}» недопустимо или уже занято
 Plugin {}: {}	Плагин {}: {}
 Plugs and their pins	Штекеры и их контакты
@@ -1217,6 +1224,7 @@ Unknown insulation: {}	Неизвестная изоляция: {}
 Unknown jump style: {}	Неизвестный стиль перескока: {}
 Unknown jumper kind: {}	Неизвестный вид перемычки: {}
 Unknown jumping wire: {}	Неизвестный перескакивающий провод: {}
+Unknown kind of library item: {}	Неизвестный вид элемента библиотеки: {}
 Unknown kind of library item: {} (kinds: {})	Неизвестный вид элемента библиотеки: {} (виды: {})
 Unknown kind of library item: {} (one of {})	Неизвестный вид элемента библиотеки: {} (один из {})
 Unknown kind of mounting plane: {}	Неизвестный вид монтажной плоскости: {}

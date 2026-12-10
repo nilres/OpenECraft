@@ -8,6 +8,7 @@
 (empty)	(vazio)
 (included)	(incluído)
 (no cable highlighted)	(nenhum cabo realçado)
+(no category)	(sem categoria)
 (no part)	(sem peça)
 (none)	(nenhum)
 (project default)	(padrão do projeto)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Para peças sem Stock length; perfis mais longos precisam ser emendados
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Para peças sem dados de temperatura (Max temperature, Operating temperature); 0: não verificado
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Para a importação no gerenciamento de peças do EPLAN (atributos P_ARTICLE_*, textos em en_US)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formato das referências cruzadas, estrutura da página de destino, pontos de interrupção, espelhos de contatos
 Format…	Formato…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Desenho do gabarito de montagem do chicote em escala com comprimentos das derivações e as tabelas de pinos dos conectores
@@ -1734,7 +1736,6 @@ Options	Opções
 Orbit direction	Direção de rotação
 Orbit the 3D view	Orbitar a vista 3D
 Ordinary cable	Cabo comum
-Orientation	Orientação
 Origin	Origem
 Origin of the plant	Origem da instalação
 Origin x	Origem x
@@ -2464,6 +2465,7 @@ Stairs	Escadas
 Stamp	Carimbo
 Standard form of the report	Formulário padrão do relatório
 Standard size	Tamanho padrão
+Standard symbols	Símbolos padrão
 Standard workspaces	Espaços de trabalho padrão
 Standoff height	Altura do espaçador
 Star a command in Plugin commands to pin it here	Marque um comando com a estrela em Comandos de plug-in para fixá-lo aqui
@@ -2846,7 +2848,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Variável
 Variable of the program	Variável do programa
 Variables	Variáveis
-Variant	Variante
 Variant {} of macro {} replaced	Variante {} da macro {} substituída
 Variant {} of macro {} saved	Variante {} da macro {} salva
 Vault	Vault
@@ -3010,7 +3011,7 @@ e.g. CAB1, FIELD	ex.: CAB1, FIELD
 e.g. EFS	ex.: EFS
 e.g. HALL1, PLANT2	ex.: HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	ex.: IEC 61355-1 (DCC)
-e.g. Motors	ex.: Motores
+e.g. Motors / Star-delta	ex.: Motores / Estrela-triângulo
 e.g. NAME=Pump; POWER={POWER}	ex.: NAME=Bomba; POWER={POWER}
 e.g. PRD, UTIL	por exemplo, PRD, UTIL
 e.g. S1, OPT2	por exemplo, S1, OPT2

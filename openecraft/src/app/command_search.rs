@@ -106,7 +106,7 @@ impl App {
                                 let d = commands::def(*c);
                                 (d.icon, tr(d.title).to_string(), self.cmd_place(*c), self.editor.shortcuts.cmd_text(*c), self.cmd_enabled(*c))
                             }
-                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_commands_enabled()),
+                            Entry::Plugin(c) => (Icon::Plugin, super::ribbon_ui::humanize(&c.name), tr("Plugins").to_string(), String::new(), self.plugin_command_enabled(c)),
                             sub => {
                                 let c = sub.cmd().unwrap_or(Cmd::Align);
                                 let title = match sub {
@@ -155,7 +155,7 @@ impl App {
         }
         if enter {
             run = hits.get(self.search.selected).map(|h| h.item.clone()).filter(|e| match e {
-                Entry::Plugin(_) => self.plugin_commands_enabled(),
+                Entry::Plugin(c) => self.plugin_command_enabled(c),
                 e => e.cmd().is_none_or(|c| self.cmd_enabled(c)) && self.entry_runs(e),
             });
         }
@@ -219,7 +219,7 @@ impl App {
             match command_line::best(&text, |d| tr(d.title).to_string(), &names) {
                 Some(Hit::Cmd(c)) if self.cmd_enabled(c) => self.run(&ctx, c),
                 Some(Hit::Cmd(c)) => self.notify(&ctx, tr_fmt!("{} is not available now", tr(commands::def(c).title))),
-                Some(Hit::Plugin(i)) if self.plugin_commands_enabled() => self.start_plugin_command(plugin_cmds[i].clone()),
+                Some(Hit::Plugin(i)) if self.plugin_command_enabled(&plugin_cmds[i]) => self.start_plugin_command(plugin_cmds[i].clone()),
                 Some(Hit::Plugin(i)) => self.notify(&ctx, tr_fmt!("{} is not available now", super::ribbon_ui::humanize(&plugin_cmds[i].name))),
                 None if text.trim().is_empty() => {}
                 None => self.notify(&ctx, tr_fmt!("Unknown command: {}", text.trim())),

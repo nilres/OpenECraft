@@ -526,9 +526,15 @@ impl Session {
 
     /// Runs a command of a plugin on the open project as one transaction of the history
     /// (see [`Plugins::run_txn`]): the change is one undo step, a failure changes nothing.
+    /// A command that needs no project runs on an empty one while none is open.
     pub fn run_command(&mut self, command: &openecraft_api::Command, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
         let sync_ids = self.path.as_deref().is_some_and(layout::is_manifest);
-        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else { return Err(no_project()) };
+        let (Some(prj), Some(h)) = (&mut self.project, &mut self.history) else {
+            if command.needs_project {
+                return Err(no_project());
+            }
+            return (command.run)(&mut Project::default(), &openecraft_api::params::Args(args));
+        };
         let (value, _) = self.plugins.run_txn(command, h, prj, self.origin, sync_ids, args)?;
         self.follow_undo_steps();
         Ok(value)

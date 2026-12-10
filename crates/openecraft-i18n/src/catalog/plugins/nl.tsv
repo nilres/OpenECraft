@@ -290,7 +290,6 @@ Edge a swing frame is hinged at, seen from the front: left or right	Rand waaraan
 Edge length of the routing grid in mm	Randlengte van het routeringsraster in mm
 Edge the door is hinged at, seen from the front: left or right	Rand waaraan de deur scharniert, van voren gezien: left of right
 Electrical device tags separated by commas or blanks (empty = remove the links)	Aanduidingen van elektrische apparaten, gescheiden door komma's of spaties (leeg = koppelingen verwijderen)
-Electrical engineering	Elektrotechniek
 Elements (Line, Rect, Text, Image) in mm from the top left corner of the title block area in an items array	Elementen (Line, Rect, Text, Image) in mm vanaf de linkerbovenhoek van het titelblokgebied in een array items
 Enclosure (location, e.g. +CAB1)	Behuizing (locatie, bijv. +CAB1)
 Enclosure (location, e.g. +CAB1) whose settings change	Behuizing (locatie, bijv. +CAB1) waarvan de instellingen worden gewijzigd
@@ -425,6 +424,7 @@ Integration profiles and status	Integratieprofielen en -status
 Interruption point {} is not vertical: its texts already run along the conductor	Onderbrekingspunt {} is niet verticaal: de teksten lopen al langs de geleider
 Interruption points refer to: all (default), star, pairs or chain	Onderbrekingspunten verwijzen naar: all (standaard), star, pairs of chain
 Invalid answer of the plugin: {}	Ongeldig antwoord van de plugin: {}
+Invalid item number: {}	Ongeldig itemnummer: {}
 Invalid segment name: {}	Ongeldige segmentnaam: {}
 Invalid title block elements: {}	Ongeldige titelblokelementen: {}
 Invalid value for {}: {}	Ongeldige waarde voor {}: {}
@@ -432,6 +432,7 @@ It goes back by itself while nothing moves it forward	Het gaat vanzelf terug zol
 Item id	Element-id
 Item id of the frame	Element-id van het frame
 Item ids	Element-id's
+Item numbers	Itemnummers
 Jumper number	Brugnummer
 Jumper number (terminals with the same number are bridged); 0 removes it	Brugnummer (klemmen met hetzelfde nummer zijn doorverbonden); 0 verwijdert het
 Keep the connections (default): attached wires stretch, moved wires stay on the connection points and wires they end at; false leaves them	Verbindingen behouden (standaard): aangesloten draden rekken mee, verplaatste draden blijven op de aansluitpunten en draden waar ze eindigen; false maakt ze los
@@ -447,6 +448,7 @@ KiCad board: the content of its .kicad_pcb, whose outline gives the size of the 
 KiCad netlist of the board: the content of its .net export	KiCad-netlijst van de printplaat (inhoud van het .net-bestand)
 KiCad symbol library: the content of a .kicad_sym	KiCad-symboolbibliotheek (inhoud van het .kicad_sym-bestand)
 Kind of library item a standard can hold: plot_frame, macro, page_template or plot_style_table	Soort bibliotheekitem dat een norm kan bevatten: plot_frame, macro, page_template of plot_style_table
+Kind of library item as list_numbering_schemes names it, e.g. symbol, function_definition, part, plot_frame (the numbers of the macros of a macro library file: list_macros)	Soort bibliotheekitem zoals list_numbering_schemes het noemt, bijv. symbol, function_definition, part, plot_frame (de nummers van de macro's van een macrobibliotheekbestand: list_macros)
 Kind: machining, punching or busbar	Type: machining, punching of busbar
 Known length of the cable in m (taken instead of the 3D route)	Bekende lengte van de kabel in m (gebruikt in plaats van de 3D-route)
 Label shown when the value is asked for	Label dat wordt getoond wanneer om de waarde wordt gevraagd
@@ -515,6 +517,7 @@ Lists the labeling schemes for marking programs (built-in and of the project) an
 Lists the letter-code classes with the letters of their symbols and their code in the project's scheme	Toont de lettercodeklassen met de letters van hun symbolen en hun code in het schema van het project
 Lists the library items of the project with kind, key, ID and content hash; the hash changes with every change of the item, a rename included where the item holds its name	Toont de bibliotheekitems van het project met soort, sleutel, ID en inhoudshash; de hash verandert bij elke wijziging van het item, ook bij een nieuwe naam als het item zijn naam bevat
 Lists the mounting planes of the cabinets with their faces, sheets and stand-offs	Toont de montagevlakken van de kasten met hun vlakken, platen en afstandsbouten
+Lists the numbering schemes of the library items: kind, segments and the levels of the tree	Toont de nummeringsschema's van de bibliotheekitems: soort, segmenten en de niveaus van de boom
 Lists the page templates (built-in and the project's own)	Geeft een lijst van de paginasjablonen (ingebouwd en die van het project)
 Lists the pages of the project	Geeft een lijst van de pagina's van het project
 Lists the placement schemes with their properties and the number of symbols using them	Toont de plaatsingsschema's met hun eigenschappen en het aantal symbolen dat ze gebruikt
@@ -532,6 +535,7 @@ Lists the reports (built-in and of plugins): name for report and title	Toont de 
 Lists the routed wires of the panel layout as a wiring checklist with end treatment, state and progress	Geeft een lijst van de gerouteerde draden van de kastlay-out als bedradingschecklist met eindbehandeling, status en voortgang
 Lists the segments in tree order with structure, planned power and the planned devices with their state in the schematic	Toont de segmenten in boomvolgorde met structuur, gepland vermogen en de geplande apparaten met hun status in het schema
 Lists the settings with their value and the level it comes from	Toont de instellingen met hun waarde en het niveau waar die vandaan komt
+Lists the shipped library items of a kind with their item numbers, in number order	Toont de meegeleverde bibliotheekitems van een soort met hun itemnummers, in nummervolgorde
 Lists the simulation scenarios of the project with their steps	Toont de simulatiescenario's van het project met hun stappen
 Lists the source and target languages of the project texts with the number of untranslated lines	Geeft een lijst van de bron- en doeltalen van de projectteksten met het aantal onvertaalde regels
 Lists the structure management: aspects of the pages, defined and used identifiers, work areas	Geeft het structuurbeheer weer: aspecten van de pagina's, gedefinieerde en gebruikte aanduidingen, werkgebieden
@@ -703,6 +707,7 @@ Number of indexed values (0 = a single value)	Aantal geïndexeerde waarden (0 = 
 Number of rows	Aantal rijen
 Number of the control point along the route, from 1	Nummer van het steunpunt langs de route, vanaf 1
 Number of the control point along the route, from 1 (all if missing)	Nummer van het steunpunt langs de route, vanaf 1 (alle als het ontbreekt)
+Numbering schemes of the library items and the shipped items in number order	Nummeringsschema's van de bibliotheekitems en de meegeleverde items in nummervolgorde
 Numbers the pages with a start value and step; released pages keep their name	Nummert de pagina's met een beginwaarde en stap; vrijgegeven pagina's behouden hun naam
 Numbers the terminals of a strip 1 … n in strip order; non-numeric designations such as PE stay	Nummert de klemmen van een strook 1 … n in strookvolgorde; niet-numerieke aanduidingen zoals PE blijven behouden
 Numbers the wires by the numbering scheme of the project	Nummert de draden volgens het nummeringsschema van het project
@@ -723,6 +728,7 @@ Only list the new tags, change nothing	Alleen de nieuwe aanduidingen weergeven, 
 Only shows the package, no job is recorded	Toont alleen het pakket, er wordt geen opdracht vastgelegd
 Only shows what would change	Toont alleen wat er zou veranderen
 Only the items of this kind, e.g. part, symbol or title_block	Alleen de items van deze soort, bijv. part, symbol of title_block
+Only the items whose number starts with these segments, e.g. 1.10	Alleen de items waarvan het nummer met deze segmenten begint, bijv. 1.10
 Only the pages of this work area (list_structure)	Alleen de pagina's van dit werkgebied (list_structure)
 Only the settings that come from this level: default, company, workstation, user or project	Alleen de instellingen die van dit niveau komen: default, company, workstation, user of project
 Only these identifying letters (separated by commas, e.g. K,Q)	Alleen deze kenletters (gescheiden door komma's, bijv. K,Q)
@@ -827,6 +833,7 @@ Plug tag, e.g. -X10	Stekkeraanduiding, bijv. -X10
 Plugin id '{}' is not snake_case	Plugin-ID '{}' is geen snake_case
 Plugin {} is loaded twice	Plugin {} is twee keer geladen
 Plugin {} needs a newer OpenECraft (API {})	Plugin {} vereist een nieuwere versie van OpenECraft (API {})
+Plugin {}: command {} needs no project but may change it; only a command with the effect read can run without a project	Plug-in {}: opdracht {} heeft geen project nodig maar kan het wijzigen; alleen een opdracht met het effect read kan zonder project worden uitgevoerd
 Plugin {}: the name '{}' is invalid or already taken	Plugin {}: de naam '{}' is ongeldig of al in gebruik
 Plugin {}: {}	Plugin {}: {}
 Plugs and their pins	Stekkers en hun pinnen
@@ -1217,6 +1224,7 @@ Unknown insulation: {}	Onbekende isolatie: {}
 Unknown jump style: {}	Onbekende sprongstijl: {}
 Unknown jumper kind: {}	Onbekende brugsoort: {}
 Unknown jumping wire: {}	Onbekende springende draad: {}
+Unknown kind of library item: {}	Onbekende soort bibliotheekitem: {}
 Unknown kind of library item: {} (kinds: {})	Onbekende soort bibliotheekitem: {} (soorten: {})
 Unknown kind of library item: {} (one of {})	Onbekend soort bibliotheekitem: {} (een van {})
 Unknown kind of mounting plane: {}	Onbekende soort montagevlak: {}

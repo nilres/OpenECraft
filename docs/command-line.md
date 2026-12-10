@@ -103,6 +103,14 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   start, the project never stores them. The settings are `project.warn_moved`
   (a warning per line instead of reconnecting moved devices) and the settings of the
   user above; further ones of the settings dialog follow. In the browser only the program default and the project count.
+- **Item numbers**: every shipped library item has a number by the numbering scheme of
+  its kind (trade, area, category, group, connection points, definition, symbol and variant for a
+  symbol, `1.10.20.10.2.0.1.A` for the NO contact). `list_numbering_schemes` lists the
+  schemes with their segments, `library_items --kind symbol --prefix 1.10` the shipped
+  items of a kind with their numbers in number order; a symbol also names its symbol set
+  (`set`), as its copies in the other sets share its number. Both run without a project.
+  `list_macros` gives the number of every macro of a macro library file (its category
+  levels, then its name). The numbers are derived, the project files do not change.
 - **Standards**: a project lists its standards in order, and the plot frames, 3D macros,
   page templates and the plot style table are looked up by their key in the first standard
   that has it, down to General (the other library items are General's alone for now).

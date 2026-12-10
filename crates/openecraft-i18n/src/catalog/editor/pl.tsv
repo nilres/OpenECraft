@@ -8,6 +8,7 @@
 (empty)	(puste)
 (included)	(w zestawie)
 (no cable highlighted)	(nie wyróżniono kabla)
+(no category)	(bez kategorii)
 (no part)	(brak artykułu)
 (none)	(brak)
 (project default)	(domyślne projektu)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Dla artykułów bez Stock length; dłuższe profile muszą być łączone
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Dla artykułów bez danych temperaturowych (Max temperature, Operating temperature); 0: nie sprawdzane
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Do importu do zarządzania artykułami EPLAN (atrybuty P_ARTICLE_*, teksty w en_US)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Format odsyłaczy, struktura strony docelowej, punkty przerwania, obrazy styków
 Format…	Format…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Rysunek deski montażowej wiązki w skali z długościami odgałęzień i tabelami pinów złączy
@@ -1735,7 +1737,6 @@ Options	Opcje
 Orbit direction	Kierunek obrotu
 Orbit the 3D view	Obracanie widoku 3D
 Ordinary cable	Zwykły kabel
-Orientation	Orientacja
 Origin	Pochodzenie
 Origin of the plant	Początek układu instalacji
 Origin x	Początek x
@@ -2465,6 +2466,7 @@ Stairs	Schody
 Stamp	Stempel
 Standard form of the report	Formularz standardowy raportu
 Standard size	Rozmiar standardowy
+Standard symbols	Symbole standardowe
 Standard workspaces	Standardowe obszary robocze
 Standoff height	Wysokość dystansu
 Star a command in Plugin commands to pin it here	Oznacz polecenie gwiazdką w Polecenia wtyczek, aby przypiąć je tutaj
@@ -2848,7 +2850,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Zmienna
 Variable of the program	Zmienna programu
 Variables	Zmienne
-Variant	Wariant
 Variant {} of macro {} replaced	Zastąpiono wariant {} makra {}
 Variant {} of macro {} saved	Zapisano wariant {} makra {}
 Vault	Vault
@@ -3012,7 +3013,7 @@ e.g. CAB1, FIELD	np. CAB1, FIELD
 e.g. EFS	np. EFS
 e.g. HALL1, PLANT2	np. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	np. IEC 61355-1 (DCC)
-e.g. Motors	np. Silniki
+e.g. Motors / Star-delta	np. Silniki / Gwiazda-trójkąt
 e.g. NAME=Pump; POWER={POWER}	np. NAME=Pompa; POWER={POWER}
 e.g. PRD, UTIL	np. PRD, UTIL
 e.g. S1, OPT2	np. S1, OPT2

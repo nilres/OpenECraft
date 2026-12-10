@@ -277,6 +277,7 @@ Clutch (electromagnetic)	Spojka (elektromagnetická)
 Coil and timing	Cívka a časování
 Coil voltage type	Druh napětí cívky
 Coils / Relays	Cívky / relé
+Coils and contacts	Cívky a kontakty
 Coils, valves, lamps, heaters and motors	Cívky, ventily, kontrolky, topná tělesa a motory
 Collision	Kolize
 Column Segment is missing	Chybí sloupec Segment
@@ -413,6 +414,7 @@ Data sheet	Katalogový list
 Date of the approval of the last revision	Datum schválení poslední revize
 Date of the last revision	Datum poslední revize
 Default {} ({})	Výchozí {} ({})
+Definition	Definice
 Degree	Stupeň
 Degree Celsius	Stupeň Celsia
 Degree Fahrenheit	Stupeň Fahrenheita
@@ -838,6 +840,7 @@ Inspection and test report: data	Revizní zpráva: údaje
 Inspection and test report: summary	Revizní zpráva: souhrn
 Installation altitude	Nadmořská výška instalace
 Installation date	Datum instalace
+Installation device	Instalační přístroj
 Installation devices	Instalační přístroje
 Installation method	Způsob uložení
 Installation of {}	Instalace {}
@@ -1013,6 +1016,7 @@ Measuring range start	Začátek měřicího rozsahu
 Measuring transducer	Převodník
 Mechanical data	Mechanické údaje
 Mechanical endurance (operating cycles)	Mechanická životnost (spínací cykly)
+Mechanics and panel layout	Mechanika a uspořádání rozváděče
 Medium temperature range	Rozsah teploty média
 Medium voltage	Vysoké napětí
 Medium voltage switchgear	Rozváděč vysokého napětí
@@ -1077,6 +1081,7 @@ Motor starter star-delta	Spouštění motoru hvězda-trojúhelník
 Motor, electronically commutated (brushless DC)	Motor, elektronicky komutovaný (bezkartáčový DC)
 Motors	Motory
 Motors / Loads	Motory / zátěže
+Motors and drives	Motory a pohony
 Mounting arrangement	Konstrukční provedení
 Mounting clearance	Montážní odstup
 Mounting diameter	Montážní průměr
@@ -1327,6 +1332,7 @@ Panel layout in 3D (glTF)	Rozvržení rozváděče ve 3D (glTF)
 Panel layout in 3D for FreeCAD (macro)	Rozvržení rozváděče ve 3D pro FreeCAD (makro)
 Panel layout settings	Nastavení rozvržení rozváděče
 Panel legend	Legenda rozváděče
+Paper size	Formát papíru
 Parallel to the roof on roof hooks	Rovnoběžně se střechou na střešních hácích
 Part accessories	Příslušenství dílů
 Part description	Popis artiklu
@@ -1571,6 +1577,8 @@ Remote I/O	Decentrální periferie
 Remote I/O {} has no controller	Decentrální periferie {} nemá řídicí systém
 Replace needs the text to find	Nahrazení potřebuje hledaný text
 Replacement part number	Číslo náhradního artiklu
+Report form	Formulář výkazu
+Report kind	Druh výkazu
 Report pages	Stránky výkazů
 Report {} is not available: the plugin that provides it is not loaded	Výkaz {} není k dispozici: zásuvný modul, který ho poskytuje, není načten
 Residual current device	Proudový chránič
@@ -1809,6 +1817,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Ident
 Structure identifiers	Identifikátory struktury
 Structure overview	Přehled struktury
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Podtřídy vydání z roku 2009: -KF1 relé, -QA1 stykač, -SF1 tlačítko
+Subgroup	Podskupina
 Subnet mask	Maska podsítě
 Subproject {} is already out	Podprojekt {} je již vyčleněn
 Subproject {} is being edited outside (since {})	Podprojekt {} se upravuje externě (od {})
@@ -2038,6 +2047,7 @@ Total price	Celková cena
 Total weight	Celková hmotnost
 Touch sensor, 2-wire	Dotykový senzor, 2vodičový
 Touch sensor, 3-wire	Dotykový senzor, 3vodičový
+Trade	Obor
 Transformation ratio	Převod
 Transformer (single-line)	Transformátor (jednopólové zobrazení)
 Transformer 1	Transformátor 1

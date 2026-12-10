@@ -8,6 +8,7 @@
 (empty)	(порожньо)
 (included)	(включено)
 (no cable highlighted)	(жоден кабель не виділено)
+(no category)	(без категорії)
 (no part)	(без виробу)
 (none)	(немає)
 (project default)	(стандарт проєкту)
@@ -974,6 +975,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Для виробів без Stock length; довші профілі потрібно стикувати
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Для виробів без даних про температуру (Max temperature, Operating temperature); 0: не перевіряється
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Для імпорту в керування виробами EPLAN (атрибути P_ARTICLE_*, тексти в en_US)
+Form	Форма
 Format of cross references, structure of the target page, interruption points, contact images	Формат перехресних посилань, структура цільової сторінки, точки розриву, відображення контактів
 Format…	Формат…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Креслення шаблону джгута в масштабі з довжинами відгалужень і таблицями штирів роз’ємів
@@ -1733,7 +1735,6 @@ Options	Параметри
 Orbit direction	Напрямок обертання
 Orbit the 3D view	Обертати 3D-вигляд
 Ordinary cable	Звичайний кабель
-Orientation	Орієнтація
 Origin	Походження
 Origin of the plant	Початок координат установки
 Origin x	Початкова точка x
@@ -2463,6 +2464,7 @@ Stairs	Сходи
 Stamp	Штамп
 Standard form of the report	Стандартна форма звіту
 Standard size	Стандартний розмір
+Standard symbols	Стандартні символи
 Standard workspaces	Стандартні робочі простори
 Standoff height	Висота дистанційних стійок
 Star a command in Plugin commands to pin it here	Позначте команду зірочкою у вікні «Команди плагінів», щоб закріпити її тут
@@ -2845,7 +2847,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Змінна
 Variable of the program	Змінна програми
 Variables	Змінні
-Variant	Варіант
 Variant {} of macro {} replaced	Варіант {} макросу {} замінено
 Variant {} of macro {} saved	Варіант {} макросу {} збережено
 Vault	Vault
@@ -3009,7 +3010,7 @@ e.g. CAB1, FIELD	напр. CAB1, FIELD
 e.g. EFS	напр. EFS
 e.g. HALL1, PLANT2	напр. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	напр. IEC 61355-1 (DCC)
-e.g. Motors	напр. Двигуни
+e.g. Motors / Star-delta	напр. Двигуни / Зірка-трикутник
 e.g. NAME=Pump; POWER={POWER}	напр. NAME=Насос; POWER={POWER}
 e.g. PRD, UTIL	напр. PRD, UTIL
 e.g. S1, OPT2	напр. S1, OPT2

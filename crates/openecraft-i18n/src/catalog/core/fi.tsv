@@ -277,6 +277,7 @@ Clutch (electromagnetic)	Kytkin (sähkömagneettinen)
 Coil and timing	Kela ja ajoitus
 Coil voltage type	Kelan jännitelaji
 Coils / Relays	Kelat / releet
+Coils and contacts	Kelat ja koskettimet
 Coils, valves, lamps, heaters and motors	Kelat, venttiilit, merkkivalot, lämmittimet ja moottorit
 Collision	Törmäys
 Column Segment is missing	Sarake Segment puuttuu
@@ -413,6 +414,7 @@ Data sheet	Tietolehti
 Date of the approval of the last revision	Viimeisimmän revision hyväksymispäivä
 Date of the last revision	Viimeisimmän revision päivämäärä
 Default {} ({})	Oletus {} ({})
+Definition	Määritelmä
 Degree	Aste
 Degree Celsius	Celsiusaste
 Degree Fahrenheit	Fahrenheitaste
@@ -838,6 +840,7 @@ Inspection and test report: data	Tarkastus- ja testauspöytäkirja: tiedot
 Inspection and test report: summary	Tarkastus- ja testauspöytäkirja: yhteenveto
 Installation altitude	Asennuskorkeus
 Installation date	Asennuspäivä
+Installation device	Asennuslaite
 Installation devices	Asennuslaitteet
 Installation method	Asennustapa
 Installation of {}	Asennus: {}
@@ -1013,6 +1016,7 @@ Measuring range start	Mittausalueen alku
 Measuring transducer	Mittamuunnin
 Mechanical data	Mekaaniset tiedot
 Mechanical endurance (operating cycles)	Mekaaninen kestoikä (kytkentäjaksot)
+Mechanics and panel layout	Mekaniikka ja keskuksen asettelu
 Medium temperature range	Väliaineen lämpötila-alue
 Medium voltage	Keskijännite
 Medium voltage switchgear	Keskijännitekojeisto
@@ -1077,6 +1081,7 @@ Motor starter star-delta	Moottorin tähti-kolmiokäynnistys
 Motor, electronically commutated (brushless DC)	Moottori, elektronisesti kommutoitu (harjaton DC)
 Motors	Moottorit
 Motors / Loads	Moottorit / kuormat
+Motors and drives	Moottorit ja käytöt
 Mounting arrangement	Asennusmuoto
 Mounting clearance	Asennusetäisyys
 Mounting diameter	Asennushalkaisija
@@ -1327,6 +1332,7 @@ Panel layout in 3D (glTF)	Kaappiasennus 3D-muodossa (glTF)
 Panel layout in 3D for FreeCAD (macro)	Kaappiasennus 3D-muodossa FreeCADille (makro)
 Panel layout settings	Kaappiasennuksen asetukset
 Panel legend	Kaapin selite
+Paper size	Paperikoko
 Parallel to the roof on roof hooks	Katon suuntaisesti kattokoukuilla
 Part accessories	Osien lisävarusteet
 Part description	Osan kuvaus
@@ -1571,6 +1577,8 @@ Remote I/O	Hajautettu I/O
 Remote I/O {} has no controller	Hajautetulla I/O:lla {} ei ole ohjainta
 Replace needs the text to find	Korvaaminen tarvitsee etsittävän tekstin
 Replacement part number	Korvaavan osan numero
+Report form	Raporttilomake
+Report kind	Raportin laji
 Report pages	Raporttisivut
 Report {} is not available: the plugin that provides it is not loaded	Raportti {} ei ole käytettävissä: sen tarjoavaa laajennusta ei ole ladattu
 Residual current device	Vikavirtasuojakytkin
@@ -1809,6 +1817,7 @@ Structure identifier {} must not contain blanks or the signs = + - & # / :	Raken
 Structure identifiers	Rakennetunnukset
 Structure overview	Rakennetunnusten yleiskatsaus
 Subclasses of the edition of 2009: -KF1 relay, -QA1 contactor, -SF1 push button	Vuoden 2009 painoksen alaluokat: -KF1 rele, -QA1 kontaktori, -SF1 painike
+Subgroup	Alaryhmä
 Subnet mask	Aliverkon peite
 Subproject {} is already out	Aliprojekti {} on jo irrotettu
 Subproject {} is being edited outside (since {})	Aliprojektia {} muokataan ulkoisesti ({} alkaen)
@@ -2040,6 +2049,7 @@ Total price	Kokonaishinta
 Total weight	Kokonaispaino
 Touch sensor, 2-wire	Kosketusanturi, 2-johtiminen
 Touch sensor, 3-wire	Kosketusanturi, 3-johtiminen
+Trade	Ala
 Transformation ratio	Muuntosuhde
 Transformer (single-line)	Muuntaja (yksinapainen esitys)
 Transformer 1	Muuntaja 1

@@ -31,6 +31,7 @@ Angle	角度
 Apply	適用
 Approve	承認
 Approvers	承認者
+Area	領域
 As with every website, the server that delivers this page receives the IP address of your device in order to answer.	すべてのウェブサイトと同様に、このページを配信するサーバーは、応答するためにお使いのデバイスの IP アドレスを受け取ります。
 Aspect	アスペクト
 At rest	初期状態
@@ -66,7 +67,7 @@ Cannot write {}: {}	{} に書き込めません: {}
 Catalog	カタログ
 Catalog id	カタログ ID
 Category	カテゴリ
-Category, e.g. Motors	カテゴリ、例: モーター
+Category; \" / \" separates its levels, e.g. Motors / Star-delta	カテゴリ。\" / \" でレベルを区切ります。例: モーター / スターデルタ
 Centre point	中心
 Centred	中央
 Certificates	証明書
@@ -186,6 +187,7 @@ EPLAN, TIA Portal and other names are trademarks of their owners. OpenECraft is 
 Earth electrode resistance RA (Ω)	接地極抵抗 RA (Ω)
 Edit	編集
 Editor	編集者
+Electrical engineering	電気工学
 Electrical separation	電気的分離
 Electro-fluid cross reference	電気-流体相互参照
 Email	メール
@@ -456,6 +458,7 @@ OpenECraft comes without warranty. Its calculations and checks support the plann
 Operating pressure	使用圧力
 Option {}: {} is not one of its choices	オプション {}: {} は選択肢にありません
 Order number	注文番号
+Orientation	向き
 Other	その他
 Other aspect	その他のアスペクト
 Outer diameter	外径
@@ -802,6 +805,7 @@ User name	ユーザー名
 Users	ユーザー
 VAT ID	付加価値税番号
 Value	値
+Variant	バリアント
 Variant of the macro (default: its first)	マクロのバリアント (既定: 最初のバリアント)
 Version	バージョン
 Viewer	ビューアー

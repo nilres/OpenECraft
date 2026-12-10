@@ -8,6 +8,7 @@
 (empty)	(prázdné)
 (included)	(obsaženo)
 (no cable highlighted)	(žádný kabel není zvýrazněn)
+(no category)	(bez kategorie)
 (no part)	(bez artiklu)
 (none)	(žádný)
 (project default)	(výchozí nastavení projektu)
@@ -975,6 +976,7 @@ For pages that choose none; before the plot frame's title block and the project 
 For parts without Stock length; longer profiles have to be joined	Pro artikly bez Stock length; delší profily se musí nastavovat
 For parts without temperature data (Max temperature, Operating temperature); 0: not checked	Pro artikly bez teplotních údajů (Max temperature, Operating temperature); 0: nekontroluje se
 For the import into EPLAN parts management (P_ARTICLE_* attributes, texts in en_US)	Pro import do správy artiklů EPLAN (atributy P_ARTICLE_*, texty v en_US)
+Form	Forma
 Format of cross references, structure of the target page, interruption points, contact images	Formát křížových odkazů, struktura cílové stránky, body přerušení, zrcadla kontaktů
 Format…	Formát…
 Formboard drawing of the harness to scale with branch lengths and the pin tables of the connectors	Výkres formovací desky kabelového svazku v měřítku s délkami větví a tabulkami kolíků konektorů
@@ -1734,7 +1736,6 @@ Options	Volby
 Orbit direction	Směr otáčení
 Orbit the 3D view	Otáčet 3D pohled
 Ordinary cable	Běžný kabel
-Orientation	Orientace
 Origin	Původ
 Origin of the plant	Počátek zařízení
 Origin x	Původ x
@@ -2464,6 +2465,7 @@ Stairs	Schodiště
 Stamp	Razítko
 Standard form of the report	Standardní formulář výkazu
 Standard size	Standardní velikost
+Standard symbols	Standardní symboly
 Standard workspaces	Standardní pracovní prostory
 Standoff height	Výška distančních sloupků
 Star a command in Plugin commands to pin it here	Označte příkaz hvězdičkou v Příkazy pluginů a připněte ho sem
@@ -2846,7 +2848,6 @@ Valve terminals, service units and manifolds: their fluid devices in slot order,
 Variable	Proměnná
 Variable of the program	Proměnná programu
 Variables	Proměnné
-Variant	Varianta
 Variant {} of macro {} replaced	Varianta {} makra {} nahrazena
 Variant {} of macro {} saved	Varianta {} makra {} uložena
 Vault	Vault
@@ -3010,7 +3011,7 @@ e.g. CAB1, FIELD	např. CAB1, FIELD
 e.g. EFS	např. EFS
 e.g. HALL1, PLANT2	např. HALL1, PLANT2
 e.g. IEC 61355-1 (DCC)	např. IEC 61355-1 (DCC)
-e.g. Motors	např. Motory
+e.g. Motors / Star-delta	např. Motory / Hvězda-trojúhelník
 e.g. NAME=Pump; POWER={POWER}	např. NAME=Čerpadlo; POWER={POWER}
 e.g. PRD, UTIL	např. PRD, UTIL
 e.g. S1, OPT2	např. S1, OPT2

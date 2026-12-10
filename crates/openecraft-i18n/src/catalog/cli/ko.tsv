@@ -131,7 +131,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	표준 크기, 벽 두께, 받침대 및 결합 가능 여부와 함께 외함 시스템을 나열합니다
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	첫 회로부터 전체 플랜트까지의 예제 프로젝트를 각각 보여주는 기능과 함께 나열합니다
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vault 폴더의 폴더와 파일을 나열하거나 그 아래(또는 Vault 전체)의 파일 속성을 검색합니다
-Lists the macros of a macro library file with their kind, variants and placeholders	매크로 라이브러리 파일의 매크로를 종류, 변형 및 자리 표시자와 함께 나열합니다
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	매크로 라이브러리 파일의 매크로를 항목 번호, 종류, 변형 및 자리 표시자와 함께 나열합니다
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	프로젝트 템플릿(기본 제공 템플릿과 템플릿 폴더의 템플릿: --templates / OPENECRAFT_TEMPLATES)을 매개 변수, 수식 및 조건으로 제외되는 페이지와 함께 나열합니다
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	장치 태그의 문자 코드 체계(IEC 81346-2 및 플러그인의 체계)와 프로젝트의 체계를 나열합니다. scheme을 지정하면 새 장치가 받고 검사가 태그와 비교하는 체계를 선택합니다
 Lists the users of the parts server (administrators only)	부품 서버의 사용자를 나열합니다(관리자 전용)
