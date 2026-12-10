@@ -123,6 +123,11 @@ pub trait Backend: Send {
     /// Calls `f` with every part (with its models), one at a time, without holding
     /// all of them in memory.
     fn each_part(&self, f: &mut dyn FnMut(&Part)) -> io::Result<()>;
+    /// Numbers of the parts whose number is `number` in other letter case (and maybe
+    /// `number` itself). The default searches; a backend with an index overrides it.
+    fn same_number_any_case(&self, number: &str) -> io::Result<Vec<String>> {
+        numbers_found_by_search(self, number)
+    }
     /// Number of parts per catalog id.
     fn catalog_counts(&self) -> io::Result<HashMap<String, usize>>;
     fn catalogs(&self) -> io::Result<Vec<Catalog>>;
@@ -181,6 +186,13 @@ pub(crate) fn now_nanos() -> u128 {
 
 pub fn now() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0)
+}
+
+/// The numbers of the parts a text search for `number` finds: the candidates of
+/// [`Backend::same_number_any_case`] where no index answers it.
+pub(crate) fn numbers_found_by_search<B: Backend + ?Sized>(backend: &B, number: &str) -> io::Result<Vec<String>> {
+    let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
+    Ok(backend.candidates(&words, &[], true)?.into_iter().map(|p| p.number).collect())
 }
 
 pub struct Store {
@@ -282,9 +294,8 @@ impl Store {
 
     /// Number of a part that differs from `number` only in case.
     pub fn other_case(&self, number: &str) -> io::Result<Option<String>> {
-        let words: Vec<String> = number.split_whitespace().map(str::to_lowercase).collect();
         let key = number.to_lowercase();
-        Ok(self.backend.candidates(&words, &[], true)?.into_iter().map(|p| p.number).find(|n| n != number && n.to_lowercase() == key))
+        Ok(self.backend.same_number_any_case(number)?.into_iter().find(|n| n != number && n.to_lowercase() == key))
     }
 
     fn candidates(&self, q: &PartQuery) -> io::Result<Vec<Part>> {

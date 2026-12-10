@@ -42,3 +42,20 @@ fn report_pages_are_output_into_another_project() {
     let prj = openecraft_core::model::Project::from_json(&std::fs::read_to_string(&target).unwrap()).unwrap();
     assert_eq!(prj.pages.len() as u64, 1 + all["pages"].as_u64().unwrap(), "replaced, not added");
 }
+
+#[test]
+fn the_report_tools_are_named_steps() {
+    let mut s = session();
+    run(&mut s, "new_project", json!({ "demo": true })).unwrap();
+    let form = json!({ "rows": 2 });
+    one_step(&mut s, "set_report_scheme", json!({ "name": "Short", "kind": "cable_connections", "form": form }), "set_report_scheme");
+    refused(&mut s, "set_report_scheme", json!({ "name": "Bad", "kind": "cable_connections", "form": { "rows": "many" } }));
+    // A block that is rejected for its scheme is not left behind half made.
+    refused(&mut s, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Nope" }));
+    refused(&mut s, "set_report_block", json!({ "name": "Cables" }));
+    let b = one_step(&mut s, "set_report_block", json!({ "name": "Cables", "kind": "cable_connections", "scheme": "Short" }), "set_report_block");
+    assert_eq!(b["scheme"], "Short");
+    refused(&mut s, "generate_report_blocks", json!({ "name": "Nope" }));
+    let r = one_step(&mut s, "generate_report_blocks", json!({ "name": "Cables" }), "generate_report_blocks");
+    assert_eq!(r["pages"], 2);
+}

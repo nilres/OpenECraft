@@ -2,7 +2,7 @@
 //! blocks from DXF or DWG files.
 
 use super::common::*;
-use super::{optional, param, Args, Kind, Tool};
+use super::{edit_copy, optional, param, Args, Kind, Tool};
 use crate::session::Session;
 use openecraft_dwg::dwg;
 use openecraft_core::forms::{self, FormItem, Picture};
@@ -72,14 +72,15 @@ fn add_title_block_image(s: &mut Session, a: &Args) -> Result<Value, String> {
     if w <= 0.0 || h <= 0.0 {
         return Err(tr("Width and height must be greater than 0").into());
     }
-    let prj = s.legacy_mut()?;
     let name = a.req("title_block");
-    let Some(f) = prj.forms.title_blocks.iter_mut().find(|f| f.name == name) else {
-        return Err(tr_fmt!("No title block of the project named {}", name));
-    };
-    let file = picture.as_ref().map(|p| p.file.name.clone());
-    f.items.push(FormItem::image(p(x, y), p(x + w, y + h), picture));
-    Ok(json!({ "title_block": name, "items": f.items.len(), "file": file }))
+    edit_copy(s, "add_title_block_image", |prj| {
+        let Some(f) = prj.forms.title_blocks.iter_mut().find(|f| f.name == name) else {
+            return Err(tr_fmt!("No title block of the project named {}", name));
+        };
+        let file = picture.as_ref().map(|p| p.file.name.clone());
+        f.items.push(FormItem::image(p(x, y), p(x + w, y + h), picture));
+        Ok(json!({ "title_block": name, "items": f.items.len(), "file": file }))
+    })
 }
 
 /// A DXF or DWG file by its content: the command of the sheets plugin takes the
@@ -91,25 +92,26 @@ fn title_block_from_file(s: &mut Session, a: &Args) -> Result<Value, String> {
     let mut args = a.0.clone();
     args.remove("path");
     args.insert("content".into(), json!(text));
-    s.edit("title_block_from_dxf", |prj| openecraft_api::builtin::sheets::title_block_from_dxf(prj, &Args(&args)))?
+    edit_copy(s, "title_block_from_dxf", |prj| openecraft_api::builtin::sheets::title_block_from_dxf(prj, &Args(&args)))
 }
 
 fn add_document_page(s: &mut Session, a: &Args) -> Result<Value, String> {
     let path = a.req("path");
     let bytes = std::fs::read(path).map_err(|e| tr_fmt!("Cannot read {}: {}", path, openecraft_i18n::io_error(&e)))?;
-    let prj = s.legacy_mut()?;
-    let after = match a.str("after") {
-        Some(n) => page_index(prj, n)?,
-        None => prj.pages.len() - 1,
-    };
-    let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
-    let i = openecraft_core::ops::add_document_page(prj, after, file, &bytes);
-    if let Some(d) = a.str("description") {
-        prj.pages[i].description = d.into();
-    }
-    let mut v = page_json(&prj.pages[i]);
-    v["bytes"] = json!(bytes.len());
-    Ok(v)
+    edit_copy(s, "add_document_page", |prj| {
+        let after = match a.str("after") {
+            Some(n) => page_index(prj, n)?,
+            None => prj.pages.len() - 1,
+        };
+        let file = path.rsplit(['/', '\\']).next().unwrap_or(path);
+        let i = openecraft_core::ops::add_document_page(prj, after, file, &bytes);
+        if let Some(d) = a.str("description") {
+            prj.pages[i].description = d.into();
+        }
+        let mut v = page_json(&prj.pages[i]);
+        v["bytes"] = json!(bytes.len());
+        Ok(v)
+    })
 }
 
 fn export_document(s: &mut Session, a: &Args) -> Result<Value, String> {
