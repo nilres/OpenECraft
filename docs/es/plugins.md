@@ -9,7 +9,7 @@ OpenECraft se amplía mediante el crate `openecraft-api`. Un plugin añade
 | Informe | tabla generada a partir del proyecto | panel *Informes*, páginas de informe y bloques de informes | `report --kind <name>` |
 | Exportador | archivo generado a partir del proyecto | *Archivo › Exportación* | `export --format <name>` |
 | Importador | archivo de proyecto de otro programa, leído como proyecto nuevo | *Archivo › Importación › Importar proyecto de otro programa…* y *Archivo › Abrir* | `import_project` |
-| Merger | archivo de otro sistema cuyos registros se importan en el proyecto abierto, mostrados primero como propuesta | – (la vista previa sigue) | `import_into` |
+| Merger | archivo de otro sistema cuyos registros se importan en el proyecto abierto, mostrados primero como propuesta | *Archivo › Importación › Importar en el proyecto abierto* | `import_into` |
 | Instrucción | tarea para un asistente de IA, escrita a partir del proyecto y sus parámetros | `/name` en el panel *Asistente de IA* | `list_prompts`, `get_prompt`; MCP `prompts/list`, `prompts/get` |
 
 Un importador lee los bytes de un archivo y responde con un proyecto propio y, en

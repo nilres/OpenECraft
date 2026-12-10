@@ -355,6 +355,7 @@ Change project properties of the selected projects	Projecteigenschappen van de g
 Change request	Wijzigingsverzoek
 Change requests	Wijzigingsverzoeken
 Change requests (CSV, JSON)	Wijzigingsverzoeken (CSV, JSON)
+Changed	Gewijzigd
 Changed against the frozen routes:	Gewijzigd ten opzichte van de bevroren routes:
 Changed by another user before you got the lock	Gewijzigd door een andere gebruiker voordat je de vergrendeling kreeg
 Changed by another user in the meantime: {}. Your version is kept in the Project server pane.	Ondertussen gewijzigd door een andere gebruiker: {}. Je versie blijft bewaard in het deelvenster Projectserver.

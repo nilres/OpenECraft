@@ -154,6 +154,8 @@ impl Session {
     }
 
     /// Changes the project by `f` and commits it at once as one undo step named `command`.
+    /// Only the tests write this way; the tools go through [`Session::edit_typed`].
+    #[cfg(test)]
     pub fn edit<R>(&mut self, command: &str, f: impl FnOnce(&mut Project) -> R) -> Result<R, String> {
         let (origin, folder) = (self.origin, self.is_folder());
         let prj = self.project.as_mut().ok_or_else(no_project)?;

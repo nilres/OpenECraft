@@ -77,10 +77,13 @@ message); `import_into` on the command line and MCP with `dry_run` (default true
 then by the scheme key, else new; ambiguous matches listed, never guessed. A test plugin imports a CSV of devices
 twice: the second run matches every row by foreign key and proposes only the changed values (the done-when).
 
-**PR 3 (M). Diff in the editor.** A pane that shows a proposal (rows grouped by added, changed, deleted, with old and
+**PR 3 (M, done). Diff in the editor.** A pane that shows a proposal (rows grouped by added, changed, deleted, with old and
 new value, a filter, rows that can be unticked); accept applies the ticked rows as one undo step. The pane's state
 and drawing in `openecraft-panes` (`app::<pane>`); command, ribbon place and `ToolPane` per `openecraft-shell`; texts
-in the four languages.
+in the four languages. Done as *File › Import › Import into open project*: the file is read once per value of the
+parameters, an edit of the project only matches again. Left for later: a dropped file or one opened by *File › Open*
+opening the preview, and a choice between two imports of one extension (the pane takes the first, `import_into` has
+`merger`).
 
 **PR 4 (M). Import schemes and the first users.** Schemes with key, field assignment, conversion and the rules of
 AG-22, stored in the project until 3.4 makes them library items. ERP/PLM import (`integration`) moves onto

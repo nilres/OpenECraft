@@ -335,6 +335,19 @@ impl App {
                     self.goto(pi, 0);
                 }
             }
+            T::ImportPreview => {
+                let out = super::import_preview_ui::import_preview_pane(&mut self.session, &mut self.import_preview, ui);
+                let ctx = ui.ctx().clone();
+                if out.open_file {
+                    self.io.open(&ctx, Purpose::ImportInto);
+                }
+                if let Some(n) = out.notice {
+                    self.notify_ok(&ctx, n);
+                }
+                for e in out.errors {
+                    self.notify_error(&ctx, e);
+                }
+            }
             T::ChangeRequests => {
                 let user = self.user_name();
                 let out = super::requests_ui::requests_pane(&mut self.session, &mut self.requests_ui, &user, ui);
