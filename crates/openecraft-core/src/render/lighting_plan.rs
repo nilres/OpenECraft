@@ -99,26 +99,12 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
     let g = &c.grid;
     let value = |i: usize| f64::from(c.values[i]);
     if show.colours {
-        for row in 0..g.nz {
-            let mut k = 0;
-            while k < g.nx {
-                let first = row * g.nx + k;
-                if !g.inside[first] {
-                    k += 1;
-                    continue;
-                }
-                // The points of the row that follow in the same band: one box.
-                let band = isolines::band(value(first));
-                let mut last = first;
-                while !(last + 1).is_multiple_of(g.nx) && g.inside[last + 1] && isolines::band(value(last + 1)) == band {
-                    last += 1;
-                }
-                let ([x0, z0], [x1, z1]) = (g.cell(first)[0], g.cell(last)[1]);
-                let corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(|q| on_plan(pose, map, q));
-                // With an outline in its colour: no gaps between the boxes.
-                d.poly(&corners, true, THIN / 2.0, Ink::Color(COLOURS[band]), true);
-                k = last - row * g.nx + 1;
-            }
+        // Cut finer than the grid when the room was calculated: the bands follow the light.
+        for run in &c.bands {
+            let ([x0, z0], [x1, z1]) = (run.lo, run.hi);
+            let corners = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(|q| on_plan(pose, map, q));
+            // With an outline in its colour: no gaps between the boxes.
+            d.poly(&corners, true, THIN / 2.0, Ink::Color(COLOURS[usize::from(run.band)]), true);
         }
     }
     if show.isolines {
@@ -149,6 +135,34 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
             d.text(on_plan(pose, map, g.point(i)), &format!("{:.0}", value(i)), VALUE, Anchor::Center, VAnchor::Middle, ink);
         }
     }
+}
+
+/// A lit piece of a surface of a room in the plant, for a view in 3D.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Face {
+    /// Its corners in the plant (x, height, z), mm.
+    pub corners: [[f32; 3]; 4],
+    /// Into the room, length 1: the side the piece is seen from.
+    pub normal: [f32; 3],
+    /// The colour of its illuminance, as on the map and in the legend.
+    pub colour: [u8; 3],
+    /// Maintained illuminance, lx.
+    pub lux: f32,
+}
+
+/// The surfaces of a room piece by piece in the colours of their illuminance, the room
+/// standing in the plant by `pose`.
+pub fn faces(pose: &panel::SitePose, c: &Calculation) -> Vec<Face> {
+    // The calculation has x, z and the height in m; the plant x, the height and z in mm.
+    let at = |q: [f32; 3]| pose.apply([q[0] * 1000.0, q[2] * 1000.0, q[1] * 1000.0]);
+    let zero = at([0.0; 3]);
+    c.patches
+        .iter()
+        .map(|patch| {
+            let toward = at(patch.normal);
+            Face { corners: patch.corners.map(at), normal: [0, 1, 2].map(|k| (toward[k] - zero[k]) / 1000.0), colour: isolines::colour(f64::from(patch.lux)), lux: patch.lux }
+        })
+        .collect()
 }
 
 fn length(s: &[[f64; 2]; 2]) -> f64 {

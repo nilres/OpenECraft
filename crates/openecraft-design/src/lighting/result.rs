@@ -17,6 +17,17 @@ use super::Target;
 /// each round; the last one ends the calculation.
 pub const ROUNDS: [f64; 3] = [0.25, 0.05, 0.002];
 
+/// A piece of a surface of the room with its light.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Lit {
+    /// Its corners: x and z of the floor plan and the height, m.
+    pub corners: [[f32; 3]; 4],
+    /// Into the room, length 1.
+    pub normal: [f32; 3],
+    /// Maintained illuminance, lx.
+    pub lux: f32,
+}
+
 /// What a calculation of a room found.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Calculation {
@@ -34,6 +45,10 @@ pub struct Calculation {
     pub reflected: f64,
     /// Maintained illuminance of the ceiling, the walls and the floor on average, lx.
     pub surfaces: [f64; 3],
+    /// The surfaces of the room piece by piece: ceiling, floor, walls and inner walls.
+    pub patches: Vec<Lit>,
+    /// The working plane as bands of colour (see [`super::isolines::runs`]).
+    pub bands: Vec<super::isolines::Run>,
     /// Luminous flux of the luminaires, lm, and their power, W.
     pub flux: f64,
     pub power: f64,
@@ -104,7 +119,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
     let average = mean(&|i| values[i]);
     let minimum = on_plane.iter().map(|&i| values[i]).fold(f64::INFINITY, f64::min);
     let minimum = if minimum.is_finite() { minimum } else { 0.0 };
-    Calculation {
+    let mut c = Calculation {
         values: values.iter().map(|v| *v as f32).collect(),
         average,
         minimum,
@@ -112,6 +127,8 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         uniformity: if average > 0.0 { minimum / average } else { 0.0 },
         reflected: mean(&|i| reflected[i]) * scene.maintenance,
         surfaces: [Surface::Ceiling, Surface::Wall, Surface::Floor].map(|s| room.average(s) * scene.maintenance),
+        patches: room.lit(scene.maintenance),
+        bands: Vec::new(),
         flux: scene.lights.iter().map(|l| f64::from(l.light.flux())).sum(),
         power: scene.lights.iter().map(|l| l.power).sum(),
         area: scene.area(),
@@ -119,7 +136,9 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         dark: scene.dark,
         estimated: scene.lights.iter().any(|l| l.estimated),
         grid: grid.clone(),
-    }
+    };
+    c.bands = super::isolines::runs(&c);
+    c
 }
 
 #[cfg(test)]

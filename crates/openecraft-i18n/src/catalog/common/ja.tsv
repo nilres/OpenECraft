@@ -4,6 +4,7 @@
 (no structure)	(構造なし)
 (optional)	(省略可能)
 --json needs a JSON object	--json には JSON オブジェクトが必要です
+3D	3D
 3D model	3D モデル
 3D routing	3D 配線ルート
 3D view	3D ビュー

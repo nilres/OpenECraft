@@ -103,12 +103,17 @@ fn room_index(prj: &Project, id: u64) -> Option<usize> {
     prj.layout.enclosures.iter().position(|e| e.id == id && e.is_room())
 }
 
+/// The rooms the view shows that have a result, each with it.
+fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
+    st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, st.results.get(prj.layout.enclosures[ri].id)?))).collect()
+}
+
 /// The lighting view of the level chosen. Gives the message of a command that failed.
 pub fn lighting_view_pane(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
     st.refresh(session, ui.ctx());
     let prj: &Project = &session.prj;
     st.view.settle(prj);
-    let shown: Vec<(usize, Shown)> = plan::rooms_of(prj, st.view.level).into_iter().filter_map(|ri| Some((ri, st.results.get(prj.layout.enclosures[ri].id)?))).collect();
+    let shown = shown_rooms(prj, st);
     let maps: Vec<RoomMap> = shown.iter().map(|(ri, s)| RoomMap { room: *ri, result: &s.result, current: s.current }).collect();
     match st.view.show(ui, prj, &maps) {
         Some(Action::Move { item, x, z }) => run(session, plugins, "set_luminaire", json!({ "item": item, "x": number(x.round()), "z": number(z.round()) })).err(),
@@ -122,9 +127,17 @@ pub fn lighting_level_menu(prj: &Project, view: &mut LightingUi, ui: &mut egui::
     if levels.is_empty() {
         ui.label(tr("The project has no rooms"));
     }
+    let several = levels.len() > 1;
     for (id, name) in levels {
-        if ui.selectable_label(view.level == id, name).clicked() {
+        if ui.selectable_label(!view.all && view.level == id, name).clicked() {
             view.set_level(id);
+            ui.close();
+        }
+    }
+    if several {
+        ui.separator();
+        if ui.selectable_label(view.all, tr("All levels")).on_hover_text(tr("Shows the levels beside each other, in 3D as they stand")).clicked() {
+            view.set_all();
             ui.close();
         }
     }

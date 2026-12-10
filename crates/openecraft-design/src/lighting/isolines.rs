@@ -140,5 +140,56 @@ pub fn lines(c: &Calculation, level: f64) -> Vec<[V2; 2]> {
     out
 }
 
+/// About how many boxes the bands of a room are cut into at most, before neighbours of
+/// a band are joined.
+const BOXES: usize = 24_000;
+/// Most boxes along a side of the part of the plane a point stands for.
+const FINEST: usize = 6;
+
+/// A stretch of the working plane in one band, from `lo` to `hi` (x, z; m).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Run {
+    pub band: u8,
+    pub lo: V2,
+    pub hi: V2,
+}
+
+/// Into how many boxes along a side the part of the plane of a point is cut for the
+/// bands of a room with `points` points: finer in a small room.
+pub fn fineness(points: usize) -> usize {
+    ((BOXES as f64 / points.max(1) as f64).sqrt() as usize).clamp(1, FINEST)
+}
+
+/// The working plane as bands of colour: the part of the plane of each point in smaller
+/// boxes, each in the band of the value between the points at its middle, and the boxes
+/// of a row that follow in the same band as one. The bands follow the light, not the grid.
+pub fn runs(c: &Calculation) -> Vec<Run> {
+    let g = &c.grid;
+    let fine = fineness(g.points().len());
+    let (lo, small) = ([g.origin[0] - g.step[0] / 2.0, g.origin[1] - g.step[1] / 2.0], [g.step[0] / fine as f64, g.step[1] / fine as f64]);
+    let mut out = Vec::new();
+    for row in 0..g.nz * fine {
+        let (z0, z1) = (lo[1] + row as f64 * small[1], lo[1] + (row + 1) as f64 * small[1]);
+        let band_at = |col: usize| {
+            let middle = [lo[0] + (col as f64 + 0.5) * small[0], (z0 + z1) / 2.0];
+            g.inside[row / fine * g.nx + col / fine].then(|| value_at(c, middle)).flatten().map(band)
+        };
+        let mut k = 0;
+        while k < g.nx * fine {
+            let Some(band) = band_at(k) else {
+                k += 1;
+                continue;
+            };
+            let first = k;
+            k += 1;
+            while k < g.nx * fine && band_at(k) == Some(band) {
+                k += 1;
+            }
+            out.push(Run { band: band as u8, lo: [lo[0] + first as f64 * small[0], z0], hi: [lo[0] + k as f64 * small[0], z1] });
+        }
+    }
+    out
+}
+
 #[cfg(test)]
 mod tests;

@@ -401,6 +401,14 @@ impl Radiosity {
         })
     }
 
+    /// The patches with their illuminance so far times `maintenance`, the light still
+    /// to come spread over all of them.
+    pub fn lit(&self, maintenance: f64) -> Vec<super::result::Lit> {
+        let ambient = self.ambient();
+        let narrow = |v: V3| v.map(|k| k as f32);
+        self.patches.iter().zip(&self.received).map(|(p, e)| super::result::Lit { corners: p.corners.map(narrow), normal: narrow(p.normal), lux: ((e + ambient) * maintenance) as f32 }).collect()
+    }
+
     /// The illuminance of a kind of surface on average, lx as new: what its patches
     /// received and the light still to come.
     pub fn average(&self, surface: Surface) -> f64 {

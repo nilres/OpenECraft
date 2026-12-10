@@ -741,7 +741,7 @@ pub(super) fn pick_face(scene: &Scene3d, camera: &Camera, rect: Rect, ptr: Pos2)
 }
 
 /// Where the ray meets a face seen from the front.
-fn ray_face(eye: V3, dir: V3, f: &super::scene3d::SceneFace) -> Option<f32> {
+pub(super) fn ray_face(eye: V3, dir: V3, f: &super::scene3d::SceneFace) -> Option<f32> {
     if dot(f.normal, sub(eye, f.pts[0])) <= 0.0 {
         return None;
     }
@@ -1053,7 +1053,7 @@ pub(super) fn project(scene: &Scene3d, camera: &Camera, rect: Rect, opacity: f32
 }
 
 /// Paints the projected primitives in their order.
-fn paint(painter: &egui::Painter, prims: &[Prim]) {
+pub(super) fn paint(painter: &egui::Painter, prims: &[Prim]) {
     // Mesh triangles in a row go into one mesh: without feathering they show no seams.
     let mut mesh = egui::Mesh::default();
     let flush = |mesh: &mut egui::Mesh| {

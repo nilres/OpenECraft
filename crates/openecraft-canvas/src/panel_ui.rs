@@ -29,6 +29,7 @@ use view3d::default_cam;
 
 mod accessory_drop;
 mod cross;
+pub(crate) mod faces3d;
 mod gpu3d;
 mod grips_ui;
 mod nav3d;

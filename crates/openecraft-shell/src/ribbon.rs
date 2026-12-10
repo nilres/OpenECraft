@@ -339,7 +339,7 @@ pub static TABS: &[Tab] = &[
         context: true,
         groups: &[
             g("calculation", tr_const!("Calculation"), &[L(C::LightingCalculate)]),
-            g("view", tr_const!("View"), &[L(C::LightingLevel), S(C::LightingFit)]),
+            g("view", tr_const!("View"), &[L(C::LightingLevel), S(C::LightingFit), S(C::Lighting3d)]),
             g("show", tr_const!("Show"), &[S(C::LightingColours), S(C::LightingIsolines), S(C::LightingValues)]).icon(openecraft_ui::icons::Icon::Eye),
             g("panes", tr_const!("Panes"), &[S(C::LightingView), S(C::LightingPane), S(C::LightingResults)]),
         ],

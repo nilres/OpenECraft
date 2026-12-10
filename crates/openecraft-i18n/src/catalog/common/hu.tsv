@@ -5,6 +5,7 @@
 (optional)	(nem kötelező)
 --json needs a JSON object	A --json JSON-objektumot vár
 2D view	2D nézet
+3D	3D
 3D model	3D-modell
 3D routing	3D nyomvonalvezetés
 3D view	3D nézet

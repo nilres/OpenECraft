@@ -169,6 +169,7 @@ impl App {
             Cmd::WorkspaceSimulation => self.workspace == Workspace::Simulation,
             Cmd::WorkspaceLighting => self.workspace == Workspace::Lighting,
             Cmd::LightingCalculate => self.lighting.calculating(),
+            Cmd::Lighting3d => self.lighting.view.space,
             Cmd::LightingColours => self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines,
             Cmd::LightingValues => self.lighting.view.show.values,
@@ -787,6 +788,7 @@ impl App {
             // ------------------------------------------------------------ lighting
             Cmd::LightingCalculate => self.lighting.toggle_calculation(),
             Cmd::LightingFit => self.lighting.view.fit_pending = true,
+            Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
             Cmd::LightingValues => self.lighting.view.show.values = !self.lighting.view.show.values,

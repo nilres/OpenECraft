@@ -107,8 +107,20 @@ fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let ink_at = |x: f32, y: f32| boxes.iter().find(|(_, q)| x >= q[0].x && x <= q[1].x && y >= q[0].y && y <= q[2].y).map(|b| b.0);
     assert_eq!(ink_at(x0 + 15.0, y0 + 10.0), Some(Ink::Color(isolines::colour(c.maximum))));
     assert_eq!(ink_at(x0 + 0.5, y0 + 0.5), Some(Ink::Color(isolines::colour(c.minimum))));
-    // Fewer boxes than points: neighbours of a band are one box.
-    assert!(boxes.len() < 35);
+    // The part of a point is cut into 6 × 6 boxes in this room, and neighbours of a band
+    // are one box: far fewer boxes than pieces.
+    assert!(boxes.len() < 35 * 36 / 4, "{}", boxes.len());
+    // Between two points the band follows the value between them, not the nearer point.
+    let g = &c.grid;
+    let pair = g.points().into_iter().find(|&i| (i + 1) % g.nx != 0 && isolines::band(f64::from(c.values[i])) != isolines::band(f64::from(c.values[i + 1]))).unwrap();
+    let (a, b) = (g.point(pair), g.point(pair + 1));
+    // The middle of a box: the fifth of the six along x of the first point, the fourth along z.
+    let between = [a[0] + (b[0] - a[0]) * (4.5 / 6.0 - 0.5), a[1] + g.step[1] * (3.5 / 6.0 - 0.5)];
+    let want = isolines::colour(isolines::value_at(&c, between).unwrap());
+    assert!(isolines::value_at(&c, between).unwrap() != f64::from(c.values[pair]));
+    let on_plan = |q: [f64; 2]| (10.0 + t + q[0] as f32 * 10.0, 10.0 + t + q[1] as f32 * 10.0);
+    let (x, y) = on_plan(between);
+    assert_eq!(ink_at(x, y), Some(Ink::Color(want)));
     // Without colours nothing is filled in a colour of the scale.
     assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false }, true, None)).is_empty());
 }
@@ -177,4 +189,30 @@ fn the_legend_names_every_limit() {
     assert!(rec.texts.iter().any(|t| t.1 == "lx"));
     let inside = |q: &P| q.x >= 100.0 && q.x <= 100.0 + w && q.y >= 50.0 && q.y <= 50.0 + h;
     assert!(bands.iter().all(|b| b.1.iter().all(inside)) && rec.texts.iter().all(|t| inside(&t.0)));
+}
+
+#[test]
+fn the_surfaces_stand_in_the_plant_in_the_colours_of_their_light() {
+    let (prj, ri, _) = project();
+    let c = lighting::calculate(&prj, ri).unwrap();
+    let pose = panel::site_poses(&prj)[ri];
+    let all = faces(&pose, &c);
+    assert_eq!(all.len(), c.patches.len());
+    let middle = pose.apply([2000.0, 1400.0, 1500.0]);
+    for (f, patch) in all.iter().zip(&c.patches) {
+        // The colour of a piece is that of its value on the scale of the map.
+        assert_eq!((f.colour, f.lux), (isolines::colour(f64::from(patch.lux)), patch.lux));
+        // It faces the middle of the room, and its corners lie in the room's box.
+        let centre = [0, 1, 2].map(|k| f.corners.iter().map(|q| q[k]).sum::<f32>() / 4.0);
+        let toward: f32 = (0..3).map(|k| (middle[k] - centre[k]) * f.normal[k]).sum();
+        assert!(toward > 0.0 && (f.normal.iter().map(|v| v * v).sum::<f32>() - 1.0).abs() < 1e-3, "{f:?}");
+        for q in f.corners {
+            let local = pose.local(q);
+            assert!(local[0] > -1.0 && local[0] < 4001.0 && local[1] > -1.0 && local[1] < 2801.0 && local[2] > -1.0 && local[2] < 3001.0, "{local:?}");
+        }
+    }
+    // The floor under the luminaire is brighter than the ceiling, and so is its colour.
+    let lux_of = |up: f32| all.iter().filter(|f| (f.normal[1] - up).abs() < 0.1).map(|f| f.lux).fold(0.0, f32::max);
+    assert!(lux_of(1.0) > lux_of(-1.0) && lux_of(-1.0) > 0.0);
+    assert!(isolines::band(f64::from(lux_of(1.0))) > isolines::band(f64::from(lux_of(-1.0))));
 }

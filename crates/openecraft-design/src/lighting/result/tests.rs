@@ -27,6 +27,19 @@ fn the_surfaces_of_the_room_get_the_flux_and_what_they_reflect() {
     // The reflected light on the working plane is near its mean of the room, Φ / A.
     let mean = 2000.0 / (2.0 * 12.0 + 14.0 * 2.8);
     assert!(c.reflected > 0.6 * mean && c.reflected < 1.4 * mean, "{} of {mean}", c.reflected);
+    // Piece by piece the surfaces carry the same light: the ceiling, the floor, the walls.
+    assert_eq!(c.patches.len(), crate::lighting::indirect::patches(&scene).len());
+    let area = |p: &Lit| {
+        let side = |a: usize, b: usize| (0..3).map(|k| f64::from(p.corners[b][k] - p.corners[a][k]).powi(2)).sum::<f64>().sqrt();
+        side(0, 1) * side(0, 3)
+    };
+    let on = |facing: fn(&Lit) -> bool| {
+        let of: Vec<&Lit> = c.patches.iter().filter(|p| facing(p)).collect();
+        of.iter().map(|p| area(p) * f64::from(p.lux)).sum::<f64>() / of.iter().map(|p| area(p)).sum::<f64>()
+    };
+    assert!((on(|p| p.normal[2] < -0.5) - c.surfaces[0]).abs() < 0.01 * c.surfaces[0]);
+    assert!((on(|p| p.normal[2].abs() < 0.5) - c.surfaces[1]).abs() < 0.01 * c.surfaces[1]);
+    assert!((on(|p| p.normal[2] > 0.5) - c.surfaces[2]).abs() < 0.01 * c.surfaces[2]);
     // Black surfaces give nothing back.
     scene.reflectances = [0.0; 3];
     let dark = calculate(&scene);

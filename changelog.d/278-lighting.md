@@ -28,3 +28,10 @@
   holds the use, the required values and the reflectances of the room picked or the
   place, suspension and turn of the luminaire; *Lighting results* lists the rooms with
   what is required and reached. `set_luminaire` also moves a luminaire (`x`, `z`).
+- **Lighting, all levels and 3D:** *Lighting › Level › All levels* shows the levels of
+  the project beside each other, each under its name. *Lighting › 3D* shows the rooms
+  in 3D with the illuminance of their ceilings, walls and floors in the colours of the
+  same legend; the view orbits, pans and zooms like the layout space, a click picks a
+  room or a luminaire and the pointer reads the surface under it. The bands of colour
+  on the map follow the light between the points of the calculation instead of the
+  squares around them.

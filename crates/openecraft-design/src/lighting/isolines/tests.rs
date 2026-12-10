@@ -4,7 +4,7 @@ use super::*;
 fn result(nx: usize, nz: usize, values: &[f32]) -> Calculation {
     let grid = Grid { origin: [0.0, 0.0], step: [1.0, 1.0], nx, nz, inside: vec![true; nx * nz] };
     let (lo, hi) = values.iter().fold((f64::INFINITY, 0.0f64), |(lo, hi), v| (lo.min(f64::from(*v)), hi.max(f64::from(*v))));
-    Calculation { grid, values: values.to_vec(), average: 0.0, minimum: lo, maximum: hi, uniformity: 0.0, reflected: 0.0, surfaces: [0.0; 3], flux: 0.0, power: 0.0, area: 0.0, lights: 0, dark: 0, estimated: false }
+    Calculation { grid, values: values.to_vec(), average: 0.0, minimum: lo, maximum: hi, uniformity: 0.0, reflected: 0.0, surfaces: [0.0; 3], patches: Vec::new(), bands: Vec::new(), flux: 0.0, power: 0.0, area: 0.0, lights: 0, dark: 0, estimated: false }
 }
 
 fn near(a: V2, b: V2) -> bool {
@@ -88,4 +88,32 @@ fn the_value_at_a_point_lies_between_the_points_around_it() {
     assert_eq!(value_at(&c, [1.2, 0.2]), Some(100.0));
     assert_eq!(value_at(&c, [1.9, 0.9]), None);
     assert_eq!(c.grid.cell(4), [[0.5, 0.5], [1.5, 1.5]]);
+}
+
+#[test]
+fn the_plane_is_cut_into_runs_of_a_band() {
+    assert_eq!((fineness(6), fineness(35), fineness(4000), fineness(40_000)), (6, 6, 2, 1));
+    // Rising along x from 3 to 203 lx over two metres: no middle of a box lies on a limit.
+    let mut c = result(3, 2, &[3.0, 103.0, 203.0, 3.0, 103.0, 203.0]);
+    let all = runs(&c);
+    // They cover the parts of the plane of the points once: 3 × 2 m.
+    let area = |of: &[Run]| of.iter().map(|r| (r.hi[0] - r.lo[0]) * (r.hi[1] - r.lo[1])).sum::<f64>();
+    assert!((area(&all) - 6.0).abs() < 1e-9);
+    // A run has the band of the value at the middle of its first and of its last box.
+    let small = 1.0 / 6.0;
+    for r in &all {
+        let z = (r.lo[1] + r.hi[1]) / 2.0;
+        assert!((r.hi[1] - r.lo[1] - small).abs() < 1e-9);
+        for x in [r.lo[0] + small / 2.0, r.hi[0] - small / 2.0] {
+            assert_eq!(band(value_at(&c, [x, z]).unwrap()), usize::from(r.band), "{r:?}");
+        }
+    }
+    // 100 lx is reached at x = 0.97: a band ends at the next edge of a box, x = 1, not at
+    // the edge of the square of a point (0.5 or 1.5).
+    assert!(all.iter().any(|r| (r.hi[0] - 1.0).abs() < 1e-9) && all.iter().any(|r| (r.lo[0] - 1.0).abs() < 1e-9));
+    // Neighbours of a band are one run: far fewer runs than boxes.
+    assert!(all.len() < 12 * 12, "{}", all.len());
+    // A point outside the room has no part of the plane.
+    c.grid.inside[0] = false;
+    assert!((area(&runs(&c)) - 5.0).abs() < 1e-9);
 }

@@ -384,6 +384,21 @@ colours (results of commit 6), with the same legend. First: whether the scene an
 serve a second view; if not, the 3D part moves behind commit 10 and this commit keeps the levels. Tests: the
 colours of a surface follow its values, the legend is the same in 2D and 3D.
 
+**As built.** They serve: a scene of nothing but faces is drawn by both renderers of the layout space (the
+graphics card and the processor) in the colours given, since neither shades a face by its normal.
+`panel_ui::faces3d` is the way in for another view (`Faces`, `Space`: fit, orbit, pan, zoom by the gestures
+of the layout space, the face under the pointer); the scene, the camera and the renderers stay private to
+`panel_ui`. A result carries the pieces of the surfaces (`Calculation::patches`: corners, normal into the
+room, maintained illuminance; the patches of the radiosity, up to 2,400 a room),
+`render::lighting_plan::faces` puts them into the plant in the colour of their band, and the view makes its
+scene again only when a value or a place changed. A face is seen from the room only, so the walls towards
+the eye and the ceiling from above are open. Luminaires are dots; they are picked, not moved, in 3D.
+*Level › All levels* lays the levels out from the left to the right under their names (from above), or shows
+them as they stand (3D). The bands of the map are now cut finer than the grid (up to 6 × 6 boxes per point,
+about 24,000 boxes a room at most before neighbours of a band are joined), each in the band of the value
+between the points at its middle. **Not done**: a piece of a surface has one colour, without a blend
+towards its neighbours; the patches are 0.25 to 0.5 m, in a hall larger.
+
 #### Commit 8: Estimate and arrange
 `estimate_luminaires` and `arrange_luminaires` (a regular field for a required illuminance, written as items),
 the Arrange button. Test: the arranged room reaches its requirement in the calculation.

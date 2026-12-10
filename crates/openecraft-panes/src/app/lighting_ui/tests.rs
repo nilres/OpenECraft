@@ -161,3 +161,29 @@ fn stopping_and_starting_the_calculation() {
     st.clear();
     assert!(st.results.get(id).is_none() && st.view.show.values && st.view.fit_pending);
 }
+
+#[test]
+fn the_view_gets_the_results_of_all_levels_it_shows() {
+    let (s, id, _) = session();
+    // A second room, on a level of a building.
+    let mut prj: Project = s.prj.clone();
+    panel::buildings::add_building(&mut prj, "B1").unwrap();
+    let level = prj.layout.buildings[0].levels[0].id;
+    let mut room = panel::new_room(&mut prj, "+R2", 5000.0, 3000.0, 2800.0);
+    room.level = level;
+    let second = room.id;
+    prj.layout.enclosures.push(room);
+    let mut s = Session::new(prj, None);
+    let ctx = egui::Context::default();
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    settle(&ctx, &mut s, &mut st, second);
+    let ids = |st: &LightingPanes| shown_rooms(&s.prj, st).iter().map(|(ri, _)| s.prj.layout.enclosures[*ri].id).collect::<Vec<u64>>();
+    assert_eq!(ids(&st), vec![id]);
+    st.view.set_all();
+    let mut all = ids(&st);
+    all.sort_unstable();
+    assert_eq!(all, { let mut both = vec![id, second]; both.sort_unstable(); both });
+    st.view.set_level(level);
+    assert_eq!(ids(&st), vec![second]);
+}

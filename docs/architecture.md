@@ -350,7 +350,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown
   as the earlier one while a room is calculated again, then round by round as the job gives its partial
   results (`Ctx::partial`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
-  view (`LightingUi`: pan, zoom, pick, drag a luminaire, the value under the pointer), which writes nothing
+  view (`LightingUi`: pan, zoom, pick, drag a luminaire, the value under the pointer; all levels beside each
+  other; the rooms in 3D with the pieces of their surfaces, `Calculation::patches`, as coloured faces on the
+  scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing
   and reports what was asked for. `crates/openecraft-panes/src/app/lighting_ui.rs` joins them in the panes of
   the Lighting workspace: they take the session and `LightingPanes`, and write with the commands of the
   plugin `lighting` (`set_luminaire`, `set_room_lighting`).
