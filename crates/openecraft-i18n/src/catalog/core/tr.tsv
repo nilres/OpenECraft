@@ -1940,6 +1940,7 @@ The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Çok katlı klemenslerin katları: aynı numaralı klemensler sıralarına göre katlara yerleştirildi
 The library holds {} macros; name one	Kütüphanede {} makro var; birinin adını verin
+The lock {} was left by a program that stopped and was taken over	Durmuş bir programın bıraktığı {} kilidi devralındı
 The loop does not end within a cycle	Döngü bir çevrim içinde sonlanmıyor
 The macro box has no items left	Makro kutusunda hiç öğe kalmadı
 The netlist has no component {} with connected pins	Net listesinde pinleri bağlı bir {} bileşeni yok

@@ -11,6 +11,7 @@ use openecraft_core::engine::{self, Op};
 use openecraft_core::history::History;
 use openecraft_core::model::{Project, FORMAT};
 use openecraft_core::working_copy;
+use openecraft_core::store::history::Writer;
 use openecraft_core::store::{layout, split_folder as folder, Loaded, ProjectFolderStore, ProjectStore, Saved};
 use openecraft_i18n::{tr, tr_fmt};
 use openecraft_core::store::parts_index::PartsIndex;
@@ -87,6 +88,9 @@ pub struct Session {
     /// The search index of the parts of the project folder as last read, by the manifest
     /// ([`Session::search_local`]); none inside: the folder cannot hold one.
     parts_index: RefCell<Option<(PathBuf, Option<PartsIndex>)>>,
+    /// The revision lines of the library items the writes of the project folder make
+    /// (`store::history`): one segment per working copy, day and branch.
+    pub writer: Writer,
 }
 
 impl Session {
@@ -116,6 +120,7 @@ impl Session {
             origin: openecraft_core::engine::Origin::Cli,
             simulation: None,
             parts_index: RefCell::new(None),
+            writer: Writer::cli(),
         }
     }
 
@@ -221,6 +226,10 @@ impl Session {
                 h.replace(&prj, "replace_project");
             }
             None => self.history = Some(History::new(&prj)),
+        }
+        // Another project: a writer of its own (the lines of the one before are written as it goes).
+        if path != self.path {
+            self.writer = Writer::cli();
         }
         self.saved = path.is_some().then(|| prj.clone());
         self.path = path;
@@ -331,7 +340,9 @@ impl Session {
         if layout::is_manifest(&path) {
             // A new manifest makes a folder of its own: `create` refuses one with other files in it.
             let (path, saved) = if path.is_file() {
-                let saved = ProjectFolderStore::save_to(&path, prj)?;
+                self.writer.set_origin(self.origin);
+                self.writer.command = "save_project".into();
+                let saved = ProjectFolderStore::save_to(&path, prj, Some(&mut self.writer))?;
                 (path, saved)
             } else {
                 let path = layout::place(&path);
@@ -410,10 +421,17 @@ impl Session {
         if let Some((_, true)) = self.working {
             base.clients.0.retain(|c| c.number != prj.client);
         }
+        // The line names the command of the last step.
+        self.writer.set_origin(self.origin);
+        self.writer.command = self.history.as_ref().and_then(|h| h.log().entries().last()).map(|e| e.txn.command.clone()).unwrap_or_default();
+        self.writer.client = prj.client;
+        let writer = &mut self.writer;
         let done = ProjectFolderStore::open(&path).and_then(|mut store| {
             let stale = !checked && store.pages_stale(&base)?;
             let changes = store.changes(Some(&base), prj, stale)?;
-            store.commit(&changes)
+            let saved = store.commit_with(&changes, Some(writer))?;
+            // Files another program changed: an error, as a commit of the trait gives it.
+            if saved.foreign > 0 { Err(String::new()) } else { Ok(saved) }
         });
         // An error also covers files another program changed (kept as they are): a full save by `write_back` reads them in.
         if done.is_ok() {

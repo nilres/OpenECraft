@@ -1942,6 +1942,7 @@ The last page cannot be deleted	De laatste pagina kan niet worden verwijderd
 The letter code scheme needs a name	Het lettercodeschema heeft een naam nodig
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	De niveaus van etageklemmen: klemmen met hetzelfde nummer zijn in hun volgorde op niveaus gezet
 The library holds {} macros; name one	De bibliotheek bevat {} macro's; geef er één op
+The lock {} was left by a program that stopped and was taken over	De vergrendeling {} is achtergelaten door een gestopt programma en overgenomen
 The loop does not end within a cycle	De lus eindigt niet binnen één cyclus
 The macro box has no items left	Het macrokader heeft geen elementen meer
 The netlist has no component {} with connected pins	De netlijst heeft geen component {} met aangesloten pennen

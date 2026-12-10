@@ -1941,6 +1941,7 @@ The last page cannot be deleted	Den sidste side kan ikke slettes
 The letter code scheme needs a name	Skemaet for bogstavkoder skal have et navn
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Etagerne i etageklemmer: klemmer med samme nummer er lagt på etager i deres rækkefølge
 The library holds {} macros; name one	Biblioteket indeholder {} makroer; angiv en
+The lock {} was left by a program that stopped and was taken over	Låsen {} blev efterladt af et program, der stoppede, og er overtaget
 The loop does not end within a cycle	Løkken slutter ikke inden for en cyklus
 The macro box has no items left	Makroboksen har ikke flere elementer
 The netlist has no component {} with connected pins	Netlisten har ingen komponent {} med tilsluttede ben

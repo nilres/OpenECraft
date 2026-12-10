@@ -26,7 +26,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     let prj = demo_project();
 
     let file = dir.join("demo.oec").display().to_string();
-    assert_eq!(write_project(&io, &file, &prj, &mut None), Ok(0));
+    assert_eq!(write_project(&io, &file, &prj, &mut None, None), Ok(0));
     let bytes = std::fs::read(&file).unwrap();
     let (back, _, archive) = read_project(&file, &bytes).unwrap();
     assert!(back == prj && !archive);
@@ -34,7 +34,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     // A split project is read from the folder of its index, whatever was loaded.
     let index = dir.join("split").join("demo.oecp").display().to_string();
     let mut tracked = None;
-    assert_eq!(write_project(&io, &index, &prj, &mut tracked), Ok(0));
+    assert_eq!(write_project(&io, &index, &prj, &mut tracked, None), Ok(0));
     assert!(dir.join("split").join("pages").is_dir() && tracked.is_some());
     // A file another program changed meanwhile is kept and counted.
     let page = dir.join("split").join("pages").join(format!("{}.json", prj.pages[0].id));
@@ -43,7 +43,7 @@ fn projects_are_read_and_written_by_the_kind_of_their_file() {
     std::fs::write(&page, &openecraft_core::storage::split(&theirs).unwrap()[&format!("pages/{}.json", prj.pages[0].id)]).unwrap();
     let mut ours = prj.clone();
     ours.info.name = "Ours".into();
-    assert_eq!(write_project(&io, &index, &ours, &mut tracked), Ok(1));
+    assert_eq!(write_project(&io, &index, &ours, &mut tracked, None), Ok(1));
     let merged = folder::open(Path::new(&index)).unwrap().0;
     assert_eq!((merged.info.name.as_str(), merged.pages[0].description.as_str()), ("Ours", "Theirs"));
     let prj = merged;
@@ -120,7 +120,7 @@ fn project_folders_are_opened_and_saved_through_their_manifest() {
     // Saving writes the folder, never the project over the manifest.
     let mut ours = prj.clone();
     ours.info.name = "Ours".into();
-    assert_eq!(write_project(&io, &name, &ours, &mut None), Ok(0));
+    assert_eq!(write_project(&io, &name, &ours, &mut None, None), Ok(0));
     assert!(ProjectFolder::open(&manifest).is_ok() && folder.load().unwrap().project.info.name == "Ours");
 }
 
@@ -238,7 +238,7 @@ fn a_save_over_a_project_file_of_a_newer_format_is_refused() {
     let file = dir.join("plant.oec");
     let newer = demo_project().to_json().replacen(&format!("\"format\": {FORMAT},"), &format!("\"format\": {},", NEWEST_FORMAT + 1), 1);
     std::fs::write(&file, &newer).unwrap();
-    let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None).unwrap_err();
+    let err = write_project(&FileIo::default(), &file.display().to_string(), &demo_project(), &mut None, None).unwrap_err();
     assert!(err.contains("newer version"), "{err}");
     assert_eq!(std::fs::read_to_string(&file).unwrap(), newer);
 }

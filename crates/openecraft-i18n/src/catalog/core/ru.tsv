@@ -1941,6 +1941,7 @@ The last page cannot be deleted	Последний лист нельзя уда�
 The letter code scheme needs a name	Системе буквенных кодов нужно имя
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Уровни многоуровневых клемм: клеммы с одинаковым номером размещены по уровням в их порядке
 The library holds {} macros; name one	Макросов в библиотеке: {}; укажите один из них
+The lock {} was left by a program that stopped and was taken over	Блокировка {}, оставленная остановленной программой, была перехвачена
 The loop does not end within a cycle	Оператор цикла не завершается за один цикл ПЛК
 The macro box has no items left	В рамке макроса не осталось элементов
 The netlist has no component {} with connected pins	В списке цепей нет компонента {} с подключёнными контактами

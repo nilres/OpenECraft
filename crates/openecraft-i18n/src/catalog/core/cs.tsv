@@ -1941,6 +1941,7 @@ The last page cannot be deleted	Poslední stránku nelze odstranit
 The letter code scheme needs a name	Systém písmenných kódů potřebuje název
 The levels of multi-level terminals: terminals with the same number were put on levels in their order	Patra vícepatrových svorek: svorky se stejným číslem byly umístěny do pater v jejich pořadí
 The library holds {} macros; name one	Počet maker v knihovně: {}; zadejte název jednoho z nich
+The lock {} was left by a program that stopped and was taken over	Zámek {} zanechaný zastaveným programem byl převzat
 The loop does not end within a cycle	Smyčka neskončí během jednoho cyklu
 The macro box has no items left	V rámečku makra nezůstaly žádné prvky
 The netlist has no component {} with connected pins	Seznam sítí neobsahuje součástku {} s připojenými piny

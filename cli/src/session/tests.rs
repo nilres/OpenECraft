@@ -308,3 +308,38 @@ fn the_project_option_reads_an_older_format_but_does_not_write_it() {
     assert_eq!(std::fs::read_to_string(&file).unwrap(), old);
     assert!(!dir.join("old.oec.format0.bak").exists());
 }
+
+#[test]
+fn a_command_on_a_project_folder_writes_a_revision_line_of_the_library_items_it_changed() {
+    let dir = temp_dir("session-history");
+    let mut prj = openecraft_core::sample::demo_project();
+    prj.symbols.push(openecraft_core::model::symlib::UserSymbol { key: "user:x".into(), name: "X".into(), ..Default::default() });
+    ProjectFolder::create(&dir.join("plant"), &prj).unwrap();
+    let file = std::fs::read_dir(dir.join("plant")).unwrap().flatten().map(|e| e.path()).find(|p| layout::is_manifest(p)).unwrap();
+    let lines = || -> Vec<(String, openecraft_core::store::history::Line)> {
+        let mut found = Vec::new();
+        for client in std::fs::read_dir(dir.join("plant/history")).into_iter().flatten().flatten() {
+            for segment in std::fs::read_dir(client.path()).unwrap().flatten() {
+                for text in std::fs::read_to_string(segment.path()).unwrap().lines() {
+                    found.push((segment.file_name().to_string_lossy().into_owned(), serde_json::from_str(text).unwrap()));
+                }
+            }
+        }
+        found.sort_by_key(|(_, l): &(String, openecraft_core::store::history::Line)| l.seq);
+        found
+    };
+    let mut s = session();
+    s.open(file.to_str().unwrap()).unwrap();
+    for (origin, name) in [(openecraft_core::engine::Origin::Cli, "X 1"), (openecraft_core::engine::Origin::Mcp, "X 2")] {
+        s.origin = origin;
+        s.edit("rename_symbol", |p| p.symbols.iter_mut().find(|u| u.key == "user:x").unwrap().name = name.into()).unwrap();
+        s.commit();
+        assert!(!s.unsaved());
+    }
+    let found = lines();
+    assert_eq!(found.iter().map(|(_, l)| (l.front_end.as_str(), l.command.as_str())).collect::<Vec<_>>(), [("cli", "rename_symbol"), ("mcp", "rename_symbol")]);
+    // The lines of one working copy and day outside git go to one segment.
+    assert_eq!(found[0].0, found[1].0);
+    assert!(found[0].0.ends_with("-cli.jsonl"), "{}", found[0].0);
+    assert_eq!(found[0].1.library[0].hash.as_deref(), found[1].1.library[0].prev.first().map(String::as_str));
+}
