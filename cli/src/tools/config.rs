@@ -34,7 +34,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "set_setting_level",
-        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins"),
+        help: tr_const!("Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer"),
         params: &[
             param("key", Kind::Str, tr_const!("Key of the setting, e.g. project.warn_moved or warn_moved")),
             param("value", Kind::Str, tr_const!("The value; empty removes the value of the level")),
@@ -80,7 +80,7 @@ pub static TOOLS: &[Tool] = &[
             optional("ids", Kind::Ids, tr_const!("Item ids (default: the whole page as a page macro)")),
             param("name", Kind::Str, tr_const!("Macro name")),
             optional("variant", Kind::Str, tr_const!("Variant (default A): another variant of a macro of this name")),
-            optional("category", Kind::Str, tr_const!("Category, e.g. Motors")),
+            optional("category", Kind::Str, tr_const!("Category; \" / \" separates its levels, e.g. Motors / Star-delta")),
             optional("description", Kind::Str, tr_const!("Description (page macros: default the page description)")),
         ],
         needs_project: true,
@@ -88,7 +88,7 @@ pub static TOOLS: &[Tool] = &[
     },
     Tool {
         name: "list_macros",
-        help: tr_const!("Lists the macros of a macro library file with their kind, variants and placeholders"),
+        help: tr_const!("Lists the macros of a macro library file with their item number, kind, variants and placeholders"),
         params: &[param("macros", Kind::Str, tr_const!("Macro library file (JSON, exported by the editor)"))],
         needs_project: false,
         run: list_macros,
@@ -243,6 +243,7 @@ fn list_macros(_: &mut Session, a: &Args) -> Result<Value, String> {
             json!({
                 "name": m.name,
                 "category": m.category,
+                "number": openecraft_core::item_numbers::macro_number(&m.category, &m.name).map(|n| n.to_string()),
                 "description": m.description,
                 "kind": kind_name(m),
                 "variants": m.variant_names(),

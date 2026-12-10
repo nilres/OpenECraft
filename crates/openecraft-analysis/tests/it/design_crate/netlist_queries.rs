@@ -22,7 +22,7 @@ use openecraft_core::geom::p;
 fn queried(q: &mut NetQueries, prj: &Project) -> (Netlist, Netlist, Vec<Connection>) {
     q.sync(prj);
     let (nl, open) = q.netlists(prj);
-    let conns = q.connections(prj, &nl, &open);
+    let conns = Vec::clone(&q.connections(prj, &nl, &open));
     (nl, open, conns)
 }
 
@@ -223,4 +223,78 @@ fn bench_edit_against_the_legacy_build() {
     let t = Instant::now();
     legacy(&prj);
     println!("legacy, any edit (no warm scans): {:?}", t.elapsed());
+}
+
+/// What a database that saw only `prj` holds.
+fn fresh_entries(prj: &Project) -> (usize, usize) {
+    let mut q = NetQueries::default();
+    queried(&mut q, prj);
+    q.entries()
+}
+
+#[test]
+fn removed_pages_take_their_inputs_and_results_along() {
+    let mut prj = openecraft_core::sample::bench_project(40, 1);
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let before = q.entries();
+    prj.pages.drain(5..25);
+    assert_same(&prj, &mut q, "removed");
+    assert!(q.entries().0 < before.0 && q.entries().1 < before.1);
+    assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+#[test]
+fn a_page_that_comes_back_under_its_key_is_scanned_from_its_new_content() {
+    let mut prj = openecraft_core::sample::demo_project();
+    let mut q = NetQueries::default();
+    assert_same(&prj, &mut q, "before");
+    let at = schematic(&prj);
+    let page = prj.pages.remove(at);
+    assert_same(&prj, &mut q, "removed");
+    // Another page's content under the removed page's id.
+    let other = prj.pages.iter().rposition(|p| p.kind == PageKind::Schematic && p.symbols.len() != page.symbols.len()).unwrap();
+    let mut back = prj.pages[other].clone();
+    back.id = page.id;
+    prj.pages.insert(at, back);
+    assert_same(&prj, &mut q, "back with other content");
+    assert_eq!(q.scanned(), 2);
+    assert_eq!(q.entries(), fresh_entries(&prj));
+}
+
+#[test]
+fn a_project_replaced_by_a_smaller_one_keeps_nothing_of_the_old_pages() {
+    let mut q = NetQueries::default();
+    assert_same(&openecraft_core::sample::bench_project(40, 1), &mut q, "large");
+    let small = openecraft_core::sample::bench_project(8, 2);
+    assert_same(&small, &mut q, "small");
+    assert_eq!(q.entries(), fresh_entries(&small));
+}
+
+/// Entries of the netlist and index databases before and after 500 of 2000 pages are
+/// removed: `cargo test -p openecraft-analysis --release --test it bench_evict -- --ignored --nocapture`
+#[test]
+#[ignore = "large project, run by hand in release"]
+fn bench_evict_removed_pages() {
+    let mut prj = openecraft_core::sample::bench_project(2000, 1);
+    let mut q = NetQueries::default();
+    let mut idx = openecraft_core::index::query::IndexDb::default();
+    queried(&mut q, &prj);
+    idx.build(&prj);
+    println!("2000 pages: netlist (inputs, results) {:?}, index {:?}", q.entries(), idx.entries());
+    prj.pages.drain(1000..1500);
+    let t = std::time::Instant::now();
+    q.sync(&prj);
+    println!("netlist sync (the eviction) after removing 500: {:?}", t.elapsed());
+    let t = std::time::Instant::now();
+    queried(&mut q, &prj);
+    println!("netlist queries after removing 500: {:?}", t.elapsed());
+    let t = std::time::Instant::now();
+    fresh_entries(&prj);
+    println!("netlist queries of a fresh database of 1500 pages: {:?}", t.elapsed());
+    let t = std::time::Instant::now();
+    idx.build(&prj);
+    println!("index build after removing 500: {:?}", t.elapsed());
+    println!("1500 pages: netlist {:?}, index {:?}", q.entries(), idx.entries());
+    assert_eq!(q.entries(), fresh_entries(&prj));
 }

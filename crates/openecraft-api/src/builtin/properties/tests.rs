@@ -17,6 +17,24 @@ fn cable_rename_is_available_through_the_registry_and_rejects_duplicates() {
 }
 
 #[test]
+fn cable_rename_by_id_reaches_the_second_of_two_cables_that_share_a_tag() {
+    use openecraft_core::model::Cable;
+    let mut s = new_session();
+    let prj = s.project_mut().unwrap();
+    prj.cables = vec![Cable { id: 10, tag: "-W1".into(), ..Default::default() }, Cable { id: 11, tag: "-W1".into(), ..Default::default() }];
+    let before = prj.clone();
+    // The id must carry the tag given.
+    for id in [12, 10] {
+        let tag = if id == 10 { "-W5" } else { "-W1" };
+        assert!(run(&mut s, "rename_cable", json!({"cable":tag,"tag":"-W2","id":id})).is_err());
+    }
+    assert_eq!(s.project_mut().unwrap(), &before);
+    run(&mut s, "rename_cable", json!({"cable":"-W1","tag":"-W2","id":11})).unwrap();
+    let tags: Vec<&str> = s.project_mut().unwrap().cables.iter().map(|c| c.tag.as_str()).collect();
+    assert_eq!(tags, ["-W1", "-W2"]);
+}
+
+#[test]
 fn live_function_references_are_read_only_and_queryable_through_the_registry() {
     let mut s = new_session();
     run(&mut s, "place_symbol", json!({"page":"1","symbol":"coil","tag":"-K1","x":40,"y":40})).unwrap();
@@ -678,4 +696,74 @@ fn protected_pages_functions_and_devices_refuse_changes_until_their_protection_i
     assert!(go(&mut work, &mut h, "delete_device", json!({"tag": tag})).is_err());
     assert_eq!(work, before);
     assert!(go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "source": "by_rule"})).is_err());
+}
+
+/// Roadmap 2.36: a value outside the bounds or not matching the pattern is refused, a
+/// locked property refuses every value and a read only one is only for the editor.
+#[test]
+fn values_out_of_bounds_or_not_matching_the_pattern_and_locked_properties_are_refused() {
+    let (mut s, _) = motor_session();
+    let set = |s: &mut Session, key: &str, v: &str| run(s, "set_properties", json!({ "object": "device:-M1", "values": { key: v } }));
+    run(&mut s, "define_property", json!({ "key": "user.factor", "name": "Factor", "class": "device", "type": "number", "bounds": "0..10" })).unwrap();
+    set(&mut s, "user.factor", "10").unwrap();
+    let err = set(&mut s, "user.factor", "10.5").unwrap_err();
+    assert!(err.contains("above the highest value 10"), "{err}");
+    assert!(set(&mut s, "user.factor", "-1").unwrap_err().contains("below the lowest value 0"));
+    assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.factor": "11" } })).is_err());
+    // A quantity is compared in SI: 2 kW is 2000 W.
+    run(&mut s, "define_property", json!({ "key": "user.load", "name": "Load", "class": "device", "type": "quantity", "unit_group": "power", "unit": "kW", "bounds": "..1500" })).unwrap();
+    set(&mut s, "user.load", "1.5").unwrap();
+    assert!(set(&mut s, "user.load", "2").is_err());
+    // The pattern matches the whole value.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "pattern": "[A-Z]{2}[0-9]+" })).unwrap();
+    set(&mut s, "user.code", "AB12").unwrap();
+    for bad in ["ab12", "AB12x", "xAB12"] {
+        assert!(set(&mut s, "user.code", bad).unwrap_err().contains("does not match the pattern"), "{bad}");
+    }
+    set(&mut s, "user.code", "").unwrap();
+    assert!(run(&mut s, "define_property", json!({ "key": "user.bad", "name": "Bad", "class": "device", "pattern": "(" })).is_err());
+    // Locked: nothing changes it; redefining without the parameter keeps the protection.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+    let before = s.project().unwrap().clone();
+    assert!(set(&mut s, "user.code", "CD34").unwrap_err().contains("is locked"));
+    assert!(run(&mut s, "set_project_defaults", json!({ "values": { "user.code": "CD34" } })).is_err());
+    assert_eq!(s.project().unwrap(), &before);
+    // Read only: the command line changes it, the editor shows it as not editable.
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "read_only" })).unwrap();
+    set(&mut s, "user.code", "CD34").unwrap();
+    let d = properties::def(s.project().unwrap(), "user.code").unwrap();
+    assert!(!d.editable());
+    assert!(run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "sealed" })).is_err());
+    // A default kept as it is must keep to bounds given later; the flag x is refused (its comment would reach the anchors).
+    run(&mut s, "define_property", json!({ "key": "user.limit", "name": "Limit", "class": "device", "type": "number", "default": "20" })).unwrap();
+    assert!(run(&mut s, "define_property", json!({ "key": "user.limit", "name": "Limit", "class": "device", "type": "number", "default": "20", "bounds": "0..10" })).is_err());
+    assert!(run(&mut s, "define_property", json!({ "key": "user.x", "name": "X", "class": "device", "pattern": "(?x)[A-Z]+ # code" })).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.x", "name": "X", "class": "device", "pattern": "(?i)[a-z]+" })).unwrap();
+    set(&mut s, "user.x", "Ab").unwrap();
+    // Function definitions keep to the limits and do not set a locked property.
+    let def = |d: Value| json!({ "key": "user.pump", "name": "Pump", "defaults": d });
+    assert!(run(&mut s, "define_function", def(json!({ "user.factor": "11" }))).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    assert!(openecraft_core::functions::define(&mut s.project().unwrap().clone(), FunctionDef { key: "user.pump".into(), name: "Pump".into(), defaults: [("user.code".to_string(), "AB1".to_string())].into(), ..Default::default() }).is_err());
+}
+
+/// Roadmap 2.36: a default kept as it is is no change, so a function definition stays
+/// changeable after its property was locked or bounded; the command line sees a read only
+/// property as editable, since it sets it.
+#[test]
+fn kept_defaults_of_locked_properties_and_read_only_properties_stay_changeable_outside_the_editor() {
+    let (mut s, _) = motor_session();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.size", "name": "Size", "class": "device", "type": "number" })).unwrap();
+    run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.code": "AB1", "user.size": "20" } })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    run(&mut s, "define_property", json!({ "key": "user.size", "name": "Size", "class": "device", "type": "number", "bounds": "0..10" })).unwrap();
+    run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "description": "Water" })).unwrap();
+    assert!(run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.code": "CD2" } })).unwrap_err().contains("is locked"));
+    assert!(run(&mut s, "define_function", json!({ "key": "user.pump", "name": "Pump", "defaults": { "user.size": "30" } })).is_err());
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "read_only" })).unwrap();
+    assert_eq!(property_row(&mut s, "device:-M1", "user.code")["editable"], true);
+    run(&mut s, "define_property", json!({ "key": "user.code", "name": "Code", "class": "device", "protection": "locked" })).unwrap();
+    assert_eq!(property_row(&mut s, "device:-M1", "user.code")["editable"], false);
 }

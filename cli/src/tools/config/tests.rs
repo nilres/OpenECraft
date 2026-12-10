@@ -129,6 +129,8 @@ fn macros_are_saved_listed_inserted_and_deleted_in_a_library_file() {
     let names: Vec<(&str, &str)> = list["macros"].as_array().unwrap().iter().map(|m| (m["name"].as_str().unwrap(), m["kind"].as_str().unwrap())).collect();
     assert_eq!(names, [("Feeder", "page"), ("Motor", "window")]);
     assert_eq!(list["macros"][1]["variants"], json!(["A", "B"]));
+    let numbers: Vec<&str> = list["macros"].as_array().unwrap().iter().map(|m| m["number"].as_str().unwrap()).collect();
+    assert_eq!(numbers, ["Feeder", "Motors.Motor"], "the category path, then the name");
 
     let placed = run(&mut s, "insert_library_macro", json!({ "macros": path, "page": page.name, "name": "Motor", "variant": "B", "x": 300, "y": 200 })).unwrap();
     assert_eq!(placed["ids"].as_array().unwrap().len(), 2);

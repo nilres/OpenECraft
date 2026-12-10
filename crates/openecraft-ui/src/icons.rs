@@ -69,6 +69,7 @@ pub enum Icon {
     Circle,
     Ellipse,
     Arc,
+    Sector,
     Polyline,
     Polygon,
     Image,
@@ -200,13 +201,13 @@ pub enum Icon {
 
 impl Icon {
     /// Every icon, for the tests.
-    pub const ALL: [Icon; 183] = [
+    pub const ALL: [Icon; 184] = [
         Icon::File, Icon::FileNew, Icon::FolderOpen, Icon::Save, Icon::SaveAs, Icon::Download, Icon::Upload, Icon::Print, Icon::Template,
         Icon::Info, Icon::Settings, Icon::Help, Icon::Quit, Icon::Home, Icon::Undo, Icon::Redo, Icon::Cut, Icon::Copy, Icon::Paste,
         Icon::Delete, Icon::Rotate, Icon::Mirror, Icon::Align, Icon::Distribute, Icon::Move, Icon::MultiCopy, Icon::Find, Icon::Select,
         Icon::SelectAll, Icon::PageProperties, Icon::Renumber, Icon::Previous, Icon::Next, Icon::Report, Icon::Table, Icon::Symbol,
         Icon::Device, Icon::InsertCenter, Icon::Wire, Icon::ConnDef, Icon::Junction, Icon::Corner, Icon::Crossing, Icon::Bridge, Icon::CableDef, Icon::Interruption, Icon::Potential, Icon::Macro,
-        Icon::Text, Icon::PathText, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Polyline,
+        Icon::Text, Icon::PathText, Icon::SpecialText, Icon::Line, Icon::Rect, Icon::Circle, Icon::Ellipse, Icon::Arc, Icon::Sector, Icon::Polyline,
         Icon::Polygon, Icon::Image, Icon::Dimension, Icon::Comment, Icon::Markup, Icon::AutoConnect, Icon::KeepConnections, Icon::Route, Icon::SnapEndpoint, Icon::SnapMidpoint, Icon::SnapIntersection, Icon::SnapPerpendicular, Icon::SnapTangent, Icon::SnapCentre, Icon::Join, Icon::Layer,
         Icon::Properties, Icon::Fit, Icon::Grid, Icon::Pins, Icon::RevisionMarks, Icon::MacroBoxes, Icon::WireColours, Icon::Panes,
         Icon::Workspace, Icon::Theme, Icon::Scale, Icon::Language, Icon::Numbering, Icon::Terminal, Icon::Plug, Icon::Plc, Icon::Parts,
@@ -317,6 +318,7 @@ impl Icon {
             Icon::Circle => "C 8 8 6",
             Icon::Ellipse => "E 8 8 6.5 4",
             Icon::Arc => "A 8 11 6 180 360",
+            Icon::Sector => "A 3 13 10 270 360 ; M 3 3 3 13 13 13",
             Icon::Polyline => "M 2 13 5 4 10 11 14 3",
             Icon::Polygon => "P 3 13 2 6 8 2 14 6 12 13",
             Icon::Image => "R 1.5 2.5 13 11 ; M 1.5 12 6 7 9 10 11 8 14.5 11.5 ; C 11 5.5 1.3",

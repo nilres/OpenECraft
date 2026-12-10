@@ -235,3 +235,19 @@ fn a_page_in_the_coordinates_of_its_reference_drawing() {
 fn pairs_owned(dxf: &str) -> Vec<(i32, String)> {
     pairs(dxf).into_iter().map(|(c, v)| (c, v.to_string())).collect()
 }
+
+#[test]
+fn a_filled_sector_is_a_fan_of_solids() {
+    let mut prj = crate::model::Project::default();
+    let id = prj.new_id();
+    let sector = crate::model::Shape { id, kind: crate::model::ShapeKind::Arc, a: P { x: 100.0, y: 100.0 }, b: P { x: 140.0, y: 100.0 }, sweep: 90.0, pie: true, fill: true, ..Default::default() };
+    prj.pages[0].shapes.push(sector);
+    let count = |prj: &crate::model::Project| {
+        let dxf = pages_dxf_with(prj, &Analysis::build(prj), &[0], false);
+        pairs(&dxf).iter().filter(|x| **x == (0, "SOLID")).count()
+    };
+    let filled = count(&prj);
+    prj.pages[0].shapes[0].fill = false;
+    // One triangle from the centre per piece of the arc (90° in 5° steps).
+    assert_eq!(filled - count(&prj), 18);
+}

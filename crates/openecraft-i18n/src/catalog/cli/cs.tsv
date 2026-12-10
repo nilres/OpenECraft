@@ -2,6 +2,7 @@
 (MCP server only)	(jen server MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Probíhá sloučení, rebase nebo cherry-pick: nejprve jej přerušte (git merge --abort, git rebase --abort nebo git cherry-pick --abort), pak spusťte resolve_client_clash
 A name is given to the copy of one project only	Název se dává pouze kopii jediného projektu
+A save of the project was stopped: the next open finishes it, check the files after that	Uložení projektu bylo přerušeno: příští otevření ho dokončí, soubory zkontrolujte potom
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Probíhá sloučení squash, revert nebo jsou soubory ještě nesloučené: nejprve to vraťte (git reset --merge nebo git revert --abort), pak spusťte resolve_client_clash
 A template needs a name	Šablona potřebuje název
 Access token for changes	Přístupový token pro změny
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Změní číslo artiklu na serveru artiklů
 Check scheme file (JSON)	Soubor schématu kontroly (JSON)
 Check-in comment	Komentář k vrácení se změnami
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontroluje soubory složky projektu nebo rozděleného projektu a uvádí každý problém s jeho souborem a řádkem: soubory, které nejsou platný JSON nebo obsahují obě strany konfliktu sloučení gitu, chybná nebo dvakrát použitá ID, vícekrát zapsané klíče, odkazy na objekty, které soubory nemají, ID čísla klienta bez jeho souboru v data/clients/ a záznamy v jiném souboru, než jaký určuje jejich klíč nebo ID. Selže, pokud nějaké jsou, a uvede je jako JSON na posledním řádku
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Číslo klienta {} vzaly dvě pracovní kopie, počítačů {} a {}: přerušte sloučení, spusťte resolve_client_clash v kopii jedné z těchto dvou větví a proveďte commit, pak slučte znovu (sloučení, ne rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access stojí jen před serverem dílů OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Mapování sloupců {kód pole: název sloupce} (přidá se k mapování profilu)
@@ -141,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Vypíše systémy skříní se standardními velikostmi, tloušťkou stěny, soklem a informací, zda je lze spojovat do řad
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Vypíše ukázkové projekty od prvního obvodu po celé zařízení s funkcemi, které každý ukazuje
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Vypíše složky a soubory složky Vault nebo prohledá vlastnosti souborů pod ní (nebo v celém trezoru)
-Lists the macros of a macro library file with their kind, variants and placeholders	Vypíše makra souboru knihovny maker s jejich druhem, variantami a zástupnými symboly
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Vypíše makra souboru knihovny maker s jejich číslem položky, druhem, variantami a zástupnými symboly
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Vypíše šablony projektů (dodávané a ty ze složky šablon: --templates / OPENECRAFT_TEMPLATES) s jejich parametry, vzorci a stránkami, které podmínka vynechá
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Vypíše systémy písmenných kódů pro označení přístrojů (IEC 81346-2 a ty z pluginů) a systém projektu; se scheme zvolí ten, který dostanou nové přístroje a se kterým kontrola porovnává označení
 Lists the users of the parts server (administrators only)	Vypíše uživatele serveru artiklů (pouze správci)
@@ -217,6 +219,7 @@ Password of the Vault user	Heslo uživatele Vault
 Password of the user	Heslo uživatele
 Path of the file in the project (%P of git): its name says how it is merged	Cesta k souboru v projektu (%P v gitu): jeho název určuje, jak se slučuje
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Přehraje kroky v simulaci otevřeného projektu a vrátí, co zjistily, a stav po nich. První volání spustí simulaci v klidu, každé další pokračuje tam, kde předchozí skončilo; změny projektu se projeví, až se simulace spustí znovu
+Problems in the files of the project ({}):\n{}	Problémy v souborech projektu ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Hlavní skupina produktů: Electrical, Fluid, Mechanics nebo Process
 Profile whose column mapping is used	Profil, jehož mapování sloupců se použije
 Project database file (JSON)	Soubor databáze projektů (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hledané výrazy, nap�
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Prohledá položky trezoru (číslo, název, revize, stav životního cyklu, číslo artiklu)
 Segment path (default: all segments)	Cesta segmentu (výchozí: všechny segmenty)
 Server URL, e.g. http://127.0.0.1:8090	Adresa URL serveru, např. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Nastaví nastavení pro každý projekt na tomto počítači: v souboru nastavení uživatele, pracovní stanice nebo firmy (OPENECRAFT_COMPANY_SETTINGS); vlastní hodnota projektu má přednost
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Nastaví nastavení pro každý projekt na tomto počítači: v souboru nastavení uživatele, pracovní stanice nebo firmy (OPENECRAFT_COMPANY_SETTINGS); vlastní hodnota projektu má přednost, kromě nastavení tohoto počítače
 Sets the parts server (URL and access token, or user and password) and shows its state	Nastaví server artiklů (URL a přístupový token nebo uživatele a heslo) a zobrazí jeho stav
 Settings scheme file (JSON)	Soubor schématu nastavení (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Zobrazí soubor složky projektu nebo rozděleného projektu s názvem za každým ID objektu (označení přístroje a kabelu, název stránky, číslo vodiče, označení struktury)
@@ -375,5 +378,6 @@ wire {} on page {}	vodič {} na stránce {}
 {} is no project folder or split project	{} není složka projektu ani rozdělený projekt
 {} is not a device of the circuit	{} není přístrojem obvodu
 {} on page {}	{} na stránce {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak zkontrolujte jeho soubory
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} byl zapsán starší verzí: otevřete jej v editoru nebo z příkazové řádky, jednou jej uložte a pak spusťte fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konfliktů, hodnoty této strany byly zachovány: {}

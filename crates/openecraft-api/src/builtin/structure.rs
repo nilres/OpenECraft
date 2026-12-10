@@ -537,12 +537,12 @@ fn line_key(l: BoxLine) -> &'static str {
 fn box_json(prj: &Project, page: usize, b: &StructureBox) -> Value {
     let symbols = prj.symbol_table();
     let pg = &prj.pages[page];
-    // Devices whose main function lies in the box (the innermost box of its place).
+    // Devices whose main function lies in the box (the innermost box or region of its place).
     let devices: Vec<&str> = pg
         .symbols
         .iter()
-        .filter(|s| !s.tag.is_empty() && structure::boxes_at(pg, s.pos).last().is_some_and(|i| i.id == b.id))
-        .filter(|s| matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+        .filter(|s| !s.tag.is_empty() && b.contains(s.pos) && matches!(symbols.get(&s.sym).map(|d| d.func), Some(openecraft_core::symbols::Func::Main { .. })))
+        .filter(|s| structure::listed_under(pg, s.pos) == Some(structure::Giver::Box(b.id)))
         .map(|s| s.tag.as_str())
         .collect();
     json!({

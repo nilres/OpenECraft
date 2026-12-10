@@ -190,6 +190,9 @@ impl RouteQueries {
             at.entry(UNPLACED).or_default();
         }
         let lang = openecraft_i18n::lang().code().to_string();
+        // A component that is gone takes its input and the results read from it along.
+        let gone: Vec<u64> = self.wires.keys().filter(|k| !at.contains_key(*k)).copied().collect();
+        self.db.remove_inputs("component", &gone);
         self.owner.clear();
         self.wires.clear();
         for (&k, list) in &at {

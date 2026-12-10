@@ -37,6 +37,7 @@ pub mod project_template;
 pub mod structure;
 pub mod structure_levels;
 pub mod structure_refs;
+pub mod region;
 pub mod names;
 pub mod by_device;
 pub mod name_table;
@@ -90,13 +91,18 @@ pub use page_graphics::{PageGraphics, PageGraphicsMut};
 /// pre-planning segments too, 8 the names of devices, cables and harnesses as rows
 /// ([`crate::names`]). Files of the formats 0 to 7 are converted when opened
 /// ([`crate::archive::convert`]). A project with data the builds of format 8 cannot read
-/// is written in [`NEWEST_FORMAT`] instead ([`Project::file_format`]).
+/// is written in a newer format instead ([`Project::file_format`], up to [`NEWEST_FORMAT`]);
+/// every other stays in this one.
 pub const FORMAT: u32 = 8;
-/// The newest file format this version reads and writes: 9 has standards other than
-/// General ([`standards`]), which the builds of format 8 would open as General alone
-/// (roadmap 3.6). Only a project that has them is written in it, so that those builds
-/// refuse it and still open every other one.
-pub const NEWEST_FORMAT: u32 = 9;
+/// The file format 9: standards other than General ([`standards`]), which the builds of
+/// format 8 would open as General alone (roadmap 3.6). Only a project that has them and no
+/// regions is written in it, so that those builds refuse it and still open every other one.
+pub const STANDARDS_FORMAT: u32 = 9;
+/// The newest file format this version reads and writes: 10 holds regions ([`region`]), whose
+/// identifiers are written by row, so that a version of an older format refuses the file instead
+/// of keeping the regions as unknown data and dropping their rows. Nothing else changed: a
+/// project without regions is still written in [`STANDARDS_FORMAT`] or [`FORMAT`].
+pub const NEWEST_FORMAT: u32 = 10;
 /// See [`Project::id_floor`]: equal to every other one, so that it is never compared.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct IdFloor(pub u64);
@@ -955,6 +961,10 @@ pub struct Page {
     /// sizes of shapes are shown in it, new dimensions measure in it.
     #[serde(skip_serializing_if = "is_unit")]
     pub scale: f32,
+    /// Grid size of the page in mm (EPLAN's page property): the editor snaps to it on this
+    /// page; 0 = none of its own, the user's grid size applies.
+    #[serde(skip_serializing_if = "no_grid_size", deserialize_with = "grid_size")]
+    pub grid: f32,
     /// File of a document page.
     #[serde(skip_serializing_if = "document_left_out")]
     pub document: Option<document::Document>,
@@ -1006,6 +1016,10 @@ pub struct Page {
     /// the page's (`crate::structure::scope`).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub structure_boxes: Vec<structure::StructureBox>,
+    /// Regions: outlines whose objects take their structure identifiers and property
+    /// values (`region::Region`, roadmap 2.37).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub regions: Vec<region::Region>,
     /// Lines left open by a move of their device ([`WireSettings::warn_moved`]): the
     /// check "Lines left by a move" lists those that still end open.
     #[serde(skip_serializing_if = "Vec::is_empty")]
@@ -1175,6 +1189,19 @@ pub struct ModelView {
 
 fn is_zero_f32(v: &f32) -> bool {
     *v == 0.0
+}
+
+/// A stored grid size (`Page::grid`) that is none of [`Page::GRIDS`]: not written, so a file never
+/// gets one (a non-finite size would be written as `null`, which no `f32` reads).
+fn no_grid_size(v: &f32) -> bool {
+    !Page::GRIDS.contains(v)
+}
+
+/// Reads a stored grid size: one that is none of [`Page::GRIDS`] (too large for an `f32`, negative,
+/// `null`, a size of a file edited by hand) is read as 0, none of its own.
+fn grid_size<'de, D: serde::Deserializer<'de>>(d: D) -> Result<f32, D::Error> {
+    let g = Option::<f64>::deserialize(d)?.unwrap_or(0.0) as f32;
+    Ok(if Page::GRIDS.contains(&g) { g } else { 0.0 })
 }
 
 impl ModelView {
@@ -1379,6 +1406,27 @@ impl Page {
         self.kind.is_drawing() && !self.locked
     }
 
+    /// The grid sizes in mm a page can keep, the editor offers and `set_page --grid` takes: EPLAN's
+    /// sizes. On 8 and 16 mm some of the 4 mm connection points sit between grid points; the snap
+    /// lines catch them.
+    pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
+
+    /// The grid size the page keeps, as shown and snapped to; none when the user's applies. A size
+    /// that is none of [`Page::GRIDS`] (set in memory, NaN) or on a page that is no drawing gives
+    /// none; files are read and written through `grid_size` and `no_grid_size`.
+    pub fn own_grid(&self) -> Option<f32> {
+        Some(self.grid).filter(|g| self.kind.is_drawing() && Page::GRIDS.contains(g))
+    }
+
+    /// Sets the type of the page; one that is no drawing keeps no grid size, which nothing could
+    /// show or clear there and which would come back with a drawing type.
+    pub fn set_kind(&mut self, kind: PageKind) {
+        self.kind = kind;
+        if !kind.is_drawing() {
+            self.grid = 0.0;
+        }
+    }
+
     pub fn new(id: u64, name: &str, description: &str, kind: PageKind) -> Page {
         Page {
             id,
@@ -1398,6 +1446,7 @@ impl Page {
             title_block: String::new(),
             frame: String::new(),
             scale: 1.0,
+            grid: 0.0,
             document: None,
             kind,
             plan: PlanView::default(),
@@ -1416,6 +1465,7 @@ impl Page {
             values: BTreeMap::new(),
             macro_boxes: Vec::new(),
             structure_boxes: Vec::new(),
+            regions: Vec::new(),
             moved_lines: Vec::new(),
             extra: Default::default(),
         }
@@ -1432,6 +1482,7 @@ impl Page {
             && self.cable_defs.is_empty()
             && self.junctions.is_empty()
             && self.structure_boxes.is_empty()
+            && self.regions.is_empty()
     }
 }
 
@@ -2939,6 +2990,11 @@ pub struct Shape {
     /// Arc angle in degrees.
     #[serde(skip_serializing_if = "is_zero")]
     pub sweep: f32,
+    /// Arcs: closed by the two radii into a sector (pie of a circle). Stored beside
+    /// the kind `Arc`: versions before this field show a sector as its arc and turn it
+    /// into an arc for good when they save.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub pie: bool,
     /// Rectangles and ellipses: turned about the middle of `a` – `b` by this many
     /// degrees, counter-clockwise. Other shapes turn their points.
     #[serde(skip_serializing_if = "is_zero")]
@@ -2954,6 +3010,9 @@ pub struct Shape {
     pub fill: bool,
     #[serde(skip_serializing_if = "String::is_empty")]
     pub layer: String,
+    /// Fields this version does not know, kept as they were read ([`extra::Extra`]).
+    #[serde(flatten, skip_serializing_if = "extra::Extra::is_empty")]
+    pub extra: extra::Extra,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -3488,11 +3547,17 @@ impl Project {
         if stored == written { text } else { text.replacen(&stored, &written, 1) }
     }
 
-    /// File format the project is written in: [`NEWEST_FORMAT`] when a standard other than
-    /// General holds items, else [`FORMAT`].
+    /// File format the project is written in: [`NEWEST_FORMAT`] while a page (parked pages of
+    /// model options included) holds regions, else [`STANDARDS_FORMAT`] when a standard other
+    /// than General holds items, else [`FORMAT`].
     pub fn file_format(&self) -> u32 {
+        let mut parked = self.model_options.options.iter().flat_map(|o| o.parked.iter());
+        let parked_regions = parked.any(|p| matches!(&p.item, options::Item::Page(pg) if !pg.regions.is_empty()));
+        if parked_regions || self.pages.iter().any(|pg| !pg.regions.is_empty()) {
+            return NEWEST_FORMAT;
+        }
         let held = self.standards.libraries.iter().any(|(name, l)| name != standards::GENERAL && !l.is_empty());
-        if held { NEWEST_FORMAT } else { FORMAT }
+        if held { STANDARDS_FORMAT } else { FORMAT }
     }
 
     /// Whether pages have page aspects (designations): their signs are then reserved

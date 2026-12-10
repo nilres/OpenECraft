@@ -112,6 +112,11 @@ pub struct Command {
     /// The body of a command that makes typed ops through a [`Ctx`] (`Registry::command_ctx`):
     /// `Plugins::run_txn` records the ops as the step instead of finding the change by comparison.
     pub ctx: Option<Arc<CtxFn>>,
+    /// The command reads the project (the default). One that only reads shipped data
+    /// ([`Registry::without_project`]) runs in the editor (File › Start), on the command line
+    /// and in the MCP server before a project is open, on an empty project; only a command
+    /// with the effect [`Effect::Read`] may say so (`openecraft_api::Plugins::add` refuses others).
+    pub needs_project: bool,
 }
 
 /// Adds its issues to the project check.
@@ -334,7 +339,7 @@ pub struct Registry {
 
 impl Registry {
     pub fn command(&mut self, name: impl Into<String>, help: impl Into<Text>, params: Vec<Param>, run: impl Fn(&mut Project, &Args) -> Result<Value, String> + Send + Sync + 'static) -> &mut Self {
-        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None });
+        self.commands.push(Command { name: name.into(), help: help.into(), params, effect: Effect::default(), run: Arc::new(run), ctx: None, needs_project: true });
         self
     }
 
@@ -351,7 +356,17 @@ impl Registry {
             effect: Effect::default(),
             run: Arc::new(move |prj, args| plain(&mut Ctx::new(prj), args)),
             ctx: Some(run),
+            needs_project: true,
         });
+        self
+    }
+
+    /// Says that the command added last needs no project: it only reads shipped data. Its
+    /// effect must be [`Effect::Read`], or the plugin is refused when it is added.
+    pub fn without_project(&mut self) -> &mut Self {
+        if let Some(c) = self.commands.last_mut() {
+            c.needs_project = false;
+        }
         self
     }
 

@@ -2,6 +2,7 @@
 (MCP server only)	(vain MCP-palvelin)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Yhdistäminen, rebase tai cherry-pick on kesken: keskeytä se ensin (git merge --abort, git rebase --abort tai git cherry-pick --abort) ja suorita sitten resolve_client_clash
 A name is given to the copy of one project only	Nimi annetaan vain yhden projektin kopiolle
+A save of the project was stopped: the next open finishes it, check the files after that	Projektin tallennus keskeytyi: seuraava avaus viimeistelee sen, tarkista tiedostot sen jälkeen
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Squash-yhdistäminen, revert tai vielä yhdistämättömiä tiedostoja on kesken: peru se ensin (git reset --merge tai git revert --abort) ja suorita sitten resolve_client_clash
 A template needs a name	Mallilla on oltava nimi
 Access token for changes	Käyttöoikeustokeni muutoksia varten
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Muuttaa osan numeron osapalvelimella
 Check scheme file (JSON)	Tarkistusskeematiedosto (JSON)
 Check-in comment	Sisäänkirjauksen kommentti
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Tarkistaa projektikansion tai jaetun projektin tiedostot ja nimeää jokaisen ongelman tiedostoineen ja riveineen: tiedostot, jotka eivät ole kelvollista JSONia tai sisältävät gitin yhdistämisristiriidan molemmat puolet, virheelliset tai kahdesti käytetyt tunnukset, useammin kuin kerran kirjoitetut avaimet, viittaukset objekteihin, joita tiedostoissa ei ole, asiakasnumeron tunnukset ilman sen tiedostoa kansiossa data/clients/ sekä tietueet muussa tiedostossa kuin niiden avaimen tai tunnuksen osoittamassa. Epäonnistuu, jos niitä on, ja antaa ne JSONina viimeisellä rivillä
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Asiakasnumeron {} otti kaksi työkopiota, tietokoneilla {} ja {}: keskeytä yhdistäminen, suorita resolve_client_clash jommankumman haaran kopiossa ja tee commit, yhdistä sitten uudelleen (yhdistäminen, ei rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access on vain OpenECraft-osapalvelimen edessä
 Column mapping {field code: column name} (added to the profile's)	Sarakemääritys {kenttäkoodi: sarakkeen nimi} (lisätään profiilin määritykseen)
@@ -141,7 +143,7 @@ Lists the connectors of the integration layer (ERP, PDM, PLM, ECAD, MCAD, procur
 Lists the enclosure systems with their standard sizes, wall thickness, plinth and whether they can be bayed	Luettelee kotelojärjestelmät vakiokokoineen, seinämänpaksuuksineen ja sokkeleineen sekä sen, voiko ne rivittää
 Lists the example projects, from a first circuit to a whole plant, with the features each one shows	Luettelee esimerkkiprojektit ensimmäisestä piiristä kokonaiseen laitokseen ja niiden näyttämät toiminnot
 Lists the folders and files of a Vault folder, or searches the file properties below it (or in the whole vault)	Luettelee Vault-kansion kansiot ja tiedostot tai hakee tiedostojen ominaisuuksista sen alta (tai koko Vaultista)
-Lists the macros of a macro library file with their kind, variants and placeholders	Luettelee makrokirjastotiedoston makrot niiden lajin, muunnelmien ja paikkamerkkien kanssa
+Lists the macros of a macro library file with their item number, kind, variants and placeholders	Luettelee makrokirjastotiedoston makrot niiden nimikenumeron, lajin, muunnelmien ja paikkamerkkien kanssa
 Lists the project templates (the bundled ones and those of the templates folder: --templates / OPENECRAFT_TEMPLATES) with their parameters, formulas and the pages a condition leaves out	Luettelee projektimallit (mukana tulevat ja mallikansion mallit: --templates / OPENECRAFT_TEMPLATES) parametreineen, kaavoineen ja sivuineen, jotka ehto jättää pois
 Lists the schemes of letter codes for device tags (IEC 81346-2 and those of plugins) and the one of the project; with scheme, chooses the one new devices get and the check compares the tags with	Luettelee laitetunnusten kirjaintunnusten järjestelmät (IEC 81346-2 ja laajennusten omat) sekä projektin järjestelmän; scheme-parametrilla valitsee sen, jonka uudet laitteet saavat ja johon tarkistus vertaa tunnuksia
 Lists the users of the parts server (administrators only)	Luettelee osapalvelimen käyttäjät (vain järjestelmänvalvojat)
@@ -217,6 +219,7 @@ Password of the Vault user	Vault-käyttäjän salasana
 Password of the user	Käyttäjän salasana
 Path of the file in the project (%P of git): its name says how it is merged	Tiedoston polku projektissa (gitin %P): sen nimi määrää, miten se yhdistetään
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Toistaa askelia avoimen projektin simulaatiossa ja palauttaa niiden tulokset ja tilan niiden jälkeen. Ensimmäinen kutsu käynnistää simulaation lepotilasta, jokainen seuraava jatkaa siitä, mihin edellinen päättyi; projektin muutokset näkyvät, kun simulaatio käynnistyy uudelleen
+Problems in the files of the project ({}):\n{}	Ongelmia projektin tiedostoissa ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Tuotteen pääryhmä: Electrical, Fluid, Mechanics tai Process
 Profile whose column mapping is used	Profiili, jonka sarakemääritystä käytetään
 Project database file (JSON)	Projektitietokantatiedosto (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Hakuehdot, esim. compa
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Hakee Vaultin nimikkeitä (numero, otsikko, revisio, elinkaaren tila, osanumero)
 Segment path (default: all segments)	Segmentin polku (oletus: kaikki segmentit)
 Server URL, e.g. http://127.0.0.1:8090	Palvelimen URL, esim. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Asettaa asetuksen jokaiselle tämän tietokoneen projektille: käyttäjän, työaseman tai yrityksen asetustiedostoon (OPENECRAFT_COMPANY_SETTINGS); projektin oma arvo ohittaa sen, paitsi tämän tietokoneen asetuksissa
 Sets the parts server (URL and access token, or user and password) and shows its state	Asettaa osapalvelimen (URL ja käyttöoikeustokeni tai käyttäjä ja salasana) ja näyttää sen tilan
 Settings scheme file (JSON)	Asetusskeematiedosto (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Näyttää projektikansion tai jaetun projektin tiedoston ja jokaisen objektitunnuksen perässä sen nimen (laitteen ja kaapelin tunnus, sivun nimi, johdon numero, rakennetunnus)
@@ -376,5 +379,6 @@ wire {} on page {}	johto {} sivulla {}
 {} is no project folder or split project	{} ei ole projektikansio eikä jaettu projekti
 {} is not a device of the circuit	{} ei ole virtapiirin laite
 {} on page {}	{} sivulla {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä, tallenna kerran ja tarkista sitten sen tiedostot
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} on kirjoitettu vanhemmalla versiolla: avaa se editorilla tai komentorivillä ja tallenna se kerran, suorita sitten fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} ristiriitaa, tämän puolen arvot säilytettiin: {}

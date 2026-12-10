@@ -1,5 +1,5 @@
 //! Project management tools: project database, batch changes of project properties,
-//! subprojects, model options, archives, version conversion and verification.
+//! subprojects, model options, archives, version conversion, verification and reorganisation.
 
 use super::{optional, param, Args, Kind, Tool};
 use crate::session::Session;
@@ -97,6 +97,13 @@ pub static TOOLS: &[Tool] = &[
         ],
         needs_project: false,
         run: convert_project,
+    },
+    Tool {
+        name: "reorganize_project",
+        help: tr_const!("Rewrites every file of a project folder in the current layout after keeping a copy of the folder beside it, removes the files of pages and records the project no longer has, and checks the project data"),
+        params: &[optional("path", Kind::Str, tr_const!("Manifest of the project folder (.oecproj; default: the open project)"))],
+        needs_project: false,
+        run: reorganize_project,
     },
     Tool {
         name: "merge_project_file",
@@ -385,6 +392,31 @@ fn convert_project(s: &mut Session, a: &Args) -> Result<Value, String> {
     // The open project read from that file no longer writes over an older format.
     s.converted_on_disk(&output);
     Ok(json!({ "from": conv.from, "to": prj.format, "steps": conv.steps, "output": output.display().to_string() }))
+}
+
+fn reorganize_project(s: &mut Session, a: &Args) -> Result<Value, String> {
+    let path = a.str("path").map(PathBuf::from).or_else(|| s.path.clone()).ok_or_else(|| tr("Name the project folder with path or open it first").to_string())?;
+    if !layout::is_manifest(&path) {
+        return Err(tr_fmt!("{} is no project folder (.oecproj)", path.display()));
+    }
+    // The copy goes beside the folder: an MCP server confined to a folder keeps it inside.
+    if let Some(root) = s.mcp_root.as_deref() {
+        let beside = crate::mcp::resolve(&path).parent().and_then(Path::parent).map(Path::to_path_buf).unwrap_or_default();
+        if !beside.starts_with(crate::mcp::resolve(root)) {
+            return Err(format!("{} is outside {}, the folder this MCP server may use (OPENECRAFT_MCP_ROOT)", beside.display(), root.display()));
+        }
+    }
+    let open = s.path.as_deref().is_some_and(|p| crate::session::same_file(p, &path));
+    if open && s.unsaved() {
+        return Err(tr("Save the open project first").into());
+    }
+    let (backup, saved, loaded) = layout::reorganize(&path)?;
+    let check = openecraft_api::builtin::management::data_check(&loaded.project);
+    // The open project is read again from the files as they are now.
+    if open {
+        s.open(&path.display().to_string())?;
+    }
+    Ok(json!({ "path": path.display().to_string(), "backup": backup.display().to_string(), "from": loaded.conversion.from, "to": openecraft_core::model::FORMAT, "files_changed": saved.changed, "check": check }))
 }
 
 fn merge_project_file(_: &mut Session, a: &Args) -> Result<Value, String> {

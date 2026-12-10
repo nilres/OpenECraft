@@ -510,6 +510,32 @@ fn an_amended_change_is_undone_with_the_step_before() {
 }
 
 #[test]
+fn a_joined_step_is_undone_with_the_step_before() {
+    let mut prj = Project::default();
+    let mut h = History::new(&prj);
+    prj.info.name = "A".into();
+    h.track(&prj, true);
+    h.join_last();
+    assert_eq!(h.undo_steps(), 1, "one step: nothing to join");
+    let a = prj.clone();
+    prj.info.name = "B".into();
+    h.track(&prj, true);
+    prj.info.description = "follows from B".into();
+    h.track(&prj, true);
+    h.join_last();
+    assert_eq!(h.undo_steps(), 2, "B and what followed from it are one step");
+    let after = prj.clone();
+    h.undo(&mut prj);
+    assert_eq!(prj, a, "the change and what followed from it");
+    h.redo(&mut prj);
+    assert_eq!(prj, after);
+    h.undo(&mut prj);
+    h.undo(&mut prj);
+    assert_eq!(prj.info, Project::default().info);
+    assert!(!h.can_undo());
+}
+
+#[test]
 fn a_step_that_swaps_two_device_tags_is_undone_and_redone() {
     let mut prj = openecraft_core::sample::demo_project();
     prj.sync_device_ids();
