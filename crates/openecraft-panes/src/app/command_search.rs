@@ -5,7 +5,10 @@
 //! window.
 
 use super::*;
+use openecraft_api::Plugins;
 use openecraft_i18n::tr_const;
+use serde_json::json;
+use std::collections::BTreeSet;
 
 #[derive(Default)]
 pub struct SearchUi {
@@ -64,4 +67,24 @@ impl Entry {
 /// The page kinds of the New page menu besides the schematic page (a command).
 pub fn new_page_entries() -> [(PageKind, &'static str); 3] {
     [(PageKind::Cover, tr_const!("New cover sheet")), (PageKind::Overview, tr_const!("New overview page")), (PageKind::Graphic, tr_const!("New graphics page"))]
+}
+
+/// The items `selection` of the page at `page` aligned to `how` by the command `align_items` of the drawing plugin, as
+/// one undo step after an edit still open; with the plugin switched off, or with an id the page no longer has, nothing
+/// changes. Gives how many items moved.
+pub fn align_selection(session: &mut Session, plugins: &Plugins, page: usize, selection: &BTreeSet<u64>, how: openecraft_core::arrange::Align) -> Result<usize, String> {
+    arrange_selection(session, plugins, page, "align_items", json!({ "ids": selection, "align": how.code() }))
+}
+
+/// The items `selection` of the page at `page` distributed evenly (`horizontal`ly or vertically) by the command
+/// `distribute_items`: see [`align_selection`].
+pub fn distribute_selection(session: &mut Session, plugins: &Plugins, page: usize, selection: &BTreeSet<u64>, horizontal: bool) -> Result<usize, String> {
+    arrange_selection(session, plugins, page, "distribute_items", json!({ "ids": selection, "vertical": !horizontal }))
+}
+
+fn arrange_selection(session: &mut Session, plugins: &Plugins, page: usize, command: &str, mut args: serde_json::Value) -> Result<usize, String> {
+    let name = super::numbering_ui::page_name(&session.prj, page)?;
+    args["page"] = name.into();
+    let answer = super::plugins_ui::run_named(session, plugins, command, args)?;
+    Ok(answer["moved"].as_u64().unwrap_or(0) as usize)
 }

@@ -4,8 +4,9 @@
 
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
+use super::edit_copy;
 use crate::session::Session;
-use openecraft_core::engine::Origin;
+use openecraft_core::engine::{FieldValue, Op, TypedOp};
 use openecraft_core::translation::{self, language_name, normalize_code};
 use egui::RichText;
 
@@ -29,13 +30,29 @@ pub struct LanguagesOut {
     pub import_csv: bool,
     /// Export all pages as PDF in this language.
     pub pdf: Option<String>,
+    /// Reasons a click could not be done.
+    pub errors: Vec<String>,
 }
 
-/// Draws the pane. The fields edit a copy of the languages that becomes one edit of the session
-/// when it changed (shortcut: clones the dictionary every frame, upgrade when one is large).
+/// A click of the pane: one undo step each.
+#[derive(Debug, PartialEq)]
+pub enum Step {
+    /// Adds the language (its normalised code) to the target languages.
+    AddTarget(String),
+    /// Removes the language from the target languages (its translations stay in the dictionary).
+    RemoveTarget(String),
+    /// Adds the lines of the project texts to the dictionary.
+    Collect,
+    /// Removes the entries of the dictionary the project no longer uses.
+    RemoveUnused,
+}
+
+/// Draws the pane. The fields edit a copy of the languages that becomes an edit of the session that stays open while
+/// the user types (shortcut: clones the dictionary every frame, upgrade when one is large); the clicks are steps run
+/// after drawing.
 pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui::Ui) -> LanguagesOut {
-    let (mut collect, mut clean, mut export_csv, mut import_csv, mut pdf) = (false, false, false, false, None);
-    let mut remove_lang = None;
+    let (mut export_csv, mut import_csv, mut pdf) = (false, false, None);
+    let mut steps = Vec::new();
     let missing: Vec<(String, usize)> = session.prj.languages.targets.iter().map(|l| (l.clone(), translation::missing(&session.prj, l).len())).collect();
     let mut langs = session.prj.languages.clone();
     ui.scope(|ui| {
@@ -54,19 +71,22 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
                 let text = if *n > 0 { tr_fmt!("{} ({} open)", language_name(l), n) } else { language_name(l) };
                 ui.label(RichText::new(text).strong());
                 if icons::button(ui, Icon::Close, tr("Remove the language (its translations stay in the dictionary)")).clicked() {
-                    remove_lang = Some(l.clone());
+                    steps.push(Step::RemoveTarget(l.clone()));
                 }
             }
             ui.add(egui::TextEdit::singleline(&mut st.new_lang).hint_text(tr("e.g. de, fr, it")).desired_width(90.0));
             let code = normalize_code(&st.new_lang).filter(|c| *c != langs.source && !langs.targets.contains(c));
             if ui.add_enabled_ui(code.is_some(), |ui| icons::text_button(ui, Icon::Plus, tr("Add"))).inner.on_hover_text(tr("ISO 639-1 language code")).clicked() {
-                langs.targets.extend(code);
-                st.new_lang.clear();
+                steps.extend(code.map(Step::AddTarget));
             }
         });
         ui.horizontal_wrapped(|ui| {
-            collect = ui.button(tr("Collect texts from the project")).on_hover_text(tr("Adds all lines of the project texts to the dictionary")).clicked();
-            clean = ui.button(tr("Remove unused entries")).clicked();
+            if ui.button(tr("Collect texts from the project")).on_hover_text(tr("Adds all lines of the project texts to the dictionary")).clicked() {
+                steps.push(Step::Collect);
+            }
+            if ui.button(tr("Remove unused entries")).clicked() {
+                steps.push(Step::RemoveUnused);
+            }
             export_csv = ui.button(tr("Export CSV…")).on_hover_text(tr("Dictionary for translators: one column per language")).clicked();
             import_csv = ui.button(tr("Import CSV…")).clicked();
             ui.separator();
@@ -128,23 +148,72 @@ pub fn languages_pane(session: &mut Session, st: &mut LanguagesUi, ui: &mut egui
             });
         });
     });
-    if let Some(l) = remove_lang {
-        langs.targets.retain(|x| *x != l);
-    }
-    if langs != session.prj.languages {
-        session.edit(Origin::Editor, "edit_languages", |prj| prj.languages = langs);
-    }
     let mut out = LanguagesOut { import_csv, pdf, ..Default::default() };
-    if collect {
-        let n = session.edit(Origin::Editor, "collect_translations", translation::collect);
-        out.notice = Some(tr_fmt!("{} new texts in the dictionary", n));
+    if let Err(error) = open_languages(session, langs) {
+        out.errors.push(error);
     }
-    if clean {
-        let n = session.edit(Origin::Editor, "remove_unused_translations", translation::remove_unused);
-        out.notice = Some(tr_fmt!("{} unused entries removed", n));
+    for step in steps {
+        match languages_step(session, st, step) {
+            Ok(notice) => out.notice = notice.or(out.notice),
+            Err(error) => out.errors.push(error),
+        }
     }
     if export_csv {
         out.csv = Some(translation::to_csv(&session.prj));
     }
     out
+}
+
+/// The languages `after` instead of the project's, as an edit that stays open while the user types: one undo step at
+/// the commit after the gesture.
+pub fn open_languages(session: &mut Session, after: openecraft_core::translation::Languages) -> Result<(), String> {
+    if after == session.prj.languages {
+        return Ok(());
+    }
+    // Made from the project's own field: the op fits.
+    let op = TypedOp::set_field(FieldValue::languages(session.prj.languages.clone()), FieldValue::languages(after));
+    session.apply_ops(vec![Op::Typed(op)]).map_err(|e| e.to_string())
+}
+
+/// Runs the click `step` as one undo step named like the click did before (`edit_languages`, `collect_translations`,
+/// `remove_unused_translations`); gives the message of a dictionary step. A language that was added or removed
+/// meanwhile is refused with the reason and changes nothing; the field of a new language keeps its text then.
+pub fn languages_step(session: &mut Session, st: &mut LanguagesUi, step: Step) -> Result<Option<String>, String> {
+    match step {
+        Step::AddTarget(code) => {
+            edit_copy(session, "edit_languages", |prj| {
+                if code == prj.languages.source || prj.languages.targets.contains(&code) {
+                    return Err(tr("The target languages changed meanwhile").to_string());
+                }
+                prj.languages.targets.push(code);
+                Ok(())
+            })?;
+            st.new_lang.clear();
+            Ok(None)
+        }
+        Step::RemoveTarget(code) => edit_copy(session, "edit_languages", |prj| {
+            if !prj.languages.targets.contains(&code) {
+                return Err(tr("The target languages changed meanwhile").to_string());
+            }
+            prj.languages.targets.retain(|x| *x != code);
+            Ok(())
+        })
+        .map(|()| None),
+        Step::Collect => {
+            let mut n = 0;
+            edit_copy(session, "collect_translations", |prj| {
+                n = translation::collect(prj);
+                Ok(())
+            })?;
+            Ok(Some(tr_fmt!("{} new texts in the dictionary", n)))
+        }
+        Step::RemoveUnused => {
+            let mut n = 0;
+            edit_copy(session, "remove_unused_translations", |prj| {
+                n = translation::remove_unused(prj);
+                Ok(())
+            })?;
+            Ok(Some(tr_fmt!("{} unused entries removed", n)))
+        }
+    }
 }

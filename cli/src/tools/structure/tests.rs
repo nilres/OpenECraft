@@ -156,3 +156,27 @@ fn letter_codes_are_set_class_by_class_and_devices_renamed() {
     assert_eq!(run(&mut s, "list_letter_codes", json!({})).unwrap()["scheme"], Value::Null);
     assert!(run(&mut s, "renumber_devices", json!({ "letter_codes": true })).unwrap_err().contains("no letter codes"));
 }
+
+#[test]
+fn the_letter_scheme_and_structure_templates_are_named_steps() {
+    let mut s = new_session();
+    one_step(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019" }), "set_letter_scheme");
+    run(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019" })).unwrap();
+    one_step(&mut s, "letter_schemes", json!({ "scheme": "none" }), "set_letter_scheme");
+    run(&mut s, "place_symbol", json!({ "page": "1", "symbol": "lamp", "x": 40, "y": 40, "tag": "-H1" })).unwrap();
+    let v = one_step(&mut s, "letter_schemes", json!({ "scheme": "iec_81346_2019", "convert": true }), "set_letter_scheme");
+    assert_eq!(v["renamed"], json!([{ "from": "-H1", "to": "-PF1" }]));
+    refused(&mut s, "letter_schemes", json!({ "scheme": "klingon" }));
+
+    let r = one_step(&mut s, "apply_structure_template", json!({ "template": "Process plant (example identifiers)" }), "apply_structure_template");
+    assert_eq!(r["added"], 7);
+    let file = temp_dir("structure-steps").join("plant.json");
+    run(&mut s, "export_structure_template", json!({ "path": file.to_str().unwrap() })).unwrap();
+    let mut other = new_session();
+    let r = one_step(&mut other, "apply_structure_template", json!({ "path": file.to_str().unwrap() }), "apply_structure_template");
+    assert_eq!(r["added"], 7);
+    refused(&mut s, "apply_structure_template", json!({ "template": "Spaceship" }));
+    refused(&mut s, "apply_structure_template", json!({}));
+    std::fs::write(&file, "{ not json").unwrap();
+    refused(&mut other, "apply_structure_template", json!({ "path": file.to_str().unwrap() }));
+}
