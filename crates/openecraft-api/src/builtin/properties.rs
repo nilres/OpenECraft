@@ -582,7 +582,11 @@ fn set_protection(prj: &mut Project, a: &Args) -> Result<Value, String> {
         _ => return Err(tr_fmt!("Only pages, functions and devices can be protected: {}", a.req("object"))),
     };
     if !a.flag("off") {
-        table.insert(id, source);
+        // An automatic protection never takes the place of the user's (or of one of a newer version).
+        match source {
+            Source::Manual => _ = table.insert(id, source),
+            _ => _ = table.entry(id).or_insert(source),
+        }
     } else if source == Source::Manual || table.get(&id).is_none_or(|s| *s == source) {
         table.remove(&id);
     }

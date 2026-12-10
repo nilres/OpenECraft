@@ -2375,3 +2375,25 @@ fn an_edit_of_a_protected_page_is_taken_back_with_its_reason() {
     s.prj.legacy_mut().pages[1].name.push_str(" (edited)");
     assert!(s.commit(true) && s.refused.is_empty());
 }
+
+#[test]
+fn protections_change_by_their_command_alone_undo_and_refuse_edits_with_the_reason() {
+    let mut s = Session::new(openecraft_core::sample::demo_project(), None);
+    let id = s.prj.pages[0].id;
+    s.prj.legacy_mut().pages[0].name.push_str(" (edited)");
+    assert!(s.commit(true));
+    s.prj.legacy_mut().protection.objects.insert(id, openecraft_core::model::protection::Source::Manual);
+    // Only set_protection changes the protections: as a plain edit it is taken back.
+    assert!(s.commit(true));
+    assert_eq!(std::mem::take(&mut s.refused).len(), 1);
+    s.edit(openecraft_core::engine::Origin::Editor, openecraft_core::model::protection::SET_PROTECTION, |p| p.protection.objects.insert(id, Default::default()));
+    assert!(s.refused.is_empty());
+    let edited = s.prj.pages[0].clone();
+    s.undo();
+    assert!(s.prj.protection.objects.is_empty(), "the protection step itself undoes");
+    s.redo();
+    assert!(s.prj.protection.objects.contains_key(&id) && s.refused.is_empty());
+    s.edit(openecraft_core::engine::Origin::Editor, "rename", |p| p.pages[0].name.push('!'));
+    assert_eq!(s.refused.len(), 1);
+    assert_eq!(s.prj.pages[0], edited);
+}

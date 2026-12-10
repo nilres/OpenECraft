@@ -33,3 +33,18 @@ fn a_protected_function_may_not_change_and_the_protections_only_by_their_command
     assert!(refused(&before, &lifted, "compress_project").is_some());
     assert!(refused(&before, &lifted, SET_PROTECTION).is_none());
 }
+
+#[test]
+fn a_function_of_a_protected_device_may_not_change_its_device() {
+    let mut before = Project { pages: vec![Page { id: 1, name: "1".into(), symbols: vec![SymbolInst { id: 5, ..Default::default() }], ..Default::default() }], ..Default::default() };
+    before.names.insert("-K1".into(), 40);
+    before.names.insert("-K2".into(), 41);
+    before.pages[0].symbols[0].device = crate::model::device_ref::DeviceRef(40);
+    before.protection.devices.insert(40, Source::Manual);
+    let mut retagged = before.clone();
+    retagged.pages[0].symbols[0].device = crate::model::device_ref::DeviceRef(41);
+    assert!(refused(&before, &retagged, "update_symbol").unwrap().contains("-K1"));
+    let mut deleted = before.clone();
+    deleted.pages[0].symbols.clear();
+    assert!(refused(&before, &deleted, "delete_items").is_some());
+}

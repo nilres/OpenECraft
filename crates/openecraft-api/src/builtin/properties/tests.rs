@@ -669,6 +669,10 @@ fn protected_pages_functions_and_devices_refuse_changes_until_their_protection_i
     go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}")})).unwrap();
     let kept = go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "off": true, "source": "automatic"})).unwrap();
     assert_eq!(kept.0["protected"], true);
+    // An automatic protection set over the user's does not take its place, so it cannot lift it either.
+    go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "source": "automatic"})).unwrap();
+    let kept = go(&mut work, &mut h, "set_protection", json!({"object": format!("device:{tag}"), "off": true, "source": "automatic"})).unwrap();
+    assert_eq!(kept.0["protected"], true);
     let before = work.clone();
     assert!(go(&mut work, &mut h, "delete_items", json!({"page": pg, "ids": [s.id]})).is_err());
     assert!(go(&mut work, &mut h, "delete_device", json!({"tag": tag})).is_err());

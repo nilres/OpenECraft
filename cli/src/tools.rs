@@ -201,7 +201,7 @@ pub fn call(session: &mut Session, entry: impl Into<Entry>, values: &Map<String,
     if let (Ok(_), Entry::Plugin(_)) = (&result, &entry) {
         session.follow_report_blocks()?;
     }
-    session.commit();
+    session.commit(entry.name())?;
     // A change of a project folder that may not be written yet is no silent loss.
     match (result, session.unwritten()) {
         (Ok(Value::Object(mut out)), Some(warning)) => {

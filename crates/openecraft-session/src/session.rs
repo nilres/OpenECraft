@@ -700,7 +700,8 @@ impl Session {
     /// revision is started for them (`openecraft_core::revision::start_next`) and `f` runs on the unlocked pages.
     /// When `f` fails nothing changed. Gives the name of the revision with `f`'s answer.
     pub fn edit_in_next_revision<R>(&mut self, origin: openecraft_core::engine::Origin, command: &str, refusal: &openecraft_core::model::released::Refusal, date: &str, f: impl FnOnce(&mut Project) -> Result<R, String>) -> Result<(String, R), String> {
-        self.edit(origin, command, |prj| {
+        let shown = self.refused.len();
+        let result = self.edit(origin, command, |prj| {
             let before = prj.clone();
             let author = prj.info.creator.clone();
             let result = openecraft_core::revision::start_next(prj, &refusal.pages, date, &author).and_then(|name| f(prj).map(|r| (name, r)));
@@ -708,7 +709,12 @@ impl Session {
                 *prj = before;
             }
             result
-        })
+        });
+        // An edit of a protected object was taken back: its reason is the answer, not a note.
+        match self.refused.len() > shown {
+            true => Err(self.refused.pop().unwrap_or_default()),
+            false => result,
+        }
     }
 
     /// Applies typed ops to the project and keeps them open: they become one undo step at
@@ -726,9 +732,9 @@ impl Session {
     pub fn edit_ops(&mut self, origin: openecraft_core::engine::Origin, command: &str, ops: Vec<Op>) -> Result<(), EngineError> {
         self.apply_ops(ops)?;
         let before = std::mem::replace(&mut self.history.origin, origin);
-        self.commit_as(true, command);
+        let committed = self.commit_checked(true, command);
         self.history.origin = before;
-        Ok(())
+        committed.map(|_| ()).map_err(EngineError::Invalid)
     }
 
     /// Whether [`Session::undo`] has something to take back: a step, or an edit still open.
@@ -838,15 +844,25 @@ impl Session {
         self.commit_as(can_commit, "")
     }
 
+    /// [`Session::commit_checked`] where a refusal is kept to be shown ([`Session::take_notes`]).
     fn commit_as(&mut self, can_commit: bool, command: &str) -> bool {
+        self.commit_checked(can_commit, command).unwrap_or_else(|reason| {
+            self.refused.push(reason);
+            true
+        })
+    }
+
+    /// Commits as [`Session::commit`]; an edit of a protected object or device (roadmap 2.36) is taken
+    /// back and its reason given.
+    fn commit_checked(&mut self, can_commit: bool, command: &str) -> Result<bool, String> {
         // Nothing written since the last commit: no comparison of the project (an idle frame).
         if !can_commit {
-            return false;
+            return Ok(false);
         }
         if self.prj.writes() == self.committed_writes && self.open.is_empty() {
             // An undo, or a project still unsaved in its folder, goes to the files.
             self.flush_store();
-            return false;
+            return Ok(false);
         }
         // Typed ops alone since the last commit: they name the pages they changed, so the commit
         // compares those and the fields beside the pages, not the project (roadmap 1.2). Structure boxes
@@ -879,8 +895,7 @@ impl Session {
             self.history.drop_uncommitted(&mut self.prj.project);
             self.committed_writes = self.prj.writes();
             self.committed_legacy = self.prj.legacy_writes();
-            self.refused.push(reason);
-            return true;
+            return Err(reason);
         }
         let changed = if !self.open.is_empty() {
             let ops = std::mem::take(&mut self.open);
@@ -893,7 +908,7 @@ impl Session {
         self.committed_writes = self.prj.writes();
         self.committed_legacy = self.prj.legacy_writes();
         self.flush_store();
-        changed
+        Ok(changed)
     }
 
     /// Rebuilds the analysis after a committed change or a change of the language
@@ -1502,12 +1517,12 @@ impl Session {
         }
         self.open.clear();
         // The history applies the step: not a write to compare at the next commit.
-        self.history.undo(&mut self.prj.project);
+        self.refused.extend(self.history.undo(&mut self.prj.project));
     }
 
     pub fn redo(&mut self) {
         self.open.clear();
-        self.history.redo(&mut self.prj.project);
+        self.refused.extend(self.history.redo(&mut self.prj.project));
     }
 
     /// Whether the items of page `page` may be changed: not released, not generated
