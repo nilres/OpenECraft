@@ -134,6 +134,11 @@ impl Default for PartsUi {
 }
 
 impl PartsUi {
+    /// Asks for a model of the part `number` of `source`: [`PartsUi::assign_model`] puts the model read next into it.
+    pub fn ask_model(&mut self, source: Source, number: String) {
+        self.model_target = Some((source, number));
+    }
+
     /// Puts a model read from the file `name` (see [`pe::read_model`]) into the part it
     /// was requested for.
     pub fn assign_model(&mut self, name: &str, model: pe::Model, db: &mut PartsDb, prj: &mut Project) -> Result<String, String> {
@@ -436,7 +441,7 @@ impl PartsUi {
                             let duplicate = list.iter().filter(|p| p.number == list[i].number).count() > 1;
                             let before = list[i].number.clone();
                             if let Some(kind) = pe::part_editor(ui, &mut list[i], &mut self.editor, &numbers, duplicate) {
-                                self.model_target = Some((self.source, list[i].number.clone()));
+                                self.ask_model(self.source, list[i].number.clone());
                                 actions.push(PartsAction::ImportModel(kind));
                             }
                             if list[i].number != before {
