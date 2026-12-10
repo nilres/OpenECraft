@@ -476,7 +476,7 @@ fn take_pages(prj: &mut Project, mine: impl Fn(&Page) -> bool) -> Result<(usize,
         return Err(tr_fmt!("Page {} is locked", pg.name));
     }
     if let Some(pg) = prj.pages.iter().find(|p| mine(p) && prj.protection.objects.contains_key(&p.id)) {
-        return Err(tr_fmt!("{} is protected: remove its protection to change or delete it", tr_fmt!("Page {}", pg.name)));
+        return Err(tr_fmt!("Page {} is protected: remove its protection to change or delete it", pg.name));
     }
     let at = prj.pages.iter().position(&mine).unwrap_or(prj.pages.len());
     let names = prj.pages.iter().filter(|p| mine(p)).map(|p| p.name.clone()).collect();

@@ -124,11 +124,14 @@ impl App {
     fn set_page_grid(&mut self, grid: f32) {
         use openecraft_core::engine::{Origin, PropRef, TypedOp, Value, PROJECT};
         let page = self.session.page;
-        // Made from the page's own field: the op fits.
-        _ = self.session.edit_typed(Origin::Editor, "set_page", |prj| {
+        // Made from the page's own field: the op fits, only a protected page refuses it (shown once).
+        let done = self.session.edit_typed(Origin::Editor, "set_page", |prj| {
             let pg = &prj.pages[page];
             Ok(if pg.grid == grid { Vec::new() } else { vec![TypedOp::SetProp { object: pg.id, page: PROJECT, prop: PropRef::PageGrid, before: Value::Num(pg.grid), after: Value::Num(grid) }] })
         });
+        if let Err(e) = done {
+            self.session.refused.push(e);
+        }
     }
 
     /// Whether a toggle is on; `None` for commands that are no toggles.
@@ -785,8 +788,10 @@ impl App {
     /// same objects under their ids), and clears the selection.
     fn delete_items(&mut self, page: usize, items: &std::collections::BTreeSet<u64>, command: &str) {
         if let Some(ops) = ops::delete_ops(&self.session.prj, page, items) {
-            // The ops were made from this very project: they fit.
-            _ = self.session.edit_ops(openecraft_core::engine::Origin::Editor, command, ops);
+            // The ops were made from this very project: they fit, only a protected object refuses them (shown once).
+            if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, command, ops) {
+                self.session.refused.push(e.to_string());
+            }
         }
         self.editor.selection.clear();
     }
@@ -794,7 +799,11 @@ impl App {
     /// Pastes `clip` into page `page` as one undo step of typed ops; the ids of the new items.
     fn paste_items(&mut self, page: usize, clip: &ops::Clip, at: openecraft_core::geom::P) -> std::collections::BTreeSet<u64> {
         let Some((ids, ops)) = ops::paste_ops(&self.session.prj, page, clip, at) else { return Default::default() };
-        _ = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops);
+        // A protected page refuses the paste (shown once): nothing new to select then.
+        if let Err(e) = self.session.edit_ops(openecraft_core::engine::Origin::Editor, "paste", ops) {
+            self.session.refused.push(e.to_string());
+            return Default::default();
+        }
         ids
     }
 

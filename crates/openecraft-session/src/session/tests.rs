@@ -2447,3 +2447,21 @@ fn protections_change_by_their_command_alone_undo_and_refuse_edits_with_the_reas
     assert_eq!(s.refused.len(), 1);
     assert_eq!(s.prj.pages[0], edited);
 }
+
+#[test]
+fn typed_ops_on_a_protected_page_give_the_refusal_as_their_error() {
+    use openecraft_core::model::protection::Source;
+    let mut prj = openecraft_core::sample::demo_project();
+    let page = prj.pages.iter().position(|pg| !pg.symbols.is_empty()).unwrap();
+    let id = prj.pages[page].id;
+    prj.protection.objects.insert(id, Source::Manual);
+    let mut s = Session::new(prj, None);
+    let before = s.prj.pages[page].clone();
+    let sel = std::collections::BTreeSet::from([s.prj.pages[page].symbols[0].id]);
+    let ops = openecraft_core::ops::delete_ops(&s.prj, page, &sel).unwrap();
+    let e = s.edit_ops(openecraft_core::engine::Origin::Editor, "delete", ops).unwrap_err().to_string();
+    assert!(e.contains("protected"), "{e}");
+    assert_eq!(s.prj.pages[page], before);
+    assert!(s.refused.is_empty() && s.structure_kept.is_empty(), "the caller shows the error, no note of a step taken back");
+    assert!(!s.history.can_undo());
+}

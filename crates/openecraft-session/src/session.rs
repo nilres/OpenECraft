@@ -871,7 +871,7 @@ impl Session {
         let named = (!self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy && !boxes(&self.prj) && !boxes(self.history.committed()))
             .then(|| openecraft_core::changes::ChangeSet::of_ops_in(&self.open, &self.prj).only_pages())
             .flatten();
-        {
+        let kept = {
             // Devices placed in any way get their hidden id now, so it stays the same in every save.
             let committed = self.history.committed();
             // The fixups change the fields beside the pages when the ops name their pages: that is no write that names nothing.
@@ -884,12 +884,12 @@ impl Session {
                 prj.follow_library_ids(committed);
             }
             let kept = openecraft_core::structure_boxes::follow(prj, committed);
-            self.structure_kept.extend(kept);
             // New cables leaving an enclosure get their cable glands.
             openecraft_core::routing3d::glands::follow(prj, committed, pages);
             // The fixups renamed devices: an identifier they no longer use is dropped in this step, not in the next one.
             prj.sync_device_ids();
-        }
+            kept
+        };
         if let Some(reason) = openecraft_core::model::protection::refused(self.history.committed(), &self.prj, command) {
             self.open.clear();
             self.history.drop_uncommitted(&mut self.prj.project);
@@ -897,6 +897,8 @@ impl Session {
             self.committed_legacy = self.prj.legacy_writes();
             return Err(reason);
         }
+        // Devices kept out of their structure box are shown for a step that stands only.
+        self.structure_kept.extend(kept);
         let changed = if !self.open.is_empty() {
             let ops = std::mem::take(&mut self.open);
             // The ops do not fit the committed project when an edit is still pending: commit the working copy whole, so nothing is lost.

@@ -59,7 +59,7 @@ pub fn refused(before: &Project, after: &Project, command: &str) -> Option<Strin
             },
         };
         if !same {
-            return Some(tr_fmt!("{} is protected: remove its protection to change or delete it", label(before, id)));
+            return Some(refusal(before, id));
         }
     }
     for &id in pr.devices.keys() {
@@ -77,14 +77,15 @@ fn symbol(prj: &Project, id: u64) -> Option<&SymbolInst> {
     prj.pages.iter().flat_map(|pg| &pg.symbols).find(|s| s.id == id)
 }
 
-/// How the object `id` is named in a refusal: a page by its name, a function by its device, else its id.
-fn label(prj: &Project, id: u64) -> String {
+/// Why a change of the protected object `id` is refused: a page named by its name, a function by its device, else by its id
+/// (one sentence each, so that the translations agree with the object).
+fn refusal(prj: &Project, id: u64) -> String {
     if let Some(pg) = prj.pages.iter().find(|pg| pg.id == id) {
-        return tr_fmt!("Page {}", pg.name);
+        return tr_fmt!("Page {} is protected: remove its protection to change or delete it", pg.name);
     }
     match symbol(prj, id).and_then(|s| s.device.id()).and_then(|d| prj.names.tag_of(d)) {
-        Some(tag) => tr_fmt!("A function of {}", tag),
-        None => tr_fmt!("Object {}", id),
+        Some(tag) => tr_fmt!("A function of {} is protected: remove its protection to change or delete it", tag),
+        None => tr_fmt!("Object {} is protected: remove its protection to change or delete it", id),
     }
 }
 
