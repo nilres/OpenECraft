@@ -54,6 +54,7 @@ mod help_pane;
 mod insert_center_ui;
 mod layout_panes;
 mod navigator;
+mod maintenance_ui;
 mod numbering_ui;
 mod properties_panel;
 mod ribbon_ui;
@@ -214,8 +215,10 @@ pub struct App {
     /// panes until a project is opened or started.
     closed: bool,
     shutdown: Option<crate::shutdown::Shutdown>,
-    /// Page (id) whose deletion waits for the confirmation.
-    confirm_delete_page: Option<u64>,
+    /// Page (id) whose deletion waits for the confirmation, with its items counted when the command ran.
+    confirm_delete_page: Option<(u64, usize)>,
+    /// The window Project maintenance, when open.
+    maintenance: Option<maintenance_ui::Maintenance>,
     /// The index of a split project picked in the browser: its folder is asked for.
     pick_folder: Option<(String, Option<openecraft_ui::io::Handle>)>,
     /// The file or folder the browser opened the project from: Save writes there.
@@ -377,6 +380,13 @@ pub struct App {
     updater: crate::updater::Updater,
     /// The versions What's new shows (indices of `whats_new::history`); empty: closed.
     whats_new: Vec<usize>,
+    /// The page of the last session waiting for the project reopened at the start
+    /// (`PendingPage`: that project and the page id); `None` once it is shown, another
+    /// project opens, or nothing of the start is pending any more.
+    pending_page: Option<crate::startup::PendingPage>,
+    /// The file of the restored project when it is gone (`startup::gone`), asked once in
+    /// `App::new` and told by the start.
+    gone_at_start: Option<String>,
 }
 
 impl App {
@@ -592,6 +602,7 @@ impl App {
             closed,
             shutdown: None,
             confirm_delete_page: None,
+            maintenance: None,
             pick_folder: None,
             web_target: None,
             web_saving: None,
@@ -690,6 +701,8 @@ impl App {
             pending_enclosure: None,
             updater: crate::updater::Updater::default(),
             whats_new,
+            pending_page: None,
+            gone_at_start: None,
             dark: cc.egui_ctx.theme() == egui::Theme::Dark,
         };
         app.panel_ui.prefs_3d = app.shell.view_3d;
@@ -699,13 +712,17 @@ impl App {
         // program changed while the app was closed (a `git pull`). Without unsaved
         // changes the project is read again, so that it shows them.
         app.session.restore_tracked(tracked);
+        // Asked once: on an offline network drive every question can take long.
+        app.gone_at_start = app.restored_gone();
+        let gone = app.gone_at_start.clone();
+        let there = |f: &String| gone.as_deref() != Some(f.as_str());
         if unsaved {
             app.session.mark_unsaved();
             // The folder as it is on disk is what the recovered changes are written against.
-            if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+            if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && there(f)) {
                 app.reopen_folder(&cc.egui_ctx, path, true);
             }
-        } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f)) {
+        } else if let Some(path) = app.session.file_name.clone().filter(|f| io::is_split(f) && there(f)) {
             match openecraft_core::store::split_folder::open_tracked(std::path::Path::new(&path)) {
                 Ok((prj, conv, read)) => {
                     let (name, keep) = (path.clone(), files::Keep::Backup(path.clone(), Vec::new()));
@@ -718,14 +735,14 @@ impl App {
                     app.notify_failure(&cc.egui_ctx, tr_fmt!("{} could not be opened as an OpenECraft project.", io::short_name(&path)), e);
                 }
             }
-        } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f))) {
+        } else if let Some(path) = app.session.file_name.clone().filter(|f| openecraft_core::store::layout::is_manifest(std::path::Path::new(f)) && there(f)) {
             // A project folder is read again, so that it is saved per operation from the start.
             app.reopen_folder(&cc.egui_ctx, path, false);
         }
         // The recovery copy is attached to a project file of an older format, or with unsaved
         // changes to a split project of one (a clean one was read again above): saving
         // writes over it.
-        if let Some(path) = app.session.file_name.clone().filter(|f| unsaved || !io::is_split(f)) {
+        if let Some(path) = app.session.file_name.clone().filter(|f| (unsaved || !io::is_split(f)) && there(f)) {
             match older_file(&path) {
                 Ok(Some((conv, read))) => {
                     let keep = files::Keep::Backup(path.clone(), read);
@@ -751,8 +768,8 @@ impl App {
         app.shell.started = true;
         app.shell.seen_version = whats_new::VERSION.to_string();
         // In the background: without a connection nothing waits for it.
-        if app.shell.updates.looks_at_start() && crate::updater::allowed_at_start() {
-            let wish = app.shell.updates.wish(false, &app.shell.skipped_version);
+        if let Some(policy) = crate::updater::policy_at_start(app.shell.updates) {
+            let wish = policy.wish(false, &app.shell.skipped_version);
             app.updater.start(&cc.egui_ctx, false, wish);
         }
         // On the desktop the stored values are there at once.
@@ -802,20 +819,63 @@ impl App {
         }
         // Changes discarded when the app was closed are not unsaved work to keep.
         let discarded = std::mem::take(&mut self.shell.discarded);
-        match (file, self.link.take()) {
-            (Some(path), _) => self.open_at_start(crate::startup::Target::File(path)),
-            (None, Some(project)) => self.open_at_start(crate::startup::Target::Server(project)),
-            (None, None) => self.apply_startup(discarded),
-        }
+        self.open_first(file, discarded);
         self.autosave.started(&self.session);
         self.remote.restore_sign_in();
         self
     }
 
-    fn apply_startup(&mut self, discarded: bool) {
-        use crate::startup::Action;
+    /// What the start opens: the file of the command line, the project of a link, else what
+    /// Settings › On startup chose.
+    fn open_first(&mut self, file: Option<String>, discarded: bool) {
         let unsaved = self.session.dirty() && !discarded;
-        match crate::startup::plan(&self.shell.startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
+        // A restored project whose file is gone is let go of whichever way the start goes
+        // on, so that nothing is saved to where it was.
+        let gone = self.let_go_gone(unsaved);
+        match (file, self.link.take()) {
+            (Some(path), _) => {
+                self.tell_gone(gone.as_deref(), unsaved, false);
+                self.open_at_start(crate::startup::Target::File(path));
+            }
+            (None, Some(project)) => {
+                self.tell_gone(gone.as_deref(), unsaved, false);
+                self.open_at_start(crate::startup::Target::Server(project));
+            }
+            (None, None) => self.apply_startup(unsaved, gone),
+        }
+    }
+
+    fn apply_startup(&mut self, unsaved: bool, gone: Option<String>) {
+        use crate::startup::{Action, PendingPage, Reopen, Startup, Target};
+        // The user's value, the user's choice in Settings, then the workstation and the company.
+        let startup = crate::startup::effective(&self.shell.startup, self.shell.startup_chosen, &Reopen::installed());
+        let action = match crate::startup::plan(&startup, self.session.file_name.as_deref(), self.recovery.as_ref()) {
+            // The specific project of the start is the restored one that is gone: it is not
+            // opened again, its unsaved changes stay as they are.
+            Action::Open(Target::File(p)) if gone.as_deref() == Some(p.as_str()) => Action::Keep,
+            action => action,
+        };
+        // A restored copy that is gone without unsaved changes was closed (`let_go_gone`):
+        // there is nothing to keep or to show behind File › Start.
+        let empty = gone.is_some() && !unsaved && matches!(action, Action::Keep | Action::ShowStart);
+        self.tell_gone(gone.as_deref(), unsaved, empty);
+        if empty {
+            return;
+        }
+        // The page of the last session belongs to the project reopened now and to no other.
+        if startup == Startup::ReopenLast && crate::startup::reopen_page_setting() && self.shell.last_page != 0 {
+            let of = match &action {
+                Action::Open(target) => target.clone(),
+                _ => Target::File(self.session.file_name.clone().unwrap_or_default()),
+            };
+            self.pending_page = Some(PendingPage { of, page: self.shell.last_page });
+        }
+        // The restored copy shows its page now: kept, or while the server project is opened
+        // (it has the page ids of the server project; the server's answer shows it again).
+        if let Some(page) = self.pending_page.as_ref().map(|p| p.page) {
+            self.show_last_page(page);
+        }
+        match action {
             Action::Keep => {}
             Action::ShowStart => {
                 // Unsaved work of the last session stays open behind File › Start;
@@ -835,7 +895,62 @@ impl App {
                 self.show_pane(Pane::Tool(ToolPane::ProjectServer));
                 self.remote.list();
             }
-            Action::Open(target) => self.open_at_start(target),
+            Action::Open(target) => {
+                self.open_at_start(target);
+                // The server project is known by the server it is opened on.
+                if let (Some(PendingPage { of: Target::Server(of), .. }), Some(r)) = (&mut self.pending_page, &self.reconnect) {
+                    of.url = r.project.url.clone();
+                }
+            }
+        }
+    }
+
+    /// The file, folder or split project of the restored project when it is gone (only a
+    /// file missing from a folder that is there, `startup::gone`).
+    fn restored_gone(&self) -> Option<String> {
+        crate::startup::gone(self.session.file_name.as_deref(), look_at).map(str::to_string)
+    }
+
+    /// Lets go of the restored project whose file is gone (`gone_at_start`): without unsaved
+    /// changes it is closed, unsaved changes stay open detached from it (Save asks where
+    /// to). Returns the file.
+    fn let_go_gone(&mut self, unsaved: bool) -> Option<String> {
+        let path = self.gone_at_start.take()?;
+        // A question about upgrading the file that is gone has nothing to write over.
+        self.upgrade.cancel();
+        if unsaved {
+            self.detach();
+        } else {
+            self.close_project();
+        }
+        Some(path)
+    }
+
+    /// Tells that the file `gone` of the restored project is gone, by what follows: its
+    /// unsaved changes stay open, the editor starts without a project (`empty`), or another
+    /// project opens.
+    fn tell_gone(&mut self, gone: Option<&str>, unsaved: bool, empty: bool) {
+        let Some(path) = gone else { return };
+        let name = io::short_name(path);
+        let text = match (unsaved, empty) {
+            (true, _) => tr_fmt!("{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.", name),
+            (false, true) => tr_fmt!("{} of the last session is gone; OpenECraft starts without a project.", name),
+            (false, false) => tr_fmt!("{} of the last session is gone.", name),
+        };
+        self.post_at(0.0, Message { text, detail: path.to_string(), level: crate::style::Level::Warning });
+    }
+
+    /// The page of the last session waiting for the project `opened` (`pending_page`),
+    /// taken; for any other project it is dropped.
+    fn take_pending_page(&mut self, opened: &crate::startup::Target) -> Option<u64> {
+        crate::startup::PendingPage::take_for(&mut self.pending_page, opened)
+    }
+
+    /// Shows the page with the id `page` of the open project, when it has one. Not
+    /// `goto_page`: the start keeps the workspace it chose (`--wiring`).
+    fn show_last_page(&mut self, page: u64) {
+        if let Some(i) = crate::startup::last_page(&self.session.prj, page) {
+            self.session.page = i;
         }
     }
 
@@ -962,11 +1077,16 @@ impl App {
     }
 
     fn post(&mut self, ctx: &egui::Context, msg: Message) {
+        self.post_at(ctx.input(|i| i.time), msg);
+    }
+
+    /// [`App::post`] at the time `time` of the input (0 before the first frame).
+    fn post_at(&mut self, time: f64, msg: Message) {
         self.messages.push(msg.clone());
         if self.messages.len() > 50 {
             self.messages.remove(0);
         }
-        self.message = Some((msg, ctx.input(|i| i.time)));
+        self.message = Some((msg, time));
     }
 
     /// Every action that replaces the project (or closes the window) comes here: with
@@ -1060,6 +1180,8 @@ impl App {
         // The server, the vault and the reconnect offer belong to the main project.
         if self.current == crate::projects::MAIN {
             self.recovery = None;
+            // The page of the last session waits for its project alone: another one came.
+            self.pending_page = None;
             self.remote.close();
             // Another project must not be checked in as a version of the vault's file.
             self.vault.origin = None;
@@ -1084,7 +1206,16 @@ impl App {
         }
         self.example = None;
         self.find_ui.clear_results();
-        parts::link_unassigned_plc_parts(self.session.prj.legacy_mut(), &self.parts_db, None);
+        // One step when it links something (then the project is unsaved and a project folder writes the links): `can_undo` tells callers that mark it saved afterwards.
+        // Looked for first, so that opening a project with nothing to link copies and compares nothing.
+        if !parts::unassigned_plc_links(&self.session.prj, &self.parts_db, None).is_empty() {
+            let parts_db = &self.parts_db;
+            // A file the engine refuses to diff (a number that is no number, written by hand) opens as it is.
+            let _ = edit_copy(&mut self.session, "link_unassigned_plc_parts", |prj| {
+                parts::link_unassigned_plc_parts(prj, parts_db, None);
+                Ok(())
+            });
+        }
         self.editor.selection.clear();
         self.editor.cancel();
         self.editor.project_replaced();
@@ -1188,16 +1319,32 @@ impl App {
 
     fn add_page(&mut self, kind: PageKind) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        self.session.page = ops::add_page(self.session.prj.legacy_mut(), kind, at);
-        self.editor.selection.clear();
-        self.show_pane(self.page_pane_id());
+        let mut page = at;
+        match edit_copy(&mut self.session, "add_page", |prj| {
+            page = ops::add_page(prj, kind, at);
+            Ok(())
+        }) {
+            Ok(()) => {
+                self.session.page = page;
+                self.editor.selection.clear();
+                self.show_pane(self.page_pane_id());
+            }
+            // The callers have no frame context: the refusal goes to the message log.
+            Err(text) => self.messages.push(Message { text, detail: String::new(), level: crate::style::Level::Error }),
+        }
     }
 
     /// The installation plan pages of the levels of a building that have none yet,
     /// after the page shown; the first of them is shown.
     fn add_plan_pages(&mut self, ctx: &egui::Context, building: &str) {
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
-        match openecraft_core::installation::add_plan_pages(self.session.prj.legacy_mut(), Some(building), Some(at)) {
+        let mut added = Vec::new();
+        match edit_copy(&mut self.session, "add_plan_pages", |prj| {
+            added = openecraft_core::installation::add_plan_pages(prj, Some(building), Some(at))?;
+            Ok(())
+        })
+        .map(|()| added)
+        {
             Ok(pages) => {
                 if let Some(first) = pages.first() {
                     self.session.page = *first;
@@ -1501,6 +1648,9 @@ impl eframe::App for App {
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
         let ctx = ui.ctx().clone();
+        if self.pending_page.is_some() && self.reconnect.is_none() && self.upgrade.pending().is_none() {
+            self.pending_page = None;
+        }
         self.frame_stats.record(ctx.input(|i| i.time), frame.info().cpu_usage);
         self.dark = ui.visuals().dark_mode;
         self.own_windows = !ctx.embed_viewports();
@@ -1634,8 +1784,8 @@ impl eframe::App for App {
             // Undo, the title and the status bar show the change at once.
             ctx.request_repaint();
         }
-        for kept in std::mem::take(&mut self.session.structure_kept) {
-            self.notify_warning(&ctx, kept);
+        for note in self.session.take_notes() {
+            self.notify_warning(&ctx, note);
         }
         if let Some(e) = self.session.take_save_error() {
             self.notify_error(&ctx, tr_fmt!("The changes could not be saved: {}", e));
@@ -1735,10 +1885,57 @@ impl eframe::App for App {
         shell.view_3d = self.panel_ui.prefs_3d;
         shell.workspace = self.workspace.key().to_string();
         shell.page_views = self.views_to_store();
+        // The browser has no settings levels to turn the page on: it keeps none.
+        // A kept stored copy (another project's page ids) and a start still waiting for its
+        // project keep the page stored.
+        shell.last_page = match (self.closed, openecraft_ui::io::has_file_system()) {
+            _ if keep || self.pending_page.is_some() => self.shell.last_page,
+            (false, true) => self.session.prj.pages.get(self.session.page).map_or(0, |p| p.id),
+            _ => 0,
+        };
         shell.docks = self.docks.iter().map(|(w, t)| (w.key().to_string(), crate::dock::to_json(t))).collect();
         stored::set(storage, UI_KEY, &shell);
         stored::set(storage, openecraft_ui::language::STORAGE_KEY, &openecraft_i18n::chosen_lang().code());
     }
+}
+
+/// What the file system tells of `path` for `startup::gone`: an empty folder (a mount point
+/// that is not mounted stays one) or a mount point tells nothing of what is below it. The
+/// browser has none to ask and never tells "not there".
+fn look_at(path: &std::path::Path) -> std::io::Result<crate::startup::Found> {
+    use crate::startup::Found;
+    if !openecraft_ui::io::has_file_system() {
+        return Err(std::io::ErrorKind::Unsupported.into());
+    }
+    if !path.try_exists()? {
+        return Ok(Found::No);
+    }
+    if path.is_dir() && (path.read_dir()?.next().is_none() || mount_point(path)) {
+        return Ok(Found::Unsure);
+    }
+    Ok(Found::Yes)
+}
+
+/// `path` is on another device than its folder: a mount point.
+#[cfg(unix)]
+fn mount_point(path: &std::path::Path) -> bool {
+    use std::os::unix::fs::MetadataExt;
+    match (path.metadata(), path.parent().map(std::path::Path::metadata)) {
+        (Ok(here), Some(Ok(above))) => here.dev() != above.dev(),
+        _ => false,
+    }
+}
+
+/// Windows has no mount points in folders the start meets: a drive is a root.
+#[cfg(not(unix))]
+fn mount_point(_: &std::path::Path) -> bool {
+    false
+}
+
+/// The restored project's file is definitely gone (`startup::gone`).
+#[cfg(test)]
+fn is_gone(path: &str) -> bool {
+    crate::startup::gone(Some(path), look_at).is_some()
 }
 
 /// The conversion of the project `path` restored at the start when it is of an older

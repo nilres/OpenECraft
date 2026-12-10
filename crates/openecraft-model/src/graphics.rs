@@ -281,20 +281,49 @@ fn flat_outline(s: &Shape) -> (Vec<P>, bool) {
             v.pop();
             (v, true)
         }
-        ShapeKind::Arc => {
-            let r = a.dist(b);
-            let start = (-(b.y - a.y)).atan2(b.x - a.x).to_degrees();
-            let steps = ((s.sweep.abs() / 5.0).ceil() as usize).max(2);
-            (ellipse_pts(a, r, r, start, s.sweep, steps), false)
+        ShapeKind::Arc if s.pie => {
+            let mut v = vec![a];
+            v.extend(arc_pts(s));
+            (v, true)
         }
+        ShapeKind::Arc => (arc_pts(s), false),
         ShapeKind::Polyline => (s.pts.clone(), false),
         ShapeKind::Polygon => (s.pts.clone(), true),
     }
 }
 
-/// Shapes that enclose an area (can be filled).
+/// A sector: an arc closed by its two radii.
+pub fn is_sector(s: &Shape) -> bool {
+    s.kind == ShapeKind::Arc && s.pie
+}
+
+/// Gives an arc or a sector the radius `r`: the centre, the start angle and the sweep
+/// stay. Nothing changes for a shape without a radius (start point on the centre).
+pub fn set_radius(s: &mut Shape, r: f32) {
+    let r0 = s.a.dist(s.b);
+    if r0 > 0.0 && r > 0.0 {
+        s.b = s.a + (s.b - s.a) * (r / r0);
+    }
+}
+
+/// Points along the arc of an arc or a sector.
+fn arc_pts(s: &Shape) -> Vec<P> {
+    let (a, b) = (s.a, s.b);
+    let r = a.dist(b);
+    let start = (-(b.y - a.y)).atan2(b.x - a.x).to_degrees();
+    let steps = ((s.sweep.abs() / 5.0).ceil() as usize).max(2);
+    ellipse_pts(a, r, r, start, s.sweep, steps)
+}
+
+/// Kinds of shapes that enclose an area (can be filled); arcs only as sectors
+/// ([`shape_closed`]).
 pub fn closed(kind: ShapeKind) -> bool {
     matches!(kind, ShapeKind::Rect | ShapeKind::Circle | ShapeKind::Ellipse | ShapeKind::Polygon)
+}
+
+/// Shapes that enclose an area (can be filled), sectors included.
+pub fn shape_closed(s: &Shape) -> bool {
+    closed(s.kind) || is_sector(s)
 }
 
 pub fn shape_bounds(s: &Shape) -> R {
@@ -362,7 +391,7 @@ pub fn page_scale(page: &Page) -> f32 {
 }
 
 /// Sizes of a shape in mm on the page: width and height of its outline, the length of
-/// lines and the length of the outline of polylines, polygons, circles and arcs.
+/// lines and the length of the outline of polylines, polygons, circles, arcs and sectors.
 pub fn shape_size(s: &Shape) -> (P, f32) {
     let r = shape_bounds(s);
     let (pts, closed) = outline(s);

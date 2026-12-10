@@ -2,6 +2,7 @@
 (MCP server only)	(только сервер MCP)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	Идёт слияние, rebase или cherry-pick: сначала прервите его (git merge --abort, git rebase --abort или git cherry-pick --abort), затем выполните resolve_client_clash
 A name is given to the copy of one project only	Имя задаётся только копии одного проекта
+A save of the project was stopped: the next open finishes it, check the files after that	Сохранение проекта было прервано: следующее открытие завершит его, проверьте файлы после этого
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	Идёт squash-слияние, revert или есть ещё не слитые файлы: сначала отмените это (git reset --merge или git revert --abort), затем выполните resolve_client_clash
 A template needs a name	Шаблону нужно имя
 Access token for changes	Маркер доступа для изменений
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Изменяет номер изделия на сервере изделий
 Check scheme file (JSON)	Файл схемы проверки (JSON)
 Check-in comment	Комментарий при возврате
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Проверяет файлы папки проекта или разделённого проекта и называет каждую проблему с файлом и строкой: файлы, не являющиеся корректным JSON или содержащие обе стороны конфликта слияния git, неверные или дважды использованные ID, ключи, записанные более одного раза, ссылки на объекты, которых нет в файлах, ID номера клиента без его файла в data/clients/ и записи не в том файле, который задают их ключ или ID. Завершается с ошибкой, если они есть, и выводит их в виде JSON в последней строке
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Номер клиента {} взяли две рабочие копии, компьютеров {} и {}: прервите слияние, выполните resolve_client_clash в копии одной из этих двух веток и сделайте коммит, затем выполните слияние снова (слияние, а не rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access стоит только перед сервером деталей OpenECraft
 Column mapping {field code: column name} (added to the profile's)	Сопоставление столбцов {код поля: имя столбца} (дополняет сопоставление профиля)
@@ -217,6 +219,7 @@ Password of the Vault user	Пароль пользователя Vault
 Password of the user	Пароль пользователя
 Path of the file in the project (%P of git): its name says how it is merged	Путь к файлу в проекте (%P в git): его имя определяет способ слияния
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Выполняет шаги в симуляции открытого проекта и возвращает их результаты и состояние после них. Первый вызов запускает симуляцию из состояния покоя, каждый следующий продолжает с того места, где закончился предыдущий; изменения проекта учитываются при новом запуске
+Problems in the files of the project ({}):\n{}	Проблемы в файлах проекта ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Основная группа продуктов: Electrical, Fluid, Mechanics или Process
 Profile whose column mapping is used	Профиль, сопоставление столбцов которого используется
 Project database file (JSON)	Файл базы данных проектов (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Условия пои�
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Ищет элементы хранилища (номер, название, ревизия, состояние жизненного цикла, номер изделия)
 Segment path (default: all segments)	Путь сегмента (по умолчанию: все сегменты)
 Server URL, e.g. http://127.0.0.1:8090	URL сервера, например http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Задаёт настройку для каждого проекта на этом компьютере: в файле настроек пользователя, рабочего места или компании (OPENECRAFT_COMPANY_SETTINGS); собственное значение проекта важнее
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Задаёт настройку для каждого проекта на этом компьютере: в файле настроек пользователя, рабочего места или компании (OPENECRAFT_COMPANY_SETTINGS); собственное значение проекта важнее, кроме настроек этого компьютера
 Sets the parts server (URL and access token, or user and password) and shows its state	Задаёт сервер изделий (URL и маркер доступа или пользователь и пароль) и показывает его состояние
 Settings scheme file (JSON)	Файл схемы настроек (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Показывает файл папки проекта или разделённого проекта с именем после каждого ID объекта (обозначение устройства и кабеля, имя листа, номер провода, обозначение структуры)
@@ -375,5 +378,6 @@ wire {} on page {}	провод {} на листе {}
 {} is no project folder or split project	{} не является папкой проекта или разделённым проектом
 {} is not a device of the circuit	{} не является устройством схемы
 {} on page {}	{} на листе {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} записан более старой версией: откройте его в редакторе или командной строке, сохраните один раз, затем проверьте его файлы
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} записан более старой версией: откройте его в редакторе или в командной строке и сохраните один раз, затем запустите fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: конфликтов: {}, сохранены значения этой стороны: {}

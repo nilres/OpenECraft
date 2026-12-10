@@ -912,6 +912,7 @@ fn with_data(out: &mut Project, src: &Project) {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
@@ -953,6 +954,7 @@ fn with_data(out: &mut Project, src: &Project) {
         model_options,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -975,6 +977,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.sections = sections.clone();
     out.parts = parts.clone();
     out.import_sources = import_sources.clone();
+    out.foreign_keys = foreign_keys.clone();
     out.devices = devices.clone();
     out.layout = layout.clone();
     out.cables = cables.clone();
@@ -1021,6 +1024,7 @@ fn with_data(out: &mut Project, src: &Project) {
     out.property_rows = property_rows.clone();
     out.extra = extra.clone();
     out.check_settings = check_settings.clone();
+    out.protection = protection.clone();
     out.simulation = simulation.clone();
     out.xref = xref.clone();
     out.mounting_marks = mounting_marks.clone();
@@ -1037,6 +1041,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         sections,
         parts,
         import_sources,
+        foreign_keys,
         devices,
         layout,
         cables,
@@ -1078,6 +1083,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         format: _,
         integration,
         check_settings,
+        protection,
         simulation,
         xref,
         mounting_marks,
@@ -1101,6 +1107,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *sections == b.sections
         && *parts == b.parts
         && *import_sources == b.import_sources
+        && *foreign_keys == b.foreign_keys
         && *devices == b.devices
         && *layout == b.layout
         && crate::model::Cable::same_list(cables, &b.cables)
@@ -1144,6 +1151,7 @@ fn same_data(a: &Project, b: &Project) -> bool {
         && *extra == b.extra
         && *standards == b.standards
         && *check_settings == b.check_settings
+        && *protection == b.protection
         && *simulation == b.simulation
         && *xref == b.xref
         && *mounting_marks == b.mounting_marks

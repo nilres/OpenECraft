@@ -9,9 +9,6 @@ use openecraft_core::{ops, render, routing};
 use super::edit_copy;
 use crate::session::Session;
 
-/// Grid sizes offered (mm).
-pub const GRIDS: [f32; 5] = [1.0, 2.0, 4.0, 8.0, 16.0];
-
 pub struct ArrangeUi {
     pub coord: String,
     pub core_labels: Option<(u64, u64, bool, f32)>,

@@ -498,7 +498,7 @@ fn set_default_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 return Err(tr_fmt!("Unknown page type: {}", t));
             }
         }
-        if (page_type.is_none() || !name.is_empty()) && !forms::names(prj).iter().any(|n| n == name) {
+        if page_type.is_some() && !name.is_empty() && !forms::names(prj).iter().any(|n| n == name) {
             return Err(tr_fmt!("No title block named {}", name));
         }
         match page_type {
@@ -512,7 +512,7 @@ fn set_default_title_block(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
                 v["page_type"] = json!(t);
                 return Ok(v);
             }
-            None => prj.forms.default_title_block = if name == forms::STANDARD { String::new() } else { name.into() },
+            None => forms::set_default_title_block(prj, name)?,
         }
         Ok(title_block_json(prj, &forms::find(prj, name)))
     })

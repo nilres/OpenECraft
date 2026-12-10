@@ -7,7 +7,7 @@ Revisiones con páginas bloqueadas y cambios marcados, el flujo de aprobación, 
 Una revisión guarda una instantánea de todas las páginas y puede liberarlas (bloquearlas);
 las páginas bloqueadas son de solo lectura. Los cambios desde la última revisión liberada
 (símbolos, hilos, textos, gráficos, cotas, imágenes, definiciones de conexión y de cable,
-páginas y sus propiedades añadidos / modificados / eliminados) se enumeran, se marcan en
+piezas en T, regiones, páginas y sus propiedades añadidos / modificados / eliminados) se enumeran, se marcan en
 las páginas con un triángulo de revisión y se recogen en el *Resumen de revisiones*; los
 elementos modificados indican las propiedades modificadas con el valor antiguo y el nuevo
 (`Device tag: -K1 › -K2; Position`).

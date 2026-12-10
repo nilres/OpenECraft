@@ -2,6 +2,7 @@
 (MCP server only)	(kun MCP-server)
 A merge, rebase or cherry-pick is under way: abort it first (git merge --abort, git rebase --abort or git cherry-pick --abort), then run resolve_client_clash	En fletning, rebase eller cherry-pick er i gang: afbryd den først (git merge --abort, git rebase --abort eller git cherry-pick --abort), og kør derefter resolve_client_clash
 A name is given to the copy of one project only	Et navn gives kun til kopien af ét projekt
+A save of the project was stopped: the next open finishes it, check the files after that	En gemning af projektet blev afbrudt: næste åbning fuldfører den, kontrollér filerne derefter
 A squash merge, a revert or files not merged yet are under way: undo it first (git reset --merge, or git revert --abort), then run resolve_client_clash	En squash-fletning, en revert eller endnu ikke flettede filer er i gang: fortryd det først (git reset --merge eller git revert --abort), og kør derefter resolve_client_clash
 A template needs a name	En skabelon skal have et navn
 Access token for changes	Adgangstoken til ændringer
@@ -38,6 +39,7 @@ Changes project properties in many project files at once (fields name, descripti
 Changes the number of a part on the parts server	Ændrer nummeret på en artikel på artikelserveren
 Check scheme file (JSON)	Kontrolskemafil (JSON)
 Check-in comment	Kommentar til indtjekning
+Checks the files of a project folder or split project and names each problem with its file and line: files that do not parse or hold both sides of a merge conflict of git, IDs that are malformed or used twice, keys written more than once, references to objects the files do not have, IDs of a client number without its file in data/clients/ and records in another file than the one their key or ID names. Fails if there are any, with the findings as JSON on the last line	Kontrollerer filerne i en projektmappe eller et opdelt projekt og nævner hvert problem med fil og linje: filer, der ikke er gyldig JSON eller indeholder begge sider af en flettekonflikt i git, ID'er, der er forkerte eller bruges to gange, nøgler, der er skrevet mere end én gang, henvisninger til objekter, som filerne ikke har, ID'er for et klientnummer uden dets fil i data/clients/ og poster i en anden fil end den, som deres nøgle eller ID angiver. Fejler, hvis der er nogen, med problemerne som JSON på sidste linje
 Client number {} was taken by two working copies, of the computers {} and {}: abort the merge, run resolve_client_clash in a copy of one of those two branches and commit, then merge again (a merge, not a rebase: git pull --no-rebase)	Klientnummer {} blev taget af to arbejdskopier, på computerne {} og {}: afbryd fletningen, kør resolve_client_clash i en kopi af en af de to grene og commit, flet derefter igen (en fletning, ikke en rebase: git pull --no-rebase)
 Cloudflare Access is only in front of an OpenECraft parts server	Cloudflare Access står kun foran en OpenECraft-artikelserver
 Column mapping {field code: column name} (added to the profile's)	Kolonnetilknytning {feltkode: kolonnenavn} (føjes til profilens)
@@ -217,6 +219,7 @@ Password of the Vault user	Vault-brugerens adgangskode
 Password of the user	Brugerens adgangskode
 Path of the file in the project (%P of git): its name says how it is merged	Filens sti i projektet (%P i git): navnet afgør, hvordan den flettes
 Plays steps on the simulation of the open project and returns what they found and the state after them. The first call starts the simulation at rest, every further one goes on where the last one ended; changes of the project show when it starts anew	Afspiller trin i simuleringen af det åbne projekt og returnerer, hvad de fandt, og tilstanden bagefter. Det første kald starter simuleringen i hvile, hvert følgende fortsætter, hvor det forrige sluttede; ændringer i projektet viser sig, når den starter forfra
+Problems in the files of the project ({}):\n{}	Problemer i projektets filer ({}):\n{}
 Product top group: Electrical, Fluid, Mechanics or Process	Produkthovedgruppe: Electrical, Fluid, Mechanics eller Process
 Profile whose column mapping is used	Profil, hvis kolonnetilknytning bruges
 Project database file (JSON)	Projektdatabasefil (JSON)
@@ -270,7 +273,7 @@ Search terms, e.g. company=ACME; customer~plant; conveyor	Søgetermer, f.eks. co
 Searches the items of the vault (number, title, revision, lifecycle state, part number)	Søger i vaultens elementer (nummer, titel, revision, livscyklusstatus, artikelnummer)
 Segment path (default: all segments)	Segmentsti (standard: alle segmenter)
 Server URL, e.g. http://127.0.0.1:8090	Server-URL, f.eks. http://127.0.0.1:8090
-Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins	Angiver en indstilling for hvert projekt på denne computer: i indstillingsfilen for brugeren, arbejdsstationen eller firmaet (OPENECRAFT_COMPANY_SETTINGS); projektets egen værdi går forud
+Sets a setting for every project on this computer: in the settings file of the user, the workstation or the company (OPENECRAFT_COMPANY_SETTINGS); a project's own value wins, except for settings of this computer	Angiver en indstilling for hvert projekt på denne computer: i indstillingsfilen for brugeren, arbejdsstationen eller firmaet (OPENECRAFT_COMPANY_SETTINGS); projektets egen værdi går forud, undtagen for indstillinger for denne computer
 Sets the parts server (URL and access token, or user and password) and shows its state	Angiver artikelserveren (URL og adgangstoken eller bruger og adgangskode) og viser dens tilstand
 Settings scheme file (JSON)	Indstillingsskemafil (JSON)
 Shows a file of a project folder or split project with the name of every object ID after it (device and cable tag, page name, wire number, structure identifier)	Viser en fil i en projektmappe eller et opdelt projekt med navnet efter hvert objekt-ID (enheds- og kabelmærkning, sidenavn, ledningsnummer, strukturmærkning)
@@ -375,5 +378,6 @@ wire {} on page {}	ledning {} på side {}
 {} is no project folder or split project	{} er hverken en projektmappe eller et opdelt projekt
 {} is not a device of the circuit	{} er ikke en enhed i kredsløbet
 {} on page {}	{} på side {}
+{} was written by an older version: open it with the editor or the command line and save it once, then check its files	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen, gem det én gang og kontroller derefter dets filer
 {} was written by an older version: open it with the editor or the command line and save it once, then run fmt	{} blev skrevet af en ældre version: åbn det med editoren eller kommandolinjen og gem det én gang, kør derefter fmt
 {}: {} conflicts, the values of this side were kept: {}	{}: {} konflikter, denne sides værdier blev bevaret: {}

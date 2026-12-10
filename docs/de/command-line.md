@@ -31,7 +31,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
 - Auf der Kommandozeile wird jede Änderung sofort nach `--project` zurückgeschrieben. In
   einer MCP-Sitzung bleibt das Projekt im Speicher geöffnet: `save_project` schreibt es,
   `undo` / `redo` nehmen einzelne Werkzeugaufrufe zurück (`help mcp`); die Kommandozeile
-  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein als
+  lehnt `undo` / `redo` ab, da sie das Projekt für jeden Befehl neu öffnet. Ein Speichern, das Betriebsmitteln
+  ihre verborgenen IDs gibt, ist ein eigener Rückgängig-Schritt: `undo` direkt nach `save_project` nimmt nur diese IDs zurück. Ein als
   `--project` angegebenes Archiv bleibt unverändert: Speichern Sie das Projekt als
   Projektdatei (`save_project --path <file>.oec`) oder wandeln Sie das Archiv um
   (`convert_project`).
@@ -118,8 +119,11 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   lokalen Datenordner und für die Firma die Datei, die `OPENECRAFT_COMPANY_SETTINGS` nennt;
   Editor und Befehlszeile lesen sie beim Start, das Projekt speichert sie nie. Die
   Einstellungen sind `project.warn_moved` (eine Warnung je Linie statt verschobene Geräte
-  neu zu verbinden) und die Einstellungen des Benutzers oben; weitere des
-  Einstellungsdialogs folgen. Im Browser zählen nur
+  neu zu verbinden), `project.reopen_last_project` und `project.reopen_last_page`, die
+  den Editor beim Start das Projekt der letzten Sitzung wieder öffnen lassen, auf der
+  zuletzt gezeigten Seite (für sie zählen nur die Ebenen dieses Computers: noch ist kein
+  Projekt geöffnet, und `set_setting` lehnt sie ab), und die Einstellungen des Benutzers
+  oben; weitere des Einstellungsdialogs folgen. Im Browser zählen nur
   Programmvorgabe und Projekt.
 - **Elementnummern**: Jedes mitgelieferte Bibliothekselement hat eine Nummer nach dem
   Nummerierungsschema seiner Art (Gewerk, Bereich, Kategorie, Gruppe, Anschlusspunkte, Definition,
@@ -178,6 +182,19 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   Sicherung, die eine andere Version (ein Upgrade oder ein Schritt zurück) oder die erste
   Version mit Sicherungen bei ihrer ersten Änderung anlegt, bleibt sieben Tage. Ein Ordner
   über 1 GB erhält keine Sicherung. Sie öffnet sich wie jedes Archiv (`open_project`). Die veröffentlichten Builds (mit einer Build-ID gebaut, `OPENECRAFT_BUILD_ID`) legen außerdem das gelesene Projekt in `.cache/` ab (eine Datei je Benutzer), wenn sie einen Ordner zum Bearbeiten öffnen und wenn sie ihn ganz schreiben (`save_project` der Befehlszeile, eine Umwandlung an Ort und Stelle), damit das nächste Öffnen eines seither unveränderten Ordners schneller ist. Eine Änderung im Editor aktualisiert es noch nicht: Das erste Öffnen nach einer Änderung liest die Dateien und legt sie erneut ab. Das Öffnen eines älteren Formats und ein Werkzeug, das einen Ordner nur liest (die Projektverwaltung, `show_file`, `find_device`, ein aus einem Ordner gelesenes Projekt für einen Vergleich, eine Projektvorlage oder ein Unterprojekt, eine Umwandlung in eine andere Datei), legen nichts ab; ein Export läuft auf dem geöffneten Projekt, dessen Öffnen eines ablegt. Cache-Dateien anderer Benutzer, die 30 Tage lang nicht geschrieben wurden, werden entfernt. Dieser Ordner darf jederzeit gelöscht werden und kommt nie in ein Archiv oder eine Sicherung.
+- **Projektpflege:** `compress_project` listet, was das Projekt nicht mehr verwendet:
+  Artikel, die nichts nennt, Strukturkennzeichen und Seitenkennungen, die nichts
+  verwendet, Wörterbucheinträge von Texten, die es nicht mehr gibt, Eigenschaftsanordnungen,
+  die nichts verwendet, und Eigenschaftswerte, die keine Definition erklärt (auch die einer neueren Version und entfernter Eigenschaften); `--dry_run
+  false` entfernt sie in einem Rückgängig-Schritt, `--parts`, `--structure`,
+  `--translations`, `--schemes` und `--unknown false` lassen eine Art aus. Was die Seiten
+  einer Revision zeigen, bleibt und wird aufgelistet (`kept_for_revisions`).
+  `remove_resolved_state` entfernt die akzeptierten Prüfmeldungen, zu denen keine
+  eingebaute Prüfung mehr einen Befund liefert (die abgeschalteter Prüfungen und von
+  Plugins bleiben). `reorganize_project` legt eine Kopie des Projektordners daneben ab
+  (`<folder>.reorganized-<date>.bak`), schreibt jede Datei im aktuellen Aufbau und Format
+  neu, entfernt die Dateien von Seiten und Datensätzen, die das Projekt nicht mehr hat, und
+  führt die Datenprüfung von `check_project_data` aus. Im Editor: Projektdaten › Projektpflege.
 - Ein **geteiltes Projekt** hält das Projekt als viele kleine Dateien für die
   Versionsverwaltung (git): den Index `<name>.oecp` mit einem Ordner `pages` (eine Datei
   je Seite und eine zweite, `<id>.graphics.json`, für die Linien, Formen, Bemaßungen und
@@ -284,13 +301,41 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   (Betriebsmittel- und Kabelkennzeichen, Seitenname, Verbindungsnummer,
   Strukturkennzeichen), `find_device` die Datei, die Zeile und den Datensatz eines
   Betriebsmittels nach seinem vollständigen Kennzeichen (`=PLANT+CAB1-K1`) oder aller
-  Betriebsmittel eines Namens (`-K1`). Eine Prüfung der Dateien mit `check` (Schemas,
-  IDs, Verweise) und ein Pre-Commit-Hook folgen später.
+  Betriebsmittel eines Namens (`-K1`). `check_files` prüft die Dateien eines Projekts
+  (`--path`) und nennt jedes Problem mit Datei und Zeile (`Datei:Zeile: Meldung (Art)`):
+  Dateien, die kein gültiges JSON sind, beide Seiten eines Merge-Konflikts enthalten,
+  mit einer Byte-Reihenfolge-Markierung beginnen oder nicht die Form haben, die der Leser
+  annimmt (zum Beispiel eine Reihenfolge, die keine Liste von Texten ist), ein in einem
+  Objekt zweimal geschriebener Schlüssel, ein abgebrochenes Speichern eines geteilten
+  Projekts und ein Projekt, das sich aus ihnen nicht öffnen lässt, genannt bei seinem
+  Index (`parse`), IDs, die keine ganze Zahl aus Client und Zähler sind (auch als Text aus Ziffern geschriebene IDs), Seiten ohne ID und Schlüssel einer Gruppendatei, die nicht ihren
+  Datensatz nennen (`malformed_id`), mehrfach verwendete IDs und ein in einer Map- oder Gruppendatei zweimal
+  geschriebener Datensatzschlüssel (`duplicate_id`), Verweise auf Abschnitte, Gehäuse, Aufbauelemente, Gebäudeebenen,
+  Zeilen der Strukturkennzeichen, Seiten und Datensätze, die die Dateien nicht haben
+  (`missing_object`), IDs einer Client-Nummer ohne ihre Datei in `data/clients/`
+  (`client_without_file`) und Datensätze in einer anderen Datei als der, die ihr
+  Schlüssel oder ihre ID nennt (`wrong_file`). Es schlägt fehl, wenn es welche gibt,
+  mit den Befunden als JSON in der letzten Zeile (`file`, `line`, `problem`,
+  `message`), und nimmt wie `fmt` nur die Dateien eines Projekts dieser Version; ein
+  Manifest oder ein Index, der kein gültiges JSON ist, wird genannt, bevor seine Version
+  gelesen wird. Die Artikel und Symbole der Bibliothek eines Projektordners werden nur
+  geparst. Solange eine Datei kein gültiges JSON ist, werden in verschiedenen Dateien mehrfach
+  verwendete IDs nicht geprüft, ebenso wenig, solange ein genanntes Problem das Öffnen des Projekts
+  verhindert; solange das Manifest oder der Index kein gültiges JSON ist, oder bei einem
+  Projekt einer älteren Version, werden nur die Dateien genannt, die kein gültiges JSON
+  sind: Führen Sie es nach der Korrektur erneut aus. IDs werden dort
+  geprüft, wo die eigenen Objekte des Projekts sind: nicht in den Eigenschaften, nicht in
+  den Datensätzen, die Importe in der Form ihrer Quelle behalten (`data/import_sources/`,
+  `source_data`), und nicht, wo eine Art von Objekt Texte als IDs hat (Prüfungen, Regeln).
+  Ein Befund hat keine Spalte: In einer Datei, die in einer Zeile geschrieben ist, stehen
+  alle Befunde bei Zeile 1, und derselbe Befund zweimal in einer Zeile wird einmal genannt. Die Prüfung der
+  Dateien gegen ihre Schemas und ein Pre-Commit-Hook folgen später.
 
   ```bash
   openecraft-cli fmt --path plant --check
   openecraft-cli show_file --path plant/pages/12.json
   openecraft-cli find_device --path plant --tag -K1
+  openecraft-cli check_files --path plant
   ```
 
 - **IDs neuer Objekte.** Jeder Computer, der ein geteiltes Projekt oder einen

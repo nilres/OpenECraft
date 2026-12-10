@@ -146,6 +146,7 @@ DXF drawing	Чертёж DXF
 Dark	Тёмная
 Data portal	Портал данных
 Data type	Тип данных
+Datasheet	Техническое описание
 Date	Дата
 Default value	Значение по умолчанию
 Degree of protection	Степень защиты
@@ -417,6 +418,7 @@ No protection {}	Нет защиты {}
 No protective measure of its own	Без собственной меры защиты
 No report block named {}	Нет блока отчёта с именем {}
 No report block {}	Нет блока отчёта {}
+No routed wire {} – {}	Нет проложенного провода {} – {}
 No rule {}	Нет правила {}
 No scenario named {}	Нет сценария с именем {}
 No segment {}	Нет сегмента {}
@@ -424,11 +426,13 @@ No station {}	Нет станции {}
 No such PV array	Нет такого фотоэлектрического поля
 No such building	Нет такого здания
 No such level	Нет такого уровня
+No such object: {}	Объект не найден: {}
 No such page	Такого листа нет
 No such roof	Нет такой крыши
 No such section	Нет такого раздела
 No symbol with id {}	Нет символа с ID {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
+No title block named {}	Нет основной надписи с именем {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
 No user defined property {}	Нет пользовательского свойства {}
 No wire with id {}	Нет провода с ID {}
@@ -486,6 +490,7 @@ Packaging quantity	Количество в упаковке
 Page	Лист
 Page description	Описание листа
 Page name as shown by list_pages	Имя листа, как его показывает list_pages
+Page name as shown by list_pages (default: all pages)	Имя листа, как показывает list_pages (по умолчанию: все листы)
 Page name {} is used more than once: cross references are ambiguous	Имя листа {} используется несколько раз: перекрёстные ссылки неоднозначны
 Page names, separated by ','	Имена листов через ','
 Page properties	Свойства листа
@@ -675,6 +680,7 @@ Short-circuit current	Ток короткого замыкания
 Short-circuit voltage	Напряжение короткого замыкания
 Show history	Показать историю
 Show the logos of the catalogs	Показывать логотипы каталогов
+Show the page that was open last in the reopened project	Показывать в снова открытом проекте страницу, открытую последней
 Show the row after the column	Показывать строку после столбца
 Side	Сторона
 Sign in	Войти

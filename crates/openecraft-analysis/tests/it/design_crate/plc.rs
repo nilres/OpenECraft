@@ -1,5 +1,6 @@
 #![allow(unused_imports)]
 use openecraft_core::plc::*;
+use openecraft_core::charset::Changed;
 // uses of the module
 use openecraft_core::model::*;
 use openecraft_core::netlist::{pin_designation, Netlist};
@@ -406,4 +407,60 @@ fn plcnext_data_types_are_plcopen_elements() {
 #[test]
 fn plcnext_registered_as_exporter() {
     assert!(openecraft_core::exporters::builtin().iter().any(|e| e.name == "plc_plcnext"));
+}
+
+/// The demo with the symbolic names `names` on its first points.
+fn with_symbolic(names: &[&str]) -> Project {
+    let mut prj = demo_project();
+    let pts = points(&prj, &nl(&prj));
+    for (p, name) in pts.iter().zip(names) {
+        assert!(edit_point(&mut prj, p, &p.address, name, &p.function_text).unwrap());
+    }
+    prj
+}
+
+#[test]
+fn symbolic_names_a_tool_does_not_accept_are_mapped_and_listed() {
+    let long = "Störung Hauptschalter Schrank 1 offen";
+    let prj = with_symbolic(&[long, long, "Reset_ok"]);
+    let net = nl(&prj);
+    // STEP 7 classic takes 24 characters: both are cut and told apart, not cut alike.
+    let (tags7, changed) = tags_in(&prj, &net, &step7_charset());
+    assert_eq!(tags7[0].0, "Stoerung_Hauptschalter_S");
+    assert_eq!(tags7[1].0, "Stoerung_Hauptschalter_2");
+    assert_eq!(tags7[2].0, "Reset_ok");
+    assert_eq!(
+        changed,
+        [Changed { from: long.into(), to: "Stoerung_Hauptschalter_S".into() }, Changed { from: long.into(), to: "Stoerung_Hauptschalter_2".into() }]
+    );
+    let sdf = step7_sdf(&prj, &net);
+    assert!(sdf.contains("\"Stoerung_Hauptschalter_S\"") && sdf.contains("\"Stoerung_Hauptschalter_2\""), "{sdf}");
+    // Rockwell takes 40: the whole name in its characters.
+    let rockwell = changed_tags(&prj, &net, &rockwell_charset());
+    assert_eq!(rockwell[0].to, "Stoerung_Hauptschalter_Schrank_1_offen");
+    assert_eq!(rockwell[1].to, "Stoerung_Hauptschalter_Schrank_1_offen_2");
+    assert!(rockwell_tags(&prj, &net).contains("\"Stoerung_Hauptschalter_Schrank_1_offen_2\""));
+}
+
+#[test]
+fn names_from_function_texts_are_not_listed() {
+    let prj = demo_project();
+    let net = nl(&prj);
+    assert!(changed_tags(&prj, &net, &step7_charset()).is_empty());
+    assert_eq!(tags(&prj, &net)[0].0, "Part_present");
+}
+
+#[test]
+fn the_plc_exporters_declare_their_characters_and_return_the_changes() {
+    let prj = with_symbolic(&["Motor 1 ein"]);
+    let an = openecraft_core::analysis::Analysis::build(&prj);
+    let none = serde_json::Map::new();
+    for e in openecraft_core::exporters::builtin().into_iter().filter(|e| e.name.starts_with("plc_") && e.name != "plc_mitsubishi") {
+        let accepts = e.accepts.clone().unwrap_or_else(|| panic!("{} declares no characters", e.name));
+        assert!(accepts.accepts_name("Motor_1_ein") && !accepts.accepts_name("Motor 1 ein"));
+        let out = (e.run)(&prj, &an, &openecraft_core::params::Args(&none)).unwrap();
+        assert_eq!(out.changed, [Changed { from: "Motor 1 ein".into(), to: "Motor_1_ein".into() }], "{}", e.name);
+    }
+    let svg = openecraft_core::exporters::builtin().into_iter().find(|e| e.name == "svg").unwrap();
+    assert!(svg.accepts.is_none());
 }

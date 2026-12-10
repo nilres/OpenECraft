@@ -681,10 +681,11 @@ pub fn text_of(d: &PropDef, v: &Value) -> Result<String, String> {
         Value::Quantity { si: x, group, .. } if d.ty == DataType::Quantity && d.unit_group() == Some(*group) => si(*x),
         Value::Num(x) => match d.unit_group().filter(|_| d.ty == DataType::Quantity) {
             Some(g) => si(g.unit(&d.unit).unwrap_or(g.base()).to_si(*x)),
-            None if x.is_finite() => d.check(&format!("{x}")),
+            None if x.is_finite() => d.check_type(&format!("{x}")),
             None => Err(tr_fmt!("{}: invalid value \"{}\" ({})", d.title(), x, d.ty.title())),
         },
-        v => d.check(&v.text()),
+        // A computed value is not held to the bounds and the pattern, which are for values entered.
+        v => d.check_type(&v.text()),
     }
 }
 

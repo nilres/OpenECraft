@@ -164,6 +164,23 @@ fn a_project_just_opened_is_simulated_as_soon_as_its_analysis_is_there() {
     assert_eq!(app.cmd_checked(Cmd::SimulationRun), Some(false));
 }
 
+#[test]
+fn the_workspace_restored_at_startup_does_not_start_the_simulation() {
+    // #713: the app was closed in the workspace of the simulation.
+    let ctx = egui::Context::default();
+    let mut app = App::new(&eframe::CreationContext::_new_kittest(ctx.clone()));
+    app.workspace = Workspace::Simulation;
+    app.replace_project(openecraft_core::sample::example("self_holding_relay").expect("example"), None);
+    analysed(&mut app);
+    app.simulation_frame(&ctx);
+    assert!(!app.simulation.sim.running());
+    assert_eq!(app.cmd_checked(Cmd::SimulationRun), Some(false));
+    app.run(&ctx, Cmd::SimulationRun);
+    app.simulation_frame(&ctx);
+    assert!(app.simulation.sim.running());
+    assert_eq!(app.workspace, Workspace::Simulation);
+}
+
 /// The texts a pane draws.
 fn drawn(ctx: &egui::Context, pane: impl FnMut(&mut egui::Ui)) -> Vec<String> {
     drawn_in(ctx, 500.0, pane)

@@ -345,8 +345,8 @@ AG-02, AG-05, AG-06, AG-08, AG-21 and AG-26; all others are additions.
 - **Need.** Value bounds and patterns per property; tag syntax per component; write protection of properties and
   change or device protection of objects; checked on input and by a check.
 - **Rows.** E-11-007, E-11-019, E-04-054, E-04-056, E-04-058, E-04-062, E-04-063, E-18-053.
-- **Why not carried.** The [definition table](properties.md#property-definitions) has no bounds, pattern or protection
-  field; the only locks were hard locks for bulk operations and released revisions (object locks came later, with
+- **Why not carried.** The [definition table](properties.md#property-definitions) had no bounds, pattern or protection
+  field (they are checked since roadmap 2.36); the only locks were hard locks for bulk operations and released revisions (object locks came later, with
   [ADR 0016](../adr/0016-object-locks.md); protection stays a separate, stored flag).
 - **Resolution (change).** Add fields "Bounds", "Pattern" and "Protection" to Property definitions, and an object
   protection flag checked when an operation is applied (rejected like a conflict), with an operation to change it

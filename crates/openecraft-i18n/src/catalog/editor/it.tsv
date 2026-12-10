@@ -18,6 +18,7 @@
 (standard columns)	(colonne standard)
 (top level)	(livello superiore)
 (whole project)	(intero progetto)
+(your grid size)	(la tua dimensione della griglia)
 * (all)	* (tutti)
 +CAB1 / -M1	+CAB1 / -M1
 0 = a single value; otherwise values [1] … [n]	0 = un singolo valore; altrimenti valori [1] … [n]
@@ -74,6 +75,7 @@ A file of the same name in the folder gets a new version (checked out and in), o
 A folder with one small file per page, device and part instead of one project file, for version control such as git	Una cartella con un piccolo file per pagina, dispositivo e articolo invece di un unico file di progetto, per il controllo di versione come git
 A frame behind the door that swings out on its hinges: click the cabinet in the 3D view (or the face shown) to put it in, then drag its grips to move it	Telaio dietro la porta che ruota sulle cerniere: fare clic sull'armadio nella vista 3D (o sulla faccia mostrata) per inserirlo, quindi trascinare le maniglie per spostarlo
 A further view of the model beside the others, at the same scale	Un'ulteriore vista del modello accanto alle altre, alla stessa scala
+A grid size the page keeps as its own; (your grid size): the page uses yours	Una dimensione della griglia che la pagina mantiene come propria; (la tua dimensione della griglia): la pagina usa la tua
 A large text across every page, e.g. DRAFT while a revision is being prepared; texts take placeholders, empty: no stamp.	Un grande testo su ogni pagina, ad es. BOZZA mentre si prepara una revisione; i testi accettano segnaposto, vuoto: nessun timbro.
 A level on top of the highest one	Un piano sopra il più alto
 A local file opens locally, a server project is opened on the project server again	Un file locale si apre in locale, un progetto del server viene riaperto sul server dei progetti
@@ -278,6 +280,8 @@ Back-up up to (kA)	Back-up fino a (kA)
 Background	Sfondo
 Ballast	Zavorra
 Ballast per module	Zavorra per modulo
+Base point: page origin	Punto base: origine della pagina
+Base point: {} / {} mm	Punto base: {} / {} mm
 Baseline {}	Baseline {}
 Baseline {} created	Baseline {} creata
 Baseline {} {}	Baseline {} {}
@@ -426,8 +430,10 @@ Click on the 4 mm grid	Fai clic sulla griglia da 4 mm
 Click on the mounting plate, a wall, the roof or the bottom of the cabinet	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo dell'armadio
 Click on the mounting plate, a wall, the roof or the bottom: place the mounting plane in front of it · Esc: stop · drag: orbit · wheel: zoom	Fare clic sulla piastra di montaggio, su una parete, sul tetto o sul fondo: posiziona il piano di montaggio davanti · Esc: termina · trascina: orbita · rotellina: zoom
 Click on the wall: the part goes there at its mounting height	Fai clic sulla parete: il componente va lì alla sua altezza di montaggio
+Click or type the base point the coordinates are shown relative to (typed x y from the current base point, !x y on the page) · Esc to cancel	Fare clic o digitare il punto base a cui si riferiscono le coordinate (x y digitati dal punto base attuale, !x y sulla pagina) · Esc per annullare
 Click or window: add to the selection or take out of it	Clic o finestra: aggiungere alla selezione o toglierne
 Click start and end point	Fai clic sul punto iniziale e finale
+Click the centre, the start point and the end point of the sector (counter-clockwise) · Esc or right click to finish	Fai clic sul centro, sul punto iniziale e sul punto finale del settore (senso antiorario) · Esc o clic destro per terminare
 Click the corners of a machine or building, double-click to finish	Fai clic sugli angoli di una macchina o di un edificio, doppio clic per terminare
 Click the corners of the plot boundary · click the first one, double-click or Enter: close · Backspace: back · Esc: stop	Clicca sui vertici del confine del lotto · clicca sul primo, doppio clic o Invio: chiudi · Backspace: indietro · Esc: termina
 Click the ends of the inner walls; every click starts the next one, ends near a wall snap onto it. Esc, Enter or a double-click ends the chain, Esc again the tool.	Fai clic sulle estremità delle pareti interne; ogni clic inizia la successiva, le estremità vicine a una parete vi si agganciano. Esc, Invio o un doppio clic terminano la catena, di nuovo Esc lo strumento.
@@ -542,6 +548,8 @@ Control point {} of {} moved: routing again…	Punto di passaggio {} di {} spost
 Control points: {}	Punti di passaggio: {}
 Cooling estimate (IEC 60890)	Stima del raffreddamento (IEC 60890)
 Coordinate reference system	Sistema di riferimento delle coordinate
+Coordinates	Coordinate
+Coordinates in grid units	Coordinate in unità di griglia
 Copied project folder	Cartella di progetto copiata
 Copied the project to {}	Progetto copiato in {}
 Copies	Copie
@@ -871,6 +879,8 @@ Enclosures, devices to place and placed devices	Armadi, dispositivi da posiziona
 End	Fine
 End brackets and end plates from the tech data of the terminal parts (End bracket, End plate)	Supporti terminali e coperchi terminali dai dati tecnici degli articoli morsetto (End bracket, End plate)
 Enter a user name: other users see it on your locks.	Immetti un nome utente: gli altri utenti lo vedono sui tuoi blocchi.
+Enter coordinates	Inserisci coordinate
+Enter coordinates…	Inserisci coordinate…
 Entry	Voce
 Esc	Esc
 Estimated air temperature in front of the mounting plate (power loss of the devices, climate)	Temperatura dell'aria stimata davanti alla piastra di montaggio (potenza dissipata dei dispositivi, clima)
@@ -1001,6 +1011,7 @@ Freeze page	Blocca pagina
 Freeze page: cross references and jumps from the navigators open their target in a second page	Blocca pagina: i riferimenti incrociati e i salti dai navigatori aprono la destinazione in una seconda pagina
 Freeze route	Congela percorso
 From / to	Da / a
+From a region that contains it	Da una regione che lo contiene
 From a template file…	Da un file modello…
 From row to row; 0: free of shade in winter	Da fila a fila; 0: senza ombra in inverno
 From the 3D routing	Dal percorso 3D
@@ -1048,6 +1059,8 @@ Go back to before this request: the project and the chat	Torna allo stato preced
 Go on working locally; Save saves to a local file	Continua a lavorare in locale; Salva salva in un file locale
 Go to page	Vai alla pagina
 Goes back by itself while nothing moves it forward	Torna indietro da solo finché nulla lo muove in avanti
+Goes back to the view before: the page and the zoom shown before a fit, a jump to another page or item, or zooming and panning	Torna alla vista precedente: la pagina e lo zoom mostrati prima di un adattamento, di un salto a un'altra pagina o elemento, o di zoom e spostamento
+Goes forward to the view left by View back	Va alla vista lasciata da Vista precedente
 Goes to the next of all open panes: tabs behind others, floating panes, panes in windows of their own and panes hidden to an edge	Passa al successivo di tutti i riquadri aperti: schede dietro ad altre, riquadri mobili, riquadri in finestre proprie e riquadri nascosti su un bordo
 Graphic line	Linea grafica
 Graphic rectangle	Rettangolo grafico
@@ -1058,6 +1071,7 @@ Greatest distance of the roof hooks along a rail	Distanza massima dei ganci da t
 Grid	Griglia
 Grid north	Nord della griglia
 Grid size	Dimensione della griglia
+Grid size ({} mm)	Dimensione griglia ({} mm)
 Grid {} mm	Griglia {} mm
 Group as assembly	Raggruppa come assieme
 Group column	Colonna di raggruppamento
@@ -1177,6 +1191,7 @@ In the middle of the front or right slope, on a flat roof tilted towards the fro
 In the project	Nel progetto
 In the structure of the current page	Nella struttura della pagina corrente
 Include manually set numbers	Includi i numeri impostati manualmente
+Increment	Incremento
 Index	Indice
 Indices	Indici
 Initial verification (IEC 60364-6, DIN VDE 0100-600): filled in from the schematic, the results entered here	Verifica iniziale (IEC 60364-6, DIN VDE 0100-600): compilata dallo schema, i risultati inseriti qui
@@ -1236,6 +1251,7 @@ Junction boxes, device connection boxes for fixed equipment and smoke alarms	Sca
 K, Q, MM …	K, Q, MM …
 Keep	Mantieni
 Keep connections	Mantieni collegamenti
+Keep on this page	Mantieni su questa pagina
 Keep sub-pages (3.a, 3.1) with the page before	Mantieni le sottopagine (3.a, 3.1) con la pagina precedente
 Keep the degree of protection	Mantieni il grado di protezione
 Keep the key in the credential store of the system; otherwise it lasts until the editor closes	Conserva la chiave nell'archivio credenziali del sistema; altrimenti vale fino alla chiusura dell'editor
@@ -1444,6 +1460,10 @@ Move right	Sposta a destra
 Move right in the 3D view (held)	Spostarsi a destra nella vista 3D (tenere premuto)
 Move selection by	Sposta selezione di
 Move selection by…	Sposta selezione di…
+Move selection down by one increment	Sposta la selezione di un incremento in basso
+Move selection left by one increment	Sposta la selezione di un incremento a sinistra
+Move selection right by one increment	Sposta la selezione di un incremento a destra
+Move selection up by one increment	Sposta la selezione di un incremento in alto
 Move the devices of this page into the new structure	Sposta i dispositivi di questa pagina nella nuova struttura
 Move to section	Sposta nella sezione
 Move to window	Sposta nella finestra
@@ -1608,7 +1628,7 @@ Node	Nodo
 None – draw it with the redline / greenline tools of the toolbar.	Nessuna – disegnale con gli strumenti redline / greenline della barra degli strumenti.
 None – editing a page or the project data locks it.	Nessuno – la modifica di una pagina o dei dati del progetto la blocca.
 Not a page template file: {}	Non è un file di modelli di pagina: {}
-Not a point: type x y, @dx dy or @length<angle	Non è un punto: digita x y, @dx dy o @lunghezza<angolo
+Not a point: type x y, @dx dy, @length<angle or !x y	Non è un punto: digitare x y, @dx dy, @lunghezza<angolo o !x y
 Not a symbol library: {}	Non è una libreria di simboli: {}
 Not changed, the lock was refused: {}. Your version is kept in the Project server pane.	Non modificato, il blocco è stato rifiutato: {}. La tua versione resta nel pannello Server di progetto.
 Not changed: {}	Non modificato: {}
@@ -1851,6 +1871,7 @@ Pause	Pausa
 Peak power	Potenza di picco
 Pick a part in the list.	Scegliere un articolo dall'elenco.
 Picture of	Immagine di
+Pie of a circle: centre, start point and end point	Settore circolare: centro, punto iniziale e punto finale
 Pin to the top of the list	Fissa in cima all'elenco
 Pin-out	Piedinatura
 Pipe run	Percorso tubazioni
@@ -1921,6 +1942,9 @@ Portrait	Verticale
 Position X {} mm, Y {} mm	Posizione X {} mm, Y {} mm
 Position in the parts list	Posizione nell'elenco componenti
 Position of the cursor	Posizione del cursore
+Position of the cursor from the base point	Posizione del cursore dal punto base
+Position of the cursor from the base point, in steps of the grid ({} mm)	Posizione del cursore dal punto base, in passi di griglia ({} mm)
+Position of the cursor in steps of the grid ({} mm)	Posizione del cursore in passi di griglia ({} mm)
 Position of the device tag (instead of the tag block)	Posizione della sigla dispositivo (al posto del blocco sigla)
 Position of the label (terminal number, address …)	Posizione dell'etichetta (numero morsetto, indirizzo …)
 Position: {} %	Posizione: {} %
@@ -2129,6 +2153,7 @@ Reservations	Spazi riservati
 Reserve per cable end	Riserva per estremità del cavo
 Reset	Reimposta
 Reset all to the defaults	Ripristina tutto ai valori predefiniti
+Reset base point	Reimposta punto base
 Reset pane layout	Reimposta disposizione dei riquadri
 Reset the ribbon	Ripristina la barra multifunzione
 Reset to automatic placement	Ripristina il posizionamento automatico
@@ -2301,6 +2326,7 @@ Section properties	Proprietà della sezione
 Section properties…	Proprietà della sezione…
 Section {} is now section {}	La sezione {} è ora la sezione {}
 Section, exploded view and dimensions below belong to view 1.	Sezione, vista esplosa e quote qui sotto appartengono alla vista 1.
+Sector	Settore
 See-through PV modules	Moduli FV trasparenti
 Seen on the mating faces; the colours are those of the wires and cable cores at the pins.	Vista sulle facce di accoppiamento; i colori sono quelli dei fili e dei conduttori del cavo ai pin.
 Segment {}	Segmento {}
@@ -2343,6 +2369,7 @@ Server project properties	Proprietà del progetto del server
 Server type	Tipo di server
 Servers	Server
 Service space in front	Spazio di servizio anteriore
+Set base point	Imposta punto base
 Set by hand	Imposta a mano
 Set the cable lengths to the planned cut lengths	Imposta le lunghezze dei cavi sulle lunghezze di taglio pianificate
 Set value	Imposta valore
@@ -2521,6 +2548,7 @@ Swing the enclosure door open or shut (door devices and their wires move with it
 Swing the enclosure door open or shut (door devices and their wires move with it); the angle is in the menu of a right click	Aprire o chiudere la porta dell'armadio (i dispositivi sulla porta e i loro fili si muovono con essa); l'angolo è nel menu del clic destro
 Swing the swing frames out of the open cabinet or back in: what is mounted on a frame turns with it, its wires up to the hinge	Ruotare i telai girevoli fuori dall'armadio aperto o di nuovo dentro: ciò che è montato su un telaio ruota con esso, i suoi fili fino alla cerniera
 Switch off the check \"{}\"	Disattiva la verifica \"{}\"
+Switched off for this installation ({})	Disattivato per questa installazione ({})
 Switched off on this computer ({})	Disattivato su questo computer ({})
 Switches	Interruttori
 Switches the options with a condition by the configurator options	Commuta le opzioni con una condizione in base alle opzioni del configuratore
@@ -2603,6 +2631,7 @@ The check warns about cable ducts filled above this level	La verifica avvisa per
 The checks keep the distances between classes and let classes overlap as set in Layout checks	Le verifiche mantengono le distanze tra le classi e consentono alle classi di sovrapporsi come impostato in Verifiche del layout
 The commands of all plugins by plugin, with a search; the star pins a command to the Plugins tab	I comandi di tutti i plugin per plugin, con ricerca; la stella fissa un comando nella scheda Plugin
 The comment or markup is no longer in the project	Il commento o la marcatura non è più nel progetto
+The coordinates start from the page origin again	Le coordinate ripartono dall'origine della pagina
 The copy is created from the state saved on the project server. Changes other users have not saved yet are not part of it. Sessions, locks and access rights are not copied; the original stays as it is.	La copia viene creata dallo stato salvato sul server di progetto. Le modifiche che altri utenti non hanno ancora salvato non ne fanno parte. Sessioni, blocchi e diritti di accesso non vengono copiati; l'originale resta com'è.
 The crossed wires get free cores of the cable in order	I conduttori attraversati ricevono in ordine le anime libere del cavo
 The current page belongs to option {}.	La pagina corrente appartiene all'opzione {}.
@@ -2627,6 +2656,9 @@ The format changed while this dialog was open. Reopen it to edit the format.	Il 
 The format is empty: add its first part.	Il formato è vuoto: aggiungi la prima parte.
 The horizontal wire	Il filo orizzontale
 The input reads its connection again, the output follows the program	L'ingresso legge di nuovo il suo collegamento, l'uscita segue il programma
+The installation file {} could not be read and switches nothing	Il file di installazione {} non è stato letto e non cambia nulla
+The installation file {} has a value of update_check OpenECraft does not know: {}	Il file di installazione {} ha un valore di update_check che OpenECraft non conosce: {}
+The installation file {} has settings OpenECraft does not know: {}	Il file di installazione {} contiene impostazioni che OpenECraft non conosce: {}
 The items are selected and moved together	Gli elementi vengono selezionati e spostati insieme
 The items selected on the page go along with the request	Gli elementi selezionati nella pagina accompagnano la richiesta
 The key {} cannot be written in a format.	La chiave {} non può essere scritta in un formato.
@@ -2656,6 +2688,7 @@ The name on the server needs letters, digits, space, - _ . (up to 64 characters)
 The name {} is used twice: rename one of them	Il nome {} è usato due volte: rinominarne uno
 The names of its pages follow	I nomi delle sue pagine si adeguano
 The new features of every version of OpenECraft, one page per version	Le nuove funzioni di ogni versione di OpenECraft, una pagina per versione
+The next click or typed point becomes the base point of this page: the status bar shows the coordinates relative to it and typed x y start from it; !x y types a page point	Il prossimo clic o punto digitato diventa il punto base di questa pagina: la barra di stato mostra le coordinate rispetto a esso e gli x y digitati partono da esso; !x y digita un punto della pagina
 The object has changed in the meantime	L'oggetto è stato modificato nel frattempo
 The open project already has your version	Il progetto aperto ha già la tua versione
 The open project has changes that are not saved on the project server yet. You are asked whether to save them first; only saved changes are part of the copy.	Il progetto aperto contiene modifiche non ancora salvate sul server di progetto. Ti verrà chiesto se salvarle prima; solo le modifiche salvate fanno parte della copia.
@@ -2663,12 +2696,15 @@ The open project is a local recovery copy of this project. Its changes are not o
 The open project is a local recovery copy. Its changes are not saved on the project server; before the shared project opens, you decide whether to save them locally or discard them.	Il progetto aperto è una copia di ripristino locale. Le sue modifiche non sono salvate sul server dei progetti; prima che il progetto condiviso si apra, decidi se salvarle in locale o scartarle.
 The open project keeps its own number of undo steps: {}	Il progetto aperto ha un proprio numero di passi di annullamento: {}
 The page has changed	La pagina è cambiata
+The page keeps this grid size; the other pages use yours	La pagina mantiene questa dimensione della griglia; le altre pagine usano la tua
 The page name gets the section number	Il nome della pagina riceve il numero della sezione
 The page shown goes along with the request	La pagina mostrata accompagna la richiesta
 The page type, plot frame, title block, structure, description and the whole content are saved.	Vengono salvati tipo di pagina, cornice di stampa, cartiglio, struttura, descrizione e l'intero contenuto.
 The pages are already in the order of their designation	Le pagine sono già nell'ordine della loro designazione
 The pages it generated stay	Le pagine generate restano
 The pages, page templates, plot frames and page types that chose it get the default	Le pagine, i modelli di pagina, le cornici di stampa e i tipi di pagina che lo hanno scelto ricevono quello predefinito
+The part of the placed symbol could not be assigned.	Non è stato possibile assegnare l'articolo del simbolo inserito.
+The part picture is no longer in the symbol	L'immagine dell'articolo non è più nel simbolo
 The parts database is shared by all projects. Parts are copied into a project when they are assigned to a device.	Il database articoli è condiviso da tutti i progetti. Gli articoli vengono copiati in un progetto quando vengono assegnati a un dispositivo.
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	La copertura in plastica del pannello; senza di essa si vedono il telaio, le guide e il cablaggio dietro
 The plastic covers of all panels of the field grid of this enclosure	Le coperture in plastica di tutti i campi della griglia di questo involucro
@@ -2728,6 +2764,9 @@ The side of {} is open	Il lato di {} è aperto
 The standard {} has a template of this name: choose another name	La norma {} ha un modello con questo nome: scegli un altro nome
 The state of the save shows in the status bar and in the Project server pane: saved, not saved yet, saving, waiting for the server, failed or partly saved. The local recovery copy is kept besides; it is no save on the project server.	Lo stato del salvataggio è indicato nella barra di stato e nel riquadro Server di progetto: salvato, non ancora salvato, salvataggio in corso, in attesa del server, non riuscito o salvato in parte. La copia di ripristino locale viene tenuta in più; non è un salvataggio sul server di progetto.
 The states of the devices and the values at the probes over the time of the simulation	Gli stati dei dispositivi e i valori nei punti di misura lungo il tempo della simulazione
+The status bar counts the coordinates in steps of the grid instead of mm	La barra di stato conta le coordinate in passi di griglia invece che in mm
+The step of the arrow keys that move the selection: the grid size or a step of its own	Il passo dei tasti freccia che spostano la selezione: la dimensione della griglia o un passo proprio
+The symbol is no longer in the library	Il simbolo non è più nella libreria
 The symbol is placed in the project	Il simbolo è utilizzato nel progetto
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Il sistema non indica dove si trovano le finestre: copia la pagina con il suo menu contestuale › Copia nel progetto.
 The target languages changed meanwhile	Le lingue di destinazione sono cambiate nel frattempo
@@ -2797,7 +2836,7 @@ Two fingers	Due dita
 Two leaves, each hinged at its outer edge; devices on the door go with the leaf under their middle	Due ante, ciascuna incernierata sul suo bordo esterno; i dispositivi sulla porta seguono l'anta sotto il loro centro
 Two wires must meet here at a right angle. With Auto-connect on, connection points facing its arms are wired to it.	Qui devono incontrarsi due conduttori ad angolo retto. Con la connessione automatica attiva, i punti di collegamento rivolti ai suoi bracci vi vengono cablati.
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Digita nella barra di stato un comando dell'editor o di un plugin con il suo nome o un alias breve (l linea, rec rettangolo, sa salva) e premi Enter
-Type a point and press Enter: x y in mm, @dx dy relative to the last point, or @length<angle (degrees); it acts like a click of the current tool	Digita un punto e premi Enter: x y in mm, @dx dy rispetto all'ultimo punto o @lunghezza<angolo (gradi); agisce come un clic dello strumento corrente
+Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Digitare un punto e premere Invio: x y in mm dal punto base, @dx dy relativo all'ultimo punto, @lunghezza<angolo (gradi) o !x y sulla pagina; agisce come un clic dello strumento corrente
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp
 UI scale	Scala dell'interfaccia
 Understood	Capito
@@ -2817,6 +2856,7 @@ Update part links from Vault items	Aggiorna i collegamenti degli articoli dagli 
 Update report blocks	Aggiorna blocchi di report
 Update {} changed macros	Aggiorna {} macro modificate
 Updates	Aggiornamenti
+Updates are looked for at every start of this installation ({})	Gli aggiornamenti vengono cercati a ogni avvio di questa installazione ({})
 Updates the project parts with the current database data	Aggiorna gli articoli del progetto con i dati attuali del database
 Updating the 3D routing	Aggiornamento dell'instradamento 3D
 Upgrade	Converti
@@ -2871,7 +2911,9 @@ Vertical position	Posizione verticale
 Vertically	Verticalmente
 Via:	Tramite:
 View	Visualizza
+View back	Vista precedente
 View buttons	Pulsanti di visualizzazione
+View forward	Vista successiva
 View {}	Vista {}
 Visible	Visibile
 Voltage (line to line)	Tensione (concatenata)
@@ -2910,6 +2952,7 @@ Where the point is in the plant; y: its height above the ground level of the pla
 Where the roof was clicked in the 3D view	Dove è stato cliccato il tetto nella vista 3D
 Where the structure of the device comes from: aspects equal to the structure around the symbol are inherited and follow when it moves into or out of a structure box; other aspects are the device's own and stay.	Da dove proviene la struttura del dispositivo: gli aspetti uguali alla struttura intorno al simbolo sono ereditati e seguono quando entra o esce da un riquadro di struttura; gli altri aspetti sono propri del dispositivo e restano.
 Where the wire starts and ends: a connection point from the part data, one generated from the function template, or the device centre if no connection point matches	Dove il conduttore inizia e finisce: un punto di connessione dai dati dell'articolo, uno generato dal modello di funzione o il centro del dispositivo se nessun punto di connessione corrisponde
+While a tool waits for a point: type it in mm as x y from the base point, @dx dy or @length<angle from the last point, or !x y on the page; it acts like a click	Mentre uno strumento attende un punto: digitarlo in mm come x y dal punto base, @dx dy o @lunghezza<angolo dall'ultimo punto, oppure !x y sulla pagina; agisce come un clic
 Who created the project on the project server and when; not the drawing author below	Chi ha creato il progetto sul server di progetto e quando; non è l'autore del disegno qui sotto
 Whole building	Edificio intero
 Whole line-up	Intera fila
@@ -3033,6 +3076,7 @@ given	fissata
 horizontal	orizzontale
 if	se
 inherited	ereditato
+inherited from region {}	ereditato dalla regione {}
 inherited from structure box {}	ereditato dal riquadro di struttura {}
 inherited from the page	ereditato dalla pagina
 inherited: {}	ereditato: {}
@@ -3084,6 +3128,7 @@ value set…	set di valori…
 vertical	verticale
 with bus cables	con cavi bus
 x y	x y
+x y from the base point · @dx dy or @length<angle from the last point · !x y on the page (always mm, also in grid units; degrees counter-clockwise) · Enter on the empty field ends the shape	x y dal punto base · @dx dy o @lunghezza<angolo dall'ultimo punto · !x y sulla pagina (sempre mm, anche in unità di griglia; gradi in senso antiorario) · Invio nel campo vuoto termina la forma
 {}   {} m east, {} m north of the reference point	{}   {} m a est, {} m a nord del punto di riferimento
 {}  (door)	{}  (porta)
 {}  (free)	{}  (libero)
@@ -3235,6 +3280,9 @@ x y	x y
 {} objects pasted	{} oggetti incollati
 {} objects selected	{} oggetti selezionati
 {} objects, {} pages	{} oggetti, {} pagine
+{} of the last session is gone.	{} dell'ultima sessione non esiste più.
+{} of the last session is gone; OpenECraft starts without a project.	{} dell'ultima sessione non esiste più; OpenECraft si avvia senza progetto.
+{} of the last session is gone; its unsaved changes stay open, Save asks where to keep them.	{} dell'ultima sessione non esiste più; le modifiche non salvate restano aperte, Salva chiede dove conservarle.
 {} of {} approvals	{} di {} approvazioni
 {} of {} connections numbered	{} di {} collegamenti numerati
 {} of {} enclosures	{} di {} armadi

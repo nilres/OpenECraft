@@ -17,6 +17,13 @@ use std::sync::RwLock;
 /// Moving a device leaves its lines and lists a warning per line (roadmap 1.25).
 pub const WARN_MOVED: &str = "project.warn_moved";
 
+/// The editor reopens the project of the last session when it starts (roadmap F01.1).
+/// Asked before a project is open: only the levels of this computer count ([`outer`]).
+pub const REOPEN_PROJECT: &str = "project.reopen_last_project";
+
+/// A project reopened at the start shows the page that was shown when the editor ended.
+pub const REOPEN_PAGE: &str = "project.reopen_last_page";
+
 /// Environment variable naming the settings file of the company level.
 pub const COMPANY_VAR: &str = "OPENECRAFT_COMPANY_SETTINGS";
 
@@ -282,10 +289,10 @@ const UNDO_STEPS_RANGE: (i64, i64) = (1, 10_000);
 const RECENT_PROJECTS_RANGE: (i64, i64) = (0, 100);
 
 /// A setting of this computer alone: the project level neither takes nor gives a value
-/// ([`IDENTITY`]: a project file must not sign for its users; [`RECENT_PROJECTS`]: asked
-/// before a project is open).
+/// ([`IDENTITY`]: a project file must not sign for its users; [`REOPEN_PROJECT`],
+/// [`REOPEN_PAGE`] and [`RECENT_PROJECTS`]: asked before a project is open).
 pub fn machine_only(key: &str) -> bool {
-    matches!(key, IDENTITY | RECENT_PROJECTS)
+    matches!(key, REOPEN_PROJECT | REOPEN_PAGE | IDENTITY | RECENT_PROJECTS)
 }
 
 /// A setting of the user alone: the company and workstation files neither give nor take a

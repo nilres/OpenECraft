@@ -216,7 +216,21 @@ En conteneur : `docker run -d -p 127.0.0.1:8091:8091 -e OPENECRAFT_PROJECT_TOKEN
 - *Fichier › Paramètres › Au démarrage* décide de ce que l'éditeur ouvre à son démarrage :
   la page d'accueil avec les fichiers locaux et les projets du serveur, le dernier projet
   (un projet du serveur est rouvert sur le serveur), la liste des projets du serveur ou un
-  fichier ou un projet du serveur choisi. Si le serveur ne peut pas ouvrir le projet, une
+  fichier ou un projet du serveur choisi. Sous *Rouvrir le dernier projet*, *Afficher la
+  page affichée en dernier dans le projet rouvert* ouvre la page affichée à la fermeture
+  de l'éditeur (fichier local, dossier ou projet du serveur ; version de bureau seulement). Le choix est aussi le paramètre `project.reopen_last_project` : la valeur
+  de l'utilisateur compte d'abord, puis le choix fait ici, puis le poste et l'entreprise,
+  qui ne comptent que tant que l'utilisateur n'a jamais choisi ici (tout clic sur un choix
+  compte ; les paramètres des versions antérieures comptent un choix autre que la page de
+  démarrage) ; le niveau dont la valeur décide est indiqué sous le choix qu'il fait. Quand
+  le fichier ou le dossier du dernier projet a disparu, un avertissement le signale : sans
+  modifications non enregistrées, l'éditeur démarre sans projet ou ouvre le fichier, le
+  lien ou le projet avec lequel il démarre ; les modifications non enregistrées restent
+  ouvertes et Enregistrer demande où les garder. Seul un fichier absent d'un dossier
+  présent et non vide est tenu pour disparu : un lecteur ou un partage absent (une clé
+  débranchée, un lecteur réseau hors ligne), un dossier vide (un point de montage non
+  monté) et un point de montage gardent le projet. Si le serveur
+  ne peut pas ouvrir le projet, une
   boîte de dialogue propose de réessayer, de se connecter, de choisir un autre projet ou de
   continuer avec la copie locale ; les modifications non enregistrées de la copie sont
   d'abord enregistrées ou abandonnées, jamais écrasées en silence.

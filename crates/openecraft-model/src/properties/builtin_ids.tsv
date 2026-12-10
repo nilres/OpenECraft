@@ -477,6 +477,8 @@
 477	device.bounce_time
 478	device.runup_time
 479	project.warn_moved
-480	project.identity
-481	project.undo_steps
-482	project.recent_projects
+480	project.reopen_last_project
+481	project.reopen_last_page
+482	project.identity
+483	project.undo_steps
+484	project.recent_projects

@@ -21,6 +21,8 @@
 7 · Revisions, review and change requests	7 · Revizyonlar, inceleme ve değişiklik talepleri
 8 · Control cabinets in a line-up	8 · Yan yana kumanda panoları
 9 · Electrical room	9 · Elektrik odası
+A corner of the region is no finite number	Bölgenin bir köşesi sonlu bir sayı değil
+A corner of the region lies more than {} mm from the origin	Bölgenin bir köşesi orijinden {} mm'den daha uzakta
 A device tag must not be empty	Cihaz etiketi boş olamaz
 A harness or a cable accessory shows a tag other than the name of its device	Bir kablo demeti veya kablo aksesuarı cihazının adından farklı bir etiket gösteriyor
 A let line is a variable, not an element	Bir let satırı bir değişkendir, öğe değildir
@@ -30,6 +32,9 @@ A name expected instead of {}	{} yerine bir ad bekleniyor
 A pipe run turns at right angles	Bir boru güzergâhı dik açıyla döner
 A plot boundary has at least three corners	Bir arsa sınırının en az üç köşesi vardır
 A port cannot be connected to itself	Bir port kendisine bağlanamaz
+A region cannot belong to a model option	Bir bölge bir model seçeneğine ait olamaz
+A region has at most {} corners	Bir bölgenin en fazla {} köşesi olabilir
+A region needs at least 3 corners	Bir bölge en az 3 köşe gerektirir
 A room goes before or after another room	Bir oda yalnızca başka bir odanın önüne veya arkasına taşınabilir
 A room needs at least four walls	Bir oda en az dört duvar gerektirir
 A save of this project was stopped before it was finished. Open the project once in the desktop program, which finishes the save, then open it here again.	Bu projenin kaydı tamamlanmadan durduruldu. Projeyi bir kez kaydı tamamlayan masaüstü programında açın, ardından burada yeniden açın.
@@ -83,6 +88,7 @@ Ammeter	Ampermetre
 Ammeter, reactive current	Ampermetre, reaktif akım
 Ampere	Amper
 Ampere-hour meter	Amper-saat sayacı
+An ID of client {}, which has no file {} ({} IDs of this client in the files)	{1} dosyası olmayan {0} istemcisinin bir kimliği (dosyalarda bu istemcinin {2} kimliği var)
 An address expected instead of {}	{} yerine bir adres bekleniyor
 An enclosure or panel item shows a tag other than the name of its device	Bir pano veya pano öğesi cihazının adından farklı bir etiket gösteriyor
 An option cannot hide all pages	Bir seçenek tüm sayfaları gizleyemez
@@ -213,6 +219,7 @@ Cam profile switch NC	Profil kam şalteri NK
 Cam profile switch NO	Profil kam şalteri NA
 Cam switch NC	Kam şalteri NK
 Cam switch NO	Kam şalteri NA
+Cannot be read at this line	Bu satırda okunamıyor
 Cannot delete {}: {}	{} silinemiyor: {}
 Cannot read the DWG file: {}	DWG dosyası okunamıyor: {}
 Cannot read the position switch: {}	Konum şalteri okunamıyor: {}
@@ -488,6 +495,7 @@ Document number	Belge numarası
 Document reference	Doküman referansı
 Documentation language	Dokümantasyon dili
 Does not match	Eşleşmiyor
+Does not parse as JSON: {}	Geçerli JSON değil: {}
 Door (front view)	Kapı (ön görünüm)
 Door and walls	Kapı ve duvarlar
 Door handle and document holder	Kapı kolu ve şema cebi
@@ -764,6 +772,7 @@ Hinged right, opens outwards	Menteşe sağda, dışa açılır
 Hip roof	Kırma çatı
 Hold-up time	Şebeke kesintisi köprüleme süresi
 Holding power	Tutma gücü
+Holds both sides of a merge conflict of git	Bir git birleştirme çakışmasının iki tarafını da içeriyor
 Horizontal, above the floor	Yatay, zeminin üstünde
 Horizontal, below the ceiling	Yatay, tavanın altında
 Horn (NFPA)	Korna (NFPA)
@@ -870,6 +879,7 @@ Invalid property key: {}	Geçersiz özellik anahtarı: {}
 Inverter / charger	İnvertör / şarj cihazı
 Inverter DC/AC	İnvertör DC/AC
 Inverter, DC/DC converter, charge controller	İnvertör, DC/DC dönüştürücü, şarj kontrol cihazı
+Is UTF-16: save the file as UTF-8	UTF-16: dosyayı UTF-8 olarak kaydedin
 Isolating and switching devices in the right places	Ayırma ve anahtarlama cihazları doğru yerlerde
 Item	Öğe
 Item ID	Öğe kimliği
@@ -1124,6 +1134,12 @@ NO contact, on-delay TLR (JIS)	NA kontak, çekmede gecikmeli TLR (JIS)
 NO contact, timed closing (NFPA)	NA kontak, gecikmeli kapanan (NFPA)
 Nailboard {}	Çivili tahta {}
 Name written as creator and editor	Oluşturan ve düzenleyen olarak yazılan ad
+Names building level {}, which the files do not have	Dosyalarda olmayan {} katına başvuruyor
+Names enclosure {}, which the files do not have	Dosyalarda olmayan {} panosuna başvuruyor
+Names panel item {}, which the files do not have	Dosyalarda olmayan {} pano öğesine başvuruyor
+Names section {}, which the files do not have	Dosyalarda olmayan {} bölümüne başvuruyor
+Names structure identifier row {}, which the files do not have	Dosyalarda olmayan {} yapı tanımlayıcı satırına başvuruyor
+Names {}, which the files do not have	Dosyalarda olmayan {} öğesine başvuruyor
 Network (m)	Ağ (m)
 Neutral (N)	Nötr (N)
 Neutral and protective conductors identified	Nötr ve koruma iletkenleri işaretli
@@ -1147,7 +1163,6 @@ No reference drawing {} on the page	Sayfada {} referans çizimi yok
 No routed wire, cable or tube {}	Döşenmiş tel, kablo veya tüp yok: {}
 No segment template named {}	{} adlı segment şablonu yok
 No subproject {}	{} alt projesi yok
-No such object: {}	Böyle bir nesne yok: {}
 No such page or level	Böyle bir sayfa veya seviye yok
 No such reference drawing on the page	Sayfada böyle bir referans çizimi yok
 No surge protective device at the supply (IEC 60364-4-44)	Beslemede aşırı gerilim koruma cihazı yok (IEC 60364-4-44)
@@ -1183,6 +1198,7 @@ Not actuated	Tahrik edilmemiş
 Not an Excel workbook (.xlsx)	Excel çalışma kitabı (.xlsx) değil
 Not connected	Bağlı değil
 Not in the single-line diagram	Tek hat şemasında yok
+Not of the form the reader takes: {}	Okuyucunun kabul ettiği biçimde değil: {}
 Number of NC contacts	NK kontak sayısı
 Number of NO contacts	NA kontak sayısı
 Number of changeover contacts	Değiştirici kontak sayısı
@@ -1304,7 +1320,6 @@ Page / column (3.4.1)	Sayfa / sütun (3.4.1)
 Page designation	Sayfa tanımı
 Page designation (=A1+CAB1&EFS)	Sayfa tanımı (=A1+CAB1&EFS)
 Page name	Sayfa adı
-Page name as shown by list_pages (default: all pages)	list_pages tarafından gösterilen sayfa adı (varsayılan: tüm sayfalar)
 Page number	Sayfa numarası
 Page order	Sayfa sırası
 Page property of the property database (by key)	Özellik veritabanının sayfa özelliği (anahtara göre)
@@ -1315,6 +1330,7 @@ Page {} is out in subproject {}: insert or discard the subproject first	Sayfa {}
 Page {} is released: it cannot be changed	{} sayfası yayımlanmış: değiştirilemez
 Page {} is released: unlock it to rename its devices	{} sayfası yayımlanmış: cihazlarını yeniden adlandırmak için kilidini açın
 Page {} shows an enclosure that no longer exists	{} sayfası artık mevcut olmayan bir pano gösteriyor
+Page {}: a structure identifier of the page, of a structure box or of a region names row {}, which the file lacks: set it again	Sayfa {}: sayfanın, bir yapı kutusunun veya bir bölgenin yapı tanımlayıcısı dosyada bulunmayan {} satırını gösteriyor: yeniden ayarlayın
 Page {}: its enclosure no longer exists	Sayfa {}: panosu artık mevcut değil
 Page {}: mounting layout pages stay in the main project	{} sayfası: montaj yerleşimi sayfaları ana projede kalır
 Page {}: pages of the panel layout and of buildings stay in their project	{} sayfası: pano yerleşimi ve bina sayfaları kendi projelerinde kalır
@@ -1555,6 +1571,14 @@ Redline	Redline
 Redundancy	Yedeklilik
 Reference drawing (name or id): the page that has it in its coordinates, for the other trade to take in as an external reference	Referans çizimi (ad veya kimlik): onu koordinatlarında taşıyan sayfa, diğer disiplinin harici başvuru olarak alması için
 Reference to another page	Başka bir sayfaya referans
+Region	Bölge
+Region {} and structure box {} on page {} overlap without one lying inside the other	{} bölgesi ve {} yapı kutusu (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
+Region {} on page {} encloses no area	{} bölgesi (sayfa {}) hiçbir alan çevrelemiyor
+Region {} on page {} has a corner more than {} mm from the origin	{} bölgesinin (sayfa {}) orijinden {} mm'den uzak bir köşesi var
+Region {} on page {} has a corner that is no finite number	{} bölgesinin (sayfa {}) sonlu sayı olmayan bir köşesi var
+Region {} on page {} has fewer than 3 corners	{} bölgesinin (sayfa {}) 3'ten az köşesi var
+Region {} on page {} has more than {} corners	{} bölgesinin (sayfa {}) {} köşeden fazlası var
+Regions {} and {} on page {} overlap without one lying inside the other	{} ve {} bölgeleri (sayfa {}) biri diğerinin içinde olmadan örtüşüyor
 Relay / contactor coil	Röle / kontaktör bobini
 Relay coil (NFPA)	Röle bobini (NFPA)
 Relay coil K (GOST)	Röle bobini K (GOST)
@@ -1575,6 +1599,7 @@ Relays, contactors	Röleler, kontaktörler
 Released pages cannot be deleted	Yayımlanmış sayfalar silinemez
 Remote I/O	Uzak I/O
 Remote I/O {} has no controller	Uzak I/O {} için kontrolör yok
+Reopen the last project at start	Başlangıçta son projeyi yeniden aç
 Replace needs the text to find	Değiştirme için aranacak metin gerekli
 Replacement part number	Yedek parça numarası
 Report form	Rapor formu
@@ -1787,6 +1812,7 @@ Start / stop circuit with a relay: coil and contacts form one device with cross 
 Start date	Başlangıç tarihi
 Starting current ratio	Kalkış akımı oranı
 Starting torque	Kalkış momenti
+Starts with a byte order mark: save the file as UTF-8 without one	Bayt sırası işaretiyle başlıyor: dosyayı işaretsiz UTF-8 olarak kaydedin
 State of the project: draft, in review, approved, released	Projenin durumu: taslak, incelemede, onaylandı, yayımlandı
 Station 10: feeding	İstasyon 10: besleme
 Station 20: assembly	İstasyon 20: montaj
@@ -1899,6 +1925,7 @@ Texts of symbols that show a parameter of the placed symbol	Yerleştirilen sembo
 The 3D macro {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	3D makro {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The DXF file contains nothing that can be imported	DXF dosyası içe aktarılabilecek bir şey içermiyor
 The FreeCAD document has no devices of OpenECraft (objects with the property OEC_Tag)	FreeCAD belgesinde OpenECraft cihazı yok (OEC_Tag özelliğine sahip nesneler)
+The ID {} ({}) is used more than once	{} ({}) kimliği birden çok kez kullanılıyor
 The KiCad symbol library has no symbols	KiCad sembol kütüphanesinde sembol yok
 The PDF has no pages that can be read	PDF'te okunabilir sayfa yok
 The PLC has no input or output {}	PLC'de {} girişi veya çıkışı yok
@@ -1931,6 +1958,7 @@ The embedded copy of the reference drawing is damaged	Referans çiziminin gömü
 The embedded document {} is damaged	Gömülü belge {} hasarlı
 The file is damaged or not a project of Elektroplanung	Dosya bozuk veya bir Elektroplanung projesi değil
 The file is empty	Dosya boş
+The file is named after client {}, which has no file {}	Dosya, {1} dosyası olmayan {0} istemcisinin adını taşıyor
 The first column must be Key	İlk sütun Key olmalıdır
 The first value of a variable has to be a constant	Bir değişkenin başlangıç değeri sabit olmalıdır
 The folder {} already holds the project {}: a split project needs a folder of its own	{} klasörü zaten {} projesini içeriyor: bölünmüş bir proje kendi klasörüne ihtiyaç duyar
@@ -1940,6 +1968,8 @@ The formula ends too early	Formül çok erken bitiyor
 The function definition needs a key and a name	Fonksiyon tanımı için bir anahtar ve ad gerekli
 The index of the project names no file layout: it was not written by OpenECraft	Projenin dizini bir dosya düzeni belirtmiyor: OpenECraft tarafından yazılmamış
 The item is no frame in an opening of a side wall	Öğe, bir yan duvar açıklığındaki bir çerçeve değil
+The key {} is no ID of the form client.counter	{} anahtarı client.counter biçiminde bir kimlik değil
+The key {} is written more than once	{} anahtarı birden fazla kez yazılmış
 The kind of the devices drawn as {} in floor plans: they stand in their rooms as device connection boxes	Kat planlarında {} olarak çizilen cihazların türü: odalarında cihaz bağlantı kutusu olarak dururlar
 The last page cannot be deleted	Son sayfa silinemez
 The letter code scheme needs a name	Harf kodu düzeninin bir adı olmalıdır
@@ -1953,18 +1983,25 @@ The next free id is already in use	Sonraki boş kimlik zaten kullanımda
 The operation journal cannot be written ({}): {}	İşlem günlüğü yazılamıyor ({}): {}
 The operation journal stopped: its lines are not written	İşlem günlüğü durdu: satırları yazılmıyor
 The option needs a name	Seçenek için bir ad gerekli
+The outline of region {} on page {} crosses itself	{} bölgesinin (sayfa {}) dış hattı kendini kesiyor
+The outline of the region crosses itself	Bölgenin dış hattı kendini kesiyor
+The outline of the region encloses no area	Bölgenin dış hattı hiçbir alanı çevrelemiyor
+The page has no ID	Sayfanın kimliği yok
 The page needs a number	Sayfa için bir numara gerekli
 The page of {} is full: the next switch of its two-way circuit has to be drawn on the same page	{} sayfası dolu: vavien devresinin sonraki anahtarı aynı sayfaya çizilmelidir
 The page template {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Sayfa şablonu {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
+The page {} belongs in {}	{} sayfası {} dosyasına aittir
 The pages drawn by hand with their devices; no report pages, drilling patterns or model views	Elle çizilen sayfalar ve cihazları; rapor sayfaları, delik desenleri veya model görünümleri yok
 The pages were changed after the submission; submit the revision again	Sayfalar gönderimden sonra değiştirildi; revizyonu yeniden gönderin
 The part numbers {} differ only in case	{} parça numaraları yalnızca büyük/küçük harfte farklı
+The part {} belongs in {}	{} parçası {} dosyasına aittir
 The plot boundary crosses itself	Arsa sınırı kendisiyle kesişiyor
 The plot boundary encloses no area	Arsa sınırı bir alan çevrelemiyor
 The plot boundary is no polygon: it crosses itself or has fewer than three corners	Arsa sınırı bir çokgen değil: kendisiyle kesişiyor veya üçten az köşesi var
 The plot frame {} comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim çerçevesi {}, {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The plot style table comes from the standard {}: to change the project's own, remove it from the standard or take the standard out of the list	Çizim stili tablosu {} standardından geliyor: projeninkini değiştirmek için onu standarttan kaldırın veya standardı listeden çıkarın
 The project cannot be written as files: {}	Proje dosyalar olarak yazılamıyor: {}
+The project does not open: {}	Proje açılmıyor: {}
 The project file {} is missing	Proje dosyası {} eksik
 The project folder holds a backup of {}: {}	Proje klasöründe {} tarihli bir yedek var: {}
 The project folder is too large for the daily backup (more than {} MB)	Proje klasörü günlük yedek için çok büyük ({} MB üzerinde)
@@ -1978,6 +2015,8 @@ The project was written by a newer version (file layout {})	Proje daha yeni bir 
 The property needs a name	Özellik için bir ad gerekli
 The protective measure is SELV, PELV, electrical separation or none, not {}	Koruma önlemi SELV, PELV, elektriksel ayırma veya yok olmalı, {} değil
 The pump station built into two bayed floor-standing enclosures: busbar system, rails and ducts, door devices and handles, filter fan, light, PE bar, cable glands, a cable passage, climate calculation, duct fill and 3D routing.	İki yan yana zemin panosuna kurulmuş pompa istasyonu: bara sistemi, raylar ve kablo kanalları, kapı cihazları ve kollar, filtreli fan, aydınlatma, PE barası, kablo rakorları, bir kablo geçişi, iklimlendirme hesabı, kanal doluluğu ve 3D yönlendirme.
+The record of the key {} has the ID {}	{} anahtarının kaydının kimliği {}
+The record {} belongs in {}	{} kaydı {} dosyasına aittir
 The reference drawing has no scale	Referans çiziminin ölçeği yok
 The relay circuit of level 2 built into a cabinet on two mounting levels: circuit breaker and terminal strip on the mounting plate, the relay on a plate on stand-offs in front of it with its own mounting rail and cable duct, push buttons and lamps in the door; the wires between the two levels are routed in 3D round the plate and give their lengths, the plate has its own drilling pattern and its stand-offs are drilled into the mounting plate.	2. seviyenin röle devresi, iki montaj seviyeli bir panoya yerleştirilmiş: montaj plakasında sigorta ve klemens dizisi, önündeki mesafe parçalı plakada kendi montaj rayı ve kablo kanalıyla röle, kapıda butonlar ve lambalar; iki seviye arasındaki teller plakanın çevresinden 3B olarak döşenir ve uzunluklarını verir, plakanın kendi delme şeması vardır ve mesafe parçaları montaj plakasına delinir.
 The result of a format needs at least one part	Bir biçimin sonucu en az bir parça gerektirir
@@ -2358,12 +2397,15 @@ yellow	sarı
 {} is a name the file system keeps for a device	{}, dosya sisteminin bir aygıt için ayırdığı bir addır
 {} is a setting of the user: only the settings file of the user holds it	{} bir kullanıcı ayarıdır: yalnızca kullanıcının ayar dosyası onu içerir
 {} is a setting of this computer: set it in the settings dialog or with set_setting_level	{} bu bilgisayarın bir ayarıdır: ayarlar penceresinde veya set_setting_level ile belirleyin
+{} is a setting of this computer: set it in Settings › On startup or with set_setting_level	{} bu bilgisayarın bir ayarıdır: Ayarlar › Başlangıçta bölümünde veya set_setting_level ile ayarlayın
 {} is above the last step	{} son kademenin üzerinde
 {} is at the root of a drive: no copy of the original can be kept beside it; move the project into a folder of its own first	{} bir sürücünün kökünde: orijinalin bir kopyası yanında tutulamaz; önce projeyi kendi klasörüne taşıyın
 {} is damaged: {}	{} hasarlı: {}
 {} is declared twice	{} iki kez bildirildi
 {} is defined twice	{} iki kez tanımlandı
+{} is inside the region {} but has another structure	{} {} bölgesinin içinde ama başka bir yapıya sahip
 {} is neither the protective device nor a device of the circuit of {}	{} ne koruma cihazı ne de {} devresinin bir cihazıdır
+{} is no ID: an ID is a whole number of a client and a counter	{} bir kimlik değil: kimlik, bir istemci ve bir sayaçtan oluşan tam sayıdır
 {} is no cabinet: only cabinets have mounting planes	{} bir pano değil: yalnızca panoların montaj düzlemleri vardır
 {} is no valid name: letters, digits and _, not starting with a digit	{} geçerli bir ad değil: harfler, rakamlar ve _, rakamla başlamamalı
 {} is not a busbar machine	{} bir bara işleme makinesi değil
@@ -2384,8 +2426,9 @@ yellow	sarı
 {} is selective to {} only up to {} A (short-circuit current {} A)	{}, {} ile yalnızca {} A'ya kadar seçici (kısa devre akımı {} A)
 {} is used already	{} zaten kullanılıyor
 {} is used before it is defined	{} tanımlanmadan önce kullanılıyor
-{} keeps its structure: its main functions lie in different structure boxes ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında ({})
+{} keeps its structure: its main functions lie in different structure boxes or regions ({})	{} yapısını korur: ana fonksiyonları farklı yapı kutularında veya bölgelerde ({})
 {} keeps its structure: {} exists already	{} yapısını korur: {} zaten var
+{} lies on the common edge of the regions {} and {}, which give it different values	{}, {} ve {} bölgelerinin ortak kenarında duruyor; bu bölgeler ona farklı değerler veriyor
 {} lies outside page {}	{} sayfa {} dışında
 {} min {} s	{} dk {} sn
 {} mounting marks belong to items that no longer exist	{} montaj işareti artık mevcut olmayan öğelere ait
@@ -2398,6 +2441,7 @@ yellow	sarı
 {} planned devices are not in the schematic yet	{} planlanmış cihaz henüz şemada değil
 {} poles	{} kutup
 {} protective devices of the mains have no breaking capacity data	Şebekenin {} koruma cihazında kesme kapasitesi verisi yok
+{} regions were left out: a region cannot belong to a model option	{} bölge dışarıda bırakıldı: bir bölge bir model seçeneğine ait olamaz
 {} report references converted to report names	{} rapor referansı rapor adlarına dönüştürüldü
 {} rooms, doors and devices of floor plans that found no place in the layout	Kat planlarından montaj alanında yer bulamayan odalar, kapılar ve cihazlar: {}
 {} s	{} sn

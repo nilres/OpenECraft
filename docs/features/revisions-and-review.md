@@ -7,7 +7,7 @@ Revisions with locked pages and marked changes, the approval workflow, baselines
 A revision stores a snapshot of all pages and can release (lock) them;
 locked pages are read only. Changes since the last released revision (added / changed /
 removed symbols, wires, texts, graphics, dimensions, images, connection and cable
-definitions, pages and their properties) are listed, marked on the pages with a revision
+definitions, T-junctions, regions, pages and their properties) are listed, marked on the pages with a revision
 triangle and reported in the *revision overview*; changed items name the changed
 properties with old and new value (`Device tag: -K1 › -K2; Position`).
 

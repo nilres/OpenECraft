@@ -212,6 +212,13 @@ pub fn assign_placed_function_part(prj: &mut Project, db: &PartsDb, page: usize,
 /// A channel can be placed directly from the symbol library. Recover its physical
 /// article only if one catalog part owns all the imported PLC variants on the tag.
 pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Option<&str>) {
+    for (tag, number) in unassigned_plc_links(prj, db, only_tag) {
+        add_to_device(prj, db, &tag, &number, 1);
+    }
+}
+
+/// The links [`link_unassigned_plc_parts`] would make: the tags and the part number each gets.
+pub fn unassigned_plc_links(prj: &Project, db: &PartsDb, only_tag: Option<&str>) -> Vec<(String, String)> {
     use std::collections::BTreeSet;
     let mut channels: BTreeMap<&str, BTreeSet<&str>> = BTreeMap::new();
     for s in prj.pages.iter().flat_map(|p| &p.symbols) {
@@ -227,7 +234,7 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
         }
     }
     if channels.is_empty() {
-        return;
+        return Vec::new();
     }
     let mut owners: BTreeMap<&str, BTreeSet<&str>> = channels.values().flatten().map(|key| (*key, BTreeSet::new())).collect();
     for p in prj.parts.iter().chain(&db.parts) {
@@ -249,9 +256,7 @@ pub fn link_unassigned_plc_parts(prj: &mut Project, db: &PartsDb, only_tag: Opti
             links.push((tag.to_owned(), (*number).to_owned()));
         }
     }
-    for (tag, number) in links {
-        add_to_device(prj, db, &tag, &number, 1);
-    }
+    links
 }
 
 /// Resolves a part: project parts first, then the database.
@@ -328,19 +333,69 @@ pub fn transfer_project_to_db(prj: &Project, db: &mut PartsDb) -> usize {
     n
 }
 
-/// Removes project parts that no device uses any more.
+/// Removes the project parts nothing uses any more ([`unused`]).
 pub fn purge_unused(prj: &mut Project) -> usize {
-    let mut used: Vec<String> = prj.devices.values().flat_map(|d| d.parts.iter().map(|r| r.number.clone())).collect();
-    let acc: Vec<String> = prj
-        .parts
-        .iter()
-        .filter(|p| used.contains(&p.number))
-        .flat_map(|p| p.accessories.clone())
-        .collect();
-    used.extend(acc);
-    let before = prj.parts.len();
-    prj.parts.retain(|p| used.contains(&p.number));
-    before - prj.parts.len()
+    let unused = unused(prj);
+    prj.parts.retain(|p| !unused.contains(&p.number));
+    unused.len()
+}
+
+/// The numbers of the project parts nothing in the project names (devices, enclosures,
+/// rails, ducts, cables, the pages of its revisions, …), nor as an accessory of a part it uses.
+pub fn unused(prj: &Project) -> Vec<String> {
+    unused_and_shown(prj).0
+}
+
+/// The project parts nothing in the project beside its revisions names: those nothing names at
+/// all ([`unused`]) and, apart from them, those only the pages of a revision name (a revision
+/// shows them).
+pub fn unused_and_shown(prj: &Project) -> (Vec<String>, Vec<String>) {
+    // shortcut: any text of the project equal to a part number counts as a use, since the fields that name parts are spread over many types; upgrade to a list of those fields once there is one
+    fn texts(v: &serde_json::Value, out: &mut std::collections::BTreeSet<String>) {
+        match v {
+            serde_json::Value::String(s) => {
+                out.insert(s.clone());
+            }
+            serde_json::Value::Array(a) => a.iter().for_each(|v| texts(v, out)),
+            serde_json::Value::Object(m) => m.values().for_each(|v| texts(v, out)),
+            _ => {}
+        }
+    }
+    // A project that cannot be read as JSON keeps all its parts.
+    let Ok(serde_json::Value::Object(mut m)) = serde_json::to_value(prj) else { return (Vec::new(), Vec::new()) };
+    // The parts themselves, and the baselines, which hold projects of their own.
+    m.remove("parts");
+    m.remove("baselines");
+    let revisions = m.remove("revisions");
+    let mut used = std::collections::BTreeSet::new();
+    m.values().for_each(|v| texts(v, &mut used));
+    let used = with_named(prj, used);
+    let mut shown = std::collections::BTreeSet::new();
+    if let Some(r) = &revisions {
+        texts(r, &mut shown);
+    }
+    let shown = with_named(prj, shown);
+    let (mut unused, mut kept) = (Vec::new(), Vec::new());
+    for p in prj.parts.iter().filter(|p| !used.contains(&p.number)) {
+        if shown.contains(&p.number) { &mut kept } else { &mut unused }.push(p.number.clone());
+    }
+    (unused, kept)
+}
+
+/// `used` with what its parts name (accessories, components of an assembly, the successor), at any depth.
+fn with_named(prj: &Project, mut used: std::collections::BTreeSet<String>) -> std::collections::BTreeSet<String> {
+    let mut todo: Vec<&str> = prj.parts.iter().filter(|p| used.contains(&p.number)).map(|p| p.number.as_str()).collect();
+    while let Some(n) = todo.pop() {
+        for p in prj.parts.iter().filter(|p| p.number == n) {
+            let named = p.accessories.iter().map(String::as_str).chain(p.components.iter().map(|c| c.number.as_str())).chain((!p.successor.is_empty()).then_some(p.successor.as_str()));
+            for m in named {
+                if used.insert(m.to_string()) {
+                    todo.push(m);
+                }
+            }
+        }
+    }
+    used
 }
 
 // ---------------------------------------------------------------------- accessories

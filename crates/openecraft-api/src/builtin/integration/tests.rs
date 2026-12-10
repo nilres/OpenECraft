@@ -113,7 +113,29 @@ fn the_kicad_imports_are_one_named_step_with_exact_undo_and_a_failure_changes_no
 #[test]
 fn the_context_commands_of_the_area_are_typed() {
     let p = crate::Plugins::new(Vec::<String>::new());
-    for name in ["import_kicad_board", "import_kicad_symbols"] {
+    for name in ["import_kicad_board", "import_kicad_symbols", "list_foreign_keys", "set_foreign_key", "remove_foreign_key"] {
         assert!(crate::builtin::TYPED.contains(&name) && p.command(name).unwrap().ctx.is_some(), "{name}");
     }
+}
+
+#[test]
+fn foreign_keys_are_typed_steps_that_undo() {
+    use crate::builtin::step_testing::{setup, step};
+    let (p, prj) = setup();
+    let (a, b) = (prj.pages[0].id, prj.pages[1].id);
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P1", "object": a }), true, &[]);
+    assert_eq!(prj.foreign_keys.object("eplan", "P1"), Some(a));
+    // The key moves to another object; the object's own key of the system is replaced.
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P1", "object": b }), true, &[]);
+    assert_eq!(prj.foreign_keys.foreign("eplan", b), Some("P1"));
+    let prj = step(&p, &prj, "set_foreign_key", json!({ "system": "eplan", "foreign": "P2", "object": b }), true, &[]);
+    assert_eq!((prj.foreign_keys.object("eplan", "P1"), prj.foreign_keys.object("eplan", "P2")), (None, Some(b)));
+    let mut work = prj.clone();
+    let list = p.command("list_foreign_keys").unwrap().clone();
+    let keys = p.run(&list, &mut work, json!({ "system": "eplan" }).as_object().unwrap()).unwrap();
+    assert_eq!(keys["keys"], json!([{ "system": "eplan", "foreign": "P2", "object": b }]));
+    let set = p.command("set_foreign_key").unwrap().clone();
+    assert!(p.run(&set, &mut work, json!({ "system": "eplan", "foreign": "P3", "object": 999_999_999 }).as_object().unwrap()).is_err(), "no such object");
+    let prj = step(&p, &prj, "remove_foreign_key", json!({ "system": "eplan", "foreign": "P2" }), true, &[]);
+    assert!(prj.foreign_keys.is_empty());
 }
