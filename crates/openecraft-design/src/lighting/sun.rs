@@ -19,7 +19,9 @@
 //! lets through, carried on to the surfaces of a room without corners that point
 //! inwards and without what stands in it; the values of the calculation know both. A
 //! room has sun while it shines on the middle of the inner side of one of its windows
-//! ([`hours`]).
+//! ([`hours`]), whatever its blinds do. A blind takes its share of the beam where the
+//! line to the sun meets it ([`super::blind`]), and one that lets no sun straight
+//! through ends the patch at its lower edge.
 
 use super::daylight::Sky;
 use super::indirect::{dot, sub};
@@ -192,10 +194,21 @@ pub fn problems(prj: &Project) -> Vec<Issue> {
     vec![crate::issue!(Severity::Warning, None, "The daylight of the plot is set to a moment, and its reference point has no latitude and longitude: the sun cannot be placed")]
 }
 
-/// The share of the sun that the glass of window `w` lets through to place `p` when
-/// the sun stands towards `sun` (length 1): its transmittance at that angle; 0 where
-/// the sun does not shine on `p` through it.
+/// The share of the sun that window `w` lets through to place `p` when the sun stands
+/// towards `sun` (length 1): what its glass passes at that angle and, where the line to
+/// the sun meets its blind, what goes straight through that; 0 where the sun does not
+/// shine on `p` through it.
 pub fn shines(scene: &Scene, w: &Window, p: V3, sun: V3) -> f64 {
+    let got = arrives(scene, w, p, sun);
+    let Some(screen) = w.screen.filter(|_| got > 0.0) else { return got };
+    let (toward, before) = (-dot(sun, w.normal), dot(w.normal, sub(p, w.corners[0])));
+    let on = [0, 1, 2].map(|k| p[k] + sun[k] * before / toward);
+    let v = sub(w.corners[3], w.corners[0]);
+    if screen.covers(dot(sub(on, w.corners[0]), v) / dot(v, v)) { got * screen.straight(w, sun.map(|k| -k)) } else { got }
+}
+
+/// As [`shines`], before the blind of the window: what reaches its inner side.
+pub fn arrives(scene: &Scene, w: &Window, p: V3, sun: V3) -> f64 {
     let toward = -dot(sun, w.normal);
     let before = dot(w.normal, sub(p, w.corners[0]));
     if !w.open || w.passes <= 0.0 || toward <= 1e-6 || before < -1e-9 {
@@ -269,7 +282,11 @@ fn lit(scene: &Scene, w: &Window, sun: V3) -> Option<[V3; 4]> {
         let by = dot(shift, side) / dot(side, side);
         [by.max(0.0), (1.0 + by).min(1.0)]
     };
-    let (a, b) = (part(u), part(v));
+    let (a, mut b) = (part(u), part(v));
+    // A blind that lets no sun straight through ends the patch at its lower edge.
+    if let Some(screen) = w.screen.filter(|s| s.straight(w, sun.map(|k| -k)) < 1e-3) {
+        b[1] = b[1].min(screen.edge());
+    }
     if a[1] - a[0] <= 1e-9 || b[1] - b[0] <= 1e-9 {
         return None;
     }

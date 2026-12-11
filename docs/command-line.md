@@ -390,7 +390,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   whose glass `set_glazing` sets, `calculate_with_daylight` the rooms with their
   luminaires and the daylight together at the illuminance outside `set_daylight` sets,
   `calculate_daylight_at_moment` the rooms under the sun and the sky of the moment
-  `set_daylight` sets, and `sun_position` tells where the sun stands;
+  `set_daylight` sets, with the blinds `set_blind` gives the windows, and
+  `sun_position` tells where the sun stands;
   `report --kind lighting` lists the rooms and `export --format lighting_report_pdf`
   writes a page per room with the map; `export --format lighting_stf` and
   `--format lighting_ifc` write the rooms and their luminaires for DIALux and Relux

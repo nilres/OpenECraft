@@ -677,6 +677,9 @@ pub struct RoofWindow {
     pub transmittance: Option<f32>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub frame: Option<f32>,
+    /// Its blind, for the daylight at a moment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub blind: Option<super::lighting::Blind>,
 }
 
 /// A level (storey) of a building.
@@ -857,6 +860,9 @@ pub struct Enclosure {
     /// Rooms: the glass of the windows that is not what their part or the usual values say.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub glazings: Vec<super::lighting::Glazing>,
+    /// Rooms: the blinds of their windows.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub blinds: Vec<super::lighting::Blind>,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1671,6 +1677,7 @@ impl Default for Enclosure {
             observers: Vec::new(),
             emergency_units: Vec::new(),
             glazings: Vec::new(),
+            blinds: Vec::new(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

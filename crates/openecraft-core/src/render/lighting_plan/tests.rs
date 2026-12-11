@@ -429,6 +429,17 @@ fn the_map_of_a_moment_is_lux_with_the_patches_of_sunlight() {
     legend(&mut rec, p(0.0, 0.0), 4.0, SceneKind::Moment);
     let texts: Vec<String> = rec.texts.into_iter().map(|(_, t, _)| t).collect();
     assert!(texts.contains(&"lx".to_string()) && isolines::MOMENT.iter().all(|l| texts.contains(&limit(*l))), "{texts:?}");
+    // A blind half lowered is a line along its window; without one there is none.
+    assert!(!rec.lines.iter().any(|l| l.2 == Ink::Color(BLIND)));
+    let window = lighting::daylight::panes(&prj, ri)[0].id;
+    lighting::blind::set(&mut prj, window, Some("venetian_25"), &lighting::blind::Change { lowered: Some(0.5), ..Default::default() }).unwrap();
+    let shaded = lighting::daylight::calculate_at_moment(&prj, ri).unwrap();
+    let mut rec = Rec::default();
+    draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &shaded, current: true }], &plan(&prj, &[ri]), Show { scene: SceneKind::Moment, ..Show::default() }, None);
+    let along: Vec<_> = rec.lines.iter().filter(|l| l.2 == Ink::Color(BLIND)).collect();
+    assert!(along.len() == 1 && (along[0].0.dist(along[0].1) - 24.0).abs() < 0.01, "{along:?}");
+    assert!(shaded.blinds.len() == 1 && shaded.average < c.average);
+    lighting::blind::remove(&mut prj, window).unwrap();
     // Under clouds there is no sun and no patch.
     sun::set_moment(&mut prj, None, None, None, Some(crate::model::lighting::Weather::Overcast)).unwrap();
     let grey = lighting::daylight::calculate_at_moment(&prj, ri).unwrap();

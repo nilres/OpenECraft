@@ -850,6 +850,46 @@ defined). Tests: a fabric lowers every value by what it passes, and its openings
 below their cut-off angle pass the sun, above it none; flat open slats against the closed form of two parallel
 strips; closed slats pass only what they scatter; a blind half lowered shades the upper half of the window.
 
+**As built.** The model has `Blind` (`BlindKind::Fabric` with transmittance and openness, `BlindKind::Slats`
+with width, distance, tilt and reflectance; `lowered` 0 to 1 from the upper edge), kept by the room for the
+windows in its walls (`Enclosure.blinds`, by the item of the window) and by a roof window itself
+(`RoofWindow.blind`). `lighting::blind` holds what a blind does to light (`Screen::passed`: the share that
+goes straight on and the shares scattered up and down, by the slope of the light across the slats) and the
+blinds of the project (`set`, `remove`, `of_window`, `checked`, `PRESETS`: screen fabric, translucent roller
+blind, blackout blind, venetian blind of 25 mm, louvre blind of 80 mm). Slats are two flat strips: light
+between them passes straight (the share `1 − w·|sin β + cos β·slope| / s`), what lands on a slat is
+reflected diffusely and exchanged between the two slats that face each other (view factors by crossed
+strings, `blind::views`; the radiosity of the pair solved in closed form), and leaves through the inner
+opening up (from the tops) or down (from the undersides). A fabric passes its openness straight and
+scatters the rest of its transmittance, half up and half down. In `daylight` the covered part of a window
+(`Window.screen`) passes the sky and the sun by the straight share and is a source of its own for the
+scattered light: what lands on it from the dome and the sun is gathered once per window (`daylight::glow`),
+and a point above it gets the upward share, a point below the downward one, each spread as a diffuse
+half-space would. `entering` and `sun_entering` count all a blind passes, so the first light on the room's
+patches still sums to what comes in. `sun::shines` is the beam times the straight share, `sun::patches`
+end at the lower edge of a blind that lets no sun through. Only the scene of a moment has blinds
+(`daylight::windows(prj, room, blinds)`); they are part of its key, and the result names the covered parts
+(`Calculation.blinds`), drawn as a line along the window on the plan and as a hatched quad in 3D. Command
+`set_blind` (a window by id or every window of a room to the sky; preset, kind, values, `lowered`,
+`remove`), the blind of each window in `list_lighting`. *Lighting data* has the section *Blinds* with a
+choice of common blinds and the values per window (written when a field is let go), *Lighting › Blinds* a
+menu for all windows of the room picked. The sheet of a room notes at how many of its windows blinds are
+lowered. The office of the example has venetian blinds half lowered at its three windows to the south.
+
+**Differs from the plan.**
+- The module and the command are `blind` and `set_blind`, not `shade` and `set_shade`: `scene::Shade`
+  already is a face outside that shades.
+- One command sets and removes a blind; the values are fields of the blind, not a part of the project.
+- A blind lies in the inner side of its window whatever side of the glass it is on: what it absorbs and
+  gives off as heat, and the glass behind an outer blind, are not told apart.
+- The hours of sun, the daylight factor and "With daylight" are those of the windows without blinds.
+
+**Not in this commit.** The common blinds are typical values typed here, not those of products or of a
+standard. Slats are flat, diffuse and opaque (no curved, perforated or specular ones); light that passes
+between them is not bent, and a fabric scatters evenly whatever the angle. The rule that lowers a blind
+over the year comes with commit 18, the glare a blind takes away with commit 19. The 16 further languages
+wait for the last stage.
+
 #### Commit 18: A year of weather
 The EPW reader and `Layout.weather` with `set_weather` and a tool of the command line that takes the file, the
 Perez sky and its luminous efficacy in `lighting/sky`, `lighting/year` with daylight coefficients and the rule

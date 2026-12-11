@@ -231,7 +231,7 @@ pub fn moment_notes(prj: &Project, ri: usize) -> Vec<String> {
     let Some(c) = daylight::calculate_at_moment(prj, ri) else { return Vec::new() };
     let [date, time] = sun::written(m);
     let hours = sun::hours(prj, ri, m.month, m.day).unwrap_or(0.0);
-    vec![tr_fmt!(
+    let mut notes = vec![tr_fmt!(
         "Daylight on {} at {}, {}: {} lx on average and {} lx at the darkest point of the working plane; on that day the sun shines into the room for {} h",
         date,
         time,
@@ -239,7 +239,11 @@ pub fn moment_notes(prj: &Project, ri: usize) -> Vec<String> {
         format!("{:.0}", c.average),
         format!("{:.0}", c.minimum),
         format!("{hours:.1}")
-    )]
+    )];
+    if !c.blinds.is_empty() {
+        notes.push(tr_fmt!("Blinds are lowered at {} of the {} windows to the sky", c.blinds.len(), daylight::panes(prj, ri).iter().filter(|p| p.open).count()));
+    }
+    notes
 }
 
 /// A row of the emergency lighting: an escape route, an open area or a high-risk task

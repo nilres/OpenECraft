@@ -755,3 +755,65 @@ fn the_sun_stands_where_place_date_and_time_put_it() {
     let usual = run(&mut s, "set_daylight", json!({ "month": 3, "day": 21, "time": 12, "sky": "clear" })).unwrap();
     assert!(usual["moment"]["sun"].is_null() && daylight_issues(&s).is_empty(), "{usual}");
 }
+
+#[test]
+fn a_window_takes_a_blind_for_the_daylight_at_a_moment() {
+    let (mut s, _) = floor_room();
+    run(&mut s, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    run(&mut s, "set_reference_point", json!({ "latitude": 52.5, "longitude": 13.4 })).unwrap();
+    run(&mut s, "set_daylight", json!({ "month": 6, "day": 21, "time": 12, "sky": "clear" })).unwrap();
+    let listed = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    let window = listed[0]["windows"][0]["id"].as_u64().unwrap();
+    assert!(listed[0]["windows"][0]["blind"].is_null());
+    let at_moment = |s: &mut Session| run(s, "calculate_daylight_at_moment", json!({ "room": "+R1" })).unwrap()[0].clone();
+    let of = |v: &Value, key: &str| v[key].as_f64().unwrap();
+    let bare = at_moment(&mut s);
+    let factor = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap();
+    assert!(of(&bare, "average") > 100.0 && bare["blinds"].as_u64() == Some(0), "{bare}");
+    // A common blind, all the way down; the answer is the window with it.
+    let set = run(&mut s, "set_blind", json!({ "id": window, "preset": "screen" })).unwrap();
+    let b = &set["window"]["blind"];
+    assert_eq!((set["room"].as_str(), set["window"]["id"].as_u64(), b["kind"].as_str(), b["lowered"].as_f64()), (Some("+R1"), Some(window), Some("fabric"), Some(1.0)), "{set}");
+    assert!((of(b, "transmittance") - 0.1).abs() < 1e-6 && (of(b, "openness") - 0.05).abs() < 1e-6 && b["width"].is_null(), "{set}");
+    assert_eq!(run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap()[0]["windows"][0]["blind"], *b);
+    let screened = at_moment(&mut s);
+    assert!(of(&screened, "average") < 0.2 * of(&bare, "average") && of(&screened, "average") > 0.0 && screened["blinds"].as_u64() == Some(1), "{screened} after {bare}");
+    // The daylight factor is that of the window without it.
+    let with = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap();
+    assert_eq!((&with[0]["average"], &with[0]["minimum"], &with[0]["maximum"]), (&factor[0]["average"], &factor[0]["minimum"], &factor[0]["maximum"]));
+    assert_eq!(with[0]["windows"][0]["blind"], *b);
+    // Slats with values of their own, by the room; half lowered more comes in.
+    let slats = run(&mut s, "set_blind", json!({ "room": "+R1", "kind": "slats", "width": 50, "spacing": 42, "angle": 30, "reflectance": 0.6, "lowered": 0.5 })).unwrap();
+    let b = &slats[0]["window"]["blind"];
+    assert_eq!((slats.as_array().map(Vec::len), b["kind"].as_str(), b["lowered"].as_f64(), b["width"].as_f64(), b["spacing"].as_f64(), b["angle"].as_f64()), (Some(1), Some("slats"), Some(0.5), Some(50.0), Some(42.0), Some(30.0)), "{slats}");
+    assert!((of(b, "reflectance") - 0.6).abs() < 1e-6 && b["transmittance"].is_null());
+    let half = at_moment(&mut s);
+    assert!(of(&half, "average") > of(&screened, "average") && of(&half, "average") < of(&bare, "average"), "{half}");
+    // A blackout blind takes all of it; pulled up it is as without.
+    run(&mut s, "set_blind", json!({ "id": window, "preset": "blackout", "lowered": 1 })).unwrap();
+    assert_eq!(of(&at_moment(&mut s), "maximum"), 0.0);
+    run(&mut s, "set_blind", json!({ "id": window, "lowered": 0 })).unwrap();
+    let up = at_moment(&mut s);
+    assert_eq!((of(&up, "average"), up["blinds"].as_u64()), (of(&bare, "average"), Some(0)));
+    // What cannot be is refused and changes nothing.
+    let kept = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    for bad in [
+        json!({}),
+        json!({ "id": window, "room": "+R1" }),
+        json!({ "id": 999_999 }),
+        json!({ "room": "+NONE" }),
+        json!({ "id": window, "preset": "curtain" }),
+        json!({ "id": window, "kind": "glass" }),
+        json!({ "id": window, "lowered": 1.5 }),
+        json!({ "id": window, "transmittance": 0.1, "openness": 0.4 }),
+        json!({ "id": window, "kind": "slats", "width": 0 }),
+        json!({ "id": window, "angle": 120 }),
+        json!({ "id": window, "reflectance": 1 }),
+    ] {
+        assert!(run(&mut s, "set_blind", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap(), kept);
+    // Taken away, by the room; a room without a window to the sky has none to give.
+    let none = run(&mut s, "set_blind", json!({ "room": "+R1", "remove": true })).unwrap();
+    assert!(none[0]["window"]["blind"].is_null() && s.project().unwrap().layout.enclosures.iter().all(|e| e.blinds.is_empty()), "{none}");
+}

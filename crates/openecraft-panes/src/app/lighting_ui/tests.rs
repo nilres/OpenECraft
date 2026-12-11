@@ -669,3 +669,56 @@ fn the_panes_show_the_rooms_at_a_moment_and_set_it() {
     assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
     assert!(st.view.show.scene == SceneKind::Normal && st.moment.get(id).is_none());
 }
+
+#[test]
+fn the_panes_give_the_windows_of_a_room_their_blinds() {
+    use openecraft_core::model::lighting::Weather;
+    let (mut s, id, _) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    run(&mut s, &plugins, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    run(&mut s, &plugins, "set_reference_point", json!({ "latitude": 52.5, "longitude": 13.4 })).unwrap();
+    run(&mut s, &plugins, "set_daylight", json!({ "month": 6, "day": 21, "time": 12, "sky": "clear" })).unwrap();
+    let prj: &Project = &s.prj;
+    assert_eq!(prj.layout.daylight.moment.sky, Weather::Clear);
+    let ri = room_index(prj, id).unwrap();
+    let window = daylight::panes(prj, ri)[0].id;
+    st.toggle_scene(SceneKind::Moment);
+    settle_moment(&ctx, &mut s, &mut st, id);
+    let bare = st.moment.get(id).unwrap().result;
+    // The menu of the ribbon needs a room; looked at, it writes nothing.
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_blinds_menu(&mut s, &plugins, &mut st, ui)), None);
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_blinds_menu(&mut s, &plugins, &mut st, ui)), None);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(s.history.rev == rev && st.edit.is_none());
+    // A blind from the commands is shown with its values, and the room follows it.
+    run(&mut s, &plugins, "set_blind", json!({ "room": "+R1", "preset": "venetian_25" })).unwrap();
+    settle_moment(&ctx, &mut s, &mut st, id);
+    let shaded = st.moment.get(id).unwrap().result;
+    assert!(shaded.blinds.len() == 1 && shaded.average < bare.average, "{} lx after {} lx", shaded.average, bare.average);
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(s.history.rev == rev && st.edit.is_none());
+    // What the form changes is told as that alone.
+    let prj: &Project = &s.prj;
+    let now = blind::of_window(prj, window).unwrap();
+    assert_eq!(blind_args(window, &now, &Blind { lowered: 0.5, ..now }), json!({ "id": window, "lowered": 0.5 }));
+    assert_eq!(blind_args(window, &now, &Blind { kind: BlindKind::Fabric, angle: 10.0, ..now }), json!({ "id": window, "kind": "fabric", "angle": 10.0 }));
+    assert_eq!(blind_args(window, &now, &now), json!({ "id": window }));
+    run(&mut s, &plugins, "set_blind", blind_args(window, &now, &Blind { lowered: 0.25, width: 50.0, spacing: 40.0, ..now })).unwrap();
+    let prj: &Project = &s.prj;
+    let b = blind::of_window(prj, window).unwrap();
+    assert_eq!((b.lowered, b.width, b.spacing, b.angle), (0.25, 50.0, 40.0, now.angle));
+    // The form lists the windows to the sky only.
+    let panes = daylight::panes(prj, ri);
+    let (typed, ask) = frame(&ctx, vec![], |ui| blinds_form(ui, &panes, &None));
+    assert!(typed.is_none() && ask.is_none());
+    let (typed, ask) = frame(&ctx, vec![], |ui| blinds_form(ui, &panes, &Some(Edit::Blind(window, Blind { lowered: 0.75, ..b }))));
+    assert!(typed.is_none() && ask == Some(json!({ "id": window, "lowered": 0.75 })), "{ask:?}");
+    s.undo();
+    s.undo();
+    let prj: &Project = &s.prj;
+    assert!(blind::of_window(prj, window).is_none());
+}

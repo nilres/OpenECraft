@@ -9,7 +9,7 @@ use crate::panel::buildings as bld;
 fn room() -> Scene {
     let mut s = Scene::new("R", vec![[0.0, 0.0], [6.0, 0.0], [6.0, 5.0], [0.0, 5.0]], 2.8, &RoomLighting::default());
     s.sky = Some(Sky::Overcast);
-    s.windows.push(Window { id: 1, corners: [[2.0, 0.0, 0.9], [4.0, 0.0, 0.9], [4.0, 0.0, 2.1], [2.0, 0.0, 2.1]], normal: [0.0, 1.0, 0.0], passes: 0.5, open: true, depth: 0.0 });
+    s.windows.push(Window { id: 1, corners: [[2.0, 0.0, 0.9], [4.0, 0.0, 0.9], [4.0, 0.0, 2.1], [2.0, 0.0, 2.1]], normal: [0.0, 1.0, 0.0], passes: 0.5, open: true, depth: 0.0, screen: None });
     s
 }
 

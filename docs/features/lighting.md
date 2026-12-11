@@ -34,6 +34,9 @@ drawn a second time.
 - **Sun and sky at a moment**: the daylight in lux on a day, at a time and under a
   clear, partly cloudy or overcast sky, with the sun where the place of the plot puts
   it and the patches of sunlight it casts.
+- **Blinds**: a window has a blind of fabric or of slats, lowered as far as it is; at
+  a moment it takes the sun and the sky off the part it covers and scatters what it
+  lets through into the room.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -257,6 +260,32 @@ and the check *Daylight* says so once the moment was set. The patches are outlin
 the windows cast them: furniture in the room does not cut them. The haze of a place,
 clouds that move and the weather of a year are no part of a moment.
 
+A window that looks to the sky can have a **blind**: *Lighting data* lists the windows
+of the room picked under *Blinds*, each with a common blind to choose – a screen
+fabric, a translucent roller blind, a blackout blind, a venetian blind with slats of
+25 mm, a louvre blind with slats of 80 mm – and its values, and *Lighting › Blinds*
+gives all windows of the room one, lowers them all the way or half, raises them or
+takes them away.
+
+- A blind is lowered from the upper edge of its window by a share of its height; the
+  part below it stays open.
+- A *fabric* lets a share of the light through (*Transmittance*); the share that is
+  *Openings* goes straight on, and the sun with it, the rest is scattered, half up and
+  half down.
+- *Slats* have a width, a distance, a *Tilt* – 0° flat, 90° closed with the outer edge
+  down – and a *Reflectance*. Light that passes between two slats goes straight on:
+  flat slats of 25 mm at 20 mm let the sun through below 39° and none above. What a
+  slat stops it reflects, to the slat above or below and from there into the room:
+  the sun from above goes up to the ceiling.
+- The patches of sunlight end where a blind that lets no sun through begins, and the
+  blinds that are lowered are drawn along their windows on the plan and before them in
+  3D.
+
+Blinds belong to the daylight at a moment: the daylight factor, the rooms with their
+luminaires and the daylight together and the hours of sun are those of the windows
+without them. A blind is taken as lying in the inner side of its window, whatever side
+of the glass it is on, and curved or perforated slats are not told apart from flat ones.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -375,6 +404,7 @@ openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli set_blind -p office.oec --id 57 --preset venetian_25 --lowered 0.5
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
@@ -424,6 +454,13 @@ stands then – or at a typed place, date and time – with sunrise and sunset, 
 `calculate_daylight_at_moment` gives the rooms in lux under the sun and the sky of the
 moment, with their patches of sunlight and the hours of sun of that day.
 
+`set_blind` gives a window – by `--id` – or every window of a room that looks to the
+sky – by `--room` – a blind: a common one by `--preset` (`screen`, `roller_blind`,
+`blackout`, `venetian_25`, `louvres_80`) or one of `--kind fabric` with
+`--transmittance` and `--openness` or of `--kind slats` with `--width`, `--spacing`,
+`--angle` and `--reflectance`; `--lowered` says how far it is down, 0 to 1, and
+`--remove` takes it away. `list_lighting` shows the blind of every window.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -450,4 +487,7 @@ are 300 lx at the 13 900 lx typed as the median illuminance outside of the plot.
 
 The building stands in Berlin, the windows of the office to the south. The moment of
 the plot is 21 March at 10:00 under a clear sky: the sun shines into the office and
-draws its patches on the floor, and not into the meeting room on the north side.
+draws its patches on the floor, and not into the meeting room on the north side. The
+three windows to the south have venetian blinds, half lowered: the patches come from
+the lower halves of the windows alone, and the slats send some of the sun to the
+ceiling.

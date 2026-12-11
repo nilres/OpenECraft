@@ -100,6 +100,9 @@ pub fn extent(prj: &Project, rooms: &[usize]) -> Option<([f32; 2], [f32; 2])> {
     (!pts.is_empty()).then(|| panel::bounds(&pts))
 }
 
+/// The colour of a blind that is lowered.
+pub const BLIND: [u8; 3] = [150, 60, 200];
+
 /// The colour of the outline of a patch of sunlight.
 pub const SUN: [u8; 3] = [255, 150, 0];
 
@@ -157,6 +160,10 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
     for patch in &c.sunlit {
         let outline: Vec<P> = patch.iter().map(|q| on_plan(pose, map, [q[0], q[1]])).collect();
         d.poly(&outline, true, THIN * 3.0, Ink::Color(SUN), false);
+    }
+    // The blinds that are lowered, along their windows.
+    for quad in &c.blinds {
+        d.line(on_plan(pose, map, [quad[0][0], quad[0][1]]), on_plan(pose, map, [quad[1][0], quad[1][1]]), THIN * 5.0, Ink::Color(BLIND), false);
     }
     if show.values {
         // As many points as have room for their number on the plan.

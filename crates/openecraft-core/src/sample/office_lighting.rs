@@ -13,7 +13,8 @@
 //! area, and an escape route leads from it through its door and along the corridor to
 //! the entrance. By day the windows give the offices their daylight factor, and the
 //! plot has a place and a moment – a clear morning in March – at which the sun shines
-//! into the office from the south.
+//! into the office from the south, where venetian blinds are half lowered: they take
+//! the sun off the upper half of the windows and send some of it to the ceiling.
 
 use super::*;
 use crate::lighting::{arrange, emergency, furniture, glare};
@@ -43,6 +44,8 @@ pub(super) const MEDIAN_OUTSIDE: f32 = 13_900.0;
 pub(super) const LATITUDE: f64 = 52.52;
 pub(super) const LONGITUDE: f64 = 13.405;
 pub(super) const MORNING: f32 = 10.0;
+/// How far the blinds of the office are lowered.
+pub(super) const BLINDS: f32 = 0.5;
 /// How far in front of the middle of a desk its observer sits, mm.
 pub(super) const SEAT: f32 = 700.0;
 /// Luminous flux of the emergency units, lm: of a panel of the office and of a
@@ -141,6 +144,11 @@ pub(super) fn project() -> Project {
     let (office, corridor, meeting) = (room(&prj, "+OF1"), room(&prj, "+CO1"), room(&prj, "+MR1"));
     for x in [600.0, 3300.0, 6000.0] {
         panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(0), Some(x), Some(WINDOW), None).expect("office lighting");
+    }
+    // Venetian blinds before the windows to the south, half lowered.
+    let south: Vec<u64> = crate::lighting::daylight::panes(&prj, office).iter().map(|p| p.id).collect();
+    for id in south {
+        crate::lighting::blind::set(&mut prj, id, Some("venetian_25"), &crate::lighting::blind::Change { lowered: Some(BLINDS), ..Default::default() }).expect("office lighting");
     }
     panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(3), Some(1800.0), Some(WINDOW), None).expect("office lighting");
     panel::add_opening(&mut prj, office, Opening::Door, Face::Wall(2), Some(1500.0), None, None).expect("office lighting");

@@ -39,6 +39,9 @@ wird ein zweites Mal gezeichnet.
   einer Uhrzeit und unter klarem, teilweise bewölktem oder bedecktem Himmel, mit der
   Sonne dort, wo der Ort des Grundstücks sie hinstellt, und den Sonnenflecken, die sie
   wirft.
+- **Sonnenschutz**: ein Fenster hat einen Sonnenschutz aus Stoff oder aus Lamellen,
+  so weit heruntergelassen, wie er ist; zu einem Zeitpunkt nimmt er dem Teil, den er
+  bedeckt, Sonne und Himmel und streut in den Raum, was er durchlässt.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -277,6 +280,35 @@ sind so umrandet, wie die Fenster sie werfen: Möbel im Raum schneiden sie nicht
 Dunst eines Orts, ziehende Wolken und das Wetter eines Jahres gehören nicht zu einem
 Zeitpunkt.
 
+Ein Fenster zum Himmel kann einen **Sonnenschutz** haben: *Beleuchtungsdaten* listet
+unter *Sonnenschutz* die Fenster des gewählten Raums, jedes mit einem üblichen
+Sonnenschutz zur Auswahl – ein Screen-Gewebe, ein lichtdurchlässiges Rollo, ein
+Verdunkelungsrollo, eine Jalousie mit 25-mm-Lamellen, ein Raffstore mit
+80-mm-Lamellen – und seinen Werten, und *Beleuchtung › Sonnenschutz* gibt allen
+Fenstern des Raums einen, lässt sie ganz oder halb herunter, zieht sie hoch oder
+entfernt sie.
+
+- Ein Sonnenschutz wird von der Oberkante seines Fensters um einen Anteil der Höhe
+  heruntergelassen; der Teil darunter bleibt offen.
+- Ein *Stoff* lässt einen Anteil des Lichts durch (*Transmissionsgrad*); der Anteil,
+  der *Öffnungen* sind, geht geradeaus weiter, und die Sonne mit ihm, der Rest wird
+  gestreut, halb nach oben und halb nach unten.
+- *Lamellen* haben eine Breite, einen Abstand, eine *Neigung* – 0° flach, 90°
+  geschlossen mit der äußeren Kante unten – und einen *Reflexionsgrad*. Licht, das
+  zwischen zwei Lamellen hindurchgeht, geht geradeaus weiter: Flache Lamellen von
+  25 mm im Abstand von 20 mm lassen die Sonne unter 39° durch und darüber keine. Was
+  eine Lamelle aufhält, reflektiert sie, zur Lamelle darüber oder darunter und von
+  dort in den Raum: Die Sonne von oben geht nach oben an die Decke.
+- Die Sonnenflecken enden dort, wo ein Sonnenschutz beginnt, der keine Sonne
+  durchlässt, und der heruntergelassene Sonnenschutz ist im Plan entlang seiner
+  Fenster und in 3D vor ihnen gezeichnet.
+
+Der Sonnenschutz gehört zum Tageslicht zu einem Zeitpunkt: Der Tageslichtquotient,
+die Räume mit ihren Leuchten und dem Tageslicht zusammen und die Sonnenstunden sind
+die der Fenster ohne ihn. Ein Sonnenschutz gilt als in der Innenseite seines Fensters
+liegend, auf welcher Seite des Glases er auch ist, und gewölbte oder gelochte Lamellen
+werden nicht von flachen unterschieden.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -401,6 +433,7 @@ openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli set_blind -p office.oec --id 57 --preset venetian_25 --lowered 0.5
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
@@ -453,6 +486,14 @@ Sonnenaufgang und Sonnenuntergang, und `calculate_daylight_at_moment` liefert di
 Räume in Lux unter der Sonne und dem Himmel des Zeitpunkts, mit ihren Sonnenflecken
 und den Sonnenstunden dieses Tags.
 
+`set_blind` gibt einem Fenster – mit `--id` – oder jedem Fenster eines Raums zum
+Himmel – mit `--room` – einen Sonnenschutz: einen üblichen mit `--preset` (`screen`,
+`roller_blind`, `blackout`, `venetian_25`, `louvres_80`) oder einen aus
+`--kind fabric` mit `--transmittance` und `--openness` oder aus `--kind slats` mit
+`--width`, `--spacing`, `--angle` und `--reflectance`; `--lowered` sagt, wie weit er
+unten ist, 0 bis 1, und `--remove` entfernt ihn. `list_lighting` zeigt den
+Sonnenschutz jedes Fensters.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -483,4 +524,6 @@ Freien des Grundstücks eingetragen sind.
 Das Gebäude steht in Berlin, die Fenster des Büros nach Süden. Der Zeitpunkt des
 Grundstücks ist der 21. März um 10:00 unter klarem Himmel: Die Sonne scheint ins Büro
 und zeichnet ihre Flecken auf den Boden, und nicht in den Besprechungsraum auf der
-Nordseite.
+Nordseite. Die drei Fenster nach Süden haben Jalousien, halb heruntergelassen: Die
+Flecken kommen allein aus den unteren Hälften der Fenster, und die Lamellen schicken
+einen Teil der Sonne an die Decke.

@@ -24,7 +24,7 @@ fn noon(place: &Place, day: u32) -> f64 {
 fn room(sun: V3, depth: f64) -> Scene {
     let mut s = Scene::new("R", vec![[0.0, 0.0], [4.0, 0.0], [4.0, 4.0], [0.0, 4.0]], 3.0, &RoomLighting::default());
     s.maintenance = 1.0;
-    s.windows.push(Window { id: 1, corners: [[1.0, 0.0, 1.0], [2.0, 0.0, 1.0], [2.0, 0.0, 2.0], [1.0, 0.0, 2.0]], normal: [0.0, 1.0, 0.0], passes: 0.5, open: true, depth });
+    s.windows.push(Window { id: 1, corners: [[1.0, 0.0, 1.0], [2.0, 0.0, 1.0], [2.0, 0.0, 2.0], [1.0, 0.0, 2.0]], normal: [0.0, 1.0, 0.0], passes: 0.5, open: true, depth, screen: None });
     s.sky = Some(Sky::At(Standard::new(Weather::Clear, sun, 80)));
     s
 }
@@ -297,7 +297,7 @@ fn a_point_under_an_open_roof_has_the_light_of_sun_and_sky() {
     // A hall whose whole roof is open, without glass: all of the sky but its rim.
     let towards = [0.3, -0.4, 0.75f64.sqrt()];
     let mut hall = Scene::new("H", vec![[0.0, 0.0], [60.0, 0.0], [60.0, 60.0], [0.0, 60.0]], 3.0, &RoomLighting::default());
-    hall.windows.push(Window { id: 2, corners: [[0.0, 0.0, 3.0], [60.0, 0.0, 3.0], [60.0, 60.0, 3.0], [0.0, 60.0, 3.0]], normal: [0.0, 0.0, -1.0], passes: 1.0, open: true, depth: 0.0 });
+    hall.windows.push(Window { id: 2, corners: [[0.0, 0.0, 3.0], [60.0, 0.0, 3.0], [60.0, 60.0, 3.0], [0.0, 60.0, 3.0]], normal: [0.0, 0.0, -1.0], passes: 1.0, open: true, depth: 0.0, screen: None });
     let grid = Grid { origin: [30.0, 30.0], step: [0.5, 0.5], nx: 1, nz: 1, inside: vec![true] };
     for weather in [Weather::Clear, Weather::PartlyCloudy, Weather::Overcast] {
         let sky = Standard::new(weather, towards, 172);

@@ -20,17 +20,17 @@ fn room(w: f64, d: f64, h: f64, reflectances: [f64; 3]) -> Scene {
 
 /// A window in the wall along x at z = 0, from `a` to `b` along x and from `sill` up to `top`.
 fn in_wall(a: f64, b: f64, sill: f64, top: f64, passes: f64) -> Window {
-    Window { id: 1, corners: [[a, 0.0, sill], [b, 0.0, sill], [b, 0.0, top], [a, 0.0, top]], normal: [0.0, 1.0, 0.0], passes, open: true, depth: 0.0 }
+    Window { id: 1, corners: [[a, 0.0, sill], [b, 0.0, sill], [b, 0.0, top], [a, 0.0, top]], normal: [0.0, 1.0, 0.0], passes, open: true, depth: 0.0, screen: None }
 }
 
 /// A window in a flat roof at height `h`, from `lo` to `hi` on the floor plan.
 fn in_roof(lo: [f64; 2], hi: [f64; 2], h: f64, passes: f64) -> Window {
-    Window { id: 2, corners: [[lo[0], lo[1], h], [hi[0], lo[1], h], [hi[0], hi[1], h], [lo[0], hi[1], h]], normal: [0.0, 0.0, -1.0], passes, open: true, depth: 0.0 }
+    Window { id: 2, corners: [[lo[0], lo[1], h], [hi[0], lo[1], h], [hi[0], hi[1], h], [lo[0], hi[1], h]], normal: [0.0, 0.0, -1.0], passes, open: true, depth: 0.0, screen: None }
 }
 
 /// What window `w` of scene `s` gives a small area at `p` facing `n`.
 fn seen(s: &Scene, sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
-    through(&Outside::new(s, sky), w, p, n)
+    through(&Outside::new(s, sky), w, p, n, [0.0; 2])
 }
 
 /// What window `w` gives a small area at `p` facing `n`, summed over the directions the
@@ -107,7 +107,7 @@ fn an_opening_under_an_even_sky_has_the_closed_form_of_its_share() {
 fn the_overcast_sky_through_a_window_is_what_the_directions_sum_up_to() {
     let mut s = room(6.0, 5.0, 2.8, [0.0; 3]);
     // A window in a wall, one in a flat roof and one in a slope.
-    let slope = Window { id: 3, corners: [[4.0, 3.0, 2.0], [5.0, 3.0, 2.0], [5.0, 4.0, 2.7], [4.0, 4.0, 2.7]], normal: [0.0, 0.7 / 1.49f64.sqrt(), -1.0 / 1.49f64.sqrt()], passes: 0.7, open: true, depth: 0.0 };
+    let slope = Window { id: 3, corners: [[4.0, 3.0, 2.0], [5.0, 3.0, 2.0], [5.0, 4.0, 2.7], [4.0, 4.0, 2.7]], normal: [0.0, 0.7 / 1.49f64.sqrt(), -1.0 / 1.49f64.sqrt()], passes: 0.7, open: true, depth: 0.0, screen: None };
     s.windows = vec![in_wall(2.0, 4.0, 0.9, 2.1, 0.5), in_roof([1.0, 2.0], [2.0, 3.5], 2.8, 0.6), slope];
     for p in [[3.0, 0.6, 0.75], [3.0, 2.5, 0.75], [0.7, 4.3, 0.75], [1.5, 2.7, 0.75], [5.2, 1.0, 0.0]] {
         for w in &s.windows {
@@ -236,7 +236,7 @@ fn floor() -> (Project, [usize; 2]) {
 #[test]
 fn the_windows_of_a_room_are_found_with_their_glass() {
     let (mut prj, [front, _]) = floor();
-    assert!(panes(&prj, front).is_empty() && windows(&prj, front).is_empty());
+    assert!(panes(&prj, front).is_empty() && windows(&prj, front, false).is_empty());
     let out = panel::add_opening(&mut prj, front, Opening::Window, Face::Wall(0), Some(1000.0), None, None).unwrap();
     let between = panel::add_opening(&mut prj, front, Opening::Window, Face::Wall(2), None, None, None).unwrap();
     panel::add_opening(&mut prj, front, Opening::Door, Face::Wall(1), None, None, None).unwrap();
@@ -251,7 +251,7 @@ fn the_windows_of_a_room_are_found_with_their_glass() {
     let middle = [f64::from(e.width) / 2000.0, f64::from(e.depth) / 2000.0, 1.0];
     assert!(dot(p.normal, sub(middle, p.corners[0])) > 0.0 && p.normal[2] == 0.0);
     // The glass takes its share, the frame and the dirt theirs.
-    let w = &windows(&prj, front)[0];
+    let w = &windows(&prj, front, false)[0];
     assert!((w.passes - 0.7 * 0.7 * 0.9).abs() < 1e-6 && w.open && w.id == out, "{}", w.passes);
     // A part says what its glass passes; typed values go before it.
     crate::lighting::tests::lamp(&mut prj, "T.WINDOW", |part| part.tech_data = "Light transmittance: 80 %\nFrame share: 0,2".into());
@@ -363,17 +363,17 @@ fn a_deep_opening_shows_less_of_the_sky_from_the_side() {
     let (now, before) = (entering(&around, &deep), entering(&around, &thin));
     assert!(now < 0.95 * before && now > 0.6 * before, "{now} of {before}");
     let all = patches(&s);
-    let raw: f64 = all.iter().map(|p| through(&around, &deep, [0, 1, 2].map(|k| p.centre[k] + p.normal[k] * 1e-4), p.normal) * p.area).sum();
+    let raw: f64 = all.iter().map(|p| through(&around, &deep, [0, 1, 2].map(|k| p.centre[k] + p.normal[k] * 1e-4), p.normal, [0.0; 2]) * p.area).sum();
     assert!((raw - now).abs() < 0.1 * now, "{raw} of {now}");
     let landed: f64 = first_light(&s, Sky::Overcast, &all).iter().zip(&all).map(|(e, p)| e * p.area).sum();
     assert!((landed - now).abs() < 1e-4 * now, "{landed} of {now}");
     // The room keeps the depth of its outer walls, a roof window that of its roof.
     let (mut prj, [front, _]) = floor();
     panel::add_opening(&mut prj, front, Opening::Window, Face::Wall(0), Some(1000.0), None, None).unwrap();
-    assert_eq!((panes(&prj, front)[0].depth, windows(&prj, front)[0].depth), (300.0, 0.3));
+    assert_eq!((panes(&prj, front)[0].depth, windows(&prj, front, false)[0].depth), (300.0, 0.3));
     let free = calculate(&prj, front).unwrap().average;
     prj.layout.enclosures[front].lighting.reveal = 0.0;
-    assert_eq!(windows(&prj, front)[0].depth, 0.0);
+    assert_eq!(windows(&prj, front, false)[0].depth, 0.0);
     let thin = calculate(&prj, front).unwrap().average;
     assert!(free < 0.97 * thin && free > 0.6 * thin, "{free} of {thin} %");
     let e = &prj.layout.enclosures[front];

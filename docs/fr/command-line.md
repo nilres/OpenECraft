@@ -434,7 +434,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   vitrage, `calculate_with_daylight` les salles avec leurs luminaires et la lumière du
   jour ensemble pour l'éclairement extérieur que `set_daylight` définit,
   `calculate_daylight_at_moment` les salles sous le soleil et le ciel du moment que
-  `set_daylight` définit, et `sun_position` indique où se trouve le soleil ;
+  `set_daylight` définit, avec les stores que `set_blind` donne aux fenêtres, et
+  `sun_position` indique où se trouve le soleil ;
   `report --kind lighting` liste les salles et
   `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
   `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et

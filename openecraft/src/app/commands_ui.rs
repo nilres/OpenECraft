@@ -916,6 +916,11 @@ impl App {
                     self.notify_error(&ctx, e);
                 }
             }
+            Cmd::LightingBlinds => {
+                if let Some(e) = super::lighting_ui::lighting_blinds_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),
             Cmd::NewPage => {

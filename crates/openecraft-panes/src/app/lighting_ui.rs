@@ -17,8 +17,8 @@ use openecraft_core::lighting::emergency::{self, EscapeRoute, RouteResult};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
-use openecraft_core::lighting::{self, sky, sun, Calculation, RoomLighting, SceneKind, Source};
-use openecraft_core::model::lighting::{Daylight, Moment};
+use openecraft_core::lighting::{self, blind, sky, sun, Calculation, RoomLighting, SceneKind, Source};
+use openecraft_core::model::lighting::{Blind, BlindKind, Daylight, Moment};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::lighting_plan::{self as plan, RoomMap};
@@ -54,6 +54,8 @@ enum Edit {
     Route(u64, EscapeRoute),
     /// A window by its id: what its glass lets through and the share of its frame.
     Glazing(u64, [f32; 2]),
+    /// The blind of a window by its id.
+    Blind(u64, Blind),
     /// The daylight of the plot.
     Daylight(Daylight),
 }
@@ -413,6 +415,39 @@ pub fn lighting_furniture_menu(session: &mut Session, plugins: &Plugins, st: &mu
     error
 }
 
+/// The blinds of the room picked, for the menu of the ribbon: a common blind for all of
+/// its windows, all of them down or up, or none. Gives the message of a command that
+/// failed.
+pub fn lighting_blinds_menu(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
+    let room = st.furnished(session).ok();
+    if room.is_none() {
+        ui.label(tr("Pick a room in the lighting view first"));
+    }
+    let mut ask = None;
+    for (key, name, _) in blind::PRESETS {
+        if ui.add_enabled(room.is_some(), egui::Button::new(tr(name))).clicked() {
+            ask = Some(json!({ "preset": key }));
+        }
+    }
+    ui.separator();
+    if ui.add_enabled(room.is_some(), egui::Button::new(tr("All the way down"))).clicked() {
+        ask = Some(json!({ "lowered": 1.0 }));
+    }
+    if ui.add_enabled(room.is_some(), egui::Button::new(tr("Half down"))).clicked() {
+        ask = Some(json!({ "lowered": 0.5 }));
+    }
+    if ui.add_enabled(room.is_some(), egui::Button::new(tr("Raised"))).clicked() {
+        ask = Some(json!({ "lowered": 0.0 }));
+    }
+    if ui.add_enabled(room.is_some(), egui::Button::new(tr("No blinds"))).clicked() {
+        ask = Some(json!({ "remove": true }));
+    }
+    let (mut args, (_, name)) = ask.zip(room)?;
+    args["room"] = json!(name);
+    ui.close();
+    run(session, plugins, "set_blind", args).err()
+}
+
 /// The levels with rooms, for the menu of the ribbon.
 pub fn lighting_level_menu(prj: &Project, view: &mut LightingUi, ui: &mut egui::Ui) {
     let levels = plan::levels(prj);
@@ -552,6 +587,9 @@ fn room_moment(ui: &mut egui::Ui, prj: &Project, shown: Option<Shown>, hours: Op
         row(ui, tr("Smallest"), tr_fmt!("{} lx", format!("{:.0}", c.minimum)));
         row(ui, tr("Largest"), tr_fmt!("{} lx", format!("{:.0}", c.maximum)));
         row(ui, tr("Patches of sunlight"), c.sunlit.len().to_string());
+        if !c.blinds.is_empty() {
+            row(ui, tr("Blinds lowered"), c.blinds.len().to_string());
+        }
         if let Some(hours) = hours {
             row(ui, tr("Sun in the room on this day"), tr_fmt!("{} h", format!("{hours:.1}")));
         }
@@ -762,6 +800,95 @@ fn windows_form(ui: &mut egui::Ui, panes: &[Glass], edit: &Option<Edit>) -> (Opt
     (typed, ask)
 }
 
+/// What `set_blind` is told to turn the blind `now` of window `id` into `b`.
+fn blind_args(id: u64, now: &Blind, b: &Blind) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(id));
+    if b.kind != now.kind {
+        args.insert("kind".into(), json!(blind::key(b.kind)));
+    }
+    for (key, to, from) in [("lowered", b.lowered, now.lowered), ("transmittance", b.transmittance, now.transmittance), ("openness", b.openness, now.openness), ("width", b.width, now.width), ("spacing", b.spacing, now.spacing), ("angle", b.angle, now.angle), ("reflectance", b.reflectance, now.reflectance)] {
+        if to != from {
+            args.insert(key.into(), number(to));
+        }
+    }
+    Value::Object(args)
+}
+
+/// The blinds of the windows of a room that look to the sky: for each what it is made
+/// of, how far it is lowered and its values. Gives the values of a blind while a field
+/// of it is dragged, and what `set_blind` is to be told.
+fn blinds_form(ui: &mut egui::Ui, panes: &[Glass], edit: &Option<Edit>) -> (Option<Edit>, Option<Value>) {
+    let (mut typed, mut ask) = (None, None);
+    let open: Vec<&Glass> = panes.iter().filter(|p| p.open).collect();
+    if open.is_empty() {
+        return (typed, ask);
+    }
+    ui.strong(tr("Blinds"));
+    ui.label(RichText::new(tr("For the daylight at a moment; the daylight factor is calculated without them")).weak());
+    for p in open {
+        let size = format!("{:.0} × {:.0} mm", p.size[0], p.size[1]);
+        let name = if p.wall == 0 { tr_fmt!("Roof window, {}", size) } else { tr_fmt!("Wall {}, {}", p.wall, size) };
+        ui.horizontal(|ui| {
+            ui.label(name);
+            let shown = p.blind.map_or(tr("No blind"), |b| tr(blind::name(b.kind)));
+            egui::ComboBox::from_id_salt(("lighting_blind", p.id)).selected_text(shown).show_ui(ui, |ui| {
+                if ui.selectable_label(p.blind.is_none(), tr("No blind")).clicked() && p.blind.is_some() {
+                    ask = Some(json!({ "id": p.id, "remove": true }));
+                }
+                for (key, name, _) in blind::PRESETS {
+                    if ui.selectable_label(false, tr(name)).clicked() {
+                        ask = Some(json!({ "id": p.id, "preset": key }));
+                    }
+                }
+            });
+        });
+        let Some(now) = p.blind else { continue };
+        let mut b = match edit {
+            Some(Edit::Blind(id, b)) if *id == p.id => *b,
+            _ => now,
+        };
+        egui::Grid::new(("lighting_blind_values", p.id)).num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
+            ui.label(tr("Lowered"));
+            let mut percent = b.lowered * 100.0;
+            field(ui, &mut percent, 0.0..=100.0, 1.0, 0, " %").on_hover_text(tr("How far the blind is lowered from the upper edge of the window"));
+            b.lowered = (percent / 100.0).clamp(0.0, 1.0);
+            ui.end_row();
+            match b.kind {
+                BlindKind::Fabric => {
+                    ui.label(tr("Transmittance"));
+                    field(ui, &mut b.transmittance, 0.0..=1.0, 0.01, 2, "").on_hover_text(tr("The share of the light the fabric lets through in all"));
+                    ui.label(tr("Openings"));
+                    field(ui, &mut b.openness, 0.0..=1.0, 0.01, 2, "").on_hover_text(tr("The share of the fabric that is openings: there the light goes straight on, and the sun with it"));
+                    b.openness = b.openness.min(b.transmittance);
+                    ui.end_row();
+                }
+                BlindKind::Slats => {
+                    ui.label(tr("Slat width"));
+                    field(ui, &mut b.width, 5.0..=500.0, 1.0, 0, " mm");
+                    ui.label(tr("Slat distance"));
+                    field(ui, &mut b.spacing, 5.0..=500.0, 1.0, 0, " mm");
+                    ui.end_row();
+                    ui.label(tr("Tilt"));
+                    field(ui, &mut b.angle, -90.0..=90.0, 1.0, 0, "°").on_hover_text(tr("0: the slats lie flat; 90: closed, the outer edge down; below 0: the outer edge up"));
+                    ui.label(tr("Reflectance"));
+                    field(ui, &mut b.reflectance, 0.0..=0.95, 0.01, 2, "").on_hover_text(tr("The share of the light the slats reflect"));
+                    ui.end_row();
+                }
+            }
+        });
+        if b != now {
+            // A field being dragged writes when it is let go.
+            if ui.ctx().egui_is_using_pointer() {
+                typed = Some(Edit::Blind(p.id, b));
+            } else {
+                ask = Some(blind_args(p.id, &now, &b));
+            }
+        }
+    }
+    (typed, ask)
+}
+
 /// What `set_room_lighting` is told to turn `now` into `l`.
 fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
     let mut args = Map::new();
@@ -939,14 +1066,19 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     }
     ui.separator();
     let (glazing, glaze) = windows_form(ui, &glass, &st.edit);
+    let (shading, shade) = blinds_form(ui, &glass, &st.edit);
     ui.separator();
     let ask = contents(ui, &things);
     ui.separator();
     let arrange = field_form(session, st, ui, id);
-    st.edit = glazing.or_else(|| (l != now).then(|| Edit::Room(id, l.clone())));
+    st.edit = glazing.or(shading).or_else(|| (l != now).then(|| Edit::Room(id, l.clone())));
     if let Some(args) = glaze {
         st.edit = None;
         return run(session, plugins, "set_glazing", args).err();
+    }
+    if let Some(args) = shade {
+        st.edit = None;
+        return run(session, plugins, "set_blind", args).err();
     }
     match ask {
         Some(Ask::Pick(picked)) => {

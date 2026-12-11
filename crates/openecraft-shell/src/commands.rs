@@ -370,6 +370,7 @@ pub enum Cmd {
     LightingWithDaylight,
     LightingMoment,
     LightingMomentSet,
+    LightingBlinds,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1167,6 +1168,9 @@ pub static ALL: &[Def] = &[
     d(C::LightingMomentSet, "lighting_moment_set", tr_const!("Moment"), I::Clock)
         .menu()
         .tip(tr_const!("The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then")),
+    d(C::LightingBlinds, "lighting_blinds", tr_const!("Blinds"), I::Planes)
+        .menu()
+        .tip(tr_const!("Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),

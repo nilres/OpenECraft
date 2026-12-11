@@ -38,6 +38,9 @@ dibuja por segunda vez.
 - **Sol y cielo en un momento**: la luz diurna en lux un día, a una hora y bajo un
   cielo despejado, parcialmente nublado o cubierto, con el sol donde lo sitúa el lugar
   de la parcela y las manchas de sol que proyecta.
+- **Persianas**: una ventana tiene una persiana de tejido o de lamas, bajada tanto como
+  lo esté; en un momento quita el sol y el cielo a la parte que cubre y dispersa en la
+  sala lo que deja pasar.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -267,6 +270,34 @@ contornean tal como las proyectan las ventanas: el mobiliario de la sala no las
 recorta. La bruma de un lugar, las nubes que pasan y el tiempo de un año no forman
 parte de un momento.
 
+Una ventana que da al cielo puede tener una **persiana**: *Datos de iluminación* lista
+bajo *Persianas* las ventanas de la sala elegida, cada una con una persiana habitual
+para elegir – un tejido screen, un estor enrollable translúcido, un estor opaco, una
+persiana veneciana con lamas de 25 mm, una persiana graduable con lamas de 80 mm – y
+sus valores, e *Iluminación › Persianas* da una a todas las ventanas de la sala, las
+baja del todo o a la mitad, las sube o las quita.
+
+- Una persiana se baja desde el borde superior de su ventana una parte de su altura;
+  la parte de debajo queda abierta.
+- Un *tejido* deja pasar una parte de la luz (*Transmitancia*); la parte que son
+  *Aberturas* sigue recta, y el sol con ella, el resto se dispersa, la mitad hacia
+  arriba y la mitad hacia abajo.
+- Las *lamas* tienen una anchura, una separación, una *Inclinación* – 0° planas, 90°
+  cerradas con el borde exterior hacia abajo – y una *Reflectancia*. La luz que pasa
+  entre dos lamas sigue recta: unas lamas planas de 25 mm separadas 20 mm dejan pasar
+  el sol por debajo de 39° y nada por encima. Lo que una lama detiene lo refleja,
+  hacia la lama de arriba o de abajo y de ahí a la sala: el sol que viene de arriba
+  sube al techo.
+- Las manchas de sol terminan donde empieza una persiana que no deja pasar el sol, y
+  las persianas bajadas se dibujan a lo largo de sus ventanas en el plano y delante de
+  ellas en 3D.
+
+Las persianas pertenecen a la luz diurna en un momento: el factor de luz diurna, las
+salas con sus luminarias y la luz diurna juntas y las horas de sol son los de las
+ventanas sin ellas. Una persiana se toma como situada en la cara interior de su
+ventana, esté del lado del vidrio que esté, y las lamas curvadas o perforadas no se
+distinguen de las planas.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -391,6 +422,7 @@ openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli set_blind -p office.oec --id 57 --preset venetian_25 --lowered 0.5
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
@@ -441,6 +473,13 @@ entonces el sol – o en un lugar, una fecha y una hora indicados –, con su sa
 puesta, y `calculate_daylight_at_moment` da las salas en lux bajo el sol y el cielo
 del momento, con sus manchas de sol y las horas de sol de ese día.
 
+`set_blind` da a una ventana – con `--id` – o a cada ventana de una sala que da al
+cielo – con `--room` – una persiana: una habitual con `--preset` (`screen`,
+`roller_blind`, `blackout`, `venetian_25`, `louvres_80`) o una de `--kind fabric` con
+`--transmittance` y `--openness` o de `--kind slats` con `--width`, `--spacing`,
+`--angle` y `--reflectance`; `--lowered` dice cuánto está bajada, 0 a 1, y `--remove`
+la quita. `list_lighting` muestra la persiana de cada ventana.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -471,4 +510,6 @@ de la parcela.
 El edificio está en Berlín, con las ventanas de la oficina al sur. El momento de la
 parcela es el 21 de marzo a las 10:00 bajo un cielo despejado: el sol entra en la
 oficina y dibuja sus manchas en el suelo, y no entra en la sala de reuniones del lado
-norte.
+norte. Las tres ventanas al sur tienen persianas venecianas, bajadas a la mitad: las
+manchas vienen solo de las mitades inferiores de las ventanas, y las lamas envían
+parte del sol al techo.

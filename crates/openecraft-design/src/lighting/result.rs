@@ -117,6 +117,9 @@ pub struct Calculation {
     /// Where the sun of a moment lands on the floor and the walls: the outlines of the
     /// patches, x and z of the floor plan and the height, m.
     pub sunlit: Vec<Vec<V3>>,
+    /// The parts of the windows their blinds cover at that moment: the corners around
+    /// each, x and z of the floor plan and the height, m.
+    pub blinds: Vec<[V3; 4]>,
     /// What shone: the luminaires (lx), those of emergency operation straight on the
     /// floor (lx), the overcast sky through the windows (all values are daylight
     /// factors then, percent), or the luminaires and that sky together (lx).
@@ -246,6 +249,7 @@ pub fn with_daylight(normal: &Calculation, day: &Calculation, outside: f64) -> O
         tasks: Vec::new(),
         glare: None,
         sunlit: Vec::new(),
+        blinds: Vec::new(),
         kind: Kind::WithDaylight,
         grid: normal.grid.clone(),
         ..*normal
@@ -281,6 +285,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         tasks: Vec::new(),
         glare: None,
         sunlit: super::sun::patches(scene),
+        blinds: scene.windows.iter().filter_map(super::blind::covered).collect(),
         kind: scene.kind(),
         grid: grid.clone(),
     };

@@ -766,6 +766,24 @@ impl LightingUi {
                 }
             }
         }
+        // The blinds that are lowered: the part of the window each covers, with lines
+        // across it.
+        for m in maps.iter().filter(|m| sheets.iter().any(|s| s.rooms.contains(&m.room))) {
+            let stroke = Stroke::new(1.5, Color32::from_rgb(plan::BLIND[0], plan::BLIND[1], plan::BLIND[2]));
+            for quad in &m.result.blinds {
+                let on = |q: [f64; 3]| seen.at(poses[m.room].apply([q[0] as f32 * 1000.0, q[2] as f32 * 1000.0, q[1] as f32 * 1000.0]));
+                let between = |a: [f64; 3], b: [f64; 3], t: f64| [0, 1, 2].map(|k| a[k] + (b[k] - a[k]) * t);
+                if let Some(outline) = quad.iter().map(|q| on(*q)).collect::<Option<Vec<Pos2>>>() {
+                    painter.add(egui::Shape::closed_line(outline, stroke));
+                }
+                for k in 1..4 {
+                    let t = f64::from(k) / 4.0;
+                    if let (Some(a), Some(b)) = (on(between(quad[0], quad[3], t)), on(between(quad[1], quad[2], t))) {
+                        painter.line_segment([a, b], stroke);
+                    }
+                }
+            }
+        }
         // The task areas as dashed outlines at their height.
         let mut areas: Vec<([Pos2; 4], usize, u64)> = Vec::new();
         for &ri in sheets.iter().flat_map(|s| &s.rooms) {

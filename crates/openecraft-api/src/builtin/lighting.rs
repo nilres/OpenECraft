@@ -17,8 +17,8 @@ use openecraft_core::lighting::daylight;
 use openecraft_core::lighting::emergency::{self, EscapeRoute};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
-use openecraft_core::lighting::{self, sky, sun, RoomLighting};
-use openecraft_core::model::lighting::Weather;
+use openecraft_core::lighting::{self, blind, sky, sun, RoomLighting};
+use openecraft_core::model::lighting::{Blind, BlindKind, Weather};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::report_queries::Area;
@@ -252,6 +252,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: set_glazing,
     },
     CtxSpec {
+        name: "set_blind",
+        help: tr_const!("Gives a window in a wall or a roof window – or every window of a room – a blind for the daylight at a moment, or changes the one it has: a fabric with the share of the light it lets through and the share that is openings, or slats with their width, distance, tilt and reflectance, and how far it is lowered. A new blind is all the way down. The part of a window its blind covers lets the sun and the sky through only as the blind does and scatters the rest of what the blind passes into the room; the daylight factor is calculated without blinds"),
+        params: &[
+            optional("id", Kind::Int, tr_const!("Window: its id as list_lighting shows it")),
+            optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1): every window of it that looks to the sky, in place of one window")),
+            optional("preset", Kind::Str, tr_const!("A common blind: screen, roller_blind, blackout, venetian_25 or louvres_80")),
+            optional("kind", Kind::Str, tr_const!("What it is made of: fabric or slats")),
+            optional("lowered", Kind::Num, tr_const!("How far it is lowered from the upper edge of the window, 0 (up) to 1 (all the way down)")),
+            optional("transmittance", Kind::Num, tr_const!("Fabric: the share of the light it lets through in all, 0 to 1")),
+            optional("openness", Kind::Num, tr_const!("Fabric: the share that is openings, where the light goes straight on, 0 up to the transmittance")),
+            optional("width", Kind::Num, tr_const!("Slats: their width in mm")),
+            optional("spacing", Kind::Num, tr_const!("Slats: their distance in mm")),
+            optional("angle", Kind::Num, tr_const!("Slats: their tilt in degrees, 0 flat to 90 closed with the outer edge down (negative: the outer edge up)")),
+            optional("reflectance", Kind::Num, tr_const!("Slats: the share of the light they reflect, 0 to less than 1")),
+            optional("remove", Kind::Bool, tr_const!("Take the blind away")),
+        ],
+        run: set_blind,
+    },
+    CtxSpec {
         name: "calculate_daylight",
         help: tr_const!("Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point"),
         params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("With the daylight factor of every point of the grid"))],
@@ -379,7 +398,18 @@ fn window_json(p: &daylight::Pane) -> Value {
         "frame": p.frame,
         "depth": p.depth,
         "sky": p.open,
+        "blind": p.blind.as_ref().map(blind_json),
     })
+}
+
+/// A blind as the commands answer: what it is made of and how far it is lowered.
+fn blind_json(b: &Blind) -> Value {
+    let mut out = json!({ "kind": blind::key(b.kind), "lowered": b.lowered });
+    match b.kind {
+        BlindKind::Fabric => (out["transmittance"], out["openness"]) = (json!(b.transmittance), json!(b.openness)),
+        BlindKind::Slats => (out["width"], out["spacing"], out["angle"], out["reflectance"]) = (json!(b.width), json!(b.spacing), json!(b.angle), json!(b.reflectance)),
+    }
+    out
 }
 
 /// The glare of a calculated room: its rating and limit, the seat it comes from and the
@@ -603,6 +633,53 @@ fn set_glazing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     })
 }
 
+fn set_blind(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let room = a.str("room").filter(|r| !r.trim().is_empty());
+        let ids: Vec<u64> = match (int_in(a, "id", 1, NO_LIMIT)?, room) {
+            (Some(id), None) => vec![id as u64],
+            (None, Some(name)) => {
+                let ri = room_index(prj, name)?;
+                let open: Vec<u64> = daylight::panes(prj, ri).iter().filter(|p| p.open).map(|p| p.id).collect();
+                if open.is_empty() {
+                    return Err(tr_fmt!("{} has no window to the sky", name));
+                }
+                open
+            }
+            _ => return Err(tr("Give the window (id) or the room").to_string()),
+        };
+        let kind = a.str("kind").map(|key| blind::from_key(key).ok_or_else(|| tr_fmt!("No kind of blind is \"{}\": fabric or slats", key))).transpose()?;
+        let change = blind::Change {
+            kind,
+            lowered: num_in(a, "lowered", 0.0, 1.0)?,
+            transmittance: num_in(a, "transmittance", 0.0, 1.0)?,
+            openness: num_in(a, "openness", 0.0, 1.0)?,
+            width: num_in(a, "width", 0.0, 500.0)?,
+            spacing: num_in(a, "spacing", 0.0, 500.0)?,
+            angle: num_in(a, "angle", -90.0, 90.0)?,
+            reflectance: num_in(a, "reflectance", 0.0, 1.0)?,
+        };
+        for &id in &ids {
+            if a.flag("remove") {
+                blind::remove(prj, id)?;
+            } else {
+                blind::set(prj, id, a.str("preset"), &change)?;
+            }
+        }
+        // The windows as their rooms have them now; a roof window lies above a room or none.
+        let windows: Vec<Value> = panel::rooms(&prj.layout)
+            .into_iter()
+            .flat_map(|ri| daylight::panes(prj, ri).into_iter().filter(|p| ids.contains(&p.id)).map(move |p| (ri, p)).collect::<Vec<_>>())
+            .map(|(ri, p)| json!({ "room": prj.layout.enclosures[ri].name, "window": window_json(&p) }))
+            .collect();
+        Ok(match (room, windows.len()) {
+            (None, 1) => windows.into_iter().next().unwrap_or_default(),
+            (None, _) => json!({ "window": ids[0] }),
+            _ => Value::Array(windows),
+        })
+    })
+}
+
 /// The daylight of room `ri`: its daylight factors, what is asked for and its windows.
 pub fn daylight_json(prj: &Project, ri: usize, points: bool) -> Value {
     let e = &prj.layout.enclosures[ri];
@@ -761,6 +838,7 @@ pub fn at_moment_json(prj: &Project, ri: usize, points: bool) -> Value {
         "sunlit_patches": c.sunlit.len(),
         "hours_of_sun": sun::hours(prj, ri, m.month, m.day).map(|h| rounded(h, 2)),
         "windows": daylight::panes(prj, ri).iter().filter(|p| p.open).count(),
+        "blinds": c.blinds.len(),
         "points": c.grid.points().len(),
     });
     if points {

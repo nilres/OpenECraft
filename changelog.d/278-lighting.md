@@ -150,3 +150,16 @@
   command line: `set_daylight --month --day --time --sky --zone`, `sun_position`,
   `calculate_daylight_at_moment`. The example *Office lighting* stands in Berlin with
   the windows of its office to the south, shown on a clear morning in March.
+- **Lighting, blinds:** a window that looks to the sky can have a blind for the daylight
+  at a moment: a fabric with its transmittance and the share that is openings, or
+  slats with their width, distance, tilt and reflectance, lowered from the upper edge
+  of the window as far as it is. The part a blind covers lets the sun and the sky
+  through only as the blind does – between flat slats of 25 mm at 20 mm the sun passes
+  below 39° – and scatters the rest of what it passes up and down into the room; the
+  patches of sunlight end where a blind that lets no sun through begins. *Lighting
+  data* lists the windows of the room picked under *Blinds* with common blinds to
+  choose and their values, *Lighting › Blinds* sets them for all windows of the room,
+  and the blinds that are lowered are drawn on the plan and in 3D. The daylight factor
+  is calculated without blinds. From the command line: `set_blind`. The office of the
+  example *Office lighting* has venetian blinds half lowered at its windows to the
+  south.

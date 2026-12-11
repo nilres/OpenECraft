@@ -585,7 +585,18 @@ fn office_lighting_example_has_the_sun_of_a_morning_in_march() {
     assert_eq!(daylight::calculate_at_moment(&prj, room("+CO1")).unwrap().maximum, 0.0);
     let hours = |name: &str| sun::hours(&prj, room(name), 3, 21).unwrap();
     assert!(hours("+OF1") > 6.0 && hours("+MR1") == 0.0 && hours("+CO1") == 0.0, "{} h and {} h", hours("+OF1"), hours("+MR1"));
+    // The windows to the south have venetian blinds half lowered: the patches end where
+    // the blinds begin, and without them more comes in.
+    let blinds = &prj.layout.enclosures[room("+OF1")].blinds;
+    assert!(blinds.len() == 3 && blinds.iter().all(|b| b.kind == crate::model::lighting::BlindKind::Slats && b.lowered == office_lighting::BLINDS));
+    assert_eq!((office.blinds.len(), meeting.blinds.len()), (3, 0));
+    let mut bare = prj.clone();
+    bare.layout.enclosures[room("+OF1")].blinds.clear();
+    let open = daylight::calculate_at_moment(&bare, room("+OF1")).unwrap();
+    assert!(open.average > 1.2 * office.average && open.blinds.is_empty() && !open.sunlit.is_empty(), "{} lx without, {} lx with", open.average, office.average);
     // The sheet of the office says so.
     let notes = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::moment_notes(&prj, room("+OF1")));
-    assert!(notes.len() == 1 && notes[0].starts_with("Daylight on 03-21 at 10:00, Clear sky: ") && notes[0].contains(" h"), "{notes:?}");
+    assert!(notes.len() == 2 && notes[0].starts_with("Daylight on 03-21 at 10:00, Clear sky: ") && notes[0].contains(" h"), "{notes:?}");
+    assert_eq!(notes[1], "Blinds are lowered at 3 of the 4 windows to the sky");
+    assert_eq!(crate::lighting::report::moment_notes(&prj, room("+MR1")).len(), 1);
 }

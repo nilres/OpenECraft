@@ -37,6 +37,9 @@ Rien n'est dessiné une seconde fois.
 - **Soleil et ciel à un moment** : la lumière du jour en lux un jour donné, à une
   heure et sous un ciel dégagé, partiellement nuageux ou couvert, avec le soleil là où
   le lieu du terrain le place et les taches de soleil qu'il projette.
+- **Stores** : une fenêtre a un store en toile ou à lames, descendu autant qu'il l'est ;
+  à un moment, il retire le soleil et le ciel à la partie qu'il couvre et diffuse dans
+  la salle ce qu'il laisse passer.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -274,6 +277,34 @@ sont entourées telles que les fenêtres les projettent : le mobilier de la sall
 coupe pas. La brume d'un lieu, les nuages qui passent et la météo d'une année ne font
 pas partie d'un moment.
 
+Une fenêtre donnant sur le ciel peut avoir un **store** : *Données d'éclairage* liste
+sous *Stores* les fenêtres de la salle choisie, chacune avec un store courant à
+choisir – une toile screen, un store enrouleur translucide, un store occultant, un
+store vénitien à lames de 25 mm, un brise-soleil orientable à lames de 80 mm – et ses
+valeurs, et *Éclairage › Stores* en donne un à toutes les fenêtres de la salle, les
+descend entièrement ou à moitié, les relève ou les enlève.
+
+- Un store est descendu depuis le bord supérieur de sa fenêtre d'une part de sa
+  hauteur ; la partie en dessous reste ouverte.
+- Une *toile* laisse passer une part de la lumière (*Facteur de transmission*) ; la
+  part faite d'*Ouvertures* continue tout droit, et le soleil avec elle, le reste est
+  diffusé, moitié vers le haut et moitié vers le bas.
+- Des *lames* ont une largeur, un écartement, une *Inclinaison* – 0° à plat, 90°
+  fermées avec le bord extérieur en bas – et un *Facteur de réflexion*. La lumière qui
+  passe entre deux lames continue tout droit : des lames à plat de 25 mm espacées de
+  20 mm laissent passer le soleil en dessous de 39° et plus du tout au-dessus. Ce
+  qu'une lame arrête, elle le réfléchit, vers la lame du dessus ou du dessous et de là
+  dans la salle : le soleil venu d'en haut monte au plafond.
+- Les taches de soleil s'arrêtent là où commence un store qui ne laisse passer aucun
+  soleil, et les stores descendus sont dessinés le long de leurs fenêtres sur le plan
+  et devant elles en 3D.
+
+Les stores appartiennent à la lumière du jour à un moment : le facteur de lumière du
+jour, les salles avec leurs luminaires et la lumière du jour ensemble et les heures de
+soleil sont ceux des fenêtres sans eux. Un store est considéré comme situé dans la
+face intérieure de sa fenêtre, de quelque côté du vitrage qu'il soit, et les lames
+bombées ou perforées ne sont pas distinguées des lames plates.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -400,6 +431,7 @@ openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
 openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli set_blind -p office.oec --id 57 --preset venetian_25 --lowered 0.5
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
@@ -452,6 +484,14 @@ lever et son coucher, et `calculate_daylight_at_moment` donne les salles en lux 
 le soleil et le ciel du moment, avec leurs taches de soleil et les heures de soleil de
 ce jour.
 
+`set_blind` donne à une fenêtre – avec `--id` – ou à chaque fenêtre d'une salle
+donnant sur le ciel – avec `--room` – un store : un store courant avec `--preset`
+(`screen`, `roller_blind`, `blackout`, `venetian_25`, `louvres_80`) ou un store de
+`--kind fabric` avec `--transmittance` et `--openness` ou de `--kind slats` avec
+`--width`, `--spacing`, `--angle` et `--reflectance` ; `--lowered` indique de combien
+il est descendu, 0 à 1, et `--remove` l'enlève. `list_lighting` montre le store de
+chaque fenêtre.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -480,4 +520,7 @@ extérieur du terrain.
 
 Le bâtiment se trouve à Berlin, les fenêtres du bureau au sud. Le moment du terrain
 est le 21 mars à 10:00 sous un ciel dégagé : le soleil entre dans le bureau et dessine
-ses taches sur le sol, et n'entre pas dans la salle de réunion du côté nord.
+ses taches sur le sol, et n'entre pas dans la salle de réunion du côté nord. Les trois
+fenêtres au sud ont des stores vénitiens, descendus à moitié : les taches ne viennent
+que des moitiés inférieures des fenêtres, et les lames envoient une partie du soleil
+au plafond.

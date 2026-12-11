@@ -39,6 +39,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 pub use crate::model::lighting::RoomLighting;
 
 pub mod arrange;
+pub mod blind;
 pub mod daylight;
 pub mod direct;
 pub mod emergency;

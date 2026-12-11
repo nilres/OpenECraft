@@ -358,7 +358,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   calculated), `sun` where the sun stands over the plot at a day and a time (its place from the reference
   point), the beam it sends through a window, the patches of sunlight it casts and the hours it shines into
   a room, `sky` the clear, partly cloudy and overcast sky of that height of the sun (the scene
-  `scene::moment`: the daylight in lux at the moment of the plot), `visibility` the one
+  `scene::moment`: the daylight in lux at the moment of the plot), `blind` what the blind of a window –
+  a fabric or slats, lowered as far as it is – passes straight on and scatters up and down, and the blinds
+  of the project with their common kinds (only the scene of a moment has them), `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room

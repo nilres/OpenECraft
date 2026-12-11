@@ -246,6 +246,51 @@ impl Daylight {
     }
 }
 
+/// What a blind is made of.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum BlindKind {
+    /// A fabric with small openings.
+    #[default]
+    Fabric,
+    /// Flat slats one above the other, all tilted alike.
+    Slats,
+}
+
+/// A blind at a window of a room or at a roof window, on its inner side: for the
+/// daylight at a moment.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Blind {
+    /// The item of the window; a roof window keeps its blind itself.
+    pub item: u64,
+    pub kind: BlindKind,
+    /// How far it is lowered from the upper edge of the window: 0 up, 1 all the way down.
+    pub lowered: f32,
+    /// A fabric: the share of the light it lets through in all, 0 to 1, and the share
+    /// of it that is openings, through which the light goes straight on.
+    pub transmittance: f32,
+    pub openness: f32,
+    /// Slats: their width and their distance, mm, their tilt in degrees (0: flat, 90:
+    /// closed, the outer edge down) and the share of the light they reflect.
+    pub width: f32,
+    pub spacing: f32,
+    pub angle: f32,
+    pub reflectance: f32,
+}
+
+impl Blind {
+    /// A blind nothing is said of: a screen fabric all the way down, with the slats of
+    /// a common blind should it become one.
+    pub const USUAL: Blind = Blind { item: 0, kind: BlindKind::Fabric, lowered: 1.0, transmittance: 0.1, openness: 0.05, width: 25.0, spacing: 20.0, angle: 45.0, reflectance: 0.7 };
+}
+
+impl Default for Blind {
+    fn default() -> Self {
+        Blind::USUAL
+    }
+}
+
 /// The glass of a window of a room where it is not what its part or the usual values
 /// say: for the daylight that comes through it.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]

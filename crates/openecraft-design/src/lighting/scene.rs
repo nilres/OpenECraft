@@ -135,6 +135,8 @@ pub struct Window {
     /// How thick the wall or the roof around it is, m: its opening is as deep, and a
     /// point beside the window sees less of the sky through it.
     pub depth: f64,
+    /// The blind before it on its inner side; `None`: none, or all the way up.
+    pub screen: Option<super::blind::Screen>,
 }
 
 /// A flat face that stands outside a room and hides the sky: a wall or a roof of a
@@ -359,6 +361,7 @@ impl Scene {
         self.sky.map_or([0.0; 7], Sky::key).into_iter().for_each(&mut put);
         for w in &self.windows {
             w.corners.iter().flatten().chain(&w.normal).chain(&[w.passes, w.id as f64, f64::from(u8::from(w.open)), w.depth]).for_each(|v| put(*v));
+            w.screen.map_or([0.0; 6], |s| s.key()).into_iter().for_each(&mut put);
         }
         // What stands outside counts where the sky shines.
         if self.sky.is_some() {
@@ -495,7 +498,8 @@ fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
             power: f64::from(l.power),
         });
     }
-    scene.windows = daylight::windows(prj, ri);
+    // The daylight factor is defined without blinds: only a moment has them.
+    scene.windows = daylight::windows(prj, ri, kind == Kind::Moment);
     if matches!(kind, Kind::Daylight | Kind::Moment) {
         (scene.outside, scene.ground) = outside::surroundings(prj, ri);
         scene.sky = Some(if kind == Kind::Moment { Sky::At(sky_of_moment(prj, ri)?) } else { Sky::Overcast });
