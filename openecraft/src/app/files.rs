@@ -1155,6 +1155,8 @@ impl App {
                 let list = merged.parts;
                 let front_views = openecraft_core::symlib::front_views();
                 let facts = list.iter().map(|p| PartFacts::of(p, source.kind, &front_views)).collect();
+                // The database before, taken back when the project refuses the parts: both keep the same parts.
+                let old = self.parts_db.clone();
                 for p in &list {
                     self.parts_db.upsert(p.clone());
                 }
@@ -1169,10 +1171,13 @@ impl App {
                     prj.refresh_rail_mounts();
                     Ok(())
                 });
-                if let Err(e) = refreshed {
-                    self.notify_error(ctx, e);
+                match refreshed {
+                    Ok(()) => self.show_parts_import(ctx, Report { source, outcome: Ok(facts), merged: merged.merged }),
+                    Err(e) => {
+                        self.parts_db = old;
+                        self.show_parts_import(ctx, Report::failed(source, e));
+                    }
                 }
-                self.show_parts_import(ctx, Report { source, outcome: Ok(facts), merged: merged.merged });
             }
             Err(e) => self.show_parts_import(ctx, Report::failed(source, e)),
         }
@@ -1198,7 +1203,8 @@ impl App {
             Ok(variants) => variants,
             Err(e) => return self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e)),
         };
-        let n = match self.plugin_step("import_ema", tr("The plugin of this command is switched off"), serde_json::json!({ "xml": xml })) {
+        let ran = self.command_on("import_ema", tr("Drawing")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, "import_ema", serde_json::json!({ "xml": xml })));
+        let n = match ran {
             Ok(answer) => answer["added"].as_u64().unwrap_or_default(),
             Err(e) => return self.notify_error(ctx, e),
         };
@@ -1214,12 +1220,9 @@ impl App {
         self.notify(ctx, tr_fmt!("Added {} symbols. {} variants have unresolved graphics or functions.", n, issues));
     }
 
-    /// Runs the command `name` of a plugin with `args` as one undo step; `off` says why when its plugin is switched off.
-    /// When it fails nothing changes.
-    fn plugin_step(&mut self, name: &str, off: &str, args: serde_json::Value) -> Result<serde_json::Value, String> {
-        let command = self.plugins.command(name).ok_or_else(|| off.to_string())?;
-        let args = args.as_object().cloned().unwrap_or_default();
-        self.session.run_command(&self.plugins, command, openecraft_core::engine::Origin::Editor, &args)
+    /// Whether the command `name` runs: refused, naming the `plugin` (its shown name), when that plugin is switched off.
+    fn command_on(&self, name: &str, plugin: &str) -> Result<(), String> {
+        self.plugins.command(name).map(|_| ()).ok_or_else(|| tr_fmt!("The plugin {} is switched off", plugin))
     }
 
     /// A DXF / DWG drawing becomes a new page after the current one.
@@ -1256,7 +1259,7 @@ impl App {
             return self.notify_error(ctx, tr_fmt!("Not a symbol library: {}", e));
         }
         let args = serde_json::json!({ "symbols": loaded.text(), "library": library });
-        match self.plugin_step("import_kicad_symbols", tr("The plugin of integration is switched off"), args) {
+        match self.command_on("import_kicad_symbols", tr("Integration")).and_then(|()| super::plugins_ui::run_named(&mut self.session, &self.plugins, "import_kicad_symbols", args)) {
             Ok(answer) => {
                 let count = |key: &str| answer[key].as_u64().unwrap_or_default();
                 self.symed.open = true;
@@ -1268,6 +1271,11 @@ impl App {
 
     /// The board of a KiCad netlist as a device on a new page after the current one.
     pub(super) fn import_kicad_board(&mut self, ctx: &egui::Context, loaded: &Loaded) {
+        // Run by position, after the current page: the command `import_kicad_board` names that page, and old files
+        // repeat page names. It obeys the Integration plugin all the same.
+        if let Err(e) = self.command_on("import_kicad_board", tr("Integration")) {
+            return self.notify_error(ctx, e);
+        }
         let opts = openecraft_kicad::kicad::board::Options { after: self.session.page, ..Default::default() };
         let netlist = openecraft_kicad::kicad::net::read(&loaded.text());
         match netlist.and_then(|netlist| step(&mut self.session, "import_kicad_board", |prj| openecraft_kicad::kicad::board::import(prj, &netlist, &opts))) {

@@ -566,7 +566,8 @@ fn changes_nothing(app: &mut App, what: &str, f: impl FnOnce(&mut App)) {
     app.messages.clear();
     f(app);
     assert!(!errors(app).is_empty(), "{what}: no error told");
-    assert!(snapshot(app) == before && app.session.history.rev == rev && app.session.prj.writes() == writes, "{what} changed the project");
+    assert!(snapshot(app) == before, "{what} changed the project");
+    assert_eq!((app.session.history.rev, app.session.prj.writes()), (rev, writes), "{what} made a step or wrote");
 }
 
 const NETLIST: &str = r#"(export (version "E")
@@ -690,11 +691,16 @@ fn file_imports_that_fail_change_nothing() {
 }
 
 #[test]
-fn kicad_symbols_and_window_macros_are_refused_with_their_plugin_off() {
+fn kicad_files_and_window_macros_are_refused_with_their_plugin_off() {
     let (mut app, ctx) = app();
     app.plugins.set_enabled("integration", false);
     app.plugins.set_enabled("drawing", false);
-    for (loaded, reason) in [(file(Purpose::Symbols, "mine.kicad_sym", KICAD_SYMBOLS), "The plugin of integration is switched off"), (file(Purpose::Symbols, "drive.ema", ema()), "The plugin of this command is switched off")] {
+    let refused = [
+        (file(Purpose::Symbols, "mine.kicad_sym", KICAD_SYMBOLS), "The plugin Integration is switched off"),
+        (file(Purpose::KicadBoard, "board.net", NETLIST), "The plugin Integration is switched off"),
+        (file(Purpose::Symbols, "drive.ema", ema()), "The plugin Drawing is switched off"),
+    ];
+    for (loaded, reason) in refused {
         let what = loaded.name.clone();
         changes_nothing(&mut app, &what, |app| app.file_loaded(&ctx, loaded));
         assert_eq!(errors(&app), [reason]);
@@ -728,4 +734,31 @@ fn a_model_read_for_a_part_of_the_project_is_one_named_step() {
     app.parts_ui.ask_model(crate::parts_ui::Source::Database, db);
     app.model_read(&ctx, "front.svg", read());
     assert!(snapshot(&app) == before && app.session.history.rev == rev);
+}
+
+#[test]
+fn parts_the_project_refuses_leave_the_database_as_it_was_and_report_the_failure() {
+    use openecraft_core::symbols::{Func, PlcChannel};
+    let (mut app, ctx) = app();
+    // A PLC channel of the protected device -A3 without a part: the imported card would be linked to it.
+    let key = "user:ema:test:1:0".to_string();
+    let channel = PlcChannel { family: "test".into(), input: true, index: 0, designation: "U1".into(), address: String::new(), function_text: String::new(), analog: None, digital_terminal: None };
+    let mut prj = Project::new_default();
+    prj.symbols.push(openecraft_core::symlib::UserSymbol { key: key.clone(), func: Func::Plc, plc_channel: Some(channel), ..Default::default() });
+    prj.pages[0].symbols.push(SymbolInst { id: 2, sym: key.clone(), tag: "-A3".into(), ..Default::default() });
+    prj.names.insert("-A3".into(), 900);
+    prj.protection.devices.insert(900, openecraft_core::model::protection::Source::Manual);
+    app.session = crate::session::Session::new(prj, None);
+    let mut card = parts::Part { number: "BEC.EL3174".into(), ..Default::default() };
+    card.eplan_variants.push(serde_json::json!({"symbol":{"key":key}}).into());
+    let source = openecraft_edz::report::Source::read("parts.csv", b"number;description\n");
+    // Refused at the commit: the project is taken back, no undo step stays.
+    let (before, steps, db) = (snapshot(&app), app.session.history.log().entries().len(), app.parts_db.parts.clone());
+    app.messages.clear();
+    app.add_parts(&ctx, Ok(vec![card]), false, source);
+    assert!(snapshot(&app) == before, "the project is as it was");
+    assert_eq!(app.session.history.log().entries().len(), steps, "no undo step");
+    assert!(!errors(&app).is_empty(), "the failure is told");
+    assert!(app.parts_db.parts == db, "the database keeps the parts the project has");
+    assert!(app.parts_import.as_ref().unwrap().report.outcome.is_err(), "the report tells the failure");
 }
