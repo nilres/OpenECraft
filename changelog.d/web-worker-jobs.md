@@ -13,5 +13,7 @@
   check was cancelled (on every platform), *Check settings* neither offers to remove
   accepted messages that the results of the earlier state lack nor shows them as still
   reported.
+- **Check again:** *Project data › Check › Check again* (command `check_again`) checks
+  the project as it is now, on every platform.
 - **Translated status of the check:** *Checking the project* in the status bar and its
   tooltip are translated into the further languages.

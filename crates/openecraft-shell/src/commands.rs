@@ -202,6 +202,7 @@ pub enum Cmd {
     UpdateReportBlocks,
     PdfInLanguage,
     CheckSettings,
+    CheckAgain,
     CrossReferences,
     WireCrossings,
     Marking,
@@ -811,6 +812,7 @@ pub static ALL: &[Def] = &[
     d(C::UpdateReportBlocks, "update_report_blocks", tr_const!("Update report blocks"), I::Report),
     d(C::PdfInLanguage, "pdf_in_language", tr_const!("Export as PDF in language"), I::Languages).menu(),
     d(C::CheckSettings, "check_settings", tr_const!("Check settings…"), I::Settings).tip(tr_const!("Check settings: checks, message levels, accepted messages")),
+    d(C::CheckAgain, "check_again", tr_const!("Check again"), I::Check).tip(tr_const!("Check the project as it is now")),
     d(C::CrossReferences, "cross_references", tr_const!("Cross references…"), I::CrossRef)
         .tip(tr_const!("Format of cross references, structure of the target page, interruption points, contact images")),
     d(C::WireCrossings, "wire_crossings", tr_const!("Wire crossings…"), I::Wire)

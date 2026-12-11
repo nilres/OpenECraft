@@ -659,6 +659,8 @@ impl App {
             Cmd::WireNumbering => self.settings.open_at(settings_ui::Node::WireNumbering),
             Cmd::UpdateReportBlocks => self.generate_report_blocks(ctx),
             Cmd::CheckSettings => self.settings.open_at(settings_ui::Node::Checks),
+            // Also after a cancelled check (the status bar and the Messages pane offer it then).
+            Cmd::CheckAgain => self.session.plugins_changed(),
             Cmd::CrossReferences => self.settings.open_at(settings_ui::Node::CrossReferences),
             Cmd::WireCrossings => self.settings.open_at(settings_ui::Node::Wires),
             Cmd::Marking => self.settings.open_at(settings_ui::Node::Marking),

@@ -118,6 +118,8 @@ fn a_command_has_one_place_in_the_ribbon() {
         assert!(places(c).contains(&"view/zoom".to_string()), "{c:?}");
     }
     assert!(places(Cmd::DevicesPane).contains(&"devices/navigators".to_string()));
+    // The status bar and the Messages pane offer it after a cancelled check too (1.6).
+    assert!(places(Cmd::CheckAgain).contains(&"project_data/check".to_string()));
 }
 
 #[test]
