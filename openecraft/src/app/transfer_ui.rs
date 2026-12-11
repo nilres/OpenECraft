@@ -109,7 +109,7 @@ impl App {
         }
         let at = (self.session.page + 1).min(self.session.prj.pages.len());
         let here = project_folder(&self.session);
-        let folders = (clip.project != self.current).then(|| transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
+        let folders = (clip.project != self.current).then_some(transfer::Folders { from: clip.folder.as_deref(), to: here.as_deref() });
         let mut copied = Copied::default();
         let result = edit_copy(&mut self.session, "paste_pages", |prj| {
             copied = transfer::copy_pages_at(&clip.source, &clip.pages, prj, at, folders)?;
