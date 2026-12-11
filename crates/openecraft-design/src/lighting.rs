@@ -9,7 +9,9 @@
 //! Furniture shades and reflects, and a task area has values of its own ([`furniture`]).
 //! The light that is left when the mains fail – on escape routes, in open areas and on
 //! high-risk task areas – is [`emergency`]. The light of the overcast sky through the
-//! windows, as a share of the light outside, is [`daylight`]. What a
+//! windows, as a share of the light outside, is [`daylight`]; at a moment of a day it
+//! is the light of the sun where it stands then ([`sun`]) and of the sky of that hour
+//! ([`sky`]), in lux. What a
 //! report says of the rooms is in [`report`]; rooms and luminaires go to other lighting
 //! programs as a file ([`stf`]).
 //!
@@ -50,7 +52,9 @@ pub mod outside;
 pub mod report;
 pub mod result;
 pub mod scene;
+pub mod sky;
 pub mod stf;
+pub mod sun;
 pub mod visibility;
 
 pub use result::Calculation;

@@ -426,7 +426,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   alumbrado de emergencia, `calculate_daylight` el factor de luz diurna de las salas a
   través de sus ventanas, cuyo vidrio define `set_glazing`, `calculate_with_daylight` las salas
   con sus luminarias y la luz diurna juntas con la iluminancia exterior que define
-  `set_daylight`;
+  `set_daylight`, `calculate_daylight_at_moment` las salas bajo el sol y el cielo del
+  momento que define `set_daylight`, y `sun_position` dice dónde está el sol;
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
   escribe una página por sala con el mapa; `export --format lighting_stf` y
   `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux

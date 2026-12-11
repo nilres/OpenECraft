@@ -800,6 +800,49 @@ sky summed over the dome against its closed form (overcast) and against the diff
 patch of sunlight on the floor against the geometry of window and sun; a point in the open at noon against the
 light of sun plus sky.
 
+**As built.** `lighting::sun` places the sun: the day of the year, the equation of time and the declination
+(the series of NOAA's "General Solar Position Calculations"), the height and the direction at a place and a
+clock time, sunrise and sunset (the upper edge at the horizon with refraction, 90.833°). The place is the
+latitude and the longitude of the reference point of the plot (`sun::place`), its north turns the sun into
+the axes of a room (`sun::in_room`). The clocks run in the time zone of the longitude (15° an hour) unless
+one is typed, summer time counted in. `lighting::sky` holds the skies: clear, partly cloudy and overcast
+(`Weather`), the CIE standard general skies 12 and 7 and the traditional overcast sky as distributions of
+luminance, scaled so that the dome gives the diffuse illuminance of the IES daylight availability for the
+height of the sun (`sky::Standard`); the sun gives its beam after the extinction of the same source.
+`daylight::Sky` got the variant `At(Standard)` and takes a direction: where the sky is uneven a cell of a
+window is split when its corners differ by more than a quarter. The sun is no part of the sky: it is a beam
+(`sun::shines`: through the opening as deep as the wall, past the faces outside, times the glass), added to
+the points of the grid at 4 × 4 places of a cell, to the patches of the room as first light (scaled to what
+enters through each window, `daylight::sun_entering`) and to the unshaded ground and faces outside. Glass
+passes less at flat angles (`daylight::at_angle`: a single pane by Fresnel, relative to the light straight
+through). The plot has its moment (`Daylight.moment`: month, day, hour, zone, sky; 21 March at noon under a
+clear sky), the scene is `Kind::Moment` (lx, a scale of its own to 50 000 lx, `isolines::MOMENT`), the
+patches of sunlight on floor and walls are part of the result (`Calculation.sunlit`, `sun::patches`) and
+drawn as outlines on the plan and in 3D. *Lighting › At a moment* shows the scene from results of their own
+(`Results::update_moment`), *Lighting › Moment* is a menu with month, day, a slider for the time, the sky
+and the time zone, and says where the sun stands and when it rises and sets; it writes when a field is let
+go. *Lighting data* has the figures of the room picked with its hours of sun (`sun::hours`: the sun at the
+middle of the inner side of a window, in steps of five minutes); the sheet of a room has a note once the
+moment was set (`report::moment_notes`). Commands: the moment in `set_daylight`, `sun_position`,
+`calculate_daylight_at_moment`; the check `daylight` warns for a moment without a place. The example
+stands in Berlin with the office to the south, shown on 21 March at 10:00 under a clear sky: 7100 lx on
+average in the office with six patches of sunlight, 460 lx in the meeting room on the north side.
+
+**Differs from the plan.**
+- The date is a month and a day as two numbers, not a date field: the catalog has no names of months.
+- The slider writes when it is let go; the map follows then, not while it is dragged.
+- The patches are outlined as the windows cast them on the floor and the walls of the room as a box:
+  furniture and the corners of a room that is no rectangle do not cut the outline (the values of the grid
+  are shaded by both).
+- The hours of sun are those of the middle of the inner side of each window, not of the working plane.
+
+**Not in this commit.** The constants of the IES daylight availability are taken from a paper that quotes
+them (the handbook itself was not at hand), the partly cloudy sky is CIE type 7 by choice, and the air mass
+is 1 / sin h; the turbidity of a place is not asked for. The glass is one pane whatever the window has.
+The year of the moment is not asked for (a year of 365 days). Blinds come with commit 17, the weather of a
+year with commit 18, the glare of the windows with commit 19. The 16 further languages wait for the last
+stage.
+
 #### Commit 17: Blinds
 `shade` on windows and roof windows with `set_shade` and presets, `lighting/shade`, blinds drawn in the view and
 set in the right pane, used by the scenes of daylight (the daylight factor stays without blinds, as it is

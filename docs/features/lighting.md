@@ -31,6 +31,9 @@ drawn a second time.
 - **Daylight**: a scene of its own, the daylight factor: what an overcast sky gives the
   working plane through the windows, the luminaires off; and the rooms with their
   luminaires and the daylight together.
+- **Sun and sky at a moment**: the daylight in lux on a day, at a time and under a
+  clear, partly cloudy or overcast sky, with the sun where the place of the plot puts
+  it and the patches of sunlight it casts.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -228,6 +231,32 @@ of the *Illuminance outside* of the plot, 10 000 lx under an overcast sky withou
 value. The glare rating and the task areas stay those of the luminaires alone and are
 not shown in this scene.
 
+*Lighting › At a moment* shows the rooms by day at one moment: a day of the year, a
+time and a sky, in lux on a scale of its own up to 50 000 lx. The sun stands where the
+place and the moment put it – the latitude, the longitude and the north of the
+reference point of the plot (*Reference point*) – and shines through the windows as a
+beam: the patches of sunlight on the floor and the walls are outlined on the plan and
+in 3D, and the sides of the openings, the buildings and the roofs of the plot shade
+them.
+
+- *Lighting › Moment* sets the month, the day, the time – a slider through the day –
+  and the sky, and says how high the sun stands, in which direction, and when it rises
+  and sets. The clocks run in the time zone of the longitude; with *Typed* what they
+  are ahead of UTC is typed, summer time counted in.
+- The sky is clear, partly cloudy or overcast: the CIE standard general skies 12 and 7
+  and the standard overcast sky, as bright as the IES daylight availability gives them
+  for the height of the sun. A clear sky is brightest around the sun.
+- Glass lets less light through the flatter it comes in; the ground and the faces
+  outside send back what the sun and the sky give them.
+- *Lighting data* says of the room picked what it has at the moment and for how many
+  hours of that day the sun shines into it; the sheet of the room in the report has a
+  note of it once the moment was set.
+
+Without a latitude and a longitude the sun cannot be placed: the scene stays empty,
+and the check *Daylight* says so once the moment was set. The patches are outlined as
+the windows cast them: furniture in the room does not cut them. The haze of a place,
+clouds that move and the weather of a year are no part of a moment.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -349,6 +378,9 @@ openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
+openecraft-cli sun_position -p office.oec
+openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -386,6 +418,12 @@ illuminance outside and the median illuminance outside of the plot, and
 `calculate_with_daylight` gives the rooms with their luminaires and the daylight
 together, with `--outside` at another illuminance outside.
 
+`set_daylight` with `--month`, `--day`, `--time`, `--sky` and `--zone` (or
+`--zone_of_longitude`) sets the moment of the plot. `sun_position` tells where the sun
+stands then – or at a typed place, date and time – with sunrise and sunset, and
+`calculate_daylight_at_moment` gives the rooms in lux under the sun and the sky of the
+moment, with their patches of sunlight and the hours of sun of that day.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -409,3 +447,7 @@ both reach what is asked for.
 By day the windows of the office – a band in one wall and a window in the wall beside
 it – and of the meeting room give half of their working planes more than the 2.2 % that
 are 300 lx at the 13 900 lx typed as the median illuminance outside of the plot.
+
+The building stands in Berlin, the windows of the office to the south. The moment of
+the plot is 21 March at 10:00 under a clear sky: the sun shines into the office and
+draws its patches on the floor, and not into the meeting room on the north side.

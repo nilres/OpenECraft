@@ -114,6 +114,9 @@ pub struct Calculation {
     /// The glare of the luminaires; `None` in a result that is not the last one of
     /// its calculation, and in emergency operation.
     pub glare: Option<Glare>,
+    /// Where the sun of a moment lands on the floor and the walls: the outlines of the
+    /// patches, x and z of the floor plan and the height, m.
+    pub sunlit: Vec<Vec<V3>>,
     /// What shone: the luminaires (lx), those of emergency operation straight on the
     /// floor (lx), the overcast sky through the windows (all values are daylight
     /// factors then, percent), or the luminaires and that sky together (lx).
@@ -242,6 +245,7 @@ pub fn with_daylight(normal: &Calculation, day: &Calculation, outside: f64) -> O
         bands: Vec::new(),
         tasks: Vec::new(),
         glare: None,
+        sunlit: Vec::new(),
         kind: Kind::WithDaylight,
         grid: normal.grid.clone(),
         ..*normal
@@ -276,6 +280,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         estimated: scene.lights.iter().any(|l| l.estimated),
         tasks: Vec::new(),
         glare: None,
+        sunlit: super::sun::patches(scene),
         kind: scene.kind(),
         grid: grid.clone(),
     };

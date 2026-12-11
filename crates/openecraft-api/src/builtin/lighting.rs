@@ -4,7 +4,8 @@
 //! light on the working plane and the field of luminaires that gives a room its light
 //! ([`openecraft_core::lighting`]); the emergency lighting with its escape routes, open
 //! areas and high-risk task areas and a check of what it reaches; the daylight factor of
-//! the rooms under an overcast sky with the glass of their windows.
+//! the rooms under an overcast sky with the glass of their windows, and their daylight
+//! under the sun and the sky of a moment of the plot.
 
 use super::rooms::room_index;
 use super::{add_ctx_commands, info, CtxSpec};
@@ -16,7 +17,8 @@ use openecraft_core::lighting::daylight;
 use openecraft_core::lighting::emergency::{self, EscapeRoute};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
-use openecraft_core::lighting::{self, RoomLighting};
+use openecraft_core::lighting::{self, sky, sun, RoomLighting};
+use openecraft_core::model::lighting::Weather;
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::report_queries::Area;
@@ -261,8 +263,34 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         params: &[
             optional("outside", Kind::Num, tr_const!("Illuminance under the open, overcast sky in lx, above 0 (default 10000)")),
             optional("median", Kind::Num, tr_const!("Illuminance outside that half of the daylight hours of a year reach, in lx; 0: not known")),
+            optional("month", Kind::Int, tr_const!("Month of the moment the daylight is shown at, 1 to 12; give it with the day")),
+            optional("day", Kind::Int, tr_const!("Day of the month of that moment")),
+            optional("time", Kind::Num, tr_const!("Time of that moment on the clocks of the place, hours from midnight (13.5 is 13:30)")),
+            optional("zone", Kind::Num, tr_const!("What those clocks are ahead of UTC in hours, summer time counted in (-12 to 14)")),
+            optional("zone_of_longitude", Kind::Bool, tr_const!("The clocks run in the time zone of the longitude of the plot again")),
+            optional("sky", Kind::Str, tr_const!("Sky of that moment: clear, partly_cloudy or overcast")),
         ],
         run: set_daylight,
+    },
+    CtxSpec {
+        name: "sun_position",
+        help: tr_const!("Tells where the sun stands over the plot: its height above the horizon and its direction clockwise from north in degrees, when it rises and sets on that day (hours on the clocks of the place), and the illuminance the sun gives a plane that faces it and the sky a plane under it for the kind of sky (lx). Without a date, a time or a sky it is the moment of the plot (set_daylight); the place is the latitude and the longitude of the reference point of the plot (set_reference_point) unless both are given"),
+        params: &[
+            optional("month", Kind::Int, tr_const!("Month, 1 to 12; give it with the day")),
+            optional("day", Kind::Int, tr_const!("Day of the month")),
+            optional("time", Kind::Num, tr_const!("Time on the clocks of the place, hours from midnight (13.5 is 13:30)")),
+            optional("latitude", Kind::Num, tr_const!("Latitude in degrees, north positive; give it with the longitude")),
+            optional("longitude", Kind::Num, tr_const!("Longitude in degrees, east positive")),
+            optional("zone", Kind::Num, tr_const!("What the clocks are ahead of UTC in hours; without: that of the plot, else that of the longitude")),
+            optional("sky", Kind::Str, tr_const!("Sky: clear, partly_cloudy or overcast")),
+        ],
+        run: |ctx, a| sun_position(ctx.project(), a),
+    },
+    CtxSpec {
+        name: "calculate_daylight_at_moment",
+        help: tr_const!("Calculates the daylight of a room or of every room at the moment of the plot (set_daylight): the illuminance on the working plane in lx under the sun where it stands then and the sky of that hour, clear, partly cloudy or overcast, through the windows and reflected by the room, the luminaires off. For every room the average, the value half of the working plane reaches, the darkest and the brightest point, how many patches of sunlight lie on its floor and walls and how many hours the sun shines into it on that day. The plot needs the latitude and the longitude of its reference point"),
+        params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the illuminance at every point of the grid"))],
+        run: |ctx, a| calculate_at_moment(ctx.project(), a),
     },
     CtxSpec {
         name: "calculate_with_daylight",
@@ -632,17 +660,120 @@ fn calculate_daylight(prj: &Project, a: &Args) -> Result<Value, String> {
     Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| daylight_json(prj, ri, a.flag("points"))).collect()))
 }
 
+/// Where the sun stands over `place` on day `day` of the year at `hour` and what it and
+/// a sky of `weather` give then.
+fn sun_json(place: &sun::Place, day: u32, hour: f64, weather: Weather) -> Value {
+    let at = sun::position(place, day, hour);
+    let up = at.altitude.to_radians().sin();
+    let times = sun::rise_and_set(place, day);
+    json!({
+        "latitude": place.latitude,
+        "longitude": place.longitude,
+        "zone": place.zone,
+        "day_of_year": day,
+        "time": rounded(hour, 3),
+        "altitude": rounded(at.altitude, 2),
+        "azimuth": rounded(at.azimuth, 2),
+        "sunrise": times.map(|t| rounded(t[0], 2)),
+        "sunset": times.map(|t| rounded(t[1], 2)),
+        "sky": sky::key(weather),
+        "direct_normal": rounded(sky::beam(weather, day, up), 0),
+        "diffuse_horizontal": rounded(sky::diffuse(weather, up), 0),
+    })
+}
+
 /// The daylight of the plot as the commands answer.
 fn plot_daylight_json(prj: &Project) -> Value {
     let day = &prj.layout.daylight;
-    json!({ "outside": day.outside, "median": Some(day.median).filter(|m| *m > 0.0), "level": daylight::LEVEL, "daylight_factor": daylight::of_place(day).map(|d| rounded(f64::from(d), 2)) })
+    let m = &day.moment;
+    let sun = sun::place(prj).zip(sun::checked(m).ok()).map(|(place, of_year)| sun_json(&place, of_year, f64::from(m.hour), m.sky));
+    json!({
+        "outside": day.outside,
+        "median": Some(day.median).filter(|m| *m > 0.0),
+        "level": daylight::LEVEL,
+        "daylight_factor": daylight::of_place(day).map(|d| rounded(f64::from(d), 2)),
+        "moment": { "month": m.month, "day": m.day, "time": rounded(f64::from(m.hour), 3), "zone": m.zone, "sky": sky::key(m.sky), "sun": sun },
+    })
+}
+
+/// The month and the day of the arguments; they come together.
+fn date_of(a: &Args) -> Result<Option<[u8; 2]>, String> {
+    match (int_in(a, "month", 1, 12)?, int_in(a, "day", 1, 31)?) {
+        (Some(month), Some(day)) => Ok(Some([month as u8, day as u8])),
+        (None, None) => Ok(None),
+        _ => Err(tr("Give the month and the day together").to_string()),
+    }
+}
+
+fn sky_of(a: &Args) -> Result<Option<Weather>, String> {
+    a.str("sky").map(|key| sky::from_key(key).ok_or_else(|| tr_fmt!("No sky is \"{}\": clear, partly_cloudy or overcast", key))).transpose()
 }
 
 fn set_daylight(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
     ctx.edit(|prj| {
         daylight::set_daylight(prj, num_in(a, "outside", 0.0, NO_MAX)?, num_in(a, "median", 0.0, NO_MAX)?)?;
+        let zone = match num_in(a, "zone", -12.0, 14.0)? {
+            Some(zone) => Some(Some(zone)),
+            None => a.flag("zone_of_longitude").then_some(None),
+        };
+        sun::set_moment(prj, date_of(a)?, num_in(a, "time", 0.0, 24.0)?, zone, sky_of(a)?)?;
         Ok(plot_daylight_json(prj))
     })
+}
+
+fn sun_position(prj: &Project, a: &Args) -> Result<Value, String> {
+    let m = &prj.layout.daylight.moment;
+    let [month, day] = date_of(a)?.unwrap_or([m.month, m.day]);
+    let of_year = sun::day_of_year(month, day).ok_or_else(|| tr("The month is 1 to 12 and the day one of that month").to_string())?;
+    let typed = match (num_in(a, "latitude", -90.0, 90.0)?, num_in(a, "longitude", -180.0, 180.0)?) {
+        (Some(latitude), Some(longitude)) => Some((f64::from(latitude), f64::from(longitude))),
+        (None, None) => None,
+        _ => return Err(tr("Give the latitude and the longitude together").to_string()),
+    };
+    let zone = num_in(a, "zone", -12.0, 14.0)?.map(f64::from);
+    let place = match (typed, sun::place(prj)) {
+        (Some((latitude, longitude)), _) => sun::Place { latitude, longitude, zone: zone.unwrap_or_else(|| sun::zone_of(longitude)) },
+        (None, Some(of_plot)) => sun::Place { zone: zone.unwrap_or(of_plot.zone), ..of_plot },
+        (None, None) => return Err(tr("The reference point of the plot has no latitude and longitude: give both").to_string()),
+    };
+    let hour = num_in(a, "time", 0.0, 24.0)?.unwrap_or(m.hour);
+    Ok(sun_json(&place, of_year, f64::from(hour), sky_of(a)?.unwrap_or(m.sky)))
+}
+
+/// The daylight of room `ri` at the moment of the plot, lx.
+pub fn at_moment_json(prj: &Project, ri: usize, points: bool) -> Value {
+    let e = &prj.layout.enclosures[ri];
+    let m = &prj.layout.daylight.moment;
+    let Some((c, over)) = daylight::calculate_at_moment(prj, ri).zip(lighting::scene::sky_of_moment(prj, ri)) else { return json!({ "room": e.name }) };
+    let mut out = json!({
+        "room": e.name,
+        "sky": sky::key(m.sky),
+        "unit": "lx",
+        "sun_up": over.sun[2] > 0.0,
+        "direct_normal": rounded(over.beam, 0),
+        "diffuse_horizontal": rounded(over.diffuse, 0),
+        "average": rounded(c.average, 1),
+        "median": rounded(c.median, 1),
+        "minimum": rounded(c.minimum, 1),
+        "maximum": rounded(c.maximum, 1),
+        "uniformity": rounded(c.uniformity, 2),
+        "reflected": rounded(c.reflected, 1),
+        "sunlit_patches": c.sunlit.len(),
+        "hours_of_sun": sun::hours(prj, ri, m.month, m.day).map(|h| rounded(h, 2)),
+        "windows": daylight::panes(prj, ri).iter().filter(|p| p.open).count(),
+        "points": c.grid.points().len(),
+    });
+    if points {
+        out["values"] = Value::Array(c.grid.points().into_iter().map(|i| { let q = c.grid.point(i); json!({ "x": (q[0] * 1000.0).round(), "z": (q[1] * 1000.0).round(), "lux": rounded(f64::from(c.values[i]), 1) }) }).collect());
+    }
+    out
+}
+
+fn calculate_at_moment(prj: &Project, a: &Args) -> Result<Value, String> {
+    if sun::place(prj).is_none() {
+        return Err(tr("The reference point of the plot has no latitude and longitude: the sun cannot be placed").to_string());
+    }
+    Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| at_moment_json(prj, ri, a.flag("points"))).collect()))
 }
 
 /// The luminaires of room `ri` and its daylight together at `outside` lx under the open sky.

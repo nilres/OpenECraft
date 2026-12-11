@@ -432,7 +432,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   calcule avec le reste de l'éclairage de secours, `calculate_daylight` le facteur de
   lumière du jour des salles à travers leurs fenêtres, dont `set_glazing` définit le
   vitrage, `calculate_with_daylight` les salles avec leurs luminaires et la lumière du
-  jour ensemble pour l'éclairement extérieur que `set_daylight` définit ;
+  jour ensemble pour l'éclairement extérieur que `set_daylight` définit,
+  `calculate_daylight_at_moment` les salles sous le soleil et le ciel du moment que
+  `set_daylight` définit, et `sun_position` indique où se trouve le soleil ;
   `report --kind lighting` liste les salles et
   `export --format lighting_report_pdf` écrit une page par salle avec la carte ;
   `export --format lighting_stf` et `--format lighting_ifc` écrivent les salles et

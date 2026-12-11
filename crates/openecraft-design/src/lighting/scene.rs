@@ -4,7 +4,8 @@
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
 use super::daylight::{self, Sky};
-use super::{emergency, furniture, glare, glare_limit, luminaires, outside, RoomLighting, Source, Target};
+use super::sky::Standard;
+use super::{emergency, furniture, glare, glare_limit, luminaires, outside, sun, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
 use crate::parts::{Photometry, Shared};
@@ -198,10 +199,12 @@ pub enum Kind {
     /// The luminaires and the overcast sky together, at an illuminance outside that is
     /// typed for the plot, lx: the sum of the two scenes.
     WithDaylight,
+    /// The sun and the sky of a moment of the plot through the windows, lx.
+    Moment,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 4] = [Kind::Normal, Kind::Emergency, Kind::Daylight, Kind::WithDaylight];
+    pub const ALL: [Kind; 5] = [Kind::Normal, Kind::Emergency, Kind::Daylight, Kind::WithDaylight, Kind::Moment];
 
     /// Machine readable name.
     pub fn key(self) -> &'static str {
@@ -210,6 +213,7 @@ impl Kind {
             Kind::Emergency => "emergency",
             Kind::Daylight => "daylight_factor",
             Kind::WithDaylight => "with_daylight",
+            Kind::Moment => "daylight_at_moment",
         }
     }
 
@@ -227,7 +231,7 @@ impl Kind {
     /// needs it.
     pub fn written(self, value: f64) -> String {
         match self {
-            Kind::Normal | Kind::WithDaylight => format!("{value:.0}"),
+            Kind::Normal | Kind::WithDaylight | Kind::Moment => format!("{value:.0}"),
             Kind::Emergency => emergency::written(value),
             Kind::Daylight => daylight::written(value),
         }
@@ -271,7 +275,7 @@ pub struct Scene {
     /// The windows of the room: glass reflects little, and daylight comes through them.
     pub windows: Vec<Window>,
     /// The sky that shines through the windows; `None`: it is night. With a sky the
-    /// values are percent of the light under the open sky.
+    /// values are percent of the light under the open sky, with that of a moment lux.
     pub sky: Option<Sky>,
     /// What stands outside and hides the sky from the windows: the walls and roofs of
     /// the buildings of the plot.
@@ -317,6 +321,7 @@ impl Scene {
     /// What shines in the scene.
     pub fn kind(&self) -> Kind {
         match (self.sky, self.direct_only) {
+            (Some(Sky::At(_)), _) => Kind::Moment,
             (Some(_), _) => Kind::Daylight,
             (None, true) => Kind::Emergency,
             (None, false) => Kind::Normal,
@@ -350,7 +355,8 @@ impl Scene {
             e.at.iter().chain(&e.view).chain(&[e.id as f64]).for_each(|v| put(*v));
             e.name.bytes().for_each(|b| put(f64::from(b)));
         }
-        put(self.windows.len() as f64 + self.sky.map_or(0.0, |s| 0.25 * (1.0 + f64::from(s as u8))));
+        put(self.windows.len() as f64);
+        self.sky.map_or([0.0; 7], Sky::key).into_iter().for_each(&mut put);
         for w in &self.windows {
             w.corners.iter().flatten().chain(&w.normal).chain(&[w.passes, w.id as f64, f64::from(u8::from(w.open)), w.depth]).for_each(|v| put(*v));
         }
@@ -389,6 +395,21 @@ pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
 /// sky. Dirt counts on the glass, not on the lamps. `None` if it is no room.
 pub fn daylight(prj: &Project, ri: usize) -> Option<Scene> {
     build(prj, ri, Kind::Daylight)
+}
+
+/// Room `ri` by day at the moment of the plot with its luminaires off: the sun and the
+/// sky of that hour shine through its windows, and the values are lux. `None` if it is
+/// no room or the plot has no place for its sun.
+pub fn moment(prj: &Project, ri: usize) -> Option<Scene> {
+    build(prj, ri, Kind::Moment)
+}
+
+/// The sky and the sun over room `ri` at the moment of the plot; `None`: the plot has
+/// no place, or it is no room.
+pub fn sky_of_moment(prj: &Project, ri: usize) -> Option<Standard> {
+    let m = &prj.layout.daylight.moment;
+    let towards = sun::in_room(prj, ri, sun::of_moment(prj)?.direction())?;
+    Some(Standard::new(m.sky, towards, sun::checked(m).ok()?))
 }
 
 /// Room `ri` in the scene `kind`; the luminaires and the daylight together are no scene
@@ -475,9 +496,9 @@ fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
         });
     }
     scene.windows = daylight::windows(prj, ri);
-    if kind == Kind::Daylight {
+    if matches!(kind, Kind::Daylight | Kind::Moment) {
         (scene.outside, scene.ground) = outside::surroundings(prj, ri);
-        scene.sky = Some(Sky::Overcast);
+        scene.sky = Some(if kind == Kind::Moment { Sky::At(sky_of_moment(prj, ri)?) } else { Sky::Overcast });
         scene.maintenance = 1.0;
         scene.glare_limit = 0.0;
         scene.tasks.clear();

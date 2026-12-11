@@ -342,3 +342,32 @@ fn both_lights_of_a_room_are_the_sum_of_its_two_results() {
     both.clear();
     assert!(both.get(id(&prj, rooms[1])).is_none());
 }
+
+#[test]
+fn the_rooms_at_a_moment_need_a_place_for_the_sun() {
+    use openecraft_core::lighting::{sun, SceneKind};
+    use openecraft_core::model::panel::GeoReference;
+    use openecraft_core::panel::{self, plot, Face, Opening};
+    let (mut prj, rooms, _) = project();
+    panel::add_opening(&mut prj, rooms[0], Opening::Window, Face::Wall(0), None, None, None).unwrap();
+    let room = id(&prj, rooms[0]);
+    let mut at = Results::default();
+    // The plot has no latitude and longitude: no room has a result.
+    at.update_moment(None, &prj, &rooms);
+    assert!(at.get(room).is_none() && at.running() == 0);
+    plot::set_reference(&mut prj, Some(GeoReference { latitude: Some(48.1), longitude: Some(11.6), ..GeoReference::default() })).unwrap();
+    at.update_moment(None, &prj, &rooms);
+    let noon = at.get(room).unwrap();
+    assert!(noon.current && noon.result.kind == SceneKind::Moment && noon.result.maximum > 100.0 && noon.result.lights == 0, "{} lx", noon.result.maximum);
+    // Another hour, another result; the same hour again, the same.
+    sun::set_moment(&mut prj, None, Some(17.0), None, None).unwrap();
+    at.update_moment(None, &prj, &rooms);
+    let evening = at.get(room).unwrap();
+    assert!(evening.current && !Arc::ptr_eq(&evening.result, &noon.result) && evening.result.average != noon.result.average);
+    at.update_moment(None, &prj, &rooms);
+    assert!(Arc::ptr_eq(&at.get(room).unwrap().result, &evening.result));
+    // Without the place the results are gone.
+    plot::set_reference(&mut prj, None).unwrap();
+    at.update_moment(None, &prj, &rooms);
+    assert!(at.get(room).is_none());
+}

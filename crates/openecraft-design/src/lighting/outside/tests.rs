@@ -64,7 +64,7 @@ fn nothing_outside_leaves_the_sky_and_the_open_ground() {
         s.ground = ground;
         let around = Outside::new(&s, Sky::Overcast);
         assert!(around.free());
-        assert_eq!(around.beyond([3.0, -0.1, 1.5], [0.0, -0.6, 0.8]), (Seen::Sky, Sky::Overcast.radiance(0.8)));
+        assert_eq!(around.beyond([3.0, -0.1, 1.5], [0.0, -0.6, 0.8]), (Seen::Sky, Sky::Overcast.radiance([0.0, -0.6, 0.8])));
         assert_eq!(around.beyond([3.0, -0.1, 1.5], [0.0, -0.6, -0.8]), (Seen::Ground, 100.0 * GROUND));
         assert_eq!(around.ground([3.0, -4.0]), 100.0 * GROUND);
     }

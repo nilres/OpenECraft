@@ -58,7 +58,7 @@ fn by_directions(sky: Sky, w: &Window, p: V3, n: V3) -> f64 {
             let end = sub([0, 1, 2].map(|i| hit[i] + w.depth / -onto * d[i] + w.normal[i] * w.depth), [0.0; 3]);
             let (s2, r2) = (dot(end, u) / dot(u, u), dot(end, v) / dot(v, v));
             if t > 0.0 && [s, r, s2, r2].iter().all(|k| (0.0..=1.0).contains(k)) {
-                sum += sky.radiance(up) / PI * toward * flat * rise * turn;
+                sum += sky.radiance(d) / PI * toward * flat * rise * turn;
             }
         }
     }
@@ -447,9 +447,9 @@ fn the_place_says_which_daylight_factor_gives_its_light() {
     let (mut prj, [front, _]) = floor();
     prj.layout.enclosures[front].lighting.usage = "office".into();
     set_daylight(&mut prj, Some(8000.0), None).unwrap();
-    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 0.0 });
+    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 0.0, ..Daylight::default() });
     set_daylight(&mut prj, None, Some(15_000.0)).unwrap();
-    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 15_000.0 });
+    assert_eq!(prj.layout.daylight, Daylight { outside: 8000.0, median: 15_000.0, ..Daylight::default() });
     for (outside, median) in [(Some(0.0), None), (Some(-1.0), None), (Some(f32::NAN), None), (None, Some(-1.0)), (None, Some(f32::INFINITY))] {
         assert!(set_daylight(&mut prj, outside, median).is_err(), "{outside:?} {median:?}");
     }

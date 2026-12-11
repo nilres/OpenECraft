@@ -100,6 +100,9 @@ pub fn extent(prj: &Project, rooms: &[usize]) -> Option<([f32; 2], [f32; 2])> {
     (!pts.is_empty()).then(|| panel::bounds(&pts))
 }
 
+/// The colour of the outline of a patch of sunlight.
+pub const SUN: [u8; 3] = [255, 150, 0];
+
 /// A point of the floor plan of a room (m, as the calculation has it) on the plan.
 fn on_plan(pose: &panel::SitePose, map: &Map, q: [f64; 2]) -> P {
     map.at(plant(pose, [(q[0] * 1000.0) as f32, (q[1] * 1000.0) as f32]))
@@ -149,6 +152,11 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
                 d.text(at, &limit(level), VALUE, Anchor::Center, VAnchor::Middle, if show.colours { ink_on(c, level) } else { Ink::Text });
             }
         }
+    }
+    // Where the sun lands on the floor, and along the walls it lands on.
+    for patch in &c.sunlit {
+        let outline: Vec<P> = patch.iter().map(|q| on_plan(pose, map, [q[0], q[1]])).collect();
+        d.poly(&outline, true, THIN * 3.0, Ink::Color(SUN), false);
     }
     if show.values {
         // As many points as have room for their number on the plan.
@@ -274,6 +282,13 @@ pub fn summary(c: &Calculation) -> String {
     }
     if c.kind == SceneKind::WithDaylight {
         return tr_fmt!("{} lx with daylight, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity));
+    }
+    if c.kind == SceneKind::Moment {
+        return if c.sunlit.is_empty() {
+            tr_fmt!("Daylight {} lx, {} lx at the darkest point", format!("{:.0}", c.average), format!("{:.0}", c.minimum))
+        } else {
+            tr_fmt!("Daylight {} lx with sun, {} lx at the darkest point", format!("{:.0}", c.average), format!("{:.0}", c.minimum))
+        };
     }
     match c.glare.as_ref().and_then(|g| g.ugr()) {
         Some(ugr) => tr_fmt!("{} lx, uniformity {}, UGR {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity), glare::written(ugr)),

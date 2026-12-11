@@ -212,6 +212,7 @@ pub fn draw(d: &mut dyn Draw, prj: &Project, sheet: &Sheet, at: P) {
     let last = notes.pop();
     notes.extend(report::emergency_notes(prj, sheet.room));
     notes.extend(report::daylight_notes(prj, sheet.room));
+    notes.extend(report::moment_notes(prj, sheet.room));
     notes.extend(last);
     for note in notes {
         for text in crate::text::wrap(&note, TEXT, right - left) {

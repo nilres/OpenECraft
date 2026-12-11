@@ -862,6 +862,7 @@ The glare rating UGR {} is above its limit of {}	Die Blendungsbewertung UGR {} l
 The identifier must not be empty	Das Kennzeichen darf nicht leer sein	L'identificateur ne doit pas être vide	El identificador no debe estar vacío
 The long side of the modules along the rows	Die lange Seite der Module entlang der Reihen	Le grand côté des modules le long des rangées	El lado largo de los módulos a lo largo de las filas
 The macro needs a name	Das Makro braucht einen Namen	La macro a besoin d'un nom	La macro necesita un nombre
+The month is 1 to 12 and the day one of that month	Der Monat ist 1 bis 12 und der Tag einer dieses Monats	Le mois va de 1 à 12 et le jour est un jour de ce mois	El mes va de 1 a 12 y el día es uno de ese mes
 The overall width and height dimensioned (the depth in a top view; not in an isometric view)	Gesamtbreite und -höhe bemaßt (die Tiefe in einer Draufsicht; nicht in einer isometrischen Ansicht)	La largeur et la hauteur hors tout cotées (la profondeur dans une vue de dessus ; pas dans une vue isométrique)	El ancho y el alto totales acotados (la profundidad en una vista superior; no en una vista isométrica)
 The plugin Project management is switched off	Das Plugin Projektverwaltung ist ausgeschaltet	Le plugin Gestion de projets est désactivé	El plugin Gestión de proyectos está desactivado
 The plugin Sheets is switched off	Das Plugin Blätter ist ausgeschaltet	Le plugin Feuilles est désactivé	El plugin Hojas está desactivado
@@ -869,6 +870,7 @@ The project changed: the simulation starts at rest again	Das Projekt wurde geän
 The project has no circuits fed from the mains	Das Projekt hat keine aus dem Netz gespeisten Stromkreise	Le projet n'a aucun circuit alimenté par le réseau	El proyecto no tiene circuitos alimentados desde la red
 The project name is empty	Der Projektname ist leer	Le nom du projet est vide	El nombre del proyecto está vacío
 The reference drawing {} has no linked file	Die Referenzzeichnung {} hat keine verknüpfte Datei	Le dessin de référence {} n'a pas de fichier lié	El dibujo de referencia {} no tiene archivo vinculado
+The reference point of the plot has no latitude and longitude: the sun cannot be placed	Der Bezugspunkt des Grundstücks hat keine Breite und Länge: Die Sonne lässt sich nicht einordnen	Le point de référence du terrain n'a ni latitude ni longitude : le soleil ne peut pas être situé	El punto de referencia de la parcela no tiene latitud ni longitud: no se puede situar el sol
 The required values are not reached	Die geforderten Werte werden nicht erreicht	Les valeurs requises ne sont pas atteintes	No se alcanzan los valores requeridos
 The required values are reached	Die geforderten Werte werden erreicht	Les valeurs requises sont atteintes	Se alcanzan los valores requeridos
 The ridge (or the slope of a shed roof) runs along z instead of x	Der First (oder die Neigung eines Pultdachs) verläuft entlang z statt x	Le faîtage (ou la pente d'un toit en appentis) suit z au lieu de x	La cumbrera (o la pendiente de una cubierta a un agua) va a lo largo de z en lugar de x

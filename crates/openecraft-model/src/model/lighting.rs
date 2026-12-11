@@ -177,6 +177,47 @@ impl Default for EscapeRoute {
     }
 }
 
+/// How much cloud the sky of a moment has.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Weather {
+    /// No cloud: the sun shines, the sky is brightest around it.
+    #[default]
+    Clear,
+    /// Some cloud: a weaker sun in a brighter sky.
+    PartlyCloudy,
+    /// All cloud: no sun, the sky brightest overhead.
+    Overcast,
+}
+
+/// A moment of a year the daylight of the plot is shown at.
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Moment {
+    /// Month (1 to 12) and day of the month.
+    pub month: u8,
+    pub day: u8,
+    /// Time on the clocks of the place, hours from midnight.
+    pub hour: f32,
+    /// What those clocks are ahead of UTC, hours (summer time counts in); `None`: the
+    /// zone the longitude of the plot lies in.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub zone: Option<f32>,
+    pub sky: Weather,
+}
+
+impl Default for Moment {
+    fn default() -> Self {
+        Moment { month: 3, day: 21, hour: 12.0, zone: None, sky: Weather::Clear }
+    }
+}
+
+impl Moment {
+    pub fn is_default(&self) -> bool {
+        *self == Moment::default()
+    }
+}
+
 /// The daylight of the plot as the lighting calculation is told it.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -188,11 +229,14 @@ pub struct Daylight {
     /// the place, lx; 0: not known. The daylight factor a room asks for follows it.
     #[serde(skip_serializing_if = "is_zero")]
     pub median: f32,
+    /// The moment the rooms are shown at under the sun and the sky of that hour.
+    #[serde(skip_serializing_if = "Moment::is_default")]
+    pub moment: Moment,
 }
 
 impl Default for Daylight {
     fn default() -> Self {
-        Daylight { outside: 10_000.0, median: 0.0 }
+        Daylight { outside: 10_000.0, median: 0.0, moment: Moment::default() }
     }
 }
 

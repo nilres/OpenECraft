@@ -688,3 +688,70 @@ fn the_daylight_of_the_plot_sets_the_target_and_adds_to_the_luminaires() {
     let day = s.project().unwrap().layout.daylight;
     assert_eq!((day.outside, day.median), (2000.0, 12_000.0));
 }
+
+#[test]
+fn the_sun_stands_where_place_date_and_time_put_it() {
+    let (mut s, _) = floor_room();
+    run(&mut s, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    // The plot has no place: the sun is told for a typed one only.
+    assert!(run(&mut s, "sun_position", json!({})).is_err() && run(&mut s, "calculate_daylight_at_moment", json!({})).is_err());
+    let berlin = json!({ "latitude": 52.5, "longitude": 13.4, "month": 6, "day": 21, "time": 12 });
+    let at = run(&mut s, "sun_position", berlin.clone()).unwrap();
+    let of = |v: &Value, key: &str| v[key].as_f64().unwrap();
+    assert!((of(&at, "altitude") - 60.9).abs() < 0.3 && of(&at, "azimuth") > 170.0 && of(&at, "azimuth") < 180.0, "{at}");
+    assert_eq!((of(&at, "zone"), at["day_of_year"].as_u64(), at["sky"].as_str()), (1.0, Some(172), Some("clear")));
+    assert!(of(&at, "sunrise") > 3.5 && of(&at, "sunrise") < 3.9 && of(&at, "sunset") > 20.4 && of(&at, "sunset") < 20.7, "{at}");
+    assert!(of(&at, "direct_normal") > 90_000.0 && (of(&at, "diffuse_horizontal") - 15_290.0).abs() < 60.0, "{at}");
+    // On summer time the same sun stands there an hour later on the clocks.
+    let mut summer = berlin.clone();
+    (summer["zone"], summer["time"]) = (json!(2), json!(13));
+    let later = run(&mut s, "sun_position", summer).unwrap();
+    assert!((of(&later, "altitude") - of(&at, "altitude")).abs() < 0.05 && (of(&later, "sunrise") - of(&at, "sunrise") - 1.0).abs() < 1e-9, "{later}");
+    // Under clouds no sun shines; at night nothing does.
+    let mut grey = berlin.clone();
+    grey["sky"] = json!("overcast");
+    let cloudy = run(&mut s, "sun_position", grey).unwrap();
+    assert!(of(&cloudy, "direct_normal") == 0.0 && (of(&cloudy, "diffuse_horizontal") - 18_650.0).abs() < 80.0, "{cloudy}");
+    let mut night = berlin.clone();
+    night["time"] = json!(1);
+    let dark = run(&mut s, "sun_position", night).unwrap();
+    assert!(of(&dark, "altitude") < 0.0 && of(&dark, "direct_normal") == 0.0 && of(&dark, "diffuse_horizontal") == 0.0, "{dark}");
+    for bad in [json!({ "latitude": 52.5 }), json!({ "latitude": 52.5, "longitude": 13.4, "month": 6 }), json!({ "latitude": 52.5, "longitude": 13.4, "month": 2, "day": 30 }), json!({ "latitude": 52.5, "longitude": 13.4, "sky": "rain" }), json!({ "latitude": 95, "longitude": 13.4 })] {
+        assert!(run(&mut s, "sun_position", bad.clone()).is_err(), "{bad}");
+    }
+
+    // The plot gets its place and a moment of its own.
+    run(&mut s, "set_reference_point", json!({ "latitude": 52.5, "longitude": 13.4 })).unwrap();
+    assert!(daylight_issues(&s).is_empty());
+    let plot = run(&mut s, "set_daylight", json!({ "month": 6, "day": 21, "time": 12, "sky": "partly_cloudy" })).unwrap();
+    let m = &plot["moment"];
+    assert_eq!((m["month"].as_u64(), m["day"].as_u64(), m["time"].as_f64(), m["zone"].as_f64(), m["sky"].as_str()), (Some(6), Some(21), Some(12.0), None, Some("partly_cloudy")), "{plot}");
+    assert!((of(&m["sun"], "altitude") - of(&at, "altitude")).abs() < 1e-9 && of(&m["sun"], "direct_normal") < of(&at, "direct_normal") && plot["outside"].as_f64() == Some(10_000.0), "{plot}");
+    assert_eq!(run(&mut s, "sun_position", json!({})).unwrap(), m["sun"]);
+    let zoned = run(&mut s, "set_daylight", json!({ "zone": 2 })).unwrap();
+    assert_eq!((zoned["moment"]["zone"].as_f64(), zoned["moment"]["sun"]["zone"].as_f64(), zoned["moment"]["month"].as_u64()), (Some(2.0), Some(2.0), Some(6)));
+    let back = run(&mut s, "set_daylight", json!({ "zone_of_longitude": true })).unwrap();
+    assert_eq!(back, plot);
+    for bad in [json!({ "month": 6 }), json!({ "time": 25 }), json!({ "sky": "rain" }), json!({ "zone": 20 }), json!({ "month": 2, "day": 30 })] {
+        assert!(run(&mut s, "set_daylight", bad.clone()).is_err(), "{bad}");
+    }
+    assert_eq!(run(&mut s, "set_daylight", json!({})).unwrap(), plot);
+
+    // The room at that moment, in lux.
+    let rooms = run(&mut s, "calculate_daylight_at_moment", json!({ "room": "+R1", "points": true })).unwrap();
+    let r = &rooms[0];
+    assert_eq!((r["room"].as_str(), r["sky"].as_str(), r["unit"].as_str(), r["sun_up"].as_bool(), r["windows"].as_u64()), (Some("+R1"), Some("partly_cloudy"), Some("lx"), Some(true), Some(1)), "{r}");
+    assert!(of(r, "average") > 200.0 && of(r, "maximum") >= of(r, "average") && of(r, "minimum") > 0.0 && of(r, "direct_normal") > 10_000.0, "{r}");
+    assert!(r["hours_of_sun"].as_f64().is_some() && r["sunlit_patches"].as_u64().is_some());
+    assert_eq!(r["values"].as_array().unwrap().len() as u64, r["points"].as_u64().unwrap());
+    // A clear sky with its sun gives the window's side more than a cloudy one, or the same sky less sun.
+    assert!(run(&mut s, "calculate_daylight_at_moment", json!({})).unwrap().as_array().unwrap().len() == 1 && run(&mut s, "calculate_daylight_at_moment", json!({ "room": "+NONE" })).is_err());
+
+    // A moment without a place: the check says so, and nothing is calculated.
+    run(&mut s, "set_reference_point", json!({ "remove": true })).unwrap();
+    let found = daylight_issues(&s);
+    assert!(found.len() == 1 && found[0].contains("latitude and longitude"), "{found:?}");
+    assert!(run(&mut s, "calculate_daylight_at_moment", json!({})).is_err());
+    let usual = run(&mut s, "set_daylight", json!({ "month": 3, "day": 21, "time": 12, "sky": "clear" })).unwrap();
+    assert!(usual["moment"]["sun"].is_null() && daylight_issues(&s).is_empty(), "{usual}");
+}

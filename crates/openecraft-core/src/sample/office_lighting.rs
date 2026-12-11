@@ -11,11 +11,14 @@
 //! level shows the luminaires. When the mains fail, emergency units keep every second
 //! panel of the office and the downlights of the corridor alight: the office is an open
 //! area, and an escape route leads from it through its door and along the corridor to
-//! the entrance.
+//! the entrance. By day the windows give the offices their daylight factor, and the
+//! plot has a place and a moment – a clear morning in March – at which the sun shines
+//! into the office from the south.
 
 use super::*;
 use crate::lighting::{arrange, emergency, furniture, glare};
-use crate::model::panel::{Opening, SitePlace};
+use crate::model::lighting::Weather;
+use crate::model::panel::{GeoReference, Opening, SitePlace};
 use crate::panel::{self, buildings as bld, EnclosureExt, Face};
 use crate::parts::photometry::{LuminousArea, Photometry};
 
@@ -35,6 +38,11 @@ const WINDOW: (f32, f32) = (2400.0, 1700.0);
 /// where the building stands, lx: the rooms ask for the daylight factor that gives
 /// 300 lx at it, 2.2 %.
 pub(super) const MEDIAN_OUTSIDE: f32 = 13_900.0;
+/// Where the building stands, degrees north and east, and the hour of 21 March its
+/// daylight is shown at.
+pub(super) const LATITUDE: f64 = 52.52;
+pub(super) const LONGITUDE: f64 = 13.405;
+pub(super) const MORNING: f32 = 10.0;
 /// How far in front of the middle of a desk its observer sits, mm.
 pub(super) const SEAT: f32 = 700.0;
 /// Luminous flux of the emergency units, lm: of a panel of the office and of a
@@ -124,6 +132,11 @@ pub(super) fn project() -> Project {
     // offices (the office has one in its side wall too: its walls are 300 mm thick and
     // hide part of the sky), their doors to the corridor, the entrance at the corridor's end.
     prj.layout.daylight.median = MEDIAN_OUTSIDE;
+    // The building stands in Berlin, the windows of the office to the south: on a
+    // clear morning in March the sun shines in.
+    let place = GeoReference { north: 180.0, latitude: Some(LATITUDE), longitude: Some(LONGITUDE), ..GeoReference::default() };
+    panel::plot::set_reference(&mut prj, Some(place)).expect("office lighting");
+    crate::lighting::sun::set_moment(&mut prj, Some([3, 21]), Some(MORNING), None, Some(Weather::Clear)).expect("office lighting");
     let room = |prj: &Project, name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).expect("office lighting");
     let (office, corridor, meeting) = (room(&prj, "+OF1"), room(&prj, "+CO1"), room(&prj, "+MR1"));
     for x in [600.0, 3300.0, 6000.0] {

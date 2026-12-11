@@ -34,6 +34,9 @@ Rien n'est dessiné une seconde fois.
 - **Lumière du jour** : une scène à part, le facteur de lumière du jour : ce qu'un ciel
   couvert donne au plan utile à travers les fenêtres, les luminaires éteints ; et les
   salles avec leurs luminaires et la lumière du jour ensemble.
+- **Soleil et ciel à un moment** : la lumière du jour en lux un jour donné, à une
+  heure et sous un ciel dégagé, partiellement nuageux ou couvert, avec le soleil là où
+  le lieu du terrain le place et les taches de soleil qu'il projette.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -242,6 +245,35 @@ facteur de lumière du jour de l'*Éclairement extérieur* du terrain, 10 000 lx
 ciel couvert sans valeur. Le taux d'éblouissement et les zones de travail restent ceux
 des luminaires seuls et ne sont pas affichés dans cette scène.
 
+*Éclairage › À un moment* affiche les salles de jour à un moment : un jour de l'année,
+une heure et un ciel, en lux sur une échelle à part jusqu'à 50 000 lx. Le soleil se
+trouve là où le lieu et le moment le placent – la latitude, la longitude et le nord du
+point de référence du terrain (*Point de référence*) – et entre par les fenêtres comme
+un faisceau : les taches de soleil sur le sol et les murs sont entourées sur le plan
+et en 3D, et les côtés des ouvertures, les bâtiments et les toits du terrain leur font
+de l'ombre.
+
+- *Éclairage › Moment* définit le mois, le jour, l'heure – un curseur à travers la
+  journée – et le ciel, et indique à quelle hauteur se trouve le soleil, dans quelle
+  direction, et quand il se lève et se couche. Les horloges suivent le fuseau horaire
+  de la longitude ; avec *Saisi*, leur avance sur l'UTC est saisie, heure d'été
+  comprise.
+- Le ciel est dégagé, partiellement nuageux ou couvert : les ciels généraux normalisés
+  CIE 12 et 7 et le ciel couvert normalisé, aussi lumineux que la disponibilité de
+  lumière du jour de l'IES les donne pour la hauteur du soleil. Un ciel dégagé est le
+  plus lumineux autour du soleil.
+- Le verre laisse passer d'autant moins de lumière qu'elle arrive à plat ; le sol et
+  les faces extérieures renvoient ce que le soleil et le ciel leur donnent.
+- *Données d'éclairage* indique pour la salle choisie ce qu'elle a à ce moment et
+  pendant combien d'heures de ce jour le soleil y entre ; la feuille de la salle dans
+  le rapport en porte une note dès que le moment a été défini.
+
+Sans latitude ni longitude, le soleil ne peut pas être situé : la scène reste vide, et
+le contrôle *Lumière du jour* le signale dès que le moment a été défini. Les taches
+sont entourées telles que les fenêtres les projettent : le mobilier de la salle ne les
+coupe pas. La brume d'un lieu, les nuages qui passent et la météo d'une année ne font
+pas partie d'un moment.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -371,6 +403,9 @@ openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
+openecraft-cli sun_position -p office.oec
+openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -410,6 +445,13 @@ de l'éclairement extérieur du terrain, et `calculate_with_daylight` donne les 
 avec leurs luminaires et la lumière du jour ensemble, avec `--outside` pour un autre
 éclairement extérieur.
 
+`set_daylight` avec `--month`, `--day`, `--time`, `--sky` et `--zone` (ou
+`--zone_of_longitude`) définit le moment du terrain. `sun_position` indique où se
+trouve alors le soleil – ou en un lieu, à une date et à une heure indiqués –, avec son
+lever et son coucher, et `calculate_daylight_at_moment` donne les salles en lux sous
+le soleil et le ciel du moment, avec leurs taches de soleil et les heures de soleil de
+ce jour.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -435,3 +477,7 @@ De jour, les fenêtres du bureau – un bandeau dans un mur et une fenêtre dans
 voisin – et de la salle de réunion donnent à la moitié de leurs plans utiles plus que
 les 2,2 % qui font 300 lx pour les 13 900 lx saisis comme médiane de l'éclairement
 extérieur du terrain.
+
+Le bâtiment se trouve à Berlin, les fenêtres du bureau au sud. Le moment du terrain
+est le 21 mars à 10:00 sous un ciel dégagé : le soleil entre dans le bureau et dessine
+ses taches sur le sol, et n'entre pas dans la salle de réunion du côté nord.

@@ -35,6 +35,10 @@ wird ein zweites Mal gezeichnet.
 - **Tageslicht**: eine eigene Szene, der Tageslichtquotient: was ein bedeckter Himmel
   der Nutzebene durch die Fenster gibt, die Leuchten aus; und die Räume mit ihren
   Leuchten und dem Tageslicht zusammen.
+- **Sonne und Himmel zu einem Zeitpunkt**: das Tageslicht in Lux an einem Tag, zu
+  einer Uhrzeit und unter klarem, teilweise bewölktem oder bedecktem Himmel, mit der
+  Sonne dort, wo der Ort des Grundstücks sie hinstellt, und den Sonnenflecken, die sie
+  wirft.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -245,6 +249,34 @@ Tageslichtquotienten von der *Beleuchtungsstärke im Freien* des Grundstücks, 1
 unter bedecktem Himmel ohne Angabe. Die Blendungsbewertung und die Bereiche der
 Sehaufgabe bleiben die der Leuchten allein und werden in dieser Szene nicht gezeigt.
 
+*Beleuchtung › Zu einem Zeitpunkt* zeigt die Räume bei Tag zu einem Zeitpunkt: einem
+Tag des Jahres, einer Uhrzeit und einem Himmel, in Lux auf einer eigenen Skala bis
+50 000 lx. Die Sonne steht dort, wo Ort und Zeitpunkt sie hinstellen – die Breite, die
+Länge und der Norden des Bezugspunkts des Grundstücks (*Bezugspunkt*) –, und scheint
+als Strahl durch die Fenster: Die Sonnenflecken auf Boden und Wänden sind im Plan und
+in 3D umrandet, und die Laibungen der Öffnungen, die Gebäude und die Dächer des
+Grundstücks beschatten sie.
+
+- *Beleuchtung › Zeitpunkt* legt den Monat, den Tag, die Uhrzeit – ein Schieberegler
+  durch den Tag – und den Himmel fest und sagt, wie hoch die Sonne steht, in welcher
+  Richtung und wann sie auf- und untergeht. Die Uhren gehen in der Zeitzone der Länge;
+  mit *Eingegeben* wird eingegeben, was sie der UTC vorausgehen, die Sommerzeit
+  eingerechnet.
+- Der Himmel ist klar, teilweise bewölkt oder bedeckt: die allgemeinen CIE-Normhimmel
+  12 und 7 und der bedeckte Normhimmel, so hell, wie die Tageslichtverfügbarkeit der
+  IES sie für die Sonnenhöhe angibt. Ein klarer Himmel ist um die Sonne am hellsten.
+- Glas lässt umso weniger Licht durch, je flacher es einfällt; der Boden und die
+  Flächen im Freien werfen zurück, was Sonne und Himmel ihnen geben.
+- *Beleuchtungsdaten* sagt für den gewählten Raum, was er zum Zeitpunkt hat und wie
+  viele Stunden dieses Tags die Sonne in ihn scheint; das Blatt des Raums im Bericht
+  hat einen Hinweis dazu, sobald der Zeitpunkt festgelegt wurde.
+
+Ohne Breite und Länge lässt sich die Sonne nicht einordnen: Die Szene bleibt leer, und
+die Prüfung *Tageslicht* sagt es, sobald der Zeitpunkt festgelegt wurde. Die Flecken
+sind so umrandet, wie die Fenster sie werfen: Möbel im Raum schneiden sie nicht. Der
+Dunst eines Orts, ziehende Wolken und das Wetter eines Jahres gehören nicht zu einem
+Zeitpunkt.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -372,6 +404,9 @@ openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
+openecraft-cli sun_position -p office.oec
+openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -411,6 +446,13 @@ Beleuchtungsstärke im Freien des Grundstücks fest, und `calculate_with_dayligh
 liefert die Räume mit ihren Leuchten und dem Tageslicht zusammen, mit `--outside` bei
 einer anderen Beleuchtungsstärke im Freien.
 
+`set_daylight` legt mit `--month`, `--day`, `--time`, `--sky` und `--zone` (oder
+`--zone_of_longitude`) den Zeitpunkt des Grundstücks fest. `sun_position` sagt, wo die
+Sonne dann steht – oder an einem angegebenen Ort, Datum und einer Uhrzeit –, mit
+Sonnenaufgang und Sonnenuntergang, und `calculate_daylight_at_moment` liefert die
+Räume in Lux unter der Sonne und dem Himmel des Zeitpunkts, mit ihren Sonnenflecken
+und den Sonnenstunden dieses Tags.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -437,3 +479,8 @@ Bei Tag geben die Fenster des Büros – ein Band in einer Wand und ein Fenster 
 Wand daneben – und des Besprechungsraums der Hälfte ihrer Nutzebenen mehr als die
 2,2 %, die 300 lx bei den 13 900 lx sind, die als Median der Beleuchtungsstärke im
 Freien des Grundstücks eingetragen sind.
+
+Das Gebäude steht in Berlin, die Fenster des Büros nach Süden. Der Zeitpunkt des
+Grundstücks ist der 21. März um 10:00 unter klarem Himmel: Die Sonne scheint ins Büro
+und zeichnet ihre Flecken auf den Boden, und nicht in den Besprechungsraum auf der
+Nordseite.

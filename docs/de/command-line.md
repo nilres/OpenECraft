@@ -435,7 +435,9 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   mit der übrigen Notbeleuchtung berechnet, `calculate_daylight` den Tageslichtquotienten
   der Räume durch ihre Fenster, deren Glas `set_glazing` festlegt,
   `calculate_with_daylight` die Räume mit ihren Leuchten und dem Tageslicht zusammen bei
-  der Beleuchtungsstärke im Freien, die `set_daylight` festlegt; `report --kind lighting` listet die Räume, und
+  der Beleuchtungsstärke im Freien, die `set_daylight` festlegt,
+  `calculate_daylight_at_moment` die Räume unter der Sonne und dem Himmel des Zeitpunkts,
+  den `set_daylight` festlegt, und `sun_position` sagt, wo die Sonne steht; `report --kind lighting` listet die Räume, und
   `export --format lighting_report_pdf` schreibt eine Seite je Raum mit der Karte;
   `export --format lighting_stf` und `--format lighting_ifc` schreiben die Räume und
   ihre Leuchten für DIALux und Relux ([Beleuchtungsberechnung](features/lighting.md)).

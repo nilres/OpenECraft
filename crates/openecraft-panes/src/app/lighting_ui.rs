@@ -17,8 +17,8 @@ use openecraft_core::lighting::emergency::{self, EscapeRoute, RouteResult};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
-use openecraft_core::lighting::{self, Calculation, RoomLighting, SceneKind, Source};
-use openecraft_core::model::lighting::Daylight;
+use openecraft_core::lighting::{self, sky, sun, Calculation, RoomLighting, SceneKind, Source};
+use openecraft_core::model::lighting::{Daylight, Moment};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::lighting_plan::{self as plan, RoomMap};
@@ -93,6 +93,14 @@ pub struct LightingPanes {
     pub daylight: Results,
     /// The rooms with their luminaires and the daylight together, while the view shows them so.
     pub both: Both,
+    /// The rooms under the sun and the sky of the moment of the plot, while the view
+    /// shows them so.
+    pub moment: Results,
+    /// The moment as the menu of the ribbon has it while a field of it is dragged.
+    moment_edit: Option<Moment>,
+    /// The hours of sun of a room on the day of the moment: the history revision and
+    /// the room they are of.
+    sun_hours: Option<((u64, u64), Option<f64>)>,
     /// The escape routes with their light in emergency operation.
     pub routes: Vec<RouteResult>,
     /// The history revision the results were asked for, and the scene the view showed then.
@@ -111,6 +119,7 @@ impl LightingPanes {
             self.results.poll();
             self.emergency.poll();
             self.daylight.poll();
+            self.moment.poll();
         } else {
             self.calculate(session, ctx, scene);
             self.rev = Some(rev);
@@ -135,6 +144,10 @@ impl LightingPanes {
         let by_day = if matches!(scene, SceneKind::Daylight | SceneKind::WithDaylight) { rooms } else { daylight::rooms(prj) };
         self.daylight.keep(&ids(&by_day));
         self.daylight.update_daylight(Some(&crate::jobs::runner(ctx)), prj, &by_day);
+        // At the moment of the plot only while the view shows the rooms so.
+        let at_moment = if scene == SceneKind::Moment { panel::rooms(&prj.layout) } else { Vec::new() };
+        self.moment.keep(&ids(&at_moment));
+        self.moment.update_moment(Some(&crate::jobs::runner(ctx)), prj, &at_moment);
         self.routes = emergency::routes(prj);
     }
 
@@ -142,6 +155,8 @@ impl LightingPanes {
     pub fn follow_project(&mut self) {
         self.rev = None;
         self.edit = None;
+        self.moment_edit = None;
+        self.sun_hours = None;
         self.field.parts = None;
         self.field.done = None;
     }
@@ -297,14 +312,16 @@ impl LightingPanes {
 
     /// Stops the running calculations, or starts those again that were stopped.
     pub fn toggle_calculation(&mut self) {
-        if self.results.running() + self.emergency.running() + self.daylight.running() > 0 {
+        if self.results.running() + self.emergency.running() + self.daylight.running() + self.moment.running() > 0 {
             self.results.stop();
             self.emergency.stop();
             self.daylight.stop();
+            self.moment.stop();
         } else {
             self.results.restart();
             self.emergency.restart();
             self.daylight.restart();
+            self.moment.restart();
             self.rev = None;
         }
     }
@@ -317,7 +334,7 @@ impl LightingPanes {
 
     /// Every room is calculated or being calculated: none waits for Calculate.
     pub fn calculating(&self) -> bool {
-        !self.results.stopped() && !self.emergency.stopped() && !self.daylight.stopped()
+        !self.results.stopped() && !self.emergency.stopped() && !self.daylight.stopped() && !self.moment.stopped()
     }
 
     /// Another project: nothing of the one before is left.
@@ -351,6 +368,7 @@ fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
         SceneKind::Emergency => st.emergency.get(room),
         SceneKind::Daylight => st.daylight.get(room),
         SceneKind::WithDaylight => st.both.get(room),
+        SceneKind::Moment => st.moment.get(room),
     };
     st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, of(prj.layout.enclosures[ri].id)?))).collect()
 }
@@ -415,6 +433,129 @@ pub fn lighting_level_menu(prj: &Project, view: &mut LightingUi, ui: &mut egui::
             ui.close();
         }
     }
+}
+
+/// The moment the daylight of the plot is shown at, for the menu of the ribbon: the day,
+/// the time of day as a slider, the sky and the time zone, and where the sun stands
+/// then. A field being dragged writes when it is let go. Gives the message of a command
+/// that failed.
+pub fn lighting_moment_menu(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
+    let now = session.prj.layout.daylight.moment;
+    let mut m = st.moment_edit.unwrap_or(now);
+    let longitude = session.prj.layout.plot.reference.as_ref().and_then(|r| r.longitude);
+    ui.set_min_width(280.0);
+    egui::Grid::new("lighting_moment").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        ui.label(tr("Month"));
+        ui.add(egui::DragValue::new(&mut m.month).range(1..=12).clamp_existing_to_range(false).speed(0.05));
+        ui.end_row();
+        m.month = m.month.clamp(1, 12);
+        let days = sun::DAYS[usize::from(m.month) - 1];
+        m.day = m.day.clamp(1, days);
+        ui.label(tr("Day"));
+        ui.add(egui::DragValue::new(&mut m.day).range(1..=days).clamp_existing_to_range(false).speed(0.1));
+        ui.end_row();
+        ui.label(tr("Time"));
+        ui.add(
+            egui::Slider::new(&mut m.hour, 0.0..=24.0)
+                .step_by(0.25)
+                .custom_formatter(|hour, _| sun::clock(hour))
+                .custom_parser(|text| {
+                    let (hours, minutes) = text.trim().split_once(':').unwrap_or((text.trim(), "0"));
+                    Some(hours.trim().parse::<f64>().ok()? + minutes.trim().parse::<f64>().ok()? / 60.0)
+                }),
+        )
+        .on_hover_text(tr("The time on the clocks of the place: drag it through the day"));
+        ui.end_row();
+        ui.label(tr("Sky"));
+        ui.horizontal(|ui| {
+            for (weather, _, name) in sky::WEATHERS {
+                ui.selectable_value(&mut m.sky, weather, tr(name));
+            }
+        });
+        ui.end_row();
+        ui.label(tr("Time zone"));
+        ui.horizontal(|ui| {
+            let mut own = m.zone.is_some();
+            let of_place = longitude.map_or(0.0, sun::zone_of) as f32;
+            if ui.checkbox(&mut own, tr("Typed")).on_hover_text(tr("Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in")).changed() {
+                m.zone = own.then_some(of_place);
+            }
+            match &mut m.zone {
+                Some(zone) => {
+                    field(ui, zone, -12.0..=14.0, 0.05, 2, " h");
+                }
+                None => {
+                    ui.label(RichText::new(tr_fmt!("UTC {} h", format!("{of_place:+}"))).weak());
+                }
+            }
+        });
+        ui.end_row();
+    });
+    ui.separator();
+    // Where the sun stands at the moment as the menu has it.
+    let place = sun::place(&session.prj).map(|p| sun::Place { zone: m.zone.map_or_else(|| sun::zone_of(p.longitude), f64::from), ..p });
+    match place.zip(sun::day_of_year(m.month, m.day)) {
+        Some((place, day)) => {
+            let at = sun::position(&place, day, f64::from(m.hour));
+            if at.altitude > 0.0 {
+                ui.label(tr_fmt!("Sun {}° above the horizon, {}° from north", format!("{:.1}", at.altitude), format!("{:.0}", at.azimuth)));
+            } else {
+                ui.label(tr("The sun is below the horizon"));
+            }
+            match sun::rise_and_set(&place, day) {
+                Some([rise, set]) => ui.label(RichText::new(tr_fmt!("Sunrise {}, sunset {}", sun::clock(rise), sun::clock(set))).weak()),
+                None => ui.label(RichText::new(tr("The sun does not rise or set on this day")).weak()),
+            };
+        }
+        None => {
+            ui.label(RichText::new(tr("The reference point of the plot has no latitude and longitude: the sun cannot be placed")).color(crate::style::warning()));
+        }
+    }
+    if m == now {
+        st.moment_edit = None;
+        return None;
+    }
+    if ui.ctx().egui_is_using_pointer() || ui.ctx().egui_wants_keyboard_input() {
+        st.moment_edit = Some(m);
+        return None;
+    }
+    st.moment_edit = None;
+    let mut args = json!({ "month": m.month, "day": m.day, "time": number(m.hour), "sky": sky::key(m.sky) });
+    match m.zone {
+        Some(zone) => args["zone"] = number(zone),
+        None => args["zone_of_longitude"] = json!(true),
+    }
+    run(session, plugins, "set_daylight", args).err()
+}
+
+/// The daylight of a room at the moment of the plot below its figures, while the view
+/// shows the rooms so: its illuminance under the sun and the sky of that hour, and how
+/// long the sun shines into it on that day.
+fn room_moment(ui: &mut egui::Ui, prj: &Project, shown: Option<Shown>, hours: Option<f64>) {
+    ui.separator();
+    ui.strong(tr("Daylight at the moment"));
+    if sun::place(prj).is_none() {
+        ui.label(RichText::new(tr("The reference point of the plot has no latitude and longitude: the sun cannot be placed")).color(crate::style::warning()));
+        return;
+    }
+    let m = &prj.layout.daylight.moment;
+    let [date, time] = sun::written(m);
+    ui.label(RichText::new(tr_fmt!("{} at {}, {}", date, time, tr(sky::name(m.sky)))).weak());
+    let Some(s) = shown.filter(|s| s.current) else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    let c = &s.result;
+    egui::Grid::new("lighting_room_moment").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        row(ui, tr("Average"), tr_fmt!("{} lx", format!("{:.0}", c.average)));
+        row(ui, tr("On half of the working plane"), tr_fmt!("{} lx", format!("{:.0}", c.median)));
+        row(ui, tr("Smallest"), tr_fmt!("{} lx", format!("{:.0}", c.minimum)));
+        row(ui, tr("Largest"), tr_fmt!("{} lx", format!("{:.0}", c.maximum)));
+        row(ui, tr("Patches of sunlight"), c.sunlit.len().to_string());
+        if let Some(hours) = hours {
+            row(ui, tr("Sun in the room on this day"), tr_fmt!("{} h", format!("{hours:.1}")));
+        }
+    });
 }
 
 /// The data of what is picked in the lighting view. Gives the message of a command that
@@ -783,6 +924,19 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     room_result(ui, &now, st.results.get(id));
     room_emergency(ui, e, st.emergency.get(id));
     room_daylight(ui, &prj.layout.daylight, e, st.daylight.get(id), glass.iter().filter(|p| p.open).count());
+    if st.view.show.scene == SceneKind::Moment {
+        let key = (session.history.rev, id);
+        let hours = match st.sun_hours {
+            Some((of, hours)) if of == key => hours,
+            _ => {
+                let m = &prj.layout.daylight.moment;
+                let hours = sun::hours(prj, ri, m.month, m.day);
+                st.sun_hours = Some((key, hours));
+                hours
+            }
+        };
+        room_moment(ui, prj, st.moment.get(id), hours);
+    }
     ui.separator();
     let (glazing, glaze) = windows_form(ui, &glass, &st.edit);
     ui.separator();

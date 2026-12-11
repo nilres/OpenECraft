@@ -345,6 +345,7 @@ Assign wires: select them in the schematic › Assign to cable.	Leitungen zuweis
 Assignment order from line start	Zuordnungsreihenfolge ab Linienanfang	Ordre d'affectation depuis le début de la ligne	Orden de asignación desde el inicio de la línea
 Assume Windows trackpad (default) pans unknown point-based or fractional-line scrolling; whole-line and page scrolling zoom. Strict treats every unknown source as a mouse wheel.	Windows-Trackpad annehmen (Standard) verschiebt Scrollen mit unbekannter Quelle in Punkten oder Zeilenbruchteilen; ganze Zeilen- und Seitenschritte zoomen. Streng behandelt jede unbekannte Quelle als Mausrad.	Supposer un pavé tactile Windows (par défaut) déplace les défilements inconnus en points ou en fractions de ligne ; les lignes entières et les pages zooment. Strict traite toute source inconnue comme une molette de souris.	Suponer panel táctil de Windows (predeterminado) desplaza los desplazamientos desconocidos en puntos o fracciones de línea; las líneas completas y las páginas hacen zoom. Estricto trata todas las fuentes desconocidas como ruedas de ratón.
 Asynchronous motors on the mains add to the highest short-circuit current (IEC 60909-0)	Asynchronmotoren am Netz erhöhen den größten Kurzschlussstrom (IEC 60909-0)	Les moteurs asynchrones sur le réseau augmentent le courant de court-circuit maximal (CEI 60909-0)	Los motores asíncronos de la red aumentan la corriente de cortocircuito máxima (IEC 60909-0)
+At a moment	Zu einem Zeitpunkt	À un moment	En un momento
 At least 1.1 times the inlet	Mindestens das 1,1-Fache des Eintritts	Au moins 1,1 fois l'entrée	Al menos 1,1 veces la entrada
 At least, mm (0: any)	Mindestens, mm (0: beliebig)	Au moins, mm (0 : quelconque)	Como mínimo, mm (0: cualquiera)
 At most, mm (0: any)	Höchstens, mm (0: beliebig)	Au plus, mm (0 : quelconque)	Como máximo, mm (0: cualquiera)
@@ -829,8 +830,10 @@ DXF imported as page {}: {} drawing elements, {} texts (not imported: {})	DXF al
 Dash-dot	Strichpunkt	Trait mixte	Trazo y punto
 Dashed	Gestrichelt	Pointillé	Discontinuo
 Date format	Datumsformat	Format de date	Formato de fecha
+Day	Tag	Jour	Día
 Day.month.year	Tag.Monat.Jahr	Jour.mois.année	Día.mes.año
 Daylight	Tageslicht	Lumière du jour	Luz diurna
+Daylight at the moment	Tageslicht zum Zeitpunkt	Lumière du jour au moment choisi	Luz diurna en el momento
 Daylight of the plot	Tageslicht des Grundstücks	Lumière du jour du terrain	Luz diurna de la parcela
 Dead	Spannungsfrei	Hors tension	Sin tensión
 Decimal places	Nachkommastellen	Décimales	Decimales
@@ -1649,6 +1652,7 @@ Landscape	Querformat	Paysage	Horizontal
 Language-neutral	Sprachneutral	Neutre quant à la langue	Neutro en idioma
 Large dot	Großer Punkt	Gros point	Punto grande
 Larger texts and buttons for a touch screen at the workbench	Größere Texte und Schaltflächen für einen Touchscreen an der Werkbank	Textes et boutons plus grands pour un écran tactile à l'établi	Textos y botones más grandes para una pantalla táctil en el banco de trabajo
+Largest	Größte	Maximum	Máxima
 Largest mesh	Größte Masche	Plus grande maille	Malla más grande
 Largest rated current of the short-circuit protective device the Icc holds for; 0 = any	Größter Bemessungsstrom der Kurzschlussschutzeinrichtung, für den der Icc gilt; 0 = beliebig	Plus grand courant assigné du dispositif de protection contre les courts-circuits pour lequel l'Icc est valable ; 0 = quelconque	Mayor corriente asignada del dispositivo de protección contra cortocircuitos para la que vale la Icc; 0 = cualquiera
 Last save confirmed by the project server: {}	Letzte vom Projektserver bestätigte Speicherung: {}	Dernier enregistrement confirmé par le serveur de projets : {}	Último guardado confirmado por el servidor de proyectos: {}
@@ -1846,7 +1850,9 @@ Module area	Modulfläche	Surface des modules	Superficie de módulos
 Module part; its size comes from the part	Modulartikel; seine Größe kommt vom Artikel	Article du module ; sa taille vient de l'article	Artículo del módulo; su tamaño viene del artículo
 Module spaces to keep free	Frei zu haltende Teilungseinheiten	Modules à garder libres	Módulos que deben quedar libres
 Modules on top of each other on a table	Module übereinander auf einem Modultisch	Modules superposés sur une table	Módulos uno encima de otro en una mesa
+Moment	Zeitpunkt	Moment	Momento
 Monospace	Festbreitenschrift	Chasse fixe	Monoespaciada
+Month	Monat	Mois	Mes
 Month/day/year	Monat/Tag/Jahr	Mois/jour/année	Mes/día/año
 Most places of the postcode's region are served by {}	Die meisten Orte im Postleitbereich versorgt {}	La plupart des localités de la zone postale sont desservies par {}	La mayoría de las localidades de la zona postal las abastece {}
 Motions	Bewegungen	Mouvements	Movimientos
@@ -2132,6 +2138,7 @@ Observer	Beobachter	Observateur	Observador
 Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum Verteiler: {} %	Dont les câbles d'alimentation jusqu'au tableau : {} %	De ello, los cables de alimentación hasta el cuadro: {} %
 Of the outer diameter, as laid fixed	Vom Außendurchmesser, fest verlegt	Du diamètre extérieur, en pose fixe	Del diámetro exterior, en instalación fija
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vom Außendurchmesser; Rohre werden mit Bögen von anderthalb Durchmessern gebogen	Du diamètre extérieur ; les tuyaux sont coudés avec des coudes d'un diamètre et demi	Del diámetro exterior; las tuberías se curvan con codos de un diámetro y medio
+Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Aus: Die Uhren gehen in der Zeitzone, in der die Länge des Grundstücks liegt. Ein: Was sie der UTC vorausgehen, wird eingegeben, die Sommerzeit eingerechnet	Désactivé : les horloges suivent le fuseau horaire où se trouve la longitude du terrain. Activé : leur avance sur l'UTC est saisie, heure d'été comprise	Desactivado: los relojes van en el huso horario en el que está la longitud de la parcela. Activado: se introduce lo que adelantan al UTC, incluido el horario de verano
 Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
 Offset from one row to the next: downwards for lists, sideways for rows side by side	Versatz von einer Zeile zur nächsten: nach unten für Listen, seitlich für nebeneinanderliegende Zeilen	Décalage d'une ligne à la suivante : vers le bas pour les listes, sur le côté pour des lignes côte à côte	Desplazamiento de una fila a la siguiente: hacia abajo para listas, hacia el lado para filas una junto a otra
@@ -2361,6 +2368,7 @@ Parts store	Artikelstamm	Base d'articles	Base de artículos
 Parts with functions: the device gets the part, its first function is placed.	Artikel mit Funktionen: das Betriebsmittel erhält den Artikel, seine erste Funktion wird platziert.	Articles avec fonctions : l'appareil reçoit l'article, sa première fonction est placée.	Artículos con funciones: el dispositivo recibe el artículo y se coloca su primera función.
 Parts: {}	Artikel: {}	Articles : {}	Artículos: {}
 Paste	Einfügen	Coller	Pegar
+Patches of sunlight	Sonnenflecken	Taches de soleil	Manchas de sol
 Path for cables, tubes or wires over the plate: click the corners, double-click or Enter to finish	Weg für Kabel, Schläuche oder Drähte über der Platte: Eckpunkte klicken, Doppelklick oder Enter zum Abschließen	Chemin pour câbles, tuyaux ou fils au-dessus de la plaque : cliquer les angles, double-clic ou Entrée pour terminer	Ruta para mangueras, tubos o cables sobre la placa: haga clic en las esquinas, doble clic o Intro para terminar
 Path function text	Pfad-Funktionstext	Texte de fonction de chemin	Texto de función de camino
 Path to connection point {}	Pfad zu Anschlusspunkt {}	Chemin vers le point de connexion {}	Ruta al punto de conexión {}
@@ -3078,6 +3086,7 @@ Shows the page as a second page in a window of its own, to move to another monit
 Shows the page in a window of its own with the ribbon, to move to another monitor; edits stay in step with the main window	Zeigt die Seite in einem eigenen Programmfenster mit dem Menüband, das auf einen anderen Monitor verschoben werden kann; Änderungen bleiben mit dem Hauptfenster im Gleichschritt	Affiche la page dans sa propre fenêtre avec le ruban, à déplacer sur un autre écran ; les modifications restent synchronisées avec la fenêtre principale	Muestra la página en su propia ventana con la cinta, para moverla a otro monitor; los cambios siguen sincronizados con la ventana principal
 Shows the properties saved on the project server; you change them here if you may and nobody has locked the project data	Zeigt die auf dem Projektserver gespeicherten Eigenschaften; Sie ändern sie hier, wenn Sie dürfen und niemand die Projektdaten gesperrt hat	Affiche les propriétés enregistrées sur le serveur de projets ; vous les modifiez ici si vous en avez le droit et si personne n'a verrouillé les données du projet	Muestra las propiedades guardadas en el servidor de proyectos; se cambian aquí si tiene permiso y nadie ha bloqueado los datos del proyecto
 Shows the room in the lighting view	Zeigt den Raum in der Beleuchtungsansicht	Affiche la salle dans la vue d'éclairage	Muestra la sala en la vista de iluminación
+Shows the rooms by day at the moment of the plot, the luminaires off: the illuminance on their working planes under the sun where it stands then and the sky of that hour, with the patches of sunlight on floors and walls	Zeigt die Räume bei Tag zum Zeitpunkt des Grundstücks, die Leuchten aus: die Beleuchtungsstärke auf ihren Nutzebenen unter der Sonne, wo sie dann steht, und dem Himmel dieser Stunde, mit den Sonnenflecken auf Böden und Wänden	Montre les salles de jour au moment du terrain, les luminaires éteints : l'éclairement sur leurs plans utiles sous le soleil là où il se trouve alors et le ciel de cette heure, avec les taches de soleil sur les sols et les murs	Muestra las salas de día en el momento de la parcela, las luminarias apagadas: la iluminancia en sus planos de trabajo bajo el sol donde está entonces y el cielo de esa hora, con las manchas de sol en suelos y paredes
 Shows the rooms by day, the luminaires off: the daylight factor on their working planes, the share in percent of the light under an overcast sky that comes in through the windows	Zeigt die Räume bei Tag, die Leuchten aus: den Tageslichtquotienten auf ihren Nutzebenen, den Anteil in Prozent des Lichts unter bedecktem Himmel, der durch die Fenster hereinkommt	Affiche les salles de jour, les luminaires éteints : le facteur de lumière du jour sur leurs plans utiles, la part en pourcentage de la lumière sous un ciel couvert qui entre par les fenêtres	Muestra las salas de día, con las luminarias apagadas: el factor de luz diurna en sus planos de trabajo, la parte en porcentaje de la luz bajo un cielo cubierto que entra por las ventanas
 Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours	Zeigt die Räume in 3D mit der Beleuchtungsstärke ihrer Decken, Wände und Böden als Farben	Affiche les salles en 3D avec l'éclairement de leurs plafonds, murs et sols en couleurs	Muestra las salas en 3D con la iluminancia de sus techos, paredes y suelos como colores
 Shows the rooms in emergency operation: the light on their floors straight from the luminaires that shine then, on a scale of its own	Zeigt die Räume im Notbetrieb: das Licht auf ihren Böden direkt von den Leuchten, die dann leuchten, auf einer eigenen Skala	Affiche les salles en fonctionnement de secours : la lumière sur leurs sols directement des luminaires alors allumés, sur une échelle propre	Muestra las salas en funcionamiento de emergencia: la luz sobre sus suelos directamente de las luminarias que lucen entonces, en una escala propia
@@ -3116,6 +3125,7 @@ Size {} × {} mm	Größe {} × {} mm	Taille {} × {} mm	Tamaño {} × {} mm
 Sizes at the scale of the page, {}	Größen im Maßstab der Seite, {}	Tailles à l'échelle de la page, {}	Tamaños a la escala de la página, {}
 Skip	Überspringen	Ignorer	Omitir
 Skip this version	Diese Version überspringen	Ignorer cette version	Omitir esta versión
+Sky	Himmel	Ciel	Cielo
 Slot	Schlitz	Fente	Ranura
 Slot depth	Einschlitztiefe	Profondeur de saignée	Profundidad de roza
 Slots	Steckplätze	Emplacements	Slots
@@ -3217,6 +3227,9 @@ Subprojects	Teilprojekte	Sous-projets	Subproyectos
 Subsystem {}	Teilsystem {}	Sous-système {}	Subsistema {}
 Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
 Sums the column in a row below the last row of the report	Summiert die Spalte in einer Zeile unter der letzten Zeile der Auswertung	Additionne la colonne dans une ligne sous la dernière ligne du rapport	Suma la columna en una fila bajo la última fila del informe
+Sun in the room on this day	Sonne im Raum an diesem Tag	Soleil dans la salle ce jour-là	Sol en la sala este día
+Sun {}° above the horizon, {}° from north	Sonne {}° über dem Horizont, {}° von Norden	Soleil à {}° au-dessus de l'horizon, à {}° du nord	Sol a {}° sobre el horizonte, a {}° del norte
+Sunrise {}, sunset {}	Sonnenaufgang {}, Sonnenuntergang {}	Lever du soleil {}, coucher du soleil {}	Salida del sol {}, puesta del sol {}
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
 Surge protection	Überspannungsschutz	Protection contre les surtensions	Protección contra sobretensiones
 Surroundings	Umgebungsbereich	Zone environnante	Área circundante
@@ -3329,6 +3342,7 @@ The copy is created from the state saved on the project server. Changes other us
 The crossed wires get free cores of the cable in order	Die gekreuzten Verbindungen erhalten der Reihe nach freie Adern des Kabels	Les fils croisés reçoivent dans l'ordre les conducteurs libres du câble	Los cables cruzados reciben en orden los conductores libres de la manguera
 The current page belongs to option {}.	Die aktuelle Seite gehört zur Option {}.	La page actuelle appartient à l'option {}.	La página actual pertenece a la opción {}.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Der dunkelste Punkt an den Rändern des Streifens, der halb so breit ist wie der Weg: die Hälfte dessen, was die Mittellinie fordert	Le point le plus sombre sur les bords de la bande moitié moins large que le chemin : la moitié de ce que demande l'axe	El punto más oscuro en los bordes de la banda con la mitad del ancho de la ruta: la mitad de lo que exige el eje
+The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	Der Tag, die Uhrzeit und der Himmel, zu denen das Tageslicht zu einem Zeitpunkt gezeigt wird, und wo die Sonne dann steht	Le jour, l'heure et le ciel auxquels la lumière du jour à un moment est montrée, et où se trouve alors le soleil	El día, la hora y el cielo con los que se muestra la luz diurna en un momento, y dónde está entonces el sol
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	Der Tageslichtquotient, den die Hälfte der Nutzebene unter bedecktem Himmel erreichen muss; 0: der der Nutzung	Le facteur de lumière du jour que la moitié du plan utile doit atteindre sous un ciel couvert ; 0 : celui de l'usage	El factor de luz diurna que la mitad del plano de trabajo debe alcanzar bajo un cielo cubierto; 0: el del uso
 The descriptions of the location identifiers of the rooms (structure management or the properties of the room)	Die Beschreibungen der Ortskennzeichen der Räume (Strukturkennzeichenverwaltung oder Eigenschaften des Raums)	Les descriptions des repères d'emplacement des pièces (gestion des structures ou propriétés de la pièce)	Las descripciones de los identificadores de ubicación de las salas (gestión de estructuras o propiedades de la sala)
 The device box whose device this point is a connection of; placed on a box, the point takes its device	Die Gerätebox, deren Betriebsmittel dieser Punkt als Anschluss gehört; auf eine Box gesetzt, übernimmt der Punkt ihr Betriebsmittel	La boîte d'appareil dont l'appareil a ce point comme connexion ; placé sur une boîte, le point prend son appareil	La caja de dispositivo de cuyo dispositivo este punto es una conexión; colocado en una caja, el punto toma su dispositivo
@@ -3523,12 +3537,15 @@ The state of the save shows in the status bar and in the Project server pane: sa
 The states of the devices and the values at the probes over the time of the simulation	Die Zustände der Betriebsmittel und die Werte an den Messpunkten über die Zeit der Simulation	Les états des appareils et les valeurs aux points de mesure au cours du temps de la simulation	Los estados de los dispositivos y los valores en los puntos de medida a lo largo del tiempo de la simulación
 The status bar counts the coordinates in steps of the grid instead of mm	Die Statusleiste zählt die Koordinaten in Rasterschritten statt in mm	La barre d'état compte les coordonnées en pas de grille au lieu de mm	La barra de estado cuenta las coordenadas en pasos de rejilla en lugar de mm
 The step of the arrow keys that move the selection: the grid size or a step of its own	Der Schritt der Pfeiltasten, die die Auswahl verschieben: die Rastergröße oder ein eigener	Le pas des touches fléchées qui déplacent la sélection : la taille de la grille ou un pas propre	El paso de las teclas de flecha que mueven la selección: el tamaño de la rejilla o un paso propio
+The sun does not rise or set on this day	Die Sonne geht an diesem Tag nicht auf oder unter	Le soleil ne se lève ni ne se couche ce jour-là	El sol no sale ni se pone este día
+The sun is below the horizon	Die Sonne steht unter dem Horizont	Le soleil est sous l'horizon	El sol está bajo el horizonte
 The symbol is no longer in the library	Das Symbol ist nicht mehr in der Bibliothek	Le symbole n'est plus dans la bibliothèque	El símbolo ya no está en la biblioteca
 The symbol is placed in the project	Das Symbol wird im Projekt verwendet	Le symbole est utilisé dans le projet	El símbolo se usa en el proyecto
 The system does not tell where the windows are: copy the page with its right-click menu › Copy to project.	Das System gibt nicht an, wo die Fenster liegen: Kopieren Sie die Seite über ihr Kontextmenü › In Projekt kopieren.	Le système n'indique pas où se trouvent les fenêtres : copiez la page par son menu contextuel › Copier dans le projet.	El sistema no indica dónde están las ventanas: copie la página con su menú contextual › Copiar al proyecto.
 The target languages changed meanwhile	Die Zielsprachen wurden inzwischen geändert	Les langues cibles ont changé entre-temps	Los idiomas de destino cambiaron entretanto
 The terminal parts name no end brackets or end plates (tech data End bracket, End plate).	Die Klemmenartikel nennen keine Endhalter oder Abschlussdeckel (technische Daten End bracket, End plate).	Les articles de bornes n'indiquent ni butées d'arrêt ni flasques d'extrémité (données techniques End bracket, End plate).	Los artículos de bornas no indican soportes finales ni tapas finales (datos técnicos End bracket, End plate).
 The text has an error: correct it on the Text tab to edit its elements.	Der Text enthält einen Fehler: Korrigieren Sie ihn auf der Registerkarte Text, um seine Elemente zu bearbeiten.	Le texte contient une erreur : corrigez-la dans l'onglet Texte pour modifier ses éléments.	El texto tiene un error: corríjalo en la pestaña Texto para editar sus elementos.
+The time on the clocks of the place: drag it through the day	Die Uhrzeit auf den Uhren des Orts: durch den Tag ziehen	L'heure aux horloges du lieu : faites-la glisser à travers la journée	La hora en los relojes del lugar: arrástrela a lo largo del día
 The timing diagram follows this value now	Das Zeitdiagramm verfolgt jetzt diesen Wert	Le chronogramme suit maintenant cette valeur	El cronograma sigue ahora este valor
 The town suggests {}	Der Ort deutet auf {}	La ville suggère {}	La localidad sugiere {}
 The tutorial goes on with terminals, PLC, the panel layout, revisions and automation.	Das Tutorial geht weiter mit Klemmen, SPS, Aufbau, Revisionen und Automatisierung.	Le tutoriel continue avec les bornes, l'API, l'implantation, les révisions et l'automatisation.	El tutorial continúa con bornes, PLC, el montaje, las revisiones y la automatización.
@@ -3572,6 +3589,7 @@ Tick the rows to import	Hake die Zeilen an, die importiert werden sollen	Cochez 
 Tilt	Neigung	Inclinaison	Inclinación
 Time for the way	Zeit für den Weg	Temps de la course	Tiempo del recorrido
 Time span	Zeitspanne	Période	Intervalo de tiempo
+Time zone	Zeitzone	Fuseau horaire	Huso horario
 Time: {} s	Zeit: {} s	Temps : {} s	Tiempo: {} s
 Timing diagram	Zeitdiagramm	Chronogramme	Cronograma
 Timing diagram (SVG)	Zeitdiagramm (SVG)	Chronogramme (SVG)	Cronograma (SVG)
@@ -3619,10 +3637,12 @@ Type a command by its name or a short alias (l line, rec rectangle, sa save) in 
 Type a command of the editor or of a plugin by its name or a short alias (l line, rec rectangle, sa save) in the status bar and press Enter	Befehl des Editors oder eines Plugins mit seinem Namen oder einem Kürzel (l Linie, rec Rechteck, sa Speichern) in der Statusleiste eingeben und Enter drücken	Saisir dans la barre d'état une commande de l'éditeur ou d'un plugin par son nom ou un alias court (l ligne, rec rectangle, sa enregistrer) puis Entrée	Escriba en la barra de estado un comando del editor o de un plugin por su nombre o un alias corto (l línea, rec rectángulo, sa guardar) y pulse Intro
 Type a point	Punkt eingeben	Saisir un point	Introducir un punto
 Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Punkt eingeben und Enter drücken: x y in mm vom Basispunkt, @dx dy relativ zum letzten Punkt, @Länge<Winkel (Grad) oder !x y auf der Seite; wirkt wie ein Klick des aktuellen Werkzeugs	Saisir un point puis Entrée : x y en mm depuis le point de base, @dx dy relatif au dernier point, @longueur<angle (degrés) ou !x y sur la page ; agit comme un clic de l'outil courant	Escriba un punto y pulse Intro: x y en mm desde el punto base, @dx dy relativo al último punto, @longitud<ángulo (grados) o !x y en la página; actúa como un clic de la herramienta actual
+Typed	Eingegeben	Saisi	Introducido
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWc	U {} / {} / {} V, I {} A, {} kWp
 UGR at most {}	UGR höchstens {}	UGR au plus {}	UGR como máximo {}
 UGR {}, at most {}	UGR {}, höchstens {}	UGR {}, au plus {}	UGR {}, como máximo {}
 UI scale	Skalierung der Oberfläche	Échelle de l'interface	Escala de la interfaz
+UTC {} h	UTC {} h	UTC {} h	UTC {} h
 Unchanged	Unverändert	Inchangé	Sin cambios
 Understood	Verstanden	Compris	Entendido
 Undo brings it back.	Rückgängig holt es zurück.	Annuler le rétablit.	Deshacer lo recupera.
@@ -4024,6 +4044,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} already exists on the project server.	{} gibt es auf dem Projektserver schon.	{} existe déjà sur le serveur de projets.	{} ya existe en el servidor de proyectos.
 {} are not project files: drop a project file (.oec, .oecz) to open one, a folder opens with File › Open	{} sind keine Projektdateien: Ziehen Sie eine Projektdatei (.oec, .oecz) hierher, um sie zu öffnen; einen Ordner öffnet Datei › Öffnen	{} ne sont pas des fichiers de projet : déposez un fichier de projet (.oec, .oecz) pour en ouvrir un ; un dossier s'ouvre avec Fichier › Ouvrir	{} no son archivos de proyecto: suelte un archivo de proyecto (.oec, .oecz) para abrir uno; una carpeta se abre con Archivo › Abrir
 {} are not projects: drop a project file or folder to open one	{} sind keine Projekte: Ziehen Sie eine Projektdatei oder einen Projektordner hierher, um das Projekt zu öffnen	{} ne sont pas des projets : déposez un fichier ou un dossier de projet pour en ouvrir un	{} no son proyectos: suelte un archivo o una carpeta de proyecto para abrir uno
+{} at {}, {}	{} um {}, {}	{} à {}, {}	{} a las {}, {}
 {} attached to {}	{} an {} angereiht	{} juxtaposée à {}	{} alineada con {}
 {} belongs to a split project, a folder of files. Choose that folder to open the project; the browser asks to read its files.	{} gehört zu einem geteilten Projekt, einem Ordner mit Dateien. Wählen Sie diesen Ordner, um das Projekt zu öffnen; der Browser fragt, ob er seine Dateien lesen darf.	{} appartient à un projet fractionné, un dossier de fichiers. Choisissez ce dossier pour ouvrir le projet ; le navigateur demande l'autorisation de lire ses fichiers.	{} pertenece a un proyecto dividido, una carpeta de archivos. Elija esa carpeta para abrir el proyecto; el navegador pide permiso para leer sus archivos.
 {} bundles, {} branch points	{} Bündel, {} Abzweigpunkte	{} faisceaux, {} points de dérivation	{} haces, {} puntos de derivación
@@ -4094,6 +4115,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} function texts copied	{} Funktionstexte kopiert	{} textes de fonction copiés	{} textos de función copiados
 {} generated pages in the project (changes on them are replaced)	{} erzeugte Seiten im Projekt (Änderungen darauf werden ersetzt)	{} pages générées dans le projet (leurs modifications sont remplacées)	{} páginas generadas en el proyecto (sus cambios se reemplazan)
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
+{} h	{} h	{} h	{} h
 {} has no function with a symbol; assign it to a device in its properties	{} hat keine Funktion mit Symbol; einem Gerät in dessen Eigenschaften zuweisen	{} n'a pas de fonction avec symbole ; affectez-le à un appareil dans ses propriétés	{} no tiene ninguna función con símbolo; asígnelo a un dispositivo en sus propiedades
 {} has no page to copy the objects onto.	{} hat keine Seite, auf die die Objekte kopiert werden können.	{} n'a aucune page sur laquelle copier les objets.	{} no tiene ninguna página en la que copiar los objetos.
 {} has tripped at {} A	{} hat bei {} A ausgelöst	{} a déclenché à {} A	{} ha disparado a {} A

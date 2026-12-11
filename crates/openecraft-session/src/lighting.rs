@@ -3,8 +3,9 @@
 //! a room is being calculated again, its result of before stays to be shown, and then the
 //! results the calculation gives out round by round: the map refines on screen. The rooms
 //! in emergency operation are results of their own ([`Results::update_emergency`]), so are
-//! those by day ([`Results::update_daylight`]); the luminaires and the daylight together
-//! are the sum of two of them ([`Both`]). No UI code.
+//! those by day ([`Results::update_daylight`]) and those at the moment of the plot
+//! ([`Results::update_moment`]); the luminaires and the daylight together are the sum
+//! of two of them ([`Both`]). No UI code.
 
 use openecraft_core::lighting::scene::Scene;
 use openecraft_core::lighting::{self, Calculation};
@@ -67,10 +68,26 @@ impl Results {
         self.update_with(runner, prj, rooms, lighting::scene::daylight);
     }
 
+    /// [`Results::update`] for the rooms under the sun and the sky of the moment of the
+    /// plot: lux, results of their own too. A plot without a place has none.
+    pub fn update_moment(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize]) {
+        self.update_with(runner, prj, rooms, lighting::scene::moment);
+    }
+
     fn update_with(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize], scene_of: fn(&Project, usize) -> Option<Scene>) {
         self.take();
         for &ri in rooms {
-            let Some(scene) = scene_of(prj, ri) else { continue };
+            let Some(scene) = scene_of(prj, ri) else {
+                // No scene of the room any more (a plot without a place has no moment):
+                // what was found of it is of no state it has.
+                if let Some(id) = prj.layout.enclosures.get(ri).map(|e| e.id) {
+                    self.jobs.cancel(&id);
+                    self.running.remove(&id);
+                    self.done.remove(&id);
+                    self.keys.remove(&id);
+                }
+                continue;
+            };
             let (id, key) = (prj.layout.enclosures[ri].id, scene.key());
             self.keys.insert(id, key);
             let done = self.done.get(&id).is_some_and(|d| d.key == key && d.finished);

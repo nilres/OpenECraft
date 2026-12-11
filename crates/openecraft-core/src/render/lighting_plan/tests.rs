@@ -401,3 +401,37 @@ fn the_map_of_the_daylight_is_in_percent() {
     let bands: Vec<[u8; 3]> = coloured(&rec).iter().filter_map(|(ink, _)| if let Ink::Color(rgb) = ink { Some(*rgb) } else { None }).collect();
     assert!(bands.contains(&isolines::colour_in(SceneKind::Daylight, c.maximum - 0.01)) && bands.contains(&isolines::colour_in(SceneKind::Daylight, c.minimum + 0.01)), "{bands:?}");
 }
+
+#[test]
+fn the_map_of_a_moment_is_lux_with_the_patches_of_sunlight() {
+    use crate::lighting::sun;
+    use crate::model::panel::GeoReference;
+    let (mut prj, ri, _) = project();
+    panel::add_opening(&mut prj, ri, panel::Opening::Window, panel::Face::Wall(0), None, Some((2400.0, 1400.0)), None).unwrap();
+    // The window looks south or north: with north turned the sun of a noon in March shines in.
+    let shines_in = [0.0, 180.0].into_iter().find_map(|north| {
+        panel::plot::set_reference(&mut prj, Some(GeoReference { north, latitude: Some(50.0), longitude: Some(8.0), ..GeoReference::default() })).unwrap();
+        sun::set_moment(&mut prj, Some([3, 21]), Some(12.5), None, None).unwrap();
+        lighting::daylight::calculate_at_moment(&prj, ri).filter(|c| !c.sunlit.is_empty())
+    });
+    let c = shines_in.expect("the sun shines in from one side");
+    assert!(c.kind == SceneKind::Moment && c.maximum > 5000.0, "{} lx", c.maximum);
+    let said = with_lang(Lang::En, || summary(&c));
+    assert!(said.starts_with("Daylight ") && said.contains(" lx with sun, ") && said.ends_with(" lx at the darkest point"), "{said}");
+    // The outline of each patch is drawn in the colour of the sun, the map on the scale of the moment.
+    let mut rec = Rec::default();
+    draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &c, current: true }], &plan(&prj, &[ri]), Show { scene: SceneKind::Moment, ..Show::default() }, None);
+    let sun_lines = rec.lines.iter().filter(|l| l.2 == Ink::Color(SUN)).count();
+    assert_eq!(sun_lines, c.sunlit.iter().map(Vec::len).sum::<usize>());
+    let bands: Vec<[u8; 3]> = coloured(&rec).iter().filter_map(|(ink, _)| if let Ink::Color(rgb) = ink { Some(*rgb) } else { None }).collect();
+    assert!(bands.contains(&isolines::colour_in(SceneKind::Moment, c.maximum - 0.01)), "{bands:?}");
+    let mut rec = Rec::default();
+    legend(&mut rec, p(0.0, 0.0), 4.0, SceneKind::Moment);
+    let texts: Vec<String> = rec.texts.into_iter().map(|(_, t, _)| t).collect();
+    assert!(texts.contains(&"lx".to_string()) && isolines::MOMENT.iter().all(|l| texts.contains(&limit(*l))), "{texts:?}");
+    // Under clouds there is no sun and no patch.
+    sun::set_moment(&mut prj, None, None, None, Some(crate::model::lighting::Weather::Overcast)).unwrap();
+    let grey = lighting::daylight::calculate_at_moment(&prj, ri).unwrap();
+    let said = with_lang(Lang::En, || summary(&grey));
+    assert!(grey.sunlit.is_empty() && grey.maximum < c.maximum && !said.contains("with sun"), "{said}");
+}

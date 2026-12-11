@@ -9,8 +9,8 @@
 //! **What a line of sight ends at** ([`Outside::beyond`]) once it has left a window: a
 //! face, the sky, or the ground. The light of a face is worked out once, at its middle:
 //! the sky it sees, the ground below and the faces opposite, those as if nothing shaded
-//! them. The ground is a map of cells of [`CELL`] around the room ([`REACH`]), each with
-//! the sky the buildings leave it; further out and without buildings it is the open
+//! them; at a moment the sun where it reaches that middle. The ground is a map of cells of [`CELL`] around the room ([`REACH`]), each with
+//! the sky the buildings leave it and the sun where it reaches it; further out and without buildings it is the open
 //! ground of [`super::daylight::GROUND`].
 
 use super::daylight::{self, Sky, GROUND};
@@ -77,6 +77,8 @@ struct Ground {
     count: [usize; 2],
     /// What each cell sends back, as [`Sky::radiance`]; none: open ground everywhere.
     cells: Vec<f64>,
+    /// What open ground sends back.
+    open: f64,
 }
 
 impl Ground {
@@ -84,7 +86,7 @@ impl Ground {
     fn at(&self, q: V2) -> f64 {
         let cell = [0, 1].map(|k| ((q[k] - self.origin[k]) / CELL).floor());
         if self.cells.is_empty() || cell[0] < 0.0 || cell[1] < 0.0 || cell[0] >= self.count[0] as f64 || cell[1] >= self.count[1] as f64 {
-            return GROUND * 100.0;
+            return self.open;
         }
         self.cells[cell[1] as usize * self.count[0] + cell[0] as usize]
     }
@@ -96,7 +98,7 @@ impl Ground {
                 let far = (from[2] - level) / -dir[2];
                 self.at([from[0] + dir[0] * far, from[1] + dir[1] * far])
             }
-            _ => GROUND * 100.0,
+            _ => self.open,
         }
     }
 }
@@ -115,6 +117,11 @@ pub struct Outside<'a> {
 /// The nearest of the faces `among` that the line from `from` along `dir` meets.
 fn nearest(shades: &[Shade], among: impl Iterator<Item = usize>, from: V3, dir: V3) -> Option<usize> {
     among.filter_map(|i| shades[i].met(from, dir).map(|far| (i, far))).min_by(|a, b| a.1.total_cmp(&b.1)).map(|(i, _)| i)
+}
+
+/// One of the faces stands on the line from `from` along `dir`.
+pub fn shaded(shades: &[Shade], from: V3, dir: V3) -> bool {
+    shades.iter().any(|s| s.met(from, dir).is_some())
 }
 
 impl<'a> Outside<'a> {
@@ -137,7 +144,14 @@ impl<'a> Outside<'a> {
                 s.reflectance * light
             })
             .collect();
-        let mut ground = Ground { level: scene.ground, origin: [0.0; 2], count: [0; 2], cells: Vec::new() };
+        // The same with the sun on them, which those that look at them see.
+        let sunlit: Vec<f64> = shades.iter().zip(&open).map(|(s, light)| light + s.reflectance * daylight::sun_on(sky, s.normal)).collect();
+        // The sun where it reaches a place: its light on a plane that faces `normal`.
+        let sun = |from: V3, normal: V3| match sky.sun() {
+            Some((towards, _)) if !shaded(shades, from, towards) => daylight::sun_on(sky, normal),
+            _ => 0.0,
+        };
+        let mut ground = Ground { level: scene.ground, origin: [0.0; 2], count: [0; 2], cells: Vec::new(), open: sky.ground() };
         if let (Some(level), false) = (scene.ground, shades.is_empty()) {
             let (mut lo, mut hi) = ([f64::INFINITY; 2], [f64::NEG_INFINITY; 2]);
             for q in &scene.outline {
@@ -151,10 +165,10 @@ impl<'a> Outside<'a> {
                 let at = [origin[0] + ((i % across) as f64 + 0.5) * CELL, origin[1] + ((i / across) as f64 + 0.5) * CELL, level + TOUCH];
                 let (mut got, mut free) = (0.0, 0.0);
                 dome([0.0, 0.0, 1.0], GROUND_BANDS, |d, share| {
-                    free += share * sky.radiance(d[2]);
-                    got += share * nearest(shades, all.iter().copied(), at, d).map_or_else(|| sky.radiance(d[2]), |j| open[j]);
+                    free += share * sky.radiance(d);
+                    got += share * nearest(shades, all.iter().copied(), at, d).map_or_else(|| sky.radiance(d), |j| sunlit[j]);
                 });
-                GROUND * 100.0 * got / free
+                GROUND * (sun(at, [0.0, 0.0, 1.0]) + if free > 0.0 { sky.diffuse() * got / free } else { 0.0 })
             });
         }
         // The light of a face at its middle: the sky, the ground and the faces it sees.
@@ -164,14 +178,14 @@ impl<'a> Outside<'a> {
             let at = [0, 1, 2].map(|k| middle[k] + s.normal[k] * 10.0 * TOUCH);
             let (mut got, mut free) = (0.0, 0.0);
             dome(s.normal, FACE_BANDS, |d, share| {
-                free += share * sky.radiance(d[2]);
+                free += share * sky.radiance(d);
                 got += share * match nearest(shades, all.iter().copied(), at, d) {
-                    Some(j) => open[j],
-                    None if d[2] > 0.0 => sky.radiance(d[2]),
+                    Some(j) => sunlit[j],
+                    None if d[2] > 0.0 => sky.radiance(d),
                     None => ground.toward(at, d),
                 };
             });
-            if free > 0.0 { open[i] * got / free } else { 0.0 }
+            s.reflectance * sun(at, s.normal) + if free > 0.0 { open[i] * got / free } else { 0.0 }
         });
         // A face can be met through a window that it lies in front of and that lies in
         // front of it: the wall around a window is neither.
@@ -200,7 +214,7 @@ impl<'a> Outside<'a> {
     pub fn beyond(&self, from: V3, dir: V3) -> (Seen, f64) {
         match nearest(&self.scene.outside, self.seen.iter().copied(), from, dir) {
             Some(i) => (Seen::Face(i), self.faces[i]),
-            None if dir[2] > 0.0 => (Seen::Sky, self.sky.radiance(dir[2])),
+            None if dir[2] > 0.0 => (Seen::Sky, self.sky.radiance(dir)),
             None => (Seen::Ground, self.ground.toward(from, dir)),
         }
     }

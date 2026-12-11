@@ -35,6 +35,9 @@ dibuja por segunda vez.
 - **Luz diurna**: una escena propia, el factor de luz diurna: lo que un cielo cubierto
   da al plano de trabajo a través de las ventanas, con las luminarias apagadas; y las
   salas con sus luminarias y la luz diurna juntas.
+- **Sol y cielo en un momento**: la luz diurna en lux un día, a una hora y bajo un
+  cielo despejado, parcialmente nublado o cubierto, con el sol donde lo sitúa el lugar
+  de la parcela y las manchas de sol que proyecta.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -237,6 +240,33 @@ la *Iluminancia exterior* de la parcela, 10 000 lx bajo un cielo cubierto sin va
 índice de deslumbramiento y las áreas de tarea siguen siendo los de las luminarias
 solas y no se muestran en esta escena.
 
+*Iluminación › En un momento* muestra las salas de día en un momento: un día del año,
+una hora y un cielo, en lux en una escala propia hasta 50 000 lx. El sol está donde lo
+sitúan el lugar y el momento – la latitud, la longitud y el norte del punto de
+referencia de la parcela (*Punto de referencia*) – y entra por las ventanas como un
+haz: las manchas de sol en el suelo y las paredes se contornean en el plano y en 3D, y
+los lados de las aberturas, los edificios y los tejados de la parcela les dan sombra.
+
+- *Iluminación › Momento* define el mes, el día, la hora – un deslizador a lo largo del
+  día – y el cielo, y dice a qué altura está el sol, en qué dirección y cuándo sale y
+  se pone. Los relojes van en el huso horario de la longitud; con *Introducido* se
+  introduce lo que adelantan al UTC, incluido el horario de verano.
+- El cielo es despejado, parcialmente nublado o cubierto: los cielos generales
+  normalizados CIE 12 y 7 y el cielo cubierto normalizado, tan luminosos como los da
+  la disponibilidad de luz diurna de la IES para la altura del sol. Un cielo despejado
+  es más luminoso alrededor del sol.
+- El vidrio deja pasar menos luz cuanto más rasante llega; el suelo y las caras
+  exteriores devuelven lo que el sol y el cielo les dan.
+- *Datos de iluminación* dice de la sala elegida lo que tiene en ese momento y durante
+  cuántas horas de ese día entra el sol en ella; la hoja de la sala en el informe
+  lleva una nota de ello en cuanto se ha definido el momento.
+
+Sin latitud ni longitud no se puede situar el sol: la escena queda vacía, y la
+comprobación *Luz diurna* lo dice en cuanto se ha definido el momento. Las manchas se
+contornean tal como las proyectan las ventanas: el mobiliario de la sala no las
+recorta. La bruma de un lugar, las nubes que pasan y el tiempo de un año no forman
+parte de un momento.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -364,6 +394,9 @@ openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
 openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --outside 8000 --median 13900
 openecraft-cli calculate_with_daylight -p office.oec --room +MR1
+openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
+openecraft-cli sun_position -p office.oec
+openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -402,6 +435,12 @@ la sala exige, la suciedad de su vidrio y el grosor de sus paredes exteriores.
 de la parcela, y `calculate_with_daylight` da las salas con sus luminarias y la luz
 diurna juntas, con `--outside` con otra iluminancia exterior.
 
+`set_daylight` con `--month`, `--day`, `--time`, `--sky` y `--zone` (o
+`--zone_of_longitude`) define el momento de la parcela. `sun_position` dice dónde está
+entonces el sol – o en un lugar, una fecha y una hora indicados –, con su salida y su
+puesta, y `calculate_daylight_at_moment` da las salas en lux bajo el sol y el cielo
+del momento, con sus manchas de sol y las horas de sol de ese día.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -428,3 +467,8 @@ De día, las ventanas de la oficina – una banda en una pared y una ventana en 
 contigua – y de la sala de reuniones dan a la mitad de sus planos de trabajo más del
 2,2 % que son 300 lx con los 13 900 lx escritos como mediana de la iluminancia exterior
 de la parcela.
+
+El edificio está en Berlín, con las ventanas de la oficina al sur. El momento de la
+parcela es el 21 de marzo a las 10:00 bajo un cielo despejado: el sol entra en la
+oficina y dibuja sus manchas en el suelo, y no entra en la sala de reuniones del lado
+norte.

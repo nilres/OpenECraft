@@ -182,6 +182,7 @@ impl App {
             Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
             Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
             Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
+            Cmd::LightingMoment => self.lighting.view.show.scene == SceneKind::Moment,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -829,6 +830,7 @@ impl App {
             Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
             Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
             Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
+            Cmd::LightingMoment => self.lighting.toggle_scene(SceneKind::Moment),
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
@@ -906,6 +908,11 @@ impl App {
             Cmd::LightingLevel => super::lighting_ui::lighting_level_menu(&self.session.prj, &mut self.lighting.view, ui),
             Cmd::LightingFurniture => {
                 if let Some(e) = super::lighting_ui::lighting_furniture_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
+                    self.notify_error(&ctx, e);
+                }
+            }
+            Cmd::LightingMomentSet => {
+                if let Some(e) = super::lighting_ui::lighting_moment_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
                     self.notify_error(&ctx, e);
                 }
             }

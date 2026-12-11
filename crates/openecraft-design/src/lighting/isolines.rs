@@ -41,12 +41,17 @@ pub const EMERGENCY: [f64; 12] = [0.2, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 15.0, 20.0
 /// 2 % rooms are asked to have, up to the 20 % right behind a window.
 pub const DAYLIGHT: [f64; 12] = [0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.5, 10.0, 15.0, 20.0];
 
+/// The limits between the bands of a map of the daylight of a moment, lx: from the back
+/// of a room to a patch of sunlight.
+pub const MOMENT: [f64; 12] = [50.0, 100.0, 200.0, 300.0, 500.0, 750.0, 1000.0, 2000.0, 5000.0, 10_000.0, 20_000.0, 50_000.0];
+
 /// The limits between the bands of the map of a scene.
 pub fn limits(kind: Kind) -> &'static [f64; 12] {
     match kind {
         Kind::Normal | Kind::WithDaylight => &LEVELS,
         Kind::Emergency => &EMERGENCY,
         Kind::Daylight => &DAYLIGHT,
+        Kind::Moment => &MOMENT,
     }
 }
 

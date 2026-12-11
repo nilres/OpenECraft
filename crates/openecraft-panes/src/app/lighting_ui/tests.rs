@@ -580,10 +580,10 @@ fn the_panes_show_both_lights_and_set_the_daylight_of_the_plot() {
     assert!(s.history.rev == rev && st.edit.is_none());
     // What is typed there is written once the pointer is free; the sum follows without
     // a room being calculated again.
-    st.edit = Some(Edit::Daylight(Daylight { outside: 5000.0, median: 15_000.0 }));
+    st.edit = Some(Edit::Daylight(Daylight { outside: 5000.0, median: 15_000.0, ..Daylight::default() }));
     assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
     let prj: &Project = &s.prj;
-    assert!(st.edit.is_none() && prj.layout.daylight == Daylight { outside: 5000.0, median: 15_000.0 });
+    assert!(st.edit.is_none() && prj.layout.daylight == Daylight { outside: 5000.0, median: 15_000.0, ..Daylight::default() });
     assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
     assert!(st.results.running() + st.daylight.running() == 0);
     let dimmer = st.both.get(id).unwrap();
@@ -601,4 +601,71 @@ fn the_panes_show_both_lights_and_set_the_daylight_of_the_plot() {
     assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
     let prj: &Project = &s.prj;
     assert!(st.view.show.scene == SceneKind::Normal && st.both.get(id).is_none() && shown_rooms(prj, &st)[0].1.result.kind == SceneKind::Normal);
+}
+
+fn settle_moment(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
+    let plugins = plugins();
+    for _ in 0..400 {
+        assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
+        if st.moment.running() == 0 && st.moment.get(id).is_some_and(|r| r.current) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("the room was not calculated at the moment of the plot");
+}
+
+#[test]
+fn the_panes_show_the_rooms_at_a_moment_and_set_it() {
+    use openecraft_core::model::lighting::Weather;
+    let (mut s, id, _) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    run(&mut s, &plugins, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    settle(&ctx, &mut s, &mut st, id);
+    assert!(st.moment.get(id).is_none());
+    // The plot has no place: the scene of the moment shows no result, and the menu says why.
+    st.toggle_scene(SceneKind::Moment);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_moment_menu(&mut s, &plugins, &mut st, ui)), None);
+    assert!(st.moment.get(id).is_none() && st.moment.running() == 0 && s.history.rev == rev && shown_rooms(&s.prj, &st).is_empty());
+    // With a place the rooms are calculated under the sun and the sky of the moment.
+    run(&mut s, &plugins, "set_reference_point", json!({ "latitude": 52.5, "longitude": 13.4 })).unwrap();
+    settle_moment(&ctx, &mut s, &mut st, id);
+    let prj: &Project = &s.prj;
+    let shown = shown_rooms(prj, &st);
+    let noon = shown[0].1.result.clone();
+    assert!(shown[0].1.current && noon.kind == SceneKind::Moment && noon.average > 100.0, "{} lx", noon.average);
+    // The menu of the ribbon writes nothing by being looked at.
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_moment_menu(&mut s, &plugins, &mut st, ui)), None);
+    assert!(s.history.rev == rev && st.moment_edit.is_none());
+    // What is set there is written once the pointer is free, as one step.
+    let evening = Moment { month: 6, day: 21, hour: 19.25, zone: Some(2.0), sky: Weather::Overcast };
+    st.moment_edit = Some(evening);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_moment_menu(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    assert!(st.moment_edit.is_none() && prj.layout.daylight.moment == evening && s.history.rev > rev);
+    settle_moment(&ctx, &mut s, &mut st, id);
+    let grey = st.moment.get(id).unwrap().result;
+    assert!(grey.sunlit.is_empty() && grey.average != noon.average, "{} lx after {} lx", grey.average, noon.average);
+    // The room picked says how long the sun shines into it on that day.
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(matches!(st.sun_hours, Some(((_, room), Some(hours))) if room == id && hours >= 0.0), "{:?}", st.sun_hours);
+    s.undo();
+    let prj: &Project = &s.prj;
+    assert_eq!(prj.layout.daylight.moment, Moment::default());
+    // A day a month does not have is not kept.
+    st.moment_edit = Some(Moment { month: 2, day: 31, ..Moment::default() });
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_moment_menu(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    assert_eq!((prj.layout.daylight.moment.month, prj.layout.daylight.moment.day), (2, 28));
+    // Nothing waits for Calculate; back to the usual light the results of the moment are let go.
+    settle_moment(&ctx, &mut s, &mut st, id);
+    assert!(st.calculating());
+    st.toggle_scene(SceneKind::Moment);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(st.view.show.scene == SceneKind::Normal && st.moment.get(id).is_none());
 }

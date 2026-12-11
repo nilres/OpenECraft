@@ -757,6 +757,15 @@ impl LightingUi {
             let picked = self.picked == Some(Picked::Luminaire(id_of(*ri), *item));
             painter.circle(*s, 4.5, pal.paper, Stroke::new(if picked { 2.5 } else { 1.2 }, if picked { pal.selected } else { pal.line }));
         }
+        // Where the sun lands on the floors and the walls: the outlines of its patches.
+        for m in maps.iter().filter(|m| sheets.iter().any(|s| s.rooms.contains(&m.room))) {
+            for patch in &m.result.sunlit {
+                let outline: Option<Vec<Pos2>> = patch.iter().map(|q| seen.at(poses[m.room].apply([q[0] as f32 * 1000.0, q[2] as f32 * 1000.0, q[1] as f32 * 1000.0]))).collect();
+                if let Some(outline) = outline {
+                    painter.add(egui::Shape::closed_line(outline, Stroke::new(2.0, Color32::from_rgb(plan::SUN[0], plan::SUN[1], plan::SUN[2]))));
+                }
+            }
+        }
         // The task areas as dashed outlines at their height.
         let mut areas: Vec<([Pos2; 4], usize, u64)> = Vec::new();
         for &ri in sheets.iter().flat_map(|s| &s.rooms) {

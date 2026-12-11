@@ -135,3 +135,18 @@
   the plot (10 000 lx under an overcast sky). From the command line: `set_daylight`,
   `calculate_with_daylight`. The office of the example *Office lighting* got a window
   in its side wall and the example a median illuminance outside of 13 900 lx.
+- **Lighting, sun and skies at a moment:** *Lighting › At a moment* shows the rooms by
+  day at one moment, in lux: under the sun where it stands on that day at that time,
+  and under a clear, a partly cloudy or an overcast sky. The sun shines through the
+  windows as a beam; the patches of sunlight on floors and walls are outlined on the
+  plan and in 3D, shaded by the sides of the openings, the buildings and the roofs of
+  the plot, and glass lets less light through the flatter it comes in. *Lighting ›
+  Moment* sets the month, the day, the time with a slider through the day, the sky and
+  the time zone, and says how high the sun stands and when it rises and sets. The
+  place is the latitude, the longitude and the north of the reference point of the
+  plot. *Lighting data* says of the room picked what it has at the moment and for how
+  many hours of the day the sun shines into it; the report of a room has a note of it.
+  The check *Daylight* warns when a moment is set and the plot has no place. From the
+  command line: `set_daylight --month --day --time --sky --zone`, `sun_position`,
+  `calculate_daylight_at_moment`. The example *Office lighting* stands in Berlin with
+  the windows of its office to the south, shown on a clear morning in March.

@@ -3,13 +3,15 @@
 //! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
 //! it ([`notes`]). The emergency lighting has rows of its own ([`emergency_rows`]): the
 //! escape routes, the open areas and the high-risk task areas; so has the daylight of
-//! the rooms that ask for a daylight factor ([`daylight_rows`]). The texts are in the
+//! the rooms that ask for a daylight factor ([`daylight_rows`]), and a plot that is
+//! shown at a moment of its own has a note of it ([`moment_notes`]). The texts are in the
 //! language of the moment they are made in.
 
 use super::daylight;
 use super::emergency::{self, RouteResult};
 use super::glare;
 use super::result::TaskResult;
+use super::{sky, sun};
 use super::{glare_limit, luminaires, target, use_of, Calculation, RoomLighting, Source, Target};
 use crate::installation;
 use crate::model::lighting::Daylight;
@@ -217,6 +219,27 @@ pub fn daylight_notes(prj: &Project, ri: usize) -> Vec<String> {
         return vec![tr_fmt!("Daylight: the room has no window to the sky, asked for {}", row.required)];
     }
     vec![tr_fmt!("Daylight factor under the overcast sky: {} % on average, {} % on half of the working plane, {} % of it reach what is asked for ({}): {}", row.average, row.median, row.share, row.required, tr(row.verdict.text()))]
+}
+
+/// What the sheet of room `ri` says of its daylight at the moment of the plot: nothing
+/// while the plot keeps the usual moment or has no place for its sun.
+pub fn moment_notes(prj: &Project, ri: usize) -> Vec<String> {
+    let m = &prj.layout.daylight.moment;
+    if m.is_default() {
+        return Vec::new();
+    }
+    let Some(c) = daylight::calculate_at_moment(prj, ri) else { return Vec::new() };
+    let [date, time] = sun::written(m);
+    let hours = sun::hours(prj, ri, m.month, m.day).unwrap_or(0.0);
+    vec![tr_fmt!(
+        "Daylight on {} at {}, {}: {} lx on average and {} lx at the darkest point of the working plane; on that day the sun shines into the room for {} h",
+        date,
+        time,
+        tr(sky::name(m.sky)),
+        format!("{:.0}", c.average),
+        format!("{:.0}", c.minimum),
+        format!("{hours:.1}")
+    )]
 }
 
 /// A row of the emergency lighting: an escape route, an open area or a high-risk task

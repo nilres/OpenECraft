@@ -565,3 +565,27 @@ fn office_lighting_example_has_daylight() {
     let both = crate::lighting::result::with_daylight(&night, &day, f64::from(prj.layout.daylight.outside)).unwrap();
     assert!(prj.layout.daylight.outside == 10_000.0 && both.average > night.average + 300.0 && both.minimum > night.minimum + 80.0, "{} lx after {} lx", both.average, night.average);
 }
+
+#[test]
+fn office_lighting_example_has_the_sun_of_a_morning_in_march() {
+    use crate::lighting::{daylight, sun, SceneKind};
+    let (prj, _) = checked("office_lighting");
+    let room = |name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
+    // Berlin on 21 March at ten: the sun stands in the south-east, a third of the way up.
+    let place = sun::place(&prj).unwrap();
+    assert_eq!((place.latitude, place.longitude, place.zone), (office_lighting::LATITUDE, office_lighting::LONGITUDE, 1.0));
+    let at = sun::of_moment(&prj).unwrap();
+    assert!(at.altitude > 28.0 && at.altitude < 34.0 && at.azimuth > 135.0 && at.azimuth < 150.0, "{at:?}");
+    assert!(sun::problems(&prj).is_empty());
+    // It shines into the office through the windows to the south, not into the meeting
+    // room on the north side; the corridor has no window.
+    let (office, meeting) = (daylight::calculate_at_moment(&prj, room("+OF1")).unwrap(), daylight::calculate_at_moment(&prj, room("+MR1")).unwrap());
+    assert!(office.kind == SceneKind::Moment && !office.sunlit.is_empty() && meeting.sunlit.is_empty());
+    assert!(office.maximum > 10_000.0 && office.average > 2.0 * meeting.average && meeting.maximum < 5000.0 && meeting.minimum > 50.0, "{} and {} lx", office.average, meeting.average);
+    assert_eq!(daylight::calculate_at_moment(&prj, room("+CO1")).unwrap().maximum, 0.0);
+    let hours = |name: &str| sun::hours(&prj, room(name), 3, 21).unwrap();
+    assert!(hours("+OF1") > 6.0 && hours("+MR1") == 0.0 && hours("+CO1") == 0.0, "{} h and {} h", hours("+OF1"), hours("+MR1"));
+    // The sheet of the office says so.
+    let notes = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::moment_notes(&prj, room("+OF1")));
+    assert!(notes.len() == 1 && notes[0].starts_with("Daylight on 03-21 at 10:00, Clear sky: ") && notes[0].contains(" h"), "{notes:?}");
+}

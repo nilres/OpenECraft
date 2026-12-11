@@ -354,8 +354,11 @@ refer to each other (the registry kinds take an `&Analysis`).
   percent), `outside` what stands around a room by day (the faces of the buildings and roofs of the plot
   and the ground they shade, which hide the sky and send light back; a line of sight through a window ends
   at one of them), `result::with_daylight` the sum of a room under its luminaires and by day at an
-  illuminance outside (`scene::Kind` names the four scenes; the fourth is this sum and no scene that is
-  calculated), `visibility` the one
+  illuminance outside (`scene::Kind` names the five scenes; the fourth is this sum and no scene that is
+  calculated), `sun` where the sun stands over the plot at a day and a time (its place from the reference
+  point), the beam it sends through a window, the patches of sunlight it casts and the hours it shines into
+  a room, `sky` the clear, partly cloudy and overcast sky of that height of the sun (the scene
+  `scene::moment`: the daylight in lux at the moment of the plot), `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
