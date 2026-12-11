@@ -1,0 +1,1 @@
+- **Copied symbols keep their parts:** Ctrl + C, Ctrl + X and Multiple copy (also `copy_items` of the command line and MCP) now copy a device with its parts, as Home › Copy did already. The pasted device gets the same parts, also in another project that lacks them; pasted onto a device that is there already, the parts of that device stay (#850).

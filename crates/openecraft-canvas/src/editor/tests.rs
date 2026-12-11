@@ -2002,6 +2002,29 @@ fn ctrl_c_and_ctrl_v_paste_on_another_page_at_the_coordinates() {
     assert_ne!((prj.pages[b].wires[1].a, prj.pages[b].wires[1].b), (a, z));
 }
 
+/// #850: Ctrl + C and Ctrl + V copy a device with all its parts, in the project and into
+/// another project that lacks the parts.
+#[test]
+fn ctrl_c_and_ctrl_v_keep_the_parts_of_a_device() {
+    let ctx = egui::Context::default();
+    let mut prj = Project::default();
+    prj.pages[0].symbols.push(SymbolInst { id: 500, sym: "coil".into(), tag: "-K1".into(), pos: p(100.0, 100.0), ..Default::default() });
+    prj.parts.extend(["X.1", "X.2"].map(|n| Part { number: n.into(), ..Default::default() }));
+    let parts = vec![PartRef { number: "X.1".into(), count: 1, total: false }, PartRef { number: "X.2".into(), count: 2, total: false }];
+    prj.devices.insert("-K1".into(), DeviceData { parts: parts.clone(), ..Default::default() });
+    prj.fix_next_id();
+    let mut ed = Editor { selection: BTreeSet::from([500]), ..Default::default() };
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Copy]);
+    let text = ed.clip_text.clone();
+    frame(&mut ed, &ctx, &mut prj, 0, vec![Event::Paste(text.clone())]);
+    assert_eq!(prj.devices.get("-K2").map(|d| &d.parts), Some(&parts));
+    assert_eq!(prj.devices["-K1"].parts, parts);
+    let mut other = Project::default();
+    frame(&mut Editor::default(), &ctx, &mut other, 0, vec![Event::Paste(text)]);
+    assert_eq!(other.devices.get("-K1").map(|d| &d.parts), Some(&parts));
+    assert_eq!(other.parts.iter().map(|p| p.number.as_str()).collect::<Vec<_>>(), ["X.1", "X.2"]);
+}
+
 /// Review of #429: a symbol being placed snaps from its connection points (they land on
 /// the grid and on the snap lines of wire ends); object snaps do not move its origin.
 #[test]

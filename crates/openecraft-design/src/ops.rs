@@ -771,6 +771,15 @@ pub fn copy(page: &Page, sel: &BTreeSet<u64>) -> Clip {
     }
 }
 
+/// [`copy`] of the items `sel` of page `page_i` with the project data they need where
+/// they are pasted: their devices with the parts, the parts, cables, symbol definitions
+/// and strip, plug and PLC data ([`Clip::include_project_data`]).
+pub fn copy_with_data(prj: &Project, page_i: usize, sel: &BTreeSet<u64>) -> Clip {
+    let mut clip = copy(&prj.pages[page_i], sel);
+    clip.include_project_data(prj);
+    clip
+}
+
 /// How far [`paste`] moves the items of `clip` for the point `at`: the top left corner
 /// goes to `at`, in steps of the connection point grid.
 pub fn paste_offset(clip: &Clip, at: P) -> P {
