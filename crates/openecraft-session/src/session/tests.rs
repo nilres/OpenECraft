@@ -3020,7 +3020,9 @@ fn the_first_job_of_a_project_opened_says_so_once() {
 /// Ends the session as a kill would: its journal has its lines on the disk, the files wait
 /// for a fold that never comes (no fold on close).
 fn kill(mut s: Session) {
-    s.journal.as_mut().unwrap().flush().unwrap();
+    let journal = s.journal.as_mut().unwrap();
+    journal.flush().unwrap();
+    journal.release_live();
     std::mem::forget(s);
 }
 
@@ -3111,4 +3113,26 @@ fn a_replay_over_files_git_changed_merges_other_properties_and_keeps_the_files_v
     assert_eq!(stored_page_name(&manifest, 1), "Ours 1");
     assert_eq!(stored_page_name(&manifest, 0), "Ours 0");
     assert!(journaled(&manifest).is_empty());
+}
+
+#[test]
+fn a_second_session_leaves_the_lines_of_a_running_one_to_it() {
+    let (_dir, manifest) = project_folder("live");
+    let mut first = open_folder_timed(&manifest);
+    let _clock = test_clock(&mut first);
+    let before = stored_page_name(&manifest, 0);
+    rename_page(&mut first, 0, "Running");
+    first.journal.as_mut().unwrap().flush().unwrap();
+    // Another editor opens the folder while the first waits for its fold.
+    let mut second = open_folder_timed(&manifest);
+    assert_eq!(second.prj.pages[0].name, before, "not replayed: the first folds it");
+    assert_eq!(second.take_notes().len(), 1, "told that another program has changes not in the files");
+    second.commit(true);
+    assert_eq!(stored_page_name(&manifest, 0), before, "not written by the second");
+    assert_eq!(journaled(&manifest), ["rename_page"], "the segment of the running session stays");
+    drop(second);
+    // Killed: its lines are replayed at the next opening.
+    kill(first);
+    let s = open_folder_timed(&manifest);
+    assert_eq!(s.prj.pages[0].name, "Running");
 }

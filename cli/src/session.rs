@@ -270,6 +270,9 @@ impl Session {
     /// Opens a project file or archive, converted to the current file format in memory:
     /// nothing is written but the open cache of a project folder, in its `.cache/`, which
     /// ignores itself in git. Whether a file of an older format may be written over is `upgrade`.
+    /// A project folder replays the lines of its journal that programs ended before their
+    /// fold left ([`replay_journal`]): the next write puts them into the files. The lines of
+    /// a program that has the folder open now are its own to fold and stay as they are.
     pub fn open_as(&mut self, path: &str, upgrade: Upgrade) -> Result<Conversion, String> {
         self.changed.clear();
         let file = PathBuf::from(path);
@@ -753,7 +756,7 @@ pub fn backup_original(path: &Path, conv: &Conversion) -> Result<(), String> {
 /// project puts the replayed changes into the files ([`drop_replayed`]).
 fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
     let dir = manifest.parent()?;
-    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty())?;
+    let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok().filter(|p| !p.is_empty() || p.has_live())?;
     let foreign = ProjectFolderStore::open(manifest).ok().and_then(|store| store.changed_since_fold()).is_none_or(|changed| !changed.is_empty());
     prj.normalize();
     let base = prj.clone();
@@ -766,6 +769,8 @@ fn replay_journal(manifest: &Path, prj: &mut Project) -> Option<(Option<Project>
 fn drop_replayed(dir: &Path, segments: &[String], seq: u64) {
     let fs = openecraft_core::fsys::Native;
     let Ok(folded) = journal::folded_seq(&fs, dir) else { return };
+    // An editor that opened the folder since: its lines are not in the files.
+    let seq = journal::live_floor(&fs, dir, None).map_or(seq, |first| seq.min(first - 1));
     if journal::write_seq(&fs, dir, folded.max(seq)).is_ok() {
         replay::drop_replayed(&fs, dir, segments, folded.max(seq));
     }

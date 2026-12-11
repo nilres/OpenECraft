@@ -641,7 +641,10 @@ done before it is, a bad text merge, or a project copied while it is open. Again
   tells whether the replay went over foreign changes (a `git pull`, another program). The session folds the replayed
   project at once and then drops the replayed segments; a kill before that replays them again. A run of the command
   line replays the same in memory and writes the changes with its next write, recording the number and dropping the
-  segments then. Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
+  segments then. The lines of a session that runs now (another editor, the editor beside a command line run) are
+  left to it: a session holds the lock of the operating system on `journal/<client>-<session>.live` while its
+  journal is open (`journal::is_live`), and a replay neither applies nor drops its segments and records no number
+  at or above its first line, nor does a fold (`journal::live_floor`). Ops of whole fields (written as their names) cannot be replayed and are counted; a segment with a
   damaged line stays and is named. Limits: no dialog per property yet (the files' value is kept until
   `take_replayed`), and a project restored with unsaved changes does not replay.
 

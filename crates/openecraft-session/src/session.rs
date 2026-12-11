@@ -361,7 +361,8 @@ fn work(prj: &mut Project, file_name: Option<&str>) -> Option<(String, bool)> {
 }
 
 /// For a project folder: replays the lines of its journal that its files lack over `prj`,
-/// the project of the files (plan 3.26 PR 3). Gives the project of the files (normalised)
+/// the project of the files (plan 3.26 PR 3), but those of a program that has the folder
+/// open now ([`journal::is_live`]), which folds them itself. Gives the project of the files (normalised)
 /// when the replay changed `prj`, and what it did; none when the journal holds nothing of
 /// other sessions. A journal that cannot be read is left for the writer, which refuses it too.
 fn replay_journal(file_name: Option<&str>, prj: &mut Project) -> Option<(Option<Project>, replay::Replayed)> {
@@ -370,7 +371,7 @@ fn replay_journal(file_name: Option<&str>, prj: &mut Project) -> Option<(Option<
     let pending = replay::pending(&openecraft_core::fsys::Native, dir).ok()?;
     if pending.is_empty() {
         // Segments a fold held already, left by a program ended before it dropped them.
-        return (!pending.segments().is_empty()).then(|| (None, pending.replay(prj, false)));
+        return (!pending.segments().is_empty() || pending.has_live()).then(|| (None, pending.replay(prj, false)));
     }
     // The hash check: files changed since the last fold (a pull, another program) make it a replay over foreign changes.
     let foreign = ProjectFolderStore::open(manifest).ok().and_then(|store| store.changed_since_fold()).is_none_or(|changed| !changed.is_empty());
@@ -844,7 +845,9 @@ impl Session {
         let seq = self.journal.as_mut().map(|j| {
             j.new_segment();
             let _ = j.flush();
-            j.seq()
+            // Below the lines of another program that has the folder open: they are not in these files.
+            let floor = manifest.parent().and_then(|dir| journal::live_floor(&openecraft_core::fsys::Native, dir, Some((j.client(), j.session()))));
+            floor.map_or(j.seq(), |first| j.seq().min(first - 1))
         });
         // The record of the counter before the files that hold the new ids: without it they are not written.
         let folder = self.keep_counter().and_then(|()| ProjectFolderStore::open(&manifest));

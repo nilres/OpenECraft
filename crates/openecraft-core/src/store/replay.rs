@@ -17,7 +17,7 @@ use crate::engine::journal::Line;
 use crate::engine::replay::{self, Report};
 use crate::fsys::FileSystem;
 use crate::model::Project;
-use openecraft_i18n::{io_error, tr_fmt};
+use openecraft_i18n::{io_error, tr, tr_fmt};
 use std::io;
 use std::path::Path;
 
@@ -29,6 +29,9 @@ pub struct Pending {
     segments: Vec<String>,
     /// Segments, or lines of them, that cannot be read: they stay.
     errors: Vec<String>,
+    /// The lowest number not folded of the segments of sessions that run now
+    /// ([`journal::is_live`]): left to their program, neither replayed nor dropped.
+    live: Option<u64>,
 }
 
 /// What [`Pending::replay`] did.
@@ -42,6 +45,8 @@ pub struct Replayed {
     pub errors: Vec<String>,
     /// The files changed since the last fold (the hash check failed): the lines were replayed over foreign changes.
     pub foreign: bool,
+    /// Lines of a session that runs now were left to its program ([`Pending::has_live`]).
+    pub live: bool,
 }
 
 /// The lines of the journal of the project folder `project_dir` after the folded number; none without a journal.
@@ -50,6 +55,12 @@ pub fn pending(fs: &dyn FileSystem, project_dir: &Path) -> io::Result<Pending> {
     let read = segments(fs, project_dir)?;
     let mut pending = Pending { errors: read.unreadable.iter().map(|(name, e)| format!("{name}: {}", io_error(e))).collect(), ..Pending::default() };
     for segment in read.segments {
+        if journal::is_live(fs, project_dir, &segment.name) {
+            // Another program has the folder open: its lines are not in the files yet, and its fold puts them there.
+            let first = segment.lines.iter().map(|l| l.seq).filter(|&seq| seq > folded).min();
+            pending.live = pending.live.into_iter().chain(first).min();
+            continue;
+        }
         match &segment.error {
             Some(e) => pending.errors.push(format!("{} ({}): {}", segment.name, e.line, e.message)),
             None => pending.segments.push(segment.name.clone()),
@@ -72,6 +83,12 @@ impl Pending {
         &self.segments
     }
 
+    /// The journal holds lines of a session that runs now, not in the files yet: another
+    /// program has the folder open ([`journal::is_live`]).
+    pub fn has_live(&self) -> bool {
+        self.live.is_some()
+    }
+
     /// Replays the lines over `prj`, the project of the files; `foreign`: the files changed
     /// since the last fold.
     pub fn replay(self, prj: &mut Project, foreign: bool) -> Replayed {
@@ -79,8 +96,9 @@ impl Pending {
         for line in &self.lines {
             replay::replay(prj, line, &mut report);
         }
-        let seq = self.lines.iter().map(|l| l.seq).max().unwrap_or(0);
-        Replayed { report, seq, segments: self.segments, errors: self.errors, foreign }
+        // Never a number at or above a line of a running session: a fold that records it would count that line as folded.
+        let seq = self.lines.iter().map(|l| l.seq).max().unwrap_or(0).min(self.live.map_or(u64::MAX, |first| first - 1));
+        Replayed { report, seq, segments: self.segments, errors: self.errors, foreign, live: self.live.is_some() }
     }
 }
 
@@ -101,6 +119,9 @@ impl Replayed {
         if r.lost > 0 {
             notes.push(tr_fmt!("{} changes of whole fields in the operation journal cannot be replayed: the journal does not hold their values", r.lost));
         }
+        if self.live {
+            notes.push(tr("Another program that has the project open has changes in the operation journal that are not in the files yet: they are left to it").to_string());
+        }
         notes.extend(self.errors.iter().map(|e| tr_fmt!("A segment of the operation journal cannot be read and stays: {}", e)));
         notes
     }
@@ -111,7 +132,17 @@ impl Replayed {
 pub fn drop_replayed(fs: &dyn FileSystem, project_dir: &Path, names: &[String], seq: u64) -> usize {
     let dir = project_dir.join(journal::DIR);
     let folded = |name: &String| fs.read(&dir.join(name)).is_ok_and(|bytes| crate::engine::journal::max_seq(&bytes) <= seq);
-    names.iter().filter(|name| folded(name) && fs.remove_file(&dir.join(name)).is_ok()).count()
+    let dropped = |name: &&String| folded(name) && fs.remove_file(&dir.join(name)).is_ok();
+    let gone: Vec<&String> = names.iter().filter(dropped).collect();
+    for name in &gone {
+        // The lock file a killed program left: no other holder has it.
+        let (other, client, _, session, _, _) = journal::segment_key(name);
+        let live = dir.join(journal::live_name(client, &session));
+        if !other && !fs.is_held(&live) {
+            _ = fs.remove_file(&live);
+        }
+    }
+    gone.len()
 }
 
 #[cfg(test)]

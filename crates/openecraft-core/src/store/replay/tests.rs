@@ -93,3 +93,33 @@ fn the_hash_check_finds_files_changed_since_the_last_fold() {
     let _ = store.load().unwrap();
     assert_eq!(store.changed_since_fold().map(|c| c.len()), Some(1));
 }
+
+#[test]
+fn the_lines_of_a_running_session_are_left_to_it() {
+    let (_, _, mut prj) = folder();
+    let (page, name) = (prj.pages[0].id, prj.pages[0].name.clone());
+    let fs = crate::fsys::Native;
+    let dir = std::env::temp_dir().join(format!("openecraft-replay-{}-live", std::process::id()));
+    _ = std::fs::remove_dir_all(&dir);
+    std::fs::create_dir_all(dir.join(journal::DIR)).unwrap();
+    // A program killed before its fold wrote 5 and 7; one that runs now wrote 6 between them.
+    std::fs::write(dir.join(journal::DIR).join("1-2026-12-03-dead.jsonl"), rename(5, page, &name, "B") + &rename(7, page, "Live", "C")).unwrap();
+    std::fs::write(dir.join(journal::DIR).join("2-2026-12-03-live.jsonl"), rename(6, page, "B", "Live")).unwrap();
+    std::fs::write(dir.join(journal::DIR).join(journal::live_name(1, "dead")), "").unwrap();
+    let held = fs.hold(&dir.join(journal::DIR).join(journal::live_name(2, "live"))).unwrap();
+    assert!(journal::is_live(&fs, &dir, "2-2026-12-03-live.jsonl") && !journal::is_live(&fs, &dir, "1-2026-12-03-dead.jsonl"));
+    let pending = pending(&fs, &dir).unwrap();
+    assert!(pending.has_live());
+    assert_eq!(pending.segments(), ["1-2026-12-03-dead.jsonl"], "the running session's segment is not dropped");
+    let replayed = pending.replay(&mut prj, false);
+    assert_eq!(replayed.seq, 5, "below the running session's first line: a fold recording it leaves that line pending");
+    assert_eq!(replayed.notes().len(), 3, "replayed, a conflict (7 expects the running session's value) and the running session");
+    assert_eq!(drop_replayed(&fs, &dir, &replayed.segments, replayed.seq), 0, "line 7 is above the number: replayed again next time");
+    assert_eq!(journal::live_floor(&fs, &dir, None), Some(6), "a fold records no number from 6 on");
+    assert_eq!(journal::live_floor(&fs, &dir, Some((2, "live"))), None, "but that of the running session itself");
+    drop(held);
+    assert!(!journal::is_live(&fs, &dir, "2-2026-12-03-live.jsonl"), "a lock no program holds");
+    assert_eq!(drop_replayed(&fs, &dir, &replayed.segments, 7), 1);
+    assert!(!dir.join(journal::DIR).join(journal::live_name(1, "dead")).exists(), "the lock file of the killed program goes with its segment");
+    _ = std::fs::remove_dir_all(&dir);
+}
