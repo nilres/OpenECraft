@@ -42,7 +42,8 @@ impl MenuWrite {
         }
     }
 
-    /// Writes the change into `prj`; the id of what was added. A failure leaves `prj` as it was given.
+    /// Writes the change into `prj`; the id of what was added. A failure may leave part of the change in `prj` (a part
+    /// of a rack that does not fit stays in the project): write it on a copy, as the editor's `edit_copy` does.
     pub fn write(&self, prj: &mut Project, db: &PartsDb) -> Result<Option<u64>, String> {
         let enclosure = |prj: &Project, ei: usize| if ei < prj.layout.enclosures.len() { Ok(ei) } else { Err(tr("Choose a cabinet first: mounting planes divide its inside.").to_string()) };
         fn building(prj: &mut Project, bi: usize) -> Result<&mut panel::Building, String> {

@@ -590,10 +590,13 @@ fn every_menu_of_the_layout_space_writes_one_named_step() {
     let rack = app.session.prj.layout.enclosures.iter().position(panel::is_rack).unwrap();
     let part = openecraft_core::parts::catalog().iter().find(|p| p.tech_value("Rack units").is_some()).unwrap().number.clone();
     one_named_step(&mut app, "mount_in_rack", |app| run(app, MenuWrite::MountInRack { rack, number: part.clone(), face: Face::Plate }));
-    // What no longer fits is refused.
+    // What no longer fits is refused, and the panel stays as it was.
+    let panel_state = |app: &App| (app.panel_ui.enclosure, app.panel_ui.face, app.panel_ui.view, app.panel_ui.tool.clone(), app.panel_ui.selection.clone(), app.panel_ui.status.clone());
+    let shown = panel_state(&app);
     changes_nothing(&mut app, "an electrode of a building that is gone", |app| run(app, MenuWrite::AddElectrode { building: 9, kind: ElectrodeKind::Ring }));
     changes_nothing(&mut app, "lightning protection of a building that is gone", |app| run(app, MenuWrite::Lightning { building: 9, lightning: None }));
     changes_nothing(&mut app, "a part mounted in a cabinet", |app| run(app, MenuWrite::MountInRack { rack: cabinet, number: part.clone(), face: Face::Plate }));
     changes_nothing(&mut app, "a plane of a cabinet that is gone", |app| run(app, MenuWrite::AddPlane { enclosure: 99, kind: PlaneKind::Plate, base: Face::Plate }));
+    assert_eq!(panel_state(&app), shown, "a refused menu changed the panel");
     no_step(&mut app, "a menu not clicked", |app| app.layout_menu_write(&ctx, None));
 }
