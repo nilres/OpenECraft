@@ -759,6 +759,7 @@ Text	Szöveg
 Text to find	Keresendő szöveg
 Texts	Szövegek
 The PLC plugin is switched off	A PLC-bővítmény ki van kapcsolva
+The change could not be made an undo step and was not made	A módosításból nem lehetett visszavonási lépés, ezért nem történt meg
 The doors shown closed (otherwise they are left out and the inside shows)	Az ajtók csukva látszanak (különben kimaradnak, és látszik a belső tér)
 The freestanding PV array {} stands outside the plot boundary	A(z) {} szabadföldi PV-mező a telekhatáron kívül áll
 The identifier must not be empty	Az azonosító nem lehet üres

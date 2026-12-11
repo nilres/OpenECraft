@@ -117,8 +117,12 @@ impl Harness {
         let at = Instant::now();
         let idx = std::mem::take(&mut self.session.index);
         let (ed, session, page) = (&mut self.ed, &mut self.session, self.page);
+        // As the app draws the page: read in place, a frame that writes gives its change as ops.
         let mut out = self.ctx.run_ui(input, |ui| {
-            ed.ui(ui, session.prj.legacy_mut(), page, &idx, &session.analysis);
+            let mut prj = openecraft_core::engine::CopyOnWrite::new(&session.prj);
+            ed.ui(ui, &mut prj, page, &idx, &session.analysis);
+            let ops = prj.ops();
+            session.apply_typed(ops).expect("the ops of a frame fit the project");
         });
         let prims = self.ctx.tessellate(out.shapes, out.pixels_per_point);
         let canvas = at.elapsed().as_secs_f64() * 1000.0;

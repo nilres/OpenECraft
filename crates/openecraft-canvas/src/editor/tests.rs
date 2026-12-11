@@ -17,7 +17,7 @@ fn context_menu_stays_present_while_pressing_its_command() {
         let mut clicked = false;
         let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1000., 700.))), events, ..Default::default() };
         ctx.run_ui(input, |ui| {
-            let out = ed.ui(ui, &mut prj, 0, &idx, &an);
+            let out = ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
             response = out.response.is_some();
             if let Some(resp) = out.response {
                 let mut popup = egui::Popup::context_menu(&resp);
@@ -119,7 +119,7 @@ fn full_crosshair_spans_the_canvas_at_the_snapped_working_point() {
     };
     let mut output = ctx.run_ui(input, |ui| {
         canvas_rect = ui.available_rect_before_wrap();
-        ed.ui(ui, &mut prj, 0, &idx, &an);
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
     });
     let guides: Vec<_> = output
         .shapes
@@ -160,7 +160,7 @@ fn select_tool_uses_a_crosshair_cursor_and_shows_full_guides() {
         ..Default::default()
     };
     let mut output = ctx.run_ui(input, |ui| {
-        ed.ui(ui, &mut prj, 0, &idx, &an);
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
     });
     let guides = output
         .shapes
@@ -229,7 +229,7 @@ fn full_crosshair_follows_a_connection_definition_point_on_a_wire() {
     };
     let mut output = ctx.run_ui(input, |ui| {
         canvas_rect = ui.available_rect_before_wrap();
-        ed.ui(ui, &mut prj, 0, &idx, &an);
+        ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
     });
     let guides: Vec<_> = output
         .shapes
@@ -278,7 +278,7 @@ fn a_window_over_the_canvas_hides_the_crosshair() {
                     ui.allocate_space(vec2(200.0, 200.0));
                 });
             }
-            ed.ui(ui, &mut prj, 0, &idx, &an);
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an);
         });
         output.textures_delta.clear();
         let guides = output.shapes.iter().filter(|s| matches!(&s.shape, egui::Shape::LineSegment { stroke, .. } if (stroke.width - 0.8).abs() < 0.01)).count();
@@ -311,7 +311,7 @@ fn frame_with(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: usi
     };
     let mut canvas = CanvasOutput::default();
     let mut out = ctx.run_ui(input, |ui| {
-        canvas = ed.ui(ui, prj, page, &idx, &an);
+        canvas = ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an);
     });
     out.textures_delta.clear();
     canvas
@@ -345,7 +345,7 @@ fn drag_imported_edz_part_onto_sheet() {
             ..Default::default()
         };
         let mut drop = None;
-        let mut output = ctx.run_ui(input, |ui| drop = ed.ui(ui, &mut prj, 0, &idx, &an).dropped_part);
+        let mut output = ctx.run_ui(input, |ui| drop = ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(&mut prj), 0, &idx, &an).dropped_part);
         output.textures_delta.clear();
         drop
     };
@@ -1603,7 +1603,7 @@ fn drop_symbol(ed: &mut Editor, ctx: &egui::Context, prj: &mut Project, page: us
             egui::Panel::left("list").show(ui, |ui| {
                 source.set(ui.dnd_drag_source(ui.make_persistent_id("entry"), payload.clone(), |ui| ui.allocate_response(vec2(80., 20.), egui::Sense::click())).response.rect);
             });
-            canvas = ed.ui(ui, prj, page, &idx, &an);
+            canvas = ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an);
         });
         out.textures_delta.clear();
         canvas
@@ -2036,7 +2036,7 @@ fn hits_follow_an_edit_not_committed_yet() {
     let run = |ed: &mut Editor, prj: &mut Project, events: Vec<Event>| {
         let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), events, ..Default::default() };
         let mut out = ctx.run_ui(input, |ui| {
-            ed.ui(ui, prj, 0, &idx, &an);
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), 0, &idx, &an);
         });
         out.textures_delta.clear();
     };
@@ -2067,7 +2067,7 @@ fn a_running_simulation_colours_the_wires_and_draws_the_conducting_paths() {
     let lines = |ed: &mut Editor, prj: &mut Project, c: [u8; 3], wide: bool| {
         let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0))), ..Default::default() };
         let mut out = ctx.run_ui(input, |ui| {
-            ed.ui(ui, prj, page, &idx, &an);
+            ed.ui(ui, &mut openecraft_core::engine::CopyOnWrite::direct(prj), page, &idx, &an);
         });
         out.textures_delta.clear();
         let width = render::WIRE_W * ed.zoom * 1.5;

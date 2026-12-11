@@ -766,6 +766,15 @@ impl Session {
         Ok(())
     }
 
+    /// [`Session::apply_ops`] for typed ops, such as what a view drawn in a frame wrote
+    /// (`engine::CopyOnWrite::ops`); no ops write nothing.
+    pub fn apply_typed(&mut self, ops: Vec<TypedOp>) -> Result<(), EngineError> {
+        if ops.is_empty() {
+            return Ok(());
+        }
+        self.apply_ops(ops.into_iter().map(Op::Typed).collect())
+    }
+
     /// Like [`Session::apply_ops`], committed at once as one undo step named `command`.
     pub fn edit_ops(&mut self, origin: openecraft_core::engine::Origin, command: &str, ops: Vec<Op>) -> Result<(), EngineError> {
         self.apply_ops(ops)?;

@@ -527,7 +527,14 @@ impl App {
         self.editor.review_selected = self.review_ui.selected;
         self.editor.full_crosshair = self.shell.full_crosshair;
         self.simulation_on_page(page);
-        let out = self.editor.ui(ui, self.session.prj.legacy_mut(), page, idx, &self.session.analysis);
+        // The page is read where it lies; a frame that writes it gives its change as ops, an edit
+        // that stays open until the gesture ends (the commit after it makes it one undo step).
+        let mut prj = openecraft_core::engine::CopyOnWrite::new(&self.session.prj);
+        let out = self.editor.ui(ui, &mut prj, page, idx, &self.session.analysis);
+        let ops = prj.ops();
+        if let Err(e) = self.session.apply_typed(ops) {
+            self.notify_failure(&ctx, tr("The change could not be made an undo step and was not made"), e.to_string());
+        }
         if out.open_properties && matches!(self.editor.tool, Tool::Junction(_)) {
             self.show_symbol_tool_properties();
         } else if out.open_properties && !(out.double_clicked && self.double_click_shows_layout(&ctx)) {
@@ -919,3 +926,6 @@ impl Docked<'_> {
         tiles.tiles().filter(|t| matches!(t, egui_tiles::Tile::Pane(_))).count()
     }
 }
+
+#[cfg(test)]
+mod tests;
