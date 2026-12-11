@@ -349,7 +349,9 @@ refer to each other (the registry kinds take an `&Analysis`).
   the glare rating (UGR) of a room at them or at assumed seats, from the luminaires and the reflected light
   of `indirect`, `emergency` the escape routes of a level, the luminaires that shine when the mains fail and
   what routes, open areas and high-risk task areas get from them (the scene `scene::emergency`: the direct
-  light on the floor, on a scale of its own), `visibility` the one
+  light on the floor, on a scale of its own), `daylight` the overcast sky, the windows of a room with their
+  glass and the daylight factor they give (the scene `scene::daylight`: the luminaires off, the values in
+  percent; `scene::Kind` names the three scenes), `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room

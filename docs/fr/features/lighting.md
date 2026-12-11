@@ -31,6 +31,8 @@ Rien n'est dessiné une seconde fois.
 - **Éblouissement** : le taux d'éblouissement unifié (UGR) des luminaires, aux yeux
   des observateurs d'une salle ou à des places supposées
   ([éblouissement](#éblouissement)).
+- **Lumière du jour** : une scène à part, le facteur de lumière du jour : ce qu'un ciel
+  couvert donne au plan utile à travers les fenêtres, les luminaires éteints.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -182,6 +184,44 @@ dans le formulaire d'une zone de travail demandent leurs valeurs.
 *Éclairage › Secours* affiche les salles en fonctionnement de secours, sur une échelle
 propre de 0.2 à 100 lx.
 
+## Lumière du jour
+
+De jour, les salles reçoivent leur lumière par leurs fenêtres. La scène *Facteur de
+lumière du jour* calcule ce qu'un ciel couvert donne au plan utile, les luminaires
+éteints, en pourcentage de la lumière en terrain dégagé sous le même ciel : le facteur
+de lumière du jour. Il ne dépend ni du lieu, ni de l'heure, ni de l'orientation des
+fenêtres.
+
+- La lumière du jour entre par les fenêtres des murs extérieurs d'une salle et par les
+  fenêtres de toit au-dessus d'elle. Une fenêtre dans un mur vers une autre salle du
+  même niveau n'en laisse pas entrer.
+- Un point reçoit la lumière de la partie du ciel qu'il voit à travers chaque fenêtre,
+  la lumière que le sol extérieur renvoie (il réfléchit 0,2 de ce qu'il reçoit) et la
+  lumière que réfléchissent le plafond, les murs, le sol et le mobilier. Le mobilier
+  fait de l'ombre aux fenêtres.
+- Le vitrage réfléchit moins que le mur où il se trouve, de jour comme sous les
+  luminaires.
+
+| Une fenêtre laisse passer | D'où |
+| --- | --- |
+| La transmission lumineuse de son vitrage, 0,7 sans valeur | *Données d'éclairage* de sa salle, ou `Light transmittance: 80 %` dans les données techniques de son article |
+| Moins la part de son cadre et de ses croisillons, 0,3 sans valeur | *Données d'éclairage*, ou `Frame share: 20 %` dans les données techniques de son article |
+| Moins la salissure du vitrage, 0,9 sans valeur | *Salissure du vitrage* parmi les entrées de la salle |
+
+Une salle demande le facteur de lumière du jour de son usage – 2 % là où l'on
+travaille, 1,5 % dans un séjour, 1 % dans une chambre, aucun dans les couloirs et les
+réserves – ou celui saisi comme *Facteur de lumière du jour* parmi ses entrées. Elle
+l'a quand la moitié du plan utile l'atteint : c'est la médiane qui compte, pas la
+moyenne, qu'une bande claire près des fenêtres relève.
+
+Le mur où se trouve une fenêtre n'a pas d'épaisseur dans le calcul et rien ne se
+trouve dehors : les bâtiments voisins et les arbres ne font pas d'ombre. Les valeurs
+demandées sont celles couramment publiées. Le résultat est une aide à la
+planification, pas une vérification selon une norme.
+
+*Éclairage › Facteur de lumière du jour* affiche les salles de jour, sur une échelle
+propre de 0.2 à 20 %.
+
 ## L'espace de travail Éclairage
 
 *Outils › Éclairage* ouvre l'espace de travail *Éclairage* avec son onglet
@@ -206,6 +246,9 @@ propre de 0.2 à 100 lx.
   l'éclairement à leur point le plus sombre et le plus grand sur le plus petit ;
   *Résultats d'éclairage* liste les chemins d'évacuation, les zones antipanique et les
   zones de travail à haut risque sous les salles.
+- *Données d'éclairage* liste les fenêtres de la salle choisie avec leur vitrage et
+  leur cadre ; *Résultats d'éclairage* liste le facteur de lumière du jour des salles
+  qui en demandent un sous l'éclairage de secours.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -255,6 +298,10 @@ son point le plus sombre et s'il l'atteint. La feuille d'une salle qui est une z
 antipanique ou qui a une zone de travail à haut risque dit dans ses notes ce qu'elle
 garde en fonctionnement de secours.
 
+Le rapport liste le facteur de lumière du jour des salles qui en demandent un sous
+l'éclairage de secours : en moyenne, au point le plus sombre et sur la moitié du plan
+utile, et si la salle l'atteint. La feuille d'une telle salle le dit dans ses notes.
+
 ## Contrôle
 
 Le contrôle *Éclairage : salles et luminaires* du contrôle du projet nomme, dès qu'une
@@ -275,6 +322,12 @@ un coude ou une porte sans bloc de secours à moins de 2 m, une zone antipanique
 sombre ou trop inégale et une zone de travail à haut risque qui ne garde pas sa
 lumière.
 
+Le contrôle *Lumière du jour : salles qui demandent un facteur de lumière du jour*
+nomme une salle avec un facteur de lumière du jour saisi parmi ses entrées qui n'a
+aucune fenêtre vers le ciel ou ne l'atteint pas sur la moitié de son plan utile. Ce
+que seul un usage demande ne donne aucun avertissement : le rapport dit si c'est
+atteint.
+
 ## Ligne de commande
 
 Tout ce que fait l'espace de travail est une commande de la
@@ -292,6 +345,8 @@ openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use o
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
+openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -321,6 +376,12 @@ avec `--open_area`, `add_task_area` et `set_task_area` avec `--high_risk` et
 qui est demandé et ce qui est allumé ; `calculate_emergency_lighting` donne les chemins
 et les salles avec leur lumière en fonctionnement de secours.
 
+`calculate_daylight` donne le facteur de lumière du jour d'une salle ou de toutes les
+salles avec ses fenêtres, avec `--points` en chaque point de la grille ; `set_glazing`
+définit le vitrage et le cadre d'une fenêtre par l'identifiant que `list_lighting`
+affiche, et `set_room_lighting` avec `--daylight_factor` et `--glass_dirt` ce que la
+salle demande et la salissure de son vitrage.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -341,3 +402,6 @@ Quand le secteur tombe, des modules de secours gardent allumés un panneau sur d
 bureau avec 300 lm et les downlights du couloir avec 150 lm. Le bureau est une zone
 antipanique, et un chemin d'évacuation en sort par sa porte et longe le couloir jusqu'à
 l'entrée ; tous deux atteignent ce qui est demandé.
+
+De jour, les bandeaux de fenêtres du bureau et de la salle de réunion donnent à la
+moitié de leurs plans utiles plus que les 2 % que leurs usages demandent.

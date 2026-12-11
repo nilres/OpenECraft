@@ -448,18 +448,19 @@ fn an_escape_route_is_added_changed_and_deleted_from_the_panes() {
     settle(&ctx, &mut s, &mut st, id);
     settle_emergency(&ctx, &mut s, &mut st, id);
     let failed = st.emergency.get(id).unwrap();
-    assert!(failed.result.emergency && failed.result.lights == 2 && failed.result.minimum >= 0.5, "{} lx", failed.result.minimum);
+    assert!(failed.result.emergency() && failed.result.lights == 2 && failed.result.minimum >= 0.5, "{} lx", failed.result.minimum);
     st.view.picked = Some(Picked::Room(id));
     assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
     assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
     // The view shows the usual light, and the emergency lighting when asked to.
     let prj: &Project = &s.prj;
-    assert!(!shown_rooms(prj, &st)[0].1.result.emergency);
-    st.view.show.emergency = true;
+    assert!(!shown_rooms(prj, &st)[0].1.result.emergency());
+    st.toggle_scene(SceneKind::Emergency);
     settle_emergency(&ctx, &mut s, &mut st, id);
     let prj: &Project = &s.prj;
-    assert!(shown_rooms(prj, &st)[0].1.result.emergency);
-    st.view.show.emergency = false;
+    assert!(shown_rooms(prj, &st)[0].1.result.emergency());
+    st.toggle_scene(SceneKind::Emergency);
+    assert_eq!(st.view.show.scene, SceneKind::Normal);
     // Stopping the calculation stops both.
     st.toggle_calculation();
     assert!(st.results.running() + st.emergency.running() == 0);
@@ -477,4 +478,74 @@ fn an_escape_route_is_added_changed_and_deleted_from_the_panes() {
     s.undo();
     let prj: &Project = &s.prj;
     assert_eq!(prj.layout.buildings[0].levels[0].escape_routes.len(), 1);
+}
+
+/// Frames of the view until the room by day is of its present state.
+fn settle_daylight(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
+    let plugins = plugins();
+    for _ in 0..400 {
+        assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
+        if st.daylight.running() == 0 && st.daylight.get(id).is_some_and(|r| r.current) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("the room was not calculated by day");
+}
+
+#[test]
+fn the_panes_show_the_rooms_by_day_and_set_the_glass_of_their_windows() {
+    let (mut s, id, _) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    settle(&ctx, &mut s, &mut st, id);
+    assert!(st.daylight.get(id).is_none(), "no daylight factor is asked for");
+    // An office asks for the daylight factor of its use: calculated by day beside its usual light.
+    let (now, mut l) = (RoomLighting::default(), RoomLighting::default());
+    (l.usage, l.daylight, l.glass_dirt) = ("office".into(), 1.5, 0.8);
+    assert_eq!(room_args("+R1", &now, &l), json!({ "room": "+R1", "use": "office", "daylight_factor": 1.5, "glass_dirt": 0.8 }));
+    run(&mut s, &plugins, "set_room_lighting", room_args("+R1", &now, &l)).unwrap();
+    let window = run(&mut s, &plugins, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap()["id"].as_u64().unwrap();
+    settle(&ctx, &mut s, &mut st, id);
+    settle_daylight(&ctx, &mut s, &mut st, id);
+    let day = st.daylight.get(id).unwrap();
+    assert!(day.result.kind == SceneKind::Daylight && day.result.lights == 0 && day.result.median > 0.3, "{} %", day.result.median);
+    // The panes of the room draw its daylight and its windows and ask for nothing.
+    st.view.picked = Some(Picked::Room(id));
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(!frame(&ctx, vec![], |ui| lighting_results_pane(&mut s, &mut st, ui)));
+    assert!(s.history.rev == rev && st.edit.is_none());
+    // The view shows the usual light, and the daylight factor when asked to; one scene at a time.
+    let prj: &Project = &s.prj;
+    assert_eq!(shown_rooms(prj, &st)[0].1.result.kind, SceneKind::Normal);
+    st.toggle_scene(SceneKind::Emergency);
+    st.toggle_scene(SceneKind::Daylight);
+    assert_eq!(st.view.show.scene, SceneKind::Daylight);
+    settle_daylight(&ctx, &mut s, &mut st, id);
+    let prj: &Project = &s.prj;
+    assert_eq!(shown_rooms(prj, &st)[0].1.result.kind, SceneKind::Daylight);
+    st.toggle_scene(SceneKind::Daylight);
+    assert_eq!(st.view.show.scene, SceneKind::Normal);
+
+    // What the form of a window tells the command: only what changed.
+    let prj: &Project = &s.prj;
+    let glass = daylight::panes(prj, room_index(prj, id).unwrap());
+    let [p] = &glass[..] else { panic!("{} windows", glass.len()) };
+    assert!(p.id == window && p.open && p.typed == [false; 2]);
+    assert_eq!(glazing_args(p, [0.8, p.frame]), json!({ "id": window, "transmittance": 0.8 }));
+    assert_eq!(glazing_args(p, [p.transmittance, 0.1]), json!({ "id": window, "frame": 0.1 }));
+    // A value typed in the form is written once the pointer is free, and the room is calculated again.
+    let before = st.daylight.get(id).unwrap().result.average;
+    st.edit = Some(Edit::Glazing(window, [0.35, p.frame]));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    let prj: &Project = &s.prj;
+    let now = daylight::panes(prj, room_index(prj, id).unwrap());
+    assert!(st.edit.is_none() && (now[0].transmittance - 0.35).abs() < 1e-6 && now[0].typed == [true, false], "{:?}", now[0]);
+    settle(&ctx, &mut s, &mut st, id);
+    settle_daylight(&ctx, &mut s, &mut st, id);
+    let after = st.daylight.get(id).unwrap().result.average;
+    assert!((after / before - 0.5).abs() < 0.01, "{after} % after {before} %");
+    // Nothing waits for Calculate: the rooms by day are calculated with the others.
+    assert!(st.results.running() + st.emergency.running() + st.daylight.running() == 0 && st.calculating());
 }

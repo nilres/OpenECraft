@@ -2,6 +2,7 @@ use openecraft_core::production::SheetExt;
 use super::*;
 use crate::commands::{self, Kind};
 use openecraft_core::arrange::Align;
+use openecraft_core::lighting::SceneKind;
 use openecraft_core::review::{MarkupKind, Pen};
 use openecraft_core::{conndef, graphics, routing};
 use openecraft_core::model::{Axis3, SectionPlane};
@@ -178,7 +179,8 @@ impl App {
             Cmd::LightingIsolines => self.lighting.view.show.isolines,
             Cmd::LightingValues => self.lighting.view.show.values,
             Cmd::LightingGlare => self.lighting.view.show.glare,
-            Cmd::LightingEmergency => self.lighting.view.show.emergency,
+            Cmd::LightingEmergency => self.lighting.view.show.scene == SceneKind::Emergency,
+            Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -823,7 +825,8 @@ impl App {
                     self.notify_error(ctx, e);
                 }
             }
-            Cmd::LightingEmergency => self.lighting.view.show.emergency = !self.lighting.view.show.emergency,
+            Cmd::LightingEmergency => self.lighting.toggle_scene(SceneKind::Emergency),
+            Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,

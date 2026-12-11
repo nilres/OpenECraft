@@ -12,7 +12,7 @@ use super::furniture::{surround, BAND, BAND_UNIFORMITY};
 use super::glare::{self, Glare};
 use super::grid::{free, grid, inside, spacing, Grid};
 use super::indirect::{Radiosity, Surface};
-use super::scene::{Scene, Task};
+use super::scene::{Kind, Scene, Task};
 use super::visibility::V3;
 use super::Target;
 
@@ -29,6 +29,9 @@ pub struct Lit {
     pub normal: [f32; 3],
     /// Maintained illuminance, lx.
     pub lux: f32,
+    /// The share of that light the piece sends back: that of its surface, less where
+    /// glass lies in it.
+    pub reflectance: f32,
 }
 
 /// What a calculation found on a task area of a room.
@@ -83,6 +86,8 @@ pub struct Calculation {
     pub maximum: f64,
     /// Smallest over average illuminance.
     pub uniformity: f64,
+    /// The value half of the working plane reaches.
+    pub median: f64,
     /// The reflected light in the values on average, lx.
     pub reflected: f64,
     /// Maintained illuminance of the ceiling, the walls and the floor on average, lx.
@@ -106,12 +111,18 @@ pub struct Calculation {
     /// The glare of the luminaires; `None` in a result that is not the last one of
     /// its calculation, and in emergency operation.
     pub glare: Option<Glare>,
-    /// The room in emergency operation: the light on its floor, straight from the
-    /// luminaires that shine then.
-    pub emergency: bool,
+    /// What shone: the luminaires (lx), those of emergency operation straight on the
+    /// floor (lx), or the overcast sky through the windows (all values are daylight
+    /// factors then, percent).
+    pub kind: Kind,
 }
 
 impl Calculation {
+    /// The room in emergency operation.
+    pub fn emergency(&self) -> bool {
+        self.kind == Kind::Emergency
+    }
+
     /// Power per area of the floor, W/m².
     pub fn power_density(&self) -> f64 {
         if self.area > 0.0 { self.power / self.area } else { 0.0 }
@@ -144,7 +155,10 @@ pub fn calculate(scene: &Scene) -> Calculation {
 /// asked many times in a round.
 pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), partial: &mut dyn FnMut(Calculation)) -> Option<Calculation> {
     let grid = grid(scene);
-    let direct = direct(scene, &grid);
+    let direct = match scene.sky {
+        Some(sky) => super::daylight::direct(scene, sky, &grid),
+        None => direct(scene, &grid),
+    };
     // The points of the task areas, all in one row: each area first, then its band.
     let places: Vec<Places> = scene.tasks.iter().map(|t| places(scene, t)).collect();
     let all: Vec<V3> = places.iter().flat_map(|p| p.on.iter().chain(&p.around).copied()).collect();
@@ -182,7 +196,9 @@ pub fn calculate_with(scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync), part
         }
     }
     let mut done = result(&room)?;
-    done.glare = Some(glare::rate(scene, &room, cancelled)?);
+    if scene.sky.is_none() {
+        done.glare = Some(glare::rate(scene, &room, cancelled)?);
+    }
     Some(done)
 }
 
@@ -194,12 +210,20 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
     let average = mean(&|i| values[i]);
     let minimum = on_plane.iter().map(|&i| values[i]).fold(f64::INFINITY, f64::min);
     let minimum = if minimum.is_finite() { minimum } else { 0.0 };
+    let mut sorted: Vec<f64> = on_plane.iter().map(|&i| values[i]).collect();
+    sorted.sort_by(f64::total_cmp);
+    let median = match sorted.len() {
+        0 => 0.0,
+        n if n % 2 == 1 => sorted[n / 2],
+        n => (sorted[n / 2 - 1] + sorted[n / 2]) / 2.0,
+    };
     let mut c = Calculation {
         values: values.iter().map(|v| *v as f32).collect(),
         average,
         minimum,
         maximum: on_plane.iter().map(|&i| values[i]).fold(0.0, f64::max),
         uniformity: if average > 0.0 { minimum / average } else { 0.0 },
+        median,
         reflected: mean(&|i| reflected[i]) * scene.maintenance,
         surfaces: [Surface::Ceiling, Surface::Wall, Surface::Floor].map(|s| room.average(s) * scene.maintenance),
         patches: room.lit(scene.maintenance),
@@ -213,7 +237,7 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
         estimated: scene.lights.iter().any(|l| l.estimated),
         tasks: Vec::new(),
         glare: None,
-        emergency: scene.direct_only,
+        kind: scene.kind(),
         grid: grid.clone(),
     };
     c.bands = super::isolines::runs(&c);

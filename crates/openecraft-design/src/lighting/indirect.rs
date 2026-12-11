@@ -77,19 +77,19 @@ impl Patch {
     }
 }
 
-fn sub(a: V3, b: V3) -> V3 {
+pub(super) fn sub(a: V3, b: V3) -> V3 {
     [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 }
 
-fn dot(a: V3, b: V3) -> f64 {
+pub(super) fn dot(a: V3, b: V3) -> f64 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
-fn cross(a: V3, b: V3) -> V3 {
+pub(super) fn cross(a: V3, b: V3) -> V3 {
     [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
 }
 
-fn len(a: V3) -> f64 {
+pub(super) fn len(a: V3) -> f64 {
     dot(a, a).sqrt()
 }
 
@@ -279,11 +279,41 @@ pub fn patches(scene: &Scene) -> Vec<Patch> {
     let surfaces = 2.0 * scene.area() + scene.perimeter() * scene.height;
     let mut size = (shorter / 6.0).clamp(0.25, 0.5).max((surfaces / MAX_PATCHES as f64).sqrt());
     loop {
-        let out = mesh(scene, size);
+        let mut out = mesh(scene, size);
         if out.len() <= MAX_PATCHES {
+            glass(scene, &mut out);
             return out;
         }
         size *= 1.2;
+    }
+}
+
+/// Glass sends back little light: a patch of a wall, or of the ceiling under a roof
+/// window, loses its reflectance where a window lies in it.
+fn glass(scene: &Scene, patches: &mut [Patch]) {
+    for w in &scene.windows {
+        let (u, v) = (sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0]));
+        let (lu, lv) = (len(u), len(v));
+        if lu <= EDGE || lv <= EDGE {
+            continue;
+        }
+        let (u, v) = (u.map(|k| k / lu), v.map(|k| k / lv));
+        for p in patches.iter_mut().filter(|p| matches!(p.surface, Surface::Wall | Surface::Ceiling)) {
+            // A window lies in its wall; a roof window may lie a little above the ceiling.
+            let off = dot(w.normal, sub(p.centre, w.corners[0])).abs();
+            if dot(p.normal, w.normal) < 0.99 || off > if p.surface == Surface::Ceiling { 0.5 } else { 0.01 } {
+                continue;
+            }
+            let span = |axis: V3| {
+                let at = p.corners.map(|c| dot(axis, sub(c, w.corners[0])));
+                (at.iter().copied().fold(f64::INFINITY, f64::min), at.iter().copied().fold(f64::NEG_INFINITY, f64::max))
+            };
+            let ((u0, u1), (v0, v1)) = (span(u), span(v));
+            let covered = (u1.min(lu) - u0.max(0.0)).max(0.0) * (v1.min(lv) - v0.max(0.0)).max(0.0);
+            let share = if p.area > 0.0 { (covered / p.area).clamp(0.0, 1.0) } else { 0.0 };
+            // Glass sends back less than its wall, never more: a black wall stays black.
+            p.reflectance = p.reflectance * (1.0 - share) + super::daylight::PANE.min(p.reflectance) * share;
+        }
     }
 }
 
@@ -325,6 +355,10 @@ impl Radiosity {
             for of_one in crate::parallel::par_map(some, |light| first_light(scene, light, &patches)) {
                 received.iter_mut().zip(of_one).for_each(|(sum, e)| *sum += e);
             }
+        }
+        // By day the sky shines through the windows.
+        if let Some(sky) = scene.sky {
+            received.iter_mut().zip(super::daylight::first_light(scene, sky, &patches)).for_each(|(sum, e)| *sum += e);
         }
         let unshot: Vec<f64> = patches.iter().zip(&received).map(|(p, e)| p.reflectance * e).collect();
         let first = patches.iter().zip(&unshot).map(|(p, b)| p.area * b).sum();
@@ -469,7 +503,7 @@ impl Radiosity {
     pub fn lit(&self, maintenance: f64) -> Vec<super::result::Lit> {
         let ambient = self.ambient();
         let narrow = |v: V3| v.map(|k| k as f32);
-        self.patches.iter().zip(&self.received).map(|(p, e)| super::result::Lit { corners: p.corners.map(narrow), normal: narrow(p.normal), lux: ((e + ambient) * maintenance) as f32 }).collect()
+        self.patches.iter().zip(&self.received).map(|(p, e)| super::result::Lit { corners: p.corners.map(narrow), normal: narrow(p.normal), lux: ((e + ambient) * maintenance) as f32, reflectance: p.reflectance as f32 }).collect()
     }
 
     /// The illuminance of a kind of surface on average, lx as new: what its patches

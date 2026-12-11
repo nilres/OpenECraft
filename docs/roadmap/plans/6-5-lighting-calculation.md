@@ -588,7 +588,8 @@ asked ("500 lx, uniformity 0.6, UGR at most 19"), the sheet of a room the rating
 the observers on its plan and notes for a rating above the limit, assumed seats and "not rated". The example
 has an observer at every desk of the office; its panels got a beam that falls with the square of the cosine
 (a cover of prisms) instead of a matt cover, which brings the office from UGR 21 to 15.7 at the desks and
-lets the meeting room do with 2 × 2 panels (UGR 15.4 at assumed seats; the corridor 23.0 of 28).
+lets the meeting room do with 2 × 2 panels (UGR 15.4 at assumed seats; the corridor 23.0 of 28). With the dark
+panes of the larger windows of commit 14 the ratings are 16.2 and 16.0.
 
 **Differs from the plan.**
 - The range the rating is made for is checked per luminaire by its luminous area, 0.005 to 1.5 m² (the range
@@ -681,6 +682,58 @@ Daylight factor with average, median and the share of the room above a target, t
 under the open sky has 100 %, a rectangular opening under an even sky against the closed form of its
 configuration factor, a roof window and a wall window of the reference cases
 ([decision 3](#decisions-for-the-maintainer)), a darker glazing lowers every value by its factor.
+
+**As built.** `lighting::daylight` has the sky (`Sky::Overcast`, the CIE overcast sky, three times as bright
+at the zenith as at the horizon, and `Sky::Even` for the tests), scaled so that a plane under the open sky
+gets 100: every value of the scene is the daylight factor in percent. Below the horizon a point sees the
+ground, which reflects 0.2 of what the sky gives it. A window (`scene::Window`: four corners, the normal into
+the room, what passes, whether it looks at the sky) is cut into cells, finer where the point is close (a cell
+at most 0.35 of its distance, down to 20 mm) and along the horizon of the point; each cell gives its
+configuration factor times the brightness of the sky in its direction, if the point sees it past the
+furniture. The surfaces of the room get the same light as the first light of the radiosity of commit 6,
+scaled per window so that what lands is what comes in; the rounds, the partial results and the map are those
+of the artificial light. The windows are in every scene now: glass reflects 0.1 instead of what its wall
+does, so the rooms are a little darker under the luminaires too.
+
+What passes a window is the light transmittance of its glass (0.7 without a value) less the share of its
+frame (0.3) and the dirt on the glass of the room (0.9, `RoomLighting.glass_dirt`). Glass and frame come from
+the technical data of the part of the window (`Light transmittance: 80 %`, `Frame share: 20 %`) or are typed
+for the window: `Enclosure.glazings` for windows in walls, `RoofWindow.transmittance` and `.frame` for roof
+windows; `daylight::set_glazing` writes both. `daylight::panes` finds the windows of a room: those in its
+outer walls (a window in a wall behind which another room of the same level lies is no window to the sky)
+and the roof windows above it.
+
+A room asks for the daylight factor of its use (`Use.daylight`: 2 % where people work, 1.5 % living, 1 %
+bedroom, none elsewhere) or for a typed one (`RoomLighting.daylight`), and has it when half of its working
+plane reaches it (`Calculation.median`, `daylight::share_above`, `daylight::meets`). The scenes are a kind
+now (`scene::Kind`: normal, emergency, daylight factor, each with its unit, its scale and its way to write a
+value; `Calculation.kind`, `isolines::DAYLIGHT` 0.2 to 20 %), and `Show.scene` of the plan drawing replaces
+the emergency flag. *Lighting › Daylight factor* shows the rooms by day from results of their own
+(`Results::update_daylight`); *Lighting data* has the daylight factor and the dirt on the glass among the
+inputs of a room, its daylight figures and its windows with glass and frame; *Lighting results*, the report
+table and the notes of the sheet of a room have a row for every room that asks for a daylight factor.
+Commands: `calculate_daylight`, `set_glazing`, `daylight_factor` and `glass_dirt` of `set_room_lighting`,
+the windows in `list_lighting`; the check `daylight` warns for a room with a typed daylight factor that has
+no window to the sky or does not reach it. The example got bands of windows (3 × 2.4 × 1.7 m in the office,
+3.0 × 1.7 m in the meeting room): half of the working planes has 2.4 % and 3.3 %.
+
+**Differs from the plan.**
+- The reference cases of CIE 171 are not compared: their numbers were not at hand. The tests hold the cells
+  of a window against the closed form of the configuration factor under an even sky (to 1e-9) and, for the
+  overcast sky, against an independent sum over the directions a point looks in (a wall window, a flat roof
+  window and one in a slope, on the working plane, on the floor, on the ceiling and on a wall; within 1 %),
+  the sky against its closed forms (100 on a plane under it, 39.6 on a wall) and what lands in the room
+  against what comes in through the windows.
+- The scenes are still switches of the view (*Emergency*, *Daylight factor*), each putting the other back,
+  not a list.
+- A use that asks for daylight makes a row in the report, but the check only warns for a typed daylight
+  factor: the values of the uses are guide values.
+
+**Not in this commit.** The wall a window sits in has no thickness, and nothing outside shades: other
+buildings, the own roof and the ground they shade come with commit 15. The glass lets the same share through
+at every angle. The daylight factors of the uses are commonly published guide values, not read from EN 17037
+or a workplace rule. A window in an inner wall of a room is ignored. The 16 further languages wait for the
+last stage.
 
 #### Commit 15: Daylight from outside in, and both lights together
 The other buildings of the plot and the own roof as what hides and reflects the sky; the scene "Normal with

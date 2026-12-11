@@ -37,6 +37,7 @@ fn the_uses_have_keys_of_their_own_and_values_that_make_sense() {
         assert!(USES[i + 1..].iter().all(|o| o.key != u.key), "{} twice", u.key);
         assert!(u.key.chars().all(|c| c.is_ascii_lowercase() || c == '_'), "{}", u.key);
         assert!(u.lux >= 50.0 && u.uniformity > 0.0 && u.uniformity <= 1.0 && (u.ugr == 0.0 || (16.0..=28.0).contains(&u.ugr)), "{}", u.key);
+        assert!(u.daylight == 0.0 || (1.0..=5.0).contains(&u.daylight), "{}", u.key);
     }
     assert_eq!(use_of(" Office ").map(|u| (u.lux, u.uniformity, u.ugr)), Some((500.0, 0.6, 19.0)));
     assert!(use_of("ballroom").is_none());

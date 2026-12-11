@@ -28,6 +28,8 @@ drawn a second time.
   their own and has to reach what is done there.
 - **Glare**: the unified glare rating (UGR) of the luminaires, at the eyes of the
   observers of a room or at assumed seats ([glare](#glare)).
+- **Daylight**: a scene of its own, the daylight factor: what an overcast sky gives the
+  working plane through the windows, the luminaires off.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -171,6 +173,41 @@ and the darkest point of a route that does not reach what is asked for.
 area ask for their values. *Lighting › Emergency* shows the rooms in emergency
 operation, on a scale of its own from 0.2 to 100 lx.
 
+## Daylight
+
+By day the rooms get their light through their windows. The scene *Daylight factor*
+calculates what an overcast sky gives the working plane, the luminaires off, in percent
+of the light on an open field under the same sky: the daylight factor. It does not
+depend on the place, the time or the way the windows face.
+
+- Daylight comes in through the windows in the outer walls of a room and through the
+  roof windows above it. A window in a wall to another room of the same level lets
+  none in.
+- A point gets the light of the part of the sky it sees through each window, the light
+  the ground outside sends back (it reflects 0.2 of what it gets) and the light the
+  ceiling, the walls, the floor and the furniture reflect. Furniture shades the
+  windows.
+- Glass reflects less than the wall it lies in, by day and under the luminaires.
+
+| A window lets through | From |
+| --- | --- |
+| The light transmittance of its glass, 0.7 without a value | *Lighting data* of its room, or `Light transmittance: 80 %` in the technical data of its part |
+| Less the share of its frame and bars, 0.3 without a value | *Lighting data*, or `Frame share: 20 %` in the technical data of its part |
+| Less the dirt on the glass, 0.9 without a value | *Dirt on the glass* among the inputs of the room |
+
+A room asks for the daylight factor of its use – 2 % where people work, 1.5 % in a
+living room, 1 % in a bedroom, none in corridors and stores – or for the one typed as
+*Daylight factor* among its inputs. It has it when half of the working plane reaches
+it: the median counts, not the average, which a bright strip at the windows raises.
+
+The wall a window sits in has no thickness in the calculation and nothing stands
+outside: neighbouring buildings and trees do not shade. The values asked for are
+commonly published ones. The result is a planning aid, not a verification according
+to a standard.
+
+*Lighting › Daylight factor* shows the rooms by day, on a scale of its own from 0.2 to
+20 %.
+
 ## The Lighting workspace
 
 *Tools › Lighting* opens the workspace *Lighting* with its tab
@@ -192,6 +229,9 @@ operation, on a scale of its own from 0.2 to 100 lx.
 - Escape routes lie over the rooms of their level with their name, the illuminance at
   their darkest point and the largest over the smallest; *Lighting results* lists the
   escape routes, the open areas and the high-risk task areas below the rooms.
+- *Lighting data* lists the windows of the room picked with their glass and their
+  frame; *Lighting results* lists the daylight factor of the rooms that ask for one
+  below the emergency lighting.
 
 The rooms are calculated in the background whenever they change.
 
@@ -239,6 +279,10 @@ the rooms, each with what it asks for, the illuminance at its darkest point and 
 it reaches it. The sheet of a room that is an open area or has a high-risk task area
 says in its notes what it keeps in emergency operation.
 
+The report lists the daylight factor of the rooms that ask for one below the emergency
+lighting: on average, at the darkest point and on half of the working plane, and
+whether the room reaches it. The sheet of such a room says it in its notes.
+
 ## Check
 
 The check *Lighting: rooms and luminaires* of the project check names, once a room is
@@ -257,6 +301,11 @@ route that runs outside the rooms of its level, an exit, a bend or a door withou
 emergency luminaire within 2 m, an open area that is too dark or too uneven and a
 high-risk task area that does not keep its light.
 
+The check *Daylight: rooms that ask for a daylight factor* names a room with a
+daylight factor typed among its inputs that has no window to the sky or does not reach
+it on half of its working plane. What a use alone asks for raises no warning: the
+report says whether it is reached.
+
 ## Command line
 
 Everything the workspace does is a command of the [command line](../command-line.md)
@@ -274,6 +323,8 @@ openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use o
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
+openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -302,6 +353,12 @@ the level of a room, change it and take it off; `set_room_lighting` with `--open
 shines; `calculate_emergency_lighting` gives the routes and the rooms with their light
 in emergency operation.
 
+`calculate_daylight` gives the daylight factor of a room or of every room with its
+windows, with `--points` at every point of the grid; `set_glazing` sets the glass and
+the frame of a window by the id `list_lighting` shows, and `set_room_lighting` with
+`--daylight_factor` and `--glass_dirt` what the room asks for and the dirt on its
+glass.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -321,3 +378,6 @@ When the mains fail, emergency units keep every second panel of the office aligh
 300 lm and the downlights of the corridor with 150 lm. The office is an open area, and
 an escape route leads from it through its door and along the corridor to the entrance;
 both reach what is asked for.
+
+By day the bands of windows of the office and of the meeting room give half of their
+working planes more than the 2 % their uses ask for.

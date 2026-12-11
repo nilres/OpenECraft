@@ -667,6 +667,12 @@ pub struct RoofWindow {
     /// Part (a window of the parts database), empty for a generic one.
     #[serde(skip_serializing_if = "String::is_empty")]
     pub part: String,
+    /// Light transmittance of its glass and the share of the opening that is frame, 0 to
+    /// 1, for the daylight calculation; `None`: what its part says, else the usual values.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transmittance: Option<f32>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame: Option<f32>,
 }
 
 /// A level (storey) of a building.
@@ -844,6 +850,9 @@ pub struct Enclosure {
     /// operation.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub emergency_units: Vec<super::lighting::EmergencyUnit>,
+    /// Rooms: the glass of the windows that is not what their part or the usual values say.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub glazings: Vec<super::lighting::Glazing>,
     /// Enclosure system and its components (plinth, side panels, gland plate).
     #[serde(skip_serializing_if = "Build::is_default")]
     pub build: Build,
@@ -1656,6 +1665,7 @@ impl Default for Enclosure {
             task_areas: Vec::new(),
             observers: Vec::new(),
             emergency_units: Vec::new(),
+            glazings: Vec::new(),
             build: Default::default(),
             groups: Vec::new(),
             bayed_to: 0,

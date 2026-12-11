@@ -255,8 +255,8 @@ fn the_rooms_in_emergency_operation_are_results_of_their_own() {
     failed.update_emergency(None, &prj, &rooms);
     let room = id(&prj, rooms[0]);
     let (a, b) = (usual.get(room).unwrap(), failed.get(room).unwrap());
-    assert!(!a.result.emergency && a.result.lights == 1 && a.result.average > 0.0);
-    assert!(b.current && b.result.emergency && b.result.lights == 0 && b.result.maximum == 0.0);
+    assert!(!a.result.emergency() && a.result.lights == 1 && a.result.average > 0.0);
+    assert!(b.current && b.result.emergency() && b.result.lights == 0 && b.result.maximum == 0.0);
     // An emergency unit in the luminaire of the first room: only that room has light.
     lighting::emergency::set_unit(&mut prj, rooms[0], lights[0], 200.0).unwrap();
     failed.update_emergency(None, &prj, &rooms);
@@ -271,4 +271,24 @@ fn the_rooms_in_emergency_operation_are_results_of_their_own() {
     run();
     failed.poll();
     assert!(failed.running() == 0 && failed.get(id(&prj, rooms[1])).is_some_and(|s| s.current && s.result.maximum > 0.0));
+}
+
+#[test]
+fn the_rooms_by_day_are_results_of_their_own() {
+    use openecraft_core::lighting::SceneKind;
+    use openecraft_core::panel::{self, Face, Opening};
+    let (mut prj, rooms, _) = project();
+    let (mut usual, mut day) = (Results::default(), Results::default());
+    usual.update(None, &prj, &rooms);
+    day.update_daylight(None, &prj, &rooms);
+    let room = id(&prj, rooms[0]);
+    let dark = day.get(room).unwrap();
+    assert!(dark.current && dark.result.kind == SceneKind::Daylight && dark.result.maximum == 0.0 && usual.get(room).unwrap().result.kind == SceneKind::Normal);
+    // A window in the first room: daylight there, and a new result only for that room.
+    panel::add_opening(&mut prj, rooms[0], Opening::Window, Face::Wall(0), None, None, None).unwrap();
+    let other = day.get(id(&prj, rooms[1])).unwrap();
+    day.update_daylight(None, &prj, &rooms);
+    let lit = day.get(room).unwrap();
+    assert!(lit.current && lit.result.maximum > 0.5 && lit.result.lights == 0 && lit.result.glare.is_none(), "{} %", lit.result.maximum);
+    assert!(Arc::ptr_eq(&day.get(id(&prj, rooms[1])).unwrap().result, &other.result));
 }

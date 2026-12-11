@@ -104,3 +104,20 @@
   `calculate_emergency_lighting`, `set_room_lighting --open_area`, `--high_risk` of the
   task areas and `set_luminaire --emergency`. The example *Office lighting* got
   emergency units, an open area and an escape route to its entrance.
+- **Lighting, daylight factor:** the lighting calculation knows the rooms by day: the
+  daylight factor on the working plane, the light an overcast sky gives through the
+  windows in the outer walls and the roof windows, in percent of the light outside,
+  with the light the surfaces of the room reflect and the shade of the furniture. A
+  window lets through what its glass does (0.7, or `Light transmittance` in the
+  technical data of its part, or a value typed in *Lighting data*) less its frame
+  (0.3, `Frame share`) and the dirt on the glass. A room asks for the daylight factor
+  of its use (2 % where people work) or for one typed among its inputs and has it when
+  half of its working plane reaches it. *Lighting › Daylight factor* shows the rooms by
+  day on a scale of its own, *Lighting results* and the report list the daylight of
+  the rooms that ask for one, and the new check *Daylight* names a room with a typed
+  daylight factor it does not reach. Glass reflects less than its wall under the
+  luminaires too. The values asked for are commonly published guide values: a planning
+  aid, not a verification according to a standard. From the command line:
+  `calculate_daylight`, `set_glazing`, `set_room_lighting --daylight_factor` and
+  `--glass_dirt`. The example *Office lighting* got bands of windows that give its
+  office and its meeting room their daylight.

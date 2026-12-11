@@ -423,7 +423,8 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   `add_furniture` y `add_task_area` colocan mobiliario y áreas de tarea en una sala,
   `add_observer` un observador cuyo deslumbramiento se evalúa (UGR), `add_escape_route`
   una ruta de evacuación, que `calculate_emergency_lighting` calcula con el resto del
-  alumbrado de emergencia;
+  alumbrado de emergencia, `calculate_daylight` el factor de luz diurna de las salas a
+  través de sus ventanas, cuyo vidrio define `set_glazing`;
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
   escribe una página por sala con el mapa; `export --format lighting_stf` y
   `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux

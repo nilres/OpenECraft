@@ -37,6 +37,11 @@ pub struct RoomLighting {
     /// lighting): its floor has to be lit in emergency operation.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub open_area: bool,
+    /// Required daylight factor on half of the working plane, percent; 0: that of the use.
+    #[serde(skip_serializing_if = "is_zero")]
+    pub daylight: f32,
+    /// What dirt on the glass of its windows leaves of the daylight, above 0 to 1.
+    pub glass_dirt: f32,
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -45,7 +50,7 @@ fn is_zero(v: &f32) -> bool {
 
 impl Default for RoomLighting {
     fn default() -> Self {
-        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false }
+        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false, daylight: 0.0, glass_dirt: 0.9 }
     }
 }
 
@@ -168,6 +173,21 @@ impl Default for EscapeRoute {
     fn default() -> Self {
         EscapeRoute { id: 0, name: String::new(), points: Vec::new(), width: 1000.0 }
     }
+}
+
+/// The glass of a window of a room where it is not what its part or the usual values
+/// say: for the daylight that comes through it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Glazing {
+    /// The item of the window.
+    pub item: u64,
+    /// Light transmittance of the glass, 0 to 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub transmittance: Option<f32>,
+    /// Share of the opening that is frame and bars, 0 to 1.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame: Option<f32>,
 }
 
 /// A luminaire of a room that is fitted with an emergency unit: what it gives in

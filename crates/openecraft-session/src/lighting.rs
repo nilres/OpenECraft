@@ -2,7 +2,8 @@
 //! beside the window and kept until the room, its luminaires or their light change. While
 //! a room is being calculated again, its result of before stays to be shown, and then the
 //! results the calculation gives out round by round: the map refines on screen. The rooms
-//! in emergency operation are results of their own ([`Results::update_emergency`]). No UI code.
+//! in emergency operation are results of their own ([`Results::update_emergency`]), so are
+//! those by day ([`Results::update_daylight`]). No UI code.
 
 use openecraft_core::lighting::scene::Scene;
 use openecraft_core::lighting::{self, Calculation};
@@ -57,6 +58,12 @@ impl Results {
     /// apart from those of the usual lighting, in a `Results` of their own.
     pub fn update_emergency(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize]) {
         self.update_with(runner, prj, rooms, lighting::scene::emergency);
+    }
+
+    /// [`Results::update`] for the rooms by day, under the overcast sky: daylight
+    /// factors, results of their own too.
+    pub fn update_daylight(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize]) {
+        self.update_with(runner, prj, rooms, lighting::scene::daylight);
     }
 
     fn update_with(&mut self, runner: Option<&Runner>, prj: &Project, rooms: &[usize], scene_of: fn(&Project, usize) -> Option<Scene>) {

@@ -8,14 +8,18 @@
 //! luminaires that gives a room its illuminance is found by trying ([`arrange`]).
 //! Furniture shades and reflects, and a task area has values of its own ([`furniture`]).
 //! The light that is left when the mains fail – on escape routes, in open areas and on
-//! high-risk task areas – is [`emergency`]. What a
+//! high-risk task areas – is [`emergency`]. The light of the overcast sky through the
+//! windows, as a share of the light outside, is [`daylight`]. What a
 //! report says of the rooms is in [`report`]; rooms and luminaires go to other lighting
 //! programs as a file ([`stf`]).
 //!
 //! **Requirements** ([`USES`]): for workplaces the values commonly published from
 //! EN 12464-1 (maintained illuminance on the working plane, uniformity, limit of the
 //! glare rating), for dwellings, which that standard leaves out, usual guide values.
-//! They are a planning aid; a typed value of the room goes before them.
+//! They are a planning aid; a typed value of the room goes before them. The daylight
+//! factor of a use is the one commonly asked of rooms people stay in by day: 2 % at
+//! workplaces, in dwellings 2 % in kitchens, 1.5 % in living rooms and 1 % in bedrooms;
+//! rooms people only pass through ask for none.
 //!
 //! **Luminaires**: the items of a room whose part is a light of the installation
 //! ([`crate::installation::Kind::Light`]). One on the ceiling hangs below it by the
@@ -33,6 +37,7 @@ use openecraft_i18n::{tr, tr_const, tr_fmt};
 pub use crate::model::lighting::RoomLighting;
 
 pub mod arrange;
+pub mod daylight;
 pub mod direct;
 pub mod emergency;
 pub mod furniture;
@@ -48,6 +53,7 @@ pub mod stf;
 pub mod visibility;
 
 pub use result::Calculation;
+pub use scene::Kind as SceneKind;
 
 /// Calculates the light of room `ri`; `None` if it is no room.
 pub fn calculate(prj: &Project, ri: usize) -> Option<Calculation> {
@@ -66,36 +72,38 @@ pub struct Use {
     pub uniformity: f32,
     /// Limit of the glare rating UGR; 0: none.
     pub ugr: f32,
+    /// Daylight factor half of the working plane has to reach, percent; 0: none.
+    pub daylight: f32,
 }
 
-const fn usage(key: &'static str, name: &'static str, lux: f32, uniformity: f32, ugr: f32) -> Use {
-    Use { key, name, lux, uniformity, ugr }
+const fn usage(key: &'static str, name: &'static str, lux: f32, uniformity: f32, ugr: f32, daylight: f32) -> Use {
+    Use { key, name, lux, uniformity, ugr, daylight }
 }
 
 /// The uses a room can have, workplaces first, then the rooms of dwellings.
 pub const USES: &[Use] = &[
-    usage("office", tr_const!("Office"), 500.0, 0.6, 19.0),
-    usage("meeting", tr_const!("Meeting room"), 500.0, 0.6, 19.0),
-    usage("reception", tr_const!("Reception"), 300.0, 0.6, 22.0),
-    usage("classroom", tr_const!("Classroom"), 500.0, 0.6, 19.0),
-    usage("corridor", tr_const!("Corridor"), 100.0, 0.4, 28.0),
-    usage("stairs", tr_const!("Stairs"), 100.0, 0.4, 25.0),
-    usage("storeroom", tr_const!("Storeroom"), 100.0, 0.4, 25.0),
-    usage("archive", tr_const!("Archive"), 200.0, 0.4, 25.0),
-    usage("plant_room", tr_const!("Plant room, switchgear room"), 200.0, 0.4, 25.0),
-    usage("workshop_rough", tr_const!("Workshop, rough work"), 200.0, 0.4, 25.0),
-    usage("workshop", tr_const!("Workshop, medium work"), 300.0, 0.6, 25.0),
-    usage("workshop_fine", tr_const!("Workshop, fine work"), 500.0, 0.6, 22.0),
-    usage("commercial_kitchen", tr_const!("Commercial kitchen"), 500.0, 0.6, 22.0),
-    usage("canteen", tr_const!("Canteen, break room"), 200.0, 0.4, 22.0),
-    usage("washroom", tr_const!("Washroom, toilet"), 200.0, 0.4, 25.0),
-    usage("sales", tr_const!("Sales area"), 300.0, 0.4, 22.0),
-    usage("parking", tr_const!("Parking garage"), 75.0, 0.4, 25.0),
-    usage("living", tr_const!("Living room"), 100.0, 0.4, 0.0),
-    usage("kitchen", tr_const!("Kitchen"), 300.0, 0.4, 0.0),
-    usage("bathroom", tr_const!("Bathroom"), 200.0, 0.4, 0.0),
-    usage("bedroom", tr_const!("Bedroom"), 100.0, 0.4, 0.0),
-    usage("hallway", tr_const!("Hallway"), 100.0, 0.4, 0.0),
+    usage("office", tr_const!("Office"), 500.0, 0.6, 19.0, 2.0),
+    usage("meeting", tr_const!("Meeting room"), 500.0, 0.6, 19.0, 2.0),
+    usage("reception", tr_const!("Reception"), 300.0, 0.6, 22.0, 2.0),
+    usage("classroom", tr_const!("Classroom"), 500.0, 0.6, 19.0, 2.0),
+    usage("corridor", tr_const!("Corridor"), 100.0, 0.4, 28.0, 0.0),
+    usage("stairs", tr_const!("Stairs"), 100.0, 0.4, 25.0, 0.0),
+    usage("storeroom", tr_const!("Storeroom"), 100.0, 0.4, 25.0, 0.0),
+    usage("archive", tr_const!("Archive"), 200.0, 0.4, 25.0, 0.0),
+    usage("plant_room", tr_const!("Plant room, switchgear room"), 200.0, 0.4, 25.0, 0.0),
+    usage("workshop_rough", tr_const!("Workshop, rough work"), 200.0, 0.4, 25.0, 2.0),
+    usage("workshop", tr_const!("Workshop, medium work"), 300.0, 0.6, 25.0, 2.0),
+    usage("workshop_fine", tr_const!("Workshop, fine work"), 500.0, 0.6, 22.0, 2.0),
+    usage("commercial_kitchen", tr_const!("Commercial kitchen"), 500.0, 0.6, 22.0, 2.0),
+    usage("canteen", tr_const!("Canteen, break room"), 200.0, 0.4, 22.0, 2.0),
+    usage("washroom", tr_const!("Washroom, toilet"), 200.0, 0.4, 25.0, 0.0),
+    usage("sales", tr_const!("Sales area"), 300.0, 0.4, 22.0, 0.0),
+    usage("parking", tr_const!("Parking garage"), 75.0, 0.4, 25.0, 0.0),
+    usage("living", tr_const!("Living room"), 100.0, 0.4, 0.0, 1.5),
+    usage("kitchen", tr_const!("Kitchen"), 300.0, 0.4, 0.0, 2.0),
+    usage("bathroom", tr_const!("Bathroom"), 200.0, 0.4, 0.0, 0.0),
+    usage("bedroom", tr_const!("Bedroom"), 100.0, 0.4, 0.0, 1.0),
+    usage("hallway", tr_const!("Hallway"), 100.0, 0.4, 0.0, 0.0),
 ];
 
 /// The use with this key.
@@ -152,6 +160,12 @@ pub fn check_room(e: &Enclosure, l: &RoomLighting) -> Result<(), String> {
     }
     if l.wall_zone < 0.0 || l.grid < 0.0 {
         return Err(tr("The wall zone and the distance of the points cannot be negative").to_string());
+    }
+    if !(0.0..=100.0).contains(&l.daylight) {
+        return Err(tr("A daylight factor lies between 0 and 100 %; 0 takes that of the use").to_string());
+    }
+    if !(l.glass_dirt > 0.0 && l.glass_dirt <= 1.0) {
+        return Err(tr("What dirt leaves of the daylight on the glass is above 0 and at most 1").to_string());
     }
     Ok(())
 }

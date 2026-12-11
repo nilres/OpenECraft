@@ -2,9 +2,11 @@
 //! and, for the sheet of one room, what was asked ([`inputs`]), what the calculation
 //! found ([`results`]), with which luminaires ([`fittings`]) and what is to be said of
 //! it ([`notes`]). The emergency lighting has rows of its own ([`emergency_rows`]): the
-//! escape routes, the open areas and the high-risk task areas. The texts are in the
+//! escape routes, the open areas and the high-risk task areas; so has the daylight of
+//! the rooms that ask for a daylight factor ([`daylight_rows`]). The texts are in the
 //! language of the moment they are made in.
 
+use super::daylight;
 use super::emergency::{self, RouteResult};
 use super::glare;
 use super::result::TaskResult;
@@ -143,7 +145,71 @@ pub fn table(prj: &Project) -> Table {
         cells.extend([String::new(), String::new(), String::new(), String::new(), String::new(), tr(row.verdict.text()).to_string()]);
         t.push(cells, None);
     }
+    // The daylight of the rooms that ask for a daylight factor.
+    for row in daylight_rows(prj) {
+        let mut cells = vec![row.name, row.kind, row.required, tr_fmt!("{} %", row.average), tr_fmt!("{} %", row.smallest), tr_fmt!("Median {} %", row.median)];
+        cells.extend([String::new(), String::new(), String::new(), String::new(), String::new(), tr(row.verdict.text()).to_string()]);
+        t.push(cells, None);
+    }
     t
+}
+
+/// What the daylight of a room does against the daylight factor it asks for.
+#[derive(Clone, Debug, PartialEq)]
+pub struct DaylightRow {
+    pub name: String,
+    /// What the row is, in the language of the moment.
+    pub kind: String,
+    /// What is asked for ("2 % on half of the working plane").
+    pub required: String,
+    /// The daylight factor on average, the one half of the working plane reaches and
+    /// the smallest one, percent.
+    pub average: String,
+    pub median: String,
+    pub smallest: String,
+    /// The share of the working plane that has what is asked for, percent.
+    pub share: String,
+    pub verdict: Verdict,
+}
+
+/// The row of room `e`, `c` its result by day and `windows` how many of its windows
+/// look at the sky.
+pub fn daylight_row(e: &Enclosure, c: &Calculation, windows: usize) -> DaylightRow {
+    let asked = daylight::target(&e.lighting);
+    DaylightRow {
+        name: e.name.clone(),
+        kind: tr("Daylight factor").to_string(),
+        required: tr_fmt!("{} % on half of the working plane", daylight::written(f64::from(asked))),
+        average: daylight::written(c.average),
+        median: daylight::written(c.median),
+        smallest: daylight::written(c.minimum),
+        share: format!("{:.0}", 100.0 * daylight::share_above(c, f64::from(asked))),
+        verdict: verdict(windows > 0, daylight::meets(c, asked)),
+    }
+}
+
+/// The rows of the rooms a daylight factor is asked of.
+pub fn daylight_rows(prj: &Project) -> Vec<DaylightRow> {
+    daylight::rooms(prj)
+        .into_iter()
+        .filter_map(|ri| {
+            let windows = daylight::panes(prj, ri).iter().filter(|p| p.open).count();
+            daylight::calculate(prj, ri).map(|c| daylight_row(&prj.layout.enclosures[ri], &c, windows))
+        })
+        .collect()
+}
+
+/// What the sheet of room `ri` says of its daylight; nothing where no daylight factor
+/// is asked for.
+pub fn daylight_notes(prj: &Project, ri: usize) -> Vec<String> {
+    let Some(e) = prj.layout.enclosures.get(ri).filter(|e| e.is_room() && daylight::target(&e.lighting) > 0.0) else { return Vec::new() };
+    let windows = daylight::panes(prj, ri).iter().filter(|p| p.open).count();
+    let Some(c) = daylight::calculate(prj, ri) else { return Vec::new() };
+    let row = daylight_row(e, &c, windows);
+    if windows == 0 {
+        return vec![tr_fmt!("Daylight: the room has no window to the sky, asked for {}", row.required)];
+    }
+    vec![tr_fmt!("Daylight factor under the overcast sky: {} % on average, {} % on half of the working plane, {} % of it reach what is asked for ({}): {}", row.average, row.median, row.share, row.required, tr(row.verdict.text()))]
 }
 
 /// A row of the emergency lighting: an escape route, an open area or a high-risk task

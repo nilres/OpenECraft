@@ -211,3 +211,16 @@ fn furniture_cabinets_and_task_areas_become_part_of_the_scene() {
     other.solids[0].reflectance = 0.4;
     assert_ne!(other.key(), s.key());
 }
+
+#[test]
+fn the_kinds_of_scenes_have_keys_units_and_their_way_to_write_a_value() {
+    for kind in Kind::ALL {
+        assert_eq!(Kind::from_key(kind.key()), Some(kind));
+        assert_eq!(Kind::from_key(&format!(" {} ", kind.key().to_uppercase())), Some(kind));
+    }
+    assert!(Kind::from_key("night").is_none() && Kind::default() == Kind::Normal);
+    assert_eq!(Kind::ALL.map(Kind::unit), ["lx", "lx", "%"]);
+    assert_eq!(Kind::ALL.map(|k| k.written(2.449)), ["2", "2.4", "2.4"]);
+    assert_eq!(Kind::ALL.map(|k| k.written(0.42)), ["0", "0.42", "0.4"]);
+    assert_eq!(Kind::ALL.map(|k| k.written(512.4)), ["512", "512", "512"]);
+}

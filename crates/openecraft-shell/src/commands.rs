@@ -366,6 +366,7 @@ pub enum Cmd {
     LightingObserver,
     LightingEscapeRoute,
     LightingEmergency,
+    LightingDaylight,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1151,6 +1152,9 @@ pub static ALL: &[Def] = &[
     d(C::LightingEmergency, "lighting_emergency", tr_const!("Emergency"), I::Warning)
         .toggle()
         .tip(tr_const!("Shows the rooms in emergency operation: the light on their floors straight from the luminaires that shine then, on a scale of its own")),
+    d(C::LightingDaylight, "lighting_daylight", tr_const!("Daylight factor"), I::Lighting)
+        .toggle()
+        .tip(tr_const!("Shows the rooms by day, the luminaires off: the daylight factor on their working planes, the share in percent of the light under an overcast sky that comes in through the windows")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),

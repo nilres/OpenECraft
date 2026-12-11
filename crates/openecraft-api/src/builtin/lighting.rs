@@ -3,7 +3,8 @@
 //! with their light distributions, a check of these inputs, the calculation of the
 //! light on the working plane and the field of luminaires that gives a room its light
 //! ([`openecraft_core::lighting`]); the emergency lighting with its escape routes, open
-//! areas and high-risk task areas and a check of what it reaches.
+//! areas and high-risk task areas and a check of what it reaches; the daylight factor of
+//! the rooms under an overcast sky with the glass of their windows.
 
 use super::rooms::room_index;
 use super::{add_ctx_commands, info, CtxSpec};
@@ -11,6 +12,7 @@ use crate::builtin::common::{int_in, num_in, NO_LIMIT, NO_MAX};
 use crate::params::{optional, param, Args, Kind, Param};
 use crate::{Ctx, Info, Plugin, Registry};
 use openecraft_core::lighting::arrange::{self, Field};
+use openecraft_core::lighting::daylight;
 use openecraft_core::lighting::emergency::{self, EscapeRoute};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
@@ -34,6 +36,7 @@ impl Plugin for Lighting {
     fn register(&self, reg: &mut Registry) -> Result<(), String> {
         reg.check("lighting", tr_const!("Lighting: rooms and luminaires"), |prj, _| Ok(lighting::problems(prj))).check_reads(READS, |rd| Ok(lighting::problems(&rd.view(READS))));
         reg.check("emergency_lighting", tr_const!("Emergency lighting: escape routes, open areas and high-risk task areas"), |prj, _| Ok(emergency::problems(prj))).check_reads(READS, |rd| Ok(emergency::problems(&rd.view(READS))));
+        reg.check("daylight", tr_const!("Daylight: rooms that ask for a daylight factor"), |prj, _| Ok(daylight::problems(prj))).check_reads(READS, |rd| Ok(daylight::problems(&rd.view(READS))));
         add_ctx_commands(reg, CTX_COMMANDS)
     }
 }
@@ -122,6 +125,8 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("maintenance", Kind::Num, tr_const!("Maintenance factor: the share of the light that is left with aged lamps and dirty surfaces, above 0 up to 1 (default 0.8)")),
             optional("grid", Kind::Num, tr_const!("Distance of the points of the calculation in mm; 0: by the size of the room")),
             optional("open_area", Kind::Bool, tr_const!("People cross the room without a marked route: its floor has to keep 0.5 lx in emergency operation")),
+            optional("daylight_factor", Kind::Num, tr_const!("Daylight factor in percent that half of the working plane has to reach under an overcast sky, 0 to 100; 0: that of the use")),
+            optional("glass_dirt", Kind::Num, tr_const!("The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)")),
             optional("reset", Kind::Bool, tr_const!("Back to the defaults first: no use, no required values")),
         ],
         run: set_room_lighting,
@@ -233,6 +238,23 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |ctx, _| Ok(emergency_json(ctx.project())),
     },
     CtxSpec {
+        name: "set_glazing",
+        help: tr_const!("Sets the glass of a window in a wall or of a roof window for the daylight calculation: the share of the light it lets through and the share of the opening its frame takes; without them the window has what its part says (technical data \"Light transmittance\", \"Frame share\") or 0.7 and 0.3"),
+        params: &[
+            param("id", Kind::Int, tr_const!("Window: its id as list_lighting shows it")),
+            optional("transmittance", Kind::Num, tr_const!("Light transmittance of the glass, above 0 up to 1")),
+            optional("frame", Kind::Num, tr_const!("Share of the opening that frame and bars take, 0 to less than 1")),
+            optional("reset", Kind::Bool, tr_const!("Back to what the part of the window says first")),
+        ],
+        run: set_glazing,
+    },
+    CtxSpec {
+        name: "calculate_daylight",
+        help: tr_const!("Calculates the daylight factor of a room or of every room: the light on the working plane under an overcast sky in percent of the light outside under the open sky, through the windows in outer walls and the roof windows and reflected by ceiling, walls, floor and furniture, the luminaires off. For every room the average, the median (what half of the working plane reaches), the smallest and the largest value, the daylight factor asked for with the share of the working plane that has it, and its windows; with points the value of every point"),
+        params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("With the daylight factor of every point of the grid"))],
+        run: |ctx, a| calculate_daylight(ctx.project(), a),
+    },
+    CtxSpec {
         name: "set_part_photometry",
         help: tr_const!("Gives a part of the project the light distribution of its manufacturer from the text of an EULUMDAT (.ldt) or IES (.ies) file, or takes it away; the lighting calculation uses it for every luminaire with this part"),
         params: &[
@@ -246,7 +268,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
 ];
 
 fn uses_json() -> Value {
-    Value::Array(lighting::USES.iter().map(|u| json!({ "use": u.key, "name": tr(u.name), "required": u.lux, "uniformity": u.uniformity, "ugr_limit": (u.ugr > 0.0).then_some(u.ugr) })).collect())
+    Value::Array(lighting::USES.iter().map(|u| json!({ "use": u.key, "name": tr(u.name), "required": u.lux, "uniformity": u.uniformity, "ugr_limit": (u.ugr > 0.0).then_some(u.ugr), "daylight_factor": (u.daylight > 0.0).then_some(u.daylight) })).collect())
 }
 
 fn room_json(prj: &Project, ri: usize) -> Value {
@@ -280,6 +302,9 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "maintenance": l.maintenance,
         "grid": l.grid,
         "open_area": l.open_area,
+        "daylight_factor": Some(daylight::target(l)).filter(|d| *d > 0.0),
+        "glass_dirt": l.glass_dirt,
+        "windows": daylight::panes(prj, ri).iter().map(window_json).collect::<Vec<_>>(),
         "luminaires": list,
         "furniture": e.obstructions.iter().map(|o| json!({ "id": o.id, "name": o.name, "x": o.x, "z": o.z, "angle": o.angle, "width": o.width, "depth": o.depth, "height": o.height, "lift": o.lift, "reflectance": o.reflectance })).collect::<Vec<_>>(),
         "task_areas": e.task_areas.iter().enumerate().map(|(i, t)| {
@@ -289,6 +314,21 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "observers": e.observers.iter().enumerate().map(|(i, o)| json!({ "id": o.id, "name": glare::observer_name(o, i), "x": o.x, "z": o.z, "eye": o.eye, "angle": o.angle })).collect::<Vec<_>>(),
         "flux": lights.iter().map(|x| x.flux).sum::<f32>().round(),
         "power": lights.iter().map(|x| x.power).sum::<f32>(),
+    })
+}
+
+/// A window as the commands answer: where it is, its size and its glass. `sky` says
+/// whether daylight comes in through it; one in a wall to another room lets none in.
+fn window_json(p: &daylight::Pane) -> Value {
+    json!({
+        "id": p.id,
+        "wall": (p.wall > 0).then_some(p.wall),
+        "roof": p.wall == 0,
+        "width": p.size[0],
+        "height": p.size[1],
+        "transmittance": p.transmittance,
+        "frame": p.frame,
+        "sky": p.open,
     })
 }
 
@@ -485,10 +525,71 @@ fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(open) = truth(a, "open_area") {
             l.open_area = open;
         }
+        if let Some(v) = num_in(a, "daylight_factor", 0.0, 100.0)? {
+            l.daylight = v;
+        }
+        if let Some(v) = num_in(a, "glass_dirt", 0.0, 1.0)? {
+            l.glass_dirt = v;
+        }
         lighting::check_room(&prj.layout.enclosures[ri], &l)?;
         prj.layout.enclosures[ri].lighting = l;
         Ok(room_json(prj, ri))
     })
+}
+
+fn set_glazing(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let id = id_of(a)?;
+        daylight::set_glazing(prj, id, num_in(a, "transmittance", 0.0, 1.0)?, num_in(a, "frame", 0.0, 1.0)?, a.flag("reset"))?;
+        // The window as its room has it now; a roof window lies above a room or none.
+        let window = panel::rooms(&prj.layout).into_iter().find_map(|ri| daylight::panes(prj, ri).iter().find(|p| p.id == id).map(|p| (ri, window_json(p))));
+        Ok(match window {
+            Some((ri, window)) => json!({ "room": prj.layout.enclosures[ri].name, "window": window }),
+            None => json!({ "window": id }),
+        })
+    })
+}
+
+/// The daylight of room `ri`: its daylight factors, what is asked for and its windows.
+pub fn daylight_json(prj: &Project, ri: usize, points: bool) -> Value {
+    let e = &prj.layout.enclosures[ri];
+    let Some(c) = daylight::calculate(prj, ri) else { return json!({ "room": e.name }) };
+    let percent = |v: f64| rounded(v, 2);
+    let asked = daylight::target(&e.lighting);
+    let mut out = json!({
+        "room": e.name,
+        "sky": "overcast",
+        "unit": "%",
+        "average": percent(c.average),
+        "median": percent(c.median),
+        "minimum": percent(c.minimum),
+        "maximum": percent(c.maximum),
+        "uniformity": rounded(c.uniformity, 2),
+        "reflected": percent(c.reflected),
+        "required": Some(asked).filter(|d| *d > 0.0),
+        "share": (asked > 0.0).then(|| rounded(daylight::share_above(&c, f64::from(asked)), 2)),
+        "reached": (asked > 0.0).then(|| daylight::meets(&c, asked)),
+        "glass_dirt": e.lighting.glass_dirt,
+        "windows": daylight::panes(prj, ri).iter().map(window_json).collect::<Vec<_>>(),
+        "plane": e.lighting.plane,
+        "grid": {
+            "x": rounded(c.grid.origin[0] * 1000.0, 1),
+            "z": rounded(c.grid.origin[1] * 1000.0, 1),
+            "step_x": rounded(c.grid.step[0] * 1000.0, 1),
+            "step_z": rounded(c.grid.step[1] * 1000.0, 1),
+            "columns": c.grid.nx,
+            "rows": c.grid.nz,
+            "points": c.grid.points().len(),
+        },
+    });
+    if points {
+        out["values"] = Value::Array(c.grid.points().into_iter().map(|i| { let q = c.grid.point(i); json!({ "x": (q[0] * 1000.0).round(), "z": (q[1] * 1000.0).round(), "daylight_factor": percent(f64::from(c.values[i])) }) }).collect());
+    }
+    out
+}
+
+fn calculate_daylight(prj: &Project, a: &Args) -> Result<Value, String> {
+    Ok(Value::Array(rooms_of(prj, a)?.into_iter().map(|ri| daylight_json(prj, ri, a.flag("points"))).collect()))
 }
 
 fn set_luminaire(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {

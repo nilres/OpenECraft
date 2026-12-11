@@ -10,6 +10,7 @@
 
 use super::grid::Grid;
 use super::result::Calculation;
+use super::scene::Kind;
 use super::scene::V2;
 
 /// The limits between the bands, lx.
@@ -36,19 +37,27 @@ pub const COLOURS: [[u8; 3]; 13] = [
 /// escape routes (1 lx), open areas (0.5 lx) and high-risk task areas (15 lx) ask for.
 pub const EMERGENCY: [f64; 12] = [0.2, 0.5, 1.0, 2.0, 3.0, 5.0, 10.0, 15.0, 20.0, 30.0, 50.0, 100.0];
 
-/// The limits between the bands: those of the emergency lighting, or of the light of a room.
-pub fn limits(emergency: bool) -> &'static [f64; 12] {
-    if emergency { &EMERGENCY } else { &LEVELS }
+/// The limits between the bands of a map of daylight factors, percent: around the 1 to
+/// 2 % rooms are asked to have, up to the 20 % right behind a window.
+pub const DAYLIGHT: [f64; 12] = [0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.5, 10.0, 15.0, 20.0];
+
+/// The limits between the bands of the map of a scene.
+pub fn limits(kind: Kind) -> &'static [f64; 12] {
+    match kind {
+        Kind::Normal => &LEVELS,
+        Kind::Emergency => &EMERGENCY,
+        Kind::Daylight => &DAYLIGHT,
+    }
 }
 
 /// The band an illuminance lies in: 0 below the first limit, up to [`LEVELS`]`.len()`.
 pub fn band(lux: f64) -> usize {
-    band_in(false, lux)
+    band_in(Kind::Normal, lux)
 }
 
-/// The band an illuminance lies in, on the scale of the emergency lighting or of a room.
-pub fn band_in(emergency: bool, lux: f64) -> usize {
-    limits(emergency).iter().filter(|l| lux >= **l).count()
+/// The band a value lies in on the scale of a scene.
+pub fn band_in(kind: Kind, lux: f64) -> usize {
+    limits(kind).iter().filter(|l| lux >= **l).count()
 }
 
 /// The colour of an illuminance on the map.
@@ -56,14 +65,14 @@ pub fn colour(lux: f64) -> [u8; 3] {
     COLOURS[band(lux)]
 }
 
-/// The colour of an illuminance on the scale of the emergency lighting or of a room.
-pub fn colour_in(emergency: bool, lux: f64) -> [u8; 3] {
-    COLOURS[band_in(emergency, lux)]
+/// The colour of a value on the scale of a scene.
+pub fn colour_in(kind: Kind, lux: f64) -> [u8; 3] {
+    COLOURS[band_in(kind, lux)]
 }
 
 /// The limits worth a line on the map of `c`: those between its darkest and its brightest point.
 pub fn levels(c: &Calculation) -> Vec<f64> {
-    limits(c.emergency).iter().copied().filter(|l| *l > c.minimum && *l < c.maximum).collect()
+    limits(c.kind).iter().copied().filter(|l| *l > c.minimum && *l < c.maximum).collect()
 }
 
 impl Grid {
@@ -192,7 +201,7 @@ pub fn runs(c: &Calculation) -> Vec<Run> {
         let (z0, z1) = (lo[1] + row as f64 * small[1], lo[1] + (row + 1) as f64 * small[1]);
         let band_at = |col: usize| {
             let middle = [lo[0] + (col as f64 + 0.5) * small[0], (z0 + z1) / 2.0];
-            g.inside[row / fine * g.nx + col / fine].then(|| value_at(c, middle)).flatten().map(|lux| band_in(c.emergency, lux))
+            g.inside[row / fine * g.nx + col / fine].then(|| value_at(c, middle)).flatten().map(|lux| band_in(c.kind, lux))
         };
         let mut k = 0;
         while k < g.nx * fine {

@@ -32,6 +32,8 @@ wird ein zweites Mal gezeichnet.
 - **Blendung**: die vereinheitlichte Blendungsbewertung (UGR) der Leuchten, an den
   Augen der Beobachter eines Raums oder an angenommenen Sitzplätzen
   ([Blendung](#blendung)).
+- **Tageslicht**: eine eigene Szene, der Tageslichtquotient: was ein bedeckter Himmel
+  der Nutzebene durch die Fenster gibt, die Leuchten aus.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -184,6 +186,44 @@ Gefährdung* im Formular eines Bereichs der Sehaufgabe fordern ihre Werte.
 *Beleuchtung › Notbetrieb* zeigt die Räume im Notbetrieb, auf einer eigenen Skala von
 0.2 bis 100 lx.
 
+## Tageslicht
+
+Bei Tag bekommen die Räume ihr Licht durch ihre Fenster. Die Szene
+*Tageslichtquotient* berechnet, was ein bedeckter Himmel der Nutzebene gibt, die
+Leuchten aus, in Prozent des Lichts auf freiem Feld unter demselben Himmel: den
+Tageslichtquotienten. Er hängt nicht vom Ort, von der Zeit oder von der Richtung ab,
+in die die Fenster zeigen.
+
+- Tageslicht kommt durch die Fenster in den Außenwänden eines Raums und durch die
+  Dachfenster über ihm herein. Ein Fenster in einer Wand zu einem anderen Raum
+  derselben Etage lässt keines herein.
+- Ein Punkt bekommt das Licht des Teils des Himmels, den er durch jedes Fenster sieht,
+  das Licht, das der Boden draußen zurückwirft (er reflektiert 0,2 dessen, was er
+  bekommt), und das Licht, das Decke, Wände, Boden und Möbel reflektieren. Möbel
+  verschatten die Fenster.
+- Glas reflektiert weniger als die Wand, in der es liegt, bei Tag und unter den
+  Leuchten.
+
+| Ein Fenster lässt durch | Woher |
+| --- | --- |
+| Den Lichttransmissionsgrad seines Glases, 0,7 ohne Angabe | *Beleuchtungsdaten* seines Raums oder `Light transmittance: 80 %` in den technischen Daten seines Artikels |
+| Abzüglich des Anteils von Rahmen und Sprossen, 0,3 ohne Angabe | *Beleuchtungsdaten* oder `Frame share: 20 %` in den technischen Daten seines Artikels |
+| Abzüglich der Verschmutzung des Glases, 0,9 ohne Angabe | *Verschmutzung des Glases* unter den Eingaben des Raums |
+
+Ein Raum fordert den Tageslichtquotienten seiner Nutzung – 2 %, wo gearbeitet wird,
+1,5 % in einem Wohnzimmer, 1 % in einem Schlafzimmer, keinen in Korridoren und Lagern
+– oder den, der als *Tageslichtquotient* unter seinen Eingaben eingetragen ist. Er hat
+ihn, wenn die Hälfte der Nutzebene ihn erreicht: es zählt der Median, nicht das
+Mittel, das ein heller Streifen an den Fenstern anhebt.
+
+Die Wand, in der ein Fenster sitzt, hat in der Berechnung keine Dicke, und draußen
+steht nichts: Nachbargebäude und Bäume verschatten nicht. Die geforderten Werte sind
+üblicherweise veröffentlichte. Das Ergebnis ist eine Planungshilfe, kein Nachweis
+nach einer Norm.
+
+*Beleuchtung › Tageslichtquotient* zeigt die Räume bei Tag, auf einer eigenen Skala
+von 0.2 bis 20 %.
+
 ## Der Arbeitsbereich Beleuchtung
 
 *Werkzeuge › Beleuchtung* öffnet den Arbeitsbereich *Beleuchtung* mit seiner
@@ -207,6 +247,9 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
   Beleuchtungsstärke an ihrem dunkelsten Punkt und der größten durch die kleinste;
   *Beleuchtungsergebnisse* listet die Rettungswege, die Antipanikbereiche und die
   Arbeitsplätze mit besonderer Gefährdung unter den Räumen.
+- *Beleuchtungsdaten* listet die Fenster des gewählten Raums mit ihrem Glas und ihrem
+  Rahmen; *Beleuchtungsergebnisse* listet den Tageslichtquotienten der Räume, die
+  einen fordern, unter der Notbeleuchtung.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -256,6 +299,10 @@ Beleuchtungsstärke an seinem dunkelsten Punkt und ob er es erreicht. Das Blatt 
 Raums, der ein Antipanikbereich ist oder einen Arbeitsplatz mit besonderer Gefährdung
 hat, sagt in seinen Hinweisen, was er im Notbetrieb behält.
 
+Der Bericht listet den Tageslichtquotienten der Räume, die einen fordern, unter der
+Notbeleuchtung: im Mittel, am dunkelsten Punkt und auf der Hälfte der Nutzebene, und
+ob der Raum ihn erreicht. Das Blatt eines solchen Raums sagt es in seinen Hinweisen.
+
 ## Prüfung
 
 Die Prüfung *Beleuchtung: Räume und Leuchten* der Projektprüfung nennt, sobald ein Raum
@@ -276,6 +323,11 @@ seiner Etage verläuft, einen Ausgang, einen Knick oder eine Tür ohne Notleucht
 innerhalb von 2 m, einen Antipanikbereich, der zu dunkel oder zu ungleichmäßig ist, und
 einen Arbeitsplatz mit besonderer Gefährdung, der sein Licht nicht behält.
 
+Die Prüfung *Tageslicht: Räume, die einen Tageslichtquotienten fordern* nennt einen
+Raum mit einem unter seinen Eingaben eingetragenen Tageslichtquotienten, der kein
+Fenster zum Himmel hat oder ihn auf der Hälfte seiner Nutzebene nicht erreicht. Was
+allein eine Nutzung fordert, gibt keine Warnung: der Bericht sagt, ob es erreicht ist.
+
 ## Befehlszeile
 
 Alles, was der Arbeitsbereich tut, ist ein Befehl der
@@ -293,6 +345,8 @@ openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use o
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
+openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -322,6 +376,12 @@ Raums einen Rettungsweg hinzu, ändern ihn und nehmen ihn weg; `set_room_lightin
 gefordert ist und was leuchtet; `calculate_emergency_lighting` liefert die Wege und die
 Räume mit ihrem Licht im Notbetrieb.
 
+`calculate_daylight` liefert den Tageslichtquotienten eines Raums oder aller Räume mit
+seinen Fenstern, mit `--points` an jedem Punkt des Rasters; `set_glazing` legt das
+Glas und den Rahmen eines Fensters über die Id fest, die `list_lighting` zeigt, und
+`set_room_lighting` mit `--daylight_factor` und `--glass_dirt`, was der Raum fordert,
+und die Verschmutzung seines Glases.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -343,3 +403,6 @@ Fällt das Netz aus, halten Notlichtbausteine jedes zweite Panel des Büros mit 
 die Downlights des Korridors mit 150 lm am Leuchten. Das Büro ist ein Antipanikbereich,
 und ein Rettungsweg führt aus ihm durch seine Tür und den Korridor entlang zum Eingang;
 beide erreichen das Geforderte.
+
+Bei Tag geben die Fensterbänder des Büros und des Besprechungsraums der Hälfte ihrer
+Nutzebenen mehr als die 2 %, die ihre Nutzungen fordern.

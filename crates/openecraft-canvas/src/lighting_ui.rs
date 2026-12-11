@@ -17,7 +17,7 @@ use crate::panel_ui::faces3d::{Face, Faces, Seen, Space};
 use egui::{vec2, Align2, Color32, FontId, PointerButton, Pos2, Rect, Sense, Stroke, Vec2};
 use openecraft_core::geom::{p, P};
 use openecraft_core::lighting::emergency::{self, RouteResult};
-use openecraft_core::lighting::{self, furniture, isolines};
+use openecraft_core::lighting::{self, furniture, isolines, SceneKind};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::installation_plan::Map;
@@ -493,7 +493,7 @@ impl LightingUi {
             self.value_under(&painter, &pal, prj, &sheets, maps, rect, at);
         }
         if self.show.colours && !maps.is_empty() {
-            legend(&painter, &pal, rect, self.show.emergency);
+            legend(&painter, &pal, rect, self.show.scene);
         }
         action
     }
@@ -678,13 +678,14 @@ impl LightingUi {
         let Some(m) = maps.iter().find(|m| m.room == ri) else { return };
         let local = poses[ri].local([q[0], 0.0, q[1]]);
         let Some(lux) = isolines::value_at(m.result, [f64::from(local[0]) / 1000.0, f64::from(local[2]) / 1000.0]) else { return };
-        self.tell(painter, pal, prj, ri, plan::number(m.result, lux), at);
+        self.tell(painter, pal, prj, ri, m.result.kind, plan::number(m.result, lux), at);
     }
 
     /// Says the illuminance `lux` (its number) of room `ri` beside the pointer at `at`
     /// and in the status.
-    fn tell(&mut self, painter: &egui::Painter, pal: &Palette, prj: &Project, ri: usize, lux: String, at: Pos2) {
-        let text = tr_fmt!("{} lx", lux);
+    #[allow(clippy::too_many_arguments)]
+    fn tell(&mut self, painter: &egui::Painter, pal: &Palette, prj: &Project, ri: usize, scene: SceneKind, lux: String, at: Pos2) {
+        let text = if scene == SceneKind::Daylight { tr_fmt!("{} %", lux) } else { tr_fmt!("{} lx", lux) };
         self.status = tr_fmt!("{}: {}", prj.layout.enclosures[ri].name, text);
         let galley = painter.layout_no_wrap(text, FontId::proportional(12.0), pal.text);
         let corner = at + vec2(14.0, -8.0 - galley.size().y);
@@ -700,7 +701,7 @@ impl LightingUi {
         let shown: Vec<&RoomMap> = sheets.iter().flat_map(|s| &s.rooms).filter_map(|ri| maps.iter().find(|m| m.room == *ri)).collect();
         let mut h = std::collections::hash_map::DefaultHasher::new();
         for m in &shown {
-            (m.room, m.result.patches.len(), m.result.emergency).hash(&mut h);
+            (m.room, m.result.patches.len(), m.result.kind).hash(&mut h);
             prj.layout.enclosures[m.room].obstructions.iter().for_each(|o| o.id.hash(&mut h));
             m.result.patches.iter().for_each(|patch| patch.lux.to_bits().hash(&mut h));
             let pose = &poses[m.room];
@@ -807,19 +808,18 @@ impl LightingUi {
         }
         if let Some((ri, lux, _)) = resp.hover_pos().filter(|_| !resp.dragged()).and_then(|s| surface(&seen, s)) {
             let at = resp.hover_pos().unwrap_or_default();
-            let number = if self.show.emergency { emergency::written(f64::from(lux)) } else { format!("{lux:.0}") };
-            self.tell(painter, pal, prj, ri, number, at);
+            self.tell(painter, pal, prj, ri, self.show.scene, self.show.scene.written(f64::from(lux)), at);
         }
-        legend(painter, pal, resp.rect, self.show.emergency);
+        legend(painter, pal, resp.rect, self.show.scene);
     }
 }
 
 /// The legend of the colours in the lower right corner of the view: the same from above
 /// and in 3D.
-fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect, emergency: bool) {
+fn legend(painter: &egui::Painter, pal: &Palette, rect: Rect, scene: SceneKind) {
     let (w, h) = plan::legend_size(LEGEND_ROW);
     let mut l = EguiDraw { painter, origin: rect.right_bottom() - vec2(w + 10.0, h + 10.0), zoom: 1.0, pal, force: None, mirror: None, textures: None, links: Vec::new() };
-    plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW, emergency);
+    plan::legend(&mut l, p(0.0, 0.0), LEGEND_ROW, scene);
 }
 
 /// How far point `s` is from the four-sided shape `c` on the screen: 0 inside it.

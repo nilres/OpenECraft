@@ -90,7 +90,7 @@ fn the_extent_takes_the_walls_in() {
 #[test]
 fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (prj, ri, _) = project();
-    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false, glare: false, emergency: false }, true, None);
+    let rec = drawn(&prj, ri, Show { colours: true, isolines: false, values: false, glare: false, scene: SceneKind::Normal }, true, None);
     let boxes = coloured(&rec);
     assert!(!boxes.is_empty());
     // 1 : 100 from (10, 10) plus the wall: the working plane lies 0.5 m inside the walls.
@@ -122,7 +122,7 @@ fn the_map_lies_inside_the_room_in_the_colours_of_its_values() {
     let (x, y) = on_plan(between);
     assert_eq!(ink_at(x, y), Some(Ink::Color(want)));
     // Without colours nothing is filled in a colour of the scale.
-    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, emergency: false }, true, None)).is_empty());
+    assert!(coloured(&drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, scene: SceneKind::Normal }, true, None)).is_empty());
 }
 
 #[test]
@@ -131,15 +131,15 @@ fn lines_and_values_are_drawn_when_asked_for() {
     let c = lighting::calculate(&prj, ri).unwrap();
     let limits = isolines::levels(&c);
     assert!(!limits.is_empty());
-    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false, glare: false, emergency: false }, true, None);
-    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, emergency: false }, true, None);
+    let plain = drawn(&prj, ri, Show { colours: false, isolines: false, values: false, glare: false, scene: SceneKind::Normal }, true, None);
+    let with_lines = drawn(&prj, ri, Show { colours: false, isolines: true, values: false, glare: false, scene: SceneKind::Normal }, true, None);
     assert!(with_lines.lines.len() > plain.lines.len());
     // Each limit is named once, in its colour without the bands.
     for l in &limits {
         assert_eq!(with_lines.texts.iter().filter(|t| t.1 == format!("{l:.0}")).count(), 1, "{l}");
         assert!(with_lines.lines.iter().any(|x| x.2 == Ink::Color(isolines::colour(*l))));
     }
-    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true, glare: false, emergency: false }, true, None);
+    let with_values = drawn(&prj, ri, Show { colours: true, isolines: true, values: true, glare: false, scene: SceneKind::Normal }, true, None);
     let numbers: Vec<f64> = with_values.texts.iter().filter_map(|t| t.1.parse().ok()).collect();
     // The points are 4.3 mm apart on the plan: every second one along x has room.
     assert_eq!(numbers.len(), 4 * 5);
@@ -177,7 +177,7 @@ fn the_room_has_its_walls_its_luminaire_and_its_numbers() {
 #[test]
 fn the_legend_names_every_limit() {
     let mut rec = Rec::default();
-    legend(&mut rec, p(100.0, 50.0), 4.0, false);
+    legend(&mut rec, p(100.0, 50.0), 4.0, SceneKind::Normal);
     let (w, h) = legend_size(4.0);
     let bands: Vec<&(Ink, Vec<P>)> = coloured(&rec);
     assert_eq!(bands.len(), COLOURS.len());
@@ -355,24 +355,49 @@ fn the_map_of_the_emergency_lighting_has_a_scale_of_its_own() {
     unit(&mut prj, ri, [1500.0, 2000.0]);
     unit(&mut prj, ri, [4500.0, 2000.0]);
     let (c, usual) = (emergency::calculate(&prj, ri).unwrap(), lighting::calculate(&prj, ri).unwrap());
-    assert!(c.emergency && !usual.emergency);
+    assert!(c.emergency() && !usual.emergency());
     let said = with_lang(Lang::En, || summary(&c));
     assert!(said.starts_with("Emergency operation: ") && said.contains(" lx at the darkest point, ") && said.ends_with(" : 1"), "{said}");
     assert_eq!((number(&c, 0.666), number(&c, 7.26), number(&c, 31.4), number(&usual, 312.4)), ("0.67".to_string(), "7.3".to_string(), "31".to_string(), "312".to_string()));
     // The legend names the limits of the scale shown.
-    let texts = |emergency: bool| {
+    let texts = |kind: SceneKind| {
         let mut rec = Rec::default();
-        legend(&mut rec, p(0.0, 0.0), 4.0, emergency);
+        legend(&mut rec, p(0.0, 0.0), 4.0, kind);
         rec.texts.into_iter().map(|(_, t, _)| t).collect::<Vec<_>>()
     };
-    let (failed, mains) = (texts(true), texts(false));
+    let (failed, mains) = (texts(SceneKind::Emergency), texts(SceneKind::Normal));
+    assert!(failed.contains(&"lx".to_string()) && mains.contains(&"lx".to_string()));
     assert!(isolines::EMERGENCY.iter().all(|l| failed.contains(&limit(*l))) && failed.contains(&"0.5".to_string()), "{failed:?}");
     assert!(isolines::LEVELS.iter().all(|l| mains.contains(&limit(*l))) && !mains.contains(&"0.5".to_string()), "{mains:?}");
     // The values of the points are written with the digits that count, the colours are those of the scale.
     let mut rec = Rec::default();
-    with_lang(Lang::En, || draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &c, current: true }], &plan(&prj, &[ri]), Show { values: true, emergency: true, ..Show::default() }, None));
+    with_lang(Lang::En, || draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &c, current: true }], &plan(&prj, &[ri]), Show { values: true, scene: SceneKind::Emergency, ..Show::default() }, None));
     let values: Vec<f64> = rec.texts.iter().filter_map(|(_, t, _)| t.parse().ok()).collect();
     assert!(values.len() >= c.values.len() && values.iter().all(|v| *v <= c.maximum + 0.5), "{values:?}");
     let bands: Vec<[u8; 3]> = coloured(&rec).iter().filter_map(|(ink, _)| if let Ink::Color(rgb) = ink { Some(*rgb) } else { None }).collect();
-    assert!(!bands.is_empty() && bands.contains(&isolines::colour_in(true, c.maximum - 0.01)), "{bands:?}");
+    assert!(!bands.is_empty() && bands.contains(&isolines::colour_in(SceneKind::Emergency, c.maximum - 0.01)), "{bands:?}");
+}
+
+#[test]
+fn the_map_of_the_daylight_is_in_percent() {
+    let (mut prj, ri, _) = project();
+    let dark = lighting::daylight::calculate(&prj, ri).unwrap();
+    assert_eq!(with_lang(Lang::En, || summary(&dark)), "Daylight: no window to the sky");
+    panel::add_opening(&mut prj, ri, panel::Opening::Window, panel::Face::Wall(0), None, Some((2400.0, 1400.0)), None).unwrap();
+    let c = lighting::daylight::calculate(&prj, ri).unwrap();
+    assert!(c.kind == SceneKind::Daylight && c.average > 1.0, "{} %", c.average);
+    let said = with_lang(Lang::En, || summary(&c));
+    assert!(said.starts_with("Daylight factor ") && said.ends_with(" % on half of the working plane"), "{said}");
+    assert_eq!((number(&c, 2.449), number(&c, 12.3)), ("2.4".to_string(), "12".to_string()));
+    // The legend is in percent with the limits of its scale.
+    let mut rec = Rec::default();
+    legend(&mut rec, p(0.0, 0.0), 4.0, SceneKind::Daylight);
+    let texts: Vec<String> = rec.texts.into_iter().map(|(_, t, _)| t).collect();
+    assert!(texts.contains(&"%".to_string()) && !texts.contains(&"lx".to_string()), "{texts:?}");
+    assert!(isolines::DAYLIGHT.iter().all(|l| texts.contains(&limit(*l))) && texts.contains(&"1.5".to_string()) && texts.contains(&"20".to_string()), "{texts:?}");
+    // The colours of the map are those of that scale.
+    let mut rec = Rec::default();
+    draw(&mut rec, &prj, &[ri], &[RoomMap { room: ri, result: &c, current: true }], &plan(&prj, &[ri]), Show { scene: SceneKind::Daylight, ..Show::default() }, None);
+    let bands: Vec<[u8; 3]> = coloured(&rec).iter().filter_map(|(ink, _)| if let Ink::Color(rgb) = ink { Some(*rgb) } else { None }).collect();
+    assert!(bands.contains(&isolines::colour_in(SceneKind::Daylight, c.maximum - 0.01)) && bands.contains(&isolines::colour_in(SceneKind::Daylight, c.minimum + 0.01)), "{bands:?}");
 }

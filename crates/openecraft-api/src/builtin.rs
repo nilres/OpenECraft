@@ -381,7 +381,7 @@ pub const TYPED: &[&str] = &[
     // lighting
     "list_lighting", "list_lighting_uses", "set_room_lighting", "set_luminaire", "set_part_photometry", "calculate_lighting", "estimate_luminaires", "arrange_luminaires",
     "add_furniture", "set_furniture", "delete_furniture", "add_task_area", "set_task_area", "delete_task_area", "add_observer", "set_observer", "delete_observer",
-    "add_escape_route", "set_escape_route", "delete_escape_route", "calculate_emergency_lighting",
+    "add_escape_route", "set_escape_route", "delete_escape_route", "calculate_emergency_lighting", "set_glazing", "calculate_daylight",
     // simulation
     "simulate", "list_simulation_devices", "list_simulation_scenarios", "get_plc_program", "list_simulation_motions",
     "set_simulation_scenario", "delete_simulation_scenario", "set_plc_program", "set_simulation_options", "set_simulation_motion", "delete_simulation_motion",

@@ -3,6 +3,7 @@
 //! Lengths are metres here, so that candela over a distance squared is lux. This is the
 //! only reader of the room model: the modules of the calculation know a [`Scene`] only.
 
+use super::daylight::{self, Sky};
 use super::{emergency, furniture, glare, glare_limit, luminaires, RoomLighting, Source, Target};
 use crate::model::Project;
 use crate::panel;
@@ -116,6 +117,68 @@ pub struct Eye {
     pub view: V2,
 }
 
+/// A window of a room: an opening in a wall or in the roof that daylight comes through.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Window {
+    pub id: u64,
+    /// The corners of its opening in their order around it: x and z of the floor plan
+    /// and the height, m.
+    pub corners: [[f64; 3]; 4],
+    /// Into the room, length 1.
+    pub normal: [f64; 3],
+    /// The share of the daylight on its opening that comes through: what the glass, the
+    /// frame and the dirt leave.
+    pub passes: f64,
+    /// The sky is seen through it: it is no window to another room.
+    pub open: bool,
+}
+
+/// What shines in a scene, and so what its values are.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub enum Kind {
+    /// The luminaires of the room: maintained illuminance, lx.
+    #[default]
+    Normal,
+    /// The luminaires that shine when the mains fail, straight on the floor, lx.
+    Emergency,
+    /// The overcast sky through the windows: the daylight factor, the light inside in
+    /// percent of the light under the open sky.
+    Daylight,
+}
+
+impl Kind {
+    pub const ALL: [Kind; 3] = [Kind::Normal, Kind::Emergency, Kind::Daylight];
+
+    /// Machine readable name.
+    pub fn key(self) -> &'static str {
+        match self {
+            Kind::Normal => "normal",
+            Kind::Emergency => "emergency",
+            Kind::Daylight => "daylight_factor",
+        }
+    }
+
+    /// The scene with this key.
+    pub fn from_key(key: &str) -> Option<Kind> {
+        Kind::ALL.into_iter().find(|k| k.key().eq_ignore_ascii_case(key.trim()))
+    }
+
+    /// The unit of its values.
+    pub fn unit(self) -> &'static str {
+        if self == Kind::Daylight { "%" } else { "lx" }
+    }
+
+    /// A value of the scene as it is written, without its unit: as fine as the scene
+    /// needs it.
+    pub fn written(self, value: f64) -> String {
+        match self {
+            Kind::Normal => format!("{value:.0}"),
+            Kind::Emergency => emergency::written(value),
+            Kind::Daylight => daylight::written(value),
+        }
+    }
+}
+
 /// A room for the lighting calculation.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Scene {
@@ -150,6 +213,11 @@ pub struct Scene {
     /// Only the light that comes straight from the luminaires counts, and the glare is
     /// not rated: the room in emergency operation.
     pub direct_only: bool,
+    /// The windows of the room: glass reflects little, and daylight comes through them.
+    pub windows: Vec<Window>,
+    /// The sky that shines through the windows; `None`: it is night. With a sky the
+    /// values are percent of the light under the open sky.
+    pub sky: Option<Sky>,
 }
 
 const MM: f64 = 0.001;
@@ -178,6 +246,17 @@ impl Scene {
             maintenance: f64::from(l.maintenance),
             spacing: f64::from(l.grid) * MM,
             direct_only: false,
+            windows: Vec::new(),
+            sky: None,
+        }
+    }
+
+    /// What shines in the scene.
+    pub fn kind(&self) -> Kind {
+        match (self.sky, self.direct_only) {
+            (Some(_), _) => Kind::Daylight,
+            (None, true) => Kind::Emergency,
+            (None, false) => Kind::Normal,
         }
     }
 
@@ -208,6 +287,10 @@ impl Scene {
             e.at.iter().chain(&e.view).chain(&[e.id as f64]).for_each(|v| put(*v));
             e.name.bytes().for_each(|b| put(f64::from(b)));
         }
+        put(self.windows.len() as f64 + self.sky.map_or(0.0, |s| 0.25 * (1.0 + f64::from(s as u8))));
+        for w in &self.windows {
+            w.corners.iter().flatten().chain(&w.normal).chain(&[w.passes, w.id as f64, f64::from(u8::from(w.open))]).for_each(|v| put(*v));
+        }
         for l in &self.lights {
             l.at.iter().chain(&l.c0).chain(&l.size).for_each(|v| put(*v));
             put(l.power + if l.round { 0.5 } else { 0.0 });
@@ -227,17 +310,30 @@ impl Scene {
 
 /// Room `ri` of the project as a scene; `None` if it is no room.
 pub fn scene(prj: &Project, ri: usize) -> Option<Scene> {
-    build(prj, ri, false)
+    build(prj, ri, Kind::Normal)
+}
+
+/// Room `ri` by day with its luminaires off: the overcast sky shines through its
+/// windows, and the values are daylight factors, percent of the light under the open
+/// sky. Dirt counts on the glass, not on the lamps. `None` if it is no room.
+pub fn daylight(prj: &Project, ri: usize) -> Option<Scene> {
+    build(prj, ri, Kind::Daylight)
+}
+
+/// Room `ri` in the scene `kind`.
+pub fn of_kind(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
+    build(prj, ri, kind)
 }
 
 /// Room `ri` in emergency operation: the luminaires that shine then, with the light
 /// they give then, straight on the floor less its border; of the task areas those of
 /// high risk. `None` if it is no room.
 pub fn emergency(prj: &Project, ri: usize) -> Option<Scene> {
-    build(prj, ri, true)
+    build(prj, ri, Kind::Emergency)
 }
 
-fn build(prj: &Project, ri: usize, failed: bool) -> Option<Scene> {
+fn build(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
+    let failed = kind == Kind::Emergency;
     let e = prj.layout.enclosures.get(ri).filter(|e| e.is_room())?;
     let mut scene = Scene::new(&e.name, panel::outline(e).into_iter().map(m).collect(), f64::from(e.height) * MM, &e.lighting);
     if failed {
@@ -305,6 +401,16 @@ fn build(prj: &Project, ri: usize, failed: bool) -> Option<Scene> {
             estimated: l.source == Source::Flux,
             power: f64::from(l.power),
         });
+    }
+    scene.windows = daylight::windows(prj, ri);
+    if kind == Kind::Daylight {
+        scene.sky = Some(Sky::Overcast);
+        scene.maintenance = 1.0;
+        scene.glare_limit = 0.0;
+        scene.tasks.clear();
+        scene.eyes.clear();
+        scene.lights.clear();
+        scene.dark = 0;
     }
     Some(scene)
 }

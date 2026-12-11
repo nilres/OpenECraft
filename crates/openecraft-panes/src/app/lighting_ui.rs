@@ -2,7 +2,8 @@
 //! are calculated beside the window, the data of the room, luminaire, piece of furniture,
 //! task area, observer or escape route picked in it and the table of the rooms, their
 //! task areas and their observers with the values asked for and reached, and below them
-//! the emergency lighting: escape routes, open areas, high-risk task areas. A pane takes the session
+//! the emergency lighting: escape routes, open areas, high-risk task areas, and the daylight of the
+//! rooms that ask for a daylight factor. A pane takes the session
 //! and the state of the area; what it writes is a command of the plugin `lighting`.
 
 use crate::session::Session;
@@ -11,11 +12,12 @@ use openecraft_api::Plugins;
 use openecraft_canvas::lighting_ui::{Action, LightingUi, Picked};
 use openecraft_core::engine::Origin;
 use openecraft_core::lighting::arrange;
+use openecraft_core::lighting::daylight::{self, Pane as Glass};
 use openecraft_core::lighting::emergency::{self, EscapeRoute, RouteResult};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
-use openecraft_core::lighting::{self, Calculation, RoomLighting, Source};
+use openecraft_core::lighting::{self, Calculation, RoomLighting, SceneKind, Source};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::lighting_plan::{self as plan, RoomMap};
@@ -49,6 +51,8 @@ enum Edit {
     Observer(u64, Observer),
     /// An escape route by its id.
     Route(u64, EscapeRoute),
+    /// A window by its id: what its glass lets through and the share of its frame.
+    Glazing(u64, [f32; 2]),
 }
 
 /// What the list of what stands in a room was asked for.
@@ -81,11 +85,13 @@ pub struct LightingPanes {
     /// The rooms in emergency operation: those the emergency lighting is asked of, and
     /// all rooms shown while the view shows the emergency lighting.
     pub emergency: Results,
+    /// The rooms by day: those a daylight factor is asked of, and all rooms shown while
+    /// the view shows the daylight factor.
+    pub daylight: Results,
     /// The escape routes with their light in emergency operation.
     pub routes: Vec<RouteResult>,
-    /// The history revision the results were asked for, and whether the view showed the
-    /// emergency lighting then.
-    rev: Option<(u64, bool)>,
+    /// The history revision the results were asked for, and the scene the view showed then.
+    rev: Option<(u64, SceneKind)>,
     edit: Option<Edit>,
     field: FieldChoice,
 }
@@ -94,10 +100,12 @@ impl LightingPanes {
     /// Has every room calculated whose result is not of its present state, and takes the
     /// results that are ready.
     pub fn refresh(&mut self, session: &Session, ctx: &egui::Context) {
-        let rev = (session.history.rev, self.view.show.emergency);
+        let scene = self.view.show.scene;
+        let rev = (session.history.rev, scene);
         if self.rev == Some(rev) {
             self.results.poll();
             self.emergency.poll();
+            self.daylight.poll();
             return;
         }
         let prj: &Project = &session.prj;
@@ -105,9 +113,12 @@ impl LightingPanes {
         let ids = |rooms: &[usize]| rooms.iter().map(|&ri| prj.layout.enclosures[ri].id).collect();
         self.results.keep(&ids(&rooms));
         self.results.update(Some(&crate::jobs::runner(ctx)), prj, &rooms);
-        let failed = if self.view.show.emergency { rooms } else { emergency::rooms(prj) };
+        let failed = if scene == SceneKind::Emergency { rooms.clone() } else { emergency::rooms(prj) };
         self.emergency.keep(&ids(&failed));
         self.emergency.update_emergency(Some(&crate::jobs::runner(ctx)), prj, &failed);
+        let by_day = if scene == SceneKind::Daylight { rooms } else { daylight::rooms(prj) };
+        self.daylight.keep(&ids(&by_day));
+        self.daylight.update_daylight(Some(&crate::jobs::runner(ctx)), prj, &by_day);
         self.routes = emergency::routes(prj);
         self.rev = Some(rev);
     }
@@ -271,19 +282,27 @@ impl LightingPanes {
 
     /// Stops the running calculations, or starts those again that were stopped.
     pub fn toggle_calculation(&mut self) {
-        if self.results.running() + self.emergency.running() > 0 {
+        if self.results.running() + self.emergency.running() + self.daylight.running() > 0 {
             self.results.stop();
             self.emergency.stop();
+            self.daylight.stop();
         } else {
             self.results.restart();
             self.emergency.restart();
+            self.daylight.restart();
             self.rev = None;
         }
     }
 
+    /// Shows the rooms in scene `scene`, or as usual again when they are shown in it.
+    pub fn toggle_scene(&mut self, scene: SceneKind) {
+        let show = &mut self.view.show;
+        show.scene = if show.scene == scene { SceneKind::Normal } else { scene };
+    }
+
     /// Every room is calculated or being calculated: none waits for Calculate.
     pub fn calculating(&self) -> bool {
-        !self.results.stopped() && !self.emergency.stopped()
+        !self.results.stopped() && !self.emergency.stopped() && !self.daylight.stopped()
     }
 
     /// Another project: nothing of the one before is left.
@@ -309,10 +328,14 @@ fn room_index(prj: &Project, id: u64) -> Option<usize> {
     prj.layout.enclosures.iter().position(|e| e.id == id && e.is_room())
 }
 
-/// The rooms the view shows that have a result, each with it: that of the emergency
-/// lighting while the view shows it.
+/// The rooms the view shows that have a result, each with it: that of the scene the
+/// view shows.
 fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
-    let results = if st.view.show.emergency { &st.emergency } else { &st.results };
+    let results = match st.view.show.scene {
+        SceneKind::Normal => &st.results,
+        SceneKind::Emergency => &st.emergency,
+        SceneKind::Daylight => &st.daylight,
+    };
     st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, results.get(prj.layout.enclosures[ri].id)?))).collect()
 }
 
@@ -449,7 +472,100 @@ fn room_form(ui: &mut egui::Ui, l: &mut RoomLighting, height: f32) {
         ui.label(tr("Emergency lighting"));
         ui.checkbox(&mut l.open_area, tr(emergency::OPEN.name)).on_hover_text(tr("People cross the room without a marked route: its floor less a border of 500 mm has to keep 0.5 lx in emergency operation"));
         ui.end_row();
+        ui.label(tr("Daylight factor"));
+        field(ui, &mut l.daylight, 0.0..=100.0, 0.1, 1, " %").on_hover_text(tr("The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use"));
+        ui.end_row();
+        ui.label(tr("Dirt on the glass"));
+        field(ui, &mut l.glass_dirt, 0.01..=1.0, 0.01, 2, "").on_hover_text(tr("The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass"));
+        ui.end_row();
     });
+}
+
+/// The daylight of a room below its figures: what its windows give it under an overcast
+/// sky, where a daylight factor is asked for.
+fn room_daylight(ui: &mut egui::Ui, e: &panel::Enclosure, shown: Option<Shown>, windows: usize) {
+    if daylight::target(&e.lighting) <= 0.0 {
+        return;
+    }
+    ui.separator();
+    ui.strong(tr("Daylight factor"));
+    let Some(s) = shown.filter(|s| s.current) else {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+        return;
+    };
+    let r = report::daylight_row(e, &s.result, windows);
+    egui::Grid::new("lighting_room_daylight").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        row(ui, tr("Required"), r.required.clone());
+        row(ui, tr("Average"), tr_fmt!("{} %", r.average));
+        row(ui, tr("On half of the working plane"), tr_fmt!("{} %", r.median));
+        row(ui, tr("Smallest"), tr_fmt!("{} %", r.smallest));
+        row(ui, tr("Share of the working plane that has it"), tr_fmt!("{} %", r.share));
+    });
+    if windows == 0 {
+        ui.label(RichText::new(tr("The room has no window to the sky")).color(crate::style::warning()));
+    } else {
+        let (text, colour) = verdict_text(r.verdict);
+        ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+    }
+}
+
+/// What `set_glazing` is told to turn the glass of window `p` into `v`: what it lets
+/// through and the share of its frame.
+fn glazing_args(p: &Glass, v: [f32; 2]) -> Value {
+    let mut args = Map::new();
+    args.insert("id".into(), json!(p.id));
+    if v[0] != p.transmittance {
+        args.insert("transmittance".into(), number(v[0]));
+    }
+    if v[1] != p.frame {
+        args.insert("frame".into(), number(v[1]));
+    }
+    Value::Object(args)
+}
+
+/// The windows of a room with their glass: what is being typed, and what `set_glazing`
+/// is to be told.
+fn windows_form(ui: &mut egui::Ui, panes: &[Glass], edit: &Option<Edit>) -> (Option<Edit>, Option<Value>) {
+    let (mut typed, mut ask) = (None, None);
+    ui.strong(tr("Windows of the room"));
+    if panes.is_empty() {
+        ui.label(RichText::new(tr("None: no daylight comes into the room")).weak());
+        return (typed, ask);
+    }
+    egui::Grid::new("lighting_room_windows").num_columns(4).spacing([10.0, 4.0]).show(ui, |ui| {
+        for title in [tr("Window"), tr("Glass"), tr("Frame"), ""] {
+            ui.label(RichText::new(title).strong());
+        }
+        ui.end_row();
+        for p in panes {
+            let size = format!("{:.0} × {:.0} mm", p.size[0], p.size[1]);
+            let name = match (p.wall, p.open) {
+                (0, _) => tr_fmt!("Roof window, {}", size),
+                (wall, true) => tr_fmt!("Wall {}, {}", wall, size),
+                (wall, false) => tr_fmt!("Wall {}, {}, to another room", wall, size),
+            };
+            ui.label(name);
+            let mut v = match edit {
+                Some(Edit::Glazing(id, v)) if *id == p.id => *v,
+                _ => [p.transmittance, p.frame],
+            };
+            field(ui, &mut v[0], 0.01..=1.0, 0.01, 2, "").on_hover_text(tr("The share of the light the glass lets through (light transmittance)"));
+            field(ui, &mut v[1], 0.0..=0.95, 0.01, 2, "").on_hover_text(tr("The share of the opening its frame and bars take"));
+            if ui.add_enabled(p.typed.contains(&true), egui::Button::new(tr("Reset"))).on_hover_text(tr("Back to what the part of the window says, or to the usual values")).clicked() {
+                ask = Some(json!({ "id": p.id, "reset": true }));
+            }
+            ui.end_row();
+            if v != [p.transmittance, p.frame] {
+                // A field being dragged writes when it is let go.
+                if ui.ctx().egui_is_using_pointer() {
+                    typed = Some(Edit::Glazing(p.id, v));
+                } else {
+                    ask = Some(glazing_args(p, v));
+                }
+            }
+        }
+    });
+    (typed, ask)
 }
 
 /// What `set_room_lighting` is told to turn `now` into `l`.
@@ -470,6 +586,8 @@ fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
         ("floor", now.floor, l.floor),
         ("maintenance", now.maintenance, l.maintenance),
         ("grid", now.grid, l.grid),
+        ("daylight_factor", now.daylight, l.daylight),
+        ("glass_dirt", now.glass_dirt, l.glass_dirt),
     ];
     for (key, _, to) in numbers.into_iter().filter(|(_, from, to)| from != to) {
         args.insert(key.into(), number(to));
@@ -593,8 +711,10 @@ fn room_result(ui: &mut egui::Ui, l: &RoomLighting, shown: Option<Shown>) {
 
 fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui, id: u64) -> Option<String> {
     let prj: &Project = &session.prj;
-    let e = &prj.layout.enclosures[room_index(prj, id)?];
+    let ri = room_index(prj, id)?;
+    let e = &prj.layout.enclosures[ri];
     let (name, now) = (e.name.clone(), e.lighting.clone());
+    let glass = daylight::panes(prj, ri);
     let mut l = match &st.edit {
         Some(Edit::Room(i, l)) if *i == id => l.clone(),
         _ => now.clone(),
@@ -608,11 +728,18 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
     ui.separator();
     room_result(ui, &now, st.results.get(id));
     room_emergency(ui, e, st.emergency.get(id));
+    room_daylight(ui, e, st.daylight.get(id), glass.iter().filter(|p| p.open).count());
+    ui.separator();
+    let (glazing, glaze) = windows_form(ui, &glass, &st.edit);
     ui.separator();
     let ask = contents(ui, &things);
     ui.separator();
     let arrange = field_form(session, st, ui, id);
-    st.edit = (l != now).then(|| Edit::Room(id, l.clone()));
+    st.edit = glazing.or_else(|| (l != now).then(|| Edit::Room(id, l.clone())));
+    if let Some(args) = glaze {
+        st.edit = None;
+        return run(session, plugins, "set_glazing", args).err();
+    }
     match ask {
         Some(Ask::Pick(picked)) => {
             st.view.picked = Some(picked);
@@ -1398,6 +1525,26 @@ pub fn lighting_results_pane(session: &mut Session, st: &mut LightingPanes, ui: 
                         chosen = Some(ri);
                     }
                 }
+            }
+            // The daylight of the rooms a daylight factor is asked of.
+            for ri in daylight::rooms(prj) {
+                let e = &prj.layout.enclosures[ri];
+                let Some(shown) = st.daylight.get(e.id) else { continue };
+                let r = report::daylight_row(e, &shown.result, daylight::panes(prj, ri).iter().filter(|p| p.open).count());
+                if ui.selectable_label(false, &r.name).on_hover_text(tr("Shows the room in the lighting view")).clicked() {
+                    chosen = Some(ri);
+                }
+                ui.label(&r.kind);
+                ui.label(&r.required);
+                ui.label(tr_fmt!("{} %", r.average));
+                ui.label(tr_fmt!("{} %", r.smallest));
+                ui.label(tr_fmt!("Median {} %", r.median));
+                (0..3).for_each(|_| {
+                    ui.label("");
+                });
+                let (text, colour) = if shown.current { verdict_text(r.verdict) } else { (tr("Calculating …"), None) };
+                ui.label(RichText::new(text).color(colour.unwrap_or(ui.visuals().text_color())));
+                ui.end_row();
             }
         });
     });

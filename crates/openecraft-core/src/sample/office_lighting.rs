@@ -29,6 +29,8 @@ const PANEL_POWER: f32 = 30.0;
 /// How tight the beam of the panel is: its intensity falls with the cosine of the angle
 /// to this power (1: a matt cover; 2: a cover of prisms that keeps the light off the eyes).
 pub(super) const PANEL_BEAM: f32 = 2.0;
+/// Width and height of a window of the office, mm: bands of glass from the sill up.
+const WINDOW: (f32, f32) = (2400.0, 1700.0);
 /// How far in front of the middle of a desk its observer sits, mm.
 pub(super) const SEAT: f32 = 700.0;
 /// Luminous flux of the emergency units, lm: of a panel of the office and of a
@@ -118,13 +120,13 @@ pub(super) fn project() -> Project {
     // offices, their doors to the corridor, the entrance at the corridor's end.
     let room = |prj: &Project, name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).expect("office lighting");
     let (office, corridor, meeting) = (room(&prj, "+OF1"), room(&prj, "+CO1"), room(&prj, "+MR1"));
-    for x in [1500.0, 4500.0, 7500.0] {
-        panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(0), Some(x), None, None).expect("office lighting");
+    for x in [600.0, 3300.0, 6000.0] {
+        panel::add_opening(&mut prj, office, Opening::Window, Face::Wall(0), Some(x), Some(WINDOW), None).expect("office lighting");
     }
     panel::add_opening(&mut prj, office, Opening::Door, Face::Wall(2), Some(1500.0), None, None).expect("office lighting");
     panel::add_opening(&mut prj, corridor, Opening::Door, Face::Wall(1), None, None, None).expect("office lighting");
     panel::add_opening(&mut prj, meeting, Opening::Door, Face::Wall(0), Some(1500.0), None, None).expect("office lighting");
-    panel::add_opening(&mut prj, meeting, Opening::Window, Face::Wall(2), Some(2500.0), None, None).expect("office lighting");
+    panel::add_opening(&mut prj, meeting, Opening::Window, Face::Wall(2), Some(1000.0), Some((3000.0, WINDOW.1)), None).expect("office lighting");
 
     // The furniture: the desks of the office and a shelf at its right wall, the table of
     // the meeting room. Every desk and the table is a task area.

@@ -268,8 +268,11 @@ fn the_report_lists_the_rooms_and_declares_what_it_reads() {
     an.set_reports(s.plugins.reports().cloned());
     let (direct, query) = with_lang(Lang::En, || ((report.run)(prj, &an).unwrap(), an.report(prj, openecraft_core::model::ReportKind::Lighting).unwrap()));
     assert_eq!(*query, direct, "the query gives what the function gives");
-    assert_eq!(direct.rows.len(), 1);
+    assert_eq!(direct.rows.len(), 2);
     assert_eq!((direct.rows[0][0].as_str(), direct.rows[0][1].as_str(), direct.rows[0][2].as_str(), direct.rows[0][11].as_str()), ("+R1", "Office", "500 lx, uniformity 0.6, UGR at most 19", "Not reached"));
+    // An office asks for daylight too: this one has no window.
+    let day = &direct.rows[1];
+    assert_eq!((day[0].as_str(), day[1].as_str(), day[2].as_str(), day[3].as_str(), day[5].as_str(), day[11].as_str()), ("+R1", "Daylight factor", "2.0 % on half of the working plane", "0.0 %", "Median 0.0 %", "No light"));
     // The export of the sheets is offered with it.
     let e = s.plugins.exporter("lighting_report").unwrap();
     let svg = with_lang(Lang::En, || (e.run)(prj, &an, &Args(json!({ "room": "+R1" }).as_object().unwrap())).map(|x| x.text().unwrap())).unwrap();
@@ -542,4 +545,88 @@ fn the_emergency_lighting_is_calculated_and_checked() {
     assert!(l.get("emergency").is_none(), "{l}");
     assert_eq!(run(&mut s, "set_room_lighting", json!({ "room": "+R1", "open_area": false })).unwrap()["open_area"], false);
     assert!(run(&mut s, "calculate_emergency_lighting", json!({})).unwrap()["rooms"].as_array().unwrap().is_empty());
+}
+
+fn daylight_issues(s: &Session) -> Vec<String> {
+    let prj = s.project().unwrap();
+    s.plugins.check(prj, &Analysis::build(prj)).into_iter().filter(|i| i.check == "daylight").map(|i| i.message()).collect()
+}
+
+#[test]
+fn the_daylight_factor_is_calculated_and_checked() {
+    let (mut s, _) = floor_room();
+    // No window: no daylight, and nothing is asked for.
+    let dark = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap();
+    let d = &dark[0];
+    assert_eq!((d["room"].as_str(), d["sky"].as_str(), d["unit"].as_str(), d["maximum"].as_f64()), (Some("+R1"), Some("overcast"), Some("%"), Some(0.0)));
+    assert!(d["required"].is_null() && d["reached"].is_null() && d["share"].is_null() && d["windows"].as_array().unwrap().is_empty(), "{d}");
+    assert!(daylight_issues(&s).is_empty());
+    // An office asks for 2 %; without a window the report says so, no warning does.
+    let office = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    assert_eq!((office["daylight_factor"].as_f64(), office["glass_dirt"].as_f64().map(|v| (v * 100.0).round())), (Some(2.0), Some(90.0)));
+    let d = &run(&mut s, "calculate_daylight", json!({})).unwrap()[0];
+    assert_eq!((d["required"].as_f64(), d["reached"].as_bool(), d["share"].as_f64()), (Some(2.0), Some(false), Some(0.0)));
+    assert!(daylight_issues(&s).is_empty());
+    // A daylight factor of its own that no window gives: a warning.
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "daylight_factor": 3 })).unwrap();
+    let said = daylight_issues(&s);
+    assert!(said.len() == 1 && said[0].contains("+R1") && said[0].contains("3.0 %") && said[0].contains("no window to the sky"), "{said:?}");
+    // A wide window: the room has daylight, more of it near the window.
+    let window = run(&mut s, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap()["id"].as_u64().unwrap();
+    let listed = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    let w = &listed[0]["windows"][0];
+    assert_eq!((w["id"].as_u64(), w["wall"].as_u64(), w["roof"].as_bool(), w["width"].as_f64(), w["height"].as_f64(), w["sky"].as_bool()), (Some(window), Some(1), Some(false), Some(4000.0), Some(1500.0), Some(true)));
+    assert!((w["transmittance"].as_f64().unwrap() - 0.7).abs() < 1e-6 && (w["frame"].as_f64().unwrap() - 0.3).abs() < 1e-6, "{w}");
+    let lit = run(&mut s, "calculate_daylight", json!({ "room": "+R1", "points": true })).unwrap();
+    let d = &lit[0];
+    let (average, median, least, most) = (d["average"].as_f64().unwrap(), d["median"].as_f64().unwrap(), d["minimum"].as_f64().unwrap(), d["maximum"].as_f64().unwrap());
+    assert!(least > 0.0 && least < median && median < most && average > 1.0 && most < 30.0 && d["reflected"].as_f64().unwrap() > 0.0, "{d}");
+    let values = d["values"].as_array().unwrap();
+    assert_eq!(values.len() as u64, d["grid"]["points"].as_u64().unwrap());
+    assert!(values.iter().all(|v| v["daylight_factor"].as_f64().is_some_and(|f| f >= least - 0.01 && f <= most + 0.01) && v["x"].is_number() && v["z"].is_number()));
+    let share = d["share"].as_f64().unwrap();
+    assert_eq!(d["reached"].as_bool(), Some(share >= 0.5), "{d}");
+    assert_eq!(daylight_issues(&s).is_empty(), share >= 0.5);
+    // Clearer glass and a slimmer frame let more in; reset takes the usual values again.
+    let glazed = run(&mut s, "set_glazing", json!({ "id": window, "transmittance": 0.8, "frame": 0.1 })).unwrap();
+    assert_eq!((glazed["room"].as_str(), glazed["window"]["id"].as_u64()), (Some("+R1"), Some(window)));
+    assert!((glazed["window"]["transmittance"].as_f64().unwrap() - 0.8).abs() < 1e-6 && (glazed["window"]["frame"].as_f64().unwrap() - 0.1).abs() < 1e-6, "{glazed}");
+    let clearer = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    assert!((clearer / average - 0.8 * 0.9 / (0.7 * 0.7)).abs() < 0.01, "{clearer} after {average}");
+    let reset = run(&mut s, "set_glazing", json!({ "id": window, "reset": true })).unwrap();
+    assert!((reset["window"]["transmittance"].as_f64().unwrap() - 0.7).abs() < 1e-6, "{reset}");
+    // Dirtier glass, less light; what makes no sense is refused.
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "glass_dirt": 0.45 })).unwrap();
+    let dirty = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    assert!((dirty / average - 0.5).abs() < 0.01, "{dirty} after {average}");
+    for bad in [json!({ "id": window, "transmittance": 0 }), json!({ "id": window, "transmittance": 1.5 }), json!({ "id": window, "frame": 1 }), json!({ "id": 999_999, "frame": 0.2 }), json!({})] {
+        assert!(run(&mut s, "set_glazing", bad.clone()).is_err(), "{bad}");
+    }
+    for bad in [json!({ "room": "+R1", "daylight_factor": 101 }), json!({ "room": "+R1", "glass_dirt": 0 }), json!({ "room": "+R1", "glass_dirt": 1.2 })] {
+        assert!(run(&mut s, "set_room_lighting", bad.clone()).is_err(), "{bad}");
+    }
+    assert!(run(&mut s, "calculate_daylight", json!({ "room": "+NONE" })).is_err());
+    // The uses say what they ask of the daylight.
+    let uses = run(&mut s, "list_lighting_uses", json!({})).unwrap();
+    let asked = |key: &str| uses.as_array().unwrap().iter().find(|u| u["use"] == key).unwrap()["daylight_factor"].as_f64();
+    assert_eq!((asked("office"), asked("living"), asked("corridor")), (Some(2.0), Some(1.5), None));
+}
+
+#[test]
+fn a_roof_window_takes_glass_of_its_own() {
+    let (mut s, _) = floor_room();
+    run(&mut s, "add_roof", json!({ "building": "+B1", "shape": "flat" })).unwrap();
+    let prj = s.project_mut().unwrap();
+    prj.layout.buildings[0].roofs[0].eaves = prj.layout.enclosures[0].height;
+    let roof = prj.layout.buildings[0].roofs[0].name.clone();
+    let added = run(&mut s, "add_roof_window", json!({ "building": "+B1", "roof": roof, "x": 3000, "z": 2000 })).unwrap();
+    let listed = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    let w = &listed[0]["windows"][0];
+    assert!(w["roof"].as_bool() == Some(true) && w["wall"].is_null() && w["sky"].as_bool() == Some(true), "{w} of {added}");
+    let id = w["id"].as_u64().unwrap();
+    let before = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    let glazed = run(&mut s, "set_glazing", json!({ "id": id, "transmittance": 0.35 })).unwrap();
+    assert!((glazed["window"]["transmittance"].as_f64().unwrap() - 0.35).abs() < 1e-6, "{glazed}");
+    let after = run(&mut s, "calculate_daylight", json!({ "room": "+R1" })).unwrap()[0]["average"].as_f64().unwrap();
+    assert!(before > 0.1 && (after / before - 0.5).abs() < 0.01, "{after} after {before}");
 }

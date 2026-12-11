@@ -388,6 +388,7 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
         // Reference: no light is lost or made. What the surfaces of the room take up is
         // the luminous flux of the luminaires that is left with the maintenance factor.
         let l = &e.lighting;
+        let mut glass = false;
         let taken: f64 = c
             .patches
             .iter()
@@ -400,9 +401,13 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
                 let [x, z, up] = [0, 1, 2].map(|k| (patch.corners.iter().map(|q| q[k]).sum::<f32>() / 4.0 - patch.normal[k] * 0.002) * 1000.0);
                 let own = lighting::furniture::holding(e, [x, up, z]).and_then(|id| e.obstructions.iter().find(|o| o.id == id));
                 let reflectance = own.map_or(if patch.normal[2] > 0.5 { l.floor } else if patch.normal[2] < -0.5 { l.ceiling } else { l.walls }, |o| o.reflectance);
-                area * f64::from(patch.lux) * f64::from(1.0 - reflectance)
+                // Glass sends less back than the wall it lies in, and nothing sends more.
+                assert!(patch.reflectance <= reflectance + 1e-6 && (patch.reflectance == reflectance || patch.normal[2].abs() < 0.5), "{name}: {} of {reflectance}", patch.reflectance);
+                glass |= patch.reflectance < reflectance - 0.1;
+                area * f64::from(patch.lux) * f64::from(1.0 - patch.reflectance)
             })
             .sum();
+        assert_eq!(glass, name != "+CO1", "{name}: the windows are dark panes in the walls");
         let left = c.flux * f64::from(l.maintenance);
         assert!((taken / left - 1.0).abs() < 0.03, "{name}: {taken:.0} lm taken up of {left:.0} lm");
 
@@ -478,16 +483,18 @@ fn office_lighting_example_reaches_what_its_rooms_ask_for() {
     let table = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || lighting::report::table(&prj));
     let rows: Vec<(&str, &str, &str, &str)> = table.rows.iter().map(|r| (r[0].as_str(), r[1].as_str(), r[6].as_str(), r[11].as_str())).collect();
     let want = [
-        ("+OF1", "Office", "15.7", "Reached"),
+        ("+OF1", "Office", "16.2", "Reached"),
         ("+OF1: Desk 1", "", "", "Reached"),
         ("+OF1: Desk 2", "", "", "Reached"),
         ("+OF1: Desk 3", "", "", "Reached"),
         ("+OF1: Desk 4", "", "", "Reached"),
         ("+CO1", "Corridor", "23.0", "Reached"),
-        ("+MR1", "Meeting room", "15.4", "Reached"),
+        ("+MR1", "Meeting room", "16.0", "Reached"),
         ("+MR1: Table", "", "", "Reached"),
         ("Escape route 1", "Escape route", "", "Reached"),
         ("+OF1", "Open area", "", "Reached"),
+        ("+OF1", "Daylight factor", "", "Reached"),
+        ("+MR1", "Daylight factor", "", "Reached"),
     ];
     assert_eq!(rows, want);
     assert!(table.rows.iter().all(|r| r.len() == 12));
@@ -519,13 +526,36 @@ fn office_lighting_example_keeps_its_escape_route_lit() {
     // The office is the open area: every second panel shines, the others are dark.
     assert_eq!(emergency::rooms(&prj), vec![room("+OF1")]);
     let c = emergency::calculate(&prj, room("+OF1")).expect("office");
-    assert!(c.emergency && c.lights == 6 && emergency::open_meets(&c), "{} lights, {} to {} lx", c.lights, c.minimum, c.maximum);
+    assert!(c.emergency() && c.lights == 6 && emergency::open_meets(&c), "{} lights, {} to {} lx", c.lights, c.minimum, c.maximum);
     assert!(c.minimum >= emergency::OPEN.lux && c.flux == f64::from(6.0 * office_lighting::PANEL_UNIT), "{} lx, {} lm", c.minimum, c.flux);
     // The usual lighting does not know of it: the same field, the same light.
     let usual = crate::lighting::calculate(&prj, room("+OF1")).expect("office");
-    assert!(!usual.emergency && usual.lights == 12);
+    assert!(!usual.emergency() && usual.lights == 12);
     // The report lists the route and the open area below the rooms.
     let table = crate::lighting::report::table(&prj);
     let names: Vec<&str> = table.rows.iter().map(|r| r[0].as_str()).collect();
     assert!(names.contains(&"Escape route 1") && table.rows.iter().any(|r| r[1] == "Open area"), "{names:?}");
+}
+
+#[test]
+fn office_lighting_example_has_daylight() {
+    use crate::lighting::daylight;
+    let (prj, _) = checked("office_lighting");
+    let room = |name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
+    // The office and the meeting room ask for the 2 % of their use; the corridor asks for none.
+    assert_eq!(daylight::rooms(&prj), vec![room("+OF1"), room("+MR1")]);
+    assert!(daylight::problems(&prj).is_empty());
+    for (name, windows) in [("+OF1", 3), ("+MR1", 1)] {
+        let (ri, e) = (room(name), &prj.layout.enclosures[room(name)]);
+        let panes = daylight::panes(&prj, ri);
+        assert!(panes.len() == windows && panes.iter().all(|p| p.open && p.wall > 0), "{name}: {panes:?}");
+        let c = daylight::calculate(&prj, ri).expect(name);
+        // Lit from one side: bright at the windows, half of the plane above what is asked for.
+        assert!(c.kind == crate::lighting::SceneKind::Daylight && daylight::meets(&c, daylight::target(&e.lighting)), "{name}: {} % on half of the plane", c.median);
+        assert!(c.median > 2.0 && c.median < c.average && c.average < 6.0 && c.minimum > 0.5 && c.maximum > 8.0 && c.maximum < 20.0, "{name}: {} to {} %, {} on average", c.minimum, c.maximum, c.average);
+    }
+    // The corridor lies between the rooms: no window of its own.
+    assert!(daylight::panes(&prj, room("+CO1")).is_empty());
+    let rows = openecraft_i18n::with_lang(openecraft_i18n::Lang::En, || crate::lighting::report::daylight_rows(&prj));
+    assert_eq!(rows.iter().map(|r| (r.name.as_str(), r.kind.as_str(), r.required.as_str(), r.verdict)).collect::<Vec<_>>(), [("+OF1", "Daylight factor", "2.0 % on half of the working plane", crate::lighting::report::Verdict::Reached), ("+MR1", "Daylight factor", "2.0 % on half of the working plane", crate::lighting::report::Verdict::Reached)]);
 }

@@ -11,7 +11,7 @@ use super::*;
 use crate::installation::{self, Kind};
 use crate::lighting::emergency::{self, PlaceKind, RouteResult};
 use crate::lighting::isolines::{self, COLOURS};
-use crate::lighting::{furniture, glare};
+use crate::lighting::{daylight, furniture, glare, SceneKind};
 use crate::lighting::Calculation;
 use crate::panel::EnclosureExt;
 
@@ -40,13 +40,13 @@ pub struct Show {
     pub values: bool,
     /// The glare rating at the assumed seats of a room without observers.
     pub glare: bool,
-    /// The rooms in emergency operation: the results are those of the emergency lighting.
-    pub emergency: bool,
+    /// The scene the rooms are shown in: the results are those of that scene.
+    pub scene: SceneKind,
 }
 
 impl Default for Show {
     fn default() -> Self {
-        Show { colours: true, isolines: true, values: false, glare: false, emergency: false }
+        Show { colours: true, isolines: true, values: false, glare: false, scene: SceneKind::Normal }
     }
 }
 
@@ -108,18 +108,18 @@ fn on_plan(pose: &panel::SitePose, map: &Map, q: [f64; 2]) -> P {
 /// The ink of a text on the band of `lux` of result `c`: light on the dark bands, dark
 /// on the bright ones.
 fn ink_on(c: &Calculation, lux: f64) -> Ink {
-    Ink::Color(if isolines::band_in(c.emergency, lux) < 7 { [255; 3] } else { [0; 3] })
+    Ink::Color(if isolines::band_in(c.kind, lux) < 7 { [255; 3] } else { [0; 3] })
 }
 
-/// An illuminance of result `c` as its number: whole lux, in emergency operation with
-/// the digits that count.
+/// A value of result `c` as its number: whole lux, in emergency operation with the
+/// digits that count, a daylight factor with a decimal.
 pub fn number(c: &Calculation, lux: f64) -> String {
-    if c.emergency { emergency::written(lux) } else { format!("{lux:.0}") }
+    c.kind.written(lux)
 }
 
 /// A limit between two bands as its number ("0.5", "500").
 fn limit(lux: f64) -> String {
-    if lux < 1.0 { format!("{lux}") } else { format!("{lux:.0}") }
+    if lux.fract() != 0.0 { format!("{lux}") } else { format!("{lux:.0}") }
 }
 
 fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation, show: Show) {
@@ -137,7 +137,7 @@ fn draw_map(d: &mut dyn Draw, pose: &panel::SitePose, map: &Map, c: &Calculation
     if show.isolines {
         for level in isolines::levels(c) {
             // On the colours a line in the ink of the drawing, alone in the colour of its band.
-            let ink = if show.colours { Ink::Line } else { Ink::Color(isolines::colour_in(c.emergency, level)) };
+            let ink = if show.colours { Ink::Line } else { Ink::Color(isolines::colour_in(c.kind, level)) };
             let lines = isolines::lines(c, level);
             for [a, b] in &lines {
                 d.line(on_plan(pose, map, *a), on_plan(pose, map, *b), if show.colours { THIN } else { THIN * 2.0 }, ink, false);
@@ -248,7 +248,7 @@ pub fn faces(pose: &panel::SitePose, c: &Calculation) -> Vec<Face> {
         .iter()
         .map(|patch| {
             let toward = at(patch.normal);
-            Face { corners: patch.corners.map(at), normal: [0, 1, 2].map(|k| (toward[k] - zero[k]) / 1000.0), colour: isolines::colour_in(c.emergency, f64::from(patch.lux)), lux: patch.lux }
+            Face { corners: patch.corners.map(at), normal: [0, 1, 2].map(|k| (toward[k] - zero[k]) / 1000.0), colour: isolines::colour_in(c.kind, f64::from(patch.lux)), lux: patch.lux }
         })
         .collect()
 }
@@ -259,7 +259,14 @@ fn length(s: &[[f64; 2]; 2]) -> f64 {
 
 /// What a room says of its light below its name.
 pub fn summary(c: &Calculation) -> String {
-    if c.emergency {
+    if c.kind == SceneKind::Daylight {
+        return if c.maximum > 0.0 {
+            tr_fmt!("Daylight factor {} %, {} % on half of the working plane", daylight::written(c.average), daylight::written(c.median))
+        } else {
+            tr("Daylight: no window to the sky").to_string()
+        };
+    }
+    if c.emergency() {
         return match emergency::ratio(c.minimum, c.maximum) {
             _ if c.lights == 0 => tr("Emergency operation: no light").to_string(),
             ratio => tr_fmt!("Emergency operation: {} lx at the darkest point, {}", emergency::written(c.minimum), emergency::written_ratio(ratio)),
@@ -376,15 +383,15 @@ pub fn legend_size(row: f32) -> (f32, f32) {
 }
 
 /// The legend of the colours: the bands from the brightest down with the limits between
-/// them, lx: those of the emergency lighting with `emergency`. `at` is its corner with
-/// the smallest x and y, `row` the height of a band.
-pub fn legend(d: &mut dyn Draw, at: P, row: f32, emergency: bool) {
-    let limits = isolines::limits(emergency);
+/// them, in the unit of the scene `kind`. `at` is its corner with the smallest x and y,
+/// `row` the height of a band.
+pub fn legend(d: &mut dyn Draw, at: P, row: f32, kind: SceneKind) {
+    let limits = isolines::limits(kind);
     let (w, h) = legend_size(row);
     d.rect(at, at + p(w, h), THIN, Ink::Paper, true);
     d.rect(at, at + p(w, h), THIN, Ink::Line, false);
     let text = row * 0.62;
-    d.text(at + p(row * 0.4, row * 0.65), "lx", text, Anchor::Left, VAnchor::Middle, Ink::Text);
+    d.text(at + p(row * 0.4, row * 0.65), kind.unit(), text, Anchor::Left, VAnchor::Middle, Ink::Text);
     let top = at.y + row * 1.3;
     for (k, colour) in COLOURS.iter().rev().enumerate() {
         let y = top + k as f32 * row;

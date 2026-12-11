@@ -1,5 +1,6 @@
 use super::*;
 use crate::lighting::tests::{lamp, place};
+use crate::lighting::scene::Kind;
 use crate::lighting::{isolines, Source};
 use crate::model::panel::SitePlace;
 use crate::panel::buildings as bld;
@@ -218,12 +219,12 @@ fn an_open_area_is_its_floor_less_a_border() {
     prj.layout.enclosures[ri].lighting.open_area = true;
     assert!(planned(&prj) && super::rooms(&prj) == [ri]);
     let dark = calculate(&prj, ri).unwrap();
-    assert!(dark.emergency && dark.lights == 0 && dark.maximum == 0.0 && !open_meets(&dark));
+    assert!(dark.emergency() && dark.lights == 0 && dark.maximum == 0.0 && !open_meets(&dark));
     assert_eq!(messages(&prj), ["Room +R1: 0.00 lx at the darkest point of the open area in emergency operation, 0.5 lx are asked for"]);
 
     let lights = [place(&mut prj, ri, EM, [1500.0, 2000.0]), place(&mut prj, ri, EM, [4500.0, 2000.0])];
     let c = calculate(&prj, ri).unwrap();
-    assert!(c.emergency && c.lights == 2 && c.glare.is_none() && c.reflected == 0.0 && (c.flux - 2.0 * EM_FLUX).abs() < 2.0, "{} lm", c.flux);
+    assert!(c.emergency() && c.lights == 2 && c.glare.is_none() && c.reflected == 0.0 && (c.flux - 2.0 * EM_FLUX).abs() < 2.0, "{} lm", c.flux);
     // The points keep 500 mm from the walls.
     let g = &c.grid;
     assert!((g.origin[0] - g.step[0] / 2.0 - 0.5).abs() < 1e-9 && (g.origin[1] - g.step[1] / 2.0 - 0.5).abs() < 1e-9);
@@ -235,7 +236,7 @@ fn an_open_area_is_its_floor_less_a_border() {
     assert!(c.minimum > OPEN.lux && open_meets(&c) && problems(&prj).is_empty(), "{} lx, {:?}", c.minimum, messages(&prj));
     // Its map has the limits of the emergency lighting.
     assert!(isolines::levels(&c).iter().all(|l| isolines::EMERGENCY.contains(l)) && !isolines::levels(&c).is_empty());
-    assert_eq!((isolines::band_in(true, 0.7), isolines::band_in(false, 0.7), isolines::band_in(true, 16.0), isolines::band_in(false, 16.0)), (2, 0, 8, 0));
+    assert_eq!((isolines::band_in(Kind::Emergency, 0.7), isolines::band_in(Kind::Normal, 0.7), isolines::band_in(Kind::Emergency, 16.0), isolines::band_in(Kind::Normal, 16.0)), (2, 0, 8, 0));
 
     // A luminaire far too bright beside a dark corner: too uneven.
     for l in lights {

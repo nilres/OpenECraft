@@ -32,6 +32,8 @@ dibuja por segunda vez.
 - **Deslumbramiento**: el índice de deslumbramiento unificado (UGR) de las luminarias,
   en los ojos de los observadores de una sala o en asientos supuestos
   ([deslumbramiento](#deslumbramiento)).
+- **Luz diurna**: una escena propia, el factor de luz diurna: lo que un cielo cubierto
+  da al plano de trabajo a través de las ventanas, con las luminarias apagadas.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -179,6 +181,42 @@ alcanza lo exigido.
 formulario de un área de tarea exigen sus valores. *Iluminación › Emergencia* muestra
 las salas en funcionamiento de emergencia, en una escala propia de 0.2 a 100 lx.
 
+## Luz diurna
+
+De día, las salas reciben su luz por sus ventanas. La escena *Factor de luz diurna*
+calcula lo que un cielo cubierto da al plano de trabajo, con las luminarias apagadas,
+en porcentaje de la luz en campo abierto bajo el mismo cielo: el factor de luz diurna.
+No depende del lugar, de la hora ni de la orientación de las ventanas.
+
+- La luz diurna entra por las ventanas de las paredes exteriores de una sala y por las
+  ventanas de tejado que hay sobre ella. Una ventana en una pared hacia otra sala del
+  mismo nivel no deja entrar ninguna.
+- Un punto recibe la luz de la parte del cielo que ve a través de cada ventana, la luz
+  que devuelve el suelo exterior (refleja 0,2 de lo que recibe) y la luz que reflejan
+  el techo, las paredes, el suelo y el mobiliario. El mobiliario da sombra a las
+  ventanas.
+- El vidrio refleja menos que la pared en la que está, de día y bajo las luminarias.
+
+| Una ventana deja pasar | De dónde |
+| --- | --- |
+| La transmitancia luminosa de su vidrio, 0,7 sin valor | *Datos de iluminación* de su sala, o `Light transmittance: 80 %` en los datos técnicos de su artículo |
+| Menos la parte de su marco y sus travesaños, 0,3 sin valor | *Datos de iluminación*, o `Frame share: 20 %` en los datos técnicos de su artículo |
+| Menos la suciedad del vidrio, 0,9 sin valor | *Suciedad del vidrio* entre las entradas de la sala |
+
+Una sala exige el factor de luz diurna de su uso – 2 % donde se trabaja, 1,5 % en una
+sala de estar, 1 % en un dormitorio, ninguno en pasillos y almacenes – o el escrito
+como *Factor de luz diurna* entre sus entradas. Lo tiene cuando la mitad del plano de
+trabajo lo alcanza: cuenta la mediana, no la media, que una franja clara junto a las
+ventanas eleva.
+
+La pared en la que está una ventana no tiene espesor en el cálculo y fuera no hay
+nada: los edificios vecinos y los árboles no dan sombra. Los valores exigidos son los
+publicados habitualmente. El resultado es una ayuda de planificación, no una
+verificación según una norma.
+
+*Iluminación › Factor de luz diurna* muestra las salas de día, en una escala propia
+de 0.2 a 20 %.
+
 ## El espacio de trabajo Iluminación
 
 *Herramientas › Iluminación* abre el espacio de trabajo *Iluminación* con su pestaña
@@ -201,6 +239,9 @@ las salas en funcionamiento de emergencia, en una escala propia de 0.2 a 100 lx.
   iluminancia en su punto más oscuro y la mayor entre la menor; *Resultados de
   iluminación* lista las rutas de evacuación, las zonas antipánico y las áreas de tarea
   de alto riesgo bajo las salas.
+- *Datos de iluminación* lista las ventanas de la sala elegida con su vidrio y su
+  marco; *Resultados de iluminación* lista el factor de luz diurna de las salas que
+  exigen uno bajo el alumbrado de emergencia.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -250,6 +291,10 @@ oscuro y si lo alcanza. La hoja de una sala que es una zona antipánico o tiene 
 de tarea de alto riesgo dice en sus notas lo que conserva en funcionamiento de
 emergencia.
 
+El informe lista el factor de luz diurna de las salas que exigen uno bajo el alumbrado
+de emergencia: de media, en el punto más oscuro y en la mitad del plano de trabajo, y
+si la sala lo alcanza. La hoja de una sala así lo dice en sus notas.
+
 ## Comprobación
 
 La comprobación *Iluminación: salas y luminarias* de la comprobación del proyecto
@@ -271,6 +316,11 @@ nivel, una salida, un giro o una puerta sin luminaria de emergencia a menos de 2
 zona antipánico demasiado oscura o demasiado desigual y un área de tarea de alto riesgo
 que no conserva su luz.
 
+La comprobación *Luz diurna: salas que requieren un factor de luz diurna* nombra una
+sala con un factor de luz diurna escrito entre sus entradas que no tiene ninguna
+ventana hacia el cielo o no lo alcanza en la mitad de su plano de trabajo. Lo que solo
+exige un uso no da ninguna advertencia: el informe dice si se alcanza.
+
 ## Línea de comandos
 
 Todo lo que hace el espacio de trabajo es un comando de la
@@ -288,6 +338,8 @@ openecraft-cli add_task_area -p office.oec --room +MR1 --x 1000 --z 1000 --use o
 openecraft-cli add_observer -p office.oec --room +MR1 --x 1000 --z 2000 --angle 0
 openecraft-cli add_escape_route -p office.oec --room +MR1 --points "2500,2000 1500,0"
 openecraft-cli calculate_emergency_lighting -p office.oec
+openecraft-cli set_glazing -p office.oec --id 57 --transmittance 0.8 --frame 0.2
+openecraft-cli calculate_daylight -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -317,6 +369,12 @@ con `--emergency`, el flujo luminoso de un kit de emergencia, dicen lo que se ex
 lo que luce; `calculate_emergency_lighting` da las rutas y las salas con su luz en
 funcionamiento de emergencia.
 
+`calculate_daylight` da el factor de luz diurna de una sala o de todas las salas con
+sus ventanas, con `--points` en cada punto de la cuadrícula; `set_glazing` define el
+vidrio y el marco de una ventana por el id que muestra `list_lighting`, y
+`set_room_lighting` con `--daylight_factor` y `--glass_dirt` lo que la sala exige y la
+suciedad de su vidrio.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -338,3 +396,6 @@ Cuando falla la red, kits de emergencia mantienen encendido uno de cada dos pane
 la oficina con 300 lm y los downlights del pasillo con 150 lm. La oficina es una zona
 antipánico, y una ruta de evacuación sale de ella por su puerta y sigue el pasillo
 hasta la entrada; ambas alcanzan lo exigido.
+
+De día, las bandas de ventanas de la oficina y de la sala de reuniones dan a la mitad
+de sus planos de trabajo más del 2 % que exigen sus usos.
