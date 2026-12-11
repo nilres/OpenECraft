@@ -63,7 +63,7 @@ designación se trata como uno entre dos bornes de la regleta. **Tipos
 de puente**: puentes enchufables (dato técnico `Jumper`), puentes de silleta
 (`Saddle jumper`) y puentes de cable (cualquier nivel, sin artículo); los puentes
 enchufables y los de silleta deben quedarse en un mismo nivel. Comandos:
-`list_strips`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
+`list_strips`, `add_strip`, `add_spare_terminal`, `get_strip`, `set_terminal`, `set_jumper_kind`, `set_strip`,
 `move_terminal`, `renumber_strip`, `renumber_jumpers`.
 
 **Plano de bornes: cableado, barras, colores.** Junto a todos los dispositivos de su
@@ -165,7 +165,10 @@ conductores distinto del número de pines del conector IDC.
 las regletas de bornes con sus bornes en el orden del carril (niveles de los bloques de
 varios niveles) y las reservas, los conectores con sus pines y destinos y los pines no
 usados de los artículos de conector; un clic muestra uno colocado, las reservas y los
-pines no usados se arrastran a la página.
+pines no usados se arrastran a la página. El botón junto a *Regletas de bornes* (o
+**Nueva regleta de bornes…** en Dispositivos › Bornes y en la lista de regletas de la
+ventana de regletas) crea una regleta sin bornes; **Añadir un borne de reserva** en el
+menú de una regleta añade uno al final, listo para arrastrarlo a la página.
 
 ## Navegador de PLC
 

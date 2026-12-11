@@ -106,6 +106,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	受け渡し用のテンプレートファイル。「新規 › テンプレートファイルから…」でそこからプロジェクトを開始できます
 A template of this name is replaced.	この名前のテンプレートは置き換えられます。
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	テンプレートは、新しいページのページタイプ、図枠、表題欄、構造、説明を設定し、その内容を配置します。
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	端子のない端子台：予備端子を追加するか、その記号で端子を配置します
 A way through free air costs this many times the way in a duct or routing path	空中を通る経路のコストは、ダクトまたは配線経路を通る場合のこの倍数になります
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	作業領域は、ナビゲーター内のページとデバイスをプロジェクトの一部に限定します。フィルター: 空 = すべて、* = 任意の文字。A1 は A1.2 も含みます。
 AI agents on this computer (MCP)	このコンピューター上の AI エージェント (MCP)
@@ -121,6 +122,7 @@ Active	有効
 Actuators on the door	扉の操作部
 Add a command	コマンドを追加
 Add a level	階層を追加
+Add a spare terminal	予備端子を追加
 Add a target language to translate the project texts.	プロジェクトテキストを翻訳するには、ターゲット言語を追加してください。
 Add an AI service	AI サービスを追加
 Add control point	経由点を追加
@@ -1527,6 +1529,8 @@ New sub-page	新しいサブページ
 New subsection	新しいサブセクション
 New swing frame	スイングフレームを新規作成
 New tag for {}	{} の新しいタグ
+New terminal strip	新しい端子台
+New terminal strip…	新しい端子台…
 New token	新しいトークン
 New zone	新しいゾーン
 New, empty placement scheme	新しい空の配置スキーム
@@ -2444,6 +2448,7 @@ Source language	ソース言語
 Space	Space
 Space behind the door that devices must keep free (door-mounted devices, handles)	扉の裏側でデバイスが空けておく必要がある空間 (扉取付機器、ハンドル)
 Space kept free of routes, or for one class only: click two corners	ルートを通さない、または 1 つのクラス専用の空間: 2 つのコーナーをクリック
+Spare terminal {} added to {}	予備端子 {} を {} に追加しました
 Spare terminals	予備端子
 Special text	特殊テキスト
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊テキスト: {page} や {prop:Name} などのプロジェクトプロパティとページプロパティは、ページの描画時に埋め込まれます

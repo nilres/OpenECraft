@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Başkalarına vermek için bir şablon dosyası; Yeni › Bir şablon dosyasından… bununla projeler başlatır
 A template of this name is replaced.	Bu ada sahip bir şablon değiştirilir.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Şablon, yeni bir sayfanın sayfa tipini, çizim çerçevesini, antetini, yapısını ve açıklamasını belirler ve içeriğini yerleştirir.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Klemenssiz bir klemens şeridi: yedek klemens ekleyin veya klemensleri onun etiketiyle yerleştirin
 A way through free air costs this many times the way in a duct or routing path	Serbest havadan geçen bir yol, kanal veya yönlendirme yolundaki yolun bu kadar katı maliyetlidir
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Çalışma alanı, gezgindeki sayfaları ve cihazları projenin bir bölümüyle sınırlar. Filtreler: boş = herhangi, * = herhangi karakterler; A1, A1.2'yi de kapsar.
 AI agents on this computer (MCP)	Bu bilgisayardaki yapay zeka ajanları (MCP)
@@ -122,6 +123,7 @@ Active	Etkin
 Actuators on the door	Kapıdaki kumanda elemanları
 Add a command	Komut ekle
 Add a level	Düzey ekle
+Add a spare terminal	Yedek klemens ekle
 Add a target language to translate the project texts.	Proje metinlerini çevirmek için bir hedef dil ekleyin.
 Add an AI service	Yapay zeka hizmeti ekle
 Add control point	Ara nokta ekle
@@ -1554,6 +1556,8 @@ New sub-page	Yeni alt sayfa
 New subsection	Yeni alt bölüm
 New swing frame	Yeni döner çerçeve
 New tag for {}	{} için yeni etiket
+New terminal strip	Yeni klemens şeridi
+New terminal strip…	Yeni klemens şeridi…
 New token	Yeni belirteç
 New zone	Yeni bölge
 New, empty placement scheme	Yeni, boş yerleştirme şeması
@@ -2486,6 +2490,7 @@ Source language	Kaynak dil
 Space	Ara çubuğu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Kapının arkasında cihazların boş bırakması gereken alan (kapıya monte cihazlar, kollar)
 Space kept free of routes, or for one class only: click two corners	Güzergâhlardan boş tutulan veya yalnızca bir sınıfa ayrılan alan: iki köşeye tıklayın
+Spare terminal {} added to {}	Yedek klemens {} şuraya eklendi: {}
 Spare terminals	Yedek klemensler
 Special text	Özel metin
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Özel metin: {page} veya {prop:Name} gibi proje ve sayfa özellikleri sayfa çizilirken doldurulur

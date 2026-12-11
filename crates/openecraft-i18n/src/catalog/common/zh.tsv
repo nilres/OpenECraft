@@ -427,6 +427,7 @@ No such page	该页不存在
 No such roof	没有此屋顶
 No such section	没有此分节
 No symbol with id {}	没有 ID 为 {} 的符号
+No terminal strip {}	端子排 {} 不存在
 No terminal {} on strip {}	端子排 {1} 上不存在端子 {0}
 No title block named {}	没有名为 {} 的标题栏
 No title block of the project named {}	项目中没有名为 {} 的标题栏

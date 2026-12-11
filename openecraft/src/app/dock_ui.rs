@@ -596,7 +596,8 @@ impl App {
         }
     }
 
-    /// Tabs of the pages opened lately; a click shows the page, the cross closes the tab.
+    /// Tabs of the pages opened lately, in the order of the pages; a click shows the page,
+    /// the cross closes the tab.
     fn page_tabs_bar(&mut self, ui: &mut egui::Ui) {
         let current = self.session.prj.pages.get(self.session.page).map(|p| p.id);
         let mut goto = None;
@@ -606,7 +607,7 @@ impl App {
         let (frozen, own_windows) = (self.page_frozen(), self.own_windows);
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = 2.0;
-            for &id in &self.page_tabs {
+            for id in self.ordered_page_tabs() {
                 let Some((i, pg)) = self.session.prj.pages.iter().enumerate().find(|(_, p)| p.id == id) else { continue };
                 let name = structure::page_full_name(pg);
                 let full = if pg.description.is_empty() { name } else { format!("{name}  {}", pg.description) };

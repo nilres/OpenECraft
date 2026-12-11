@@ -106,6 +106,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	用于传递的模板文件；“新建 › 来自模板文件…”可从中新建项目
 A template of this name is replaced.	将替换同名模板。
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	模板设置新页的页类型、图框、标题栏、结构和描述，并放置其内容。
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	没有端子的端子排：向其添加备用端子，或用其标识放置端子
 A way through free air costs this many times the way in a duct or routing path	穿过自由空间的路径成本是线槽或布线路径中的这么多倍
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	工作区将导航器中的页和设备限定为项目的一部分。筛选：空 = 任意，* = 任意字符；A1 也包括 A1.2。
 AI agents on this computer (MCP)	此计算机上的 AI 智能体（MCP）
@@ -121,6 +122,7 @@ Active	激活
 Actuators on the door	柜门上的操作元件
 Add a command	添加命令
 Add a level	添加层级
+Add a spare terminal	添加备用端子
 Add a target language to translate the project texts.	添加目标语言以翻译项目文本。
 Add an AI service	添加 AI 服务
 Add control point	添加控制点
@@ -1528,6 +1530,8 @@ New sub-page	新建子页
 New subsection	新建子分节
 New swing frame	新建旋转框架
 New tag for {}	{} 的新标识符
+New terminal strip	新建端子排
+New terminal strip…	新建端子排…
 New token	新令牌
 New zone	新建安装区
 New, empty placement scheme	新的空放置方案
@@ -2444,6 +2448,7 @@ Source language	源语言
 Space	空格键
 Space behind the door that devices must keep free (door-mounted devices, handles)	柜门后方设备必须保持空出的空间（柜门安装设备、把手）
 Space kept free of routes, or for one class only: click two corners	不允许布线或仅供一个类别使用的空间：单击两个角点
+Spare terminal {} added to {}	备用端子 {} 已添加到 {}
 Spare terminals	备用端子
 Special text	特殊文本
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	特殊文本：绘制页时将填入项目和页属性，例如 {page} 或 {prop:Name}

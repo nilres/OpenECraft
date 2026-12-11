@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Továbbadható sablonfájl; az Új › Sablonfájlból… projekteket indít belőle
 A template of this name is replaced.	Az ilyen nevű sablon lecserélődik.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	A sablon meghatározza egy új oldal típusát, rajzkeretét, szövegmezőjét, struktúráját és leírását, és elhelyezi a tartalmát.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Sorkapocsléc sorkapcsok nélkül: adjon hozzá tartalék sorkapcsokat, vagy helyezzen el sorkapcsokat a jelölésével
 A way through free air costs this many times the way in a duct or routing path	A szabad téren át vezető út ennyiszer többe kerül, mint a csatornában vagy fektetési úton vezető
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	A munkaterület a navigátorban az oldalakat és készülékeket a projekt egy részére korlátozza. Szűrők: üres = bármi, * = tetszőleges karakterek; az A1 az A1.2-t is lefedi.
 AI agents on this computer (MCP)	MI-ügynökök ezen a számítógépen (MCP)
@@ -122,6 +123,7 @@ Active	Aktív
 Actuators on the door	Kezelőelemek az ajtón
 Add a command	Parancs hozzáadása
 Add a level	Szint hozzáadása
+Add a spare terminal	Tartalék sorkapocs hozzáadása
 Add a target language to translate the project texts.	A projektszövegek fordításához adjon hozzá egy célnyelvet.
 Add an AI service	MI-szolgáltatás hozzáadása
 Add control point	Támpont hozzáadása
@@ -1554,6 +1556,8 @@ New sub-page	Új aloldal
 New subsection	Új alszakasz
 New swing frame	Új lengőkeret
 New tag for {}	Új azonosító ehhez: {}
+New terminal strip	Új sorkapocsléc
+New terminal strip…	Új sorkapocsléc…
 New token	Új token
 New zone	Új zóna
 New, empty placement scheme	Új, üres elhelyezési séma
@@ -2486,6 +2490,7 @@ Source language	Forrásnyelv
 Space	Szóköz
 Space behind the door that devices must keep free (door-mounted devices, handles)	Az ajtó mögötti tér, amelyet a készülékeknek szabadon kell hagyniuk (ajtóba szerelt készülékek, fogantyúk)
 Space kept free of routes, or for one class only: click two corners	Nyomvonalaktól mentesen tartott vagy egyetlen osztály számára fenntartott tér: kattintson két sarokra
+Spare terminal {} added to {}	A(z) {} tartalék sorkapocs hozzáadva ehhez: {}
 Spare terminals	Tartalék sorkapcsok
 Special text	Speciális szöveg
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciális szöveg: a projekt- és oldaltulajdonságok, például {page} vagy {prop:Name}, az oldal rajzolásakor töltődnek ki

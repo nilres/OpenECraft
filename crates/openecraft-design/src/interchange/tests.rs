@@ -204,7 +204,8 @@ fn a_device_the_file_no_longer_names_is_marked_or_proposed_for_deletion() {
 fn a_device_named_by_a_harness_or_a_field_accessory_is_not_deleted() {
     let mut prj = Project::default();
     let first = device_csv("Kennzeichen;Materialnr\n-K1;100\n-K2;101\n-K3;102\n-K4;103\n", "csv").unwrap();
-    apply(&mut prj, &propose_with(&prj, &first, Some(&scheme(Missing::Leave))).unwrap());
+    let proposal = propose_with(&prj, &first, Some(&scheme(Missing::Leave))).unwrap();
+    apply(&mut prj, &proposal);
     // Only in the device list, but named by a harness and by a field accessory.
     prj.harnesses.push(crate::model::harness::Harness { connections: vec![["-K2:1".into(), "-K9:2".into()]], ..Default::default() });
     prj.field.accessories.push(crate::model::field::Accessory { at: "-K3".into(), ..Default::default() });

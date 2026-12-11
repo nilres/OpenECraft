@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Um arquivo de modelo para repassar; Novo › A partir de um arquivo de modelo… inicia projetos a partir dele
 A template of this name is replaced.	Um modelo com este nome é substituído.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Um modelo define o tipo de página, a moldura de plotagem, o selo, a estrutura e a descrição de uma nova página e posiciona seu conteúdo.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Uma régua de bornes sem bornes: adicione bornes de reserva ou posicione bornes com a sua designação
 A way through free air costs this many times the way in a duct or routing path	Um caminho ao ar livre custa este número de vezes o caminho em uma canaleta ou caminho de roteamento
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Uma área de trabalho limita as páginas e os dispositivos no navegador a uma parte do projeto. Filtros: vazio = qualquer, * = quaisquer caracteres; A1 também abrange A1.2.
 AI agents on this computer (MCP)	Agentes de IA neste computador (MCP)
@@ -122,6 +123,7 @@ Active	Ativa
 Actuators on the door	Atuadores na porta
 Add a command	Adicionar um comando
 Add a level	Adicionar nível
+Add a spare terminal	Adicionar um borne de reserva
 Add a target language to translate the project texts.	Adicione um idioma de destino para traduzir os textos do projeto.
 Add an AI service	Adicionar um serviço de IA
 Add control point	Adicionar ponto de passagem
@@ -1554,6 +1556,8 @@ New sub-page	Nova subpágina
 New subsection	Nova subseção
 New swing frame	Novo quadro basculante
 New tag for {}	Novo identificador para {}
+New terminal strip	Nova régua de bornes
+New terminal strip…	Nova régua de bornes…
 New token	Novo token
 New zone	Nova zona
 New, empty placement scheme	Novo esquema de posicionamento vazio
@@ -2486,6 +2490,7 @@ Source language	Idioma de origem
 Space	Espaço
 Space behind the door that devices must keep free (door-mounted devices, handles)	Espaço atrás da porta que os dispositivos devem manter livre (dispositivos montados na porta, manoplas)
 Space kept free of routes, or for one class only: click two corners	Espaço mantido livre de rotas ou apenas para uma classe: clique em dois cantos
+Spare terminal {} added to {}	Borne de reserva {} adicionado a {}
 Spare terminals	Bornes de reserva
 Special text	Texto especial
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Texto especial: propriedades do projeto e da página, como {page} ou {prop:Name}, são preenchidas quando a página é desenhada

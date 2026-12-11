@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Plik szablonu do przekazania; Nowy › Z pliku szablonu… rozpoczyna z niego projekty
 A template of this name is replaced.	Szablon o tej nazwie zostanie zastąpiony.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Szablon ustawia typ strony, ramkę rysunku, tabliczkę rysunkową, strukturę i opis nowej strony oraz umieszcza jej zawartość.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Listwa zaciskowa bez zacisków: dodaj zaciski rezerwowe lub umieść zaciski z jej oznaczeniem
 A way through free air costs this many times the way in a duct or routing path	Droga w wolnej przestrzeni kosztuje tyle razy więcej niż droga w kanale lub ścieżce prowadzenia
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Obszar roboczy ogranicza strony i urządzenia w nawigatorze do części projektu. Filtry: puste = dowolne, * = dowolne znaki; A1 obejmuje również A1.2.
 AI agents on this computer (MCP)	Agenci AI na tym komputerze (MCP)
@@ -122,6 +123,7 @@ Active	Aktywna
 Actuators on the door	Elementy sterownicze na drzwiach
 Add a command	Dodaj polecenie
 Add a level	Dodaj poziom
+Add a spare terminal	Dodaj zacisk rezerwowy
 Add a target language to translate the project texts.	Dodaj język docelowy, aby przetłumaczyć teksty projektu.
 Add an AI service	Dodaj usługę AI
 Add control point	Dodaj punkt pośredni
@@ -1555,6 +1557,8 @@ New sub-page	Nowa podstrona
 New subsection	Nowa podsekcja
 New swing frame	Nowa rama uchylna
 New tag for {}	Nowe oznaczenie dla {}
+New terminal strip	Nowa listwa zaciskowa
+New terminal strip…	Nowa listwa zaciskowa…
 New token	Nowy token
 New zone	Nowa strefa
 New, empty placement scheme	Nowy, pusty schemat rozmieszczenia
@@ -2487,6 +2491,7 @@ Source language	Język źródłowy
 Space	Spacja
 Space behind the door that devices must keep free (door-mounted devices, handles)	Przestrzeń za drzwiami, którą urządzenia muszą zostawić wolną (urządzenia montowane w drzwiach, uchwyty)
 Space kept free of routes, or for one class only: click two corners	Przestrzeń wolna od tras lub tylko dla jednej klasy: kliknij dwa narożniki
+Spare terminal {} added to {}	Zacisk rezerwowy {} dodany do {}
 Spare terminals	Zaciski rezerwowe
 Special text	Tekst specjalny
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Tekst specjalny: właściwości projektu i strony, takie jak {page} lub {prop:Name}, są wypełniane podczas rysowania strony

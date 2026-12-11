@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Файл шаблону для передавання іншим; Новий › Із файлу шаблону… створює з нього проєкти
 A template of this name is replaced.	Шаблон із цією назвою буде замінено.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Шаблон задає тип сторінки, рамку аркуша, основний напис, структуру й опис нової сторінки та розміщує її вміст.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Клемна колодка без клем: додайте резервні клеми або розмістіть клеми з її позначенням
 A way through free air costs this many times the way in a duct or routing path	Шлях у вільному просторі коштує в стільки разів більше, ніж у каналі чи на трасі прокладання
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Робоча область обмежує сторінки й пристрої в навігаторі частиною проєкту. Фільтри: порожньо = будь-що, * = будь-які символи; A1 охоплює також A1.2.
 AI agents on this computer (MCP)	ШІ-агенти на цьому комп'ютері (MCP)
@@ -122,6 +123,7 @@ Active	Активна
 Actuators on the door	Органи керування на дверцятах
 Add a command	Додати команду
 Add a level	Додати рівень
+Add a spare terminal	Додати резервну клему
 Add a target language to translate the project texts.	Додайте цільову мову, щоб перекладати тексти проєкту.
 Add an AI service	Додати ШІ-службу
 Add control point	Додати опорну точку
@@ -1553,6 +1555,8 @@ New sub-page	Нова підсторінка
 New subsection	Новий підрозділ
 New swing frame	Нова поворотна рама
 New tag for {}	Нове позначення для {}
+New terminal strip	Нова клемна колодка
+New terminal strip…	Нова клемна колодка…
 New token	Новий токен
 New zone	Нова зона
 New, empty placement scheme	Нова порожня схема розміщення
@@ -2485,6 +2489,7 @@ Source language	Мова оригіналу
 Space	Пробіл
 Space behind the door that devices must keep free (door-mounted devices, handles)	Простір за дверима, який пристрої мають залишати вільним (пристрої на дверях, ручки)
 Space kept free of routes, or for one class only: click two corners	Простір, вільний від трас або лише для одного класу: клацніть два кути
+Spare terminal {} added to {}	Резервну клему {} додано до {}
 Spare terminals	Резервні клеми
 Special text	Спеціальний текст
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Спеціальний текст: властивості проєкту та сторінки, як-от {page} або {prop:Name}, підставляються під час відображення сторінки

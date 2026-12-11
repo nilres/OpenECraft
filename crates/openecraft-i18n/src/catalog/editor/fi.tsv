@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Mallitiedosto jaettavaksi; Uusi › Mallitiedostosta… aloittaa siitä projekteja
 A template of this name is replaced.	Tämänniminen malli korvataan.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Malli asettaa uuden sivun sivutyypin, piirustuskehyksen, nimiön, rakenteen ja kuvauksen sekä sijoittaa sen sisällön.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Riviliitinrima ilman liittimiä: lisää siihen varariviliittimiä tai sijoita liittimiä sen tunnuksella
 A way through free air costs this many times the way in a duct or routing path	Reitti vapaan tilan kautta maksaa tämän verran kertaa enemmän kuin reitti kourussa tai reitityspolulla
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Työalue rajaa navigaattorin sivut ja laitteet osaan projektia. Suodattimet: tyhjä = mikä tahansa, * = mitkä tahansa merkit; A1 kattaa myös A1.2:n.
 AI agents on this computer (MCP)	Tämän tietokoneen tekoälyagentit (MCP)
@@ -122,6 +123,7 @@ Active	Aktiivinen
 Actuators on the door	Oven käyttöelimet
 Add a command	Lisää komento
 Add a level	Lisää taso
+Add a spare terminal	Lisää varariviliitin
 Add a target language to translate the project texts.	Lisää kohdekieli kääntääksesi projektin tekstit.
 Add an AI service	Lisää tekoälypalvelu
 Add control point	Lisää ohjauspiste
@@ -1567,6 +1569,8 @@ New sub-page	Uusi alasivu
 New subsection	Uusi alaosio
 New swing frame	Uusi kääntökehys
 New tag for {}	Uusi tunnus kohteelle {}
+New terminal strip	Uusi riviliitinrima
+New terminal strip…	Uusi riviliitinrima…
 New token	Uusi tokeni
 New zone	Uusi vyöhyke
 New, empty placement scheme	Uusi, tyhjä sijoitteluskeema
@@ -2515,6 +2519,7 @@ Source language	Lähdekieli
 Space	Välilyönti
 Space behind the door that devices must keep free (door-mounted devices, handles)	Oven takana oleva tila, joka laitteiden on pidettävä vapaana (oveen asennettavat laitteet, kahvat)
 Space kept free of routes, or for one class only: click two corners	Tila, joka pidetään vapaana reiteistä tai vain yhdelle luokalle: napsauta kahta kulmaa
+Spare terminal {} added to {}	Varariviliitin {} lisätty rimaan {}
 Spare terminals	Varariviliittimet
 Special text	Erikoisteksti
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Erikoisteksti: projektin ja sivun ominaisuudet, kuten {page} tai {prop:Name}, täytetään, kun sivu piirretään

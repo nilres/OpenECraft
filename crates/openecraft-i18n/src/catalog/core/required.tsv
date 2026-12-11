@@ -2163,6 +2163,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Geradeaus
 Strain relief	Zugentlastung	Serre-câble	Alivio de tracción
 Stretched	Gestreckt	Étiré	Estirado
 Strip (mm)	Abisolierung (mm)	Dénudage (mm)	Pelado (mm)
+Strip {} already has {} spare terminals	Klemmleiste {} hat schon {} Reserveklemmen	Le bornier {} a déjà {} bornes de réserve	La regleta {} ya tiene {} bornes de reserva
 Stripping from (mm)	Abisolieren von (mm)	Dénudage début (mm)	Pelado origen (mm)
 Stripping to (mm)	Abisolieren nach (mm)	Dénudage fin (mm)	Pelado destino (mm)
 Stroke	Hub	Course	Carrera

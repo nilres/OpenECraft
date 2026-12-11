@@ -1682,6 +1682,11 @@ impl App {
         }
     }
 
+    /// The page tabs as they are shown and stepped through: in the order of the pages.
+    fn ordered_page_tabs(&self) -> Vec<u64> {
+        ordered_page_tabs(&self.session.prj, &self.page_tabs)
+    }
+
     /// UI scale and theme of the shell (tablet mode enlarges everything).
     fn apply_scale(&mut self, ctx: &egui::Context) {
         let tablet = self.shell.tablet();
@@ -2003,6 +2008,12 @@ fn older_file(path: &str) -> Result<Option<(openecraft_core::archive::Conversion
         return Ok(None);
     }
     archive::read_project(&bytes).map(|(_, conv)| Some((conv, bytes)))
+}
+
+/// The pages of `opened` in the order of the project's pages (the order Move page up /
+/// down sets); `opened` keeps the order of opening, which decides the tab closed first.
+fn ordered_page_tabs(prj: &Project, opened: &[u64]) -> Vec<u64> {
+    prj.pages.iter().map(|p| p.id).filter(|id| opened.contains(id)).collect()
 }
 
 #[cfg(test)]

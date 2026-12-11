@@ -1,6 +1,8 @@
 use openecraft_ui::icons::{self, Icon};
 use openecraft_i18n::{tr, tr_fmt};
 use super::App;
+use crate::commands::Cmd;
+use crate::dock::{Pane, ToolPane};
 use crate::editor::Tool;
 use crate::io::Purpose;
 use openecraft_core::macro_boxes;
@@ -456,9 +458,12 @@ impl App {
         let mut levels: Vec<(strips::Terminal, u8)> = Vec::new();
         let mut jumpers_set: Vec<(String, u32)> = Vec::new();
         let mut jump = None;
+        let can_add = self.cmd_enabled(Cmd::NewTerminalStrip);
+        let mut new_strip = false;
         ui.scope(|ui| {
             if tags.is_empty() {
                 ui.weak(tr("No terminal strips: place terminals in a schematic first."));
+                new_strip = ui.add_enabled(can_add, egui::Button::new(tr("New terminal strip…"))).clicked();
                 return;
             }
             ui.horizontal_wrapped(|ui| {
@@ -467,10 +472,12 @@ impl App {
                     for t in &tags {
                         ui.selectable_value(&mut self.eng.strip, t.clone(), t);
                     }
+                    ui.separator();
+                    new_strip = ui.add_enabled(can_add, egui::Button::new(tr("New terminal strip…"))).clicked();
                 });
                 ui.separator();
                 ui.label(tr("Spare terminals"));
-                ui.add(egui::DragValue::new(&mut data.spares).range(0..=500).clamp_existing_to_range(false));
+                ui.add(egui::DragValue::new(&mut data.spares).range(0..=strips::MAX_SPARES).clamp_existing_to_range(false));
                 ui.separator();
                 renumber = ui.button(tr("Renumber 1 … n")).on_hover_text(tr("In strip order; PE and other non-numeric terminals keep their designation")).clicked();
                 sort = ui.button(tr("Sort by designation")).clicked();
@@ -646,6 +653,9 @@ impl App {
                 self.notify_error(ctx, e);
             }
         }
+        if new_strip {
+            self.run(ctx, Cmd::NewTerminalStrip);
+        }
         if let Some((pg, id)) = jump {
             self.goto(pg, id);
         }
@@ -653,6 +663,49 @@ impl App {
 
     /// Runs the command `name` as one undo step and shows its error, also
     /// that it is missing when its plugin is switched off.
+    /// New terminal strip: the tag, checked while it is typed.
+    pub(super) fn new_strip_dialog(&mut self, ctx: &egui::Context) {
+        let Some(tag) = &self.eng.new_strip else { return };
+        let problem = openecraft_core::ops::new_strip_problem(&self.session.prj, tag);
+        let (window, esc) = self.dialogs.window(ctx, tr("New terminal strip"), "new_terminal_strip", None);
+        let Some(tag) = &mut self.eng.new_strip else { return };
+        let (mut add, mut cancel) = (false, false);
+        window.resizable(false).show(ctx, |ui| {
+            ui.horizontal(|ui| {
+                ui.label(tr("Device tag"));
+                let field = ui.text_edit_singleline(tag);
+                if ui.memory(|m| m.focused().is_none()) {
+                    field.request_focus();
+                }
+                add = field.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
+            });
+            if let Some(problem) = &problem {
+                ui.colored_label(crate::style::error(), problem);
+            }
+            ui.horizontal(|ui| {
+                add |= ui.add_enabled(problem.is_none(), egui::Button::new(tr("Add"))).clicked();
+                cancel = ui.button(tr("Cancel")).clicked();
+            });
+        });
+        if cancel || esc {
+            self.eng.new_strip = None;
+        } else if add && problem.is_none() {
+            let tag = self.eng.new_strip.take().unwrap_or_default();
+            if let Some(out) = self.named_step(ctx, "add_strip", serde_json::json!({ "strip": tag })) {
+                self.eng.strip = out["strip"].as_str().unwrap_or_default().to_string();
+                self.show_pane(Pane::Tool(ToolPane::TerminalStrips));
+            }
+        }
+    }
+
+    /// A spare terminal at the end of `strip`, to be placed from the Strips / plugs navigator.
+    pub(super) fn add_spare_terminal(&mut self, ctx: &egui::Context, strip: &str) {
+        if let Some(out) = self.named_step(ctx, "add_spare_terminal", serde_json::json!({ "strip": strip })) {
+            let label = out["terminal"].as_str().unwrap_or_default().to_string();
+            self.notify(ctx, tr_fmt!("Spare terminal {} added to {}", label, strip));
+        }
+    }
+
     pub(super) fn named_step(&mut self, ctx: &egui::Context, name: &str, args: serde_json::Value) -> Option<serde_json::Value> {
         let ran = super::plugins_ui::run_named(&mut self.session, &self.plugins, name, args);
         ran.map_err(|e| self.notify_error(ctx, e)).ok()

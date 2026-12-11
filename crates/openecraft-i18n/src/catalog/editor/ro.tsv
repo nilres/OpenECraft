@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Un fișier de șablon de transmis mai departe; Nou › Dintr-un fișier șablon… pornește proiecte din el
 A template of this name is replaced.	Un șablon cu acest nume va fi înlocuit.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Un șablon setează tipul paginii, chenarul, cartușul, structura și descrierea unei pagini noi și îi plasează conținutul.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Un șir de borne fără borne: adăugați borne de rezervă sau plasați borne cu marcajul său
 A way through free air costs this many times the way in a duct or routing path	Un traseu prin aer liber costă de atâtea ori mai mult decât un traseu într-un canal sau pe o cale de pozare
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	O zonă de lucru limitează paginile și dispozitivele din navigator la o parte a proiectului. Filtre: gol = oricare, * = orice caractere; A1 include și A1.2.
 AI agents on this computer (MCP)	Agenți IA pe acest computer (MCP)
@@ -122,6 +123,7 @@ Active	Activă
 Actuators on the door	Elemente de acționare pe ușă
 Add a command	Adăugare comandă
 Add a level	Adăugați un nivel
+Add a spare terminal	Adăugați o bornă de rezervă
 Add a target language to translate the project texts.	Adăugați o limbă țintă pentru a traduce textele proiectului.
 Add an AI service	Adăugare serviciu IA
 Add control point	Adăugare punct de trecere
@@ -1554,6 +1556,8 @@ New sub-page	Subpagină nouă
 New subsection	Subsecțiune nouă
 New swing frame	Cadru rabatabil nou
 New tag for {}	Identificator nou pentru {}
+New terminal strip	Șir de borne nou
+New terminal strip…	Șir de borne nou…
 New token	Token nou
 New zone	Zonă nouă
 New, empty placement scheme	Schemă de plasare nouă, goală
@@ -2486,6 +2490,7 @@ Source language	Limbă sursă
 Space	Spațiu
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spațiul din spatele ușii pe care dispozitivele trebuie să îl lase liber (dispozitive montate în ușă, mânere)
 Space kept free of routes, or for one class only: click two corners	Spațiu păstrat liber de trasee sau rezervat unei singure clase: faceți clic pe două colțuri
+Spare terminal {} added to {}	Borna de rezervă {} a fost adăugată la {}
 Spare terminals	Borne de rezervă
 Special text	Text special
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Text special: proprietățile proiectului și ale paginii, cum ar fi {page} sau {prop:Name}, sunt completate la desenarea paginii

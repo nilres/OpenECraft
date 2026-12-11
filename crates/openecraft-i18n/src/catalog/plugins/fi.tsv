@@ -697,7 +697,6 @@ No safety function {}	Ei turvatoimintoa {}
 No source {}	Ei lähdettä {}
 No standard of the project has {} {}	Millään projektin standardilla ei ole kohdetta {} {}
 No standard size of {} holds the layout of {}	Mikään kohteen {} vakiokoko ei riitä kohteen {} asennukselle
-No terminal strip {}	Riviliitinrimaa {} ei ole
 No text with id {}	Tekstiä tunnuksella {} ei ole
 No three wires meet at {} / {} mm: give the direction of the stem	Kohdassa {} / {} mm ei kohtaa kolmea johdinta: anna rungon suunta
 No transformer: set {} first	Ei muuntajaa: aseta ensin {}

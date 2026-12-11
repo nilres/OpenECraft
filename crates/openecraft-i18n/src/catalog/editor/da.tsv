@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	En skabelonfil til videregivelse; Ny › Fra en skabelonfil… starter projekter ud fra den
 A template of this name is replaced.	En skabelon med dette navn erstattes.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	En skabelon angiver sidetype, plotramme, tegningshoved, struktur og beskrivelse for en ny side og placerer dens indhold.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	En klemrække uden klemmer: tilføj reserveklemmer, eller placér klemmer med dens mærkning
 A way through free air costs this many times the way in a duct or routing path	En vej gennem fri luft koster så mange gange mere end vejen i en kanal eller føringsvej
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Et arbejdsområde begrænser siderne og enhederne i navigatoren til en del af projektet. Filtre: tom = alle, * = vilkårlige tegn; A1 omfatter også A1.2.
 AI agents on this computer (MCP)	AI-agenter på denne computer (MCP)
@@ -122,6 +123,7 @@ Active	Aktiv
 Actuators on the door	Betjeningselementer på døren
 Add a command	Tilføj en kommando
 Add a level	Tilføj niveau
+Add a spare terminal	Tilføj en reserveklemme
 Add a target language to translate the project texts.	Tilføj et målsprog for at oversætte projektteksterne.
 Add an AI service	Tilføj en AI-tjeneste
 Add control point	Tilføj støttepunkt
@@ -1554,6 +1556,8 @@ New sub-page	Ny underside
 New subsection	Nyt underafsnit
 New swing frame	Ny svingramme
 New tag for {}	Ny mærkning for {}
+New terminal strip	Ny klemrække
+New terminal strip…	Ny klemrække…
 New token	Nyt token
 New zone	Ny zone
 New, empty placement scheme	Nyt, tomt placeringsskema
@@ -2486,6 +2490,7 @@ Source language	Kildesprog
 Space	Mellemrum
 Space behind the door that devices must keep free (door-mounted devices, handles)	Plads bag døren, som enheder skal holde fri (dørmonterede enheder, greb)
 Space kept free of routes, or for one class only: click two corners	Plads, der holdes fri for føringer eller kun til én klasse: Klik på to hjørner
+Spare terminal {} added to {}	Reserveklemme {} tilføjet til {}
 Spare terminals	Reserveklemmer
 Special text	Specialtekst
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Specialtekst: projekt- og sideegenskaber som {page} eller {prop:Name} udfyldes, når siden tegnes

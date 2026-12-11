@@ -427,6 +427,7 @@ No such page	해당 페이지가 없습니다
 No such roof	해당 지붕 없음
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
+No terminal strip {}	단자대 {}이(가) 없습니다
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block named {}	이름이 {}인 표제란이 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다

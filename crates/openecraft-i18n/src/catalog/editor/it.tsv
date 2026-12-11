@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Un file di modello da condividere; Nuovo › Da un file modello… avvia progetti da esso
 A template of this name is replaced.	Un modello con questo nome verrà sostituito.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Un modello imposta il tipo di pagina, la cornice di stampa, il cartiglio, la struttura e la descrizione di una nuova pagina e ne posiziona il contenuto.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Una morsettiera senza morsetti: aggiungi morsetti di riserva o posiziona morsetti con la sua sigla
 A way through free air costs this many times the way in a duct or routing path	Un percorso in aria libera costa questo numero di volte il percorso in una canalina o in un percorso di instradamento
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Un'area di lavoro limita le pagine e i dispositivi nel navigatore a una parte del progetto. Filtri: vuoto = qualsiasi, * = qualsiasi carattere; A1 comprende anche A1.2.
 AI agents on this computer (MCP)	Agenti IA su questo computer (MCP)
@@ -122,6 +123,7 @@ Active	Attiva
 Actuators on the door	Attuatori sulla porta
 Add a command	Aggiungi un comando
 Add a level	Aggiungi livello
+Add a spare terminal	Aggiungi un morsetto di riserva
 Add a target language to translate the project texts.	Aggiungi una lingua di destinazione per tradurre i testi del progetto.
 Add an AI service	Aggiungi un servizio IA
 Add control point	Aggiungi punto di passaggio
@@ -1554,6 +1556,8 @@ New sub-page	Nuova sottopagina
 New subsection	Nuova sottosezione
 New swing frame	Nuovo telaio girevole
 New tag for {}	Nuova sigla per {}
+New terminal strip	Nuova morsettiera
+New terminal strip…	Nuova morsettiera…
 New token	Nuovo token
 New zone	Nuova zona
 New, empty placement scheme	Nuovo schema di posizionamento vuoto
@@ -2486,6 +2490,7 @@ Source language	Lingua di origine
 Space	Barra spaziatrice
 Space behind the door that devices must keep free (door-mounted devices, handles)	Spazio dietro la porta che i dispositivi devono lasciare libero (dispositivi montati sulla porta, maniglie)
 Space kept free of routes, or for one class only: click two corners	Spazio lasciato libero da percorsi o riservato a una sola classe: fai clic su due angoli
+Spare terminal {} added to {}	Morsetto di riserva {} aggiunto a {}
 Spare terminals	Morsetti di riserva
 Special text	Testo speciale
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Testo speciale: le proprietà di progetto e di pagina come {page} o {prop:Name} vengono compilate quando la pagina viene disegnata

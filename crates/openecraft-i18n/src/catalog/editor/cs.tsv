@@ -107,6 +107,7 @@ A split project is a folder of files: the browser cannot open it. Convert it to 
 A template file to pass on; New › From a template file… starts projects from it	Soubor šablony k předání dál; Nový › Ze souboru šablony… z něj zakládá projekty
 A template of this name is replaced.	Šablona s tímto názvem bude nahrazena.
 A template sets the page type, plot frame, title block, structure and description of a new page and places its content.	Šablona určuje typ stránky, rámeček výkresu, rohové razítko, strukturu a popis nové stránky a umístí její obsah.
+A terminal strip without terminals: add spare terminals to it, or place terminals with its tag	Svorkovnice bez svorek: přidejte rezervní svorky nebo umístěte svorky s jejím označením
 A way through free air costs this many times the way in a duct or routing path	Cesta volným prostorem stojí tolikrát více než cesta v kanálu nebo trase vedení
 A work area limits the pages and devices in the navigator to a part of the project. Filters: empty = any, * = any characters; A1 also covers A1.2.	Pracovní oblast omezí stránky a přístroje v navigátoru na část projektu. Filtry: prázdné = libovolné, * = libovolné znaky; A1 zahrnuje i A1.2.
 AI agents on this computer (MCP)	Agenti AI na tomto počítači (MCP)
@@ -122,6 +123,7 @@ Active	Aktivní
 Actuators on the door	Ovládací prvky na dveřích
 Add a command	Přidat příkaz
 Add a level	Přidat úroveň
+Add a spare terminal	Přidat rezervní svorku
 Add a target language to translate the project texts.	Chcete-li přeložit texty projektu, přidejte cílový jazyk.
 Add an AI service	Přidat službu AI
 Add control point	Přidat průchozí bod
@@ -1554,6 +1556,8 @@ New sub-page	Nová podstránka
 New subsection	Nový pododdíl
 New swing frame	Nový výklopný rám
 New tag for {}	Nové označení pro {}
+New terminal strip	Nová svorkovnice
+New terminal strip…	Nová svorkovnice…
 New token	Nový token
 New zone	Nová zóna
 New, empty placement scheme	Nové prázdné schéma umístění
@@ -2486,6 +2490,7 @@ Source language	Zdrojový jazyk
 Space	Mezerník
 Space behind the door that devices must keep free (door-mounted devices, handles)	Prostor za dveřmi, který musí přístroje ponechat volný (přístroje montované do dveří, rukojeti)
 Space kept free of routes, or for one class only: click two corners	Prostor bez tras nebo jen pro jednu třídu: klikněte na dva rohy
+Spare terminal {} added to {}	Rezervní svorka {} přidána do {}
 Spare terminals	Rezervní svorky
 Special text	Speciální text
 Special text: project and page properties such as {page} or {prop:Name} are filled in when the page is drawn	Speciální text: vlastnosti projektu a stránky jako {page} nebo {prop:Name} se doplní při vykreslení stránky

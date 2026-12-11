@@ -1827,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Прям�
 Strain relief	Разгрузка от натяжения
 Stretched	Растянуто
 Strip (mm)	Зачистка (мм)
+Strip {} already has {} spare terminals	У клеммной колодки {} уже {} резервных клемм
 Stripping from (mm)	Зачистка, начало (мм)
 Stripping to (mm)	Зачистка, конец (мм)
 Stroke	Ход
