@@ -851,12 +851,11 @@ impl Session {
 
     /// Runs a command of `plugins` as one transaction (see `Plugins::run_txn`): when it fails
     /// the project is as it was; the fixups of structure boxes and cable glands are part of
-    /// its undo step. An edit still open is committed first, as a step of its own. Gives its
-    /// answer with what the fixups did added.
+    /// its undo step. An edit still open or written but not committed is committed first, as a step of its own, so that
+    /// the command's ops fit the committed project. Gives its answer with what the fixups did added.
     pub fn run_command(&mut self, plugins: &Plugins, command: &openecraft_api::Command, origin: openecraft_core::engine::Origin, args: &serde_json::Map<String, serde_json::Value>) -> Result<serde_json::Value, String> {
-        if self.has_open_ops() {
-            self.commit(true);
-        }
+        // Nothing written since the last commit compares nothing.
+        self.commit(true);
         // Nothing written beyond the last commit: the step compares the pages its ops name, not the project.
         self.history.set_known(self.open.is_empty() && self.prj.legacy_writes() == self.committed_legacy);
         let ran = plugins.run_txn(command, &mut self.history, &mut self.prj.project, origin, true, args);

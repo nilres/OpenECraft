@@ -256,23 +256,6 @@ fn figures(prj: &Project, an: &Analysis) -> Vec<(&'static str, &'static str, usi
     ]
 }
 
-/// A built-in command: the data of one `Registry::command` call, so that an area lists
-/// its commands in a table (`COMMANDS`) like the tools of the command line.
-pub struct Spec {
-    pub name: &'static str,
-    pub help: &'static str,
-    pub params: &'static [Param],
-    pub run: fn(&mut Project, &Args) -> Result<Value, String>,
-}
-
-/// Registers the commands of a table.
-pub fn add_commands(reg: &mut Registry, specs: &[Spec]) -> Result<(), String> {
-    for s in specs {
-        reg.command(s.name, s.help, s.params.to_vec(), s.run);
-    }
-    Ok(())
-}
-
 /// A built-in command whose body works through a [`Ctx`] and so makes typed ops only
 /// (listed in [`TYPED`]): the data of one `Registry::command_ctx` call.
 pub struct CtxSpec {

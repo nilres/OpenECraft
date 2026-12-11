@@ -881,8 +881,7 @@ fn writes_that_bypass_an_operation_are_on_the_legacy_list() {
 }
 
 /// The scanner sees every built-in command without a context body: as many `Spec` entries and
-/// `Registry::command` registrations as the built-in plugins have such commands (and the one
-/// registration of `add_commands`, which registers the entries).
+/// `Registry::command` registrations as the built-in plugins have such commands (none left).
 #[test]
 fn the_write_guard_counts_every_command_without_a_context_body() {
     let found: usize = all_rust_files()
@@ -892,7 +891,7 @@ fn the_write_guard_counts_every_command_without_a_context_body() {
         .sum();
     let plugins = openecraft_api::Plugins::new(Vec::<String>::new());
     let registered = plugins.commands().filter(|c| c.ctx.is_none()).count();
-    assert_eq!(found, registered + 1, "commands without a context body: {registered} registered, {found} counted (with `add_commands`)");
+    assert_eq!(found, registered, "commands without a context body: {registered} registered, {found} counted");
 }
 
 #[test]

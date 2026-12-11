@@ -307,7 +307,6 @@ Text in number, type, manufacturer, description, groups or catalog; every word m
 Text to replace	Tekst, der skal erstattes
 Text to search for	Tekst, der skal søges efter
 The catalog needs a name	Kataloget skal have et navn
-The change could not be made an undo step and was not made	Ændringen kunne ikke blive et fortryd-trin og blev ikke foretaget
 The open project has unsaved changes: save it first or pass discard	Det åbne projekt har ikke-gemte ændringer: Gem det først, eller angiv discard
 The part number must not be empty	Artikelnummeret må ikke være tomt
 The parts server has no form library yet	Komponentserveren har endnu intet formularbibliotek
