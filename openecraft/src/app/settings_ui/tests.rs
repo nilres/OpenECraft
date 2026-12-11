@@ -295,7 +295,7 @@ fn the_environment_page_shows_the_settings_and_writes_what_waits_when_it_is_left
     // is left.
     app.settings.coloring = Some((NEW_OBJECT_COLOR, [1, 2, 3]));
     app.settings.identity = Some("J. Doe".into());
-    egui::Popup::open_id(&ctx, egui::Id::new("a picker"));
+    egui::Popup::open_id(&ctx, egui::Id::unique("a picker"));
     frame(&mut app);
     assert_eq!(WRITTEN.with(|w| w.borrow().clone()), [("project.identity".to_string(), "J. Doe".to_string())], "the name of the General page");
     app.settings.node = Node::Appearance;
