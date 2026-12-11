@@ -79,6 +79,7 @@ Channel	Kanal
 Characteristic	Karakteristik
 Check settings	Kontrol ayarları
 Check {} failed: {}	{} kontrolü başarısız oldu: {}
+Checking the project	Proje kontrol ediliyor
 Checks	Kontroller
 Circuit	Devre
 Circuit breaker	Minyatür devre kesici
@@ -431,6 +432,7 @@ No such page	Böyle bir sayfa yok
 No such roof	Böyle bir çatı yok
 No such section	Böyle bir bölüm yok
 No symbol with id {}	{} kimlikli sembol yok
+No terminal strip {}	{} klemens şeridi yok
 No terminal {} on strip {}	{1} şeridinde {0} klemensi yok
 No title block named {}	{} adında antet yok
 No title block of the project named {}	Projede {} adında antet yok
@@ -526,6 +528,7 @@ Pin	Pin
 Pin layout: {}	Pin düzeni: {}
 Pin side	Pin tarafı
 Place	Yer
+Placement	Yerleştirme
 Placement scheme	Yerleştirme şeması
 Plate on stand-offs	Mesafe parçalı plaka
 Plate standoff	Plaka mesafe parçası

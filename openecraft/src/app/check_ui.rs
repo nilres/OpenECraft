@@ -21,6 +21,14 @@ impl App {
         let colors = crate::style::colors(self.dark);
         let mut export = false;
         let mut settings = false;
+        if self.session.issues_outdated() {
+            ui.horizontal_wrapped(|ui| {
+                ui.label(RichText::new(tr("Results of an earlier state: the project changed since it was last checked")).weak());
+                if ui.button(tr("Check again")).on_hover_text(tr("Check the project as it is now")).clicked() {
+                    self.session.plugins_changed();
+                }
+            });
+        }
         {
             let st = &mut self.check_ui;
             ui.horizontal_wrapped(|ui| {
@@ -34,7 +42,7 @@ impl App {
                 ui.toggle_value(&mut st.current_page, tr("This page")).on_hover_text(tr("Only messages of the current page"));
                 ui.add(egui::TextEdit::singleline(&mut st.filter).hint_text(tr("Filter")).desired_width(140.0));
                 settings = icons::button(ui, Icon::Settings, tr("Check settings: checks, message levels, accepted messages")).clicked();
-                export = icons::button(ui, Icon::Download, tr("Export the messages as CSV")).clicked();
+                export = ui.add_enabled_ui(!self.session.issues_outdated(), |ui| icons::button(ui, Icon::Download, tr("Export the messages as CSV"))).inner.on_disabled_hover_text(tr("The messages are those of an earlier state: check the project again before exporting them")).clicked();
             });
         }
         if settings {
@@ -191,7 +199,8 @@ impl App {
     pub(super) fn check_settings_body(&mut self, ui: &mut egui::Ui) {
         let ctx = &ui.ctx().clone();
         let checks: Vec<(String, String)> = self.plugins.checks().map(|c| (c.name.clone(), text(&c.title).to_string())).collect();
-        let stale: Vec<String> = checks::stale_accepted(&self.session.prj, &self.session.analysis.issues).into_iter().map(|a| a.id.clone()).collect();
+        // Unknown while the issues shown are not those of the project as it is.
+        let (known, stale) = self.session.stale_accepted().map_or((false, Vec::new()), |s| (true, s));
         let (mut export, mut import) = (false, false);
         let commands = commands_on(&self.plugins);
         // Typing a note edits the copy (an open edit, see `open_check_settings`), the clicks become steps.
@@ -239,9 +248,14 @@ impl App {
                             if icons::button(ui, Icon::Delete, tr("Take the acceptance back")).clicked() {
                                 remove = Some(i);
                             }
-                            let gone = stale.contains(&a.id);
-                            let msg = if gone { RichText::new(&a.message).weak().strikethrough() } else { RichText::new(&a.message) };
-                            ui.label(msg).on_hover_text(if gone { tr("No longer reported") } else { tr("Still reported") });
+                            let gone = known.then(|| stale.contains(&a.id));
+                            let msg = if gone == Some(true) { RichText::new(&a.message).weak().strikethrough() } else { RichText::new(&a.message) };
+                            let hover = match gone {
+                                Some(true) => tr("No longer reported"),
+                                Some(false) => tr("Still reported"),
+                                None => tr("Not known until the project is checked again"),
+                            };
+                            ui.label(msg).on_hover_text(hover);
                             ui.weak(format!("{} {}", a.user, a.date));
                         });
                         ui.add(egui::TextEdit::singleline(&mut a.note).hint_text(tr("Note")).desired_width(f32::INFINITY));

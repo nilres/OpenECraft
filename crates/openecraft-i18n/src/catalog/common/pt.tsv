@@ -79,6 +79,7 @@ Channel	Canal
 Characteristic	Característica
 Check settings	Configurações de verificação
 Check {} failed: {}	A verificação {} falhou: {}
+Checking the project	Verificando o projeto
 Checks	Verificações
 Circuit	Circuito
 Circuit breaker	Minidisjuntor
@@ -431,6 +432,7 @@ No such page	Página inexistente
 No such roof	Telhado inexistente
 No such section	Seção inexistente
 No symbol with id {}	Nenhum símbolo com o ID {}
+No terminal strip {}	Nenhuma régua de bornes {}
 No terminal {} on strip {}	Nenhum borne {} na régua {}
 No title block named {}	Nenhum selo chamado {}
 No title block of the project named {}	Nenhum selo do projeto chamado {}
@@ -526,6 +528,7 @@ Pin	Pino
 Pin layout: {}	Disposição dos pinos: {}
 Pin side	Lado do pino
 Place	Posição
+Placement	Posicionamento
 Placement scheme	Esquema de posicionamento
 Plate on stand-offs	Placa sobre espaçadores
 Plate standoff	Espaçador de placa

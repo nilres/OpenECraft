@@ -1330,7 +1330,6 @@ Pin terminal	핀 단자
 Pipe	배관
 Piston diameter	피스톤 직경
 Piston rod diameter	피스톤 로드 직경
-Placement	배치
 Planned	계획됨
 Plant	플랜트
 Plant number	플랜트 번호
@@ -1767,6 +1766,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	직진: {
 Strain relief	장력 완화
 Stretched	늘이기
 Strip (mm)	피복 제거(mm)
+Strip {} already has {} spare terminals	단자대 {}에 이미 예비 단자가 {}개 있습니다
 Stripping from (mm)	피복 제거 시작(mm)
 Stripping to (mm)	피복 제거 끝(mm)
 Stroke	스트로크

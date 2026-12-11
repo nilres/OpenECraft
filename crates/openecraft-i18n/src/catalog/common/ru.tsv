@@ -79,6 +79,7 @@ Channel	Канал
 Characteristic	Характеристика
 Check settings	Настройки проверки
 Check {} failed: {}	Сбой проверки {}: {}
+Checking the project	Идёт проверка проекта
 Checks	Проверки
 Circuit	Цепь
 Circuit breaker	Автоматический выключатель
@@ -431,6 +432,7 @@ No such page	Такого листа нет
 No such roof	Нет такой крыши
 No such section	Нет такого раздела
 No symbol with id {}	Нет символа с ID {}
+No terminal strip {}	Нет клеммной колодки {}
 No terminal {} on strip {}	Нет клеммы {} на колодке {}
 No title block named {}	Нет основной надписи с именем {}
 No title block of the project named {}	Нет основной надписи проекта с именем {}
@@ -526,6 +528,7 @@ Pin	Контакт разъёма
 Pin layout: {}	Расположение контактов: {}
 Pin side	Сторона штырей
 Place	Место
+Placement	Размещение
 Placement scheme	Схема размещения
 Plate on stand-offs	Панель на стойках
 Plate standoff	Стойка панели

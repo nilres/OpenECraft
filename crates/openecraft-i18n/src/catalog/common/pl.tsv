@@ -79,6 +79,7 @@ Channel	Kanał
 Characteristic	Charakterystyka
 Check settings	Ustawienia kontroli
 Check {} failed: {}	Kontrola {} nie powiodła się: {}
+Checking the project	Sprawdzanie projektu
 Checks	Kontrole
 Circuit	Obwód
 Circuit breaker	Wyłącznik nadprądowy
@@ -435,6 +436,7 @@ No such page	Taka strona nie istnieje
 No such roof	Brak takiego dachu
 No such section	Nie ma takiej sekcji
 No symbol with id {}	Brak symbolu o identyfikatorze {}
+No terminal strip {}	Brak listwy zaciskowej {}
 No terminal {} on strip {}	Brak zacisku {} na listwie {}
 No title block named {}	Brak tabliczki rysunkowej o nazwie {}
 No title block of the project named {}	Brak tabliczki rysunkowej projektu o nazwie {}
@@ -530,6 +532,7 @@ Pin	Pin
 Pin layout: {}	Układ pinów: {}
 Pin side	Strona pinu
 Place	Miejsce
+Placement	Umieszczenie
 Placement scheme	Schemat rozmieszczenia
 Plate on stand-offs	Płyta na kołkach dystansowych
 Plate standoff	Kołek dystansowy płyty

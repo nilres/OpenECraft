@@ -77,6 +77,7 @@ Channel	채널
 Characteristic	특성
 Check settings	검사 설정
 Check {} failed: {}	검사 {} 실패: {}
+Checking the project	프로젝트 검사 중
 Checks	검사
 Circuit	회로
 Circuit breaker	차단기
@@ -426,6 +427,7 @@ No such page	해당 페이지가 없습니다
 No such roof	해당 지붕 없음
 No such section	해당 구역이 없습니다
 No symbol with id {}	ID가 {}인 심볼 없음
+No terminal strip {}	단자대 {}이(가) 없습니다
 No terminal {} on strip {}	단자대 {1}에 단자 {0}이(가) 없습니다
 No title block named {}	이름이 {}인 표제란이 없습니다
 No title block of the project named {}	프로젝트에 이름이 {}인 표제란이 없습니다
@@ -521,6 +523,7 @@ Pin	핀
 Pin layout: {}	핀 배치: {}
 Pin side	핀 측
 Place	자리
+Placement	배치
 Placement scheme	배치 스키마
 Plate on stand-offs	스페이서 위의 판
 Plate standoff	판 스페이서

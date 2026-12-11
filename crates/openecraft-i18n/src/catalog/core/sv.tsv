@@ -1385,7 +1385,6 @@ Pin terminal	Stiftkabelsko
 Pipe	Rörledning
 Piston diameter	Kolvdiameter
 Piston rod diameter	Kolvstångsdiameter
-Placement	Placering
 Planned	Planerad
 Plant	Anläggning
 Plant number	Anläggningsnummer
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Rakt fram
 Strain relief	Dragavlastning
 Stretched	Utsträckt
 Strip (mm)	Avskalning (mm)
+Strip {} already has {} spare terminals	Plintraden {} har redan {} reservplintar
 Stripping from (mm)	Avisolering från (mm)
 Stripping to (mm)	Avisolering till (mm)
 Stroke	Slaglängd

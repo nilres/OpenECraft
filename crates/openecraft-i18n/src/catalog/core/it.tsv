@@ -1385,7 +1385,6 @@ Pin terminal	Capocorda a puntale
 Pipe	Tubazione
 Piston diameter	Diametro del pistone
 Piston rod diameter	Diametro dello stelo
-Placement	Posizionamento
 Planned	Pianificato
 Plant	Impianto
 Plant number	Numero impianto
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Dritto da
 Strain relief	Fermacavo
 Stretched	Esteso
 Strip (mm)	Spelatura (mm)
+Strip {} already has {} spare terminals	La morsettiera {} ha già {} morsetti di riserva
 Stripping from (mm)	Spelatura da (mm)
 Stripping to (mm)	Spelatura a (mm)
 Stroke	Corsa

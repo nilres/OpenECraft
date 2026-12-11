@@ -1385,7 +1385,6 @@ Pin terminal	Terminal pino
 Pipe	Tubulação
 Piston diameter	Diâmetro do pistão
 Piston rod diameter	Diâmetro da haste do pistão
-Placement	Posicionamento
 Planned	Planejado
 Plant	Planta
 Plant number	Número da planta
@@ -1828,6 +1827,7 @@ Straight through from {} to {}, across from {} to {} and from {} to {}	Em linha 
 Strain relief	Alívio de tração
 Stretched	Esticado
 Strip (mm)	Decapagem (mm)
+Strip {} already has {} spare terminals	A régua {} já tem {} bornes de reserva
 Stripping from (mm)	Decapagem de (mm)
 Stripping to (mm)	Decapagem para (mm)
 Stroke	Curso

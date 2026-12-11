@@ -100,3 +100,25 @@ fn the_project_tree_filters_through_the_search_index_of_the_parts() {
     ui.source = Source::Database;
     assert!(!ui.filters_project_text());
 }
+
+#[test]
+fn part_selection_stays_on_a_small_screen() {
+    // A part with very long values on a small screen: the window stays inside it, so
+    // that its title bar and close button can be reached (#774).
+    let long = "Contactor, 3 main contacts, 1 auxiliary contact, coil 24 V DC, screw terminals, AC-3".repeat(4);
+    let part = Part { number: "SIE.3RT2015".into(), description: long.clone(), mounting: long.clone(), accessories: vec![long], ..Default::default() };
+    let (mut prj, db) = (demo_project(), PartsDb { parts: vec![part] });
+    let mut parts_ui = PartsUi::default();
+    parts_ui.select_for("-K1");
+    parts_ui.sel_matching = false;
+    parts_ui.sel_part = Some("SIE.3RT2015".into());
+    let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(700., 450.));
+    let ctx = egui::Context::default();
+    let mut rect = egui::Rect::NOTHING;
+    for _ in 0..10 {
+        let input = egui::RawInput { screen_rect: Some(screen), ..Default::default() };
+        ctx.run_ui(input, |ui| parts_ui.selector(&ui.ctx().clone(), &db, &mut prj)).textures_delta.clear();
+        rect = ctx.memory(|m| m.area_rect(egui::Id::unique(SELECTOR))).expect("window shown");
+    }
+    assert!(screen.expand(0.5).contains_rect(rect) && rect.width() <= screen.width() * 0.95 + 1.0, "{rect:?} on {screen:?}");
+}

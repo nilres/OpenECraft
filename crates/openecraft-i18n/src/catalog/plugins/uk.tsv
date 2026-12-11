@@ -315,7 +315,6 @@ End holes from the bar end as a multiple of the width	Кінцеві отвор�
 End: device tag and connection point, e.g. -S1:14	Кінець: позначення пристрою та точка підключення, напр. -S1:14
 Explain a page	Пояснити сторінку
 Explains the circuits and devices of a page	Пояснює кола та пристрої сторінки
-Export name as shown by list_exports	Назва експорту, як її показує list_exports
 Exports the project in a format of list_exports; binary formats (dwg, jt) need an output file	Експортує проєкт в одному з форматів list_exports; для двійкових форматів (dwg, jt) потрібен вихідний файл
 Face the plane is parallel to: plate, left, right, rear, roof or bottom (a swing frame: plate)	Поверхня, до якої площина паралельна: plate, left, right, rear, roof або bottom (поворотна рама: plate)
 Face: plate, door, left, right, rear, roof or bottom	Грань: plate, door, left, right, rear, roof або bottom
@@ -697,7 +696,6 @@ No safety function {}	Немає функції безпеки {}
 No source {}	Немає джерела {}
 No standard of the project has {} {}	Жоден стандарт проєкту не має {} {}
 No standard size of {} holds the layout of {}	Жоден стандартний розмір {} не вміщує компонування {}
-No terminal strip {}	Немає клемної колодки {}
 No text with id {}	Немає тексту з ідентифікатором {}
 No three wires meet at {} / {} mm: give the direction of the stem	У точці {} / {} мм не сходяться три проводи: вкажіть напрямок ніжки
 No transformer: set {} first	Немає трансформатора: спочатку задайте {}

@@ -740,7 +740,7 @@ fn def(key: &'static str, name: &'static str, category: Category, letter: &'stat
         label: "",
         auto_number: false,
         show_tag: func.has_tag(),
-        show_pin_labels: matches!(func, Func::Main { .. } | Func::Aux(_) | Func::Connection),
+        show_pin_labels: matches!(func, Func::Main { .. } | Func::Aux(_) | Func::Connection | Func::Terminal),
         bridges: Vec::new(),
     }
 }
