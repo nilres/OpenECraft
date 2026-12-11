@@ -42,6 +42,9 @@ wird ein zweites Mal gezeichnet.
 - **Sonnenschutz**: ein Fenster hat einen Sonnenschutz aus Stoff oder aus Lamellen,
   so weit heruntergelassen, wie er ist; zu einem Zeitpunkt nimmt er dem Teil, den er
   bedeckt, Sonne und Himmel und streut in den Raum, was er durchlässt.
+- **Ein Wetterjahr**: das Tageslicht eines Raums in jeder Stunde eines Jahres an seinem
+  Ort: die Tageslichtautonomie, die zu dunklen und zu hellen Stunden und die
+  Sonnenstunden.
 - **Ergebnis**: der Wartungswert der Beleuchtungsstärke im Mittel, am dunkelsten und
   am hellsten Punkt, die Gleichmäßigkeit (dunkelster Punkt durch Mittel), die
   Beleuchtungsstärke der Wände und der Decke, der Lichtstrom, die Leistung und die
@@ -303,11 +306,49 @@ entfernt sie.
   durchlässt, und der heruntergelassene Sonnenschutz ist im Plan entlang seiner
   Fenster und in 3D vor ihnen gezeichnet.
 
-Der Sonnenschutz gehört zum Tageslicht zu einem Zeitpunkt: Der Tageslichtquotient,
-die Räume mit ihren Leuchten und dem Tageslicht zusammen und die Sonnenstunden sind
-die der Fenster ohne ihn. Ein Sonnenschutz gilt als in der Innenseite seines Fensters
-liegend, auf welcher Seite des Glases er auch ist, und gewölbte oder gelochte Lamellen
-werden nicht von flachen unterschieden.
+Der Sonnenschutz gehört zum Tageslicht zu einem Zeitpunkt und über ein Jahr: Der
+Tageslichtquotient, die Räume mit ihren Leuchten und dem Tageslicht zusammen und die
+Sonnenstunden sind die der Fenster ohne ihn. Ein Sonnenschutz gilt als in der
+Innenseite seines Fensters liegend, auf welcher Seite des Glases er auch ist, und
+gewölbte oder gelochte Lamellen werden nicht von flachen unterschieden.
+
+Ein **Wetterjahr** sagt, was das Tageslicht einem Raum über alle seine Nutzungsstunden
+gibt. *Beleuchtung › Wetter* und der Bereich *Tageslicht über das Jahr* lesen eine
+Wetterdatei (EPW) des Ortes – die Strahlung der Sonne und des Himmels in jeder der
+8760 Stunden eines Jahres – oder stellen mit *Typische Tage* für den Ort des
+Grundstücks ein Jahr aus klaren, teilweise bewölkten und bedeckten Tagen zusammen:
+genug, um Räume und Fenster zu vergleichen, wo keine Datei zur Hand ist, nicht das
+Wetter des Ortes. Die Beleuchtungsstärke, die die Hälfte der Tageslichtstunden des
+Jahres erreicht, wird der *Median der Beleuchtungsstärke im Freien* des Grundstücks.
+
+- Der Himmel jeder Stunde folgt der Sonne und den Wolken dieser Stunde (der
+  Allwetterhimmel nach Perez). Der Raum wird einmal für jedes von 145 Himmelsfeldern
+  berechnet, und jede Stunde wird aus ihnen zusammengesetzt, mit der Sonne dort, wo
+  sie steht.
+- Die *Tageslichtautonomie* ist der Anteil der Nutzungsstunden, in denen das
+  Tageslicht allein die geforderte Beleuchtungsstärke erreicht: an jedem Punkt der
+  Nutzebene als Karte (*Beleuchtung › Tageslichtautonomie*), im Mittel über die Ebene
+  und als Anteil der Ebene, auf dem sie mindestens die Hälfte der Stunden beträgt.
+- Die Nutzungsstunden folgen der Nutzung des Raums: ein Büro von 8 bis 18 Uhr an fünf
+  Tagen der Woche, ein Klassenraum von 8 bis 16 Uhr, ein Verkaufsraum von 9 bis 20 Uhr
+  an sechs Tagen.
+- *Zu dunkel* und *Zu hell* sind die Anteile der Nutzungsstunden mit weniger als
+  100 lx und mit mehr als 3000 lx Tageslicht auf der Nutzebene.
+- *Beleuchtung › Sonnenstunden* zeigt die Stunden des Jahres, in denen die Sonne auf
+  jeden Punkt der Nutzebene scheint, bei hochgezogenem Sonnenschutz.
+- Über das Jahr ist der Sonnenschutz eines Raums in den Stunden, in denen die Sonne
+  auf seine Nutzebene scheint, wie eingestellt und in den anderen hochgezogen; mit
+  *Sonnenschutz über das Jahr › Ganzjährig wie eingestellt* in *Beleuchtungsdaten*
+  bleibt er wie eingestellt.
+- Der Bereich *Tageslicht über das Jahr* listet die Räume mit diesen Werten und zeigt
+  jede Stunde des Jahres des gewählten Raums: die Tage von links nach rechts, die
+  Stunden jedes Tages von unten nach oben, in den Farben der Beleuchtungsstärke.
+
+Das Jahr eines Raums dauert einige Sekunden. Es wird im Hintergrund berechnet – im
+Browser Schritt für Schritt, mit dem Fortschritt im Bereich und in der Statusleiste –
+und bleibt, bis sich der Raum am Tag, sein Sonnenschutz, seine Nutzung oder das Wetter
+ändern; die Leuchten ändern es nicht. Der Bericht hat keine Zeilen des Jahres:
+`calculate_daylight_year` liefert seine Werte.
 
 ## Der Arbeitsbereich Beleuchtung
 
@@ -337,6 +378,10 @@ Registerkarte ([Benutzeroberfläche](../user-interface.md)).
   einen fordern, unter der Notbeleuchtung. Ist nichts gewählt, enthält
   *Beleuchtungsdaten* das Tageslicht des Grundstücks: die *Beleuchtungsstärke im
   Freien* und den *Median der Beleuchtungsstärke im Freien*.
+- *Tageslicht über das Jahr* enthält das Wetterjahr des Grundstücks und listet die
+  Räume mit ihrer Tageslichtautonomie, ihren zu dunklen und zu hellen Stunden und
+  ihren Sonnenstunden; die Gruppe *Jahr* der Registerkarte zeigt die beiden Karten des
+  Jahres und öffnet den Bereich.
 
 Die Räume werden im Hintergrund berechnet, sobald sie sich ändern.
 
@@ -440,6 +485,9 @@ openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
 openecraft-cli sun_position -p office.oec
 openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
+openecraft-cli import_weather -p office.oec --path berlin.epw
+openecraft-cli set_weather -p office.oec --synthetic
+openecraft-cli calculate_daylight_year -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -494,6 +542,16 @@ Himmel – mit `--room` – einen Sonnenschutz: einen üblichen mit `--preset` (
 unten ist, 0 bis 1, und `--remove` entfernt ihn. `list_lighting` zeigt den
 Sonnenschutz jedes Fensters.
 
+`import_weather` liest eine Wetterdatei (EPW) als Wetterjahr des Grundstücks;
+`set_weather` nimmt ihren Text (`--content`, `--file`), stellt mit `--synthetic` ein Jahr
+zusammen – bei `--latitude` und `--longitude` oder am Ort des Grundstücks – oder
+entfernt das Jahr mit `--remove`. `calculate_daylight_year` liefert die
+Tageslichtautonomie, die Anteile der zu dunklen, nutzbaren und zu hellen Stunden, die
+Sonnenstunden, die Stunden mit heruntergelassenem Sonnenschutz und das Mittel jedes
+Monats eines Raums oder jedes Raums, mit `--points` an jedem Punkt des Rasters;
+`set_room_lighting` mit `--blinds_fixed` lässt den Sonnenschutz eines Raums das ganze
+Jahr wie eingestellt.
+
 ## Das Beispiel
 
 Das Beispielprojekt *19 · Bürobeleuchtung* (`office_lighting`) hat ein Großraumbüro,
@@ -527,3 +585,9 @@ und zeichnet ihre Flecken auf den Boden, und nicht in den Besprechungsraum auf d
 Nordseite. Die drei Fenster nach Süden haben Jalousien, halb heruntergelassen: Die
 Flecken kommen allein aus den unteren Hälften der Fenster, und die Lamellen schicken
 einen Teil der Sonne an die Decke.
+
+Das Grundstück hat ein Jahr aus typischen Tagen an seinem Ort. Über dieses Jahr gibt
+das Tageslicht allein dem Büro die geforderten 500 lx in etwa 60 % seiner
+Nutzungsstunden, mit dem Sonnenschutz unten in den Stunden, in denen die Sonne auf die
+Tische scheint; der Besprechungsraum auf der Nordseite erreicht sie in etwa 40 %, und
+die Sonne kommt kaum hinein.

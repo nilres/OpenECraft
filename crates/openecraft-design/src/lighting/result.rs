@@ -293,6 +293,42 @@ fn sum_up(scene: &Scene, grid: &Grid, direct: &[f64], reflected: &[f64], room: &
     c
 }
 
+/// A map of other values than illuminances over the working plane of a scene – of its
+/// daylight over a year: `values` at the points of the plane in the order of
+/// [`Grid::points`], of the kind `kind`, with the surfaces of the room as `patches`.
+pub fn map(scene: &Scene, grid: &Grid, values: &[f64], kind: Kind, patches: Vec<Lit>) -> Calculation {
+    let on_plane = grid.points();
+    let mut all = vec![0.0; grid.inside.len()];
+    on_plane.iter().zip(values).for_each(|(&i, v)| all[i] = *v);
+    let [average, minimum, maximum, median] = figures(&on_plane, &all);
+    let mut c = Calculation {
+        values: all.iter().map(|v| *v as f32).collect(),
+        average,
+        minimum,
+        maximum,
+        uniformity: if average > 0.0 { minimum / average } else { 0.0 },
+        median,
+        reflected: 0.0,
+        surfaces: [0.0; 3],
+        patches,
+        bands: Vec::new(),
+        flux: 0.0,
+        power: 0.0,
+        area: scene.area(),
+        lights: 0,
+        dark: 0,
+        estimated: false,
+        tasks: Vec::new(),
+        glare: None,
+        sunlit: Vec::new(),
+        blinds: scene.windows.iter().filter_map(super::blind::covered).collect(),
+        kind,
+        grid: grid.clone(),
+    };
+    c.bands = super::isolines::runs(&c);
+    c
+}
+
 /// The points a task area is calculated at: on it and in the band around it.
 struct Places {
     on: Vec<V3>,

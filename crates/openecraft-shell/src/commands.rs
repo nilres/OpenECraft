@@ -265,6 +265,7 @@ pub enum Cmd {
     SimulationPlc,
     LightingPane,
     LightingResults,
+    LightingYear,
     Help,
     Tutorial,
     About,
@@ -371,6 +372,9 @@ pub enum Cmd {
     LightingMoment,
     LightingMomentSet,
     LightingBlinds,
+    LightingAutonomy,
+    LightingSunHours,
+    LightingWeather,
     LightingLevel,
     LightingFit,
     Lighting3d,
@@ -1139,6 +1143,9 @@ pub static ALL: &[Def] = &[
     d(C::LightingResults, "lighting_results", tr_const!("Lighting results"), I::Table)
         .tool(ToolPane::LightingResults)
         .tip(tr_const!("The rooms with the illuminance and uniformity asked for and reached; a click shows the room")),
+    d(C::LightingYear, "lighting_year", tr_const!("Daylight over the year"), I::Report)
+        .tool(ToolPane::LightingYear)
+        .tip(tr_const!("The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked")),
     d(C::LightingCalculate, "lighting_calculate", tr_const!("Calculate"), I::Play)
         .toggle()
         .tip(tr_const!("The light of the rooms is calculated whenever they change; while it is calculated this stops it, and starts it again for the rooms left out")),
@@ -1171,6 +1178,15 @@ pub static ALL: &[Def] = &[
     d(C::LightingBlinds, "lighting_blinds", tr_const!("Blinds"), I::Planes)
         .menu()
         .tip(tr_const!("Gives the windows of the room picked a common blind, lowers or raises their blinds or takes them away; the daylight at a moment is calculated with them")),
+    d(C::LightingAutonomy, "lighting_autonomy", tr_const!("Daylight autonomy"), I::Lighting)
+        .toggle()
+        .tip(tr_const!("Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance")),
+    d(C::LightingSunHours, "lighting_sun_hours", tr_const!("Hours of sun"), I::Lighting)
+        .toggle()
+        .tip(tr_const!("Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised")),
+    d(C::LightingWeather, "lighting_weather", tr_const!("Weather"), I::Database)
+        .menu()
+        .tip(tr_const!("The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again")),
     d(C::LightingLevel, "lighting_level", tr_const!("Level"), I::Building).menu().tip(tr_const!("The level whose rooms the lighting view shows, or all levels beside each other")),
     d(C::LightingFit, "lighting_fit", tr_const!("Fit level"), I::Fit).tip(tr_const!("Shows all rooms of the level in the lighting view")),
     d(C::Lighting3d, "lighting_3d", tr_const!("3D"), I::Cube).toggle().tip(tr_const!("Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours")),

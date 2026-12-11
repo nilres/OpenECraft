@@ -17,7 +17,7 @@ use openecraft_core::lighting::daylight;
 use openecraft_core::lighting::emergency::{self, EscapeRoute};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
-use openecraft_core::lighting::{self, blind, sky, sun, RoomLighting};
+use openecraft_core::lighting::{self, blind, sky, sun, weather, year, RoomLighting};
 use openecraft_core::model::lighting::{Blind, BlindKind, Weather};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
@@ -130,6 +130,7 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
             optional("daylight_factor", Kind::Num, tr_const!("Daylight factor in percent that half of the working plane has to reach under an overcast sky, 0 to 100; 0: that of the use")),
             optional("glass_dirt", Kind::Num, tr_const!("The share of the daylight that dirt leaves on the glass of the windows, above 0 up to 1 (default 0.9)")),
             optional("wall_thickness", Kind::Num, tr_const!("Thickness of the outer walls in mm, 0 to 2000 (default 300): the openings of the windows are as deep")),
+            optional("blinds_fixed", Kind::Bool, tr_const!("Over a year the blinds of the room stay as they are set; without: they are lowered so in the hours in which the sun shines on the working plane, and raised in the others")),
             optional("reset", Kind::Bool, tr_const!("Back to the defaults first: no use, no required values")),
         ],
         run: set_room_lighting,
@@ -312,6 +313,25 @@ pub static CTX_COMMANDS: &[CtxSpec] = &[
         run: |ctx, a| calculate_at_moment(ctx.project(), a),
     },
     CtxSpec {
+        name: "set_weather",
+        help: tr_const!("Gives the plot a year of weather for the daylight of the rooms over a year (calculate_daylight_year): the text of a weather file (EPW) with the radiation of the sun and of the sky in each of the 8760 hours of a year, or, where no file of the place is at hand, a year made up of clear, partly cloudy and overcast days at a latitude and a longitude, which is no weather of any place. The illuminance that half of the daylight hours of the year reach becomes that of the plot (set_daylight). Gives the daylight of the plot with the place of the year, its hours of sunshine and what it sends a plane on the ground"),
+        params: &[
+            optional("content", Kind::Str, tr_const!("Text of the file")),
+            optional("file", Kind::Str, tr_const!("The name of that file")),
+            optional("synthetic", Kind::Bool, tr_const!("A year without a file, made up of clear, partly cloudy and overcast days")),
+            optional("latitude", Kind::Num, tr_const!("Latitude of the year without a file in degrees, north positive; without: that of the plot (with the longitude)")),
+            optional("longitude", Kind::Num, tr_const!("Longitude of the year without a file in degrees, east positive")),
+            optional("remove", Kind::Bool, tr_const!("Take the year of weather away")),
+        ],
+        run: set_weather,
+    },
+    CtxSpec {
+        name: "calculate_daylight_year",
+        help: tr_const!("Calculates the daylight of a room or of every room over the year of weather of the plot (set_weather), the luminaires off: the daylight autonomy – the share of the hours of use in which daylight alone gives the illuminance the room asks for – on average over the working plane and the share of the plane where it is at least half, the shares of the hours of use in which the plane is too dark (below 100 lx), lit of use and too bright (above 3000 lx), the hours in which the sun shines on the plane through the bare windows, the hours of use with the blinds lowered and the illuminance on average in the hours of use of each month. The blinds of a room are lowered as they are set in the hours in which the sun shines on its working plane, or stay so all year (set_room_lighting, blinds_fixed). The hours of use follow the use of the room. A room takes some seconds"),
+        params: &[optional("room", Kind::Str, tr_const!("Room (location, e.g. +ROOM1); without: every room")), optional("points", Kind::Bool, tr_const!("Also give the daylight autonomy and the hours of sun at every point of the grid"))],
+        run: |ctx, a| calculate_year(ctx.project(), a),
+    },
+    CtxSpec {
         name: "calculate_with_daylight",
         help: tr_const!("Calculates the light of the luminaires of a room or of every room together with the daylight under an overcast sky: the illuminance on the working plane (lx) on average, on half of it, at its darkest and at its brightest point, and what the luminaires and the daylight each give on average. The daylight is the daylight factor of each point at the illuminance outside of the plot (set_daylight) or at the one given"),
         params: &[
@@ -372,6 +392,8 @@ fn room_json(prj: &Project, ri: usize) -> Value {
         "daylight_factor": Some(daylight::target(&prj.layout.daylight, l)).filter(|d| *d > 0.0),
         "glass_dirt": l.glass_dirt,
         "wall_thickness": l.reveal,
+        "blinds_fixed": l.blinds_fixed,
+        "hours_of_use": times_json(year::times(&l.usage)),
         "windows": daylight::panes(prj, ri).iter().map(window_json).collect::<Vec<_>>(),
         "luminaires": list,
         "furniture": e.obstructions.iter().map(|o| json!({ "id": o.id, "name": o.name, "x": o.x, "z": o.z, "angle": o.angle, "width": o.width, "depth": o.depth, "height": o.height, "lift": o.lift, "reflectance": o.reflectance })).collect::<Vec<_>>(),
@@ -614,6 +636,9 @@ fn set_room_lighting(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
         if let Some(v) = num_in(a, "wall_thickness", 0.0, 2000.0)? {
             l.reveal = v;
         }
+        if let Some(fixed) = truth(a, "blinds_fixed") {
+            l.blinds_fixed = fixed;
+        }
         lighting::check_room(&prj.layout.enclosures[ri], &l)?;
         prj.layout.enclosures[ri].lighting = l;
         Ok(room_json(prj, ri))
@@ -770,7 +795,93 @@ fn plot_daylight_json(prj: &Project) -> Value {
         "level": daylight::LEVEL,
         "daylight_factor": daylight::of_place(day).map(|d| rounded(f64::from(d), 2)),
         "moment": { "month": m.month, "day": m.day, "time": rounded(f64::from(m.hour), 3), "zone": m.zone, "sky": sky::key(m.sky), "sun": sun },
+        "weather": prj.layout.weather.as_ref().map(weather_json),
     })
+}
+
+/// A year of weather as the commands answer: its place and what it comes to.
+fn weather_json(w: &openecraft_core::model::lighting::WeatherYear) -> Value {
+    let sum = weather::summary(w);
+    json!({
+        "place": w.place,
+        "file": Some(&w.hours.name).filter(|n| !n.is_empty()),
+        "synthetic": w.hours.name.is_empty(),
+        "latitude": w.latitude,
+        "longitude": w.longitude,
+        "zone": w.zone,
+        "hours_of_sunshine": sum.map(|s| s.sunshine),
+        "global_horizontal": sum.map(|s| rounded(s.global, 0)),
+        "median": sum.map(|s| s.median.round()),
+    })
+}
+
+fn times_json(t: year::Times) -> Value {
+    json!({ "from": t.from, "to": t.to, "days_a_week": t.days, "hours": t.hours() })
+}
+
+fn set_weather(ctx: &mut Ctx, a: &Args) -> Result<Value, String> {
+    ctx.edit(|prj| {
+        let year = if a.flag("remove") {
+            None
+        } else if let Some(text) = a.str("content") {
+            Some(weather::read_epw(a.str("file").unwrap_or("weather.epw"), text)?)
+        } else if a.flag("synthetic") {
+            let at = match (num_in(a, "latitude", -90.0, 90.0)?, num_in(a, "longitude", -180.0, 180.0)?) {
+                (Some(latitude), Some(longitude)) => [latitude, longitude],
+                (None, None) => sun::place(prj).map(|p| [p.latitude as f32, p.longitude as f32]).ok_or_else(|| tr("Give the latitude and the longitude: the reference point of the plot has none").to_string())?,
+                _ => return Err(tr("Give the latitude and the longitude together").to_string()),
+            };
+            Some(weather::synthetic("", at[0], at[1]))
+        } else {
+            return Err(tr("Give the text of a weather file (epw), synthetic or remove").to_string());
+        };
+        weather::set_weather(prj, year)?;
+        Ok(plot_daylight_json(prj))
+    })
+}
+
+/// The daylight of room `ri` over the year `y`.
+pub fn year_json(prj: &Project, ri: usize, y: &year::Year, points: bool) -> Value {
+    let e = &prj.layout.enclosures[ri];
+    let percent = |share: f64| rounded(100.0 * share, 1);
+    let [autonomy, sun] = &y.maps;
+    let mut out = json!({
+        "room": e.name,
+        "required": y.target,
+        "hours_of_use": times_json(y.times),
+        "daylight_autonomy": rounded(y.autonomy, 1),
+        "plane_with_half": percent(y.half),
+        "too_dark": percent(y.bands[0]),
+        "useful": percent(y.bands[1]),
+        "too_bright": percent(y.bands[2]),
+        "hours_of_sun": rounded(y.sun[0], 0),
+        "most_hours_of_sun": rounded(y.sun[1], 0),
+        "blinds": y.lowered.map(|hours| json!({ "rule": if e.lighting.blinds_fixed { "fixed" } else { "sun" }, "hours_lowered": hours })),
+        "months": y.months().map(|lux| rounded(lux, 0)),
+        "points": autonomy.grid.points().len(),
+    });
+    if points {
+        out["values"] = Value::Array(
+            autonomy
+                .grid
+                .points()
+                .into_iter()
+                .map(|i| {
+                    let q = autonomy.grid.point(i);
+                    json!({ "x": (q[0] * 1000.0).round(), "z": (q[1] * 1000.0).round(), "autonomy": rounded(f64::from(autonomy.values[i]), 1), "hours_of_sun": sun.values[i] })
+                })
+                .collect(),
+        );
+    }
+    out
+}
+
+fn calculate_year(prj: &Project, a: &Args) -> Result<Value, String> {
+    if prj.layout.weather.is_none() {
+        return Err(tr("The plot has no year of weather (set_weather)").to_string());
+    }
+    let rooms = rooms_of(prj, a)?;
+    Ok(Value::Array(rooms.into_iter().map(|ri| year::calculate(prj, ri).map_or_else(|| json!({ "room": prj.layout.enclosures[ri].name }), |y| year_json(prj, ri, &y, a.flag("points")))).collect()))
 }
 
 /// The month and the day of the arguments; they come together.

@@ -3,7 +3,8 @@
 //! task area, observer or escape route picked in it and the table of the rooms, their
 //! task areas and their observers with the values asked for and reached, and below them
 //! the emergency lighting: escape routes, open areas, high-risk task areas, and the daylight of the
-//! rooms that ask for a daylight factor. A pane takes the session
+//! rooms that ask for a daylight factor; and the pane of the daylight of the rooms over
+//! the year of weather of the plot. A pane takes the session
 //! and the state of the area; what it writes is a command of the plugin `lighting`.
 
 use crate::session::Session;
@@ -17,13 +18,14 @@ use openecraft_core::lighting::emergency::{self, EscapeRoute, RouteResult};
 use openecraft_core::lighting::furniture::{self, Obstruction, TaskArea};
 use openecraft_core::lighting::glare::{self, Observer};
 use openecraft_core::lighting::report::{self, EmergencyRow, Verdict};
-use openecraft_core::lighting::{self, blind, sky, sun, Calculation, RoomLighting, SceneKind, Source};
+use openecraft_core::lighting::year::Year;
+use openecraft_core::lighting::{self, blind, isolines, sky, sun, weather, Calculation, RoomLighting, SceneKind, Source};
 use openecraft_core::model::lighting::{Blind, BlindKind, Daylight, Moment};
 use openecraft_core::model::Project;
 use openecraft_core::panel;
 use openecraft_core::render::lighting_plan::{self as plan, RoomMap};
-use openecraft_i18n::{tr, tr_fmt};
-use openecraft_session::lighting::{Both, Results, Shown};
+use openecraft_i18n::{tr, tr_const, tr_fmt};
+use openecraft_session::lighting::{Both, How, Results, Shown, YearShown, Years};
 use serde_json::{json, Map, Value};
 
 /// What of a luminaire the pane changes.
@@ -103,6 +105,13 @@ pub struct LightingPanes {
     /// The hours of sun of a room on the day of the moment: the history revision and
     /// the room they are of.
     sun_hours: Option<((u64, u64), Option<f64>)>,
+    /// The daylight of the rooms over the year of weather of the plot, asked for while
+    /// the view shows it or the pane of the year is open.
+    pub years: Years,
+    /// The history revision the years were asked for.
+    year_rev: Option<u64>,
+    /// The sum of the year of weather of the plot, and the history revision it is of.
+    weather: Option<(u64, Option<weather::Summary>)>,
     /// The escape routes with their light in emergency operation.
     pub routes: Vec<RouteResult>,
     /// The history revision the results were asked for, and the scene the view showed then.
@@ -131,6 +140,38 @@ impl LightingPanes {
         } else {
             self.both.clear();
         }
+        if matches!(scene, SceneKind::Autonomy | SceneKind::SunHours) {
+            self.refresh_years(session, ctx);
+        }
+    }
+
+    /// Has the year of every room calculated that has none of its present state, and
+    /// takes the years that are ready: beside the window where there are threads, a
+    /// step with each frame where there are none.
+    pub fn refresh_years(&mut self, session: &Session, ctx: &egui::Context) {
+        let rev = session.history.rev;
+        if self.year_rev == Some(rev) {
+            self.years.poll();
+        } else {
+            let prj: &Project = &session.prj;
+            let rooms = panel::rooms(&prj.layout);
+            self.years.keep(&rooms.iter().map(|&ri| prj.layout.enclosures[ri].id).collect());
+            let runner = crate::jobs::runner(ctx);
+            self.years.update(if openecraft_ui::io::threads() { How::Beside(&runner) } else { How::Steps }, prj, &rooms);
+            self.year_rev = Some(rev);
+        }
+        if self.years.running() > 0 && !openecraft_ui::io::threads() {
+            ctx.request_repaint();
+        }
+    }
+
+    /// The sum of the year of weather of the plot.
+    fn weather_sum(&mut self, session: &Session) -> Option<weather::Summary> {
+        let rev = session.history.rev;
+        if self.weather.is_none_or(|w| w.0 != rev) {
+            self.weather = Some((rev, session.prj.layout.weather.as_ref().and_then(weather::summary)));
+        }
+        self.weather.and_then(|w| w.1)
     }
 
     /// Starts the calculation of every room whose result is not of its present state.
@@ -156,6 +197,8 @@ impl LightingPanes {
     /// Another project is in front: its rooms are looked at anew, nothing typed is kept.
     pub fn follow_project(&mut self) {
         self.rev = None;
+        self.year_rev = None;
+        self.weather = None;
         self.edit = None;
         self.moment_edit = None;
         self.sun_hours = None;
@@ -314,17 +357,20 @@ impl LightingPanes {
 
     /// Stops the running calculations, or starts those again that were stopped.
     pub fn toggle_calculation(&mut self) {
-        if self.results.running() + self.emergency.running() + self.daylight.running() + self.moment.running() > 0 {
+        if self.results.running() + self.emergency.running() + self.daylight.running() + self.moment.running() + self.years.running() > 0 {
             self.results.stop();
             self.emergency.stop();
             self.daylight.stop();
             self.moment.stop();
+            self.years.stop();
         } else {
             self.results.restart();
             self.emergency.restart();
             self.daylight.restart();
             self.moment.restart();
+            self.years.restart();
             self.rev = None;
+            self.year_rev = None;
         }
     }
 
@@ -336,7 +382,7 @@ impl LightingPanes {
 
     /// Every room is calculated or being calculated: none waits for Calculate.
     pub fn calculating(&self) -> bool {
-        !self.results.stopped() && !self.emergency.stopped() && !self.daylight.stopped() && !self.moment.stopped()
+        !self.results.stopped() && !self.emergency.stopped() && !self.daylight.stopped() && !self.moment.stopped() && !self.years.stopped()
     }
 
     /// Another project: nothing of the one before is left.
@@ -371,6 +417,7 @@ fn shown_rooms(prj: &Project, st: &LightingPanes) -> Vec<(usize, Shown)> {
         SceneKind::Daylight => st.daylight.get(room),
         SceneKind::WithDaylight => st.both.get(room),
         SceneKind::Moment => st.moment.get(room),
+        scene @ (SceneKind::Autonomy | SceneKind::SunHours) => st.years.map(room, scene),
     };
     st.view.rooms(prj).into_iter().filter_map(|ri| Some((ri, of(prj.layout.enclosures[ri].id)?))).collect()
 }
@@ -596,6 +643,246 @@ fn room_moment(ui: &mut egui::Ui, prj: &Project, shown: Option<Shown>, hours: Op
     });
 }
 
+/// The daylight of a room over the year of weather of the plot below its figures, once
+/// it was calculated.
+fn room_year(ui: &mut egui::Ui, shown: Option<YearShown>) {
+    let Some(s) = shown else { return };
+    ui.separator();
+    ui.strong(tr("Daylight over the year"));
+    if !s.current {
+        ui.label(RichText::new(tr("Calculating …")).weak());
+    }
+    let y = &s.year;
+    egui::Grid::new("lighting_room_year").num_columns(2).spacing([10.0, 4.0]).show(ui, |ui| {
+        row(ui, tr("Hours of use"), tr_fmt!("{} to {} o'clock, {} h a year", y.times.from, y.times.to, y.used));
+        row(ui, tr("Daylight autonomy"), tr_fmt!("{} %", format!("{:.0}", y.autonomy)));
+        row(ui, tr("Working plane with it in half of the hours"), tr_fmt!("{} %", format!("{:.0}", y.half * 100.0)));
+        row(ui, tr("Too dark"), tr_fmt!("{} %", format!("{:.0}", y.bands[0] * 100.0)));
+        row(ui, tr("Too bright"), tr_fmt!("{} %", format!("{:.0}", y.bands[2] * 100.0)));
+        row(ui, tr("Sun on the working plane"), tr_fmt!("{} h", format!("{:.0}", y.sun[0])));
+        if let Some(hours) = y.lowered {
+            row(ui, tr("Blinds as set"), tr_fmt!("{} h", hours));
+        }
+    });
+}
+
+/// What the pane of the year or the menu of the weather asks of the window.
+#[derive(Clone, Debug, PartialEq)]
+pub enum YearAsk {
+    Nothing,
+    /// A weather file is to be chosen: [`weather_loaded`] takes what it holds.
+    WeatherFile,
+    /// A room was picked: the lighting view is to show it.
+    Show,
+    /// A command failed with this message.
+    Failed(String),
+}
+
+/// The year of weather read from the file `name` with the text `text` becomes that of
+/// the plot. Gives what the status says of it.
+pub fn weather_loaded(session: &mut Session, plugins: &Plugins, name: &str, text: &str) -> Result<String, String> {
+    let out = run(session, plugins, "set_weather", json!({ "content": text, "file": name }))?;
+    Ok(tr_fmt!("Year of weather of {} read", out["weather"]["place"].as_str().unwrap_or(name)))
+}
+
+/// The year of weather of the plot and what changes it.
+fn weather_form(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> YearAsk {
+    let sum = st.weather_sum(session);
+    let prj: &Project = &session.prj;
+    match prj.layout.weather.as_ref() {
+        Some(w) => {
+            let place = if w.place.is_empty() { format!("{:.2}°, {:.2}°", w.latitude, w.longitude) } else { w.place.clone() };
+            ui.label(if w.hours.name.is_empty() { tr_fmt!("{}: a year made up of typical days", place) } else { tr_fmt!("{}: the year of {}", place, w.hours.name) });
+            if let Some(s) = sum {
+                ui.label(RichText::new(tr_fmt!("{} h of sunshine, {} kWh/m² a year on the ground", s.sunshine, format!("{:.0}", s.global))).weak());
+            }
+        }
+        None => {
+            ui.label(RichText::new(tr("The plot has no year of weather: read a weather file of its place, or have a year made up for it")).weak());
+        }
+    }
+    let (placed, has) = (sun::place(prj).is_some(), prj.layout.weather.is_some());
+    let mut ask = YearAsk::Nothing;
+    let mut args = None;
+    ui.horizontal(|ui| {
+        if ui.button(tr("Weather file …")).on_hover_text(tr("Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours")).clicked() {
+            ask = YearAsk::WeatherFile;
+        }
+        let made_up = ui
+            .add_enabled(placed, egui::Button::new(tr("Typical days")))
+            .on_hover_text(tr("Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place"))
+            .on_disabled_hover_text(tr("The reference point of the plot has no latitude and longitude: the sun cannot be placed"));
+        if made_up.clicked() {
+            args = Some(json!({ "synthetic": true }));
+        }
+        if ui.add_enabled(has, egui::Button::new(tr("Remove"))).on_hover_text(tr("Takes the year of weather out of the project")).clicked() {
+            args = Some(json!({ "remove": true }));
+        }
+    });
+    match args.map(|args| run(session, plugins, "set_weather", args)) {
+        Some(Err(e)) => YearAsk::Failed(e),
+        _ => ask,
+    }
+}
+
+/// The menu of the ribbon for the year of weather of the plot.
+pub fn lighting_weather_menu(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> YearAsk {
+    ui.set_min_width(300.0);
+    let rev = session.history.rev;
+    let ask = weather_form(session, plugins, st, ui);
+    if ask != YearAsk::Nothing || session.history.rev != rev {
+        ui.close();
+    }
+    ask
+}
+
+/// Every hour of a year as a picture: the days from left to right, the hours of each
+/// from the bottom up, in the colours of the illuminance on average over the working
+/// plane; lines mark the hours of use. The hour under the pointer is told.
+fn year_picture(ui: &mut egui::Ui, y: &Year) {
+    use egui::{pos2, vec2, Align2, Color32, FontId, Rect, Stroke};
+    const HOUR: f32 = 6.0;
+    const LEFT: f32 = 26.0;
+    let width = (ui.available_width() - LEFT - 8.0).clamp(365.0, 1095.0);
+    let (rect, resp) = ui.allocate_exact_size(vec2(LEFT + width, 24.0 * HOUR + 16.0), egui::Sense::hover());
+    let area = Rect::from_min_size(rect.min + vec2(LEFT, 0.0), vec2(width, 24.0 * HOUR));
+    let painter = ui.painter_at(rect);
+    let (text, faint) = (ui.visuals().weak_text_color(), ui.visuals().widgets.noninteractive.bg_stroke.color);
+    painter.rect_filled(area, 0.0, ui.visuals().extreme_bg_color);
+    let day = width / 365.0;
+    let mut mesh = egui::Mesh::default();
+    for d in 0..365_u32 {
+        for h in 0..24 {
+            let lux = y.at(d + 1, h);
+            if lux >= 1.0 {
+                let [r, g, b] = isolines::colour_in(SceneKind::Moment, f64::from(lux));
+                let corner = pos2(area.left() + d as f32 * day, area.bottom() - (h + 1) as f32 * HOUR);
+                mesh.add_colored_rect(Rect::from_min_size(corner, vec2(day, HOUR)), Color32::from_rgb(r, g, b));
+            }
+        }
+    }
+    painter.add(mesh);
+    let font = FontId::proportional(10.0);
+    let mut first = 0.0;
+    for (month, days) in sun::DAYS.into_iter().enumerate() {
+        let x = area.left() + first * day;
+        if month > 0 {
+            painter.vline(x, area.y_range(), Stroke::new(1.0, faint));
+        }
+        painter.text(pos2(x + f32::from(days) * day / 2.0, area.bottom() + 3.0), Align2::CENTER_TOP, month + 1, font.clone(), text);
+        first += f32::from(days);
+    }
+    for hour in [0_u8, 6, 12, 18, 24] {
+        painter.text(pos2(area.left() - 4.0, area.bottom() - f32::from(hour) * HOUR), Align2::RIGHT_CENTER, hour, font.clone(), text);
+    }
+    for hour in [y.times.from, y.times.to] {
+        painter.hline(area.x_range(), area.bottom() - f32::from(hour) * HOUR, Stroke::new(1.0, ui.visuals().text_color()));
+    }
+    let Some(at) = resp.hover_pos().filter(|at| area.contains(*at)) else { return };
+    let (d, h) = ((((at.x - area.left()) / day) as u32).min(364), (((area.bottom() - at.y) / HOUR) as usize).min(23));
+    let (mut month, mut of_month) = (1, d + 1);
+    for days in sun::DAYS.map(u32::from) {
+        if of_month <= days {
+            break;
+        }
+        (month, of_month) = (month + 1, of_month - days);
+    }
+    resp.on_hover_text_at_pointer(tr_fmt!("{} from {} to {} o'clock: {} lx", format!("{month:02}-{of_month:02}"), h, h + 1, format!("{:.0}", y.at(d + 1, h))));
+}
+
+/// The pane of the daylight over the year: the year of weather of the plot, its rooms
+/// with what the daylight gives them over it, and every hour of the room picked.
+pub fn lighting_year_pane(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> YearAsk {
+    st.refresh_years(session, ui.ctx());
+    let mut ask = weather_form(session, plugins, st, ui);
+    let prj: &Project = &session.prj;
+    let rooms = panel::rooms(&prj.layout);
+    if prj.layout.weather.is_none() || rooms.is_empty() {
+        return ask;
+    }
+    ui.separator();
+    let picked = st.view.picked.and_then(Picked::room);
+    let mut chosen = None;
+    egui::ScrollArea::both().id_salt("lighting_year").auto_shrink([false, false]).show(ui, |ui| {
+        egui::Grid::new("lighting_year").striped(true).num_columns(10).spacing([14.0, 4.0]).show(ui, |ui| {
+            let titles = [
+                (tr("Room"), ""),
+                (tr("Required"), ""),
+                (tr("Hours of use"), tr_const!("The hours of a year the room is in use, by its use")),
+                (tr("Daylight autonomy"), tr_const!("The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane")),
+                (tr("In half of the hours"), tr_const!("The share of the working plane where the daylight alone is enough in at least half of the hours of use")),
+                (tr("Too dark"), tr_const!("The share of the hours of use with less than 100 lx of daylight, over all points of the working plane")),
+                (tr("Too bright"), tr_const!("The share of the hours of use with more than 3000 lx of daylight, over all points of the working plane")),
+                (tr("Sun"), tr_const!("The hours of a year the sun shines on the working plane through the bare windows: on average over its points, and at the point with the most")),
+                (tr("Blinds"), tr_const!("The hours of use with the blinds as they are set")),
+                (tr("Result"), ""),
+            ];
+            for (title, tip) in titles {
+                let label = ui.label(RichText::new(title).strong());
+                if !tip.is_empty() {
+                    label.on_hover_text(tr(tip));
+                }
+            }
+            ui.end_row();
+            for &ri in &rooms {
+                let e = &prj.layout.enclosures[ri];
+                if ui.selectable_label(picked == Some(e.id), &e.name).on_hover_text(tr("Shows the room in the lighting view")).clicked() {
+                    chosen = Some(e.id);
+                }
+                let shown = st.years.get(e.id);
+                match shown.as_ref().map(|s| &s.year) {
+                    Some(y) => {
+                        ui.label(tr_fmt!("{} lx", format!("{:.0}", y.target)));
+                        ui.label(tr_fmt!("{} h", y.used));
+                        ui.label(tr_fmt!("{} %", format!("{:.0}", y.autonomy)));
+                        ui.label(tr_fmt!("{} %", format!("{:.0}", y.half * 100.0)));
+                        ui.label(tr_fmt!("{} %", format!("{:.0}", y.bands[0] * 100.0)));
+                        ui.label(tr_fmt!("{} %", format!("{:.0}", y.bands[2] * 100.0)));
+                        ui.label(tr_fmt!("{} h, at most {} h", format!("{:.0}", y.sun[0]), format!("{:.0}", y.sun[1])));
+                        ui.label(y.lowered.map_or(String::new(), |hours| tr_fmt!("{} h", hours)));
+                    }
+                    None => (0..8).for_each(|_| {
+                        ui.label("");
+                    }),
+                }
+                match (st.years.progress(e.id), shown.as_ref()) {
+                    (Some(done), _) => {
+                        ui.add(egui::ProgressBar::new(done).desired_width(80.0).desired_height(8.0)).on_hover_text(tr("The year of the room is calculated sky patch by sky patch"));
+                    }
+                    (None, Some(s)) if s.current => {
+                        ui.label("");
+                    }
+                    (None, _) if st.years.stopped() => {
+                        ui.label(RichText::new(tr("Stopped")).weak()).on_hover_text(tr("Calculate in the Lighting tab starts the calculation again"));
+                    }
+                    (None, _) => {
+                        ui.label(RichText::new(tr("Calculating …")).weak());
+                    }
+                }
+                ui.end_row();
+            }
+        });
+        // Every hour of the year of the room picked, or of the first with a year.
+        let of = picked.filter(|id| st.years.get(*id).is_some()).or_else(|| rooms.iter().map(|&ri| prj.layout.enclosures[ri].id).find(|id| st.years.get(*id).is_some()));
+        if let Some((e, s)) = of.and_then(|id| Some((prj.layout.enclosures.iter().find(|e| e.id == id)?, st.years.get(id)?))) {
+            ui.add_space(6.0);
+            ui.strong(tr_fmt!("{}: the daylight of every hour of the year", e.name));
+            year_picture(ui, &s.year);
+            ui.label(RichText::new(tr("The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use")).weak());
+        }
+    });
+    if let Some(id) = chosen {
+        st.view.picked = Some(Picked::Room(id));
+        if let Some(ri) = room_index(prj, id) {
+            st.view.show_room(prj, ri);
+        }
+        if ask == YearAsk::Nothing {
+            ask = YearAsk::Show;
+        }
+    }
+    ask
+}
+
 /// The data of what is picked in the lighting view. Gives the message of a command that
 /// failed.
 pub fn lighting_data_pane(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, ui: &mut egui::Ui) -> Option<String> {
@@ -676,6 +963,9 @@ fn room_form(ui: &mut egui::Ui, l: &mut RoomLighting, height: f32) {
         ui.end_row();
         ui.label(tr("Outer walls"));
         field(ui, &mut l.reveal, 0.0..=2000.0, 10.0, 0, " mm").on_hover_text(tr("How thick the outer walls of the room are: the openings of its windows are as deep and hide part of the sky"));
+        ui.end_row();
+        ui.label(tr("Blinds over the year"));
+        ui.checkbox(&mut l.blinds_fixed, tr("As set all year")).on_hover_text(tr("Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year"));
         ui.end_row();
     });
 }
@@ -917,6 +1207,9 @@ fn room_args(room: &str, now: &RoomLighting, l: &RoomLighting) -> Value {
     if l.open_area != now.open_area {
         args.insert("open_area".into(), json!(l.open_area));
     }
+    if l.blinds_fixed != now.blinds_fixed {
+        args.insert("blinds_fixed".into(), json!(l.blinds_fixed));
+    }
     Value::Object(args)
 }
 
@@ -1064,6 +1357,7 @@ fn room_data(session: &mut Session, plugins: &Plugins, st: &mut LightingPanes, u
         };
         room_moment(ui, prj, st.moment.get(id), hours);
     }
+    room_year(ui, st.years.get(id));
     ui.separator();
     let (glazing, glaze) = windows_form(ui, &glass, &st.edit);
     let (shading, shade) = blinds_form(ui, &glass, &st.edit);

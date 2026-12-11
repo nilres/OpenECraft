@@ -567,6 +567,38 @@ fn office_lighting_example_has_daylight() {
 }
 
 #[test]
+fn office_lighting_example_has_daylight_over_a_year() {
+    use crate::lighting::{weather, year, SceneKind};
+    let (prj, _) = checked("office_lighting");
+    let room = |name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).unwrap();
+    // A year made up of typical days where the building stands; the median of the place
+    // is the one stated, not that of this year.
+    let w = prj.layout.weather.as_ref().unwrap();
+    let sum = weather::summary(w).unwrap();
+    assert!(w.hours.name.is_empty() && w.place == "Berlin" && w.latitude == office_lighting::LATITUDE as f32 && w.zone == 1.0);
+    assert!(sum.sunshine > 1200 && sum.sunshine < 2600 && sum.global > 800.0 && sum.global < 1400.0, "{sum:?}");
+    assert_eq!(prj.layout.daylight.median, office_lighting::MEDIAN_OUTSIDE);
+    // The meeting room on the north side, in use from 8 to 18 o'clock on five days: its
+    // window gives it the 500 lx it asks for in part of those hours, near the window
+    // in most; the sun reaches it only early and late in summer.
+    let y = year::calculate(&prj, room("+MR1")).unwrap();
+    assert_eq!((y.target, y.times.hours(), y.used, y.lowered), (500.0, 2610, 2610, None));
+    assert!(y.autonomy > 10.0 && y.autonomy < 60.0 && y.half > 0.0 && y.half < 0.6, "{} %, {} of the plane", y.autonomy, y.half);
+    assert!((y.bands.iter().sum::<f64>() - 1.0).abs() < 1e-6 && y.bands[1] > 0.5 && y.bands[2] < 0.05, "{:?}", y.bands);
+    assert!(y.sun[0] < 150.0 && y.sun[1] < 400.0, "{:?} h of sun", y.sun);
+    let [autonomy, sun] = &y.maps;
+    assert!(autonomy.kind == SceneKind::Autonomy && sun.kind == SceneKind::SunHours && autonomy.maximum > 2.0 * autonomy.minimum && autonomy.maximum <= 100.0);
+    assert!((autonomy.average - y.autonomy).abs() < 1e-3);
+    // Noon in June is brighter than noon in December, and the nights are dark.
+    assert!(y.at(172, 12) > 2.0 * y.at(355, 12) && y.at(355, 12) > 0.0 && y.at(172, 1) == 0.0);
+    // The office to the south has blinds: its year knows the hours they are lowered in.
+    assert!(year::Run::new(&prj, room("+OF1")).is_some_and(|run| run.steps() == 2 * crate::lighting::dome::PATCHES + 2));
+    // The corridor has no window: its year is dark.
+    let dark = year::calculate(&prj, room("+CO1")).unwrap();
+    assert_eq!((dark.autonomy, dark.sun, dark.most()), (0.0, [0.0; 2], 0.0));
+}
+
+#[test]
 fn office_lighting_example_has_the_sun_of_a_morning_in_march() {
     use crate::lighting::{daylight, sun, SceneKind};
     let (prj, _) = checked("office_lighting");

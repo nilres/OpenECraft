@@ -685,7 +685,11 @@ impl LightingUi {
     /// and in the status.
     #[allow(clippy::too_many_arguments)]
     fn tell(&mut self, painter: &egui::Painter, pal: &Palette, prj: &Project, ri: usize, scene: SceneKind, lux: String, at: Pos2) {
-        let text = if scene == SceneKind::Daylight { tr_fmt!("{} %", lux) } else { tr_fmt!("{} lx", lux) };
+        let text = match scene.unit() {
+            "%" => tr_fmt!("{} %", lux),
+            "h" => tr_fmt!("{} h", lux),
+            _ => tr_fmt!("{} lx", lux),
+        };
         self.status = tr_fmt!("{}: {}", prj.layout.enclosures[ri].name, text);
         let galley = painter.layout_no_wrap(text, FontId::proportional(12.0), pal.text);
         let corner = at + vec2(14.0, -8.0 - galley.size().y);

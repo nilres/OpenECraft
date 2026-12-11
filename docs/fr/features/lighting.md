@@ -40,6 +40,9 @@ Rien n'est dessiné une seconde fois.
 - **Stores** : une fenêtre a un store en toile ou à lames, descendu autant qu'il l'est ;
   à un moment, il retire le soleil et le ciel à la partie qu'il couvre et diffuse dans
   la salle ce qu'il laisse passer.
+- **Une année météorologique** : la lumière du jour d'une salle à chaque heure d'une
+  année en son lieu : l'autonomie en lumière du jour, les heures trop sombres et trop
+  claires et les heures de soleil.
 - **Résultat** : l'éclairement à maintenir en moyenne, au point le plus sombre et au
   point le plus clair, l'uniformité (point le plus sombre sur la moyenne), l'éclairement
   des murs et du plafond, le flux lumineux, la puissance et la puissance par surface.
@@ -299,11 +302,48 @@ descend entièrement ou à moitié, les relève ou les enlève.
   soleil, et les stores descendus sont dessinés le long de leurs fenêtres sur le plan
   et devant elles en 3D.
 
-Les stores appartiennent à la lumière du jour à un moment : le facteur de lumière du
-jour, les salles avec leurs luminaires et la lumière du jour ensemble et les heures de
-soleil sont ceux des fenêtres sans eux. Un store est considéré comme situé dans la
-face intérieure de sa fenêtre, de quelque côté du vitrage qu'il soit, et les lames
-bombées ou perforées ne sont pas distinguées des lames plates.
+Les stores appartiennent à la lumière du jour à un moment et sur une année : le
+facteur de lumière du jour, les salles avec leurs luminaires et la lumière du jour
+ensemble et les heures de soleil sont ceux des fenêtres sans eux. Un store est
+considéré comme situé dans la face intérieure de sa fenêtre, de quelque côté du
+vitrage qu'il soit, et les lames bombées ou perforées ne sont pas distinguées des
+lames plates.
+
+Une **année météorologique** dit ce que la lumière du jour donne à une salle sur
+toutes ses heures d'utilisation. *Éclairage › Météo* et le volet *Lumière du jour sur
+l'année* lisent un fichier météo (EPW) du lieu – le rayonnement du soleil et du ciel
+pour chacune des 8760 heures d'une année – ou, avec *Jours typiques*, composent pour
+le lieu du terrain une année de jours dégagés, partiellement nuageux et couverts :
+assez pour comparer des salles et des fenêtres quand aucun fichier n'est disponible,
+pas la météo du lieu. L'éclairement qu'atteint la moitié des heures de jour de l'année
+devient la *Médiane de l'éclairement extérieur* du terrain.
+
+- Le ciel de chaque heure suit le soleil et les nuages de cette heure (le ciel tout
+  temps de Perez). La salle est calculée une fois pour chacune des 145 zones du ciel,
+  et chaque heure est composée à partir d'elles, avec le soleil là où il se trouve.
+- L'*Autonomie en lumière du jour* est la part des heures d'utilisation où la lumière
+  du jour seule atteint l'éclairement requis : en chaque point du plan utile sous
+  forme de carte (*Éclairage › Autonomie en lumière du jour*), en moyenne sur le plan,
+  et la part du plan où elle vaut au moins la moitié des heures.
+- Les heures d'utilisation suivent l'usage de la salle : un bureau de 8 h à 18 h cinq
+  jours par semaine, une salle de classe de 8 h à 16 h, une surface de vente de 9 h à
+  20 h six jours.
+- *Trop sombre* et *Trop clair* sont les parts des heures d'utilisation avec moins de
+  100 lx et avec plus de 3000 lx de lumière du jour sur le plan utile.
+- *Éclairage › Heures de soleil* affiche les heures de l'année où le soleil éclaire
+  chaque point du plan utile, stores relevés.
+- Sur l'année, les stores d'une salle sont comme réglés aux heures où le soleil
+  éclaire son plan utile, et relevés aux autres ; avec *Stores sur l'année › Comme
+  réglés toute l'année* dans *Données d'éclairage*, ils restent comme réglés.
+- Le volet *Lumière du jour sur l'année* liste les salles avec ces valeurs et affiche
+  chaque heure de l'année de la salle choisie : les jours de gauche à droite, les
+  heures de chacun de bas en haut, dans les couleurs de l'éclairement.
+
+L'année d'une salle prend quelques secondes. Elle est calculée en arrière-plan – dans
+le navigateur pas à pas, avec sa progression dans le volet et dans la barre d'état –
+et reste jusqu'à ce que la salle de jour, ses stores, son usage ou la météo changent ;
+les luminaires ne la changent pas. Le rapport n'a pas de lignes de l'année :
+`calculate_daylight_year` en donne les valeurs.
 
 ## L'espace de travail Éclairage
 
@@ -334,6 +374,10 @@ bombées ou perforées ne sont pas distinguées des lames plates.
   qui en demandent un sous l'éclairage de secours. Sans rien de choisi, *Données
   d'éclairage* contient la lumière du jour du terrain : l'*Éclairement extérieur* et
   la *Médiane de l'éclairement extérieur*.
+- *Lumière du jour sur l'année* contient l'année météorologique du terrain et liste
+  les salles avec leur autonomie en lumière du jour, leurs heures trop sombres et trop
+  claires et leurs heures de soleil ; le groupe *Année* de l'onglet affiche les deux
+  cartes de l'année et ouvre le volet.
 
 Les salles sont calculées en arrière-plan dès qu'elles changent.
 
@@ -438,6 +482,9 @@ openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
 openecraft-cli sun_position -p office.oec
 openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
+openecraft-cli import_weather -p office.oec --path berlin.epw
+openecraft-cli set_weather -p office.oec --synthetic
+openecraft-cli calculate_daylight_year -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -492,6 +539,15 @@ donnant sur le ciel – avec `--room` – un store : un store courant avec `--pr
 il est descendu, 0 à 1, et `--remove` l'enlève. `list_lighting` montre le store de
 chaque fenêtre.
 
+`import_weather` lit un fichier météo (EPW) comme année météorologique du terrain ;
+`set_weather` prend son texte (`--content`, `--file`), compose une année avec
+`--synthetic` – à `--latitude` et `--longitude`, ou au lieu du terrain – ou enlève
+l'année avec `--remove`. `calculate_daylight_year` donne l'autonomie en lumière du
+jour, les parts des heures trop sombres, utiles et trop claires, les heures de soleil,
+les heures avec les stores descendus et la moyenne de chaque mois d'une salle ou de
+chaque salle, avec `--points` en chaque point de la grille ; `set_room_lighting` avec
+`--blinds_fixed` laisse les stores d'une salle comme réglés toute l'année.
+
 ## L'exemple
 
 Le projet d'exemple *19 · Éclairage de bureaux* (`office_lighting`) a un bureau
@@ -524,3 +580,9 @@ ses taches sur le sol, et n'entre pas dans la salle de réunion du côté nord. 
 fenêtres au sud ont des stores vénitiens, descendus à moitié : les taches ne viennent
 que des moitiés inférieures des fenêtres, et les lames envoient une partie du soleil
 au plafond.
+
+Le terrain a une année composée de jours typiques en son lieu. Sur cette année, la
+lumière du jour seule donne au bureau les 500 lx qu'il demande pendant environ 60 % de
+ses heures d'utilisation, ses stores descendus aux heures où le soleil éclaire les
+tables ; la salle de réunion du côté nord les atteint pendant environ 40 %, et le
+soleil n'y entre presque pas.

@@ -41,6 +41,9 @@ dibuja por segunda vez.
 - **Persianas**: una ventana tiene una persiana de tejido o de lamas, bajada tanto como
   lo esté; en un momento quita el sol y el cielo a la parte que cubre y dispersa en la
   sala lo que deja pasar.
+- **Un año meteorológico**: la luz diurna de una sala en cada hora de un año en su
+  lugar: la autonomía de luz diurna, las horas demasiado oscuras y demasiado claras y
+  las horas de sol.
 - **Resultado**: la iluminancia mantenida en promedio, en el punto más oscuro y en el
   más claro, la uniformidad (punto más oscuro entre el promedio), la iluminancia de las
   paredes y del techo, el flujo luminoso, la potencia y la potencia por superficie.
@@ -292,11 +295,46 @@ baja del todo o a la mitad, las sube o las quita.
   las persianas bajadas se dibujan a lo largo de sus ventanas en el plano y delante de
   ellas en 3D.
 
-Las persianas pertenecen a la luz diurna en un momento: el factor de luz diurna, las
-salas con sus luminarias y la luz diurna juntas y las horas de sol son los de las
-ventanas sin ellas. Una persiana se toma como situada en la cara interior de su
-ventana, esté del lado del vidrio que esté, y las lamas curvadas o perforadas no se
-distinguen de las planas.
+Las persianas pertenecen a la luz diurna en un momento y a lo largo de un año: el
+factor de luz diurna, las salas con sus luminarias y la luz diurna juntas y las horas
+de sol son los de las ventanas sin ellas. Una persiana se toma como situada en la cara
+interior de su ventana, esté del lado del vidrio que esté, y las lamas curvadas o
+perforadas no se distinguen de las planas.
+
+Un **año meteorológico** dice lo que la luz diurna da a una sala en todas sus horas de
+uso. *Iluminación › Tiempo* y el panel *Luz diurna a lo largo del año* leen un archivo
+meteorológico (EPW) del lugar – la radiación del sol y del cielo en cada una de las
+8760 horas de un año – o, con *Días típicos*, componen para el lugar de la parcela un
+año de días despejados, parcialmente nublados y cubiertos: suficiente para comparar
+salas y ventanas cuando no hay ningún archivo a mano, no el tiempo del lugar. La
+iluminancia que alcanza la mitad de las horas de luz del año pasa a ser la *Mediana de
+la iluminancia exterior* de la parcela.
+
+- El cielo de cada hora sigue al sol y a las nubes de esa hora (el cielo para todo
+  tiempo de Perez). La sala se calcula una vez para cada una de las 145 zonas del
+  cielo, y cada hora se compone a partir de ellas, con el sol donde está.
+- La *Autonomía de luz diurna* es la parte de las horas de uso en que la luz diurna
+  sola alcanza la iluminancia requerida: en cada punto del plano de trabajo como mapa
+  (*Iluminación › Autonomía de luz diurna*), de media sobre el plano, y la parte del
+  plano donde es al menos la mitad de las horas.
+- Las horas de uso siguen el uso de la sala: una oficina de 8 a 18 h cinco días a la
+  semana, un aula de 8 a 16 h, una zona de ventas de 9 a 20 h seis días.
+- *Demasiado oscuro* y *Demasiado claro* son las partes de las horas de uso con menos
+  de 100 lx y con más de 3000 lx de luz diurna en el plano de trabajo.
+- *Iluminación › Horas de sol* muestra las horas del año en que el sol da en cada
+  punto del plano de trabajo, con las persianas subidas.
+- A lo largo del año las persianas de una sala están como ajustadas en las horas en
+  que el sol da en su plano de trabajo, y subidas en las demás; con *Persianas a lo
+  largo del año › Como ajustadas todo el año* en *Datos de iluminación* se quedan como
+  ajustadas.
+- El panel *Luz diurna a lo largo del año* lista las salas con estos valores y muestra
+  cada hora del año de la sala elegida: los días de izquierda a derecha, las horas de
+  cada uno de abajo arriba, en los colores de la iluminancia.
+
+El año de una sala tarda unos segundos. Se calcula en segundo plano – en el navegador
+paso a paso, con su progreso en el panel y en la barra de estado – y se queda hasta
+que cambien la sala de día, sus persianas, su uso o el tiempo; las luminarias no lo
+cambian. El informe no tiene filas del año: `calculate_daylight_year` da sus valores.
 
 ## El espacio de trabajo Iluminación
 
@@ -325,6 +363,10 @@ distinguen de las planas.
   exigen uno bajo el alumbrado de emergencia. Sin nada elegido, *Datos de iluminación*
   contiene la luz diurna de la parcela: la *Iluminancia exterior* y la *Mediana de la
   iluminancia exterior*.
+- *Luz diurna a lo largo del año* contiene el año meteorológico de la parcela y lista
+  las salas con su autonomía de luz diurna, sus horas demasiado oscuras y demasiado
+  claras y sus horas de sol; el grupo *Año* de la pestaña muestra los dos mapas del
+  año y abre el panel.
 
 Las salas se calculan en segundo plano cada vez que cambian.
 
@@ -429,6 +471,9 @@ openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
 openecraft-cli sun_position -p office.oec
 openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
+openecraft-cli import_weather -p office.oec --path berlin.epw
+openecraft-cli set_weather -p office.oec --synthetic
+openecraft-cli calculate_daylight_year -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -480,6 +525,15 @@ cielo – con `--room` – una persiana: una habitual con `--preset` (`screen`,
 `--angle` y `--reflectance`; `--lowered` dice cuánto está bajada, 0 a 1, y `--remove`
 la quita. `list_lighting` muestra la persiana de cada ventana.
 
+`import_weather` lee un archivo meteorológico (EPW) como año meteorológico de la
+parcela; `set_weather` toma su texto (`--content`, `--file`), compone un año con
+`--synthetic` – en `--latitude` y `--longitude`, o en el lugar de la parcela – o quita
+el año con `--remove`. `calculate_daylight_year` da la autonomía de luz diurna, las
+partes de las horas demasiado oscuras, útiles y demasiado claras, las horas de sol,
+las horas con las persianas bajadas y la media de cada mes de una sala o de todas las
+salas, con `--points` en cada punto de la cuadrícula; `set_room_lighting` con
+`--blinds_fixed` deja las persianas de una sala como ajustadas todo el año.
+
 ## El ejemplo
 
 El proyecto de ejemplo *19 · Iluminación de oficinas* (`office_lighting`) tiene una
@@ -513,3 +567,9 @@ oficina y dibuja sus manchas en el suelo, y no entra en la sala de reuniones del
 norte. Las tres ventanas al sur tienen persianas venecianas, bajadas a la mitad: las
 manchas vienen solo de las mitades inferiores de las ventanas, y las lamas envían
 parte del sol al techo.
+
+La parcela tiene un año compuesto de días típicos en su lugar. A lo largo de él la luz
+diurna sola da a la oficina los 500 lx que pide en aproximadamente el 60 % de sus
+horas de uso, con las persianas bajadas en las horas en que el sol da en las mesas; la
+sala de reuniones del lado norte los alcanza en aproximadamente el 40 %, y el sol
+apenas entra en ella.

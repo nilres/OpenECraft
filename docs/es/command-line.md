@@ -428,7 +428,10 @@ openecraft-cli --project drawing.oec import_eplan_symbols --path relay_3D.ema --
   con sus luminarias y la luz diurna juntas con la iluminancia exterior que define
   `set_daylight`, `calculate_daylight_at_moment` las salas bajo el sol y el cielo del
   momento que define `set_daylight`, con las persianas que `set_blind` da a las
-  ventanas, y `sun_position` dice dónde está el sol;
+  ventanas, `sun_position` dice dónde está el sol, y `calculate_daylight_year` da la
+  autonomía de luz diurna y las horas de sol de las salas a lo largo del año
+  meteorológico que `import_weather` lee de un archivo meteorológico (EPW) o que
+  `set_weather` compone;
   `report --kind lighting` lista las salas y `export --format lighting_report_pdf`
   escribe una página por sala con el mapa; `export --format lighting_stf` y
   `--format lighting_ifc` escriben las salas y sus luminarias para DIALux y Relux

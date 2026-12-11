@@ -322,6 +322,7 @@ Array	Feld	Champ	Campo
 As a click on the page: a switch changes over, a push button is pressed for a moment	Wie ein Klick auf der Seite: Ein Schalter schaltet um, ein Taster wird kurz gedrückt	Comme un clic sur la page : un interrupteur bascule, un bouton-poussoir est enfoncé un instant	Como un clic en la página: un interruptor conmuta, un pulsador se pulsa un momento
 As a tree: every device below the one it is fed from	Als Baum: jedes Betriebsmittel unter dem, von dem es gespeist wird	En arbre : chaque appareil sous celui qui l'alimente	Como árbol: cada dispositivo bajo el que lo alimenta
 As defined by the check	Wie von der Prüfung festgelegt	Comme défini par la vérification	Como lo define la comprobación
+As set all year	Ganzjährig wie eingestellt	Comme réglés toute l'année	Como ajustadas todo el año
 As set for the project	Wie im Projekt eingestellt	Comme défini pour le projet	Según el proyecto
 As the grid operator expects	Wie der Netzbetreiber erwartet	Comme le gestionnaire de réseau l'attend	Como espera la distribuidora
 As the grid operator prefers	Wie der Netzbetreiber bevorzugt	Comme le gestionnaire de réseau le préfère	Como prefiere la distribuidora
@@ -407,7 +408,9 @@ Bend radius tubes	Biegeradius Schläuche	Rayon de courbure tuyaux	Radio de curva
 Bend radius wires	Biegeradius Drähte	Rayon de courbure fils	Radio de curvatura cables
 Bends without an emergency luminaire within {} m: {}	Knicke ohne Notleuchte innerhalb von {} m: {}	Coudes sans bloc de secours à moins de {} m : {}	Giros sin luminaria de emergencia a menos de {} m: {}
 Blinds	Sonnenschutz	Stores	Persianas
+Blinds as set	Sonnenschutz wie eingestellt	Stores comme réglés	Persianas como ajustadas
 Blinds lowered	Sonnenschutz unten	Stores descendus	Persianas bajadas
+Blinds over the year	Sonnenschutz über das Jahr	Stores sur l'année	Persianas a lo largo del año
 Block {}	Block {}	Bloc {}	Bloque {}
 Blocked	Blockiert	Bloqué	Bloqueado
 Bonding conductor	Potentialausgleichsleiter	Conducteur d'équipotentialité	Conductor equipotencial
@@ -463,6 +466,8 @@ Cables and pipes are routed again in the background; until then the 3D view show
 Cables and tubes	Kabel und Schläuche	Câbles et tuyaux	Cables y tubos
 Cables, tubes and pipes are routed through it from one building to the other	Kabel, Schläuche und Rohre werden durch sie von einem Gebäude zum anderen verlegt	Les câbles, flexibles et tuyaux y sont acheminés d'un bâtiment à l'autre	Los cables, mangueras y tuberías se tienden por él de un edificio a otro
 Cables…	Kabel…	Câbles…	Cables…
+Calculate in the Lighting tab starts the calculation again	Berechnen in der Registerkarte Beleuchtung startet die Berechnung wieder	Calculer dans l'onglet Éclairage relance le calcul	Calcular en la pestaña Iluminación vuelve a iniciar el cálculo
+Calculating the daylight of a year	Tageslicht eines Jahres wird berechnet	Calcul de la lumière du jour d'une année	Calculando la luz diurna de un año
 Calculating the lighting	Beleuchtung wird berechnet	Calcul de l'éclairage	Calculando la iluminación
 Calculation	Berechnung	Calcul	Cálculo
 Calculations	Berechnungen	Calculs	Cálculos
@@ -838,7 +843,9 @@ Day	Tag	Jour	Día
 Day.month.year	Tag.Monat.Jahr	Jour.mois.année	Día.mes.año
 Daylight	Tageslicht	Lumière du jour	Luz diurna
 Daylight at the moment	Tageslicht zum Zeitpunkt	Lumière du jour au moment choisi	Luz diurna en el momento
+Daylight autonomy	Tageslichtautonomie	Autonomie en lumière du jour	Autonomía de luz diurna
 Daylight of the plot	Tageslicht des Grundstücks	Lumière du jour du terrain	Luz diurna de la parcela
+Daylight over the year	Tageslicht über das Jahr	Lumière du jour sur l'année	Luz diurna a lo largo del año
 Dead	Spannungsfrei	Hors tension	Sin tensión
 Decimal places	Nachkommastellen	Décimales	Decimales
 Decimals	Nachkommastellen	Décimales	Decimales
@@ -1479,6 +1486,8 @@ Hose defaults and PCT loops of the pre-planning	Schlauch-Standardwerte und PLT-S
 Hose number	Schlauchnummer	Numéro de flexible	Número de manguera
 Hoses and pipes	Schläuche und Rohre	Flexibles et tuyaux	Mangueras y tuberías
 Hoses rated below it are errors; 0 = not checked	Schläuche mit geringerer Druckstufe sind Fehler; 0 = nicht geprüft	Les flexibles prévus pour moins sont des erreurs ; 0 = non vérifié	Las mangueras aptas para menos son errores; 0 = no se comprueba
+Hours of sun	Sonnenstunden	Heures de soleil	Horas de sol
+Hours of use	Nutzungsstunden	Heures d'utilisation	Horas de uso
 How far inside the outer walls	Wie weit innerhalb der Außenwände	Distance à l'intérieur des murs extérieurs	Cuánto dentro de los muros exteriores
 How far it hangs below the ceiling	Wie weit sie unter der Decke hängt	Distance de suspension sous le plafond	Cuánto cuelga por debajo del techo
 How far outside the outer walls	Wie weit außerhalb der Außenwände	Distance à l'extérieur des murs extérieurs	Cuánto fuera de los muros exteriores
@@ -1547,6 +1556,7 @@ Import…	Importieren…	Importer…	Importar…
 In development: not released yet	In Entwicklung: noch nicht veröffentlicht	En développement : pas encore publiée	En desarrollo: aún no publicada
 In emergency operation	Im Notbetrieb	En fonctionnement de secours	En funcionamiento de emergencia
 In every section counting starts again after the section number (2.3.1).	In jedem Abschnitt beginnt die Zählung nach der Abschnittsnummer neu (2.3.1).	Dans chaque section, le comptage recommence après le numéro de la section (2.3.1).	En cada sección, la numeración vuelve a empezar tras el número de la sección (2.3.1).
+In half of the hours	In der Hälfte der Stunden	Pendant la moitié des heures	En la mitad de las horas
 In review	In Prüfung	En revue	En revisión
 In strip order, so that the first jumper is 1; their kinds go with them	In Leistenreihenfolge, die erste Brücke ist 1; ihre Art geht mit	Dans l'ordre du bornier, le premier pont est 1 ; leur type les suit	En el orden de la regleta, el primer puente es 1; su tipo va con ellos
 In strip order; PE and other non-numeric terminals keep their designation	In Leistenreihenfolge; PE und andere nicht numerische Klemmen behalten ihre Bezeichnung	Dans l'ordre du bornier ; PE et les autres bornes non numériques conservent leur désignation	En el orden de la regleta; PE y otros bornes no numéricos conservan su designación
@@ -1793,6 +1803,7 @@ Main working window	Hauptarbeitsfenster	Fenêtre de travail principale	Ventana d
 Make rooms	Räume anlegen	Créer les pièces	Crear salas
 Make the selected elements of this project equal to the compared ones	Die ausgewählten Elemente dieses Projekts den verglichenen angleichen	Rendre les éléments sélectionnés de ce projet identiques à ceux comparés	Igualar los elementos seleccionados de este proyecto a los comparados
 Maker	Hersteller	Fabricant	Fabricante
+Makes a year up for the place of the plot of clear, partly cloudy and overcast days: enough to compare rooms, not the weather of the place	Stellt für den Ort des Grundstücks ein Jahr aus klaren, teilweise bewölkten und bedeckten Tagen zusammen: genug, um Räume zu vergleichen, nicht das Wetter des Ortes	Compose pour le lieu du terrain une année de jours dégagés, partiellement nuageux et couverts : assez pour comparer des salles, pas la météo du lieu	Compone para el lugar de la parcela un año de días despejados, parcialmente nublados y cubiertos: suficiente para comparar salas, no el tiempo del lugar
 Makes rooms on the level of the rooms found, with their doors and windows	Legt die erkannten Räume mit ihren Türen und Fenstern auf der Ebene an	Crée sur le niveau les pièces détectées, avec leurs portes et fenêtres	Crea en el nivel las salas detectadas, con sus puertas y ventanas
 Makes the current page content of the option	Macht die aktuelle Seite zum Inhalt der Option	Fait de la page actuelle un contenu de l'option	Convierte la página actual en contenido de la opción
 Making the file	Die Datei wird erstellt	Création du fichier	Creando el archivo
@@ -2149,6 +2160,7 @@ Observer	Beobachter	Observateur	Observador
 Of it the feeder cables up to the board: {} %	Davon die Zuleitungskabel bis zum Verteiler: {} %	Dont les câbles d'alimentation jusqu'au tableau : {} %	De ello, los cables de alimentación hasta el cuadro: {} %
 Of the outer diameter, as laid fixed	Vom Außendurchmesser, fest verlegt	Du diamètre extérieur, en pose fixe	Del diámetro exterior, en instalación fija
 Of the outer diameter; pipes are bent with elbows of one and a half diameters	Vom Außendurchmesser; Rohre werden mit Bögen von anderthalb Durchmessern gebogen	Du diamètre extérieur ; les tuyaux sont coudés avec des coudes d'un diamètre et demi	Del diámetro exterior; las tuberías se curvan con codos de un diámetro y medio
+Off: over a year of weather the blinds are as set in the hours in which the sun shines on the working plane, and raised in the others. On: they stay as set all year	Aus: Über ein Wetterjahr ist der Sonnenschutz in den Stunden, in denen die Sonne auf die Nutzebene scheint, wie eingestellt und in den anderen hochgezogen. Ein: Er bleibt das ganze Jahr wie eingestellt	Désactivé : sur une année météorologique, les stores sont comme réglés aux heures où le soleil éclaire le plan utile, et relevés aux autres. Activé : ils restent comme réglés toute l'année	Desactivado: a lo largo de un año meteorológico las persianas están como ajustadas en las horas en que el sol da en el plano de trabajo, y subidas en las demás. Activado: se quedan como ajustadas todo el año
 Off: the clocks run in the time zone the longitude of the plot lies in. On: what they are ahead of UTC is typed, summer time counted in	Aus: Die Uhren gehen in der Zeitzone, in der die Länge des Grundstücks liegt. Ein: Was sie der UTC vorausgehen, wird eingegeben, die Sommerzeit eingerechnet	Désactivé : les horloges suivent le fuseau horaire où se trouve la longitude du terrain. Activé : leur avance sur l'UTC est saisie, heure d'été comprise	Desactivado: los relojes van en el huso horario en el que está la longitud de la parcela. Activado: se introduce lo que adelantan al UTC, incluido el horario de verano
 Offer it again	Wieder anbieten	La proposer de nouveau	Ofrecerla de nuevo
 Offset	Versatz	Décalage	Desplazamiento
@@ -2612,6 +2624,7 @@ Reads a file of another system, such as a device list, and shows what it would a
 Reads a new revision from another file and links that file	Liest einen neuen Stand aus einer anderen Datei und verknüpft diese Datei	Lit une nouvelle révision depuis un autre fichier et lie ce fichier	Lee una nueva revisión de otro archivo y vincula ese archivo
 Reads the linked file again: placement and the layers switched stay	Liest die verknüpfte Datei erneut: Platzierung und geschaltete Ebenen bleiben	Relit le fichier lié : le placement et les calques basculés restent	Vuelve a leer el archivo vinculado: la colocación y las capas cambiadas se mantienen
 Reads the linked files of the reference drawings again; placement and the layers switched stay	Liest die verknüpften Dateien der Referenzzeichnungen erneut; Platzierung und geschaltete Ebenen bleiben	Relit les fichiers liés des dessins de référence ; le placement et les calques basculés restent	Vuelve a leer los archivos vinculados de los dibujos de referencia; la colocación y las capas cambiadas se mantienen
+Reads the year of weather of a place from a weather file (EPW): the sun and the sky of each of its 8760 hours	Liest das Wetterjahr eines Ortes aus einer Wetterdatei (EPW): Sonne und Himmel jeder seiner 8760 Stunden	Lit l'année météorologique d'un lieu dans un fichier météo (EPW) : le soleil et le ciel de chacune de ses 8760 heures	Lee el año meteorológico de un lugar de un archivo meteorológico (EPW): el sol y el cielo de cada una de sus 8760 horas
 Real length per millimetre on the page, e.g. 10 for a 1:10 drawing	Reale Länge je Millimeter auf der Seite, z. B. 10 für eine Zeichnung 1:10	Longueur réelle par millimètre sur la page, p. ex. 10 pour un dessin au 1:10	Longitud real por milímetro en la página, p. ej. 10 para un dibujo 1:10
 Real length per millimetre on the page: the sizes of shapes are shown in it, new dimensions measure in it	Reale Länge je Millimeter auf der Seite: die Größen von Formen werden darin angezeigt, neue Bemaßungen messen darin	Longueur réelle par millimètre sur la page : les tailles des formes y sont affichées, les nouvelles cotes y mesurent	Longitud real por milímetro en la página: los tamaños de las formas se muestran en ella, las cotas nuevas miden en ella
 Real size on a 96 dpi screen	Reale Größe auf einem 96-dpi-Bildschirm	Taille réelle sur un écran de 96 dpi	Tamaño real en una pantalla de 96 ppp
@@ -3103,6 +3116,8 @@ Shows the rooms by day at the moment of the plot, the luminaires off: the illumi
 Shows the rooms by day, the luminaires off: the daylight factor on their working planes, the share in percent of the light under an overcast sky that comes in through the windows	Zeigt die Räume bei Tag, die Leuchten aus: den Tageslichtquotienten auf ihren Nutzebenen, den Anteil in Prozent des Lichts unter bedecktem Himmel, der durch die Fenster hereinkommt	Affiche les salles de jour, les luminaires éteints : le facteur de lumière du jour sur leurs plans utiles, la part en pourcentage de la lumière sous un ciel couvert qui entre par les fenêtres	Muestra las salas de día, con las luminarias apagadas: el factor de luz diurna en sus planos de trabajo, la parte en porcentaje de la luz bajo un cielo cubierto que entra por las ventanas
 Shows the rooms in 3D with the illuminance of their ceilings, walls and floors as colours	Zeigt die Räume in 3D mit der Beleuchtungsstärke ihrer Decken, Wände und Böden als Farben	Affiche les salles en 3D avec l'éclairement de leurs plafonds, murs et sols en couleurs	Muestra las salas en 3D con la iluminancia de sus techos, paredes y suelos como colores
 Shows the rooms in emergency operation: the light on their floors straight from the luminaires that shine then, on a scale of its own	Zeigt die Räume im Notbetrieb: das Licht auf ihren Böden direkt von den Leuchten, die dann leuchten, auf einer eigenen Skala	Affiche les salles en fonctionnement de secours : la lumière sur leurs sols directement des luminaires alors allumés, sur une échelle propre	Muestra las salas en funcionamiento de emergencia: la luz sobre sus suelos directamente de las luminarias que lucen entonces, en una escala propia
+Shows the rooms over the year of weather of the plot: at each point of their working planes the hours of the year in which the sun shines on it, the blinds raised	Zeigt die Räume über das Wetterjahr des Grundstücks: an jedem Punkt ihrer Nutzebenen die Stunden des Jahres, in denen die Sonne darauf scheint, bei hochgezogenem Sonnenschutz	Affiche les salles sur l'année météorologique du terrain : en chaque point de leurs plans utiles, les heures de l'année où le soleil l'éclaire, stores relevés	Muestra las salas a lo largo del año meteorológico de la parcela: en cada punto de sus planos de trabajo, las horas del año en que el sol da en él, con las persianas subidas
+Shows the rooms over the year of weather of the plot: at each point of their working planes the share in percent of the hours of use in which the daylight alone reaches the required illuminance	Zeigt die Räume über das Wetterjahr des Grundstücks: an jedem Punkt ihrer Nutzebenen den Anteil der Nutzungsstunden in Prozent, in denen das Tageslicht allein die geforderte Beleuchtungsstärke erreicht	Affiche les salles sur l'année météorologique du terrain : en chaque point de leurs plans utiles, la part en pour cent des heures d'utilisation où la lumière du jour seule atteint l'éclairement requis	Muestra las salas a lo largo del año meteorológico de la parcela: en cada punto de sus planos de trabajo, la parte en porcentaje de las horas de uso en que la luz diurna sola alcanza la iluminancia requerida
 Shows the rooms with their luminaires and the daylight together: the illuminance on their working planes at the illuminance outside of the plot under an overcast sky	Zeigt die Räume mit ihren Leuchten und dem Tageslicht zusammen: die Beleuchtungsstärke auf ihren Nutzebenen bei der Beleuchtungsstärke im Freien des Grundstücks unter bedecktem Himmel	Affiche les salles avec leurs luminaires et la lumière du jour ensemble : l'éclairement sur leurs plans utiles pour l'éclairement extérieur du terrain sous un ciel couvert	Muestra las salas con sus luminarias y la luz diurna juntas: la iluminancia en sus planos de trabajo con la iluminancia exterior de la parcela bajo un cielo cubierto
 Shows the task area in the lighting view	Zeigt den Bereich der Sehaufgabe in der Beleuchtungsansicht	Affiche la zone de travail dans la vue d'éclairage	Muestra el área de tarea en la vista de iluminación
 Shows the window in use full screen; F11 again ends it	Zeigt das Programmfenster, in dem gearbeitet wird, im Vollbild; F11 beendet es wieder	Affiche en plein écran la fenêtre utilisée ; F11 à nouveau le quitte	Muestra a pantalla completa la ventana en uso; F11 de nuevo lo termina
@@ -3208,6 +3223,7 @@ Stock length	Lagerlänge	Longueur de stock	Longitud de stock
 Stop placing for this device	Platzieren für dieses Gerät beenden	Arrêter le placement pour cet appareil	Dejar de colocar para este equipo
 Stop request	Anfrage abbrechen	Arrêter la requête	Detener la solicitud
 Stop this job at its next step	Diesen Auftrag beim nächsten Schritt anhalten	Arrêter cette tâche à la prochaine étape	Detener esta tarea en su siguiente paso
+Stopped	Angehalten	Arrêté	Detenido
 Stopped after {} requests to the model. Send a message to go on.	Nach {} Anfragen an das Modell angehalten. Senden Sie eine Nachricht, um fortzufahren.	Arrêté après {} requêtes au modèle. Envoyez un message pour continuer.	Detenido tras {} solicitudes al modelo. Envíe un mensaje para continuar.
 Stops the calculation of the lighting; Calculate in the Lighting tab starts it again	Hält die Berechnung der Beleuchtung an; Berechnen in der Registerkarte Beleuchtung startet sie wieder	Arrête le calcul de l'éclairage ; Calculer dans l'onglet Éclairage le relance	Detiene el cálculo de la iluminación; Calcular en la pestaña Iluminación lo inicia de nuevo
 Store for editing	Zum Bearbeiten speichern	Enregistrer pour modifier	Guardar para editar
@@ -3242,7 +3258,9 @@ Subprojects	Teilprojekte	Sous-projets	Subproyectos
 Subsystem {}	Teilsystem {}	Sous-système {}	Subsistema {}
 Suggested texts	Vorgeschlagene Texte	Textes suggérés	Textos sugeridos
 Sums the column in a row below the last row of the report	Summiert die Spalte in einer Zeile unter der letzten Zeile der Auswertung	Additionne la colonne dans une ligne sous la dernière ligne du rapport	Suma la columna en una fila bajo la última fila del informe
+Sun	Sonne	Soleil	Sol
 Sun in the room on this day	Sonne im Raum an diesem Tag	Soleil dans la salle ce jour-là	Sol en la sala este día
+Sun on the working plane	Sonne auf der Nutzebene	Soleil sur le plan utile	Sol en el plano de trabajo
 Sun {}° above the horizon, {}° from north	Sonne {}° über dem Horizont, {}° von Norden	Soleil à {}° au-dessus de l'horizon, à {}° du nord	Sol a {}° sobre el horizonte, a {}° del norte
 Sunrise {}, sunset {}	Sonnenaufgang {}, Sonnenuntergang {}	Lever du soleil {}, coucher du soleil {}	Salida del sol {}, puesta del sol {}
 Supply and conditions	Einspeisung und Bedingungen	Alimentation et conditions	Alimentación y condiciones
@@ -3303,6 +3321,7 @@ Takes the connection point designations of all functions of this device from the
 Takes the point out of the route	Entfernt den Punkt aus dem Weg	Retire le point du chemin	Quita el punto de la ruta
 Takes the rights of the role away, whatever other grants give	Entzieht die Rechte der Rolle, unabhängig davon, was andere Freigaben geben	Retire les droits du rôle, quoi que donnent les autres attributions	Retira los derechos del rol, den lo que den otras asignaciones
 Takes the way with the least weight: its length in grid steps, 1.2 per bend and 1.5 per wire crossed. Off: the wires stretch and keep their corners.	Nimmt den Weg mit dem geringsten Gewicht: seine Länge in Rasterschritten, 1,2 je Knick und 1,5 je gekreuzter Leitung. Aus: Die Leitungen werden gedehnt und behalten ihre Ecken.	Prend le chemin du plus faible poids : sa longueur en pas de grille, 1,2 par coude et 1,5 par fil croisé. Désactivé : les fils s'étirent et gardent leurs angles.	Toma el camino de menor peso: su longitud en pasos de cuadrícula, 1,2 por codo y 1,5 por cable cruzado. Desactivado: los cables se estiran y conservan sus esquinas.
+Takes the year of weather out of the project	Nimmt das Wetterjahr aus dem Projekt	Retire l'année météorologique du projet	Quita el año meteorológico del proyecto
 Target languages	Zielsprachen	Langues cibles	Idiomas de destino
 Task area on it	Sehaufgabe darauf	Zone de travail dessus	Área de tarea encima
 Tell me of new releases, install them when I say so	Neue Versionen melden, erst auf meinen Wunsch installieren	Me signaler les nouvelles versions, les installer quand je le décide	Avisarme de las nuevas versiones e instalarlas cuando yo lo diga
@@ -3359,6 +3378,9 @@ The current page belongs to option {}.	Die aktuelle Seite gehört zur Option {}.
 The darkest point on the edges of the band half as wide as the route: half of what the centre line asks for	Der dunkelste Punkt an den Rändern des Streifens, der halb so breit ist wie der Weg: die Hälfte dessen, was die Mittellinie fordert	Le point le plus sombre sur les bords de la bande moitié moins large que le chemin : la moitié de ce que demande l'axe	El punto más oscuro en los bordes de la banda con la mitad del ancho de la ruta: la mitad de lo que exige el eje
 The day, the time and the sky the daylight at a moment is shown at, and where the sun stands then	Der Tag, die Uhrzeit und der Himmel, zu denen das Tageslicht zu einem Zeitpunkt gezeigt wird, und wo die Sonne dann steht	Le jour, l'heure et le ciel auxquels la lumière du jour à un moment est montrée, et où se trouve alors le soleil	El día, la hora y el cielo con los que se muestra la luz diurna en un momento, y dónde está entonces el sol
 The daylight factor half of the working plane has to reach under an overcast sky; 0: that of the use	Der Tageslichtquotient, den die Hälfte der Nutzebene unter bedecktem Himmel erreichen muss; 0: der der Nutzung	Le facteur de lumière du jour que la moitié du plan utile doit atteindre sous un ciel couvert ; 0 : celui de l'usage	El factor de luz diurna que la mitad del plano de trabajo debe alcanzar bajo un cielo cubierto; 0: el del uso
+The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done.	Das Tageslicht der Räume über das Wetterjahr des Grundstücks wird Himmelsfeld für Himmelsfeld berechnet; die Beleuchtungsansicht und der Bereich des Jahres zeigen es, wenn es fertig ist.	La lumière du jour des salles sur l'année météorologique du terrain est calculée zone de ciel par zone de ciel ; la vue d'éclairage et le volet de l'année l'affichent quand c'est terminé.	La luz diurna de las salas a lo largo del año meteorológico de la parcela se calcula zona de cielo por zona de cielo; la vista de iluminación y el panel del año la muestran cuando está lista.
+The daylight of the rooms over the year of weather of the plot: the share of the hours of use in which it alone reaches the required illuminance, the hours too dark and too bright, the hours of sun, and every hour of the year of the room picked	Das Tageslicht der Räume über das Wetterjahr des Grundstücks: der Anteil der Nutzungsstunden, in denen es allein die geforderte Beleuchtungsstärke erreicht, die zu dunklen und zu hellen Stunden, die Sonnenstunden und jede Stunde des Jahres des gewählten Raums	La lumière du jour des salles sur l'année météorologique du terrain : la part des heures d'utilisation où elle atteint seule l'éclairement requis, les heures trop sombres et trop claires, les heures de soleil, et chaque heure de l'année de la salle choisie	La luz diurna de las salas a lo largo del año meteorológico de la parcela: la parte de las horas de uso en que alcanza sola la iluminancia requerida, las horas demasiado oscuras y demasiado claras, las horas de sol y cada hora del año de la sala elegida
+The days from left to right, the hours of each from the bottom up, in the colours of the illuminance on average over the working plane; the lines mark the hours of use	Die Tage von links nach rechts, die Stunden jedes Tages von unten nach oben, in den Farben der mittleren Beleuchtungsstärke auf der Nutzebene; die Linien markieren die Nutzungsstunden	Les jours de gauche à droite, les heures de chacun de bas en haut, dans les couleurs de l'éclairement moyen sur le plan utile ; les lignes marquent les heures d'utilisation	Los días de izquierda a derecha, las horas de cada uno de abajo arriba, en los colores de la iluminancia media sobre el plano de trabajo; las líneas marcan las horas de uso
 The descriptions of the location identifiers of the rooms (structure management or the properties of the room)	Die Beschreibungen der Ortskennzeichen der Räume (Strukturkennzeichenverwaltung oder Eigenschaften des Raums)	Les descriptions des repères d'emplacement des pièces (gestion des structures ou propriétés de la pièce)	Las descripciones de los identificadores de ubicación de las salas (gestión de estructuras o propiedades de la sala)
 The device box whose device this point is a connection of; placed on a box, the point takes its device	Die Gerätebox, deren Betriebsmittel dieser Punkt als Anschluss gehört; auf eine Box gesetzt, übernimmt der Punkt ihr Betriebsmittel	La boîte d'appareil dont l'appareil a ce point comme connexion ; placé sur une boîte, le point prend son appareil	La caja de dispositivo de cuyo dispositivo este punto es una conexión; colocado en una caja, el punto toma su dispositivo
 The device has no connection points to show	Das Betriebsmittel hat keine Anschlusspunkte zum Anzeigen	L'appareil n'a aucun point de connexion à afficher	El dispositivo no tiene puntos de conexión que mostrar
@@ -3388,6 +3410,9 @@ The graphic shows every column; choose the table to hide columns	Die Grafik zeig
 The grid operator decides the network system and the service fuse: ask for them.	Netzform und Hausanschlusssicherung legt der Netzbetreiber fest: dort erfragen.	Le gestionnaire de réseau fixe le schéma de liaison à la terre et le fusible de branchement : renseignez-vous auprès de lui.	La distribuidora decide el esquema de conexión a tierra y el fusible de acometida: consúltelos con ella.
 The holes and cutouts the device is fitted with: its part's own or a further pattern of the part (rear connection, turned)	Die Bohrungen und Ausschnitte, mit denen das Gerät montiert wird: die eigenen seines Artikels oder ein weiteres Bohrbild des Artikels (Anschluss hinten, gedreht)	Les perçages et découpes avec lesquels l'appareil est monté : ceux de son article ou un autre plan de perçage de l'article (raccordement arrière, tourné)	Los taladros y recortes con los que se monta el aparato: los propios de su artículo u otro patrón de taladrado del artículo (conexión trasera, girado)
 The horizontal wire	Die waagerechte Leitung	Le fil horizontal	El cable horizontal
+The hours of a year the room is in use, by its use	Die Stunden eines Jahres, in denen der Raum genutzt wird, nach seiner Nutzung	Les heures d'une année où la salle est utilisée, selon son usage	Las horas de un año en que la sala está en uso, según su uso
+The hours of a year the sun shines on the working plane through the bare windows: on average over its points, and at the point with the most	Die Stunden eines Jahres, in denen die Sonne durch die freien Fenster auf die Nutzebene scheint: im Mittel über ihre Punkte und am Punkt mit den meisten	Les heures d'une année où le soleil éclaire le plan utile à travers les fenêtres nues : en moyenne sur ses points, et au point qui en a le plus	Las horas de un año en que el sol da en el plano de trabajo a través de las ventanas sin persianas: de media sobre sus puntos, y en el punto que más tiene
+The hours of use with the blinds as they are set	Die Nutzungsstunden mit dem Sonnenschutz, wie er eingestellt ist	Les heures d'utilisation avec les stores comme ils sont réglés	Las horas de uso con las persianas como están ajustadas
 The illuminance outside that half of the daylight hours of a year reach at the place; 0: not known, the rooms ask for the daylight factor of their use	Die Beleuchtungsstärke im Freien, die die Hälfte der Tageslichtstunden eines Jahres am Ort erreicht; 0: nicht bekannt, die Räume fordern den Tageslichtquotienten ihrer Nutzung	L'éclairement extérieur qu'atteint la moitié des heures de jour d'une année sur le lieu ; 0 : inconnu, les salles demandent le facteur de lumière du jour de leur usage	La iluminancia exterior que alcanza la mitad de las horas de luz diurna de un año en el lugar; 0: desconocida, las salas requieren el factor de luz diurna de su uso
 The illuminance under the open, overcast sky at which the rooms are shown with their luminaires and the daylight together	Die Beleuchtungsstärke unter offenem, bedecktem Himmel, bei der die Räume mit ihren Leuchten und dem Tageslicht zusammen gezeigt werden	L'éclairement sous le ciel dégagé et couvert auquel les salles sont affichées avec leurs luminaires et la lumière du jour ensemble	La iluminancia bajo el cielo abierto y cubierto con la que las salas se muestran con sus luminarias y la luz diurna juntas
 The input reads its connection again, the output follows the program	Der Eingang liest wieder seinen Anschluss, der Ausgang folgt dem Programm	L'entrée lit de nouveau sa connexion, la sortie suit le programme	La entrada vuelve a leer su conexión, la salida sigue al programa
@@ -3459,6 +3484,7 @@ The plane C0 of its light distribution turns with it	Die Ebene C0 ihrer Lichtver
 The plastic cover of the panel; without it the frame, the rails and the wiring behind it are seen	Die Kunststoffabdeckung des Feldes; ohne sie sind der Rahmen, die Tragschienen und die Verdrahtung dahinter zu sehen	Le capot plastique du panneau ; sans lui, on voit le cadre, les rails et le câblage derrière	La cubierta de plástico del panel; sin ella se ven el bastidor, los carriles y el cableado de detrás
 The plastic covers of all panels of the field grid of this enclosure	Die Kunststoffabdeckungen aller Felder des Feldrasters dieses Gehäuses	Les capots plastiques de tous les champs de la grille de cette enveloppe	Las cubiertas de plástico de todos los campos de la cuadrícula de esta envolvente
 The plastic covers of all panels of the field grids of every enclosure	Die Kunststoffabdeckungen aller Felder der Feldraster jedes Gehäuses	Les capots plastiques de tous les champs des grilles de chaque enveloppe	Las cubiertas de plástico de todos los campos de las cuadrículas de cada envolvente
+The plot has no year of weather: read a weather file of its place, or have a year made up for it	Das Grundstück hat kein Wetterjahr: eine Wetterdatei seines Ortes lesen oder ein Jahr dafür zusammenstellen lassen	Le terrain n'a pas d'année météorologique : lisez un fichier météo de son lieu ou faites composer une année pour lui	La parcela no tiene año meteorológico: lea un archivo meteorológico de su lugar o haga componer un año para ella
 The plot with its boundary and reference point, freestanding PV arrays and the links between buildings	Das Grundstück mit seiner Grenze und seinem Bezugspunkt, Freiflächenanlagen und die Verbindungen zwischen Gebäuden	Le terrain avec sa limite et son point de référence, les champs photovoltaïques au sol et les liaisons entre bâtiments	La parcela con su límite y su punto de referencia, los campos fotovoltaicos sobre suelo y los enlaces entre edificios
 The plugin Buildings is switched off	Das Plugin Gebäude ist ausgeschaltet	Le plugin Bâtiments est désactivé	El plugin Edificios está desactivado
 The plugin Check settings is switched off	Das Plugin Prüfeinstellungen ist ausgeschaltet	Le plugin Réglages de vérification est désactivé	El plugin Ajustes de comprobación está desactivado
@@ -3469,7 +3495,6 @@ The plugin Properties is switched off	Das Plugin Eigenschaften ist ausgeschaltet
 The plugin of integration is switched off	Das Plugin der Integration ist ausgeschaltet	Le plugin d'intégration est désactivé	El plugin de integración está desactivado
 The plugin of process engineering is switched off	Das Plugin der Verfahrenstechnik ist ausgeschaltet	Le plugin du génie des procédés est désactivé	El plugin de la ingeniería de procesos está desactivado
 The plugin of properties is switched off	Das Plugin der Eigenschaften ist ausgeschaltet	Le plugin des propriétés est désactivé	El plugin de las propiedades está desactivado
-The plugin of the lighting calculation is switched off	Das Plugin der Beleuchtungsberechnung ist ausgeschaltet	Le plugin du calcul d'éclairage est désactivé	El plugin del cálculo de iluminación está desactivado
 The plugin of the simulation is switched off	Das Plugin der Simulation ist ausgeschaltet	Le plugin de la simulation est désactivé	El plugin de la simulación está desactivado
 The plugin of this command is switched off	Das Plugin dieses Befehls ist ausgeschaltet	Le plugin de cette commande est désactivé	El plugin de este comando está desactivado
 The plugin of wiring is switched off	Das Plugin der Verdrahtung ist ausgeschaltet	Le plugin du câblage est désactivé	El plugin del cableado está desactivado
@@ -3543,11 +3568,15 @@ The service is busy or the limit of the account is reached ({}): {}	Der Dienst i
 The service refused the key ({}): {}	Der Dienst hat den Schlüssel abgelehnt ({}): {}	Le service a refusé la clé ({}) : {}	El servicio rechazó la clave ({}): {}
 The share of the daylight that dirt leaves on the glass of the windows: 0.9 for windows that are cleaned, 1 for clean glass	Der Anteil des Tageslichts, den Schmutz auf dem Glas der Fenster übrig lässt: 0,9 für Fenster, die geputzt werden, 1 für sauberes Glas	La part de la lumière du jour que la salissure laisse sur le vitrage des fenêtres : 0,9 pour des fenêtres nettoyées, 1 pour un vitrage propre	La parte de la luz diurna que la suciedad deja en el vidrio de las ventanas: 0,9 para ventanas que se limpian, 1 para vidrio limpio
 The share of the fabric that is openings: there the light goes straight on, and the sun with it	Der Anteil des Stoffs, der Öffnungen sind: dort geht das Licht geradeaus weiter, und die Sonne mit ihm	La part de la toile faite d'ouvertures : la lumière y continue tout droit, et le soleil avec elle	La parte del tejido que son aberturas: por ellas la luz sigue recta, y el sol con ella
+The share of the hours of use in which the daylight alone reaches the required illuminance, on average over the working plane	Der Anteil der Nutzungsstunden, in denen das Tageslicht allein die geforderte Beleuchtungsstärke erreicht, im Mittel über die Nutzebene	La part des heures d'utilisation où la lumière du jour seule atteint l'éclairement requis, en moyenne sur le plan utile	La parte de las horas de uso en que la luz diurna sola alcanza la iluminancia requerida, de media sobre el plano de trabajo
+The share of the hours of use with less than 100 lx of daylight, over all points of the working plane	Der Anteil der Nutzungsstunden mit weniger als 100 lx Tageslicht, über alle Punkte der Nutzebene	La part des heures d'utilisation avec moins de 100 lx de lumière du jour, sur tous les points du plan utile	La parte de las horas de uso con menos de 100 lx de luz diurna, sobre todos los puntos del plano de trabajo
+The share of the hours of use with more than 3000 lx of daylight, over all points of the working plane	Der Anteil der Nutzungsstunden mit mehr als 3000 lx Tageslicht, über alle Punkte der Nutzebene	La part des heures d'utilisation avec plus de 3000 lx de lumière du jour, sur tous les points du plan utile	La parte de las horas de uso con más de 3000 lx de luz diurna, sobre todos los puntos del plano de trabajo
 The share of the light that is left with aged lamps and dirty surfaces	Der Anteil des Lichts, der bei gealterten Lampen und verschmutzten Flächen bleibt	La part de lumière qui reste avec des lampes vieillies et des surfaces sales	La parte de la luz que queda con lámparas envejecidas y superficies sucias
 The share of the light the fabric lets through in all	Der Anteil des Lichts, den der Stoff insgesamt durchlässt	La part de la lumière que la toile laisse passer en tout	La parte de la luz que el tejido deja pasar en total
 The share of the light the glass lets through (light transmittance)	Der Anteil des Lichts, den das Glas durchlässt (Lichttransmissionsgrad)	La part de la lumière que le vitrage laisse passer (transmission lumineuse)	La parte de la luz que el vidrio deja pasar (transmitancia luminosa)
 The share of the light the slats reflect	Der Anteil des Lichts, den die Lamellen reflektieren	La part de la lumière que les lames réfléchissent	La parte de la luz que reflejan las lamas
 The share of the opening its frame and bars take	Der Anteil der Öffnung, den sein Rahmen und seine Sprossen einnehmen	La part de l'ouverture que prennent son cadre et ses croisillons	La parte del hueco que ocupan su marco y sus travesaños
+The share of the working plane where the daylight alone is enough in at least half of the hours of use	Der Anteil der Nutzebene, auf dem das Tageslicht allein in mindestens der Hälfte der Nutzungsstunden reicht	La part du plan utile où la lumière du jour seule suffit pendant au moins la moitié des heures d'utilisation	La parte del plano de trabajo donde la luz diurna sola basta en al menos la mitad de las horas de uso
 The side of {} is open	Die Seite von {} ist offen	Le côté de {} est ouvert	El lado de {} está abierto
 The sign-in preference was changed in another window.	Die Anmeldeeinstellung wurde in einem anderen Fenster geändert.	La préférence de connexion a été modifiée dans une autre fenêtre.	La preferencia de inicio de sesión se cambió en otra ventana.
 The standard {} has a template of this name: choose another name	Die Norm {} hat eine Vorlage dieses Namens: Wählen Sie einen anderen Namen	La norme {} a un modèle de ce nom : choisissez un autre nom	La norma {} tiene una plantilla con este nombre: elija otro nombre
@@ -3576,6 +3605,8 @@ The web version is updated on its server.	Die Webversion wird auf ihrem Server a
 The wire tool routes around symbols and other wires	Das Verbindungswerkzeug führt um Symbole und andere Verbindungen herum	L'outil fil contourne les symboles et les autres fils	La herramienta de cable rodea los símbolos y otros cables
 The wires get the free cores of the cable in order (left to right)	Die Leitungen erhalten der Reihe nach (von links nach rechts) die freien Adern des Kabels	Les fils reçoivent dans l'ordre (de gauche à droite) les âmes libres du câble	Los hilos reciben en orden (de izquierda a derecha) los núcleos libres del cable
 The wires of the connection take these values again	Die Verbindungsstücke übernehmen diese Werte erneut	Les fils de la liaison reprennent ces valeurs	Los cables de la conexión vuelven a tomar estos valores
+The year of the room is calculated sky patch by sky patch	Das Jahr des Raums wird Himmelsfeld für Himmelsfeld berechnet	L'année de la salle est calculée zone de ciel par zone de ciel	El año de la sala se calcula zona de cielo por zona de cielo
+The year of weather of the plot: read from a weather file (EPW), made up of typical days for its place, or taken away again	Das Wetterjahr des Grundstücks: aus einer Wetterdatei (EPW) gelesen, für seinen Ort aus typischen Tagen zusammengestellt oder wieder entfernt	L'année météorologique du terrain : lue dans un fichier météo (EPW), composée de jours typiques pour son lieu, ou de nouveau retirée	El año meteorológico de la parcela: leído de un archivo meteorológico (EPW), compuesto de días típicos para su lugar, o quitado de nuevo
 Their places, sizes and busbars are set in the Buildings pane.	Ihre Orte, Maße und Schienen werden im Bereich Gebäude eingestellt.	Leurs emplacements, dimensions et barrettes se règlent dans le volet Bâtiments.	Sus lugares, medidas y barras se ajustan en el panel Edificios.
 Theme	Farbschema	Thème	Tema
 There are several planned devices {} in the segment: change the tag of one of them	Es gibt mehrere geplante Geräte {} im Segment: ändern Sie das Kennzeichen eines davon	Il y a plusieurs appareils planifiés {} dans le segment : modifiez le repère de l'un d'eux	Hay varios equipos planificados {} en el segmento: cambie la identificación de uno de ellos
@@ -3623,6 +3654,8 @@ Title or standard, e.g. VDE 0100-600	Titel oder Norm, z. B. VDE 0100-600	Titre o
 To do	Offen	À faire	Pendiente
 Toggle corner direction while drawing wires	Eckrichtung beim Zeichnen von Leitungen umschalten	Changer le sens du coin pendant le tracé des fils	Cambiar la dirección de la esquina al dibujar hilos
 Toggle routing around symbols (wire tool)	Führung um Symbole ein / aus (Verbindungswerkzeug)	Activer / désactiver le contournement des symboles (outil fil)	Activar / desactivar el trazado alrededor de símbolos (herramienta de cable)
+Too bright	Zu hell	Trop clair	Demasiado claro
+Too dark	Zu dunkel	Trop sombre	Demasiado oscuro
 Top and bottom	Oben und unten	En haut et en bas	Arriba y abajo
 Top edges	Obere Kanten	Bords supérieurs	Bordes superiores
 Top left	Oben links	En haut à gauche	Arriba a la izquierda
@@ -3657,6 +3690,7 @@ Type a command of the editor or of a plugin by its name or a short alias (l line
 Type a point	Punkt eingeben	Saisir un point	Introducir un punto
 Type a point and press Enter: x y in mm from the base point, @dx dy relative to the last point, @length<angle (degrees) or !x y on the page; it acts like a click of the current tool	Punkt eingeben und Enter drücken: x y in mm vom Basispunkt, @dx dy relativ zum letzten Punkt, @Länge<Winkel (Grad) oder !x y auf der Seite; wirkt wie ein Klick des aktuellen Werkzeugs	Saisir un point puis Entrée : x y en mm depuis le point de base, @dx dy relatif au dernier point, @longueur<angle (degrés) ou !x y sur la page ; agit comme un clic de l'outil courant	Escriba un punto y pulse Intro: x y en mm desde el punto base, @dx dy relativo al último punto, @longitud<ángulo (grados) o !x y en la página; actúa como un clic de la herramienta actual
 Typed	Eingegeben	Saisi	Introducido
+Typical days	Typische Tage	Jours typiques	Días típicos
 U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWp	U {} / {} / {} V, I {} A, {} kWc	U {} / {} / {} V, I {} A, {} kWp
 UGR at most {}	UGR höchstens {}	UGR au plus {}	UGR como máximo {}
 UGR {}, at most {}	UGR {}, höchstens {}	UGR {}, au plus {}	UGR {}, como máximo {}
@@ -3774,6 +3808,8 @@ Walls	Wände	Parois	Paredes
 Walls and ceiling	Wände und Decke	Murs et plafond	Paredes y techo
 Walls inside the room: click their ends in the floor plan, every click starts the next one; both sides carry rails, ducts, devices, doors and windows	Wände innerhalb des Raums: im Grundriss ihre Enden anklicken, jeder Klick beginnt die nächste; beide Seiten tragen Tragschienen, Kabelkanäle, Geräte, Türen und Fenster	Murs à l'intérieur de la salle : cliquez sur leurs extrémités dans le plan, chaque clic commence le suivant ; les deux faces portent rails, goulottes, appareils, portes et fenêtres	Paredes dentro de la sala: haga clic en sus extremos en el plano, cada clic empieza la siguiente; ambas caras llevan carriles, canaletas, equipos, puertas y ventanas
 Walls, ceilings and doors seen from the outside in the 3D view of the panel layout	Wände, Decken und Türen, von außen gesehen, in der 3D-Ansicht des Schaltschrankaufbaus	Murs, plafonds et portes vus de l'extérieur dans la vue 3D de l'implantation d'armoire	Paredes, techos y puertas vistos desde fuera en la vista 3D del diseño del armario
+Weather	Wetter	Météo	Tiempo
+Weather file …	Wetterdatei …	Fichier météo …	Archivo meteorológico …
 Web at cutouts	Steg an Ausschnitten	Âme aux découpes	Alma en los recortes
 Web between holes	Steg zwischen Bohrungen	Âme entre perçages	Alma entre taladros
 Welcome to OpenECraft	Willkommen bei OpenECraft	Bienvenue dans OpenECraft	Bienvenido a OpenECraft
@@ -3870,6 +3906,7 @@ Work area {}	Arbeitsbereich {}	Zone de travail {}	Área de trabajo {}
 Work areas	Arbeitsbereiche	Zones de travail	Áreas de trabajo
 Workbench	Werkbank	Établi	Banco de trabajo
 Working	In Betrieb	En service	En funcionamiento
+Working plane with it in half of the hours	Nutzebene, die sie in der Hälfte der Stunden hat	Plan utile qui l'a pendant la moitié des heures	Plano de trabajo que la tiene en la mitad de las horas
 Workspaces	Arbeitsbereiche	Espaces de travail	Espacios de trabajo
 Workspaces for the schematic, the panel layout, the wiring and mounting assistants, the review and the pre-planning.	Arbeitsbereiche für den Schaltplan, den Schaltschrankaufbau, die Verdrahtungs- und Montageassistenten, die Kommentierung und die Vorplanung.	Espaces de travail pour le schéma, l'implantation d'armoire, les assistants de câblage et de montage, la révision et la préplanification.	Espacios de trabajo para el esquema, el diseño del armario, los asistentes de cableado y montaje, la revisión y la preplanificación.
 Wrap width (mm)	Umbruchbreite (mm)	Largeur de retour à la ligne (mm)	Ancho de ajuste (mm)
@@ -3882,6 +3919,8 @@ X from the column of the page path	X aus der Spalte des Seitenpfads	X depuis la 
 X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}	X {}  Y {} mm · {}
 Y from the row of the page path	Y aus der Zeile des Seitenpfads	Y depuis la ligne du chemin de page	Y de la fila de la ruta de página
 YYYY-MM-DD	JJJJ-MM-TT	AAAA-MM-JJ	AAAA-MM-DD
+Year	Jahr	Année	Año
+Year of weather of {} read	Wetterjahr von {} gelesen	Année météorologique de {} lue	Año meteorológico de {} leído
 Year-month-day	Jahr-Monat-Tag	Année-mois-jour	Año-mes-día
 You are responsible for the data	Sie sind für die Daten verantwortlich	Vous êtes responsable des données	Usted es responsable de los datos
 You may only view this project.	Sie dürfen dieses Projekt nur ansehen.	Vous pouvez seulement consulter ce projet.	Solo puede ver este proyecto.
@@ -4131,10 +4170,13 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} fits on another face of this enclosure: {}	{} passt auf eine andere Seite dieses Gehäuses: {}	{} se monte sur une autre face de cette enveloppe : {}	{} encaja en otra cara de esta envolvente: {}
 {} follows the PLC again	{} folgt wieder der SPS	{} suit de nouveau l'automate	{} vuelve a seguir al PLC
 {} found	{} gefunden	{} trouvés	{} encontrados
+{} from {} to {} o'clock: {} lx	{} von {} bis {} Uhr: {} lx	{} de {} h à {} h : {} lx	{} de {} a {} h: {} lx
 {} function texts copied	{} Funktionstexte kopiert	{} textes de fonction copiés	{} textos de función copiados
 {} generated pages in the project (changes on them are replaced)	{} erzeugte Seiten im Projekt (Änderungen darauf werden ersetzt)	{} pages générées dans le projet (leurs modifications sont remplacées)	{} páginas generadas en el proyecto (sus cambios se reemplazan)
 {} grants on the project	{} Zuweisungen für das Projekt	{} attributions sur le projet	{} asignaciones en el proyecto
 {} h	{} h	{} h	{} h
+{} h of sunshine, {} kWh/m² a year on the ground	{} h Sonnenschein, {} kWh/m² im Jahr am Boden	{} h d'ensoleillement, {} kWh/m² par an au sol	{} h de sol, {} kWh/m² al año en el suelo
+{} h, at most {} h	{} h, höchstens {} h	{} h, au plus {} h	{} h, como máximo {} h
 {} has no function with a symbol; assign it to a device in its properties	{} hat keine Funktion mit Symbol; einem Gerät in dessen Eigenschaften zuweisen	{} n'a pas de fonction avec symbole ; affectez-le à un appareil dans ses propriétés	{} no tiene ninguna función con símbolo; asígnelo a un dispositivo en sus propiedades
 {} has no page to copy the objects onto.	{} hat keine Seite, auf die die Objekte kopiert werden können.	{} n'a aucune page sur laquelle copier les objets.	{} no tiene ninguna página en la que copiar los objetos.
 {} has tripped at {} A	{} hat bei {} A ausgelöst	{} a déclenché à {} A	{} ha disparado a {} A
@@ -4261,6 +4303,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {} symbols and {} wires generated on page {}	{} Symbole und {} Verbindungen auf Seite {} erzeugt	{} symboles et {} liaisons générés sur la page {}	{} símbolos y {} conexiones generados en la página {}
 {} takes a number: set it in the PLC program pane	{} nimmt eine Zahl an: im Fenster SPS-Programm setzen	{} prend un nombre : réglez-le dans le volet Programme d'automate	{} admite un número: fíjelo en el panel Programa de PLC
 {} texts changed	{} Texte geändert	{} textes modifiés	{} textos cambiados
+{} to {} o'clock, {} h a year	{} bis {} Uhr, {} h im Jahr	De {} h à {} h, {} h par an	De {} a {} h, {} h al año
 {} translations imported	{} Übersetzungen importiert	{} traductions importées	{} traducciones importadas
 {} undo steps	{} Rückgängig-Schritte	{} étapes d'annulation	{} pasos de deshacer
 {} unused entries removed	{} unbenutzte Einträge entfernt	{} entrées inutilisées supprimées	{} entradas no usadas eliminadas
@@ -4296,6 +4339,7 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}, {} (copy of {}, revision {})	{}, {} (Kopie von {}, Revision {})	{}, {} (copie de {}, révision {})	{}, {} (copia de {}, revisión {})
 {}: 1 jumper renumbered	{}: 1 Brücke neu nummeriert	{} : 1 pont renuméroté	{}: 1 puente renumerado
 {}: a double-click opens its floor plan	{}: ein Doppelklick öffnet seinen Grundriss	{} : un double-clic ouvre son plan	{}: un doble clic abre su planta
+{}: a year made up of typical days	{}: ein Jahr aus typischen Tagen	{} : une année composée de jours typiques	{}: un año compuesto de días típicos
 {}: click to show its floor plan	{}: Klicken zeigt seinen Grundriss	{} : cliquer pour afficher son plan	{}: haga clic para mostrar su planta
 {}: copied to {}	{}: nach {} kopiert	{} : copié vers {}	{}: copiado en {}
 {}: crimp together with the wire to {}	{}: zusammen mit der Leitung nach {} crimpen	{} : sertir avec le fil vers {}	{}: engastar junto con el cable hacia {}
@@ -4305,6 +4349,8 @@ x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm	x {} mm, z {} mm
 {}: nothing to change	{}: nichts zu ändern	{} : rien à modifier	{}: nada que cambiar
 {}: pin {}	{}: Pin {}	{} : broche {}	{}: pin {}
 {}: strip {} mm, {}	{}: abisolieren {} mm, {}	{} : dénuder {} mm, {}	{}: pelar {} mm, {}
+{}: the daylight of every hour of the year	{}: das Tageslicht jeder Stunde des Jahres	{} : la lumière du jour de chaque heure de l'année	{}: la luz diurna de cada hora del año
+{}: the year of {}	{}: das Jahr aus {}	{} : l'année de {}	{}: el año de {}
 {}: {} addresses changed	{}: {} Adressen geändert	{} : {} adresses modifiées	{}: {} direcciones cambiadas
 {}: {} becomes {}	{}: {} wird zu {}	{} : {} devient {}	{}: {} pasa a ser {}
 {}: {} changes in the open project (not saved yet)	{}: {} Änderungen im geöffneten Projekt (noch nicht gespeichert)	{} : {} modifications dans le projet ouvert (pas encore enregistrées)	{}: {} cambios en el proyecto abierto (aún sin guardar)

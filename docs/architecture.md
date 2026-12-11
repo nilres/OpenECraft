@@ -360,13 +360,22 @@ refer to each other (the registry kinds take an `&Analysis`).
   a room, `sky` the clear, partly cloudy and overcast sky of that height of the sun (the scene
   `scene::moment`: the daylight in lux at the moment of the plot), `blind` what the blind of a window –
   a fabric or slats, lowered as far as it is – passes straight on and scatters up and down, and the blinds
-  of the project with their common kinds (only the scene of a moment has them), `visibility` the one
+  of the project with their common kinds (the scene of a moment and the year have them), `weather` the
+  year of weather of the plot (`Layout.weather`: 8760 hours read from an EPW file or made up of typical
+  days), `perez` the sky of an hour of it (the all-weather model and the luminous efficacies of Perez),
+  `dome` the 145 patches the sky is cut into, `year` the daylight of a room over the year by daylight
+  coefficients – the room calculated once per patch of the sky (`year::Run`, a step per patch), every hour
+  put together from them with the sun at its place (`Year`: daylight autonomy, hours too dark and too
+  bright, hours of sun, the rule of the blinds, the maps of the kinds `Autonomy` and `SunHours`) –,
+  `visibility` the one
   test of whether two points see each other past walls and boxes, which `direct` and `indirect` both ask), `openecraft_core::render::lighting_plan` draws the rooms of a level
   with the map of their results through `Draw` (bands, isolines, values, legend), so a report page can
   print what the view shows; `crates/openecraft-session/src/lighting.rs` keeps one result per room
   (`Results`): calculated as a job beside the window, kept by the key of the scene (`Scene::key`) and shown
   as the earlier one while a room is calculated again, then round by round as the job gives its partial
-  results (`Ctx::partial`), and the sums of both lights (`Both`); `crates/openecraft-canvas/src/lighting_ui.rs` is the
+  results (`Ctx::partial`), the sums of both lights (`Both`) and the years of the rooms (`Years`: a job
+  beside the window with its progress, or a step with each frame where there are no threads, kept by
+  `Run::key`, which the luminaires do not change); `crates/openecraft-canvas/src/lighting_ui.rs` is the
   view (`LightingUi`: pan, zoom, pick, drag a luminaire, a piece of furniture, a task area, an observer or a point of an escape route, the value under the pointer; all levels beside each
   other; the rooms in 3D with the pieces of their surfaces, `Calculation::patches`, as coloured faces on the
   scene, the camera and the renderers of the layout space: `panel_ui::faces3d`), which writes nothing

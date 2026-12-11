@@ -112,6 +112,9 @@ pub struct Outside<'a> {
     ground: Ground,
     /// The faces a line of sight through a window of the scene can end at.
     seen: Vec<usize>,
+    /// The sky itself counts as dark where it is seen: what is left is the light of
+    /// the ground and of what stands outside.
+    pub dark_sky: bool,
 }
 
 /// The nearest of the faces `among` that the line from `from` along `dir` meets.
@@ -200,7 +203,7 @@ impl<'a> Outside<'a> {
                 })
             })
             .collect();
-        Outside { scene, sky, faces, ground, seen }
+        Outside { scene, sky, faces, ground, seen, dark_sky: false }
     }
 
     /// Nothing stands before the windows: every line of sight ends at the sky or on

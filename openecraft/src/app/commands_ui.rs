@@ -183,6 +183,8 @@ impl App {
             Cmd::LightingDaylight => self.lighting.view.show.scene == SceneKind::Daylight,
             Cmd::LightingWithDaylight => self.lighting.view.show.scene == SceneKind::WithDaylight,
             Cmd::LightingMoment => self.lighting.view.show.scene == SceneKind::Moment,
+            Cmd::LightingAutonomy => self.lighting.view.show.scene == SceneKind::Autonomy,
+            Cmd::LightingSunHours => self.lighting.view.show.scene == SceneKind::SunHours,
             Cmd::SimulationRun => self.simulation_wanted(),
             Cmd::SimulationPause => self.simulation.sim.running() && self.simulation.sim.paused,
             Cmd::SelectTool => *tool == Tool::Select,
@@ -831,6 +833,8 @@ impl App {
             Cmd::LightingDaylight => self.lighting.toggle_scene(SceneKind::Daylight),
             Cmd::LightingWithDaylight => self.lighting.toggle_scene(SceneKind::WithDaylight),
             Cmd::LightingMoment => self.lighting.toggle_scene(SceneKind::Moment),
+            Cmd::LightingAutonomy => self.lighting.toggle_scene(SceneKind::Autonomy),
+            Cmd::LightingSunHours => self.lighting.toggle_scene(SceneKind::SunHours),
             Cmd::Lighting3d => self.lighting.view.set_space(!self.lighting.view.space),
             Cmd::LightingColours => self.lighting.view.show.colours = !self.lighting.view.show.colours,
             Cmd::LightingIsolines => self.lighting.view.show.isolines = !self.lighting.view.show.isolines,
@@ -920,6 +924,10 @@ impl App {
                 if let Some(e) = super::lighting_ui::lighting_blinds_menu(&mut self.session, &self.plugins, &mut self.lighting, ui) {
                     self.notify_error(&ctx, e);
                 }
+            }
+            Cmd::LightingWeather => {
+                let ask = super::lighting_ui::lighting_weather_menu(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(&ctx, ask);
             }
             Cmd::CopyToProject => self.copy_to_project_menu(ui),
             Cmd::SimulationExport => self.simulation_export_menu(ui),

@@ -366,9 +366,62 @@ impl Radiosity {
         Radiosity { shot: vec![0.0; patches.len()], received, unshot, rows: Vec::new(), open, first, patches }
     }
 
+    /// The patches of the scene with no light on them: what shines on them is given
+    /// with [`Radiosity::relight`], again and again.
+    pub fn unlit(scene: &Scene) -> Radiosity {
+        let patches = patches(scene);
+        let open = scene.blockers.is_empty() && scene.solids.is_empty() && convex(&scene.outline);
+        Radiosity { shot: vec![0.0; patches.len()], received: vec![0.0; patches.len()], unshot: vec![0.0; patches.len()], rows: Vec::new(), open, first: 0.0, patches }
+    }
+
+    /// Starts anew with the illuminance `received` on the patches, lx as new: what the
+    /// patches see of each other stays as it was worked out.
+    pub fn relight(&mut self, received: Vec<f64>) {
+        self.unshot = self.patches.iter().zip(&received).map(|(p, e)| p.reflectance * e).collect();
+        self.first = self.patches.iter().zip(&self.unshot).map(|(p, b)| p.area * b).sum();
+        self.shot = vec![0.0; self.patches.len()];
+        self.received = received;
+    }
+
+    /// For each of `points` of horizontal planes seen from above, what it gets from one
+    /// lm/m² that each patch sends on: for [`Radiosity::gathered`]. Empty rows once
+    /// cancelled.
+    pub fn gather(&self, scene: &Scene, points: &[V3], cancelled: &(dyn Fn() -> bool + Sync)) -> Vec<Box<[f32]>> {
+        crate::parallel::par_map(points, |&p| {
+            if cancelled() {
+                return Box::default();
+            }
+            self.patches
+                .iter()
+                .map(|patch| {
+                    if !patch.corners.iter().any(|c| c[2] > p[2] + 1e-9) {
+                        return 0.0;
+                    }
+                    let share = seen(p, [0.0, 0.0, 1.0], patch);
+                    if share > 0.0 && (self.open || sees(scene, p, patch.eye())) { share as f32 } else { 0.0 }
+                })
+                .collect()
+        })
+    }
+
+    /// The reflected illuminance at the points `gather` was worked out for
+    /// ([`Radiosity::gather`]), lx as new: as [`Radiosity::at`].
+    pub fn gathered(&self, gather: &[Box<[f32]>]) -> Vec<f64> {
+        let ambient = self.ambient();
+        gather.iter().map(|row| ambient + row.iter().zip(&self.shot).map(|(share, sent)| f64::from(*share) * sent).sum::<f64>()).collect()
+    }
+
     /// Works out how much every patch sees of every other. `false` once cancelled.
     pub fn prepare(&mut self, scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync)) -> bool {
-        if self.first <= 0.0 || !self.rows.is_empty() {
+        if self.first <= 0.0 {
+            return true;
+        }
+        self.connect(scene, cancelled)
+    }
+
+    /// As [`Radiosity::prepare`], before any light is on the patches too.
+    pub fn connect(&mut self, scene: &Scene, cancelled: &(dyn Fn() -> bool + Sync)) -> bool {
+        if !self.rows.is_empty() {
             return true;
         }
         let all: Vec<usize> = (0..self.patches.len()).collect();

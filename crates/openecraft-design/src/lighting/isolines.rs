@@ -45,6 +45,13 @@ pub const DAYLIGHT: [f64; 12] = [0.2, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 5.0, 7.5, 10
 /// of a room to a patch of sunlight.
 pub const MOMENT: [f64; 12] = [50.0, 100.0, 200.0, 300.0, 500.0, 750.0, 1000.0, 2000.0, 5000.0, 10_000.0, 20_000.0, 50_000.0];
 
+/// The limits between the bands of a map of the daylight autonomy, percent of the
+/// hours of use.
+pub const AUTONOMY: [f64; 12] = [5.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 95.0, 99.0];
+
+/// The limits between the bands of a map of the hours of sun in a year.
+pub const SUN_HOURS: [f64; 12] = [1.0, 10.0, 25.0, 50.0, 100.0, 200.0, 300.0, 500.0, 750.0, 1000.0, 1500.0, 2000.0];
+
 /// The limits between the bands of the map of a scene.
 pub fn limits(kind: Kind) -> &'static [f64; 12] {
     match kind {
@@ -52,6 +59,8 @@ pub fn limits(kind: Kind) -> &'static [f64; 12] {
         Kind::Emergency => &EMERGENCY,
         Kind::Daylight => &DAYLIGHT,
         Kind::Moment => &MOMENT,
+        Kind::Autonomy => &AUTONOMY,
+        Kind::SunHours => &SUN_HOURS,
     }
 }
 

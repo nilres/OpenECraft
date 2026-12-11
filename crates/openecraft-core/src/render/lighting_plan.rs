@@ -287,6 +287,12 @@ pub fn summary(c: &Calculation) -> String {
             ratio => tr_fmt!("Emergency operation: {} lx at the darkest point, {}", emergency::written(c.minimum), emergency::written_ratio(ratio)),
         };
     }
+    if c.kind == SceneKind::Autonomy {
+        return tr_fmt!("Daylight autonomy {} %, {} % on half of the working plane", format!("{:.0}", c.average), format!("{:.0}", c.median));
+    }
+    if c.kind == SceneKind::SunHours {
+        return tr_fmt!("Sun {} h a year, {} h where it shines longest", format!("{:.0}", c.average), format!("{:.0}", c.maximum));
+    }
     if c.kind == SceneKind::WithDaylight {
         return tr_fmt!("{} lx with daylight, uniformity {}", format!("{:.0}", c.average), format!("{:.2}", c.uniformity));
     }

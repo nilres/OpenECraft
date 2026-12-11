@@ -44,6 +44,10 @@ pub struct RoomLighting {
     pub glass_dirt: f32,
     /// How thick its outer walls are, mm: the openings of its windows are as deep.
     pub reveal: f32,
+    /// Over a year its blinds stay as they are set; otherwise they are lowered so in
+    /// the hours in which the sun shines on its working plane, and raised in the others.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub blinds_fixed: bool,
 }
 
 fn is_zero(v: &f32) -> bool {
@@ -52,7 +56,7 @@ fn is_zero(v: &f32) -> bool {
 
 impl Default for RoomLighting {
     fn default() -> Self {
-        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false, daylight: 0.0, glass_dirt: 0.9, reveal: 300.0 }
+        RoomLighting { usage: String::new(), required: 0.0, uniformity: 0.0, glare: 0.0, plane: 750.0, wall_zone: 500.0, ceiling: 0.7, walls: 0.5, floor: 0.2, maintenance: 0.8, grid: 0.0, open_area: false, daylight: 0.0, glass_dirt: 0.9, reveal: 300.0, blinds_fixed: false }
     }
 }
 
@@ -244,6 +248,26 @@ impl Daylight {
     pub fn is_default(&self) -> bool {
         *self == Daylight::default()
     }
+}
+
+/// A year of weather at a place, hour by hour: for the daylight of the rooms over a
+/// year (see `crate::lighting::weather`).
+#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct WeatherYear {
+    /// The place the weather is of, as its file names it.
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub place: String,
+    /// Degrees north of the equator and east of Greenwich.
+    pub latitude: f32,
+    pub longitude: f32,
+    /// What the clocks of its hours are ahead of UTC, hours.
+    pub zone: f32,
+    /// Its hours, under the name of the file they were read from: five bytes for each
+    /// of the 8760 hours of a year, from the first of January on – the radiation of
+    /// the sun on a plane that faces it and that of the sky on a plane under it, W/m²
+    /// (two bytes each, the low one first), and the dew point, °C (one byte with a sign).
+    pub hours: super::document::Document,
 }
 
 /// What a blind is made of.

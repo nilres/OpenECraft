@@ -817,3 +817,69 @@ fn a_window_takes_a_blind_for_the_daylight_at_a_moment() {
     let none = run(&mut s, "set_blind", json!({ "room": "+R1", "remove": true })).unwrap();
     assert!(none[0]["window"]["blind"].is_null() && s.project().unwrap().layout.enclosures.iter().all(|e| e.blinds.is_empty()), "{none}");
 }
+
+/// The text of a weather file of a place at 52.5° north, 13.4° east: every day alike,
+/// with sun and sky around noon.
+fn weather_file() -> String {
+    let mut text = String::from("LOCATION,Berlin,BE,DEU,Test,103840,52.50,13.40,1.0,34.0\nDESIGN CONDITIONS,0\nTYPICAL/EXTREME PERIODS,0\nGROUND TEMPERATURES,0\nHOLIDAYS/DAYLIGHT SAVINGS,No,0,0,0\nCOMMENTS 1,\nCOMMENTS 2,\nDATA PERIODS,1,1,Data,Sunday, 1/ 1,12/31\n");
+    for (month, days) in sun::DAYS.into_iter().enumerate() {
+        for day in 1..=days {
+            for hour in 1..=24 {
+                let (direct, diffuse) = if (10..=15).contains(&hour) { (500, 150) } else { (0, 0) };
+                text += &format!("2001,{},{day},{hour},0,?9,8.0,4.0,75,101000,0,0,300,0,{direct},{diffuse},0,0,0,0,180,2.0,5,5,20.0,77777,9,999999999,150,0.1,0,88,0.2,0.0,1.0\n", month + 1);
+            }
+        }
+    }
+    text
+}
+
+#[test]
+fn the_plot_takes_a_year_of_weather_and_the_rooms_their_daylight_over_it() {
+    let (mut s, _) = floor_room();
+    run(&mut s, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    run(&mut s, "set_room_lighting", json!({ "room": "+R1", "use": "office" })).unwrap();
+    let of = |v: &Value, key: &str| v[key].as_f64().unwrap();
+    // Without a year of weather there is no year of a room.
+    assert!(run(&mut s, "set_daylight", json!({})).unwrap()["weather"].is_null());
+    assert!(run(&mut s, "calculate_daylight_year", json!({ "room": "+R1" })).is_err());
+    assert!(run(&mut s, "set_weather", json!({})).is_err());
+    // A year without a file needs a place: typed, or that of the plot.
+    assert!(run(&mut s, "set_weather", json!({ "synthetic": true })).is_err());
+    assert!(run(&mut s, "set_weather", json!({ "synthetic": true, "latitude": 48 })).is_err());
+    let made = run(&mut s, "set_weather", json!({ "synthetic": true, "latitude": 48, "longitude": 11 })).unwrap();
+    let w = &made["weather"];
+    assert_eq!((w["synthetic"].as_bool(), w["file"].is_null(), w["latitude"].as_f64(), w["zone"].as_f64()), (Some(true), true, Some(48.0), Some(1.0)), "{made}");
+    assert!(of(w, "hours_of_sunshine") > 1000.0 && of(w, "global_horizontal") > 800.0 && of(&made, "median") == of(w, "median") && of(w, "median") > 5000.0, "{made}");
+    run(&mut s, "set_reference_point", json!({ "latitude": 52.5, "longitude": 13.4 })).unwrap();
+    assert_eq!(run(&mut s, "set_weather", json!({ "synthetic": true })).unwrap()["weather"]["latitude"].as_f64(), Some(52.5));
+    // A weather file: its place, its hours; one that is none is refused and changes nothing.
+    assert!(run(&mut s, "set_weather", json!({ "content": "no,weather\n1,2\n" })).is_err());
+    let read = run(&mut s, "set_weather", json!({ "content": weather_file(), "file": "Berlin.epw" })).unwrap();
+    let w = &read["weather"];
+    assert_eq!((w["place"].as_str(), w["file"].as_str(), w["synthetic"].as_bool(), w["hours_of_sunshine"].as_u64()), (Some("Berlin, DEU"), Some("Berlin.epw"), Some(false), Some(365 * 6)), "{read}");
+    assert!((of(w, "latitude") - 52.5).abs() < 1e-6 && of(w, "global_horizontal") > 300.0);
+    assert_eq!(s.project().unwrap().layout.weather.as_ref().map(|w| w.hours.name.as_str()), Some("Berlin.epw"));
+    // The year of the room: an office from 8 to 18 o'clock on five days.
+    let listed = run(&mut s, "list_lighting", json!({ "room": "+R1" })).unwrap();
+    assert_eq!((listed[0]["blinds_fixed"].as_bool(), listed[0]["hours_of_use"]["from"].as_u64(), listed[0]["hours_of_use"]["hours"].as_u64()), (Some(false), Some(8), Some(2610)));
+    let year = run(&mut s, "calculate_daylight_year", json!({ "room": "+R1", "points": true })).unwrap()[0].clone();
+    assert_eq!((year["room"].as_str(), year["required"].as_f64(), year["hours_of_use"]["hours"].as_u64(), year["blinds"].is_null()), (Some("+R1"), Some(500.0), Some(2610), true), "{year}");
+    // Light in six of the ten hours of use: the autonomy cannot be above that.
+    assert!(of(&year, "daylight_autonomy") > 5.0 && of(&year, "daylight_autonomy") <= 60.0 && of(&year, "too_dark") >= 40.0, "{year}");
+    assert!((of(&year, "too_dark") + of(&year, "useful") + of(&year, "too_bright") - 100.0).abs() < 0.2 && of(&year, "most_hours_of_sun") >= of(&year, "hours_of_sun"), "{year}");
+    let values = year["values"].as_array().unwrap();
+    assert_eq!((values.len() as u64, year["months"].as_array().map(Vec::len)), (year["points"].as_u64().unwrap(), Some(12)));
+    assert!(values.iter().all(|v| (0.0..=100.0).contains(&of(v, "autonomy")) && of(v, "hours_of_sun") <= 365.0 * 6.0));
+    // Blinds that stay down all year: darker, and lowered in every hour of use.
+    let window = listed[0]["windows"][0]["id"].as_u64().unwrap();
+    run(&mut s, "set_blind", json!({ "id": window, "preset": "blackout", "lowered": 1 })).unwrap();
+    let set = run(&mut s, "set_room_lighting", json!({ "room": "+R1", "blinds_fixed": true })).unwrap();
+    assert_eq!(set["blinds_fixed"].as_bool(), Some(true));
+    let dark = run(&mut s, "calculate_daylight_year", json!({})).unwrap();
+    let of_room = dark.as_array().unwrap().iter().find(|r| r["room"] == "+R1").unwrap();
+    assert_eq!((of(of_room, "daylight_autonomy"), of_room["blinds"]["rule"].as_str(), of_room["blinds"]["hours_lowered"].as_u64(), of_room["values"].is_null()), (0.0, Some("fixed"), Some(2610), true), "{dark}");
+    assert_eq!(of(of_room, "hours_of_sun"), of(&year, "hours_of_sun"));
+    // The year goes away again; what the plot took from it stays.
+    let gone = run(&mut s, "set_weather", json!({ "remove": true })).unwrap();
+    assert!(gone["weather"].is_null() && of(&gone, "median") > 0.0 && s.project().unwrap().layout.weather.is_none());
+}

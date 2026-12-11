@@ -40,6 +40,10 @@ pub use crate::model::lighting::RoomLighting;
 
 pub mod arrange;
 pub mod blind;
+pub mod dome;
+pub mod perez;
+pub mod weather;
+pub mod year;
 pub mod daylight;
 pub mod direct;
 pub mod emergency;

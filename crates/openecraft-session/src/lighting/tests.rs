@@ -371,3 +371,77 @@ fn the_rooms_at_a_moment_need_a_place_for_the_sun() {
     at.update_moment(None, &prj, &rooms);
     assert!(at.get(room).is_none());
 }
+
+/// The project with a window in the first room and a year of weather.
+fn with_weather() -> (Project, [usize; 2]) {
+    use openecraft_core::lighting::weather;
+    let (mut prj, rooms, _) = project();
+    let b = panel::buildings::add_building(&mut prj, "+B1").unwrap();
+    let level = prj.layout.buildings[b].levels[0].id;
+    panel::buildings::set_room_level(&mut prj, rooms[0], Some(level), Some(openecraft_core::model::panel::SitePlace { x: 0.0, z: 0.0, angle: 0.0 })).unwrap();
+    panel::add_opening(&mut prj, rooms[0], panel::Opening::Window, panel::Face::Wall(0), None, None, None).unwrap();
+    weather::set_weather(&mut prj, Some(weather::synthetic("", 48.0, 11.0))).unwrap();
+    (prj, rooms)
+}
+
+#[test]
+fn the_year_of_a_room_is_calculated_at_once_beside_the_window_or_in_steps() {
+    let (mut prj, rooms) = with_weather();
+    let room = id(&prj, rooms[0]);
+    // At once.
+    let mut now = Years::default();
+    now.update(How::Now, &prj, &rooms[..1]);
+    let shown = now.get(room).unwrap();
+    assert!(shown.current && shown.year.autonomy > 0.0 && now.running() == 0 && now.progress(room).is_none());
+    let (autonomy, sun) = (now.map(room, Kind::Autonomy).unwrap(), now.map(room, Kind::SunHours).unwrap());
+    assert!(autonomy.current && autonomy.result.kind == Kind::Autonomy && sun.result.kind == Kind::SunHours && now.map(room, Kind::Normal).is_none());
+    assert!((autonomy.result.average - shown.year.autonomy).abs() < 1e-3);
+    // Again: the same year, not a new one. The luminaires do not change it.
+    now.update(How::Now, &prj, &rooms[..1]);
+    assert!(Arc::ptr_eq(&now.get(room).unwrap().year, &shown.year));
+    prj.layout.enclosures[rooms[0]].items.retain(|i| i.opening == panel::Opening::Window);
+    now.update(How::Now, &prj, &rooms[..1]);
+    assert!(Arc::ptr_eq(&now.get(room).unwrap().year, &shown.year));
+    // Beside the window: nothing until the work ran, then the same year.
+    let (runner, run) = held();
+    let mut beside = Years::default();
+    beside.update(How::Beside(&runner), &prj, &rooms[..1]);
+    assert!(beside.get(room).is_none() && beside.running() == 1 && beside.progress(room) == Some(0.0) && beside.progress_of_all() == Some(0.0));
+    run();
+    beside.poll();
+    assert!(beside.running() == 0 && beside.get(room).unwrap().year.autonomy == shown.year.autonomy);
+    // In steps: each poll does one, and the year is there after the last.
+    let mut steps = Years::default();
+    steps.update(How::Steps, &prj, &rooms[..1]);
+    let all = Run::new(&prj, rooms[0]).unwrap().steps();
+    assert!(steps.get(room).is_none() && steps.progress(room) == Some(0.0));
+    steps.poll();
+    assert_eq!(steps.progress(room), Some(1.0 / all as f32));
+    (1..all).for_each(|_| steps.poll());
+    assert!(steps.running() == 1 && steps.get(room).is_none());
+    steps.poll();
+    assert!(steps.running() == 0 && steps.get(room).unwrap().year.autonomy == shown.year.autonomy);
+    // A changed room keeps its year of before, marked as such, until the new one is there.
+    prj.layout.enclosures[rooms[0]].lighting.required = 2000.0;
+    steps.update(How::Steps, &prj, &rooms[..1]);
+    assert!(!steps.get(room).unwrap().current && !steps.map(room, Kind::Autonomy).unwrap().current && steps.running() == 1);
+    // Stopped, it waits to be started again.
+    steps.stop();
+    assert!(steps.running() == 0 && steps.stopped());
+    steps.update(How::Steps, &prj, &rooms[..1]);
+    assert_eq!(steps.running(), 0);
+    steps.restart();
+    steps.update(How::Steps, &prj, &rooms[..1]);
+    assert!(steps.running() == 1 && !steps.stopped());
+    (0..=all).for_each(|_| steps.poll());
+    let harder = steps.get(room).unwrap();
+    assert!(harder.current && harder.year.autonomy < shown.year.autonomy && harder.year.target == 2000.0);
+    // Without the weather there is no year; rooms that are gone are forgotten.
+    prj.layout.weather = None;
+    steps.update(How::Steps, &prj, &rooms[..1]);
+    assert!(steps.get(room).is_none() && steps.map(room, Kind::Autonomy).is_none());
+    now.keep(&HashSet::new());
+    assert!(now.get(room).is_none());
+    beside.clear();
+    assert!(beside.get(room).is_none());
+}

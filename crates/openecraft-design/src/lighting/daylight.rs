@@ -50,6 +50,7 @@ use super::indirect::{dot, factor, len, sub, Patch};
 use super::outside::{dome, room_at, Outside, Seen, BEHIND};
 use super::result::Calculation;
 use super::scene::{Scene, Window};
+use super::perez::Perez;
 use super::sky::Standard;
 use super::visibility::{sees, V3};
 use super::{use_of, RoomLighting};
@@ -86,11 +87,14 @@ const EDGES: usize = 4;
 /// Under a sky that changes around the sun a cell is cut on where the sky behind a
 /// corner is this share brighter or darker than behind its middle.
 const UNEVEN: f64 = 0.25;
+/// For the patches of the sky a point sees, a cell of a window is cut on while its
+/// side is more than this share of its distance: a fourth of a patch.
+const SEEN: f64 = 0.05;
 /// Refractive index of window glass.
 const GLASS: f64 = 1.52;
 /// The places of a point of the grid and of a patch the sun is looked for from, along
 /// each side: a patch of sunlight has an edge, a point alone is in it or not.
-const SUN_PLACES: usize = 4;
+pub(super) const SUN_PLACES: usize = 4;
 /// How far a line of sight to a window ends in front of it, m.
 const NUDGE: f64 = 1e-4;
 /// Bands of height the outside is cut into for what comes in through a window, and the
@@ -111,6 +115,11 @@ pub enum Sky {
     Even,
     /// The sky and the sun of a moment: the values are lux.
     At(Standard),
+    /// The sky and the sun of an hour of weather: the values are lux.
+    Hour(Perez),
+    /// One patch of the sky ([`super::dome`]) as bright as the even sky, the rest
+    /// dark: what it gives is the share of the room's light that comes from there.
+    Patch(u8),
 }
 
 impl Sky {
@@ -126,6 +135,14 @@ impl Sky {
             Sky::Even => 100.0,
             Sky::Overcast => 100.0 * 9.0 / 7.0 * (1.0 + 2.0 * dir[2]) / 3.0,
             Sky::At(sky) => sky.radiance(dir),
+            Sky::Hour(sky) => sky.radiance(dir),
+            Sky::Patch(k) => {
+                if super::dome::patch(dir) == usize::from(k) {
+                    1.0
+                } else {
+                    0.0
+                }
+            }
         }
     }
 
@@ -133,6 +150,8 @@ impl Sky {
     pub fn diffuse(self) -> f64 {
         match self {
             Sky::At(sky) => sky.diffuse,
+            Sky::Hour(sky) => sky.diffuse,
+            Sky::Patch(k) => super::dome::share(usize::from(k)),
             _ => 100.0,
         }
     }
@@ -142,6 +161,8 @@ impl Sky {
     pub fn ground(self) -> f64 {
         GROUND * match self {
             Sky::At(sky) => sky.global(),
+            Sky::Hour(sky) => sky.global(),
+            Sky::Patch(k) => super::dome::share(usize::from(k)),
             _ => 100.0,
         }
     }
@@ -151,13 +172,14 @@ impl Sky {
     pub fn sun(self) -> Option<(V3, f64)> {
         match self {
             Sky::At(sky) if sky.beam > 0.0 && sky.sun[2] > 0.0 => Some((sky.sun, sky.beam)),
+            Sky::Hour(sky) if sky.beam > 0.0 && sky.sun[2] > 0.0 => Some((sky.sun, sky.beam)),
             _ => None,
         }
     }
 
     /// Its luminance changes around the sun.
     pub fn uneven(self) -> bool {
-        matches!(self, Sky::At(sky) if sky.weather != Weather::Overcast)
+        matches!(self, Sky::At(sky) if sky.weather != Weather::Overcast) || matches!(self, Sky::Hour(_))
     }
 
     /// Numbers that change with the sky, for the key of a scene.
@@ -166,6 +188,8 @@ impl Sky {
             Sky::Overcast => [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             Sky::Even => [2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
             Sky::At(sky) => [3.0 + f64::from(sky.weather as u8), sky.sun[0], sky.sun[1], sky.sun[2], sky.beam, sky.diffuse, 0.0],
+            Sky::Hour(sky) => [9.0, sky.sun[0], sky.sun[1], sky.sun[2], sky.beam, sky.diffuse, sky.shape.iter().enumerate().map(|(i, v)| (i + 1) as f64 * v).sum()],
+            Sky::Patch(k) => [10.0, f64::from(k), 0.0, 0.0, 0.0, 0.0, 0.0],
         }
     }
 }
@@ -190,6 +214,19 @@ pub fn at_angle(cos: f64) -> f64 {
 pub fn outside(sky: Sky, normal: V3) -> f64 {
     const BANDS: usize = 180;
     const TURNS: usize = 360;
+    if let Sky::Patch(k) = sky {
+        // Only its patch shines, and the ground with what it gets of that.
+        const CUTS: usize = 6;
+        let [[low, high], [from, to]] = super::dome::bounds(usize::from(k));
+        let (rise, turn) = ((high - low) / CUTS as f64, (to - from) / CUTS as f64);
+        let mut sum = 0.0;
+        for i in 0..CUTS * CUTS {
+            let (height, around) = (low + ((i / CUTS) as f64 + 0.5) * rise, from + ((i % CUTS) as f64 + 0.5) * turn);
+            let (up, flat) = height.sin_cos();
+            sum += dot(normal, [flat * around.cos(), flat * around.sin(), up]).max(0.0) * flat;
+        }
+        return sum * rise * turn / PI + sky.ground() * (1.0 - normal[2]) / 2.0;
+    }
     let (rise, turn) = (PI / BANDS as f64, 2.0 * PI / TURNS as f64);
     let mut sum = 0.0;
     for band in 0..BANDS {
@@ -257,6 +294,19 @@ fn through(around: &Outside, w: &Window, p: V3, n: V3, glow: [f64; 2]) -> f64 {
         level.into_iter().for_each(|l| cut(&mut rows, l));
         scattered = rows.windows(2).map(|t| lobes(w, p, n, [at(0.0, t[0]), at(1.0, t[0]), at(1.0, t[1]), at(0.0, t[1])], glow, 0)).sum();
     }
+    let mut sum = 0.0;
+    pieces(w, p, |quad, covered| sum += cell(around, w, p, n, quad, [0, EDGES], covered));
+    sum * w.passes + scattered
+}
+
+/// The pieces of window `w` that a point at `p` in front of it looks out through, each
+/// with whether the blind of the window covers it.
+fn pieces(w: &Window, p: V3, mut each: impl FnMut([V3; 4], bool)) {
+    let before = dot(w.normal, sub(p, w.corners[0]));
+    let (u, v) = (sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0]));
+    let at = |s: f64, t: f64| [0, 1, 2].map(|k| w.corners[0][k] + u[k] * s + v[k] * t);
+    let level = (u[2].abs() < 1e-9 && v[2].abs() > 1e-9).then(|| (p[2] - w.corners[0][2]) / v[2]);
+    let edge = w.screen.map_or(1.0, |s| s.edge());
     // Through a deep opening the point sees the part of the window that lies before
     // the outer end of the opening: that end, drawn towards the foot of the point.
     let (mut us, mut vs) = ([0.0, 1.0], [0.0, 1.0]);
@@ -266,7 +316,7 @@ fn through(around: &Outside, w: &Window, p: V3, n: V3, glow: [f64; 2]) -> f64 {
         let part = |f: f64| [(f * (1.0 - near)).max(0.0), (f + (1.0 - f) * near).min(1.0)];
         (us, vs) = (part(foot[0]), part(foot[1]));
         if us[1] - us[0] <= 1e-9 || vs[1] - vs[0] <= 1e-9 {
-            return scattered;
+            return;
         }
     }
     let cells = |side: V3, part: [f64; 2]| ((len(side) * (part[1] - part[0]) / COARSE).ceil() as usize).max(1);
@@ -276,32 +326,110 @@ fn through(around: &Outside, w: &Window, p: V3, n: V3, glow: [f64; 2]) -> f64 {
     // in a wall lies across that line, and none across the lower edge of its blind.
     level.into_iter().for_each(|l| cut(&mut rows, l));
     cut(&mut rows, edge);
-    let mut sum = 0.0;
     for i in 0..nu {
         let (s0, s1) = (us[0] + (us[1] - us[0]) * i as f64 / nu as f64, us[0] + (us[1] - us[0]) * (i + 1) as f64 / nu as f64);
         for t in rows.windows(2) {
-            sum += cell(around, w, p, n, [at(s0, t[0]), at(s1, t[0]), at(s1, t[1]), at(s0, t[1])], [0, EDGES], (t[0] + t[1]) / 2.0 > edge);
+            each([at(s0, t[0]), at(s1, t[0]), at(s1, t[1]), at(s0, t[1])], (t[0] + t[1]) / 2.0 > edge);
         }
     }
-    sum * w.passes + scattered
+}
+
+/// Adds to `into`, for every patch of the sky ([`super::dome`]), what the piece `quad`
+/// of window `w` shows of it to a small area at `p` that faces `n`: the share of the
+/// light of that patch that arrives straight, through the glass and the blind.
+fn patches_seen(around: &Outside, w: &Window, at: (V3, V3), quad: [V3; 4], covered: bool, depth: usize, into: &mut [f32]) {
+    let (p, n) = at;
+    let middle = middle(&quad);
+    let far = len(sub(middle, p));
+    let side = len(sub(quad[1], quad[0])).max(len(sub(quad[3], quad[0])));
+    if depth < DEPTH && side > FINE && side > SEEN * far {
+        return quarters(quad).into_iter().for_each(|q| patches_seen(around, w, at, q, covered, depth + 1, into));
+    }
+    let share = factor(p, n, &quad);
+    if share <= 0.0 || far <= 0.0 {
+        return;
+    }
+    let toward = sub(middle, p).map(|k| k / far);
+    let share = match w.screen.filter(|_| covered) {
+        Some(screen) => share * screen.straight(w, toward.map(|k| -k)),
+        None => share,
+    };
+    if share > 0.0 && seen_along(around, w, p, middle).0 == Seen::Sky {
+        into[super::dome::patch(toward)] += (share * w.passes) as f32;
+    }
+}
+
+/// For each point of the working plane (in the order of [`Grid::points`]), what it gets
+/// straight from each patch of the sky ([`super::dome`]) through the windows of the
+/// scene when that patch is as bright as [`Sky::Patch`]: the sky cut finer than the
+/// patches are, so the edge of a window or of a house outside falls where it is.
+pub fn sky_seen(scene: &Scene, grid: &Grid) -> Vec<Vec<f32>> {
+    let around = Outside::new(scene, Sky::Even);
+    crate::parallel::par_map(&grid.points(), |&i| {
+        let q = grid.point(i);
+        let at = ([q[0], q[1], scene.plane], [0.0, 0.0, 1.0]);
+        let mut seen = vec![0.0; super::dome::PATCHES];
+        for w in scene.windows.iter().filter(|w| w.open && w.passes > 0.0 && dot(w.normal, sub(at.0, w.corners[0])) > 1e-6) {
+            pieces(w, at.0, |quad, covered| patches_seen(&around, w, at, quad, covered, 0, &mut seen));
+        }
+        seen
+    })
+}
+
+/// What the points of the working plane (in the order of [`Grid::points`]) get under
+/// `sky` from all but the sky they see: from the ground, from what stands outside and
+/// from the blinds, which scatter what lands on them.
+pub fn beside_the_sky(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
+    beside_the_sky_in(&mut Outside::new(scene, sky), grid)
+}
+
+/// [`beside_the_sky`] with the outside of the scene under its sky at hand.
+pub fn beside_the_sky_in(around: &mut Outside, grid: &Grid) -> Vec<f64> {
+    let scene = around.scene;
+    let glows: Vec<[f64; 2]> = scene.windows.iter().map(|w| glow(around, w)).collect();
+    around.dark_sky = true;
+    let around = &*around;
+    crate::parallel::par_map(&grid.points(), |&i| {
+        let q = grid.point(i);
+        scene.windows.iter().zip(&glows).map(|(w, glow)| through(around, w, [q[0], q[1], scene.plane], [0.0, 0.0, 1.0], *glow)).sum()
+    })
 }
 
 /// What the line of sight from `p` through point `on` of window `w` ends at, and what
 /// comes back along it, as [`Sky::radiance`].
 fn along(around: &Outside, w: &Window, p: V3, on: V3) -> (Seen, f64) {
+    match seen_along(around, w, p, on) {
+        (Seen::Sky, _) if around.dark_sky => (Seen::Sky, 0.0),
+        seen => seen,
+    }
+}
+
+fn seen_along(around: &Outside, w: &Window, p: V3, on: V3) -> (Seen, f64) {
     let toward = sub(on, p);
     let far = len(toward);
-    let inside = [0, 1, 2].map(|k| on[k] + w.normal[k] * NUDGE);
-    if far <= 0.0 || !sees(around.scene, p, inside) {
+    if far <= 0.0 {
         return (Seen::Nothing, 0.0);
     }
+    let inside = [0, 1, 2].map(|k| on[k] + w.normal[k] * NUDGE);
     let dir = toward.map(|k| k / far);
-    if around.free() {
-        return if dir[2] > 0.0 { (Seen::Sky, around.sky.radiance(dir)) } else { around.beyond(on, dir) };
+    let beyond = || {
+        if around.free() {
+            return if dir[2] > 0.0 { (Seen::Sky, around.sky.radiance(dir)) } else { around.beyond(on, dir) };
+        }
+        // On from the outer end of the opening.
+        let out = w.depth / -dot(dir, w.normal).min(-1e-9);
+        around.beyond([0, 1, 2].map(|k| on[k] + dir[k] * out), dir)
+    };
+    // Where one patch of the sky shines, most lines end in the dark: those need no
+    // look through the room.
+    if matches!(around.sky, Sky::Patch(_)) {
+        let seen = beyond();
+        return if seen.1 > 0.0 && !(around.dark_sky && seen.0 == Seen::Sky) && !sees(around.scene, p, inside) { (Seen::Nothing, 0.0) } else { seen };
     }
-    // On from the outer end of the opening.
-    let out = w.depth / -dot(dir, w.normal).min(-1e-9);
-    around.beyond([0, 1, 2].map(|k| on[k] + dir[k] * out), dir)
+    if !sees(around.scene, p, inside) {
+        return (Seen::Nothing, 0.0);
+    }
+    beyond()
 }
 
 fn quarters(quad: [V3; 4]) -> [[V3; 4]; 4] {
@@ -369,28 +497,36 @@ pub fn from_sky(scene: &Scene, sky: Sky, p: V3, n: V3) -> f64 {
 /// the walls of the opening stop and what the glass takes, in percent of a plane under
 /// the open sky times its area, m².
 pub fn entering(around: &Outside, w: &Window) -> f64 {
+    entering_parts(around, w)[0]
+}
+
+/// [`entering`], and the part of it that comes straight from the sky: the rest is sent
+/// on by the ground and by what stands outside.
+pub fn entering_parts(around: &Outside, w: &Window) -> [f64; 2] {
     if !w.open || w.passes <= 0.0 {
-        return 0.0;
+        return [0.0; 2];
     }
     let area = len(super::indirect::cross(sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0])));
     let all = |_: V3| [1.0, 0.0, 0.0];
-    let Some(screen) = w.screen else { return incoming(around, w, [0.0, 1.0], all)[0] * area * w.passes };
+    let both = |got: [f64; 4], share: f64| [got[0] * share * area * w.passes, got[3] * share * area * w.passes];
+    let Some(screen) = w.screen else { return both(incoming(around, w, [0.0, 1.0], all), 1.0) };
     // Below the blind all of it, behind the blind what that lets on.
     let edge = screen.edge();
-    let below = if edge > 0.0 { incoming(around, w, [0.0, edge], all)[0] * edge } else { 0.0 };
-    let behind = incoming(around, w, [edge, 1.0], |d| [screen.passed(super::blind::slope(w, d)).all(), 0.0, 0.0])[0] * screen.lowered;
-    (below + behind) * area * w.passes
+    let below = if edge > 0.0 { both(incoming(around, w, [0.0, edge], all), edge) } else { [0.0; 2] };
+    let behind = both(incoming(around, w, [edge, 1.0], |d| [screen.passed(super::blind::slope(w, d)).all(), 0.0, 0.0]), screen.lowered);
+    [below[0] + behind[0], below[1] + behind[1]]
 }
 
 /// The light on the opening of window `w` between the shares `rows` of its height, from
 /// outside and less what the walls of the opening stop, before the glass: per area, as
 /// the sky is scaled. `weigh` says what counts of the light that travels along a
 /// direction into the room, three times: so one pass gives all of it and what a blind
-/// sends on upwards and downwards.
-fn incoming(around: &Outside, w: &Window, rows: [f64; 2], weigh: impl Fn(V3) -> [f64; 3]) -> [f64; 3] {
+/// sends on upwards and downwards. The fourth number is the part of the first that
+/// comes straight from the sky.
+fn incoming(around: &Outside, w: &Window, rows: [f64; 2], weigh: impl Fn(V3) -> [f64; 3]) -> [f64; 4] {
     let (u, v) = (sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0]));
     let out = w.normal.map(|k| -k);
-    let (mut got, mut free) = ([0.0; 3], 0.0);
+    let (mut got, mut free) = ([0.0; 4], 0.0);
     for i in 0..PLACES * PLACES {
         let (s, t) = (((i % PLACES) as f64 + 0.5) / PLACES as f64, rows[0] + (rows[1] - rows[0]) * ((i / PLACES) as f64 + 0.5) / PLACES as f64);
         let from = [0, 1, 2].map(|k| w.corners[0][k] + u[k] * s + v[k] * t);
@@ -402,14 +538,17 @@ fn incoming(around: &Outside, w: &Window, rows: [f64; 2], weigh: impl Fn(V3) -> 
             let on = sub(end, w.corners[0]);
             let (a, b) = (dot(on, u) / dot(u, u), dot(on, v) / dot(v, v));
             if (0.0..=1.0).contains(&a) && (0.0..=1.0).contains(&b) {
-                let shine = share * around.beyond(end, d).1;
-                let counts = weigh(d.map(|k| -k));
+                let (what, back) = around.beyond(end, d);
+                let (shine, counts) = (share * back, weigh(d.map(|k| -k)));
                 (0..3).for_each(|k| got[k] += shine * counts[k]);
+                if what == Seen::Sky {
+                    got[3] += shine * counts[0];
+                }
             }
         });
     }
     // Where nothing hides the sky and the opening has no depth it is all of it.
-    if free > 0.0 { got.map(|g| outside(around.sky, out) * g / free) } else { [0.0; 3] }
+    if free > 0.0 { got.map(|g| outside(around.sky, out) * g / free) } else { [0.0; 4] }
 }
 
 /// What the blind of window `w` scatters into the room, per area of the part it covers
@@ -442,19 +581,43 @@ pub fn glow(around: &Outside, w: &Window) -> [f64; 2] {
 /// `p` half of `along` and half of `up` to each side, through window `w`, lx: the mean
 /// of [`SUN_PLACES`] places along each side.
 fn sun_through(scene: &Scene, sky: Sky, w: &Window, p: V3, along: V3, up: V3, n: V3) -> f64 {
-    let Some((sun, beam)) = sky.sun() else { return 0.0 };
+    sky.sun().map_or(0.0, |(sun, beam)| beam * sun_share(scene, sun, w, (p, n), [along, up], SUN_PLACES))
+}
+
+/// The share of the illuminance of a sun towards `sun` (on a plane that faces it) that
+/// a small area gets through window `w`: the area lies at `at.0`, faces `at.1` (of
+/// length 1) and reaches half of each of `sides` to each side; the mean of `places`
+/// places along each side.
+pub fn sun_share(scene: &Scene, sun: V3, w: &Window, at: (V3, V3), sides: [V3; 2], places: usize) -> f64 {
+    let (p, n) = at;
     let facing = dot(n, sun);
     if facing <= 0.0 || -dot(sun, w.normal) <= 1e-6 {
         return 0.0;
     }
-    let places = SUN_PLACES * SUN_PLACES;
-    let lit: f64 = (0..places)
+    let lit: f64 = (0..places * places)
         .map(|i| {
-            let (s, t) = (((i % SUN_PLACES) as f64 + 0.5) / SUN_PLACES as f64 - 0.5, ((i / SUN_PLACES) as f64 + 0.5) / SUN_PLACES as f64 - 0.5);
-            super::sun::shines(scene, w, [0, 1, 2].map(|k| p[k] + along[k] * s + up[k] * t), sun)
+            let (s, t) = (((i % places) as f64 + 0.5) / places as f64 - 0.5, ((i / places) as f64 + 0.5) / places as f64 - 0.5);
+            super::sun::shines(scene, w, [0, 1, 2].map(|k| p[k] + sides[0][k] * s + sides[1][k] * t), sun)
         })
         .sum();
-    beam * facing * lit / places as f64
+    facing * lit / (places * places) as f64
+}
+
+/// What the glass of the windows of a scene lets through of a sun towards `sun` at the
+/// angle it meets them, in shares of what it lets through of light that comes straight
+/// at it: over the windows the sun faces, each with the light that lands on it. 1: the
+/// sun faces none.
+pub fn glass_for_sun(scene: &Scene, sun: V3) -> f64 {
+    let (mut all, mut passed) = (0.0, 0.0);
+    for w in scene.windows.iter().filter(|w| w.open && w.passes > 0.0) {
+        let toward = -dot(sun, w.normal);
+        if toward > 1e-6 {
+            let lands = toward * w.passes * len(super::indirect::cross(sub(w.corners[1], w.corners[0]), sub(w.corners[3], w.corners[0])));
+            all += lands;
+            passed += lands * at_angle(toward);
+        }
+    }
+    if all > 0.0 { passed / all } else { 1.0 }
 }
 
 /// What the sun of a sky sends in through window `w`: its illuminance on the opening,
@@ -499,11 +662,24 @@ pub fn direct(scene: &Scene, sky: Sky, grid: &Grid) -> Vec<f64> {
 /// through that window. All of it lands: the room is closed. The light of the sun is
 /// added the same way, from more places of each patch.
 pub fn first_light(scene: &Scene, sky: Sky, patches: &[Patch]) -> Vec<f64> {
-    let around = Outside::new(scene, sky);
+    first_light_parts(scene, sky, patches).0
+}
+
+/// [`first_light`], and the share of the light of the sky that comes in which comes
+/// straight from it: the rest is sent on by the ground and by what stands outside. 0
+/// where nothing comes in.
+pub fn first_light_parts(scene: &Scene, sky: Sky, patches: &[Patch]) -> (Vec<f64>, f64) {
+    first_light_in(&Outside::new(scene, sky), patches)
+}
+
+/// [`first_light_parts`] with the outside of the scene under its sky at hand.
+pub fn first_light_in(around: &Outside, patches: &[Patch]) -> (Vec<f64>, f64) {
+    let (scene, sky) = (around.scene, around.sky);
     let all: Vec<usize> = (0..patches.len()).collect();
     let mut received = vec![0.0; patches.len()];
+    let mut came = [0.0; 2];
     for w in scene.windows.iter().filter(|w| w.open && w.passes > 0.0) {
-        let scattered = glow(&around, w);
+        let scattered = glow(around, w);
         let mut of_one = crate::parallel::par_map(&all, |&j| {
             let p = &patches[j];
             let (along, up) = (sub(p.corners[1], p.corners[0]), sub(p.corners[3], p.corners[0]));
@@ -511,11 +687,12 @@ pub fn first_light(scene: &Scene, sky: Sky, patches: &[Patch]) -> Vec<f64> {
                 .into_iter()
                 .map(|(s, t)| {
                     let at = [0, 1, 2].map(|k| p.centre[k] + s * along[k] + t * up[k] + p.normal[k] * NUDGE);
-                    through(&around, w, at, p.normal, scattered) / 4.0
+                    through(around, w, at, p.normal, scattered) / 4.0
                 })
                 .sum::<f64>()
         });
-        let entering = entering(&around, w);
+        let [entering, straight] = entering_parts(around, w);
+        came = [came[0] + entering, came[1] + straight];
         let landed: f64 = of_one.iter().zip(patches).map(|(e, p)| e * p.area).sum();
         if landed > 0.0 {
             of_one.iter_mut().for_each(|e| *e *= entering / landed);
@@ -536,7 +713,7 @@ pub fn first_light(scene: &Scene, sky: Sky, patches: &[Patch]) -> Vec<f64> {
         }
         received.iter_mut().zip(of_sun).for_each(|(sum, e)| *sum += e);
     }
-    received
+    (received, if came[0] > 0.0 { (came[1] / came[0]).clamp(0.0, 1.0) } else { 0.0 })
 }
 
 /// A window of a room as the daylight calculation takes it.

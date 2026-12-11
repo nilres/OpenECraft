@@ -163,3 +163,18 @@
   is calculated without blinds. From the command line: `set_blind`. The office of the
   example *Office lighting* has venetian blinds half lowered at its windows to the
   south.
+- **Lighting, a year of weather:** the daylight of the rooms over a year. *Lighting ›
+  Weather* reads a weather file (EPW) of the place or makes a year up of typical days,
+  and the rooms are calculated for every hour of it: the sky of each hour by the
+  all-weather model of Perez, the room once for each of 145 patches of the sky.
+  *Lighting › Daylight autonomy* shows at each point of the working planes the share of
+  the hours of use in which the daylight alone reaches the required illuminance,
+  *Lighting › Hours of sun* the hours of the year the sun shines on it. The pane
+  *Daylight over the year* lists the rooms with their daylight autonomy, their hours
+  too dark (below 100 lx) and too bright (above 3000 lx), their hours of sun and the
+  hours their blinds are down, and shows every hour of the year of the room picked. The
+  blinds of a room are as set in the hours in which the sun shines on its working
+  plane and raised in the others, or stay as set all year; the hours of use follow the
+  use of the room. A year is calculated in the background and kept until the room by
+  day or the weather change. From the command line: `import_weather`, `set_weather`,
+  `calculate_daylight_year`. The example *Office lighting* has a year of typical days.

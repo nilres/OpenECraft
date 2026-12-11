@@ -37,6 +37,8 @@ drawn a second time.
 - **Blinds**: a window has a blind of fabric or of slats, lowered as far as it is; at
   a moment it takes the sun and the sky off the part it covers and scatters what it
   lets through into the room.
+- **A year of weather**: the daylight of a room in every hour of a year at its place:
+  the daylight autonomy, the hours too dark and too bright and the hours of sun.
 - **Result**: the maintained illuminance on average, at the darkest and at the
   brightest point, the uniformity (darkest over average), the illuminance of the walls
   and the ceiling, the luminous flux, the power and the power per area.
@@ -281,10 +283,46 @@ takes them away.
   blinds that are lowered are drawn along their windows on the plan and before them in
   3D.
 
-Blinds belong to the daylight at a moment: the daylight factor, the rooms with their
-luminaires and the daylight together and the hours of sun are those of the windows
-without them. A blind is taken as lying in the inner side of its window, whatever side
-of the glass it is on, and curved or perforated slats are not told apart from flat ones.
+Blinds belong to the daylight at a moment and over a year: the daylight factor, the
+rooms with their luminaires and the daylight together and the hours of sun are those of
+the windows without them. A blind is taken as lying in the inner side of its window,
+whatever side of the glass it is on, and curved or perforated slats are not told apart
+from flat ones.
+
+A **year of weather** tells what the daylight gives a room over all its hours of use.
+*Lighting › Weather* and the pane *Daylight over the year* read a weather file (EPW)
+of the place – the radiation of the sun and of the sky in each of the 8760 hours of a
+year – or, with *Typical days*, make a year up for the place of the plot out of clear,
+partly cloudy and overcast days: enough to compare rooms and windows where no file is
+at hand, not the weather of the place. The illuminance that half of the daylight hours
+of the year reach becomes the *Median illuminance outside* of the plot.
+
+- The sky of each hour follows the sun and the clouds of that hour (the all-weather
+  sky of Perez). The room is calculated once for each of 145 patches of the sky, and
+  every hour is put together from them, with the sun where it stands.
+- *Daylight autonomy* is the share of the hours of use in which the daylight alone
+  reaches the required illuminance: at each point of the working plane as a map
+  (*Lighting › Daylight autonomy*), on average over the plane, and the share of the
+  plane where it is at least half of the hours.
+- The hours of use follow the use of the room: an office from 8 to 18 o'clock on five
+  days a week, a classroom from 8 to 16 o'clock, a sales area from 9 to 20 o'clock on
+  six days.
+- *Too dark* and *Too bright* are the shares of the hours of use with less than 100 lx
+  and with more than 3000 lx of daylight on the working plane.
+- *Lighting › Hours of sun* shows the hours of the year in which the sun shines on
+  each point of the working plane, the blinds raised.
+- Over the year the blinds of a room are as they are set in the hours in which the sun
+  shines on its working plane, and raised in the others; with *Blinds over the year ›
+  As set all year* in *Lighting data* they stay as set.
+- The pane *Daylight over the year* lists the rooms with these figures and shows every
+  hour of the year of the room picked: the days from left to right, the hours of each
+  from the bottom up, in the colours of the illuminance.
+
+The year of a room takes some seconds. It is calculated in the background – in the
+browser step by step, with its progress in the pane and in the status bar – and stays
+until the room by day, its blinds, its use or the weather change; the luminaires do
+not change it. The report has no rows of the year: `calculate_daylight_year` gives its
+figures.
 
 ## The Lighting workspace
 
@@ -312,6 +350,9 @@ of the glass it is on, and curved or perforated slats are not told apart from fl
   below the emergency lighting. With nothing picked, *Lighting data* holds the
   daylight of the plot: the *Illuminance outside* and the *Median illuminance
   outside*.
+- *Daylight over the year* holds the year of weather of the plot and lists the rooms
+  with their daylight autonomy, their hours too dark and too bright and their hours of
+  sun; the group *Year* of the tab shows the two maps of the year and opens the pane.
 
 The rooms are calculated in the background whenever they change.
 
@@ -411,6 +452,9 @@ openecraft-cli calculate_with_daylight -p office.oec --room +MR1
 openecraft-cli set_daylight -p office.oec --month 6 --day 21 --time 14.5 --sky clear
 openecraft-cli sun_position -p office.oec
 openecraft-cli calculate_daylight_at_moment -p office.oec --room +MR1
+openecraft-cli import_weather -p office.oec --path berlin.epw
+openecraft-cli set_weather -p office.oec --synthetic
+openecraft-cli calculate_daylight_year -p office.oec --room +MR1
 openecraft-cli calculate_lighting -p office.oec --room +MR1
 openecraft-cli report -p office.oec --kind lighting --format csv
 openecraft-cli export -p office.oec --format lighting_report_pdf --path lighting.pdf
@@ -461,6 +505,15 @@ sky – by `--room` – a blind: a common one by `--preset` (`screen`, `roller_b
 `--angle` and `--reflectance`; `--lowered` says how far it is down, 0 to 1, and
 `--remove` takes it away. `list_lighting` shows the blind of every window.
 
+`import_weather` reads a weather file (EPW) as the year of weather of the plot;
+`set_weather` takes its text (`--content`, `--file`), makes a year up with `--synthetic` –
+at `--latitude` and `--longitude`, or at the place of the plot – or takes the year away
+with `--remove`. `calculate_daylight_year` gives the daylight autonomy, the shares of
+the hours too dark, useful and too bright, the hours of sun, the hours with the blinds
+lowered and the average of each month of a room or of every room, with `--points` at
+every point of the grid; `set_room_lighting` with `--blinds_fixed` keeps the blinds of
+a room as they are set all year.
+
 ## The example
 
 The example project *19 · Office lighting* (`office_lighting`) has an open-plan
@@ -491,3 +544,8 @@ draws its patches on the floor, and not into the meeting room on the north side.
 three windows to the south have venetian blinds, half lowered: the patches come from
 the lower halves of the windows alone, and the slats send some of the sun to the
 ceiling.
+
+The plot has a year made up of typical days at its place. Over it the daylight alone
+gives the office the 500 lx it asks for in about 60 % of its hours of use, its blinds
+down in the hours in which the sun shines on the desks; the meeting room on the north
+side reaches them in about 40 %, and the sun hardly gets into it.

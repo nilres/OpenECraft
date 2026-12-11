@@ -203,10 +203,16 @@ pub enum Kind {
     WithDaylight,
     /// The sun and the sky of a moment of the plot through the windows, lx.
     Moment,
+    /// The daylight over a year of weather: the daylight autonomy, percent of the hours
+    /// of use in which daylight alone gives the light the room asks for.
+    Autonomy,
+    /// The daylight over a year of weather: the hours in which the sun shines on a
+    /// place through the bare windows.
+    SunHours,
 }
 
 impl Kind {
-    pub const ALL: [Kind; 5] = [Kind::Normal, Kind::Emergency, Kind::Daylight, Kind::WithDaylight, Kind::Moment];
+    pub const ALL: [Kind; 7] = [Kind::Normal, Kind::Emergency, Kind::Daylight, Kind::WithDaylight, Kind::Moment, Kind::Autonomy, Kind::SunHours];
 
     /// Machine readable name.
     pub fn key(self) -> &'static str {
@@ -216,6 +222,8 @@ impl Kind {
             Kind::Daylight => "daylight_factor",
             Kind::WithDaylight => "with_daylight",
             Kind::Moment => "daylight_at_moment",
+            Kind::Autonomy => "daylight_autonomy",
+            Kind::SunHours => "hours_of_sun",
         }
     }
 
@@ -226,14 +234,18 @@ impl Kind {
 
     /// The unit of its values.
     pub fn unit(self) -> &'static str {
-        if self == Kind::Daylight { "%" } else { "lx" }
+        match self {
+            Kind::Daylight | Kind::Autonomy => "%",
+            Kind::SunHours => "h",
+            _ => "lx",
+        }
     }
 
     /// A value of the scene as it is written, without its unit: as fine as the scene
     /// needs it.
     pub fn written(self, value: f64) -> String {
         match self {
-            Kind::Normal | Kind::WithDaylight | Kind::Moment => format!("{value:.0}"),
+            Kind::Normal | Kind::WithDaylight | Kind::Moment | Kind::Autonomy | Kind::SunHours => format!("{value:.0}"),
             Kind::Emergency => emergency::written(value),
             Kind::Daylight => daylight::written(value),
         }
@@ -323,7 +335,7 @@ impl Scene {
     /// What shines in the scene.
     pub fn kind(&self) -> Kind {
         match (self.sky, self.direct_only) {
-            (Some(Sky::At(_)), _) => Kind::Moment,
+            (Some(Sky::At(_) | Sky::Hour(_)), _) => Kind::Moment,
             (Some(_), _) => Kind::Daylight,
             (None, true) => Kind::Emergency,
             (None, false) => Kind::Normal,
@@ -418,7 +430,20 @@ pub fn sky_of_moment(prj: &Project, ri: usize) -> Option<Standard> {
 /// Room `ri` in the scene `kind`; the luminaires and the daylight together are no scene
 /// of their own but the sum of two ([`super::result::with_daylight`]).
 pub fn of_kind(prj: &Project, ri: usize, kind: Kind) -> Option<Scene> {
-    (kind != Kind::WithDaylight).then(|| build(prj, ri, kind)).flatten()
+    (!matches!(kind, Kind::WithDaylight | Kind::Autonomy | Kind::SunHours)).then(|| build(prj, ri, kind)).flatten()
+}
+
+/// Room `ri` for its daylight over a year ([`super::year`]): by day with its luminaires
+/// off, under the first of the patches of the sky the year is put together from; the
+/// values are lux. With the blinds of its windows as they are set (`blinds`) or with
+/// the windows bare. `None` if it is no room.
+pub fn year(prj: &Project, ri: usize, blinds: bool) -> Option<Scene> {
+    let mut scene = build(prj, ri, Kind::Daylight)?;
+    if blinds {
+        scene.windows = daylight::windows(prj, ri, true);
+    }
+    scene.sky = Some(Sky::Patch(0));
+    Some(scene)
 }
 
 /// Room `ri` in emergency operation: the luminaires that shine then, with the light

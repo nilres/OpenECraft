@@ -180,6 +180,14 @@ impl App {
                     }
                     ui.separator();
                 }
+                if let Some(done) = self.lighting.years.progress_of_all() {
+                    ui.label(RichText::new(tr("Calculating the daylight of a year")).small()).on_hover_text(tr("The daylight of the rooms over the year of weather of the plot is calculated sky patch by sky patch; the lighting view and the pane of the year show it when it is done."));
+                    ui.add(egui::ProgressBar::new(done).desired_width(60.0).desired_height(8.0));
+                    if ui.add(egui::Button::new(RichText::new(tr("Cancel")).small()).frame(false)).on_hover_text(tr("Stops the calculation of the lighting; Calculate in the Lighting tab starts it again")).clicked() {
+                        self.lighting.years.stop();
+                    }
+                    ui.separator();
+                }
                 if self.session.routing() {
                     ui.label(RichText::new(tr("Updating the 3D routing")).small()).on_hover_text(tr("Cables and pipes are routed again in the background; until then the 3D view shows their earlier routes."));
                     ui.add(egui::Spinner::new().size(12.0));

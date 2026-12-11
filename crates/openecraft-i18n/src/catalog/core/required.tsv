@@ -546,6 +546,7 @@ Data sheet	Datenblatt	Fiche technique	Hoja de datos
 Date and time	Datum und Uhrzeit	Date et heure	Fecha y hora
 Date of the approval of the last revision	Datum der Freigabe der letzten Revision	Date de l'approbation de la dernière révision	Fecha de la aprobación de la última revisión
 Date of the last revision	Datum der letzten Revision	Date de la dernière révision	Fecha de la última revisión
+Daylight autonomy {} %, {} % on half of the working plane	Tageslichtautonomie {} %, {} % auf der Hälfte der Nutzebene	Autonomie en lumière du jour {} %, {} % sur la moitié du plan utile	Autonomía de luz diurna {} %, {} % en la mitad del plano de trabajo
 Daylight factor under the overcast sky: {} % on average, {} % on half of the working plane, {} % of it reach what is asked for ({}): {}	Tageslichtquotient unter bedecktem Himmel: {} % im Mittel, {} % auf der Hälfte der Nutzebene, {} % von ihr erreichen das Geforderte ({}): {}	Facteur de lumière du jour sous ciel couvert : {} % en moyenne, {} % sur la moitié du plan utile, {} % de celui-ci atteignent ce qui est demandé ({}) : {}	Factor de luz diurna bajo cielo cubierto: {} % de media, {} % en la mitad del plano de trabajo, el {} % de este alcanza lo requerido ({}): {}
 Daylight factor {} %, {} % on half of the working plane	Tageslichtquotient {} %, {} % auf der Hälfte der Nutzebene	Facteur de lumière du jour {} %, {} % sur la moitié du plan utile	Factor de luz diurna {} %, {} % en la mitad del plano de trabajo
 Daylight on {} at {}, {}: {} lx on average and {} lx at the darkest point of the working plane; on that day the sun shines into the room for {} h	Tageslicht am {} um {}, {}: {} lx im Mittel und {} lx am dunkelsten Punkt der Nutzebene; an diesem Tag scheint die Sonne {} h in den Raum	Lumière du jour le {} à {}, {} : {} lx en moyenne et {} lx au point le plus sombre du plan utile ; ce jour-là, le soleil entre dans la salle pendant {} h	Luz diurna el {} a las {}, {}: {} lx de media y {} lx en el punto más oscuro del plano de trabajo; ese día el sol entra en la sala durante {} h
@@ -2311,6 +2312,7 @@ Subsystem {} has no devices	Teilsystem {} hat keine Betriebsmittel	Le sous-syst�
 Suction line	Saugleitung	Conduite d'aspiration	Línea de aspiración
 Suitable for drag chains	Schleppkettentauglich	Adapté aux chaînes porte-câbles	Apto para cadenas portacables
 Sum	Summe	Somme	Suma
+Sun {} h a year, {} h where it shines longest	Sonne {} h im Jahr, {} h, wo sie am längsten scheint	Soleil {} h par an, {} h là où il brille le plus longtemps	Sol {} h al año, {} h donde da más tiempo
 Supplementary bonding	Zusätzlicher Schutzpotentialausgleich	Liaison équipotentielle supplémentaire	Conexión equipotencial suplementaria
 Supplementary field	Zusatzfeld	Champ supplémentaire	Campo adicional
 Supplementary fields	Zusatzfelder	Champs supplémentaires	Campos adicionales
@@ -2460,6 +2462,7 @@ The file is damaged or not a project of Elektroplanung	Die Datei ist beschädigt
 The file is empty	Die Datei ist leer	Le fichier est vide	El archivo está vacío
 The file is from an earlier extraction of subproject {}	Die Datei stammt aus einer früheren Auslagerung von Teilprojekt {}	Le fichier provient d'une extraction antérieure du sous-projet {}	El archivo procede de una extracción anterior del subproyecto {}
 The file is named after client {}, which has no file {}	Die Datei ist nach dem Client {} benannt, der keine Datei {} hat	Le fichier porte le nom du client {}, qui n'a pas de fichier {}	El archivo lleva el nombre del cliente {}, que no tiene archivo {}
+The file is no weather file (EPW): its first line does not start with LOCATION	Die Datei ist keine Wetterdatei (EPW): Ihre erste Zeile beginnt nicht mit LOCATION	Le fichier n'est pas un fichier météo (EPW) : sa première ligne ne commence pas par LOCATION	El archivo no es un archivo meteorológico (EPW): su primera línea no empieza por LOCATION
 The file names the ID {} more than once	Die Datei nennt die ID {} mehr als einmal	Le fichier nomme l'ID {} plus d'une fois	El archivo nombra el ID {} más de una vez
 The file names the device {} more than once	Die Datei nennt das Betriebsmittel {} mehr als einmal	Le fichier nomme l'appareil {} plus d'une fois	El archivo nombra el dispositivo {} más de una vez
 The fill {} must be one character	Das Füllzeichen {} muss ein einzelnes Zeichen sein	Le remplissage {} doit être un seul caractère	El relleno {} debe ser un solo carácter
@@ -2595,8 +2598,11 @@ The time zone is -12 to 14 hours from UTC	Die Zeitzone ist -12 bis 14 Stunden vo
 The value is longer than {} characters	Der Wert ist länger als {} Zeichen	La valeur est plus longue que {} caractères	El valor es más largo que {} caracteres
 The value {} is in the replacement table {} twice	Der Wert {} steht zweimal in der Ersetzungstabelle {}	La valeur {} figure deux fois dans la table de remplacement {}	El valor {} aparece dos veces en la tabla de sustitución {}
 The wall zone and the distance of the points cannot be negative	Die Wandzone und der Abstand der Punkte können nicht negativ sein	La zone murale et la distance entre les points ne peuvent pas être négatives	La zona de pared y la distancia entre los puntos no pueden ser negativas
+The weather file has {} of the 8760 hours of a year	Die Wetterdatei hat {} der 8760 Stunden eines Jahres	Le fichier météo a {} des 8760 heures d'une année	El archivo meteorológico tiene {} de las 8760 horas de un año
+The weather file states no latitude and longitude	Die Wetterdatei nennt keine Breite und Länge	Le fichier météo n'indique ni latitude ni longitude	El archivo meteorológico no indica latitud ni longitud
 The workbook has no sheet	Die Arbeitsmappe hat kein Blatt	Le classeur n'a pas de feuille	El libro no tiene ninguna hoja
 The working plane has to lie between the floor and the ceiling at {} mm	Die Nutzebene muss zwischen dem Boden und der Decke auf {} mm liegen	Le plan utile doit se trouver entre le sol et le plafond à {} mm	El plano de trabajo debe estar entre el suelo y el techo a {} mm
+The year of weather does not hold the 8760 hours of a year	Das Wetterjahr enthält nicht die 8760 Stunden eines Jahres	L'année météorologique ne contient pas les 8760 heures d'une année	El año meteorológico no contiene las 8760 horas de un año
 There is no device box at this point: give the device tag	An diesem Punkt ist keine Gerätebox: Betriebsmittelkennzeichen angeben	Il n'y a pas de boîte d'appareil à ce point : indiquez le repère d'appareil	En este punto no hay ninguna caja de dispositivo: indique el identificador del equipo
 There is no element at place {}	An Stelle {} gibt es kein Element	Il n'y a pas d'élément à la position {}	No hay ningún elemento en la posición {}
 There is no free place for another connection point on the outline of this box	Auf dem Umriss dieser Box ist kein Platz für einen weiteren Anschlusspunkt	Il n'y a plus de place libre pour un autre point de connexion sur le contour de cette boîte	No queda sitio libre para otro punto de conexión en el contorno de esta caja

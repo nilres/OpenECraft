@@ -86,6 +86,9 @@ pub struct Layout {
     /// `crate::lighting::daylight`).
     #[serde(skip_serializing_if = "super::lighting::Daylight::is_default")]
     pub daylight: super::lighting::Daylight,
+    /// A year of weather at the place of the plot, for the daylight over a year.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub weather: Option<super::lighting::WeatherYear>,
 }
 
 /// Colour code of the insulating collars of ferrules; the sizes are those of
@@ -1644,6 +1647,7 @@ impl Default for Layout {
             site_links: Vec::new(),
             plot: Default::default(),
             daylight: Default::default(),
+            weather: None,
             installation_pages: Vec::new(),
         }
     }
@@ -2440,6 +2444,7 @@ impl Layout {
         fn files(b: &Building) -> impl Iterator<Item = &super::document::Document> + '_ {
             b.levels.iter().flat_map(|lv| lv.plan.iter().map(|p| &p.image).chain(lv.ref_drawings.iter().map(|r| &r.file)))
         }
+        // The hours of a year of weather compare as a file too.
         fn text(b: &Building) -> String {
             let mut b = b.clone();
             for lv in &mut b.levels {
@@ -2456,7 +2461,7 @@ impl Layout {
         if self == other {
             return true;
         }
-        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight } = self;
+        let Layout { enclosures, wire_reserve, ferrules, twin_ferrules, ferrule_code, terminations, duct_fill_limit, hardware, auto_glands, macros, routing, frozen, controls, laying, pv_design, checks, manufacturing, buildings, site_links, installation_pages, plot, daylight, weather } = self;
         list(enclosures, &other.enclosures, one)
             && one(wire_reserve, &other.wire_reserve)
             && *ferrules == other.ferrules
@@ -2479,6 +2484,10 @@ impl Layout {
             && *installation_pages == other.installation_pages
             && one(plot, &other.plot)
             && one(daylight, &other.daylight)
+            && match (weather, &other.weather) {
+                (Some(a), Some(b)) => a.hours == b.hours && one(&(&a.place, a.latitude, a.longitude, a.zone), &(&b.place, b.latitude, b.longitude, b.zone)),
+                (a, b) => a.is_none() && b.is_none(),
+            }
     }
 
     pub fn placed_tags(&self) -> HashSet<&str> {

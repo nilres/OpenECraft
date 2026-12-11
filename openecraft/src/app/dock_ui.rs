@@ -482,6 +482,10 @@ impl App {
                     self.show_pane(Pane::LightingView);
                 }
             }
+            T::LightingYear => {
+                let ask = super::lighting_ui::lighting_year_pane(&mut self.session, &self.plugins, &mut self.lighting, ui);
+                self.lighting_year_asked(ui.ctx(), ask);
+            }
         }
     }
 

@@ -903,6 +903,70 @@ the hour; one hour through the coefficients equals the same hour calculated dire
 lowers the hours too bright. Measured: the year of a room of 20 and of 200 m², native and in the browser, and
 what the cache has to hold.
 
+**As built.** The model has `WeatherYear` (`Layout.weather`: place, latitude, longitude, time zone and the
+8760 hours as a file of five bytes each – the radiation of the sun on a plane that faces it and of the sky on
+a plane under it, W/m², and the dew point) and `RoomLighting.blinds_fixed`. `lighting::weather` reads an EPW
+file (`read_epw`: the place of its first line, the hours of its data lines whatever their year, a leap day
+left out, a number the file does not know as no radiation), makes a year up of the clear, partly cloudy and overcast skies of `sky`
+in a fixed order of days (`synthetic`), sums a year (`summary`: hours of sunshine above 120 W/m², global
+radiation on the ground, the EN 17037 median of the diffuse illuminance over the 4380 brightest hours) and
+sets it (`set_weather`, which writes that median as the median illuminance outside of the plot).
+`lighting::perez` is the sky of an hour: the all-weather model of Perez with its clearness and brightness and
+the luminous efficacies of the sun and of the sky; its tables are typed from the sources of the Radiance
+programs `gendaymtx` and `gendaylit`, with the limits those keep. `lighting::dome` cuts the
+sky into the 145 patches of Tregenza. `lighting::year` calculates a room once for each patch (`Sky::Patch`:
+that patch alone shines, the ground with what it gets of it) and keeps two sets of coefficients per point:
+the sky seen straight through the windows, from one traversal with fine cells (`daylight::sky_seen`), and the
+rest – ground, what stands outside, what the blinds scatter and what the room reflects
+(`daylight::beside_the_sky_in`, `first_light_in`, the radiosity of the room with its rows worked out once:
+`Radiosity::connect`, `relight`, `gather`). An hour is the sum over the patches with the radiance of the
+Perez sky in them (four directions a patch, scaled so that the sky gives the diffuse illuminance of the hour),
+the sun exact at the points (`daylight::sun_share`) and spread over its patch for what the room sends on,
+through the glass at the angle of the sun (`glass_for_sun`, on the share that comes straight from the sky).
+`Year` holds the daylight autonomy (on average and the share of the plane with at least half), the shares of
+the hours of use too dark (below 100 lx), useful and too bright (above 3000 lx), the hours of sun on average
+and at the point with the most, the hours with the blinds as set, the mean illuminance of each of the 8760
+hours and two maps of the scene kinds `Autonomy` (percent) and `SunHours` (hours). The hours of use follow
+the use (`year::times`: offices 8 to 18 o'clock on five days, classrooms 8 to 16, sales 9 to 20 on six,
+kitchens and dwellings on seven). `year::Run` does the work in steps – one for the room, one per patch and
+state of the blinds, one for the hours – with a key of all that goes in (`Run::key`). The session keeps the
+years (`Years`): a job beside the window with its progress and Cancel where there are threads, a step with
+each frame in the browser, kept by key, so a change to the luminaires costs nothing. Commands `set_weather`
+(the text of a file, a made-up year, remove) and `calculate_daylight_year`, `blinds_fixed` on
+`set_room_lighting`, the tool `import_weather` of the command line. In the editor: the group *Year* of the tab
+with the scenes *Daylight autonomy* and *Hours of sun*, the menu *Weather* and the pane *Daylight over the
+year* (`ToolPane::LightingYear`): the weather of the plot, the rooms with their figures, and every hour of
+the year of the room picked as a picture of 365 × 24 cells. The example has a year made up for Berlin.
+
+**Differs from the plan.**
+- The Perez sky is a module of its own (`lighting::perez`), and the scene kinds are two, `Autonomy` and
+  `SunHours`, not one scene Year: each is a map with its own unit and legend.
+- The job reports its progress by patch of the sky; there are no partial results by month, as a year is put
+  together from the patches only at its end.
+- The rule of the blinds: as set in the hours of use with more than 120 W/m² of direct sun and the sun on a
+  point of the working plane through the bare windows, raised otherwise – or as set all year. It lowers the
+  hours of sun on the desks, not "the hours too bright": no threshold of illuminance is typed.
+- The hours of sun are those of the bare windows, whatever the blinds.
+- The EN 17037 median of the weather replaces what was typed as the median illuminance outside when a year is
+  set with `set_weather`; the example keeps its typed median, as its year is made up.
+- The report has no rows of the year: a year is too slow to be calculated while a report is made, and
+  nothing of it is stored in the project. `calculate_daylight_year` and the pane give the figures.
+- `ToolPane::ALL` is 47.
+
+**Measured** (release build, a desktop with the other cores busy): the year of the meeting room of the example
+(20 m², 48 points, 470 surfaces, one window) 3.5 s, of the office (72 m², 60 points, 1181 surfaces, four
+windows, with and without blinds: 290 patches) 25 s, of the corridor without a window 1.4 s. Nearly all of it
+is the patches of the sky; the 8760 hours take under a second. A year holds 8760 means, two maps and, while
+it is calculated, 2 × 145 coefficients a point and state of the blinds: some hundred kilobytes a room. In the
+browser a patch of the office holds the window for a frame of a few hundred milliseconds; not measured there.
+
+**Not in this commit.** One traversal for all patches of the sky – each line through a window noted with the
+patch, the cell of the ground or the face it ends at – and one solve of the room per point instead of one
+per patch would bring the office down to a few seconds; today the room is traversed once per patch. The
+spectrum, the turbidity of a place beyond what its file holds, snow on the ground and the shading of trees
+through the year are not modelled. The glare over the year comes with commit 19, the 16 further languages
+with the last stage.
+
 #### Commit 19: Glare from windows
 `lighting/window_glare`, daylight glare probability and its class at the seats for the scene "Daylight at a
 moment" (map "Glare"), over the year the share of the hours of use above the threshold per seat, in the results,

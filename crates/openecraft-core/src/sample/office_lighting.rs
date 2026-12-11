@@ -11,7 +11,8 @@
 //! level shows the luminaires. When the mains fail, emergency units keep every second
 //! panel of the office and the downlights of the corridor alight: the office is an open
 //! area, and an escape route leads from it through its door and along the corridor to
-//! the entrance. By day the windows give the offices their daylight factor, and the
+//! the entrance. By day the windows give the offices their daylight factor, a year
+//! made up of typical days gives their daylight autonomy and hours of sun, and the
 //! plot has a place and a moment – a clear morning in March – at which the sun shines
 //! into the office from the south, where venetian blinds are half lowered: they take
 //! the sun off the upper half of the windows and send some of it to the ceiling.
@@ -140,6 +141,10 @@ pub(super) fn project() -> Project {
     let place = GeoReference { north: 180.0, latitude: Some(LATITUDE), longitude: Some(LONGITUDE), ..GeoReference::default() };
     panel::plot::set_reference(&mut prj, Some(place)).expect("office lighting");
     crate::lighting::sun::set_moment(&mut prj, Some([3, 21]), Some(MORNING), None, Some(Weather::Clear)).expect("office lighting");
+    // A year for the daylight of the rooms over it, made up of typical days at this
+    // place: no weather of Berlin, so what half of its daylight hours reach stays as
+    // stated above.
+    prj.layout.weather = Some(crate::lighting::weather::synthetic("Berlin", LATITUDE as f32, LONGITUDE as f32));
     let room = |prj: &Project, name: &str| prj.layout.enclosures.iter().position(|e| e.name == name).expect("office lighting");
     let (office, corridor, meeting) = (room(&prj, "+OF1"), room(&prj, "+CO1"), room(&prj, "+MR1"));
     for x in [600.0, 3300.0, 6000.0] {

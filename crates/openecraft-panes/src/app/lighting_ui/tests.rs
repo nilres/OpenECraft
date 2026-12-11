@@ -32,7 +32,8 @@ fn frame<T>(ctx: &egui::Context, events: Vec<Event>, mut pane: impl FnMut(&mut e
 /// Frames of the view until the results of all rooms are of their present state.
 fn settle(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
     let plugins = plugins();
-    for _ in 0..400 {
+    // Long enough for a machine whose cores are busy with the year of another test.
+    for _ in 0..12000 {
         assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
         if st.results.running() == 0 && st.results.get(id).is_some_and(|r| r.current) {
             return;
@@ -389,7 +390,7 @@ fn floor_session() -> (Session, u64, [u64; 2]) {
 /// Frames of the view until the room in emergency operation is of its present state.
 fn settle_emergency(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
     let plugins = plugins();
-    for _ in 0..400 {
+    for _ in 0..12000 {
         assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
         if st.emergency.running() == 0 && st.emergency.get(id).is_some_and(|r| r.current) {
             return;
@@ -483,7 +484,7 @@ fn an_escape_route_is_added_changed_and_deleted_from_the_panes() {
 /// Frames of the view until the room by day is of its present state.
 fn settle_daylight(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
     let plugins = plugins();
-    for _ in 0..400 {
+    for _ in 0..12000 {
         assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
         if st.daylight.running() == 0 && st.daylight.get(id).is_some_and(|r| r.current) {
             return;
@@ -605,7 +606,7 @@ fn the_panes_show_both_lights_and_set_the_daylight_of_the_plot() {
 
 fn settle_moment(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
     let plugins = plugins();
-    for _ in 0..400 {
+    for _ in 0..12000 {
         assert_eq!(frame(ctx, vec![], |ui| lighting_view_pane(s, &plugins, st, ui)), None);
         if st.moment.running() == 0 && st.moment.get(id).is_some_and(|r| r.current) {
             return;
@@ -721,4 +722,85 @@ fn the_panes_give_the_windows_of_a_room_their_blinds() {
     s.undo();
     let prj: &Project = &s.prj;
     assert!(blind::of_window(prj, window).is_none());
+}
+
+/// Frames of the pane of the year until the year of the room is of its present state.
+fn settle_year(ctx: &egui::Context, s: &mut Session, st: &mut LightingPanes, id: u64) {
+    let plugins = plugins();
+    for _ in 0..6000 {
+        assert_eq!(frame(ctx, vec![], |ui| lighting_year_pane(s, &plugins, st, ui)), YearAsk::Nothing);
+        if st.years.running() == 0 && st.years.get(id).is_some_and(|y| y.current) {
+            return;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(10));
+    }
+    panic!("the year of the room was not calculated");
+}
+
+#[test]
+fn the_panes_show_the_daylight_of_the_rooms_over_a_year_of_weather() {
+    let (mut s, id, _) = floor_session();
+    let (ctx, plugins) = (egui::Context::default(), plugins());
+    let mut st = LightingPanes::default();
+    run(&mut s, &plugins, "add_wall_opening", json!({ "room": "+R1", "kind": "window", "wall": "wall1", "width": 4000, "height": 1500 })).unwrap();
+    // Without a year of weather the pane says so and nothing is calculated; the scenes
+    // of the year show no room.
+    let rev = s.history.rev;
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_year_pane(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_weather_menu(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    st.toggle_scene(SceneKind::Autonomy);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert!(st.years.running() == 0 && st.years.get(id).is_none() && shown_rooms(&s.prj, &st).is_empty() && s.history.rev == rev);
+    // A file that is no weather file is refused; a weather file becomes the year of the plot.
+    assert!(weather_loaded(&mut s, &plugins, "notes.epw", "no weather").is_err() && s.history.rev == rev);
+    let hours: Vec<weather::Hour> = (0..weather::HOURS).map(|h| if (10..16).contains(&(h % 24)) { weather::Hour { direct: 500.0, diffuse: 150.0, dew: 5.0 } } else { weather::Hour::default() }).collect();
+    let mut text = String::from("LOCATION,Berlin,BE,DEU,Test,103840,52.50,13.40,1.0,34.0\nDATA PERIODS,1,1,Data,Sunday, 1/ 1,12/31\n");
+    for (h, hour) in hours.iter().enumerate() {
+        let (day, of_day) = weather::day_and_hour(h);
+        let (mut month, mut of_month) = (1, day);
+        for days in sun::DAYS.map(u32::from) {
+            if of_month <= days {
+                break;
+            }
+            (month, of_month) = (month + 1, of_month - days);
+        }
+        text += &format!("2001,{month},{of_month},{},0,?9,8.0,{},75,101000,0,0,300,0,{},{},0,0,0,0,180,2.0,5,5,20.0,77777,9,999999999,150,0.1,0,88,0.2,0.0,1.0\n", of_day + 1, hour.dew, hour.direct, hour.diffuse);
+    }
+    assert_eq!(weather_loaded(&mut s, &plugins, "Berlin.epw", &text).as_deref(), Ok("Year of weather of Berlin, DEU read"));
+    assert_eq!(s.history.rev, rev + 1);
+    // The pane has the year of the room calculated and shows it; looking writes nothing.
+    settle_year(&ctx, &mut s, &mut st, id);
+    let year = st.years.get(id).unwrap().year;
+    assert!(year.autonomy > 0.0 && year.autonomy <= 60.0 && year.used == 2610, "{} % of {} h", year.autonomy, year.used);
+    assert!(st.calculating() && s.history.rev == rev + 1);
+    // The scenes of the year show its maps, the data of the room its figures.
+    let shown = shown_rooms(&s.prj, &st);
+    assert!(shown.len() == 1 && shown[0].1.current && shown[0].1.result.kind == SceneKind::Autonomy);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_view_pane(&mut s, &plugins, &mut st, ui)), None);
+    st.toggle_scene(SceneKind::SunHours);
+    assert_eq!(shown_rooms(&s.prj, &st)[0].1.result.kind, SceneKind::SunHours);
+    st.view.picked = Some(Picked::Room(id));
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_data_pane(&mut s, &plugins, &mut st, ui)), None);
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_year_pane(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    assert_eq!(s.history.rev, rev + 1);
+    // A darker ceiling changes the year: that of before stays to be seen until the new one is there.
+    let before = st.years.get(id).unwrap().year;
+    run(&mut s, &plugins, "set_room_lighting", json!({ "room": "+R1", "ceiling": 0.5 })).unwrap();
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_year_pane(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    assert!(!st.years.get(id).unwrap().current && st.years.running() == 1);
+    // Stopped, it waits for Calculate.
+    st.toggle_calculation();
+    assert!(st.years.running() == 0 && !st.calculating());
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_year_pane(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    assert_eq!(st.years.running(), 0);
+    st.toggle_calculation();
+    settle_year(&ctx, &mut s, &mut st, id);
+    assert!(st.years.get(id).unwrap().year.autonomy < before.autonomy);
+    // The rule of the blinds is told as what changed of the room.
+    let now = RoomLighting::default();
+    assert_eq!(room_args("+R1", &now, &RoomLighting { blinds_fixed: true, ..now.clone() }), json!({ "room": "+R1", "blinds_fixed": true }));
+    // The year is taken away again: its years go with it.
+    run(&mut s, &plugins, "set_weather", json!({ "remove": true })).unwrap();
+    assert_eq!(frame(&ctx, vec![], |ui| lighting_year_pane(&mut s, &plugins, &mut st, ui)), YearAsk::Nothing);
+    assert!(st.years.get(id).is_none() && st.years.running() == 0);
 }

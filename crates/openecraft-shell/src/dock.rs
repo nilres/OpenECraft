@@ -126,11 +126,13 @@ pub enum ToolPane {
     Lighting,
     /// Lighting: the rooms with the values asked for and reached.
     LightingResults,
+    /// Lighting: the daylight of the rooms over the year of weather of the plot.
+    LightingYear,
 }
 
 impl ToolPane {
     #[cfg(test)]
-    pub const ALL: [ToolPane; 46] = [
+    pub const ALL: [ToolPane; 47] = [
         ToolPane::Help,
         ToolPane::Reports,
         ToolPane::Tables,
@@ -177,6 +179,7 @@ impl ToolPane {
         ToolPane::PlcProgram,
         ToolPane::Lighting,
         ToolPane::LightingResults,
+        ToolPane::LightingYear,
     ];
 
     /// Narrow tools open beside the navigators and the properties; the others are wide
@@ -603,7 +606,7 @@ pub fn menu_groups() -> Vec<(&'static str, Vec<Pane>)> {
         (tr_const!("Page, Insert center and properties"), vec![Pane::Page, Pane::Library, Pane::Properties, Pane::Tool(T::PageProperties), Pane::Tool(T::Find)]),
         (tr_const!("Panel layout"), vec![Pane::LayoutSpaces, Pane::LayoutView, Pane::LayoutProperties, Pane::Tool(T::Buildings)]),
         (tr_const!("Wiring and mounting"), vec![Pane::WiringChecklist, Pane::WiringWorkbench]),
-        (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults)]),
+        (tr_const!("Lighting"), vec![Pane::LightingView, Pane::Tool(T::Lighting), Pane::Tool(T::LightingResults), Pane::Tool(T::LightingYear)]),
         (tr_const!("Devices"), tools(&[T::TerminalStrips, T::Plugs, T::PlcOverview, T::PlcHardware, T::Structure, T::Preplanning, T::SingleLine])),
         (tr_const!("Connections"), tools(&[T::Cables, T::Potentials, T::Harnesses, T::FieldWiring])),
         (
