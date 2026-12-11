@@ -193,10 +193,11 @@ pub fn primary_partner(s: &SymbolInst, pin: usize) -> Option<usize> {
 /// a direct energy meter 1 ↔ 2 … N ↔ N'). A pair of its own names connection points by the
 /// designations of the definition, without them by the labels of the symbol, as the
 /// definition checks them (`functions::through_points`); inherited pairs name the labels
-/// of the placed symbol. The placed symbol's own designations do not matter, and a pair
-/// to a connection point the placed symbol lacks joins nothing.
+/// of the placed symbol. The placed symbol's own designations do not matter, a pair to a
+/// connection point the placed symbol lacks joins nothing, and pairs of its own that do not
+/// fit the definition (`functions::fitting_pairs`) join none.
 pub fn declared_partner(prj: &Project, s: &SymbolInst, pin: usize) -> Option<usize> {
-    let d = crate::functions::of_symbol(prj, s)?;
+    let d = crate::functions::of_symbol(prj, s).filter(|d| crate::functions::fitting_pairs(prj, d))?;
     let mut pairs = d.through_pairs(&s.sym).peekable();
     pairs.peek()?;
     let def = prj.symbol(&s.sym)?;

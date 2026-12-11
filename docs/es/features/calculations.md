@@ -43,7 +43,7 @@ alimente también un contacto o un interruptor.
   en carga, factor de corrección KT) y de la red aguas arriba (S''kQ); los cables desde
   el suministro hasta cada dispositivo de protección y hasta el final de su circuito (a
   través de los interruptores-seccionadores con fusibles y el primario de los
-  transformadores de corriente y de los contadores de energía directos); los
+  transformadores de corriente y los contadores de energía directos); los
   motores asíncronos conectados a la red añaden ILR / IrM = 5 (o `Locked rotor current`)
   cuando superan el 1 % de la corriente del suministro. Los dispositivos de protección de
   la red con sus bandas tiempo-corriente (IEC 60898-1 B / C / D / K / Z, protección de

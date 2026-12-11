@@ -201,3 +201,26 @@ fn the_current_passes_a_meter_of_an_older_definition_with_its_own_designations()
     let found = flows(&k, &[]);
     assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
 }
+
+/// A copy of the energy meter moved to a user symbol with the labels of a kwh3: the pairs
+/// stay and the current passes (#644).
+#[test]
+fn the_current_passes_a_copy_of_the_energy_meter_moved_to_a_user_symbol() {
+    let mut k = Kit::new();
+    let mut meter = crate::symlib::from_def(&k.prj.symbol("kwh3").unwrap(), &k.prj.symbols);
+    meter.key = "user:my_meter".into();
+    k.prj.symbols.push(meter);
+    let plus = k.sym("pot_24", 20.0, 20.0, "", "");
+    let minus = k.sym("pot_0v", 20.0, 140.0, "", "");
+    let p0 = k.sym("user:my_meter", 60.0, 40.0, "-P0", "");
+    let p1 = lamp(&mut k, "-P1", 60.0);
+    let wires = [k.wire((plus, ""), (p0, "1")), k.wire((p0, "2"), (p1, "X1")), k.wire((p1, "X2"), (minus, ""))];
+    let base = crate::functions::derive(&k.prj, crate::functions::builtin_def("fn.energy_meter").unwrap());
+    let mut d = crate::functions::FunctionDef { key: "user.meter".into(), symbol: "user:my_meter".into(), ..base.clone() };
+    crate::functions::follow_through(&base, &mut d);
+    assert_eq!(d.through.as_deref(), Some("1:2 3:4 5:6 N:N'"));
+    crate::functions::define(&mut k.prj, d).unwrap();
+    k.prj.pages[0].symbols.iter_mut().find(|s| s.id == p0).unwrap().function_def = "user.meter".into();
+    let found = flows(&k, &[]);
+    assert!(wires.iter().all(|&w| (of(&found, w).amps - 0.1).abs() < 0.002), "{found:?}");
+}

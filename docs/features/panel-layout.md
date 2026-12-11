@@ -1057,7 +1057,8 @@ places and how the meters are mounted, a selective main circuit breaker before e
 meter, a main switch after it where the rules ask for one, transformer-rated metering
 above the limit of direct metering, the circuits behind residual current devices and the
 module spaces they take. Then it looks for the parts in the catalogs of the chosen
-manufacturers. Circuit breakers are chosen by the short-circuit current of the supply:
+manufacturers. The circuit breakers of the circuits (not yet the selective main circuit
+breaker) are chosen by the short-circuit current of the supply:
 one of the manufacturer that breaks it, else the manufacturer's best one, which the check
 reports. The project gets a cover sheet, the single-line diagram, the main supply with
 the meters, a page per residual current device, the cabinets with their meter,

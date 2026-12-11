@@ -42,7 +42,7 @@ jeu de barres vers un disjoncteur – est protégé contre les surcharges par ce
   uk, pertes en charge, facteur de correction KT) et le réseau amont (S''kQ) ; les
   câbles de l'alimentation jusqu'à chaque appareil de protection, puis jusqu'à
   l'extrémité de son circuit (à travers les interrupteurs-sectionneurs à fusibles et le
-  primaire des transformateurs de courant et des compteurs d'énergie
+  primaire des transformateurs de courant et les compteurs d'énergie
   directs) ; les moteurs asynchrones sur le réseau ajoutent
   ILR / IrM = 5 (ou `Locked rotor current`) lorsqu'ils dépassent 1 % du courant de
   l'alimentation. Les appareils de protection du réseau avec leurs bandes

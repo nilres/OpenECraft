@@ -2601,6 +2601,7 @@ yellow	galben
 {}: the lightning protection has no earth electrode	{}: protecția contra trăsnetului nu are priză de pământ
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: protecția contra trăsnetului nu are pereți de-a lungul cărora să meargă: clădirea nu are încăperi sau acoperișuri
 {}: the module {} of PV array {} has no electrical data	{}: modulul {} al câmpului fotovoltaic {} nu are date electrice
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: perechile prin care trece curentul nu se potrivesc cu punctele de conexiune ale definiției sale de funcție, calculele se opresc acolo
 {}: the station has no port {}	{}: stația nu are portul {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: șirurile câmpului fotovoltaic {} conectează {} module, câmpul are {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) este mai mare decât zona de lucru a {}

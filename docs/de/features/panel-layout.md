@@ -1195,7 +1195,8 @@ und die Befestigung der Zähler, einen selektiven Hauptleitungsschutzschalter vo
 Zähler, einen Hauptschalter danach, wo die Regeln ihn verlangen, eine Wandlermessung
 über der Grenze der direkten Messung, die Stromkreise hinter Fehlerstromschutzschaltern
 und die Teilungseinheiten, die sie belegen. Dann sucht er die Artikel in den Katalogen
-der gewählten Hersteller. Leitungsschutzschalter wählt er nach dem Kurzschlussstrom der
+der gewählten Hersteller. Die Leitungsschutzschalter der Stromkreise (noch nicht den selektiven
+Hauptleitungsschutzschalter) wählt er nach dem Kurzschlussstrom der
 Einspeisung: einen des Herstellers, der ihn abschaltet, sonst den besten des Herstellers,
 den die Prüfung meldet. Das Projekt erhält ein Deckblatt, den Übersichtsschaltplan, die
 Hauptstromversorgung mit den Zählern, eine Seite je Fehlerstromschutzschalter, die

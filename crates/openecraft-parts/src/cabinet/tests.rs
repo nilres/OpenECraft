@@ -71,7 +71,7 @@ fn modules_come_from_the_part_data_or_the_width() {
 
 #[test]
 fn breaking_capacities_are_read_as_the_smallest_ka_stated() {
-    for (text, ka) in [("10 kA", 10.0), ("4.5 kA", 4.5), ("4,5 kA", 4.5), ("EN 60898-1: 6 kA", 6.0), ("230/400 V 10 kA", 10.0), ("10 kA (15 kA after IEC 60947-2)", 10.0), ("50 kA (230 V), 25 kA (400 V)", 25.0), ("6", 6.0)] {
+    for (text, ka) in [("10 kA", 10.0), ("4.5 kA", 4.5), ("4,5 kA", 4.5), ("EN 60898-1: 6 kA", 6.0), ("230/400 V 10 kA", 10.0), ("10 kA (15 kA after IEC 60947-2)", 10.0), ("50 kA (230 V), 25 kA (400 V)", 25.0), ("50 kA (230 V),25 kA (400 V)", 25.0), ("6 kA,10 kA", 6.0), ("6", 6.0)] {
         assert_eq!(kilo_amps(text), Some(ka), "{text}");
     }
     assert_eq!(kilo_amps("none"), None);

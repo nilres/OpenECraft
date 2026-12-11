@@ -257,6 +257,11 @@ const THROUGH: &[(&str, &str)] = &[("fn.energy_meter", "1:2 3:4 5:6 N:N'"), ("fn
 /// The pairs of the built-in definition of a symbol that name two of its connection points
 /// (`wh_meter`: 1:2).
 fn builtin_through(symbol: &str) -> &'static str {
+    fitted_through(symbol).unwrap_or("")
+}
+
+/// [`builtin_through`] of a symbol whose built-in definition declares pairs, none for others.
+fn fitted_through(symbol: &str) -> Option<&'static str> {
     static FITTED: OnceLock<Vec<(&'static str, String)>> = OnceLock::new();
     let fitted = FITTED.get_or_init(|| {
         let mut out = Vec::new();
@@ -270,7 +275,7 @@ fn builtin_through(symbol: &str) -> &'static str {
         }
         out
     });
-    fitted.iter().find(|f| f.0 == symbol).map_or("", |f| f.1.as_str())
+    fitted.iter().find(|f| f.0 == symbol).map(|f| f.1.as_str())
 }
 
 /// Whether a function of the kind may declare pairs the current passes through: only one
@@ -342,15 +347,22 @@ pub fn refit_through(d: &FunctionDef, points: &[String]) -> Result<Option<String
 
 /// The pairs of `d`, edited from `base` (the definition it was, or the one it is derived from):
 /// pairs left as `base` had them, those of the built-in definition of its symbol, follow a
-/// new symbol or new connection points as that symbol's built-in pairs. Pairs that no
-/// longer fit are left to the caller ([`refit_through`]).
+/// new symbol or new connection points as that symbol's built-in pairs, where its built-in
+/// definition declares pairs; elsewhere they stay. Pairs that no longer fit are left to the
+/// caller ([`refit_through`]) and are not used ([`fitting_pairs`]).
 pub fn follow_through(base: &FunctionDef, d: &mut FunctionDef) {
     let moved = d.symbol != base.symbol || d.pins != base.pins;
     // Inherited pairs (`None`) keep following the symbol the definition is placed on.
     let builtin_pairs = base.through.as_deref().is_some_and(|t| t == builtin_through(&base.symbol));
-    if moved && builtin_pairs && d.through == base.through {
-        d.through = Some(builtin_through(&d.symbol).into());
+    if let Some(fitted) = fitted_through(&d.symbol).filter(|_| moved && builtin_pairs && d.through == base.through) {
+        d.through = Some(fitted.into());
     }
+}
+
+/// Whether the pairs of `d` apply: inherited ones, or its own where they fit its connection
+/// points ([`through_points`]); pairs that do not fit are not used.
+pub fn fitting_pairs(prj: &Project, d: &FunctionDef) -> bool {
+    d.through.is_none() || check_through(d.through.as_deref().unwrap_or_default(), &through_points(prj, d)).is_ok()
 }
 
 /// The built-in function definitions.

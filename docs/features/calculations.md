@@ -37,7 +37,7 @@ busbar to a circuit breaker – is protected against overload by that device
   point (with its R/X) or from a transformer (rated power, uk, load losses, correction
   factor KT) and the network upstream (S''kQ); the cables from the supply to each
   protective device and on to the end of its circuit (through fuse switch
-  disconnectors, the primaries of current transformers and direct energy
+  disconnectors, the primaries of current transformers, and direct energy
   meters); asynchronous motors on the
   mains add ILR / IrM = 5 (or `Locked rotor current`) when they exceed 1 % of the
   supply's current. The protective devices of the mains with their time-current bands

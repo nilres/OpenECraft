@@ -2603,6 +2603,7 @@ yellow	keltainen
 {}: the lightning protection has no earth electrode	{}: ukkossuojauksella ei ole maadoituselektrodia
 {}: the lightning protection has no walls to run along: the building has no rooms or roofs	{}: ukkossuojauksella ei ole seiniä, joita seurata: rakennuksessa ei ole huoneita eikä kattoja
 {}: the module {} of PV array {} has no electrical data	{0}: aurinkopaneelikentän {2} moduulilla {1} ei ole sähkötietoja
+{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there	{}: parit, joiden läpi virta kulkee, eivät sovi sen funktiomäärittelyn liitäntäpisteisiin, laskelmat päättyvät siihen
 {}: the station has no port {}	{}: asemalla ei ole porttia {}
 {}: the strings of PV array {} connect {} modules, the array has {}	{}: aurinkopaneelikentän {} merkkijonot kytkevät {} moduulia, kentässä on {}
 {}: the {} ({} x {} mm) is larger than the working area of {}	{}: {} ({} x {} mm) on suurempi kuin koneen {} työalue

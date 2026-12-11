@@ -125,7 +125,7 @@ pub fn kilo_amps(text: &str) -> Option<f32> {
     let stated = text.match_indices("kA").filter_map(|(i, _)| {
         let before = text[..i].trim_end();
         let start = before.trim_end_matches(|c: char| c.is_ascii_digit() || c == '.' || c == ',').len();
-        before[start..].replace(',', ".").parse::<f32>().ok()
+        before[start..].trim_start_matches([',', '.']).replace(',', ".").parse::<f32>().ok()
     });
     stated.reduce(f32::min).or_else(|| number(text))
 }

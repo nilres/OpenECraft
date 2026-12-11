@@ -771,6 +771,14 @@ pub fn problems(prj: &Project, nl: &Netlist, conns: &[Connection]) -> Vec<Issue>
     let mut out = Vec::new();
     let faults = faults(prj, nl, conns);
     let mut without = 0;
+    // Pairs that do not fit the definition are not followed (`functions::fitting_pairs`).
+    for (pi, page) in prj.pages.iter().enumerate() {
+        for s in &page.symbols {
+            if crate::functions::of_symbol(prj, s).is_some_and(|d| crate::functions::passes_through(d.kind) && !crate::functions::fitting_pairs(prj, d)) {
+                out.push(crate::issue!(Severity::Warning, Some((pi, s.id)), "{}: the pairs the current passes through do not fit the connection points of its function definition, the calculations stop there", s.tag));
+            }
+        }
+    }
     for f in &faults {
         match f.breaks() {
             Some(false) => out.push(crate::issue!(Severity::Error, Some(f.target), "{}: breaking capacity {} kA below the short-circuit current {} kA", f.device, format!("{}", f.protection.breaking.unwrap_or(0.0)), ka(f.ik_max))),
